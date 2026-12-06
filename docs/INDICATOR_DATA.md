@@ -6,11 +6,15 @@
 - Kaynak okuma iş akışında çalışır. Türkiye'yi İspanya, İtalya, Yunanistan, Fransa, ABD ve Mısır ile karşılaştırır; ilk üçü Çukurova'ya iklimce yakın Akdeniz ülkeleridir.
 - Ürünler: buğday, mısır, kütlü pamuk, portakal, domates, yer fıstığı, karpuz verimi ve inek başına süt verimi. Dönem: 2022 ve 2023.
 - Bütün ülkeler aynı kaynaktan, aynı yöntemle geldiği için karşılaştırılabilir. Ama tek yayıncı (FAO) olduğu için bu eksiklerden öneri üretilmez ("kanıt yetersiz"). Öneri için Türkiye değeri ulusal bir kaynakla (TÜİK, Bakanlık) doğrulanmalıdır. Bu bilinçli bir kısıttır.
-- Erişilemezse `status: unavailable` raporlanır; boş veriyle "eksik yok" sonucu çıkmaz.
+- Önce FAOSTAT API'si denenir. Erişilemezse FAOSTAT toplu indirme dosyası (normalize CSV) kullanılır. İkisi de olmazsa `status: unavailable` raporlanır ve her denemenin hatası yazılır; boş veriyle "eksik yok" sonucu çıkmaz.
+
+## Çapraz doğrulama
+Bir gösterge eksiği FAOSTAT çiftinden çıktığında, aynı gösterge, ürün ve dönem için başka yayıncıdan (TEPGE, TÜİK) bir Türkiye gözlemi varsa kanıta eklenir (`turkey_corroboration`). Böylece kanıt iki yayıncıya dayanır ve öneri üretilebilir. Birimler farklı olabilir (FAOSTAT kg/ha, TEPGE kg/da); sayısal tutarlılığı editör doğrular, sistem dönüştürmez.
 
 ## 2. Elle doğrulanmış gözlemler (`config/indicator_observations.json`)
 - Her gözlemde kaynak adresi ve kaynaktaki yeri (`source_record`) bulunur. Şema: `config/schemas/indicator_observations.schema.json`.
 - İlk kayıtlar:
   - AB-27 süt verimi, 2023: 7.791 kg/inek (Eurostat).
-  - Türkiye buğday verimi, 2023/24: 322 kg/da (TEPGE).
+  - Türkiye buğday verimi, 2022/23: 298 kg/da; 2023/24: 322 kg/da (TEPGE).
+  - Türkiye mısır verimi, 2022/23: 932 kg/da (TEPGE).
 - `known_data_gaps`: Kaynaklı bilinen veri boşlukları. Örnek: TÜİK 2020'den beri sağılan inek sayısını yayımlamıyor, bu yüzden resmi inek başına süt verimi hesaplanamıyor. Bu kayıt, eksik raporuna "veri boşluğu" olarak girer.

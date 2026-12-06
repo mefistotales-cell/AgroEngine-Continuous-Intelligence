@@ -22,6 +22,28 @@
       "method": "TEPGE buğday piyasa raporu: üretim / alan (pazarlama yılı)",
       "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
       "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2023/24 sütunu"
+    },
+    {
+      "metric": "crop_yield",
+      "subject": "wheat",
+      "region": "Türkiye",
+      "period": "2022/23",
+      "unit": "kg/da",
+      "value": "298",
+      "method": "TEPGE buğday piyasa raporu: üretim / alan (pazarlama yılı)",
+      "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+      "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2022/23 sütunu"
+    },
+    {
+      "metric": "crop_yield",
+      "subject": "maize",
+      "region": "Türkiye",
+      "period": "2022/23",
+      "unit": "kg/da",
+      "value": "932",
+      "method": "TEPGE mısır piyasa raporu: üretim / alan (pazarlama yılı)",
+      "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2024-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2024-v5.pdf",
+      "source_record": "Türkiye mısır denge tablosu, Verim/Yield (kg/da), 2022/23 sütunu"
     }
   ],
   "known_data_gaps": [
