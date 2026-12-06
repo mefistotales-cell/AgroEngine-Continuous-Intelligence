@@ -228,3 +228,15 @@ def test_fair_news_in_own_section_outside_quota():
     assert len([i for i in ids if "tr.example/" in i and "fuar" not in i])==12
     assert canonical("https://tr.example/fuar") in ids
     assert "## Yaklaşan fuarlar (90 gün)" in body and "AGROEXPO İzmir (İzmir, Türkiye): 2027-02-02 – 2027-02-06, 58 gün sonra" in body
+
+
+def test_queue_shows_turkey_counterpart_and_potential_columns():
+    from app.comparison.gaps import record
+    intake,scoring,corr=balanced_fixture(2,2)
+    intake["candidates"][0]["title"]="Buğday verimi geriledi"
+    g=record("indicator_behind","crop_yield|wheat","Bitkisel verim (buğday, 2023)",["https://www.fao.org/a","https://arastirma.tarimorman.gov.tr/b"],"orta",["wheat"],metric="crop_yield")
+    decision={"comparison":{"matches":[]},"gaps":{"gaps":[g]},"cards":{"cards":[{"gap_id":g["id"],"status":"taslak_öneri","decision_support":{"answered":2,"total":6}}]}}
+    body,_=render(intake,scoring,corr,set(),"2026-12-06",decision)
+    assert "Türkiye karşılığı" in body and "Eksik / öneri potansiyeli" in body
+    assert "yüksek — buğday eksiği; öneri kartı hazır" in body
+    assert "## Türkiye eksikleri (karar destek)" in body and "2/6" in body

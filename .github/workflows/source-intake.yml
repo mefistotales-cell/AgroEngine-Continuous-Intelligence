@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'app/source_intake.py'
+      - 'config/gap_status.json'
+      - 'app/comparison/queue_context.py'
+      - 'app/comparison/weekly_gaps.py'
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
       - 'reviewed-evidence/**'
@@ -89,10 +92,12 @@ jobs:
           else
             echo '{"status":"no_data_archive_read_only_pr"}' > pilot-output/memory-restore.json
           fi
+      - name: Restore gaps registry
+        run: |
+          if [ -f memory-data/archive/gaps-registry.json ]; then cp memory-data/archive/gaps-registry.json pilot-output/gaps-registry.json; echo restored; else echo "no registry yet"; fi
       - name: Report archive restore origin
         run: cat pilot-output/memory-restore.json
       - run: python -m app.research_memory pilot-output
-      - run: python -m app.review_queue pilot-output
       - name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
         env:
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
@@ -101,9 +106,15 @@ jobs:
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.faostat pilot-output --years 2022,2023
-          python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json
+          python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence
+      - name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
+        run: python -m app.review_queue pilot-output
+      - name: Haftalık eksikler raporu önizlemesi
+        run: |
+          cp pilot-output/gaps-report.json pilot-output/gaps-registry.json
+          python -m app.comparison.weekly_gaps pilot-output/gaps-registry.json --cards pilot-output/recommendations.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -120,6 +131,7 @@ jobs:
             pilot-output/review-queue.md
             pilot-output/comparison-report.json
             pilot-output/gaps-report.json
+            pilot-output/weekly-gaps.md
             pilot-output/faostat-observations.json
             pilot-output/recommendations.json
             pilot-output/drafts-report.json
@@ -184,7 +196,8 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          git add archive/research.duckdb
+          cp ../incoming/gaps-report.json archive/gaps-registry.json
+          git add archive/research.duckdb archive/gaps-registry.json
           if ! git diff --cached --quiet; then
             git commit -m "Archive research run ${GITHUB_RUN_ID}"
             timeout 90s git push origin HEAD:refs/heads/data
@@ -219,3 +232,10 @@ jobs:
           timeout 60s git fetch --depth=1 origin refs/heads/data
           git show FETCH_HEAD:archive/research.duckdb > ../remote-queue-archive.duckdb
           cmp archive/research.duckdb ../remote-queue-archive.duckdb
+      - name: Update weekly gaps issue
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: queue-code
+        run: python -m app.comparison.weekly_gaps memory-data/archive/gaps-registry.json --cards incoming/recommendations.json --apply

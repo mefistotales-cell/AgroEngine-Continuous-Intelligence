@@ -15,6 +15,8 @@
 | comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok |
 | comparison.decision | Karar destek: altı soru (neden uygulanmıyor, çiftçi kazancı, yatırım ve geri ödeme, sorumlu kurumlar, Çukurova pilotu, belirsizlik düzeyi); kanıtsız soruya "kanıt gerekli"; sayısal olasılık uydurmaz |
 | comparison.draft | PR E: hazır öneri kartından yazı brifi (bölüm planı, Türkçe SEO ifadesi, izinli olgular); editörün incelediği alıntılarla model taslağı; kaynaksız sayı, eksik bölüm ve SEO denetimi; yayın yok |
+| comparison.queue_context | PR F: kuyrukta Türkiye karşılığı, ilgili eksik, öneri potansiyeli; kuyruk sonunda eksikler ve altı sorunun cevap durumu |
+| comparison.weekly_gaps | PR G: kalıcı eksik kaydından (data dalı) haftalık "Türkiye eksikler raporu" issue'su; editör kapatmaları config/gap_status.json |
 | comparison.recommend | PR D: eksikten öneri kartı (ne, kim, kaynaklı senaryo düşük/orta/yüksek, risk listesi, pilot, başarı ölçütü); zayıf kanıtta öneri yok; sayı uydurmaz; yayın yok |
 | Eksikler panosu | Planlanan G: zamanla biriken bulgular |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |

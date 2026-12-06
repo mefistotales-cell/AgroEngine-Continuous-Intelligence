@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gap_status.json",
+  "type": "object",
+  "required": [
+    "closed"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "closed": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{16}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}

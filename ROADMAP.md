@@ -13,8 +13,8 @@ Mevcut modüller korunur. Her adım ayrı küçük PR, test ve editör denetimi 
 | C | Uygulama yokluğu, karşılaştırılabilir gösterge farkı, veri boşluğu; kanıt, güven, üretici grubu, Çukurova önceliği | Tamamlandı |
 | D | Sorumlu, maliyet aralığı, policy.scenario düşük/orta/yüksek, risk, karşı görüş, pilot ve başarı ölçütü; varsayım etiketi | Tamamlandı |
 | E | model_draft: karşılaştırma, eksik, öneri, Türkçe SEO başlığı; editör kapısı; altı karar sorusu | Tamamlandı |
-| F | Kuyruk: Türkiye karşılığı, eksik, öneri potansiyeli; katkı önceliği | Plan |
-| G | data dalında tekil eksik kaydı, yeni kanıtla güncelleme, çözüldüyse kapatma; haftalık en çok kanıtlı 10 eksik issue | Plan |
+| F | Kuyruk: Türkiye karşılığı, eksik, öneri potansiyeli; katkı önceliği | Tamamlandı |
+| G | data dalında tekil eksik kaydı, yeni kanıtla güncelleme, çözüldüyse kapatma; haftalık en çok kanıtlı 10 eksik issue | Tamamlandı |
 
 ## Yazı türleri
 - Dünyadan: dünya haberi + Türkiye'de durum ne?
