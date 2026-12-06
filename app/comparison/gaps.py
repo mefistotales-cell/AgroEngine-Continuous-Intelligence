@@ -249,6 +249,10 @@ def run(output, observations=None, existing=None, day=None, known=None):
               "publish_enabled": False}
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"gaps": len(gaps), **report["counts"], "publish_enabled": False}))
+    # İnceleme kolaylığı: en öncelikli eksiklerin özeti günlüğe yazılır.
+    for g in gaps[:15]:
+        print(json.dumps({"gap": g["title"], "type": g["type"], "confidence": g["confidence"],
+                          "publishers": g.get("evidence_publishers"), "cukurova": g["cukurova_priority"]}, ensure_ascii=False))
     return report
 
 
