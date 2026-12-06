@@ -25,6 +25,10 @@ Taslak modeli GitHub Secrets/Variables ile seçilir; kod değişmez.
 - Gemini: secret `GEMINI_API_KEY` (Google AI Studio), variable `GEMINI_MODEL` isteğe bağlı: girilmezse model listesinden önizleme olmayan en yeni "flash" model otomatik seçilir.
 - Yalnızca biri tanımlıysa o kullanılır; ikisi de tanımlıysa Claude. `MODEL_PROVIDER` variable'ı (`claude` / `gemini`) seçimi zorlar.
 - İki sağlayıcıya aynı talimat gider; çıktı aynı denetimlerden (bölümler, atıf, kaynaksız sayı, SEO) geçer ve editör onayında durur. Ağ ya da kota hatası iş akışını düşürmez, taslağı "blocked" yapar.
+- Groq: secret `GROQ_API_KEY` (console.groq.com), variable `GROQ_MODEL` isteğe bağlı: girilmezse etkin metin modelleri arasından bağlam penceresi en geniş olan seçilir.
+- OpenRouter: secret `OPENROUTER_API_KEY`, variable `OPENROUTER_MODEL` isteğe bağlı (girilmezse `openrouter/auto`; ücret hesaba göre değişebilir).
+- Ollama: secret `OLLAMA_API_KEY` (ollama.com hesabı), variable `OLLAMA_HOST` isteğe bağlı (varsayılan Ollama bulut; kendi sunucunuz için https adresi), `OLLAMA_MODEL` isteğe bağlı. GitHub Actions kişisel bilgisayardaki yerel Ollama'ya erişemez.
+- Öncelik: Claude, Gemini, Groq, OpenRouter, Ollama. `MODEL_PROVIDER` (`claude` / `gemini` / `groq` / `openrouter` / `ollama`) seçimi zorlar.
 
 ## Taslakların sunulması
 Denetimden geçen her taslak `taslak-inceleme` etiketli bir issue olarak açılır (`app/comparison/draft_issues.py`). Yayın yapılmaz. Aynı kanıt ve brifle ikinci issue açılmaz, açık issue'nun metni değiştirilmez; editör issue'yu kapatırsa aynı taslak yeniden açılmaz. Kanıt ya da brif değişirse eski issue kapanır, yeni taslak yeni issue olarak gelir.

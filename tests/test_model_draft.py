@@ -71,3 +71,65 @@ def test_gemini_model_chosen_automatically():
     import pytest
     with pytest.raises(RuntimeError):
         choose_gemini_model(models[-1:])
+
+
+def test_groq_selection_request_and_fences(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    for k in ("MODEL_PROVIDER", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "GROQ_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    assert md.default_provider() is md.groq
+    models = [{"id": "whisper-large-v3", "active": True, "context_window": 448},
+              {"id": "small-8b", "active": True, "context_window": 8192},
+              {"id": "big-70b", "active": True, "context_window": 131072},
+              {"id": "old-big", "active": False, "context_window": 999999},
+              {"id": "llama-guard-4", "active": True, "context_window": 131072}]
+    assert md.choose_groq_model(models) == "big-70b"
+    monkeypatch.setenv("GROQ_MODEL", "m1")
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append(dict(body))
+        if "response_format" in body:
+            raise RuntimeError("400")
+        return {"choices": [{"message": {"content": "```json\n" + _json.dumps({"seo_title": "T", "draft": "D"}) + "\n```"}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"x": 1}))["seo_title"] == "T"
+    assert len(calls) == 2 and calls[0]["messages"][0]["content"] == md.SYSTEM
+
+
+def test_openrouter_request(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    for k in ("MODEL_PROVIDER", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    assert md.default_provider() is md.openrouter
+    seen = {}
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
+                        or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
+    assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
+    assert seen["body"]["model"] == "openrouter/auto" and seen["headers"]["Authorization"] == "Bearer ok"
+
+
+def test_ollama_request(monkeypatch):
+    import json as _json
+    import pytest
+    from app import model_draft as md
+    for k in ("MODEL_PROVIDER", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_HOST"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("OLLAMA_API_KEY", "ol")
+    assert md.default_provider() is md.ollama
+    assert md.choose_ollama_model([{"name": "nomic-embed", "size": 9e9}, {"name": "a:7b", "size": 4e9},
+                                   {"name": "b:70b", "size": 4e10}]) == "b:70b"
+    monkeypatch.setenv("OLLAMA_MODEL", "b:70b")
+    seen = {}
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
+                        or {"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}})
+    assert _json.loads(md.ollama({"x": 1}))["draft"] == "D"
+    assert seen["url"] == "https://ollama.com/api/chat" and seen["body"]["format"] == "json" and not seen["body"]["stream"]
+    monkeypatch.setenv("OLLAMA_HOST", "http://localhost:11434")
+    with pytest.raises(RuntimeError):
+        md.ollama({"x": 1})

@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,urllib.parse,urllib.request
+import json,os,re,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -31,7 +31,14 @@ def _post(url,body,headers,timeout=60):
     try:
         with urllib.request.urlopen(req,timeout=timeout) as r:
             return json.loads(r.read(2_000_001))
-    except (OSError,ValueError) as e:  # ağ/HTTP hatası taslağı "blocked" yapar, iş akışını düşürmez
+    except urllib.error.HTTPError as e:  # durum kodu ve sağlayıcının kısa hata iletisi (anahtar içermez)
+        try:
+            detail=json.loads(e.read(20_000)).get("error",{})
+            detail=detail.get("message","") if isinstance(detail,dict) else str(detail)
+        except Exception:
+            detail=""
+        raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {detail[:200]}".strip()) from None
+    except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
 def claude(payload):
@@ -76,14 +83,111 @@ def gemini_default_model(key):
         raise RuntimeError(f"Gemini model listesi alınamadı: {type(e).__name__}") from None
     return choose_gemini_model(data.get("models",[]))
 
+def _strip_fences(text):
+    text=text.strip()
+    if text.startswith("```"):
+        text=text.split("\n",1)[1] if "\n" in text else ""
+        text=text.rsplit("```",1)[0]
+    return text.strip()
+
+def choose_groq_model(models):
+    """GROQ_MODEL girilmemişse: etkin, metin üreten modellerden bağlam penceresi en geniş olan."""
+    skip=re.compile(r"whisper|guard|tts|embed|speech|audio|vision|safeguard|orpheus|playai",re.I)
+    text=[m for m in models if m.get("active",True) and not skip.search(m.get("id",""))]
+    if not text:raise RuntimeError("Uygun Groq modeli bulunamadı; GROQ_MODEL girin")
+    return max(text,key=lambda m:(m.get("context_window") or 0,m["id"]))["id"]
+
+def groq_default_model(key):
+    req=urllib.request.Request("https://api.groq.com/openai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(2_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Groq model listesi alınamadı: {type(e).__name__}") from None
+    return choose_groq_model(data.get("data",[]))
+
+def groq(payload):
+    key=os.environ.get("GROQ_API_KEY")
+    if not key:raise RuntimeError("Groq API key not configured")
+    model=os.environ.get("GROQ_MODEL") or groq_default_model(key)
+    print(json.dumps({"model_provider":"groq","model":model}),flush=True)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
+    url="https://api.groq.com/openai/v1/chat/completions"
+    try:
+        data=_post(url,body,headers,timeout=180)
+    except RuntimeError:
+        # Bazı modeller JSON kipini desteklemez: bir kez kipsiz dene, metindeki kod çitlerini temizle.
+        body.pop("response_format")
+        data=_post(url,body,headers,timeout=180)
+    try:
+        return _strip_fences(data["choices"][0]["message"]["content"] or "")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("Groq yanıtında metin yok") from None
+
+def openrouter(payload):
+    key=os.environ.get("OPENROUTER_API_KEY")
+    if not key:raise RuntimeError("OpenRouter API key not configured")
+    # Model girilmezse OpenRouter'ın otomatik yönlendiricisi seçer (ücret hesaba göre değişebilir).
+    model=os.environ.get("OPENROUTER_MODEL") or "openrouter/auto"
+    print(json.dumps({"model_provider":"openrouter","model":model}),flush=True)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post("https://openrouter.ai/api/v1/chat/completions",body,
+               {"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"},timeout=240)
+    try:
+        return _strip_fences(data["choices"][0]["message"]["content"] or "")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("OpenRouter yanıtında metin yok") from None
+
+def ollama(payload):
+    """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
+    GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
+    host=(os.environ.get("OLLAMA_HOST") or "https://ollama.com").rstrip("/")
+    key=os.environ.get("OLLAMA_API_KEY")
+    if not host.startswith("https://"):raise RuntimeError("OLLAMA_HOST https ile başlamalı")
+    if not key and host=="https://ollama.com":raise RuntimeError("Ollama API key not configured")
+    headers={"Authorization":"Bearer "+key} if key else {}
+    model=os.environ.get("OLLAMA_MODEL") or ollama_default_model(host,headers)
+    print(json.dumps({"model_provider":"ollama","model":model}),flush=True)
+    body={"model":model,"stream":False,"format":"json","options":{"temperature":0.3},
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post(host+"/api/chat",body,headers,timeout=300)
+    try:
+        return _strip_fences(data["message"]["content"] or "")
+    except (KeyError,TypeError):
+        raise RuntimeError("Ollama yanıtında metin yok") from None
+
+def choose_ollama_model(models):
+    """OLLAMA_MODEL girilmemişse: gömme modelleri dışında en büyük model."""
+    text=[m for m in models if not re.search(r"embed",m.get("name",""),re.I)]
+    if not text:raise RuntimeError("Uygun Ollama modeli bulunamadı; OLLAMA_MODEL girin")
+    return max(text,key=lambda m:(m.get("size") or 0,m["name"]))["name"]
+
+def ollama_default_model(host,headers):
+    req=urllib.request.Request(host+"/api/tags",headers=headers|{"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(5_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Ollama model listesi alınamadı: {type(e).__name__}") from None
+    return choose_ollama_model(data.get("models",[]))
+
 def default_provider():
-    """MODEL_PROVIDER=claude|gemini açıkça seçer; yoksa hangi anahtar tanımlıysa (önce Claude) o kullanılır."""
+    """MODEL_PROVIDER=claude|gemini|groq açıkça seçer; yoksa tanımlı ilk anahtar (Claude, Gemini, Groq sırasıyla)."""
     choice=(os.environ.get("MODEL_PROVIDER") or "").strip().lower()
     if choice in ("claude","anthropic"):return claude
     if choice=="gemini":return gemini
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude veya gemini olabilir")
+    if choice=="groq":return groq
+    if choice=="openrouter":return openrouter
+    if choice=="ollama":return ollama
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, openrouter veya ollama olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
+    if os.environ.get("GROQ_API_KEY"):return groq
+    if os.environ.get("OPENROUTER_API_KEY"):return openrouter
+    if os.environ.get("OLLAMA_API_KEY") or os.environ.get("OLLAMA_HOST"):return ollama
     return claude
 
 def run(output):
