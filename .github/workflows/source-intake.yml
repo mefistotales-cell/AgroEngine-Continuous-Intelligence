@@ -1,7 +1,7 @@
 name: Source intake and category validation
 on:
   push:
-    branches: [main, feature/source-intake-categories]
+    branches: [main]
     paths:
       - 'app/source_intake.py'
       - 'app/review_queue.py'
@@ -96,7 +96,7 @@ jobs:
             pilot-output/review-queue.md
   persist-memory:
     needs: intake
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/source-intake-categories')
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:

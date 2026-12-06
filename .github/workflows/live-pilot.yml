@@ -1,7 +1,12 @@
 name: Read-only live pilot
 on:
-  push:
-    branches: [feature/live-pilot]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/*pilot*.py'
+      - 'app/pilot_*.py'
+      - 'tests/test_*pilot*.py'
+      - '.github/workflows/live-pilot.yml'
   workflow_dispatch:
 permissions:
   contents: read
