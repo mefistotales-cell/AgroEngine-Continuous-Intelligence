@@ -139,3 +139,16 @@ def test_run_skips_closed(tmp_path):
     weak = record("practice_absent", "x", "t", ["https://a.example/9"], "düşük", ["wheat"], topic="policy")
     (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [strong_gap(), closed, weak]}))
     assert run(tmp_path)["counts"] == {"ready": 0, "needs_target": 1, "weak": 1}
+
+
+def test_default_pilot_target_flagged_and_product_specific_target_used(tmp_path, monkeypatch):
+    from app.comparison import recommend
+    g = indicator_gap()
+    goal = recommend.target(g)
+    assert goal["default"] and goal["target"] == "400" and "varsayılan" in goal["rule"]
+    assert any("ürüne ve koşula özel pilot hedefi" in m for m in card(g)["missing"])
+    monkeypatch.setattr(recommend, "pilot_target_spec", lambda gap: {"share": 0.1, "rationale": "Kuru tarım koşulunda gerçekçi kazanım payı",
+                                                                     "source": "https://kaynak.example/hedef", "condition": "kuru tarım"})
+    specific = recommend.target(g)
+    assert not specific["default"] and specific["target"] == "340" and specific["condition"] == "kuru tarım"
+    assert "%10" in specific["rule"]

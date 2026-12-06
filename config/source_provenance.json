@@ -1,0 +1,21 @@
+{
+  "note": "Yayıncıların verisinin asıl (birincil) kaynağı. Aynı birincil kaynağa dayanan iki yayıncı bağımsız sayılmaz.",
+  "compilers": {
+    "fao.org": "FAOSTAT ülke verilerini ülkelerin resmi istatistik kurumlarından derler"
+  },
+  "national_statistics": {
+    "Türkiye": "TÜİK",
+    "İspanya": "INE / MAPA (İspanya)",
+    "İtalya": "ISTAT",
+    "Yunanistan": "ELSTAT",
+    "Fransa": "Agreste / INSEE",
+    "ABD": "USDA NASS",
+    "Mısır": "CAPMAS / Mısır Tarım Bakanlığı",
+    "AB-27": "Eurostat"
+  },
+  "publishers": {
+    "tarimorman.gov.tr": {"primary": "TÜİK", "note": "TEPGE piyasa raporları üretim ve verimde TÜİK verisini kullanır"},
+    "tuik.gov.tr": {"primary": "TÜİK"},
+    "europa.eu": {"primary": "Eurostat"}
+  }
+}

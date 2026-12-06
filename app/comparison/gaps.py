@@ -146,23 +146,77 @@ def practice_gaps(comparisons, candidates):
     return out
 
 
-def corroboration(gap_world, gap_turkey, national):
-    """Türkiye değerini başka yayıncıdan (TÜİK, Bakanlık) aynı gösterge/ürün/dönem için destekleyen gözlemler.
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 
-    Birim veya dönem gösterimi farklı olabilir; sayısal tutarlılık otomatik varsayılmaz, editörce doğrulanır.
+
+def _config(name):
+    return json.loads((CONFIG_DIR / name).read_text(encoding="utf-8"))
+
+
+def primary_source(url, region):
+    """Verinin asıl kaynağı: derleyici (FAO) ise bölgenin resmi istatistik kurumu; bilinen yayıncıysa onun kaynağı."""
+    prov = _config("source_provenance.json")
+    pub = publisher(url)
+    if pub in prov["compilers"]:
+        return prov["national_statistics"].get(region, f"{region} ulusal istatistik kurumu")
+    if pub in prov["publishers"]:
+        return prov["publishers"][pub]["primary"]
+    return pub
+
+
+def harvest_year(period, subject):
+    """Pazarlama yılı (2023/24) → hasat yılı (2023), ürün kuralına göre. Takvim yılı aynen döner."""
+    period = str(period)
+    if "/" not in period:
+        return period
+    start, end = period.split("/", 1)
+    rule = _config("consistency_rules.json")["marketing_year_to_harvest_year"].get(subject)
+    if rule == "start":
+        return start
+    if rule == "end":
+        return start[:2] + end if len(end) == 2 else end
+    return None
+
+
+def convert(value, from_unit, to_unit):
+    """Kesin birim çevrimi; tanımlı değilse None (tahmin yapılmaz)."""
+    norm = lambda u: u.replace(" ", "").lower()
+    if norm(from_unit) == norm(to_unit):
+        return Decimal(str(value))
+    factor = _config("consistency_rules.json")["unit_factors"].get(f"{norm(from_unit)}->{norm(to_unit)}")
+    return None if factor is None else Decimal(str(value)) * Decimal(str(factor))
+
+
+def corroboration(gap_world, gap_turkey, national):
+    """Türkiye değerinin başka yayıncıdaki (TEPGE, TÜİK) karşılığı ve otomatik tutarlılık denetimi.
+
+    Dönem: pazarlama yılı ürün kuralıyla hasat yılına eşlenir. Birim: yalnızca kesin çevrimler.
+    Fark tolerans içindeyse "tutarlı", dışındaysa "tutarsız", çevrim/eşleme yoksa "denetlenemedi".
     """
     base = publisher(gap_turkey["source"])
+    tolerance = Decimal(str(_config("consistency_rules.json")["tolerance_percent"]))
     out = []
     for o in national:
         if o.get("region") != "Türkiye" or o["metric"] != gap_turkey["metric"] or o["subject"] != gap_turkey["subject"]:
             continue
-        if not str(o["period"]).startswith(str(gap_turkey["period"])) or not valid_source(o["source"]):
+        if not valid_source(o["source"]) or publisher(o["source"]) == base:
             continue
-        if publisher(o["source"]) == base:
+        year = harvest_year(o["period"], o["subject"])
+        if year != str(gap_turkey["period"]):
             continue
-        out.append({"value": str(o["value"]), "unit": o["unit"], "period": o["period"], "source": o["source"],
-                    "source_record": o.get("source_record"),
-                    "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"})
+        converted = convert(o["value"], o["unit"], gap_turkey["unit"])
+        if converted is None:
+            status, diff = "denetlenemedi", None
+        else:
+            reference = Decimal(str(gap_turkey["value"]))
+            diff = (abs(converted - reference) / reference * 100) if reference else None
+            status = "tutarlı" if diff is not None and diff <= tolerance else "tutarsız"
+        out.append({"value": num(o["value"]), "unit": o["unit"], "period": o["period"], "source": o["source"],
+                    "source_record": o.get("source_record"), "harvest_year": year,
+                    "converted_value": num(converted.quantize(Decimal("0.1"))) if converted is not None else None,
+                    "converted_unit": gap_turkey["unit"],
+                    "difference_percent": num(diff.quantize(Decimal("0.01"))) if diff is not None else None,
+                    "consistency": status, "primary_source": primary_source(o["source"], "Türkiye")})
     return out
 
 
@@ -205,8 +259,14 @@ def indicator_gaps(comparisons, catalog, national=()):
                     support.append(s)
         evidence = sorted({u for c, _, _ in items for u in (c["world"]["source"], c["turkey"]["source"])}
                           | {s["source"] for s in support})
-        independent = len({publisher(u) for u in evidence}) >= 2
-        confidence = "yüksek" if independent else "orta"
+        checks = {s["consistency"] for s in support}
+        turkey_check = "tutarlı" if "tutarlı" in checks else ("tutarsız" if "tutarsız" in checks else
+                                                               ("denetlenemedi" if checks else "ikinci kaynak yok"))
+        turkey_primaries = sorted({primary_source(turkey["source"], "Türkiye")} | {s["primary_source"] for s in support})
+        independence = (f"bağımsız değil: Türkiye değerinin tüm kaynakları {turkey_primaries[0]} kökenli; "
+                        "ikinci kaynak yalnızca aktarımı doğrular") if len(turkey_primaries) == 1 else "farklı birincil kaynaklar"
+        # Aynı birincil kaynak bağımsız doğrulama sayılmaz: güven "orta"yı geçmez.
+        confidence = "orta"
         others = sorted({c["world"]["region"] for c, _ in current if c["world"]["region"] != world["region"]})
         title = (f"{spec['label']} ({tr(subject)}, {latest}): Türkiye {num(turkey['value'])} {world['unit']}; "
                  f"{world['region']} {num(world['value'])} {world['unit']}"
@@ -223,7 +283,15 @@ def indicator_gaps(comparisons, catalog, national=()):
                                  "period": latest, "turkey_value": num(turkey["value"]),
                                  "world_value": num(world["value"]), "unit": world["unit"],
                                  "direction": spec["direction"], "turkey_corroboration": support,
+                                 "turkey_value_check": turkey_check, "turkey_primary_sources": turkey_primaries,
+                                 "primary_sources": sorted({primary_source(c["world"]["source"], c["world"]["region"]) for c, _, _ in items}
+                                                           | set(turkey_primaries)),
                                  "comparisons": listing}))
+        gap = out[-1]
+        gap["independence"] = independence
+        gap["confidence_if_independence_confirmed"] = "orta"
+        # Öneri için Türkiye değeri ikinci kaynakla tutarlı olmalı; tutarsız ya da denetlenemeyen değer zayıf kanıttır.
+        gap["weak_evidence"] = turkey_check != "tutarlı"
     return out
 
 

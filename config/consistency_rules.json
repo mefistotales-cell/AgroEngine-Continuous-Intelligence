@@ -1,0 +1,19 @@
+{
+  "note": "Kesin birim çevrimleri ve dönem eşleştirmeleri. Yalnızca tutarlılık denetimi içindir; saklanan değerler dönüştürülmez.",
+  "unit_factors": {
+    "kg/ha->kg/da": 0.1,
+    "kg/da->kg/ha": 10,
+    "t/ha->kg/da": 100,
+    "kg/da->t/ha": 0.01,
+    "t/ha->kg/ha": 1000,
+    "kg/ha->t/ha": 0.001
+  },
+  "marketing_year_to_harvest_year": {
+    "wheat": "start",
+    "barley": "start",
+    "maize": "start",
+    "cotton": "start",
+    "rice": "start"
+  },
+  "tolerance_percent": 5
+}

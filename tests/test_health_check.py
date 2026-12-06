@@ -1,0 +1,57 @@
+import importlib.util
+from datetime import datetime, timezone
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("health_check", Path(__file__).resolve().parents[1] / "scripts/health_check.py")
+health = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(health)
+
+NOW = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+
+
+def run(conclusion, hours_ago):
+    stamp = NOW.timestamp() - hours_ago * 3600
+    return {"conclusion": conclusion, "created_at": datetime.fromtimestamp(stamp, timezone.utc).isoformat().replace("+00:00", "Z"),
+            "html_url": "https://run"}
+
+
+def test_healthy():
+    assert health.evaluate([run("success", 1), run("failure", 5)], "2026-12-07T10:00:00Z", NOW) == []
+
+
+def test_consecutive_failures_and_stale_success():
+    problems = health.evaluate([run("failure", 1), run("failure", 5), run("success", 10)], "2026-12-07T10:00:00Z", NOW)
+    assert any("üst üste 2" in p for p in problems) and any("10 saat önce" in p for p in problems)
+
+
+def test_cancelled_runs_ignored():
+    assert health.evaluate([run("cancelled", 1), run("success", 2)], "2026-12-07T10:00:00Z", NOW) == []
+
+
+def test_stale_or_missing_data_branch():
+    assert any("13 saattir" in p for p in health.evaluate([run("success", 1)], "2026-12-06T23:00:00Z", NOW))
+    assert any("bulunamadı" in p for p in health.evaluate([run("success", 1)], None, NOW))
+    assert any("başarılı kaynak okuma yok" in p for p in health.evaluate([], "2026-12-07T10:00:00Z", NOW))
+
+
+class Fake:
+    def __init__(self, issue=None):
+        self.issue, self.calls = issue, []
+
+    def open_issue(self):
+        return self.issue
+
+    def ensure_label(self):
+        pass
+
+    def request(self, method, path, payload=None):
+        self.calls.append((method, path))
+        return {}
+
+
+def test_issue_lifecycle():
+    assert health.report(Fake(), ["sorun"], NOW, "u") == "opened"
+    assert health.report(Fake({"number": 9}), ["sorun"], NOW, "u") == "commented"
+    closing = Fake({"number": 9})
+    assert health.report(closing, [], NOW, "u") == "closed" and ("PATCH", "/issues/9") in closing.calls
+    assert health.report(Fake(), [], NOW, "u") == "healthy"

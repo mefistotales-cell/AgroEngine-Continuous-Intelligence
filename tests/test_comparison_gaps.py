@@ -53,9 +53,9 @@ def test_indicator_gap_direction_and_threshold():
     world = obs("Fransa", 700, source="https://ec.europa.eu/x")
     turkey = obs("Türkiye", 300, source="https://data.tuik.gov.tr/y")
     gaps = indicator_gaps([pair(world, turkey, "-57.14")], CATALOG)
-    # Farklı kurum alan adı bağımsızlığı kanıtlamaz: editör doğrulayana kadar en çok "orta".
+    # Gösterge eksiğinde güven "orta"yı geçmez; Türkiye değeri ikinci kaynakla doğrulanmadıkça kanıt zayıftır.
     assert len(gaps) == 1 and gaps[0]["confidence"] == "orta" and gaps[0]["type"] == "indicator_behind"
-    assert gaps[0]["confidence_if_independence_confirmed"] == "yüksek" and gaps[0]["independence"] == "editör doğrulamalı"
+    assert gaps[0]["turkey_value_check"] == "ikinci kaynak yok" and gaps[0]["weak_evidence"]
     assert gaps[0]["turkey_value"] == "300" and gaps[0]["world_value"] == "700" and gaps[0]["unit"] == "kg/da"
     # Küçük fark eksik sayılmaz.
     assert indicator_gaps([pair(world, turkey, "-5")], CATALOG) == []

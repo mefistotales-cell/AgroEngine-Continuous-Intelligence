@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source_provenance.json",
+  "type": "object",
+  "required": [
+    "compilers",
+    "national_statistics",
+    "publishers"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "compilers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "national_statistics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "publishers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "primary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "primary": {
+            "type": "string",
+            "minLength": 2
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
