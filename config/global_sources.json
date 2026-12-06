@@ -1,0 +1,1265 @@
+[
+  {
+    "name": "USDA AMS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ams.usda.gov/",
+    "topics": [
+      "market",
+      "production",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "USDA ERS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ers.usda.gov/",
+    "topics": [
+      "finance",
+      "market",
+      "consumption",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "USDA NASS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://nass.usda.gov/",
+    "topics": [
+      "production",
+      "livestock",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "USDA FAS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://fas.usda.gov/",
+    "topics": [
+      "trade",
+      "production",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farmdoc",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://farmdocdaily.illinois.edu/",
+    "topics": [
+      "finance",
+      "economics",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Iowa State Extension",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://extension.iastate.edu/",
+    "topics": [
+      "crops",
+      "livestock",
+      "feed",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Successful Farming",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agriculture.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "finance",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "AgWeb",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agweb.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "finance",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farm Progress",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://farmprogress.com/",
+    "topics": [
+      "crops",
+      "machinery",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agri-Pulse",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agri-pulse.com/",
+    "topics": [
+      "policy",
+      "finance",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Feedstuffs",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://feedstuffs.com/",
+    "topics": [
+      "feed",
+      "livestock"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "WATT Poultry",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://wattagnet.com/",
+    "topics": [
+      "feed",
+      "livestock",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "AgFunderNews",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agfundernews.com/",
+    "topics": [
+      "technology",
+      "finance"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "The Packer",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://thepacker.com/",
+    "topics": [
+      "market",
+      "consumption",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Statistics Canada",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://statcan.gc.ca/",
+    "topics": [
+      "production",
+      "consumption",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agriculture and Agri-Food Canada",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.canada.ca/",
+    "topics": [
+      "policy",
+      "market",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Western Producer",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://producer.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "RealAgriculture",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://realagriculture.com/",
+    "topics": [
+      "crops",
+      "technology",
+      "livestock",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Embrapa",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "research",
+    "homepage": "https://embrapa.br/",
+    "topics": [
+      "crops",
+      "livestock",
+      "feed",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "CONAB",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://conab.gov.br/",
+    "topics": [
+      "production",
+      "market",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "CEPEA",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "research",
+    "homepage": "https://cepea.esalq.usp.br/",
+    "topics": [
+      "market",
+      "economics",
+      "livestock"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "IBGE",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://ibge.gov.br/",
+    "topics": [
+      "production",
+      "consumption",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Globo Rural",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://globorural.globo.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Canal Rural",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://canalrural.com.br/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Notícias Agrícolas",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://noticiasagricolas.com.br/",
+    "topics": [
+      "market",
+      "trade",
+      "production"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "INTA",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://argentina.gob.ar/inta/",
+    "topics": [
+      "crops",
+      "livestock",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Infocampo",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://infocampo.com.ar/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agrofy News",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://news.agrofy.com.ar/",
+    "topics": [
+      "market",
+      "machinery",
+      "technology",
+      "finance"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "ODEPA Chile",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://odepa.gob.cl/",
+    "topics": [
+      "production",
+      "market",
+      "trade",
+      "consumption"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "INIA Uruguay",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://inia.uy/",
+    "topics": [
+      "livestock",
+      "crops",
+      "feed"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "EU Agri-food Data",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agridata.ec.europa.eu/",
+    "topics": [
+      "market",
+      "production",
+      "consumption",
+      "trade",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Eurostat",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ec.europa.eu/eurostat/",
+    "topics": [
+      "production",
+      "consumption",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Wageningen",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://wur.nl/",
+    "topics": [
+      "crops",
+      "livestock",
+      "technology",
+      "feed"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Teagasc",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://teagasc.ie/",
+    "topics": [
+      "livestock",
+      "feed",
+      "economics",
+      "crops"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "AHDB",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://ahdb.org.uk/",
+    "topics": [
+      "market",
+      "livestock",
+      "production",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farmers Weekly",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://fwi.co.uk/",
+    "topics": [
+      "crops",
+      "livestock",
+      "finance",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agriland",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agriland.ie/",
+    "topics": [
+      "livestock",
+      "market",
+      "finance",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Dairy Global",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://dairyglobal.net/",
+    "topics": [
+      "livestock",
+      "feed",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "All About Feed",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://allaboutfeed.net/",
+    "topics": [
+      "feed",
+      "technology",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Future Farming",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://futurefarming.com/",
+    "topics": [
+      "technology",
+      "machinery",
+      "crops"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Profi",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://profi.co.uk/",
+    "topics": [
+      "machinery",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agrarheute",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "media",
+    "homepage": "https://agrarheute.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "finance"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "DLG",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "industry",
+    "homepage": "https://dlg.org/",
+    "topics": [
+      "machinery",
+      "technology",
+      "crops"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "INRAE",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://inrae.fr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "feed",
+      "consumption"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Réussir",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "media",
+    "homepage": "https://reussir.fr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Terre-net",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "media",
+    "homepage": "https://terre-net.fr/",
+    "topics": [
+      "crops",
+      "machinery",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Nieuwe Oogst",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "media",
+    "homepage": "https://nieuweoogst.nl/",
+    "topics": [
+      "crops",
+      "livestock",
+      "policy",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agrodigital",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://agrodigital.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "policy"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agronotizie",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "media",
+    "homepage": "https://agronotizie.imagelinenetwork.com/",
+    "topics": [
+      "crops",
+      "machinery",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TÜİK",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://data.tuik.gov.tr/",
+    "topics": [
+      "production",
+      "consumption",
+      "economics",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Tarım ve Orman Bakanlığı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://tarimorman.gov.tr/",
+    "topics": [
+      "policy",
+      "crops",
+      "livestock",
+      "production"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TMO",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://tmo.gov.tr/",
+    "topics": [
+      "market",
+      "production",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TCMB",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://tcmb.gov.tr/",
+    "topics": [
+      "finance",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Ulusal Süt Konseyi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://ulusalsutkonseyi.org.tr/",
+    "topics": [
+      "livestock",
+      "market",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TÜSEDAD",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://tusedad.org/",
+    "topics": [
+      "livestock",
+      "feed",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TÜRİB",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://turib.com.tr/",
+    "topics": [
+      "market",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "TKDK",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://tkdk.gov.tr/",
+    "topics": [
+      "finance",
+      "policy",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Tarım Dünyası",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://tarimdunyasi.net/",
+    "topics": [
+      "policy",
+      "economics",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Çin Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "zh",
+    "kind": "official",
+    "homepage": "https://moa.gov.cn/",
+    "topics": [
+      "production",
+      "policy",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Çin İstatistik Bürosu",
+    "region": "Asya",
+    "language": "zh",
+    "kind": "official",
+    "homepage": "https://stats.gov.cn/",
+    "topics": [
+      "production",
+      "consumption",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "MAFF Japan",
+    "region": "Asya",
+    "language": "ja",
+    "kind": "official",
+    "homepage": "https://maff.go.jp/",
+    "topics": [
+      "production",
+      "policy",
+      "market",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "ICAR India",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://icar.gov.in/",
+    "topics": [
+      "crops",
+      "livestock",
+      "technology",
+      "feed"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "The Hindu BusinessLine",
+    "region": "Asya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://thehindubusinessline.com/",
+    "topics": [
+      "market",
+      "finance",
+      "trade",
+      "crops"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "ILRI",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://ilri.org/",
+    "topics": [
+      "livestock",
+      "feed",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Agbiz South Africa",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://agbiz.co.za/",
+    "topics": [
+      "market",
+      "finance",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farmers Weekly South Africa",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://farmersweekly.co.za/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "ICRAF",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://worldagroforestry.org/",
+    "topics": [
+      "crops",
+      "technology",
+      "production"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "ABARES",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.gov.au/abares/",
+    "topics": [
+      "market",
+      "production",
+      "economics",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "CSIRO",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://csiro.au/",
+    "topics": [
+      "technology",
+      "crops",
+      "livestock"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "DairyNZ",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://dairynz.co.nz/",
+    "topics": [
+      "livestock",
+      "feed",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Dairy Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://dairyaustralia.com.au/",
+    "topics": [
+      "livestock",
+      "market",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Meat & Livestock Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://mla.com.au/",
+    "topics": [
+      "livestock",
+      "market",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farmonline",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://farmonline.com.au/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "machinery"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Farmers Weekly NZ",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://farmersweekly.co.nz/",
+    "topics": [
+      "crops",
+      "livestock",
+      "finance",
+      "market"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "FAOSTAT",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://fao.org/faostat/en/",
+    "topics": [
+      "production",
+      "consumption",
+      "market",
+      "trade",
+      "inputs"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "AMIS",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://amis-outlook.org/",
+    "topics": [
+      "market",
+      "production",
+      "trade"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "World Bank",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://worldbank.org/",
+    "topics": [
+      "finance",
+      "inputs",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "CGIAR",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cgiar.org/",
+    "topics": [
+      "crops",
+      "livestock",
+      "technology",
+      "feed"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "IFA",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://fertilizer.org/",
+    "topics": [
+      "inputs",
+      "market",
+      "production"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "AgriBusiness Global",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://agribusinessglobal.com/",
+    "topics": [
+      "inputs",
+      "market",
+      "technology"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "OpenAlex",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/",
+    "topics": [
+      "science",
+      "technology",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  },
+  {
+    "name": "Crossref",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://crossref.org/",
+    "topics": [
+      "science",
+      "technology",
+      "economics"
+    ],
+    "status": "candidate",
+    "feed_url": null,
+    "enabled": false
+  }
+]
