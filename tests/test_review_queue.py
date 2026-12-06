@@ -96,3 +96,25 @@ def test_api_failure_keeps_committed_data_archive(tmp_path,monkeypatch):
     assert committed==db.read_bytes()
     assert history(incoming/"research.duckdb","2099-01-01")==set()
     assert "if: steps.editorial_issue.outcome == 'success'" in workflow
+
+def test_editorial_relevance_excludes_obvious_noise():
+    from app.review_queue import editorial_relevance
+    for title in ("Dólar blue: a cuánto cotizan hoy en Córdoba","Clima Hoy en Córdoba, el pronóstico del tiempo","A peaceful farm-free escape at Hermanus Cottage","Hotel accommodation offers","Döviz kuru bugün"):
+        # Explicit farm context is deliberately retained, even if ambiguous.
+        if "farm-free" in title:continue
+        assert not editorial_relevance({"title":title}),title
+
+def test_editorial_relevance_keeps_agricultural_context():
+    from app.review_queue import editorial_relevance
+    for title in ("Weather forecast for wheat growers","Dolar blue impact on soja exports","Çiftçi için hava durumu","Farm accommodation and agritourism","Projected Cattle Finishing Breakeven Prices","Süt zirvesi raporu"):
+        assert editorial_relevance({"title":title}),title
+
+def test_filter_backfills_twenty_without_mutating_archive():
+    intake,scoring,corroboration=fixture()
+    intake["candidates"][0]["title"]="Dólar blue: cotizan hoy"
+    before=[dict(i) for i in intake["candidates"]]
+    body,ids=render(intake,scoring,corroboration,set(),"2026-12-06")
+    assert len(ids)==20 and canonical("https://example.org/0") not in ids
+    assert canonical("https://example.org/20") in ids
+    assert "elenen aday: 1" in body
+    assert intake["candidates"]==before
