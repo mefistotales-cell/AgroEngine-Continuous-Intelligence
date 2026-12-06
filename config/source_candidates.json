@@ -1,0 +1,3242 @@
+{
+ "note": "Aday kaynak havuzu: doğrulanmadan taranmaz. Doğrulayıcı (app/source_discovery.py) robots izni ve çalışan RSS/Atom beslemesi arar; doğrulananlar PR ile global_sources.json'a eklenir.",
+ "candidates": [
+  {
+   "name": "FAO Newsroom",
+   "homepage": "https://www.fao.org/newsroom/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "IFAD",
+   "homepage": "https://www.ifad.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "OECD Agriculture",
+   "homepage": "https://www.oecd.org/agriculture/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "WTO Agriculture",
+   "homepage": "https://www.wto.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "WOAH",
+   "homepage": "https://www.woah.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "IGC",
+   "homepage": "https://www.igc.int/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "IDF Dairy",
+   "homepage": "https://fil-idf.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "IFIF",
+   "homepage": "https://ifif.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "WMO",
+   "homepage": "https://wmo.int/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "IPCC",
+   "homepage": "https://www.ipcc.ch/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "UN Comtrade",
+   "homepage": "https://comtradeplus.un.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "Copernicus",
+   "homepage": "https://www.copernicus.eu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "NASA Harvest",
+   "homepage": "https://www.nasaharvest.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "ISRIC",
+   "homepage": "https://www.isric.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "FAO AGRIS",
+   "homepage": "https://agris.fao.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production",
+    "science"
+   ]
+  },
+  {
+   "name": "CABI",
+   "homepage": "https://www.cabi.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "IFPRI",
+   "homepage": "https://www.ifpri.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "CIMMYT",
+   "homepage": "https://www.cimmyt.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "ICARDA",
+   "homepage": "https://www.icarda.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "ICRISAT",
+   "homepage": "https://www.icrisat.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "IRRI",
+   "homepage": "https://www.irri.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "IITA",
+   "homepage": "https://www.iita.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "CIP",
+   "homepage": "https://cipotato.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "IWMI",
+   "homepage": "https://www.iwmi.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "WorldFish",
+   "homepage": "https://worldfishcenter.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "World Vegetable Center",
+   "homepage": "https://avrdc.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "ICBA",
+   "homepage": "https://www.biosaline.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "ICIPE",
+   "homepage": "https://www.icipe.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Alliance Bioversity CIAT",
+   "homepage": "https://alliancebioversityciat.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "CGIAR News",
+   "homepage": "https://www.cgiar.org/news-events/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Europe PMC",
+   "homepage": "https://europepmc.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "CORE",
+   "homepage": "https://core.ac.uk/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "DOAJ",
+   "homepage": "https://doaj.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "OpenAIRE",
+   "homepage": "https://www.openaire.eu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Zenodo",
+   "homepage": "https://zenodo.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "AgEcon Search",
+   "homepage": "https://ageconsearch.umn.edu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "agriRxiv",
+   "homepage": "https://agrirxiv.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "bioRxiv",
+   "homepage": "https://www.biorxiv.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "SciELO",
+   "homepage": "https://scielo.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "J-STAGE",
+   "homepage": "https://www.jstage.jst.go.jp/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "ScienceDaily Agriculture",
+   "homepage": "https://www.sciencedaily.com/news/plants_animals/agriculture_and_food/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Phys.org Agriculture",
+   "homepage": "https://phys.org/biology-news/agriculture/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "PrecisionAg",
+   "homepage": "https://www.precisionag.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "AgriTechTomorrow",
+   "homepage": "https://www.agritechtomorrow.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Agri-TechE",
+   "homepage": "https://www.agri-tech-e.co.uk/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "EIT Food",
+   "homepage": "https://www.eitfood.eu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "The Robot Report",
+   "homepage": "https://www.therobotreport.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Vertical Farm Daily",
+   "homepage": "https://www.verticalfarmdaily.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Greenhouse Grower",
+   "homepage": "https://www.greenhousegrower.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Urban Ag News",
+   "homepage": "https://urbanagnews.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "FreshPlaza",
+   "homepage": "https://www.freshplaza.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Fruitnet",
+   "homepage": "https://www.fruitnet.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "HortiDaily",
+   "homepage": "https://www.hortidaily.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "AgGateway",
+   "homepage": "https://aggateway.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Hortgro",
+   "homepage": "https://www.hortgro.co.za/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Successful Farming",
+   "homepage": "https://www.agriculture.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Farm Equipment",
+   "homepage": "https://www.farm-equipment.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Agriculture Dive",
+   "homepage": "https://www.agriculturedive.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "name": "Dairy Reporter",
+   "homepage": "https://www.dairyreporter.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "The Cattle Site",
+   "homepage": "https://www.thecattlesite.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Progressive Dairy",
+   "homepage": "https://www.agproud.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Feed Strategy",
+   "homepage": "https://www.feedstrategy.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Feed Navigator",
+   "homepage": "https://www.feednavigator.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Feedipedia",
+   "homepage": "https://www.feedipedia.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "FEFAC",
+   "homepage": "https://fefac.eu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Poultry World",
+   "homepage": "https://www.poultryworld.net/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "The Poultry Site",
+   "homepage": "https://www.thepoultrysite.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "WPSA",
+   "homepage": "https://www.wpsa.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Pig Progress",
+   "homepage": "https://www.pigprogress.net/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "The Pig Site",
+   "homepage": "https://www.thepigsite.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Hoard's Dairyman",
+   "homepage": "https://hoards.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Dairy Herd",
+   "homepage": "https://www.dairyherd.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Beef Magazine",
+   "homepage": "https://www.beefmagazine.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Drovers",
+   "homepage": "https://www.drovers.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "EFSA",
+   "homepage": "https://www.efsa.europa.eu/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "National Sheep Association",
+   "homepage": "https://www.nationalsheep.org.uk/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "American Sheep Industry",
+   "homepage": "https://www.sheepusa.org/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Sheep Central",
+   "homepage": "https://www.sheepcentral.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "Merck Veterinary Manual",
+   "homepage": "https://www.merckvetmanual.com/",
+   "region": "Dünya",
+   "country": "Dünya",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "livestock",
+    "feed"
+   ]
+  },
+  {
+   "name": "USDA",
+   "homepage": "https://www.usda.gov/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "USDA ARS",
+   "homepage": "https://www.ars.usda.gov/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "USDA NIFA",
+   "homepage": "https://www.nifa.usda.gov/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "NOAA Climate",
+   "homepage": "https://www.climate.gov/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "Purdue Extension",
+   "homepage": "https://extension.purdue.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Cornell CALS",
+   "homepage": "https://cals.cornell.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "UC ANR",
+   "homepage": "https://ucanr.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Texas A&M AgriLife",
+   "homepage": "https://agrilife.tamu.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Penn State Extension",
+   "homepage": "https://extension.psu.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "UNL CropWatch",
+   "homepage": "https://cropwatch.unl.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "K-State Research",
+   "homepage": "https://www.k-state.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "UW Extension",
+   "homepage": "https://extension.wisc.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "NC State Extension",
+   "homepage": "https://www.ces.ncsu.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "UF IFAS",
+   "homepage": "https://blogs.ifas.ufl.edu/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "DTN Progressive Farmer",
+   "homepage": "https://www.dtnpf.com/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Brownfield Ag News",
+   "homepage": "https://www.brownfieldagnews.com/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "High Plains Journal",
+   "homepage": "https://www.hpj.com/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Western Farm Press",
+   "homepage": "https://www.farmprogress.com/western-farm-press",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Morning Ag Clips",
+   "homepage": "https://www.morningagclips.com/",
+   "region": "ABD",
+   "country": "ABD",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Farm Credit Canada",
+   "homepage": "https://www.fcc-fac.ca/",
+   "region": "Kanada",
+   "country": "Kanada",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "finance"
+   ]
+  },
+  {
+   "name": "Grain News",
+   "homepage": "https://www.grainews.ca/",
+   "region": "Kanada",
+   "country": "Kanada",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "finance"
+   ]
+  },
+  {
+   "name": "Canadian Cattlemen",
+   "homepage": "https://www.canadiancattlemen.ca/",
+   "region": "Kanada",
+   "country": "Kanada",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "finance"
+   ]
+  },
+  {
+   "name": "Country Guide",
+   "homepage": "https://www.country-guide.ca/",
+   "region": "Kanada",
+   "country": "Kanada",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "finance"
+   ]
+  },
+  {
+   "name": "Top Crop Manager",
+   "homepage": "https://www.topcropmanager.com/",
+   "region": "Kanada",
+   "country": "Kanada",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "finance"
+   ]
+  },
+  {
+   "name": "Boerderij",
+   "homepage": "https://www.boerderij.nl/",
+   "region": "Avrupa",
+   "country": "Hollanda",
+   "language": "nl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "technology"
+   ]
+  },
+  {
+   "name": "AgriHolland",
+   "homepage": "https://www.agriholland.nl/",
+   "region": "Avrupa",
+   "country": "Hollanda",
+   "language": "nl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "technology"
+   ]
+  },
+  {
+   "name": "Melkvee",
+   "homepage": "https://www.melkvee.nl/",
+   "region": "Avrupa",
+   "country": "Hollanda",
+   "language": "nl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "technology"
+   ]
+  },
+  {
+   "name": "Varkens",
+   "homepage": "https://www.varkens.nl/",
+   "region": "Avrupa",
+   "country": "Hollanda",
+   "language": "nl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "technology"
+   ]
+  },
+  {
+   "name": "ILVO",
+   "homepage": "https://ilvo.vlaanderen.be/",
+   "region": "Avrupa",
+   "country": "Belçika",
+   "language": "nl",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "VILT",
+   "homepage": "https://www.vilt.be/",
+   "region": "Avrupa",
+   "country": "Belçika",
+   "language": "nl",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "CBS",
+   "homepage": "https://www.cbs.nl/",
+   "region": "Avrupa",
+   "country": "Hollanda",
+   "language": "nl",
+   "kind": "official",
+   "topics": [
+    "production"
+   ]
+  },
+  {
+   "name": "Thünen-Institut",
+   "homepage": "https://www.thuenen.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "research",
+   "topics": [
+    "science",
+    "economics"
+   ]
+  },
+  {
+   "name": "Julius Kühn-Institut",
+   "homepage": "https://www.julius-kuehn.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "research",
+   "topics": [
+    "science",
+    "economics"
+   ]
+  },
+  {
+   "name": "KTBL",
+   "homepage": "https://www.ktbl.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "research",
+   "topics": [
+    "science",
+    "economics"
+   ]
+  },
+  {
+   "name": "Destatis",
+   "homepage": "https://www.destatis.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "research",
+   "topics": [
+    "science",
+    "economics"
+   ]
+  },
+  {
+   "name": "top agrar",
+   "homepage": "https://www.topagrar.com/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "Proplanta",
+   "homepage": "https://www.proplanta.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "Landwirtschaft.de",
+   "homepage": "https://www.landwirtschaft.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "Land & Forst",
+   "homepage": "https://www.landundforst.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "agrarzeitung",
+   "homepage": "https://www.agrarzeitung.de/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "Wochenblatt",
+   "homepage": "https://www.wochenblatt.com/",
+   "region": "Avrupa",
+   "country": "Almanya",
+   "language": "de",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "machinery",
+    "market"
+   ]
+  },
+  {
+   "name": "CIRAD",
+   "homepage": "https://www.cirad.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock",
+    "crops"
+   ]
+  },
+  {
+   "name": "Institut de l'Élevage",
+   "homepage": "https://idele.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock",
+    "crops"
+   ]
+  },
+  {
+   "name": "Arvalis",
+   "homepage": "https://www.arvalis.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock",
+    "crops"
+   ]
+  },
+  {
+   "name": "Terres Inovia",
+   "homepage": "https://www.terresinovia.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock",
+    "crops"
+   ]
+  },
+  {
+   "name": "FranceAgriMer",
+   "homepage": "https://www.franceagrimer.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "official",
+   "topics": [
+    "market",
+    "production"
+   ]
+  },
+  {
+   "name": "Agreste",
+   "homepage": "https://agreste.agriculture.gouv.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "official",
+   "topics": [
+    "market",
+    "production"
+   ]
+  },
+  {
+   "name": "Ministère de l'Agriculture",
+   "homepage": "https://agriculture.gouv.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "official",
+   "topics": [
+    "market",
+    "production"
+   ]
+  },
+  {
+   "name": "La France Agricole",
+   "homepage": "https://www.lafranceagricole.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Web-agri",
+   "homepage": "https://www.web-agri.fr/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Pleinchamp",
+   "homepage": "https://www.pleinchamp.com/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Agri Mutuel",
+   "homepage": "https://www.agri-mutuel.com/",
+   "region": "Avrupa",
+   "country": "Fransa",
+   "language": "fr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "DEFRA Farming Blog",
+   "homepage": "https://defrafarming.blog.gov.uk/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "GOV.UK DEFRA",
+   "homepage": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "Rothamsted Research",
+   "homepage": "https://www.rothamsted.ac.uk/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "John Innes Centre",
+   "homepage": "https://www.jic.ac.uk/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "SRUC",
+   "homepage": "https://www.sruc.ac.uk/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Farmers Guardian",
+   "homepage": "https://www.farmersguardian.com/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "policy"
+   ]
+  },
+  {
+   "name": "NFU Online",
+   "homepage": "https://www.nfuonline.com/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "policy"
+   ]
+  },
+  {
+   "name": "Farmers Journal",
+   "homepage": "https://www.farmersjournal.ie/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "policy"
+   ]
+  },
+  {
+   "name": "The Scottish Farmer",
+   "homepage": "https://www.thescottishfarmer.co.uk/",
+   "region": "Avrupa",
+   "country": "İngiltere",
+   "language": "en",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "policy"
+   ]
+  },
+  {
+   "name": "MAPA",
+   "homepage": "https://www.mapa.gob.es/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production"
+   ]
+  },
+  {
+   "name": "IFAPA",
+   "homepage": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/ifapa/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "production"
+   ]
+  },
+  {
+   "name": "Agroinformación",
+   "homepage": "https://agroinformacion.com/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Agronews Castilla y León",
+   "homepage": "https://www.agronewscastillayleon.com/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Agropopular",
+   "homepage": "https://www.agropopular.com/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Interempresas Agricultura",
+   "homepage": "https://www.interempresas.net/Agricola/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Valencia Fruits",
+   "homepage": "https://valenciafruits.com/",
+   "region": "Avrupa",
+   "country": "İspanya",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "CREA",
+   "homepage": "https://www.crea.gov.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "official",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "ISMEA",
+   "homepage": "https://www.ismea.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "official",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "ISMEA Mercati",
+   "homepage": "https://www.ismeamercati.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "official",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "Coldiretti",
+   "homepage": "https://www.coldiretti.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Terra e Vita",
+   "homepage": "https://terraevita.edagricole.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Informatore Agrario",
+   "homepage": "https://www.informatoreagrario.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Ruminantia",
+   "homepage": "https://www.ruminantia.it/",
+   "region": "Avrupa",
+   "country": "İtalya",
+   "language": "it",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "INIAV",
+   "homepage": "https://www.iniav.pt/",
+   "region": "Avrupa",
+   "country": "Portekiz",
+   "language": "pt",
+   "kind": "official",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Agroportal",
+   "homepage": "https://www.agroportal.pt/",
+   "region": "Avrupa",
+   "country": "Portekiz",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops"
+   ]
+  },
+  {
+   "name": "Vida Rural",
+   "homepage": "https://www.vidarural.pt/",
+   "region": "Avrupa",
+   "country": "Portekiz",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops"
+   ]
+  },
+  {
+   "name": "ELGO-DIMITRA",
+   "homepage": "https://www.elgo.gr/",
+   "region": "Avrupa",
+   "country": "Yunanistan",
+   "language": "el",
+   "kind": "official",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Agrotypos",
+   "homepage": "https://www.agrotypos.gr/",
+   "region": "Avrupa",
+   "country": "Yunanistan",
+   "language": "el",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Agronews GR",
+   "homepage": "https://www.agronews.gr/",
+   "region": "Avrupa",
+   "country": "Yunanistan",
+   "language": "el",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Ypaithros",
+   "homepage": "https://www.ypaithros.gr/",
+   "region": "Avrupa",
+   "country": "Yunanistan",
+   "language": "el",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "SEGES Innovation",
+   "homepage": "https://www.seges.dk/",
+   "region": "Avrupa",
+   "country": "Danimarka",
+   "language": "da",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock"
+   ]
+  },
+  {
+   "name": "LandbrugsAvisen",
+   "homepage": "https://landbrugsavisen.dk/",
+   "region": "Avrupa",
+   "country": "Danimarka",
+   "language": "da",
+   "kind": "research",
+   "topics": [
+    "science",
+    "livestock"
+   ]
+  },
+  {
+   "name": "SLU",
+   "homepage": "https://www.slu.se/",
+   "region": "Avrupa",
+   "country": "İsveç",
+   "language": "sv",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Jordbruksverket",
+   "homepage": "https://jordbruksverket.se/",
+   "region": "Avrupa",
+   "country": "İsveç",
+   "language": "sv",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "ATL",
+   "homepage": "https://www.atl.nu/",
+   "region": "Avrupa",
+   "country": "İsveç",
+   "language": "sv",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "NIBIO",
+   "homepage": "https://www.nibio.no/",
+   "region": "Avrupa",
+   "country": "Norveç",
+   "language": "no",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Luke",
+   "homepage": "https://www.luke.fi/",
+   "region": "Avrupa",
+   "country": "Finlandiya",
+   "language": "fi",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Farmer.pl",
+   "homepage": "https://www.farmer.pl/",
+   "region": "Avrupa",
+   "country": "Polonya",
+   "language": "pl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Top Agrar Polska",
+   "homepage": "https://www.topagrar.pl/",
+   "region": "Avrupa",
+   "country": "Polonya",
+   "language": "pl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Agropolska",
+   "homepage": "https://www.agropolska.pl/",
+   "region": "Avrupa",
+   "country": "Polonya",
+   "language": "pl",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Latifundist",
+   "homepage": "https://latifundist.com/",
+   "region": "Avrupa",
+   "country": "Ukrayna",
+   "language": "uk",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Kurkul",
+   "homepage": "https://kurkul.com/",
+   "region": "Avrupa",
+   "country": "Ukrayna",
+   "language": "uk",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "APK-Inform",
+   "homepage": "https://www.apk-inform.com/",
+   "region": "Avrupa",
+   "country": "Ukrayna",
+   "language": "uk",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Agravery",
+   "homepage": "https://agravery.com/",
+   "region": "Avrupa",
+   "country": "Ukrayna",
+   "language": "uk",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "European Commission Agriculture",
+   "homepage": "https://agriculture.ec.europa.eu/",
+   "region": "Avrupa",
+   "country": "AB",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "EU CAP Network",
+   "homepage": "https://eu-cap-network.ec.europa.eu/",
+   "region": "Avrupa",
+   "country": "AB",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "Euractiv Agrifood",
+   "homepage": "https://www.euractiv.com/sections/agriculture-food/",
+   "region": "Avrupa",
+   "country": "AB",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "Agrolink",
+   "homepage": "https://www.agrolink.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "MilkPoint",
+   "homepage": "https://www.milkpoint.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "BeefPoint",
+   "homepage": "https://www.beefpoint.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Portal DBO",
+   "homepage": "https://www.portaldbo.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Revista Cultivar",
+   "homepage": "https://revistacultivar.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "Agrishow",
+   "homepage": "https://www.agrishow.com.br/",
+   "region": "Güney Amerika",
+   "country": "Brezilya",
+   "language": "pt",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market"
+   ]
+  },
+  {
+   "name": "SENASA",
+   "homepage": "https://www.argentina.gob.ar/senasa",
+   "region": "Güney Amerika",
+   "country": "Arjantin",
+   "language": "es",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science"
+   ]
+  },
+  {
+   "name": "Bolsa de Comercio de Rosario",
+   "homepage": "https://www.bcr.com.ar/",
+   "region": "Güney Amerika",
+   "country": "Arjantin",
+   "language": "es",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science"
+   ]
+  },
+  {
+   "name": "Bichos de Campo",
+   "homepage": "https://bichosdecampo.com/",
+   "region": "Güney Amerika",
+   "country": "Arjantin",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Clarín Rural",
+   "homepage": "https://www.clarin.com/rural/",
+   "region": "Güney Amerika",
+   "country": "Arjantin",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Expoagro",
+   "homepage": "https://www.expoagro.com.ar/",
+   "region": "Güney Amerika",
+   "country": "Arjantin",
+   "language": "es",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "INIA Chile",
+   "homepage": "https://www.inia.cl/",
+   "region": "Güney Amerika",
+   "country": "Şili",
+   "language": "es",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "INIFAP",
+   "homepage": "https://www.gob.mx/inifap",
+   "region": "Güney Amerika",
+   "country": "Meksika",
+   "language": "es",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "IICA",
+   "homepage": "https://iica.int/",
+   "region": "Güney Amerika",
+   "country": "Meksika",
+   "language": "es",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "ARC South Africa",
+   "homepage": "https://www.arc.agric.za/",
+   "region": "Afrika",
+   "country": "Güney Afrika",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "NAMC",
+   "homepage": "https://www.namc.co.za/",
+   "region": "Afrika",
+   "country": "Güney Afrika",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Agri SA",
+   "homepage": "https://www.agrisa.co.za/",
+   "region": "Afrika",
+   "country": "Güney Afrika",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "KALRO",
+   "homepage": "https://www.kalro.org/",
+   "region": "Afrika",
+   "country": "Kenya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "FARA",
+   "homepage": "https://faraafrica.org/",
+   "region": "Afrika",
+   "country": "Kenya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "AGRA",
+   "homepage": "https://agra.org/",
+   "region": "Afrika",
+   "country": "Kenya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "AATF",
+   "homepage": "https://www.aatf-africa.org/",
+   "region": "Afrika",
+   "country": "Kenya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "African Development Bank",
+   "homepage": "https://www.afdb.org/",
+   "region": "Afrika",
+   "country": "Afrika",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "finance",
+    "policy"
+   ]
+  },
+  {
+   "name": "INRA Maroc",
+   "homepage": "https://www.inra.org.ma/",
+   "region": "Afrika",
+   "country": "Fas",
+   "language": "fr",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "EIAR",
+   "homepage": "https://www.eiar.gov.et/",
+   "region": "Afrika",
+   "country": "Etiyopya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Volcani Institute",
+   "homepage": "https://www.agri.gov.il/",
+   "region": "Asya",
+   "country": "İsrail",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "technology"
+   ]
+  },
+  {
+   "name": "Hebrew University Agriculture",
+   "homepage": "https://agri.huji.ac.il/",
+   "region": "Asya",
+   "country": "İsrail",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "technology"
+   ]
+  },
+  {
+   "name": "MEWA",
+   "homepage": "https://www.mewa.gov.sa/",
+   "region": "Asya",
+   "country": "Suudi Arabistan",
+   "language": "ar",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "MOCCAE",
+   "homepage": "https://www.moccae.gov.ae/",
+   "region": "Asya",
+   "country": "BAE",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy"
+   ]
+  },
+  {
+   "name": "NARC Jordan",
+   "homepage": "https://www.narc.gov.jo/",
+   "region": "Asya",
+   "country": "Ürdün",
+   "language": "ar",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "NARO",
+   "homepage": "https://www.naro.go.jp/",
+   "region": "Asya",
+   "country": "Japonya",
+   "language": "ja",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "JIRCAS",
+   "homepage": "https://www.jircas.go.jp/",
+   "region": "Asya",
+   "country": "Japonya",
+   "language": "ja",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Japan Agricultural News",
+   "homepage": "https://www.agrinews.co.jp/",
+   "region": "Asya",
+   "country": "Japonya",
+   "language": "ja",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "RDA Korea",
+   "homepage": "https://www.rda.go.kr/",
+   "region": "Asya",
+   "country": "Kore",
+   "language": "ko",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "KREI",
+   "homepage": "https://www.krei.re.kr/",
+   "region": "Asya",
+   "country": "Kore",
+   "language": "ko",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Nongmin Shinmun",
+   "homepage": "https://www.nongmin.com/",
+   "region": "Asya",
+   "country": "Kore",
+   "language": "ko",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "CAAS",
+   "homepage": "https://www.caas.cn/",
+   "region": "Asya",
+   "country": "Çin",
+   "language": "zh",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "China Agricultural University",
+   "homepage": "https://www.cau.edu.cn/",
+   "region": "Asya",
+   "country": "Çin",
+   "language": "zh",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Nanjing Agricultural University",
+   "homepage": "https://www.njau.edu.cn/",
+   "region": "Asya",
+   "country": "Çin",
+   "language": "zh",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Farmers' Daily",
+   "homepage": "https://www.farmer.com.cn/",
+   "region": "Asya",
+   "country": "Çin",
+   "language": "zh",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "Agri.cn",
+   "homepage": "https://www.agri.cn/",
+   "region": "Asya",
+   "country": "Çin",
+   "language": "zh",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "IARI",
+   "homepage": "https://www.iari.res.in/",
+   "region": "Asya",
+   "country": "Hindistan",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "Krishi Jagran",
+   "homepage": "https://krishijagran.com/",
+   "region": "Asya",
+   "country": "Hindistan",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "NDDB",
+   "homepage": "https://www.nddb.coop/",
+   "region": "Asya",
+   "country": "Hindistan",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "NABARD",
+   "homepage": "https://www.nabard.org/",
+   "region": "Asya",
+   "country": "Hindistan",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "Down To Earth Agriculture",
+   "homepage": "https://www.downtoearth.org.in/agriculture",
+   "region": "Asya",
+   "country": "Hindistan",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "market"
+   ]
+  },
+  {
+   "name": "SEARCA",
+   "homepage": "https://www.searca.org/",
+   "region": "Asya",
+   "country": "Güneydoğu Asya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "PCAARRD",
+   "homepage": "https://www.pcaarrd.dost.gov.ph/",
+   "region": "Asya",
+   "country": "Güneydoğu Asya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "MARDI",
+   "homepage": "https://www.mardi.gov.my/",
+   "region": "Asya",
+   "country": "Güneydoğu Asya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "MPOB",
+   "homepage": "https://mpob.gov.my/",
+   "region": "Asya",
+   "country": "Güneydoğu Asya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science"
+   ]
+  },
+  {
+   "name": "ElDala",
+   "homepage": "https://eldala.kz/",
+   "region": "Asya",
+   "country": "Kazakistan",
+   "language": "ru",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Agroinvestor",
+   "homepage": "https://www.agroinvestor.ru/",
+   "region": "Asya",
+   "country": "Rusya",
+   "language": "ru",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "AgroXXI",
+   "homepage": "https://www.agroxxi.ru/",
+   "region": "Asya",
+   "country": "Rusya",
+   "language": "ru",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "Rosstat",
+   "homepage": "https://rosstat.gov.ru/",
+   "region": "Asya",
+   "country": "Rusya",
+   "language": "ru",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "market"
+   ]
+  },
+  {
+   "name": "GRDC",
+   "homepage": "https://grdc.com.au/",
+   "region": "Okyanusya",
+   "country": "Avustralya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "AgriFutures",
+   "homepage": "https://agrifutures.com.au/",
+   "region": "Okyanusya",
+   "country": "Avustralya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Beef Central",
+   "homepage": "https://www.beefcentral.com/",
+   "region": "Okyanusya",
+   "country": "Avustralya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Grain Central",
+   "homepage": "https://www.graincentral.com/",
+   "region": "Okyanusya",
+   "country": "Avustralya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "ABC Rural",
+   "homepage": "https://www.abc.net.au/news/rural",
+   "region": "Okyanusya",
+   "country": "Avustralya",
+   "language": "en",
+   "kind": "research",
+   "topics": [
+    "science",
+    "crops",
+    "livestock"
+   ]
+  },
+  {
+   "name": "MPI",
+   "homepage": "https://www.mpi.govt.nz/",
+   "region": "Okyanusya",
+   "country": "Yeni Zelanda",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Beef + Lamb NZ",
+   "homepage": "https://beeflambnz.com/",
+   "region": "Okyanusya",
+   "country": "Yeni Zelanda",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Rural News NZ",
+   "homepage": "https://www.ruralnewsgroup.co.nz/",
+   "region": "Okyanusya",
+   "country": "Yeni Zelanda",
+   "language": "en",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "livestock"
+   ]
+  },
+  {
+   "name": "TAGEM",
+   "homepage": "https://arastirma.tarimorman.gov.tr/tagem",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TEPGE",
+   "homepage": "https://arastirma.tarimorman.gov.tr/tepge",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "ESK",
+   "homepage": "https://www.esk.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "DSİ",
+   "homepage": "https://www.dsi.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "MGM",
+   "homepage": "https://www.mgm.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TARSİM",
+   "homepage": "https://www.tarsim.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TZOB",
+   "homepage": "https://www.tzob.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TOBB",
+   "homepage": "https://www.tobb.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "Resmî Gazete",
+   "homepage": "https://www.resmigazete.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TİGEM",
+   "homepage": "https://www.tigem.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "TÜBİTAK",
+   "homepage": "https://www.tubitak.gov.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "official",
+   "topics": [
+    "policy",
+    "science",
+    "production"
+   ]
+  },
+  {
+   "name": "Türkiye Yem Sanayicileri Birliği",
+   "homepage": "https://www.yem.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "TÜRKTOB",
+   "homepage": "https://www.turktob.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "SETBİR",
+   "homepage": "https://www.setbir.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "BESD-BİR",
+   "homepage": "https://www.besd-bir.org/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Damızlık Sığır Yetiştiricileri Birliği",
+   "homepage": "https://www.dsymb.org.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "TARMAKBİR",
+   "homepage": "https://www.tarmakbir.org/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "industry",
+   "topics": [
+    "feed",
+    "inputs",
+    "livestock"
+   ]
+  },
+  {
+   "name": "Tarım Haber",
+   "homepage": "https://www.tarimhaber.com.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Çiftçi TV",
+   "homepage": "https://www.ciftcitv.com/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Agro TV",
+   "homepage": "https://www.agrotv.com.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Hasad Dergisi",
+   "homepage": "https://www.hasad.com.tr/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Yeşil Ekonomi",
+   "homepage": "https://yesilekonomi.com/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Tarım Pusulası",
+   "homepage": "https://www.tarimpusulasi.com/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Haber Tarım",
+   "homepage": "https://www.habertarim.com/",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  },
+  {
+   "name": "Bloomberg HT Tarım",
+   "homepage": "https://www.bloomberght.com/tarim",
+   "region": "Türkiye",
+   "country": "Türkiye",
+   "language": "tr",
+   "kind": "media",
+   "topics": [
+    "crops",
+    "livestock",
+    "market",
+    "technology"
+   ]
+  }
+ ]
+}

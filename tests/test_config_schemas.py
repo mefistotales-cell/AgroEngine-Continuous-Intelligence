@@ -5,7 +5,7 @@ import pytest
 
 jsonschema = pytest.importorskip("jsonschema")
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators", "fairs", "scenario_assumptions", "indicator_observations", "gap_status", "consistency_rules", "source_provenance", "pilot_targets", "knowledge_entries"]
+CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators", "fairs", "scenario_assumptions", "indicator_observations", "gap_status", "consistency_rules", "source_provenance", "pilot_targets", "knowledge_entries", "source_candidates"]
 
 
 def load(path):

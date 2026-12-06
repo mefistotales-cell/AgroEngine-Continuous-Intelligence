@@ -37,3 +37,5 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 `app/knowledge.py`: Kalıcı bilgi birikimi (9 tür, sürümlü, kaynak zorunlu); eksik, öneri, editör onayı ve kaynak güvenilirliği otomatik, teknoloji/politika/araştırma/maliyet/yatırım `config/knowledge_entries.json` ile. Taslak brifine `prior_knowledge` verir. Ayrıntı: `docs/KNOWLEDGE.md`.
 
 `docs/ARCHITECTURE_V10.md`: V10 hedef mimarisi; motorlar, bugünkü modül karşılıkları, teknoloji yerleşimi ve aşama kapıları.
+
+`app/source_discovery.py` + `.github/workflows/source-discovery.yml`: Kaynak keşif ve doğrulama (aday havuzu `config/source_candidates.json` ve kapalı kayıtlar; robots + RSS/Atom doğrulaması, kapsam raporu). Etkinleştirme yalnızca PR ile. V10 iş tanımı: `docs/V10_SPEC.md`.
