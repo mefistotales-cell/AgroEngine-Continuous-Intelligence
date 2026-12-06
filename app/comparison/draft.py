@@ -16,15 +16,10 @@ import re
 from pathlib import Path
 
 from app import model_draft
-from app.comparison.gaps import publisher, valid_source
+from app.comparison.gaps import PRODUCT_TR, publisher, valid_source
 from app.comparison.recommend import STATUS_READY
 
 CATEGORY_BY_TYPE = {"practice_absent": "dunyadan", "indicator_behind": "sorunlar", "data_missing": "arastirma"}
-PRODUCT_TR = {"wheat": "buğday", "maize": "mısır", "cotton": "pamuk", "soy": "soya", "cattle": "sığır", "dairy": "süt",
-              "sheep": "koyun", "poultry": "tavuk", "citrus": "narenciye", "rice": "çeltik", "barley": "arpa",
-              "sunflower": "ayçiçeği", "tomato": "domates", "pepper": "biber", "watermelon": "karpuz", "potato": "patates",
-              "peanut": "yer fıstığı", "olive": "zeytin", "grape": "üzüm", "banana": "muz", "avocado": "avokado",
-              "goat": "keçi", "honey": "bal"}
 TOPIC_TR = {"technology": "tarım teknolojisi", "machinery": "tarım makinesi", "policy": "tarım politikası",
             "inputs": "gübre ve ilaç", "feed": "yem", "finance": "tarım kredisi", "science": "tarım araştırması",
             "production": "üretim yöntemi"}

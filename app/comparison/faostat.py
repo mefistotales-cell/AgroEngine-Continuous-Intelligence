@@ -5,12 +5,19 @@ policy.compare birim/dönem/yöntem uyumunu sağlar. Değerler dönüştürülme
 Tek kaynak (fao.org) olduğu için kanıt "tek yayıncı" sayılır; öneri için ulusal kaynakla
 (TÜİK, Bakanlık) doğrulama gerekir — bu bilinçli bir kısıttır.
 """
+import csv
+import io
 import json
+import tempfile
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 API = "https://fenixservices.fao.org/faostat/api/v1/en/data/QCL"
+# API erişilemezse FAOSTAT toplu indirme dosyası (aynı veri, CSV).
+BULK = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+BULK_LIMIT = 400_000_000
 # Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri + büyük üreticiler.
 AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
 # FAOSTAT ürün kodu → (gösterge, eşleştirici ürün anahtarı)
@@ -61,19 +68,57 @@ def fetch(years, opener=urllib.request.urlopen):
         return json.loads(r.read(20_000_000))
 
 
+def bulk_rows(path, years):
+    """Toplu ZIP içindeki normalize CSV'den yalnızca ilgili alan/ürün/yıl/verim satırları."""
+    wanted_years = {str(y) for y in years}
+    with zipfile.ZipFile(path) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".csv") and "all_data" in n.lower())
+        with z.open(name) as raw:
+            reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"))
+            for row in reader:
+                if str(row.get("Year")) not in wanted_years or "yield" not in str(row.get("Element", "")).lower():
+                    continue
+                try:
+                    if int(row.get("Area Code") or 0) not in AREAS or int(row.get("Item Code") or 0) not in ITEMS:
+                        continue
+                except ValueError:
+                    continue
+                yield row
+
+
+def fetch_bulk(years, opener=urllib.request.urlopen):
+    req = urllib.request.Request(BULK, headers={"User-Agent": "AgroEngineResearch"})
+    with tempfile.NamedTemporaryFile(suffix=".zip") as tmp:
+        with opener(req, timeout=300) as r:
+            size = 0
+            while chunk := r.read(1 << 20):
+                size += len(chunk)
+                if size > BULK_LIMIT:
+                    raise ValueError("FAOSTAT toplu dosyası beklenenden büyük")
+                tmp.write(chunk)
+        tmp.flush()
+        return {"data": list(bulk_rows(tmp.name, years))}
+
+
 def run(output, years, opener=urllib.request.urlopen):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
-    try:
-        observations = parse(fetch(years, opener), years)
-        status = "ok" if observations else "empty"
-        error = None
-    except Exception as e:  # ağ hatası raporlanır; boşmuş gibi davranılmaz
-        observations, status, error = [], "unavailable", str(e)[:300]
-    report = {"source": "FAOSTAT QCL", "years": list(years), "status": status, "error": error,
-              "observations": observations, "publish_enabled": False}
+    attempts = []
+    observations, status, method = [], "unavailable", None
+    for name, getter in (("api", fetch), ("bulk", fetch_bulk)):
+        try:
+            observations = parse(getter(years, opener), years)
+            status, method = ("ok" if observations else "empty"), name
+            attempts.append({"method": name, "status": status})
+            if observations:
+                break
+        except Exception as e:  # ağ hatası raporlanır; boşmuş gibi davranılmaz
+            attempts.append({"method": name, "status": "unavailable", "error": str(e)[:300]})
+    report = {"source": "FAOSTAT QCL", "years": list(years), "status": status, "method": method,
+              "attempts": attempts, "observations": observations, "publish_enabled": False}
     (p / "faostat-observations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print(json.dumps({"faostat": status, "observations": len(observations), "error": error}, ensure_ascii=False))
+    print(json.dumps({"faostat": status, "method": method, "observations": len(observations),
+                      "attempts": attempts}, ensure_ascii=False))
     return report
 
 

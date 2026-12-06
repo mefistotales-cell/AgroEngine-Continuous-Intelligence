@@ -20,6 +20,22 @@ PRACTICE_TOPICS = {"technology", "machinery", "policy", "inputs", "feed", "finan
 CUKUROVA = {"citrus", "cotton", "maize", "wheat", "peanut", "watermelon", "tomato", "pepper",
             "potato", "banana", "avocado", "olive", "grape", "soy", "sunflower"}
 BEHIND_THRESHOLD = Decimal("10")  # yüzde; daha küçük farklar eksik sayılmaz
+PRODUCT_TR = {"wheat": "buğday", "maize": "mısır", "cotton": "kütlü pamuk", "soy": "soya", "cattle": "sığır", "dairy": "süt",
+              "sheep": "koyun", "poultry": "tavuk", "citrus": "portakal", "rice": "çeltik", "barley": "arpa",
+              "sunflower": "ayçiçeği", "tomato": "domates", "pepper": "biber", "watermelon": "karpuz", "potato": "patates",
+              "peanut": "yer fıstığı", "olive": "zeytin", "grape": "üzüm", "banana": "muz", "avocado": "avokado",
+              "goat": "keçi", "honey": "bal"}
+
+
+def num(value):
+    """Kaynak değerini anlamını değiştirmeden okunur yazar (2991.600000 → 2991.6)."""
+    d = Decimal(str(value))
+    text = format(d.normalize(), "f")
+    return text
+
+
+def tr(subject):
+    return PRODUCT_TR.get(subject, subject)
 
 
 # İkinci düzey alan adları: "tarim.gov.tr" ile "bakanlik.gov.tr" ayrı yayıncıdır, "gov.tr" tek yayıncı sayılmaz.
@@ -130,7 +146,27 @@ def practice_gaps(comparisons, candidates):
     return out
 
 
-def indicator_gaps(comparisons, catalog):
+def corroboration(gap_world, gap_turkey, national):
+    """Türkiye değerini başka yayıncıdan (TÜİK, Bakanlık) aynı gösterge/ürün/dönem için destekleyen gözlemler.
+
+    Birim veya dönem gösterimi farklı olabilir; sayısal tutarlılık otomatik varsayılmaz, editörce doğrulanır.
+    """
+    base = publisher(gap_turkey["source"])
+    out = []
+    for o in national:
+        if o.get("region") != "Türkiye" or o["metric"] != gap_turkey["metric"] or o["subject"] != gap_turkey["subject"]:
+            continue
+        if not str(o["period"]).startswith(str(gap_turkey["period"])) or not valid_source(o["source"]):
+            continue
+        if publisher(o["source"]) == base:
+            continue
+        out.append({"value": str(o["value"]), "unit": o["unit"], "period": o["period"], "source": o["source"],
+                    "source_record": o.get("source_record"),
+                    "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"})
+    return out
+
+
+def indicator_gaps(comparisons, catalog, national=()):
     """indicators.compare sonuçlarından; yalnızca karşılaştırılabilir ve yönü tanımlı göstergeler."""
     out = []
     for c in comparisons:
@@ -144,18 +180,19 @@ def indicator_gaps(comparisons, catalog):
         behind = diff <= -BEHIND_THRESHOLD if spec["direction"] == "higher" else diff >= BEHIND_THRESHOLD
         if not behind:
             continue
-        evidence = [world["source"], turkey["source"]]
-        independent = domain(world["source"]) != domain(turkey["source"])
+        support = corroboration(world, turkey, national)
+        evidence = [world["source"], turkey["source"]] + [s["source"] for s in support]
+        independent = len({publisher(u) for u in evidence}) >= 2
         confidence = "yüksek" if independent else "orta"
         key = "|".join([world["metric"], world["subject"], world["period"], world["region"]])
-        title = (f"{spec['label']} ({world['subject']}, {world['period']}): Türkiye {turkey['value']} {world['unit']}, "
-                 f"{world['region']} {world['value']} {world['unit']}")
+        title = (f"{spec['label']} ({tr(world['subject'])}, {world['period']}): Türkiye {num(turkey['value'])} {world['unit']}, "
+                 f"{world['region']} {num(world['value'])} {world['unit']}")
         out.append(record("indicator_behind", key, title, evidence, confidence, [world["subject"]],
                           metric=world["metric"],
                           extra={"percent_difference": str(diff), "comparison_world_region": world["region"],
-                                 "period": world["period"], "turkey_value": str(turkey["value"]),
-                                 "world_value": str(world["value"]), "unit": world["unit"],
-                                 "direction": spec["direction"]}))
+                                 "period": world["period"], "turkey_value": num(turkey["value"]),
+                                 "world_value": num(world["value"]), "unit": world["unit"],
+                                 "direction": spec["direction"], "turkey_corroboration": support}))
     return out
 
 
@@ -173,7 +210,7 @@ def data_gaps(observations, catalog):
             continue
         metric, subject, period = key
         spec = catalog[metric]
-        title = f"{spec['label']} ({subject}, {period}): dünya verisi var, Türkiye verisi bulunamadı"
+        title = f"{spec['label']} ({tr(subject)}, {period}): dünya verisi var, Türkiye verisi bulunamadı"
         out.append(record("data_missing", "|".join(key), title, [r["source"] for r in rows], "orta", [subject],
                           metric=metric,
                           extra={"period": period,
@@ -221,13 +258,17 @@ def run(output, observations=None, existing=None, day=None, known=None):
             for w in (o for o in observations if o["region"] != "Türkiye"):
                 if (w["metric"], w["subject"], w["period"]) == (t["metric"], t["subject"], t["period"]):
                     pairs.append(compare(w, t))
-        found += indicator_gaps(pairs, catalog)
+        found += indicator_gaps(pairs, catalog, national=observations)
     gaps = merge(existing or [], found, day)
     report = {"date": day, "gaps": gaps,
               "counts": {k: sum(g["type"] == k for g in gaps) for k in TYPES},
               "publish_enabled": False}
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"gaps": len(gaps), **report["counts"], "publish_enabled": False}))
+    # İnceleme kolaylığı: en öncelikli eksiklerin özeti günlüğe yazılır.
+    for g in gaps[:15]:
+        print(json.dumps({"gap": g["title"], "type": g["type"], "confidence": g["confidence"],
+                          "publishers": g.get("evidence_publishers"), "cukurova": g["cukurova_priority"]}, ensure_ascii=False))
     return report
 
 
@@ -250,7 +291,7 @@ def known_gaps(known, catalog):
     for k in known:
         spec = catalog.get(k["metric"], {"label": k["metric"]})
         out.append(record("data_missing", f"known|{k['metric']}|{k['subject']}|{k['region']}",
-                          f"{spec['label']} ({k['subject']}): {k['note']}", [k["source"]], "orta", [k["subject"]],
+                          f"{spec['label']} ({tr(k['subject'])}): {k['note']}", [k["source"]], "orta", [k["subject"]],
                           metric=k["metric"], extra={"known_data_gap": True}))
     return out
 
