@@ -1,0 +1,93 @@
+"""Editör onayı bekleyen taslakları GitHub issue'su olarak sunar; yayın yapmaz.
+
+Her eksik için tek issue. Aynı kanıt ve brif için yeni issue açılmaz, mevcut issue'nun üzerine
+yazılmaz (editörün okuduğu metin değişmesin). Kanıt ya da brif değişince eski issue kapanır, yenisi açılır.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+
+LABEL = "taslak-inceleme"
+MARK = "<!-- agroengine-draft gap={gap} key={key} -->"
+
+
+def fingerprint(brief):
+    """Taslağı belirleyen girdiler: olgular, öneri, kanıt kaynakları (model metni değil)."""
+    basis = {k: brief.get(k) for k in ("facts", "recommendation", "required_sources", "seo_phrase", "outline")}
+    return hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def render(doc):
+    b, d = doc["brief"], doc["draft"]
+    key = fingerprint(b)
+    lines = [MARK.format(gap=b["gap_id"], key=key),
+             "> **Editör onayı bekliyor — yayımlanmadı.** Otomatik yayın kapalı. Model taslağıdır; "
+             "sayıları ve atıfları kaynaklardan kontrol edin.",
+             "",
+             f"**SEO başlığı:** {d['seo_title']}",
+             f"**Kategori:** {b['category']} · **Güven:** {b.get('confidence')} · **Denetim:** {d.get('checks', '-')}",
+             "", "---", "", d["draft"].strip(), "", "---", "", "### Kaynaklar"]
+    lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
+    lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
+    return f"Taslak: {d['seo_title']}", "\n".join(lines) + "\n", key
+
+
+def plan(docs, issues):
+    """Yapılacak işlemler: ('create', title, body) / ('close', number). Saf fonksiyon, test edilir."""
+    actions = []
+    for doc in docs:
+        if doc.get("draft", {}).get("status") != "editor_review":
+            continue
+        title, body, key = render(doc)
+        gap = doc["brief"]["gap_id"]
+        mine = [i for i in issues if f"agroengine-draft gap={gap} " in (i.get("body") or "")]
+        if any(f"key={key} " in i["body"] for i in mine):
+            continue  # aynı girdilerle taslak zaten sunulmuş (açık ya da kapalı)
+        actions += [("close", i["number"]) for i in mine if i["state"] == "open"]
+        actions.append(("create", title, body))
+    return actions
+
+
+def run(output, apply=False):
+    files = sorted((Path(output) / "drafts").glob("*.json"))
+    docs = [json.loads(f.read_text()) for f in files]
+    if not apply:
+        ready = [d for d in docs if d.get("draft", {}).get("status") == "editor_review"]
+        print(json.dumps({"drafts_ready": len(ready), "publish_enabled": False}))
+        return []
+    if os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("push", "schedule", "workflow_dispatch"):
+        raise RuntimeError("Issue writes restricted to trusted main runs")
+    from app.comparison.weekly_gaps import GitHub
+    api = GitHub(os.environ.get("GH_TOKEN"), os.environ["GITHUB_REPOSITORY"])
+    import urllib.error
+    try:
+        api.request("GET", "/labels/" + LABEL)
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        api.request("POST", "/labels", {"name": LABEL, "color": "fbca04", "description": "Editör onayı bekleyen model taslağı"})
+    issues = [i for i in api.request("GET", f"/issues?state=all&labels={LABEL}&per_page=100") if "pull_request" not in i]
+    actions = plan(docs, issues)
+    done = []
+    for a in actions:
+        if a[0] == "close":
+            api.update(a[1], {"state": "closed"})
+            done.append({"closed": a[1]})
+        else:
+            done.append({"created": api.create({"title": a[1][:250], "body": a[2], "labels": [LABEL]})["number"]})
+    print(json.dumps({"draft_issues": done, "publish_enabled": False}, ensure_ascii=False))
+    return done
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Editör onayı bekleyen taslakları issue olarak sun (yayın yok)")
+    p.add_argument("output")
+    p.add_argument("--apply", action="store_true")
+    a = p.parse_args(argv)
+    run(a.output, a.apply)
+
+
+if __name__ == "__main__":
+    main()

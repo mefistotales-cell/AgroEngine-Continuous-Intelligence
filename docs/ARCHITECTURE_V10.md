@@ -1,0 +1,72 @@
+# AgroEngine V10 mimarisi
+
+V10, V9'un üzerine kurulur; V9'daki hiçbir modül atılmaz. Bu belge hedef çatıyı, bugünkü karşılığını ve her teknolojinin hangi motora hangi aşamada gireceğini tanımlar.
+
+İlke: **önce çalışan sistem, sonra güçlü sistem, ardından ölçeklenebilir sistem.** Yeni teknoloji, önceki aşama gerçek verilerle doğrulanmadan eklenmez. Gerçek API bağlantıları, saha testleri ve 7/24 çalışma doğrulanmadan proje bitmiş sayılmaz.
+
+## Akış
+
+```
+AgroEngine Orchestrator (merkezi görev ve araştırma yönetimi)
+├── Kaynak keşif motoru
+├── Bilimsel araştırma motoru
+└── Veri toplama motoru
+        ↓
+Ortak veri ve kanıt havuzu (DuckDB · PostgreSQL · belge arşivi)
+        ↓
+├── Karşılaştırma motoru
+├── Ekonomik analiz motoru
+└── Çözüm üretme motoru
+        ↓
+Claude · Gemini · açık kaynak modeller (bağımsız araştırma ve analiz)
+        ↓
+Bağımsız doğrulama motoru (bilimsel kanıt, matematik, kaynak, lisans)
+        ↓
+Editör onayı → Çukurova Defteri
+```
+
+## Motorlar: bugünkü karşılık ve teknoloji yerleşimi
+
+Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = ölçeklenebilir sistem (sunucu gerekir).
+
+| Motor | Bugün (V9) | Teknoloji | Aşama |
+|---|---|---|---|
+| Orchestrator | GitHub Actions iş akışları, `app/master_orchestrator.py`, AGENTS.md | LangGraph (çok motorlu görev yönetimi) | C |
+| Kaynak keşif | `app/source_intake.py`, `config/global_sources.json` (90 kaynak), `app/fairs.py` | Trafilatura (haber metni) — B; SearXNG (çok dilli arama), Crawl4AI (sayfa içeriği), Scrapy (sistematik toplama) — C | B / C |
+| Bilimsel araştırma | `config/knowledge_entries.json` (elle, kaynaklı) | OpenAlex (yayın keşfi), Crossref (DOI doğrulama), Semantic Scholar (makale ilişkileri) — ücretsiz API | B |
+| Veri toplama | `app/comparison/faostat.py`, Eurostat/TEPGE gözlemleri | Docling (PDF ve tablo), PaddleOCR (taranmış belge) | B |
+| Ortak veri ve kanıt havuzu | DuckDB arşivi (`data` dalı), `knowledge_entries`, `model_usage`, `reviewed-evidence/` | DuckDB — A (var); NetworkX (bilgi ilişkileri) — B; PostgreSQL + pgvector (anlamsal hafıza) — C | A / B / C |
+| Karşılaştırma | `app/comparison/match.py`, `gaps.py`, birim/dönem/köken denetimi | DuckDB | A |
+| Ekonomik analiz | `app/comparison/decision.py` (senaryo, geri ödeme) — veri bekliyor | SciPy (bilimsel hesaplama), Google OR-Tools (optimizasyon, üretim planı) | B |
+| Çözüm üretme | `app/comparison/recommend.py` (öneri kartı, altı soru, koşula özel hedef) | — | A |
+| Yapay zekâ modelleri | `app/model_draft.py`: Claude, Gemini, Groq, OpenRouter, Ollama; `app/model_router.py`: sıra, otomatik geçiş, günlük kota | LiteLLM işlevi kendi yönlendiricimizde — A; Ollama yerel (self-hosted runner) — C | A / C |
+| Bağımsız doğrulama | `check_draft` (bölüm, atıf, kaynaksız sayı), tutarlılık ve köken denetimi | İkinci modelle bağımsız puanlama; Openverse (lisanslı görsel) | B |
+| Editör onayı | `reviewed-evidence/` onayı, taslak issue'ları, `publish_enabled: false` | — | A |
+| Gözlem ve işletim | `scripts/health_check.py` (sistem sağlığı issue'su), main koruması | Prometheus + Grafana (performans paneli), Apache ECharts (etkileşimli grafik) | C (ECharts: B) |
+| Yedekleme | `data` dalı (Git geçmişi) | Restic (şifreli yedek) | B |
+
+## Aşama kapıları
+
+- **A → B:** main üzerinde bir hafta boyunca 4 saatte bir kesintisiz çalışma (sistem sağlığı issue'su açılmadan), en az bir sağlayıcı düşerken otomatik geçişin gerçek kayıtta görülmesi, taslak issue'larının editörce okunması.
+- **B → C:** ücretsiz API'lerle bilimsel keşif ve PDF tablo çıkarımının gerçek veride doğrulanması, ekonomik motorun kaynaklı maliyetle çalışması, şifreli yedekten geri yükleme denemesi.
+- **C:** sürekli açık sunucu (SearXNG, Crawl4AI, PostgreSQL/pgvector, Prometheus/Grafana, LangGraph, yerel Ollama). Bu aşama barındırma kararı ve maliyet onayı ister.
+
+## Sunucu altyapısı (C aşaması)
+Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar Hetzner sunucusuna taşınır.
+
+| Bileşen | Kullanım | Bugün |
+|---|---|---|
+| Hetzner | Sürekli çalışan araştırma motorları | Yok (GitHub Actions, 4 saatte bir) |
+| Cloudflare | Web sitesi ve güvenli erişim | Var; AgroEngine siteye yazmaz |
+| GitHub | Kod, test ve sürüm yönetimi | Var |
+| Docker Compose | Motorların izole çalışması | Yok |
+| PostgreSQL | Kalıcı araştırma veritabanı | Yok (DuckDB + `data` dalı) |
+| Redis | Görev kuyruğu ve önbellek | Yok |
+| DuckDB | Analitik veri arşivi | Var |
+| MinIO | PDF, görsel ve belge arşivi | Yok (`reviewed-evidence/`, bağlantılar) |
+| pgvector | Araştırma hafızası (anlamsal arama) | Yok |
+
+Geçiş kuralları: sunucu kurulumu sırasında GitHub Actions düzeni çalışmaya devam eder; iki düzen bir süre paralel çalışır ve sonuçlar karşılaştırılır. Sunucu anahtarları yalnızca sunucuda ve GitHub Secrets'ta tutulur. Yedekler Restic ile şifrelenir ve geri yükleme denenmeden geçiş tamamlanmış sayılmaz. Sunucu kiralama bir maliyet kararıdır; editör onayı gerekir.
+
+## Değişmeyen kurallar
+Otomatik yayın kapalı; kaynaksız sayı yok; her öneri altı soruya cevap verir; `main` ve `data` korunur; her yapay zekâ ayrı görev dalında çalışır.

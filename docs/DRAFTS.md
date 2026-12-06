@@ -35,3 +35,5 @@ LiteLLM'in kota ve model yönetimi işini bağımlılıksız yapar:
 - Anahtarı tanımlı sağlayıcılar sırayla denenir (varsayılan: Claude, Gemini, Groq, OpenRouter, Ollama; `MODEL_ORDER` değiştirir, `MODEL_PROVIDER` başa alır).
 - Hata, zaman aşımı, kota (HTTP 429) ya da geçersiz JSON olursa sıradaki sağlayıcıya geçilir. Hepsi başarısızsa taslak "blocked" olur ve her sağlayıcının hatası kayda yazılır.
 - Günlük kota: `MODEL_DAILY_LIMITS` (ör. `gemini=40,groq=200`). Kullanım `model_usage` tablosunda tutulur; `drafts-report.json` içinde sağlayıcı başına başarılı/başarısız çağrı sayısı görünür.
+## Taslakların sunulması
+Denetimden geçen her taslak `taslak-inceleme` etiketli bir issue olarak açılır (`app/comparison/draft_issues.py`). Yayın yapılmaz. Aynı kanıt ve brifle ikinci issue açılmaz, açık issue'nun metni değiştirilmez; editör issue'yu kapatırsa aynı taslak yeniden açılmaz. Kanıt ya da brif değişirse eski issue kapanır, yeni taslak yeni issue olarak gelir.

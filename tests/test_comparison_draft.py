@@ -101,3 +101,18 @@ def test_outline_is_six_decision_questions():
     assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
                        "Yatırım maliyeti nedir?", "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
                        "Başarısız olma ihtimali nedir?", "Kaynaklar"]
+
+
+def test_time_budget_blocks_remaining_drafts(tmp_path, monkeypatch):
+    from app.comparison import draft as d
+    monkeypatch.setattr(d, "TIME_BUDGET_S", -1)
+    gap = indicator_gap()
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [gap]}))
+    (tmp_path / "recommendations.json").write_text(json.dumps({"cards": [card(gap)]}))
+    reviewed = tmp_path / "reviewed"
+    reviewed.mkdir()
+    (reviewed / f"{gap['id']}.json").write_text(json.dumps(evidence(urls=gap["evidence"], text="Türkiye 300 kg/da.")))
+    called = []
+    report = d.run(tmp_path, reviewed, provider=lambda p: called.append(p))
+    saved = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
+    assert not called and report["items"][0]["status"] == "blocked" and "Süre bütçesi" in saved["draft"]["reason"]

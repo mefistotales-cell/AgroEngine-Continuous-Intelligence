@@ -7,6 +7,7 @@ on:
       - 'config/gap_status.json'
       - 'app/comparison/queue_context.py'
       - 'app/comparison/weekly_gaps.py'
+      - 'app/comparison/draft_issues.py'
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
       - 'reviewed-evidence/**'
@@ -28,6 +29,8 @@ on:
       - 'app/memory_restore.py'
       - 'tests/test_memory_restore.py'
       - 'app/research_memory.py'
+      - 'app/knowledge.py'
+      - 'config/knowledge_entries.json'
       - 'tests/test_research_memory.py'
       - 'app/research_scoring.py'
       - 'tests/test_research_scoring.py'
@@ -58,7 +61,7 @@ concurrency:
 jobs:
   intake:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -124,7 +127,8 @@ jobs:
           python -m app.comparison.faostat pilot-output --years 2022,2023
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
-          python -m app.comparison.draft pilot-output --reviewed reviewed-evidence
+          python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
+          python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb
       - name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
         run: python -m app.review_queue pilot-output
       - name: Haftalık eksikler raporu önizlemesi
@@ -151,6 +155,7 @@ jobs:
             pilot-output/faostat-observations.json
             pilot-output/recommendations.json
             pilot-output/drafts-report.json
+            pilot-output/knowledge-report.json
             pilot-output/drafts/
   persist-memory:
     needs: intake
@@ -183,6 +188,8 @@ jobs:
       - name: Install archive dependency
         run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
       - name: Merge research versions without overwriting previous data
+        env:
+          PYTHONPATH: queue-code
         run: |
           mkdir -p memory-data/archive
           python - <<'PY'
@@ -201,12 +208,22 @@ jobs:
               c.execute("BEGIN")
               for table in ('intake_versions','intake_sightings'):
                   c.execute(f"INSERT OR IGNORE INTO {table} SELECT * FROM incoming.{table}")
+              # Kalıcı bilgi birikimi: sürümler eklenir, hiçbiri silinmez.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='knowledge_entries'").fetchone()[0]:
+                  from app.knowledge import DDL
+                  c.execute(DDL)
+                  c.execute("INSERT OR IGNORE INTO knowledge_entries SELECT * FROM incoming.knowledge_entries")
+              # Model kullanımı (günlük kota sayacı) çalışmalar arasında kalıcı.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='model_usage'").fetchone()[0]:
+                  from app.model_router import DDL as USAGE_DDL
+                  c.execute(USAGE_DDL)
+                  c.execute("INSERT OR IGNORE INTO model_usage SELECT * FROM incoming.model_usage")
               c.execute("COMMIT")
               c.close()
           if dest.stat().st_size > 90_000_000:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
-          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings")}); c.close()'
+          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries") if t in names}); c.close()'
       - name: Commit and push archive
         working-directory: memory-data
         run: |
@@ -258,3 +275,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: queue-code
         run: python -m app.comparison.weekly_gaps memory-data/archive/gaps-registry.json --cards incoming/recommendations.json --apply
+      - name: Editör onayı bekleyen taslak issue'ları (yayın yok)
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: queue-code
+        run: python -m app.comparison.draft_issues incoming --apply
