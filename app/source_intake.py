@@ -8,7 +8,7 @@ from pathlib import Path
 from defusedxml import ElementTree as ET
 from app.research_network import registry,intake
 from app.site_memory import canonical,inspect,read_inventory
-from app.category_map import category
+from app.category_map import classify
 from app.sitemap_intake import discover as discover_sitemap
 
 KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
@@ -52,7 +52,7 @@ def parse_feed(raw,source,day):
             # A publisher topic is a routing hint, not verified article classification.
             topic=source["topics"][0]
             item=intake(dict(url=link,publisher=source["name"],title=title,published=date_value(stamp),region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
-            out.append({**item,"suggested_category":category(topic,source["region"])})
+            out.append({**item,**classify(title,val("description") or val("summary") or val("content"),source["region"],source["topics"])})
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(out)>=30:break
     return out
@@ -69,6 +69,8 @@ def read_source(source,day):
                 rp=urllib.robotparser.RobotFileParser();rp.parse(raw.decode("utf-8",errors="replace").splitlines())
                 if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage")
             except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
+            if source.get("sitemap_url"):
+                return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
             raw,final=fetch(home,hosts);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
             candidates=[urllib.parse.urljoin(final,x) for x in parser.feeds]
             feed=next((x for x in candidates if allowed(x,hosts) and rp.can_fetch(AGENT,x)),None)
