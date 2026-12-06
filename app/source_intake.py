@@ -9,6 +9,7 @@ from defusedxml import ElementTree as ET
 from app.research_network import registry,intake
 from app.site_memory import canonical,inspect,read_inventory
 from app.category_map import category
+from app.sitemap_intake import discover as discover_sitemap
 
 KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
 AGENT="AgroEngineResearch"
@@ -71,7 +72,7 @@ def read_source(source,day):
             raw,final=fetch(home,hosts);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
             candidates=[urllib.parse.urljoin(final,x) for x in parser.feeds]
             feed=next((x for x in candidates if allowed(x,hosts) and rp.can_fetch(AGENT,x)),None)
-            if not feed:return {"name":source["name"],"status":"no_feed_discovered","items":[]}
+            if not feed:return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
         raw,_=fetch(feed,hosts);items=parse_feed(raw,source,day)
         return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
@@ -90,7 +91,7 @@ def run(output):
             items.append({**item,"site_review":inspect(candidate,rows) if rows is not None else None})
     report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,"publish_enabled":False}
     (p/"source-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    print(json.dumps({"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
+    print(json.dumps({"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" and r.get("feed_url") is not None for r in results),"working_sitemaps":sum(r["status"]=="ok" and r.get("method")=="news_sitemap" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
     return report
 if __name__=="__main__":
     import sys
