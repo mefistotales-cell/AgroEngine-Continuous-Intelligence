@@ -52,3 +52,47 @@ def test_previous_day_excluded(tmp_path):
 def test_empty():
     body,ids=render(*fixture(),{canonical(i["url"]) for i in fixture()[0]["candidates"]},"2026-12-06")
     assert "Bugün yeni aday yok" in body and not ids
+
+def test_api_failure_keeps_committed_data_archive(tmp_path,monkeypatch):
+    """Exercise the actual workflow ordering with a local Git data remote and a failing API."""
+    import json, subprocess, os, sys, re
+    from pathlib import Path
+    from urllib.error import HTTPError
+    import pytest
+    from app import review_queue
+    root=Path(__file__).resolve().parents[1]
+    workflow=(root/".github/workflows/source-intake.yml").read_text()
+    def script(name):
+        block=workflow.split("      - name: "+name+"\n",1)[1].split("\n      - ",1)[0]
+        return "\n".join(line[10:] for line in block.split("        run: |\n",1)[1].splitlines() if line.startswith("          "))
+    assert workflow.index("      - name: Commit and push archive")<workflow.index("      - name: Verify remote archive")<workflow.index("      - name: Update daily editorial issue")<workflow.index("      - name: Commit successful queue history")
+    remote=tmp_path/"remote.git"
+    work=tmp_path/"memory-data"; incoming=tmp_path/"incoming"
+    def git(*args,cwd=tmp_path):
+        return subprocess.run(["git",*args],cwd=cwd,check=True,capture_output=True)
+    git("init","--bare",str(remote))
+    git("clone",str(remote),str(work))
+    git("checkout","-b","data",cwd=work)
+    (work/"archive").mkdir();incoming.mkdir()
+    items,scoring,corroboration=fixture()
+    db=work/"archive/research.duckdb"
+    store(db,items["candidates"],"2026-12-06")
+    env=dict(os.environ,GITHUB_RUN_ID="test")
+    for name in ("Commit and push archive","Verify remote archive"):
+        subprocess.run(["bash","-e","-c",script(name)],cwd=work,env=env,check=True)
+    import shutil
+    shutil.copyfile(db,incoming/"research.duckdb")
+    for name,obj in [("source-intake.json",items),("research-scoring.json",scoring),("corroboration-report.json",corroboration)]:
+        (incoming/name).write_text(json.dumps(obj))
+    class FailingAPI:
+        def __init__(self,*args):pass
+        def ensure_label(self):raise HTTPError("https://api.github.com",503,"Unavailable",None,None)
+    monkeypatch.setattr(review_queue,"GitHub",FailingAPI)
+    monkeypatch.setenv("GITHUB_REF","refs/heads/main")
+    monkeypatch.setenv("GITHUB_EVENT_NAME","push")
+    monkeypatch.setenv("GITHUB_REPOSITORY","mefistotales-cell/AgroEngine-Continuous-Intelligence")
+    with pytest.raises(HTTPError):review_queue.run(incoming,apply=True)
+    committed=git("show","refs/heads/data:archive/research.duckdb",cwd=remote).stdout
+    assert committed==db.read_bytes()
+    assert history(incoming/"research.duckdb","2099-01-01")==set()
+    assert "if: steps.editorial_issue.outcome == 'success'" in workflow
