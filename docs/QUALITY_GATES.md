@@ -7,7 +7,7 @@ Her push ve PR'da `Core tests` iş akışı çalışır:
 | Ruff | Sözdizimi hataları ve pyflakes kuralları; mevcut borç (`F401`, `F403`, `F405`) geçici olarak hariç | `ruff.toml` |
 | Testler | Tüm pytest testleri | `tests/` |
 | Şema doğrulaması | `config/*.json` dosyaları `config/schemas/` şemalarına uymalı; etkin kaynakta RSS veya site haritası adresi zorunlu; `publish_enabled` yapılandırmayla açılamaz | `tests/test_config_schemas.py` |
-| Test kapsamı | `app/` kapsam oranı alt sınırın altına düşemez | `.github/workflows/test.yml` (`--cov-fail-under`) |
+| Test kapsamı | `app/` kapsam oranı %72 alt sınırının altına düşemez (6 Aralık 2026 ölçümü: %73) | `.github/workflows/test.yml` (`--cov-fail-under`) |
 | Sabit sürümler | Tüm GitHub Actions adımları commit SHA'sına sabitli; geliştirme araçları `requirements-dev.txt` içinde sabit sürümlü | `.github/workflows/`, `requirements-dev.txt` |
 
 Kurallar:
