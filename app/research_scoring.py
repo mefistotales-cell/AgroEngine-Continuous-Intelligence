@@ -7,7 +7,7 @@ from app.research_network import ROOT
 
 def technical_notice(item):
     title=item.get("title","")
-    return bool(re.search(r"\b(?:tatbikat\w*|test takvim\w*|duyuru\w*|bakim calisma\w*)\b",normalize(title)) or re.search(r"\bhk\.",title,re.I))
+    return bool(re.search(r"\b(?:tatbikat\w*|test takvim\w*|duyuru\w*|bakim calisma\w*|entegre test\w*|gecis provas\w*|canliya gecis\w*|planli kesinti\w*|sistem guncelleme\w*)\b",normalize(title)) or re.search(r"\bhk\.",title,re.I))
 
 def comparison_fit(item):
     if item["region"]=="Türkiye":return 100

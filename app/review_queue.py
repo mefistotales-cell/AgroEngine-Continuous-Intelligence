@@ -11,8 +11,12 @@ from app.research_scoring import technical_notice
 
 LABEL="inceleme-kuyrugu"
 PREFIX="İnceleme kuyruğu — "
-HEADER="| Sıra | Puan | Kaynak başlığı | Türkçe özet başlık | Yayıncı | Bölge | Tarih | Önerilen kategori | Kategori gerekçesi | Mükerrer uyarısı | Başka yayıncı doğrulaması |"
-TABLE=HEADER+"\n"+"| --- "*11+"|"
+COLUMNS=["Sıra","Puan","Kaynak başlığı","Türkçe özet başlık","Yayıncı","Bölge","Tarih","Önerilen kategori","Kategori gerekçesi","Mükerrer uyarısı","Başka yayıncı doğrulaması"]
+def table(with_summary):
+    cols=[c for c in COLUMNS if with_summary or c!="Türkçe özet başlık"]
+    return "| "+" | ".join(cols)+" |\n"+"| --- "*len(cols)+"|"
+HEADER=table(True).split("\n")[0]
+TABLE=table(True)
 CATS={"dunyadan":"Dünyadan","teknoloji":"Teknoloji","arastirma":"Araştırma","sorunlar":"Sorunlar","yapilmasi-gerekenler":"Yapılması gerekenler","destekler-ve-mevzuat":"Destekler ve mevzuat","hava-ve-iklim":"Hava ve iklim","muhasebe-ve-vergi":"Muhasebe ve vergi","b-recete":"B-Reçete"}
 def esc(value):
     s=" ".join(str(value or "—").split())
@@ -38,7 +42,7 @@ def editorial_relevance(item):
     title=normalize(item.get("title",""))
     strong=r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|agricultur\w*|agro\w*|farm(?:er|ing|s)?|crop\w*|livestock|cattle|dairy|wheat|maize|harvest|fertili\w*|cultiv\w*|ganader\w*|agricol\w*|recolt\w*|soja|trigo|milho|safra|pecuaria|lavoura|gel agricole|producteur\w*)\b"
     if re.search(strong,title):return True
-    noise=r"\b(?:dolar blue|dolar hoy|cotizan hoy|exchange rate|kur bugun|doviz kuru|clima hoy|pronostico del tiempo|weather forecast|previsao do tempo|hava durumu|hotel|cottages?|accommodation|konaklama|resort|escape at)\b"
+    noise=r"\b(?:dolar blue|dolar hoy|cotizan hoy|exchange rate|kur bugun|doviz kuru|clima hoy|pronostico del tiempo|weather forecast|previsao do tempo|hava durumu|hotel|cottages?|accommodation|konaklama|resort|escape at|(?:dolar|euro|real|peso) (?:blue|oficial|hoy|mep|cripto)|(?:precio y )?cotizacion (?:de|del) (?:dolar|euro)|cotacao do (?:dolar|euro)|doviz kur\w*|altin fiyat\w*|bitcoin)\b"
     return not bool(re.search(noise,title))
 
 def render(intake,scoring,corroboration,excluded,day):
@@ -58,11 +62,13 @@ def render(intake,scoring,corroboration,excluded,day):
         if len(rows)==20:break
     lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
     if not rows:lines.append("Bugün yeni aday yok")
+    # The Turkish summary column appears only when a model actually supplied one.
+    with_summary=any((i.get("turkish_title") or "").strip() for _,i,_ in rows)
     for region,heading in [(True,"Türkiye"),(False,"Dünyadan")]:
         group=[(r,i) for r,i,_ in rows if (i["region"]=="Türkiye")==region]
         if not group:continue
-        lines.extend(["","## "+heading,TABLE])
-        for r,i in group:
+        lines.extend(["","## "+heading,table(with_summary)])
+        for idx,(r,i) in enumerate(group,1):
             review=i.get("site_review") or {}
             dup="Yok" if review else "Kontrol edilemedi"
             if review.get("status")=="review_duplicate":
@@ -72,8 +78,8 @@ def render(intake,scoring,corroboration,excluded,day):
             matches=cr.get("possible_matches",[])
             verify="Evet" if cr.get("independently_verified") else ("Olası eşleşme; doğrulanmadı: "+link(matches[0]["publisher"],matches[0]["url"]) if matches else ("Hayır" if cr else "İncelenmedi"))
             reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
-            idx=next(n for n,(rr,ii,_) in enumerate(rows,1) if ii["url"]==i["url"])
-            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"]),"",esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
+            summary=[esc(i["turkish_title"]) if (i.get("turkish_title") or "").strip() else "—"] if with_summary else []
+            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
             lines.append("| "+" | ".join(cells)+" |")
     counts=Counter(i["suggested_category"] for i in items.values())
     lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
