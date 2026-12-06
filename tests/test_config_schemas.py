@@ -5,7 +5,7 @@ import pytest
 
 jsonschema = pytest.importorskip("jsonschema")
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates"]
+CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators"]
 
 
 def load(path):
@@ -39,3 +39,8 @@ def test_publication_cannot_be_enabled_by_config():
     data["publish_enabled"] = True
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(data, schema)
+
+
+def test_indicator_ids_unique():
+    ids = [i["id"] for i in load(ROOT / "config" / "indicators.json")["indicators"]]
+    assert len(ids) == len(set(ids))
