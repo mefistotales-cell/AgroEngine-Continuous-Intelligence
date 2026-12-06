@@ -4,6 +4,10 @@ on:
     branches: [feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/sitemap_intake.py'
+      - 'config/global_sources.json'
+      - 'tests/test_category_classifier.py'
+      - 'tests/test_sitemap_intake.py'
       - 'app/content_intake.py'
       - 'tests/test_content_intake.py'
       - 'app/category_map.py'
