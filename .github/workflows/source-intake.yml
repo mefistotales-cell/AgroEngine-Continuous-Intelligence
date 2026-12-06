@@ -103,6 +103,10 @@ jobs:
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.faostat pilot-output --years 2022,2023
