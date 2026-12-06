@@ -12,8 +12,15 @@ def fixture():
 
 def test_table():
     body,ids=render(*fixture(),set(),"2026-12-06")
-    assert len(ids)==20 and "Kaynak başlığı" in body and "https://www.cukurovadefteri.com/yazi/ornek-yazi.html" in body
-    assert "doğrulanmadı" in body and "Toplam aday: 25" in body
+    assert len(ids)==20 and "Kaynak başlığı" in body
+    assert canonical("https://example.org/0") not in ids
+    # Duplicate holds rank last; exercise their rendering with a small queue.
+    intake,scoring,corroboration=fixture()
+    intake["candidates"]=intake["candidates"][:2]
+    scoring["ranked"]=scoring["ranked"][:2]
+    duplicate_body,_=render(intake,scoring,corroboration,set(),"2026-12-06")
+    assert "https://www.cukurovadefteri.com/yazi/ornek-yazi.html" in duplicate_body
+    assert "doğrulanmadı" in duplicate_body and "Toplam aday: 25" in body
     assert "https://example.org/20" in body and "https://example.org/24" not in body
 
 def test_turkey_first():
