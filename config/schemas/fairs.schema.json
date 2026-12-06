@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fairs.json",
+  "type": "object",
+  "required": [
+    "status",
+    "fairs"
+  ],
+  "properties": {
+    "status": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "fairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "city",
+          "country",
+          "region",
+          "aliases",
+          "official_url",
+          "next_start",
+          "next_end",
+          "date_status",
+          "date_source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "ABD",
+              "Güney Amerika",
+              "Avrupa",
+              "Türkiye",
+              "Kanada",
+              "Asya",
+              "Afrika",
+              "Okyanusya",
+              "Dünya"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "official_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_status": {
+            "enum": [
+              "verified",
+              "aggregator",
+              "to_verify"
+            ]
+          },
+          "date_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "date_status": {
+                  "enum": [
+                    "verified",
+                    "aggregator"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "next_start": {
+                  "type": "string"
+                },
+                "next_end": {
+                  "type": "string"
+                },
+                "date_source": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

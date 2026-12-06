@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import duckdb
 from app.site_memory import canonical, BASE
 from app.research_scoring import technical_notice
+from app.fairs import detect as detect_fair, upcoming as upcoming_fairs
 
 LABEL="inceleme-kuyrugu"
 PREFIX="İnceleme kuyruğu — "
@@ -48,6 +49,7 @@ def editorial_relevance(item):
 TOTAL_SLOTS=20
 TURKEY_SLOTS=12
 WORLD_SLOTS=8
+FAIR_SLOTS=8
 
 def title_words(item):
     from app.category_map import normalize
@@ -60,11 +62,13 @@ def same_story(a,b):
 
 def select(ordered,items,excluded):
     """Türkiye gets at least 12 of 20 slots, world at most 8; same story from other publishers is folded."""
-    candidates=[]; seen=set(); merged={}; folded_ids=[]
+    candidates=[]; seen=set(); merged={}; folded_ids=[]; fairs=[]
     for rank in ordered:
         item=items[rank["url"]]; identity=canonical(item["url"])
         if identity in excluded or identity in seen or not editorial_relevance(item) or technical_notice(item):continue
         seen.add(identity)
+        if detect_fair(item):
+            fairs.append((rank,item,identity)); continue
         twin=next((c for c in candidates if same_story(c[1],item)),None)
         if twin:
             merged.setdefault(twin[2],[]).append(item); folded_ids.append(identity); continue
@@ -79,7 +83,7 @@ def select(ordered,items,excluded):
     kept={c[2] for c in chosen}
     merged={k:v for k,v in merged.items() if k in kept}
     folded=[canonical(i["url"]) for v in merged.values() for i in v]
-    return chosen,merged,folded
+    return chosen,merged,folded,fairs[:FAIR_SLOTS]
 
 def render(intake,scoring,corroboration,excluded,day):
     items={i["url"]:i for i in intake["candidates"]}
@@ -87,7 +91,7 @@ def render(intake,scoring,corroboration,excluded,day):
     filtered=sum(not editorial_relevance(i) for i in items.values())
     # Preserve research_scoring priority order, including duplicate holds.
     ordered=sorted(scoring["ranked"],key=lambda r:(r["duplicate_review"],-r["priority_points"],-date.fromisoformat(items[r["url"]]["published"]).toordinal(),r["url"]))
-    rows,twins_by_id,folded=select(ordered,items,excluded)
+    rows,twins_by_id,folded,fair_rows=select(ordered,items,excluded)
     lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
     if not rows:lines.append("Bugün yeni aday yok")
     # The Turkish summary column appears only when a model actually supplied one.
@@ -111,10 +115,22 @@ def render(intake,scoring,corroboration,excluded,day):
             summary=[esc(i["turkish_title"]) if (i.get("turkish_title") or "").strip() else "—"] if with_summary else []
             cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
             lines.append("| "+" | ".join(cells)+" |")
+    if fair_rows:
+        lines.extend(["","## Fuarlar","| Sıra | Kaynak başlığı | Fuar | Yayıncı | Bölge | Tarih |","| --- | --- | --- | --- | --- | --- |"])
+        for idx,(r,i,_) in enumerate(fair_rows,1):
+            fair=detect_fair(i) or {}
+            lines.append("| "+" | ".join([str(idx),link(i["title"],i["url"]),esc(fair.get("name") or "Fuar haberi"),esc(i["publisher"]),esc(i["region"]),esc(i["published"])])+" |")
+    soon=upcoming_fairs(day)
+    if soon:
+        lines.extend(["","## Yaklaşan fuarlar (90 gün)"])
+        for f in soon:
+            note="" if f["date_status"]=="verified" else " — tarih fuar takvim sitesinden, organizatörden teyit edilmeli"
+            when=f"{f['days_until']} gün sonra" if f["days_until"]>0 else "şu anda sürüyor"
+            lines.append(f"- {esc(f['name'])} ({esc(f['city'])}, {esc(f['country'])}): {f['next_start']} – {f['next_end']}, {when}{note}")
     counts=Counter(i["suggested_category"] for i in items.values())
     lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}",f"- Başka yayıncıdan gelen aynı haber (birleştirildi): {len(folded)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
     # Folded twins are remembered too, so they do not resurface tomorrow as "new".
-    return "\n".join(lines)+"\n",[identity for _,_,identity in rows]+folded
+    return "\n".join(lines)+"\n",[identity for _,_,identity in rows]+folded+[identity for _,_,identity in fair_rows]
 
 def sync_issue(api,day,body):
     title=issue_title(day)
