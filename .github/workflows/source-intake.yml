@@ -196,8 +196,11 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          cp ../incoming/gaps-report.json archive/gaps-registry.json
-          git add archive/research.duckdb archive/gaps-registry.json
+          git add archive/research.duckdb
+          if [ -f ../incoming/gaps-report.json ]; then
+            cp ../incoming/gaps-report.json archive/gaps-registry.json
+            git add archive/gaps-registry.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Archive research run ${GITHUB_RUN_ID}"
             timeout 90s git push origin HEAD:refs/heads/data
