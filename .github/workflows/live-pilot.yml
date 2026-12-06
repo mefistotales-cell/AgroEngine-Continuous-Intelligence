@@ -20,6 +20,7 @@ jobs:
       - run: python -m app.news_pilot pilot-output
       - run: python -m app.pilot_outputs pilot-output
       - run: python -m app.discovery_pilot pilot-output
+      - run: python -m app.pilot_health pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,6 +30,7 @@ jobs:
             pilot-output/news-report.json
             pilot-output/outputs-report.json
             pilot-output/discovery-report.json
+            pilot-output/health-report.json
             pilot-output/research.duckdb
             pilot-output/pilot.sqlite3
             pilot-output/*.svg
