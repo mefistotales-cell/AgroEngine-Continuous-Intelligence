@@ -8,6 +8,9 @@ on:
       - 'tests/test_*pilot*.py'
       - '.github/workflows/live-pilot.yml'
   workflow_dispatch:
+  schedule:
+    # Haftalık (Pazartesi, Türkiye saatiyle gece). Zamanlanmış çalışma yalnızca main üzerinde olur.
+    - cron: '17 1 * * 1'
 permissions:
   contents: read
 jobs:
