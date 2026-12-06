@@ -25,3 +25,9 @@ def test_no_implicit_publish():
         else:
             assert s["status"]=="manual_review"
     assert not intake(dict(url="https://example.org/a",publisher="Example",title="Test",published="2026-12-01",region="ABD",topic="feed"),"2026-12-06")["publishable"]
+
+
+def test_every_registered_language_has_search_terms():
+    from app.research_network import TERMS, TOPICS, registry
+    for s in registry():
+        assert s["language"] in TERMS and len(TERMS[s["language"]]) == len(TOPICS), s["name"]
