@@ -32,3 +32,5 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 
 `scripts/health_check.py` + `.github/workflows/health-check.yml`: 6 saatte bir kesintisiz çalışma denetimi; üst üste başarısız kaynak okuma, eski başarılı çalışma veya güncellenmeyen araştırma hafızasında "Sistem sağlığı uyarısı" issue'su; sorun geçince kapanır.
 `tests/test_end_to_end.py`: FAOSTAT kaydından haftalık rapora kadar uçtan uca, ağsız entegrasyon testi.
+
+`app/knowledge.py`: Kalıcı bilgi birikimi (9 tür, sürümlü, kaynak zorunlu); eksik, öneri, editör onayı ve kaynak güvenilirliği otomatik, teknoloji/politika/araştırma/maliyet/yatırım `config/knowledge_entries.json` ile. Taslak brifine `prior_knowledge` verir. Ayrıntı: `docs/KNOWLEDGE.md`.

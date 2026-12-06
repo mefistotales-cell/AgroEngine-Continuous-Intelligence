@@ -1,0 +1,209 @@
+"""Kalıcı bilgi birikimi: araştırma her çalışmada sıfırdan başlamasın.
+
+Dokuz bilgi türü tek tabloda, sürümlü ve silinmeyen biçimde saklanır (aynı kayıt değişirse yeni sürüm
+eklenir, eski sürüm korunur). Otomatik beslenenler: Türkiye eksikleri, öneri geçmişi, editör onayları,
+kaynak güvenilirliği. Araştırmayla/elle girilenler (config/knowledge_entries.json): teknoloji, politika ve
+destek, araştırma ve saha denemesi, üretim maliyeti, yatırım, editör düzeltmesi, öneri sonucu.
+Kaynaksız kayıt kabul edilmez (yalnızca sistemin kendi ölçtüğü güvenilirlik ve editör kayıtları hariç).
+Yayın yapmaz.
+"""
+import argparse
+import hashlib
+import json
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+
+from app.comparison.gaps import publisher, valid_source
+
+KINDS = {
+    "technology": ("name", "description", "countries", "stage"),
+    "policy": ("country", "instrument", "description", "period"),
+    "research": ("title", "subjects", "finding", "location", "design"),
+    "production_cost": ("subject", "region", "period", "value", "unit", "currency"),
+    "investment": ("name", "country", "outcome", "lessons"),
+    "institutional_gap": ("title", "type", "subjects"),
+    "editor_correction": ("target", "change"),
+    "recommendation_outcome": ("gap_id", "status"),
+    "source_reliability": ("source", "observed"),
+}
+KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
+           "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
+           "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
+           "source_reliability": "kaynak güvenilirliği"}
+# Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
+SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
+INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
+OUTCOMES = {"öneri", "pilot planlandı", "pilot sürüyor", "başarılı", "başarısız", "uygulanmadı"}
+
+DDL = ("CREATE TABLE IF NOT EXISTS knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, "
+       "sources JSON, origin VARCHAR, recorded DATE, PRIMARY KEY(kind, key, digest))")
+
+
+def entry(kind, key, payload, sources=(), origin="system"):
+    """Doğrulanmış kayıt. Eksik alan, bilinmeyen tür ya da geçersiz kaynak hata verir."""
+    if kind not in KINDS:
+        raise ValueError(f"Bilinmeyen bilgi türü: {kind}")
+    missing = [f for f in KINDS[kind] if payload.get(f) in (None, "", [])]
+    if missing:
+        raise ValueError(f"{kind} kaydında eksik alan: {', '.join(missing)}")
+    sources = sorted(set(sources))
+    if not sources and kind not in SOURCE_OPTIONAL:
+        raise ValueError(f"{kind} kaydı kaynak gerektirir: {key}")
+    if any(not valid_source(s) for s in sources):
+        raise ValueError(f"Geçersiz kaynak: {key}")
+    if kind == "investment" and payload["outcome"] not in INVESTMENT_OUTCOMES:
+        raise ValueError("Yatırım sonucu: " + ", ".join(sorted(INVESTMENT_OUTCOMES)))
+    if kind == "recommendation_outcome" and payload.get("outcome", "öneri") not in OUTCOMES:
+        raise ValueError("Öneri sonucu: " + ", ".join(sorted(OUTCOMES)))
+    if kind == "production_cost":
+        float(str(payload["value"]).replace(",", "."))
+    body = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256((body + json.dumps(sources)).encode()).hexdigest()[:20]
+    return {"kind": kind, "key": str(key), "digest": digest, "payload": payload, "sources": sources, "origin": origin}
+
+
+def from_gaps(report):
+    out = []
+    for g in report.get("gaps", []):
+        payload = {k: g.get(k) for k in ("title", "type", "subjects", "metric", "topic", "turkey_value", "world_value",
+                                          "unit", "period", "comparison_world_region", "confidence", "status",
+                                          "turkey_value_check", "independence")}
+        payload["subjects"] = payload["subjects"] or [g.get("topic") or g.get("metric") or "genel"]
+        out.append(entry("institutional_gap", g["id"], payload, g.get("evidence", [])))
+    return out
+
+
+def from_cards(cards):
+    out = []
+    for c in cards.get("cards", []):
+        goal = (c.get("pilot") or {}).get("success_target")
+        payload = {"gap_id": c["gap_id"], "status": c["status"], "outcome": "öneri", "title": c.get("gap_title"),
+                   "what": c.get("what"), "who": c.get("who"),
+                   "pilot_target": goal if isinstance(goal, dict) else None}
+        out.append(entry("recommendation_outcome", c["gap_id"], payload, origin="system"))
+    return out
+
+
+def from_sources(intake, gaps_report, day):
+    """Kaynak başına bu çalışmanın ölçümü: erişim sonucu, gelen kayıt sayısı, ulusal veri tutarlılığı."""
+    out = []
+    for s in intake.get("sources", []):
+        payload = {"source": s["name"], "observed": day, "fetch": s.get("status"), "items": len(s.get("items") or [])}
+        out.append(entry("source_reliability", f"{s['name']}|{day}", payload))
+    checks = {}
+    for g in gaps_report.get("gaps", []) if gaps_report else []:
+        for c in g.get("turkey_corroboration") or []:
+            checks.setdefault(publisher(c["source"]), []).append(c.get("consistency"))
+    for pub, results in checks.items():
+        payload = {"source": pub, "observed": day, "consistency": {r: results.count(r) for r in sorted(set(results), key=str)}}
+        out.append(entry("source_reliability", f"{pub}|tutarlılık|{day}", payload))
+    return out
+
+
+def from_reviewed(folder):
+    """Editör onayları: reviewed-evidence içindeki onaylı alıntılar kalıcı editör kaydıdır."""
+    out = []
+    for f in sorted(Path(folder).glob("*.json")) if folder and Path(folder).is_dir() else []:
+        d = json.loads(f.read_text())
+        if d.get("review_status") == "reviewed":
+            payload = {"target": f"reviewed-evidence/{f.name}", "change": "kaynak alıntıları editörce onaylandı",
+                       "sources_checked": len(d.get("sources", []))}
+            out.append(entry("editor_correction", f.stem, payload, [s["url"] for s in d.get("sources", [])], origin="editor"))
+    return out
+
+
+def from_curated(path):
+    """config/knowledge_entries.json: araştırmayla ya da editörce girilen, kaynaklı kayıtlar."""
+    p = Path(path) if path else None
+    if not p or not p.exists():
+        return []
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return [entry(e["kind"], e["key"], e["payload"], e.get("sources", []), e.get("origin", "curated")) for e in data["entries"]]
+
+
+def store(db_path, entries, day):
+    import duckdb
+    with closing(duckdb.connect(str(db_path))) as db:
+        db.execute(DDL)
+        before = db.execute("SELECT count(*) FROM knowledge_entries").fetchone()[0]
+        db.execute("BEGIN TRANSACTION")
+        try:
+            for e in entries:
+                db.execute("INSERT OR IGNORE INTO knowledge_entries VALUES (?,?,?,?,?,?,?)",
+                           [e["kind"], e["key"], e["digest"], json.dumps(e["payload"], ensure_ascii=False),
+                            json.dumps(e["sources"]), e["origin"], day])
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
+        rows = db.execute("SELECT kind, count(*), count(DISTINCT key) FROM knowledge_entries GROUP BY kind ORDER BY kind").fetchall()
+        total = sum(r[1] for r in rows)
+    return {"added_versions": total - before, "total_versions": total,
+            "by_kind": {KIND_TR[k]: {"versions": n, "subjects": keys} for k, n, keys in rows}, "publish_enabled": False}
+
+
+def latest(db_path, kinds=None):
+    """Her kaydın en son sürümü (geçmiş sürümler tabloda kalır)."""
+    import duckdb
+    if not Path(db_path).exists():
+        return []
+    with closing(duckdb.connect(str(db_path), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return []
+        rows = db.execute("SELECT kind, key, payload, sources, origin, recorded, "
+                          "row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, digest) AS rn "
+                          "FROM knowledge_entries").fetchall()
+    out = [{"kind": k, "key": key, "payload": json.loads(p), "sources": json.loads(s), "origin": o, "recorded": str(r)}
+           for k, key, p, s, o, r, rn in rows if rn == 1]
+    return [e for e in out if not kinds or e["kind"] in kinds]
+
+
+def context(entries, subjects, publishers=(), limit=12):
+    """Bir eksik için geçmiş bilgi: aynı ürünle ilgili kayıtlar ve kanıt kaynaklarının güvenilirlik geçmişi."""
+    subjects = set(subjects or [])
+
+    def about(e):
+        p = e["payload"]
+        values = set(p.get("subjects") or []) | {p.get("subject")} | set(p.get("crops") or [])
+        return bool(subjects & values)
+
+    related = [e for e in entries if e["kind"] in ("technology", "policy", "research", "production_cost", "investment",
+                                                   "recommendation_outcome", "editor_correction") and about(e)]
+    related.sort(key=lambda e: e["recorded"], reverse=True)
+    reliability = {}
+    for e in entries:
+        if e["kind"] == "source_reliability" and e["payload"]["source"] in publishers:
+            r = reliability.setdefault(e["payload"]["source"], {})
+            for status, n in (e["payload"].get("consistency") or {}).items():
+                r[status] = r.get(status, 0) + n
+    return {"related": [{"kind": KIND_TR[e["kind"]], "summary": e["payload"], "sources": e["sources"]} for e in related[:limit]],
+            "source_track_record": reliability,
+            "rule": "Arka plan bilgisidir; buradaki sayıları yalnızca kaynağıyla ve brief.facts ile çelişmiyorsa kullan."}
+
+
+def run(output, db_path=None, curated=None, reviewed=None, day=None):
+    p = Path(output)
+    day = day or date.today().isoformat()
+    load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else None
+    gaps, cards, intake = load("gaps-report.json"), load("recommendations.json"), load("source-intake.json")
+    entries = (from_gaps(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
+        + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated)
+    result = store(db_path or p / "research.duckdb", entries, day)
+    (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(result, ensure_ascii=False))
+    return result
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description="Kalıcı bilgi birikimini güncelle (yayın yok)")
+    a.add_argument("output", nargs="?", default="pilot-output")
+    a.add_argument("--db")
+    a.add_argument("--curated", default="config/knowledge_entries.json")
+    a.add_argument("--reviewed", default="reviewed-evidence")
+    args = a.parse_args(argv)
+    return run(args.output, args.db, args.curated, args.reviewed)
+
+
+if __name__ == "__main__":
+    main()
