@@ -33,7 +33,7 @@ def test_provider_selection_and_gemini_request(monkeypatch):
     monkeypatch.setenv("GEMINI_MODEL", "gemini-test")
     seen = {}
 
-    def fake_post(url, body, headers):
+    def fake_post(url, body, headers, timeout=60):
         seen.update(url=url, body=body, headers=headers)
         return {"candidates": [{"content": {"parts": [{"text": _json.dumps({"seo_title": "T", "draft": "D"})}]}}]}
 
