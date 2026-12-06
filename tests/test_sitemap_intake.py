@@ -1,7 +1,7 @@
 from app.sitemap_intake import parse,discover
 from app.source_intake import date_value,allowed
 S={"name":"Fixture","topics":["policy"],"region":"Türkiye","language":"tr"}
-XML=b'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:n="http://www.google.com/schemas/sitemap-news/0.9"><url><loc>https://example.org/news</loc><n:news><n:publication_date>2026-12-06</n:publication_date><n:title>Farm support</n:title></n:news></url><url><loc>https://example.org/old</loc><lastmod>2026-12-06</lastmod></url></urlset>'''
+XML=b'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:n="http://www.google.com/schemas/sitemap-news/0.9"><url><loc>https://example.org/news</loc><n:news><n:publication_date>2026-12-06</n:publication_date><n:title>Ciftciye destek</n:title></n:news></url><url><loc>https://example.org/old</loc><lastmod>2026-12-06</lastmod></url></urlset>'''
 def test_explicit_date_only():
     items,children=parse(XML,S,"2026-12-06",date_value)
     assert len(items)==1 and not children
