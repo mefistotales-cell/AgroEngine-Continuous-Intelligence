@@ -106,7 +106,14 @@ def run(output, archive_path=None):
     previous=archive_rows(archive_path) if archive_path else []
     rows=[match(w,intake["candidates"],inventory,previous) for w in intake["candidates"] if w["region"]!="Türkiye"]
     report={"matches":rows,"coverage":{"site_inventory":(p/"inventory.json").exists(),"previous_archive":archive_path is not None},"publish_enabled":False}
+    world=[w for w in intake["candidates"] if w["region"]!="Türkiye"]
+    report["funnel"]={"world_items":len(world),"with_topic":sum(1 for r in rows if r["topic"]),
+                      "with_product":sum(1 for r in rows if r["products"]),
+                      "topic_and_product":sum(1 for r in rows if r["topic"] and r["products"]),
+                      "turkey_match":sum(1 for r in rows if r["matches"]),
+                      "topics":{t:sum(1 for r in rows if r["topic"]==t) for t in sorted({r["topic"] for r in rows if r["topic"]})}}
     (p/"comparison-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print(json.dumps({"funnel":report["funnel"]},ensure_ascii=False))
     return report
 
 if __name__=="__main__":
