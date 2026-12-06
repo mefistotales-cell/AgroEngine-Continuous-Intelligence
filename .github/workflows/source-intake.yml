@@ -4,6 +4,8 @@ on:
     branches: [feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/research_scoring.py'
+      - 'tests/test_research_scoring.py'
       - 'app/corroboration.py'
       - 'tests/test_corroboration.py'
       - 'app/sitemap_intake.py'
@@ -45,6 +47,7 @@ jobs:
       - run: python -m app.source_intake pilot-output
       - run: python -m app.content_intake pilot-output
       - run: python -m app.corroboration pilot-output
+      - run: python -m app.research_scoring pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -53,3 +56,4 @@ jobs:
             pilot-output/source-intake.json
             pilot-output/content-report.json
             pilot-output/corroboration-report.json
+            pilot-output/research-scoring.json
