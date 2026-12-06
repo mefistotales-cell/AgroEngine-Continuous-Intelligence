@@ -1,0 +1,106 @@
+"""Conservative topic + product matching over supplied evidence; no absence claims."""
+import json
+import re
+from contextlib import closing
+from pathlib import Path
+from urllib.parse import urlsplit
+import duckdb
+from app.category_map import normalize, classify_topic
+from app.site_memory import BASE, canonical, read_inventory
+
+# Explicit multilingual aliases; expand only with tests.
+PRODUCTS = {
+    "wheat": ("buğday","wheat","trigo","blé","weizen"),
+    "maize": ("mısır","maize","corn","milho","maïs","mais"),
+    "cotton": ("pamuk","cotton","algodón","algodão","coton"),
+    "soy": ("soya","soybean","soja"),
+    "cattle": ("sığır","büyükbaş","cattle","bovine","ganado bovino","rind","bovins"),
+    "dairy": ("süt","dairy","milk","leite","lait","milch","leche"),
+    "sheep": ("koyun","sheep","ovinos","mouton","schaf"),
+    "poultry": ("kanatlı","tavuk","poultry","chicken","aves","volaille"),
+    "citrus": ("narenciye","citrus","cítricos","agrumes"),
+    "rice": ("pirinç","çeltik","rice","arroz","riz"),
+    "barley": ("arpa","barley","cebada","orge","gerste"),
+    "sunflower": ("ayçiçeği","sunflower","girasol","tournesol"),
+}
+SUFFIXES = ("","s","es","lar","ler","i","u","in","un","da","de","dan","den","lari","leri","inin","inde","unda","nin","nun")
+
+def products(row):
+    text=normalize(row.get("title") or row.get("baslik") or "")
+    words=text.split()
+    found=set()
+    for key,aliases in PRODUCTS.items():
+        for alias in aliases:
+            parts=normalize(alias).split()
+            if len(parts)>1:
+                hit=bool(re.search(r"\b"+re.escape(" ".join(parts))+r"\b",text))
+            else:
+                p=parts[0]
+                hit=any(w.startswith(p) and w[len(p):] in SUFFIXES for w in words)
+            if hit:
+                found.add(key)
+                break
+    return found
+
+def verified_topic(row):
+    if row.get("topic") and row.get("topic_reason") and "publisher_fallback" not in row["topic_reason"]:
+        return row["topic"]
+    result=classify_topic(row.get("title") or row.get("baslik") or "",row.get("summary",""))
+    return result["topic"] if "publisher_fallback" not in result["topic_reason"] else None
+
+def safe_url(url):
+    try:
+        p=urlsplit(url)
+        return p.scheme=="https" and bool(p.hostname) and not p.username and not p.password
+    except (ValueError,TypeError):
+        return False
+
+def match(world, turkey_sources=(), site_rows=(), previous_articles=()):
+    """Inputs are evidence candidates, not verified claims; all site rows need explicit region."""
+    topic=verified_topic(world)
+    subjects=products(world)
+    matches={}
+    for origin,rows in (("turkey_source",turkey_sources),("site_archive",site_rows),("previous_article",previous_articles)):
+        for row in rows:
+            if row.get("region",row.get("bolge"))!="Türkiye":
+                continue
+            shared=subjects & products(row)
+            if not topic or topic!=verified_topic(row) or not shared:
+                continue
+            url=row.get("url")
+            if not url and origin=="site_archive" and re.fullmatch(r"[a-z0-9-]+",row.get("id","")):
+                url=BASE+"/yazi/"+row["id"]+".html"
+            if not safe_url(url) or canonical(url)==canonical(world.get("url","")):
+                continue
+            key=canonical(url)
+            if key not in matches:
+                matches[key]={"url":url,"title":row.get("title") or row.get("baslik"),"origin":origin,"reason":{"topic":topic,"shared_products":sorted(shared)}}
+    ordered=sorted(matches.values(),key=lambda m:(-len(m["reason"]["shared_products"]),m["url"]))
+    return {"world_url":world.get("url"),"topic":topic,"products":sorted(subjects),"matches":ordered,
+            "status":"Türkiye karşılığı bulundu" if ordered else "Türkiye karşılığı bulunamadı",
+            "absence_signal_only":not bool(ordered),"publishable":False}
+
+def archive_rows(db_path):
+    """Read all stored evidence versions, newest sightings first; never mutate DuckDB."""
+    with closing(duckdb.connect(str(db_path),read_only=True)) as db:
+        if "intake_versions" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return []
+        return [json.loads(r[0]) for r in db.execute("SELECT v.payload FROM intake_versions v LEFT JOIN (SELECT identity,digest,max(observed) AS latest FROM intake_sightings GROUP BY identity,digest) s ON v.identity=s.identity AND v.digest=s.digest ORDER BY s.latest DESC NULLS LAST,v.first_seen DESC,v.digest").fetchall()]
+
+def run(output, archive_path=None):
+    p=Path(output)
+    intake=json.loads((p/"source-intake.json").read_text())
+    inventory=read_inventory(p/"inventory.json") if (p/"inventory.json").exists() else []
+    previous=archive_rows(archive_path) if archive_path else []
+    rows=[match(w,intake["candidates"],inventory,previous) for w in intake["candidates"] if w["region"]!="Türkiye"]
+    report={"matches":rows,"coverage":{"site_inventory":(p/"inventory.json").exists(),"previous_archive":archive_path is not None},"publish_enabled":False}
+    (p/"comparison-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    return report
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("output")
+    parser.add_argument("--archive")
+    args=parser.parse_args()
+    run(args.output,args.archive)

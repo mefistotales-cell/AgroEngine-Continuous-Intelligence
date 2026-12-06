@@ -1,0 +1,42 @@
+from app.comparison.match import match, run
+from app.research_memory import store
+import json
+
+def row(title,url,region="Türkiye",topic="market"):
+    return dict(title=title,url=url,region=region,topic=topic,topic_reason=["price"],published="2026-12-06")
+
+def test_multilingual_same_topic_and_product():
+    world=row("Wheat prices","https://world.example/w","Avrupa")
+    good=row("Buğday fiyatları","https://tr.example/w")
+    wrong=row("Mısır fiyatları","https://tr.example/m")
+    other=row("Buğday üretimi","https://tr.example/p",topic="production")
+    result=match(world,[good,wrong,other])
+    assert [r["url"] for r in result["matches"]]==[good["url"]]
+    assert result["matches"][0]["reason"]=={"topic":"market","shared_products":["wheat"]}
+    assert result["publishable"] is False
+
+def test_no_match_not_absence_proof():
+    world=row("Wheat prices","https://world.example/w","Avrupa")
+    unknown=row("Buğday fiyatları","https://tr.example/w",region="unknown")
+    result=match(world,[unknown])
+    assert result["status"]=="Türkiye karşılığı bulunamadı" and result["absence_signal_only"]
+
+def test_archive_and_site_deduplication():
+    world=row("Wheat prices","https://world.example/w","Avrupa")
+    tr=row("Buğday fiyatları","https://tr.example/w")
+    site=dict(id="bugday",baslik="Buğday fiyatları",region="Türkiye",topic="market",topic_reason=["fiyat"])
+    result=match(world,[tr],[site],[dict(tr,url=tr["url"]+"?utm_source=x")])
+    assert len(result["matches"])==2
+    assert {r["origin"] for r in result["matches"]}=={"turkey_source","site_archive"}
+
+def test_read_only_archive_run(tmp_path):
+    world=row("Wheat prices","https://world.example/w","Avrupa")
+    tr=row("Buğday fiyatları","https://tr.example/w")
+    db=tmp_path/"research.duckdb"
+    store(db,[tr],"2026-12-06")
+    before=db.read_bytes()
+    (tmp_path/"source-intake.json").write_text(json.dumps({"candidates":[world]}))
+    report=run(tmp_path,db)
+    assert report["matches"][0]["matches"][0]["origin"]=="previous_article"
+    assert db.read_bytes()==before
+    assert report["publish_enabled"] is False
