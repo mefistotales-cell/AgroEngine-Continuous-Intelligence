@@ -51,5 +51,22 @@ Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = öl
 - **B → C:** ücretsiz API'lerle bilimsel keşif ve PDF tablo çıkarımının gerçek veride doğrulanması, ekonomik motorun kaynaklı maliyetle çalışması, şifreli yedekten geri yükleme denemesi.
 - **C:** sürekli açık sunucu (SearXNG, Crawl4AI, PostgreSQL/pgvector, Prometheus/Grafana, LangGraph, yerel Ollama). Bu aşama barındırma kararı ve maliyet onayı ister.
 
+## Sunucu altyapısı (C aşaması)
+Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar Hetzner sunucusuna taşınır.
+
+| Bileşen | Kullanım | Bugün |
+|---|---|---|
+| Hetzner | Sürekli çalışan araştırma motorları | Yok (GitHub Actions, 4 saatte bir) |
+| Cloudflare | Web sitesi ve güvenli erişim | Var; AgroEngine siteye yazmaz |
+| GitHub | Kod, test ve sürüm yönetimi | Var |
+| Docker Compose | Motorların izole çalışması | Yok |
+| PostgreSQL | Kalıcı araştırma veritabanı | Yok (DuckDB + `data` dalı) |
+| Redis | Görev kuyruğu ve önbellek | Yok |
+| DuckDB | Analitik veri arşivi | Var |
+| MinIO | PDF, görsel ve belge arşivi | Yok (`reviewed-evidence/`, bağlantılar) |
+| pgvector | Araştırma hafızası (anlamsal arama) | Yok |
+
+Geçiş kuralları: sunucu kurulumu sırasında GitHub Actions düzeni çalışmaya devam eder; iki düzen bir süre paralel çalışır ve sonuçlar karşılaştırılır. Sunucu anahtarları yalnızca sunucuda ve GitHub Secrets'ta tutulur. Yedekler Restic ile şifrelenir ve geri yükleme denenmeden geçiş tamamlanmış sayılmaz. Sunucu kiralama bir maliyet kararıdır; editör onayı gerekir.
+
 ## Değişmeyen kurallar
 Otomatik yayın kapalı; kaynaksız sayı yok; her öneri altı soruya cevap verir; `main` ve `data` korunur; her yapay zekâ ayrı görev dalında çalışır.
