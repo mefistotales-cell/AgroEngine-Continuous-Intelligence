@@ -11,6 +11,7 @@ Anahtarlar kayda yazılmaz.
 import json
 import os
 from contextlib import closing
+import time
 from datetime import datetime, timezone
 
 from app import model_draft as md
@@ -21,6 +22,7 @@ KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq":
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
+RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
 def providers():
@@ -95,14 +97,14 @@ def _valid(text):
     return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
 
 
-def route(payload, call=None):
+def route(payload, call=None, _names=None, _retrying=False):
     """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError."""
     table = call or providers()
-    names = order()
+    names = _names or order()
     if not names:
         raise RuntimeError("Model credentials or model ID not configured")
     caps, day = limits(), datetime.now(timezone.utc).date().isoformat()
-    errors = []
+    errors, failed = [], {}
     for name in names:
         if name in caps and used_today(name, day) >= caps[name]:
             errors.append(f"{name}: günlük kota doldu ({caps[name]})")
@@ -112,6 +114,7 @@ def route(payload, call=None):
         except RuntimeError as e:
             record(name, False, str(e))
             errors.append(f"{name}: {e}")
+            failed[name] = str(e)
             continue
         if not _valid(text):
             record(name, False, "geçersiz JSON")
@@ -119,7 +122,21 @@ def route(payload, call=None):
             continue
         record(name, True)
         return text
+    # Dakikalık hız sınırı (günlük kota değil) geçicidir: bir kez bekleyip yalnızca o sağlayıcıları yeniden dene.
+    retry = [n for n, e in failed.items() if rate_limited(e)] if not _retrying else []
+    if retry and RETRY_WAIT_S >= 0:
+        time.sleep(RETRY_WAIT_S)
+        try:
+            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=True)
+        except RuntimeError as e:
+            errors.append(f"yeniden deneme: {e}")
     raise RuntimeError("Tüm sağlayıcılar başarısız — " + " | ".join(errors))
+
+
+def rate_limited(error):
+    """HTTP 429 ama günlük/aylık kota değil (ör. dakikalık token sınırı)."""
+    e = error.lower()
+    return "http 429" in e and "quota" not in e and ("per minute" in e or "rate limit" in e)
 
 
 def report():

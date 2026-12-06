@@ -65,3 +65,33 @@ def test_usage_persists_in_duckdb(monkeypatch, tmp_path):
     r.USAGE.clear()  # yeni çalışma: sayaç veritabanından okunur
     with pytest.raises(RuntimeError, match="kota"):
         r.route({}, {"groq": lambda p: GOOD})
+
+
+def test_rate_limit_waits_and_retries_once(monkeypatch):
+    monkeypatch.setattr(r, "RETRY_WAIT_S", 0)
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    state = {"groq": 0}
+
+    def groq(p):
+        state["groq"] += 1
+        if state["groq"] == 1:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 429 Rate limit reached ... output tokens per minute")
+        return GOOD
+
+    def gemini(p):
+        raise RuntimeError("Model çağrısı başarısız: HTTP 429 You exceeded your current quota")
+
+    assert r.route({}, {"gemini": gemini, "groq": groq}) == GOOD and state["groq"] == 2
+    assert r.rate_limited("HTTP 429 Rate limit reached per minute") and not r.rate_limited("HTTP 429 exceeded your current quota")
+
+
+def test_openrouter_free_model_only():
+    from app.model_draft import choose_openrouter_free
+    models = [{"id": "openrouter/auto", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 10**7},
+              {"id": "paid/big", "pricing": {"prompt": "0.000001", "completion": "0.000002"}, "context_length": 10**6},
+              {"id": "free/a:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 32000},
+              {"id": "free/b:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 128000}]
+    assert choose_openrouter_free(models) == "free/b:free"
+    with pytest.raises(RuntimeError):
+        choose_openrouter_free(models[:2])

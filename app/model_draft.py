@@ -134,13 +134,36 @@ def groq(payload):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("Groq yanıtında metin yok") from None
 
+def choose_openrouter_free(models):
+    """Fiyatı (girdi ve çıktı) sıfır olan, metin üreten modellerden bağlam penceresi en geniş olan."""
+    def free(m):
+        p=m.get("pricing") or {}
+        try:
+            return all(float(p.get(k,"1"))==0 for k in ("prompt","completion")) and float(p.get("request","0") or 0)==0
+        except (TypeError,ValueError):
+            return False
+    text=[m for m in models if free(m) and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])
+          and m.get("id")!="openrouter/auto"]
+    if not text:raise RuntimeError("Ücretsiz OpenRouter modeli bulunamadı; OPENROUTER_MODEL girin")
+    return max(text,key=lambda m:(m.get("context_length") or 0,m["id"]))["id"]
+
+def openrouter_free_model(key):
+    req=urllib.request.Request("https://openrouter.ai/api/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(20_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"OpenRouter model listesi alınamadı: {type(e).__name__}") from None
+    return choose_openrouter_free(data.get("data",[]))
+
 def openrouter(payload):
     key=os.environ.get("OPENROUTER_API_KEY")
     if not key:raise RuntimeError("OpenRouter API key not configured")
-    # Model girilmezse OpenRouter'ın otomatik yönlendiricisi seçer (ücret hesaba göre değişebilir).
-    model=os.environ.get("OPENROUTER_MODEL") or "openrouter/auto"
+    # Sıfır harcama: model girilmezse yalnızca fiyatı 0 olan modeller arasından seçilir
+    # ("openrouter/auto" ücretli modele gidebildiği için kullanılmaz).
+    model=os.environ.get("OPENROUTER_MODEL") or openrouter_free_model(key)
     _announce("openrouter",model)
-    body={"model":model,"max_tokens":8000,"temperature":0.3,
+    body={"model":model,"max_tokens":4000,"temperature":0.3,
           "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     data=_post("https://openrouter.ai/api/v1/chat/completions",body,
                {"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"},timeout=120)
