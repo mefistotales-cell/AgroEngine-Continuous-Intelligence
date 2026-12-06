@@ -1,0 +1,76 @@
+import json
+
+import pytest
+
+from app import knowledge as k
+
+
+def test_entry_requires_fields_and_sources():
+    with pytest.raises(ValueError):
+        k.entry("technology", "x", {"name": "Damla sulama"}, ["https://a.example/1"])  # eksik alan
+    with pytest.raises(ValueError):
+        k.entry("research", "x", {"title": "t", "subjects": ["wheat"], "finding": "f", "location": "l", "design": "d"})
+    with pytest.raises(ValueError):
+        k.entry("investment", "x", {"name": "n", "country": "TR", "outcome": "harika", "lessons": "l"}, ["https://a.example"])
+    with pytest.raises(ValueError):
+        k.entry("unknown", "x", {})
+    ok = k.entry("source_reliability", "s|2026-12-06", {"source": "s", "observed": "2026-12-06"})
+    assert ok["sources"] == [] and ok["origin"] == "system"
+
+
+def test_versions_change_only_when_content_changes():
+    a = k.entry("production_cost", "bugday-adana-2025", {"subject": "wheat", "region": "Adana", "period": "2025",
+                                                          "value": "100", "unit": "TL/da", "currency": "TRY"}, ["https://a.example"])
+    b = k.entry("production_cost", "bugday-adana-2025", dict(a["payload"]), ["https://a.example"])
+    c = k.entry("production_cost", "bugday-adana-2025", dict(a["payload"], value="120"), ["https://a.example"])
+    assert a["digest"] == b["digest"] != c["digest"]
+
+
+def test_curated_seed_is_valid_and_sourced():
+    entries = k.from_curated("config/knowledge_entries.json")
+    assert len(entries) >= 5 and all(e["sources"] for e in entries)
+    assert {e["kind"] for e in entries} == {"research"}
+
+
+def test_feeds_from_pipeline_outputs(tmp_path):
+    gaps = {"gaps": [{"id": "g1", "title": "Buğday verimi geride", "type": "indicator_behind", "subjects": ["wheat"],
+                      "evidence": ["https://www.fao.org/a", "https://arastirma.tarimorman.gov.tr/b"],
+                      "turkey_corroboration": [{"source": "https://arastirma.tarimorman.gov.tr/b", "consistency": "tutarlı"}]}]}
+    cards = {"cards": [{"gap_id": "g1", "status": "taslak_öneri", "gap_title": "Buğday", "what": "w", "who": ["TAGEM"],
+                        "pilot": {"success_target": {"target": "3691.7"}}}]}
+    intake = {"sources": [{"name": "TEPGE", "status": "ok", "items": [1, 2]}, {"name": "X", "status": "failed", "items": []}]}
+    rev = tmp_path / "rev"
+    rev.mkdir()
+    (rev / "g1.json").write_text(json.dumps({"review_status": "reviewed", "sources": [{"url": "https://www.fao.org/a", "excerpt": "e"}]}))
+    (rev / "g2.json").write_text(json.dumps({"review_status": "prepared", "sources": []}))
+    kinds = [e["kind"] for e in k.from_gaps(gaps) + k.from_cards(cards) + k.from_sources(intake, gaps, "2026-12-06")
+             + k.from_reviewed(rev)]
+    assert kinds.count("institutional_gap") == 1 and kinds.count("recommendation_outcome") == 1
+    assert kinds.count("source_reliability") == 3 and kinds.count("editor_correction") == 1
+
+
+def test_context_selects_related_history_and_track_record():
+    entries = [
+        {"kind": "research", "key": "r1", "payload": {"subjects": ["wheat"], "title": "t"}, "sources": ["https://a"], "recorded": "2026-12-01"},
+        {"kind": "research", "key": "r2", "payload": {"subjects": ["cotton"]}, "sources": [], "recorded": "2026-12-01"},
+        {"kind": "recommendation_outcome", "key": "g1", "payload": {"subject": "wheat", "outcome": "başarısız"}, "sources": [], "recorded": "2026-12-02"},
+        {"kind": "source_reliability", "key": "p|1", "payload": {"source": "tarimorman.gov.tr", "consistency": {"tutarlı": 2}}, "sources": [], "recorded": "2026-12-01"},
+        {"kind": "source_reliability", "key": "p|2", "payload": {"source": "tarimorman.gov.tr", "consistency": {"tutarlı": 1, "tutarsız": 1}}, "sources": [], "recorded": "2026-12-02"},
+    ]
+    ctx = k.context(entries, ["wheat"], {"tarimorman.gov.tr"})
+    assert [r["kind"] for r in ctx["related"]] == ["öneri ve sonucu", "araştırma / saha denemesi"]
+    assert ctx["source_track_record"] == {"tarimorman.gov.tr": {"tutarlı": 3, "tutarsız": 1}}
+
+
+def test_store_appends_versions_and_latest(tmp_path):
+    pytest.importorskip("duckdb")
+    db = tmp_path / "r.duckdb"
+    base = k.from_curated("config/knowledge_entries.json")
+    first = k.store(db, base, "2026-12-06")
+    again = k.store(db, base, "2026-12-07")
+    assert first["added_versions"] == len(base) and again["added_versions"] == 0
+    changed = dict(base[0], payload=dict(base[0]["payload"], finding="güncellendi"))
+    changed = k.entry(changed["kind"], changed["key"], changed["payload"], changed["sources"])
+    assert k.store(db, [changed], "2026-12-08")["added_versions"] == 1
+    latest = {e["key"]: e for e in k.latest(db)}
+    assert latest[changed["key"]]["payload"]["finding"] == "güncellendi" and len(latest) == len(base)

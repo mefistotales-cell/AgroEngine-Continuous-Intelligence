@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "knowledge_entries.json",
+  "type": "object",
+  "required": [
+    "entries"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "key",
+          "payload"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "technology",
+              "policy",
+              "research",
+              "production_cost",
+              "investment",
+              "editor_correction",
+              "recommendation_outcome"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+            }
+          },
+          "origin": {
+            "enum": [
+              "curated",
+              "editor"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
