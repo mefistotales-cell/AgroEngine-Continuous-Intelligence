@@ -9,6 +9,9 @@ def run(output):
     news=json.loads((p/"news-report.json").read_text())
     outputs=json.loads((p/"outputs-report.json").read_text())
     discovery=json.loads((p/"discovery-report.json").read_text())
+    if (p/"extended-discovery.json").exists():
+        extended=json.loads((p/"extended-discovery.json").read_text())
+        discovery["sources"].update(extended["sources"])
     checks={}
     for name,s in base["sources"].items():checks[name]={"status":s["status"],"count":s.get("articles",len(s.get("observations",[])))}
     for s in news["sources"]:checks["rss:"+s["name"]]={"status":s["status"],"count":s.get("recent",0)}
