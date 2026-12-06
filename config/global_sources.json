@@ -1441,5 +1441,40 @@
     "feed_url": "https://www.gidatarim.com/feed/",
     "enabled": true,
     "discovery_method": "rss"
+  },
+  {
+    "name": "Ekonomi Gazetesi – Tarım süzgeci",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.ekonomigazetesi.com/",
+    "topics": [
+      "economics",
+      "policy",
+      "market",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ekonomigazetesi.com/rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "Anadolu Ajansı Ekonomi – Tarım süzgeci",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.aa.com.tr/",
+    "topics": [
+      "economics",
+      "policy",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
   }
 ]
