@@ -8,7 +8,7 @@ from app.category_map import normalize
 
 CALENDAR = Path(__file__).resolve().parents[1] / "config/fairs.json"
 # Genel fuar sözcükleri (normalize edilmiş metin). "expo" tam sözcük: "export" eşleşmez.
-GENERIC = r"\b(?:fuar\w*|expo|exhibition|trade show|farm show|agri show|feria\w*|feira\w*|fieldays|salon de l agriculture|salon international|landtechnik messe)\b"
+GENERIC = r"\b(?:fuar\w*|expo|exhibition|trade show|farm show|agri show|ferias?|feiras?|fieldays|salon de l agriculture|salon international|landtechnik messe)\b"
 
 
 def calendar():

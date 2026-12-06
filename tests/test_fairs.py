@@ -14,6 +14,8 @@ def test_generic_fair_words_but_not_export():
     assert detect({"title": "Wheat exports rise"}) is None
     assert detect({"title": "Export prices for cotton"}) is None
     assert detect({"title": "Pamuk üretimi yarıya indi"}) is None
+    assert detect({"title": "¿El lunes 7 de diciembre es feriado? Qué pasa con el agro"}) is None
+    assert detect({"title": "Feira agropecuária em Goiás"}) == {"id": None, "name": None}
 
 
 def test_upcoming_window_and_unverified_excluded():

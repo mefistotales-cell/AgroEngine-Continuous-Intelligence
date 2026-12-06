@@ -6,6 +6,9 @@ on:
       - 'scripts/operations_smoke.py'
       - '.github/workflows/operations-smoke.yml'
   workflow_dispatch:
+  schedule:
+    # Haftalık (Pazartesi, Türkiye saatiyle gece). Zamanlanmış çalışma yalnızca main üzerinde olur.
+    - cron: '7 2 * * 1'
 permissions:
   contents: read
 jobs:

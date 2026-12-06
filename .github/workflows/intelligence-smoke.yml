@@ -6,6 +6,9 @@ on:
       - 'scripts/intelligence_smoke.py'
       - '.github/workflows/intelligence-smoke.yml'
   workflow_dispatch:
+  schedule:
+    # Haftalık (Pazartesi, Türkiye saatiyle gece). Zamanlanmış çalışma yalnızca main üzerinde olur.
+    - cron: '41 1 * * 1'
 permissions:
   contents: read
 jobs:

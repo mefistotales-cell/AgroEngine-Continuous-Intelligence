@@ -7,6 +7,9 @@ on:
       - 'config/renovate-pilot.json'
       - '.github/workflows/provider-smoke.yml'
   workflow_dispatch:
+  schedule:
+    # Haftalık (Pazartesi, Türkiye saatiyle gece). Zamanlanmış çalışma yalnızca main üzerinde olur.
+    - cron: '19 2 * * 1'
 permissions:
   contents: read
 jobs:
