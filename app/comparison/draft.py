@@ -141,6 +141,10 @@ def run(output, reviewed_dir=None, provider=None):
             result = {"status": "blocked", "reason": str(e), "publishable": False}
         (out_dir / f"{c['gap_id']}.json").write_text(json.dumps({"brief": b, "draft": result}, ensure_ascii=False, indent=2))
         items.append({"gap_id": c["gap_id"], "category": b["category"], "seo_phrase": b["seo_phrase"], "status": result["status"]})
+        # Teşhis: taslak çıkmadıysa nedeni kayıtta görünsün (anahtar ya da alıntı içeriği yazılmaz).
+        if result["status"] != "editor_review":
+            print(json.dumps({"gap_id": c["gap_id"], "status": result["status"],
+                              "reason": result.get("reason"), "problems": result.get("problems")}, ensure_ascii=False))
     report = {"items": items, "publish_enabled": False}
     (p / "drafts-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"briefs": len(items), "drafts": sum(i["status"] == "editor_review" for i in items), "publish_enabled": False}))
