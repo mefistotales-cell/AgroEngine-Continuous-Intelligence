@@ -25,6 +25,7 @@ async def lightrag_test():
     import numpy as np
     from lightrag import LightRAG,QueryParam
     from lightrag.utils import EmbeddingFunc
+    from lightrag.kg.shared_storage import initialize_pipeline_status
     async def embedding(texts):
         return np.array([[1.0,float(len(t)%7+1),0.5,0.1] for t in texts],dtype=np.float32)
     async def model(prompt,system_prompt=None,history_messages=None,**kwargs):
@@ -33,6 +34,7 @@ async def lightrag_test():
         rag=LightRAG(working_dir=path,llm_model_func=model,embedding_func=EmbeddingFunc(embedding_dim=4,max_token_size=4096,func=embedding))
         await rag.initialize_storages()
         try:
+            await initialize_pipeline_status()
             await rag.ainsert("Synthetic agricultural research fixture about water efficiency.")
             result=await rag.aquery("water efficiency",param=QueryParam(mode="naive"))
             assert result
