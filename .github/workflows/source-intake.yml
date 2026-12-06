@@ -4,6 +4,8 @@ on:
     branches: [feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/memory_restore.py'
+      - 'tests/test_memory_restore.py'
       - 'app/research_memory.py'
       - 'tests/test_research_memory.py'
       - 'app/research_scoring.py'
@@ -28,6 +30,7 @@ on:
     - cron: '23 */4 * * *'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: source-intake-${{ github.ref }}
   cancel-in-progress: true
@@ -50,7 +53,17 @@ jobs:
       - run: python -m app.content_intake pilot-output
       - run: python -m app.corroboration pilot-output
       - run: python -m app.research_scoring pilot-output
+      - run: python -m app.memory_restore pilot-output
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python -m app.research_memory pilot-output
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name != 'pull_request'
+        with:
+          name: research-memory
+          path: pilot-output/research.duckdb
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,3 +75,4 @@ jobs:
             pilot-output/research-scoring.json
             pilot-output/memory-report.json
             pilot-output/research.duckdb
+            pilot-output/memory-restore.json
