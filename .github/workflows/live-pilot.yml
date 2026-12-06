@@ -23,6 +23,7 @@ jobs:
       - run: python -m app.extended_discovery pilot-output
       - run: python -m app.evidence_pilot pilot-output
       - run: python -m app.fulltext_pilot pilot-output
+      - run: python -m app.article_pilot pilot-output
       - run: python -m app.pilot_health pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
@@ -37,6 +38,9 @@ jobs:
             pilot-output/extended-discovery.json
             pilot-output/evidence-report.json
             pilot-output/fulltext-report.json
+            pilot-output/article-draft.md
+            pilot-output/article-draft.html
+            pilot-output/article-report.json
             pilot-output/research.duckdb
             pilot-output/pilot.sqlite3
             pilot-output/*.svg
