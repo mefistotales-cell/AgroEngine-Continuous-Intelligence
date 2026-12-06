@@ -4,6 +4,8 @@ on:
     branches: [feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/content_intake.py'
+      - 'tests/test_content_intake.py'
       - 'app/category_map.py'
       - 'app/site_memory.py'
       - 'tests/test_source_intake.py'
@@ -35,8 +37,11 @@ jobs:
           curl --fail --max-time 25 --max-filesize 8000000 https://www.cukurovadefteri.com/haber/icerik.json -o pilot-output/inventory.json
           python -c 'from app.site_memory import read_inventory; print(len(read_inventory("pilot-output/inventory.json")))'
       - run: python -m app.source_intake pilot-output
+      - run: python -m app.content_intake pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: source-intake
-          path: pilot-output/source-intake.json
+          path: |
+            pilot-output/source-intake.json
+            pilot-output/content-report.json
