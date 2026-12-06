@@ -1,0 +1,31 @@
+name: Intelligence engine smoke tests
+on:
+  push:
+    branches: [feature/live-pilot]
+    paths:
+      - 'scripts/intelligence_smoke.py'
+      - '.github/workflows/intelligence-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intelligence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'langgraph==0.6.11' 'litellm==1.80.0' 'plotly==6.3.1'
+      - run: python -m pip check
+      - run: python scripts/intelligence_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intelligence-smoke
+          path: |
+            intelligence-smoke.json
+            plotly-fixture.html

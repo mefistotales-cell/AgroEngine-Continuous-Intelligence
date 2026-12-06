@@ -10,9 +10,10 @@
       "production",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: TLS hostname mismatch"
   },
   {
     "name": "USDA ERS",
@@ -26,9 +27,10 @@
       "consumption",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "USDA NASS",
@@ -41,9 +43,10 @@
       "livestock",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.nass.usda.gov/rss/news.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "USDA FAS",
@@ -56,9 +59,10 @@
       "production",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: HTTP 403"
   },
   {
     "name": "Farmdoc",
@@ -71,9 +75,10 @@
       "economics",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://farmdocdaily.illinois.edu/feed",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Iowa State Extension",
@@ -87,9 +92,10 @@
       "feed",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Successful Farming",
@@ -104,9 +110,10 @@
       "finance",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "AgWeb",
@@ -121,9 +128,10 @@
       "finance",
       "machinery"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "Farm Progress",
@@ -136,9 +144,10 @@
       "machinery",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "Agri-Pulse",
@@ -151,9 +160,10 @@
       "finance",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Feedstuffs",
@@ -165,9 +175,10 @@
       "feed",
       "livestock"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "WATT Poultry",
@@ -180,9 +191,10 @@
       "livestock",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: HTTP 403"
   },
   {
     "name": "AgFunderNews",
@@ -194,9 +206,10 @@
       "technology",
       "finance"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "The Packer",
@@ -209,9 +222,10 @@
       "consumption",
       "trade"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.thepacker.com/index.rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Statistics Canada",
@@ -224,9 +238,10 @@
       "consumption",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Agriculture and Agri-Food Canada",
@@ -239,9 +254,10 @@
       "market",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Western Producer",
@@ -255,9 +271,10 @@
       "machinery",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: HTTP 403"
   },
   {
     "name": "RealAgriculture",
@@ -271,9 +288,10 @@
       "livestock",
       "machinery"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "Embrapa",
@@ -287,9 +305,10 @@
       "feed",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: timeout"
   },
   {
     "name": "CONAB",
@@ -302,9 +321,10 @@
       "market",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: TLS hostname mismatch"
   },
   {
     "name": "CEPEA",
@@ -317,9 +337,10 @@
       "economics",
       "livestock"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: redirect outside publisher"
   },
   {
     "name": "IBGE",
@@ -332,9 +353,10 @@
       "consumption",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: TLS certificate chain"
   },
   {
     "name": "Globo Rural",
@@ -348,9 +370,10 @@
       "market",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: invalid XML"
   },
   {
     "name": "Canal Rural",
@@ -364,9 +387,10 @@
       "machinery",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.canalrural.com.br/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Notícias Agrícolas",
@@ -379,9 +403,10 @@
       "trade",
       "production"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "INTA",
@@ -394,9 +419,10 @@
       "livestock",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: redirect outside publisher"
   },
   {
     "name": "Infocampo",
@@ -410,9 +436,10 @@
       "market",
       "machinery"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.infocampo.com.ar/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Agrofy News",
@@ -426,9 +453,10 @@
       "technology",
       "finance"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://news.agrofy.com.ar/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "ODEPA Chile",
@@ -442,9 +470,10 @@
       "trade",
       "consumption"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: redirect outside publisher"
   },
   {
     "name": "INIA Uruguay",
@@ -457,9 +486,10 @@
       "crops",
       "feed"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "EU Agri-food Data",
@@ -474,9 +504,10 @@
       "trade",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Eurostat",
@@ -489,9 +520,10 @@
       "consumption",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Wageningen",
@@ -505,9 +537,16 @@
       "technology",
       "feed"
     ],
-    "status": "candidate",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false
+    "enabled": true,
+    "sitemap_url": "https://www.wur.nl/sitemap.xml",
+    "sitemap_urls": [
+      "https://www.wur.nl/sitemap.xml",
+      "https://www.wur.nl/news-sitemap/sitemap.xml",
+      "https://www.wur.nl/news/sitemap.xml"
+    ],
+    "discovery_method": "news_sitemap"
   },
   {
     "name": "Teagasc",
@@ -521,9 +560,10 @@
       "economics",
       "crops"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "AHDB",
@@ -537,9 +577,10 @@
       "production",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Farmers Weekly",
@@ -553,9 +594,10 @@
       "finance",
       "machinery"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Agriland",
@@ -569,9 +611,10 @@
       "finance",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Dairy Global",
@@ -584,9 +627,10 @@
       "feed",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: redirect outside publisher"
   },
   {
     "name": "All About Feed",
@@ -599,9 +643,10 @@
       "technology",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: redirect outside publisher"
   },
   {
     "name": "Future Farming",
@@ -614,9 +659,10 @@
       "machinery",
       "crops"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Profi",
@@ -628,9 +674,10 @@
       "machinery",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "Agrarheute",
@@ -644,9 +691,10 @@
       "machinery",
       "finance"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "DLG",
@@ -659,9 +707,10 @@
       "technology",
       "crops"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "INRAE",
@@ -675,9 +724,10 @@
       "feed",
       "consumption"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Réussir",
@@ -691,9 +741,10 @@
       "market",
       "machinery"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.reussir.fr/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Terre-net",
@@ -706,9 +757,10 @@
       "machinery",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.terre-net.fr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Nieuwe Oogst",
@@ -722,9 +774,10 @@
       "policy",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Agrodigital",
@@ -738,9 +791,10 @@
       "market",
       "policy"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Agronotizie",
@@ -753,9 +807,10 @@
       "machinery",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: HTTP 403"
   },
   {
     "name": "TÜİK",
@@ -769,9 +824,10 @@
       "economics",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: redirect outside publisher"
   },
   {
     "name": "Tarım ve Orman Bakanlığı",
@@ -785,9 +841,10 @@
       "livestock",
       "production"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: disallowed homepage"
   },
   {
     "name": "TMO",
@@ -800,9 +857,10 @@
       "production",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: timeout"
   },
   {
     "name": "TCMB",
@@ -814,9 +872,10 @@
       "finance",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Ulusal Süt Konseyi",
@@ -829,9 +888,10 @@
       "market",
       "economics"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://ulusalsutkonseyi.org.tr/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "TÜSEDAD",
@@ -844,9 +904,10 @@
       "feed",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: invalid XML"
   },
   {
     "name": "TÜRİB",
@@ -858,9 +919,10 @@
       "market",
       "trade"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.turib.com.tr/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "TKDK",
@@ -873,9 +935,10 @@
       "policy",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Tarım Dünyası",
@@ -888,9 +951,10 @@
       "economics",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Çin Tarım Bakanlığı",
@@ -903,9 +967,10 @@
       "policy",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: DNS failure"
   },
   {
     "name": "Çin İstatistik Bürosu",
@@ -918,9 +983,10 @@
       "consumption",
       "market"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: DNS failure"
   },
   {
     "name": "MAFF Japan",
@@ -934,9 +1000,10 @@
       "market",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: DNS failure"
   },
   {
     "name": "ICAR India",
@@ -950,9 +1017,10 @@
       "technology",
       "feed"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: TLS hostname mismatch"
   },
   {
     "name": "The Hindu BusinessLine",
@@ -966,9 +1034,10 @@
       "trade",
       "crops"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.thehindubusinessline.com/feeder/default.rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "ILRI",
@@ -981,9 +1050,10 @@
       "feed",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Agbiz South Africa",
@@ -996,9 +1066,10 @@
       "finance",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: HTTP 404"
   },
   {
     "name": "Farmers Weekly South Africa",
@@ -1012,9 +1083,10 @@
       "machinery",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.farmersweekly.co.za/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "ICRAF",
@@ -1027,9 +1099,10 @@
       "technology",
       "production"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: redirect outside publisher"
   },
   {
     "name": "ABARES",
@@ -1043,9 +1116,10 @@
       "economics",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: timeout"
   },
   {
     "name": "CSIRO",
@@ -1058,9 +1132,10 @@
       "crops",
       "livestock"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: TLS unrecognized name"
   },
   {
     "name": "DairyNZ",
@@ -1073,9 +1148,10 @@
       "feed",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Dairy Australia",
@@ -1088,9 +1164,10 @@
       "market",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Meat & Livestock Australia",
@@ -1103,9 +1180,10 @@
       "market",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "no_feed_discovered"
   },
   {
     "name": "Farmonline",
@@ -1119,9 +1197,10 @@
       "market",
       "machinery"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Farmers Weekly NZ",
@@ -1135,9 +1214,10 @@
       "finance",
       "market"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.farmersweekly.co.nz/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "FAOSTAT",
@@ -1152,9 +1232,10 @@
       "trade",
       "inputs"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.fao.org/feeds/fao-newsroom-rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "AMIS",
@@ -1167,9 +1248,10 @@
       "production",
       "trade"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "robots: DNS failure"
   },
   {
     "name": "World Bank",
@@ -1182,9 +1264,10 @@
       "inputs",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "CGIAR",
@@ -1198,9 +1281,10 @@
       "technology",
       "feed"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "IFA",
@@ -1213,9 +1297,10 @@
       "market",
       "production"
     ],
-    "status": "candidate",
-    "feed_url": null,
-    "enabled": false
+    "status": "ok",
+    "feed_url": "https://www.fertilizer.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "AgriBusiness Global",
@@ -1228,9 +1313,10 @@
       "market",
       "technology"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "OpenAlex",
@@ -1243,9 +1329,10 @@
       "technology",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "sitemap_no_dated_news"
   },
   {
     "name": "Crossref",
@@ -1258,8 +1345,9 @@
       "technology",
       "economics"
     ],
-    "status": "candidate",
+    "status": "manual_review",
     "feed_url": null,
-    "enabled": false
+    "enabled": false,
+    "last_error": "failed: response too large"
   }
 ]

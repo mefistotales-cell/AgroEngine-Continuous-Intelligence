@@ -1,0 +1,52 @@
+name: Provider SDK and maintenance tests
+on:
+  push:
+    branches: [feature/live-pilot]
+    paths:
+      - 'scripts/provider_smoke.py'
+      - 'config/renovate-pilot.json'
+      - '.github/workflows/provider-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firecrawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'firecrawl-py>=4,<5'
+      - run: pip check
+      - run: python scripts/provider_smoke.py firecrawl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firecrawl-smoke
+          path: firecrawl-smoke.json
+  langfuse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LANGFUSE_TRACING_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'langfuse>=3,<4'
+      - run: pip check
+      - run: python scripts/provider_smoke.py langfuse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: langfuse-smoke
+          path: langfuse-smoke.json
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD/config:/config:ro" --entrypoint renovate-config-validator renovate/renovate:41 --strict /config/renovate-pilot.json

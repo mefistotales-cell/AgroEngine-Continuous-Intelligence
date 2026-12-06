@@ -1,0 +1,121 @@
+[
+  {
+    "engine": "DuckDB",
+    "level": "live_read",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47653842124",
+    "limitations": "Pilot archive on ephemeral CI"
+  },
+  {
+    "engine": "Openverse",
+    "level": "live_read",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47653972688",
+    "limitations": "Metadata only; no editorial approval"
+  },
+  {
+    "engine": "Crossref",
+    "level": "live_read",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47653972688",
+    "limitations": "Metadata only; no editorial approval"
+  },
+  {
+    "engine": "Crawl4AI",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655221723",
+    "limitations": "Local synthetic page"
+  },
+  {
+    "engine": "Playwright",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655221723",
+    "limitations": "Local synthetic page"
+  },
+  {
+    "engine": "LangGraph",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655298397",
+    "limitations": "Synthetic fixture"
+  },
+  {
+    "engine": "Plotly",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655298397",
+    "limitations": "Synthetic fixture"
+  },
+  {
+    "engine": "LiteLLM",
+    "level": "sdk",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655298397",
+    "limitations": "Mock response; no live provider"
+  },
+  {
+    "engine": "PostgreSQL",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655401241",
+    "limitations": "Ephemeral CI and synthetic vectors"
+  },
+  {
+    "engine": "Qdrant",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655401241",
+    "limitations": "Ephemeral CI and synthetic vectors"
+  },
+  {
+    "engine": "Temporal",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655774460",
+    "limitations": "Isolated test; LightRAG mock model and embeddings"
+  },
+  {
+    "engine": "Restic",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655774460",
+    "limitations": "Isolated test; LightRAG mock model and embeddings"
+  },
+  {
+    "engine": "Grafana",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655774460",
+    "limitations": "Isolated test; LightRAG mock model and embeddings"
+  },
+  {
+    "engine": "LightRAG",
+    "level": "fixture",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655774460",
+    "limitations": "Isolated test; LightRAG mock model and embeddings"
+  },
+  {
+    "engine": "Firecrawl",
+    "level": "sdk",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655920308",
+    "limitations": "No live provider connection"
+  },
+  {
+    "engine": "Langfuse",
+    "level": "sdk",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655920308",
+    "limitations": "No live provider connection"
+  },
+  {
+    "engine": "Renovate",
+    "level": "configuration",
+    "status": "success",
+    "run_url": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/runs/47655920308",
+    "limitations": "Config validation only; disabled"
+  }
+]
