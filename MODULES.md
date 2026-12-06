@@ -22,3 +22,5 @@ Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam env
 Dal kuralları: `docs/BRANCHING.md` (kalıcı dallar yalnızca `main` ve `data`; pilot iş akışları `main` üzerinde çalışır).
 
 Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kuralları: `.github/rulesets/`.
+
+`scripts/main_guard.py` + `.github/workflows/main-guard.yml`: main/data için yumuşak koruma (uyarı issue’su).

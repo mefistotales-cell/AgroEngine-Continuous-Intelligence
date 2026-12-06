@@ -17,6 +17,16 @@ Kurallar:
 4. Birleştirilmiş bir dal yanlışlıkla kalırsa silinir; içeriği PR geçmişinde durur ve PR sayfasından **Restore branch** ile geri getirilebilir.
 5. Eski bir daldan yeni iş başlatılmaz; her zaman güncel `main` temel alınır.
 
+## Yumuşak koruma (ücretsiz plan)
+
+GitHub ücretsiz planında özel depoda ruleset ve dal koruması açılamaz. Bu yüzden `.github/workflows/main-guard.yml` (`scripts/main_guard.py`) engellemez ama uyarır. `koruma-uyarisi` etiketli bir issue açar ya da açık olana yorum ekler. Uyarı durumları:
+- `main` dalına PR olmadan değişiklik yüklenmesi
+- `lint`, `tests` veya `intake` kontrolü başarısız ya da eksikken PR birleştirilmesi
+- `main` veya `data` dalına force push yapılması
+- `main` veya `data` dalının silinmesi
+
+Depo GitHub Pro'ya geçerse ya da herkese açık yapılırsa aşağıdaki ruleset'ler içe aktarılarak gerçek engelleme açılır.
+
 ## Depo koruma kuralları (GitHub ruleset)
 
 Kurallar `.github/rulesets/` altında JSON olarak tutulur. GitHub'da bir kez içe aktarılır:
@@ -31,4 +41,4 @@ Ek ayar: **Settings → General → Pull Requests → "Automatically delete head
 
 ## Pilot geçmişi
 
-`feature/live-pilot` dalındaki 64 özgün commit'in içeriği `main`'dedir (PR #4 ile; fark yalnızca sabitlenmiş Actions sürümleri). Dal silinmeden önce geçmişi korumak için GitHub'da **Releases → Draft a new release → Choose a tag** ile `archive/live-pilot-2026-12-06` etiketi `feature/live-pilot` dalının son commit'ine oluşturulur. Etiket kaldıkça commit'lerin tamamı erişilebilir.
+`feature/live-pilot` dalındaki 64 özgün commit'in içeriği `main`'dedir (PR #4 ile; fark yalnızca sabitlenmiş Actions sürümleri). Dal 6 Aralık 2026'da silindi. Commit geçmişi `archive/live-pilot-2026-12-06` etiketinde ("Pilot geçmişi arşivi" sürümü) korunuyor.
