@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "engine_candidates.json",
+  "type": "object",
+  "required": [
+    "status",
+    "automatic_install",
+    "automatic_promotion",
+    "candidates"
+  ],
+  "properties": {
+    "automatic_install": {
+      "const": false
+    },
+    "automatic_promotion": {
+      "const": false
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "capability",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+          }
+        }
+      }
+    }
+  }
+}
