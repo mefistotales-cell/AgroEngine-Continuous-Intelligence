@@ -951,10 +951,10 @@
       "economics",
       "market"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.tarimdunyasi.net/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Çin Tarım Bakanlığı",
@@ -1405,6 +1405,40 @@
     ],
     "status": "ok",
     "feed_url": "https://www.tarimturk.com.tr/rss/hayvancilik.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Tarımdan Haber",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.tarimdanhaber.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "policy",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tarimdanhaber.com/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Gıda Tarım",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.gidatarim.com/",
+    "topics": [
+      "crops",
+      "policy",
+      "economics",
+      "trade"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.gidatarim.com/feed/",
     "enabled": true,
     "discovery_method": "rss"
   }
