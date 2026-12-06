@@ -1,0 +1,75 @@
+{
+  "categories": [
+    "Tarım",
+    "Hayvancılık",
+    "Gübre",
+    "Zirai ilaç",
+    "Yem",
+    "Tarımsal kredi ve finansman",
+    "Tarım teknolojileri",
+    "Pazar ve pazarlama",
+    "İthalat ve ihracat",
+    "Tarım ekonomisi",
+    "Tarım politikaları ve destekler",
+    "Bilimsel araştırmalar ve AR-GE",
+    "Tarım makineleri",
+    "Enerji ve su yönetimi",
+    "Kooperatifçilik ve üretim modelleri"
+  ],
+  "priority_regions": [
+    "ABD",
+    "Güney Amerika",
+    "Avrupa",
+    "Türkiye"
+  ],
+  "regions": {
+    "ABD": [
+      "USDA",
+      "Iowa State University",
+      "Farm Progress"
+    ],
+    "Güney Amerika": [
+      "EMBRAPA",
+      "INTA"
+    ],
+    "Avrupa": [
+      "Wageningen University",
+      "AHDB",
+      "Teagasc",
+      "INRAE",
+      "DLG"
+    ],
+    "Türkiye": [
+      "TÜİK",
+      "Tarım ve Orman Bakanlığı",
+      "TMO"
+    ],
+    "Asya": [
+      "FAO Asia-Pacific"
+    ],
+    "Afrika": [
+      "FAO Africa"
+    ],
+    "Okyanusya": [
+      "DairyNZ",
+      "CSIRO"
+    ]
+  },
+  "windows_days": [
+    1,
+    7,
+    30,
+    365,
+    1825
+  ],
+  "timezone": "Europe/Istanbul",
+  "publish_enabled": false,
+  "weights": {
+    "turkey_fit": 25,
+    "cost_reduction": 25,
+    "farmer_benefit": 20,
+    "evidence": 15,
+    "innovation": 10,
+    "content_value": 5
+  }
+}
