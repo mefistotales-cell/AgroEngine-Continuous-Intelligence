@@ -39,12 +39,13 @@ def test_full_decision_support_chain(tmp_path):
     assert gap["turkey_value_check"] == "tutarlı" and not gap["weak_evidence"]
     assert gap["independence"].startswith("bağımsız değil") and gap["confidence"] == "orta"
 
-    # 3) Öneri kartı: altı soru, varsayılan hedef işaretli, sayı uydurulmamış
+    # 3) Öneri kartı: altı soru, koşula özel kaynaklı hedefler, maliyet uydurulmamış
     rec = recommend.run(out)
     card = rec["cards"][0]
     assert card["status"] == "taslak_öneri" and card["decision_support"]["total"] == 6
-    assert card["cost_range"] == "belirlenmedi" and card["pilot"]["success_target"]["default"]
-    assert any("ürüne ve koşula özel" in m for m in card["missing"])
+    goal = card["pilot"]["success_target"]
+    assert card["cost_range"] == "belirlenmedi" and not goal["default"] and len(goal["by_condition"]) >= 2
+    assert goal["review_status"] == "editör onayı bekliyor"
 
     # 4) Brif ve taslak: editör alıntısıyla, sahte model; kaynaksız sayı yok; yayın yok
     reviewed = out / "reviewed"

@@ -19,7 +19,8 @@
           "subject",
           "share",
           "rationale",
-          "source"
+          "source",
+          "condition"
         ],
         "properties": {
           "metric": {
@@ -43,6 +44,12 @@
           "source": {
             "type": "string",
             "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+          },
+          "review_status": {
+            "enum": [
+              "editör onayı bekliyor",
+              "onaylandı"
+            ]
           }
         }
       }

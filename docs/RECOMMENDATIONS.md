@@ -45,3 +45,6 @@ Her kart `decision_support` alanında altı soruyu sırayla cevaplar:
 | Başarısız olma ihtimali nedir? | Kanıt durumundan belirsizlik düzeyi (düşük/orta/yüksek) ve gerekçeleri; isteğe bağlı `failure_note` | Sayısal olasılık hiçbir zaman uydurulmaz |
 
 Makale taslağı da bu altı soruyu ayrı bölümler halinde işler. Kanıtı olmayan bir sorunun bölümünde "Bu soru için yeterli kanıt yok" yazılır ve gereken kanıt belirtilir.
+
+## Koşula özel pilot hedefleri (Aralık 2026)
+`config/pilot_targets.json` her ürün için birden çok koşul tutar (ör. Çukurova sulu / kuru buğday, ana ürün / ikinci ürün mısır). İlk giriş birincil hedeftir; kart `by_condition` altında tüm koşulların hedefini gösterir. Her girişte gerekçe ve kaynak zorunludur. Pay, Türkiye–referans ülke farkının pilotta kapatılması beklenen kısmıdır. Değerler Claude'un kaynaklara dayalı önerisidir; editör `review_status` değerini "onaylandı" yapana kadar kartta "editör onayı bekliyor" yazar.

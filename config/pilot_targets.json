@@ -1,4 +1,41 @@
 {
-  "note": "Ürüne ve koşula özel pilot hedefleri. share: Türkiye–referans ülke farkının pilotta kapatılması beklenen payı (0–1). Her hedef gerekçesi ve kaynağıyla girilir. Girilmeyen ürünlerde varsayılan kural (%25) 'varsayılan' etiketiyle kullanılır ve kartta eksik bilgi olarak görünür.",
-  "targets": []
+  "note": "Ürüne ve koşula özel pilot hedefleri. share: Türkiye–referans ülke farkının pilotta kapatılması beklenen payı (0–1). Her hedef gerekçesi ve kaynağıyla girilir. Girilmeyen ürünlerde varsayılan kural (%25) 'varsayılan' etiketiyle kullanılır ve kartta eksik bilgi olarak görünür. Değerler Claude'un kaynaklara dayalı önerisidir; review_status 'onaylandı' yapılana kadar editör onayı bekler.",
+  "targets": [
+    {
+      "metric": "crop_yield",
+      "subject": "wheat",
+      "condition": "Çukurova sulu buğday",
+      "share": 1,
+      "rationale": "Farkın tamamı: Adana'da sulu buğday 3482 kg/ha (Atar 2018, Tablo 2); İtalya referansı (2023: 3691,7 kg/ha) buna yalnızca %6 uzaklıkta. Akdeniz Bölgesi araştırma istasyonu verimi 4873 kg/ha (ICARDA 2011, Tablo 14), yani hedef ulaşılabilir aralıkta.",
+      "source": "https://doi.org/10.24925/turjaf.v6i10.1339-1346.1825",
+      "review_status": "editör onayı bekliyor"
+    },
+    {
+      "metric": "crop_yield",
+      "subject": "wheat",
+      "condition": "Çukurova kuru (yağışa dayalı) buğday",
+      "share": 0.5,
+      "rationale": "Farkın yarısı: Akdeniz Bölgesi'nde yağışa dayalı çiftçi verimi 2802, araştırma istasyonu verimi 4873 kg/ha (ICARDA 2011, Tablo 14); açık büyük ama verimi asıl yağış ve dağılımı sınırlıyor (Atar 2018), bu yüzden tek sezonda temkinli pay.",
+      "source": "https://mel.cgiar.org/reporting/downloadmelspace/hash/mt1BWySt/v/b29d105f25f0af372d467ab0671b31aa",
+      "review_status": "editör onayı bekliyor"
+    },
+    {
+      "metric": "crop_yield",
+      "subject": "maize",
+      "condition": "Çukurova ana ürün (birinci ürün) mısır",
+      "share": 1,
+      "rationale": "Farkın tamamı: Çukurova ana ürün çeşit denemelerinde en yüksek tane verimi 1831 kg/da (Akgün, IJEMAR 3(1)); İtalya referansı 1073 kg/da (FAOSTAT 2023: 10730,7 kg/ha) bu aralığın içinde.",
+      "source": "https://dergipark.org.tr/en/download/article-file/1161694",
+      "review_status": "editör onayı bekliyor"
+    },
+    {
+      "metric": "crop_yield",
+      "subject": "maize",
+      "condition": "Çukurova ikinci ürün mısır",
+      "share": 0.5,
+      "rationale": "Farkın yarısı: Çukurova ikinci ürün çeşit denemelerinde tane verimi 828,5–1012,5 kg/da (IJEMAR 2(2), 2019); farkın tamamı (1073 kg/da) deneme üst sınırını aşar, yarısı (≈1006 kg/da) deneme aralığında kalır.",
+      "source": "https://dergipark.org.tr/en/download/article-file/892911",
+      "review_status": "editör onayı bekliyor"
+    }
+  ]
 }
