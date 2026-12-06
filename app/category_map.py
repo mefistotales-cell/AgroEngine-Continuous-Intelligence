@@ -32,7 +32,7 @@ def classify(title,summary,region,source_topics=()):
         for term in terms:
             parts=normalize(term).split()
             def match(t,p):
-                return t==p or (len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","larindan","lerinden","indan","inden"))
+                return t==p or (p in ("kriz","eylem") and t.startswith(p) and t[len(p):] in ("i","in","e","de","den","ler","leri","lerin","lerde","lerden","ine","inde","inden","lerle","imiz","iniz")) or (p not in ("kriz","eylem") and ((len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","indan","inden"))))
             if any(all(match(t,p) for t,p in zip(tokens[i:i+len(parts)],parts)) for i in range(len(tokens)-len(parts)+1)):hits.append(term)
         if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
     return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
