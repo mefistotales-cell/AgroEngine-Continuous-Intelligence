@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "research.json",
+  "type": "object",
+  "required": [
+    "categories",
+    "priority_regions",
+    "regions",
+    "windows_days",
+    "timezone",
+    "publish_enabled",
+    "weights"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority_regions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ABD",
+          "Güney Amerika",
+          "Avrupa",
+          "Türkiye",
+          "Kanada",
+          "Asya",
+          "Afrika",
+          "Okyanusya",
+          "Dünya"
+        ]
+      }
+    },
+    "regions": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "ABD",
+          "Güney Amerika",
+          "Avrupa",
+          "Türkiye",
+          "Kanada",
+          "Asya",
+          "Afrika",
+          "Okyanusya",
+          "Dünya"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "windows_days": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "timezone": {
+      "const": "Europe/Istanbul"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    }
+  }
+}

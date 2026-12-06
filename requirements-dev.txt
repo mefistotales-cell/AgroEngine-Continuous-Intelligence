@@ -1,0 +1,5 @@
+# CI ve yerel geliştirme araçları (üretim bağımlılığı değildir)
+pytest==8.3.4
+pytest-cov==6.0.0
+jsonschema==4.23.0
+ruff==0.16.9

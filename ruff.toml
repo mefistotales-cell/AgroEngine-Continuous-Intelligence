@@ -1,0 +1,9 @@
+# Kalite kapısı (v8). Mevcut kodu yeniden biçimlendirmez; yeni hataları engeller.
+target-version = "py311"
+extend-exclude = ["data", "pilot-output"]
+
+[lint]
+# E9: sözdizimi hataları, F: pyflakes (tanımsız ad, yeniden tanımlama, kullanılmayan değişken...)
+select = ["E9", "F"]
+# Başlangıç borcu: mevcut kodda bulunan kurallar. Temizlendikçe bu listeden çıkarılır.
+ignore = ["F401", "F403", "F405"]
