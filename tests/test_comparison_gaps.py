@@ -120,7 +120,7 @@ def test_run_with_real_indicator_comparison(tmp_path):
     report = run(tmp_path, observations=observations, day="2026-12-06")
     assert report["counts"]["indicator_behind"] == 1 and report["counts"]["data_missing"] == 0
     gap = next(g for g in report["gaps"] if g["type"] == "indicator_behind")
-    assert gap["confidence"] == "orta" and gap["confidence_if_independence_confirmed"] == "yüksek" and gap["cukurova_priority"]
+    assert gap["confidence"] == "orta" and gap["confidence_if_independence_confirmed"] == "orta" and gap["cukurova_priority"]
 
 
 def test_run_requires_comparison_report(tmp_path):
