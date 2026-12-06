@@ -2,7 +2,7 @@
 from defusedxml import ElementTree as ET
 from urllib.parse import urljoin
 from app.research_network import intake
-from app.category_map import category
+from app.category_map import classify
 
 def local(tag):return tag.split("}")[-1]
 def value(node,key):
@@ -24,13 +24,13 @@ def parse(raw,source,day,date_value):
             stamp=date_value(value(news,"publication_date"))
             topic=source["topics"][0]
             item=intake(dict(url=loc,publisher=source["name"],title=value(news,"title"),published=stamp,region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
-            items.append({**item,"suggested_category":category(topic,source["region"]),"discovery_method":"news_sitemap"})
+            items.append({**item,**classify(item["title"],"",source["region"],source["topics"]),"discovery_method":"news_sitemap"})
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(items)>=30:break
     return items,children
 
 def discover(source,day,robots,hosts,fetch,allowed,date_value,agent):
-    declared=robots.site_maps() or []
+    declared=source.get("sitemap_urls") or ([source["sitemap_url"]] if source.get("sitemap_url") else robots.site_maps() or [])
     queue=list(dict.fromkeys(declared))[:3];seen=set();items=[];successful=[]
     while queue and len(seen)<4 and len(items)<30:
         url=queue.pop(0)
