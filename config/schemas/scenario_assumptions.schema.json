@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scenario_assumptions.json",
+  "type": "object",
+  "required": [
+    "assumptions"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "assumptions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{16}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cost",
+              "share",
+              "reduction",
+              "currency",
+              "unit",
+              "period",
+              "source"
+            ],
+            "properties": {
+              "cost": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "share": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "extra": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "reduction": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "low",
+                  "mid",
+                  "high"
+                ],
+                "properties": {
+                  "low": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d+)?$"
+                      }
+                    ]
+                  },
+                  "mid": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d+)?$"
+                      }
+                    ]
+                  },
+                  "high": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d+)?$"
+                      }
+                    ]
+                  }
+                }
+              },
+              "currency": {
+                "enum": [
+                  "TRY",
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^\\d{4}(-(Q[1-4]|0[1-9]|1[0-2]))?$"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+              }
+            }
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "baseline",
+              "target",
+              "unit",
+              "source"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "baseline": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+              }
+            }
+          },
+          "independence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "confirmed",
+              "note"
+            ],
+            "properties": {
+              "confirmed": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

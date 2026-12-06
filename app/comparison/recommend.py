@@ -6,13 +6,21 @@
     (policy.scenario; düşük/orta/yüksek). Varsayım yoksa alanlar "belirlenmedi" kalır.
   - Sorumlu kurumlar ve pilot şablonu konuya göre önerilir; sayı uydurulmaz.
 """
+import argparse
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 
 from app import policy
+from app.comparison.gaps import valid_source
 
 STATUS_READY = "taslak_öneri"
 STATUS_WEAK = "öneri için kanıt yetersiz"
+STATUS_NEEDS_TARGET = "taslak_öneri — sayısal hedef eksik"
+CURRENCIES = {"TRY", "USD", "EUR"}
+PERIOD = re.compile(r"^\d{4}(?:-(?:Q[1-4]|0[1-9]|1[0-2]))?$")
+GAP_CLOSE_SHARE = Decimal("0.25")  # gösterge eksiklerinde pilot hedefi: farkın %25'i kapanır
 NOT_SET = "belirlenmedi"
 
 # Konu → (ne yapılmalı, kimler). Şablon; editör somutlaştırır.
@@ -50,13 +58,53 @@ METRIC_PLAYBOOK = {
 }
 DEFAULT_PLAYBOOK = ("Eksikliğin nedenlerinin kaynaklarla ayrıştırılması ve uygulanabilir seçeneklerin çıkarılması",
                     ["Tarım ve Orman Bakanlığı", "ziraat fakültesi", "üretici örgütleri"])
-RISK_CHECKLIST = [
+GENERAL_RISKS = [
     "Dünyadaki örnek Türkiye'nin iklim, toprak ve işletme ölçeğine uyuyor mu?",
-    "Küçük üretici uygulamaya erişebilir mi, yoksa yalnızca büyük işletmeler mi yararlanır?",
-    "Bakım, yedek parça, uzman ve altyapı ihtiyacı karşılanabilir mi?",
-    "Kim kazanır, kim kaybeder? Tüketici fiyatı ve kamu bütçesi etkisi nedir?",
-    "Uygulama başka ülkelerde başarısız olduysa nedenleri nelerdir?",
+    "Kim kazanır, kim kaybeder? Küçük üretici, tüketici fiyatı ve kamu bütçesi etkisi nedir?",
 ]
+TOPIC_RISKS = {
+    "technology": ["Bakım, yedek parça ve teknik servis Çukurova'da bulunuyor mu?",
+                   "Veri ve bağlantı altyapısı (internet, GPS düzeltme sinyali) tarlada yeterli mi?",
+                   "Teknoloji tek bir tedarikçiye bağımlılık yaratıyor mu?"],
+    "machinery": ["Parsel büyüklüğü ve arazi eğimi makineye uygun mu?",
+                  "Ortak kullanımda sezon içi sıra ve bakım sorumluluğu nasıl çözülür?",
+                  "Makine kredisinin geri ödemesi ürün fiyatı düşerse çevrilebilir mi?"],
+    "policy": ["Mevzuat değişikliği hangi kurumun yetkisinde ve ne kadar sürer?",
+               "Destek bütçesi başka bir destek kaleminden mi kesilecek?",
+               "Uygulama denetlenebilir mi, kötüye kullanım riski nedir?"],
+    "inputs": ["Girdi azaltımı verim veya kaliteyi düşürür mü?",
+               "Kalıntı ve ihracat standartlarıyla uyumlu mu?",
+               "Girdi fiyatı kura bağlı mı; kur artışında hesap tutar mı?"],
+    "feed": ["Yerel yem kaynağı yıl boyu ve aynı kalitede bulunur mu?",
+             "Rasyon değişikliği süt verimini veya hayvan sağlığını etkiler mi?",
+             "Yem fiyatı ithalata ve kura ne kadar bağlı?"],
+    "finance": ["Faiz ve vade üreticinin nakit akışına (hasat dönemine) uyuyor mu?",
+                "Teminat şartları küçük üreticiyi dışarıda bırakıyor mu?",
+                "Kötü hasat yılında borç yapılandırma seçeneği var mı?"],
+    "science": ["Araştırma sonucu tek bir deneme alanına mı dayanıyor; tekrarlandı mı?",
+                "Deneme koşulları Çukurova iklim ve toprağına benziyor mu?",
+                "Çıkar çatışması (finansman kaynağı) var mı?"],
+    "production": ["Yöntem iş gücü ihtiyacını artırıyor mu; mevsimlik işçi bulunur mu?",
+                   "Su kullanımı havzanın su bütçesine uygun mu?",
+                   "Pazarda karşılığı var mı, fiyat farkı alınabiliyor mu?"],
+}
+METRIC_RISKS = {
+    "crop_yield": ["Verim farkının ne kadarı çeşitten, ne kadarı sulama ve gübrelemeden kaynaklanıyor?",
+                   "Verim artışı birim maliyeti düşürüyor mu, yoksa girdi maliyeti daha hızlı mı artıyor?"],
+    "milk_yield": ["Verim artışı hayvan sağlığı ve sürüde kalma süresini kısaltıyor mu?",
+                   "Çiğ süt fiyatı artan yem maliyetini karşılıyor mu?"],
+    "irrigation_share": ["Havzada ek sulama için su var mı?", "Elektrik maliyeti basınçlı sulamayı kârlı tutuyor mu?"],
+    "fertilizer_cost": ["Fiyat farkı kur kaynaklı mı, vergi ya da dağıtım kaynaklı mı?"],
+    "feed_cost": ["Fark ithal hammadde payından mı, aracı maliyetinden mi kaynaklanıyor?"],
+    "diesel_cost": ["Fark vergiden mi, tüketim miktarından mı kaynaklanıyor?"],
+}
+
+
+def risks(gap):
+    specific = METRIC_RISKS.get(gap.get("metric"), []) + TOPIC_RISKS.get(gap.get("topic"), [])
+    if not specific:
+        specific = ["Konuya özel risk soruları editörce eklenmeli."]
+    return GENERAL_RISKS + specific
 
 
 def playbook(gap):
@@ -66,26 +114,54 @@ def playbook(gap):
 
 
 def scenarios(assumptions):
-    """Editörün kaynaklı varsayımlarından düşük/orta/yüksek senaryo; varsayım yoksa None."""
+    """Editörün kaynaklı varsayımlarından düşük/orta/yüksek senaryo; varsayım yoksa None.
+
+    Zorunlu: cost, share, reduction{low,mid,high}, currency (TRY/USD/EUR), unit (ör. "kg", "da", "baş"),
+    period (YYYY, YYYY-QN veya YYYY-AA), source (doğrulanabilir https adresi).
+    """
     if not assumptions:
         return None
-    for key in ("cost", "share", "reduction", "source"):
+    for key in ("cost", "share", "reduction", "currency", "unit", "period", "source"):
         if key not in assumptions:
             raise ValueError("Senaryo varsayımı eksik: " + key)
-    if not str(assumptions["source"]).startswith("https://"):
-        raise ValueError("Senaryo varsayımı kaynak gerektirir")
+    if not valid_source(assumptions["source"]):
+        raise ValueError("Senaryo varsayımı geçerli bir kaynak gerektirir")
+    if assumptions["currency"] not in CURRENCIES:
+        raise ValueError("Para birimi TRY, USD veya EUR olmalı")
+    if not PERIOD.match(str(assumptions["period"])):
+        raise ValueError("Dönem YYYY, YYYY-QN veya YYYY-AA olmalı")
+    if not isinstance(assumptions["unit"], str) or not assumptions["unit"].strip():
+        raise ValueError("Birim gerekli")
     reduction = assumptions["reduction"]
     if not isinstance(reduction, dict) or set(reduction) != {"low", "mid", "high"}:
         raise ValueError("reduction: low/mid/high gerekli")
-    out = {level: policy.scenario(assumptions["cost"], assumptions["share"], reduction[level], assumptions.get("extra", 0))
-           for level in ("low", "mid", "high")}
-    return {"levels": out, "source": assumptions["source"], "label": "varsayım — gerçek tahmin değildir"}
+    unit = f"{assumptions['currency']}/{assumptions['unit']}"
+    levels = {}
+    for level in ("low", "mid", "high"):
+        result = policy.scenario(assumptions["cost"], assumptions["share"], reduction[level], assumptions.get("extra", 0))
+        levels[level] = {**result, "unit": unit, "currency": assumptions["currency"], "period": str(assumptions["period"])}
+    return {"levels": levels, "source": assumptions["source"], "currency": assumptions["currency"],
+            "unit": unit, "period": str(assumptions["period"]), "label": "varsayım — gerçek tahmin değildir"}
 
 
-def success_metric(gap):
-    if gap.get("metric"):
-        return f"{gap['metric']} göstergesinde Türkiye–dünya farkının pilot bölgede daralması (aynı birim, dönem ve yöntemle ölçülür)"
-    return "Pilot öncesi ve sonrası aynı yöntemle ölçülen verim, maliyet veya kayıp oranı; ölçüt editörce belirlenir"
+def target(gap, assumptions=None):
+    """Sayısal pilot hedefi. Gösterge eksiğinde kural: farkın %25'i kapanır. Diğerlerinde editör verir."""
+    if gap.get("type") == "indicator_behind" and gap.get("turkey_value") and gap.get("world_value"):
+        base, world = Decimal(gap["turkey_value"]), Decimal(gap["world_value"])
+        goal = base + (world - base) * GAP_CLOSE_SHARE
+        return {"metric": gap["metric"], "baseline": str(base), "target": format(goal.normalize(), "f"),
+                "unit": gap.get("unit"), "period": gap.get("period"),
+                "rule": "Türkiye–dünya farkının %25'i kapanır", "source": "gösterge karşılaştırması"}
+    given = (assumptions or {}).get("target")
+    if not given:
+        return None
+    for key in ("metric", "baseline", "target", "unit", "source"):
+        if key not in given:
+            raise ValueError("Hedef alanı eksik: " + key)
+    if not valid_source(given["source"]):
+        raise ValueError("Hedef geçerli bir kaynak gerektirir")
+    Decimal(str(given["baseline"])), Decimal(str(given["target"]))
+    return {k: str(given[k]) for k in ("metric", "baseline", "target", "unit", "source")} | {"rule": "editör hedefi"}
 
 
 def card(gap, assumptions=None):
@@ -96,26 +172,34 @@ def card(gap, assumptions=None):
     action, actors = playbook(gap)
     subjects = ", ".join(gap.get("subjects") or []) or NOT_SET
     region = "Çukurova (Adana, Mersin, Hatay, Osmaniye)" if gap.get("cukurova_priority") else NOT_SET
-    sim = scenarios(assumptions)
+    sim = scenarios((assumptions or {}).get("scenario"))
+    goal = target(gap, assumptions)
+    independence = (assumptions or {}).get("independence") or {}
+    confirmed = independence.get("confirmed") is True and bool(str(independence.get("note", "")).strip())
+    confidence = gap.get("confidence_if_independence_confirmed", gap["confidence"]) if confirmed else gap["confidence"]
     return {
         "gap_id": gap["id"],
-        "status": STATUS_READY,
+        "status": STATUS_READY if goal else STATUS_NEEDS_TARGET,
         "gap_title": gap["title"],
         "gap_type": gap["type"],
-        "confidence": gap["confidence"],
+        "confidence": confidence,
+        "independence": {"confirmed": confirmed, "note": independence.get("note") if confirmed else "editör doğrulamalı",
+                         "publishers": gap.get("evidence_publishers", [])},
         "what": action,
         "who": actors,
         "cost_range": sim["levels"] if sim else NOT_SET,
-        "expected_benefit": {level: v["net_saving"] for level, v in sim["levels"].items()} if sim else NOT_SET,
+        "expected_benefit": {lvl: {"value": v["net_saving"], "unit": v["unit"], "period": v["period"]}
+                             for lvl, v in sim["levels"].items()} if sim else NOT_SET,
         "scenario_source": sim["source"] if sim else None,
-        "risks_and_counterarguments": list(RISK_CHECKLIST),
+        "risks_and_counterarguments": risks(gap),
         "pilot": {
             "subject": subjects,
             "region": region,
             "participants": NOT_SET,
             "duration": "bir üretim sezonu (editör teyit eder)",
-            "success_metric": success_metric(gap),
+            "success_target": goal or NOT_SET,
         },
+        "missing": [] if goal else ["sayısal başarı hedefi (assumptions.target)"],
         "evidence": gap["evidence"],
         "assumption_label": "Taslak öneri: şablondan üretildi, kanıtlarla editör tarafından tamamlanır.",
         "requires_editor": True,
@@ -123,15 +207,30 @@ def card(gap, assumptions=None):
     }
 
 
+def load_assumptions(path):
+    """config/scenario_assumptions.json: {"assumptions": {gap_id: {"scenario", "target", "independence"}}}."""
+    if path is None:
+        return {}
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("assumptions"), dict):
+        raise ValueError("Varsayım dosyası {\"assumptions\": {...}} biçiminde olmalı")
+    return data["assumptions"]
+
+
 def run(output, assumptions=None):
-    """gaps-report.json → recommendations.json. assumptions: {gap_id: senaryo varsayımı}."""
+    """gaps-report.json → recommendations.json. assumptions: {gap_id: {"scenario", "target", "independence"}}."""
     p = Path(output)
     gaps_path = p / "gaps-report.json"
-    gaps = json.loads(gaps_path.read_text())["gaps"] if gaps_path.exists() else []
+    if not gaps_path.exists():
+        raise FileNotFoundError(f"Girdi dosyası yok: {gaps_path} (önce app.comparison.gaps çalıştırılmalı)")
+    data = json.loads(gaps_path.read_text())
+    if not isinstance(data.get("gaps"), list):
+        raise ValueError("gaps-report.json içinde 'gaps' listesi yok")
     assumptions = assumptions or {}
-    cards = [card(g, assumptions.get(g["id"])) for g in gaps if g.get("status") == "open"]
+    cards = [card(g, assumptions.get(g["id"])) for g in data["gaps"] if g.get("status") == "open"]
     report = {"cards": cards,
               "counts": {"ready": sum(c["status"] == STATUS_READY for c in cards),
+                         "needs_target": sum(c["status"] == STATUS_NEEDS_TARGET for c in cards),
                          "weak": sum(c["status"] == STATUS_WEAK for c in cards)},
               "publish_enabled": False}
     (p / "recommendations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
@@ -139,6 +238,13 @@ def run(output, assumptions=None):
     return report
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Eksiklerden taslak öneri kartları")
+    parser.add_argument("output", nargs="?", default="pilot-output")
+    parser.add_argument("--assumptions", help="Senaryo, hedef ve bağımsızlık varsayımları (JSON)")
+    args = parser.parse_args(argv)
+    return run(args.output, load_assumptions(args.assumptions))
+
+
 if __name__ == "__main__":
-    import sys
-    run(sys.argv[1] if len(sys.argv) > 1 else "pilot-output")
+    main()

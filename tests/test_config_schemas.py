@@ -5,7 +5,7 @@ import pytest
 
 jsonschema = pytest.importorskip("jsonschema")
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators", "fairs"]
+CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators", "fairs", "scenario_assumptions"]
 
 
 def load(path):
@@ -52,3 +52,14 @@ def test_fair_dates_ordered_and_ids_unique():
     for f in fairs:
         if f["next_start"]:
             assert f["next_start"] <= f["next_end"], f["id"]
+
+
+def test_scenario_assumptions_require_currency_period_source():
+    schema = load(ROOT / "config" / "schemas" / "scenario_assumptions.schema.json")
+    good = {"assumptions": {"0123456789abcdef": {"scenario": {"cost": 1000, "share": 40, "reduction": {"low": 5, "mid": 10, "high": 20},
+            "currency": "TRY", "unit": "da", "period": "2026", "source": "https://kaynak.example/x"}}}}
+    jsonschema.validate(good, schema)
+    bad = json.loads(json.dumps(good))
+    del bad["assumptions"]["0123456789abcdef"]["scenario"]["currency"]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, schema)

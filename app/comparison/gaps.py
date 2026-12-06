@@ -22,9 +22,45 @@ CUKUROVA = {"citrus", "cotton", "maize", "wheat", "peanut", "watermelon", "tomat
 BEHIND_THRESHOLD = Decimal("10")  # yüzde; daha küçük farklar eksik sayılmaz
 
 
-def domain(url):
-    host = (urlsplit(url).hostname or "").lower()
-    return host.removeprefix("www.")
+# İkinci düzey alan adları: "tarim.gov.tr" ile "bakanlik.gov.tr" ayrı yayıncıdır, "gov.tr" tek yayıncı sayılmaz.
+SECOND_LEVEL = {"com.tr", "gov.tr", "org.tr", "edu.tr", "net.tr", "gen.tr", "bel.tr", "av.tr", "k12.tr", "web.tr",
+                "co.uk", "org.uk", "gov.uk", "ac.uk", "com.br", "gov.br", "org.br", "com.ar", "gob.ar", "gob.es",
+                "com.au", "gov.au", "org.au", "co.nz", "govt.nz", "co.jp", "go.jp", "ac.jp", "com.cn", "gov.cn",
+                "co.za", "gov.za", "com.mx", "gob.mx"}
+
+
+def valid_source(url):
+    """Kaynak adresi: https, gerçek alan adı, kimlik bilgisi yok, standart port, IP veya yerel ad değil."""
+    if not isinstance(url, str) or url != url.strip() or any(c.isspace() for c in url):
+        return False
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    host = (u.hostname or "").lower()
+    if u.scheme != "https" or not host or u.username or u.password or port not in (None, 443):
+        return False
+    labels = host.split(".")
+    if len(labels) < 2 or not all(labels) or host == "localhost" or host.endswith(".localhost"):
+        return False
+    if all(part.isdigit() for part in labels) or ":" in host:  # IPv4 / IPv6
+        return False
+    if not labels[-1].isalpha() or len(labels[-1]) < 2:
+        return False
+    return True
+
+
+def publisher(url):
+    """Yayıncı kimliği: kayıtlı alan adı (alt alan adları aynı yayıncı sayılır)."""
+    labels = (urlsplit(url).hostname or "").lower().split(".")
+    if len(labels) >= 3 and ".".join(labels[-2:]) in SECOND_LEVEL:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+# Geriye uyumluluk: eski çağrılar yayıncı kimliğini kullanır.
+domain = publisher
 
 
 def gap_id(kind, key):
@@ -34,11 +70,14 @@ def gap_id(kind, key):
 def record(kind, key, title, evidence, confidence, subjects=(), topic=None, metric=None, extra=None):
     if kind not in TYPES:
         raise ValueError("Unknown gap type")
-    urls = sorted({u for u in evidence if isinstance(u, str) and u.startswith("https://")})
+    urls = sorted({u for u in evidence if valid_source(u)})
     if not urls:
         raise ValueError("Evidence required")
     subjects = sorted(set(subjects))
-    domains = sorted({domain(u) for u in urls})
+    publishers = sorted({publisher(u) for u in urls})
+    # Farklı yayıncı bağımsızlığı kanıtlamaz (aynı ajans haberi, aynı veri kaynağı, ortak sahiplik).
+    # Editör doğrulamadan "yüksek" güven verilmez.
+    capped = "orta" if confidence == "yüksek" else confidence
     result = {
         "id": gap_id(kind, key),
         "type": kind,
@@ -47,12 +86,15 @@ def record(kind, key, title, evidence, confidence, subjects=(), topic=None, metr
         "metric": metric,
         "subjects": subjects,
         "evidence": urls,
-        "evidence_domains": len(domains),
-        "confidence": confidence,
+        "evidence_publishers": publishers,
+        "evidence_domains": len(publishers),
+        "confidence": capped,
+        "confidence_if_independence_confirmed": confidence,
+        "independence": "editör doğrulamalı",
         # Üretici grubu kaynaktan açıkça okunmadıkça tahmin edilmez.
         "producer_groups": "belirlenmedi",
         "cukurova_priority": bool(set(subjects) & CUKUROVA),
-        "weak_evidence": len(domains) < 2,
+        "weak_evidence": len(publishers) < 2,
         "status": "open",
         "requires_editor": True,
         "publishable": False,
@@ -111,7 +153,9 @@ def indicator_gaps(comparisons, catalog):
         out.append(record("indicator_behind", key, title, evidence, confidence, [world["subject"]],
                           metric=world["metric"],
                           extra={"percent_difference": str(diff), "comparison_world_region": world["region"],
-                                 "period": world["period"]}))
+                                 "period": world["period"], "turkey_value": str(turkey["value"]),
+                                 "world_value": str(world["value"]), "unit": world["unit"],
+                                 "direction": spec["direction"]}))
     return out
 
 
@@ -147,9 +191,10 @@ def merge(existing, found, day):
             continue
         if old.get("status") == "closed":
             continue
-        evidence = sorted(set(old["evidence"]) | set(g["evidence"]))
-        domains = len({domain(u) for u in evidence})
-        old.update(evidence=evidence, evidence_domains=domains, weak_evidence=domains < 2, last_seen=day)
+        evidence = sorted(u for u in set(old["evidence"]) | set(g["evidence"]) if valid_source(u))
+        publishers = sorted({publisher(u) for u in evidence})
+        old.update(evidence=evidence, evidence_publishers=publishers, evidence_domains=len(publishers),
+                   weak_evidence=len(publishers) < 2, last_seen=day)
         rank = {"düşük": 0, "orta": 1, "yüksek": 2}
         if rank[g["confidence"]] > rank[old["confidence"]]:
             old["confidence"] = g["confidence"]
@@ -164,7 +209,9 @@ def run(output, observations=None, existing=None, day=None):
     catalog = {r["id"]: r for r in json.loads((Path(__file__).resolve().parents[2] / "config/indicators.json").read_text())["indicators"]}
     intake = json.loads((p / "source-intake.json").read_text())
     report_path = p / "comparison-report.json"
-    comparisons = json.loads(report_path.read_text())["matches"] if report_path.exists() else []
+    if not report_path.exists():
+        raise FileNotFoundError(f"Girdi dosyası yok: {report_path} (önce app.comparison.match çalıştırılmalı)")
+    comparisons = json.loads(report_path.read_text())["matches"]
     observations = observations or []
     found = practice_gaps(comparisons, intake["candidates"]) + data_gaps(observations, catalog)
     if observations:
@@ -178,7 +225,7 @@ def run(output, observations=None, existing=None, day=None):
     gaps = merge(existing or [], found, day)
     report = {"date": day, "gaps": gaps,
               "counts": {k: sum(g["type"] == k for g in gaps) for k in TYPES},
-              "comparison_available": report_path.exists(), "publish_enabled": False}
+              "publish_enabled": False}
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"gaps": len(gaps), **report["counts"], "publish_enabled": False}))
     return report

@@ -53,7 +53,10 @@ def test_indicator_gap_direction_and_threshold():
     world = obs("Fransa", 700, source="https://ec.europa.eu/x")
     turkey = obs("Türkiye", 300, source="https://data.tuik.gov.tr/y")
     gaps = indicator_gaps([pair(world, turkey, "-57.14")], CATALOG)
-    assert len(gaps) == 1 and gaps[0]["confidence"] == "yüksek" and gaps[0]["type"] == "indicator_behind"
+    # Farklı kurum alan adı bağımsızlığı kanıtlamaz: editör doğrulayana kadar en çok "orta".
+    assert len(gaps) == 1 and gaps[0]["confidence"] == "orta" and gaps[0]["type"] == "indicator_behind"
+    assert gaps[0]["confidence_if_independence_confirmed"] == "yüksek" and gaps[0]["independence"] == "editör doğrulamalı"
+    assert gaps[0]["turkey_value"] == "300" and gaps[0]["world_value"] == "700" and gaps[0]["unit"] == "kg/da"
     # Küçük fark eksik sayılmaz.
     assert indicator_gaps([pair(world, turkey, "-5")], CATALOG) == []
     # Türkiye önde: eksik yok.
@@ -109,6 +112,7 @@ def test_run_writes_report(tmp_path):
 def test_run_with_real_indicator_comparison(tmp_path):
     pytest.importorskip("duckdb")
     (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
+    (tmp_path / "comparison-report.json").write_text(json.dumps({"matches": []}))
     base = dict(metric="crop_yield", unit="kg/da", period="2025", method="harvested area",
                 source_record="table 1", subject="wheat")
     observations = [dict(base, region="Fransa", value=700, source="https://ec.europa.eu/eurostat/x"),
@@ -116,4 +120,10 @@ def test_run_with_real_indicator_comparison(tmp_path):
     report = run(tmp_path, observations=observations, day="2026-12-06")
     assert report["counts"]["indicator_behind"] == 1 and report["counts"]["data_missing"] == 0
     gap = next(g for g in report["gaps"] if g["type"] == "indicator_behind")
-    assert gap["confidence"] == "yüksek" and gap["cukurova_priority"]
+    assert gap["confidence"] == "orta" and gap["confidence_if_independence_confirmed"] == "yüksek" and gap["cukurova_priority"]
+
+
+def test_run_requires_comparison_report(tmp_path):
+    (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
+    with pytest.raises(FileNotFoundError):
+        run(tmp_path, day="2026-12-06")
