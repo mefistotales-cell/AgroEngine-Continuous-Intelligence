@@ -26,7 +26,7 @@ on:
       - '.github/workflows/source-intake.yml'
       - 'requirements.txt'
   pull_request:
-    branches: [feature/live-pilot]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '23 */4 * * *'
@@ -35,7 +35,7 @@ permissions:
   actions: read
 concurrency:
   group: source-intake-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   intake:
     runs-on: ubuntu-latest
@@ -56,17 +56,25 @@ jobs:
       - run: python -m app.corroboration pilot-output
       - run: python -m app.research_scoring pilot-output
       - run: python -m app.seo_preview pilot-output
-      - run: python -m app.memory_restore pilot-output
-        if: github.event_name != 'pull_request'
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: memory-data
+          persist-credentials: false
+      - name: Restore durable archive
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f memory-data/archive/research.duckdb ]; then
+            cp memory-data/archive/research.duckdb pilot-output/research.duckdb
+            python -c 'import duckdb; c=duckdb.connect("pilot-output/research.duckdb",read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}; c.close()'
+            echo '{"status":"restored_from_data_branch"}' > pilot-output/memory-restore.json
+          elif [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            python -m app.memory_restore pilot-output
+          else
+            echo '{"status":"no_data_archive_read_only_pr"}' > pilot-output/memory-restore.json
+          fi
       - run: python -m app.research_memory pilot-output
-      - uses: actions/upload-artifact@v4
-        if: success() && github.event_name != 'pull_request'
-        with:
-          name: research-memory
-          path: pilot-output/research.duckdb
-          retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -80,3 +88,55 @@ jobs:
             pilot-output/memory-report.json
             pilot-output/research.duckdb
             pilot-output/memory-restore.json
+  persist-memory:
+    needs: intake
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/source-intake-categories')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: agroengine-durable-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: memory-data
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-intake
+          path: incoming
+      - name: Merge research versions without overwriting previous data
+        run: |
+          python -m pip install 'duckdb==1.4.1'
+          mkdir -p memory-data/archive
+          python - <<'PY'
+          import duckdb
+          from pathlib import Path
+          incoming=Path('incoming/research.duckdb').resolve()
+          dest=Path('memory-data/archive/research.duckdb')
+          if not incoming.is_file():
+              raise RuntimeError('Missing archive')
+          if not dest.exists():
+              import shutil
+              shutil.copyfile(incoming,dest)
+          else:
+              c=duckdb.connect(str(dest))
+              c.execute("ATTACH 'incoming/research.duckdb' AS incoming (READ_ONLY)")
+              c.execute("BEGIN")
+              for table in ('intake_versions','intake_sightings'):
+                  c.execute(f"INSERT OR IGNORE INTO {table} SELECT * FROM incoming.{table}")
+              c.execute("COMMIT")
+              c.close()
+          if dest.stat().st_size > 90_000_000:
+              raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
+          PY
+          cd memory-data
+          git config user.name 'agroengine-memory[bot]'
+          git config user.email 'agroengine-memory@users.noreply.github.com'
+          git add archive/research.duckdb
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive research run ${GITHUB_RUN_ID}"
+            git push origin HEAD:refs/heads/data
+          fi
