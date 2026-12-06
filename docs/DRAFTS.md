@@ -1,0 +1,20 @@
+# V9 E — Makale taslağı
+
+`app/comparison/draft.py`, hazır öneri kartlarından (`recommendations.json`) yazı brifi, editörün incelediği alıntılar varsa da model taslağı üretir. Yayın yoktur.
+
+    python -m app.comparison.draft pilot-output --reviewed klasör/
+
+## Brif (`drafts/<eksik-id>.json` → `brief`)
+- **Kategori:** Uygulama eksiği → Dünyadan, gösterge farkı → Sorunlar, veri boşluğu → Araştırma.
+- **Bölümler:** Dünyada ne oluyor, Türkiye'de durum, Fark ve nedenleri, Türkiye için öneriler, Riskler ve karşı görüşler, Kaynaklar.
+- **SEO arama ifadesi:** Türkçe ürün + konu veya gösterge + "Türkiye" (ör. "buğday verim Türkiye"). Başlıkta ana sözcük (ürün) geçmek zorunda.
+- **İzinli olgular:** Eksik başlığı ve gösterge değerleri, kaynaklarıyla birlikte.
+- **Öneri ve riskler:** Öneri kartından aktarılır, "taslak öneri" etiketiyle.
+
+## Model taslağı kapıları
+1. Yalnızca "taslak_öneri" durumundaki kartlardan brif üretilir. Zayıf kanıtlı ya da hedefsiz kartlardan brif çıkmaz.
+2. Editörün incelediği alıntılar `--reviewed` klasöründe `<eksik-id>.json` olarak bulunmalı: `{"review_status": "reviewed", "sources": [{"url", "excerpt"}]}`. RSS başlığı yeterli değildir.
+3. Alıntılar, eksiğin kanıtlarından en az iki yayıncıyı kapsamalıdır.
+4. Model anahtarı (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`) tanımlı değilse taslak "blocked" olur, brif yine üretilir.
+5. Model çıktısı denetlenir. Brifteki bütün bölümler ve en az bir kaynak atfı (`[1]`) olmalı. Taslaktaki her sayı brifte veya alıntılarda geçmeli. SEO başlığı ana sözcüğü içermeli. Bunlardan biri tutmazsa taslak "rejected" olur ve sorunlar listelenir.
+6. Geçen taslak `editor_review` durumundadır. Siteye ancak editör onayıyla, mevcut yayın sözleşmesi (`yayin/YAYIN.md`) üzerinden eklenir.

@@ -1,0 +1,157 @@
+"""V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı.
+
+Akış: öneri kartı (hazır) + eksik → yazı brifi (taslak planı, SEO anahtar ifadesi, izinli olgular)
+      → editörün incelediği kaynak alıntıları varsa model taslağı → editör onayı. Yayın yoktur.
+
+Kapılar:
+  - Yalnızca "taslak_öneri" durumundaki kartlardan brif üretilir (zayıf kanıt / hedefsiz kart olmaz).
+  - Model taslağı için editörün incelediği alıntılar gerekir (RSS başlığı yetmez) ve bu alıntılar
+    eksiğin kanıtlarından en az iki yayıncıyı kapsamalıdır.
+  - Taslaktaki her sayı brifte ya da kaynak alıntılarında geçmelidir; geçmiyorsa taslak reddedilir.
+  - Taslak, brifteki bölüm başlıklarının hepsini ve en az bir kaynak atfını ([1] gibi) içermelidir.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+from app import model_draft
+from app.comparison.gaps import publisher, valid_source
+from app.comparison.recommend import STATUS_READY
+
+CATEGORY_BY_TYPE = {"practice_absent": "dunyadan", "indicator_behind": "sorunlar", "data_missing": "arastirma"}
+PRODUCT_TR = {"wheat": "buğday", "maize": "mısır", "cotton": "pamuk", "soy": "soya", "cattle": "sığır", "dairy": "süt",
+              "sheep": "koyun", "poultry": "tavuk", "citrus": "narenciye", "rice": "çeltik", "barley": "arpa",
+              "sunflower": "ayçiçeği", "tomato": "domates", "pepper": "biber", "watermelon": "karpuz", "potato": "patates",
+              "peanut": "yer fıstığı", "olive": "zeytin", "grape": "üzüm", "banana": "muz", "avocado": "avokado",
+              "goat": "keçi", "honey": "bal"}
+TOPIC_TR = {"technology": "tarım teknolojisi", "machinery": "tarım makinesi", "policy": "tarım politikası",
+            "inputs": "gübre ve ilaç", "feed": "yem", "finance": "tarım kredisi", "science": "tarım araştırması",
+            "production": "üretim yöntemi"}
+METRIC_TR = {"crop_yield": "verim", "milk_yield": "süt verimi", "irrigation_share": "sulama",
+             "fertilizer_cost": "gübre maliyeti", "feed_cost": "yem maliyeti", "diesel_cost": "mazot maliyeti",
+             "producer_price": "üretici fiyatı", "mechanization": "mekanizasyon"}
+OUTLINE = ["Dünyada ne oluyor", "Türkiye'de durum", "Fark ve nedenleri", "Türkiye için öneriler",
+           "Riskler ve karşı görüşler", "Kaynaklar"]
+NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def seo_phrase(gap):
+    """Arama ifadesi tohumu: ürün + konu/gösterge + Türkiye. Sayı içermez; model başlığı bundan kurar."""
+    products = [PRODUCT_TR.get(s, s) for s in gap.get("subjects") or []]
+    theme = METRIC_TR.get(gap.get("metric")) or TOPIC_TR.get(gap.get("topic")) or "tarım"
+    return " ".join([*products[:2], theme, "Türkiye"]).strip()
+
+
+def brief(card, gap):
+    if card.get("status") != STATUS_READY:
+        raise ValueError("Yalnızca hazır öneri kartından brif üretilir: " + str(card.get("status")))
+    if card["gap_id"] != gap["id"]:
+        raise ValueError("Kart ve eksik eşleşmiyor")
+    facts = [{"text": gap["title"], "sources": gap["evidence"]}]
+    if gap.get("type") == "indicator_behind":
+        facts.append({"text": f"Türkiye {gap['turkey_value']} {gap['unit']}, {gap['comparison_world_region']} "
+                              f"{gap['world_value']} {gap['unit']} ({gap['period']})", "sources": gap["evidence"]})
+    goal = card["pilot"]["success_target"]
+    return {
+        "gap_id": gap["id"],
+        "category": CATEGORY_BY_TYPE[gap["type"]],
+        "seo_phrase": seo_phrase(gap),
+        # Başlıkta mutlaka geçmesi gereken ana sözcük: ürün varsa ürün, yoksa konu.
+        "seo_required": seo_phrase(gap).split()[0] if gap.get("subjects") else seo_phrase(gap).removesuffix(" Türkiye"),
+        "outline": OUTLINE,
+        "facts": facts,
+        "recommendation": {"what": card["what"], "who": card["who"], "pilot_target": goal,
+                           "label": "taslak öneri — editör onayı gerekir"},
+        "risks": card["risks_and_counterarguments"],
+        "confidence": card["confidence"],
+        "independence_confirmed": card["independence"]["confirmed"],
+        "required_sources": gap["evidence"],
+        "publishable": False,
+    }
+
+
+def numbers(text):
+    return {n.replace(",", ".") for n in NUMBER.findall(text or "")}
+
+
+def check_draft(result, brief_doc, evidence):
+    """Model çıktısını brife ve alıntılara karşı denetler; sorun listesi döner."""
+    problems = []
+    draft = result.get("draft", "")
+    flat = draft.replace("’", "'").lower()
+    for heading in brief_doc["outline"]:
+        if heading.replace("’", "'").lower() not in flat:
+            problems.append("Eksik bölüm: " + heading)
+    if not re.search(r"\[\d+\]", draft):
+        problems.append("Kaynak atfı yok")
+    allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
+    # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
+    body = re.sub(r"\[\d+\]", "", draft)
+    unsourced = sorted(n for n in numbers(body) if n not in allowed)
+    if unsourced:
+        problems.append("Kaynaksız sayı: " + ", ".join(unsourced[:10]))
+    required = brief_doc["seo_required"].lower()
+    if required not in result.get("seo_title", "").lower():
+        problems.append(f"SEO başlığı ana sözcüğü içermiyor: {brief_doc['seo_required']}")
+    return problems
+
+
+def draft(brief_doc, evidence, provider=None):
+    """Editörün incelediği alıntılarla model taslağı. Kapılar geçilmezse 'blocked' döner."""
+    if not evidence or evidence.get("review_status") != "reviewed":
+        return {"status": "blocked", "reason": "Editörün incelediği kaynak alıntıları yok", "publishable": False}
+    urls = [s.get("url") for s in evidence.get("sources", [])]
+    if not all(valid_source(u) for u in urls):
+        raise ValueError("Geçersiz kaynak adresi")
+    covered = {publisher(u) for u in urls} & {publisher(u) for u in brief_doc["required_sources"]}
+    if len(covered) < 2:
+        return {"status": "blocked", "reason": "Alıntılar eksiğin kanıtlarından en az iki yayıncıyı kapsamalı",
+                "publishable": False}
+    payload_evidence = {**evidence, "category": brief_doc["category"]}
+    result = model_draft.generate(payload_evidence, provider, brief=brief_doc)
+    problems = check_draft(result, brief_doc, evidence)
+    if problems:
+        return {"status": "rejected", "problems": problems, "publishable": False}
+    return {**result, "gap_id": brief_doc["gap_id"], "checks": "geçti", "publishable": False}
+
+
+def run(output, reviewed_dir=None, provider=None):
+    p = Path(output)
+    for name in ("gaps-report.json", "recommendations.json"):
+        if not (p / name).exists():
+            raise FileNotFoundError(f"Girdi dosyası yok: {p / name}")
+    gaps = {g["id"]: g for g in json.loads((p / "gaps-report.json").read_text())["gaps"]}
+    cards = json.loads((p / "recommendations.json").read_text())["cards"]
+    reviewed = Path(reviewed_dir) if reviewed_dir else None
+    out_dir = p / "drafts"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    items = []
+    for c in cards:
+        if c.get("status") != STATUS_READY or c["gap_id"] not in gaps:
+            continue
+        b = brief(c, gaps[c["gap_id"]])
+        evidence_path = reviewed / f"{c['gap_id']}.json" if reviewed else None
+        evidence = json.loads(evidence_path.read_text()) if evidence_path and evidence_path.exists() else None
+        try:
+            result = draft(b, evidence, provider)
+        except RuntimeError as e:  # model anahtarı tanımlı değil
+            result = {"status": "blocked", "reason": str(e), "publishable": False}
+        (out_dir / f"{c['gap_id']}.json").write_text(json.dumps({"brief": b, "draft": result}, ensure_ascii=False, indent=2))
+        items.append({"gap_id": c["gap_id"], "category": b["category"], "seo_phrase": b["seo_phrase"], "status": result["status"]})
+    report = {"items": items, "publish_enabled": False}
+    (p / "drafts-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"briefs": len(items), "drafts": sum(i["status"] == "editor_review" for i in items), "publish_enabled": False}))
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Öneri kartlarından yazı brifi ve editör incelemeli taslak")
+    parser.add_argument("output", nargs="?", default="pilot-output")
+    parser.add_argument("--reviewed", help="Editörün incelediği alıntılar: <eksik-id>.json dosyalarının klasörü")
+    args = parser.parse_args(argv)
+    return run(args.output, args.reviewed)
+
+
+if __name__ == "__main__":
+    main()
