@@ -1,0 +1,445 @@
+{
+  "status": "source_discovery_catalog_not_verified_series",
+  "indicators": [
+    {
+      "id": "crop_yield",
+      "label": "Bitkisel verim",
+      "unit": "kg/da",
+      "direction": "higher",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        },
+        {
+          "name": "TMO",
+          "url": "https://www.tmo.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "fertilizer_cost",
+      "label": "Gübre maliyeti",
+      "unit": "TRY/kg",
+      "direction": "lower",
+      "frequency": "monthly",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        },
+        {
+          "name": "TZOB",
+          "url": "https://www.tzob.org.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "feed_cost",
+      "label": "Yem maliyeti",
+      "unit": "TRY/kg",
+      "direction": "lower",
+      "frequency": "monthly",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        },
+        {
+          "name": "TZOB",
+          "url": "https://www.tzob.org.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "diesel_cost",
+      "label": "Mazot maliyeti",
+      "unit": "TRY/L",
+      "direction": "lower",
+      "frequency": "monthly",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        },
+        {
+          "name": "TZOB",
+          "url": "https://www.tzob.org.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "producer_price",
+      "label": "Üretici fiyatı",
+      "unit": "TRY/kg",
+      "direction": "context",
+      "frequency": "monthly",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        },
+        {
+          "name": "TMO",
+          "url": "https://www.tmo.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "support_per_farmer",
+      "label": "Çiftçi başına destek",
+      "unit": "TRY/farmer",
+      "direction": "context",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "irrigation_share",
+      "label": "Sulama oranı",
+      "unit": "%",
+      "direction": "higher",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "mechanization",
+      "label": "Mekanizasyon",
+      "unit": "tractors/1000ha",
+      "direction": "context",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "cooperative_share",
+      "label": "Kooperatifleşme oranı",
+      "unit": "%",
+      "direction": "context",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "export_volume",
+      "label": "İhracat miktarı",
+      "unit": "kg",
+      "direction": "context",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "export_value",
+      "label": "İhracat değeri",
+      "unit": "USD",
+      "direction": "context",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    },
+    {
+      "id": "milk_yield",
+      "label": "İnek başına süt verimi",
+      "unit": "kg/cow/year",
+      "direction": "higher",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://data.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        },
+        {
+          "name": "USDA",
+          "url": "https://www.usda.gov/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "OECD",
+          "url": "https://www.oecd.org/"
+        }
+      ]
+    }
+  ]
+}
