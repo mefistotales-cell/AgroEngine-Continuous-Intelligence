@@ -4,7 +4,6 @@ import re
 from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlsplit
-import duckdb
 from app.category_map import normalize, classify_topic
 from app.site_memory import BASE, canonical, read_inventory
 
@@ -94,6 +93,7 @@ def match(world, turkey_sources=(), site_rows=(), previous_articles=()):
 
 def archive_rows(db_path):
     """Read all stored evidence versions, newest sightings first; never mutate DuckDB."""
+    import duckdb
     with closing(duckdb.connect(str(db_path),read_only=True)) as db:
         if "intake_versions" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
