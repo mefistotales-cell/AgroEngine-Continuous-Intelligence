@@ -15,7 +15,13 @@ def canonical(s):
 
 def similarity(a,b):
     x,y=tokens(a),tokens(b)
-    return len(x&y)/max(1,len(x|y))
+    exact=len(x&y)/max(1,len(x|y))
+    def grams(words):
+        return {w[i:i+3] for w in words if len(w)>=3 for i in range(len(w)-2)}
+    gx,gy=grams(x),grams(y)
+    fuzzy=2*len(gx&gy)/max(1,len(gx)+len(gy))
+    # Only a review signal; never automatically delete an article.
+    return max(exact,0.85*fuzzy)
 
 def read_inventory(path):
     d=json.loads(Path(path).read_text())
