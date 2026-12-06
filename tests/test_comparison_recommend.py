@@ -84,7 +84,9 @@ def test_topic_specific_risks_differ():
 
 
 # 5 — Sayısal pilot hedefi
-def test_indicator_gap_gets_numeric_target():
+def test_indicator_gap_gets_numeric_target(monkeypatch):
+    from app.comparison import recommend
+    monkeypatch.setattr(recommend, "pilot_target_specs", lambda gap: [])
     goal = target(indicator_gap())
     assert goal["baseline"] == "300" and goal["target"] == "400" and goal["unit"] == "kg/da"
     assert card(indicator_gap())["status"] == STATUS_READY
@@ -143,12 +145,25 @@ def test_run_skips_closed(tmp_path):
 
 def test_default_pilot_target_flagged_and_product_specific_target_used(tmp_path, monkeypatch):
     from app.comparison import recommend
+    monkeypatch.setattr(recommend, "pilot_target_specs", lambda gap: [])
     g = indicator_gap()
     goal = recommend.target(g)
     assert goal["default"] and goal["target"] == "400" and "varsayılan" in goal["rule"]
     assert any("ürüne ve koşula özel pilot hedefi" in m for m in card(g)["missing"])
-    monkeypatch.setattr(recommend, "pilot_target_spec", lambda gap: {"share": 0.1, "rationale": "Kuru tarım koşulunda gerçekçi kazanım payı",
-                                                                     "source": "https://kaynak.example/hedef", "condition": "kuru tarım"})
+    spec = {"metric": "crop_yield", "subject": "wheat", "share": 0.1, "rationale": "Kuru tarım koşulunda gerçekçi kazanım payı",
+                                                                     "source": "https://kaynak.example/hedef", "condition": "kuru tarım"}
+    monkeypatch.setattr(recommend, "pilot_target_specs", lambda gap: [spec, dict(spec, share=0.5, condition="sulu tarım")])
     specific = recommend.target(g)
     assert not specific["default"] and specific["target"] == "340" and specific["condition"] == "kuru tarım"
     assert "%10" in specific["rule"]
+
+    assert [c["target"] for c in specific["by_condition"]] == ["340", "500"]
+    assert specific["review_status"] == "editör onayı bekliyor"
+
+
+def test_configured_pilot_targets_are_sourced_and_per_condition():
+    from app.comparison.recommend import pilot_target_specs
+    for subject in ("wheat", "maize"):
+        specs = pilot_target_specs({"metric": "crop_yield", "subjects": [subject]})
+        assert len(specs) >= 2 and len({s["condition"] for s in specs}) == len(specs)
+        assert all(s["source"].startswith("https://") and len(s["rationale"]) > 40 for s in specs)

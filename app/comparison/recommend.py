@@ -146,16 +146,20 @@ def scenarios(assumptions):
             "unit": unit, "period": str(assumptions["period"]), "label": "varsayım — gerçek tahmin değildir"}
 
 
-def pilot_target_spec(gap):
-    """config/pilot_targets.json: ürüne ve koşula özel, kaynaklı hedef payı."""
+def pilot_target_specs(gap):
+    """config/pilot_targets.json: ürüne ve koşula özel, kaynaklı hedef payları (ilk eşleşen birincil hedeftir)."""
     path = Path(__file__).resolve().parents[2] / "config/pilot_targets.json"
     targets = json.loads(path.read_text(encoding="utf-8")).get("targets", []) if path.exists() else []
-    for spec in targets:
-        if spec["metric"] == gap.get("metric") and spec["subject"] in (gap.get("subjects") or []):
-            if not valid_source(spec["source"]):
-                raise ValueError("Pilot hedefi geçerli bir kaynak gerektirir")
-            return spec
-    return None
+    found = [s for s in targets if s["metric"] == gap.get("metric") and s["subject"] in (gap.get("subjects") or [])]
+    for spec in found:
+        if not valid_source(spec["source"]):
+            raise ValueError("Pilot hedefi geçerli bir kaynak gerektirir")
+    return found
+
+
+def pilot_target_spec(gap):
+    specs = pilot_target_specs(gap)
+    return specs[0] if specs else None
 
 
 def target(gap, assumptions=None):
@@ -168,8 +172,16 @@ def target(gap, assumptions=None):
         result = {"metric": gap["metric"], "baseline": str(base), "target": format(goal.quantize(Decimal("0.1")).normalize(), "f"),
                   "unit": gap.get("unit"), "period": gap.get("period"), "reference": gap.get("comparison_world_region")}
         if spec:
-            return result | {"rule": f"farkın %{format((share * 100).normalize(), 'f')}'i kapanır — {spec['rationale']}",
-                             "source": spec["source"], "default": False, "condition": spec.get("condition")}
+            pct = lambda s: format((Decimal(str(s)) * 100).normalize(), "f")
+            by_condition = [{"condition": s.get("condition"), "share": str(s["share"]),
+                             "target": format((base + (world - base) * Decimal(str(s["share"]))).quantize(Decimal("0.1")).normalize(), "f"),
+                             "rationale": s["rationale"], "source": s["source"],
+                             "review_status": s.get("review_status", "editör onayı bekliyor")}
+                            for s in pilot_target_specs(gap)]
+            return result | {"rule": f"farkın %{pct(share)}'i kapanır — {spec['rationale']}",
+                             "source": spec["source"], "default": False, "condition": spec.get("condition"),
+                             "review_status": spec.get("review_status", "editör onayı bekliyor"),
+                             "by_condition": by_condition}
         return result | {"rule": "varsayılan kural: farkın %25'i kapanır (ürüne ve koşula özel hedef girilmedi)",
                          "source": "varsayılan kural", "default": True}
     given = (assumptions or {}).get("target")
