@@ -1,0 +1,97 @@
+"""Bounded RSS/Atom discovery for registered public publishers."""
+import json, re, urllib.request, urllib.parse, urllib.robotparser
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from defusedxml import ElementTree as ET
+from app.research_network import registry,intake
+from app.site_memory import canonical,inspect,read_inventory
+from app.category_map import category
+
+KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
+AGENT="AgroEngineResearch"
+class Links(HTMLParser):
+    def __init__(self):super().__init__();self.feeds=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="link" and "alternate" in a.get("rel","").lower().split() and a.get("type","").lower() in ("application/rss+xml","application/atom+xml") and a.get("href"):self.feeds.append(a["href"])
+def allowed(url,hosts):
+    u=urllib.parse.urlsplit(url)
+    return u.scheme=="https" and u.hostname in hosts and not u.username and not u.password and u.port in (None,443)
+class Redirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self,hosts):self.hosts=hosts
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not allowed(newurl,self.hosts):raise ValueError("Redirect outside approved publisher")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+def fetch(url,hosts):
+    if not allowed(url,hosts):raise ValueError("Unapproved publisher URL")
+    opener=urllib.request.build_opener(Redirect(hosts))
+    req=urllib.request.Request(url,headers={"User-Agent":AGENT})
+    with opener.open(req,timeout=7) as r:
+        raw=r.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError("Response too large")
+        return raw,r.url
+def date_value(s):
+    try:return datetime.fromisoformat(s.replace("Z","+00:00")).date().isoformat()
+    except ValueError:return parsedate_to_datetime(s).date().isoformat()
+def parse_feed(raw,source,day):
+    root=ET.fromstring(raw);out=[]
+    if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
+    for e in list(root.iter()):
+        if e.tag.split("}")[-1] not in ("item","entry"):continue
+        fields={x.tag.split("}")[-1]:x for x in e}
+        def val(k):return "".join(fields[k].itertext()).strip() if k in fields else ""
+        try:
+            link=val("link")
+            if "link" in fields and not link:link=fields["link"].get("href","")
+            stamp=val("published") or val("pubDate") or val("date")
+            title=val("title")
+            # A publisher topic is a routing hint, not verified article classification.
+            topic=source["topics"][0]
+            item=intake(dict(url=link,publisher=source["name"],title=title,published=date_value(stamp),region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
+            out.append({**item,"suggested_category":category(topic,source["region"])})
+        except (ValueError,TypeError,AttributeError,IndexError):continue
+        if len(out)>=30:break
+    return out
+def read_source(source,day):
+    home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
+    hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
+    feed=source.get("feed_url") or KNOWN.get(source["name"])
+    if feed:hosts.add(urllib.parse.urlsplit(feed).hostname)
+    try:
+        if not feed:
+            robots_url="https://"+host+"/robots.txt"
+            try:
+                raw,_=fetch(robots_url,hosts)
+                rp=urllib.robotparser.RobotFileParser();rp.parse(raw.decode("utf-8",errors="replace").splitlines())
+                if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage")
+            except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
+            raw,final=fetch(home,hosts);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
+            candidates=[urllib.parse.urljoin(final,x) for x in parser.feeds]
+            feed=next((x for x in candidates if allowed(x,hosts) and rp.can_fetch(AGENT,x)),None)
+            if not feed:return {"name":source["name"],"status":"no_feed_discovered","items":[]}
+        raw,_=fetch(feed,hosts);items=parse_feed(raw,source,day)
+        return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
+    except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
+def run(output):
+    p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
+    inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
+    sources=registry()
+    with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(lambda s:read_source(s,day),sources))
+    seen=set();items=[]
+    for r in results:
+        for item in r.pop("items"):
+            key=canonical(item["url"])
+            if key in seen:continue
+            seen.add(key)
+            candidate={"id":"source-"+str(len(seen)),"kategori":item["suggested_category"],"tarih":item["published"],"baslik":item["title"],"kaynaklar":[{"url":item["url"]}]}
+            items.append({**item,"site_review":inspect(candidate,rows) if rows is not None else None})
+    report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,"publish_enabled":False}
+    (p/"source-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print(json.dumps({"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
+    return report
+if __name__=="__main__":
+    import sys
+    run(sys.argv[1] if len(sys.argv)>1 else "pilot-output")
