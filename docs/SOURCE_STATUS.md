@@ -78,3 +78,7 @@ Geçersiz XML döndüren Globo Rural ve TÜSEDAD ile boyut sınırına takılan 
 Yayıncı RSS adresleri elle doğrulandı (geçerli RSS 2.0, son 7 gün içinde kayıt): Tarımdan Haber (https://www.tarimdanhaber.com/rss), Tarım Dünyası (https://www.tarimdunyasi.net/feed/), Gıda Tarım (https://www.gidatarim.com/feed/). Türkiye'de etkin kaynak sayısı 6'dan 9'a çıktı.
 
 Denenip eklenmeyenler: Tarım Gündem (akış Ekim 2026'dan beri güncellenmiyor), Yeşil Ekonomi (tarım dışı içerik ağırlıklı), AA Ekonomi (genel ekonomi akışı; kara liste filtresi tarım dışı haberleri eleyemez), TZOB, ZMO, Hal Haber, Çiftçi TV (akış bulunamadı veya erişilemedi). TarımTürk Mekanizasyon ve Su ürünleri akışları geçerli ama 30 günlük pencerede kayıt yok (PR #8 sonucu).
+
+## 6 Aralık 2026 — Genel haber akışları için tarım süzgeci
+
+Kaynak kaydına `"filter": "agri_only"` eklenebilir. Bu durumda yalnızca başlığında açık tarım terimi geçen haberler alınır (`app/category_map.py` → `AGRI_TERMS`). Bu süzgeçle iki genel ekonomi akışı eklendi: Ekonomi Gazetesi (`/rss`) ve Anadolu Ajansı Ekonomi (`/tr/rss/default?cat=ekonomi`). Türkiye'de etkin kaynak sayısı 9'dan 11'e çıktı. Süzgeç; "Mısır" (ülke), "yemek", "seramik", "üretici fiyat endeksi" gibi belirsiz kelimeleri bilinçli olarak dışarıda bırakır.

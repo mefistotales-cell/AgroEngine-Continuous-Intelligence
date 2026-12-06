@@ -30,3 +30,17 @@ def test_saved_feed_skips_discovery(monkeypatch):
     monkeypatch.setattr(s,"fetch",fetch)
     result=s.read_source({"name":"Fixture","homepage":"https://example.org/","feed_url":url,"topics":["production"],"language":"tr","region":"Türkiye"},"2026-12-06")
     assert result["status"]=="ok" and calls==[url]
+
+
+def test_agri_only_filter_keeps_only_agricultural_headlines():
+    from app.source_intake import parse_feed
+    rss=b"""<?xml version="1.0"?><rss version="2.0"><channel><title>AA</title>
+    <item><title>TIGEM 375 reforme kucukbas satacak</title><link>https://www.aa.com.tr/tr/ekonomi/a/1</link><pubDate>Sun, 06 Dec 2026 09:13:51 +0300</pubDate></item>
+    <item><title>Borsa gune yukselisle basladi</title><link>https://www.aa.com.tr/tr/ekonomi/b/2</link><pubDate>Sun, 06 Dec 2026 09:10:00 +0300</pubDate></item>
+    <item><title>Misir'da secim sonuclari</title><link>https://www.aa.com.tr/tr/ekonomi/c/3</link><pubDate>Sun, 06 Dec 2026 09:00:00 +0300</pubDate></item>
+    </channel></rss>"""
+    source=dict(name="AA",region="Türkiye",language="tr",topics=["economics"],filter="agri_only")
+    items=parse_feed(rss,source,"2026-12-06")
+    assert [i["url"] for i in items]==["https://www.aa.com.tr/tr/ekonomi/a/1"]
+    unfiltered=parse_feed(rss,{k:v for k,v in source.items() if k!="filter"},"2026-12-06")
+    assert len(unfiltered)==3
