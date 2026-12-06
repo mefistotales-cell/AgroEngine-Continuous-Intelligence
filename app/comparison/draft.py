@@ -31,8 +31,11 @@ TOPIC_TR = {"technology": "tarım teknolojisi", "machinery": "tarım makinesi", 
 METRIC_TR = {"crop_yield": "verim", "milk_yield": "süt verimi", "irrigation_share": "sulama",
              "fertilizer_cost": "gübre maliyeti", "feed_cost": "yem maliyeti", "diesel_cost": "mazot maliyeti",
              "producer_price": "üretici fiyatı", "mechanization": "mekanizasyon"}
-OUTLINE = ["Dünyada ne oluyor", "Türkiye'de durum", "Fark ve nedenleri", "Türkiye için öneriler",
-           "Riskler ve karşı görüşler", "Kaynaklar"]
+from app.comparison.decision import QUESTIONS
+
+# Karar destek yazısı: dünya gelişmesi + altı soru + kaynaklar. Haber değil, araştırma ve karar desteği.
+OUTLINE = ["Dünyada ne oluyor"] + [question for _, question in QUESTIONS] + ["Kaynaklar"]
+NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -64,6 +67,8 @@ def brief(card, gap):
         "recommendation": {"what": card["what"], "who": card["who"], "pilot_target": goal,
                            "label": "taslak öneri — editör onayı gerekir"},
         "risks": card["risks_and_counterarguments"],
+        "decision_support": card["decision_support"],
+        "unanswered_rule": f"Kanıtla cevaplanmamış sorunun bölümünde '{NO_EVIDENCE}' yaz ve gereken kanıtı belirt.",
         "confidence": card["confidence"],
         "independence_confirmed": card["independence"]["confirmed"],
         "required_sources": gap["evidence"],
@@ -85,6 +90,8 @@ def check_draft(result, brief_doc, evidence):
             problems.append("Eksik bölüm: " + heading)
     if not re.search(r"\[\d+\]", draft):
         problems.append("Kaynak atfı yok")
+    if brief_doc["decision_support"]["unanswered"] and NO_EVIDENCE.lower() not in flat:
+        problems.append("Kanıtsız sorular için 'yeterli kanıt yok' açıklaması yok")
     allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
     # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
     body = re.sub(r"\[\d+\]", "", draft)

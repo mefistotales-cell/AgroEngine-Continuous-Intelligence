@@ -30,3 +30,18 @@ Anahtar, eksik kimliğidir (`gaps-report.json` → `id`). Şema: `config/schemas
    - Diğer eksiklerde hedef editörden (`target`) gelir. Hedef yoksa kart "sayısal hedef eksik" durumunu alır.
 6. **Zayıf kanıt:** Tek yayıncıya dayanan eksikten öneri üretilmez.
 7. **Sayı uydurulmaz:** Varsayım yoksa maliyet, fayda ve katılımcı sayısı `belirlenmedi` kalır.
+
+## Karar destek: altı soru (`app/comparison/decision.py`)
+
+Her kart `decision_support` alanında altı soruyu sırayla cevaplar:
+
+| Soru | Cevap kaynağı | Kanıt yoksa |
+|---|---|---|
+| Türkiye'de neden uygulanmıyor? | `why_not` {text, source} | Doğrulanacak engel hipotezleri (konuya ve göstergeye göre) ve gereken kaynak türü |
+| Çiftçiye ne kazandırabilir? | `scenario` → düşük/orta/yüksek, birim ve dönemle | "kanıt gerekli: senaryo varsayımı" |
+| Yatırım maliyeti nedir? | `investment` {capex, opex, currency, unit, period, source} + basit geri ödeme (orta senaryo, iskontosuz) | "kanıt gerekli" |
+| Hangi kurumlar sorumluluk almalı? | Konu veya gösterge şablonu | Şablon olarak işaretlenir; kurum yetkisi resmi kaynakla doğrulanmalıdır |
+| Çukurova'da nasıl denenebilir? | Çukurova bölgesi + sayısal hedef | Eksik olan bilgi yazılır (hedef ya da bölge) |
+| Başarısız olma ihtimali nedir? | Kanıt durumundan belirsizlik düzeyi (düşük/orta/yüksek) ve gerekçeleri; isteğe bağlı `failure_note` | Sayısal olasılık hiçbir zaman uydurulmaz |
+
+Makale taslağı da bu altı soruyu ayrı bölümler halinde işler. Kanıtı olmayan bir sorunun bölümünde "Bu soru için yeterli kanıt yok" yazılır ve gereken kanıt belirtilir.

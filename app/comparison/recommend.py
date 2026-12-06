@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from app import policy
+from app.comparison.decision import answers as decision_answers
 from app.comparison.gaps import valid_source
 
 STATUS_READY = "taslak_öneri"
@@ -177,6 +178,8 @@ def card(gap, assumptions=None):
     independence = (assumptions or {}).get("independence") or {}
     confirmed = independence.get("confirmed") is True and bool(str(independence.get("note", "")).strip())
     confidence = gap.get("confidence_if_independence_confirmed", gap["confidence"]) if confirmed else gap["confidence"]
+    decision = decision_answers(gap, assumptions, sim, goal, actors,
+                                region if region != NOT_SET else None, confirmed)
     return {
         "gap_id": gap["id"],
         "status": STATUS_READY if goal else STATUS_NEEDS_TARGET,
@@ -199,7 +202,10 @@ def card(gap, assumptions=None):
             "duration": "bir üretim sezonu (editör teyit eder)",
             "success_target": goal or NOT_SET,
         },
-        "missing": [] if goal else ["sayısal başarı hedefi (assumptions.target)"],
+        # Karar destek: altı soru; kanıtsız sorular "kanıt gerekli" ve gereken bilgiyle döner.
+        "decision_support": decision,
+        "missing": ([] if goal else ["sayısal başarı hedefi (assumptions.target)"])
+                   + [f"cevap: {q}" for q in decision["unanswered"]],
         "evidence": gap["evidence"],
         "assumption_label": "Taslak öneri: şablondan üretildi, kanıtlarla editör tarafından tamamlanır.",
         "requires_editor": True,
