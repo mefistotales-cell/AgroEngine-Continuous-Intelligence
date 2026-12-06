@@ -1,4 +1,9 @@
-# AgroEngine v7 — Continuous Intelligence
+# AgroEngine — Continuous Intelligence
+
+## Amaç
+Dünya ve Türkiye tarım/hayvancılık haberlerini sunmak; dünyadaki uygulamaları Türkiye ile karşılaştırmak; Türkiye'deki eksikleri görünür kılmak ve uygulanabilir, kanıta dayalı öneriler geliştirmek. Her modül bu amaca hangi adımda katkı verdiğini MODULES.md'de belirtir.
+
+V9 karşılaştırma planı: [ROADMAP](ROADMAP.md) · [MODULES](MODULES.md).
 
 Çukurova Defteri için bağımsız, birikimli ve sürekli gelişen küresel tarım ve hayvancılık araştırma motoru.
 
@@ -22,4 +27,4 @@ Canlı yayın deposu `mefistotales-cell/tarimdapusula-brecete` bağımsız kalı
 V7 temeli üzerine sürümlü geliştirme yapılır; hafıza, eski içerikler ve çalışan özellikler korunur. Gizli anahtarlar depoya konmaz.
 
 ## Kaynak okuyucusu
-82 kayıtlı yayıncı için RSS/Atom keşfi ve tarih doğrulamalı intake pilotu `python -m app.source_intake pilot-output`. Site kategorileri `app/category_map.py` ile eşleştirilir. Kaynak adresleri çalıştırma raporunda kaydedilir; başarısız bağlantılar ve robots kısıtları atlanmaz. Sitemap üzerinden haber tarihi doğrulama, model sentezi ve yayın deposuna PR açma henüz uygulanmamıştır.
+86 kayıtlı kaynak için RSS/Atom keşfi ve tarih doğrulamalı intake pilotu `python -m app.source_intake pilot-output`. Site kategorileri `app/category_map.py` ile eşleştirilir. Kaynak adresleri çalıştırma raporunda kaydedilir; başarısız bağlantılar ve robots kısıtları atlanmaz. Sitemap üzerinden haber tarihi doğrulama, model sentezi ve yayın deposuna PR açma henüz uygulanmamıştır.
