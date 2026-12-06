@@ -1,0 +1,2 @@
+# Model draft gate
+The Claude adapter is optional. Configure ANTHROPIC_API_KEY as a GitHub secret and ANTHROPIC_MODEL as a model identifier only after approval of costs and access. The default CI uses no paid API. Reviewed evidence must include source URLs and reviewed excerpts; a review label is not authenticated approval. Generated drafts are never publishable automatically. RSS headlines cannot satisfy the evidence gate. Real provider validation, claim verification and publication PR integration remain pending.

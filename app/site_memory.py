@@ -3,8 +3,9 @@ import json, re, sqlite3, unicodedata, hashlib
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qsl, urlencode
 from datetime import date
+from contextlib import closing
+from app.category_map import CATEGORIES
 BASE='https://www.cukurovadefteri.com'
-CATEGORIES={'dunyadan','teknoloji','arastirma','sorunlar','yapilmasi-gerekenler','destekler-ve-mevzuat','hava-ve-iklim','muhasebe-ve-vergi','b-recete'}
 def tokens(s):
     s=unicodedata.normalize('NFKC',s.casefold()).replace('ı','i').replace('\u0307','')
     return set(re.findall(r'\w+',s))
@@ -14,7 +15,13 @@ def canonical(s):
 
 def similarity(a,b):
     x,y=tokens(a),tokens(b)
-    return len(x&y)/max(1,len(x|y))
+    exact=len(x&y)/max(1,len(x|y))
+    def grams(words):
+        return {w[i:i+3] for w in words if len(w)>=3 for i in range(len(w)-2)}
+    gx,gy=grams(x),grams(y)
+    fuzzy=2*len(gx&gy)/max(1,len(gx)+len(gy))
+    # Only a review signal; never automatically delete an article.
+    return max(exact,0.85*fuzzy)
 
 def read_inventory(path):
     d=json.loads(Path(path).read_text())
@@ -26,7 +33,7 @@ def read_inventory(path):
 
 def archive(path,db_path):
     rows=read_inventory(path)
-    with sqlite3.connect(db_path) as c:
+    with closing(sqlite3.connect(db_path)) as c, c:
         c.execute('CREATE TABLE IF NOT EXISTS site_versions(id TEXT, digest TEXT, payload TEXT, recorded TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(id,digest))')
         for r in rows:
             payload=json.dumps(r,ensure_ascii=False,sort_keys=True)

@@ -1,0 +1,24 @@
+# Amaç
+Dünya ve Türkiye tarım/hayvancılık haberlerini sunmak; dünyadaki uygulamaları Türkiye ile karşılaştırmak; Türkiye'deki eksikleri görünür kılmak ve uygulanabilir, kanıta dayalı öneriler geliştirmek. Her modül bu amaca hangi adımda katkı verdiğini MODULES.md'de belirtir.
+
+# V9 — Dünya–Türkiye karşılaştırma katmanı
+Mevcut modüller korunur. Her adım ayrı küçük PR, test ve editör denetimi gerektirir.
+
+| PR | Kapsam | Durum |
+|---|---|---|
+| A | Aynı konu ve ürün/hayvan üzerinden Türkiye eşleştirmesi; site arşivi, Türkiye kaynakları, önceki yazılar | Geliştirme |
+| B | config/indicators.json; birim, Türkiye/dünya kaynakları, sıklık; data dalında dönem/kaynak/yöntem; policy.compare ile uyumsuz ölçüleri reddet | Plan |
+| C | Uygulama yokluğu, karşılaştırılabilir gösterge farkı, veri boşluğu; kanıt, güven, üretici grubu, Çukurova önceliği | Plan |
+| D | Sorumlu, maliyet aralığı, policy.scenario düşük/orta/yüksek, risk, karşı görüş, pilot ve başarı ölçütü; varsayım etiketi | Plan |
+| E | model_draft: karşılaştırma, eksik, öneri, Türkçe SEO başlığı; editör kapısı | Plan |
+| F | Kuyruk: Türkiye karşılığı, eksik, öneri potansiyeli; katkı önceliği | Plan |
+| G | data dalında tekil eksik kaydı, yeni kanıtla güncelleme, çözüldüyse kapatma; haftalık en çok kanıtlı 10 eksik issue | Plan |
+
+## Yazı türleri
+- Dünyadan: dünya haberi + Türkiye'de durum ne?
+- Sorunlar: Türkiye sorunu + dünyada nasıl çözüldü?
+- Yapılması gerekenler: eksik → öneri → pilot planı.
+- Araştırma: konu dizisi (pestisit, girdi maliyeti, sulama).
+
+## Doğruluk kapıları
+Kaynaklı sayı; aynı birim/dönem/yöntem yoksa karşılaştırılamaz. Her öneride iki bağımsız kaynak alan adı; tek alan adı zayıf kanıt. Eşleşme bulunmaması Türkiye'de uygulamanın bulunmadığını kanıtlamaz. Uçtan uca test: dünya haberi → Türkiye eşleşmesi → eksik → öneri → taslak → editör onayında durma. Otomatik yayın kapalı.
