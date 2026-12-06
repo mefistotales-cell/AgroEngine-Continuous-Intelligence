@@ -1,0 +1,102 @@
+{
+  "status": "unverified_candidates",
+  "automatic_install": false,
+  "automatic_promotion": false,
+  "candidates": [
+    {
+      "name": "Firecrawl",
+      "capability": "crawl",
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "name": "Crawl4AI",
+      "capability": "crawl",
+      "url": "https://github.com/unclecode/crawl4ai"
+    },
+    {
+      "name": "Scrapy",
+      "capability": "crawl",
+      "url": "https://github.com/scrapy/scrapy"
+    },
+    {
+      "name": "Playwright",
+      "capability": "browser",
+      "url": "https://github.com/microsoft/playwright"
+    },
+    {
+      "name": "Browser Use",
+      "capability": "browser",
+      "url": "https://github.com/browser-use/browser-use"
+    },
+    {
+      "name": "LangGraph",
+      "capability": "agents",
+      "url": "https://github.com/langchain-ai/langgraph"
+    },
+    {
+      "name": "CrewAI",
+      "capability": "agents",
+      "url": "https://github.com/crewAIInc/crewAI"
+    },
+    {
+      "name": "Temporal",
+      "capability": "workflow",
+      "url": "https://github.com/temporalio/temporal"
+    },
+    {
+      "name": "Prefect",
+      "capability": "workflow",
+      "url": "https://github.com/PrefectHQ/prefect"
+    },
+    {
+      "name": "LiteLLM",
+      "capability": "model_router",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "name": "LightRAG",
+      "capability": "memory",
+      "url": "https://github.com/HKUDS/LightRAG"
+    },
+    {
+      "name": "GraphRAG",
+      "capability": "memory",
+      "url": "https://github.com/microsoft/graphrag"
+    },
+    {
+      "name": "Qdrant",
+      "capability": "memory",
+      "url": "https://github.com/qdrant/qdrant"
+    },
+    {
+      "name": "DuckDB",
+      "capability": "analytics",
+      "url": "https://github.com/duckdb/duckdb"
+    },
+    {
+      "name": "Polars",
+      "capability": "analytics",
+      "url": "https://github.com/pola-rs/polars"
+    },
+    {
+      "name": "Docling",
+      "capability": "documents",
+      "url": "https://github.com/docling-project/docling"
+    },
+    {
+      "name": "Langfuse",
+      "capability": "evaluation",
+      "url": "https://github.com/langfuse/langfuse"
+    },
+    {
+      "name": "Ragas",
+      "capability": "evaluation",
+      "url": "https://github.com/explodinggradients/ragas"
+    },
+    {
+      "name": "Renovate",
+      "capability": "maintenance",
+      "url": "https://github.com/renovatebot/renovate"
+    }
+  ]
+}
