@@ -5,7 +5,7 @@ import pytest
 
 jsonschema = pytest.importorskip("jsonschema")
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators"]
+CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_candidates", "indicators", "fairs"]
 
 
 def load(path):
@@ -44,3 +44,11 @@ def test_publication_cannot_be_enabled_by_config():
 def test_indicator_ids_unique():
     ids = [i["id"] for i in load(ROOT / "config" / "indicators.json")["indicators"]]
     assert len(ids) == len(set(ids))
+
+
+def test_fair_dates_ordered_and_ids_unique():
+    fairs = load(ROOT / "config" / "fairs.json")["fairs"]
+    assert len({f["id"] for f in fairs}) == len(fairs)
+    for f in fairs:
+        if f["next_start"]:
+            assert f["next_start"] <= f["next_end"], f["id"]

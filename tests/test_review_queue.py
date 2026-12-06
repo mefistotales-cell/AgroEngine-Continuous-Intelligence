@@ -212,3 +212,19 @@ def test_gastronomy_and_tourism_excluded_but_farming_kept():
         assert not editorial_relevance({"title":title}),title
     for title in ("Agroturizm çiftçiye ek gelir sağlıyor","Kahve üreticisi çiftçiler zor durumda","Tarife değişikliği çiftçiyi vurdu","Sefer görev süresi uzatıldı tarım"):
         assert editorial_relevance({"title":title}),title
+
+
+def test_fair_news_in_own_section_outside_quota():
+    intake,scoring,corr=balanced_fixture(30,15)
+    fair=dict(intake["candidates"][0],url="https://tr.example/fuar",title="AGROEXPO 2027 kapılarını açıyor")
+    world_fair=dict(intake["candidates"][0],url="https://w.example/agt",title="Agritechnica 2027 to focus on AI",region="Avrupa")
+    intake["candidates"]+= [fair,world_fair]
+    scoring["ranked"]+= [{"url":fair["url"],"priority_points":31,"duplicate_review":False},{"url":world_fair["url"],"priority_points":31,"duplicate_review":False}]
+    body,ids=render(intake,scoring,corr,set(),"2026-12-06")
+    main=body.split("## Fuarlar")[0]
+    assert "https://tr.example/fuar" not in main and "## Fuarlar" in body
+    fairs_section=body.split("## Fuarlar")[1]
+    assert "AGROEXPO İzmir" in fairs_section and "Agritechnica" in fairs_section
+    assert len([i for i in ids if "tr.example/" in i and "fuar" not in i])==12
+    assert canonical("https://tr.example/fuar") in ids
+    assert "## Yaklaşan fuarlar (90 gün)" in body and "AGROEXPO İzmir (İzmir, Türkiye): 2027-02-02 – 2027-02-06, 58 gün sonra" in body

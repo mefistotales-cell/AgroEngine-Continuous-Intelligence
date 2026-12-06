@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'app/source_intake.py'
+      - 'config/fairs.json'
+      - 'app/fairs.py'
       - 'tests/test_comparison_gaps.py'
       - 'app/comparison/gaps.py'
       - 'app/comparison/match.py'
