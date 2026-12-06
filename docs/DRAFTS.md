@@ -26,4 +26,5 @@ Taslak modeli GitHub Secrets/Variables ile seçilir; kod değişmez.
 - Yalnızca biri tanımlıysa o kullanılır; ikisi de tanımlıysa Claude. `MODEL_PROVIDER` variable'ı (`claude` / `gemini`) seçimi zorlar.
 - İki sağlayıcıya aynı talimat gider; çıktı aynı denetimlerden (bölümler, atıf, kaynaksız sayı, SEO) geçer ve editör onayında durur. Ağ ya da kota hatası iş akışını düşürmez, taslağı "blocked" yapar.
 - Groq: secret `GROQ_API_KEY` (console.groq.com), variable `GROQ_MODEL` isteğe bağlı: girilmezse etkin metin modelleri arasından bağlam penceresi en geniş olan seçilir.
-- Öncelik: Claude, Gemini, Groq. `MODEL_PROVIDER` (`claude` / `gemini` / `groq`) seçimi zorlar.
+- OpenRouter: secret `OPENROUTER_API_KEY`, variable `OPENROUTER_MODEL` isteğe bağlı (girilmezse `openrouter/auto`; ücret hesaba göre değişebilir).
+- Öncelik: Claude, Gemini, Groq, OpenRouter. `MODEL_PROVIDER` (`claude` / `gemini` / `groq` / `openrouter`) seçimi zorlar.

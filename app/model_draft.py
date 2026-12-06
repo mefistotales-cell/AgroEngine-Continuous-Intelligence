@@ -119,16 +119,33 @@ def groq(payload):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("Groq yanıtında metin yok") from None
 
+def openrouter(payload):
+    key=os.environ.get("OPENROUTER_API_KEY")
+    if not key:raise RuntimeError("OpenRouter API key not configured")
+    # Model girilmezse OpenRouter'ın otomatik yönlendiricisi seçer (ücret hesaba göre değişebilir).
+    model=os.environ.get("OPENROUTER_MODEL") or "openrouter/auto"
+    print(json.dumps({"model_provider":"openrouter","model":model}),flush=True)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post("https://openrouter.ai/api/v1/chat/completions",body,
+               {"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"},timeout=240)
+    try:
+        return _strip_fences(data["choices"][0]["message"]["content"] or "")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("OpenRouter yanıtında metin yok") from None
+
 def default_provider():
     """MODEL_PROVIDER=claude|gemini|groq açıkça seçer; yoksa tanımlı ilk anahtar (Claude, Gemini, Groq sırasıyla)."""
     choice=(os.environ.get("MODEL_PROVIDER") or "").strip().lower()
     if choice in ("claude","anthropic"):return claude
     if choice=="gemini":return gemini
     if choice=="groq":return groq
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini veya groq olabilir")
+    if choice=="openrouter":return openrouter
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq veya openrouter olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
     if os.environ.get("GROQ_API_KEY"):return groq
+    if os.environ.get("OPENROUTER_API_KEY"):return openrouter
     return claude
 
 def run(output):

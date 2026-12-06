@@ -98,3 +98,17 @@ def test_groq_selection_request_and_fences(monkeypatch):
     monkeypatch.setattr(md, "_post", fake_post)
     assert _json.loads(md.groq({"x": 1}))["seo_title"] == "T"
     assert len(calls) == 2 and calls[0]["messages"][0]["content"] == md.SYSTEM
+
+
+def test_openrouter_request(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    for k in ("MODEL_PROVIDER", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    assert md.default_provider() is md.openrouter
+    seen = {}
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
+                        or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
+    assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
+    assert seen["body"]["model"] == "openrouter/auto" and seen["headers"]["Authorization"] == "Bearer ok"

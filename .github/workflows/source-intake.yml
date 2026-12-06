@@ -108,6 +108,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
