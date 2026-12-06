@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'app/source_intake.py'
+      - 'reviewed-evidence/**'
+      - 'app/comparison/decision.py'
       - 'app/model_draft.py'
       - 'app/comparison/draft.py'
       - 'config/scenario_assumptions.json'
@@ -90,11 +92,15 @@ jobs:
       - run: python -m app.research_memory pilot-output
       - run: python -m app.review_queue pilot-output
       - name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
+        env:
+          # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.gaps pilot-output
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
-          python -m app.comparison.draft pilot-output
+          python -m app.comparison.draft pilot-output --reviewed reviewed-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:

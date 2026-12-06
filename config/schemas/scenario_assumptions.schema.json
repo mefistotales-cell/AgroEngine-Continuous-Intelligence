@@ -204,6 +204,98 @@
                 "minLength": 10
               }
             }
+          },
+          "why_not": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 10
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+              }
+            }
+          },
+          "investment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capex",
+              "currency",
+              "unit",
+              "period",
+              "source"
+            ],
+            "properties": {
+              "capex": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "opex": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              "currency": {
+                "enum": [
+                  "TRY",
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^\\d{4}(-(Q[1-4]|0[1-9]|1[0-2]))?$"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+              }
+            }
+          },
+          "failure_note": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 10
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+              }
+            }
           }
         }
       }

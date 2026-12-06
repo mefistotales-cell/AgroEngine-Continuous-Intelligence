@@ -26,7 +26,7 @@ def evidence(urls=("https://a.example/1", "https://b.example/2"), text="Robot ha
 
 
 def good_draft(_payload):
-    body = "\n".join(f"## {h}\nMetin [1]." for h in OUTLINE) + "\nKayıp 12'den 9'a indi [2]."
+    body = "\n".join(f"## {h}\nMetin [1]. Bu soru için yeterli kanıt yok." for h in OUTLINE) + "\nKayıp 12'den 9'a indi [2]."
     return json.dumps({"seo_title": "Domates hasadında robot dönemi: Türkiye neden geride?", "draft": body})
 
 
@@ -68,7 +68,7 @@ def test_unsourced_number_missing_section_and_seo_rejected():
     result = draft(b, evidence(), bad)
     assert result["status"] == "rejected"
     joined = " ".join(result["problems"])
-    assert "Kaynaksız sayı: 47" in joined and "Eksik bölüm: Türkiye'de durum" in joined and "SEO" in joined
+    assert "Kaynaksız sayı: 47" in joined and "Eksik bölüm: Türkiye'de neden uygulanmıyor?" in joined and "yeterli kanıt yok" in joined and "SEO" in joined
 
 
 def test_check_requires_citation():
@@ -95,3 +95,9 @@ def test_run_writes_briefs_and_blocks_without_model(tmp_path, monkeypatch):
 def test_run_requires_inputs(tmp_path):
     with pytest.raises(FileNotFoundError):
         run(tmp_path)
+
+
+def test_outline_is_six_decision_questions():
+    assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
+                       "Yatırım maliyeti nedir?", "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
+                       "Başarısız olma ihtimali nedir?", "Kaynaklar"]

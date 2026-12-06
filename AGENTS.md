@@ -11,3 +11,4 @@ Bu depoda çalışan her yapay zekâ ajanı (Claude, Codex vb.) bu kurallara uya
 7. **Kaynaksız sayı yok.** Karşılaştırma, gösterge ve fuar tarihi kaynağıyla girilir; kaynak yoksa alan boş bırakılır.
 8. **Yeni yapılandırma dosyası** şemasıyla birlikte gelir (`config/schemas/`, `tests/test_config_schemas.py`).
 9. **Belgeler güncel tutulur.** Her PR `MODULES.md`'yi ve gerekiyorsa `ROADMAP.md`'yi günceller.
+10. **Karar destek, haber değil.** Her öneri ve taslak altı soruya cevap verir: Türkiye'de neden uygulanmıyor, çiftçiye ne kazandırır, yatırım maliyeti nedir, hangi kurumlar sorumlu, Çukurova'da nasıl denenir, başarısız olma ihtimali nedir. Kanıt yoksa soru atlanmaz; "kanıt gerekli" yazılır ve gereken bilgi belirtilir (`app/comparison/decision.py`).
