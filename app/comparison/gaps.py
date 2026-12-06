@@ -20,6 +20,22 @@ PRACTICE_TOPICS = {"technology", "machinery", "policy", "inputs", "feed", "finan
 CUKUROVA = {"citrus", "cotton", "maize", "wheat", "peanut", "watermelon", "tomato", "pepper",
             "potato", "banana", "avocado", "olive", "grape", "soy", "sunflower"}
 BEHIND_THRESHOLD = Decimal("10")  # yüzde; daha küçük farklar eksik sayılmaz
+PRODUCT_TR = {"wheat": "buğday", "maize": "mısır", "cotton": "kütlü pamuk", "soy": "soya", "cattle": "sığır", "dairy": "süt",
+              "sheep": "koyun", "poultry": "tavuk", "citrus": "portakal", "rice": "çeltik", "barley": "arpa",
+              "sunflower": "ayçiçeği", "tomato": "domates", "pepper": "biber", "watermelon": "karpuz", "potato": "patates",
+              "peanut": "yer fıstığı", "olive": "zeytin", "grape": "üzüm", "banana": "muz", "avocado": "avokado",
+              "goat": "keçi", "honey": "bal"}
+
+
+def num(value):
+    """Kaynak değerini anlamını değiştirmeden okunur yazar (2991.600000 → 2991.6)."""
+    d = Decimal(str(value))
+    text = format(d.normalize(), "f")
+    return text
+
+
+def tr(subject):
+    return PRODUCT_TR.get(subject, subject)
 
 
 # İkinci düzey alan adları: "tarim.gov.tr" ile "bakanlik.gov.tr" ayrı yayıncıdır, "gov.tr" tek yayıncı sayılmaz.
@@ -169,13 +185,13 @@ def indicator_gaps(comparisons, catalog, national=()):
         independent = len({publisher(u) for u in evidence}) >= 2
         confidence = "yüksek" if independent else "orta"
         key = "|".join([world["metric"], world["subject"], world["period"], world["region"]])
-        title = (f"{spec['label']} ({world['subject']}, {world['period']}): Türkiye {turkey['value']} {world['unit']}, "
-                 f"{world['region']} {world['value']} {world['unit']}")
+        title = (f"{spec['label']} ({tr(world['subject'])}, {world['period']}): Türkiye {num(turkey['value'])} {world['unit']}, "
+                 f"{world['region']} {num(world['value'])} {world['unit']}")
         out.append(record("indicator_behind", key, title, evidence, confidence, [world["subject"]],
                           metric=world["metric"],
                           extra={"percent_difference": str(diff), "comparison_world_region": world["region"],
-                                 "period": world["period"], "turkey_value": str(turkey["value"]),
-                                 "world_value": str(world["value"]), "unit": world["unit"],
+                                 "period": world["period"], "turkey_value": num(turkey["value"]),
+                                 "world_value": num(world["value"]), "unit": world["unit"],
                                  "direction": spec["direction"], "turkey_corroboration": support}))
     return out
 
@@ -194,7 +210,7 @@ def data_gaps(observations, catalog):
             continue
         metric, subject, period = key
         spec = catalog[metric]
-        title = f"{spec['label']} ({subject}, {period}): dünya verisi var, Türkiye verisi bulunamadı"
+        title = f"{spec['label']} ({tr(subject)}, {period}): dünya verisi var, Türkiye verisi bulunamadı"
         out.append(record("data_missing", "|".join(key), title, [r["source"] for r in rows], "orta", [subject],
                           metric=metric,
                           extra={"period": period,
@@ -275,7 +291,7 @@ def known_gaps(known, catalog):
     for k in known:
         spec = catalog.get(k["metric"], {"label": k["metric"]})
         out.append(record("data_missing", f"known|{k['metric']}|{k['subject']}|{k['region']}",
-                          f"{spec['label']} ({k['subject']}): {k['note']}", [k["source"]], "orta", [k["subject"]],
+                          f"{spec['label']} ({tr(k['subject'])}): {k['note']}", [k["source"]], "orta", [k["subject"]],
                           metric=k["metric"], extra={"known_data_gap": True}))
     return out
 

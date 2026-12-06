@@ -90,7 +90,8 @@ TOPIC_RISKS = {
                    "Pazarda karşılığı var mı, fiyat farkı alınabiliyor mu?"],
 }
 METRIC_RISKS = {
-    "crop_yield": ["Verim farkının ne kadarı çeşitten, ne kadarı sulama ve gübrelemeden kaynaklanıyor?",
+    "crop_yield": ["Karşılaştırılan ülkede ürün ağırlıklı sulu mu, kuru mu yetiştiriliyor? (FAOSTAT verimi bu ayrımı yapmaz)",
+                   "Verim farkının ne kadarı çeşitten, ne kadarı sulama ve gübrelemeden kaynaklanıyor?",
                    "Verim artışı birim maliyeti düşürüyor mu, yoksa girdi maliyeti daha hızlı mı artıyor?"],
     "milk_yield": ["Verim artışı hayvan sağlığı ve sürüde kalma süresini kısaltıyor mu?",
                    "Çiğ süt fiyatı artan yem maliyetini karşılıyor mu?"],
