@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,urllib.parse,urllib.request
+import json,os,re,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -31,7 +31,14 @@ def _post(url,body,headers,timeout=60):
     try:
         with urllib.request.urlopen(req,timeout=timeout) as r:
             return json.loads(r.read(2_000_001))
-    except (OSError,ValueError) as e:  # ağ/HTTP hatası taslağı "blocked" yapar, iş akışını düşürmez
+    except urllib.error.HTTPError as e:  # durum kodu ve sağlayıcının kısa hata iletisi (anahtar içermez)
+        try:
+            detail=json.loads(e.read(20_000)).get("error",{})
+            detail=detail.get("message","") if isinstance(detail,dict) else str(detail)
+        except Exception:
+            detail=""
+        raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {detail[:200]}".strip()) from None
+    except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
 def claude(payload):
