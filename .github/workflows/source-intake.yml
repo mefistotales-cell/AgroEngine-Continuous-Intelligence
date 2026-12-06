@@ -4,6 +4,8 @@ on:
     branches: [main, feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/review_queue.py'
+      - 'tests/test_review_queue.py'
       - 'app/seo_preview.py'
       - 'tests/test_seo_preview.py'
       - 'app/memory_restore.py'
@@ -35,7 +37,7 @@ permissions:
   actions: read
 concurrency:
   group: source-intake-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   intake:
     runs-on: ubuntu-latest
@@ -77,6 +79,7 @@ jobs:
       - name: Report archive restore origin
         run: cat pilot-output/memory-restore.json
       - run: python -m app.research_memory pilot-output
+      - run: python -m app.review_queue pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -90,6 +93,7 @@ jobs:
             pilot-output/memory-report.json
             pilot-output/research.duckdb
             pilot-output/memory-restore.json
+            pilot-output/review-queue.md
   persist-memory:
     needs: intake
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/source-intake-categories')
@@ -98,6 +102,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+      issues: write
     concurrency:
       group: agroengine-durable-data
       cancel-in-progress: false
@@ -106,6 +111,10 @@ jobs:
         with:
           ref: data
           path: memory-data
+      - uses: actions/checkout@v4
+        with:
+          path: queue-code
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: source-intake
@@ -157,3 +166,26 @@ jobs:
           git show FETCH_HEAD:archive/research.duckdb > ../remote-archive.duckdb
           cmp archive/research.duckdb ../remote-archive.duckdb
           python -c 'import duckdb; c=duckdb.connect("../remote-archive.duckdb",read_only=True); print({"remote_versions":c.execute("SELECT count(*) FROM intake_versions").fetchone()[0],"remote_sightings":c.execute("SELECT count(*) FROM intake_sightings").fetchone()[0]}); c.close()'
+      - name: Update daily editorial issue
+        if: github.ref == 'refs/heads/main'
+        id: editorial_issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: queue-code
+        run: |
+          cp memory-data/archive/research.duckdb incoming/research.duckdb
+          python -m app.review_queue incoming --apply
+      - name: Commit successful queue history
+        if: steps.editorial_issue.outcome == 'success'
+        working-directory: memory-data
+        run: |
+          cp ../incoming/research.duckdb archive/research.duckdb
+          test "$(stat -c%s archive/research.duckdb)" -le 90000000
+          git add archive/research.duckdb
+          if ! git diff --cached --quiet; then
+            git commit -m "Record editorial queue run ${GITHUB_RUN_ID}"
+            timeout 90s git push origin HEAD:refs/heads/data
+          fi
+          timeout 60s git fetch --depth=1 origin refs/heads/data
+          git show FETCH_HEAD:archive/research.duckdb > ../remote-queue-archive.duckdb
+          cmp archive/research.duckdb ../remote-queue-archive.duckdb

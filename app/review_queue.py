@@ -1,0 +1,120 @@
+"""Daily editorial queue. No publication. Durable history is written by persist-memory."""
+import json, os, re, urllib.request, urllib.error, urllib.parse
+from collections import Counter
+from contextlib import closing
+from datetime import datetime, date
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import duckdb
+from app.site_memory import canonical, BASE
+
+LABEL="inceleme-kuyrugu"
+PREFIX="İnceleme kuyruğu — "
+HEADER="| Sıra | Puan | Kaynak başlığı | Yayıncı | Bölge | Tarih | Önerilen kategori | Kategori gerekçesi | Mükerrer uyarısı | Başka yayıncı doğrulaması |"
+TABLE=HEADER+"\n"+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+CATS={"dunyadan":"Dünyadan","teknoloji":"Teknoloji","arastirma":"Araştırma","sorunlar":"Sorunlar","yapilmasi-gerekenler":"Yapılması gerekenler","destekler-ve-mevzuat":"Destekler ve mevzuat","hava-ve-iklim":"Hava ve iklim","muhasebe-ve-vergi":"Muhasebe ve vergi","b-recete":"B-Reçete"}
+def esc(value):
+    s=" ".join(str(value or "—").split())
+    return re.sub(r"([\\|<>\[\]@*_])",r"\\\1",s).replace("<","&lt;").replace(">","&gt;")
+def link(title,url):
+    p=urllib.parse.urlsplit(url)
+    if p.scheme not in ("https","http") or not p.hostname or p.username or p.password:return esc(title)
+    safe=urllib.parse.quote(url,safe=":/?&=%#;+,-._~")
+    return "["+esc(title)+"]("+safe+")"
+def issue_title(day):
+    return PREFIX+date.fromisoformat(day).strftime("%d.%m.%Y")
+def history(db_path,day):
+    with closing(duckdb.connect(str(db_path),read_only=True)) as db:
+        if "review_queue_listings" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:return set()
+        return {r[0] for r in db.execute("SELECT identity FROM review_queue_listings WHERE listed_on < ?",[day]).fetchall()}
+def remember(db_path,day,identities):
+    with closing(duckdb.connect(str(db_path))) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS review_queue_listings(identity VARCHAR, listed_on DATE, PRIMARY KEY(identity,listed_on))")
+        for identity in identities:db.execute("INSERT OR IGNORE INTO review_queue_listings VALUES (?,?)",[identity,day])
+def render(intake,scoring,corroboration,excluded,day):
+    items={i["url"]:i for i in intake["candidates"]}
+    corroborated={i["url"]:i for i in corroboration["records"]}
+    rows=[]; seen=set()
+    # Preserve research_scoring priority order, including duplicate holds.
+    for rank in scoring["ranked"]:
+        item=items[rank["url"]]; identity=canonical(item["url"])
+        if identity in excluded or identity in seen:continue
+        seen.add(identity); rows.append((rank,item,identity))
+        if len(rows)==20:break
+    lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
+    if not rows:lines.append("Bugün yeni aday yok")
+    for region,heading in [(True,"Türkiye"),(False,"Dünyadan")]:
+        group=[(r,i) for r,i,_ in rows if (i["region"]=="Türkiye")==region]
+        if not group:continue
+        lines.extend(["","## "+heading,TABLE])
+        for r,i in group:
+            review=i.get("site_review") or {}
+            dup="Yok" if review else "Kontrol edilemedi"
+            if review.get("status")=="review_duplicate":
+                matched=[m for m in review.get("matches",[]) if re.fullmatch(r"[a-z0-9-]+",m["id"])]
+                dup="İnceleme gerekli"+("; "+", ".join(link(m["id"],BASE+"/yazi/"+m["id"]+".html") for m in matched[:3]) if matched else "")
+            cr=corroborated.get(i["url"],{})
+            matches=cr.get("possible_matches",[])
+            verify="Evet" if cr.get("independently_verified") else ("Olası eşleşme; doğrulanmadı: "+link(matches[0]["publisher"],matches[0]["url"]) if matches else ("Hayır" if cr else "İncelenmedi"))
+            reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
+            idx=next(n for n,(rr,ii,_) in enumerate(rows,1) if ii["url"]==i["url"])
+            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"]),esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
+            lines.append("| "+" | ".join(cells)+" |")
+    counts=Counter(i["suggested_category"] for i in items.values())
+    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
+    return "\n".join(lines)+"\n",[identity for _,_,identity in rows]
+
+def sync_issue(api,day,body):
+    title=issue_title(day)
+    api.ensure_label()
+    issues=api.list_issues()
+    today=[i for i in issues if i["title"]==title]
+    if today:
+        selected=min(today,key=lambda i:i["number"])
+        result=api.update(selected["number"],{"body":body,"state":"open"})
+    else:result=api.create({"title":title,"body":body,"labels":[LABEL]})
+    for i in issues:
+        if i["number"]==result["number"] or i["state"]!="open":continue
+        if i["title"].startswith(PREFIX):
+            try:old=datetime.strptime(i["title"][len(PREFIX):],"%d.%m.%Y").date()
+            except ValueError:continue
+            if old<=date.fromisoformat(day):api.update(i["number"],{"state":"closed"})
+    return result
+
+class GitHub:
+    def __init__(self,token,repo):
+        if repo!="mefistotales-cell/AgroEngine-Continuous-Intelligence" or not token:raise ValueError("Invalid repository or token")
+        self.base="https://api.github.com/repos/"+repo;self.token=token
+    def request(self,method,path,payload=None):
+        req=urllib.request.Request(self.base+path,data=json.dumps(payload).encode() if payload is not None else None,headers={"Authorization":"Bearer "+self.token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"AgroEngine-review-queue","X-GitHub-Api-Version":"2022-11-28"},method=method)
+        with urllib.request.urlopen(req,timeout=25) as r:return json.loads(r.read(8_000_000))
+    def ensure_label(self):
+        try:self.request("GET","/labels/"+LABEL)
+        except urllib.error.HTTPError as e:
+            if e.code!=404:raise
+            self.request("POST","/labels",{"name":LABEL,"color":"57606a","description":"Günlük editör aday kuyruğu"})
+    def list_issues(self):
+        result=[]
+        for page in range(1,101):
+            rows=self.request("GET",f"/issues?state=all&labels={LABEL}&per_page=100&page={page}")
+            result.extend(i for i in rows if "pull_request" not in i)
+            if len(rows)<100:return result
+        raise RuntimeError("Issue pagination limit reached")
+    def create(self,payload):return self.request("POST","/issues",payload)
+    def update(self,number,payload):return self.request("PATCH",f"/issues/{int(number)}",payload)
+
+def run(output,apply=False):
+    p=Path(output);day=datetime.now(ZoneInfo("Europe/Istanbul")).date().isoformat()
+    load=lambda name:json.loads((p/name).read_text())
+    body,ids=render(load("source-intake.json"),load("research-scoring.json"),load("corroboration-report.json"),history(p/"research.duckdb",day),day)
+    (p/"review-queue.md").write_text(body)
+    if apply:
+        if os.environ.get("GITHUB_REF")!="refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("push","schedule","workflow_dispatch"):raise RuntimeError("Issue writes restricted to trusted main runs")
+        result=sync_issue(GitHub(os.environ.get("GH_TOKEN"),os.environ["GITHUB_REPOSITORY"]),day,body)
+        remember(p/"research.duckdb",day,ids)
+        print(json.dumps({"issue_number":result["number"],"listed":len(ids),"date":day,"publish_enabled":False}))
+    return body
+
+if __name__=="__main__":
+    import sys
+    run(sys.argv[1], "--apply" in sys.argv[2:])
