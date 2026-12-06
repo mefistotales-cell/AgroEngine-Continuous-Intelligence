@@ -107,11 +107,12 @@ def test_openrouter_request(monkeypatch):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
     assert md.default_provider() is md.openrouter
+    monkeypatch.setattr(md, "openrouter_free_model", lambda key: "free/x:free")
     seen = {}
     monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
                         or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
     assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
-    assert seen["body"]["model"] == "openrouter/auto" and seen["headers"]["Authorization"] == "Bearer ok"
+    assert seen["body"]["model"] == "free/x:free" and seen["headers"]["Authorization"] == "Bearer ok"
 
 
 def test_ollama_request(monkeypatch):
@@ -133,3 +134,11 @@ def test_ollama_request(monkeypatch):
     monkeypatch.setenv("OLLAMA_HOST", "http://localhost:11434")
     with pytest.raises(RuntimeError):
         md.ollama({"x": 1})
+
+
+def test_json_extracted_from_wrapped_text():
+    import json as _json
+    from app.model_draft import _strip_fences
+    inner = _json.dumps({"seo_title": "T", "draft": "D"})
+    assert _json.loads(_strip_fences("İşte taslak:\n" + inner + "\nUmarım yardımcı olur.")) == {"seo_title": "T", "draft": "D"}
+    assert _json.loads(_strip_fences("```json\n" + inner + "\n```"))["draft"] == "D"

@@ -13,6 +13,7 @@ on:
       - 'reviewed-evidence/**'
       - 'app/comparison/decision.py'
       - 'app/model_draft.py'
+      - 'app/model_router.py'
       - 'app/comparison/draft.py'
       - 'config/scenario_assumptions.json'
       - 'app/comparison/recommend.py'
@@ -116,6 +117,10 @@ jobs:
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+          # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+          MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
+          MODEL_USAGE_DB: pilot-output/research.duckdb
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
@@ -208,6 +213,11 @@ jobs:
                   from app.knowledge import DDL
                   c.execute(DDL)
                   c.execute("INSERT OR IGNORE INTO knowledge_entries SELECT * FROM incoming.knowledge_entries")
+              # Model kullanımı (günlük kota sayacı) çalışmalar arasında kalıcı.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='model_usage'").fetchone()[0]:
+                  from app.model_router import DDL as USAGE_DDL
+                  c.execute(USAGE_DDL)
+                  c.execute("INSERT OR IGNORE INTO model_usage SELECT * FROM incoming.model_usage")
               c.execute("COMMIT")
               c.close()
           if dest.stat().st_size > 90_000_000:
