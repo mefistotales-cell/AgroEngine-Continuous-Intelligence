@@ -134,3 +134,11 @@ def test_ollama_request(monkeypatch):
     monkeypatch.setenv("OLLAMA_HOST", "http://localhost:11434")
     with pytest.raises(RuntimeError):
         md.ollama({"x": 1})
+
+
+def test_json_extracted_from_wrapped_text():
+    import json as _json
+    from app.model_draft import _strip_fences
+    inner = _json.dumps({"seo_title": "T", "draft": "D"})
+    assert _json.loads(_strip_fences("İşte taslak:\n" + inner + "\nUmarım yardımcı olur.")) == {"seo_title": "T", "draft": "D"}
+    assert _json.loads(_strip_fences("```json\n" + inner + "\n```"))["draft"] == "D"

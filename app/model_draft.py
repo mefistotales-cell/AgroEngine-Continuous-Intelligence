@@ -92,11 +92,24 @@ def gemini_default_model(key):
     return choose_gemini_model(data.get("models",[]))
 
 def _strip_fences(text):
-    text=text.strip()
+    """Modelin JSON'u kod çiti ya da açıklama metniyle sarmasına dayanıklı ayıklama."""
+    text=(text or "").strip()
     if text.startswith("```"):
         text=text.split("\n",1)[1] if "\n" in text else ""
-        text=text.rsplit("```",1)[0]
-    return text.strip()
+        text=text.rsplit("```",1)[0].strip()
+    try:
+        json.loads(text)
+        return text
+    except ValueError:
+        start,end=text.find("{"),text.rfind("}")
+        if start!=-1 and end>start:
+            candidate=text[start:end+1]
+            try:
+                json.loads(candidate)
+                return candidate
+            except ValueError:
+                pass
+    return text
 
 def choose_groq_model(models):
     """GROQ_MODEL girilmemişse: etkin, metin üreten modellerden bağlam penceresi en geniş olan."""
@@ -165,8 +178,11 @@ def openrouter(payload):
     _announce("openrouter",model)
     body={"model":model,"max_tokens":4000,"temperature":0.3,
           "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
-    data=_post("https://openrouter.ai/api/v1/chat/completions",body,
-               {"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"},timeout=120)
+    headers={"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"}
+    try:
+        data=_post("https://openrouter.ai/api/v1/chat/completions",body|{"response_format":{"type":"json_object"}},headers,timeout=120)
+    except RuntimeError:
+        data=_post("https://openrouter.ai/api/v1/chat/completions",body,headers,timeout=120)
     try:
         return _strip_fences(data["choices"][0]["message"]["content"] or "")
     except (KeyError,IndexError,TypeError):
