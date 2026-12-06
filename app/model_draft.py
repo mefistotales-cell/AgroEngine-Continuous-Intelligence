@@ -50,7 +50,7 @@ def gemini(payload):
     body={"systemInstruction":{"parts":[{"text":SYSTEM}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":16384}}
-    data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=300)
+    data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=150)
     try:
         return "".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
     except (KeyError,IndexError,TypeError):

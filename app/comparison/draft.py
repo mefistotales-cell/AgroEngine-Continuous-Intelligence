@@ -12,6 +12,8 @@ Kapılar:
 """
 import argparse
 import json
+import os
+import time
 import re
 from pathlib import Path
 
@@ -30,6 +32,8 @@ from app.comparison.decision import QUESTIONS
 
 # Karar destek yazısı: dünya gelişmesi + altı soru + kaynaklar. Haber değil, araştırma ve karar desteği.
 OUTLINE = ["Dünyada ne oluyor"] + [question for _, question in QUESTIONS] + ["Kaynaklar"]
+# Taslak adımının toplam süre sınırı: model yavaşsa kaynak okuma ve arşivleme işi düşmesin.
+TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -129,6 +133,7 @@ def run(output, reviewed_dir=None, provider=None):
     out_dir = p / "drafts"
     out_dir.mkdir(parents=True, exist_ok=True)
     items = []
+    started = time.monotonic()
     for c in cards:
         if c.get("status") != STATUS_READY or c["gap_id"] not in gaps:
             continue
@@ -136,6 +141,8 @@ def run(output, reviewed_dir=None, provider=None):
         evidence_path = reviewed / f"{c['gap_id']}.json" if reviewed else None
         evidence = json.loads(evidence_path.read_text()) if evidence_path and evidence_path.exists() else None
         try:
+            if evidence and time.monotonic() - started > TIME_BUDGET_S:
+                raise RuntimeError(f"Süre bütçesi doldu ({TIME_BUDGET_S} sn); taslak sonraki çalışmada denenecek")
             result = draft(b, evidence, provider)
         except RuntimeError as e:  # model anahtarı tanımlı değil
             result = {"status": "blocked", "reason": str(e), "publishable": False}
