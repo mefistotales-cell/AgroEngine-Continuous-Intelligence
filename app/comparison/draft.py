@@ -15,6 +15,7 @@ import json
 import re
 from pathlib import Path
 
+from app import knowledge
 from app import model_draft
 from app.comparison.gaps import PRODUCT_TR, publisher, valid_source
 from app.comparison.recommend import STATUS_READY
@@ -118,7 +119,7 @@ def draft(brief_doc, evidence, provider=None):
     return {**result, "gap_id": brief_doc["gap_id"], "checks": "geçti", "publishable": False}
 
 
-def run(output, reviewed_dir=None, provider=None):
+def run(output, reviewed_dir=None, provider=None, knowledge_db=None):
     p = Path(output)
     for name in ("gaps-report.json", "recommendations.json"):
         if not (p / name).exists():
@@ -129,10 +130,14 @@ def run(output, reviewed_dir=None, provider=None):
     out_dir = p / "drafts"
     out_dir.mkdir(parents=True, exist_ok=True)
     items = []
+    known = knowledge.latest(knowledge_db) if knowledge_db else []
     for c in cards:
         if c.get("status") != STATUS_READY or c["gap_id"] not in gaps:
             continue
         b = brief(c, gaps[c["gap_id"]])
+        if known:
+            g = gaps[c["gap_id"]]
+            b["prior_knowledge"] = knowledge.context(known, g.get("subjects"), {publisher(u) for u in g.get("evidence", [])})
         evidence_path = reviewed / f"{c['gap_id']}.json" if reviewed else None
         evidence = json.loads(evidence_path.read_text()) if evidence_path and evidence_path.exists() else None
         try:
@@ -154,9 +159,10 @@ def run(output, reviewed_dir=None, provider=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Öneri kartlarından yazı brifi ve editör incelemeli taslak")
     parser.add_argument("output", nargs="?", default="pilot-output")
+    parser.add_argument("--knowledge", help="Bilgi birikimi veritabanı (research.duckdb): brife geçmiş bilgi eklenir")
     parser.add_argument("--reviewed", help="Editörün incelediği alıntılar: <eksik-id>.json dosyalarının klasörü")
     args = parser.parse_args(argv)
-    return run(args.output, args.reviewed)
+    return run(args.output, args.reviewed, knowledge_db=args.knowledge)
 
 
 if __name__ == "__main__":
