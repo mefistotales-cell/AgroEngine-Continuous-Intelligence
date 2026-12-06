@@ -149,15 +149,6 @@ jobs:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
           python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings")}); c.close()'
-      - name: Update daily editorial issue
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: queue-code
-        run: |
-          cp memory-data/archive/research.duckdb incoming/research.duckdb
-          python -m app.review_queue incoming --apply
-          cp incoming/research.duckdb memory-data/archive/research.duckdb
       - name: Commit and push archive
         working-directory: memory-data
         run: |
@@ -175,3 +166,26 @@ jobs:
           git show FETCH_HEAD:archive/research.duckdb > ../remote-archive.duckdb
           cmp archive/research.duckdb ../remote-archive.duckdb
           python -c 'import duckdb; c=duckdb.connect("../remote-archive.duckdb",read_only=True); print({"remote_versions":c.execute("SELECT count(*) FROM intake_versions").fetchone()[0],"remote_sightings":c.execute("SELECT count(*) FROM intake_sightings").fetchone()[0]}); c.close()'
+      - name: Update daily editorial issue
+        if: github.ref == 'refs/heads/main'
+        id: editorial_issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: queue-code
+        run: |
+          cp memory-data/archive/research.duckdb incoming/research.duckdb
+          python -m app.review_queue incoming --apply
+      - name: Commit successful queue history
+        if: steps.editorial_issue.outcome == 'success'
+        working-directory: memory-data
+        run: |
+          cp ../incoming/research.duckdb archive/research.duckdb
+          test "$(stat -c%s archive/research.duckdb)" -le 90000000
+          git add archive/research.duckdb
+          if ! git diff --cached --quiet; then
+            git commit -m "Record editorial queue run ${GITHUB_RUN_ID}"
+            timeout 90s git push origin HEAD:refs/heads/data
+          fi
+          timeout 60s git fetch --depth=1 origin refs/heads/data
+          git show FETCH_HEAD:archive/research.duckdb > ../remote-queue-archive.duckdb
+          cmp archive/research.duckdb ../remote-queue-archive.duckdb
