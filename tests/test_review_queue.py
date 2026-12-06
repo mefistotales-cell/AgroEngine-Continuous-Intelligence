@@ -134,8 +134,9 @@ def test_world_cap_and_notice_exclusion():
     body,ids=render(intake,scoring,corroboration,set(),"2026-12-06")
     assert len(ids)==8
     assert canonical("https://example.org/0") not in ids
-    assert "Türkçe özet başlık" in body
-    assert " |  | Örnek | " in body
+    # No model summaries supplied: the empty column is hidden.
+    assert "Türkçe özet başlık" not in body
+    assert " |  | Örnek | " not in body
 
 def test_freshness_tiebreak():
     intake,scoring,corroboration=fixture()
@@ -147,3 +148,27 @@ def test_freshness_tiebreak():
     intake["candidates"][24]["published"]="2026-12-07"
     _,ids=render(intake,scoring,corroboration,set(),"2026-12-07")
     assert ids[0]==canonical("https://example.org/24")
+
+def test_currency_and_rollout_notices_excluded():
+    from app.review_queue import editorial_relevance
+    from app.research_scoring import technical_notice
+    for title in ("Euro BLUE HOY: precio y cotización de este 6 diciembre 2026","Dólar oficial hoy","Cotação do dólar hoje","Bugün döviz kurları","Altın fiyatları yükseldi"):
+        assert not editorial_relevance({"title":title}),title
+    assert editorial_relevance({"title":"Euro blue raises soja export costs for farmers"})
+    for title in ("TÜRİB Vadeli İşlem Piyasası Entegre Test, Geçiş Provası ve Canlıya Geçiş Takvimi","Planlı kesinti bildirimi"):
+        assert technical_notice({"title":title}),title
+    assert not technical_notice({"title":"Pamukta yeni test sonuçları verimi artırdı"})
+
+def test_sequential_numbering_per_section():
+    import re
+    intake,scoring,corroboration=fixture()
+    body,_=render(intake,scoring,corroboration,set(),"2026-12-06")
+    for section in body.split("## ")[1:3]:
+        numbers=[int(m) for m in re.findall(r"^\| (\d+) \|",section,re.M)]
+        assert numbers==list(range(1,len(numbers)+1)),numbers
+
+def test_turkish_summary_column_when_present():
+    intake,scoring,corroboration=fixture()
+    intake["candidates"][3]["turkish_title"]="Avrupa'da buğday fiyatları geriledi"
+    body,_=render(intake,scoring,corroboration,set(),"2026-12-06")
+    assert "Türkçe özet başlık" in body and "Avrupa'da buğday fiyatları geriledi" in body and " | — | " in body
