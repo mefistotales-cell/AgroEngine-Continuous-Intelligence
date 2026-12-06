@@ -1,7 +1,7 @@
 name: Persistent memory smoke tests
 on:
-  push:
-    branches: [feature/live-pilot]
+  pull_request:
+    branches: [main]
     paths:
       - 'scripts/memory_smoke.py'
       - '.github/workflows/memory-smoke.yml'

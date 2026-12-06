@@ -1,7 +1,7 @@
 name: Provider SDK and maintenance tests
 on:
-  push:
-    branches: [feature/live-pilot]
+  pull_request:
+    branches: [main]
     paths:
       - 'scripts/provider_smoke.py'
       - 'config/renovate-pilot.json'

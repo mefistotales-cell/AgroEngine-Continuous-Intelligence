@@ -1,7 +1,7 @@
 name: Operations engine smoke tests
 on:
-  push:
-    branches: [feature/live-pilot]
+  pull_request:
+    branches: [main]
     paths:
       - 'scripts/operations_smoke.py'
       - '.github/workflows/operations-smoke.yml'

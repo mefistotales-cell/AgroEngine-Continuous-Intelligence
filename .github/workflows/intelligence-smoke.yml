@@ -1,7 +1,7 @@
 name: Intelligence engine smoke tests
 on:
-  push:
-    branches: [feature/live-pilot]
+  pull_request:
+    branches: [main]
     paths:
       - 'scripts/intelligence_smoke.py'
       - '.github/workflows/intelligence-smoke.yml'

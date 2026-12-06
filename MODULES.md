@@ -17,3 +17,6 @@
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.
+
+
+Dal kuralları: `docs/BRANCHING.md` (kalıcı dallar yalnızca `main` ve `data`; pilot iş akışları `main` üzerinde çalışır).
