@@ -1,0 +1,38 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 6 Aralık 2026",
+  "editor_action": "Alıntıları kaynaklarından kontrol edin; doğruysa review_status değerini \"reviewed\" yapın. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Bitkisel verim (mısır): Türkiye – İtalya, Yunanistan, İspanya, ABD",
+  "sources": [
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Maize (corn), Yield, 2023 — Türkiye: 9394.4 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Maize (corn), Yield, 2023 — İtalya: 10730.7 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Maize (corn), Yield, 2023 — Yunanistan: 10850.9 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Maize (corn), Yield, 2022 — Türkiye: 9325.3 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2022",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Maize (corn), Yield, 2022 — İspanya: 11423.4 kg/ha"
+    },
+    {
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2024-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2024-v5.pdf",
+      "excerpt_type": "rapor tablosu",
+      "excerpt": "TEPGE Mısır Tarım Ürünleri Piyasaları Raporu (Temmuz 2024), Türkiye mısır denge tablosu: Verim/Yield (kg/da) 2018/19–2022/23: 963 939 940 890 932"
+    }
+  ]
+}

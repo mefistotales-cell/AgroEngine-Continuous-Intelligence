@@ -1,0 +1,33 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 6 Aralık 2026",
+  "editor_action": "Alıntıları kaynaklarından kontrol edin; doğruysa review_status değerini \"reviewed\" yapın. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Bitkisel verim (buğday): Türkiye – İtalya, Fransa, Mısır",
+  "sources": [
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Wheat, Yield, 2023 — Türkiye: 3219.9 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Wheat, Yield, 2023 — İtalya: 3691.7 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Wheat, Yield, 2023 — Fransa: 7201.6 kg/ha"
+    },
+    {
+      "url": "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2023",
+      "excerpt_type": "veri kaydı",
+      "excerpt": "FAOSTAT QCL, Wheat, Yield, 2023 — Mısır: 6776.9 kg/ha"
+    },
+    {
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+      "excerpt_type": "rapor tablosu",
+      "excerpt": "TEPGE Buğday Tarım Ürünleri Piyasaları Raporu (Temmuz 2025), Türkiye buğday verileri: Verim/Yield (kg/da) 2019/20–2023/24: 278 296 262 298 322"
+    }
+  ]
+}

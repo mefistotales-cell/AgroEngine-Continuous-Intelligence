@@ -9,10 +9,11 @@ import duckdb
 from app.site_memory import canonical, BASE
 from app.research_scoring import technical_notice
 from app.fairs import detect as detect_fair, upcoming as upcoming_fairs
+from app.comparison import queue_context
 
 LABEL="inceleme-kuyrugu"
 PREFIX="İnceleme kuyruğu — "
-COLUMNS=["Sıra","Puan","Kaynak başlığı","Türkçe özet başlık","Yayıncı","Bölge","Tarih","Önerilen kategori","Kategori gerekçesi","Mükerrer uyarısı","Başka yayıncı doğrulaması"]
+COLUMNS=["Sıra","Puan","Kaynak başlığı","Türkçe özet başlık","Yayıncı","Bölge","Tarih","Önerilen kategori","Kategori gerekçesi","Mükerrer uyarısı","Başka yayıncı doğrulaması","Türkiye karşılığı","Eksik / öneri potansiyeli"]
 def table(with_summary):
     cols=[c for c in COLUMNS if with_summary or c!="Türkçe özet başlık"]
     return "| "+" | ".join(cols)+" |\n"+"| --- "*len(cols)+"|"
@@ -85,7 +86,8 @@ def select(ordered,items,excluded):
     folded=[canonical(i["url"]) for v in merged.values() for i in v]
     return chosen,merged,folded,fairs[:FAIR_SLOTS]
 
-def render(intake,scoring,corroboration,excluded,day):
+def render(intake,scoring,corroboration,excluded,day,decision=None):
+    ctx=queue_context.index(**(decision or {}))
     items={i["url"]:i for i in intake["candidates"]}
     corroborated={i["url"]:i for i in corroboration["records"]}
     filtered=sum(not editorial_relevance(i) for i in items.values())
@@ -113,7 +115,10 @@ def render(intake,scoring,corroboration,excluded,day):
             if twins:verify="Aynı haber: "+", ".join(link(x["publisher"],x["url"]) for x in twins[:3])+"; "+verify
             reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
             summary=[esc(i["turkish_title"]) if (i.get("turkish_title") or "").strip() else "—"] if with_summary else []
-            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
+            cp=queue_context.counterpart(i,ctx)
+            cp_cell=(link(cp["text"]+": "+cp["title"],cp["url"]) if isinstance(cp,dict) else esc(cp))
+            level,why=queue_context.potential(i,ctx)
+            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify,cp_cell,esc(level+" — "+why)]
             lines.append("| "+" | ".join(cells)+" |")
     if fair_rows:
         lines.extend(["","## Fuarlar","| Sıra | Kaynak başlığı | Fuar | Yayıncı | Bölge | Tarih |","| --- | --- | --- | --- | --- | --- |"])
@@ -127,6 +132,7 @@ def render(intake,scoring,corroboration,excluded,day):
             note="" if f["date_status"]=="verified" else " — tarih fuar takvim sitesinden, organizatörden teyit edilmeli"
             when=f"{f['days_until']} gün sonra" if f["days_until"]>0 else "şu anda sürüyor"
             lines.append(f"- {esc(f['name'])} ({esc(f['city'])}, {esc(f['country'])}): {f['next_start']} – {f['next_end']}, {when}{note}")
+    lines.extend(queue_context.gaps_section(ctx))
     counts=Counter(i["suggested_category"] for i in items.values())
     lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}",f"- Başka yayıncıdan gelen aynı haber (birleştirildi): {len(folded)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
     # Folded twins are remembered too, so they do not resurface tomorrow as "new".
@@ -174,7 +180,9 @@ class GitHub:
 def run(output,apply=False):
     p=Path(output);day=datetime.now(ZoneInfo("Europe/Istanbul")).date().isoformat()
     load=lambda name:json.loads((p/name).read_text())
-    body,ids=render(load("source-intake.json"),load("research-scoring.json"),load("corroboration-report.json"),history(p/"research.duckdb",day),day)
+    optional=lambda name:json.loads((p/name).read_text()) if (p/name).exists() else None
+    decision={"comparison":optional("comparison-report.json"),"gaps":optional("gaps-report.json"),"cards":optional("recommendations.json")}
+    body,ids=render(load("source-intake.json"),load("research-scoring.json"),load("corroboration-report.json"),history(p/"research.duckdb",day),day,decision)
     (p/"review-queue.md").write_text(body)
     if apply:
         if os.environ.get("GITHUB_REF")!="refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("push","schedule","workflow_dispatch"):raise RuntimeError("Issue writes restricted to trusted main runs")

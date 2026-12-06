@@ -332,9 +332,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Türkiye eksik tespiti")
     parser.add_argument("output", nargs="?", default="pilot-output")
     parser.add_argument("--observations", nargs="*", default=[], help="Gösterge gözlem dosyaları (JSON)")
+    parser.add_argument("--registry", help="Kalıcı eksik kaydı (data dalından); yoksa yeni kayıt başlar")
+    parser.add_argument("--status", help="Editör kararları: config/gap_status.json")
     args = parser.parse_args(argv)
     observations, known = load_observations([p for p in args.observations if Path(p).exists()])
-    return run(args.output, observations=observations, known=known)
+    existing = []
+    if args.registry and Path(args.registry).exists():
+        existing = json.loads(Path(args.registry).read_text()).get("gaps", [])
+    decisions = json.loads(Path(args.status).read_text()).get("closed", {}) if args.status and Path(args.status).exists() else {}
+    return run(args.output, observations=observations, known=known, existing=apply_status(existing, decisions))
+
+
+def apply_status(gaps, closed):
+    """Editörün kapattığı eksikler (çözüldü / geçersiz) gerekçesiyle kapanır; bir daha açılmaz."""
+    out = []
+    for g in gaps:
+        if g["id"] in closed and g.get("status") != "closed":
+            g = {**g, "status": "closed", "closed_reason": closed[g["id"]]}
+        out.append(g)
+    return out
 
 
 if __name__ == "__main__":
