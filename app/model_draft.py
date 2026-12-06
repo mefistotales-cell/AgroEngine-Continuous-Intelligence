@@ -76,14 +76,59 @@ def gemini_default_model(key):
         raise RuntimeError(f"Gemini model listesi alınamadı: {type(e).__name__}") from None
     return choose_gemini_model(data.get("models",[]))
 
+def _strip_fences(text):
+    text=text.strip()
+    if text.startswith("```"):
+        text=text.split("\n",1)[1] if "\n" in text else ""
+        text=text.rsplit("```",1)[0]
+    return text.strip()
+
+def choose_groq_model(models):
+    """GROQ_MODEL girilmemişse: etkin, metin üreten modellerden bağlam penceresi en geniş olan."""
+    skip=re.compile(r"whisper|guard|tts|embed|speech|audio|vision|safeguard|orpheus|playai",re.I)
+    text=[m for m in models if m.get("active",True) and not skip.search(m.get("id",""))]
+    if not text:raise RuntimeError("Uygun Groq modeli bulunamadı; GROQ_MODEL girin")
+    return max(text,key=lambda m:(m.get("context_window") or 0,m["id"]))["id"]
+
+def groq_default_model(key):
+    req=urllib.request.Request("https://api.groq.com/openai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(2_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Groq model listesi alınamadı: {type(e).__name__}") from None
+    return choose_groq_model(data.get("data",[]))
+
+def groq(payload):
+    key=os.environ.get("GROQ_API_KEY")
+    if not key:raise RuntimeError("Groq API key not configured")
+    model=os.environ.get("GROQ_MODEL") or groq_default_model(key)
+    print(json.dumps({"model_provider":"groq","model":model}),flush=True)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
+    url="https://api.groq.com/openai/v1/chat/completions"
+    try:
+        data=_post(url,body,headers,timeout=180)
+    except RuntimeError:
+        # Bazı modeller JSON kipini desteklemez: bir kez kipsiz dene, metindeki kod çitlerini temizle.
+        body.pop("response_format")
+        data=_post(url,body,headers,timeout=180)
+    try:
+        return _strip_fences(data["choices"][0]["message"]["content"] or "")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("Groq yanıtında metin yok") from None
+
 def default_provider():
-    """MODEL_PROVIDER=claude|gemini açıkça seçer; yoksa hangi anahtar tanımlıysa (önce Claude) o kullanılır."""
+    """MODEL_PROVIDER=claude|gemini|groq açıkça seçer; yoksa tanımlı ilk anahtar (Claude, Gemini, Groq sırasıyla)."""
     choice=(os.environ.get("MODEL_PROVIDER") or "").strip().lower()
     if choice in ("claude","anthropic"):return claude
     if choice=="gemini":return gemini
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude veya gemini olabilir")
+    if choice=="groq":return groq
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini veya groq olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
+    if os.environ.get("GROQ_API_KEY"):return groq
     return claude
 
 def run(output):

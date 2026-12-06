@@ -25,3 +25,5 @@ Taslak modeli GitHub Secrets/Variables ile seçilir; kod değişmez.
 - Gemini: secret `GEMINI_API_KEY` (Google AI Studio), variable `GEMINI_MODEL` isteğe bağlı: girilmezse model listesinden önizleme olmayan en yeni "flash" model otomatik seçilir.
 - Yalnızca biri tanımlıysa o kullanılır; ikisi de tanımlıysa Claude. `MODEL_PROVIDER` variable'ı (`claude` / `gemini`) seçimi zorlar.
 - İki sağlayıcıya aynı talimat gider; çıktı aynı denetimlerden (bölümler, atıf, kaynaksız sayı, SEO) geçer ve editör onayında durur. Ağ ya da kota hatası iş akışını düşürmez, taslağı "blocked" yapar.
+- Groq: secret `GROQ_API_KEY` (console.groq.com), variable `GROQ_MODEL` isteğe bağlı: girilmezse etkin metin modelleri arasından bağlam penceresi en geniş olan seçilir.
+- Öncelik: Claude, Gemini, Groq. `MODEL_PROVIDER` (`claude` / `gemini` / `groq`) seçimi zorlar.

@@ -71,3 +71,30 @@ def test_gemini_model_chosen_automatically():
     import pytest
     with pytest.raises(RuntimeError):
         choose_gemini_model(models[-1:])
+
+
+def test_groq_selection_request_and_fences(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    for k in ("MODEL_PROVIDER", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "GROQ_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    assert md.default_provider() is md.groq
+    models = [{"id": "whisper-large-v3", "active": True, "context_window": 448},
+              {"id": "small-8b", "active": True, "context_window": 8192},
+              {"id": "big-70b", "active": True, "context_window": 131072},
+              {"id": "old-big", "active": False, "context_window": 999999},
+              {"id": "llama-guard-4", "active": True, "context_window": 131072}]
+    assert md.choose_groq_model(models) == "big-70b"
+    monkeypatch.setenv("GROQ_MODEL", "m1")
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append(dict(body))
+        if "response_format" in body:
+            raise RuntimeError("400")
+        return {"choices": [{"message": {"content": "```json\n" + _json.dumps({"seo_title": "T", "draft": "D"}) + "\n```"}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"x": 1}))["seo_title"] == "T"
+    assert len(calls) == 2 and calls[0]["messages"][0]["content"] == md.SYSTEM
