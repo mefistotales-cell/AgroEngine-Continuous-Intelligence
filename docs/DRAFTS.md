@@ -22,6 +22,6 @@
 ## Model sağlayıcısı: Claude veya Gemini
 Taslak modeli GitHub Secrets/Variables ile seçilir; kod değişmez.
 - Claude: secret `ANTHROPIC_API_KEY`, variable `ANTHROPIC_MODEL`.
-- Gemini: secret `GEMINI_API_KEY` (Google AI Studio), variable `GEMINI_MODEL` (AI Studio'da görünen model kodu).
+- Gemini: secret `GEMINI_API_KEY` (Google AI Studio), variable `GEMINI_MODEL` isteğe bağlı: girilmezse model listesinden önizleme olmayan en yeni "flash" model otomatik seçilir.
 - Yalnızca biri tanımlıysa o kullanılır; ikisi de tanımlıysa Claude. `MODEL_PROVIDER` variable'ı (`claude` / `gemini`) seçimi zorlar.
 - İki sağlayıcıya aynı talimat gider; çıktı aynı denetimlerden (bölümler, atıf, kaynaksız sayı, SEO) geçer ve editör onayında durur. Ağ ya da kota hatası iş akışını düşürmez, taslağı "blocked" yapar.

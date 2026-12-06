@@ -25,9 +25,11 @@ def test_provider_selection_and_gemini_request(monkeypatch):
     import pytest
     with pytest.raises(RuntimeError):
         md.default_provider()
-    # Model adı tanımlı değilse çağrı yapılmaz
+    # Anahtar yoksa çağrı yapılmaz
+    monkeypatch.delenv("GEMINI_API_KEY")
     with pytest.raises(RuntimeError):
         md.gemini({"x": 1})
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-test")
     seen = {}
 
@@ -54,3 +56,18 @@ def test_network_error_becomes_blocked_not_crash(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", boom)
     with pytest.raises(RuntimeError):
         md._post("https://example.invalid", {}, {})
+
+
+def test_gemini_model_chosen_automatically():
+    from app.model_draft import choose_gemini_model
+    gen = ["generateContent"]
+    models = [{"name": "models/gemini-2.0-flash", "supportedGenerationMethods": gen},
+              {"name": "models/gemini-3.5-flash", "supportedGenerationMethods": gen},
+              {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": gen},
+              {"name": "models/gemini-3.8-flash-preview-11-2026", "supportedGenerationMethods": gen},
+              {"name": "models/gemini-3.5-pro", "supportedGenerationMethods": gen},
+              {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]}]
+    assert choose_gemini_model(models) == "gemini-3.5-flash"
+    import pytest
+    with pytest.raises(RuntimeError):
+        choose_gemini_model(models[-1:])

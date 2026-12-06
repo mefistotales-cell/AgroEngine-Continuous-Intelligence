@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,urllib.parse,urllib.request
+import json,os,re,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -44,8 +44,8 @@ def claude(payload):
 
 def gemini(payload):
     key=os.environ.get("GEMINI_API_KEY")
-    model=os.environ.get("GEMINI_MODEL")
-    if not key or not model:raise RuntimeError("Gemini API key or GEMINI_MODEL not configured")
+    if not key:raise RuntimeError("Gemini API key not configured")
+    model=os.environ.get("GEMINI_MODEL") or gemini_default_model(key)
     body={"systemInstruction":{"parts":[{"text":SYSTEM}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":4096}}
@@ -54,6 +54,26 @@ def gemini(payload):
         return "".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("Gemini yanıtında metin yok") from None
+
+def _version(name):
+    return tuple(int(x) for x in re.findall(r"\d+",name.split("gemini-",1)[-1])[:2])
+
+def choose_gemini_model(models):
+    """GEMINI_MODEL girilmemişse: generateContent destekleyen, önizleme/deneysel olmayan en yeni 'flash' model."""
+    names=[m["name"].split("/",1)[-1] for m in models
+           if "generateContent" in m.get("supportedGenerationMethods",[])]
+    stable=[n for n in names if n.startswith("gemini-") and "flash" in n and not re.search(r"preview|exp|lite|image|tts|live|audio|thinking|\d{3}$",n)]
+    if not stable:raise RuntimeError("Uygun Gemini modeli bulunamadı; GEMINI_MODEL girin")
+    return max(stable,key=lambda n:(_version(n),-len(n)))
+
+def gemini_default_model(key):
+    req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000",headers={"x-goog-api-key":key})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(5_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Gemini model listesi alınamadı: {type(e).__name__}") from None
+    return choose_gemini_model(data.get("models",[]))
 
 def default_provider():
     """MODEL_PROVIDER=claude|gemini açıkça seçer; yoksa hangi anahtar tanımlıysa (önce Claude) o kullanılır."""
