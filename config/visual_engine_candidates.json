@@ -1,0 +1,64 @@
+{
+  "status": "unverified_candidates",
+  "automatic_install": false,
+  "review_interval_days": 7,
+  "registry": "app.engine_evolution",
+  "candidates": [
+    {
+      "name": "Openverse",
+      "capability": "photo_discovery"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "capability": "photo_discovery"
+    },
+    {
+      "name": "OpenAI Image Generation",
+      "capability": "illustration"
+    },
+    {
+      "name": "FLUX",
+      "capability": "illustration"
+    },
+    {
+      "name": "ComfyUI",
+      "capability": "illustration_workflow"
+    },
+    {
+      "name": "OpenCV",
+      "capability": "image_processing"
+    },
+    {
+      "name": "ImageHash",
+      "capability": "duplicate_detection"
+    },
+    {
+      "name": "CLIP",
+      "capability": "relevance"
+    },
+    {
+      "name": "Matplotlib",
+      "capability": "chart"
+    },
+    {
+      "name": "Plotly",
+      "capability": "chart"
+    },
+    {
+      "name": "Vega-Lite",
+      "capability": "chart"
+    },
+    {
+      "name": "Graphviz",
+      "capability": "diagram"
+    },
+    {
+      "name": "Mermaid",
+      "capability": "diagram"
+    },
+    {
+      "name": "FFmpeg",
+      "capability": "video"
+    }
+  ]
+}
