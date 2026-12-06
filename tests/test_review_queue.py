@@ -3,7 +3,7 @@ from app.research_memory import store
 from app.site_memory import canonical
 
 def fixture():
-    items=[dict(url="https://example.org/"+str(n),title="Tarım | haber "+str(n),publisher="Örnek",region="Türkiye" if n==1 else "Avrupa",published="2026-12-06",suggested_category="arastirma",category_reason=["region_fallback"],site_review={"status":"draft_review"}) for n in range(25)]
+    items=[dict(url="https://example.org/"+str(n),title="Tarım | haber "+str(n),publisher="Örnek",region="Türkiye" if n==1 or n>=10 else "Avrupa",published="2026-12-06",suggested_category="arastirma",category_reason=["region_fallback"],site_review={"status":"draft_review"}) for n in range(25)]
     items[0]["site_review"]={"status":"review_duplicate","matches":[{"id":"ornek-yazi"}]}
     intake={"candidates":items,"sources":[{"status":"ok"}],"registered_sources":2}
     scoring={"ranked":[{"url":i["url"],"priority_points":25-n,"duplicate_review":n==0} for n,i in enumerate(items)]}
@@ -14,7 +14,7 @@ def test_table():
     body,ids=render(*fixture(),set(),"2026-12-06")
     assert len(ids)==20 and "Kaynak başlığı" in body and "https://www.cukurovadefteri.com/yazi/ornek-yazi.html" in body
     assert "doğrulanmadı" in body and "Toplam aday: 25" in body
-    assert "https://example.org/19" in body and "https://example.org/24" not in body
+    assert "https://example.org/20" in body and "https://example.org/24" not in body
 
 def test_turkey_first():
     body,_=render(*fixture(),set(),"2026-12-06")
@@ -118,3 +118,25 @@ def test_filter_backfills_twenty_without_mutating_archive():
     assert canonical("https://example.org/20") in ids
     assert "elenen aday: 1" in body
     assert intake["candidates"]==before
+
+def test_world_cap_and_notice_exclusion():
+    intake,scoring,corroboration=fixture()
+    for item in intake["candidates"]:
+        item["region"]="Avrupa"
+    intake["candidates"][0]["title"]="TÜRİB test takvimi Hk."
+    body,ids=render(intake,scoring,corroboration,set(),"2026-12-06")
+    assert len(ids)==8
+    assert canonical("https://example.org/0") not in ids
+    assert "Türkçe özet başlık" in body
+    assert " |  | Örnek | " in body
+
+def test_freshness_tiebreak():
+    intake,scoring,corroboration=fixture()
+    for item in intake["candidates"]:
+        item["region"]="Avrupa"
+    for row in scoring["ranked"]:
+        row["priority_points"]=10
+        row["duplicate_review"]=False
+    intake["candidates"][24]["published"]="2026-12-07"
+    _,ids=render(intake,scoring,corroboration,set(),"2026-12-07")
+    assert ids[0]==canonical("https://example.org/24")
