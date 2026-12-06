@@ -8,7 +8,7 @@ from pathlib import Path
 from defusedxml import ElementTree as ET
 from app.research_network import registry,intake
 from app.site_memory import canonical,inspect,read_inventory
-from app.category_map import classify
+from app.category_map import classify,classify_topic
 from app.sitemap_intake import discover as discover_sitemap
 
 KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
@@ -49,10 +49,11 @@ def parse_feed(raw,source,day):
             if "link" in fields and not link:link=fields["link"].get("href","")
             stamp=val("published") or val("pubDate") or val("date")
             title=val("title")
-            # A publisher topic is a routing hint, not verified article classification.
-            topic=source["topics"][0]
+            summary=val("description") or val("summary") or val("content")
+            classification=classify_topic(title,summary,source.get("topics",[]))
+            topic=classification["topic"]
             item=intake(dict(url=link,publisher=source["name"],title=title,published=date_value(stamp),region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
-            out.append({**item,**classify(title,val("description") or val("summary") or val("content"),source["region"],source["topics"])})
+            out.append({**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))})
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(out)>=30:break
     return out
