@@ -1,0 +1,119 @@
+import json
+
+import pytest
+
+from app.comparison.gaps import data_gaps, indicator_gaps, merge, practice_gaps, record, run
+
+CATALOG = {
+    "crop_yield": {"label": "Bitkisel verim", "direction": "higher", "unit": "kg/da",
+                   "turkey_sources": [{"name": "TÜİK", "url": "https://data.tuik.gov.tr/"}]},
+    "fertilizer_cost": {"label": "Gübre maliyeti", "direction": "lower", "unit": "TRY/kg", "turkey_sources": []},
+    "producer_price": {"label": "Üretici fiyatı", "direction": "context", "unit": "TRY/kg", "turkey_sources": []},
+}
+
+
+def comparison(url, topic, products, matches=()):
+    return {"world_url": url, "topic": topic, "products": products, "matches": list(matches)}
+
+
+def candidate(url, title="Robotic tomato harvester trial"):
+    return {"url": url, "title": title, "region": "Avrupa"}
+
+
+def test_practice_gap_grouped_and_never_high_confidence():
+    comps = [comparison("https://a.example/1", "technology", ["tomato"]),
+             comparison("https://b.example/2", "technology", ["tomato"])]
+    gaps = practice_gaps(comps, [candidate("https://a.example/1"), candidate("https://b.example/2")])
+    assert len(gaps) == 1
+    g = gaps[0]
+    assert g["type"] == "practice_absent" and g["confidence"] == "orta" and g["absence_signal_only"]
+    assert g["cukurova_priority"] and not g["weak_evidence"] and g["publishable"] is False
+    single = practice_gaps(comps[:1], [candidate("https://a.example/1")])[0]
+    assert single["confidence"] == "düşük" and single["weak_evidence"]
+
+
+def test_practice_gap_skipped_when_turkey_match_or_market_topic():
+    matched = comparison("https://a.example/1", "technology", ["tomato"], [{"url": "https://tr.example/x"}])
+    market = comparison("https://a.example/2", "market", ["wheat"])
+    no_product = comparison("https://a.example/3", "technology", [])
+    cands = [candidate(c["world_url"]) for c in (matched, market, no_product)]
+    assert practice_gaps([matched, market, no_product], cands) == []
+
+
+def obs(region, value, metric="crop_yield", source="https://stats.example/t", subject="wheat", period="2025"):
+    return {"metric": metric, "region": region, "value": str(value), "subject": subject, "period": period,
+            "unit": CATALOG[metric]["unit"], "source": source}
+
+
+def pair(world, turkey, pct):
+    return {"status": "comparable_unverified", "world": world, "turkey": turkey, "percent_difference": pct}
+
+
+def test_indicator_gap_direction_and_threshold():
+    world = obs("Fransa", 700, source="https://ec.europa.eu/x")
+    turkey = obs("Türkiye", 300, source="https://data.tuik.gov.tr/y")
+    gaps = indicator_gaps([pair(world, turkey, "-57.14")], CATALOG)
+    assert len(gaps) == 1 and gaps[0]["confidence"] == "yüksek" and gaps[0]["type"] == "indicator_behind"
+    # Küçük fark eksik sayılmaz.
+    assert indicator_gaps([pair(world, turkey, "-5")], CATALOG) == []
+    # Türkiye önde: eksik yok.
+    assert indicator_gaps([pair(world, turkey, "20")], CATALOG) == []
+    # Maliyet: yüksek olan geride.
+    cw, ct = obs("Fransa", 10, "fertilizer_cost"), obs("Türkiye", 14, "fertilizer_cost", source="https://tr.example/z")
+    assert len(indicator_gaps([pair(cw, ct, "40")], CATALOG)) == 1
+    # Yönü "context" olan gösterge hüküm üretmez.
+    pw, pt = obs("Fransa", 10, "producer_price"), obs("Türkiye", 5, "producer_price")
+    assert indicator_gaps([pair(pw, pt, "-50")], CATALOG) == []
+
+
+def test_incomparable_never_produces_gap():
+    world, turkey = obs("Fransa", 700), obs("Türkiye", 300)
+    assert indicator_gaps([{"status": "incomparable", "world": world, "turkey": turkey}], CATALOG) == []
+
+
+def test_data_missing_only_without_turkey_observation():
+    observations = [obs("Fransa", 700), obs("Fransa", 50, subject="maize"), obs("Türkiye", 300, subject="maize")]
+    gaps = data_gaps(observations, CATALOG)
+    assert [g["subjects"] for g in gaps] == [["wheat"]]
+    assert gaps[0]["turkey_sources_to_check"] == ["https://data.tuik.gov.tr/"]
+
+
+def test_record_requires_https_evidence():
+    with pytest.raises(ValueError):
+        record("practice_absent", "k", "t", ["http://insecure.example/"], "düşük")
+    with pytest.raises(ValueError):
+        record("unknown", "k", "t", ["https://a.example/"], "düşük")
+
+
+def test_registry_merges_evidence_and_keeps_closed():
+    first = record("practice_absent", "technology|tomato", "t", ["https://a.example/1"], "düşük", ["tomato"])
+    again = record("practice_absent", "technology|tomato", "t", ["https://b.example/2"], "orta", ["tomato"])
+    reg = merge([], [first], "2026-12-06")
+    reg = merge(reg, [again], "2026-12-07")
+    assert len(reg) == 1 and reg[0]["evidence_domains"] == 2 and reg[0]["confidence"] == "orta"
+    assert reg[0]["first_seen"] == "2026-12-06" and reg[0]["last_seen"] == "2026-12-07"
+    reg[0]["status"] = "closed"
+    third = record("practice_absent", "technology|tomato", "t", ["https://c.example/3"], "orta", ["tomato"])
+    reg = merge(reg, [third], "2026-12-08")
+    assert reg[0]["status"] == "closed" and "https://c.example/3" not in reg[0]["evidence"]
+
+
+def test_run_writes_report(tmp_path):
+    (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": [candidate("https://a.example/1")]}))
+    (tmp_path / "comparison-report.json").write_text(json.dumps({"matches": [comparison("https://a.example/1", "technology", ["tomato"])]}))
+    report = run(tmp_path, day="2026-12-06")
+    assert report["counts"]["practice_absent"] == 1 and report["publish_enabled"] is False
+    assert json.loads((tmp_path / "gaps-report.json").read_text())["gaps"][0]["cukurova_priority"]
+
+
+def test_run_with_real_indicator_comparison(tmp_path):
+    pytest.importorskip("duckdb")
+    (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
+    base = dict(metric="crop_yield", unit="kg/da", period="2025", method="harvested area",
+                source_record="table 1", subject="wheat")
+    observations = [dict(base, region="Fransa", value=700, source="https://ec.europa.eu/eurostat/x"),
+                    dict(base, region="Türkiye", value=300, source="https://data.tuik.gov.tr/y")]
+    report = run(tmp_path, observations=observations, day="2026-12-06")
+    assert report["counts"]["indicator_behind"] == 1 and report["counts"]["data_missing"] == 0
+    gap = next(g for g in report["gaps"] if g["type"] == "indicator_behind")
+    assert gap["confidence"] == "yüksek" and gap["cukurova_priority"]

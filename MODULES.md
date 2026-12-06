@@ -10,7 +10,9 @@
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
 | model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
-| indicators / comparison.gaps / comparison.recommend | Planlanan B–D: ölçü, eksik ve öneri |
+| comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı |
+| comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok |
+| comparison.recommend | Planlanan D: öneri kartları |
 | Eksikler panosu | Planlanan G: zamanla biriken bulgular |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
