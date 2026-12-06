@@ -32,7 +32,7 @@ def classify(title,summary,region,source_topics=()):
         for term in terms:
             parts=normalize(term).split()
             def match(t,p):
-                return t==p or (len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini"))
+                return t==p or (len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","larindan","lerinden","indan","inden"))
             if any(all(match(t,p) for t,p in zip(tokens[i:i+len(parts)],parts)) for i in range(len(tokens)-len(parts)+1)):hits.append(term)
         if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
     return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
@@ -47,7 +47,7 @@ TOPIC_TERMS={
  "technology":("drone","sensör","sensor","robot","yapay zekâ","precision agriculture","artificial intelligence"),
  "finance":("kredi","finansman","borç","loan","credit","debt","crédito"),
  "market":("fiyat","pazar","price","market","precio","preço","prix"),
- "trade":("ihracat","ithalat","export","import","exportação","exportación"),
+ "trade":("ihracat","ithalat","export","import","exportação","exportación","export markets","import markets"),
  "economics":("maliyet","kârlılık","profit","cost","rentabilidad","custos"),
  "policy":("destek","hibe","mevzuat","yönetmelik","subsidy","regulation","policy","grant"),
  "science":("araştırma","bilimsel","research","study","trial","pesquisa","estudio"),
