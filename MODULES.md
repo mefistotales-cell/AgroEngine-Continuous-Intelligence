@@ -12,7 +12,7 @@
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı |
 | comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok |
-| comparison.recommend | Planlanan D: öneri kartları |
+| comparison.recommend | PR D: eksikten öneri kartı (ne, kim, kaynaklı senaryo düşük/orta/yüksek, risk listesi, pilot, başarı ölçütü); zayıf kanıtta öneri yok; sayı uydurmaz; yayın yok |
 | Eksikler panosu | Planlanan G: zamanla biriken bulgular |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
