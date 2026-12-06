@@ -166,9 +166,17 @@ def corroboration(gap_world, gap_turkey, national):
     return out
 
 
+# Hedef seçiminde öncelik: Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri.
+MEDITERRANEAN = ("İspanya", "İtalya", "Yunanistan")
+
+
 def indicator_gaps(comparisons, catalog, national=()):
-    """indicators.compare sonuçlarından; yalnızca karşılaştırılabilir ve yönü tanımlı göstergeler."""
-    out = []
+    """indicators.compare sonuçlarından; aynı gösterge ve ürün için TEK eksik (ülke ve dönemler içinde listelenir).
+
+    Başlık ve pilot hedefi en güncel dönemdeki "referans ülke"ye göre kurulur: önce Akdeniz ülkeleri,
+    aralarında Türkiye'ye en yakın (ulaşılabilir) olan. Diğer karşılaştırmalar `comparisons` alanında durur.
+    """
+    groups = {}
     for c in comparisons:
         if c.get("status") != "comparable_unverified":
             continue
@@ -180,19 +188,42 @@ def indicator_gaps(comparisons, catalog, national=()):
         behind = diff <= -BEHIND_THRESHOLD if spec["direction"] == "higher" else diff >= BEHIND_THRESHOLD
         if not behind:
             continue
-        support = corroboration(world, turkey, national)
-        evidence = [world["source"], turkey["source"]] + [s["source"] for s in support]
+        groups.setdefault((world["metric"], world["subject"]), []).append((c, diff, spec))
+    out = []
+    for (metric, subject), items in sorted(groups.items()):
+        spec = items[0][2]
+        latest = max(c["world"]["period"] for c, _, _ in items)
+        current = [(c, d) for c, d, _ in items if c["world"]["period"] == latest]
+        # Referans: Akdeniz ülkesi varsa onlar arasından, yoksa tümünden; farkı en küçük olan (ulaşılabilir hedef).
+        pool = [x for x in current if x[0]["world"]["region"] in MEDITERRANEAN] or current
+        ref, ref_diff = min(pool, key=lambda x: abs(x[1]))
+        world, turkey = ref["world"], ref["turkey"]
+        support = []
+        for c, _, _ in items:
+            for s in corroboration(c["world"], c["turkey"], national):
+                if s not in support:
+                    support.append(s)
+        evidence = sorted({u for c, _, _ in items for u in (c["world"]["source"], c["turkey"]["source"])}
+                          | {s["source"] for s in support})
         independent = len({publisher(u) for u in evidence}) >= 2
         confidence = "yüksek" if independent else "orta"
-        key = "|".join([world["metric"], world["subject"], world["period"], world["region"]])
-        title = (f"{spec['label']} ({tr(world['subject'])}, {world['period']}): Türkiye {num(turkey['value'])} {world['unit']}, "
-                 f"{world['region']} {num(world['value'])} {world['unit']}")
-        out.append(record("indicator_behind", key, title, evidence, confidence, [world["subject"]],
-                          metric=world["metric"],
-                          extra={"percent_difference": str(diff), "comparison_world_region": world["region"],
-                                 "period": world["period"], "turkey_value": num(turkey["value"]),
+        others = sorted({c["world"]["region"] for c, _ in current if c["world"]["region"] != world["region"]})
+        title = (f"{spec['label']} ({tr(subject)}, {latest}): Türkiye {num(turkey['value'])} {world['unit']}; "
+                 f"{world['region']} {num(world['value'])} {world['unit']}"
+                 + (f"; Türkiye ayrıca {', '.join(others)} ülkelerinin gerisinde" if others else ""))
+        listing = sorted(({"region": c["world"]["region"], "period": c["world"]["period"],
+                           "world_value": num(c["world"]["value"]), "turkey_value": num(c["turkey"]["value"]),
+                           "unit": c["world"]["unit"], "percent_difference": str(d),
+                           "sources": [c["world"]["source"], c["turkey"]["source"]]} for c, d, _ in items),
+                         key=lambda r: (r["period"], r["region"]), reverse=True)
+        out.append(record("indicator_behind", f"{metric}|{subject}", title, evidence, confidence, [subject],
+                          metric=metric,
+                          extra={"percent_difference": str(ref_diff), "comparison_world_region": world["region"],
+                                 "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+                                 "period": latest, "turkey_value": num(turkey["value"]),
                                  "world_value": num(world["value"]), "unit": world["unit"],
-                                 "direction": spec["direction"], "turkey_corroboration": support}))
+                                 "direction": spec["direction"], "turkey_corroboration": support,
+                                 "comparisons": listing}))
     return out
 
 

@@ -18,3 +18,12 @@ Bir gösterge eksiği FAOSTAT çiftinden çıktığında, aynı gösterge, ürü
   - Türkiye buğday verimi, 2022/23: 298 kg/da; 2023/24: 322 kg/da (TEPGE).
   - Türkiye mısır verimi, 2022/23: 932 kg/da (TEPGE).
 - `known_data_gaps`: Kaynaklı bilinen veri boşlukları. Örnek: TÜİK 2020'den beri sağılan inek sayısını yayımlamıyor, bu yüzden resmi inek başına süt verimi hesaplanamıyor. Bu kayıt, eksik raporuna "veri boşluğu" olarak girer.
+
+## Ürün başına tek eksik
+Aynı gösterge ve ürün için farklı ülke ve dönem karşılaştırmaları tek eksikte toplanır (`comparisons` listesi). Başlık ve pilot hedefi en güncel dönemdeki referans ülkeye göre kurulur. Referans, önce Akdeniz ülkeleri (İspanya, İtalya, Yunanistan) arasından ve Türkiye'ye en yakın olan seçilir; böylece hedef ulaşılabilir kalır.
+
+## Eklenemeyen ulusal veriler (6 Aralık 2026)
+- Domates: TEPGE raporundaki ton/ha tablosu dünya verisi, Türkiye değil.
+- Portakal: TEPGE verimi ağaç başına kg; FAOSTAT hektar başına, farklı ölçü.
+- Pamuk: TEPGE raporlarında doğrudan verim yok (yalnızca üretim ve alan); türetme yapılmadı.
+Bu ürünlerde öneri için TÜİK il/ürün tablolarından doğrudan verim gerekir.

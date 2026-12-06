@@ -143,3 +143,25 @@ def test_curated_observations_file_loads(tmp_path):
     from app.comparison.gaps import load_observations
     observations, known = load_observations([Path(__file__).resolve().parents[1] / "config/indicator_observations.json"])
     assert {o["region"] for o in observations} == {"AB-27", "Türkiye"} and known[0]["metric"] == "milk_yield"
+
+
+def test_one_gap_per_crop_with_mediterranean_reference():
+    from app.comparison.gaps import indicator_gaps
+    catalog = {"crop_yield": {"label": "Bitkisel verim", "direction": "higher"}}
+
+    def pair(region, period, world_value, turkey_value):
+        base = dict(metric="crop_yield", subject="wheat", period=period, unit="kg/ha", method="FAOSTAT")
+        w = dict(base, region=region, value=str(world_value), source=f"https://www.fao.org/{region}/{period}")
+        tk = dict(base, region="Türkiye", value=str(turkey_value), source=f"https://www.fao.org/tr/{period}")
+        pct = (turkey_value - world_value) / world_value * 100
+        return {"status": "comparable_unverified", "world": w, "turkey": tk, "percent_difference": str(pct)}
+
+    comps = [pair("Fransa", "2023", 7200, 3220), pair("İtalya", "2023", 3692, 3220), pair("Mısır", "2023", 6777, 3220),
+             pair("Fransa", "2022", 7000, 2992), pair("İtalya", "2022", 3720, 2992)]
+    gaps = indicator_gaps(comps, catalog)
+    assert len(gaps) == 1
+    g = gaps[0]
+    # Referans: en güncel dönemde Akdeniz ülkesi ve en yakın olan → İtalya 2023
+    assert g["comparison_world_region"] == "İtalya" and g["period"] == "2023" and g["world_value"] == "3692"
+    assert "Fransa, Mısır ülkelerinin gerisinde" in g["title"]
+    assert len(g["comparisons"]) == 5 and g["comparisons"][0]["period"] == "2023"
