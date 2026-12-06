@@ -4,6 +4,8 @@ on:
     branches: [feature/source-intake-categories]
     paths:
       - 'app/source_intake.py'
+      - 'app/corroboration.py'
+      - 'tests/test_corroboration.py'
       - 'app/sitemap_intake.py'
       - 'config/global_sources.json'
       - 'tests/test_category_classifier.py'
@@ -42,6 +44,7 @@ jobs:
           python -c 'from app.site_memory import read_inventory; print(len(read_inventory("pilot-output/inventory.json")))'
       - run: python -m app.source_intake pilot-output
       - run: python -m app.content_intake pilot-output
+      - run: python -m app.corroboration pilot-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,3 +52,4 @@ jobs:
           path: |
             pilot-output/source-intake.json
             pilot-output/content-report.json
+            pilot-output/corroboration-report.json
