@@ -206,10 +206,10 @@
       "technology",
       "finance"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://agfundernews.com/feed",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "The Packer",
