@@ -11,6 +11,7 @@
 | model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı |
+| comparison.faostat | FAOSTAT'tan Türkiye ve Akdeniz ülkeleri verim gözlemleri (dönüştürmeden); erişilemezse "unavailable" |
 | comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok |
 | comparison.decision | Karar destek: altı soru (neden uygulanmıyor, çiftçi kazancı, yatırım ve geri ödeme, sorumlu kurumlar, Çukurova pilotu, belirsizlik düzeyi); kanıtsız soruya "kanıt gerekli"; sayısal olasılık uydurmaz |
 | comparison.draft | PR E: hazır öneri kartından yazı brifi (bölüm planı, Türkçe SEO ifadesi, izinli olgular); editörün incelediği alıntılarla model taslağı; kaynaksız sayı, eksik bölüm ve SEO denetimi; yayın yok |

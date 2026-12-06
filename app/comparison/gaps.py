@@ -201,7 +201,7 @@ def merge(existing, found, day):
     return sorted(registry.values(), key=lambda g: (not g["cukurova_priority"], -g["evidence_domains"], g["id"]))
 
 
-def run(output, observations=None, existing=None, day=None):
+def run(output, observations=None, existing=None, day=None, known=None):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     p = Path(output)
@@ -213,7 +213,7 @@ def run(output, observations=None, existing=None, day=None):
         raise FileNotFoundError(f"Girdi dosyası yok: {report_path} (önce app.comparison.match çalıştırılmalı)")
     comparisons = json.loads(report_path.read_text())["matches"]
     observations = observations or []
-    found = practice_gaps(comparisons, intake["candidates"]) + data_gaps(observations, catalog)
+    found = practice_gaps(comparisons, intake["candidates"]) + data_gaps(observations, catalog) + known_gaps(known or [], catalog)
     if observations:
         from app.comparison.indicators import compare
         pairs = []
@@ -231,6 +231,39 @@ def run(output, observations=None, existing=None, day=None):
     return report
 
 
+def load_observations(paths):
+    """Gözlem dosyaları: liste ya da {"observations": [...], "known_data_gaps": [...]}. Her gözlem doğrulanır."""
+    from app.comparison.indicators import validate
+    observations, known = [], []
+    for path in paths or []:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        rows = data if isinstance(data, list) else data.get("observations", [])
+        observations += [validate(r) for r in rows]
+        if isinstance(data, dict):
+            known += data.get("known_data_gaps", [])
+    return observations, known
+
+
+def known_gaps(known, catalog):
+    """Kaynaklı bilinen veri boşlukları (ör. resmi istatistiğin yayımlanmaması) → data_missing."""
+    out = []
+    for k in known:
+        spec = catalog.get(k["metric"], {"label": k["metric"]})
+        out.append(record("data_missing", f"known|{k['metric']}|{k['subject']}|{k['region']}",
+                          f"{spec['label']} ({k['subject']}): {k['note']}", [k["source"]], "orta", [k["subject"]],
+                          metric=k["metric"], extra={"known_data_gap": True}))
+    return out
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description="Türkiye eksik tespiti")
+    parser.add_argument("output", nargs="?", default="pilot-output")
+    parser.add_argument("--observations", nargs="*", default=[], help="Gösterge gözlem dosyaları (JSON)")
+    args = parser.parse_args(argv)
+    observations, known = load_observations([p for p in args.observations if Path(p).exists()])
+    return run(args.output, observations=observations, known=known)
+
+
 if __name__ == "__main__":
-    import sys
-    run(sys.argv[1] if len(sys.argv) > 1 else "pilot-output")
+    main()

@@ -127,3 +127,19 @@ def test_run_requires_comparison_report(tmp_path):
     (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
     with pytest.raises(FileNotFoundError):
         run(tmp_path, day="2026-12-06")
+
+
+def test_known_data_gap_from_config(tmp_path):
+    from app.comparison.gaps import known_gaps
+    gaps = known_gaps([{"metric": "milk_yield", "subject": "dairy", "region": "Türkiye",
+                        "note": "Resmi sağılan inek sayısı yayımlanmıyor", "source": "https://kaynak.example/x"}],
+                      {"milk_yield": {"label": "Süt verimi"}})
+    assert gaps[0]["type"] == "data_missing" and gaps[0]["known_data_gap"] and gaps[0]["weak_evidence"]
+
+
+def test_curated_observations_file_loads(tmp_path):
+    pytest.importorskip("duckdb")
+    from pathlib import Path
+    from app.comparison.gaps import load_observations
+    observations, known = load_observations([Path(__file__).resolve().parents[1] / "config/indicator_observations.json"])
+    assert {o["region"] for o in observations} == {"AB-27", "Türkiye"} and known[0]["metric"] == "milk_yield"
