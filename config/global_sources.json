@@ -1349,5 +1349,63 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "failed: response too large"
+  },
+  {
+    "name": "TarımTürk – Genel",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.tarimturk.com.tr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tarimturk.com.tr/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "TarımTürk – Bitkisel üretim",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.tarimturk.com.tr/",
+    "topics": [
+      "crops"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tarimturk.com.tr/rss/bitkisel_uretim.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "TarımTürk – Ekonomi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.tarimturk.com.tr/",
+    "topics": [
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tarimturk.com.tr/rss/ekonomi.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "TarımTürk – Hayvancılık",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.tarimturk.com.tr/",
+    "topics": [
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tarimturk.com.tr/rss/hayvancilik.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   }
 ]
