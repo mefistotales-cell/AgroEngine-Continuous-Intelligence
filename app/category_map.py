@@ -36,3 +36,36 @@ def classify(title,summary,region,source_topics=()):
             if any(all(match(t,p) for t,p in zip(tokens[i:i+len(parts)],parts)) for i in range(len(tokens)-len(parts)+1)):hits.append(term)
         if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
     return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
+
+# Independent research topic classification, with publisher tags only as fallback.
+TOPIC_TERMS={
+ "feed":("yem","silaj","forage","animal feed","ração","pienso","futtermittel","fourrage"),
+ "inputs":("gübre","fertilizer","fertiliser","fertilizante","engrais","dünger","zirai ilaç","pesticide"),
+ "livestock":("hayvancılık","süt","sığır","dairy","cattle","livestock","leite","ganadería","milch","élevage"),
+ "crops":("buğday","mısır","pamuk","wheat","maize","soybean","trigo","cultivos","weizen"),
+ "machinery":("traktör","tractor","harvester","biçerdöver","machinery"),
+ "technology":("drone","sensör","sensor","robot","yapay zekâ","precision agriculture","artificial intelligence"),
+ "finance":("kredi","finansman","borç","loan","credit","debt","crédito"),
+ "market":("fiyat","pazar","price","market","precio","preço","prix"),
+ "trade":("ihracat","ithalat","export","import","exportação","exportación"),
+ "economics":("maliyet","kârlılık","profit","cost","rentabilidad","custos"),
+ "policy":("destek","hibe","mevzuat","yönetmelik","subsidy","regulation","policy","grant"),
+ "science":("araştırma","bilimsel","research","study","trial","pesquisa","estudio"),
+ "consumption":("tüketim","consumption","consumer demand","consumo"),
+ "production":("üretim","verim","hasat","production","yield","harvest","produção"),
+}
+def classify_topic(title,summary,source_topics=()):
+    words=normalize((title or "")+" "+(summary or "")).split()
+    scores={}
+    for topic,terms in TOPIC_TERMS.items():
+        hits=[]
+        for term in terms:
+            parts=normalize(term).split()
+            if any(all(w==p or (len(p)>=4 and w.startswith(p)) for w,p in zip(words[i:i+len(parts)],parts)) for i in range(len(words)-len(parts)+1)):
+                hits.append(term)
+        if hits:scores[topic]=hits
+    if scores:
+        topic=max(scores,key=lambda t:len(scores[t]))
+        return {"topic":topic,"topic_reason":scores[topic],"topic_review_required":True}
+    topic=next((t for t in source_topics if t in TOPIC_ROUTES),"production")
+    return {"topic":topic,"topic_reason":["publisher_fallback"],"topic_review_required":True}
