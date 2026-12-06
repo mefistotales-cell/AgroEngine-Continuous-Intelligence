@@ -145,9 +145,11 @@ def run(output, reviewed_dir=None, provider=None):
         if result["status"] != "editor_review":
             print(json.dumps({"gap_id": c["gap_id"], "status": result["status"],
                               "reason": result.get("reason"), "problems": result.get("problems")}, ensure_ascii=False))
-    report = {"items": items, "publish_enabled": False}
+    from app.model_router import report as usage_report
+    report = {"items": items, "model_usage": usage_report(), "publish_enabled": False}
     (p / "drafts-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print(json.dumps({"briefs": len(items), "drafts": sum(i["status"] == "editor_review" for i in items), "publish_enabled": False}))
+    print(json.dumps({"briefs": len(items), "drafts": sum(i["status"] == "editor_review" for i in items),
+                      "model_usage": report["model_usage"], "publish_enabled": False}, ensure_ascii=False))
     return report
 
 

@@ -12,6 +12,7 @@ on:
       - 'reviewed-evidence/**'
       - 'app/comparison/decision.py'
       - 'app/model_draft.py'
+      - 'app/model_router.py'
       - 'app/comparison/draft.py'
       - 'config/scenario_assumptions.json'
       - 'app/comparison/recommend.py'
@@ -113,6 +114,10 @@ jobs:
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+          # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+          MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
+          MODEL_USAGE_DB: pilot-output/research.duckdb
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb

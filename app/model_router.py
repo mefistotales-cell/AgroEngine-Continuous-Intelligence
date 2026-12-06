@@ -1,0 +1,131 @@
+"""Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
+
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan claude, gemini, groq, openrouter, ollama.
+  MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
+- Yalnızca anahtarı tanımlı sağlayıcılar denenir.
+- Bir sağlayıcı hata, zaman aşımı, kota (HTTP 429) ya da geçersiz JSON döndürürse sıradakine geçilir.
+- Günlük kota: MODEL_DAILY_LIMITS="gemini=40,groq=200". Kullanım MODEL_USAGE_DB (DuckDB) içinde
+  model_usage tablosunda tutulur ve data dalında kalıcıdır.
+Anahtarlar kayda yazılmaz.
+"""
+import json
+import os
+from contextlib import closing
+from datetime import datetime, timezone
+
+from app import model_draft as md
+
+DEFAULT_ORDER = ("claude", "gemini", "groq", "openrouter", "ollama")
+KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",),
+        "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST")}
+DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
+       "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
+USAGE = []
+
+
+def providers():
+    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "openrouter": md.openrouter, "ollama": md.ollama}
+
+
+def order(env=None):
+    env = os.environ if env is None else env
+    names = [n.strip().lower() for n in (env.get("MODEL_ORDER") or ",".join(DEFAULT_ORDER)).split(",") if n.strip()]
+    unknown = [n for n in names if n not in KEYS]
+    if unknown:
+        raise RuntimeError("Bilinmeyen sağlayıcı: " + ", ".join(unknown))
+    first = (env.get("MODEL_PROVIDER") or "").strip().lower()
+    if first in ("anthropic",):
+        first = "claude"
+    if first:
+        if first not in KEYS:
+            raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(DEFAULT_ORDER) + " olabilir")
+        names = [first] + [n for n in names if n != first]
+    return [n for n in names if any(env.get(k) for k in KEYS[n])]
+
+
+def limits(env=None):
+    env = os.environ if env is None else env
+    out = {}
+    for part in (env.get("MODEL_DAILY_LIMITS") or "").split(","):
+        if "=" in part:
+            name, value = part.split("=", 1)
+            out[name.strip().lower()] = int(value)
+    return out
+
+
+def _db():
+    path = os.environ.get("MODEL_USAGE_DB")
+    if not path:
+        return None
+    try:
+        import duckdb
+    except ImportError:
+        return None
+    return duckdb.connect(path)
+
+
+def used_today(provider, day):
+    db = _db()
+    if db is None:
+        return sum(1 for u in USAGE if u["provider"] == provider and u["day"] == day)
+    with closing(db):
+        db.execute(DDL)
+        return db.execute("SELECT count(*) FROM model_usage WHERE provider=? AND day=?", [provider, day]).fetchone()[0]
+
+
+def record(provider, ok, error=None):
+    now = datetime.now(timezone.utc)
+    row = {"ts": now.isoformat(), "day": now.date().isoformat(), "provider": provider,
+           "model": md.LAST_MODEL.get(provider, "belirsiz"), "ok": ok, "error": (error or "")[:300]}
+    USAGE.append(row)
+    db = _db()
+    if db is not None:
+        with closing(db):
+            db.execute(DDL)
+            db.execute("INSERT OR IGNORE INTO model_usage VALUES (?,?,?,?,?,?)",
+                       [now.replace(tzinfo=None), row["day"], provider, row["model"], ok, row["error"]])
+    return row
+
+
+def _valid(text):
+    try:
+        parsed = json.loads(text)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
+
+
+def route(payload, call=None):
+    """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError."""
+    table = call or providers()
+    names = order()
+    if not names:
+        raise RuntimeError("Model credentials or model ID not configured")
+    caps, day = limits(), datetime.now(timezone.utc).date().isoformat()
+    errors = []
+    for name in names:
+        if name in caps and used_today(name, day) >= caps[name]:
+            errors.append(f"{name}: günlük kota doldu ({caps[name]})")
+            continue
+        try:
+            text = table[name](payload)
+        except RuntimeError as e:
+            record(name, False, str(e))
+            errors.append(f"{name}: {e}")
+            continue
+        if not _valid(text):
+            record(name, False, "geçersiz JSON")
+            errors.append(f"{name}: geçersiz JSON")
+            continue
+        record(name, True)
+        return text
+    raise RuntimeError("Tüm sağlayıcılar başarısız — " + " | ".join(errors))
+
+
+def report():
+    summary = {}
+    for u in USAGE:
+        s = summary.setdefault(u["provider"], {"ok": 0, "failed": 0, "models": set()})
+        s["ok" if u["ok"] else "failed"] += 1
+        s["models"].add(u["model"])
+    return {p: {"ok": s["ok"], "failed": s["failed"], "models": sorted(s["models"])} for p, s in summary.items()}
