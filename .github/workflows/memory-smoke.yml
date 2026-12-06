@@ -1,0 +1,43 @@
+name: Persistent memory smoke tests
+on:
+  push:
+    branches: [feature/live-pilot]
+    paths:
+      - 'scripts/memory_smoke.py'
+      - '.github/workflows/memory-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pilot
+          POSTGRES_PASSWORD: local-fixture-only
+          POSTGRES_DB: pilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pilot -d pilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PILOT_POSTGRES_DSN: postgresql://pilot:local-fixture-only@127.0.0.1:5432/pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'psycopg[binary]==3.2.10' 'qdrant-client==1.15.1'
+      - run: python -m pip check
+      - run: python scripts/memory_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-smoke
+          path: memory-smoke.json
