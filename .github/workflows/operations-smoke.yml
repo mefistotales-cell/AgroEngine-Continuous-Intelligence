@@ -1,0 +1,89 @@
+name: Operations engine smoke tests
+on:
+  push:
+    branches: [feature/live-pilot]
+    paths:
+      - 'scripts/operations_smoke.py'
+      - '.github/workflows/operations-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  temporal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'temporalio==1.18.0'
+      - run: pip check
+      - run: python scripts/operations_smoke.py temporal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: temporal-smoke
+          path: temporal-smoke.json
+  lightrag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'lightrag-hku==1.4.9' 'temporalio==1.18.0'
+      - run: pip check
+      - run: python scripts/operations_smoke.py lightrag
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lightrag-smoke
+          path: lightrag-smoke.json
+  restic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      RESTIC_PASSWORD: synthetic-fixture-only
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y restic
+      - run: |
+          set -eu
+          export RESTIC_REPOSITORY="$RUNNER_TEMP/restic-fixture"
+          mkdir -p "$RUNNER_TEMP/input" "$RUNNER_TEMP/restored"
+          printf 'AgroEngine synthetic research fixture\n' > "$RUNNER_TEMP/input/research.txt"
+          restic init
+          restic backup "$RUNNER_TEMP/input"
+          restic check --read-data
+          restic restore latest --target "$RUNNER_TEMP/restored"
+          cmp "$RUNNER_TEMP/input/research.txt" "$RUNNER_TEMP/restored$RUNNER_TEMP/input/research.txt"
+          restic version
+          echo "Backup and byte-identical restore passed"
+  grafana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      grafana:
+        image: grafana/grafana:12.1.1
+        env:
+          GF_SECURITY_ADMIN_USER: fixture
+          GF_SECURITY_ADMIN_PASSWORD: fixture-only-local
+          GF_ANALYTICS_REPORTING_ENABLED: 'false'
+        ports:
+          - 3000:3000
+    steps:
+      - run: |
+          set -eu
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/api/health > health.json
+          python -c 'import json; assert json.load(open("health.json"))["database"]=="ok"'
+          curl --fail -u fixture:fixture-only-local -H 'Content-Type: application/json' -d '{"dashboard":{"id":null,"uid":"agro-fixture","title":"AgroEngine fixture","panels":[]},"overwrite":true}' http://127.0.0.1:3000/api/dashboards/db
+          curl --fail -u fixture:fixture-only-local http://127.0.0.1:3000/api/dashboards/uid/agro-fixture > dashboard.json
+          python -c 'import json; assert json.load(open("dashboard.json"))["dashboard"]["uid"]=="agro-fixture"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grafana-smoke
+          path: |
+            health.json
+            dashboard.json
