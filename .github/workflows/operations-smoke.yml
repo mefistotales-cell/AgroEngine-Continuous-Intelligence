@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install 'lightrag-hku==1.4.9' 'temporalio==1.18.0'
+      - run: pip install 'lightrag-hku==1.4.9' 'temporalio==1.18.0' 'httpx==0.28.1'
       - run: pip check
       - run: python scripts/operations_smoke.py lightrag
       - uses: actions/upload-artifact@v4
