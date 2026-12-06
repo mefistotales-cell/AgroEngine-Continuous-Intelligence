@@ -1,0 +1,42 @@
+name: Source intake and category validation
+on:
+  push:
+    branches: [feature/source-intake-categories]
+    paths:
+      - 'app/source_intake.py'
+      - 'app/category_map.py'
+      - 'app/site_memory.py'
+      - 'tests/test_source_intake.py'
+      - '.github/workflows/source-intake.yml'
+      - 'requirements.txt'
+  pull_request:
+    branches: [feature/live-pilot]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: source-intake-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - run: |
+          mkdir -p pilot-output
+          curl --fail --max-time 25 --max-filesize 8000000 https://www.cukurovadefteri.com/haber/icerik.json -o pilot-output/inventory.json
+          python -c 'from app.site_memory import read_inventory; print(len(read_inventory("pilot-output/inventory.json")))'
+      - run: python -m app.source_intake pilot-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-intake
+          path: pilot-output/source-intake.json
