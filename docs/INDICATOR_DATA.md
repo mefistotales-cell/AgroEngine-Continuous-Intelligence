@@ -27,3 +27,9 @@ Aynı gösterge ve ürün için farklı ülke ve dönem karşılaştırmaları t
 - Portakal: TEPGE verimi ağaç başına kg; FAOSTAT hektar başına, farklı ölçü.
 - Pamuk: TEPGE raporlarında doğrudan verim yok (yalnızca üretim ve alan); türetme yapılmadı.
 Bu ürünlerde öneri için TÜİK il/ürün tablolarından doğrudan verim gerekir.
+
+## Tutarlılık ve köken denetimi (6 Aralık 2026)
+- **Birim ve dönem:** `config/consistency_rules.json` içinde kesin birim çevrimleri (ör. kg/da → kg/ha ×10) ve ürün bazında pazarlama yılı → hasat yılı kuralı (buğday, mısır, pamuk, arpa, çeltik: başlangıç yılı) var. Ulusal değer FAOSTAT birimine çevrilir ve %5 tolerans içindeyse "tutarlı" sayılır. Çevrim tanımlı değilse (ör. ağaç başına kg) "denetlenemedi" denir; tutarlılık varsayılmaz.
+- **Köken:** `config/source_provenance.json`. FAOSTAT ülke verilerini ulusal istatistik kurumlarından derler (Türkiye için TÜİK). TEPGE de TÜİK verisini kullanır. Bu yüzden FAOSTAT ve TEPGE Türkiye değeri için bağımsız kaynak değildir; ikincisi yalnızca aktarımın doğru olduğunu gösterir. Gösterge eksiklerinde güven "orta"yı geçmez.
+- **Öneri koşulu:** Gösterge eksiğinden öneri için Türkiye değerinin ikinci kaynakla "tutarlı" çıkması gerekir. "Tutarsız" ya da "denetlenemedi" ise kanıt zayıftır.
+- **Pilot hedefi:** `config/pilot_targets.json` içinde ürüne ve koşula özel, kaynaklı hedef payı girilir. Girilmemişse %25 kuralı "varsayılan" etiketiyle kullanılır ve kartta eksik bilgi olarak görünür.

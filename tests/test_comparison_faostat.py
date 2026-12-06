@@ -87,17 +87,42 @@ def test_bulk_fallback_reads_zip_csv(tmp_path):
     assert [(o["region"], o["value"]) for o in report["observations"]] == [("Türkiye", "4500"), ("İspanya", "3500")]
 
 
-def test_national_source_corroborates_turkey_value():
-    from app.comparison.gaps import indicator_gaps
-    catalog = {"crop_yield": {"label": "Bitkisel verim", "direction": "higher"}}
+def _pair(turkey_value):
     base = dict(metric="crop_yield", subject="wheat", period="2023", unit="kg/ha", method="FAOSTAT")
     world = dict(base, region="İspanya", value="4000", source="https://www.fao.org/faostat/a")
-    turkey = dict(base, region="Türkiye", value="3000", source="https://www.fao.org/faostat/b")
-    pair = {"status": "comparable_unverified", "world": world, "turkey": turkey, "percent_difference": "-25"}
-    alone = indicator_gaps([pair], catalog)[0]
-    assert alone["weak_evidence"]
-    national = [dict(metric="crop_yield", subject="wheat", period="2023/24", unit="kg/da", value="322",
-                     region="Türkiye", source="https://arastirma.tarimorman.gov.tr/tepge/x", source_record="tablo")]
-    supported = indicator_gaps([pair], catalog, national=national)[0]
-    assert not supported["weak_evidence"] and supported["evidence_domains"] == 2
-    assert supported["turkey_corroboration"][0]["value"] == "322" and "editör" in supported["turkey_corroboration"][0]["note"]
+    turkey = dict(base, region="Türkiye", value=str(turkey_value), source="https://www.fao.org/faostat/b")
+    return {"status": "comparable_unverified", "world": world, "turkey": turkey, "percent_difference": "-25"}
+
+
+NATIONAL = [dict(metric="crop_yield", subject="wheat", period="2023/24", unit="kg/da", value="322",
+                 region="Türkiye", source="https://arastirma.tarimorman.gov.tr/tepge/x", source_record="tablo")]
+CATALOG = {"crop_yield": {"label": "Bitkisel verim", "direction": "higher"}}
+
+
+def test_national_source_consistency_checked_automatically():
+    from app.comparison.gaps import indicator_gaps
+    assert indicator_gaps([_pair(3219.9)], CATALOG)[0]["weak_evidence"]
+    ok = indicator_gaps([_pair(3219.9)], CATALOG, national=NATIONAL)[0]
+    s = ok["turkey_corroboration"][0]
+    # 2023/24 pazarlama yılı → 2023 hasadı; 322 kg/da → 3220 kg/ha; fark %0,00
+    assert s["harvest_year"] == "2023" and s["converted_value"] == "3220" and s["consistency"] == "tutarlı"
+    assert ok["turkey_value_check"] == "tutarlı" and not ok["weak_evidence"]
+    bad = indicator_gaps([_pair(3000)], CATALOG, national=NATIONAL)[0]
+    assert bad["turkey_corroboration"][0]["consistency"] == "tutarsız" and bad["weak_evidence"]
+
+
+def test_same_primary_source_is_not_independent():
+    from app.comparison.gaps import indicator_gaps, primary_source
+    assert primary_source("https://www.fao.org/faostat/b", "Türkiye") == "TÜİK"
+    assert primary_source("https://arastirma.tarimorman.gov.tr/tepge/x", "Türkiye") == "TÜİK"
+    assert primary_source("https://www.fao.org/faostat/a", "İtalya") == "ISTAT"
+    g = indicator_gaps([_pair(3219.9)], CATALOG, national=NATIONAL)[0]
+    assert g["turkey_primary_sources"] == ["TÜİK"] and g["independence"].startswith("bağımsız değil")
+    assert g["confidence"] == "orta" and g["confidence_if_independence_confirmed"] == "orta"
+
+
+def test_unconvertible_unit_not_assumed_consistent():
+    from app.comparison.gaps import indicator_gaps
+    per_tree = [dict(NATIONAL[0], unit="kg/ağaç", value="101")]
+    g = indicator_gaps([_pair(3219.9)], CATALOG, national=per_tree)[0]
+    assert g["turkey_corroboration"][0]["consistency"] == "denetlenemedi" and g["weak_evidence"]

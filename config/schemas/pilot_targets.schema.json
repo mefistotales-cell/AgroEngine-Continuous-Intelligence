@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pilot_targets.json",
+  "type": "object",
+  "required": [
+    "targets"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "subject",
+          "share",
+          "rationale",
+          "source"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "share": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 15
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
+          }
+        }
+      }
+    }
+  }
+}

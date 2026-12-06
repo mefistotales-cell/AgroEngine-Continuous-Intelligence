@@ -146,14 +146,32 @@ def scenarios(assumptions):
             "unit": unit, "period": str(assumptions["period"]), "label": "varsayım — gerçek tahmin değildir"}
 
 
+def pilot_target_spec(gap):
+    """config/pilot_targets.json: ürüne ve koşula özel, kaynaklı hedef payı."""
+    path = Path(__file__).resolve().parents[2] / "config/pilot_targets.json"
+    targets = json.loads(path.read_text(encoding="utf-8")).get("targets", []) if path.exists() else []
+    for spec in targets:
+        if spec["metric"] == gap.get("metric") and spec["subject"] in (gap.get("subjects") or []):
+            if not valid_source(spec["source"]):
+                raise ValueError("Pilot hedefi geçerli bir kaynak gerektirir")
+            return spec
+    return None
+
+
 def target(gap, assumptions=None):
     """Sayısal pilot hedefi. Gösterge eksiğinde kural: farkın %25'i kapanır. Diğerlerinde editör verir."""
     if gap.get("type") == "indicator_behind" and gap.get("turkey_value") and gap.get("world_value"):
         base, world = Decimal(gap["turkey_value"]), Decimal(gap["world_value"])
-        goal = base + (world - base) * GAP_CLOSE_SHARE
-        return {"metric": gap["metric"], "baseline": str(base), "target": format(goal.normalize(), "f"),
-                "unit": gap.get("unit"), "period": gap.get("period"),
-                "rule": "Türkiye–dünya farkının %25'i kapanır", "source": "gösterge karşılaştırması"}
+        spec = pilot_target_spec(gap)
+        share = Decimal(str(spec["share"])) if spec else GAP_CLOSE_SHARE
+        goal = base + (world - base) * share
+        result = {"metric": gap["metric"], "baseline": str(base), "target": format(goal.quantize(Decimal("0.1")).normalize(), "f"),
+                  "unit": gap.get("unit"), "period": gap.get("period"), "reference": gap.get("comparison_world_region")}
+        if spec:
+            return result | {"rule": f"farkın %{format((share * 100).normalize(), 'f')}'i kapanır — {spec['rationale']}",
+                             "source": spec["source"], "default": False, "condition": spec.get("condition")}
+        return result | {"rule": "varsayılan kural: farkın %25'i kapanır (ürüne ve koşula özel hedef girilmedi)",
+                         "source": "varsayılan kural", "default": True}
     given = (assumptions or {}).get("target")
     if not given:
         return None
@@ -187,7 +205,7 @@ def card(gap, assumptions=None):
         "gap_title": gap["title"],
         "gap_type": gap["type"],
         "confidence": confidence,
-        "independence": {"confirmed": confirmed, "note": independence.get("note") if confirmed else "editör doğrulamalı",
+        "independence": {"confirmed": confirmed, "note": independence.get("note") if confirmed else gap.get("independence", "editör doğrulamalı"),
                          "publishers": gap.get("evidence_publishers", [])},
         "what": action,
         "who": actors,
@@ -206,6 +224,9 @@ def card(gap, assumptions=None):
         # Karar destek: altı soru; kanıtsız sorular "kanıt gerekli" ve gereken bilgiyle döner.
         "decision_support": decision,
         "missing": ([] if goal else ["sayısal başarı hedefi (assumptions.target)"])
+                   + (["ürüne ve koşula özel pilot hedefi (config/pilot_targets.json)"] if goal and goal.get("default") else [])
+                   + ([f"Türkiye değerinin ikinci kaynakla tutarlılığı: {gap['turkey_value_check']}"]
+                      if gap.get("turkey_value_check") not in (None, "tutarlı") else [])
                    + [f"cevap: {q}" for q in decision["unanswered"]],
         "evidence": gap["evidence"],
         "assumption_label": "Taslak öneri: şablondan üretildi, kanıtlarla editör tarafından tamamlanır.",

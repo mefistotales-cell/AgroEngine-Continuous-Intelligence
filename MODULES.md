@@ -29,3 +29,6 @@ Dal kuralları: `docs/BRANCHING.md` (kalıcı dallar yalnızca `main` ve `data`;
 Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kuralları: `.github/rulesets/`.
 
 `scripts/main_guard.py` + `.github/workflows/main-guard.yml`: main/data için yumuşak koruma (uyarı issue’su).
+
+`scripts/health_check.py` + `.github/workflows/health-check.yml`: 6 saatte bir kesintisiz çalışma denetimi; üst üste başarısız kaynak okuma, eski başarılı çalışma veya güncellenmeyen araştırma hafızasında "Sistem sağlığı uyarısı" issue'su; sorun geçince kapanır.
+`tests/test_end_to_end.py`: FAOSTAT kaydından haftalık rapora kadar uçtan uca, ağsız entegrasyon testi.

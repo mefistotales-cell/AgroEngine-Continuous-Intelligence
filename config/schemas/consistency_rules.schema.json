@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "consistency_rules.json",
+  "type": "object",
+  "required": [
+    "unit_factors",
+    "marketing_year_to_harvest_year",
+    "tolerance_percent"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "unit_factors": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[^>]+->[^>]+$"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "marketing_year_to_harvest_year": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "tolerance_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50
+    }
+  }
+}
