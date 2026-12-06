@@ -2,7 +2,7 @@
 from defusedxml import ElementTree as ET
 from urllib.parse import urljoin
 from app.research_network import intake
-from app.category_map import classify
+from app.category_map import classify,classify_topic
 
 def local(tag):return tag.split("}")[-1]
 def value(node,key):
@@ -22,9 +22,10 @@ def parse(raw,source,day,date_value):
         if news is None:continue
         try:
             stamp=date_value(value(news,"publication_date"))
-            topic=source["topics"][0]
+            classification=classify_topic(value(news,"title"),"",source.get("topics",[]))
+            topic=classification["topic"]
             item=intake(dict(url=loc,publisher=source["name"],title=value(news,"title"),published=stamp,region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
-            items.append({**item,**classify(item["title"],"",source["region"],source["topics"]),"discovery_method":"news_sitemap"})
+            items.append({**item,**classification,**classify(item["title"],"",source["region"],source.get("topics",[])),"discovery_method":"news_sitemap"})
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(items)>=30:break
     return items,children
