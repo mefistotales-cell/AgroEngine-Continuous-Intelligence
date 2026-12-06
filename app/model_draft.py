@@ -141,6 +141,39 @@ def openrouter(payload):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("OpenRouter yanıtında metin yok") from None
 
+def ollama(payload):
+    """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
+    GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
+    host=(os.environ.get("OLLAMA_HOST") or "https://ollama.com").rstrip("/")
+    key=os.environ.get("OLLAMA_API_KEY")
+    if not host.startswith("https://"):raise RuntimeError("OLLAMA_HOST https ile başlamalı")
+    if not key and host=="https://ollama.com":raise RuntimeError("Ollama API key not configured")
+    headers={"Authorization":"Bearer "+key} if key else {}
+    model=os.environ.get("OLLAMA_MODEL") or ollama_default_model(host,headers)
+    print(json.dumps({"model_provider":"ollama","model":model}),flush=True)
+    body={"model":model,"stream":False,"format":"json","options":{"temperature":0.3},
+          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post(host+"/api/chat",body,headers,timeout=300)
+    try:
+        return _strip_fences(data["message"]["content"] or "")
+    except (KeyError,TypeError):
+        raise RuntimeError("Ollama yanıtında metin yok") from None
+
+def choose_ollama_model(models):
+    """OLLAMA_MODEL girilmemişse: gömme modelleri dışında en büyük model."""
+    text=[m for m in models if not re.search(r"embed",m.get("name",""),re.I)]
+    if not text:raise RuntimeError("Uygun Ollama modeli bulunamadı; OLLAMA_MODEL girin")
+    return max(text,key=lambda m:(m.get("size") or 0,m["name"]))["name"]
+
+def ollama_default_model(host,headers):
+    req=urllib.request.Request(host+"/api/tags",headers=headers|{"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(5_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Ollama model listesi alınamadı: {type(e).__name__}") from None
+    return choose_ollama_model(data.get("models",[]))
+
 def default_provider():
     """MODEL_PROVIDER=claude|gemini|groq açıkça seçer; yoksa tanımlı ilk anahtar (Claude, Gemini, Groq sırasıyla)."""
     choice=(os.environ.get("MODEL_PROVIDER") or "").strip().lower()
@@ -148,11 +181,13 @@ def default_provider():
     if choice=="gemini":return gemini
     if choice=="groq":return groq
     if choice=="openrouter":return openrouter
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq veya openrouter olabilir")
+    if choice=="ollama":return ollama
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, openrouter veya ollama olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
     if os.environ.get("GROQ_API_KEY"):return groq
     if os.environ.get("OPENROUTER_API_KEY"):return openrouter
+    if os.environ.get("OLLAMA_API_KEY") or os.environ.get("OLLAMA_HOST"):return ollama
     return claude
 
 def run(output):
