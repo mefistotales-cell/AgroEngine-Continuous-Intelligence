@@ -1,0 +1,699 @@
+{
+  "date": "2026-12-06",
+  "gaps": [
+    {
+      "id": "6500564cb7308b64",
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (buğday, 2023): Türkiye 3219.9 kg/ha; İtalya 3691.7 kg/ha; Türkiye ayrıca Fransa, Mısır ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2023"
+      ],
+      "evidence_publishers": [
+        "fao.org",
+        "tarimorman.gov.tr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "yüksek",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-12.78002004496573394371156920",
+      "comparison_world_region": "İtalya",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2023",
+      "turkey_value": "3219.9",
+      "world_value": "3691.7",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [
+        {
+          "value": "298",
+          "unit": "kg/da",
+          "period": "2022/23",
+          "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+          "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2022/23 sütunu",
+          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"
+        },
+        {
+          "value": "322",
+          "unit": "kg/da",
+          "period": "2023/24",
+          "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+          "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2023/24 sütunu",
+          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"
+        }
+      ],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2023",
+          "world_value": "3691.7",
+          "turkey_value": "3219.9",
+          "unit": "kg/ha",
+          "percent_difference": "-12.78002004496573394371156920",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2023",
+          "world_value": "6776.9",
+          "turkey_value": "3219.9",
+          "unit": "kg/ha",
+          "percent_difference": "-52.48712538181174283226844132",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2023",
+          "world_value": "7201.6",
+          "turkey_value": "3219.9",
+          "unit": "kg/ha",
+          "percent_difference": "-55.28910242168407020662075094",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2022",
+          "world_value": "3720",
+          "turkey_value": "2991.6",
+          "unit": "kg/ha",
+          "percent_difference": "-19.58064516129032258064516129",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2022"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2022",
+          "world_value": "6698.9",
+          "turkey_value": "2991.6",
+          "unit": "kg/ha",
+          "percent_difference": "-55.34192180805803937959963576",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2022"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2022",
+          "world_value": "6996.7",
+          "turkey_value": "2991.6",
+          "unit": "kg/ha",
+          "percent_difference": "-57.24270013006131461974931039",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "6eb8f8b6d6911011",
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (mısır, 2023): Türkiye 9394.4 kg/ha; İtalya 10730.7 kg/ha; Türkiye ayrıca ABD, Yunanistan, İspanya ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2024-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2024-v5.pdf",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2023"
+      ],
+      "evidence_publishers": [
+        "fao.org",
+        "tarimorman.gov.tr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "yüksek",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-12.45305525268621804728489288",
+      "comparison_world_region": "İtalya",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2023",
+      "turkey_value": "9394.4",
+      "world_value": "10730.7",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [
+        {
+          "value": "932",
+          "unit": "kg/da",
+          "period": "2022/23",
+          "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2024-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2024-v5.pdf",
+          "source_record": "Türkiye mısır denge tablosu, Verim/Yield (kg/da), 2022/23 sütunu",
+          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"
+        }
+      ],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2023",
+          "world_value": "10730.7",
+          "turkey_value": "9394.4",
+          "unit": "kg/ha",
+          "percent_difference": "-12.45305525268621804728489288",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2023",
+          "world_value": "11818.9",
+          "turkey_value": "9394.4",
+          "unit": "kg/ha",
+          "percent_difference": "-20.51375339498599700479740077",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2023",
+          "world_value": "10850.9",
+          "turkey_value": "9394.4",
+          "unit": "kg/ha",
+          "percent_difference": "-13.42284971753495101788791713",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2023",
+          "world_value": "11130.6",
+          "turkey_value": "9394.4",
+          "unit": "kg/ha",
+          "percent_difference": "-15.59844033565126767649542702",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2022",
+          "world_value": "11423.4",
+          "turkey_value": "9325.3",
+          "unit": "kg/ha",
+          "percent_difference": "-18.36668592538123500884150078",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2022",
+          "world_value": "10579.5",
+          "turkey_value": "9325.3",
+          "unit": "kg/ha",
+          "percent_difference": "-11.85500259936669974951557257",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2022",
+          "world_value": "10886.3",
+          "turkey_value": "9325.3",
+          "unit": "kg/ha",
+          "percent_difference": "-14.33912348548175229416789910",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "236edaba7bcb8ff8",
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (portakal, 2022): Türkiye 26687.7 kg/ha; Yunanistan 30452.8 kg/ha",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=490&year=2022"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-12.36372353281143277465454737",
+      "comparison_world_region": "Yunanistan",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2022",
+      "turkey_value": "26687.7",
+      "world_value": "30452.8",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "comparisons": [
+        {
+          "region": "Yunanistan",
+          "period": "2022",
+          "world_value": "30452.8",
+          "turkey_value": "26687.7",
+          "unit": "kg/ha",
+          "percent_difference": "-12.36372353281143277465454737",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=490&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "28a42b352bef490e",
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (karpuz, 2023): Türkiye 49132.5 kg/ha; Yunanistan 61657.9 kg/ha",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "watermelon"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2023"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-20.31434739100747836043718648",
+      "comparison_world_region": "Yunanistan",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2023",
+      "turkey_value": "49132.5",
+      "world_value": "61657.9",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "comparisons": [
+        {
+          "region": "Yunanistan",
+          "period": "2023",
+          "world_value": "61657.9",
+          "turkey_value": "49132.5",
+          "unit": "kg/ha",
+          "percent_difference": "-20.31434739100747836043718648",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2023"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2022",
+          "world_value": "61071.5",
+          "turkey_value": "49184.8",
+          "unit": "kg/ha",
+          "percent_difference": "-19.46357957476073127399850994",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "942831a7903d03a4",
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (domates, 2023): Türkiye 79964.9 kg/ha; ABD 101889.3 kg/ha; Türkiye ayrıca Fransa ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2023"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-21.51786301407507952257989799",
+      "comparison_world_region": "ABD",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2023",
+      "turkey_value": "79964.9",
+      "world_value": "101889.3",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "comparisons": [
+        {
+          "region": "Fransa",
+          "period": "2023",
+          "world_value": "110842.9",
+          "turkey_value": "79964.9",
+          "unit": "kg/ha",
+          "percent_difference": "-27.85744508669477251136518442",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2023"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2023",
+          "world_value": "101889.3",
+          "turkey_value": "79964.9",
+          "unit": "kg/ha",
+          "percent_difference": "-21.51786301407507952257989799",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2023"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2022",
+          "world_value": "120719.9",
+          "turkey_value": "81905.8",
+          "unit": "kg/ha",
+          "percent_difference": "-32.15219694515982866122321175",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2022"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2022",
+          "world_value": "92975",
+          "turkey_value": "81905.8",
+          "unit": "kg/ha",
+          "percent_difference": "-11.90556601236891637536972304",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "3d82ef096ea9b443",
+      "type": "data_missing",
+      "title": "İnek başına süt verimi (süt): TÜİK 2020'den itibaren sağılan inek sayısını yayımlamıyor; resmi inek başına süt verimi hesaplanamıyor.",
+      "topic": null,
+      "metric": "milk_yield",
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.researchgate.net/publication/390953096_Dunya_ve_Turkiye%27de_Buyukbas_Hayvancilik_Durumu"
+      ],
+      "evidence_publishers": [
+        "researchgate.net"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "known_data_gap": true,
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "id": "5e915711d98a0598",
+      "type": "indicator_behind",
+      "title": "İnek başına süt verimi (süt, 2023): Türkiye 3285 kg/An; İtalya 7223 kg/An; Türkiye ayrıca ABD, Fransa, Yunanistan, İspanya ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "milk_yield",
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2023"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-54.52028243112280215976740966",
+      "comparison_world_region": "İtalya",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2023",
+      "turkey_value": "3285",
+      "world_value": "7223",
+      "unit": "kg/An",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2023",
+          "world_value": "7223",
+          "turkey_value": "3285",
+          "unit": "kg/An",
+          "percent_difference": "-54.52028243112280215976740966",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2023",
+          "world_value": "9629",
+          "turkey_value": "3285",
+          "unit": "kg/An",
+          "percent_difference": "-65.88430782012670059196178212",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2023",
+          "world_value": "7592",
+          "turkey_value": "3285",
+          "unit": "kg/An",
+          "percent_difference": "-56.73076923076923076923076923",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2023",
+          "world_value": "7582",
+          "turkey_value": "3285",
+          "unit": "kg/An",
+          "percent_difference": "-56.67370087048272223687681351",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2023",
+          "world_value": "10923",
+          "turkey_value": "3285",
+          "unit": "kg/An",
+          "percent_difference": "-69.92584454820104366932161494",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2022",
+          "world_value": "7068",
+          "turkey_value": "3194",
+          "unit": "kg/An",
+          "percent_difference": "-54.81041312959818902093944539",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2022",
+          "world_value": "9204",
+          "turkey_value": "3194",
+          "unit": "kg/An",
+          "percent_difference": "-65.29769665362885701868752716",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2022",
+          "world_value": "8587",
+          "turkey_value": "3194",
+          "unit": "kg/An",
+          "percent_difference": "-62.80423896587865377896820776",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2022",
+          "world_value": "7616",
+          "turkey_value": "3194",
+          "unit": "kg/An",
+          "percent_difference": "-58.06197478991596638655462185",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2022",
+          "world_value": "10948",
+          "turkey_value": "3194",
+          "unit": "kg/An",
+          "percent_difference": "-70.82572159298502009499451955",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
+    }
+  ],
+  "counts": {
+    "practice_absent": 0,
+    "indicator_behind": 6,
+    "data_missing": 1
+  },
+  "publish_enabled": false
+}
