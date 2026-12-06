@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
       - run: pip install 'temporalio==1.18.0'
       - run: pip check
       - run: python scripts/operations_smoke.py temporal
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: temporal-smoke
@@ -29,14 +29,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
       - run: pip install 'lightrag-hku==1.4.9' 'temporalio==1.18.0' 'httpx==0.28.1'
       - run: pip check
       - run: python scripts/operations_smoke.py lightrag
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: lightrag-smoke
@@ -80,7 +80,7 @@ jobs:
           curl --fail -u fixture:fixture-only-local -H 'Content-Type: application/json' -d '{"dashboard":{"id":null,"uid":"agro-fixture","title":"AgroEngine fixture","panels":[]},"overwrite":true}' http://127.0.0.1:3000/api/dashboards/db
           curl --fail -u fixture:fixture-only-local http://127.0.0.1:3000/api/dashboards/uid/agro-fixture > dashboard.json
           python -c 'import json; assert json.load(open("dashboard.json"))["dashboard"]["uid"]=="agro-fixture"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: grafana-smoke

@@ -40,3 +40,33 @@ def test_read_only_archive_run(tmp_path):
     assert report["matches"][0]["matches"][0]["origin"]=="previous_article"
     assert db.read_bytes()==before
     assert report["publish_enabled"] is False
+
+def test_cukurova_products_turkish_inflections():
+    from app.comparison.match import products
+    cases={
+        "Domates fiyatları düştü":"tomato","Biberde hastalık":"pepper","Karpuzun ihracatı":"watermelon",
+        "Patates stokları":"potato","Yer fıstığı hasadı başladı":"peanut","Zeytinyağı ihracatı":"olive",
+        "Zeytin rekoltesi":"olive","Üzüm bağlarında don":"grape","Muz üreticileri":"banana",
+        "Avokado bahçeleri":"avocado","Keçi sütü":"goat","Arıcılık desteği":"honey",
+    }
+    for title,key in cases.items():
+        assert key in products({"title":title}),title
+
+def test_cukurova_products_multilingual():
+    from app.comparison.match import products
+    for title,key in {"Tomato prices fall":"tomato","Precio de la sandía":"watermelon","Kartoffel Ernte":"potato",
+                      "Peanut exports":"peanut","Olive oil output":"olive","Récolte de pommes de terre":"potato",
+                      "Banana growers":"banana","Goat milk":"goat","Honey imports":"honey","Viticulture et climat":"grape"}.items():
+        assert key in products({"title":title}),title
+
+def test_cukurova_products_avoid_false_positives():
+    from app.comparison.match import products
+    for title in ("Muzaffer Bey açıklama yaptı","Bali tatili","Biberon fiyatları","Patatesçi zinciri büyüdü","Balıkçılık sezonu açıldı"):
+        found=products({"title":title})
+        assert not ({"banana","honey","pepper"} & found),(title,found)
+
+def test_world_tomato_matches_turkey_tomato():
+    world=row("Tomato prices","https://world.example/t","Avrupa")
+    tr=row("Domates fiyatları","https://tr.example/t")
+    result=match(world,[tr])
+    assert result["matches"][0]["reason"]["shared_products"]==["tomato"]

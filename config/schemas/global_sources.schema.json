@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kaynak kaydı (global_sources.json)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "region",
+      "language",
+      "kind",
+      "homepage",
+      "topics",
+      "status",
+      "feed_url",
+      "enabled"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2
+      },
+      "region": {
+        "enum": [
+          "ABD",
+          "Güney Amerika",
+          "Avrupa",
+          "Türkiye",
+          "Kanada",
+          "Asya",
+          "Afrika",
+          "Okyanusya",
+          "Dünya"
+        ]
+      },
+      "language": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      },
+      "kind": {
+        "enum": [
+          "official",
+          "research",
+          "media",
+          "industry"
+        ]
+      },
+      "homepage": {
+        "type": "string",
+        "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+      },
+      "topics": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "crops",
+            "livestock",
+            "feed",
+            "inputs",
+            "finance",
+            "market",
+            "machinery",
+            "technology",
+            "production",
+            "consumption",
+            "trade",
+            "economics",
+            "policy",
+            "science"
+          ]
+        }
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "manual_review",
+          "candidate",
+          "disabled"
+        ]
+      },
+      "feed_url": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "last_error": {
+        "type": "string"
+      },
+      "discovery_method": {
+        "enum": [
+          "rss",
+          "news_sitemap"
+        ]
+      },
+      "sitemap_url": {
+        "type": "string",
+        "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+      },
+      "sitemap_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+        }
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "enabled": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "status": {
+              "const": "ok"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "feed_url"
+              ],
+              "properties": {
+                "feed_url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+                }
+              }
+            },
+            {
+              "required": [
+                "sitemap_url"
+              ]
+            },
+            {
+              "required": [
+                "sitemap_urls"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

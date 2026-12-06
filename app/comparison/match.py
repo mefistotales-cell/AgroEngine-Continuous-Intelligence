@@ -22,6 +22,18 @@ PRODUCTS = {
     "rice": ("pirinç","çeltik","rice","arroz","riz"),
     "barley": ("arpa","barley","cebada","orge","gerste"),
     "sunflower": ("ayçiçeği","sunflower","girasol","tournesol"),
+    # Çukurova priority products.
+    "tomato": ("domates","tomato","tomate"),
+    "pepper": ("biber","pepper","pimiento","pimentão","poivron","paprika"),
+    "watermelon": ("karpuz","watermelon","sandía","melancia","pastèque","wassermelone"),
+    "potato": ("patates","potato","patata","batata","pomme de terre","pommes de terre","kartoffel"),
+    "peanut": ("yer fıstığı","yerfıstığı","peanut","groundnut","cacahuete","amendoim","arachide","erdnuss"),
+    "olive": ("zeytin","zeytinyağı","olive","aceituna","azeitona","olivo","oliva"),
+    "grape": ("üzüm","bağcılık","grape","uva","raisin","vigne","viticulture","viticultura","weintraube"),
+    "banana": ("muz","banana","banane","plátano"),
+    "avocado": ("avokado","avocado","aguacate","abacate"),
+    "goat": ("keçi","goat","cabra","caprino","chèvre","ziege"),
+    "honey": ("arıcılık","arı yetiştiriciliği","bal üretimi","bal üreticileri","honey","beekeeping","apicultura","apiculture","miel"),
 }
 SUFFIXES = ("","s","es","lar","ler","i","u","in","un","da","de","dan","den","lari","leri","inin","inde","unda","nin","nun")
 
