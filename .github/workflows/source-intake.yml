@@ -7,6 +7,7 @@ on:
       - 'config/gap_status.json'
       - 'app/comparison/queue_context.py'
       - 'app/comparison/weekly_gaps.py'
+      - 'app/comparison/draft_issues.py'
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
       - 'reviewed-evidence/**'
@@ -246,3 +247,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: queue-code
         run: python -m app.comparison.weekly_gaps memory-data/archive/gaps-registry.json --cards incoming/recommendations.json --apply
+      - name: Editör onayı bekleyen taslak issue'ları (yayın yok)
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: queue-code
+        run: python -m app.comparison.draft_issues incoming --apply
