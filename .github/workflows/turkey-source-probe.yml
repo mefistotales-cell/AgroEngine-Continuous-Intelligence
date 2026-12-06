@@ -1,0 +1,46 @@
+name: Turkey RSS compatibility probe
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/turkey-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Test publisher-listed endpoints without enabling them
+        run: |
+          python - <<'PY'
+          from app.source_intake import read_source
+          from datetime import datetime, timezone
+          import json
+          day=datetime.now(timezone.utc).date().isoformat()
+          base="https://www.tarimturk.com.tr"
+          results=[]
+          for label,path,topics in [
+              ("Genel","/rss.xml",["crops","livestock","economics"]),
+              ("Bitkisel üretim","/rss/bitkisel_uretim.xml",["crops"]),
+              ("Ekonomi","/rss/ekonomi.xml",["economics"]),
+              ("Hayvancılık","/rss/hayvancilik.xml",["livestock"]),
+              ("Mekanizasyon","/rss/mekanizasyon.xml",["machinery"]),
+              ("Su ürünleri","/rss/su_urunleri.xml",["production"])]:
+              source=dict(name="TarımTürk",homepage=base+"/",feed_url=base+path,region="Türkiye",language="tr",topics=topics)
+              r=read_source(source,day)
+              items=r.pop("items")
+              results.append(dict(section=label,**r,valid_items=len(items),eligible=r["status"]=="ok" and bool(items)))
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          open("turkey-probe.json","w").write(json.dumps(results,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turkey-source-probe
+          path: turkey-probe.json
