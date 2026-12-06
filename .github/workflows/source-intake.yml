@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'app/source_intake.py'
+      - 'app/model_draft.py'
+      - 'app/comparison/draft.py'
       - 'config/scenario_assumptions.json'
       - 'app/comparison/recommend.py'
       - 'config/fairs.json'
@@ -92,6 +94,7 @@ jobs:
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.gaps pilot-output
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          python -m app.comparison.draft pilot-output
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -109,6 +112,8 @@ jobs:
             pilot-output/comparison-report.json
             pilot-output/gaps-report.json
             pilot-output/recommendations.json
+            pilot-output/drafts-report.json
+            pilot-output/drafts/
   persist-memory:
     needs: intake
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

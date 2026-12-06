@@ -1,0 +1,97 @@
+import json
+
+import pytest
+
+from app.comparison.draft import OUTLINE, brief, check_draft, draft, run, seo_phrase
+from app.comparison.gaps import record
+from app.comparison.recommend import card
+
+TARGET = {"metric": "hasat kaybı", "baseline": 12, "target": 9, "unit": "%", "source": "https://kaynak.example/kayip"}
+
+
+def practice_gap():
+    return record("practice_absent", "technology|tomato", "Robot domates hasadı; Türkiye karşılığı bulunamadı",
+                  ["https://a.example/1", "https://b.example/2"], "orta", ["tomato"], topic="technology")
+
+
+def indicator_gap():
+    return record("indicator_behind", "crop_yield|wheat", "Buğday verimi farkı",
+                  ["https://ec.europa.eu/x", "https://data.tuik.gov.tr/y"], "yüksek", ["wheat"], metric="crop_yield",
+                  extra={"turkey_value": "300", "world_value": "700", "unit": "kg/da", "period": "2025",
+                         "direction": "higher", "comparison_world_region": "Fransa"})
+
+
+def evidence(urls=("https://a.example/1", "https://b.example/2"), text="Robot hasat denemesinde kayıp 12 puandan 9 puana indi."):
+    return {"review_status": "reviewed", "sources": [{"url": u, "excerpt": text} for u in urls]}
+
+
+def good_draft(_payload):
+    body = "\n".join(f"## {h}\nMetin [1]." for h in OUTLINE) + "\nKayıp 12'den 9'a indi [2]."
+    return json.dumps({"seo_title": "Domates hasadında robot dönemi: Türkiye neden geride?", "draft": body})
+
+
+def test_seo_phrase_turkish_and_without_numbers():
+    assert seo_phrase(practice_gap()) == "domates tarım teknolojisi Türkiye"
+    assert seo_phrase(indicator_gap()) == "buğday verim Türkiye"
+
+
+def test_brief_only_from_ready_card():
+    gap = practice_gap()
+    with pytest.raises(ValueError):
+        brief(card(gap), gap)  # hedef yok → hazır değil
+    b = brief(card(gap, {"target": TARGET}), gap)
+    assert b["category"] == "dunyadan" and b["outline"] == OUTLINE and b["publishable"] is False
+    ib = brief(card(indicator_gap()), indicator_gap())
+    assert ib["category"] == "sorunlar" and "Türkiye 300 kg/da, Fransa 700 kg/da (2025)" in ib["facts"][1]["text"]
+
+
+def test_draft_blocked_without_reviewed_or_two_publishers():
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    assert draft(b, None)["status"] == "blocked"
+    one = evidence(urls=("https://a.example/1", "https://news.a.example/3"))
+    assert "iki yayıncı" in draft(b, one, good_draft)["reason"]
+
+
+def test_good_draft_passes_checks():
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    result = draft(b, evidence(), good_draft)
+    assert result["status"] == "editor_review" and result["checks"] == "geçti" and result["publishable"] is False
+
+
+def test_unsourced_number_missing_section_and_seo_rejected():
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    def bad(_):
+        return json.dumps({"seo_title": "Tarımda yenilik", "draft": "## Dünyada ne oluyor\nVerim %47 arttı [1]."})
+    result = draft(b, evidence(), bad)
+    assert result["status"] == "rejected"
+    joined = " ".join(result["problems"])
+    assert "Kaynaksız sayı: 47" in joined and "Eksik bölüm: Türkiye'de durum" in joined and "SEO" in joined
+
+
+def test_check_requires_citation():
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    problems = check_draft({"seo_title": "Domates robotu", "draft": "\n".join(OUTLINE)}, b, evidence())
+    assert "Kaynak atfı yok" in problems
+
+
+def test_run_writes_briefs_and_blocks_without_model(tmp_path, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    gap = indicator_gap()
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [gap]}))
+    (tmp_path / "recommendations.json").write_text(json.dumps({"cards": [card(gap)]}))
+    reviewed = tmp_path / "reviewed"
+    reviewed.mkdir()
+    (reviewed / f"{gap['id']}.json").write_text(json.dumps(evidence(urls=gap["evidence"], text="Türkiye 300 kg/da, Fransa 700 kg/da.")))
+    report = run(tmp_path, reviewed)
+    assert report["items"][0]["status"] == "blocked" and report["publish_enabled"] is False
+    saved = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
+    assert saved["brief"]["seo_phrase"] == "buğday verim Türkiye" and "not configured" in saved["draft"]["reason"]
+
+
+def test_run_requires_inputs(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        run(tmp_path)
