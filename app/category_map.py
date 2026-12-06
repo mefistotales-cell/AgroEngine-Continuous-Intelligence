@@ -14,7 +14,7 @@ def category(topic,region,editorial_intent=None):
 import re,unicodedata
 from html import unescape
 RULES={
- "sorunlar":("zarar","kriz","borç","icra","konkordato","maliyet artışı","zam","fiyat düşüşü","mağdur","eylem","protesto","satılamadı","ödenmedi"),
+ "sorunlar":("zarar","kriz","borç","icra","konkordato","maliyet artışı","enflasyon","pahalılık","girdi maliyeti","yükseliş","zam","fiyat düşüşü","mağdur","eylem","protesto","satılamadı","ödenmedi"),
  "destekler-ve-mevzuat":("destek","hibe","prim","kredi","faizsiz","yönetmelik","tebliğ","Resmî Gazete","mevzuat","başvuru"),
  "hava-ve-iklim":("kuraklık","don","sel","dolu","yağış","sıcak hava","iklim","zirai don"),
  "muhasebe-ve-vergi":("vergi","KDV","stopaj","müstahsil","e-fatura","e-müstahsil","beyanname"),
@@ -27,13 +27,16 @@ def normalize(value):
     return " ".join(re.findall(r"[a-z0-9]+",value))
 def classify(title,summary,region,source_topics=()):
     tokens=normalize((title or "")+" "+(summary or "")).split()
+    title_tokens=normalize(title).split()
     for cat,terms in RULES.items():
         hits=[]
         for term in terms:
             parts=normalize(term).split()
             def match(t,p):
-                return t==p or (len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","larindan","lerinden","indan","inden"))
-            if any(all(match(t,p) for t,p in zip(tokens[i:i+len(parts)],parts)) for i in range(len(tokens)-len(parts)+1)):hits.append(term)
+                return t==p or (p in ("kriz","eylem") and t.startswith(p) and t[len(p):] in ("i","in","e","de","den","ler","leri","lerin","lerde","lerden","ine","inde","inden","lerle","imiz","iniz")) or (p not in ("kriz","eylem") and ((len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","indan","inden"))))
+            words=title_tokens if term in ("kriz","eylem") else tokens
+            if term=="yükseliş" and not any(w.startswith(("maliyet","girdi","gubre","yem","mazot")) for w in tokens):continue
+            if any(all(match(t,p) for t,p in zip(words[i:i+len(parts)],parts)) and not (term=="eylem" and i+1<len(words) and words[i+1].startswith("plan")) for i in range(len(words)-len(parts)+1)):hits.append(term)
         if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
     return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
 
