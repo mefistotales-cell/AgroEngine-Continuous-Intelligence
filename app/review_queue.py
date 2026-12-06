@@ -42,24 +42,52 @@ def editorial_relevance(item):
     title=normalize(item.get("title",""))
     strong=r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|agricultur\w*|agro\w*|farm(?:er|ing|s)?|crop\w*|livestock|cattle|dairy|wheat|maize|harvest|fertili\w*|cultiv\w*|ganader\w*|agricol\w*|recolt\w*|soja|trigo|milho|safra|pecuaria|lavoura|gel agricole|producteur\w*)\b"
     if re.search(strong,title):return True
-    noise=r"\b(?:dolar blue|dolar hoy|cotizan hoy|exchange rate|kur bugun|doviz kuru|clima hoy|pronostico del tiempo|weather forecast|previsao do tempo|hava durumu|hotel|cottages?|accommodation|konaklama|resort|escape at|(?:dolar|euro|real|peso) (?:blue|oficial|hoy|mep|cripto)|(?:precio y )?cotizacion (?:de|del) (?:dolar|euro)|cotacao do (?:dolar|euro)|doviz kur\w*|altin fiyat\w*|bitcoin)\b"
+    noise=r"\b(?:dolar blue|dolar hoy|cotizan hoy|exchange rate|kur bugun|doviz kuru|clima hoy|pronostico del tiempo|weather forecast|previsao do tempo|hava durumu|hotel|cottages?|accommodation|konaklama|resort|escape at|(?:dolar|euro|real|peso) (?:blue|oficial|hoy|mep|cripto)|(?:precio y )?cotizacion (?:de|del) (?:dolar|euro)|cotacao do (?:dolar|euro)|doviz kur\w*|altin fiyat\w*|bitcoin|michelin|gastronomi\w*|restoran\w*|sef(?:i|ler|leri|imiz)?|tatil\w*|turizm\w*|kahve\w*|yemek tarif\w*)\b"
     return not bool(re.search(noise,title))
+
+TOTAL_SLOTS=20
+TURKEY_SLOTS=12
+WORLD_SLOTS=8
+
+def title_words(item):
+    from app.category_map import normalize
+    return set(w for w in normalize(item.get("title","")).split() if len(w)>2 or w.isdigit())
+
+def same_story(a,b):
+    """Same headline from two publishers; Jaccard over title words."""
+    x,y=title_words(a),title_words(b)
+    return bool(x and y) and len(x&y)/len(x|y)>=0.8
+
+def select(ordered,items,excluded):
+    """Türkiye gets at least 12 of 20 slots, world at most 8; same story from other publishers is folded."""
+    candidates=[]; seen=set(); merged={}; folded_ids=[]
+    for rank in ordered:
+        item=items[rank["url"]]; identity=canonical(item["url"])
+        if identity in excluded or identity in seen or not editorial_relevance(item) or technical_notice(item):continue
+        seen.add(identity)
+        twin=next((c for c in candidates if same_story(c[1],item)),None)
+        if twin:
+            merged.setdefault(twin[2],[]).append(item); folded_ids.append(identity); continue
+        candidates.append((rank,item,identity))
+    turkey=[c for c in candidates if c[1]["region"]=="Türkiye"]
+    world=[c for c in candidates if c[1]["region"]!="Türkiye"]
+    # World news never exceeds its 8 slots; unused world slots go to Türkiye.
+    chosen=world[:WORLD_SLOTS]
+    chosen+=turkey[:TOTAL_SLOTS-len(chosen)]
+    position={c[2]:n for n,c in enumerate(candidates)}
+    chosen.sort(key=lambda c:position[c[2]])
+    kept={c[2] for c in chosen}
+    merged={k:v for k,v in merged.items() if k in kept}
+    folded=[canonical(i["url"]) for v in merged.values() for i in v]
+    return chosen,merged,folded
 
 def render(intake,scoring,corroboration,excluded,day):
     items={i["url"]:i for i in intake["candidates"]}
     corroborated={i["url"]:i for i in corroboration["records"]}
-    rows=[]; seen=set(); world_count=0
     filtered=sum(not editorial_relevance(i) for i in items.values())
     # Preserve research_scoring priority order, including duplicate holds.
-    for rank in sorted(scoring["ranked"],key=lambda r:(r["duplicate_review"],-r["priority_points"],-date.fromisoformat(items[r["url"]]["published"]).toordinal(),r["url"])):
-        item=items[rank["url"]]; identity=canonical(item["url"])
-        if identity in excluded or identity in seen or not editorial_relevance(item):continue
-        if technical_notice(item):continue
-        if item["region"]!="Türkiye":
-            if world_count>=8:continue
-            world_count+=1
-        seen.add(identity); rows.append((rank,item,identity))
-        if len(rows)==20:break
+    ordered=sorted(scoring["ranked"],key=lambda r:(r["duplicate_review"],-r["priority_points"],-date.fromisoformat(items[r["url"]]["published"]).toordinal(),r["url"]))
+    rows,twins_by_id,folded=select(ordered,items,excluded)
     lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
     if not rows:lines.append("Bugün yeni aday yok")
     # The Turkish summary column appears only when a model actually supplied one.
@@ -77,13 +105,16 @@ def render(intake,scoring,corroboration,excluded,day):
             cr=corroborated.get(i["url"],{})
             matches=cr.get("possible_matches",[])
             verify="Evet" if cr.get("independently_verified") else ("Olası eşleşme; doğrulanmadı: "+link(matches[0]["publisher"],matches[0]["url"]) if matches else ("Hayır" if cr else "İncelenmedi"))
+            twins=twins_by_id.get(canonical(i["url"]),[])
+            if twins:verify="Aynı haber: "+", ".join(link(x["publisher"],x["url"]) for x in twins[:3])+"; "+verify
             reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
             summary=[esc(i["turkish_title"]) if (i.get("turkish_title") or "").strip() else "—"] if with_summary else []
             cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
             lines.append("| "+" | ".join(cells)+" |")
     counts=Counter(i["suggested_category"] for i in items.values())
-    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
-    return "\n".join(lines)+"\n",[identity for _,_,identity in rows]
+    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}",f"- Başka yayıncıdan gelen aynı haber (birleştirildi): {len(folded)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
+    # Folded twins are remembered too, so they do not resurface tomorrow as "new".
+    return "\n".join(lines)+"\n",[identity for _,_,identity in rows]+folded
 
 def sync_issue(api,day,body):
     title=issue_title(day)
