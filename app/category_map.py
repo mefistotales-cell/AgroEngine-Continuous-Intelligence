@@ -19,7 +19,7 @@ RULES={
  "hava-ve-iklim":("kuraklık","don","sel","dolu","yağış","sıcak hava","iklim","zirai don"),
  "muhasebe-ve-vergi":("vergi","KDV","stopaj","müstahsil","e-fatura","e-müstahsil","beyanname"),
  "teknoloji":("drone","sensör","yapay zekâ","otonom","akıllı tarım","robot","uydu"),
- "yapilmasi-gerekenler":("öneri","çözüm","yapılmalı","model","örnek uygulama"),
+ "yapilmasi-gerekenler":("öneri","çözüm","yapılmalı","çözüm modeli","örnek model","örnek uygulama"),
 }
 def normalize(value):
     value=unescape(re.sub(r"<[^>]*>"," ",value or "")).casefold().replace("ı","i")
@@ -32,7 +32,7 @@ def classify(title,summary,region,source_topics=()):
         for term in terms:
             parts=normalize(term).split()
             def match(t,p):
-                return t==p or (len(p)>=4 and t.startswith(p)) or (p in ("zam","don","sel","kdv") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini"))
+                return t==p or (len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini"))
             if any(all(match(t,p) for t,p in zip(tokens[i:i+len(parts)],parts)) for i in range(len(tokens)-len(parts)+1)):hits.append(term)
         if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
     return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
