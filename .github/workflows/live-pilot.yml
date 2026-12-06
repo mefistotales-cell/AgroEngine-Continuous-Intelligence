@@ -19,11 +19,14 @@ jobs:
       - run: python -m app.pilot_pipeline pilot-output
       - run: python -m app.engine_readiness pilot-output
         if: always()
+      - run: python -m app.benchmark_pilot pilot-output
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pilot-report
           path: |
+            pilot-output/benchmark-report.json
             pilot-output/engine-readiness.json
             pilot-output/pipeline-report.json
             pilot-output/report.json
