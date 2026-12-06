@@ -7,11 +7,12 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import duckdb
 from app.site_memory import canonical, BASE
+from app.research_scoring import technical_notice
 
 LABEL="inceleme-kuyrugu"
 PREFIX="İnceleme kuyruğu — "
-HEADER="| Sıra | Puan | Kaynak başlığı | Yayıncı | Bölge | Tarih | Önerilen kategori | Kategori gerekçesi | Mükerrer uyarısı | Başka yayıncı doğrulaması |"
-TABLE=HEADER+"\n"+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+HEADER="| Sıra | Puan | Kaynak başlığı | Türkçe özet başlık | Yayıncı | Bölge | Tarih | Önerilen kategori | Kategori gerekçesi | Mükerrer uyarısı | Başka yayıncı doğrulaması |"
+TABLE=HEADER+"\n"+"| --- "*11+"|"
 CATS={"dunyadan":"Dünyadan","teknoloji":"Teknoloji","arastirma":"Araştırma","sorunlar":"Sorunlar","yapilmasi-gerekenler":"Yapılması gerekenler","destekler-ve-mevzuat":"Destekler ve mevzuat","hava-ve-iklim":"Hava ve iklim","muhasebe-ve-vergi":"Muhasebe ve vergi","b-recete":"B-Reçete"}
 def esc(value):
     s=" ".join(str(value or "—").split())
@@ -43,12 +44,16 @@ def editorial_relevance(item):
 def render(intake,scoring,corroboration,excluded,day):
     items={i["url"]:i for i in intake["candidates"]}
     corroborated={i["url"]:i for i in corroboration["records"]}
-    rows=[]; seen=set()
+    rows=[]; seen=set(); world_count=0
     filtered=sum(not editorial_relevance(i) for i in items.values())
     # Preserve research_scoring priority order, including duplicate holds.
-    for rank in scoring["ranked"]:
+    for rank in sorted(scoring["ranked"],key=lambda r:(r["duplicate_review"],-r["priority_points"],-date.fromisoformat(items[r["url"]]["published"]).toordinal(),r["url"])):
         item=items[rank["url"]]; identity=canonical(item["url"])
         if identity in excluded or identity in seen or not editorial_relevance(item):continue
+        if technical_notice(item):continue
+        if item["region"]!="Türkiye":
+            if world_count>=8:continue
+            world_count+=1
         seen.add(identity); rows.append((rank,item,identity))
         if len(rows)==20:break
     lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
@@ -68,10 +73,10 @@ def render(intake,scoring,corroboration,excluded,day):
             verify="Evet" if cr.get("independently_verified") else ("Olası eşleşme; doğrulanmadı: "+link(matches[0]["publisher"],matches[0]["url"]) if matches else ("Hayır" if cr else "İncelenmedi"))
             reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
             idx=next(n for n,(rr,ii,_) in enumerate(rows,1) if ii["url"]==i["url"])
-            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"]),esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
+            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"]),"",esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
             lines.append("| "+" | ".join(cells)+" |")
     counts=Counter(i["suggested_category"] for i in items.values())
-    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
+    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
     return "\n".join(lines)+"\n",[identity for _,_,identity in rows]
 
 def sync_issue(api,day,body):
