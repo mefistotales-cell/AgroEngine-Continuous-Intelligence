@@ -16,4 +16,12 @@ def test_intake():
     x=dict(url='https://example.org/a',publisher='Example',title='Test',published='2026-12-01',region='ABD',topic='feed'); assert not intake(x,'2026-12-06')['publishable']
     with pytest.raises(ValueError): intake(dict(x,published='2026-10-01'),'2026-12-06')
 def test_no_implicit_publish():
-    assert all(not s['enabled'] for s in registry())
+    import json
+    from app.research_network import ROOT
+    assert json.loads((ROOT/"config/research.json").read_text())["publish_enabled"] is False
+    for s in registry():
+        if s["enabled"]:
+            assert s["status"]=="ok" and (s.get("feed_url") or s.get("sitemap_url"))
+        else:
+            assert s["status"]=="manual_review"
+    assert not intake(dict(url="https://example.org/a",publisher="Example",title="Test",published="2026-12-01",region="ABD",topic="feed"),"2026-12-06")["publishable"]
