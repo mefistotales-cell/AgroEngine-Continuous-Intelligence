@@ -31,14 +31,24 @@ def remember(db_path,day,identities):
     with closing(duckdb.connect(str(db_path))) as db:
         db.execute("CREATE TABLE IF NOT EXISTS review_queue_listings(identity VARCHAR, listed_on DATE, PRIMARY KEY(identity,listed_on))")
         for identity in identities:db.execute("INSERT OR IGNORE INTO review_queue_listings VALUES (?,?)",[identity,day])
+def editorial_relevance(item):
+    """Conservative title-only exclusion; ambiguous agricultural stories remain."""
+    from app.category_map import normalize
+    title=normalize(item.get("title",""))
+    strong=r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|agricultur\w*|agro\w*|farm(?:er|ing|s)?|crop\w*|livestock|cattle|dairy|wheat|maize|harvest|fertili\w*|cultiv\w*|ganader\w*|agricol\w*|recolt\w*|soja|trigo|milho|safra|pecuaria|lavoura|gel agricole|producteur\w*)\b"
+    if re.search(strong,title):return True
+    noise=r"\b(?:dolar blue|dolar hoy|cotizan hoy|exchange rate|kur bugun|doviz kuru|clima hoy|pronostico del tiempo|weather forecast|previsao do tempo|hava durumu|hotel|cottages?|accommodation|konaklama|resort|escape at)\b"
+    return not bool(re.search(noise,title))
+
 def render(intake,scoring,corroboration,excluded,day):
     items={i["url"]:i for i in intake["candidates"]}
     corroborated={i["url"]:i for i in corroboration["records"]}
     rows=[]; seen=set()
+    filtered=sum(not editorial_relevance(i) for i in items.values())
     # Preserve research_scoring priority order, including duplicate holds.
     for rank in scoring["ranked"]:
         item=items[rank["url"]]; identity=canonical(item["url"])
-        if identity in excluded or identity in seen:continue
+        if identity in excluded or identity in seen or not editorial_relevance(item):continue
         seen.add(identity); rows.append((rank,item,identity))
         if len(rows)==20:break
     lines=["**Editör incelemesi — otomatik yayın kapalı.**","Puan kısmi öncelik puanıdır. Başka yayıncıdaki benzer başlık bağımsız doğrulama değildir.",""]
@@ -61,7 +71,7 @@ def render(intake,scoring,corroboration,excluded,day):
             cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"]),esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify]
             lines.append("| "+" | ".join(cells)+" |")
     counts=Counter(i["suggested_category"] for i in items.values())
-    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
+    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
     return "\n".join(lines)+"\n",[identity for _,_,identity in rows]
 
 def sync_issue(api,day,body):
