@@ -417,43 +417,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1016/j.cropro.2019.05.013",
-          "url": "https://doi.org/10.1016/j.cropro.2019.05.013",
-          "title": "Economic benefits of blast-resistant biofortified wheat in Bangladesh: The case of BARI Gom 33",
-          "year": 2019,
-          "venue": "Crop Protection",
-          "cited_by": 43,
+          "doi": "10.26480/sfna.01.2020.48.54",
+          "url": "https://doi.org/10.26480/sfna.01.2020.48.54",
+          "title": "BIOFORTIFICATION OF WHEAT: GENETIC AND AGRONOMIC APPROACHES AND STRATEGIES TO COMBAT IRON AND ZINC DEFICIENCY",
+          "year": 2020,
+          "venue": "Sustainability in Food and Agriculture",
+          "cited_by": 9,
           "term_overlap": 2,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S026121941930153X/pdf",
+          "open_access": "https://doi.org/10.26480/sfna.01.2020.48.54",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W2945616699"
-        },
-        {
-          "doi": "10.62773/jcocs.v5i4.292",
-          "url": "https://doi.org/10.62773/jcocs.v5i4.292",
-          "title": "Key Considerations during seed production of biofortified crop varieties",
-          "year": 2024,
-          "venue": "Journal of Current Opinion in Crop Science",
-          "cited_by": 1,
-          "term_overlap": 2,
-          "open_access": "https://www.jcocs.com/index.php/ej/article/download/292/257",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4410565474"
-        },
-        {
-          "doi": "10.3389/fpls.2022.903819",
-          "url": "https://doi.org/10.3389/fpls.2022.903819",
-          "title": "Genome-Wide Association Mapping Identifies Key Genomic Regions for Grain Zinc and Iron Biofortification in Bread Wheat",
-          "year": 2022,
-          "venue": "Frontiers in Plant Science",
-          "cited_by": 26,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.3389/fpls.2022.903819",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4283728432"
+          "openalex": "https://openalex.org/W3081378142"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1105,6 +1079,60 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "8fa08e68cdf31426",
+      "type": "practice_absent",
+      "title": "UK regulator clears two gene-edited tomato trials in England — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/fqsafe/fyad045",
+        "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "freshplaza.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/",
+      "development_title": "UK regulator clears two gene-edited tomato trials in England",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "UK regulator clears two gene-edited tomato trials in England"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/fqsafe/fyad045",
+          "url": "https://doi.org/10.1093/fqsafe/fyad045",
+          "title": "Development and prospect of gene-edited fruits and vegetables",
+          "year": 2023,
+          "venue": "Food Quality and Safety",
+          "cited_by": 29,
+          "term_overlap": 2,
+          "open_access": "https://academic.oup.com/fqs/advance-article-pdf/doi/10.1093/fqsafe/fyad045/52037263/fyad045.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4387579277"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "a5001bf7e0ab6851",
       "type": "practice_absent",
       "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
@@ -1187,6 +1215,74 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "be31b191dee9a3c1",
+      "type": "practice_absent",
+      "title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
+        "https://doi.org/10.1515/opag-2020-0083",
+        "https://doi.org/10.3389/fpls.2023.1105079"
+      ],
+      "evidence_publishers": [
+        "cipotato.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
+      "development_title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2023.1105079",
+          "url": "https://doi.org/10.3389/fpls.2023.1105079",
+          "title": "Targeting market segment needs with public-good crop breeding investments: A case study with potato and sweetpotato focused on poverty alleviation, nutrition and gender",
+          "year": 2023,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 38,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1105079/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4324376168"
+        },
+        {
+          "doi": "10.1515/opag-2020-0083",
+          "url": "https://doi.org/10.1515/opag-2020-0083",
+          "title": "A public–private partnership to speed up potato breeding",
+          "year": 2020,
+          "venue": "Open Agriculture",
+          "cited_by": 5,
+          "term_overlap": 2,
+          "open_access": "https://www.degruyter.com/document/doi/10.1515/opag-2020-0083/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3115904578"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "c89b266bd14f235b",
       "type": "practice_absent",
       "title": "Mercado do trigo fica atento ao Mar Negro — Türkiye karşılığı bulunamadı",
@@ -1199,6 +1295,7 @@
         "https://doi.org/10.30682/nm2502b",
         "https://doi.org/10.3390/agriculture11080799",
         "https://doi.org/10.3390/agriculture15010091",
+        "https://doi.org/10.52825/gjae.v73i2.1343",
         "https://www.agrolink.com.br/noticias/mercado-do-trigo-fica-atento-ao-mar-negro_521942.html"
       ],
       "evidence_publishers": [
@@ -1233,24 +1330,37 @@
           "year": 2021,
           "venue": "Agriculture",
           "cited_by": 36,
-          "term_overlap": 4,
+          "term_overlap": 5,
           "open_access": "https://www.mdpi.com/2077-0472/11/8/799/pdf?version=1629946509",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3193941014"
         },
         {
-          "doi": "10.3390/agriculture15010091",
-          "url": "https://doi.org/10.3390/agriculture15010091",
-          "title": "Price Volatility in the European Wheat and Corn Market in the Black Sea Agreement Context",
+          "doi": "10.30682/nm2502b",
+          "url": "https://doi.org/10.30682/nm2502b",
+          "title": "To what extent the non-Extension of the Black Sea Grain Deal is Disrupting Global and Arab Wheat Markets",
           "year": 2025,
-          "venue": "Agriculture",
-          "cited_by": 24,
-          "term_overlap": 4,
-          "open_access": "https://www.mdpi.com/2077-0472/15/1/91/pdf?version=1735874692",
+          "venue": "New Medit",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://newmedit.ciheam.org/bup/wp-content/uploads/2025/06/02-To-what-extent.pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4405988215"
+          "openalex": "https://openalex.org/W4411187764"
+        },
+        {
+          "doi": "10.52825/gjae.v73i2.1343",
+          "url": "https://doi.org/10.52825/gjae.v73i2.1343",
+          "title": "Grain Futures Market Response to the Black Sea Grain Initiative",
+          "year": 2024,
+          "venue": "German Journal of Agricultural Economics",
+          "cited_by": 7,
+          "term_overlap": 3,
+          "open_access": "https://www.tib-op.org/ojs/index.php/gjae/article/download/1343/1226",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4398781137"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1268,6 +1378,7 @@
         "https://doi.org/10.1016/j.wace.2019.100208",
         "https://doi.org/10.1371/journal.pone.0179086",
         "https://doi.org/10.1504/ijcee.2022.120502",
+        "https://doi.org/10.4236/as.2023.142011",
         "https://www.farmprogress.com/tv-and-radio/strong-el-ni-o-may-boost-wheat-cut-global-food-supply"
       ],
       "evidence_publishers": [
@@ -1296,17 +1407,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1371/journal.pone.0179086",
-          "url": "https://doi.org/10.1371/journal.pone.0179086",
-          "title": "Impacts of El Niño-Southern Oscillation on the wheat market: A global dynamic analysis",
-          "year": 2017,
-          "venue": "PLOS ONE",
-          "cited_by": 62,
+          "doi": "10.4236/as.2023.142011",
+          "url": "https://doi.org/10.4236/as.2023.142011",
+          "title": "The El Niño-Southern Oscillation (ENSO) Effects on Cowpea and Winter Wheat Yields in the Semi-Arid Region of the Southern US",
+          "year": 2023,
+          "venue": "Agricultural Sciences",
+          "cited_by": 6,
           "term_overlap": 3,
-          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0179086&type=printable",
+          "open_access": "https://www.scirp.org/pdf/as_2023021414143843.pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W2623859649"
+          "openalex": "https://openalex.org/W4320732906"
         },
         {
           "doi": "10.1504/ijcee.2022.120502",
@@ -1709,18 +1820,22 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s11248-023-00345-x",
+        "https://doi.org/10.33425/2770-2928.1021",
+        "https://doi.org/10.5897/ajar2025.17006",
         "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/"
       ],
       "evidence_publishers": [
-        "aatf-africa.org"
+        "aatf-africa.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1733,7 +1848,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s11248-023-00345-x",
+          "url": "https://doi.org/10.1007/s11248-023-00345-x",
+          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
+          "year": 2023,
+          "venue": "Transgenic Research",
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4365135013"
+        },
+        {
+          "doi": "10.5897/ajar2025.17006",
+          "url": "https://doi.org/10.5897/ajar2025.17006",
+          "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
+          "year": 2025,
+          "venue": "African Journal of Agricultural Research",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414466880"
+        },
+        {
+          "doi": "10.33425/2770-2928.1021",
+          "url": "https://doi.org/10.33425/2770-2928.1021",
+          "title": "Hybrid Maize Adoption Determinants in Northern Nigeria: A Gendered Perspective",
+          "year": 2024,
+          "venue": "International Journal of Agriculture and Technology",
+          "cited_by": 5,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.33425/2770-2928.1021",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406228473"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -2177,60 +2334,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "8fa08e68cdf31426",
-      "type": "practice_absent",
-      "title": "UK regulator clears two gene-edited tomato trials in England — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "tomato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1093/fqsafe/fyad045",
-        "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "freshplaza.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/",
-      "development_title": "UK regulator clears two gene-edited tomato trials in England",
-      "development_region": "Dünya",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "UK regulator clears two gene-edited tomato trials in England"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1093/fqsafe/fyad045",
-          "url": "https://doi.org/10.1093/fqsafe/fyad045",
-          "title": "Development and prospect of gene-edited fruits and vegetables",
-          "year": 2023,
-          "venue": "Food Quality and Safety",
-          "cited_by": 29,
-          "term_overlap": 2,
-          "open_access": "https://academic.oup.com/fqs/advance-article-pdf/doi/10.1093/fqsafe/fyad045/52037263/fyad045.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4387579277"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "942831a7903d03a4",
       "type": "indicator_behind",
       "title": "Bitkisel verim (domates, 2023): Türkiye 79964.9 kg/ha; ABD 101889.3 kg/ha; Türkiye ayrıca Fransa ülkelerinin gerisinde",
@@ -2430,60 +2533,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "be31b191dee9a3c1",
-      "type": "practice_absent",
-      "title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
-        "https://doi.org/10.3389/fpls.2023.1105079"
-      ],
-      "evidence_publishers": [
-        "cipotato.org",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
-      "development_title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research",
-      "development_region": "Dünya",
-      "development_published": "2026-11-25",
-      "world_titles": [
-        "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.3389/fpls.2023.1105079",
-          "url": "https://doi.org/10.3389/fpls.2023.1105079",
-          "title": "Targeting market segment needs with public-good crop breeding investments: A case study with potato and sweetpotato focused on poverty alleviation, nutrition and gender",
-          "year": 2023,
-          "venue": "Frontiers in Plant Science",
-          "cited_by": 38,
-          "term_overlap": 2,
-          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1105079/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4324376168"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
