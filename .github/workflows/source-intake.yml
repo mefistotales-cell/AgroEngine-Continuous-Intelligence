@@ -192,7 +192,7 @@ jobs:
           # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
-          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json --knowledge pilot-output/research.duckdb
           # Öneri kartlarına ekonomik kanıt: aday maliyetler, onaylı maliyetler ve aynı ürünlerdeki bilimsel yayınlar.
           python -m app.cost_discovery attach pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"

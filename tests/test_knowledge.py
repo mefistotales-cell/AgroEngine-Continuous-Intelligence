@@ -89,3 +89,14 @@ def test_every_agri_news_item_becomes_themed_development():
     t = dev["https://b.example/2"]["payload"]
     assert "hayvancılık" in t["themes"] and "turkey_counterpart" not in t
     assert dev["https://a.example/1"]["sources"] == ["https://a.example/1"]
+
+
+def test_scientific_papers_become_research_citations():
+    from app.knowledge import from_science
+    gap = {"id": "g1", "subjects": ["wheat"], "agrovoc": ["c_8373"], "scientific_evidence": [
+        {"doi": "10.1/x", "url": "https://doi.org/10.1/x", "title": "Zinc wheat trial", "venue": "Field Crops Research", "year": 2023}]}
+    entries = from_science({"gaps": [gap, {"id": "g2", "scientific_evidence": [{"doi": "10.1/y", "title": None, "url": None}]}]})
+    assert len(entries) == 1
+    e = entries[0]
+    assert e["kind"] == "research" and e["sources"] == ["https://doi.org/10.1/x"] and e["origin"] == "science"
+    assert e["payload"]["verification"] == "künye" and e["payload"]["agrovoc"] == ["c_8373"] and "okunmadı" in e["payload"]["finding"]

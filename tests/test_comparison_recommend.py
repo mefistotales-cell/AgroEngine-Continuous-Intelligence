@@ -167,3 +167,17 @@ def test_configured_pilot_targets_are_sourced_and_per_condition():
         specs = pilot_target_specs({"metric": "crop_yield", "subjects": [subject]})
         assert len(specs) >= 2 and len({s["condition"] for s in specs}) == len(specs)
         assert all(s["source"].startswith("https://") and len(s["rationale"]) > 40 for s in specs)
+
+
+def test_editor_history_attached_to_cards(tmp_path):
+    pytest.importorskip("duckdb")
+    import json as _json
+    from app import knowledge
+    from app.comparison import recommend as rc
+    db = tmp_path / "research.duckdb"
+    e = knowledge.entry("recommendation_outcome", "g-x", {"gap_id": "g-x", "status": "editör reddetti", "outcome": "öneri",
+                                                         "reason": "kanıt zayıf", "issue": 70, "at": "2026-12-08"}, origin="editor")
+    knowledge.store(db, [e], "2026-12-08")
+    assert rc.editor_history(db)["g-x"]["reason"] == "kanıt zayıf"
+    assert rc.editor_history(None) == {}
+    _ = _json

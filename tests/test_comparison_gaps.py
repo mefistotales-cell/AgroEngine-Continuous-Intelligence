@@ -178,3 +178,9 @@ def test_one_gap_per_crop_with_mediterranean_reference():
     assert g["comparison_world_region"] == "İtalya" and g["period"] == "2023" and g["world_value"] == "3692"
     assert "Fransa, Mısır ülkelerinin gerisinde" in g["title"]
     assert len(g["comparisons"]) == 5 and g["comparisons"][0]["period"] == "2023"
+
+
+def test_gap_carries_agrovoc_ids_without_changing_id():
+    from app.comparison.gaps import gap_id, record
+    g = record("practice_absent", "technology|wheat", "Buğday gelişmesi", ["https://a.example/1"], "düşük", ["wheat", "tomato"])
+    assert g["agrovoc"] == ["c_7805", "c_8373"] and g["id"] == gap_id("practice_absent", "technology|wheat")
