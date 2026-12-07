@@ -305,6 +305,10 @@ jobs:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
           python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations","analysis_queue") if t in names}); c.close()'
+      - name: Bekleyen analiz özeti
+        env:
+          PYTHONPATH: queue-code
+        run: python -m app.analysis_queue memory-data/archive/research.duckdb --out memory-data/archive/analysis-queue.json
       - name: Commit and push archive
         working-directory: memory-data
         run: |
@@ -315,9 +319,8 @@ jobs:
             cp ../incoming/gaps-report.json archive/gaps-registry.json
             git add archive/gaps-registry.json
           fi
-          # Bekleyen analiz özeti (sistem sağlığı denetimi bunu okur).
-          PYTHONPATH=../queue-code python -m app.analysis_queue archive/research.duckdb --out archive/analysis-queue.json
-          git add archive/analysis-queue.json
+          # Bekleyen analiz özeti (sistem sağlığı denetimi bunu okur); bir önceki adımda üretilir.
+          if [ -f archive/analysis-queue.json ]; then git add archive/analysis-queue.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Archive research run ${GITHUB_RUN_ID}"
             timeout 90s git push origin HEAD:refs/heads/data
