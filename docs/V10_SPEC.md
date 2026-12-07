@@ -13,7 +13,7 @@ Bu belge kullanıcının V10 şartnamesinin depodaki kalıcı özetidir; ayrınt
 | 4 | Çok dilli araştırma (29 dil) | Aday havuzunda 20 dil; yerel dilde sorgu: sonraki aşama |
 | 5 | Çoklu yapay zekâ, sıfır harcama | Var: yönlendirici, otomatik geçiş, ücretsiz model seçimi; Cloudflare Workers AI: değerlendirilecek |
 | 6 | Derin araştırma protokolü (14 soru) | 6 soru var (`decision.py`); 14 soruya genişletme sonraki aşama |
-| 7 | Bilimsel doğrulama (DOI, geri çekilme, yöntem…) | Birim/dönem/köken denetimi var; DOI (Crossref/OpenAlex) sonraki aşama |
+| 7 | Bilimsel doğrulama (DOI, geri çekilme, yöntem…) | Birim/dönem/köken denetimi; OpenAlex + Crossref DOI ve geri çekilme denetimi (`science.py`); yöntem/örneklem değerlendirmesi sonraki aşama |
 | 8 | Kalıcı hafıza (sürümlü, mükerrer engelleme, çelişki raporu) | Var (`knowledge.py`, temalı gelişme kayıtları); çelişki raporu sonraki aşama |
 | 9 | Kaynak yönetimi ve güvenlik | robots, yayıncı alan adı dışı yönlendirme engeli, güvenli XML; kaynak başına güvenilirlik kaydı var |
 
