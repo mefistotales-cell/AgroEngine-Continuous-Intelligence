@@ -1,8 +1,13 @@
 name: Health check
 # Kesintisiz çalışma denetimi: kaynak okuma başarısızlıkları ve araştırma hafızasının yaşı.
 on:
+  # Zamanlayıcı atlayabildiği için her saat ve ayrıca her kaynak okuma çalışması bitince denetlenir.
   schedule:
-    - cron: '47 */6 * * *'
+    - cron: '47 * * * *'
+  workflow_run:
+    workflows: ["Source intake and category validation"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
