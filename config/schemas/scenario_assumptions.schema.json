@@ -296,6 +296,279 @@
                 "pattern": "^https://[^\\s/@:]+(:443)?(/\\S*)?$"
               }
             }
+          },
+          "economics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "currency",
+              "unit",
+              "params"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "currency": {
+                "enum": [
+                  "TRY",
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "capex",
+                  "years",
+                  "discount_rate"
+                ],
+                "properties": {
+                  "capex": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "years": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "discount_rate": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "yield_gain": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "price": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "cost_saving": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "opex_change": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "kind",
+                      "source"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "low": {
+                        "type": "number"
+                      },
+                      "high": {
+                        "type": "number"
+                      },
+                      "kind": {
+                        "enum": [
+                          "ölçülmüş",
+                          "varsayım"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

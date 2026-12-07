@@ -1,4 +1,56 @@
 {
   "note": "Editör varsayımları. Anahtar: gaps-report.json içindeki eksik kimliği (id). Her sayı kaynaklı girilir.",
-  "assumptions": {}
+  "assumptions": {
+    "6eb8f8b6d6911011": {
+      "economics": {
+        "name": "Mısırda karık yerine yüzey damla sulama (Çukurova, çiftçi ölçeği, hibesiz)",
+        "currency": "TRY",
+        "unit": "da",
+        "period": "2026",
+        "note": "Hibe dahil değildir (2026 KKYDP tasarruflu sulama hibesi yatırımı %50'ye kadar karşılayabilir: https://www.resmigazete.gov.tr/eskiler/2026/04/20260403-10.htm). Su ve işçilik tasarrufu kaynaklı tutar bulunmadığı için cost_saving girilmedi; bu yüzden sonuç temkinlidir. Kurulum maliyeti kaynakları satıcı ve blog sayfalarıdır, bayi teklifi ya da il müdürlüğü birim fiyatıyla doğrulanmalıdır.",
+        "params": {
+          "capex": {
+            "value": 10500,
+            "low": 3000,
+            "high": 42000,
+            "kind": "varsayım",
+            "source": "https://depolife.com/blog/damlama-borusu-fiyatlari-ve-dekar-basina-maliyet-2026-guncel-rehber",
+            "note": "Orta değer 9.000–12.000 TL/da aralığının ortası (depolife). Alt sınır 3.000 TL/da: https://okuokubil.com/yazlik-ekimlerde-damlama-sulama-sistemleri/ ; üst sınır 42.000 TL/da: http://www.tarimveteknoloji.com/sulama-sistemi-fiyatlari-2026/"
+          },
+          "years": {
+            "value": 3,
+            "low": 1,
+            "high": 5,
+            "kind": "varsayım",
+            "source": "https://ardentplastik.com/urunlerimiz/damla-sulama-borulari/",
+            "note": "Yüzey lateral ömrü et kalınlığına göre 1–5 sezon (üretici sayfası). Ana boru ve filtre daha uzun ömürlüdür; ayrı izlenmediği için temkinli."
+          },
+          "discount_rate": {
+            "value": 0.36,
+            "low": 0.25,
+            "high": 0.36,
+            "kind": "varsayım",
+            "source": "https://www.borsagundem.com.tr/tcmb-yilin-son-faiz-kararini-10-aralikta-aciklayacak",
+            "note": "TCMB politika faizi %36 (22 Ekim 2026). Fiyatlar sabit tutulduğu için nominal oranla iskonto temkinli tarafta kalır; alt sınır editör varsayımı aralığıdır."
+          },
+          "yield_gain": {
+            "value": 115,
+            "low": 0,
+            "high": 135,
+            "kind": "varsayım",
+            "source": "https://dergipark.org.tr/en/download/article-file/154145",
+            "note": "Hesaplanan: deneme verim artışı %8–9 (dergipark 154145) × Adana verimi 1.200–1.500 kg/da (https://www.engundem.com/adanada-misir-hasadi-suruyor-ciftci-alim-fiyatini-bekliyor-3321.html). Orta 0,085×1.350≈115; üst 0,09×1.500=135; alt 0 (tarlada artış görülmeme ihtimali)."
+          },
+          "price": {
+            "value": 15.25,
+            "low": 14.25,
+            "high": 15.5,
+            "kind": "ölçülmüş",
+            "source": "https://www.maralfalfa.com.tr/misir-fiyati/",
+            "note": "Adana TB dane mısır 15,25 TL/kg (10 Kasım 2026). Alt sınır 14,25 TL/kg (4 Eylül 2026 Adana TB): https://www.bismilhaber.com.tr/misir-17-lirayi-gorur-mu-2026-icin-fiyat-tahmini . Birincil kaynak (Adana Ticaret Borsası bülteni) ile doğrulanmalı."
+          }
+        }
+      }
+    }
+  }
 }
