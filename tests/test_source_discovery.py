@@ -56,3 +56,22 @@ def test_candidate_pool_is_large_and_unique():
     homes = [c["homepage"] for c in data]
     assert len(data) >= 250 and len(homes) == len(set(homes))
     assert len({c["language"] for c in data}) >= 15 and all(h.startswith("https://") for h in homes)
+
+
+def test_feed_dates_compare_chronologically():
+    raw = b"""<rss><channel>
+    <item><title>A</title><link>https://ex.org/a</link><pubDate>Wed, 02 Dec 2026 08:00:00 GMT</pubDate></item>
+    <item><title>B</title><link>https://ex.org/b</link><pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate></item>
+    </channel></rss>"""
+    assert sd.feed_stats(raw) == (2, "2026-12-07T08:00:00Z")
+
+
+def test_feed_dates_offsets_and_invalid():
+    raw = b"""<feed xmlns="http://www.w3.org/2005/Atom">
+    <entry><title>A</title><link href="https://ex.org/a"/><updated>2026-12-07T10:00:00+03:00</updated></entry>
+    <entry><title>B</title><link href="https://ex.org/b"/><updated>2026-12-07T08:00:00Z</updated></entry>
+    <entry><title>C</title><link href="https://ex.org/c"/><updated>invalid</updated></entry>
+    </feed>"""
+    assert sd.feed_stats(raw) == (3, "2026-12-07T08:00:00Z")
+    assert sd.parse_feed_date("2026-12-07T09:00:00") is None
+    assert sd.parse_feed_date("") is None
