@@ -191,7 +191,7 @@ jobs:
           # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
-          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json --knowledge pilot-output/research.duckdb
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb

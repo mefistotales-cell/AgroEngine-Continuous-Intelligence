@@ -102,9 +102,25 @@ def from_gaps(report):
     for g in report.get("gaps", []):
         payload = {k: g.get(k) for k in ("title", "type", "subjects", "metric", "topic", "turkey_value", "world_value",
                                           "unit", "period", "comparison_world_region", "confidence", "status",
-                                          "turkey_value_check", "independence")}
+                                          "turkey_value_check", "independence", "agrovoc")}
         payload["subjects"] = payload["subjects"] or [g.get("topic") or g.get("metric") or "genel"]
         out.append(entry("institutional_gap", g["id"], payload, g.get("evidence", [])))
+    return out
+
+
+def from_science(report):
+    """Bilimsel motorun eksiklere bağladığı hakemli yayınlar (Crossref doğrulamalı) kalıcı 'research' kaydı olur.
+    Yalnızca künye: bulgu metni okunmadığı için bulgu yazılmaz, 'künye' olarak işaretlenir (kesin bilgi sayılmaz)."""
+    out = []
+    for g in report.get("gaps", []):
+        for paper in g.get("scientific_evidence") or []:
+            payload = {"title": paper.get("title"), "subjects": g.get("subjects") or [g.get("topic") or "genel"],
+                       "finding": "künye: bulgu metni okunmadı; editör ya da tam metin incelemesi gerekir",
+                       "location": "belirtilmedi", "design": "hakemli makale (Crossref doğrulandı)",
+                       "doi": paper.get("doi"), "venue": paper.get("venue"), "year": paper.get("year"), "gap_id": g["id"],
+                       "agrovoc": g.get("agrovoc") or [], "verification": "künye"}
+            if payload["title"] and paper.get("url"):
+                out.append(entry("research", f"doi:{paper.get('doi')}|{g['id']}", payload, [paper["url"]], origin="science"))
     return out
 
 
@@ -231,7 +247,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     gaps, cards, intake = load("gaps-report.json"), load("recommendations.json"), load("source-intake.json")
     comparison = load("comparison-report.json")
     entries = (from_intake(intake, comparison) if intake else []) \
-        + (from_gaps(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
+        + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
         + from_feedback(load("editor-feedback.json"))
     result = store(db_path or p / "research.duckdb", entries, day)
