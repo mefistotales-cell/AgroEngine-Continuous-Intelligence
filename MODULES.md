@@ -51,3 +51,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `scripts/server/bootstrap.sh` + `.github/workflows/server-bootstrap.yml`: Ubuntu 24.04 sunucu kurulumu, yalnızca elle (check → harden → disable-password). Güncellemeler ve otomatik güvenlik güncellemesi, 2 GB swap, ufw (SSH portu önce açılır; 80, 443), fail2ban, Docker. Bağlantı yalnızca GitHub Secrets'taki anahtarla; şifre kapatma EVET onayı ister ve anahtarla yeniden bağlanarak doğrulanır.
 `app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
+
+`config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.
