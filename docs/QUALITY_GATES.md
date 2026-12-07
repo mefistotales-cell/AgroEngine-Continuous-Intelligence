@@ -20,3 +20,6 @@ Kurallar:
 GitHub'ın ücretsiz zamanlayıcısı deneme haftasının ilk gecesinde bir kaynak okumasını atladı, birini 2,5 saat geciktirdi; sağlık denetimi hiç tetiklenmedi.
 - Kaynak okuma her saat tetiklenir; `gate` işi `data` dalının son güncellemesine bakar, 3,5 saatten yeniyse okumayı atlar. Atlanan tetikleme en geç bir saatte telafi edilir; model kotası 4 saatlik düzende kalır.
 - Sağlık denetimi her saat ve her kaynak okuma çalışması bitince (`workflow_run`) çalışır.
+
+## Altın değerlendirme seti (`config/golden_set.json`, `scripts/golden_eval.py`)
+Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıflandırma, tarım süzgeci (genel haber akışları), taslak denetimi (bölüm, atıf, kaynaksız ve hesaplanan sayı, DOI, SEO, "yeterli kanıt yok" notu). Model çağrılmaz, sonuç belirlenimcidir. Doğruluk bölüm eşiğinin altına düşerse test kırmızı olur (regresyon). Etiketler ilk sürümde Claude taslağıdır; editör yeni örnek ve düzeltme ekledikçe `label_by` güncellenir. Çalıştırma: `python scripts/golden_eval.py`.
