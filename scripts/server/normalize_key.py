@@ -17,8 +17,12 @@ def normalize(raw):
     if not m:
         raise ValueError("Özel anahtar başlığı/sonu bulunamadı (BEGIN ... PRIVATE KEY)")
     kind, body = m.group(1), re.sub(r"\s+", "", m.group(2))
-    if not body or re.search(r"[^A-Za-z0-9+/=]", body):
-        raise ValueError("Anahtar gövdesi base64 değil")
+    # Görünmez ya da yazım karakterleri (BOM, sıfır genişlikli boşluk, tırnak) kopyalarken araya girebilir: atılır.
+    body = "".join(ch for ch in body if ch.isascii())
+    bad = sorted({f"U+{ord(ch):04X}" for ch in body if not re.match(r"[A-Za-z0-9+/=]", ch)})
+    if not body or bad:
+        # Yalnızca geçersiz karakterlerin kodları yazılır; anahtarın kendisi yazılmaz.
+        raise ValueError("Anahtar gövdesi base64 değil; geçersiz karakterler: " + (", ".join(bad) or "gövde boş"))
     return f"-----BEGIN {kind}-----\n" + "\n".join(textwrap.wrap(body, 70)) + f"\n-----END {kind}-----\n"
 
 
