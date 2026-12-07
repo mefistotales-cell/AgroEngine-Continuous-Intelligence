@@ -63,3 +63,27 @@ def test_summary_runs_as_plain_script(tmp_path):
     script = Path(ts.__file__)
     out = subprocess.run([sys.executable, str(script), "--summary", str(f)], capture_output=True, text=True, cwd=tmp_path, check=True)
     assert "tarimorman.gov.tr" in out.stdout and '"status": "ok"' in out.stdout
+
+
+def test_query_specific_to_development():
+    assert ts.query_for(GAP) == "domates robotik hasat Türkiye"
+    tela = dict(GAP, subjects=["maize"], development_title="Farmers Testify to TELA Maize's Yield Advantage")
+    assert ts.query_for(tela) == "mısır TELA Türkiye"
+    generic = dict(GAP, development_title="Strong El Niño may boost prices")
+    assert ts.query_for(generic) == "domates tarım teknolojisi Türkiye"  # özgü terim yoksa eski ifade
+
+
+def test_recently_searched_gaps_skipped(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from datetime import datetime, timezone
+    from app.server_sync import CAND_DDL
+    archive = tmp_path / "research.duckdb"
+    now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    con = duckdb.connect(str(archive))
+    con.execute(CAND_DDL)
+    con.execute("INSERT INTO turkey_candidates VALUES ('g1','https://a.tr/x','a.tr','t','q',true,?,?)", [now, now])
+    con.close()
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP, dict(GAP, id="g2")]}))
+    seen = []
+    report = ts.run(tmp_path, fetcher=lambda url: seen.append(url) or PAYLOAD, archive=archive)
+    assert report["reused"] == 1 and report["searched"] == 1 and report["items"][0]["gap_id"] == "g2"

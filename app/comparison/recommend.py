@@ -257,7 +257,20 @@ def load_assumptions(path):
     return data["assumptions"]
 
 
-def run(output, assumptions=None):
+def editor_history(knowledge_db):
+    """Bilgi hazinesinden eksik başına en son editör kararı (onay / ret) ve gerekçesi."""
+    if not knowledge_db:
+        return {}
+    from app import knowledge
+    out = {}
+    for e in knowledge.latest(knowledge_db, kinds=("recommendation_outcome",)):
+        p = e["payload"]
+        if e.get("origin") == "editor" and str(p.get("status", "")).startswith("editör"):
+            out[p["gap_id"]] = {"status": p["status"], "reason": p.get("reason"), "at": p.get("at"), "issue": p.get("issue")}
+    return out
+
+
+def run(output, assumptions=None, knowledge_db=None):
     """gaps-report.json → recommendations.json. assumptions: {gap_id: {"scenario", "target", "independence"}}."""
     p = Path(output)
     gaps_path = p / "gaps-report.json"
@@ -268,6 +281,10 @@ def run(output, assumptions=None):
         raise ValueError("gaps-report.json içinde 'gaps' listesi yok")
     assumptions = assumptions or {}
     cards = [card(g, assumptions.get(g["id"])) for g in data["gaps"] if g.get("status") == "open"]
+    history = editor_history(knowledge_db)
+    for c in cards:
+        if c["gap_id"] in history:
+            c["editor_history"] = history[c["gap_id"]]  # önceki karar: tekrar önerirken editör görür
     report = {"cards": cards,
               "counts": {"ready": sum(c["status"] == STATUS_READY for c in cards),
                          "needs_target": sum(c["status"] == STATUS_NEEDS_TARGET for c in cards),
@@ -282,8 +299,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Eksiklerden taslak öneri kartları")
     parser.add_argument("output", nargs="?", default="pilot-output")
     parser.add_argument("--assumptions", help="Senaryo, hedef ve bağımsızlık varsayımları (JSON)")
+    parser.add_argument("--knowledge", help="Bilgi hazinesi (research.duckdb): geçmiş editör kararları kartlara eklenir")
     args = parser.parse_args(argv)
-    return run(args.output, load_assumptions(args.assumptions))
+    return run(args.output, load_assumptions(args.assumptions), args.knowledge)
 
 
 if __name__ == "__main__":

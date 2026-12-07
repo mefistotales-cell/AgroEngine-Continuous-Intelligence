@@ -41,6 +41,8 @@ def render(registry, cards, day):
             decision = card.get("decision_support") or {}
             answered = f"{decision['answered']}/{decision['total']}" if decision else "—"
             missing = "; ".join(card.get("missing", [])[:3]) or ("iki bağımsız kaynak" if g.get("weak_evidence") else "—")
+            if card.get("editor_history"):
+                missing = f"{card['editor_history']['status']} (#{card['editor_history'].get('issue')}); " + missing
             cells = [str(n), g["title"], ", ".join(tr(s) for s in g.get("subjects") or []) or "—", g["confidence"],
                      ", ".join(g.get("evidence_publishers") or []), g.get("first_seen", "—"),
                      card.get("status", "kart yok"), answered, missing]

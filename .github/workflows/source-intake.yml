@@ -185,7 +185,7 @@ jobs:
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
           python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
-          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json --knowledge pilot-output/research.duckdb
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb
