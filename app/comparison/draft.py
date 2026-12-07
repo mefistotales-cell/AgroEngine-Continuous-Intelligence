@@ -18,6 +18,7 @@ import time
 import re
 from pathlib import Path
 
+from app.comparison import evidence_kinds
 from app import knowledge
 from app import model_draft
 from app.comparison.gaps import PRODUCT_TR, publisher, valid_source
@@ -78,6 +79,7 @@ def brief(card, gap):
         "confidence": card["confidence"],
         "independence_confirmed": card["independence"]["confirmed"],
         "required_sources": gap["evidence"],
+        "evidence_kinds": evidence_kinds.classify(gap, card),
         "publishable": False,
     }
 
