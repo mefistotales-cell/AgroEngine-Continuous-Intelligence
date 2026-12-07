@@ -9,7 +9,7 @@ Mevcut modüller korunur. Her adım ayrı küçük PR, test ve editör denetimi 
 | PR | Kapsam | Durum |
 |---|---|---|
 | A | Aynı konu ve ürün/hayvan üzerinden Türkiye eşleştirmesi; site arşivi, Türkiye kaynakları, önceki yazılar | Birleştirildi (#11) |
-| B | config/indicators.json; birim, Türkiye/dünya kaynakları, sıklık; data dalında dönem/kaynak/yöntem; policy.compare ile uyumsuz ölçüleri reddet | Geliştirme |
+| B | config/indicators.json; birim, Türkiye/dünya kaynakları, sıklık; data dalında dönem/kaynak/yöntem; policy.compare ile uyumsuz ölçüleri reddet | Tamamlandı (data dalı yazımı ilk main çalışmasında doğrulanır) |
 | C | Uygulama yokluğu, karşılaştırılabilir gösterge farkı, veri boşluğu; kanıt, güven, üretici grubu, Çukurova önceliği | Tamamlandı |
 | D | Sorumlu, maliyet aralığı, policy.scenario düşük/orta/yüksek, risk, karşı görüş, pilot ve başarı ölçütü; varsayım etiketi | Tamamlandı |
 | E | model_draft: karşılaştırma, eksik, öneri, Türkçe SEO başlığı; editör kapısı; altı karar sorusu | Tamamlandı |

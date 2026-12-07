@@ -10,6 +10,7 @@ on:
       - 'app/comparison/draft_issues.py'
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
+      - 'app/comparison/indicators.py'
       - 'reviewed-evidence/**'
       - 'app/comparison/decision.py'
       - 'app/model_draft.py'
@@ -173,6 +174,8 @@ jobs:
           python -m app.comparison.events pilot-output
           python -m app.comparison.faostat pilot-output --years 2022,2023
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
+          # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
+          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
           python -m app.comparison.science pilot-output
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
@@ -204,6 +207,7 @@ jobs:
             pilot-output/gaps-report.json
             pilot-output/weekly-gaps.md
             pilot-output/faostat-observations.json
+            pilot-output/indicator-store.json
             pilot-output/recommendations.json
             pilot-output/drafts-report.json
             pilot-output/image-candidates.json
@@ -277,12 +281,17 @@ jobs:
                   from app.run_ledger import DDL as LEDGER_DDL
                   c.execute(LEDGER_DDL)
                   c.execute("INSERT OR IGNORE INTO run_ledger SELECT * FROM incoming.run_ledger")
+              # V9 B: gösterge gözlemleri (sürümlü; değer değişirse yeni satır, eskisi silinmez).
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='indicator_observations'").fetchone()[0]:
+                  from app.comparison.indicators import DDL as INDICATOR_DDL
+                  c.execute(INDICATOR_DDL)
+                  c.execute("INSERT OR IGNORE INTO indicator_observations SELECT * FROM incoming.indicator_observations")
               c.execute("COMMIT")
               c.close()
           if dest.stat().st_size > 90_000_000:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
-          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries") if t in names}); c.close()'
+          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations") if t in names}); c.close()'
       - name: Commit and push archive
         working-directory: memory-data
         run: |
