@@ -56,4 +56,4 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
 
-`ZERO_SPEND` (`app/model_router.py`) + `scripts/spend_audit.py` + `health-check.yml` `spend` işi: Kesin sıfır API harcaması varsayılan açık; Claude ve Ollama bulut çağrılmaz, OpenRouter'da yalnızca ücretsiz model; arşivdeki `model_usage` her saat denetlenir, ücretlendirilebilir çağrı işi kırmızı yapar. Ayrıntı: `docs/ZERO_SPEND.md`.
+`ZERO_SPEND` (`app/model_router.py`) + `scripts/spend_audit.py` + `health-check.yml` `spend` işi: Sıfır harcama varsayılan açık: yazma ve sınıflandırma yalnızca ücretsiz modellerle; Claude yalnızca son bağımsız denetçi (yönetici rolü, günlük bütçe), Ollama bulut çağrılmaz, OpenRouter'da yalnızca ücretsiz model; arşivdeki `model_usage` her saat denetlenir, ücretlendirilebilir çağrı işi kırmızı yapar. Ayrıntı: `docs/ZERO_SPEND.md`.

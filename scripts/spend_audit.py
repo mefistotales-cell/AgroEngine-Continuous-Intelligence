@@ -1,6 +1,7 @@
 """Kesin sıfır API harcaması denetimi: arşivdeki model_usage tablosundan ücretlendirilebilir çağrıları bulur.
 
-- Ücretlendirilebilir sağlayıcıya (Claude, Ollama bulut) --since tarihinden sonra yapılan HER çağrı ihlaldir (çıkış 1).
+- Claude yalnızca son denetçidir (yönetici rolü): --since sonrasında günde --review-limit çağrıyı aşarsa ihlaldir.
+- Diğer ücretlendirilebilir sağlayıcılara (Ollama bulut) --since sonrasında yapılan HER çağrı ihlaldir (çıkış 1).
 - OpenRouter'da ":free" ile bitmeyen model adı uyarıdır (otomatik seçim fiyatı 0 olan modeli seçer; adı yine de kontrol edilir).
 - Groq, Gemini ve SambaNova ücretsiz katmanda çağrılır; hesapta ödeme yöntemi tanımlı değilse harcama oluşamaz.
   Bu, kod dışında hesap ayarıyla doğrulanır (docs/ZERO_SPEND.md).
@@ -14,13 +15,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.model_router import BILLABLE  # noqa: E402
+from app.model_router import BILLABLE, DEFAULT_PAID_DAILY_LIMIT, REVIEWER  # noqa: E402
 
 
-def audit(rows, since):
+def audit(rows, since, review_limit=DEFAULT_PAID_DAILY_LIMIT):
     """rows: (day, provider, model, ok) demetleri. Saf işlev."""
     after = [r for r in rows if str(r[0]) >= since]
-    violations = [r for r in after if r[1] in BILLABLE]
+    violations = [r for r in after if r[1] in BILLABLE and r[1] != REVIEWER]
+    per_day = {}
+    for r in after:
+        if r[1] == REVIEWER:
+            per_day.setdefault(str(r[0]), []).append(r)
+    over = {d: len(v) for d, v in per_day.items() if len(v) > review_limit}
+    violations += [r for d in over for r in per_day[d][review_limit:]]
     warnings = [r for r in after if r[1] == "openrouter" and r[3] and not str(r[2]).endswith(":free")]
     by_provider = {}
     for _, provider, _, ok in after:
@@ -32,7 +39,8 @@ def audit(rows, since):
             "billable_calls": [{"day": str(d), "provider": p, "model": m, "ok": bool(o)} for d, p, m, o in violations],
             "openrouter_check": sorted({str(r[2]) for r in warnings}),
             "billable_before_since": [{"day": d, "provider": p} for d, p in history],
-            "status": "ihlal" if violations else "sıfır harcama"}
+            "review_calls_by_day": {d: len(v) for d, v in sorted(per_day.items())}, "review_limit": review_limit,
+            "status": "ihlal" if violations else ("yalnızca bütçeli son denetim" if per_day else "sıfır harcama")}
 
 
 def load(db):
@@ -51,8 +59,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Sıfır API harcaması denetimi (yalnızca okur)")
     ap.add_argument("--db", required=True)
     ap.add_argument("--since", required=True, help="Sıfır harcama kipinin başladığı gün (YYYY-AA-GG)")
+    ap.add_argument("--review-limit", type=int, default=DEFAULT_PAID_DAILY_LIMIT, help="Claude son denetim günlük üst sınırı")
     a = ap.parse_args(argv)
-    result = audit(load(a.db), a.since)
+    result = audit(load(a.db), a.since, a.review_limit)
     print("SPEND " + json.dumps(result, ensure_ascii=False))
     for v in result["billable_calls"]:
         print(f"::error::Ücretlendirilebilir çağrı: {v['day']} {v['provider']} {v['model']}")

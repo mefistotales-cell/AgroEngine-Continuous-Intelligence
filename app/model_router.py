@@ -24,6 +24,21 @@ BILLABLE = PAID | {"ollama"}
 DEFAULT_PAID_DAILY_LIMIT = 10
 
 
+# Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
+REVIEWER = "claude"
+
+
+def review_order(env=None):
+    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW kapalı değilse) önce, sonra ücretsizler.
+    Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
+    env = os.environ if env is None else env
+    free = order(env)
+    off = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("0", "false", "hayır", "no", "off")
+    if off or not env.get(KEYS[REVIEWER][0]):
+        return free
+    return [REVIEWER] + [n for n in free if n != REVIEWER]
+
+
 def zero_spend(env=None):
     """Kesin sıfır API harcaması: varsayılan AÇIK. Yalnızca ZERO_SPEND=0 ile kapatılır (bütçeli Claude yedeği)."""
     env = os.environ if env is None else env

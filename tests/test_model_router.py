@@ -10,7 +10,7 @@ GOOD = json.dumps({"seo_title": "T", "draft": "D"})
 @pytest.fixture(autouse=True)
 def clean(monkeypatch):
     for k in ("MODEL_ORDER", "MODEL_PROVIDER", "MODEL_DAILY_LIMITS", "MODEL_USAGE_DB", "ANTHROPIC_API_KEY",
-              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "ZERO_SPEND"):
+              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "ZERO_SPEND", "CLAUDE_REVIEW"):
         monkeypatch.delenv(k, raising=False)
     r.USAGE.clear()
 
@@ -115,3 +115,11 @@ def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
     assert r.order(env | {"MODEL_PROVIDER": "claude"}) == ["groq"]
     assert r.order(env | {"MODEL_ORDER": "ollama,claude"}) == []
     assert r.order(env | {"ZERO_SPEND": "0", "MODEL_PROVIDER": "claude"})[0] == "claude"
+
+
+def test_claude_is_manager_only_final_review():
+    env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "GEMINI_API_KEY": "g"}
+    assert "claude" not in r.order(env)              # yazma ve sınıflandırma: yalnızca ücretsizler
+    assert r.review_order(env) == ["claude", "groq", "gemini"]  # son denetim: Claude önce
+    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq", "gemini"]
+    assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
