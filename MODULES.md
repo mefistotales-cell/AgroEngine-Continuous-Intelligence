@@ -62,4 +62,6 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `config/golden_set.json` + `scripts/golden_eval.py`: Altın değerlendirme seti; konu sınıflandırma (20), tarım süzgeci (12) ve taslak denetimi (10) örnekleriyle regresyon ölçümü, eşik altı test kırmızı. Şema: `config/schemas/golden_set.schema.json`.
 
+`app/comparison/editor_feedback.py`: Taslak issue'larındaki editör kararları (onay / düzelt / ret; yalnızca güvenilir yazarlar) okunur ve kalıcı hafızaya `recommendation_outcome` ve `editor_correction` olarak işlenir; sonraki taslaklar bu geçmişi görür. Yalnızca okuma (iş izni `issues: read`).
+
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
