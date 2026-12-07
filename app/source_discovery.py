@@ -16,7 +16,8 @@ import urllib.parse
 import urllib.robotparser
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from defusedxml import ElementTree as ET
@@ -33,12 +34,29 @@ def hosts_for(url):
     return {host, base, "www." + base}
 
 
+def parse_feed_date(value):
+    """Return an aware UTC datetime; unknown or ambiguous dates are ignored."""
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            stamp = parsedate_to_datetime(value)
+        except (ValueError, TypeError, OverflowError):
+            return None
+    if stamp is None or stamp.tzinfo is None:
+        return None
+    try:
+        return stamp.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return None
+
+
 def feed_stats(raw):
     """RSS/Atom ise öğe sayısı ve en yeni tarih metni; değilse ValueError."""
     root = ET.fromstring(raw)
     if root.tag.split("}")[-1] not in ("rss", "feed", "RDF"):
         raise ValueError("RSS/Atom değil")
-    items, latest = 0, ""
+    items, latest = 0, None
     for e in root.iter():
         if e.tag.split("}")[-1] not in ("item", "entry"):
             continue
@@ -49,10 +67,12 @@ def feed_stats(raw):
         if title and href:
             items += 1
             stamp = next(("".join(fields[k].itertext()).strip() for k in ("pubDate", "published", "updated", "date") if k in fields), "")
-            latest = max(latest, stamp[:40])
+            parsed = parse_feed_date(stamp)
+            if parsed is not None and (latest is None or parsed > latest):
+                latest = parsed
     if not items:
         raise ValueError("beslemede başlık ve bağlantılı öğe yok")
-    return items, latest
+    return items, latest.isoformat().replace("+00:00", "Z") if latest is not None else ""
 
 
 def verify(source, fetcher=fetch):
