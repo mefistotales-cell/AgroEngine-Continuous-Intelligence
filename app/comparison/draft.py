@@ -280,6 +280,22 @@ def draft(brief_doc, evidence, provider=None):
             **({"independent_review": review} if review else {})}
 
 
+CORRECTION_RULE = ("Apply every item in brief.editor_corrections (the editor's requested changes, in order). They change "
+                   "what to write, not the evidence rules: still use only numbers from brief.facts or the source excerpts.")
+
+
+def editor_corrections(output):
+    """editor-feedback.json → {eksik: [düzeltme...]} (yalnızca 'düzelt' kararları, tarih sırasıyla; metin veridir)."""
+    path = Path(output) / "editor-feedback.json"
+    if not path.exists():
+        return {}
+    out = {}
+    for f in json.loads(path.read_text()).get("feedback", []):
+        if f.get("kind") == "correction" and (f.get("text") or "").strip():
+            out.setdefault(f["gap_id"], []).append({"text": f["text"].strip()[:500], "issue": f.get("issue"), "at": f.get("at")})
+    return {g: sorted(v, key=lambda c: str(c.get("at") or "")) for g, v in out.items()}
+
+
 def review_waits(result):
     """Bağımsız denetim kesinti yüzünden yapılamadıysa taslak kuyrukta bekler. Başka sağlayıcı hiç tanımlı değilse
     (tek sağlayıcı) bu kesinti değildir: taslak denetimsiz olarak editöre gider ve issue'da 'yapılamadı' yazar."""
@@ -341,6 +357,7 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None)
     items = []
     started = time.monotonic()
     known = knowledge.latest(knowledge_db) if knowledge_db else []
+    corrections = editor_corrections(p)
     present = set()
     for c in queue.order("draft", cards, lambda c: c["gap_id"]):
         if c["gap_id"] not in gaps or not draftable(c, gaps[c["gap_id"]]):
@@ -349,6 +366,11 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None)
         if known:
             g = gaps[c["gap_id"]]
             b["prior_knowledge"] = knowledge.context(known, g.get("subjects"), {publisher(u) for u in g.get("evidence", [])})
+        if corrections.get(c["gap_id"]):
+            # Editör "düzelt" dedi: düzeltmeler brife girer, parmak izi ve girdi anahtarı değişir; taslak yeniden yazılır
+            # ve yeni issue olarak sunulur (eski issue kapanır).
+            b["editor_corrections"] = corrections[c["gap_id"]]
+            b["correction_rule"] = CORRECTION_RULE
         evidence_path = reviewed / f"{c['gap_id']}.json" if reviewed else None
         evidence = json.loads(evidence_path.read_text()) if evidence_path and evidence_path.exists() else None
         if evidence:
