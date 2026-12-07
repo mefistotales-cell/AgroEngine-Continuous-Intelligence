@@ -224,6 +224,9 @@ def groq(payload,system=None):
         return _json_object(text,"groq",model)
     return _rotate("groq",models,attempt)
 
+# Görev testinde (7 Aralık 2026) 4/4: nemotron-3.5-super-vl:free; 3/4: particle-1:free. OPENROUTER_PREFERRED ile değişir.
+OPENROUTER_PREFERRED=("nvidia/nemotron-3.5-super-vl:free","particle-ai/particle-1:free")
+
 def choose_openrouter_frees(models):
     """Fiyatı (girdi, çıktı, istek) sıfır olan metin modelleri; bağlam penceresi geniş olan önce."""
     def free(m):
@@ -239,7 +242,9 @@ def choose_openrouter_frees(models):
         return a.get("output_modalities",["text"])==["text"] and "text" in (a.get("input_modalities") or ["text"])
     text=[m for m in models if free(m) and chat(m) and str(m.get("id","")).endswith(":free")]
     if not text:raise RuntimeError("Ücretsiz OpenRouter modeli bulunamadı; OPENROUTER_MODEL girin")
-    return [m["id"] for m in sorted(text,key=lambda m:(m.get("context_length") or 0,m["id"]),reverse=True)]
+    ids=[m["id"] for m in sorted(text,key=lambda m:(m.get("context_length") or 0,m["id"]),reverse=True)]
+    pref=[x.strip() for x in (os.environ.get("OPENROUTER_PREFERRED") or "").split(",") if x.strip()] or list(OPENROUTER_PREFERRED)
+    return [m for m in pref if m in ids]+[m for m in ids if m not in pref]
 
 def choose_openrouter_free(models):
     return choose_openrouter_frees(models)[0]

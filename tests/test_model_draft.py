@@ -252,3 +252,12 @@ def test_groq_proven_models_first_and_openrouter_free_chat_only():
            {"id": "particle-ai/particle-1:free", "pricing": zero, "context_length": 32000,
             "architecture": {"output_modalities": ["text"], "input_modalities": ["text"]}}]
     assert md.choose_openrouter_frees(orr) == ["particle-ai/particle-1:free"]
+
+
+def test_openrouter_proven_model_first():
+    from app import model_draft as md
+    zero = {"prompt": "0", "completion": "0"}
+    arch = {"output_modalities": ["text"], "input_modalities": ["text"]}
+    orr = [{"id": "big/x:free", "pricing": zero, "context_length": 10**6, "architecture": arch},
+           {"id": "nvidia/nemotron-3.5-super-vl:free", "pricing": zero, "context_length": 1000, "architecture": arch}]
+    assert md.choose_openrouter_frees(orr)[0] == "nvidia/nemotron-3.5-super-vl:free"
