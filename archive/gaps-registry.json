@@ -1127,6 +1127,88 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "a5001bf7e0ab6851",
+      "type": "practice_absent",
+      "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agriculture14071011",
+        "https://doi.org/10.3390/app12146922",
+        "https://doi.org/10.3390/horticulturae11080949",
+        "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "hortidaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/",
+      "development_title": "Japanese farms start robotic cherry tomato harvesting",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Japanese farms start robotic cherry tomato harvesting"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/app12146922",
+          "url": "https://doi.org/10.3390/app12146922",
+          "title": "Development of Continuum Robot Arm and Gripper for Harvesting Cherry Tomatoes",
+          "year": 2022,
+          "venue": "Applied Sciences",
+          "cited_by": 69,
+          "term_overlap": 2,
+          "open_access": "https://www.mdpi.com/2076-3417/12/14/6922/pdf?version=1657274122",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4284971308"
+        },
+        {
+          "doi": "10.3390/agriculture14071011",
+          "url": "https://doi.org/10.3390/agriculture14071011",
+          "title": "YOLOv8n-DDA-SAM: Accurate Cutting-Point Estimation for Robotic Cherry-Tomato Harvesting",
+          "year": 2024,
+          "venue": "Agriculture",
+          "cited_by": 18,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/14/7/1011/pdf?version=1719469647",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4400037385"
+        },
+        {
+          "doi": "10.3390/horticulturae11080949",
+          "url": "https://doi.org/10.3390/horticulturae11080949",
+          "title": "Cherry Tomato Bunch and Picking Point Detection for Robotic Harvesting Using an RGB-D Sensor and a StarBL-YOLO Network",
+          "year": 2025,
+          "venue": "Horticulturae",
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2311-7524/11/8/949/pdf?version=1754924674",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413212925"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "c89b266bd14f235b",
       "type": "practice_absent",
       "title": "Mercado do trigo fica atento ao Mar Negro — Türkiye karşılığı bulunamadı",
@@ -2365,88 +2447,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "a5001bf7e0ab6851",
-      "type": "practice_absent",
-      "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
-      "topic": "technology",
-      "metric": null,
-      "subjects": [
-        "tomato"
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/agriculture14071011",
-        "https://doi.org/10.3390/app12146922",
-        "https://doi.org/10.3390/horticulturae11080949",
-        "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "hortidaily.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/",
-      "development_title": "Japanese farms start robotic cherry tomato harvesting",
-      "development_region": "Dünya",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Japanese farms start robotic cherry tomato harvesting"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/app12146922",
-          "url": "https://doi.org/10.3390/app12146922",
-          "title": "Development of Continuum Robot Arm and Gripper for Harvesting Cherry Tomatoes",
-          "year": 2022,
-          "venue": "Applied Sciences",
-          "cited_by": 69,
-          "term_overlap": 2,
-          "open_access": "https://www.mdpi.com/2076-3417/12/14/6922/pdf?version=1657274122",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4284971308"
-        },
-        {
-          "doi": "10.3390/agriculture14071011",
-          "url": "https://doi.org/10.3390/agriculture14071011",
-          "title": "YOLOv8n-DDA-SAM: Accurate Cutting-Point Estimation for Robotic Cherry-Tomato Harvesting",
-          "year": 2024,
-          "venue": "Agriculture",
-          "cited_by": 18,
-          "term_overlap": 4,
-          "open_access": "https://www.mdpi.com/2077-0472/14/7/1011/pdf?version=1719469647",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4400037385"
-        },
-        {
-          "doi": "10.3390/horticulturae11080949",
-          "url": "https://doi.org/10.3390/horticulturae11080949",
-          "title": "Cherry Tomato Bunch and Picking Point Detection for Robotic Harvesting Using an RGB-D Sensor and a StarBL-YOLO Network",
-          "year": 2025,
-          "venue": "Horticulturae",
-          "cited_by": 23,
-          "term_overlap": 4,
-          "open_access": "https://www.mdpi.com/2311-7524/11/8/949/pdf?version=1754924674",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4413212925"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "be31b191dee9a3c1",
