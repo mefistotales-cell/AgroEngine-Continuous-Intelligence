@@ -384,30 +384,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.3389/fspas.2021.747821",
-          "url": "https://doi.org/10.3389/fspas.2021.747821",
-          "title": "The Potential for Lunar and Martian Regolith Simulants to Sustain Plant Growth: A Multidisciplinary Overview",
-          "year": 2022,
-          "venue": "Frontiers in Astronomy and Space Sciences",
-          "cited_by": 140,
-          "term_overlap": 3,
-          "open_access": "https://www.frontiersin.org/articles/10.3389/fspas.2021.747821/pdf",
+          "doi": "10.1038/s41526-026-00668-z",
+          "url": "https://doi.org/10.1038/s41526-026-00668-z",
+          "title": "Growth and molecular responses of potato to lunar regolith simulants",
+          "year": 2026,
+          "venue": "npj Microgravity",
+          "cited_by": 2,
+          "term_overlap": 4,
+          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4205652835"
-        },
-        {
-          "doi": "10.1038/s42003-023-05391-z",
-          "url": "https://doi.org/10.1038/s42003-023-05391-z",
-          "title": "Phosphorus-solubilizing bacteria improve the growth of Nicotiana benthamiana on lunar regolith simulant by dissociating insoluble inorganic phosphorus",
-          "year": 2023,
-          "venue": "Communications Biology",
-          "cited_by": 42,
-          "term_overlap": 3,
-          "open_access": "https://www.nature.com/articles/s42003-023-05391-z.pdf",
-          "crossref_verified": true,
-          "correction_notice": true,
-          "openalex": "https://openalex.org/W4388524125"
+          "openalex": "https://openalex.org/W7131216768"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -476,6 +463,74 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3081378142"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "5d7c26539e6d2851",
+      "type": "practice_absent",
+      "title": "FAO Food Price Index declines in November, led by maize and sugar prices — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.59331/njaat.v2i1.2",
+        "https://doi.org/10.7441/joc.2017.04.06",
+        "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "fao.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en",
+      "development_title": "FAO Food Price Index declines in November, led by maize and sugar prices",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "FAO Food Price Index declines in November, led by maize and sugar prices"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.59331/njaat.v2i1.2",
+          "url": "https://doi.org/10.59331/njaat.v2i1.2",
+          "title": "EVALUATING MAIZE PRICE VOLATILITY AND ITS IMPLICATION FOR FOOD SECURITY IN NIGERIA",
+          "year": 2022,
+          "venue": "Nigerian Journal of Agriculture and Agricultural Technology",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://njaat.com.ng/index.php/njaat/article/download/2/2",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4380190896"
+        },
+        {
+          "doi": "10.7441/joc.2017.04.06",
+          "url": "https://doi.org/10.7441/joc.2017.04.06",
+          "title": "THE ROLE OF BIOFUELS IN FOOD COMMODITY PRICES VOLATILITY AND LAND USE",
+          "year": 2017,
+          "venue": "Journal of Competitiveness",
+          "cited_by": 96,
+          "term_overlap": 2,
+          "open_access": "https://www.cjournal.cz/files/267.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2791051263"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -682,6 +737,60 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4409647427"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "690014ec1a997d8c",
+      "type": "practice_absent",
+      "title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s00438-018-1523-5",
+        "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "jic.ac.uk"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/",
+      "development_title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-27",
+      "world_titles": [
+        "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s00438-018-1523-5",
+          "url": "https://doi.org/10.1007/s00438-018-1523-5",
+          "title": "Genetic modification of spikelet arrangement in wheat increases grain number without significantly affecting grain weight",
+          "year": 2018,
+          "venue": "Molecular Genetics and Genomics",
+          "cited_by": 79,
+          "term_overlap": 3,
+          "open_access": "https://link.springer.com/content/pdf/10.1007/s00438-018-1523-5.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2907629213"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1951,128 +2060,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "5d7c26539e6d2851",
-      "type": "practice_absent",
-      "title": "FAO Food Price Index declines in November, led by maize and sugar prices — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.59331/njaat.v2i1.2",
-        "https://doi.org/10.7441/joc.2017.04.06",
-        "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "fao.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en",
-      "development_title": "FAO Food Price Index declines in November, led by maize and sugar prices",
-      "development_region": "Dünya",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "FAO Food Price Index declines in November, led by maize and sugar prices"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.59331/njaat.v2i1.2",
-          "url": "https://doi.org/10.59331/njaat.v2i1.2",
-          "title": "EVALUATING MAIZE PRICE VOLATILITY AND ITS IMPLICATION FOR FOOD SECURITY IN NIGERIA",
-          "year": 2022,
-          "venue": "Nigerian Journal of Agriculture and Agricultural Technology",
-          "cited_by": 1,
-          "term_overlap": 3,
-          "open_access": "https://njaat.com.ng/index.php/njaat/article/download/2/2",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4380190896"
-        },
-        {
-          "doi": "10.7441/joc.2017.04.06",
-          "url": "https://doi.org/10.7441/joc.2017.04.06",
-          "title": "THE ROLE OF BIOFUELS IN FOOD COMMODITY PRICES VOLATILITY AND LAND USE",
-          "year": 2017,
-          "venue": "Journal of Competitiveness",
-          "cited_by": 96,
-          "term_overlap": 2,
-          "open_access": "https://www.cjournal.cz/files/267.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2791051263"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "690014ec1a997d8c",
-      "type": "practice_absent",
-      "title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "wheat"
-      ],
-      "evidence": [
-        "https://doi.org/10.1007/s00438-018-1523-5",
-        "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "jic.ac.uk"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/",
-      "development_title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat",
-      "development_region": "Avrupa",
-      "development_published": "2026-11-27",
-      "world_titles": [
-        "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1007/s00438-018-1523-5",
-          "url": "https://doi.org/10.1007/s00438-018-1523-5",
-          "title": "Genetic modification of spikelet arrangement in wheat increases grain number without significantly affecting grain weight",
-          "year": 2018,
-          "venue": "Molecular Genetics and Genomics",
-          "cited_by": 79,
-          "term_overlap": 3,
-          "open_access": "https://link.springer.com/content/pdf/10.1007/s00438-018-1523-5.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2907629213"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "6a0ddaf7ff638e62",
       "type": "practice_absent",
       "title": "Who wants to be a part of the Canadian National Wheat Cluster? — Türkiye karşılığı bulunamadı",
@@ -2380,6 +2367,88 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "a5001bf7e0ab6851",
+      "type": "practice_absent",
+      "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agriculture14071011",
+        "https://doi.org/10.3390/app12146922",
+        "https://doi.org/10.3390/horticulturae11080949",
+        "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "hortidaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/",
+      "development_title": "Japanese farms start robotic cherry tomato harvesting",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Japanese farms start robotic cherry tomato harvesting"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/app12146922",
+          "url": "https://doi.org/10.3390/app12146922",
+          "title": "Development of Continuum Robot Arm and Gripper for Harvesting Cherry Tomatoes",
+          "year": 2022,
+          "venue": "Applied Sciences",
+          "cited_by": 69,
+          "term_overlap": 2,
+          "open_access": "https://www.mdpi.com/2076-3417/12/14/6922/pdf?version=1657274122",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4284971308"
+        },
+        {
+          "doi": "10.3390/agriculture14071011",
+          "url": "https://doi.org/10.3390/agriculture14071011",
+          "title": "YOLOv8n-DDA-SAM: Accurate Cutting-Point Estimation for Robotic Cherry-Tomato Harvesting",
+          "year": 2024,
+          "venue": "Agriculture",
+          "cited_by": 18,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/14/7/1011/pdf?version=1719469647",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4400037385"
+        },
+        {
+          "doi": "10.3390/horticulturae11080949",
+          "url": "https://doi.org/10.3390/horticulturae11080949",
+          "title": "Cherry Tomato Bunch and Picking Point Detection for Robotic Harvesting Using an RGB-D Sensor and a StarBL-YOLO Network",
+          "year": 2025,
+          "venue": "Horticulturae",
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2311-7524/11/8/949/pdf?version=1754924674",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413212925"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "be31b191dee9a3c1",
       "type": "practice_absent",
       "title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research — Türkiye karşılığı bulunamadı",
@@ -2625,6 +2694,42 @@
       "development_published": "2026-12-04",
       "world_titles": [
         "Getreidemärkte: Taiwan kauft noch mehr US-Weizen"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "e0bf224b611849b6",
+      "type": "practice_absent",
+      "title": "Chile pepper supply expected to increase following growing region transition — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "pepper"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9898741/chile-pepper-supply-expected-to-increase-following-growing-region-transition/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9898741/chile-pepper-supply-expected-to-increase-following-growing-region-transition/",
+      "development_title": "Chile pepper supply expected to increase following growing region transition",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Chile pepper supply expected to increase following growing region transition"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -3810,7 +3915,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 52,
+    "practice_absent": 54,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
