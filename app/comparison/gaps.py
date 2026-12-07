@@ -394,6 +394,15 @@ def run(output, observations=None, existing=None, day=None, known=None):
               "publish_enabled": False}
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"gaps": sum(g.get("status") == "open" for g in gaps), **report["counts"], "publish_enabled": False}))
+    # Editör kanıt hazırlığı: iki ya da daha çok yayıncılı açık gelişme eksiklerinin beslemedeki başlık ve özeti
+    # (aynen) günlüğe yazılır; editör dosyaları hazırlar ve onaylar. Yorum ya da sayı eklenmez.
+    by_url = {c["url"]: c for c in intake["candidates"]}
+    for g in gaps:
+        if g["type"] == "practice_absent" and g.get("status") == "open" and g.get("development_url") and g["evidence_domains"] >= 2:
+            sources = [{"url": u, "excerpt": " ".join(x for x in (by_url[u].get("title", "").strip(),
+                                                                  (by_url[u].get("summary") or "").strip()[:600]) if x)}
+                       for u in g["evidence"] if u in by_url]
+            print("EVIDENCE " + json.dumps({"gap_id": g["id"], "title": g["development_title"], "sources": sources}, ensure_ascii=False))
     # İnceleme kolaylığı: en öncelikli eksiklerin özeti günlüğe yazılır.
     for g in gaps[:15]:
         print(json.dumps({"gap": g["title"], "type": g["type"], "confidence": g["confidence"],
