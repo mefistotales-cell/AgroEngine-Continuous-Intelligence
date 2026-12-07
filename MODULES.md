@@ -67,3 +67,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `ZERO_SPEND` (`app/model_router.py`) + `scripts/spend_audit.py` + `health-check.yml` `spend` işi: Sıfır harcama varsayılan açık: yazma ve sınıflandırma yalnızca ücretsiz modellerle; Claude yalnızca son bağımsız denetçi (yönetici rolü, günlük bütçe), Ollama bulut çağrılmaz, OpenRouter'da yalnızca ücretsiz model; arşivdeki `model_usage` her saat denetlenir, ücretlendirilebilir çağrı işi kırmızı yapar. Ayrıntı: `docs/ZERO_SPEND.md`.
 
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
+
+`scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi".
