@@ -96,3 +96,12 @@ def test_persist_and_attach_economics_evidence(tmp_path):
     ev = json.loads((out / "recommendations.json").read_text())["cards"][0]["economics_evidence"]
     assert ev["approved_costs"][0]["value"] == "5083" and ev["cost_candidates_total"] == 1  # destek maliyet sayılmaz
     assert ev["cost_candidates"][0]["status"] == "aday" and "onaylı" in ev["rule"]
+
+
+def test_time_budget_reports_skipped_documents(tmp_path):
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "", "sources": [SPEC]}))
+    opener = lambda url: b"User-agent: *\nAllow: /\n" if url.endswith("robots.txt") else (HTML if url == SEED else b"%PDF-1.4")
+    report = cd.run(tmp_path, sources, opener=opener, tables_of=lambda p: [TABLE], budget=-1)
+    s = report["sources"][0]
+    assert s["documents"] == 0 and all("süre bütçesi" in e for e in s["errors"]) and len(s["errors"]) == 2

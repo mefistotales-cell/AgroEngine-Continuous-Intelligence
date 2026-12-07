@@ -13,21 +13,7 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 6
-    },
-    {
-      "id": "tepge-piyasa",
-      "institution": "TEPGE",
-      "region": "Türkiye",
-      "seed": "https://arastirma.tarimorman.gov.tr/tepge/Menu/27/TarimUrunleri-Piyasa-Raporlari",
-      "hosts": [
-        "arastirma.tarimorman.gov.tr"
-      ],
-      "link_pattern": "(Bu[gğ]day|M[iı]s[iı]r|Pamuk|S[uü]t|Ay[cç]i[cç]e[gğ]i|Soya|Patates|Portakal).*\\.pdf$",
-      "formats": [
-        "pdf"
-      ],
-      "max_documents": 6
+      "max_documents": 4
     },
     {
       "id": "usda-ers-costs-returns",
@@ -72,7 +58,7 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 3
+      "max_documents": 2
     },
     {
       "id": "tzob",
@@ -119,7 +105,7 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 3
+      "max_documents": 2
     },
     {
       "id": "tuik",

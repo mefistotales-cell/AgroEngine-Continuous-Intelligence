@@ -234,7 +234,12 @@ def extract(doc, raw, tables_of=None):
     return values
 
 
-def run(output, sources_path=SOURCES, opener=None, tables_of=None):
+TIME_BUDGET_S = int(os.environ.get("COST_TIME_BUDGET_S", "2400"))
+
+
+def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None):
+    import time
+    started, budget = time.monotonic(), TIME_BUDGET_S if budget is None else budget
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     specs = json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"]
@@ -251,6 +256,9 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None):
             continue
         entry["documents_found"] = len(docs)
         for doc in docs:
+            if time.monotonic() - started > budget:
+                entry["errors"].append(f"süre bütçesi doldu ({budget} sn): {doc['url'][-80:]} sonraki çalışmada")
+                continue
             try:
                 if not robots_ok(doc["url"], spec["hosts"], opener):
                     raise ValueError("robots.txt izin vermiyor")
@@ -260,6 +268,8 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None):
                 continue
             entry["documents"] += 1
             entry["values"] += len(values)
+            print(json.dumps({"document": doc["url"][-90:], "values": len(values), "elapsed_s": round(time.monotonic() - started)},
+                             ensure_ascii=False), flush=True)
             for v in values:
                 v.setdefault("region", spec["region"])
                 results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"],
