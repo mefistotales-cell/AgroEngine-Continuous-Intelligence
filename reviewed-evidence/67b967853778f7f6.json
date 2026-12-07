@@ -1,5 +1,5 @@
 {
-  "review_status": "prepared",
+  "review_status": "reviewed",
   "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
   "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
   "gap": "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2",
@@ -19,5 +19,6 @@
       "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
       "excerpt": "Biomass production, weed suppression, and soil water use of cover crops in dryland wheat production systems (Agronomy Journal, 2025)"
     }
-  ]
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
 }

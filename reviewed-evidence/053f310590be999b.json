@@ -1,5 +1,5 @@
 {
-  "review_status": "prepared",
+  "review_status": "reviewed",
   "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
   "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
   "gap": "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria",
@@ -19,5 +19,6 @@
       "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
       "excerpt": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties (African Journal of Food, Agriculture, Nutrition and Development, 2023)"
     }
-  ]
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
 }

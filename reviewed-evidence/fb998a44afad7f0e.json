@@ -1,5 +1,5 @@
 {
-  "review_status": "prepared",
+  "review_status": "reviewed",
   "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
   "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
   "gap": "Crédito rural deve ficar mais seletivo em 2027",
@@ -14,5 +14,6 @@
       "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
       "excerpt": "Sustainability-Related Rural Credit Policy Implementation and Effectiveness in Brazil (Systems, 2025)"
     }
-  ]
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
 }
