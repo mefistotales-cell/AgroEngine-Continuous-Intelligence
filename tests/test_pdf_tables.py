@@ -92,3 +92,34 @@ def test_issue_opened_updated_and_closed():
                                                                          value="322", unit="kg/da", source=URL)]}
     api = FakeAPI(existing)
     assert pt.sync(clean, api) is None and api.calls[-1][2]["state"] == "closed"
+
+
+def test_persist_and_annotate_indicator_gaps(tmp_path):
+    pytest.importorskip("duckdb")
+    from app.comparison.indicators import store
+    archive = tmp_path / "research.duckdb"
+    rows = [dict(SPEC, status="doğrulandı", period="2023/24", value="322", source=URL, source_record="s1"),
+            dict(SPEC, status="aday", period="2021/22", value="262", source=URL, source_record="s2"),
+            {"status": "pdf'te bulunamadı", "source": URL, "metric": "crop_yield", "subject": "wheat", "region": "Türkiye", "period": "2019/20"}]
+    first = pt.persist({"retrieved": "2026-12-08T04:37", "results": rows}, archive)
+    assert (first["rows"], first["new"]) == (2, 2)
+    assert pt.persist({"retrieved": "2026-12-11T04:37", "results": rows}, archive)["new"] == 0  # tekrar: çoğalmaz
+    # Arşivde aynı dönem için iki farklı değer (kaynak düzeltmesi) → value_revisions
+    obs = dict(metric="crop_yield", unit="kg/da", region="Türkiye", period="2022/23", method="TEPGE", source=URL,
+               source_record="r", subject="wheat")
+    store(archive, [dict(obs, value="298"), dict(obs, value="301")])
+    gap = {"id": "g", "type": "indicator_behind", "metric": "crop_yield", "subjects": ["wheat"], "weak_evidence": False,
+           "turkey_corroboration": [{"source": URL, "period": "2023/24", "value": "322"},
+                                    {"source": URL, "period": "2022/23", "value": "298"}]}
+    other = dict(gap, id="h", turkey_corroboration=[{"source": URL, "period": "2023/24", "value": "330"}])
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "gaps-report.json").write_text(json.dumps({"gaps": [gap, other, {"id": "p", "type": "practice_absent"}]}))
+    summary = pt.annotate(out, archive)
+    assert summary == {"annotated": 2, "mismatched": 1, "value_revisions": 1}
+    g, h, _ = json.loads((out / "gaps-report.json").read_text())["gaps"]
+    assert g["turkey_pdf_check"] == "doğrulandı" and g["weak_evidence"] is False
+    assert g["turkey_corroboration"][0]["pdf_check"]["status"] == "doğrulandı"
+    assert g["turkey_corroboration"][1]["value_revisions"] == ["298", "301"]
+    assert h["turkey_pdf_check"] == "uyuşmuyor" and h["weak_evidence"] is True
+    assert h["turkey_corroboration"][0]["pdf_check"]["pdf_values"] == ["322"]
