@@ -136,7 +136,27 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
     else:
         out["farmer_gain"] = {"status": NEEDS, "needed": "Kaynaklı maliyet ve azalma varsayımı (assumptions.scenario)"}
 
-    if inv:
+    econ = a.get("economics")
+    if econ:
+        from app.economics import analyze
+        result = analyze(econ)
+        r, u = result["result"], result["uncertainty"]
+        irr_text = "hesaplanamadı" if r["irr"] is None else f"%{r['irr'] * 100:.1f}"
+        pb_text = "ömür içinde geri ödemez" if r["payback_years"] is None else f"{r['payback_years']} yıl"
+        out["investment"] = {
+            "status": ANSWERED,
+            "answer": (f"İlk yatırım {result['inputs']['capex']['value']:g} {result['currency']}/{result['unit']}; "
+                       f"yıllık net fayda {r['annual_benefit']:g}; NBD {r['npv']:g}; İVO {irr_text}; geri ödeme {pb_text} "
+                       f"(hesaplanan). Belirsizlik: NBD P10–P90 {u['npv_p10']:g} – {u['npv_p90']:g}; "
+                       f"senaryoların %{u['share_npv_positive'] * 100:.0f}'inde NBD pozitif (varsayım aralıklarına dayalı)."),
+            "economics": result, "source": sorted({p["source"] for p in result["inputs"].values()})}
+        if not sim:
+            out["farmer_gain"] = {"status": ANSWERED,
+                                  "answer": f"Yıllık net fayda {r['annual_benefit']:g} {result['currency']}/{result['unit']} (hesaplanan)",
+                                  "label": "ölçülmüş: " + (", ".join(result["measured_inputs"]) or "yok") +
+                                           "; varsayım: " + (", ".join(result["assumed_inputs"]) or "yok"),
+                                  "source": out["investment"]["source"]}
+    elif inv:
         pb = payback(inv, sim)
         out["investment"] = {"status": ANSWERED,
                              "answer": f"İlk yatırım {inv['capex']} {inv['currency']}/{inv['unit']}, yıllık işletme gideri "
@@ -158,7 +178,7 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
         out["cukurova_pilot"] = {"status": NEEDS, "needed": "Eksik: " + ", ".join(missing)}
 
     answered_count = sum(v["status"] == ANSWERED for v in out.values())
-    level, reasons = uncertainty(gap, answered_count, independence_confirmed, bool(goal), bool(inv))
+    level, reasons = uncertainty(gap, answered_count, independence_confirmed, bool(goal), bool(inv or econ))
     failure = {"status": ANSWERED, "answer": f"Belirsizlik düzeyi: {level}", "reasons": reasons,
                "note": "Sayısal olasılık verilmez; düzey kanıt durumundan çıkarılır."}
     if failure_note:

@@ -46,3 +46,5 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 `app/comparison/events.py`: Çok dilli olay tekilleştirme; kural tabanlı aday çiftler (±3 gün, ortak ürün + ülke/kurum ya da başlık benzerliği), "aynı gelişme mi" kararı model yönlendiricisinden tek toplu çağrıyla; hata olursa birleştirme yapılmaz. Onaylı çiftler `gaps.practice_gaps` içinde gelişmeleri birleştirir.
 
 Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): taslağı yazan sağlayıcı dışındaki bir model, her iddiayı kanıta karşı denetler; sonuç ("uygun" / "düzeltilmeli" + sorunlar) taslak issue’sunda gösterilir, taslağı engellemez.
+
+`app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
