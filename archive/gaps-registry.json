@@ -2936,6 +2936,45 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "c649dc94b6f3afa2",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Fundo de minerais estratégicos inicia operações com R$ 400 milhões comprometidos — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.canalrural.com.br/economia/fundo-de-minerais-estrategicos-inicia-operacoes-com-r-400-milhoes-comprometidos/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/economia/fundo-de-minerais-estrategicos-inicia-operacoes-com-r-400-milhoes-comprometidos/",
+      "development_title": "Fundo de minerais estratégicos inicia operações com R$ 400 milhões comprometidos",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Fundo de minerais estratégicos inicia operações com R$ 400 milhões comprometidos"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "cccb4836953a5b4a",
       "type": "practice_absent",
       "title": "Timing is everything when rolling emerged soybeans | Soybean School — Türkiye karşılığı bulunamadı",
@@ -4274,6 +4313,45 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "8e1aeaf9e19eeeb2",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "From Collars to Vision AI: How Hunter Ridge Dairy Scales Across 9,500 Cows — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.dairyherd.com/news/collars-vision-ai-how-hunter-ridge-dairy-scales-across-9-500-cows"
+      ],
+      "evidence_publishers": [
+        "dairyherd.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.dairyherd.com/news/collars-vision-ai-how-hunter-ridge-dairy-scales-across-9-500-cows",
+      "development_title": "From Collars to Vision AI: How Hunter Ridge Dairy Scales Across 9,500 Cows",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "From Collars to Vision AI: How Hunter Ridge Dairy Scales Across 9,500 Cows"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "9dcb740efc4c4697",
       "type": "practice_absent",
       "title": "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027 — Türkiye karşılığı bulunamadı",
@@ -4491,7 +4569,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 56,
+    "practice_absent": 58,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
