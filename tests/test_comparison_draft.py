@@ -37,8 +37,11 @@ def test_seo_phrase_turkish_and_without_numbers():
 
 def test_brief_only_from_ready_card():
     gap = practice_gap()
+    # Dünya gelişmesi hedef olmadan da brif alır (hedef sorusu "kanıt gerekli" kalır).
+    assert brief(card(gap), gap)["gap_id"] == gap["id"]
+    weak = dict(gap, weak_evidence=True, evidence=gap["evidence"][:1], evidence_publishers=gap["evidence_publishers"][:1], evidence_domains=1)
     with pytest.raises(ValueError):
-        brief(card(gap), gap)  # hedef yok → hazır değil
+        brief(card(weak), weak)  # kanıtı zayıf kart taslağa girmez
     b = brief(card(gap, {"target": TARGET}), gap)
     assert b["category"] == "dunyadan" and b["outline"] == OUTLINE and b["publishable"] is False
     ib = brief(card(indicator_gap()), indicator_gap())
