@@ -1,6 +1,8 @@
 """Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
 
-- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan claude, gemini, groq, openrouter, ollama.
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan groq, gemini, openrouter, sambanova, claude.
+  Ollama varsayılan sırada değildir (bulut kredisi gerekir, 4 GB sunucuda yerel model çalışmaz);
+  MODEL_ORDER ya da MODEL_PROVIDER ile açıkça seçilebilir.
   MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
 - Yalnızca anahtarı tanımlı sağlayıcılar denenir.
 - Bir sağlayıcı hata, zaman aşımı, kota (HTTP 429) ya da geçersiz JSON döndürürse sıradakine geçilir.
@@ -17,7 +19,7 @@ from datetime import datetime, timezone
 from app import model_draft as md
 
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
-DEFAULT_ORDER = ("groq", "gemini", "openrouter", "sambanova", "claude", "ollama")
+DEFAULT_ORDER = ("groq", "gemini", "openrouter", "sambanova", "claude")
 PAID = {"claude"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde hiç çağrılmaz.
 BILLABLE = PAID | {"ollama"}
@@ -67,7 +69,7 @@ def order(env=None):
         first = "claude"
     if first:
         if first not in KEYS:
-            raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(DEFAULT_ORDER) + " olabilir")
+            raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(KEYS) + " olabilir")
         names = [first] + [n for n in names if n != first]
     if zero_spend(env):
         names = [n for n in names if n not in BILLABLE]

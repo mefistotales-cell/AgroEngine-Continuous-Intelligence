@@ -123,3 +123,13 @@ def test_claude_is_manager_only_final_review():
     assert r.review_order(env) == ["claude", "groq", "gemini"]  # son denetim: Claude önce
     assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq", "gemini"]
     assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
+
+
+def test_ollama_not_in_default_order_but_selectable(monkeypatch):
+    from app import model_router as mr
+    assert "ollama" not in mr.DEFAULT_ORDER
+    assert mr.DEFAULT_ORDER[0] == "groq" and mr.DEFAULT_ORDER[-1] == "claude"
+    env = {"OLLAMA_API_KEY": "x", "GROQ_API_KEY": "y", "ZERO_SPEND": "0"}  # Ollama yalnızca sıfır harcama kapalıyken
+    assert mr.order(env) == ["groq"]
+    assert mr.order(env | {"MODEL_PROVIDER": "ollama"})[0] == "ollama"
+    assert mr.order(env | {"MODEL_ORDER": "ollama,groq"}) == ["ollama", "groq"]
