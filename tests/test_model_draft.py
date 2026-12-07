@@ -237,3 +237,18 @@ def test_gemini_candidate_order():
               for n in ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.0-flash", "gemini-3.5-pro", "gemini-3.6-flash-preview")]
     assert choose_gemini_models(models) == ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.0-flash"]
     assert choose_gemini_model(models) == "gemini-3.5-flash"
+
+
+def test_groq_proven_models_first_and_openrouter_free_chat_only():
+    from app import model_draft as md
+    groq = [{"id": "qwen/qwen3.8-27b", "context_window": 262144}, {"id": "openai/gpt-oss-20b", "context_window": 131072},
+            {"id": "openai/gpt-oss-120b", "context_window": 131072}, {"id": "llama-x", "context_window": 8192}]
+    assert md.choose_groq_models(groq) == ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "llama-x"]
+    assert md.choose_groq_models(groq, preferred=["llama-x"])[0] == "llama-x"
+    zero = {"prompt": "0", "completion": "0"}
+    orr = [{"id": "stealth/tinsel-alpha", "pricing": zero, "context_length": 10**6},
+           {"id": "google/lyria-3-pro-preview", "pricing": zero, "context_length": 10**6,
+            "architecture": {"output_modalities": ["audio"], "input_modalities": ["text"]}},
+           {"id": "particle-ai/particle-1:free", "pricing": zero, "context_length": 32000,
+            "architecture": {"output_modalities": ["text"], "input_modalities": ["text"]}}]
+    assert md.choose_openrouter_frees(orr) == ["particle-ai/particle-1:free"]

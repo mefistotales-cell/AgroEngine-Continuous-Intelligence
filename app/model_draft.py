@@ -162,11 +162,18 @@ def _strip_fences(text):
 
 GROQ_SKIP=re.compile(r"whisper|guard|tts|embed|speech|audio|vision|safeguard|orpheus|playai",re.I)
 
-def choose_groq_models(models):
-    """Etkin, metin üreten Groq modelleri; bağlam penceresi geniş olan önce."""
+# Görev başarısı testinde (scripts/provider_eval.py, 7 Aralık 2026) kanıtlanmış modeller önce denenir:
+# gpt-oss-120b 4/4, gpt-oss-20b 3/4; otomatik seçilen qwen3.8-27b 1/4. GROQ_PREFERRED ile değiştirilebilir.
+GROQ_PREFERRED=("openai/gpt-oss-120b","openai/gpt-oss-20b")
+
+def choose_groq_models(models,preferred=None):
+    """Etkin, metin üreten Groq modelleri: önce testte kanıtlanmış olanlar, sonra bağlam penceresi geniş olan."""
     text=[m for m in models if m.get("active",True) and not GROQ_SKIP.search(m.get("id",""))]
     if not text:raise RuntimeError("Uygun Groq modeli bulunamadı; GROQ_MODEL girin")
-    return [m["id"] for m in sorted(text,key=lambda m:(m.get("context_window") or 0,m["id"]),reverse=True)]
+    pref=list(preferred if preferred is not None else
+              [x.strip() for x in (os.environ.get("GROQ_PREFERRED") or "").split(",") if x.strip()] or GROQ_PREFERRED)
+    ids=[m["id"] for m in sorted(text,key=lambda m:(m.get("context_window") or 0,m["id"]),reverse=True)]
+    return [m for m in pref if m in ids]+[m for m in ids if m not in pref]
 
 def choose_groq_model(models):
     return choose_groq_models(models)[0]
@@ -225,8 +232,12 @@ def choose_openrouter_frees(models):
             return all(float(p.get(k,"1"))==0 for k in ("prompt","completion")) and float(p.get("request","0") or 0)==0
         except (TypeError,ValueError):
             return False
-    text=[m for m in models if free(m) and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])
-          and m.get("id")!="openrouter/auto"]
+    # Yalnızca ":free" etiketli sohbet modelleri: fiyatı 0 görünen önizleme/gizli ya da müzik/görsel modelleri
+    # (testte JSON üretemedi) dışarıda kalır.
+    def chat(m):
+        a=m.get("architecture") or {}
+        return a.get("output_modalities",["text"])==["text"] and "text" in (a.get("input_modalities") or ["text"])
+    text=[m for m in models if free(m) and chat(m) and str(m.get("id","")).endswith(":free")]
     if not text:raise RuntimeError("Ücretsiz OpenRouter modeli bulunamadı; OPENROUTER_MODEL girin")
     return [m["id"] for m in sorted(text,key=lambda m:(m.get("context_length") or 0,m["id"]),reverse=True)]
 
