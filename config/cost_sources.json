@@ -1,5 +1,5 @@
 {
-  "note": "Üretim maliyeti keşfi (app/cost_discovery.py). Her kaynak bir kurum arşiv sayfasıdır; motor bu sayfadan rapor bağlantılarını kendisi bulur (yalnızca izinli alan adları, robots.txt'e uyarak), indirir ve tablolarından maliyet kalemlerini çıkarır. Bulunan değerler 'aday'dır: editör onaylayıp knowledge_entries.json'a production_cost kaydı olarak eklemeden ekonomik hesaba girmez. Erişilemeyen kaynak raporda görünür; değer tahmin edilmez.",
+  "note": "Üretim maliyeti keşfi (app/cost_discovery.py). Her kaynak bir kurum arşiv sayfasıdır; motor bu sayfadan rapor bağlantılarını kendisi bulur (yalnızca izinli alan adları, robots.txt'e uyarak), indirir ve tablolarından maliyet kalemlerini çıkarır. Bulunan değerler 'aday'dır: editör onaylayıp knowledge_entries.json'a production_cost kaydı olarak eklemeden ekonomik hesaba girmez. Erişilemeyen kaynak raporda görünür; değer tahmin edilmez. Erişim (sayfa/belge okundu mu) ve çıkarım (değer bulundu mu) ayrı ölçülür. Her değer yıl, bölge, ürün, birim, yöntem ve kaynakla saklanır; dönem türü (güncel/tarihsel) okuma anında hesaplanır, tarihsel değer güncel maliyet yerine kullanılmaz. Giriş gerektiren sistemlere (TAMSİS) istek gönderilmez. İl kaynakları her çalışmada sırayla 6 il.",
   "sources": [
     {
       "id": "tepge-durum-tahmin",
@@ -13,7 +13,8 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 4
+      "max_documents": 4,
+      "method": "TEPGE durum-tahmin raporu (yöntem raporda)"
     },
     {
       "id": "usda-ers-costs-returns",
@@ -28,7 +29,8 @@
       "formats": [
         "csv"
       ],
-      "max_documents": 6
+      "max_documents": 6,
+      "method": "USDA ERS ARMS anket tabanlı maliyet-getiri hesabı"
     },
     {
       "id": "usda-ers-forecasts",
@@ -43,7 +45,8 @@
       "formats": [
         "csv"
       ],
-      "max_documents": 1
+      "max_documents": 1,
+      "method": "USDA ERS ARMS anket tabanlı maliyet-getiri hesabı"
     },
     {
       "id": "eu-agridata-analyses",
@@ -58,23 +61,8 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 2
-    },
-    {
-      "id": "tzob",
-      "institution": "TZOB",
-      "region": "Türkiye",
-      "seed": "https://www.tzob.org.tr/",
-      "hosts": [
-        "www.tzob.org.tr",
-        "tzob.org.tr"
-      ],
-      "link_pattern": "(maliyet|Maliyet|girdi|Girdi)",
-      "formats": [
-        "pdf",
-        "html"
-      ],
-      "max_documents": 3
+      "max_documents": 2,
+      "method": "belirtilmedi"
     },
     {
       "id": "usk",
@@ -90,7 +78,8 @@
         "pdf",
         "html"
       ],
-      "max_documents": 3
+      "max_documents": 3,
+      "method": "belirtilmedi"
     },
     {
       "id": "tagem",
@@ -105,7 +94,8 @@
       "formats": [
         "pdf"
       ],
-      "max_documents": 2
+      "max_documents": 2,
+      "method": "belirtilmedi"
     },
     {
       "id": "tuik",
@@ -120,7 +110,254 @@
         "pdf",
         "html"
       ],
-      "max_documents": 2
+      "max_documents": 2,
+      "method": "belirtilmedi"
+    },
+    {
+      "id": "tepge-urun-raporlari",
+      "institution": "TEPGE",
+      "region": "Türkiye",
+      "seed": "https://arastirma.tarimorman.gov.tr/tepge/Menu/37/",
+      "hosts": [
+        "arastirma.tarimorman.gov.tr"
+      ],
+      "link_pattern": "Ürün Raporu.*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 3,
+      "method": "TEPGE ürün raporu: TÜİK/TÜMSİS verisinden derleme (yöntem raporda)",
+      "rotate": true
+    },
+    {
+      "id": "tzob",
+      "institution": "TZOB",
+      "region": "Türkiye",
+      "seed": "https://www.tzob.org.tr/",
+      "hosts": [
+        "www.tzob.org.tr",
+        "tzob.org.tr"
+      ],
+      "link_pattern": "(maliyet|hasat|girdi)",
+      "formats": [
+        "html",
+        "pdf"
+      ],
+      "max_documents": 3,
+      "known_documents": [
+        "https://www.tzob.org.tr/bugdayda-hasada-sayili-gunler-kaldi/",
+        "https://www.tzob.org.tr/misirda-hasat-basladi/"
+      ],
+      "method": "TZOB basın açıklaması (hesaplama yöntemi açıklanmıyor)"
+    },
+    {
+      "id": "il-mudurlukleri",
+      "kind": "provinces",
+      "institution": "İl Tarım ve Orman Müdürlüğü",
+      "region": "il",
+      "host_template": "{slug}.tarimorman.gov.tr",
+      "seed_template": "https://{slug}.tarimorman.gov.tr/",
+      "link_pattern": "(maliyet|Maliyet|MALİYET|faaliyet raporu|Faaliyet Raporu|FAALİYET RAPORU).*\\.(pdf|xlsx)$",
+      "formats": [
+        "pdf",
+        "xlsx"
+      ],
+      "max_documents": 2,
+      "provinces": [
+        "adana",
+        "adiyaman",
+        "afyonkarahisar",
+        "agri",
+        "aksaray",
+        "amasya",
+        "ankara",
+        "antalya",
+        "ardahan",
+        "artvin",
+        "aydin",
+        "balikesir",
+        "bartin",
+        "batman",
+        "bayburt",
+        "bilecik",
+        "bingol",
+        "bitlis",
+        "bolu",
+        "burdur",
+        "bursa",
+        "canakkale",
+        "cankiri",
+        "corum",
+        "denizli",
+        "diyarbakir",
+        "duzce",
+        "edirne",
+        "elazig",
+        "erzincan",
+        "erzurum",
+        "eskisehir",
+        "gaziantep",
+        "giresun",
+        "gumushane",
+        "hakkari",
+        "hatay",
+        "igdir",
+        "isparta",
+        "istanbul",
+        "izmir",
+        "kahramanmaras",
+        "karabuk",
+        "karaman",
+        "kars",
+        "kastamonu",
+        "kayseri",
+        "kilis",
+        "kirikkale",
+        "kirklareli",
+        "kirsehir",
+        "kocaeli",
+        "konya",
+        "kutahya",
+        "malatya",
+        "manisa",
+        "mardin",
+        "mersin",
+        "mugla",
+        "mus",
+        "nevsehir",
+        "nigde",
+        "ordu",
+        "osmaniye",
+        "rize",
+        "sakarya",
+        "samsun",
+        "sanliurfa",
+        "siirt",
+        "sinop",
+        "sirnak",
+        "sivas",
+        "tekirdag",
+        "tokat",
+        "trabzon",
+        "tunceli",
+        "usak",
+        "van",
+        "yalova",
+        "yozgat",
+        "zonguldak"
+      ],
+      "provinces_per_run": 6,
+      "method": "İl müdürlüğü ürün maliyet çalışması / faaliyet raporu (TÜMSİS tabanlı olabilir; yöntem belgede)",
+      "rotate": true
+    },
+    {
+      "id": "tokat-maliyet-2019",
+      "institution": "Tokat İl Tarım ve Orman Müdürlüğü",
+      "region": "Tokat Merkez (il)",
+      "seed": "https://tokat.tarimorman.gov.tr/",
+      "hosts": [
+        "tokat.tarimorman.gov.tr"
+      ],
+      "link_pattern": "Maliyet.*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 1,
+      "known_documents": [
+        "https://tokat.tarimorman.gov.tr/Belgeler/2019%20Y%C4%B1l%C4%B1%20T%C3%BCm%20%C3%9Cr%C3%BCnler%20Maliyeti.pdf"
+      ],
+      "method": "İl müdürlüğü ürün maliyet hesabı (2019, tarihsel)"
+    },
+    {
+      "id": "tamsis",
+      "institution": "Tarım ve Orman Bakanlığı (TAMSİS/TÜMSİS)",
+      "region": "Türkiye",
+      "access": "giriş-gerektirir",
+      "seed": "https://tbs.tarim.gov.tr/login.aspx",
+      "hosts": [
+        "tbs.tarim.gov.tr"
+      ],
+      "link_pattern": "-",
+      "formats": [
+        "html"
+      ],
+      "max_documents": 1,
+      "method": "Sistem kullanıcı girişi istiyor; kamuya açık çıktıları il müdürlüğü ve TEPGE raporları üzerinden izlenir"
+    },
+    {
+      "id": "dergipark",
+      "kind": "openalex",
+      "institution": "DergiPark (hakemli makale)",
+      "region": "makaledeki bölge",
+      "seed": "https://dergipark.org.tr/",
+      "hosts": [
+        "dergipark.org.tr"
+      ],
+      "link_pattern": "-",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 3,
+      "queries": [
+        "üretim maliyeti karlılık analizi",
+        "maliyet gelir kar analizi tarla bitkileri",
+        "production cost profitability Turkey farm"
+      ],
+      "known_articles": [
+        "https://dergipark.org.tr/en/pub/tarekoder/article/1640889"
+      ],
+      "method": "Makale yöntemi (anket/işletme muhasebesi; ayrıntı makalede)"
+    },
+    {
+      "id": "istatistik-tarimorman",
+      "institution": "Tarım ve Orman Bakanlığı İstatistik",
+      "region": "Türkiye",
+      "seed": "https://istatistik.tarimorman.gov.tr/",
+      "hosts": [
+        "istatistik.tarimorman.gov.tr"
+      ],
+      "link_pattern": "(maliyet|Maliyet|girdi|Girdi|fiyat|Fiyat)",
+      "formats": [
+        "pdf",
+        "xlsx",
+        "html"
+      ],
+      "max_documents": 3,
+      "method": "Bakanlık istatistik yayını (yöntem metaveride)"
+    },
+    {
+      "id": "tzymb",
+      "institution": "Türkiye Ziraat Yüksek Mühendisleri Birliği",
+      "region": "Türkiye",
+      "seed": "https://www.tzymb.org.tr/",
+      "hosts": [
+        "www.tzymb.org.tr",
+        "tzymb.org.tr"
+      ],
+      "link_pattern": "(maliyet|Maliyet|MALİYET)",
+      "formats": [
+        "pdf",
+        "html"
+      ],
+      "max_documents": 3,
+      "method": "Meslek birliği raporu/açıklaması (yöntem belgede)"
+    },
+    {
+      "id": "kalkinma-kutuphanesi",
+      "institution": "Kalkınma Kütüphanesi (kalkınma ajansları)",
+      "region": "il/bölge",
+      "seed": "https://www.kalkinmakutuphanesi.gov.tr/",
+      "hosts": [
+        "www.kalkinmakutuphanesi.gov.tr",
+        "kalkinmakutuphanesi.gov.tr"
+      ],
+      "link_pattern": "(fizibilite|fzb|maliyet).*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 2,
+      "method": "Ön fizibilite raporu (yatırım varsayımları; işletme maliyeti değil)",
+      "rotate": true
     }
   ]
 }
