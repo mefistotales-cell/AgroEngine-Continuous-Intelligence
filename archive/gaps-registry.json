@@ -2,6 +2,41 @@
   "date": "2026-12-07",
   "gaps": [
     {
+      "id": "30ef8733814997a7",
+      "type": "practice_absent",
+      "title": "Dünyada crops konusunda wheat gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/",
+        "https://www.infocampo.com.ar/precio-del-trigo-hoy-6-diciembre-2026/"
+      ],
+      "evidence_publishers": [
+        "farmersweekly.co.za",
+        "infocampo.com.ar"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "Precio del Trigo en Rosario hoy 6 diciembre 2026",
+        "Wheat supply risks put millers’ buying strategies to the test"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "6500564cb7308b64",
       "type": "indicator_behind",
       "title": "Bitkisel verim (buğday, 2023): Türkiye 3219.9 kg/ha; İtalya 3691.7 kg/ha; Türkiye ayrıca Fransa, Mısır ülkelerinin gerisinde",
@@ -281,6 +316,41 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "1ca7b79d4a235dd3",
+      "type": "practice_absent",
+      "title": "Dünyada crops konusunda cattle, wheat gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "cattle",
+        "wheat"
+      ],
+      "evidence": [
+        "https://news.agrofy.com.ar/noticia/217117/rindes-superan-40-promedio-historico-lotes-50-quintales-provincia-cosecha-trigo-sorprende-pese-demor",
+        "https://news.agrofy.com.ar/noticia/217139/helada-granizo-dejan-campana-trigo-decepcionante-sudeste-cordobes-rindes-no-llegan-10-qqha"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha",
+        "Rindes que superan hasta 40% al promedio histórico y lotes de 50 quintales: en qué provincia la cosecha de trigo sorprende pese a la demora"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "236edaba7bcb8ff8",
       "type": "indicator_behind",
       "title": "Bitkisel verim (portakal, 2022): Türkiye 26687.7 kg/ha; Yunanistan 30452.8 kg/ha",
@@ -491,6 +561,38 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "eb074ed9c67a8cb8",
+      "type": "practice_absent",
+      "title": "Dünyada crops konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "FAO Food Price Index declines in November, led by maize and sugar prices"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "3d82ef096ea9b443",
       "type": "data_missing",
       "title": "İnek başına süt verimi (süt): TÜİK 2020'den itibaren sağılan inek sayısını yayımlamıyor; resmi inek başına süt verimi hesaplanamıyor.",
@@ -688,10 +790,74 @@
       ],
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "dfa7098f7a27a149",
+      "type": "practice_absent",
+      "title": "Dünyada livestock konusunda sheep gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://agfundernews.com/how-george-lucas-sheep-inspired-an-icu-nurse-to-change-livestock-management"
+      ],
+      "evidence_publishers": [
+        "agfundernews.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "How George Lucas’ sheep inspired an ICU nurse to change livestock management"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "f5c0ebcad6c492c7",
+      "type": "practice_absent",
+      "title": "Dünyada livestock konusunda cattle gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
+      ],
+      "evidence_publishers": [
+        "illinois.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "Projected Cattle Finishing Breakeven Prices for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
     }
   ],
   "counts": {
-    "practice_absent": 0,
+    "practice_absent": 5,
     "indicator_behind": 6,
     "data_missing": 1
   },
