@@ -1,0 +1,43 @@
+name: AGROVOC concepts
+# AGROVOC (FAO) kavram dosyasını yeniden üretir ve depodakiyle karşılaştırır. Yapay zekâ kullanmaz.
+# Dosya değiştiyse fark günlükte görünür; güncelleme PR ile yapılır (iş akışı depoya yazmaz).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 * *'
+  pull_request:
+    paths:
+      - 'scripts/agrovoc_build.py'
+      - '.github/workflows/agrovoc.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: AGROVOC'tan kavramları çek
+        run: python scripts/agrovoc_build.py --out agrovoc-new.json
+      - name: Depodaki dosyayla karşılaştır (çekim tarihi hariç)
+        run: |
+          if [ ! -f config/agrovoc_concepts.json ]; then echo "::notice::Depoda kavram dosyası yok"; exit 0; fi
+          python - <<'PY'
+          import json
+          old = json.load(open("config/agrovoc_concepts.json")); new = json.load(open("agrovoc-new.json"))
+          for d in (old, new):
+              d.pop("retrieved", None)
+          if old != new:
+              print("::warning::AGROVOC kavram dosyası güncel değil; scripts/agrovoc_build.py ile yeniden üretip PR açın")
+          else:
+              print("AGROVOC kavram dosyası güncel")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agrovoc-concepts
+          path: agrovoc-new.json

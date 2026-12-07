@@ -9,7 +9,7 @@ from app.site_memory import BASE, canonical, read_inventory
 
 # Explicit multilingual aliases; expand only with tests.
 PRODUCTS = {
-    "wheat": ("buğday","wheat","trigo","blé","weizen"),
+    "wheat": ("buğday","wheat","trigo","blé","weizen","frumento"),
     "maize": ("mısır","maize","corn","milho","maïs","mais"),
     "cotton": ("pamuk","cotton","algodón","algodão","coton"),
     "soy": ("soya","soybean","soja"),
@@ -34,13 +34,49 @@ PRODUCTS = {
     "goat": ("keçi","goat","cabra","caprino","chèvre","ziege"),
     "honey": ("arıcılık","arı yetiştiriciliği","bal üretimi","bal üreticileri","honey","beekeeping","apicultura","apiculture","miel"),
 }
+# AGROVOC (FAO çok dilli tarım sözlüğü, config/agrovoc_concepts.json) adları elle yazılmış adlara eklenir.
+# Başlıkta başka anlama gelen ya da çok genel adlar dışlanır (yanlış eşleşme kanıt üretir):
+AGROVOC_EXCLUDE = {
+    "ekin",      # tr: her ekin, yalnızca buğday değil
+    "bal",       # tr: "Bali" ve özel adlarla karışır; elle yazılmış "bal üretimi" vb. kalır
+    "latte",     # it: kahve
+    "avocat",    # fr: avukat
+    "papa",      # es: Papa
+    "reis",      # de pirinç; pt "krallar"
+    "costero", "bellaco", "cambur", "manano", "plantino", "mirasol", "colorau", "grand soleil",  # genel sözcük/yerel ad
+}
+AGROVOC_FILE = Path(__file__).resolve().parents[2] / "config/agrovoc_concepts.json"
+
+
+def agrovoc(path=AGROVOC_FILE):
+    """{ürün: (AGROVOC kimliği, (adlar...))}. Parantezli, rakamlı, 3 harften kısa ve dışlanan adlar alınmaz."""
+    if not Path(path).exists():
+        return {}
+    out = {}
+    for key, c in json.loads(Path(path).read_text(encoding="utf-8"))["concepts"].items():
+        names = []
+        for lang in c["labels"].values():
+            for label in [lang.get("pref")] + list(lang.get("alt", [])):
+                if not label or "(" in label or any(ch.isdigit() for ch in label):
+                    continue
+                n = normalize(label)
+                if len(n) >= 3 and n not in AGROVOC_EXCLUDE and n not in names:
+                    names.append(n)
+        out[key] = (c["id"], tuple(names))
+    return out
+
+
+AGROVOC = agrovoc()
+AGROVOC_IDS = {k: v[0] for k, v in AGROVOC.items()}
+# Eşleştiricinin kullandığı adlar: elle yazılmış adlar önce, ardından AGROVOC adları.
+ALIASES = {k: tuple(dict.fromkeys(PRODUCTS.get(k, ()) + AGROVOC.get(k, ("", ()))[1])) for k in dict.fromkeys([*PRODUCTS, *AGROVOC])}
 SUFFIXES = ("","s","es","lar","ler","i","u","in","un","da","de","dan","den","lari","leri","inin","inde","unda","nin","nun")
 
 def products(row):
     text=normalize(row.get("title") or row.get("baslik") or "")
     words=text.split()
     found=set()
-    for key,aliases in PRODUCTS.items():
+    for key,aliases in ALIASES.items():
         for alias in aliases:
             parts=normalize(alias).split()
             if len(parts)>1:
@@ -87,7 +123,8 @@ def match(world, turkey_sources=(), site_rows=(), previous_articles=()):
             if key not in matches:
                 matches[key]={"url":url,"title":row.get("title") or row.get("baslik"),"origin":origin,"reason":{"topic":topic,"shared_products":sorted(shared)}}
     ordered=sorted(matches.values(),key=lambda m:(-len(m["reason"]["shared_products"]),m["url"]))
-    return {"world_url":world.get("url"),"topic":topic,"products":sorted(subjects),"matches":ordered,
+    return {"world_url":world.get("url"),"topic":topic,"products":sorted(subjects),
+            "agrovoc":sorted(AGROVOC_IDS[s] for s in subjects if s in AGROVOC_IDS),"matches":ordered,
             "status":"Türkiye karşılığı bulundu" if ordered else "Türkiye karşılığı bulunamadı",
             "absence_signal_only":not bool(ordered),"publishable":False}
 

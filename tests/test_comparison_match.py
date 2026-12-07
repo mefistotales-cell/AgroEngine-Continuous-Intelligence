@@ -70,3 +70,26 @@ def test_world_tomato_matches_turkey_tomato():
     tr=row("Domates fiyatları","https://tr.example/t")
     result=match(world,[tr])
     assert result["matches"][0]["reason"]["shared_products"]==["tomato"]
+
+
+def test_agrovoc_labels_extend_products_with_ids():
+    from app.comparison.match import AGROVOC, AGROVOC_IDS, products
+    assert len(AGROVOC) >= 20 and AGROVOC_IDS["wheat"] == "c_8373"
+    for title, key in [("Raccolto di granoturco record", "maize"), ("Kümes hayvanı sektörü büyüyor", "poultry"),
+                       ("Jitomate en Sinaloa", "tomato"), ("Sojabohne Preise steigen", "soy"),
+                       ("Prezzi del frumento in calo", "wheat"), ("Arroz paddy exportação", "rice")]:
+        assert key in products({"title": title}), title
+    result = match(row("Raccolto di granoturco record", "https://it.example/m", "Avrupa"), [])
+    assert result["agrovoc"] == ["c_12332"]
+
+
+def test_agrovoc_ambiguous_labels_excluded():
+    from app.comparison.match import products
+    for title in ("Le avocat du producteur", "Papa Francisco visita", "Bali turizm", "Ekin hasadı başladı",
+                  "Latte macchiato prices", "Reis bekommt Hilfe"):
+        assert products({"title": title}) == set(), title
+
+
+def test_agrovoc_file_missing_keeps_hand_aliases(tmp_path):
+    from app.comparison.match import agrovoc
+    assert agrovoc(tmp_path / "yok.json") == {}
