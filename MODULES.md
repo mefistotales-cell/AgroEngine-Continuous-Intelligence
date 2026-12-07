@@ -55,3 +55,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
+
+`docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
