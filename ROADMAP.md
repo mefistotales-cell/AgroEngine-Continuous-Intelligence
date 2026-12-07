@@ -33,3 +33,8 @@ Yapay zekâ olmadan veri toplama ve analiz sürer; model isteyen analizler kalı
 
 ## V10 tamamlanma şartı: motorlar arası uyum (7 Aralık 2026)
 Motorların tek başına çalışması yeterli değildir; birbirlerinin ürettiği bilgiyi kullanmaları ve ortak bilgi hazinesini büyütmeleri V10'un zorunlu parçasıdır (ayrı sürüm yok). Denetim: `MOTOR_INTEGRATION_AUDIT.md` (2 kritik, 4 yüksek, 7 orta, 3 düşük kopukluk). Kapatma sırası 14 Aralık pilot değerlendirmesinden sonra, her biri ayrı PR ve gerçek veri testiyle: sunucu çıktılarının tek hazineye bağlanması → editör düzeltmesinin geri dönmesi → ortak kanıt sözleşmesi → Docling doğrulamasının gösterge kaydına işlenmesi → bilgi hazinesinin tüm motorlara açılması → run_ledger üzerinden motor kaydı ve katkı ölçümü. Yeni Event Bus kurulmaz; DuckDB ve kalıcı kuyruk kullanılır.
+
+## Editör kararları (7 Aralık 2026)
+- **D1:** SEO motoru kaldırılmaz; taslak issue'larına bağlanır (başlık, meta açıklaması, anahtar kelime, arama niyeti, ilgili içerik). Canlı siteye yazılmaz.
+- **D3:** 14 Aralık pilot değerlendirmesinden sonra sunucu birincil araştırma merkezi olur; GitHub kontrollü yedek kalır; aynı kaynaklar iki kez okunmaz.
+- **O2:** Üretim maliyeti kurum arşivlerinden otomatik keşfedilir (`docs/COST_DISCOVERY.md`); bilimsel ve ekonomik motor öneri kartında ortak kanıtı kullanır.

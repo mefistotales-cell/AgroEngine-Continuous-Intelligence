@@ -8,7 +8,7 @@
 | content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil. V10 B: `<article>`/`<main>` etiketi olmayan sayfalarda Trafilatura yedeği; hangi yolun kullanıldığı kayıtta (`extractor`) |
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
-| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E. PR kontrollerinde model anahtarı verilmez (günlük ücretsiz kota main ve sunucuya kalır) |
+| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E. PR kontrollerinde model anahtarı verilmez (günlük ücretsiz kota main ve sunucuya kalır) ; D1: taslak issue'larında SEO önerisi (başlık uzunluğu, meta açıklaması, anahtar kelimeler AGROVOC Türkçe adlarıyla, arama niyeti, sitedeki ilgili yazılar); yapay zekâsız, siteye yazılmaz |
 | analysis_queue | Hibrit çalışma: model isteyen analizler (olay eşleştirme, bilimsel sorgu ve ilgi denetimi, taslak ve bağımsız denetim) kota ya da sağlayıcı hatasında kalıcı kuyrukta bekler, sonraki çalışmada önce denenir; tamamlanan sonuç saklanır, girdi değişmedikçe model yeniden çağrılmaz; uzun bekleyenler sistem sağlığı issue'sunda görünür |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama. V10 B: ürün adları AGROVOC (FAO) kavramlarının 7 dildeki adlarıyla genişletilir (`config/agrovoc_concepts.json`, `scripts/agrovoc_build.py`); raporda AGROVOC kimliği (`agrovoc`) |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı; elle doğrulanmış ve FAOSTAT gözlemleri her çalışmada data dalı arşivine (`indicator_observations`) eklenir, eski sürümler silinmez |

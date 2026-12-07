@@ -46,6 +46,21 @@ def image_lines(images):
     return [*out, ""]
 
 
+def seo_lines(seo):
+    """SEO önerisi (yapay zekâsız; canlı siteye yazılmaz)."""
+    if not seo:
+        return []
+    out = ["### SEO önerisi (editör uygular; siteye yazılmadı)",
+           f"- **Başlık** ({seo['title_length']} karakter): {seo['title']}",
+           f"- **Meta açıklaması**: {seo['meta_description']}",
+           f"- **Anahtar kelimeler**: {', '.join(seo['keywords'])}",
+           f"- **Arama niyeti**: {seo['search_intent']}"]
+    if seo.get("related_content"):
+        out.append("- **İlgili içerik (iç bağlantı önerisi)**: " + "; ".join(f"[{r['title']}]({r['url']})" for r in seo["related_content"]))
+    out += [f"- Uyarı: {c}" for c in seo.get("checks", [])]
+    return out + [""]
+
+
 def render(doc):
     b, d = doc["brief"], doc["draft"]
     key = fingerprint(b)
@@ -63,6 +78,7 @@ def render(doc):
              "", "---", "", d["draft"].strip(), "", "---", "",
              *([*evidence_kinds.lines(b["evidence_kinds"]), ""] if b.get("evidence_kinds") else []),
              *image_lines(doc.get("images")),
+             *seo_lines(doc.get("seo")),
              "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
     lines += ["", "**Karar:** yorumun ilk satırına `onay`, `düzelt: <ne değişmeli>` ya da `ret: <neden>` yazın. "
