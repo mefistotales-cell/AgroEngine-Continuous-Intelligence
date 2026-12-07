@@ -1588,6 +1588,42 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "965a4105900de97a",
+      "type": "practice_absent",
+      "title": "L’excès de soja peut tuer — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer"
+      ],
+      "evidence_publishers": [
+        "web-agri.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer",
+      "development_title": "L’excès de soja peut tuer",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "L’excès de soja peut tuer"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "99bcb6d3cc50d346",
       "type": "practice_absent",
       "title": "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha — Türkiye karşılığı bulunamadı",
@@ -1978,6 +2014,42 @@
       "development_published": "2026-12-02",
       "world_titles": [
         "How to rotate back to soybeans after red crown rot"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "fb998a44afad7f0e",
+      "type": "practice_absent",
+      "title": "Crédito rural deve ficar mais seletivo em 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/credito-rural-deve-ficar-mais-seletivo-em-2027_521971.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/credito-rural-deve-ficar-mais-seletivo-em-2027_521971.html",
+      "development_title": "Crédito rural deve ficar mais seletivo em 2027",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Crédito rural deve ficar mais seletivo em 2027"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -2800,6 +2872,42 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "9ff98403149fd418",
+      "type": "practice_absent",
+      "title": "Honey Gold mangoes deliver record Darwin harvest — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "honey"
+      ],
+      "evidence": [
+        "https://www.fruitnet.com/produce-plus/honey-gold-mangoes-deliver-record-darwin-harvest/273626.article"
+      ],
+      "evidence_publishers": [
+        "fruitnet.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.fruitnet.com/produce-plus/honey-gold-mangoes-deliver-record-darwin-harvest/273626.article",
+      "development_title": "Honey Gold mangoes deliver record Darwin harvest",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Honey Gold mangoes deliver record Darwin harvest"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "b82dc9979beb8fb9",
       "type": "practice_absent",
       "title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book — Türkiye karşılığı bulunamadı",
@@ -3053,7 +3161,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 46,
+    "practice_absent": 49,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
