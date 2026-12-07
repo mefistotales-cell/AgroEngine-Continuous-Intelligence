@@ -261,6 +261,75 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "133b872a8ff88f69",
+      "type": "practice_absent",
+      "title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11248-023-00345-x",
+        "https://doi.org/10.33425/2770-2928.1021",
+        "https://doi.org/10.5897/ajar2025.17006",
+        "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/",
+      "development_title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s11248-023-00345-x",
+          "url": "https://doi.org/10.1007/s11248-023-00345-x",
+          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
+          "year": 2023,
+          "venue": "Transgenic Research",
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4365135013"
+        },
+        {
+          "doi": "10.5897/ajar2025.17006",
+          "url": "https://doi.org/10.5897/ajar2025.17006",
+          "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
+          "year": 2025,
+          "venue": "African Journal of Agricultural Research",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414466880"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "1903d7a87452e7e6",
       "type": "practice_absent",
       "title": "USDA Exports: China buys more soybeans — Türkiye karşılığı bulunamadı",
@@ -359,17 +428,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1038/s41526-026-00668-z",
-          "url": "https://doi.org/10.1038/s41526-026-00668-z",
-          "title": "Growth and molecular responses of potato to lunar regolith simulants",
-          "year": 2026,
-          "venue": "npj Microgravity",
-          "cited_by": 2,
-          "term_overlap": 4,
-          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
+          "doi": "10.3389/fspas.2021.747821",
+          "url": "https://doi.org/10.3389/fspas.2021.747821",
+          "title": "The Potential for Lunar and Martian Regolith Simulants to Sustain Plant Growth: A Multidisciplinary Overview",
+          "year": 2022,
+          "venue": "Frontiers in Astronomy and Space Sciences",
+          "cited_by": 140,
+          "term_overlap": 3,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fspas.2021.747821/pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W7131216768"
+          "openalex": "https://openalex.org/W4205652835"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1407,17 +1476,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.4236/as.2023.142011",
-          "url": "https://doi.org/10.4236/as.2023.142011",
-          "title": "The El Niño-Southern Oscillation (ENSO) Effects on Cowpea and Winter Wheat Yields in the Semi-Arid Region of the Southern US",
-          "year": 2023,
-          "venue": "Agricultural Sciences",
-          "cited_by": 6,
+          "doi": "10.1371/journal.pone.0179086",
+          "url": "https://doi.org/10.1371/journal.pone.0179086",
+          "title": "Impacts of El Niño-Southern Oscillation on the wheat market: A global dynamic analysis",
+          "year": 2017,
+          "venue": "PLOS ONE",
+          "cited_by": 62,
           "term_overlap": 3,
-          "open_access": "https://www.scirp.org/pdf/as_2023021414143843.pdf",
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0179086&type=printable",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4320732906"
+          "openalex": "https://openalex.org/W2623859649"
         },
         {
           "doi": "10.1504/ijcee.2022.120502",
@@ -1809,88 +1878,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "133b872a8ff88f69",
-      "type": "practice_absent",
-      "title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1007/s11248-023-00345-x",
-        "https://doi.org/10.33425/2770-2928.1021",
-        "https://doi.org/10.5897/ajar2025.17006",
-        "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/"
-      ],
-      "evidence_publishers": [
-        "aatf-africa.org",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/",
-      "development_title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life",
-      "development_region": "Afrika",
-      "development_published": "2026-11-19",
-      "world_titles": [
-        "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1007/s11248-023-00345-x",
-          "url": "https://doi.org/10.1007/s11248-023-00345-x",
-          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
-          "year": 2023,
-          "venue": "Transgenic Research",
-          "cited_by": 18,
-          "term_overlap": 3,
-          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4365135013"
-        },
-        {
-          "doi": "10.5897/ajar2025.17006",
-          "url": "https://doi.org/10.5897/ajar2025.17006",
-          "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
-          "year": 2025,
-          "venue": "African Journal of Agricultural Research",
-          "cited_by": 1,
-          "term_overlap": 3,
-          "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4414466880"
-        },
-        {
-          "doi": "10.33425/2770-2928.1021",
-          "url": "https://doi.org/10.33425/2770-2928.1021",
-          "title": "Hybrid Maize Adoption Determinants in Northern Nigeria: A Gendered Perspective",
-          "year": 2024,
-          "venue": "International Journal of Agriculture and Technology",
-          "cited_by": 5,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.33425/2770-2928.1021",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4406228473"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
