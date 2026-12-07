@@ -56,4 +56,6 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
 
+`app/model_router.py`: varsayılan sıra groq → gemini → openrouter → sambanova → claude (bütçeli). Ollama varsayılan sıradan çıkarıldı (bulut kredisi 402, 4 GB sunucuda yerel model yok); `MODEL_ORDER`/`MODEL_PROVIDER` ile seçilebilir.
+
 `config/golden_set.json` + `scripts/golden_eval.py`: Altın değerlendirme seti; konu sınıflandırma (20), tarım süzgeci (12) ve taslak denetimi (10) örnekleriyle regresyon ölçümü, eşik altı test kırmızı. Şema: `config/schemas/golden_set.schema.json`.
