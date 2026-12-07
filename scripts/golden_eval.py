@@ -12,9 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.category_map import classify_topic, is_agricultural  # noqa: E402
-from app.comparison.draft import NO_EVIDENCE, OUTLINE, check_draft  # noqa: E402
+from app.comparison.draft import CONCLUSION, EXPECTED, NO_EVIDENCE, OUTLINE, check_draft  # noqa: E402
 
 EXCERPT = "Bitkisel verim (buğday, 2023): Türkiye 3219.9 kg/ha; İtalya 3691.7 kg/ha."
+FILL = ("senaryo: Uygulama Çukurova'da benimsenirse üreticinin verimi artabilir, girdi kullanımı azalabilir ve gelir "
+        "dalgalanması düşebilir. Önerilen karar: bir üretici birliğiyle saha denemesi tasarlanmalı; eksik kanıt olarak "
+        "maliyet ve verim kayıtları toplanmalı; güven düzeyi orta, çünkü Türkiye verisi sınırlı. ")
 
 
 def draft_case(case):
@@ -26,6 +29,8 @@ def draft_case(case):
         body.append(f"## {h}")
         if h == OUTLINE[0]:
             body.append(case["extra"] if case.get("cite", True) else case["extra"].replace("[1]", ""))
+        elif h in (EXPECTED, CONCLUSION):
+            body.append("Kısa." if case.get("short_conclusion") else FILL)
         elif h != "Kaynaklar":
             body.append(("Bkz. kaynak [1]. " if case.get("cite", True) else "") +
                         ("" if case.get("omit_no_evidence") else NO_EVIDENCE + "."))

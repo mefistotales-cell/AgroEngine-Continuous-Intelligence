@@ -25,8 +25,22 @@ def evidence(urls=("https://a.example/1", "https://b.example/2"), text="Robot ha
     return {"review_status": "reviewed", "sources": [{"url": u, "excerpt": text} for u in urls]}
 
 
+FILL = ("senaryo: Uygulama Çukurova'da benimsenirse üreticinin iş yükü azalabilir, hasat kayıpları düşebilir ve "
+        "ürün kalitesi iyileşebilir; bölgede yeni hizmet işletmeleri doğabilir. Önerilen karar: bir üretici örgütüyle "
+        "küçük ölçekli saha denemesi tasarlanmalı, eksik kanıt olarak maliyet ve verim verisi toplanmalı; güven düzeyi orta. ")
+
+
+def body_for(outline, extra=""):
+    from app.comparison.draft import CONCLUSION, EXPECTED
+    parts = []
+    for h in outline:
+        text = FILL if h in (EXPECTED, CONCLUSION) else "Metin [1]. Bu soru için yeterli kanıt yok."
+        parts.append(f"## {h}\n{text}")
+    return "\n".join(parts) + extra
+
+
 def good_draft(_payload):
-    body = "\n".join(f"## {h}\nMetin [1]. Bu soru için yeterli kanıt yok." for h in OUTLINE) + "\nKayıp 12'den 9'a indi [2]."
+    body = body_for(OUTLINE, "\nKayıp 12'den 9'a indi [2].")
     return json.dumps({"seo_title": "Domates hasadında robot dönemi: Türkiye neden geride?", "draft": body})
 
 
@@ -101,9 +115,21 @@ def test_run_requires_inputs(tmp_path):
 
 
 def test_outline_is_six_decision_questions():
-    assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
+    assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'ye uyarlama", "Uyarlanırsa beklenen sonuçlar",
+                       "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
                        "Yatırım maliyeti nedir?", "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
-                       "Başarısız olma ihtimali nedir?", "Kaynaklar"]
+                       "Başarısız olma ihtimali nedir?", "Sonuç ve karar önerisi", "Kaynaklar"]
+
+
+def test_missing_conclusion_or_scenarios_rejected():
+    from app.comparison.draft import check_draft
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    thin = "\n".join(f"## {h}\nMetin [1]. Bu soru için yeterli kanıt yok." for h in OUTLINE)
+    problems = check_draft({"seo_title": "Domates robotu", "draft": thin}, b, evidence())
+    assert any(p.startswith("Sonuç bölümü yetersiz") for p in problems)
+    assert any("Uyarlanırsa beklenen sonuçlar" in p for p in problems)
+    assert b["expected_rule"] and b["conclusion_rule"] and b["turkey_rule"]
 
 
 def test_time_budget_blocks_remaining_drafts(tmp_path, monkeypatch):
@@ -130,7 +156,7 @@ def test_computed_difference_allowed_and_flagged_but_invented_rejected():
     gap = indicator_gap()
     b = brief(card(gap), gap)
     ev = evidence(urls=gap["evidence"], text="İtalya 10730.7 kg/ha, Türkiye 9394.4 kg/ha.")
-    body = "\n".join(f"## {h}\nMetin [1]." for h in b["outline"]) + "\nBu kanıt için yeterli kanıt yok.\nFark 1336 kg/ha (hesaplanan) [1]."
+    body = body_for(b["outline"], "\nBu kanıt için yeterli kanıt yok.\nFark 1336 kg/ha (hesaplanan) [1].")
     ok = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
     assert not [p for p in check_draft(ok, b, ev) if p.startswith("Kaynaksız")] and ok["computed_numbers"] == ["1336"]
     bad = dict(ok, draft=body + "\nVerim 1500 artar [1].")
@@ -207,3 +233,12 @@ def test_independent_review_uses_claude_as_manager(monkeypatch):
     r = independent_review({"draft": "Metin"}, {"facts": []}, ev)
     assert seen["names"][0] == "claude" and seen["exclude"] == ("groq",)
     assert r["writer"] == "groq" and r["reviewer"] == "claude"
+
+
+def test_list_numbers_are_not_unsourced_numbers():
+    from app.comparison.draft import check_draft
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    body = body_for(OUTLINE, "\n1. Bulgu: önemli [1].\n2) Önerilen karar: deneme [1].")
+    problems = check_draft({"seo_title": "Domates robotu", "draft": body}, b, evidence())
+    assert not any(p.startswith("Kaynaksız") for p in problems)

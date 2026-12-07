@@ -34,7 +34,13 @@ METRIC_TR = {"crop_yield": "verim", "milk_yield": "süt verimi", "irrigation_sha
 from app.comparison.decision import QUESTIONS
 
 # Karar destek yazısı: dünya gelişmesi + altı soru + kaynaklar. Haber değil, araştırma ve karar desteği.
-OUTLINE = ["Dünyada ne oluyor"] + [question for _, question in QUESTIONS] + ["Kaynaklar"]
+TURKEY = "Türkiye'ye uyarlama"
+EXPECTED = "Uyarlanırsa beklenen sonuçlar"
+CONCLUSION = "Sonuç ve karar önerisi"
+# Editör geri bildirimi (7 Aralık 2026): taslaklar dünyayı doğru anlatıyor ama Türkiye'ye uyarlamadan ve sonuca
+# bağlanmadan kalıyordu. Uyarlama ve sonuç bölümleri zorunludur; kanıt eksikliği sonuçsuz kalmayı haklı çıkarmaz.
+OUTLINE = ["Dünyada ne oluyor", TURKEY, EXPECTED] + [question for _, question in QUESTIONS] + [CONCLUSION, "Kaynaklar"]
+MIN_CONCLUSION_CHARS = 300
 # Taslak adımının toplam süre sınırı: model yavaşsa kaynak okuma ve arşivleme işi düşmesin.
 TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
@@ -75,7 +81,27 @@ def brief(card, gap):
                            "label": "taslak öneri — editör onayı gerekir"},
         "risks": card["risks_and_counterarguments"],
         "decision_support": card["decision_support"],
-        "unanswered_rule": f"Kanıtla cevaplanmamış sorunun bölümünde '{NO_EVIDENCE}' yaz ve gereken kanıtı belirt.",
+        "unanswered_rule": (f"Kanıtla cevaplanmamış soruyu boş bırakma: önce kaynaklarda kesin olanı yaz; sonra "
+                            f"decision_support içindeki hipotezleri ya da Türkiye koşullarından çıkan makul olasılıkları "
+                            f"'varsayım:' etiketiyle yaz (sayı uydurmadan); sonra '{NO_EVIDENCE}' ifadesiyle hangi kanıtın "
+                            f"gerektiğini ve nereden/nasıl toplanacağını (kurum, veri seti, saha denemesi) belirt."),
+        "turkey_rule": (f"'{TURKEY}' bölümünde: Türkiye'deki mevcut durumu brief.facts, prior_knowledge ve kaynaklardaki "
+                        f"Türkiye bilgisiyle anlat; gelişmenin Türkiye'de hangi ürün, bölge (özellikle Çukurova) ve üretici "
+                        f"grubunda karşılık bulacağını, uyarlama için hangi koşulların (iklim, mevzuat, girdi, pazar, "
+                        f"finansman) farklı olduğunu yaz. Türkiye verisi yoksa bunu açıkça söyle ve hangi verinin (TÜİK, "
+                        f"Bakanlık, TAGEM, ziraat odası) gerektiğini yaz."),
+        "expected_rule": (f"'{EXPECTED}' bölümünde uygulama Türkiye'de yapılırsa ne olacağını somut yaz: çiftçiye (verim, "
+                          f"maliyet, gelir, iş yükü, risk), bölgeye (Çukurova: hangi ürün ve üretici grubu) ve ülkeye "
+                          f"(üretim, ithalat, su, iklim, istihdam) faydaları ve olası olumsuz etkileri. Her beklenen sonucu "
+                          f"'senaryo:' ile başlat; dünyadaki örnekte ölçülen sonucu kaynağıyla ver ve Türkiye'de hangi "
+                          f"koşulda benzer sonuç beklenebileceğini yaz. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
+                          f"decision_support'taki hesaplanan ekonomik analizden gelir; yeni sayı uydurma."),
+        "conclusion_rule": (f"'{CONCLUSION}' bölümü zorunludur ve şu etiketli maddeleri içerir: Bulgu: Türkiye için ne anlama "
+                            f"geldiği, bir cümle. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da deneme "
+                            f"tasarımı, veri toplama, kurum görüşmesi); brief.recommendation'a dayan, yeni sayı uydurma. "
+                            f"Beklenen fayda özeti: '{EXPECTED}' bölümünden en önemli senaryolar. Karar için eksik "
+                            f"kanıt: en önemlileri ve nereden alınacağı. Güven düzeyi: "
+                            f"brief.confidence ve gerekçesi. Kanıt eksikliği sonuç yazmamayı haklı çıkarmaz."),
         "confidence": card["confidence"],
         "independence_confirmed": card["independence"]["confirmed"],
         "required_sources": gap["evidence"],
@@ -119,6 +145,19 @@ def numbers(text):
     return {n.replace(",", ".") for n in NUMBER.findall(text or "")}
 
 
+def section(draft, heading, outline):
+    """Taslaktaki bir bölümün metni: başlıktan sonraki ilk anahat başlığına kadar."""
+    flat = draft.replace("’", "'")
+    low = flat.lower()
+    start = low.find(heading.replace("’", "'").lower())
+    if start < 0:
+        return ""
+    start += len(heading)
+    ends = [low.find(h.replace("’", "'").lower(), start) for h in outline if h != heading]
+    ends = [e for e in ends if e >= 0]
+    return flat[start:min(ends) if ends else len(flat)]
+
+
 def check_draft(result, brief_doc, evidence):
     """Model çıktısını brife ve alıntılara karşı denetler; sorun listesi döner."""
     problems = []
@@ -131,9 +170,20 @@ def check_draft(result, brief_doc, evidence):
         problems.append("Kaynak atfı yok")
     if brief_doc["decision_support"]["unanswered"] and NO_EVIDENCE.lower() not in flat:
         problems.append("Kanıtsız sorular için 'yeterli kanıt yok' açıklaması yok")
-    allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
+    expected = section(draft, EXPECTED, brief_doc["outline"])
+    if EXPECTED in brief_doc["outline"] and ("senaryo" not in expected.lower() or len(expected.strip()) < MIN_CONCLUSION_CHARS):
+        problems.append(f"'{EXPECTED}' bölümü yetersiz: 'senaryo:' etiketli somut faydalar ve etkiler yazılmalı")
+    conclusion = section(draft, CONCLUSION, brief_doc["outline"])
+    if CONCLUSION in brief_doc["outline"] and len(conclusion.strip()) < MIN_CONCLUSION_CHARS:
+        problems.append(f"Sonuç bölümü yetersiz ({len(conclusion.strip())} karakter; en az {MIN_CONCLUSION_CHARS}): "
+                        "bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı")
+    # Yazım kuralları (…_rule) olgu değildir: içlerindeki sayılar (madde sayısı vb.) kaynaklı sayı sayılmaz.
+    facts_only = {k: v for k, v in brief_doc.items() if not k.endswith("_rule")}
+    allowed = numbers(json.dumps(facts_only, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
     # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
     body = re.sub(r"\[\d+\]", "", draft)
+    # Liste numaraları ("1.", "2)") sayı değildir.
+    body = re.sub(r"(?m)^\s*\d{1,2}[.)]\s", "", body)
     # DOI ve bağlantılar sayı değildir (ör. 10.1002/aepp.13335).
     body = re.sub(r"https?://\S+|\b(?:doi:\s*)?10\.\d{4,9}/\S+", "", body, flags=re.I)
     candidates = sorted(n for n in numbers(body) if n not in allowed)
