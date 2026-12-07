@@ -132,3 +132,35 @@ def test_computed_difference_allowed_and_flagged_but_invented_rejected():
     assert not [p for p in check_draft(ok, b, ev) if p.startswith("Kaynaksız")] and ok["computed_numbers"] == ["1336"]
     bad = dict(ok, draft=body + "\nVerim 1500 artar [1].")
     assert any(p.startswith("Kaynaksız sayı: 1500") for p in check_draft(bad, b, ev))
+
+
+def test_independent_review_excludes_writer_and_is_advisory(monkeypatch):
+    from app import model_router
+    from app.comparison.draft import independent_review
+    model_router.LAST_PROVIDER["name"] = "claude"
+    seen = {}
+
+    def reviewer(payload, system, validate):
+        seen["payload"] = payload
+        out = json.dumps({"verdict": "düzeltilmeli", "issues": ["[2] kaynağı bu iddiayı desteklemiyor"]})
+        assert validate(out) and not validate(json.dumps({"verdict": "belki", "issues": []}))
+        return out
+
+    ev = {"sources": [{"url": "https://a.example/1", "excerpt": "x"}]}
+    r = independent_review({"draft": "Metin"}, {"facts": []}, ev, reviewer)
+    assert r["verdict"] == "düzeltilmeli" and r["writer"] == "claude" and "desteklemiyor" in r["issues"][0]
+
+    def broken(*a):
+        raise RuntimeError("başka sağlayıcı yok")
+    assert independent_review({"draft": "M"}, {"facts": []}, ev, broken)["verdict"] == "yapılamadı"
+
+
+def test_router_exclude(monkeypatch):
+    from app import model_router as r
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    for k in ("ANTHROPIC_API_KEY", "MODEL_ORDER", "MODEL_PROVIDER", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "MODEL_USAGE_DB"):
+        monkeypatch.delenv(k, raising=False)
+    good = json.dumps({"seo_title": "T", "draft": "D"})
+    r.route({}, {"gemini": lambda p: good, "groq": lambda p: good}, exclude=("gemini",))
+    assert r.LAST_PROVIDER["name"] == "groq"

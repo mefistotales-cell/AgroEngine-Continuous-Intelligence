@@ -28,3 +28,10 @@ def test_plan_creates_once_and_replaces_on_new_evidence():
 
 def test_blocked_or_rejected_drafts_not_shown():
     assert plan([doc(status="blocked"), doc(status="rejected")], []) == []
+
+
+def test_review_shown_in_issue():
+    d = doc()
+    d["draft"]["independent_review"] = {"verdict": "düzeltilmeli", "issues": ["Kaynaksız iddia"], "writer": "claude", "reviewer": "groq"}
+    body = render(d)[1]
+    assert "Bağımsız denetim:** düzeltilmeli (claude yazdı, groq denetledi)" in body and "- Kaynaksız iddia" in body
