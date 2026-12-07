@@ -116,3 +116,19 @@ def test_time_budget_blocks_remaining_drafts(tmp_path, monkeypatch):
     report = d.run(tmp_path, reviewed, provider=lambda p: called.append(p))
     saved = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
     assert not called and report["items"][0]["status"] == "blocked" and "Süre bütçesi" in saved["draft"]["reason"]
+
+
+def test_computed_difference_allowed_and_flagged_but_invented_rejected():
+    from app.comparison.draft import check_draft, derived_from, matches_derived
+    allowed = {"10730.7", "9394.4"}
+    d = derived_from(allowed)
+    assert matches_derived("1336", d) and matches_derived("1336.3", d) and matches_derived("14.2", d)
+    assert not matches_derived("1500", d) and not matches_derived("1336.31", d)
+    gap = indicator_gap()
+    b = brief(card(gap), gap)
+    ev = evidence(urls=gap["evidence"], text="İtalya 10730.7 kg/ha, Türkiye 9394.4 kg/ha.")
+    body = "\n".join(f"## {h}\nMetin [1]." for h in b["outline"]) + "\nBu kanıt için yeterli kanıt yok.\nFark 1336 kg/ha (hesaplanan) [1]."
+    ok = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
+    assert not [p for p in check_draft(ok, b, ev) if p.startswith("Kaynaksız")] and ok["computed_numbers"] == ["1336"]
+    bad = dict(ok, draft=body + "\nVerim 1500 artar [1].")
+    assert any(p.startswith("Kaynaksız sayı: 1500") for p in check_draft(bad, b, ev))

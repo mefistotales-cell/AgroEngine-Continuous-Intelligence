@@ -28,6 +28,8 @@ def render(doc):
              "",
              f"**SEO başlığı:** {d['seo_title']}",
              f"**Kategori:** {b['category']} · **Güven:** {b.get('confidence')} · **Denetim:** {d.get('checks', '-')}",
+             *([f"**Hesaplanan sayılar** (kaynaklı değerlerin farkı ya da yüzde farkı; kontrol edin): {', '.join(d['computed_numbers'])}"]
+               if d.get("computed_numbers") else []),
              "", "---", "", d["draft"].strip(), "", "---", "", "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
     lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
