@@ -65,3 +65,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `app/comparison/editor_feedback.py`: Taslak issue'larındaki editör kararları (onay / düzelt / ret; yalnızca güvenilir yazarlar) okunur ve kalıcı hafızaya `recommendation_outcome` ve `editor_correction` olarak işlenir; sonraki taslaklar bu geçmişi görür. Yalnızca okuma (iş izni `issues: read`).
 
 `ZERO_SPEND` (`app/model_router.py`) + `scripts/spend_audit.py` + `health-check.yml` `spend` işi: Sıfır harcama varsayılan açık: yazma ve sınıflandırma yalnızca ücretsiz modellerle; Claude yalnızca son bağımsız denetçi (yönetici rolü, günlük bütçe), Ollama bulut çağrılmaz, OpenRouter'da yalnızca ücretsiz model; arşivdeki `model_usage` her saat denetlenir, ücretlendirilebilir çağrı işi kırmızı yapar. Ayrıntı: `docs/ZERO_SPEND.md`.
+
+`docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
