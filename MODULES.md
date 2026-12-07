@@ -47,7 +47,7 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 
 Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): taslağı yazan sağlayıcı dışındaki bir model, her iddiayı kanıta karşı denetler; sonuç ("uygun" / "düzeltilmeli" + sorunlar) taslak issue’sunda gösterilir, taslağı engellemez.
 
-`.github/workflows/backup.yml` + `scripts/backup_verify.py`: Bağımsız yedek; data dalı arşivi haftalık GitHub Releases’a (ayrı depolama, son 8 yedek) yüklenir, indirilir, sha256 ve tablo sayılarıyla geri yükleme doğrulanır. Sunucuya geçince Restic ile ek şifreli yedek eklenecek.
+`.github/workflows/backup.yml` + `scripts/backup_verify.py`: Bağımsız yedek; data dalı arşivi haftalık GitHub Releases’a (ayrı depolama, son 8 yedek) yüklenir, indirilir, sha256 ve tablo sayılarıyla geri yükleme doğrulanır. Sunucuya geçince Restic ile ek şifreli yedek eklenecek. Şifreleme: `BACKUP_PASSPHRASE` sırrı varsa yalnızca AES-256 (gpg) şifreli paket yüklenir; geri yükleme testi paketin şifreli olduğunu ve parolayla açıldığını doğrular. Parola yalnızca GitHub Secrets'ta ve editörün kendi kasasında tutulur; kaybolursa yedek açılamaz.
 
 `scripts/server/bootstrap.sh` + `.github/workflows/server-bootstrap.yml`: Ubuntu 24.04 sunucu kurulumu, yalnızca elle (check → harden → disable-password). Güncellemeler ve otomatik güvenlik güncellemesi, 2 GB swap, ufw (SSH portu önce açılır; 80, 443), fail2ban, Docker. Bağlantı yalnızca GitHub Secrets'taki anahtarla; şifre kapatma EVET onayı ister ve anahtarla yeniden bağlanarak doğrulanır.
 `app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
@@ -57,5 +57,7 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
 
 `app/model_router.py`: varsayılan sıra groq → gemini → openrouter → sambanova → claude (bütçeli). Ollama varsayılan sıradan çıkarıldı (bulut kredisi 402, 4 GB sunucuda yerel model yok); `MODEL_ORDER`/`MODEL_PROVIDER` ile seçilebilir.
+
+`app/image_check.py`: Openverse görsel adayları için lisans (cc0/pdm/by/by-sa, ayrıntı kaydıyla çapraz denetim, atıf) ve bağlam doğrulaması; uygun adaylar taslak issue'sunda atıfla listelenir. İndirme ve yayın yok.
 
 `app/comparison/editor_feedback.py`: Taslak issue'larındaki editör kararları (onay / düzelt / ret; yalnızca güvenilir yazarlar) okunur ve kalıcı hafızaya `recommendation_outcome` ve `editor_correction` olarak işlenir; sonraki taslaklar bu geçmişi görür. Yalnızca okuma (iş izni `issues: read`).
