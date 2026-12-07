@@ -69,10 +69,10 @@ Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar Hetzne
 
 | Bileşen | Kullanım | Bugün |
 |---|---|---|
-| Hetzner | Sürekli çalışan araştırma motorları | Yok (GitHub Actions, 4 saatte bir) |
+| Hetzner | Sürekli çalışan araştırma motorları | Var: 4 saatlik döngü (systemd), SearXNG (Docker, yalnızca 127.0.0.1), Scrapy |
 | Cloudflare | Web sitesi ve güvenli erişim | Var; AgroEngine siteye yazmaz |
 | GitHub | Kod, test ve sürüm yönetimi | Var |
-| Docker Compose | Motorların izole çalışması | Yok |
+| Docker Compose | Motorların izole çalışması | Var: `deploy/searxng/compose.yaml` |
 | PostgreSQL | Kalıcı araştırma veritabanı | Yok (DuckDB + `data` dalı) |
 | Redis | Görev kuyruğu ve önbellek | Yok |
 | DuckDB | Analitik veri arşivi | Var |

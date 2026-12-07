@@ -1,0 +1,2 @@
+# Yalnızca sunucuda (V10-C): sürekli çalışan toplama araçları. GitHub Actions'ta kurulmaz.
+scrapy>=2.11,<3
