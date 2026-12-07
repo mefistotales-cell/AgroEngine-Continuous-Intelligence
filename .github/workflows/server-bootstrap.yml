@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports'
+        description: 'check | harden | disable-password | prune-ports | deploy | status'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports]
+        options: [check, harden, disable-password, prune-ports, deploy, status]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -21,6 +21,7 @@ on:
     paths:
       - '.github/workflows/server-bootstrap.yml'
       - 'scripts/server/**'
+      - 'deploy/systemd/**'
 permissions:
   contents: read
 concurrency:
@@ -89,7 +90,7 @@ jobs:
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
-              "SSH_PORT=$PORT bash -s -- $STEP" < scripts/server/bootstrap.sh
+              "SSH_PORT=$PORT DEPLOY_REF=$GITHUB_SHA bash -s -- $STEP" < scripts/server/bootstrap.sh
       - name: Şifre kapatıldıktan sonra anahtarla yeniden bağlan
         if: inputs.step == 'disable-password'
         run: |
