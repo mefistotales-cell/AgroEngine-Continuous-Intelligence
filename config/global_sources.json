@@ -92,10 +92,10 @@
       "feed",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.extension.iastate.edu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Successful Farming",
@@ -144,10 +144,10 @@
       "machinery",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: HTTP 403"
+    "status": "ok",
+    "feed_url": "https://www.farmprogress.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Agri-Pulse",
@@ -175,10 +175,10 @@
       "feed",
       "livestock"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: HTTP 403"
+    "status": "ok",
+    "feed_url": "https://www.feedstuffs.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "WATT Poultry",
@@ -238,10 +238,11 @@
       "consumption",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.statcan.gc.ca/en/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Agriculture and Agri-Food Canada",
@@ -254,10 +255,10 @@
       "market",
       "trade"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://agriculture.canada.ca/en/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Western Producer",
@@ -288,10 +289,10 @@
       "livestock",
       "machinery"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: HTTP 403"
+    "status": "ok",
+    "feed_url": "https://www.realagriculture.com/feed/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Embrapa",
@@ -486,10 +487,10 @@
       "crops",
       "feed"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://inia.uy/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "EU Agri-food Data",
@@ -560,10 +561,10 @@
       "economics",
       "crops"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://teagasc.ie/feed",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "AHDB",
@@ -611,10 +612,10 @@
       "finance",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.agriland.ie/feed",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Dairy Global",
@@ -659,10 +660,10 @@
       "machinery",
       "crops"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.futurefarming.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Profi",
@@ -674,10 +675,10 @@
       "machinery",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: HTTP 403"
+    "status": "ok",
+    "feed_url": "https://www.profi.co.uk/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Agrarheute",
@@ -691,10 +692,10 @@
       "machinery",
       "finance"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.agrarheute.com/news.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "DLG",
@@ -774,10 +775,10 @@
       "policy",
       "market"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.nieuweoogst.nl/index.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Agrodigital",
@@ -935,10 +936,10 @@
       "policy",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://tkdk.gov.tr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Tarım Dünyası",
@@ -1050,10 +1051,10 @@
       "feed",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://www.ilri.org/rss",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Agbiz South Africa",
@@ -1197,10 +1198,10 @@
       "market",
       "machinery"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.farmonline.com.au/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "Farmers Weekly NZ",
@@ -1281,10 +1282,10 @@
       "technology",
       "feed"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.cgiar.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "IFA",
@@ -1313,10 +1314,10 @@
       "market",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.agribusinessglobal.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
   },
   {
     "name": "OpenAlex",
@@ -1473,6 +1474,1205 @@
     ],
     "status": "ok",
     "feed_url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "IPCC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ipcc.ch/",
+    "topics": [
+      "policy",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ipcc.ch/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Copernicus",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.copernicus.eu/",
+    "topics": [
+      "policy",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.copernicus.eu/en/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "IFPRI",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ifpri.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ifpri.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "CIMMYT",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.cimmyt.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.cimmyt.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "ICARDA",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.icarda.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://icarda.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "CIP",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cipotato.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://cipotato.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "IWMI",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.iwmi.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.iwmi.org/category/news/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "WorldFish",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://worldfishcenter.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://worldfishcenter.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "ICBA",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.biosaline.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.biosaline.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "ScienceDaily Agriculture",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.sciencedaily.com/news/plants_animals/agriculture_and_food/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "EIT Food",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.eitfood.eu/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.eitfood.eu/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "The Robot Report",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.therobotreport.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.therobotreport.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "Vertical Farm Daily",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.verticalfarmdaily.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.verticalfarmdaily.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Greenhouse Grower",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.greenhousegrower.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.greenhousegrower.com/home/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Urban Ag News",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://urbanagnews.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://urbanagnews.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "FreshPlaza",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.freshplaza.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.freshplaza.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Fruitnet",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.fruitnet.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.fruitnet.com/45.rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "HortiDaily",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.hortidaily.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.hortidaily.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Hortgro",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.hortgro.co.za/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.hortgro.co.za/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Feedipedia",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.feedipedia.org/",
+    "topics": [
+      "livestock",
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.feedipedia.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "WPSA",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.wpsa.com/",
+    "topics": [
+      "livestock",
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://wpsa.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Dairy Herd",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.dairyherd.com/",
+    "topics": [
+      "livestock",
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.dairyherd.com/index.rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Beef Magazine",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.beefmagazine.com/",
+    "topics": [
+      "livestock",
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.beefmagazine.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Drovers",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.drovers.com/",
+    "topics": [
+      "livestock",
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.drovers.com/index.rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "USDA ARS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ars.usda.gov/",
+    "topics": [
+      "policy",
+      "science",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ars.usda.gov/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "NOAA Climate",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.climate.gov/",
+    "topics": [
+      "policy",
+      "science",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.climate.gov/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "UC ANR",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://ucanr.edu/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://ucanr.edu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "UNL CropWatch",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cropwatch.unl.edu/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://cropwatch.unl.edu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "UW Extension",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://extension.wisc.edu/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://extension.wisc.edu/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "UF IFAS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://blogs.ifas.ufl.edu/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://blogs.ifas.ufl.edu/global/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Brownfield Ag News",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.brownfieldagnews.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://brownfieldagnews.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "High Plains Journal",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.hpj.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://hpj.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Morning Ag Clips",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.morningagclips.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.morningagclips.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Boerderij",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "media",
+    "homepage": "https://www.boerderij.nl/",
+    "topics": [
+      "crops",
+      "livestock",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.boerderij.nl/feed",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "agrarzeitung",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "media",
+    "homepage": "https://www.agrarzeitung.de/",
+    "topics": [
+      "crops",
+      "livestock",
+      "machinery",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agrarzeitung.de/news/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "La France Agricole",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "media",
+    "homepage": "https://www.lafranceagricole.fr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.lafranceagricole.fr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Web-agri",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "media",
+    "homepage": "https://www.web-agri.fr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.web-agri.fr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agri Mutuel",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "media",
+    "homepage": "https://www.agri-mutuel.com/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agri-mutuel.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "DEFRA Farming Blog",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://defrafarming.blog.gov.uk/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://defrafarming.blog.gov.uk/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "GOV.UK DEFRA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "Rothamsted Research",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.rothamsted.ac.uk/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.rothamsted.ac.uk/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "John Innes Centre",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.jic.ac.uk/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://jic.ac.uk/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agroinformación",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://agroinformacion.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://agroinformacion.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agronews Castilla y León",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://www.agronewscastillayleon.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agronewscastillayleon.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agropopular",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://www.agropopular.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agropopular.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Interempresas Agricultura",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://www.interempresas.net/Agricola/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.interempresas.net/rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "Valencia Fruits",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://valenciafruits.com/",
+    "topics": [
+      "crops",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://valenciafruits.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Terra e Vita",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "media",
+    "homepage": "https://terraevita.edagricole.it/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://terraevita.edagricole.it/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Ruminantia",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "media",
+    "homepage": "https://www.ruminantia.it/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ruminantia.it/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Vida Rural",
+    "region": "Avrupa",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://www.vidarural.pt/",
+    "topics": [
+      "crops"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.vidarural.pt/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agronews GR",
+    "region": "Avrupa",
+    "language": "el",
+    "kind": "media",
+    "homepage": "https://www.agronews.gr/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agronews.gr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "LandbrugsAvisen",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "research",
+    "homepage": "https://landbrugsavisen.dk/",
+    "topics": [
+      "science",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://landbrugsavisen.dk/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "ATL",
+    "region": "Avrupa",
+    "language": "sv",
+    "kind": "research",
+    "homepage": "https://www.atl.nu/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.atl.nu/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "NIBIO",
+    "region": "Avrupa",
+    "language": "no",
+    "kind": "research",
+    "homepage": "https://www.nibio.no/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.nibio.no/utils/nibio-rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Luke",
+    "region": "Avrupa",
+    "language": "fi",
+    "kind": "research",
+    "homepage": "https://www.luke.fi/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.luke.fi/fi/feed",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Top Agrar Polska",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "media",
+    "homepage": "https://www.topagrar.pl/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.topagrar.pl/feed",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agropolska",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "media",
+    "homepage": "https://www.agropolska.pl/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agropolska.pl/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agrolink",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://www.agrolink.com.br/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agrolink.com.br/rss/noticias.rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "BeefPoint",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://www.beefpoint.com.br/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://beefpoint.com.br/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Bichos de Campo",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://bichosdecampo.com/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://bichosdecampo.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Clarín Rural",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "media",
+    "homepage": "https://www.clarin.com/rural/",
+    "topics": [
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.clarin.com/rss/lo-ultimo/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "INIA Chile",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.inia.cl/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.inia.cl/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "NAMC",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.namc.co.za/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.namc.co.za/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "FARA",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://faraafrica.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://faraafrica.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "AGRA",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://agra.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://agra.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "AATF",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.aatf-africa.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.aatf-africa.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Volcani Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.agri.gov.il/",
+    "topics": [
+      "science",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agri.gov.il/feed",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "JIRCAS",
+    "region": "Asya",
+    "language": "ja",
+    "kind": "research",
+    "homepage": "https://www.jircas.go.jp/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.jircas.go.jp/ja/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "NDDB",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.nddb.coop/",
+    "topics": [
+      "science",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.nddb.coop/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "MPOB",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://mpob.gov.my/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://mpob.gov.my/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agroinvestor",
+    "region": "Asya",
+    "language": "ru",
+    "kind": "media",
+    "homepage": "https://www.agroinvestor.ru/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agroinvestor.ru/feed/public-agroinvestor-articles.xml",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Beef Central",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.beefcentral.com/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.beefcentral.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Rural News NZ",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ruralnewsgroup.co.nz/",
+    "topics": [
+      "policy",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ruralnewsgroup.co.nz/feed",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "TÜBİTAK",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.tubitak.gov.tr/",
+    "topics": [
+      "policy",
+      "science",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://tubitak.gov.tr/tr/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "agri_only"
+  },
+  {
+    "name": "SETBİR",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.setbir.org.tr/",
+    "topics": [
+      "feed",
+      "inputs",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.setbir.org.tr/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "TARMAKBİR",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.tarmakbir.org/",
+    "topics": [
+      "feed",
+      "inputs",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://tarmakbir.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Agro TV",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.agrotv.com.tr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.agrotv.com.tr/rss",
+    "enabled": true,
+    "discovery_method": "rss"
+  },
+  {
+    "name": "Bloomberg HT Tarım",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "media",
+    "homepage": "https://www.bloomberght.com/tarim",
+    "topics": [
+      "crops",
+      "livestock",
+      "market",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.bloomberght.com/rss/tum-haberler.xml",
     "enabled": true,
     "discovery_method": "rss",
     "filter": "agri_only"
