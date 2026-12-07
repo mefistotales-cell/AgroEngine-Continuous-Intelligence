@@ -1544,6 +1544,88 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "b2d1e9ae0bf991f3",
+      "type": "practice_absent",
+      "title": "Help Improve Corn Earworm Management — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/jipm/pmab030",
+        "https://doi.org/10.1093/jipm/pmz017",
+        "https://doi.org/10.1371/journal.pone.0169115",
+        "https://www.morningagclips.com/help-improve-corn-earworm-management/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "morningagclips.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/help-improve-corn-earworm-management/",
+      "development_title": "Help Improve Corn Earworm Management",
+      "development_region": "ABD",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Help Improve Corn Earworm Management"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/jipm/pmz017",
+          "url": "https://doi.org/10.1093/jipm/pmz017",
+          "title": "Pest Status and Management of Corn Earworm (Lepidoptera: Noctuidae) in Field Corn in the United States",
+          "year": 2019,
+          "venue": "Journal of Integrated Pest Management",
+          "cited_by": 84,
+          "term_overlap": 3,
+          "open_access": "https://academic.oup.com/jipm/article-pdf/10/1/19/29104551/pmz017.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2951213976"
+        },
+        {
+          "doi": "10.1371/journal.pone.0169115",
+          "url": "https://doi.org/10.1371/journal.pone.0169115",
+          "title": "Field-Evolved Resistance in Corn Earworm to Cry Proteins Expressed by Transgenic Sweet Corn",
+          "year": 2016,
+          "venue": "PLOS ONE",
+          "cited_by": 210,
+          "term_overlap": 2,
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0169115&type=printable",
+          "crossref_verified": true,
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W2569711465"
+        },
+        {
+          "doi": "10.1093/jipm/pmab030",
+          "url": "https://doi.org/10.1093/jipm/pmab030",
+          "title": "Pest Management Needs and Limitations for Corn Earworm (Lepidoptera: Noctuidae), an Emergent Key Pest of Hemp in the United States",
+          "year": 2021,
+          "venue": "Journal of Integrated Pest Management",
+          "cited_by": 25,
+          "term_overlap": 3,
+          "open_access": "https://academic.oup.com/jipm/article-pdf/12/1/34/40347296/pmab030.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3199153261"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "be31b191dee9a3c1",
       "type": "practice_absent",
       "title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research — Türkiye karşılığı bulunamadı",
@@ -2783,88 +2865,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "b2d1e9ae0bf991f3",
-      "type": "practice_absent",
-      "title": "Help Improve Corn Earworm Management — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1093/jipm/pmab030",
-        "https://doi.org/10.1093/jipm/pmz017",
-        "https://doi.org/10.1371/journal.pone.0169115",
-        "https://www.morningagclips.com/help-improve-corn-earworm-management/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "morningagclips.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.morningagclips.com/help-improve-corn-earworm-management/",
-      "development_title": "Help Improve Corn Earworm Management",
-      "development_region": "ABD",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Help Improve Corn Earworm Management"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1093/jipm/pmz017",
-          "url": "https://doi.org/10.1093/jipm/pmz017",
-          "title": "Pest Status and Management of Corn Earworm (Lepidoptera: Noctuidae) in Field Corn in the United States",
-          "year": 2019,
-          "venue": "Journal of Integrated Pest Management",
-          "cited_by": 84,
-          "term_overlap": 3,
-          "open_access": "https://academic.oup.com/jipm/article-pdf/10/1/19/29104551/pmz017.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2951213976"
-        },
-        {
-          "doi": "10.1371/journal.pone.0169115",
-          "url": "https://doi.org/10.1371/journal.pone.0169115",
-          "title": "Field-Evolved Resistance in Corn Earworm to Cry Proteins Expressed by Transgenic Sweet Corn",
-          "year": 2016,
-          "venue": "PLOS ONE",
-          "cited_by": 210,
-          "term_overlap": 2,
-          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0169115&type=printable",
-          "crossref_verified": true,
-          "correction_notice": true,
-          "openalex": "https://openalex.org/W2569711465"
-        },
-        {
-          "doi": "10.1093/jipm/pmab030",
-          "url": "https://doi.org/10.1093/jipm/pmab030",
-          "title": "Pest Management Needs and Limitations for Corn Earworm (Lepidoptera: Noctuidae), an Emergent Key Pest of Hemp in the United States",
-          "year": 2021,
-          "venue": "Journal of Integrated Pest Management",
-          "cited_by": 25,
-          "term_overlap": 3,
-          "open_access": "https://academic.oup.com/jipm/article-pdf/12/1/34/40347296/pmab030.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3199153261"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "beca22ef33038aa3",
       "type": "practice_absent",
       "title": "Dünyada crops konusunda soy, wheat gelişmesi; Türkiye karşılığı bulunamadı",
@@ -3129,80 +3129,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "97500cc7aeac6992",
-      "type": "practice_absent",
-      "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
-        "https://www.drovers.com/news/tight-u-s-cattle-supplies-keep-beef-prices-high-through-2027"
-      ],
-      "evidence_publishers": [
-        "beefmagazine.com",
-        "drovers.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
-      "development_title": "Tight cattle supplies reshape beef industry outlook",
-      "development_region": "Dünya",
-      "development_published": "2026-12-02",
-      "world_titles": [
-        "Tight cattle supplies reshape beef industry outlook"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
-    },
-    {
-      "id": "0a1683da082efd85",
-      "type": "practice_absent",
-      "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
-      ],
-      "evidence_publishers": [
-        "illinois.edu"
-      ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": true,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
-      "development_title": "Projected Cattle Finishing Breakeven Prices for 2027",
-      "development_region": "ABD",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "Projected Cattle Finishing Breakeven Prices for 2027"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
-    },
-    {
       "id": "0d206d68d51892aa",
       "type": "practice_absent",
       "title": "DNA tools are reshaping modern cattle breeding — Türkiye karşılığı bulunamadı",
@@ -3285,6 +3211,182 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "97500cc7aeac6992",
+      "type": "practice_absent",
+      "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
+        "https://www.drovers.com/news/tight-u-s-cattle-supplies-keep-beef-prices-high-through-2027"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "drovers.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
+      "development_title": "Tight cattle supplies reshape beef industry outlook",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Tight cattle supplies reshape beef industry outlook"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b82dc9979beb8fb9",
+      "type": "practice_absent",
+      "title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+        "https://doi.org/10.21423/bovine-vol55no1p26-36",
+        "https://doi.org/10.21423/bovine-vol56no2p16-28"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "ufl.edu"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+      "development_title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
+      "development_region": "ABD",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
+        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.21423/bovine-vol55no1p26-36",
+          "url": "https://doi.org/10.21423/bovine-vol55no1p26-36",
+          "title": "Survey of the cattle health and production record-keeping methods and opinions of cow-calf producers in Mississippi",
+          "year": 2021,
+          "venue": "The Bovine Practitioner",
+          "cited_by": 8,
+          "term_overlap": 5,
+          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8197/8136",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3196793491"
+        },
+        {
+          "doi": "10.21423/bovine-vol56no2p16-28",
+          "url": "https://doi.org/10.21423/bovine-vol56no2p16-28",
+          "title": "Survey of U.S. cow-calf producer access to and use of technology for cattle health and production record-keeping purposes",
+          "year": 2022,
+          "venue": "The Bovine Practitioner",
+          "cited_by": 3,
+          "term_overlap": 5,
+          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8543/8332",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4324291643"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "0a1683da082efd85",
+      "type": "practice_absent",
+      "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/jaa2.70051",
+        "https://doi.org/10.1093/jas/skag326",
+        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "illinois.edu"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
+      "development_title": "Projected Cattle Finishing Breakeven Prices for 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Projected Cattle Finishing Breakeven Prices for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/jaa2.70051",
+          "url": "https://doi.org/10.1002/jaa2.70051",
+          "title": "Forward‐looking breakeven cattle feeding conditions in futures markets",
+          "year": 2026,
+          "venue": "Journal of the Agricultural and Applied Economics Association",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jaa2.70051",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7221766913"
+        },
+        {
+          "doi": "10.1093/jas/skag326",
+          "url": "https://doi.org/10.1093/jas/skag326",
+          "title": "Stochastic simulation of breakeven cost distributions for mortality-reducing interventions in feedlot cattle",
+          "year": 2026,
+          "venue": "Journal of Animal Science",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://academic.oup.com/jas/advance-article-pdf/doi/10.1093/jas/skag326/71718190/skag326.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7220942178"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "2069e77928d4ad04",
       "type": "practice_absent",
       "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
@@ -3294,18 +3396,21 @@
         "cattle"
       ],
       "evidence": [
-        "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/"
+        "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
+        "https://doi.org/10.1016/j.animal.2020.100126",
+        "https://doi.org/10.47278/journal.ijvs/2024.246"
       ],
       "evidence_publishers": [
+        "doi.org",
         "ufl.edu"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3318,7 +3423,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.47278/journal.ijvs/2024.246",
+          "url": "https://doi.org/10.47278/journal.ijvs/2024.246",
+          "title": "Epidemiological Surveillance of Zoonotic Intestinal Parasites in Beef and Dairy Cattle in a Central Area of Northeastern Thailand",
+          "year": 2024,
+          "venue": "International Journal of Veterinary Science",
+          "cited_by": 4,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.47278/journal.ijvs/2024.246",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4404831145"
+        },
+        {
+          "doi": "10.1016/j.animal.2020.100126",
+          "url": "https://doi.org/10.1016/j.animal.2020.100126",
+          "title": "Tolerance of liver fluke infection varies between breeds and producers in beef cattle",
+          "year": 2020,
+          "venue": "animal",
+          "cited_by": 19,
+          "term_overlap": 2,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S1751731120301282/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3114393643"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "23eb2619d7893eab",
@@ -3366,18 +3500,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.1017/aae.2025.10018",
         "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade"
       ],
       "evidence_publishers": [
-        "beefmagazine.com"
+        "beefmagazine.com",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3390,7 +3526,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/aae.2025.10018",
+          "url": "https://doi.org/10.1017/aae.2025.10018",
+          "title": "Feed Prices, Substitution Patterns, and Technical Efficiency in Feedlot Cattle",
+          "year": 2025,
+          "venue": "Journal of Agricultural and Applied Economics",
+          "cited_by": 4,
+          "term_overlap": 2,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/610E2D9B123E242AF9F626AAF282C88E/S1074070825100187a.pdf/div-class-title-feed-prices-substitution-patterns-and-technical-efficiency-in-feedlot-cattle-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414412631"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "311d80001ba5b393",
@@ -3603,18 +3755,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.32585/ags.v10i1.7060",
         "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3627,7 +3781,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.32585/ags.v10i1.7060",
+          "url": "https://doi.org/10.32585/ags.v10i1.7060",
+          "title": "THE INFLUENCE OF PRODUCTION FACTORS ON THE INCOME OF DAIRY CATTLE FARMERS IN MALANG REGENCY",
+          "year": 2026,
+          "venue": "Agrisaintifika: Jurnal Ilmu-Ilmu Pertanian",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://journal.univetbantara.ac.id/index.php/agrisaintifika/article/download/7060/3817",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131662746"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "5e915711d98a0598",
@@ -3809,18 +3979,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.47672/aje.890",
         "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil"
       ],
       "evidence_publishers": [
-        "beefmagazine.com"
+        "beefmagazine.com",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3833,7 +4005,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.47672/aje.890",
+          "url": "https://doi.org/10.47672/aje.890",
+          "title": "TEST OF PRICE VOLATILITY: A CASE OF THE NIGERIAN CATTLE MARKET",
+          "year": 2022,
+          "venue": "American Journal of Economics",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://ajpojournals.org/journals/index.php/AJE/article/download/890/1013",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4225006688"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "74be7ede25dc8383",
@@ -3845,18 +4033,20 @@
         "goat"
       ],
       "evidence": [
-        "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/"
+        "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
+        "https://doi.org/10.19137/cienvet-202022103"
       ],
       "evidence_publishers": [
-        "bichosdecampo.com"
+        "bichosdecampo.com",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3869,7 +4059,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.19137/cienvet-202022103",
+          "url": "https://doi.org/10.19137/cienvet-202022103",
+          "title": "Characterization of some parameters of goat production in the Department of Chical-Co, La Pampa, Argentina",
+          "year": 2020,
+          "venue": "Ciencia Veterinaria",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.19137/cienvet-202022103",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3099602746"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "7562558bff0fa40c",
@@ -3978,76 +4184,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "b82dc9979beb8fb9",
-      "type": "practice_absent",
-      "title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
-        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
-        "https://doi.org/10.21423/bovine-vol55no1p26-36",
-        "https://doi.org/10.21423/bovine-vol56no2p16-28"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "ufl.edu"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
-      "development_title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
-      "development_region": "ABD",
-      "development_published": "2026-12-03",
-      "world_titles": [
-        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
-        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.21423/bovine-vol55no1p26-36",
-          "url": "https://doi.org/10.21423/bovine-vol55no1p26-36",
-          "title": "Survey of the cattle health and production record-keeping methods and opinions of cow-calf producers in Mississippi",
-          "year": 2021,
-          "venue": "The Bovine Practitioner",
-          "cited_by": 8,
-          "term_overlap": 5,
-          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8197/8136",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3196793491"
-        },
-        {
-          "doi": "10.21423/bovine-vol56no2p16-28",
-          "url": "https://doi.org/10.21423/bovine-vol56no2p16-28",
-          "title": "Survey of U.S. cow-calf producer access to and use of technology for cattle health and production record-keeping purposes",
-          "year": 2022,
-          "venue": "The Bovine Practitioner",
-          "cited_by": 3,
-          "term_overlap": 5,
-          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8543/8332",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4324291643"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "bbb29b6a03f3c072",
@@ -4165,18 +4301,20 @@
         "poultry"
       ],
       "evidence": [
+        "https://doi.org/10.3390/su18020626",
         "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/"
       ],
       "evidence_publishers": [
-        "agriland.ie"
+        "agriland.ie",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -4189,7 +4327,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/su18020626",
+          "url": "https://doi.org/10.3390/su18020626",
+          "title": "Poultry Farming in the Republic of Moldova: Current Trends, Best Practices, Product Quality Assurance, and Sustainable Development Strategies",
+          "year": 2026,
+          "venue": "Sustainability",
+          "cited_by": 4,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/18/2/626/pdf?version=1767793115",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7118906517"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f845bd00d60ce3f2",
@@ -4237,18 +4391,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.32317/2221-1055.202011052",
         "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -4261,7 +4417,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.32317/2221-1055.202011052",
+          "url": "https://doi.org/10.32317/2221-1055.202011052",
+          "title": "Analysis of the price situation in the cattle meat market",
+          "year": 2020,
+          "venue": "Ekonomika APK",
+          "cited_by": 2,
+          "term_overlap": 4,
+          "open_access": "http://www.eapk.org.ua/sites/default/files/eapk/2020/11/ekonomikaapk_2020_11_p_52_59.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3139254060"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fe843c600ca9825a",
@@ -4273,18 +4445,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.21139/wej.2024.001",
         "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -4297,7 +4471,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.21139/wej.2024.001",
+          "url": "https://doi.org/10.21139/wej.2024.001",
+          "title": "A risk management framework for Taenia saginata eggs in recycled water to minimise the risk of Cysticercus bovis in cattle",
+          "year": 2024,
+          "venue": "Water e-Journal",
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "https://info.awa.asn.au/hubfs/Water%20e-journal/2024/Water_E-journal_February_2024_001.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4396618570"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     }
   ],
   "counts": {
