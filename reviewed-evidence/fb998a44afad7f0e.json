@@ -1,0 +1,18 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Crédito rural deve ficar mais seletivo em 2027",
+  "sources": [
+    {
+      "url": "https://www.agrolink.com.br/noticias/credito-rural-deve-ficar-mais-seletivo-em-2027_521971.html",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "Crédito rural deve ficar mais seletivo em 2027"
+    },
+    {
+      "url": "https://doi.org/10.3390/systems13111041",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Sustainability-Related Rural Credit Policy Implementation and Effectiveness in Brazil (Systems, 2025)"
+    }
+  ]
+}

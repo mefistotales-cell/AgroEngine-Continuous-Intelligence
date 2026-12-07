@@ -1,0 +1,28 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "How to rotate back to soybeans after red crown rot",
+  "sources": [
+    {
+      "url": "https://www.farmprogress.com/soybean/how-to-rotate-back-to-soybeans-after-red-crown-rot",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "How to rotate back to soybeans after red crown rot"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41598-022-18905-2",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Identification of Pseudomonas strains for the biological control of soybean red crown root rot (Scientific Reports, 2022)"
+    },
+    {
+      "url": "https://doi.org/10.6090/jarq.24s23",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot (Japan Agricultural Research Quarterly: JARQ, 2026)"
+    },
+    {
+      "url": "https://doi.org/10.1007/s00122-025-05056-x",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Identification and field validation of QTLs for soybean red crown rot resistance from wild soybean accessions (Theoretical and Applied Genetics, 2025)"
+    }
+  ]
+}

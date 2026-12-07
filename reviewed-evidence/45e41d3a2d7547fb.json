@@ -1,0 +1,23 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain",
+  "sources": [
+    {
+      "url": "https://www.cimmyt.org/blogs/from-zinc-rich-wheat-varieties-to-healthier-diets-strengthening-nepals-biofortified-wheat-value-chain/",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain"
+    },
+    {
+      "url": "https://doi.org/10.3389/fpls.2022.881965",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Variation in Grain Zinc and Iron Concentrations, Grain Yield and Associated Traits of Biofortified Bread Wheat Genotypes in Nepal (Frontiers in Plant Science, 2022)"
+    },
+    {
+      "url": "https://doi.org/10.3126/ijasbt.v7i2.23433",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Variability Study of Biofortified Bread Wheat Genotypes for Grain Zinc and Iron Concentration, Yield and Yield Associated Traits at Khumaltar, Lalitpur, Nepal (International Journal of Applied Sciences and Biotechnology, 2019)"
+    }
+  ]
+}

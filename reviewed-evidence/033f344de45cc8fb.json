@@ -1,0 +1,28 @@
+{
+  "review_status": "prepared",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program",
+  "sources": [
+    {
+      "url": "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program"
+    },
+    {
+      "url": "https://doi.org/10.2135/cropsci2016.05.0343",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: I. CIMMYT Hybrid Breeding Pipeline (Crop Science, 2017)"
+    },
+    {
+      "url": "https://doi.org/10.2135/cropsci2016.09.0754",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Genetic Diversity among Selected Elite CIMMYT Maize Hybrids in East and Southern Africa (Crop Science, 2017)"
+    },
+    {
+      "url": "https://doi.org/10.2134/agronj2015.0540",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "On‐Farm Yield Gains with Stress‐Tolerant Maize in Eastern and Southern Africa (Agronomy Journal, 2017)"
+    }
+  ]
+}
