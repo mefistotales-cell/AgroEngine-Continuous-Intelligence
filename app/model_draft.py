@@ -50,8 +50,9 @@ def _post(url,body,headers,timeout=60):
 
 def claude(payload):
     key=os.environ.get("ANTHROPIC_API_KEY")
-    model=os.environ.get("ANTHROPIC_MODEL")
-    if not key or not model:raise RuntimeError("Model credentials or model ID not configured")
+    # Model girilmezse güncel Sonnet kullanılır (ANTHROPIC_MODEL ile değiştirilebilir).
+    model=os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5"
+    if not key:raise RuntimeError("Model credentials not configured")
     _announce("claude",model)
     body={"model":model,"max_tokens":1800,"system":SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     data=_post("https://api.anthropic.com/v1/messages",body,{"x-api-key":key,"anthropic-version":"2023-06-01"})

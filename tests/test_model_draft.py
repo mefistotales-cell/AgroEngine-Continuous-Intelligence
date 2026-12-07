@@ -142,3 +142,15 @@ def test_json_extracted_from_wrapped_text():
     inner = _json.dumps({"seo_title": "T", "draft": "D"})
     assert _json.loads(_strip_fences("İşte taslak:\n" + inner + "\nUmarım yardımcı olur.")) == {"seo_title": "T", "draft": "D"}
     assert _json.loads(_strip_fences("```json\n" + inner + "\n```"))["draft"] == "D"
+
+
+def test_claude_default_model(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
+    seen = {}
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(body=body)
+                        or {"content": [{"type": "text", "text": _json.dumps({"seo_title": "T", "draft": "D"})}]})
+    md.claude({"x": 1})
+    assert seen["body"]["model"] == "claude-sonnet-5-5"
