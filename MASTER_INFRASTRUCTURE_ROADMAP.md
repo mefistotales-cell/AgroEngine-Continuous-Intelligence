@@ -100,13 +100,46 @@ Mevcut 30 motorla eşleştir; yeni servis sayısı hedef değildir.
 - Talep oluşursa 2028–2029: 16–32 çekirdek, 64–128 GB RAM, 1–4 TB NVMe; GPU yalnızca gerekirse.
 Bunlar satın alma talimatı değil, ölçüme bağlı planlama seçenekleridir.
 
+## Yapay zekâ katmanı
+
+Modeller değişir, hazine kalıcıdır. AgroEngine doğrulanmış veriyi, kaynağını, sürümünü ve editör kararını saklar. MZA ve diğer istemciler aynı kayıtları okur. İlk yatırım arama ve kanıt kalitesine ayrılır.
+
+**Başlangıç koşulu — 14 Aralık 2026 pilotu.** Önce mevcut pilotun kabul sonuçları kaydedilir. Aynı arşiv sürümünde, kararlı kayıt kimliğine göre benzersiz doğrulanmış kayıtlar sayılır. Adaylar, eski sürümler ve yalnızca künyesi bulunan yayınlar ayrı raporlanır. İlk arama denemesi bu sayım ve örnek kayıtlarla başlar.
+
+### 1. Hibrit arama · Ocak–Mart 2027
+
+Küçük, çok dilli bir gömme modeliyle kayıtlar vektöre çevrilir. Kelime araması ürün adlarını, sayıları ve birimleri yakalar. Anlam araması aynı konunun farklı dillerdeki ifadelerini bulur. İki sonuç listesi birleştirilir. Vektör, kayıt sürümü ve model sürümü mevcut DuckDB arşivinde ilişkilendirilir. 4 GB RAM’li, GPU’suz pilot sunucuda küçük partilerle tepe bellek, indeksleme süresi ve sorgu gecikmesi ölçülür.
+
+Aynı indeks mükerrer adaylarını ve AGROVOC kavram eşleşmelerini önerir. Editör örnekleminde hem kaçan mükerrerler hem de yanlış birleştirmeler ölçülür. Hazinede kalan mükerrer bilgi oranı için vizyon hedefi %2’nin altıdır.
+
+### 2. Kaynaklı cevap motoru · Haziran 2027 pilot hedefi
+
+Soru için ilgili doğrulanmış kayıtlar getirilir. Mevcut model yönlendiricisi, kullanılabilirliği ve ücretsiz kotası doğrulanmış bir sağlayıcıyı seçer. Groq ve Mistral ilk adaylardır. Her olgusal cümlede kayıt kimliği, sürümü ve özgün kaynak bulunur. Sayısal değer, birim, bölge ve dönem kayıttan birlikte alınır. Yanıtı oluşturan yazılım bu alanları yerleştirir. Başka bir bölge veya döneme ait değer sorunun yanıtı olarak sunulamaz.
+
+Kanıt yetersizse yanıt “Bilmiyorum; bu soru için doğrulanmış kaynak yok” olur. Model hizmeti kullanılamazsa arama çalışmaya devam eder ve kaynaklı kayıtlar ilgi sırasıyla gösterilir. İkinci yarıdaki RAG asistanı bu pilotun değerlendirmesini ve kapsamını genişletir.
+
+### 3. Editör kararlarıyla dar görev modelleri · 2027 ikinci yarısı
+
+Birkaç bin kullanılabilir örnek biriktiğinde görev başına örnek sayısı, karar gerekçesi ve sınıf dengesi incelenir. `editor_correction` düzeltmeleri ile `recommendation_outcome` sonuçları köken ve lisans bilgileriyle eşleştirilir. İlk görevler konu ilgisini ayırma, maliyet tablolarından kalem çıkarma, Türkiye’ye uyarlanabilirliği puanlama ve Türkçe tarım terimlerini eşleştirmedir. Ayrı tutulan değerlendirme örneklerinde doğruluk, gecikme ve maliyet mevcut yöntemle karşılaştırılır. Ölçülen kazanım görev bazında devreye alma kararını belirler.
+
+### 4. Yerel model · 2028, talebe bağlı
+
+Kurumsal talep, kullanım hacmi veya veri yerelliği gereksinimi ölçüldüğünde daha büyük bir sunucuda yerel çıkarım değerlendirilir. Veri yerelliği gereken kullanımda arama, çıkarım ve günlüklerin tamamı incelenir. Model sağlayıcısı değiştiğinde kayıt kimlikleri, editör kararları ve kaynak bağlantıları kullanılmaya devam eder.
+
+### Sürüm kabulü, lisans ve bütçe
+
+- Model çıktısı hazineye yalnızca **aday** statüsünde girer. Doğrulama, kanıt ve editör kararıyla kaydedilir.
+- Mevcut altın set her sürümde çalışır. Kaynaklı yanıtlar için sete beklenen kayıt kimliği, kanıtsız soru ve dönem/birim uyuşmazlığı örnekleri eklenir. Doğru kaynağa bağlanan iddialar, kanıt yokken doğru çekimserlik ve kayıtla birebir eşleşen sayılar ayrı raporlanır. Kaynaksız veya uydurulmuş sayı hedefi sıfırdır.
+- Ticari kullanım için model kodu, ağırlıklar ve eğitim verisinin lisansı ayrı kaydedilir. Apache-2.0 ve MIT tercih edilir. Her veri kümesinin kullanım ve atıf koşulları eğitimden önce kontrol edilir.
+- Denemeler ücretsiz kaynaklarla başlar. GPU eğitimi ve yerel sunucu için maliyet ölçülür. Ücretli işlem ayrıca onay gerektirir.
+
 ## Uygulama takvimi
 | Dönem | Görevler |
 |---|---|
 | Aralık 2026 | #110/#113 testleri, erişim sorunları, ortak hazine, Restic ve geri yükleme, kaynak sağlık hafızası |
 | Ocak 2027 | PyMuPDF/pdfplumber, PaddleOCR, Parquet/PyArrow, AGRIS/Unpaywall, bölgesel maliyet |
 | Şubat–Mart | NetworkX/RDFLib, anlamsal arama, bilgi eksikliği, bilimsel çelişki, araştırma hafızası |
-| Nisan–Haziran | SciPy/Statsmodels, OR-Tools/Pyomo, GeoPandas, iklim/toprak, ekonomik senaryolar |
+| Nisan–Haziran | SciPy/Statsmodels, OR-Tools/Pyomo, GeoPandas, iklim/toprak, ekonomik senaryolar, Haziran kaynaklı cevap pilotu |
 | Temmuz–Aralık | RAG asistanı, cevap değerlendirmesi, erken uyarı, sorun atlası, API prototipi |
 | 2028–2029 | Gerektiğinde PostgreSQL/pgvector, çok kullanıcılı hizmet, çok dilli araştırma, coğrafi analiz, kurumsal karar desteği |
 
