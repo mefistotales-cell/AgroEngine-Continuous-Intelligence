@@ -18,7 +18,7 @@
 | comparison.queue_context | PR F: kuyrukta Türkiye karşılığı, ilgili eksik, öneri potansiyeli; kuyruk sonunda eksikler ve altı sorunun cevap durumu |
 | comparison.weekly_gaps | PR G: kalıcı eksik kaydından (data dalı) haftalık "Türkiye eksikler raporu" issue'su; editör kapatmaları config/gap_status.json |
 | comparison.recommend | PR D: eksikten öneri kartı (ne, kim, kaynaklı senaryo düşük/orta/yüksek, risk listesi, pilot, başarı ölçütü); zayıf kanıtta öneri yok; sayı uydurmaz; yayın yok |
-| Eksikler panosu | Planlanan G: zamanla biriken bulgular |
+| Eksikler panosu | PR G ile tamamlandı: data dalındaki kalıcı eksik kaydı ve haftalık "Türkiye eksikler raporu" issue'su (comparison.weekly_gaps) |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.
