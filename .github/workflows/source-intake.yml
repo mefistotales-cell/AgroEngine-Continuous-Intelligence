@@ -142,21 +142,24 @@ jobs:
       - run: python -m app.research_memory pilot-output
       - name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
         env:
+          # PR kontrollerinde model anahtarı verilmez: her PR'ın gerçek model çağrısı günlük ücretsiz kotayı
+          # tüketiyordu (7 Aralık: 9 taslak kota bittiği için üretilemedi). Kota main ve sunucu çalışmalarına kalır;
+          # sağlayıcılar PR'da ayrı "providers" kontrolüyle küçük çağrılarla denenir. Anahtarsız adımlar güvenli yola düşer.
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GROQ_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.SAMBANOVA_API_KEY || '' }}
           SAMBANOVA_MODEL: ${{ vars.SAMBANOVA_MODEL }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OPENROUTER_API_KEY || '' }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OLLAMA_API_KEY || '' }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
           # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.

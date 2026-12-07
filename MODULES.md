@@ -8,7 +8,7 @@
 | content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil |
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
-| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
+| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E. PR kontrollerinde model anahtarı verilmez (günlük ücretsiz kota main ve sunucuya kalır) |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı; elle doğrulanmış ve FAOSTAT gözlemleri her çalışmada data dalı arşivine (`indicator_observations`) eklenir, eski sürümler silinmez |
 | comparison.faostat | FAOSTAT'tan Türkiye ve Akdeniz ülkeleri verim gözlemleri (dönüştürmeden); erişilemezse "unavailable" |
