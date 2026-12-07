@@ -207,7 +207,7 @@ def test_rotation_skips_exhausted_models_and_adapts_output_limit(monkeypatch):
 
     monkeypatch.setattr(md, "_post", fake_post)
     assert _json.loads(md.groq({"x": 1}))["draft"] == "D"
-    assert calls == [("a", 4000), ("b", 4000), ("b", 2000)]
+    assert calls == [("a", 6000), ("b", 6000), ("b", 2000)]
     # "a" bu çalışmada tükendi: bir sonraki çağrı doğrudan "b" ile başlar
     calls.clear()
     md.groq({"x": 1})

@@ -56,7 +56,17 @@ def test_full_decision_support_chain(tmp_path):
 
     def model(payload):
         brief = payload["brief"]
-        body = "\n".join(f"## {h}\nBu soru için yeterli kanıt yok [1]." for h in brief["outline"])
+        regions = ("Akdeniz ve Çukurova uygun; Ege ve Marmara koşullu; İç Anadolu su nedeniyle sınırlı; Karadeniz, "
+                   "Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli [1]. ")
+        scenario = ("senaryo: Çukurova'da sulu buğday üreten bir işletme uygulamayı benimserse verim açığı daralabilir; "
+                    "önerilen karar bölgesel saha denemesi, eksik kanıt maliyet verisi, güven düzeyi orta [1]. ")
+        def text(h):
+            if h == "Türkiye'ye uyarlama":
+                return regions * 4
+            if h in ("Uyarlanırsa beklenen sonuçlar", "Sonuç ve karar önerisi"):
+                return scenario * 4
+            return "Bu soru için yeterli kanıt yok [1]. Ayrıntılar kaynaklarla tartışılır. " * 10
+        body = "\n".join(f"## {h}\n{text(h)}" for h in brief["outline"])
         return json.dumps({"seo_title": "Buğday veriminde Türkiye neden geride?", "draft": body + "\nTürkiye 3219.9 kg/ha [1]."})
 
     drafts = draft.run(out, reviewed, provider=model)
