@@ -20,16 +20,29 @@ def candidate(url, title="Robotic tomato harvester trial"):
     return {"url": url, "title": title, "region": "Avrupa"}
 
 
-def test_practice_gap_grouped_and_never_high_confidence():
+def test_practice_gap_same_story_merged_unrelated_kept_apart():
     comps = [comparison("https://a.example/1", "technology", ["tomato"]),
-             comparison("https://b.example/2", "technology", ["tomato"])]
-    gaps = practice_gaps(comps, [candidate("https://a.example/1"), candidate("https://b.example/2")])
-    assert len(gaps) == 1
-    g = gaps[0]
-    assert g["type"] == "practice_absent" and g["confidence"] == "orta" and g["absence_signal_only"]
-    assert g["cukurova_priority"] and not g["weak_evidence"] and g["publishable"] is False
-    single = practice_gaps(comps[:1], [candidate("https://a.example/1")])[0]
+             comparison("https://b.example/2", "technology", ["tomato"]),
+             comparison("https://c.example/3", "technology", ["tomato"])]
+    cands = [candidate("https://a.example/1", "Robotic tomato harvester trial in Spain"),
+             candidate("https://b.example/2", "Robotic tomato harvester trial in Spain begins"),
+             candidate("https://c.example/3", "Tomato prices fall after drought")]
+    gaps = practice_gaps(comps, cands)
+    assert len(gaps) == 2
+    story = next(g for g in gaps if g["evidence_domains"] == 2)
+    assert story["title"].startswith("Robotic tomato harvester trial in Spain") and story["development_url"] == "https://a.example/1"
+    assert story["type"] == "practice_absent" and story["confidence"] == "orta" and story["absence_signal_only"]
+    assert story["cukurova_priority"] and not story["weak_evidence"] and story["publishable"] is False
+    single = next(g for g in gaps if g["evidence_domains"] == 1)
     assert single["confidence"] == "düşük" and single["weak_evidence"]
+
+
+def test_legacy_aggregated_practice_gaps_are_superseded():
+    from app.comparison.gaps import retire_legacy
+    legacy = record("practice_absent", "crops|wheat", "Dünyada crops konusunda wheat gelişmesi", ["https://a.example/1"], "düşük", ["wheat"])
+    new = practice_gaps([comparison("https://a.example/1", "technology", ["tomato"])], [candidate("https://a.example/1")])[0]
+    out = {g["id"]: g for g in retire_legacy([legacy, new], "2026-12-07")}
+    assert out[legacy["id"]]["status"] == "superseded" and out[new["id"]]["status"] == "open"
 
 
 def test_practice_gap_skipped_when_turkey_match_or_market_topic():

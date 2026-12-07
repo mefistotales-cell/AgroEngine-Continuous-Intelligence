@@ -123,30 +123,56 @@ def record(kind, key, title, evidence, confidence, subjects=(), topic=None, metr
     return result
 
 
+SAME_STORY = 0.6
+
+
 def practice_gaps(comparisons, candidates):
-    """Türkiye karşılığı bulunamayan dünya gelişmeleri; aynı konu+ürün tek eksikte toplanır."""
+    """Türkiye karşılığı bulunamayan somut dünya gelişmeleri.
+
+    Her gelişme ayrı eksiktir; farklı yayıncıların aynı haberi (başlık benzerliği) tek gelişmede birleşir.
+    Konu ve ürün yalnızca etikettir; ilgisiz haberler aynı konu+ürün diye birleştirilmez.
+    """
+    from app.site_memory import similarity
     by_url = {c["url"]: c for c in candidates}
-    groups = {}
+    items = []
     for row in comparisons:
         if row.get("matches") or row.get("topic") not in PRACTICE_TOPICS or not row.get("products"):
             continue
         world = by_url.get(row.get("world_url"))
-        if not world:
-            continue
-        key = (row["topic"], tuple(sorted(row["products"])))
-        groups.setdefault(key, []).append(world)
+        if world and world.get("title"):
+            items.append((world, row))
+    items.sort(key=lambda x: (x[0].get("published") or "", x[0]["url"]))
+    clusters = []
+    for world, row in items:
+        for c in clusters:
+            if similarity(world["title"], c[0][0]["title"]) >= SAME_STORY:
+                c.append((world, row))
+                break
+        else:
+            clusters.append([(world, row)])
     out = []
-    for (topic, products), items in sorted(groups.items()):
-        urls = [i["url"] for i in items]
+    for cluster in clusters:
+        lead, row = cluster[0]
+        urls = [w["url"] for w, _ in cluster]
+        products = sorted({p for _, r in cluster for p in r["products"]})
         domains = {domain(u) for u in urls}
-        # Yokluk hiçbir zaman "yüksek" güven almaz.
+        # Yokluk hiçbir zaman "yüksek" güven almaz; tek yayıncılı gelişme zayıf kanıttır.
         confidence = "orta" if len(domains) >= 2 else "düşük"
-        title = f"Dünyada {topic} konusunda {', '.join(products)} gelişmesi; Türkiye karşılığı bulunamadı"
-        out.append(record("practice_absent", f"{topic}|{','.join(products)}", title, urls, confidence,
-                          products, topic=topic,
-                          extra={"world_titles": [i.get("title") for i in items][:5],
-                                 "absence_signal_only": True}))
+        title = f"{lead['title'].strip()} — Türkiye karşılığı bulunamadı"
+        out.append(record("practice_absent", "dev|" + lead["url"], title, urls, confidence, products, topic=row["topic"],
+                          extra={"development_url": lead["url"], "development_title": lead["title"].strip(),
+                                 "development_region": lead.get("region"), "development_published": lead.get("published"),
+                                 "world_titles": [w.get("title") for w, _ in cluster][:5], "absence_signal_only": True}))
     return out
+
+
+def retire_legacy(registry, day):
+    """Konu+ürün toplamalı eski uygulama eksikleri somut gelişme eksikleriyle değiştirildi."""
+    for g in registry:
+        if g.get("type") == "practice_absent" and not g.get("development_url") and g.get("status") == "open":
+            g.update(status="superseded", superseded_on=day,
+                     superseded_reason="Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi")
+    return registry
 
 
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
@@ -361,12 +387,13 @@ def run(output, observations=None, existing=None, day=None, known=None):
                 if (w["metric"], w["subject"], w["period"]) == (t["metric"], t["subject"], t["period"]):
                     pairs.append(compare(w, t))
         found += indicator_gaps(pairs, catalog, national=observations)
-    gaps = merge(existing or [], found, day)
+    gaps = retire_legacy(merge(existing or [], found, day), day)
     report = {"date": day, "gaps": gaps,
-              "counts": {k: sum(g["type"] == k for g in gaps) for k in TYPES},
+              "counts": {k: sum(g["type"] == k and g.get("status") == "open" for g in gaps) for k in TYPES}
+              | {"superseded": sum(g.get("status") == "superseded" for g in gaps)},
               "publish_enabled": False}
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print(json.dumps({"gaps": len(gaps), **report["counts"], "publish_enabled": False}))
+    print(json.dumps({"gaps": sum(g.get("status") == "open" for g in gaps), **report["counts"], "publish_enabled": False}))
     # İnceleme kolaylığı: en öncelikli eksiklerin özeti günlüğe yazılır.
     for g in gaps[:15]:
         print(json.dumps({"gap": g["title"], "type": g["type"], "confidence": g["confidence"],
