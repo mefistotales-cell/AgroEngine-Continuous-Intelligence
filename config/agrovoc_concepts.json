@@ -1,0 +1,985 @@
+{
+  "note": "AGROVOC (FAO) kavramları ve çok dilli adları. scripts/agrovoc_build.py ile üretilir; elle değiştirilmez. Eşleştirici bu adları elle yazılmış ürün adlarına ekler. Lisans: CC BY 4.0 (FAO).",
+  "source": "https://agrovoc.fao.org/browse/rest/v1",
+  "license": "CC BY 4.0, FAO AGROVOC",
+  "retrieved": "2026-12-07",
+  "languages": [
+    "tr",
+    "en",
+    "es",
+    "pt",
+    "fr",
+    "de",
+    "it"
+  ],
+  "concepts": {
+    "wheat": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_8373",
+      "id": "c_8373",
+      "labels": {
+        "tr": {
+          "pref": "buğday",
+          "alt": [
+            "ekin"
+          ]
+        },
+        "en": {
+          "pref": "wheat",
+          "alt": [
+            "wheats"
+          ]
+        },
+        "es": {
+          "pref": "Trigo",
+          "alt": []
+        },
+        "pt": {
+          "pref": "trigo",
+          "alt": []
+        },
+        "fr": {
+          "pref": "blé",
+          "alt": [
+            "froment"
+          ]
+        },
+        "de": {
+          "pref": "Weizen",
+          "alt": []
+        },
+        "it": {
+          "pref": "Grani (cereali)",
+          "alt": []
+        }
+      }
+    },
+    "maize": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_12332",
+      "id": "c_12332",
+      "labels": {
+        "tr": {
+          "pref": "mısır",
+          "alt": []
+        },
+        "en": {
+          "pref": "maize",
+          "alt": [
+            "corn (maize)"
+          ]
+        },
+        "es": {
+          "pref": "Maíz",
+          "alt": []
+        },
+        "pt": {
+          "pref": "milho",
+          "alt": []
+        },
+        "fr": {
+          "pref": "maïs",
+          "alt": []
+        },
+        "de": {
+          "pref": "Mais",
+          "alt": []
+        },
+        "it": {
+          "pref": "Mais",
+          "alt": [
+            "Granoturco"
+          ]
+        }
+      }
+    },
+    "cotton": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_1926",
+      "id": "c_1926",
+      "labels": {
+        "tr": {
+          "pref": "pamuk",
+          "alt": [
+            "pamuk lifi",
+            "pamuk tiftiği"
+          ]
+        },
+        "en": {
+          "pref": "cotton",
+          "alt": [
+            "staple (cotton)",
+            "lint (cotton)"
+          ]
+        },
+        "es": {
+          "pref": "Algodón",
+          "alt": []
+        },
+        "pt": {
+          "pref": "algodão",
+          "alt": []
+        },
+        "fr": {
+          "pref": "coton",
+          "alt": []
+        },
+        "de": {
+          "pref": "Baumwolle",
+          "alt": []
+        },
+        "it": {
+          "pref": "Cotone",
+          "alt": [
+            "Fibra (cotone)",
+            "Filaccia (cotone)"
+          ]
+        }
+      }
+    },
+    "soy": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_14477",
+      "id": "c_14477",
+      "labels": {
+        "tr": {
+          "pref": "soya fasulyesi",
+          "alt": [
+            "soya"
+          ]
+        },
+        "en": {
+          "pref": "soybeans",
+          "alt": [
+            "soya beans",
+            "soy beans",
+            "soja beans"
+          ]
+        },
+        "es": {
+          "pref": "Soja",
+          "alt": [
+            "Fríjol soya"
+          ]
+        },
+        "pt": {
+          "pref": "soja",
+          "alt": []
+        },
+        "fr": {
+          "pref": "soja",
+          "alt": []
+        },
+        "de": {
+          "pref": "Sojabohne",
+          "alt": []
+        },
+        "it": {
+          "pref": "Soia",
+          "alt": []
+        }
+      }
+    },
+    "cattle": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_1391",
+      "id": "c_1391",
+      "labels": {
+        "tr": {
+          "pref": "sığır",
+          "alt": [
+            "evcil sığır"
+          ]
+        },
+        "en": {
+          "pref": "cattle",
+          "alt": [
+            "domestic cattle"
+          ]
+        },
+        "es": {
+          "pref": "Ganado bovino",
+          "alt": []
+        },
+        "pt": {
+          "pref": "gado vacum",
+          "alt": [
+            "gado doméstico"
+          ]
+        },
+        "fr": {
+          "pref": "bovin",
+          "alt": []
+        },
+        "de": {
+          "pref": "Rind",
+          "alt": [
+            "Hausrind"
+          ]
+        },
+        "it": {
+          "pref": "Bovini",
+          "alt": [
+            "Bovini domestici"
+          ]
+        }
+      }
+    },
+    "dairy": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_4826",
+      "id": "c_4826",
+      "labels": {
+        "tr": {
+          "pref": "süt",
+          "alt": []
+        },
+        "en": {
+          "pref": "milk",
+          "alt": []
+        },
+        "es": {
+          "pref": "Leche",
+          "alt": []
+        },
+        "pt": {
+          "pref": "leite",
+          "alt": []
+        },
+        "fr": {
+          "pref": "lait",
+          "alt": []
+        },
+        "de": {
+          "pref": "Milch",
+          "alt": []
+        },
+        "it": {
+          "pref": "Latte",
+          "alt": []
+        }
+      }
+    },
+    "sheep": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_7030",
+      "id": "c_7030",
+      "labels": {
+        "tr": {
+          "pref": "koyun",
+          "alt": []
+        },
+        "en": {
+          "pref": "sheep",
+          "alt": []
+        },
+        "es": {
+          "pref": "Ovino",
+          "alt": []
+        },
+        "pt": {
+          "pref": "ovino",
+          "alt": []
+        },
+        "fr": {
+          "pref": "ovin",
+          "alt": []
+        },
+        "de": {
+          "pref": "Schaf",
+          "alt": []
+        },
+        "it": {
+          "pref": "Ovini",
+          "alt": []
+        }
+      }
+    },
+    "poultry": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_6145",
+      "id": "c_6145",
+      "labels": {
+        "tr": {
+          "pref": "kümes hayvanı",
+          "alt": [
+            "kanatlı hayvan",
+            "evcilleştirilmiş kuş"
+          ]
+        },
+        "en": {
+          "pref": "poultry",
+          "alt": [
+            "domesticated birds"
+          ]
+        },
+        "es": {
+          "pref": "Ave de corral",
+          "alt": [
+            "Aves domesticas"
+          ]
+        },
+        "pt": {
+          "pref": "ave de capoeira",
+          "alt": [
+            "ave domesticada"
+          ]
+        },
+        "fr": {
+          "pref": "volaille",
+          "alt": [
+            "oiseau domestique"
+          ]
+        },
+        "de": {
+          "pref": "Geflügel",
+          "alt": [
+            "domestizierter Vogel"
+          ]
+        },
+        "it": {
+          "pref": "Pollame",
+          "alt": [
+            "Uccelli domestici"
+          ]
+        }
+      }
+    },
+    "citrus": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_1641",
+      "id": "c_1641",
+      "labels": {
+        "tr": {
+          "pref": "turunçgil meyvesi",
+          "alt": [
+            "narenciye meyvesi"
+          ]
+        },
+        "en": {
+          "pref": "citrus fruits",
+          "alt": []
+        },
+        "es": {
+          "pref": "Fruta cítrica",
+          "alt": [
+            "Agrios"
+          ]
+        },
+        "pt": {
+          "pref": "fruta cítrica",
+          "alt": []
+        },
+        "fr": {
+          "pref": "agrume",
+          "alt": []
+        },
+        "de": {
+          "pref": "Citrusfrucht",
+          "alt": []
+        },
+        "it": {
+          "pref": "Agrumi",
+          "alt": []
+        }
+      }
+    },
+    "rice": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_6599",
+      "id": "c_6599",
+      "labels": {
+        "tr": {
+          "pref": "pirinç",
+          "alt": [
+            "çeltik"
+          ]
+        },
+        "en": {
+          "pref": "rice",
+          "alt": [
+            "paddy"
+          ]
+        },
+        "es": {
+          "pref": "Arroz",
+          "alt": []
+        },
+        "pt": {
+          "pref": "arroz",
+          "alt": [
+            "arroz paddy"
+          ]
+        },
+        "fr": {
+          "pref": "riz",
+          "alt": [
+            "riz paddy"
+          ]
+        },
+        "de": {
+          "pref": "Reis",
+          "alt": []
+        },
+        "it": {
+          "pref": "Riso",
+          "alt": [
+            "Risone"
+          ]
+        }
+      }
+    },
+    "barley": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_823",
+      "id": "c_823",
+      "labels": {
+        "tr": {
+          "pref": "arpa",
+          "alt": []
+        },
+        "en": {
+          "pref": "barley",
+          "alt": []
+        },
+        "es": {
+          "pref": "Cebada",
+          "alt": []
+        },
+        "pt": {
+          "pref": "cevada",
+          "alt": []
+        },
+        "fr": {
+          "pref": "orge",
+          "alt": [
+            "escourgeon"
+          ]
+        },
+        "de": {
+          "pref": "Gerste",
+          "alt": []
+        },
+        "it": {
+          "pref": "Orzo",
+          "alt": []
+        }
+      }
+    },
+    "sunflower": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_aad037e4",
+      "id": "c_aad037e4",
+      "labels": {
+        "tr": {
+          "pref": "ayçiçeği",
+          "alt": [
+            "günebakan"
+          ]
+        },
+        "en": {
+          "pref": "sunflowers",
+          "alt": []
+        },
+        "es": {
+          "pref": "Girasol",
+          "alt": [
+            "Hierba del sol",
+            "Mirasol",
+            "Maravilla (heliantus)"
+          ]
+        },
+        "pt": {
+          "pref": "girassol",
+          "alt": []
+        },
+        "fr": {
+          "pref": "tournesol",
+          "alt": [
+            "soleil (plante)",
+            "grand soleil"
+          ]
+        },
+        "de": {
+          "pref": "Sonnenblume",
+          "alt": []
+        },
+        "it": {
+          "pref": "Girasoli",
+          "alt": []
+        }
+      }
+    },
+    "tomato": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_7805",
+      "id": "c_7805",
+      "labels": {
+        "tr": {
+          "pref": "domates",
+          "alt": []
+        },
+        "en": {
+          "pref": "tomatoes",
+          "alt": []
+        },
+        "es": {
+          "pref": "Tomate",
+          "alt": [
+            "Jitomate"
+          ]
+        },
+        "pt": {
+          "pref": "tomate",
+          "alt": []
+        },
+        "fr": {
+          "pref": "tomate",
+          "alt": []
+        },
+        "de": {
+          "pref": "Tomate",
+          "alt": []
+        },
+        "it": {
+          "pref": "Pomodori",
+          "alt": []
+        }
+      }
+    },
+    "pepper": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_14727",
+      "id": "c_14727",
+      "labels": {
+        "tr": {
+          "pref": "tatlı biber",
+          "alt": [
+            "kapya",
+            "dolmalık biber",
+            "salçalık biber",
+            "yağlık biber",
+            "kırmızı biber (sebze)",
+            "paprika (sebze)",
+            "taze biber",
+            "yeşil biber",
+            "dolma biber",
+            "kırmızı dolma biber"
+          ]
+        },
+        "en": {
+          "pref": "sweet peppers",
+          "alt": [
+            "red peppers (vegetable)",
+            "paprikas (vegetables)",
+            "green peppers",
+            "bell peppers",
+            "pimiento"
+          ]
+        },
+        "es": {
+          "pref": "Chili dulce",
+          "alt": [
+            "Pimiento"
+          ]
+        },
+        "pt": {
+          "pref": "pimentão doce",
+          "alt": [
+            "pimento tomate",
+            "pimento verde",
+            "colorau",
+            "pimentão"
+          ]
+        },
+        "fr": {
+          "pref": "piment doux",
+          "alt": [
+            "piment commun",
+            "poivron"
+          ]
+        },
+        "de": {
+          "pref": "Gemüsepaprika",
+          "alt": [
+            "Paprika (Gemüse)"
+          ]
+        },
+        "it": {
+          "pref": "Peperoni dolci",
+          "alt": [
+            "Peperoni rossi",
+            "Peperoni piccanti",
+            "Peperoni verdi"
+          ]
+        }
+      }
+    },
+    "watermelon": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_15277",
+      "id": "c_15277",
+      "labels": {
+        "tr": {
+          "pref": "karpuz",
+          "alt": []
+        },
+        "en": {
+          "pref": "watermelons",
+          "alt": [
+            "water melons"
+          ]
+        },
+        "es": {
+          "pref": "Sandía",
+          "alt": [
+            "Melón de agua"
+          ]
+        },
+        "pt": {
+          "pref": "melancia",
+          "alt": []
+        },
+        "fr": {
+          "pref": "pastèque",
+          "alt": [
+            "melon d'eau"
+          ]
+        },
+        "de": {
+          "pref": "Wassermelone",
+          "alt": []
+        },
+        "it": {
+          "pref": "Angurie",
+          "alt": [
+            "Cocomeri"
+          ]
+        }
+      }
+    },
+    "potato": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_13551",
+      "id": "c_13551",
+      "labels": {
+        "tr": {
+          "pref": "patates",
+          "alt": [
+            "İrlanda patatesi"
+          ]
+        },
+        "en": {
+          "pref": "potatoes",
+          "alt": [
+            "fresh potatoes",
+            "Irish potatoes"
+          ]
+        },
+        "es": {
+          "pref": "Papa",
+          "alt": [
+            "Patata"
+          ]
+        },
+        "pt": {
+          "pref": "batata",
+          "alt": []
+        },
+        "fr": {
+          "pref": "pomme de terre",
+          "alt": []
+        },
+        "de": {
+          "pref": "Kartoffel",
+          "alt": []
+        },
+        "it": {
+          "pref": "Patate",
+          "alt": [
+            "Patata irlandese"
+          ]
+        }
+      }
+    },
+    "peanut": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_11368",
+      "id": "c_11368",
+      "labels": {
+        "tr": {
+          "pref": "yer fıstığı",
+          "alt": []
+        },
+        "en": {
+          "pref": "groundnuts",
+          "alt": [
+            "peanuts",
+            "monkeynuts"
+          ]
+        },
+        "es": {
+          "pref": "Cacahuete",
+          "alt": [
+            "Cacahuate"
+          ]
+        },
+        "pt": {
+          "pref": "amendoim",
+          "alt": []
+        },
+        "fr": {
+          "pref": "arachide",
+          "alt": [
+            "cacahuète"
+          ]
+        },
+        "de": {
+          "pref": "Erdnuss",
+          "alt": []
+        },
+        "it": {
+          "pref": "Arachidi",
+          "alt": [
+            "Noccioline americane"
+          ]
+        }
+      }
+    },
+    "olive": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_12926",
+      "id": "c_12926",
+      "labels": {
+        "tr": {
+          "pref": "zeytin",
+          "alt": []
+        },
+        "en": {
+          "pref": "olives",
+          "alt": []
+        },
+        "es": {
+          "pref": "Aceituna",
+          "alt": [
+            "Oliva"
+          ]
+        },
+        "pt": {
+          "pref": "azeitona",
+          "alt": []
+        },
+        "fr": {
+          "pref": "olive",
+          "alt": []
+        },
+        "de": {
+          "pref": "Olive",
+          "alt": []
+        },
+        "it": {
+          "pref": "Olive",
+          "alt": []
+        }
+      }
+    },
+    "grape": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_3359",
+      "id": "c_3359",
+      "labels": {
+        "tr": {
+          "pref": "üzüm",
+          "alt": []
+        },
+        "en": {
+          "pref": "grapes",
+          "alt": []
+        },
+        "es": {
+          "pref": "Uva",
+          "alt": []
+        },
+        "pt": {
+          "pref": "uva",
+          "alt": []
+        },
+        "fr": {
+          "pref": "raisin",
+          "alt": []
+        },
+        "de": {
+          "pref": "Traube",
+          "alt": []
+        },
+        "it": {
+          "pref": "Uve",
+          "alt": []
+        }
+      }
+    },
+    "banana": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_806",
+      "id": "c_806",
+      "labels": {
+        "tr": {
+          "pref": "muz",
+          "alt": []
+        },
+        "en": {
+          "pref": "bananas",
+          "alt": [
+            "banana"
+          ]
+        },
+        "es": {
+          "pref": "Banano",
+          "alt": [
+            "Manano",
+            "Habano (musa)",
+            "Guineo manzano",
+            "Guineo grano",
+            "Guineo de seda",
+            "Guineo de oro",
+            "Guineo chamaluco",
+            "Guineo (banano)",
+            "Costero",
+            "Cambur",
+            "Bellaco",
+            "Banano de canarias",
+            "Banano asiático",
+            "Plátano portugués",
+            "Plátano pigmeo",
+            "Plátano nuevo",
+            "Plátano fruta",
+            "Plátano enano",
+            "Plátano de seda",
+            "Plantino"
+          ]
+        },
+        "pt": {
+          "pref": "banana",
+          "alt": []
+        },
+        "fr": {
+          "pref": "banane",
+          "alt": [
+            "figue banane",
+            "banane figue"
+          ]
+        },
+        "de": {
+          "pref": "Banane",
+          "alt": []
+        },
+        "it": {
+          "pref": "Banane",
+          "alt": []
+        }
+      }
+    },
+    "avocado": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_9022",
+      "id": "c_9022",
+      "labels": {
+        "tr": {
+          "pref": "avokado",
+          "alt": [
+            "timsah armudu"
+          ]
+        },
+        "en": {
+          "pref": "avocados",
+          "alt": [
+            "avocado pear",
+            "alligator pear"
+          ]
+        },
+        "es": {
+          "pref": "Aguacate",
+          "alt": [
+            "Palta",
+            "Ahuacate"
+          ]
+        },
+        "pt": {
+          "pref": "abacate",
+          "alt": [
+            "pêra abacate"
+          ]
+        },
+        "fr": {
+          "pref": "avocat",
+          "alt": []
+        },
+        "de": {
+          "pref": "Avocado",
+          "alt": [
+            "Alligatorbirne"
+          ]
+        },
+        "it": {
+          "pref": "Avocado",
+          "alt": [
+            "Pera avocado",
+            "Pera alligatore"
+          ]
+        }
+      }
+    },
+    "goat": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_3324",
+      "id": "c_3324",
+      "labels": {
+        "tr": {
+          "pref": "keçi",
+          "alt": []
+        },
+        "en": {
+          "pref": "goats",
+          "alt": [
+            "domestic goats"
+          ]
+        },
+        "es": {
+          "pref": "Caprino",
+          "alt": []
+        },
+        "pt": {
+          "pref": "caprino",
+          "alt": []
+        },
+        "fr": {
+          "pref": "caprin",
+          "alt": []
+        },
+        "de": {
+          "pref": "Ziege",
+          "alt": []
+        },
+        "it": {
+          "pref": "Caprini",
+          "alt": []
+        }
+      }
+    },
+    "honey": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_3652",
+      "id": "c_3652",
+      "labels": {
+        "tr": {
+          "pref": "bal",
+          "alt": []
+        },
+        "en": {
+          "pref": "honey",
+          "alt": []
+        },
+        "es": {
+          "pref": "Miel",
+          "alt": [
+            "Miel de abeja"
+          ]
+        },
+        "pt": {
+          "pref": "mel de abelha",
+          "alt": []
+        },
+        "fr": {
+          "pref": "miel",
+          "alt": []
+        },
+        "de": {
+          "pref": "Honig",
+          "alt": []
+        },
+        "it": {
+          "pref": "Miele",
+          "alt": []
+        }
+      }
+    }
+  },
+  "not_found": []
+}

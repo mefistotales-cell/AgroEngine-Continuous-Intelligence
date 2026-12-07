@@ -36,7 +36,7 @@ Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = öl
 | Bilimsel araştırma | `config/knowledge_entries.json` (elle, kaynaklı); `app/comparison/science.py`: OpenAlex keşfi, Crossref DOI ve geri çekme denetimi, model ilgi denetimi (çalışıyor) | Semantic Scholar (makale ilişkileri) — ücretsiz API | B |
 | Veri toplama | `app/comparison/faostat.py`, Eurostat/TEPGE gözlemleri | Docling (PDF ve tablo), PaddleOCR (taranmış belge) | B |
 | Ortak veri ve kanıt havuzu | DuckDB arşivi (`data` dalı), `knowledge_entries`, `model_usage`, `reviewed-evidence/` | DuckDB — A (var); NetworkX (bilgi ilişkileri) — B; PostgreSQL + pgvector (anlamsal hafıza) — C | A / B / C |
-| Karşılaştırma | `app/comparison/match.py`, `gaps.py`, birim/dönem/köken denetimi | DuckDB | A |
+| Karşılaştırma | `app/comparison/match.py`, `gaps.py`, birim/dönem/köken denetimi; ürün adları AGROVOC kavramlarıyla (B, 7 Aralık) | DuckDB; AGROVOC (FAO, CC BY 4.0) — B | A / B |
 | Ekonomik analiz | `app/comparison/decision.py` (senaryo, geri ödeme) — veri bekliyor | SciPy (bilimsel hesaplama), Google OR-Tools (optimizasyon, üretim planı) | B |
 | Çözüm üretme | `app/comparison/recommend.py` (öneri kartı, altı soru, koşula özel hedef) | — | A |
 | Yapay zekâ modelleri | `app/model_draft.py`: Claude, Gemini, Groq, OpenRouter, Ollama; `app/model_router.py`: sıra, otomatik geçiş, günlük kota | LiteLLM işlevi kendi yönlendiricimizde — A; Ollama yerel (self-hosted runner) — C | A / C |
