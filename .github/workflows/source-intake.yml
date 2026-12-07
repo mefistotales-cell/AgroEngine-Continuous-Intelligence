@@ -11,6 +11,7 @@ on:
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
       - 'app/analysis_queue.py'
+      - 'app/pdf_tables.py'
       - 'app/comparison/science.py'
       - 'app/comparison/events.py'
       - 'app/comparison/indicators.py'
@@ -184,6 +185,8 @@ jobs:
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
           python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
+          # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
+          python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
