@@ -358,6 +358,13 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None)
     started = time.monotonic()
     known = knowledge.latest(knowledge_db) if knowledge_db else []
     corrections = editor_corrections(p)
+    inventory = []
+    if (p / "inventory.json").exists():  # site envanteri (yalnızca okunur): ilgili içerik önerisi için
+        from app.site_memory import read_inventory
+        try:
+            inventory = read_inventory(p / "inventory.json")
+        except (ValueError, KeyError):
+            inventory = []
     present = set()
     for c in queue.order("draft", cards, lambda c: c["gap_id"]):
         if c["gap_id"] not in gaps or not draftable(c, gaps[c["gap_id"]]):
@@ -380,7 +387,12 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None)
             result, note = queued_draft(queue, c["gap_id"], input_key, b, evidence, provider, started)
         else:
             result, note = draft(b, evidence, provider), None
-        (out_dir / f"{c['gap_id']}.json").write_text(json.dumps({"brief": b, "draft": result}, ensure_ascii=False, indent=2))
+        doc = {"brief": b, "draft": result}
+        if result.get("status") == "editor_review":
+            from app import seo_preview
+            g = gaps[c["gap_id"]]
+            doc["seo"] = seo_preview.for_draft(b, result, g.get("type"), g.get("subjects"), inventory)
+        (out_dir / f"{c['gap_id']}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2))
         items.append({"gap_id": c["gap_id"], "category": b["category"], "seo_phrase": b["seo_phrase"], "status": result["status"],
                       **({"queue": note} if note else {})})
         # Teşhis: taslak çıkmadıysa nedeni kayıtta görünsün (anahtar ya da alıntı içeriği yazılmaz).
