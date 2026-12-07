@@ -184,6 +184,9 @@ def run(output, sources_path, observations_path, extract=docling_tables, opener=
               "results": results, "publish_enabled": False}
     (p / "pdf-tables.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print("PDF_TABLES " + json.dumps({"counts": counts, "errors": errors}, ensure_ascii=False))
+    for r in results:  # her değer günlükte: editör iş akışı sayfasından da görür
+        print("PDF_VALUE " + json.dumps({k: r.get(k) for k in ("status", "subject", "period", "value", "manual_value", "estimate",
+                                                                "source_record")}, ensure_ascii=False))
     return report
 
 
