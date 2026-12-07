@@ -5,10 +5,10 @@
 | research_network / source_intake / sitemap_intake | Dünya ve Türkiye kaynaklarını bulma, tarihli aday toplama |
 | category_map | Konu ve site kategorisi eşleştirmesi |
 | site_memory / research_memory | Önceki yazılar, mükerrer kontrolü ve araştırma hafızası |
-| content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil |
+| content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil. V10 B: `<article>`/`<main>` etiketi olmayan sayfalarda Trafilatura yedeği; hangi yolun kullanıldığı kayıtta (`extractor`) |
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
-| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
+| model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E. PR kontrollerinde model anahtarı verilmez (günlük ücretsiz kota main ve sunucuya kalır) |
 | analysis_queue | Hibrit çalışma: model isteyen analizler (olay eşleştirme, bilimsel sorgu ve ilgi denetimi, taslak ve bağımsız denetim) kota ya da sağlayıcı hatasında kalıcı kuyrukta bekler, sonraki çalışmada önce denenir; tamamlanan sonuç saklanır, girdi değişmedikçe model yeniden çağrılmaz; uzun bekleyenler sistem sağlığı issue'sunda görünür |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı; elle doğrulanmış ve FAOSTAT gözlemleri her çalışmada data dalı arşivine (`indicator_observations`) eklenir, eski sürümler silinmez |
@@ -19,7 +19,7 @@
 | comparison.queue_context | PR F: kuyrukta Türkiye karşılığı, ilgili eksik, öneri potansiyeli; kuyruk sonunda eksikler ve altı sorunun cevap durumu |
 | comparison.weekly_gaps | PR G: kalıcı eksik kaydından (data dalı) haftalık "Türkiye eksikler raporu" issue'su; editör kapatmaları config/gap_status.json |
 | comparison.recommend | PR D: eksikten öneri kartı (ne, kim, kaynaklı senaryo düşük/orta/yüksek, risk listesi, pilot, başarı ölçütü); zayıf kanıtta öneri yok; sayı uydurmaz; yayın yok |
-| Eksikler panosu | Planlanan G: zamanla biriken bulgular |
+| Eksikler panosu | PR G ile tamamlandı: data dalındaki kalıcı eksik kaydı ve haftalık "Türkiye eksikler raporu" issue'su (comparison.weekly_gaps) |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.

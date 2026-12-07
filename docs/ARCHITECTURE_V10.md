@@ -32,8 +32,8 @@ Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = öl
 | Motor | Bugün (V9) | Teknoloji | Aşama |
 |---|---|---|---|
 | Orchestrator | GitHub Actions iş akışları, `app/master_orchestrator.py`, AGENTS.md | LangGraph (çok motorlu görev yönetimi) | C |
-| Kaynak keşif | `app/source_intake.py`, `config/global_sources.json` (90 kaynak), `app/fairs.py` | Trafilatura (haber metni) — B; SearXNG (çok dilli arama), Crawl4AI (sayfa içeriği), Scrapy (sistematik toplama) — C | B / C |
-| Bilimsel araştırma | `config/knowledge_entries.json` (elle, kaynaklı) | OpenAlex (yayın keşfi), Crossref (DOI doğrulama), Semantic Scholar (makale ilişkileri) — ücretsiz API | B |
+| Kaynak keşif | `app/source_intake.py`, `config/global_sources.json`, `app/fairs.py`; `app/content_intake.py` makale metninde etiket yapısı farklı sayfalar için Trafilatura yedeği (B, 7 Aralık) | Trafilatura (haber metni) — B (bağlandı; kazanç `content-report.json` → `by_extractor` ile ölçülür); SearXNG (çok dilli arama), Crawl4AI (sayfa içeriği), Scrapy (sistematik toplama) — C | B / C |
+| Bilimsel araştırma | `config/knowledge_entries.json` (elle, kaynaklı); `app/comparison/science.py`: OpenAlex keşfi, Crossref DOI ve geri çekme denetimi, model ilgi denetimi (çalışıyor) | Semantic Scholar (makale ilişkileri) — ücretsiz API | B |
 | Veri toplama | `app/comparison/faostat.py`, Eurostat/TEPGE gözlemleri | Docling (PDF ve tablo), PaddleOCR (taranmış belge) | B |
 | Ortak veri ve kanıt havuzu | DuckDB arşivi (`data` dalı), `knowledge_entries`, `model_usage`, `reviewed-evidence/` | DuckDB — A (var); NetworkX (bilgi ilişkileri) — B; PostgreSQL + pgvector (anlamsal hafıza) — C | A / B / C |
 | Karşılaştırma | `app/comparison/match.py`, `gaps.py`, birim/dönem/köken denetimi | DuckDB | A |
@@ -59,6 +59,7 @@ Ayrıntı: `docs/ANALYSIS_QUEUE.md`.
 
 ## Aşama kapıları
 
+- **Not (7 Aralık 2026):** B aşaması, A → B kapısı ölçülmeden editör kararıyla erken başlatıldı. Kapı ölçümü (14 Aralık pilot raporu) yine yapılır; B bileşenleri kapı sonucuna göre gözden geçirilir.
 - **A → B:** main üzerinde bir hafta boyunca 4 saatte bir kesintisiz çalışma (sistem sağlığı issue'su açılmadan), en az bir sağlayıcı düşerken otomatik geçişin gerçek kayıtta görülmesi, taslak issue'larının editörce okunması.
 - **B → C:** ücretsiz API'lerle bilimsel keşif ve PDF tablo çıkarımının gerçek veride doğrulanması, ekonomik motorun kaynaklı maliyetle çalışması, şifreli yedekten geri yükleme denemesi.
 - **C:** sürekli açık sunucu (SearXNG, Crawl4AI, PostgreSQL/pgvector, Prometheus/Grafana, LangGraph, yerel Ollama). Bu aşama barındırma kararı ve maliyet onayı ister.
