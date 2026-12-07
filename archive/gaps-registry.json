@@ -327,8 +327,10 @@
       ],
       "evidence": [
         "https://doi.org/10.1016/j.jmse.2022.12.002",
+        "https://doi.org/10.1051/ocl/2016044",
         "https://doi.org/10.12677/sa.2019.81014",
         "https://doi.org/10.3389/fsufs.2025.1549463",
+        "https://doi.org/10.3390/agriculture15212312",
         "https://doi.org/10.62051/yn2a9b13",
         "https://www.farmprogress.com/marketing/flash-sales"
       ],
@@ -358,17 +360,43 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
+          "doi": "10.1051/ocl/2016044",
+          "url": "https://doi.org/10.1051/ocl/2016044",
+          "title": "Soybean in China: adaptating to the liberalization",
+          "year": 2016,
+          "venue": "OCL",
+          "cited_by": 40,
+          "term_overlap": 2,
+          "open_access": "https://www.ocl-journal.org/articles/ocl/pdf/2016/06/ocl160044s.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2557510344"
+        },
+        {
           "doi": "10.3389/fsufs.2025.1549463",
           "url": "https://doi.org/10.3389/fsufs.2025.1549463",
           "title": "Optimization of grain import market layout in the context of food security: a study of soybean in China",
           "year": 2025,
           "venue": "Frontiers in Sustainable Food Systems",
           "cited_by": 9,
-          "term_overlap": 2,
+          "term_overlap": 3,
           "open_access": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1549463/pdf",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4409345161"
+        },
+        {
+          "doi": "10.3390/agriculture15212312",
+          "url": "https://doi.org/10.3390/agriculture15212312",
+          "title": "Disrupting Path Dependence: Tariff-Induced Import Substitution in China’s Soybean Market",
+          "year": 2025,
+          "venue": "Agriculture",
+          "cited_by": 7,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2077-0472/15/21/2312/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4415967654"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -719,6 +747,7 @@
       "evidence": [
         "https://doi.org/10.1002/agj2.70053",
         "https://doi.org/10.1002/csc2.20365",
+        "https://doi.org/10.1016/j.agee.2022.108050",
         "https://www.realagriculture.com/2026/12/yellow-wheat-worries-cover-crops-that-save-water-ip-soybean-economics-wheat-petes-word-dec-2/"
       ],
       "evidence_publishers": [
@@ -747,30 +776,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1002/csc2.20365",
-          "url": "https://doi.org/10.1002/csc2.20365",
-          "title": "Cover‐crop water use and productivity in the high plains wheat–fallow crop rotation",
-          "year": 2021,
-          "venue": "Crop Science",
-          "cited_by": 44,
+          "doi": "10.1016/j.agee.2022.108050",
+          "url": "https://doi.org/10.1016/j.agee.2022.108050",
+          "title": "Introducing and expanding cover crops at the watershed scale: Impact on water flows",
+          "year": 2022,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "cited_by": 25,
           "term_overlap": 3,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.20365",
+          "open_access": "https://www.sciencedirect.com/science/article/am/pii/S0167880922001992",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W3091287143"
-        },
-        {
-          "doi": "10.1002/agj2.70053",
-          "url": "https://doi.org/10.1002/agj2.70053",
-          "title": "Biomass production, weed suppression, and soil water use of cover crops in dryland wheat production systems",
-          "year": 2025,
-          "venue": "Agronomy Journal",
-          "cited_by": 12,
-          "term_overlap": 5,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/agj2.70053",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4409647427"
+          "openalex": "https://openalex.org/W4281610448"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1820,18 +1836,22 @@
         "potato"
       ],
       "evidence": [
+        "https://doi.org/10.1108/jadee-06-2017-0065",
+        "https://doi.org/10.15226/2572-3154/3/1/00117",
+        "https://doi.org/10.26832/24566632.2023.080409",
         "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "namc.co.za"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1844,7 +1864,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1108/jadee-06-2017-0065",
+          "url": "https://doi.org/10.1108/jadee-06-2017-0065",
+          "title": "Agricultural innovation and inclusive value-chain development: a review",
+          "year": 2018,
+          "venue": "Journal of Agribusiness in Developing and Emerging Economies",
+          "cited_by": 389,
+          "term_overlap": 3,
+          "open_access": "https://www.emerald.com:443/insight/content/doi/10.1108/JADEE-06-2017-0065/full/pdf?title=agricultural-innovation-and-inclusive-value-chain-development-a-review",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2787968442"
+        },
+        {
+          "doi": "10.15226/2572-3154/3/1/00117",
+          "url": "https://doi.org/10.15226/2572-3154/3/1/00117",
+          "title": "Value Chain Analysis of Potato: The Case of Sheka Zone, Southwest Ethiopia",
+          "year": 2018,
+          "venue": "International Journal of Horticulture &amp; Agriculture",
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://symbiosisonlinepublishing.com/horticulture-agriculture/horticulture-agriculture17.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2808918235"
+        },
+        {
+          "doi": "10.26832/24566632.2023.080409",
+          "url": "https://doi.org/10.26832/24566632.2023.080409",
+          "title": "Value chain analysis of potato in Bajhang district, Nepal",
+          "year": 2023,
+          "venue": "Archives of Agriculture and Environmental Science",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://journals.aesacademy.org/index.php/aaes/article/download/08-04-09/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390235547"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "126452410b5aaaea",
@@ -2015,18 +2077,20 @@
         "maize"
       ],
       "evidence": [
-        "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/"
+        "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
+        "https://doi.org/10.55885/jprsp.v4i3.446"
       ],
       "evidence_publishers": [
-        "beefpoint.com.br"
+        "beefpoint.com.br",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2039,7 +2103,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.55885/jprsp.v4i3.446",
+          "url": "https://doi.org/10.55885/jprsp.v4i3.446",
+          "title": "Policies for Overcoming the Impact of El Nino on the Agricultural Sector in Sinjai Regency",
+          "year": 2024,
+          "venue": "Journal of Public  Representative and Society Provision",
+          "cited_by": 2,
+          "term_overlap": 2,
+          "open_access": "https://psppjournals.org/index.php/jprsp/article/download/446/526",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4405695470"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "28a42b352bef490e",
@@ -2261,18 +2341,20 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1139/cjps-2018-0183",
         "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "realagriculture.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2285,7 +2367,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1139/cjps-2018-0183",
+          "url": "https://doi.org/10.1139/cjps-2018-0183",
+          "title": "Marker-assisted breeding of hexaploid spring wheat in the Canadian prairies",
+          "year": 2018,
+          "venue": "Canadian Journal of Plant Science",
+          "cited_by": 60,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.1139/cjps-2018-0183",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2902988899"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -2459,18 +2557,20 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.14218/jcth.2017.00019",
         "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer"
       ],
       "evidence_publishers": [
+        "doi.org",
         "web-agri.fr"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2483,7 +2583,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.14218/jcth.2017.00019",
+          "url": "https://doi.org/10.14218/jcth.2017.00019",
+          "title": "Oral Co-administration of Soy-derived Extracts with Alcohol or with Sugar-sweetened Beverages Exerts Liver and Sugar Protective Effects",
+          "year": 2017,
+          "venue": "Journal of Clinical and Translational Hepatology",
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "http://publine.xiahepublishing.com/journals/10.14218/JCTH.2017.00019.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2620951232"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "99bcb6d3cc50d346",
@@ -2603,18 +2719,20 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1093/rfs/hhx051",
         "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmersweekly.co.za"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2627,7 +2745,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/rfs/hhx051",
+          "url": "https://doi.org/10.1093/rfs/hhx051",
+          "title": "Risk Management with Supply Contracts",
+          "year": 2017,
+          "venue": "The Review of Financial Studies",
+          "cited_by": 90,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.2139/ssrn.2788131",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3122421515"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "cccb4836953a5b4a",
@@ -2675,18 +2809,20 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.33140/jahr.09.01.06",
         "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/"
       ],
       "evidence_publishers": [
-        "aatf-africa.org"
+        "aatf-africa.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2699,7 +2835,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.33140/jahr.09.01.06",
+          "url": "https://doi.org/10.33140/jahr.09.01.06",
+          "title": "How Understanding Farmers Risk Preference Can Aid Insurance Providers to Scale Up Crop Insurance: An Experimental Risk Study for Maize Farmers In Tanzania",
+          "year": 2026,
+          "venue": "Journal of Agriculture and Horticulture Research",
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://www.opastpublishers.com/open-access-articles/how-understanding-farmers-risk-preference-can-aid-insurance-providers-to-scale-up-crop-insurance-an-experimental-risk-st.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7128716522"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
