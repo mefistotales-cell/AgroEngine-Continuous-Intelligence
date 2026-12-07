@@ -202,7 +202,8 @@
       "extra": "Türkiye'de verim 3219.9 kg/ha [1].",
       "drop_heading": 1,
       "expected": [
-        "Eksik bölüm"
+        "Eksik bölüm",
+        "Taslak yeterince ayrıntılı değil"
       ],
       "computed": []
     },
@@ -244,7 +245,8 @@
       "short_conclusion": true,
       "expected": [
         "Sonuç bölümü yetersiz",
-        "'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz"
+        "'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz",
+        "Taslak yeterince ayrıntılı değil"
       ],
       "computed": []
     }

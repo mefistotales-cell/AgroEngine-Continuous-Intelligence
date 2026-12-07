@@ -40,7 +40,11 @@ CONCLUSION = "Sonuç ve karar önerisi"
 # Editör geri bildirimi (7 Aralık 2026): taslaklar dünyayı doğru anlatıyor ama Türkiye'ye uyarlamadan ve sonuca
 # bağlanmadan kalıyordu. Uyarlama ve sonuç bölümleri zorunludur; kanıt eksikliği sonuçsuz kalmayı haklı çıkarmaz.
 OUTLINE = ["Dünyada ne oluyor", TURKEY, EXPECTED] + [question for _, question in QUESTIONS] + [CONCLUSION, "Kaynaklar"]
-MIN_CONCLUSION_CHARS = 300
+MIN_CONCLUSION_CHARS = 600
+MIN_DRAFT_CHARS = 6000
+# Türkiye geneli değerlendirme iklim bölgelerine göre yapılır; somut örnekler Çukurova üzerinden verilir.
+REGIONS = ("Akdeniz", "Ege", "Marmara", "Karadeniz", "İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu")
+MIN_REGIONS = 4
 # Taslak adımının toplam süre sınırı: model yavaşsa kaynak okuma ve arşivleme işi düşmesin.
 TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
@@ -85,20 +89,25 @@ def brief(card, gap):
                             f"decision_support içindeki hipotezleri ya da Türkiye koşullarından çıkan makul olasılıkları "
                             f"'varsayım:' etiketiyle yaz (sayı uydurmadan); sonra '{NO_EVIDENCE}' ifadesiyle hangi kanıtın "
                             f"gerektiğini ve nereden/nasıl toplanacağını (kurum, veri seti, saha denemesi) belirt."),
-        "turkey_rule": (f"'{TURKEY}' bölümünde: Türkiye'deki mevcut durumu brief.facts, prior_knowledge ve kaynaklardaki "
-                        f"Türkiye bilgisiyle anlat; gelişmenin Türkiye'de hangi ürün, bölge (özellikle Çukurova) ve üretici "
-                        f"grubunda karşılık bulacağını, uyarlama için hangi koşulların (iklim, mevzuat, girdi, pazar, "
-                        f"finansman) farklı olduğunu yaz. Türkiye verisi yoksa bunu açıkça söyle ve hangi verinin (TÜİK, "
-                        f"Bakanlık, TAGEM, ziraat odası) gerektiğini yaz."),
-        "expected_rule": (f"'{EXPECTED}' bölümünde uygulama Türkiye'de yapılırsa ne olacağını somut yaz: çiftçiye (verim, "
-                          f"maliyet, gelir, iş yükü, risk), bölgeye (Çukurova: hangi ürün ve üretici grubu) ve ülkeye "
+        "turkey_rule": (f"'{TURKEY}' bölümü ayrıntılı olmalı ve Türkiye genelini iklim bölgelerine göre ele almalı: "
+                        f"{', '.join(REGIONS)}. Her bölge için uygunluğu (uygun / koşullu / uygun değil) iklim, sıcaklık, "
+                        f"yağış ve su, toprak, ürün deseni ve işletme yapısına göre gerekçesiyle yaz; en uygun bölgeleri "
+                        f"öncelik sırasıyla belirt. Somut örnekleri Çukurova üzerinden ver (Adana–Mersin ovası; hangi "
+                        f"ürün, hangi üretici grubu, hangi mevsim). Mevzuat, girdi, pazar ve finansman farklarını da yaz. "
+                        f"Türkiye verisi yoksa bunu açıkça söyle ve gereken veriyi (TÜİK, MGM iklim verisi, Bakanlık, "
+                        f"TAGEM, ziraat odaları) belirt."),
+        "expected_rule": (f"'{EXPECTED}' bölümünde uygulama Türkiye'de yapılırsa ne olacağını ayrıntılı ve somut yaz: "
+                          f"çiftçiye (verim, maliyet, gelir, iş yükü, risk), iklim bölgelerine (hangi bölgede fayda büyük, "
+                          f"hangisinde sınırlı ve neden) ve ülkeye "
                           f"(üretim, ithalat, su, iklim, istihdam) faydaları ve olası olumsuz etkileri. Her beklenen sonucu "
                           f"'senaryo:' ile başlat; dünyadaki örnekte ölçülen sonucu kaynağıyla ver ve Türkiye'de hangi "
-                          f"koşulda benzer sonuç beklenebileceğini yaz. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
+                          f"koşulda benzer sonuç beklenebileceğini yaz; en az bir senaryoyu Çukurova'daki bir üretici örneğiyle "
+                          f"anlat. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
                           f"decision_support'taki hesaplanan ekonomik analizden gelir; yeni sayı uydurma."),
         "conclusion_rule": (f"'{CONCLUSION}' bölümü zorunludur ve şu etiketli maddeleri içerir: Bulgu: Türkiye için ne anlama "
-                            f"geldiği, bir cümle. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da deneme "
-                            f"tasarımı, veri toplama, kurum görüşmesi); brief.recommendation'a dayan, yeni sayı uydurma. "
+                            f"geldiği. Bölgesel öncelik: uygulamanın önce hangi iklim bölgelerinde denenmesi gerektiği ve "
+                            f"hangilerinde önerilmediği. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da "
+                            f"deneme tasarımı, ardından diğer uygun bölgelere yayılım, veri toplama, kurum görüşmesi); brief.recommendation'a dayan, yeni sayı uydurma. "
                             f"Beklenen fayda özeti: '{EXPECTED}' bölümünden en önemli senaryolar. Karar için eksik "
                             f"kanıt: en önemlileri ve nereden alınacağı. Güven düzeyi: "
                             f"brief.confidence ve gerekçesi. Kanıt eksikliği sonuç yazmamayı haklı çıkarmaz."),
@@ -145,6 +154,10 @@ def numbers(text):
     return {n.replace(",", ".") for n in NUMBER.findall(text or "")}
 
 
+def named_regions(text):
+    return [r for r in REGIONS if r.lower() in text]
+
+
 def section(draft, heading, outline):
     """Taslaktaki bir bölümün metni: başlıktan sonraki ilk anahat başlığına kadar."""
     flat = draft.replace("’", "'")
@@ -170,6 +183,16 @@ def check_draft(result, brief_doc, evidence):
         problems.append("Kaynak atfı yok")
     if brief_doc["decision_support"]["unanswered"] and NO_EVIDENCE.lower() not in flat:
         problems.append("Kanıtsız sorular için 'yeterli kanıt yok' açıklaması yok")
+    if TURKEY in brief_doc["outline"]:
+        if len(flat.strip()) < MIN_DRAFT_CHARS:
+            problems.append(f"Taslak yeterince ayrıntılı değil ({len(flat.strip())} karakter; en az {MIN_DRAFT_CHARS})")
+        # Bölüm hiç yoksa "Eksik bölüm" zaten bildirilir; bölge denetimi yalnızca bölüm varken yapılır.
+        has_turkey = TURKEY.replace("’", "'").lower() in flat
+        named = named_regions(section(draft, TURKEY, brief_doc["outline"]).lower()) if has_turkey else REGIONS
+        if len(named) < MIN_REGIONS:
+            problems.append(f"Türkiye uyarlaması iklim bölgelerine göre yapılmamış ({len(named)} bölge; en az {MIN_REGIONS})")
+        if "çukurova" not in flat.lower():
+            problems.append("Çukurova üzerinden somut örnek yok")
     expected = section(draft, EXPECTED, brief_doc["outline"])
     if EXPECTED in brief_doc["outline"] and ("senaryo" not in expected.lower() or len(expected.strip()) < MIN_CONCLUSION_CHARS):
         problems.append(f"'{EXPECTED}' bölümü yetersiz: 'senaryo:' etiketli somut faydalar ve etkiler yazılmalı")

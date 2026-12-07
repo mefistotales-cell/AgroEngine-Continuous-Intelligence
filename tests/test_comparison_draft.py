@@ -30,11 +30,20 @@ FILL = ("senaryo: Uygulama Çukurova'da benimsenirse üreticinin iş yükü azal
         "küçük ölçekli saha denemesi tasarlanmalı, eksik kanıt olarak maliyet ve verim verisi toplanmalı; güven düzeyi orta. ")
 
 
+REGION_TEXT = ("Akdeniz ve Çukurova uygun; Ege koşullu; Marmara koşullu; İç Anadolu su nedeniyle sınırlı; "
+               "Karadeniz, Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli [1]. ")
+
+
 def body_for(outline, extra=""):
-    from app.comparison.draft import CONCLUSION, EXPECTED
+    from app.comparison.draft import CONCLUSION, EXPECTED, TURKEY
     parts = []
     for h in outline:
-        text = FILL if h in (EXPECTED, CONCLUSION) else "Metin [1]. Bu soru için yeterli kanıt yok."
+        if h in (EXPECTED, CONCLUSION):
+            text = FILL * 3
+        elif h == TURKEY:
+            text = REGION_TEXT * 4
+        else:
+            text = "Metin [1]. Bu soru için yeterli kanıt yok. " * 12
         parts.append(f"## {h}\n{text}")
     return "\n".join(parts) + extra
 
@@ -242,3 +251,15 @@ def test_list_numbers_are_not_unsourced_numbers():
     body = body_for(OUTLINE, "\n1. Bulgu: önemli [1].\n2) Önerilen karar: deneme [1].")
     problems = check_draft({"seo_title": "Domates robotu", "draft": body}, b, evidence())
     assert not any(p.startswith("Kaynaksız") for p in problems)
+
+
+def test_turkey_by_climate_region_detail_and_cukurova_required():
+    from app.comparison.draft import check_draft
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    thin = body_for(OUTLINE).replace(REGION_TEXT * 4, "Türkiye'de uygulanabilir [1]. ")
+    problems = check_draft({"seo_title": "Domates robotu", "draft": thin.replace("Çukurova", "bölge")}, b, evidence())
+    joined = " ".join(problems)
+    assert "iklim bölgelerine göre" in joined and "Çukurova üzerinden" in joined
+    short = check_draft({"seo_title": "Domates robotu", "draft": "\n".join(f"## {h}\n{REGION_TEXT}" for h in OUTLINE)}, b, evidence())
+    assert any(p.startswith("Taslak yeterince ayrıntılı değil") for p in short)

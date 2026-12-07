@@ -12,9 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.category_map import classify_topic, is_agricultural  # noqa: E402
-from app.comparison.draft import CONCLUSION, EXPECTED, NO_EVIDENCE, OUTLINE, check_draft  # noqa: E402
+from app.comparison.draft import CONCLUSION, EXPECTED, NO_EVIDENCE, OUTLINE, TURKEY, check_draft  # noqa: E402
 
 EXCERPT = "Bitkisel verim (buğday, 2023): Türkiye 3219.9 kg/ha; İtalya 3691.7 kg/ha."
+PAD = ("Bu bölüm kaynaklardaki bilgiyi Türkiye'deki üretim koşulları, işletme yapısı, girdi maliyetleri ve pazar "
+       "erişimi açısından ayrıntılı olarak tartışır; belirsizlikler açıkça belirtilir. ") * 3
+REGIONS_TEXT = ("Akdeniz ve Çukurova uygun; Ege ve Marmara koşullu; İç Anadolu su nedeniyle sınırlı; Karadeniz, "
+                "Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli; buğday ekim alanı ve sulama durumu dikkate alınmalı. ")
 FILL = ("senaryo: Uygulama Çukurova'da benimsenirse üreticinin verimi artabilir, girdi kullanımı azalabilir ve gelir "
         "dalgalanması düşebilir. Önerilen karar: bir üretici birliğiyle saha denemesi tasarlanmalı; eksik kanıt olarak "
         "maliyet ve verim kayıtları toplanmalı; güven düzeyi orta, çünkü Türkiye verisi sınırlı. ")
@@ -30,10 +34,12 @@ def draft_case(case):
         if h == OUTLINE[0]:
             body.append(case["extra"] if case.get("cite", True) else case["extra"].replace("[1]", ""))
         elif h in (EXPECTED, CONCLUSION):
-            body.append("Kısa." if case.get("short_conclusion") else FILL)
+            body.append("Kısa." if case.get("short_conclusion") else FILL * 3)
+        elif h == TURKEY:
+            body.append(REGIONS_TEXT * 4)
         elif h != "Kaynaklar":
             body.append(("Bkz. kaynak [1]. " if case.get("cite", True) else "") +
-                        ("" if case.get("omit_no_evidence") else NO_EVIDENCE + "."))
+                        ("" if case.get("omit_no_evidence") else NO_EVIDENCE + ".") + " " + PAD)
     result = {"draft": "\n".join(body), "seo_title": case.get("seo_title", "Buğday verimi: Türkiye ve İtalya")}
     brief = {"outline": OUTLINE, "decision_support": {"unanswered": ["investment"]}, "seo_required": "buğday",
              "facts": [{"text": EXCERPT}]}
