@@ -15,7 +15,10 @@ from urllib.parse import urlsplit
 
 TYPES = ("practice_absent", "indicator_behind", "data_missing")
 # Uygulama/gelişme anlatan konular; fiyat ve piyasa haberleri "eksik" üretmez.
-PRACTICE_TOPICS = {"technology", "machinery", "policy", "inputs", "feed", "finance", "science", "production"}
+# Uygulama eksiği taranan konular: teknoloji, makine, politika, girdi/yem, finans, bilim, üretim,
+# ayrıca bitkisel üretim ve hayvancılık gelişmeleri (piyasa ve dış ticaret haberleri hariç).
+PRACTICE_TOPICS = {"technology", "machinery", "policy", "inputs", "feed", "finance", "science", "production",
+                   "crops", "livestock"}
 # Çukurova öncelikli ürünler (comparison.match anahtarları).
 CUKUROVA = {"citrus", "cotton", "maize", "wheat", "peanut", "watermelon", "tomato", "pepper",
             "potato", "banana", "avocado", "olive", "grape", "soy", "sunflower"}

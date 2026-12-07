@@ -74,3 +74,18 @@ def test_store_appends_versions_and_latest(tmp_path):
     assert k.store(db, [changed], "2026-12-08")["added_versions"] == 1
     latest = {e["key"]: e for e in k.latest(db)}
     assert latest[changed["key"]]["payload"]["finding"] == "güncellendi" and len(latest) == len(base)
+
+
+def test_every_agri_news_item_becomes_themed_development():
+    intake = {"candidates": [
+        {"url": "https://a.example/1", "title": "New wheat harvesting machinery cuts losses", "region": "ABD", "publisher": "A"},
+        {"url": "https://b.example/2", "title": "Süt sığırcılığında yem fiyatları ve kredi faizleri", "region": "Türkiye", "publisher": "B"},
+        {"url": "http://insecure.example/3", "title": "x", "region": "ABD"}]}
+    comparison = {"matches": [{"world_url": "https://a.example/1", "matches": []}]}
+    dev = {e["key"]: e for e in k.from_intake(intake, comparison)}
+    assert set(dev) == {"https://a.example/1", "https://b.example/2"}
+    w = dev["https://a.example/1"]["payload"]
+    assert "hububat" in w["themes"] and "wheat" in w["subjects"] and w["turkey_counterpart"] == "bulunamadı"
+    t = dev["https://b.example/2"]["payload"]
+    assert "hayvancılık" in t["themes"] and "turkey_counterpart" not in t
+    assert dev["https://a.example/1"]["sources"] == ["https://a.example/1"]

@@ -4,7 +4,6 @@ import re
 from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlsplit
-import duckdb
 from app.category_map import normalize, classify_topic
 from app.site_memory import BASE, canonical, read_inventory
 
@@ -94,6 +93,7 @@ def match(world, turkey_sources=(), site_rows=(), previous_articles=()):
 
 def archive_rows(db_path):
     """Read all stored evidence versions, newest sightings first; never mutate DuckDB."""
+    import duckdb
     with closing(duckdb.connect(str(db_path),read_only=True)) as db:
         if "intake_versions" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
@@ -106,7 +106,14 @@ def run(output, archive_path=None):
     previous=archive_rows(archive_path) if archive_path else []
     rows=[match(w,intake["candidates"],inventory,previous) for w in intake["candidates"] if w["region"]!="Türkiye"]
     report={"matches":rows,"coverage":{"site_inventory":(p/"inventory.json").exists(),"previous_archive":archive_path is not None},"publish_enabled":False}
+    world=[w for w in intake["candidates"] if w["region"]!="Türkiye"]
+    report["funnel"]={"world_items":len(world),"with_topic":sum(1 for r in rows if r["topic"]),
+                      "with_product":sum(1 for r in rows if r["products"]),
+                      "topic_and_product":sum(1 for r in rows if r["topic"] and r["products"]),
+                      "turkey_match":sum(1 for r in rows if r["matches"]),
+                      "topics":{t:sum(1 for r in rows if r["topic"]==t) for t in sorted({r["topic"] for r in rows if r["topic"]})}}
     (p/"comparison-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print(json.dumps({"funnel":report["funnel"]},ensure_ascii=False))
     return report
 
 if __name__=="__main__":

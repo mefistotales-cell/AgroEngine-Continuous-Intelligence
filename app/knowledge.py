@@ -26,11 +26,12 @@ KINDS = {
     "editor_correction": ("target", "change"),
     "recommendation_outcome": ("gap_id", "status"),
     "source_reliability": ("source", "observed"),
+    "development": ("title", "region", "themes"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
-           "source_reliability": "kaynak güvenilirliği"}
+           "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
@@ -61,6 +62,39 @@ def entry(kind, key, payload, sources=(), origin="system"):
     body = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     digest = hashlib.sha256((body + json.dumps(sources)).encode()).hexdigest()[:20]
     return {"kind": kind, "key": str(key), "digest": digest, "payload": payload, "sources": sources, "origin": origin}
+
+
+# Haber konusu ve ürününden kalıcı tema etiketleri (tarım ve hayvancılık).
+TOPIC_THEMES = {"technology": "teknoloji", "machinery": "makine ve alet", "finance": "kredi ve finans",
+                "inputs": "hammadde ve girdi", "feed": "hammadde ve girdi", "policy": "politika ve destek",
+                "science": "bilim ve araştırma", "market": "piyasa", "trade": "dış ticaret", "economics": "tarım ekonomisi",
+                "production": "üretim", "crops": "bitkisel üretim", "livestock": "hayvancılık", "consumption": "tüketim"}
+PRODUCT_THEMES = {"hububat": {"wheat", "maize", "barley", "rice"},
+                  "hayvancılık": {"cattle", "dairy", "sheep", "goat", "poultry", "honey"},
+                  "endüstri bitkileri": {"cotton", "sunflower", "soy", "peanut"},
+                  "meyve ve sebze": {"citrus", "tomato", "pepper", "watermelon", "potato", "olive", "grape", "banana", "avocado"}}
+
+
+def from_intake(intake, comparison=None):
+    """Her tarım/hayvancılık haberi kalıcı 'gelişme' kaydıdır: tema, ürün, bölge ve Türkiye karşılığı."""
+    from app.category_map import classify_topic
+    from app.comparison.match import products
+    matched = {r.get("world_url"): bool(r.get("matches")) for r in (comparison or {}).get("matches", [])}
+    out = []
+    for c in intake.get("candidates", []):
+        if not valid_source(c.get("url", "")) or not c.get("title"):
+            continue
+        topic = classify_topic(c.get("title"), c.get("summary", ""))
+        subjects = sorted(products(c))
+        themes = {TOPIC_THEMES.get(topic["topic"], topic["topic"])} if "publisher_fallback" not in topic["topic_reason"] else set()
+        themes |= {name for name, keys in PRODUCT_THEMES.items() if keys & set(subjects)}
+        payload = {"title": c["title"], "region": c.get("region") or "belirsiz", "themes": sorted(themes) or ["genel tarım"],
+                   "subjects": subjects, "publisher": c.get("publisher"), "published": c.get("published"),
+                   "category": c.get("suggested_category")}
+        if c.get("region") != "Türkiye" and c.get("url") in matched:
+            payload["turkey_counterpart"] = "var" if matched[c["url"]] else "bulunamadı"
+        out.append(entry("development", c["url"], payload, [c["url"]], origin="intake"))
+    return out
 
 
 def from_gaps(report):
@@ -169,7 +203,7 @@ def context(entries, subjects, publishers=(), limit=12):
         return bool(subjects & values)
 
     related = [e for e in entries if e["kind"] in ("technology", "policy", "research", "production_cost", "investment",
-                                                   "recommendation_outcome", "editor_correction") and about(e)]
+                                                   "recommendation_outcome", "editor_correction", "development") and about(e)]
     related.sort(key=lambda e: e["recorded"], reverse=True)
     reliability = {}
     for e in entries:
@@ -187,7 +221,9 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     day = day or date.today().isoformat()
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else None
     gaps, cards, intake = load("gaps-report.json"), load("recommendations.json"), load("source-intake.json")
-    entries = (from_gaps(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
+    comparison = load("comparison-report.json")
+    entries = (from_intake(intake, comparison) if intake else []) \
+        + (from_gaps(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated)
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
