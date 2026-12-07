@@ -70,4 +70,10 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC gününe çevrilir ve `date_confidence: yüksek` alır; saat dilimsiz ya da yalnızca gün olan tarih `orta`. Türkiye'de gece 00–03 arası yayınlanan haberler artık 'gelecek tarihli' sayılıp atılmaz. Tarih güveni içerik sürümü sayılmaz (`research_memory.DERIVED`).
 
+Model döndürme (`app/model_draft._rotate`): Groq, Gemini ve OpenRouter'da günlük kotası dolan, isteği büyük bulan ya da geçersiz JSON veren model çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir; Groq'ta dakikalık çıktı sınırına uyulur. Varsayılan sıra groq → openrouter; Claude yalnızca `CLAUDE_REVIEW=1` ile son denetimde. Gemini ve SambaNova geçici olarak devre dışı.
+
+`scripts/provider_eval.py` + `provider-check.yml` `eval` işi: Yapay zekâ görev başarısı testi. Her sağlayıcı/model için Türkçe taslak, uzun metinde bilgi bulma (~25 bin karakter), bilimsel yayın seçimi, sayıları değiştirmeden özetleme; JSON oranı, ortalama süre, hata türü (günlük kota, dakikalık sınır, istek büyük, geçersiz JSON, ödeme) ve yönlendiricinin otomatik geçişi ölçülür. Ücretlendirilebilir sağlayıcılar denenmez. Sonuç iş özetinde ve `provider-eval` artefaktında.
+
+Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu uç nokta; modeller sırayla denenir (`MISTRAL_PREFERRED`), varsayılan sırada Groq'tan sonra. Anahtar: `MISTRAL_API_KEY`.
+
 `scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi". İş akışı: `.github/workflows/pilot-report.yml` (her gün 07:13 TSİ ve elle); rapor iş özetinde ve `pilot-report` artefaktında. Sunucuda servis başlayınca depo değişkeni `SERVER_SERVICE_START` girilir.

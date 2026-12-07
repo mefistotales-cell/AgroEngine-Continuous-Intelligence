@@ -193,7 +193,7 @@ def test_independent_review_uses_claude_as_manager(monkeypatch):
     from app.comparison.draft import independent_review
     monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
     monkeypatch.setenv("GROQ_API_KEY", "q")
-    monkeypatch.delenv("CLAUDE_REVIEW", raising=False)
+    monkeypatch.setenv("CLAUDE_REVIEW", "1")
     monkeypatch.setitem(model_router.LAST_PROVIDER, "name", "groq")
     seen = {}
 

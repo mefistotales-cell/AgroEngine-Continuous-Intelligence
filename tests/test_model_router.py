@@ -18,7 +18,8 @@ def clean(monkeypatch):
 def test_order_uses_only_configured_and_preferred_first(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
-    assert r.order() == ["groq", "gemini"]  # ücretsizler önce
+    assert r.order() == ["groq"]  # Gemini geçici olarak varsayılan sırada değil (kota)
+    assert r.order({"GEMINI_API_KEY": "g", "GROQ_API_KEY": "q", "MODEL_ORDER": "groq,gemini"}) == ["groq", "gemini"]
     monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
     assert "claude" not in r.order()  # sıfır harcama varsayılan açık
     monkeypatch.setenv("ZERO_SPEND", "0")
@@ -120,8 +121,8 @@ def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
 def test_claude_is_manager_only_final_review():
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "GEMINI_API_KEY": "g"}
     assert "claude" not in r.order(env)              # yazma ve sınıflandırma: yalnızca ücretsizler
-    assert r.review_order(env) == ["claude", "groq", "gemini"]  # son denetim: Claude önce
-    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq", "gemini"]
+    assert r.review_order(env) == ["groq"]  # maliyet izni yok: Claude denetlemez (Gemini varsayılan sırada değil)
+    assert r.review_order(env | {"CLAUDE_REVIEW": "1"}) == ["claude", "groq"]  # izinle son denetim Claude
     assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
 
 
