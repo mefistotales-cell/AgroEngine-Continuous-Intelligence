@@ -458,18 +458,22 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.2134/agronj2015.0540",
+        "https://doi.org/10.2135/cropsci2016.05.0343",
+        "https://doi.org/10.2135/cropsci2016.09.0754",
         "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/"
       ],
       "evidence_publishers": [
-        "cimmyt.org"
+        "cimmyt.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -482,7 +486,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.2135/cropsci2016.05.0343",
+          "url": "https://doi.org/10.2135/cropsci2016.05.0343",
+          "title": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: I. CIMMYT Hybrid Breeding Pipeline",
+          "year": 2017,
+          "venue": "Crop Science",
+          "cited_by": 163,
+          "term_overlap": 5,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.05.0343",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2544058667"
+        },
+        {
+          "doi": "10.2135/cropsci2016.09.0754",
+          "url": "https://doi.org/10.2135/cropsci2016.09.0754",
+          "title": "Genetic Diversity among Selected Elite CIMMYT Maize Hybrids in East and Southern Africa",
+          "year": 2017,
+          "venue": "Crop Science",
+          "cited_by": 23,
+          "term_overlap": 5,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.09.0754",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2747274235"
+        },
+        {
+          "doi": "10.2134/agronj2015.0540",
+          "url": "https://doi.org/10.2134/agronj2015.0540",
+          "title": "On‐Farm Yield Gains with Stress‐Tolerant Maize in Eastern and Southern Africa",
+          "year": 2017,
+          "venue": "Agronomy Journal",
+          "cited_by": 112,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/agronj2015.0540",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2584254179"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "053f310590be999b",
@@ -494,18 +540,21 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.18697/ajfand.125.ed135",
+        "https://doi.org/10.5897/ajar2025.17006",
         "https://www.aatf-africa.org/farmers-testify-to-tela-maizes-yield-advantage-at-eating-is-believing-event-in-zaria/"
       ],
       "evidence_publishers": [
-        "aatf-africa.org"
+        "aatf-africa.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -518,7 +567,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.5897/ajar2025.17006",
+          "url": "https://doi.org/10.5897/ajar2025.17006",
+          "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
+          "year": 2025,
+          "venue": "African Journal of Agricultural Research",
+          "cited_by": 1,
+          "term_overlap": 4,
+          "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414466880"
+        },
+        {
+          "doi": "10.18697/ajfand.125.ed135",
+          "url": "https://doi.org/10.18697/ajfand.125.ed135",
+          "title": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties",
+          "year": 2023,
+          "venue": "African Journal of Food, Agriculture, Nutrition and Development",
+          "cited_by": 5,
+          "term_overlap": 6,
+          "open_access": "https://doi.org/10.18697/ajfand.125.ed135",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4394628440"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "05d2941290c23ae4",
@@ -738,18 +816,22 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.jmse.2022.12.002",
+        "https://doi.org/10.12677/sa.2019.81014",
+        "https://doi.org/10.62051/yn2a9b13",
         "https://www.farmprogress.com/marketing/flash-sales"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -762,7 +844,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.12677/sa.2019.81014",
+          "url": "https://doi.org/10.12677/sa.2019.81014",
+          "title": "Analysis on the Changes of Soybean Import Trade in China under the Situation of Trade War—Analysis of Imports by 2017-2018",
+          "year": 2019,
+          "venue": "Statistics and Application",
+          "cited_by": 2,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4254767854"
+        },
+        {
+          "doi": "10.62051/yn2a9b13",
+          "url": "https://doi.org/10.62051/yn2a9b13",
+          "title": "China’s Evolution of Soybean Import Trade Pattern Under the Impact of Reciprocal Tariffs",
+          "year": 2026,
+          "venue": "Transactions on Computer Science and Intelligent Systems Research",
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://tcsisr.com/index.php/ojs/article/download/40/37",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7238807565"
+        },
+        {
+          "doi": "10.1016/j.jmse.2022.12.002",
+          "url": "https://doi.org/10.1016/j.jmse.2022.12.002",
+          "title": "Market reactions to trade friction between China and the United States: Evidence from the soybean futures market",
+          "year": 2023,
+          "venue": "Journal of Management Science and Engineering",
+          "cited_by": 19,
+          "term_overlap": 5,
+          "open_access": "https://doi.org/10.1016/j.jmse.2022.12.002",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4323045819"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -1037,18 +1161,21 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1002/nzc2.70249",
+        "https://doi.org/10.26480/sfna.01.2020.48.54",
         "https://www.cimmyt.org/blogs/from-zinc-rich-wheat-varieties-to-healthier-diets-strengthening-nepals-biofortified-wheat-value-chain/"
       ],
       "evidence_publishers": [
-        "cimmyt.org"
+        "cimmyt.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1061,7 +1188,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/nzc2.70249",
+          "url": "https://doi.org/10.1002/nzc2.70249",
+          "title": "Grain Zinc Biofortification and Productivity of Diverse Bread Wheat Genotypes",
+          "year": 2026,
+          "venue": "New Zealand Journal of Crop and Horticultural Science",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7223285839"
+        },
+        {
+          "doi": "10.26480/sfna.01.2020.48.54",
+          "url": "https://doi.org/10.26480/sfna.01.2020.48.54",
+          "title": "BIOFORTIFICATION OF WHEAT: GENETIC AND AGRONOMIC APPROACHES AND STRATEGIES TO COMBAT IRON AND ZINC DEFICIENCY",
+          "year": 2020,
+          "venue": "Sustainability in Food and Agriculture",
+          "cited_by": 9,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.26480/sfna.01.2020.48.54",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3081378142"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "532efe085e192caf",
@@ -1218,18 +1374,21 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1002/agj2.70053",
+        "https://doi.org/10.1002/csc2.20365",
         "https://www.realagriculture.com/2026/12/yellow-wheat-worries-cover-crops-that-save-water-ip-soybean-economics-wheat-petes-word-dec-2/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "realagriculture.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1242,7 +1401,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/csc2.20365",
+          "url": "https://doi.org/10.1002/csc2.20365",
+          "title": "Cover‐crop water use and productivity in the high plains wheat–fallow crop rotation",
+          "year": 2021,
+          "venue": "Crop Science",
+          "cited_by": 44,
+          "term_overlap": 3,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.20365",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3091287143"
+        },
+        {
+          "doi": "10.1002/agj2.70053",
+          "url": "https://doi.org/10.1002/agj2.70053",
+          "title": "Biomass production, weed suppression, and soil water use of cover crops in dryland wheat production systems",
+          "year": 2025,
+          "venue": "Agronomy Journal",
+          "cited_by": 12,
+          "term_overlap": 5,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/agj2.70053",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4409647427"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "690014ec1a997d8c",
@@ -1327,18 +1515,20 @@
         "wheat"
       ],
       "evidence": [
-        "https://agroinformacion.com/la-produccion-espanola-de-cereales-ha-bajado-mas-de-un-30-en-2026-en-especial-en-cebada-y-trigo-duro-segun-las-estimaciones-de-cooperativas/"
+        "https://agroinformacion.com/la-produccion-espanola-de-cereales-ha-bajado-mas-de-un-30-en-2026-en-especial-en-cebada-y-trigo-duro-segun-las-estimaciones-de-cooperativas/",
+        "https://doi.org/10.3390/agriculture13112111"
       ],
       "evidence_publishers": [
-        "agroinformacion.com"
+        "agroinformacion.com",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1351,7 +1541,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/agriculture13112111",
+          "url": "https://doi.org/10.3390/agriculture13112111",
+          "title": "Impact of Agricultural Drought on Barley and Wheat Yield: A Comparative Case Study of Spain and Germany",
+          "year": 2023,
+          "venue": "Agriculture",
+          "cited_by": 41,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/13/11/2111/pdf?version=1699368548",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4388452776"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8483270292f559ac",
@@ -1957,18 +2163,20 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.wace.2019.100208",
         "https://www.farmprogress.com/tv-and-radio/strong-el-ni-o-may-boost-wheat-cut-global-food-supply"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1981,7 +2189,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.wace.2019.100208",
+          "url": "https://doi.org/10.1016/j.wace.2019.100208",
+          "title": "Assessment of El Niño and La Niña impacts on China: Enhancing the Early Warning System on Food and Agriculture",
+          "year": 2019,
+          "venue": "Weather and Climate Extremes",
+          "cited_by": 88,
+          "term_overlap": 2,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2212094718301762/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2941649586"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "ec4bfe301de68447",
@@ -1993,18 +2217,22 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s00122-025-05056-x",
+        "https://doi.org/10.1038/s41598-022-18905-2",
+        "https://doi.org/10.6090/jarq.24s23",
         "https://www.farmprogress.com/soybean/how-to-rotate-back-to-soybeans-after-red-crown-rot"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2017,7 +2245,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.6090/jarq.24s23",
+          "url": "https://doi.org/10.6090/jarq.24s23",
+          "title": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot",
+          "year": 2026,
+          "venue": "Japan Agricultural Research Quarterly: JARQ",
+          "cited_by": 1,
+          "term_overlap": 6,
+          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_24S23/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160184048"
+        },
+        {
+          "doi": "10.1038/s41598-022-18905-2",
+          "url": "https://doi.org/10.1038/s41598-022-18905-2",
+          "title": "Identification of Pseudomonas strains for the biological control of soybean red crown root rot",
+          "year": 2022,
+          "venue": "Scientific Reports",
+          "cited_by": 39,
+          "term_overlap": 4,
+          "open_access": "https://www.nature.com/articles/s41598-022-18905-2.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4293089079"
+        },
+        {
+          "doi": "10.1007/s00122-025-05056-x",
+          "url": "https://doi.org/10.1007/s00122-025-05056-x",
+          "title": "Identification and field validation of QTLs for soybean red crown rot resistance from wild soybean accessions",
+          "year": 2025,
+          "venue": "Theoretical and Applied Genetics",
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://www.researchsquare.com/article/rs-5370871/latest.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4415143364"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fb998a44afad7f0e",
@@ -2029,18 +2299,22 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.1093/ej/uez060",
+        "https://doi.org/10.1108/jfep-04-2024-0095",
+        "https://doi.org/10.3390/systems13111041",
         "https://www.agrolink.com.br/noticias/credito-rural-deve-ficar-mais-seletivo-em-2027_521971.html"
       ],
       "evidence_publishers": [
-        "agrolink.com.br"
+        "agrolink.com.br",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2053,7 +2327,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1108/jfep-04-2024-0095",
+          "url": "https://doi.org/10.1108/jfep-04-2024-0095",
+          "title": "Assessment of rural credit in the Brazilian Amazon: role of the Northern Constitutional Financing Fund in rural development",
+          "year": 2025,
+          "venue": "Journal of Financial Economic Policy",
+          "cited_by": 4,
+          "term_overlap": 3,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4407670449"
+        },
+        {
+          "doi": "10.3390/systems13111041",
+          "url": "https://doi.org/10.3390/systems13111041",
+          "title": "Sustainability-Related Rural Credit Policy Implementation and Effectiveness in Brazil",
+          "year": 2025,
+          "venue": "Systems",
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2079-8954/13/11/1041/pdf?version=1763564369",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4416363871"
+        },
+        {
+          "doi": "10.1093/ej/uez060",
+          "url": "https://doi.org/10.1093/ej/uez060",
+          "title": "The Effect of Rural Credit on Deforestation: Evidence from the Brazilian Amazon",
+          "year": 2019,
+          "venue": "The Economic Journal",
+          "cited_by": 248,
+          "term_overlap": 2,
+          "open_access": "https://academic.oup.com/ej/article-pdf/130/626/290/32924060/uez060.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2989787287"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fd8cbce79bcf73ac",
