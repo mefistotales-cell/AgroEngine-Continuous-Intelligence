@@ -31,6 +31,7 @@ on:
       - 'app/research_memory.py'
       - 'app/knowledge.py'
       - 'app/run_ledger.py'
+      - 'app/comparison/events.py'
       - 'config/knowledge_entries.json'
       - 'tests/test_research_memory.py'
       - 'app/research_scoring.py'
@@ -156,6 +157,7 @@ jobs:
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
+          python -m app.comparison.events pilot-output
           python -m app.comparison.faostat pilot-output --years 2022,2023
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json

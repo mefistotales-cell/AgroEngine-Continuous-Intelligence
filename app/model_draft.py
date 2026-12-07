@@ -48,23 +48,23 @@ def _post(url,body,headers,timeout=60):
     except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
-def claude(payload):
+def claude(payload,system=None):
     key=os.environ.get("ANTHROPIC_API_KEY")
     # Model girilmezse güncel Sonnet kullanılır (ANTHROPIC_MODEL ile değiştirilebilir).
     model=os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5"
     if not key:raise RuntimeError("Model credentials not configured")
     _announce("claude",model)
-    body={"model":model,"max_tokens":8000,"system":SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    body={"model":model,"max_tokens":8000,"system":system or SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     data=_post("https://api.anthropic.com/v1/messages",body,{"x-api-key":key,"anthropic-version":"2023-06-01"},timeout=150)
     if data.get("stop_reason")=="max_tokens":raise RuntimeError("Claude yanıtı çıktı sınırında kesildi")
     return _strip_fences("\n".join(x["text"] for x in data["content"] if x.get("type")=="text"))
 
-def gemini(payload):
+def gemini(payload,system=None):
     key=os.environ.get("GEMINI_API_KEY")
     if not key:raise RuntimeError("Gemini API key not configured")
     model=os.environ.get("GEMINI_MODEL") or gemini_default_model(key)
     _announce("gemini",model)
-    body={"systemInstruction":{"parts":[{"text":SYSTEM}]},
+    body={"systemInstruction":{"parts":[{"text":system or SYSTEM}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":16384}}
     data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=150)
@@ -129,13 +129,13 @@ def groq_default_model(key):
         raise RuntimeError(f"Groq model listesi alınamadı: {type(e).__name__}") from None
     return choose_groq_model(data.get("data",[]))
 
-def groq(payload):
+def groq(payload,system=None):
     key=os.environ.get("GROQ_API_KEY")
     if not key:raise RuntimeError("Groq API key not configured")
     model=os.environ.get("GROQ_MODEL") or groq_default_model(key)
     _announce("groq",model)
     body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
-          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
     url="https://api.groq.com/openai/v1/chat/completions"
     try:
@@ -171,7 +171,7 @@ def openrouter_free_model(key):
         raise RuntimeError(f"OpenRouter model listesi alınamadı: {type(e).__name__}") from None
     return choose_openrouter_free(data.get("data",[]))
 
-def openrouter(payload):
+def openrouter(payload,system=None):
     key=os.environ.get("OPENROUTER_API_KEY")
     if not key:raise RuntimeError("OpenRouter API key not configured")
     # Sıfır harcama: model girilmezse yalnızca fiyatı 0 olan modeller arasından seçilir
@@ -179,7 +179,7 @@ def openrouter(payload):
     model=os.environ.get("OPENROUTER_MODEL") or openrouter_free_model(key)
     _announce("openrouter",model)
     body={"model":model,"max_tokens":4000,"temperature":0.3,
-          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     headers={"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"}
     try:
         data=_post("https://openrouter.ai/api/v1/chat/completions",body|{"response_format":{"type":"json_object"}},headers,timeout=120)
@@ -190,7 +190,7 @@ def openrouter(payload):
     except (KeyError,IndexError,TypeError):
         raise RuntimeError("OpenRouter yanıtında metin yok") from None
 
-def ollama(payload):
+def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
     GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
     host=(os.environ.get("OLLAMA_HOST") or "https://ollama.com").rstrip("/")
@@ -201,7 +201,7 @@ def ollama(payload):
     model=os.environ.get("OLLAMA_MODEL") or ollama_default_model(host,headers)
     _announce("ollama",model)
     body={"model":model,"stream":False,"format":"json","options":{"temperature":0.3},
-          "messages":[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
     data=_post(host+"/api/chat",body,headers,timeout=150)
     try:
         return _strip_fences(data["message"]["content"] or "")
