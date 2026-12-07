@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 
 from app import model_draft as md
 
-DEFAULT_ORDER = ("claude", "gemini", "groq", "openrouter", "ollama")
-KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",),
+DEFAULT_ORDER = ("claude", "gemini", "groq", "sambanova", "openrouter", "ollama")
+KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST")}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
@@ -27,7 +27,7 @@ RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
 def providers():
-    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "openrouter": md.openrouter, "ollama": md.ollama}
+    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama}
 
 
 def order(env=None):

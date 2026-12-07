@@ -154,3 +154,19 @@ def test_claude_default_model(monkeypatch):
                         or {"content": [{"type": "text", "text": _json.dumps({"seo_title": "T", "draft": "D"})}]})
     md.claude({"x": 1})
     assert seen["body"]["model"] == "claude-sonnet-5-5"
+
+
+def test_sambanova_request(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    from app import model_router as r
+    monkeypatch.setenv("SAMBANOVA_API_KEY", "sk")
+    monkeypatch.setenv("SAMBANOVA_MODEL", "big-model")
+    seen = {}
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
+                        or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
+    assert _json.loads(md.sambanova({"x": 1}))["draft"] == "D"
+    assert seen["url"] == "https://api.sambanova.ai/v1/chat/completions" and seen["headers"]["Authorization"] == "Bearer sk"
+    for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "MODEL_ORDER", "MODEL_PROVIDER"):
+        monkeypatch.delenv(k, raising=False)
+    assert r.order()[0] == "sambanova"

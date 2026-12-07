@@ -171,6 +171,30 @@ def openrouter_free_model(key):
         raise RuntimeError(f"OpenRouter model listesi alınamadı: {type(e).__name__}") from None
     return choose_openrouter_free(data.get("data",[]))
 
+def sambanova_default_model(key):
+    req=urllib.request.Request("https://api.sambanova.ai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            data=json.loads(r.read(2_000_001))
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"SambaNova model listesi alınamadı: {type(e).__name__}") from None
+    models=[dict(m,context_window=m.get("context_window") or m.get("context_length")) for m in data.get("data",[])]
+    return choose_groq_model(models)
+
+def sambanova(payload,system=None):
+    """SambaNova Cloud (OpenAI uyumlu). SAMBANOVA_MODEL girilmezse en geniş bağlamlı metin modeli seçilir."""
+    key=os.environ.get("SAMBANOVA_API_KEY")
+    if not key:raise RuntimeError("SambaNova API key not configured")
+    model=os.environ.get("SAMBANOVA_MODEL") or sambanova_default_model(key)
+    _announce("sambanova",model)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post("https://api.sambanova.ai/v1/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=120)
+    try:
+        return _strip_fences(data["choices"][0]["message"]["content"] or "")
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("SambaNova yanıtında metin yok") from None
+
 def openrouter(payload,system=None):
     key=os.environ.get("OPENROUTER_API_KEY")
     if not key:raise RuntimeError("OpenRouter API key not configured")
@@ -230,11 +254,13 @@ def default_provider():
     if choice=="gemini":return gemini
     if choice=="groq":return groq
     if choice=="openrouter":return openrouter
+    if choice=="sambanova":return sambanova
     if choice=="ollama":return ollama
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, openrouter veya ollama olabilir")
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, sambanova, openrouter veya ollama olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
     if os.environ.get("GROQ_API_KEY"):return groq
+    if os.environ.get("SAMBANOVA_API_KEY"):return sambanova
     if os.environ.get("OPENROUTER_API_KEY"):return openrouter
     if os.environ.get("OLLAMA_API_KEY") or os.environ.get("OLLAMA_HOST"):return ollama
     return claude
