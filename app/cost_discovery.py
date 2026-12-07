@@ -513,6 +513,8 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         for sid in list(queues):
             if queues[sid]:
                 order.append(queues[sid].pop(0))
+    # ucuz belgeler (CSV, HTML) önce: ağır PDF'ler süre bütçesini tüketse de onlar kaybolmaz
+    order.sort(key=lambda sd: sd[1]["format"] in ("pdf", "xlsx"))
     results = []
     for spec, doc in order:
         entry = status[spec["id"]]
