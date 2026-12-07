@@ -52,7 +52,7 @@ def _post(url,body,headers,timeout=60):
 # çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir (her modelin ücretsiz kotası ayrıdır).
 EXHAUSTED={}
 ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
-                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|geçersiz JSON|yanıtında metin yok",re.I)
+                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 MAX_MODELS=4
 
@@ -316,6 +316,45 @@ def openrouter(payload,system=None):
         return _json_object(text,"openrouter",model)
     return _rotate("openrouter",models,attempt)
 
+# Mistral (Experiment planı, ücretsiz): saniyede 1 istek. Modeller sırayla denenir; testte kanıtlananlar
+# MISTRAL_PREFERRED ile öne alınabilir.
+MISTRAL_PREFERRED=("mistral-large-latest","mistral-medium-latest","mistral-small-latest")
+
+def _mistral_list(key):
+    req=urllib.request.Request("https://api.mistral.ai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            return json.loads(r.read(5_000_001)).get("data",[])
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"Mistral model listesi alınamadı: {type(e).__name__}") from None
+
+def choose_mistral_models(models,preferred=None):
+    """Sohbet yeteneği olan Mistral modelleri; tercih listesi önce, sonra '-latest' takma adları."""
+    ids=[m["id"] for m in models if (m.get("capabilities") or {}).get("completion_chat",True)
+         and not re.search(r"embed|moderation|ocr|codestral|voxtral|pixtral",m.get("id",""),re.I)]
+    if not ids:raise RuntimeError("Uygun Mistral modeli bulunamadı; MISTRAL_MODEL girin")
+    pref=list(preferred if preferred is not None else
+              [x.strip() for x in (os.environ.get("MISTRAL_PREFERRED") or "").split(",") if x.strip()] or MISTRAL_PREFERRED)
+    latest=sorted(i for i in ids if i.endswith("-latest") and i not in pref)
+    return [m for m in pref if m in ids]+latest
+
+def mistral(payload,system=None):
+    key=os.environ.get("MISTRAL_API_KEY")
+    if not key:raise RuntimeError("Mistral API key not configured")
+    models=[os.environ["MISTRAL_MODEL"]] if os.environ.get("MISTRAL_MODEL") else choose_mistral_models(_mistral_list(key))
+    headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
+    def attempt(model):
+        _announce("mistral",model)
+        body={"model":model,"max_tokens":4000,"temperature":0.3,"response_format":{"type":"json_object"},
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+        data=_post("https://api.mistral.ai/v1/chat/completions",body,headers,timeout=120)
+        try:
+            text=data["choices"][0]["message"]["content"] or ""
+        except (KeyError,IndexError,TypeError):
+            raise RuntimeError("Mistral yanıtında metin yok") from None
+        return _json_object(text,"mistral",model)
+    return _rotate("mistral",models,attempt)
+
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
     GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
@@ -358,10 +397,12 @@ def default_provider():
     if choice=="openrouter":return openrouter
     if choice=="sambanova":return sambanova
     if choice=="ollama":return ollama
-    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, sambanova, openrouter veya ollama olabilir")
+    if choice=="mistral":return mistral
+    if choice:raise RuntimeError("MODEL_PROVIDER yalnızca claude, gemini, groq, mistral, sambanova, openrouter veya ollama olabilir")
     if os.environ.get("ANTHROPIC_API_KEY"):return claude
     if os.environ.get("GEMINI_API_KEY"):return gemini
     if os.environ.get("GROQ_API_KEY"):return groq
+    if os.environ.get("MISTRAL_API_KEY"):return mistral
     if os.environ.get("SAMBANOVA_API_KEY"):return sambanova
     if os.environ.get("OPENROUTER_API_KEY"):return openrouter
     if os.environ.get("OLLAMA_API_KEY") or os.environ.get("OLLAMA_HOST"):return ollama

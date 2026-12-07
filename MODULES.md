@@ -73,3 +73,5 @@ Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC g�
 Model döndürme (`app/model_draft._rotate`): Groq, Gemini ve OpenRouter'da günlük kotası dolan, isteği büyük bulan ya da geçersiz JSON veren model çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir; Groq'ta dakikalık çıktı sınırına uyulur. Varsayılan sıra groq → openrouter; Claude yalnızca `CLAUDE_REVIEW=1` ile son denetimde. Gemini ve SambaNova geçici olarak devre dışı.
 
 `scripts/provider_eval.py` + `provider-check.yml` `eval` işi: Yapay zekâ görev başarısı testi. Her sağlayıcı/model için Türkçe taslak, uzun metinde bilgi bulma (~25 bin karakter), bilimsel yayın seçimi, sayıları değiştirmeden özetleme; JSON oranı, ortalama süre, hata türü (günlük kota, dakikalık sınır, istek büyük, geçersiz JSON, ödeme) ve yönlendiricinin otomatik geçişi ölçülür. Ücretlendirilebilir sağlayıcılar denenmez. Sonuç iş özetinde ve `provider-eval` artefaktında.
+
+Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu uç nokta; modeller sırayla denenir (`MISTRAL_PREFERRED`), varsayılan sırada Groq'tan sonra. Anahtar: `MISTRAL_API_KEY`.

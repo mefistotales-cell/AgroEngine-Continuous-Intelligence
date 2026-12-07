@@ -22,7 +22,8 @@ from app import model_draft as md
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
-DEFAULT_ORDER = ("groq", "openrouter", "claude")
+# Mistral (ücretsiz Experiment planı) Groq'tan sonra; anahtar yoksa atlanır.
+DEFAULT_ORDER = ("groq", "mistral", "openrouter", "claude")
 PAID = {"claude"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
@@ -50,7 +51,7 @@ def zero_spend(env=None):
     env = os.environ if env is None else env
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
-        "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST")}
+        "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",)}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -59,7 +60,7 @@ RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
 def providers():
-    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama}
+    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral}
 
 
 def order(env=None):

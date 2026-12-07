@@ -261,3 +261,31 @@ def test_openrouter_proven_model_first():
     orr = [{"id": "big/x:free", "pricing": zero, "context_length": 10**6, "architecture": arch},
            {"id": "nvidia/nemotron-3.5-super-vl:free", "pricing": zero, "context_length": 1000, "architecture": arch}]
     assert md.choose_openrouter_frees(orr)[0] == "nvidia/nemotron-3.5-super-vl:free"
+
+
+def test_mistral_request_and_model_choice(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    from app import model_router as r
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    models = [{"id": "mistral-embed", "capabilities": {"completion_chat": False}},
+              {"id": "mistral-small-latest", "capabilities": {"completion_chat": True}},
+              {"id": "mistral-large-latest", "capabilities": {"completion_chat": True}},
+              {"id": "open-mistral-nemo", "capabilities": {"completion_chat": True}},
+              {"id": "magistral-medium-latest", "capabilities": {"completion_chat": True}}]
+    assert md.choose_mistral_models(models) == ["mistral-large-latest", "mistral-small-latest", "magistral-medium-latest"]
+    monkeypatch.setenv("MISTRAL_API_KEY", "mk")
+    monkeypatch.delenv("MISTRAL_MODEL", raising=False)
+    monkeypatch.setattr(md, "_mistral_list", lambda key: models)
+    seen = []
+
+    def fake_post(url, body, headers, timeout=60):
+        seen.append(body["model"])
+        if body["model"] == "mistral-large-latest":
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 Invalid model: mistral-large-latest")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.mistral({"x": 1}))["draft"] == "D"
+    assert seen == ["mistral-large-latest", "mistral-small-latest"]
+    assert r.order({"MISTRAL_API_KEY": "k", "GROQ_API_KEY": "g"}) == ["groq", "mistral"]
