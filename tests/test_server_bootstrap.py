@@ -34,7 +34,8 @@ def test_workflow_manual_only_and_guarded():
 def test_no_secrets_or_addresses_in_repo_files():
     for text in (SCRIPT, WORKFLOW):
         assert "BEGIN OPENSSH PRIVATE KEY" not in text
-        assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", text)
+        # Sunucu adresi depoya yazılmaz; yalnızca yerel döngü adresi (127.0.0.1) serbesttir.
+        assert set(re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", text)) <= {"127.0.0.1"}
 
 
 def test_key_normalization_handles_crlf_and_joined_lines():
@@ -73,3 +74,17 @@ def test_deploy_pins_commit_and_records_service_start():
     block = SCRIPT[SCRIPT.index("deploy() {"):SCRIPT.index("status() {")]
     assert 'DEPLOY_REF:?' in block and "checkout --quiet --force FETCH_HEAD" in block
     assert "service-start" in block and "useradd --system" in block
+
+
+def test_searxng_local_only_and_verified():
+    compose = (ROOT / "deploy/searxng/compose.yaml").read_text(encoding="utf-8")
+    ports = re.findall(r'^\s+- "([^"]+)"$', compose.split("ports:")[1].split("volumes:")[0], re.M)
+    assert ports == ["127.0.0.1:8888:8080"]  # Docker ufw'yu atlar: dışarıya açık port olmamalı
+    assert "mem_limit" in compose and "no-new-privileges:true" in compose and "cap_drop" in compose
+    settings = (ROOT / "deploy/searxng/settings.yml").read_text(encoding="utf-8")
+    assert "__AGROENGINE_SECRET__" in settings and "json" in settings and "limiter: false" in settings
+    services = SCRIPT[SCRIPT.index("services() {"):SCRIPT.index("status() {")]
+    # Sıra: açık port denetimi ve deneme araması; başarısızlıkta kapsayıcı durdurulur.
+    assert services.index("up -d") < services.index("searx_exposed") < services.index("format=json")
+    assert services.count("searx_stop") >= 2 and "scrapy version" in services
+    assert "services) services ;;" in SCRIPT and "services" in WORKFLOW

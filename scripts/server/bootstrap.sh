@@ -6,6 +6,7 @@
 #   disable-password — şifreyle girişi kapatır (yalnızca anahtarla bağlanıldığı doğrulandıktan sonra)
 #   prune-ports      — güvenlik duvarında SSH portu, 80 ve 443 dışındaki izinleri kaldırır
 #   deploy           — AgroEngine'i DEPLOY_REF (commit) ile /opt/agroengine'e kurar, 4 saatlik systemd zamanlayıcısını açar
+#   services         — V10-C: SearXNG (Docker, yalnızca 127.0.0.1:8888) ve Scrapy; deploy'dan sonra çalışır, doğrular
 #   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
@@ -32,6 +33,8 @@ check() {
   (command -v docker >/dev/null && docker --version && docker compose version) || echo "Docker kurulu değil"
   say "SSH ayarı (etkin değerler)"
   sshd -T 2>/dev/null | grep -Ei '^(port|passwordauthentication|permitrootlogin|pubkeyauthentication) ' || true
+  say "Kapsayıcılar"
+  (command -v docker >/dev/null && docker ps --format '{{.Names}} {{.Status}} {{.Ports}}') || true
   say "Dinlenen portlar"
   ss -tlnp | awk 'NR==1 || /LISTEN/' | head -20
 }
@@ -135,6 +138,9 @@ deploy() {
   say "Python ortamı"
   [ -x /opt/agroengine/venv/bin/python ] || python3 -m venv /opt/agroengine/venv
   /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements.txt
+  if [ -f /opt/agroengine/app/requirements-server.txt ]; then
+    /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements-server.txt
+  fi
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then
@@ -154,6 +160,70 @@ deploy() {
   status
 }
 
+SEARX_DIR=/etc/agroengine/searxng
+SEARX_COMPOSE=/opt/agroengine/app/deploy/searxng/compose.yaml
+SEARX_URL="http://127.0.0.1:8888"
+
+searx_stop() { docker compose -f "$SEARX_COMPOSE" down || true; }
+
+searx_exposed() {
+  # 8888 yalnızca 127.0.0.1'de dinlenmeli; başka adreste dinleniyorsa açık sayılır.
+  ss -tlnH 'sport = :8888' | awk '{print $4}' | grep -vqE '^127\.0\.0\.1:8888$'
+}
+
+services() {
+  [ -f "$SEARX_COMPOSE" ] || { echo "HATA: kod kurulu değil; önce deploy adımını çalıştırın." >&2; exit 1; }
+  command -v docker >/dev/null || { echo "HATA: Docker kurulu değil; önce harden adımını çalıştırın." >&2; exit 1; }
+
+  say "SearXNG ayarları (gizli anahtar sunucuda üretilir, var olan korunur)"
+  install -d -m 755 "$SEARX_DIR"
+  secret=""
+  if [ -f "$SEARX_DIR/settings.yml" ]; then
+    secret=$(sed -n 's/^  secret_key: "\([0-9a-f]\{64\}\)".*/\1/p' "$SEARX_DIR/settings.yml" | head -1)
+  fi
+  [ -n "$secret" ] || secret=$(openssl rand -hex 32)
+  sed "s/__AGROENGINE_SECRET__/$secret/" /opt/agroengine/app/deploy/searxng/settings.yml > "$SEARX_DIR/settings.yml.new"
+  if grep -q "__AGROENGINE_SECRET__" "$SEARX_DIR/settings.yml.new"; then echo "HATA: gizli anahtar yazılamadı" >&2; exit 1; fi
+  mv "$SEARX_DIR/settings.yml.new" "$SEARX_DIR/settings.yml"
+  chmod 644 "$SEARX_DIR/settings.yml"
+
+  say "SearXNG kapsayıcısı (yalnızca 127.0.0.1:8888)"
+  docker compose -f "$SEARX_COMPOSE" config --quiet
+  docker compose -f "$SEARX_COMPOSE" pull --quiet
+  docker compose -f "$SEARX_COMPOSE" up -d --remove-orphans
+  docker image inspect --format 'imaj: {{index .RepoDigests 0}}' "$(docker inspect --format '{{.Image}}' agroengine-searxng)"
+
+  say "Doğrulama: dışarıya açık port yok"
+  sleep 3
+  if searx_exposed; then
+    echo "HATA: SearXNG 127.0.0.1 dışında dinliyor; durduruldu." >&2
+    searx_stop; exit 1
+  fi
+  ss -tlnH 'sport = :8888'
+
+  say "Doğrulama: deneme araması (JSON)"
+  ok=""
+  for _ in $(seq 1 30); do
+    if out=$(curl -fsS --max-time 20 "$SEARX_URL/search?q=wheat+yield&format=json" 2>/dev/null); then
+      n=$(printf '%s' "$out" | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("results", [])))' 2>/dev/null || echo 0)
+      if [ "${n:-0}" -gt 0 ]; then ok=1; echo "deneme araması: $n sonuç"; break; fi
+    fi
+    sleep 4
+  done
+  if [ -z "$ok" ]; then
+    echo "HATA: SearXNG deneme araması sonuç vermedi; günlük:" >&2
+    docker logs --tail 40 agroengine-searxng >&2 || true
+    searx_stop; exit 1
+  fi
+
+  say "Scrapy (sunucu sanal ortamı)"
+  /opt/agroengine/venv/bin/scrapy version || { echo "HATA: Scrapy kurulu değil; deploy adımını yeniden çalıştırın." >&2; exit 1; }
+
+  say "Kaynak kullanımı"
+  docker stats --no-stream --format '{{.Name}} bellek={{.MemUsage}} işlemci={{.CPUPerc}}' agroengine-searxng
+  free -m
+}
+
 status() {
   say "Zamanlayıcı"
   systemctl list-timers agroengine-cycle.timer --no-pager || true
@@ -166,6 +236,19 @@ status() {
   say "Son çalışmanın adımları"
   last=$(find /var/lib/agroengine/runs -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | tail -1 || true)
   if [ -n "$last" ]; then echo "$last"; cat "$last/steps.txt" 2>/dev/null || echo "çalışma sürüyor"; fi
+  say "SearXNG"
+  if command -v docker >/dev/null && docker inspect agroengine-searxng >/dev/null 2>&1; then
+    docker inspect --format 'durum={{.State.Status}} yeniden başlama={{.RestartCount}} başlangıç={{.State.StartedAt}}' agroengine-searxng
+    if searx_exposed; then echo "UYARI: 127.0.0.1 dışında dinliyor"; else echo "yalnızca 127.0.0.1:8888"; fi
+  else
+    echo "kurulu değil (services adımı)"
+  fi
+  say "Türkiye karşılığı araması (son çalışma)"
+  if [ -n "$last" ] && [ -f "$last/pilot-output/turkey-search.json" ]; then
+    python3 /opt/agroengine/app/app/turkey_search.py --summary "$last/pilot-output/turkey-search.json"
+  else
+    echo "henüz yok"
+  fi
 }
 
 case "$STEP" in
@@ -174,6 +257,7 @@ case "$STEP" in
   disable-password) disable_password ;;
   prune-ports) prune_ports ;;
   deploy) deploy ;;
+  services) services ;;
   status) status ;;
-  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | status)" >&2; exit 2 ;;
+  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac

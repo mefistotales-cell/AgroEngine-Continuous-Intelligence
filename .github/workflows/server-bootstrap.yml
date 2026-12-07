@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | status'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, status]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -22,6 +22,7 @@ on:
       - '.github/workflows/server-bootstrap.yml'
       - 'scripts/server/**'
       - 'deploy/systemd/**'
+      - 'deploy/searxng/**'
 permissions:
   contents: read
 concurrency:

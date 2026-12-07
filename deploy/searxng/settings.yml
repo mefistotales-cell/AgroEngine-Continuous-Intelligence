@@ -1,0 +1,19 @@
+# SearXNG ayarları (şablon). Gizli anahtar sunucuda üretilir ve korunur; bu dosyada gerçek anahtar yoktur.
+use_default_settings: true
+general:
+  instance_name: "AgroEngine"
+  enable_metrics: false
+server:
+  secret_key: "__AGROENGINE_SECRET__"
+  limiter: false          # yalnızca 127.0.0.1'den erişilir; dışarıya açık değil
+  image_proxy: false
+  public_instance: false
+search:
+  safe_search: 0
+  default_lang: "auto"
+  formats:
+    - html
+    - json
+outgoing:
+  request_timeout: 6.0
+  max_request_timeout: 12.0

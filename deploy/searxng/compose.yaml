@@ -1,0 +1,29 @@
+# SearXNG (çok dilli meta arama) — AgroEngine sunucusu, V10-C.
+# Yalnızca 127.0.0.1'e bağlanır: Docker yayınladığı portlarda ufw'yu atladığı için dışarıya açık port YOK.
+# Kurulum ve doğrulama: scripts/server/bootstrap.sh → services adımı.
+services:
+  searxng:
+    image: ${SEARXNG_IMAGE:-docker.io/searxng/searxng:latest}
+    container_name: agroengine-searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - /etc/agroengine/searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://127.0.0.1:8888/
+    mem_limit: 512m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"

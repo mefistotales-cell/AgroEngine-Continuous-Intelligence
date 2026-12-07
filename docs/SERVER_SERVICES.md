@@ -1,0 +1,18 @@
+# Sunucu servisleri (V10-C başlangıcı)
+
+Sürekli çalışan, yapay zekâdan bağımsız servisler Hetzner sunucusunda Docker ile çalışır. GitHub Actions düzeni aynen sürer; sunucu paralel çalışır.
+
+## SearXNG (çok dilli meta arama)
+- `deploy/searxng/compose.yaml`: tek kapsayıcı (`agroengine-searxng`), **yalnızca `127.0.0.1:8888`**. Docker yayınladığı portlarda ufw'yu atladığı için dışarıya açık port yoktur. 512 MB bellek, 1 işlemci sınırı; yetkiler düşürülür (`cap_drop: ALL`, `no-new-privileges`); günlük 3×1 MB ile sınırlı.
+- `deploy/searxng/settings.yml`: şablon. Gizli anahtar sunucuda `openssl rand -hex 32` ile üretilir, `/etc/agroengine/searxng/settings.yml`'de durur ve sonraki kurulumlarda korunur; depoda gerçek anahtar yoktur. Sınırlayıcı kapalıdır (dışarıya açık değil), JSON çıktısı açıktır.
+- Kurulum: **Server bootstrap → `deploy`, ardından `services`**. `services` adımı sırayla: ayarları yazar, imajı çeker, kapsayıcıyı başlatır, imaj özetini yazdırır, **127.0.0.1 dışında dinleniyorsa kapsayıcıyı durdurup hata verir**, deneme araması (JSON, en az bir sonuç) yapar; sonuç yoksa günlüğü yazdırıp kapsayıcıyı durdurur.
+- `status` adımı kapsayıcı durumunu, yeniden başlama sayısını, yalnızca yerel dinlediğini ve son Türkiye karşılığı aramasının özetini gösterir.
+
+## Türkiye karşılığı araması (`app/turkey_search.py`)
+- Sunucu döngüsünde, eksik tespitinden sonra: "Türkiye karşılığı bulunamadı" denen açık dünya gelişmeleri (en çok 12, Çukurova önceliği önce) için ürün + konu + "Türkiye" ifadesiyle Türkçe arama yapılır. Sonuçlar `.tr` alan adları önce, alan adı başına bir sonuç, en çok 5.
+- Sonuçlar **kanıt değildir**: editörün inceleyeceği olası karşılıklardır; eksik kaydı ve güven değişmez.
+- SearXNG erişilemezse durum `unavailable` olur ve adım başarısız sayılır (kalp atışında `degraded`); boş sonuç "karşılık yok" diye raporlanmaz. SearXNG kurulmadıysa adım atlanır ve `steps.txt`'ye yazılır.
+
+## Scrapy
+- `requirements-server.txt` ile yalnızca sunucu sanal ortamına kurulur (`deploy`); `services` adımı `scrapy version` ile doğrular.
+- Sonraki adım: RSS/Atom ile okunamayan kaynaklar için sistematik tarama (robots.txt'e uyar, hız sınırlı).
