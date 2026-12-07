@@ -42,3 +42,6 @@ Denetimden geçen her taslak `taslak-inceleme` etiketli bir issue olarak açıl�
 
 ## Ücretsiz öncelikli sıra (7 Aralık 2026)
 Varsayılan sıra: Groq → Gemini → OpenRouter (ücretsiz model) → SambaNova → Claude → Ollama. Claude (ücretli) yalnızca ücretsizler başarısız olursa ve günlük bütçe içinde çağrılır; varsayılan bütçe günde 10 çağrı (`MODEL_DAILY_LIMITS=claude=N` ile değiştirilir). Bağımsız denetim her zaman yazandan farklı sağlayıcıyla yapılır.
+
+## Görsel adayları (`app/image_check.py`)
+Taslak zincirinden sonra her taslak için Openverse'te ürün/konu terimiyle arama yapılır. Her aday ayrıntı uç noktasından yeniden okunur ve şu kurallarla denetlenir: yalnızca cc0, pdm, by, by-sa (NC ve ND reddedilir); arama ve ayrıntı lisansı aynı; lisans bağlantısı creativecommons.org; by/by-sa için yazar ve atıf metni; `mature` işaretli değil; başlık ya da etiketlerde konu terimi (bağlam). Kişi içerebilecek görseller ve düşük çözünürlük not olarak işaretlenir. Uygun adaylar taslak issue'sunda "Görsel adayları" bölümünde atıf metniyle listelenir. Her görsel "temsili görsel — haberdeki olayı göstermez" etiketi taşır. İndirme ve yayın yoktur; kullanım editör onayına bağlıdır.
