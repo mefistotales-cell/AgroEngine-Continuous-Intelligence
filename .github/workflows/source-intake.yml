@@ -95,6 +95,10 @@ jobs:
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      issues: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -157,6 +161,8 @@ jobs:
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           MODEL_USAGE_DB: pilot-output/research.duckdb
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
+          # Yalnızca okuma: taslak issue'larındaki editör kararları (iş izni issues: read).
+          GH_TOKEN: ${{ github.token }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.events pilot-output
@@ -164,6 +170,7 @@ jobs:
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           python -m app.comparison.science pilot-output
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb
           python -m app.run_ledger pilot-output

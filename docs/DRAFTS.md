@@ -42,3 +42,6 @@ Denetimden geçen her taslak `taslak-inceleme` etiketli bir issue olarak açıl�
 
 ## Ücretsiz öncelikli sıra (7 Aralık 2026)
 Varsayılan sıra: Groq → Gemini → OpenRouter (ücretsiz model) → SambaNova → Claude → Ollama. Claude (ücretli) yalnızca ücretsizler başarısız olursa ve günlük bütçe içinde çağrılır; varsayılan bütçe günde 10 çağrı (`MODEL_DAILY_LIMITS=claude=N` ile değiştirilir). Bağımsız denetim her zaman yazandan farklı sağlayıcıyla yapılır.
+
+## Editör geri bildirimi (`app/comparison/editor_feedback.py`)
+Taslak issue'larındaki (`taslak-inceleme`) yorumlar her çalışmada yalnızca okunur. Yorumun ilk satırı karardır: `onay`, `düzelt: <ne değişmeli>`, `ret: <neden>`. Yalnızca depo sahibi, üyesi ya da katkıcısının yorumu sayılır; botlar ve dış kişiler yok sayılır; bir issue'da son onay/ret kararı geçerlidir, düzeltmelerin hepsi tutulur. Kararlar kalıcı hafızaya `recommendation_outcome` (onay/ret) ve `editor_correction` (düzeltme) olarak `origin=editor` ile yazılır ve sonraki taslaklarda `prior_knowledge` içinde modele verilir. Onay yayın anlamına gelmez; hiçbir şey yayımlanmaz ve issue'ya yazılmaz.
