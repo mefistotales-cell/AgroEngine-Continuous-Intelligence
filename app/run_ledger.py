@@ -24,6 +24,7 @@ def summarize(output):
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else {}
     intake, gaps, drafts = load("source-intake.json"), load("gaps-report.json"), load("drafts-report.json")
     knowledge, comparison = load("knowledge-report.json"), load("comparison-report.json")
+    science = load("science-report.json")
     sources = intake.get("sources", [])
     failed = sorted(s["name"] for s in sources if s.get("status") != "ok")
     open_gaps = [g for g in gaps.get("gaps", []) if g.get("status") == "open"]
@@ -38,6 +39,7 @@ def summarize(output):
         "open_gaps": len(open_gaps),
         "developments": sum(g.get("type") == "practice_absent" for g in open_gaps),
         "developments_multi_publisher": sum(g.get("type") == "practice_absent" and g.get("evidence_domains", 0) >= 2 for g in open_gaps),
+        "science": {k: science.get(k) for k in ("checked", "with_papers", "papers")} if science else None,
         "drafts": {s: sum(i["status"] == s for i in items) for s in sorted({i["status"] for i in items})},
         "model_usage": drafts.get("model_usage", {}),
         "publish_enabled": False,
