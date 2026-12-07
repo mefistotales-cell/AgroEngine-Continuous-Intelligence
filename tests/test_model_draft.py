@@ -131,9 +131,12 @@ def test_ollama_request(monkeypatch):
                         or {"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}})
     assert _json.loads(md.ollama({"x": 1}))["draft"] == "D"
     assert seen["url"] == "https://ollama.com/api/chat" and seen["body"]["format"] == "json" and not seen["body"]["stream"]
-    monkeypatch.setenv("OLLAMA_HOST", "http://localhost:11434")
+    monkeypatch.setenv("OLLAMA_HOST", "http://ornek.example:11434")
     with pytest.raises(RuntimeError):
-        md.ollama({"x": 1})
+        md.ollama({"x": 1})  # uzak http reddedilir
+    monkeypatch.setenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+    assert _json.loads(md.ollama({"x": 1}))["draft"] == "D"  # yerel http kabul edilir
+    assert seen["url"] == "http://127.0.0.1:11434/api/chat"
 
 
 def test_json_extracted_from_wrapped_text():

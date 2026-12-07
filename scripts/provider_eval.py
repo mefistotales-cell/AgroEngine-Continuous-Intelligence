@@ -8,7 +8,8 @@ Görevler (hepsi JSON yanıt ister; geçerli JSON her görevde ayrıca ölçül�
 Ölçümler: başarı, yanıt süresi, hata türü (kota, istek büyük, geçersiz JSON, diğer).
 Ayrıca yönlendiricinin başarısız modelden çalışana geçişi uçtan uca bir kez denenir.
 
-Ücretlendirilebilir sağlayıcılar (Claude, SambaNova, Ollama) yalnızca EVAL_INCLUDE_BILLABLE=1 ile denenir.
+Ücretlendirilebilir sağlayıcılar (Claude, SambaNova, Ollama bulut) yalnızca EVAL_INCLUDE_BILLABLE=1 ile denenir;
+yerel Ollama (OLLAMA_HOST=http://127.0.0.1:11434) ücretsizdir ve denenir.
 Çıktı: provider-eval.json ve provider-eval.md. Yayın yok.
 """
 import argparse
@@ -210,7 +211,7 @@ def main(argv=None):
     env = dict(os.environ) | {"MODEL_ORDER": ",".join(router.KEYS)}
     billable_ok = os.environ.get("EVAL_INCLUDE_BILLABLE") == "1"
     candidates = [p for p in router.KEYS if any(env.get(k) for k in router.KEYS[p])]
-    providers = [p for p in candidates if billable_ok or p not in router.BILLABLE]
+    providers = [p for p in candidates if billable_ok or p not in router.billable()]
     results = evaluate(providers, a.models_per_provider, a.pause)
     fb = fallback_check([p for p in router.order() if p in providers])
     out = Path(a.out)

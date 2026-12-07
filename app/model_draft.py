@@ -355,19 +355,24 @@ def mistral(payload,system=None):
         return _json_object(text,"mistral",model)
     return _rotate("mistral",models,attempt)
 
+LOCAL_OLLAMA=re.compile(r"^http://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$")
+
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
     GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
     host=(os.environ.get("OLLAMA_HOST") or "https://ollama.com").rstrip("/")
     key=os.environ.get("OLLAMA_API_KEY")
-    if not host.startswith("https://"):raise RuntimeError("OLLAMA_HOST https ile başlamalı")
+    # Yerel (aynı makinedeki) Ollama için http'ye izin verilir; uzak sunucu https olmalı.
+    if not (host.startswith("https://") or LOCAL_OLLAMA.match(host)):
+        raise RuntimeError("OLLAMA_HOST https ile başlamalı (yerel için http://127.0.0.1:PORT)")
     if not key and host=="https://ollama.com":raise RuntimeError("Ollama API key not configured")
     headers={"Authorization":"Bearer "+key} if key else {}
     model=os.environ.get("OLLAMA_MODEL") or ollama_default_model(host,headers)
     _announce("ollama",model)
     body={"model":model,"stream":False,"format":"json","options":{"temperature":0.3},
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
-    data=_post(host+"/api/chat",body,headers,timeout=150)
+    # Yerel CPU modeli yavaş olabilir: süre OLLAMA_TIMEOUT ile ayarlanır (varsayılan 300 sn).
+    data=_post(host+"/api/chat",body,headers,timeout=int(os.environ.get("OLLAMA_TIMEOUT") or 300))
     try:
         return _strip_fences(data["message"]["content"] or "")
     except (KeyError,TypeError):

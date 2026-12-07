@@ -100,6 +100,45 @@ EOF
   sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin) '
 }
 
+OLLAMA_PULL="${OLLAMA_PULL:-qwen3.5:2b}"
+
+ollama_setup() {
+  say "Ollama kurulumu (resmî betik, ollama.com)"
+  if ! command -v ollama >/dev/null; then
+    curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh
+    sh /tmp/ollama-install.sh
+    rm -f /tmp/ollama-install.sh
+  fi
+  say "Ollama: yalnızca yerel erişim, tek model, bellek sınırı"
+  install -d /etc/systemd/system/ollama.service.d
+  cat >/etc/systemd/system/ollama.service.d/agroengine.conf <<'EOF2'
+[Service]
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Environment=OLLAMA_KEEP_ALIVE=5m
+Environment=OLLAMA_MAX_LOADED_MODELS=1
+Environment=OLLAMA_NUM_PARALLEL=1
+MemoryMax=2600M
+EOF2
+  systemctl daemon-reload
+  systemctl enable ollama
+  systemctl restart ollama
+  for _ in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version >/dev/null && break; sleep 2; done
+  say "Model: $OLLAMA_PULL"
+  ollama pull "$OLLAMA_PULL"
+  ollama list
+  say "Dinleme (127.0.0.1 olmalı)"
+  ss -tlnp | grep 11434 || true
+  free -m
+}
+
+ollama_eval() {
+  say "Görev başarısı testi: yerel Ollama ($OLLAMA_PULL)"
+  cd /opt/agroengine/app
+  OLLAMA_HOST=http://127.0.0.1:11434 OLLAMA_MODEL="$OLLAMA_PULL" OLLAMA_TIMEOUT=600 MODEL_ORDER=ollama \
+    /opt/agroengine/venv/bin/python scripts/provider_eval.py --models-per-provider 1 --out /tmp --pause 1
+  free -m
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;

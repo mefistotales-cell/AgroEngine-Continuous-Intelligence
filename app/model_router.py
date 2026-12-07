@@ -46,6 +46,14 @@ def review_order(env=None):
     return [REVIEWER] + [n for n in free if n != REVIEWER]
 
 
+def billable(env=None):
+    """Ücretlendirilebilir sağlayıcılar. Aynı makinedeki yerel Ollama (127.0.0.1) ücretsizdir."""
+    env = os.environ if env is None else env
+    if md.LOCAL_OLLAMA.match((env.get("OLLAMA_HOST") or "").rstrip("/")):
+        return BILLABLE - {"ollama"}
+    return BILLABLE
+
+
 def zero_spend(env=None):
     """Kesin sıfır API harcaması: varsayılan AÇIK. Yalnızca ZERO_SPEND=0 ile kapatılır (bütçeli Claude yedeği)."""
     env = os.environ if env is None else env
@@ -77,7 +85,7 @@ def order(env=None):
             raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(KEYS) + " olabilir")
         names = [first] + [n for n in names if n != first]
     if zero_spend(env):
-        names = [n for n in names if n not in BILLABLE]
+        names = [n for n in names if n not in billable(env)]
     return [n for n in names if any(env.get(k) for k in KEYS[n])]
 
 

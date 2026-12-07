@@ -134,3 +134,10 @@ def test_ollama_not_in_default_order_but_selectable(monkeypatch):
     assert mr.order(env) == ["groq"]
     assert mr.order(env | {"MODEL_PROVIDER": "ollama"})[0] == "ollama"
     assert mr.order(env | {"MODEL_ORDER": "ollama,groq"}) == ["ollama", "groq"]
+
+
+def test_local_ollama_is_free_cloud_is_billable():
+    assert "ollama" in r.billable({"OLLAMA_API_KEY": "k"})
+    assert "ollama" not in r.billable({"OLLAMA_HOST": "http://127.0.0.1:11434"})
+    assert r.order({"OLLAMA_HOST": "http://127.0.0.1:11434", "MODEL_ORDER": "ollama"}) == ["ollama"]
+    assert r.order({"OLLAMA_API_KEY": "k", "MODEL_ORDER": "ollama"}) == []
