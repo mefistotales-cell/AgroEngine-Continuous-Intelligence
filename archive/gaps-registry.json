@@ -38,7 +38,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": false,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -47,7 +47,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "eb074ed9c67a8cb8",
@@ -79,7 +81,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": false,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -87,7 +89,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "6500564cb7308b64",
@@ -250,7 +254,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": false,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -259,7 +263,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "6eb8f8b6d6911011",
@@ -428,13 +434,87 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": false,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "USDA Exports: China buys more soybeans",
         "How to rotate back to soybeans after red crown rot",
         "Timing is everything when rolling emerged soybeans | Soybean School"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "033f344de45cc8fb",
+      "type": "practice_absent",
+      "title": "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/"
+      ],
+      "evidence_publishers": [
+        "cimmyt.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/",
+      "development_title": "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "053f310590be999b",
+      "type": "practice_absent",
+      "title": "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.aatf-africa.org/farmers-testify-to-tela-maizes-yield-advantage-at-eating-is-believing-event-in-zaria/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/farmers-testify-to-tela-maizes-yield-advantage-at-eating-is-believing-event-in-zaria/",
+      "development_title": "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -462,7 +542,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -470,7 +550,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "0f3f08836a7d40d3",
@@ -494,7 +576,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -502,7 +584,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "10cf5b0441945a2c",
@@ -526,11 +610,49 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "120d6666edf4cd5c",
+      "type": "practice_absent",
+      "title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/"
+      ],
+      "evidence_publishers": [
+        "namc.co.za"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/",
+      "development_title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH",
+      "development_region": "Afrika",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -558,11 +680,85 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "Sindicato de Produtores Rurais de Petrolina (SPR) recebe visita de missão da Embrapa Uva e Vinho"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "133b872a8ff88f69",
+      "type": "practice_absent",
+      "title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/for-nigerian-farmers-hybrid-tela-maize-isnt-just-better-seed-its-a-better-life/",
+      "development_title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "1903d7a87452e7e6",
+      "type": "practice_absent",
+      "title": "USDA Exports: China buys more soybeans — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/marketing/flash-sales"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/marketing/flash-sales",
+      "development_title": "USDA Exports: China buys more soybeans",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "USDA Exports: China buys more soybeans"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -592,7 +788,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -601,7 +797,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "236edaba7bcb8ff8",
@@ -653,6 +851,78 @@
         }
       ],
       "first_seen": "2026-12-06",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "23ce8e109e9996bc",
+      "type": "practice_absent",
+      "title": "Sindicato de Produtores Rurais de Petrolina (SPR) recebe visita de missão da Embrapa Uva e Vinho — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/sindicato-de-produtores-rurais-de-petrolina--spr--recebe-visita-de-missao-da-embrapa-uva-e-vinho_521943.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/sindicato-de-produtores-rurais-de-petrolina--spr--recebe-visita-de-missao-da-embrapa-uva-e-vinho_521943.html",
+      "development_title": "Sindicato de Produtores Rurais de Petrolina (SPR) recebe visita de missão da Embrapa Uva e Vinho",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Sindicato de Produtores Rurais de Petrolina (SPR) recebe visita de missão da Embrapa Uva e Vinho"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "2672a0c0d0e40dc8",
+      "type": "practice_absent",
+      "title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/"
+      ],
+      "evidence_publishers": [
+        "beefpoint.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
+      "development_title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
     },
     {
@@ -722,6 +992,78 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "29452444b594a204",
+      "type": "practice_absent",
+      "title": "Scientists grow potatoes in simulated Moon soil with remarkable results — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.sciencedaily.com/releases/2026/12/261201005903.htm"
+      ],
+      "evidence_publishers": [
+        "sciencedaily.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm",
+      "development_title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Scientists grow potatoes in simulated Moon soil with remarkable results"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "45e41d3a2d7547fb",
+      "type": "practice_absent",
+      "title": "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.cimmyt.org/blogs/from-zinc-rich-wheat-varieties-to-healthier-diets-strengthening-nepals-biofortified-wheat-value-chain/"
+      ],
+      "evidence_publishers": [
+        "cimmyt.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.cimmyt.org/blogs/from-zinc-rich-wheat-varieties-to-healthier-diets-strengthening-nepals-biofortified-wheat-value-chain/",
+      "development_title": "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "532efe085e192caf",
       "type": "practice_absent",
       "title": "Dünyada crops konusunda barley, wheat gelişmesi; Türkiye karşılığı bulunamadı",
@@ -744,11 +1086,304 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "La producción española de cereales ha bajado más de un 30% en 2026, en especial en cebada y trigo duro, según las estimaciones de Cooperativas"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "5348524e31c3bbfa",
+      "type": "practice_absent",
+      "title": "How PBR Cowpea and TELA Maize Are Easing Hunger and Poverty in West Africa — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.aatf-africa.org/how-pbr-cowpea-and-tela-maize-are-easing-hunger-and-poverty-in-west-africa/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/how-pbr-cowpea-and-tela-maize-are-easing-hunger-and-poverty-in-west-africa/",
+      "development_title": "How PBR Cowpea and TELA Maize Are Easing Hunger and Poverty in West Africa",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "How PBR Cowpea and TELA Maize Are Easing Hunger and Poverty in West Africa"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "595aa1af5b79dfdd",
+      "type": "practice_absent",
+      "title": "Rindes que superan hasta 40% al promedio histórico y lotes de 50 quintales: en qué provincia la cosecha de trigo sorprende pese a la demora — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "cattle",
+        "wheat"
+      ],
+      "evidence": [
+        "https://news.agrofy.com.ar/noticia/217117/rindes-superan-40-promedio-historico-lotes-50-quintales-provincia-cosecha-trigo-sorprende-pese-demor"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://news.agrofy.com.ar/noticia/217117/rindes-superan-40-promedio-historico-lotes-50-quintales-provincia-cosecha-trigo-sorprende-pese-demor",
+      "development_title": "Rindes que superan hasta 40% al promedio histórico y lotes de 50 quintales: en qué provincia la cosecha de trigo sorprende pese a la demora",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Rindes que superan hasta 40% al promedio histórico y lotes de 50 quintales: en qué provincia la cosecha de trigo sorprende pese a la demora"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "5d7c26539e6d2851",
+      "type": "practice_absent",
+      "title": "FAO Food Price Index declines in November, led by maize and sugar prices — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en",
+      "development_title": "FAO Food Price Index declines in November, led by maize and sugar prices",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "FAO Food Price Index declines in November, led by maize and sugar prices"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "67b967853778f7f6",
+      "type": "practice_absent",
+      "title": "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2 — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy",
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.realagriculture.com/2026/12/yellow-wheat-worries-cover-crops-that-save-water-ip-soybean-economics-wheat-petes-word-dec-2/"
+      ],
+      "evidence_publishers": [
+        "realagriculture.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.realagriculture.com/2026/12/yellow-wheat-worries-cover-crops-that-save-water-ip-soybean-economics-wheat-petes-word-dec-2/",
+      "development_title": "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2",
+      "development_region": "Kanada",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "690014ec1a997d8c",
+      "type": "practice_absent",
+      "title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/"
+      ],
+      "evidence_publishers": [
+        "jic.ac.uk"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/",
+      "development_title": "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-27",
+      "world_titles": [
+        "Application for Field Trial of Genetically Modified Organism: Improving grain weight and yield potential in wheat"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "6a0ddaf7ff638e62",
+      "type": "practice_absent",
+      "title": "Who wants to be a part of the Canadian National Wheat Cluster? — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/"
+      ],
+      "evidence_publishers": [
+        "realagriculture.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/",
+      "development_title": "Who wants to be a part of the Canadian National Wheat Cluster?",
+      "development_region": "Kanada",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Who wants to be a part of the Canadian National Wheat Cluster?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "6f2c912fe8e47633",
+      "type": "practice_absent",
+      "title": "La producción española de cereales ha bajado más de un 30% en 2026, en especial en cebada y trigo duro, según las estimaciones de Cooperativas — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "barley",
+        "wheat"
+      ],
+      "evidence": [
+        "https://agroinformacion.com/la-produccion-espanola-de-cereales-ha-bajado-mas-de-un-30-en-2026-en-especial-en-cebada-y-trigo-duro-segun-las-estimaciones-de-cooperativas/"
+      ],
+      "evidence_publishers": [
+        "agroinformacion.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://agroinformacion.com/la-produccion-espanola-de-cereales-ha-bajado-mas-de-un-30-en-2026-en-especial-en-cebada-y-trigo-duro-segun-las-estimaciones-de-cooperativas/",
+      "development_title": "La producción española de cereales ha bajado más de un 30% en 2026, en especial en cebada y trigo duro, según las estimaciones de Cooperativas",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-06",
+      "world_titles": [
+        "La producción española de cereales ha bajado más de un 30% en 2026, en especial en cebada y trigo duro, según las estimaciones de Cooperativas"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "8483270292f559ac",
+      "type": "practice_absent",
+      "title": "Aged Kano Farmer Hails TELA Maize as Turning Point for Nigeria’s Food Security Push — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.aatf-africa.org/aged-kano-farmer-hails-tela-maize-as-turning-point-for-nigerias-food-security-push/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/aged-kano-farmer-hails-tela-maize-as-turning-point-for-nigerias-food-security-push/",
+      "development_title": "Aged Kano Farmer Hails TELA Maize as Turning Point for Nigeria’s Food Security Push",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "Aged Kano Farmer Hails TELA Maize as Turning Point for Nigeria’s Food Security Push"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -776,11 +1411,49 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "Preço do milho segue pressionado no mercado brasileiro"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "8fa08e68cdf31426",
+      "type": "practice_absent",
+      "title": "UK regulator clears two gene-edited tomato trials in England — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/",
+      "development_title": "UK regulator clears two gene-edited tomato trials in England",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "UK regulator clears two gene-edited tomato trials in England"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -879,6 +1552,115 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "94c93ad5e968a188",
+      "type": "practice_absent",
+      "title": "Preço do milho segue pressionado no mercado brasileiro — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/preco-do-milho-segue-pressionado-no-mercado-brasileiro_521954.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/preco-do-milho-segue-pressionado-no-mercado-brasileiro_521954.html",
+      "development_title": "Preço do milho segue pressionado no mercado brasileiro",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Preço do milho segue pressionado no mercado brasileiro"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "99bcb6d3cc50d346",
+      "type": "practice_absent",
+      "title": "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "cattle",
+        "wheat"
+      ],
+      "evidence": [
+        "https://news.agrofy.com.ar/noticia/217139/helada-granizo-dejan-campana-trigo-decepcionante-sudeste-cordobes-rindes-no-llegan-10-qqha"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://news.agrofy.com.ar/noticia/217139/helada-granizo-dejan-campana-trigo-decepcionante-sudeste-cordobes-rindes-no-llegan-10-qqha",
+      "development_title": "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "be31b191dee9a3c1",
+      "type": "practice_absent",
+      "title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/"
+      ],
+      "evidence_publishers": [
+        "cipotato.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
+      "development_title": "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "CIP advances strategic partnerships in Bangladesh to strengthen potato and sweetpotato research"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "beca22ef33038aa3",
       "type": "practice_absent",
       "title": "Dünyada crops konusunda soy, wheat gelişmesi; Türkiye karşılığı bulunamadı",
@@ -901,11 +1683,337 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "c4cdeff2f0a39976",
+      "type": "practice_absent",
+      "title": "Precio del Trigo en Rosario hoy 6 diciembre 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.infocampo.com.ar/precio-del-trigo-hoy-6-diciembre-2026/"
+      ],
+      "evidence_publishers": [
+        "infocampo.com.ar"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.infocampo.com.ar/precio-del-trigo-hoy-6-diciembre-2026/",
+      "development_title": "Precio del Trigo en Rosario hoy 6 diciembre 2026",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-06",
+      "world_titles": [
+        "Precio del Trigo en Rosario hoy 6 diciembre 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "c8903976228f0f72",
+      "type": "practice_absent",
+      "title": "Wheat supply risks put millers’ buying strategies to the test — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/"
+      ],
+      "evidence_publishers": [
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/",
+      "development_title": "Wheat supply risks put millers’ buying strategies to the test",
+      "development_region": "Afrika",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Wheat supply risks put millers’ buying strategies to the test"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "c89b266bd14f235b",
+      "type": "practice_absent",
+      "title": "Mercado do trigo fica atento ao Mar Negro — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/mercado-do-trigo-fica-atento-ao-mar-negro_521942.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/mercado-do-trigo-fica-atento-ao-mar-negro_521942.html",
+      "development_title": "Mercado do trigo fica atento ao Mar Negro",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Mercado do trigo fica atento ao Mar Negro"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "cccb4836953a5b4a",
+      "type": "practice_absent",
+      "title": "Timing is everything when rolling emerged soybeans | Soybean School — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.realagriculture.com/2026/11/timing-is-everything-when-rolling-emerged-soybeans-soybean-school/"
+      ],
+      "evidence_publishers": [
+        "realagriculture.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.realagriculture.com/2026/11/timing-is-everything-when-rolling-emerged-soybeans-soybean-school/",
+      "development_title": "Timing is everything when rolling emerged soybeans | Soybean School",
+      "development_region": "Kanada",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Timing is everything when rolling emerged soybeans | Soybean School"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "d009c69c4f05c800",
+      "type": "practice_absent",
+      "title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/",
+      "development_title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "dccc18e6297b2a41",
+      "type": "practice_absent",
+      "title": "Getreidemärkte: Taiwan kauft noch mehr US-Weizen — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.agrarzeitung.de/markt/markt-news/getreidemaerkte-taiwan-kauft-noch-mehr-us-weizen-160519?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term="
+      ],
+      "evidence_publishers": [
+        "agrarzeitung.de"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrarzeitung.de/markt/markt-news/getreidemaerkte-taiwan-kauft-noch-mehr-us-weizen-160519?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+      "development_title": "Getreidemärkte: Taiwan kauft noch mehr US-Weizen",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Getreidemärkte: Taiwan kauft noch mehr US-Weizen"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "e83c635ae1173694",
+      "type": "practice_absent",
+      "title": "Strong El Niño may boost wheat, cut global food supply — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/tv-and-radio/strong-el-ni-o-may-boost-wheat-cut-global-food-supply"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/tv-and-radio/strong-el-ni-o-may-boost-wheat-cut-global-food-supply",
+      "development_title": "Strong El Niño may boost wheat, cut global food supply",
+      "development_region": "ABD",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Strong El Niño may boost wheat, cut global food supply"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "ec4bfe301de68447",
+      "type": "practice_absent",
+      "title": "How to rotate back to soybeans after red crown rot — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/soybean/how-to-rotate-back-to-soybeans-after-red-crown-rot"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/soybean/how-to-rotate-back-to-soybeans-after-red-crown-rot",
+      "development_title": "How to rotate back to soybeans after red crown rot",
+      "development_region": "ABD",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "How to rotate back to soybeans after red crown rot"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "fd8cbce79bcf73ac",
+      "type": "practice_absent",
+      "title": "Preço do trigo perde força no Brasil — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/preco-do-trigo-perde-forca-no-brasil_521957.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/preco-do-trigo-perde-forca-no-brasil_521957.html",
+      "development_title": "Preço do trigo perde força no Brasil",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Preço do trigo perde força no Brasil"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -948,11 +2056,193 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": false,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "Projected Cattle Finishing Breakeven Prices for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "0a1683da082efd85",
+      "type": "practice_absent",
+      "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
+      ],
+      "evidence_publishers": [
+        "illinois.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
+      "development_title": "Projected Cattle Finishing Breakeven Prices for 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Projected Cattle Finishing Breakeven Prices for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "2069e77928d4ad04",
+      "type": "practice_absent",
+      "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/"
+      ],
+      "evidence_publishers": [
+        "ufl.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
+      "development_title": "Parasite Control in Beef Cattle",
+      "development_region": "ABD",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Parasite Control in Beef Cattle"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "23eb2619d7893eab",
+      "type": "practice_absent",
+      "title": "US feed cattle carcase weights reach historic 1000lb milestone; is Australia following suit? — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefcentral.com/news/us-feed-cattle-carcase-weights-reach-historic-1000lb-milestone-is-australia-following-suit/"
+      ],
+      "evidence_publishers": [
+        "beefcentral.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefcentral.com/news/us-feed-cattle-carcase-weights-reach-historic-1000lb-milestone-is-australia-following-suit/",
+      "development_title": "US feed cattle carcase weights reach historic 1000lb milestone; is Australia following suit?",
+      "development_region": "Okyanusya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "US feed cattle carcase weights reach historic 1000lb milestone; is Australia following suit?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "269a70ea09c47c88",
+      "type": "practice_absent",
+      "title": "Feedlot flows and cattle trade — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade",
+      "development_title": "Feedlot flows and cattle trade",
+      "development_region": "Dünya",
+      "development_published": "2026-11-26",
+      "world_titles": [
+        "Feedlot flows and cattle trade"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "311d80001ba5b393",
+      "type": "practice_absent",
+      "title": "Lait bio : la sécheresse a fait décrocher la collecte, le prix creuse l'écart — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.web-agri.fr/prix-du-lait/article/906677/lait-bio-la-secheresse-a-fait-decrocher-la-collecte-le-prix-creuse-l-ecart"
+      ],
+      "evidence_publishers": [
+        "web-agri.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.web-agri.fr/prix-du-lait/article/906677/lait-bio-la-secheresse-a-fait-decrocher-la-collecte-le-prix-creuse-l-ecart",
+      "development_title": "Lait bio : la sécheresse a fait décrocher la collecte, le prix creuse l'écart",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Lait bio : la sécheresse a fait décrocher la collecte, le prix creuse l'écart"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -980,7 +2270,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -988,7 +2278,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "3d82ef096ea9b443",
@@ -1041,7 +2333,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -1049,7 +2341,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "4fd2b350035ae65c",
@@ -1073,7 +2367,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -1081,7 +2375,9 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
       "id": "53bd5537354b4ac8",
@@ -1105,11 +2401,49 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
         "BioLumic and rice institute field-test technology for climate-smart production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "595cbb8d73d9afac",
+      "type": "practice_absent",
+      "title": "Education series to explore what drives cattle value — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value",
+      "development_title": "Education series to explore what drives cattle value",
+      "development_region": "ABD",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Education series to explore what drives cattle value"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -1286,6 +2620,78 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "6aba90017a3940ea",
+      "type": "practice_absent",
+      "title": "Cattle markets push higher despite stock market turmoil — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil",
+      "development_title": "Cattle markets push higher despite stock market turmoil",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Cattle markets push higher despite stock market turmoil"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "74be7ede25dc8383",
+      "type": "practice_absent",
+      "title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "goat"
+      ],
+      "evidence": [
+        "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/"
+      ],
+      "evidence_publishers": [
+        "bichosdecampo.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
+      "development_title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-06",
+      "world_titles": [
+        "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "7562558bff0fa40c",
       "type": "practice_absent",
       "title": "Dünyada production konusunda cattle gelişmesi; Türkiye karşılığı bulunamadı",
@@ -1307,9 +2713,195 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
+      "status": "superseded",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "Tight U.S. Cattle Supplies to Keep Beef Prices High Through 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "97500cc7aeac6992",
+      "type": "practice_absent",
+      "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
+      "development_url": "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
+      "development_title": "Tight cattle supplies reshape beef industry outlook",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Tight cattle supplies reshape beef industry outlook"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "9dcb740efc4c4697",
+      "type": "practice_absent",
+      "title": "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/northwest-florida-beef-cattle-conference-trade-show-wednesday-february-10-2027/",
+        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/northwest-florida-beef-cattle-conference-trade-show-wednesday-february-10-2027/"
+      ],
+      "evidence_publishers": [
+        "ufl.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/northwest-florida-beef-cattle-conference-trade-show-wednesday-february-10-2027/",
+      "development_title": "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027",
+        "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b82dc9979beb8fb9",
+      "type": "practice_absent",
+      "title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/"
+      ],
+      "evidence_publishers": [
+        "ufl.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+      "development_title": "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
+      "development_region": "ABD",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book",
+        "Gift Idea for the Cattle Rancher in Your Life: Cow-Calf Ranch Record Book"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "bbb29b6a03f3c072",
+      "type": "practice_absent",
+      "title": "How George Lucas’ sheep inspired an ICU nurse to change livestock management — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://agfundernews.com/how-george-lucas-sheep-inspired-an-icu-nurse-to-change-livestock-management"
+      ],
+      "evidence_publishers": [
+        "agfundernews.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://agfundernews.com/how-george-lucas-sheep-inspired-an-icu-nurse-to-change-livestock-management",
+      "development_title": "How George Lucas’ sheep inspired an ICU nurse to change livestock management",
+      "development_region": "ABD",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "How George Lucas’ sheep inspired an ICU nurse to change livestock management"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "d68706cb804bc7db",
+      "type": "practice_absent",
+      "title": "Tight U.S. Cattle Supplies to Keep Beef Prices High Through 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.drovers.com/news/tight-u-s-cattle-supplies-keep-beef-prices-high-through-2027"
+      ],
+      "evidence_publishers": [
+        "drovers.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.drovers.com/news/tight-u-s-cattle-supplies-keep-beef-prices-high-through-2027",
+      "development_title": "Tight U.S. Cattle Supplies to Keep Beef Prices High Through 2027",
+      "development_region": "Dünya",
+      "development_published": "2026-12-03",
       "world_titles": [
         "Tight U.S. Cattle Supplies to Keep Beef Prices High Through 2027"
       ],
@@ -1339,7 +2931,7 @@
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
       "weak_evidence": true,
-      "status": "open",
+      "status": "superseded",
       "requires_editor": true,
       "publishable": false,
       "world_titles": [
@@ -1347,13 +2939,124 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "superseded_on": "2026-12-07",
+      "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "eda95a081263c826",
+      "type": "practice_absent",
+      "title": "What is the value of Quality Assurance for the pig and poultry sectors? — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/"
+      ],
+      "evidence_publishers": [
+        "agriland.ie"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/",
+      "development_title": "What is the value of Quality Assurance for the pig and poultry sectors?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-06",
+      "world_titles": [
+        "What is the value of Quality Assurance for the pig and poultry sectors?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "f845bd00d60ce3f2",
+      "type": "practice_absent",
+      "title": "BioLumic and rice institute field-test technology for climate-smart production — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://hpj.com/2026/12/05/biolumic-and-irri-launch-technology/"
+      ],
+      "evidence_publishers": [
+        "hpj.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://hpj.com/2026/12/05/biolumic-and-irri-launch-technology/",
+      "development_title": "BioLumic and rice institute field-test technology for climate-smart production",
+      "development_region": "ABD",
+      "development_published": "2026-12-05",
+      "world_titles": [
+        "BioLumic and rice institute field-test technology for climate-smart production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "fe843c600ca9825a",
+      "type": "practice_absent",
+      "title": "Iowa farmers morph muddy mess into reliable cattle water source — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source",
+      "development_title": "Iowa farmers morph muddy mess into reliable cattle water source",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Iowa farmers morph muddy mess into reliable cattle water source"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
     }
   ],
   "counts": {
-    "practice_absent": 19,
+    "practice_absent": 46,
     "indicator_behind": 6,
-    "data_missing": 1
+    "data_missing": 1,
+    "superseded": 19
   },
   "publish_enabled": false
 }
