@@ -73,3 +73,8 @@ def test_deploy_pins_commit_and_records_service_start():
     block = SCRIPT[SCRIPT.index("deploy() {"):SCRIPT.index("status() {")]
     assert 'DEPLOY_REF:?' in block and "checkout --quiet --force FETCH_HEAD" in block
     assert "service-start" in block and "useradd --system" in block
+
+
+def test_ollama_local_only_and_memory_capped():
+    block = SCRIPT[SCRIPT.index("ollama_setup() {"):SCRIPT.index("ollama_eval() {")]
+    assert "OLLAMA_HOST=127.0.0.1:11434" in block and "MemoryMax=" in block and "OLLAMA_MAX_LOADED_MODELS=1" in block

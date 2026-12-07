@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | status'
+        description: 'check | harden | disable-password | prune-ports | deploy | status | ollama | ollama-eval'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, status]
+        options: [check, harden, disable-password, prune-ports, deploy, status, ollama, ollama-eval]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
