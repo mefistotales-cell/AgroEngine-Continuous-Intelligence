@@ -24,6 +24,8 @@
 | Eksikler panosu | PR G ile tamamlandı: data dalındaki kalıcı eksik kaydı ve haftalık "Türkiye eksikler raporu" issue'su (comparison.weekly_gaps) |
 | Yayın onay kapısı | Editör onayı olmadan yayın yok |
 
+Motorlar arası veri akışı, kopukluklar ve öncelikler: `MOTOR_INTEGRATION_AUDIT.md` (7 Aralık 2026).
+
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.
 
 
