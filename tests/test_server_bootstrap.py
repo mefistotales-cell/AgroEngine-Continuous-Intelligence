@@ -1,0 +1,37 @@
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
+WORKFLOW = (ROOT / ".github/workflows/server-bootstrap.yml").read_text(encoding="utf-8")
+
+
+def test_script_syntax():
+    subprocess.run(["bash", "-n", str(ROOT / "scripts/server/bootstrap.sh")], check=True)
+
+
+def test_ssh_port_opened_before_firewall_enabled():
+    harden = SCRIPT[SCRIPT.index("harden() {"):SCRIPT.index("disable_password() {")]
+    assert harden.index('ufw allow "${SSH_PORT}/tcp"') < harden.index("ufw --force enable")
+
+
+def test_password_disabled_only_with_key_and_valid_config():
+    block = SCRIPT[SCRIPT.index("disable_password() {"):]
+    assert block.index("authorized_keys") < block.index("PasswordAuthentication no")
+    assert block.index("sshd -t") < block.index("systemctl reload")
+    assert "PermitRootLogin prohibit-password" in block
+
+
+def test_workflow_manual_only_and_guarded():
+    assert "schedule:" not in WORKFLOW
+    assert "EVET" in WORKFLOW
+    assert "PasswordAuthentication=no" in WORKFLOW
+    assert "StrictHostKeyChecking=yes" in WORKFLOW
+    assert "rm -f ~/.ssh/id_deploy" in WORKFLOW
+
+
+def test_no_secrets_or_addresses_in_repo_files():
+    for text in (SCRIPT, WORKFLOW):
+        assert "BEGIN OPENSSH PRIVATE KEY" not in text
+        assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", text)

@@ -1,0 +1,98 @@
+name: Server bootstrap
+# Sunucu kurulumu (Ubuntu 24.04). Yalnızca elle çalışır. Gerekli sırlar (GitHub Secrets):
+#   SERVER_HOST, SERVER_PORT, SERVER_USER, SERVER_SSH_KEY  (özel anahtar; sohbete/dosyaya yazılmaz)
+#   SERVER_HOST_FINGERPRINT (isteğe bağlı; "SHA256:..." — verilirse sunucu kimliği doğrulanır)
+# Sıra: check → harden → check → disable-password (onay: EVET). Şifre kapatma ancak bu iş akışının
+# anahtarla bağlanabildiği doğrulandıktan sonra çalışır; böylece sunucunun dışında kalınmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'check | harden | disable-password'
+        required: true
+        default: check
+        type: choice
+        options: [check, harden, disable-password]
+      confirm:
+        description: 'disable-password için EVET yazın'
+        required: false
+        default: ''
+  pull_request:
+    paths:
+      - '.github/workflows/server-bootstrap.yml'
+      - 'scripts/server/**'
+permissions:
+  contents: read
+concurrency:
+  group: server-bootstrap
+  cancel-in-progress: false
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Betik sözdizimi
+        run: |
+          bash -n scripts/server/bootstrap.sh
+          shellcheck -S warning scripts/server/bootstrap.sh
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STEP: ${{ inputs.step }}
+      CONFIRM: ${{ inputs.confirm }}
+      HOST: ${{ secrets.SERVER_HOST }}
+      PORT: ${{ secrets.SERVER_PORT }}
+      USER_NAME: ${{ secrets.SERVER_USER }}
+      FINGERPRINT: ${{ secrets.SERVER_HOST_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Sırları denetle
+        run: |
+          for v in HOST PORT USER_NAME; do
+            if [ -z "${!v}" ]; then echo "::error::GitHub Secrets eksik: SERVER_${v/USER_NAME/USER}"; exit 1; fi
+          done
+          if [ "$STEP" = "disable-password" ] && [ "$CONFIRM" != "EVET" ]; then
+            echo "::error::Şifre kapatma için confirm alanına EVET yazın."; exit 1
+          fi
+      - name: Anahtarı ve sunucu kimliğini hazırla
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then echo "::error::GitHub Secrets eksik: SERVER_SSH_KEY"; exit 1; fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
+          seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          echo "Sunucu ed25519 parmak izi: $seen"
+          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then
+            echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."; exit 1
+          fi
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::warning::SERVER_HOST_FINGERPRINT girilmedi; parmak izini PowerShell'de görülenle karşılaştırın."
+          fi
+      - name: Anahtarla bağlantı (şifre denenmez)
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" 'echo anahtar-tamam'
+      - name: Adımı çalıştır
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
+              "SSH_PORT=$PORT bash -s -- $STEP" < scripts/server/bootstrap.sh
+      - name: Şifre kapatıldıktan sonra anahtarla yeniden bağlan
+        if: inputs.step == 'disable-password'
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 "$USER_NAME@$HOST" 'echo anahtarla-giris-calisiyor'
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
