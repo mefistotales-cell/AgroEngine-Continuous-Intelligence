@@ -1,0 +1,215 @@
+"""Sunucu ↔ ortak bilgi hazinesi (tek yazar kuralı). Yapay zekâ kullanmaz, yayın yok.
+
+Ortak hazine `data` dalındaki research.duckdb'dir. Sunucu GitHub'a yazmaz; her döngü sonunda bir paket yazar
+(`export`). GitHub iş akışı (`server-sync.yml`) paketi SSH ile yalnızca okuyarak çeker ve hazineye birleştirir
+(`ingest`). Kaynak okuma çalışması sunucunun bulduğu olası Türkiye karşılıklarını eksiklere ekler (`attach`).
+
+Paket (schema 1): son en çok RUNS_IN_BUNDLE çalışmanın zamanı, durumu, başarısız adımları, adım listesi, Türkiye
+karşılığı adayları; sunucu kodu sürümü ve kaynak ölçüsü (bellek, disk, yük). Birleştirme yinelenebilirdir: aynı
+çalışma iki kez gelirse kayıt çoğalmaz; paket kaçırılırsa sonraki paket son 6 çalışmayı yine taşır.
+
+Tablolar:
+  server_runs        çalışma başına tek satır (ts birincil anahtar)
+  turkey_candidates  (eksik, adres) başına tek satır; ilk/son görülme. Kanıt değildir; editör inceler.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+
+SCHEMA = 1
+RUNS_IN_BUNDLE = 6
+TS = re.compile(r"^\d{8}T\d{6}Z$")
+RUNS_DDL = ("CREATE TABLE IF NOT EXISTS server_runs (ts VARCHAR PRIMARY KEY, status VARCHAR, failed JSON, news_items INTEGER, "
+            "code_version VARCHAR, steps JSON, resources JSON, received_at TIMESTAMP)")
+CAND_DDL = ("CREATE TABLE IF NOT EXISTS turkey_candidates (gap_id VARCHAR, url VARCHAR, domain VARCHAR, title VARCHAR, "
+            "query VARCHAR, turkish_domain BOOLEAN, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (gap_id, url))")
+MAX_ATTACH = 3
+
+
+# ---------------------------------------------------------------- sunucu tarafı: paket
+def resources():
+    out = {}
+    try:
+        mem = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines() if ":" in line)
+        out["mem_total_mb"] = int(mem["MemTotal"].split()[0]) // 1024
+        out["mem_available_mb"] = int(mem["MemAvailable"].split()[0]) // 1024
+    except (OSError, KeyError, ValueError):
+        pass
+    try:
+        st = os.statvfs("/var/lib/agroengine" if Path("/var/lib/agroengine").exists() else "/")
+        out["disk_free_gb"] = round(st.f_bavail * st.f_frsize / 1e9, 1)
+    except OSError:
+        pass
+    try:
+        out["load1"] = float(Path("/proc/loadavg").read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        pass
+    return out
+
+
+def run_record(run_dir, heartbeat):
+    run_dir = Path(run_dir)
+    steps = run_dir.joinpath("steps.txt").read_text().splitlines() if run_dir.joinpath("steps.txt").exists() else []
+    ts_file = run_dir / "pilot-output" / "turkey-search.json"
+    turkey = json.loads(ts_file.read_text()) if ts_file.exists() else None
+    if turkey:  # yalnızca birleştirilecek alanlar (paket küçük kalsın)
+        turkey = {"status": turkey.get("status"), "error": turkey.get("error"),
+                  "items": [{"gap_id": i["gap_id"], "query": i["query"],
+                             "results": [{k: r.get(k) for k in ("url", "domain", "title", "turkish_domain")} for r in i.get("results", [])]}
+                            for i in turkey.get("items", [])]}
+    return {"ts": heartbeat["ts"], "status": heartbeat.get("status"),
+            "failed": [f for f in str(heartbeat.get("failed") or "").split() if f],
+            "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey}
+
+
+def export(state, out, code_version=None):
+    """Son çalışmaların paketini atomik olarak yazar (sunucuda, döngü sonunda)."""
+    state = Path(state)
+    beats = []
+    log = state / "uptime.log"
+    if log.exists():
+        for line in log.read_text().splitlines()[-RUNS_IN_BUNDLE:]:
+            try:
+                beats.append(json.loads(line))
+            except ValueError:
+                continue
+    runs = [run_record(b.get("run") or state / "runs" / b["ts"], b) for b in beats if TS.match(str(b.get("ts", "")))]
+    if code_version is None:
+        try:
+            code_version = subprocess.run(["git", "-C", "/opt/agroengine/app", "rev-parse", "--short", "HEAD"],
+                                          capture_output=True, text=True, timeout=10).stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            code_version = None
+    bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+              "code_version": code_version, "resources": resources(), "runs": runs, "publish_enabled": False}
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(bundle, ensure_ascii=False))
+    tmp.replace(out)
+    return bundle
+
+
+# ---------------------------------------------------------------- GitHub tarafı: birleştirme
+def validate(bundle):
+    if not isinstance(bundle, dict) or bundle.get("schema") != SCHEMA or not isinstance(bundle.get("runs"), list):
+        raise ValueError("Geçersiz sunucu paketi (schema)")
+    for r in bundle["runs"]:
+        if not TS.match(str(r.get("ts", ""))) or r.get("status") not in ("ok", "degraded"):
+            raise ValueError("Geçersiz çalışma kaydı: " + str(r.get("ts")))
+        for item in ((r.get("turkey_search") or {}).get("items") or []):
+            if not re.fullmatch(r"[0-9a-f]{16}", str(item.get("gap_id", ""))):
+                raise ValueError("Geçersiz eksik kimliği")
+            for res in item.get("results", []):
+                if not str(res.get("url", "")).startswith(("https://", "http://")):
+                    raise ValueError("Geçersiz aday adresi")
+    return bundle
+
+
+def ingest(bundle, archive, status_path=None):
+    """Paketi hazineye birleştirir; aynı çalışma/aday tekrar gelirse çoğalmaz. Özet döner."""
+    import duckdb
+    validate(bundle)
+    now = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
+    new_runs = new_cands = 0
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute(RUNS_DDL)
+        db.execute(CAND_DDL)
+        db.execute("BEGIN")
+        try:
+            for r in bundle["runs"]:
+                if db.execute("SELECT count(*) FROM server_runs WHERE ts=?", [r["ts"]]).fetchone()[0] == 0:
+                    db.execute("INSERT INTO server_runs VALUES (?,?,?,?,?,?,?,?)",
+                               [r["ts"], r["status"], json.dumps(r.get("failed") or []), r.get("news_items"),
+                                bundle.get("code_version"), json.dumps(r.get("steps") or [], ensure_ascii=False),
+                                json.dumps(bundle.get("resources") or {}), now])
+                    new_runs += 1
+                for item in ((r.get("turkey_search") or {}).get("items") or []):
+                    for res in item.get("results", []):
+                        key = [item["gap_id"], res["url"]]
+                        if db.execute("SELECT count(*) FROM turkey_candidates WHERE gap_id=? AND url=?", key).fetchone()[0]:
+                            db.execute("UPDATE turkey_candidates SET last_seen=greatest(last_seen, ?) WHERE gap_id=? AND url=?",
+                                       [r["ts"], *key])
+                        else:
+                            db.execute("INSERT INTO turkey_candidates VALUES (?,?,?,?,?,?,?,?)",
+                                       [*key, res.get("domain"), (res.get("title") or "")[:200], item.get("query"),
+                                        bool(res.get("turkish_domain")), r["ts"], r["ts"]])
+                            new_cands += 1
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
+        totals = {"server_runs": db.execute("SELECT count(*) FROM server_runs").fetchone()[0],
+                  "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
+    latest = max(bundle["runs"], key=lambda r: r["ts"]) if bundle["runs"] else None
+    status = {"exported_at": bundle.get("exported_at"), "code_version": bundle.get("code_version"),
+              "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}
+                                                                   if latest else None),
+              "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
+              "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
+    if status_path:
+        Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
+    summary = {"new_runs": new_runs, "new_candidates": new_cands, **totals, "latest": status["latest_run"]}
+    print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
+    return summary
+
+
+def attach(output, archive):
+    """Kaynak okuma çalışması: açık eksiklere sunucunun bulduğu olası Türkiye karşılıkları (kanıt değil) eklenir."""
+    p = Path(output) / "gaps-report.json"
+    if not p.exists() or not Path(archive).exists():
+        return 0
+    import duckdb
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "turkey_candidates" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return 0
+        rows = db.execute("SELECT gap_id, url, domain, title, turkish_domain, last_seen FROM turkey_candidates "
+                          "ORDER BY gap_id, turkish_domain DESC, last_seen DESC, url").fetchall()
+    by_gap = {}
+    for gap_id, url, domain, title, tr, seen in rows:
+        if len(by_gap.setdefault(gap_id, [])) < MAX_ATTACH:
+            by_gap[gap_id].append({"url": url, "domain": domain, "title": title, "turkish_domain": tr, "last_seen": seen})
+    report = json.loads(p.read_text())
+    n = 0
+    for g in report.get("gaps", []):
+        if g.get("status") == "open" and g["id"] in by_gap:
+            g["possible_turkey_counterparts"] = by_gap[g["id"]]
+            g["possible_turkey_counterparts_note"] = "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+            n += 1
+    p.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"gaps_with_possible_turkey_counterparts": n}, ensure_ascii=False))
+    return n
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description="Sunucu ↔ ortak bilgi hazinesi (yayın yok)")
+    sub = a.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("export", help="Sunucuda: son çalışmaların paketi")
+    e.add_argument("--state", default="/var/lib/agroengine")
+    e.add_argument("--out", default="/var/lib/agroengine/export/latest.json")
+    i = sub.add_parser("ingest", help="GitHub'da: paketi hazineye birleştir")
+    i.add_argument("bundle")
+    i.add_argument("--archive", required=True)
+    i.add_argument("--status", help="Son sunucu durumu (data: archive/server-status.json)")
+    t = sub.add_parser("attach", help="Kaynak okumada: olası Türkiye karşılıklarını eksiklere ekle")
+    t.add_argument("output")
+    t.add_argument("--archive", required=True)
+    args = a.parse_args(argv)
+    if args.cmd == "export":
+        b = export(args.state, args.out)
+        print(json.dumps({"runs": len(b["runs"]), "out": args.out}))
+    elif args.cmd == "ingest":
+        ingest(json.loads(Path(args.bundle).read_text()), args.archive, args.status)
+    else:
+        attach(args.output, args.archive)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

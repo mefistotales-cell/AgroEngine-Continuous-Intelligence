@@ -10,7 +10,8 @@ import json
 import sys
 from pathlib import Path
 
-TABLES = ("intake_versions", "intake_sightings", "knowledge_entries", "run_ledger", "model_usage")
+TABLES = ("intake_versions", "intake_sightings", "knowledge_entries", "run_ledger", "model_usage",
+          "indicator_observations", "analysis_queue", "review_queue_listings")
 FILES = ("research.duckdb", "gaps-registry.json")
 
 

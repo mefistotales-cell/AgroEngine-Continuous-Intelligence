@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import tempfile
 import urllib.request
 from datetime import datetime, timezone
@@ -190,6 +191,96 @@ def run(output, sources_path, observations_path, extract=docling_tables, opener=
     return report
 
 
+VERIFY_DDL = ("CREATE TABLE IF NOT EXISTS indicator_verifications (source VARCHAR, metric VARCHAR, subject VARCHAR, "
+              "region VARCHAR, period VARCHAR, value VARCHAR, status VARCHAR, source_record VARCHAR, estimate BOOLEAN, "
+              "first_checked VARCHAR, last_checked VARCHAR, PRIMARY KEY (source, metric, subject, region, period, value))")
+
+
+def persist(report, archive):
+    """PDF'ten çıkan değerler hazineye (data dalı) yazılır: (kaynak, gösterge, ürün, bölge, dönem, değer) başına tek
+    satır; durum ve son denetim zamanı güncellenir. Gözlemlerin kendisi değişmez (indicator_observations ayrı)."""
+    import duckdb
+    from contextlib import closing
+    stamp = report.get("retrieved") or datetime.now(timezone.utc).isoformat(timespec="minutes")
+    rows = [r for r in report.get("results", []) if r.get("value") is not None and r.get("status") in ("doğrulandı", "uyuşmuyor", "aday")]
+    new = 0
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute(VERIFY_DDL)
+        db.execute("BEGIN")
+        try:
+            for r in rows:
+                key = [r["source"], r["metric"], r["subject"], r["region"], r["period"], r["value"]]
+                where = "source=? AND metric=? AND subject=? AND region=? AND period=? AND value=?"
+                if db.execute(f"SELECT count(*) FROM indicator_verifications WHERE {where}", key).fetchone()[0]:
+                    db.execute(f"UPDATE indicator_verifications SET status=?, last_checked=? WHERE {where}", [r["status"], stamp, *key])
+                else:
+                    db.execute("INSERT INTO indicator_verifications VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                               [*key, r["status"], r.get("source_record"), bool(r.get("estimate")), stamp, stamp])
+                    new += 1
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
+        total = db.execute("SELECT count(*) FROM indicator_verifications").fetchone()[0]
+    print("PDF_PERSIST " + json.dumps({"rows": len(rows), "new": new, "total": total}, ensure_ascii=False))
+    return {"rows": len(rows), "new": new, "total": total}
+
+
+def annotate(output, archive):
+    """Kaynak okuma: gösterge eksiklerindeki ulusal Türkiye değerlerine PDF denetimi ve değer düzeltmesi bilgisi eklenir.
+
+    - PDF'te aynı kaynak ve dönemde aynı değer → pdf_check "doğrulandı"; farklı değer → "uyuşmuyor" ve kanıt zayıflar.
+    - Gösterge arşivinde (indicator_observations) aynı kaynak/dönem için birden çok değer → value_revisions (kaynak
+      geriye dönük düzeltmiş olabilir; editör kontrol eder). Değerler değiştirilmez.
+    """
+    p = Path(output) / "gaps-report.json"
+    if not p.exists() or not Path(archive).exists():
+        return {"annotated": 0}
+    import duckdb
+    from contextlib import closing
+    from app.comparison.indicators import read
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+        checks = db.execute("SELECT source, period, value, status, last_checked FROM indicator_verifications").fetchall() \
+            if "indicator_verifications" in tables else []
+    observed = read(archive) if "indicator_observations" in tables else []
+    by_period = {}
+    for source, period, value, status, last in checks:
+        by_period.setdefault((source, period), []).append((value, status, last))
+    values = {}
+    for o in observed:
+        values.setdefault((o["source"], o["period"], o["metric"], o["subject"]), set()).add(o["value"])
+    report = json.loads(p.read_text())
+    annotated = mismatched = revised = 0
+    for g in report.get("gaps", []):
+        if g.get("type") != "indicator_behind":
+            continue
+        states = []
+        for s in g.get("turkey_corroboration") or []:
+            found = by_period.get((s.get("source"), s.get("period")), [])
+            if found:
+                same = [f for f in found if f[0] == s.get("value")]
+                if same:
+                    s["pdf_check"] = {"status": "doğrulandı", "last_checked": same[0][2]}
+                else:
+                    s["pdf_check"] = {"status": "uyuşmuyor", "pdf_values": sorted({f[0] for f in found})}
+                states.append(s["pdf_check"]["status"])
+            revs = values.get((s.get("source"), s.get("period"), g.get("metric"), (g.get("subjects") or [None])[0]), set())
+            if len(revs) > 1:
+                s["value_revisions"] = sorted(revs)
+                revised += 1
+        if states:
+            annotated += 1
+            g["turkey_pdf_check"] = "uyuşmuyor" if "uyuşmuyor" in states else "doğrulandı"
+            if g["turkey_pdf_check"] == "uyuşmuyor":
+                g["weak_evidence"] = True  # PDF ile uyuşmayan ulusal değer öneri kanıtı sayılmaz
+                mismatched += 1
+    p.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    out = {"annotated": annotated, "mismatched": mismatched, "value_revisions": revised}
+    print("PDF_ANNOTATE " + json.dumps(out, ensure_ascii=False))
+    return out
+
+
 def render(report):
     need = [r for r in report["results"] if r["status"] in ("uyuşmuyor", "aday", "pdf'te bulunamadı")]
     lines = ["PDF raporlarından Docling ile çıkarılan değerler (yapay zekâ modeli kullanılmadı). Yayın yoktur.", ""]
@@ -246,6 +337,22 @@ def sync(report, api):
 
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["persist"]:
+        b = argparse.ArgumentParser(description="pdf-tables.json'ı hazineye yaz")
+        b.add_argument("cmd")
+        b.add_argument("report")
+        b.add_argument("--archive", required=True)
+        x = b.parse_args(argv)
+        return persist(json.loads(Path(x.report).read_text()), x.archive)
+    if argv[:1] == ["annotate"]:
+        b = argparse.ArgumentParser(description="Gösterge eksiklerine PDF denetimi ekle")
+        b.add_argument("cmd")
+        b.add_argument("output")
+        b.add_argument("--archive", required=True)
+        x = b.parse_args(argv)
+        return annotate(x.output, x.archive)
     a = argparse.ArgumentParser(description="PDF tablolarından değer çıkar ve elle girilmiş gözlemlerle karşılaştır")
     a.add_argument("output", nargs="?", default="pilot-output")
     a.add_argument("--sources", default="config/pdf_sources.json")

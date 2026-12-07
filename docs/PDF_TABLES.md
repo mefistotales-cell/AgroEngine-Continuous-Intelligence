@@ -10,3 +10,8 @@ Resmi PDF raporlarındaki tablolar Docling ile, yapay zekâ modeli çağrılmada
   - **aday**: Elle girilmiş gözlem yok. Editör PDF'te doğrulayıp PR ile eklemeden karşılaştırmaya girmez.
   - **pdf'te bulunamadı**: Elle girilmiş gözlem PDF tablolarında bulunamadı.
 - Denetim issue'su ("PDF tablo denetimi", etiket `pdf-tablo-denetimi`): uyuşmayan, aday, bulunamayan değer ya da okunamayan rapor varsa açılır/güncellenir; hepsi doğrulanınca kapanır. Yalnızca `main` çalışmalarında yazılır.
+
+## Hazineye kayıt ve gösterge eksiklerine işleme
+- `persist` işi (yalnızca `main`): çıkan değerler `data` dalındaki `indicator_verifications` tablosuna yazılır; (kaynak, gösterge, ürün, bölge, dönem, değer) başına tek satır, durum ve son denetim zamanıyla. Gözlemler (`indicator_observations`) değişmez.
+- Kaynak okuma (`pdf_tables annotate`): gösterge eksiklerindeki ulusal Türkiye değerlerine `pdf_check` eklenir. PDF'te aynı kaynak ve dönemde aynı değer varsa `doğrulandı`; farklı değer varsa `uyuşmuyor` olur ve eksik `weak_evidence` sayılır (öneri üretilmez).
+- Gösterge arşivinde aynı kaynak ve dönem için birden çok değer varsa (kaynağın geriye dönük düzeltmesi) `value_revisions` eklenir; değerler değiştirilmez, editör kontrol eder.

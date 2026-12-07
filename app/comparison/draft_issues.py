@@ -18,6 +18,8 @@ MARK = "<!-- agroengine-draft gap={gap} key={key} -->"
 def fingerprint(brief):
     """Taslağı belirleyen girdiler: olgular, öneri, kanıt kaynakları (model metni değil)."""
     basis = {k: brief.get(k) for k in ("facts", "recommendation", "required_sources", "seo_phrase", "outline")}
+    if brief.get("editor_corrections"):  # yalnızca varsa: düzeltilmemiş taslakların parmak izi değişmez
+        basis["editor_corrections"] = [c["text"] for c in brief["editor_corrections"]]
     return hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -56,6 +58,8 @@ def render(doc):
              *([f"**Hesaplanan sayılar** (kaynaklı değerlerin farkı ya da yüzde farkı; kontrol edin): {', '.join(d['computed_numbers'])}"]
                if d.get("computed_numbers") else []),
              *review_lines(d.get("independent_review")),
+             *(["**Uygulanan editör düzeltmeleri:** " + "; ".join(f"#{c['issue']}: {c['text']}" for c in b["editor_corrections"])]
+               if b.get("editor_corrections") else []),
              "", "---", "", d["draft"].strip(), "", "---", "",
              *([*evidence_kinds.lines(b["evidence_kinds"]), ""] if b.get("evidence_kinds") else []),
              *image_lines(doc.get("images")),
