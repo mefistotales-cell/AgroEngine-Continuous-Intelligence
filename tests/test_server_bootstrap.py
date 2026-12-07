@@ -51,3 +51,9 @@ def test_key_normalization_handles_crlf_and_joined_lines():
     import pytest
     with pytest.raises(ValueError):
         nk.normalize("ssh-ed25519 AAAA public-key")
+
+
+def test_prune_ports_keeps_ssh_and_web():
+    block = SCRIPT[SCRIPT.index("prune_ports() {"):SCRIPT.index('case "$STEP" in')]
+    assert 'keep=" ${SSH_PORT}/tcp 80/tcp 443/tcp "' in block
+    assert "sort -rn" in block  # numaralar kaymasın diye sondan başa

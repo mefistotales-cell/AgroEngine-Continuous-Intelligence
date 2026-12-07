@@ -4,6 +4,7 @@
 #   check            — yalnızca okur: sürüm, bellek, disk, güvenlik duvarı, ssh ayarı
 #   harden           — güncellemeler, otomatik güvenlik güncellemesi, swap, ufw, fail2ban, Docker
 #   disable-password — şifreyle girişi kapatır (yalnızca anahtarla bağlanıldığı doğrulandıktan sonra)
+#   prune-ports      — güvenlik duvarında SSH portu, 80 ve 443 dışındaki izinleri kaldırır
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
 
@@ -100,9 +101,23 @@ EOF
   sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin) '
 }
 
+prune_ports() {
+  say "Güvenlik duvarı: yalnızca SSH (${SSH_PORT}), 80 ve 443 kalır"
+  keep=" ${SSH_PORT}/tcp 80/tcp 443/tcp "
+  # Numaralı kurallar sondan başa silinir (silince numaralar kaymasın).
+  ufw status numbered | sed -n 's/^\[ *\([0-9]\+\)\] \([^ ]\+\).*ALLOW IN.*/\1 \2/p' | sort -rn | while read -r num port; do
+    case "$keep" in
+      *" $port "*) ;;
+      *) echo "kaldırılıyor: $port (kural $num)"; ufw --force delete "$num" ;;
+    esac
+  done
+  ufw status verbose
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
   disable-password) disable_password ;;
-  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password)" >&2; exit 2 ;;
+  prune-ports) prune_ports ;;
+  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports)" >&2; exit 2 ;;
 esac
