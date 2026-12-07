@@ -41,10 +41,18 @@ def render(registry, cards, day):
             decision = card.get("decision_support") or {}
             answered = f"{decision['answered']}/{decision['total']}" if decision else "—"
             missing = "; ".join(card.get("missing", [])[:3]) or ("iki bağımsız kaynak" if g.get("weak_evidence") else "—")
+            if card.get("editor_history"):
+                missing = f"{card['editor_history']['status']} (#{card['editor_history'].get('issue')}); " + missing
             cells = [str(n), g["title"], ", ".join(tr(s) for s in g.get("subjects") or []) or "—", g["confidence"],
                      ", ".join(g.get("evidence_publishers") or []), g.get("first_seen", "—"),
                      card.get("status", "kart yok"), answered, missing]
             lines.append("| " + " | ".join(c.replace("|", "/").replace("\n", " ") for c in cells) + " |")
+    with_tr = [g for g in top if g.get("possible_turkey_counterparts")]
+    if with_tr:
+        lines += ["", "**Olası Türkiye karşılıkları** (sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler):"]
+        for g in with_tr:
+            links = ", ".join(f"[{c['domain']}]({c['url']})" for c in g["possible_turkey_counterparts"])
+            lines.append(f"- {g['title'].replace('|', '/')}: {links}")
     total = len([g for g in registry.get("gaps", []) if g.get("status") == "open"])
     closed = len([g for g in registry.get("gaps", []) if g.get("status") == "closed"])
     lines += ["", f"- Açık eksik: {total}", f"- Kapanmış eksik: {closed}", f"- Rapor tarihi: {day}"]

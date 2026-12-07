@@ -25,6 +25,7 @@ def summarize(output):
     intake, gaps, drafts = load("source-intake.json"), load("gaps-report.json"), load("drafts-report.json")
     knowledge, comparison = load("knowledge-report.json"), load("comparison-report.json")
     science, queue = load("science-report.json"), load("analysis-queue.json")
+    content = load("content-report.json")
     sources = intake.get("sources", [])
     failed = sorted(s["name"] for s in sources if s.get("status") != "ok")
     open_gaps = [g for g in gaps.get("gaps", []) if g.get("status") == "open"]
@@ -41,6 +42,7 @@ def summarize(output):
         "developments_multi_publisher": sum(g.get("type") == "practice_absent" and g.get("evidence_domains", 0) >= 2 for g in open_gaps),
         "science": {k: science.get(k) for k in ("checked", "with_papers", "papers")} if science else None,
         "drafts": {s: sum(i["status"] == s for i in items) for s in sorted({i["status"] for i in items})},
+        "content": {k: content.get(k) for k in ("attempted", "readable", "by_extractor")} if content else None,
         "model_usage": drafts.get("model_usage", {}),
         # Hibrit çalışma: model bekleyen analizler ve bu çalışmada kuyruktan tamamlananlar.
         "analysis_queue": {k: queue.get(k) for k in ("pending", "needs_editor", "stale_pending", "this_run")} if queue else None,

@@ -97,8 +97,10 @@ def record(kind, key, title, evidence, confidence, subjects=(), topic=None, metr
     # Farklı yayıncı bağımsızlığı kanıtlamaz (aynı ajans haberi, aynı veri kaynağı, ortak sahiplik).
     # Editör doğrulamadan "yüksek" güven verilmez.
     capped = "orta" if confidence == "yüksek" else confidence
+    from app.comparison.match import AGROVOC_IDS
     result = {
         "id": gap_id(kind, key),
+        "agrovoc": sorted(AGROVOC_IDS[s] for s in set(subjects) if s in AGROVOC_IDS),
         "type": kind,
         "title": title,
         "topic": topic,

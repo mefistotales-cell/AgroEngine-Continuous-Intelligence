@@ -22,6 +22,50 @@ PER_GAP = 5
 NOTE = "Olası Türkiye karşılıkları (SearXNG, Türkçe arama). Eşleşme kanıtı değildir; editör inceler."
 
 
+# Gelişmeye özgü teknik terimlerin Türkçesi (sözlük; yapay zekâ kullanılmaz). Eşleşme yoksa terim alınmaz.
+TERMS_TR = {
+    "robot": "robot", "robotic": "robotik", "drone": "İHA", "drones": "İHA", "uav": "İHA", "harvest": "hasat",
+    "harvesting": "hasat", "irrigation": "sulama", "drip": "damla sulama", "hybrid": "hibrit", "hybrids": "hibrit",
+    "gene-edited": "gen düzenleme", "genetically": "genetiği değiştirilmiş", "biofortified": "biyofortifikasyon",
+    "zinc": "çinko", "cover": "örtü bitkisi", "credit": "kredi", "insurance": "tarım sigortası", "subsidy": "destek",
+    "fertilizer": "gübre", "pesticide": "pestisit", "seed": "tohum", "seeds": "tohum", "variety": "çeşit",
+    "varieties": "çeşit", "drought": "kuraklık", "biological": "biyolojik mücadele", "precision": "hassas tarım",
+    "sensor": "sensör", "sensors": "sensör", "satellite": "uydu", "greenhouse": "sera", "vertical": "dikey tarım",
+    "rot": "çürüklük", "disease": "hastalık", "export": "ihracat", "exports": "ihracat", "carbon": "karbon",
+    "soil": "toprak", "water": "su", "feed": "yem", "vaccine": "aşı", "milk": "süt",
+}
+ACRONYM_STOP = {"USDA", "FAO", "EU", "US", "UK", "USA", "AB", "THE", "AND", "FOR", "NEW"}
+
+
+def query_for(gap):
+    """Ürün (Türkçe) + gelişmeye özgü terimler + Türkiye. Terim yoksa ürün + konu + Türkiye (seo_phrase)."""
+    import re
+    from app.comparison.draft import seo_phrase
+    from app.comparison.gaps import PRODUCT_TR
+    title = gap.get("development_title") or ""
+    words = re.findall(r"[A-Za-z][A-Za-z\-]+", title)
+    acronyms = [w for w in words if re.fullmatch(r"[A-Z]{3,8}", w) and w not in ACRONYM_STOP]
+    terms = list(dict.fromkeys(acronyms[:2] + [TERMS_TR[w.lower()] for w in words if w.lower() in TERMS_TR]))[:3]
+    if not terms:
+        return seo_phrase(gap)
+    products = [PRODUCT_TR.get(s, s) for s in (gap.get("subjects") or [])[:1]]
+    return " ".join([*products, *terms, "Türkiye"])
+
+
+def recently_searched(archive, hours=72):
+    """Hazinede son `hours` saatte adayı kaydedilmiş eksikler (yeniden aranmaz)."""
+    if not archive or not Path(archive).exists():
+        return set()
+    from contextlib import closing
+    from datetime import datetime, timedelta, timezone
+    import duckdb
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y%m%dT%H%M%SZ")
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "turkey_candidates" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return set()
+        return {r[0] for r in db.execute("SELECT DISTINCT gap_id FROM turkey_candidates WHERE last_seen >= ?", [cutoff]).fetchall()}
+
+
 def endpoint(base=SEARX):
     u = urllib.parse.urlsplit(base)
     if u.scheme != "http" or u.hostname not in ALLOWED_HOSTS:
@@ -66,13 +110,13 @@ def select(gaps, limit=MAX_GAPS):
     return open_gaps[:limit]
 
 
-def run(output, fetcher=None, base=SEARX):
-    from app.comparison.draft import seo_phrase
+def run(output, fetcher=None, base=SEARX, archive=None):
     p = Path(output)
     gaps = json.loads((p / "gaps-report.json").read_text())["gaps"]
     items, status, error = [], "ok", None
-    for g in select(gaps):
-        query = seo_phrase(g)
+    recent = recently_searched(archive)  # önceki aramalar hazinede: tekrar aranmaz
+    for g in select([g for g in gaps if g["id"] not in recent]):
+        query = query_for(g)
         try:
             rows = candidates(search(query, fetcher, base))
         except Exception as e:  # SearXNG kapalı ya da yanıt bozuk: sonuçsuzluk "karşılık yok" sayılmaz
@@ -80,7 +124,7 @@ def run(output, fetcher=None, base=SEARX):
             break
         items.append({"gap_id": g["id"], "title": g.get("development_title") or g["title"], "query": query,
                       "results": rows})
-    report = {"status": status, "error": error, "note": NOTE, "searched": len(items),
+    report = {"status": status, "error": error, "note": NOTE, "searched": len(items), "reused": len(recent),
               "with_candidates": sum(bool(i["results"]) for i in items),
               "candidates": sum(len(i["results"]) for i in items), "items": items, "publish_enabled": False}
     (p / "turkey-search.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
@@ -100,11 +144,12 @@ def main(argv=None):
     a = argparse.ArgumentParser(description="SearXNG ile olası Türkiye karşılıkları (sunucu; yayın yok)")
     a.add_argument("output", nargs="?", default="pilot-output")
     a.add_argument("--summary", help="Var olan turkey-search.json özetini yazdır")
+    a.add_argument("--archive", help="Ortak hazine (research.duckdb): son 72 saatte aranan eksikler atlanır")
     args = a.parse_args(argv)
     if args.summary:
         summary(args.summary)
         return 0
-    return 0 if run(args.output)["status"] == "ok" else 1
+    return 0 if run(args.output, archive=args.archive)["status"] == "ok" else 1
 
 
 if __name__ == "__main__":

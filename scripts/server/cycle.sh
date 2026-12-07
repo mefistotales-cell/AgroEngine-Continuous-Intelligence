@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # AgroEngine sunucu döngüsü (systemd zamanlayıcısıyla). Kaynak okuma → hafıza → karşılaştırma → eksikler → bilim →
-# öneri → bilgi birikimi → çalışma kaydı. Yalnızca okur ve yerel arşive yazar: yayın yok, GitHub'a ve siteye yazma yok,
-# yapay zekâ anahtarı yok (model gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+# öneri → bilgi birikimi → çalışma kaydı. Yayın yok, GitHub'a ve siteye yazma yok, yapay zekâ anahtarı yok (model
+# gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+# Tek bilgi hazinesi `data` dalıdır: döngü başında hazine oradan tazelenir (erişilemezse yerel kopya); döngü sonunda
+# sunucuya özgü sonuçlar bir pakete yazılır, GitHub (server-sync.yml) paketi okuyup hazineye birleştirir.
 set -uo pipefail
 
 APP=/opt/agroengine/app
 STATE=/var/lib/agroengine
 ARCHIVE="$STATE/research.duckdb"
 PY="/opt/agroengine/venv/bin/python"
+ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/research.duckdb"
+EXPORT="$STATE/export/latest.json"
 KEEP_RUNS=12
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 RUN="$STATE/runs/$TS"
@@ -22,7 +26,15 @@ step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
 }
 
-[ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
+# Hazine `data` dalından tazelenir; indirilemez ya da geçersizse yerel kopya kullanılır (adım "FAIL" olarak kaydedilir).
+valid_archive() { "$PY" -c 'import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}' "$1" >/dev/null 2>&1; }
+if curl -fsSL --max-time 180 --max-filesize 90000000 -o "$OUT/research.duckdb" "$ARCHIVE_URL" && valid_archive "$OUT/research.duckdb"; then
+  echo "ok archive_refresh" >>"$RUN/steps.txt"
+else
+  echo "FAIL archive_refresh" >>"$RUN/steps.txt"; failed+=("archive_refresh")
+  rm -f "$OUT/research.duckdb"
+  [ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
+fi
 step inventory curl --fail --max-time 25 --max-filesize 8000000 -s https://www.cukurovadefteri.com/haber/icerik.json -o "$OUT/inventory.json"
 step source_intake "$PY" -m app.source_intake "$OUT"
 step content_intake "$PY" -m app.content_intake "$OUT"
@@ -36,7 +48,7 @@ step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_ob
 step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --output "$OUT"
 # V10-C: SearXNG ile olası Türkiye karşılıkları (kurulduysa; kurulu değilse adım atlanır ve kaydedilir).
 if [ -f /etc/agroengine/searxng/settings.yml ]; then
-  step turkey_search "$PY" -m app.turkey_search "$OUT"
+  step turkey_search "$PY" -m app.turkey_search "$OUT" --archive "$OUT/research.duckdb"
 else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
@@ -56,6 +68,9 @@ status=ok; [ ${#failed[@]} -gt 0 ] && status=degraded
 news=$("$PY" -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("candidates",[])))' "$OUT/source-intake.json" 2>/dev/null || echo 0)
 printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"run":"%s","publish_enabled":false}\n' \
   "$TS" "$status" "${failed[*]:-}" "$news" "$RUN" | tee "$STATE/heartbeat.json" >>"$STATE/uptime.log"
+
+# Sunucu paketi (GitHub server-sync.yml okur): son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü.
+"$PY" -m app.server_sync export --state "$STATE" --out "$EXPORT" >>"$RUN/log.txt" 2>&1 || echo "paket yazılamadı" >>"$RUN/log.txt"
 
 # Eski çalışma klasörleri temizlenir (son KEEP_RUNS kalır).
 ls -1d "$STATE"/runs/*/ 2>/dev/null | sort | head -n -"$KEEP_RUNS" | xargs -r rm -rf
