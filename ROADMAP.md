@@ -3,6 +3,8 @@
 
 Dünya ve Türkiye tarım/hayvancılık haberlerini sunmak; dünyadaki uygulamaları Türkiye ile karşılaştırmak; Türkiye'deki eksikleri görünür kılmak ve uygulanabilir, kanıta dayalı öneriler geliştirmek. Her modül bu amaca hangi adımda katkı verdiğini MODULES.md'de belirtir.
 
+**Uzun vadeli yön:** `VISION_AND_TARGETS.md` (Vizyon ve stratejik hedefler 2027–2029, 7 Aralık 2026) ve teknik karşılığı `MASTER_INFRASTRUCTURE_ROADMAP.md`. Yol haritasındaki her adım bu hedeflere hangi ölçülebilir katkıyı verdiğini belirtir; hedefler gerekçesiz değiştirilmez, gerçekleşmeyen iş tamamlanmış gösterilmez.
+
 # V9 — Dünya–Türkiye karşılaştırma katmanı
 Mevcut modüller korunur. Her adım ayrı küçük PR, test ve editör denetimi gerektirir.
 
