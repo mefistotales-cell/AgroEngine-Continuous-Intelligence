@@ -10,79 +10,79 @@
   "pending": 9,
   "needs_editor": 0,
   "stale_pending": 0,
-  "oldest_pending_hours": 2.3,
+  "oldest_pending_hours": 2.5,
   "waiting": [
     {
       "task": "draft|033f344de45cc8fb",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Bağımsız denetim yapılamadı: RuntimeError: Tüm sağlayıcılar başarısız — mistral: mistral: kullanılabilir model kalmadı — mistral-medium-latest: Model çağrısı başarısız: HTTP 402 | mistral-small-latest: M",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|053f310590be999b",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — ministral-14b-latest: Model çağrısı başarısız",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|45e41d3a2d7547fb",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Bağımsız denetim yapılamadı: RuntimeError: Tüm sağlayıcılar başarısız — mistral: mistral: kullanılabilir model kalmadı — mistral-code-latest: Model çağrısı başarısız: HTTP 402 | mistral-vibe-cli-latest: ",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|6500564cb7308b64",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|6eb8f8b6d6911011",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|ec4bfe301de68447",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|fb998a44afad7f0e",
       "status": "pending",
-      "attempts": 4,
+      "attempts": 5,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 2.3
+      "hours": 2.5
     },
     {
       "task": "draft|1903d7a87452e7e6",
       "status": "pending",
-      "attempts": 3,
+      "attempts": 4,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 1.8
+      "hours": 1.9
     },
     {
       "task": "draft|67b967853778f7f6",
       "status": "pending",
-      "attempts": 3,
+      "attempts": 4,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 1.8
+      "hours": 1.9
     }
   ],
   "this_run": {

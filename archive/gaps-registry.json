@@ -3129,6 +3129,74 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "0a1683da082efd85",
+      "type": "practice_absent",
+      "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/jaa2.70051",
+        "https://doi.org/10.1093/jas/skag326",
+        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "illinois.edu"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
+      "development_title": "Projected Cattle Finishing Breakeven Prices for 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Projected Cattle Finishing Breakeven Prices for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/jaa2.70051",
+          "url": "https://doi.org/10.1002/jaa2.70051",
+          "title": "Forward‐looking breakeven cattle feeding conditions in futures markets",
+          "year": 2026,
+          "venue": "Journal of the Agricultural and Applied Economics Association",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jaa2.70051",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7221766913"
+        },
+        {
+          "doi": "10.1093/jas/skag326",
+          "url": "https://doi.org/10.1093/jas/skag326",
+          "title": "Stochastic simulation of breakeven cost distributions for mortality-reducing interventions in feedlot cattle",
+          "year": 2026,
+          "venue": "Journal of Animal Science",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://academic.oup.com/jas/advance-article-pdf/doi/10.1093/jas/skag326/71718190/skag326.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7220942178"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "0d206d68d51892aa",
       "type": "practice_absent",
       "title": "DNA tools are reshaping modern cattle breeding — Türkiye karşılığı bulunamadı",
@@ -3206,6 +3274,290 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W2809988982"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "2069e77928d4ad04",
+      "type": "practice_absent",
+      "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
+        "https://doi.org/10.1016/j.animal.2020.100126",
+        "https://doi.org/10.47278/journal.ijvs/2024.246"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "ufl.edu"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
+      "development_title": "Parasite Control in Beef Cattle",
+      "development_region": "ABD",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Parasite Control in Beef Cattle"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.47278/journal.ijvs/2024.246",
+          "url": "https://doi.org/10.47278/journal.ijvs/2024.246",
+          "title": "Epidemiological Surveillance of Zoonotic Intestinal Parasites in Beef and Dairy Cattle in a Central Area of Northeastern Thailand",
+          "year": 2024,
+          "venue": "International Journal of Veterinary Science",
+          "cited_by": 4,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.47278/journal.ijvs/2024.246",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4404831145"
+        },
+        {
+          "doi": "10.1016/j.animal.2020.100126",
+          "url": "https://doi.org/10.1016/j.animal.2020.100126",
+          "title": "Tolerance of liver fluke infection varies between breeds and producers in beef cattle",
+          "year": 2020,
+          "venue": "animal",
+          "cited_by": 19,
+          "term_overlap": 2,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S1751731120301282/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3114393643"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "269a70ea09c47c88",
+      "type": "practice_absent",
+      "title": "Feedlot flows and cattle trade — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/aae.2025.10018",
+        "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade",
+      "development_title": "Feedlot flows and cattle trade",
+      "development_region": "Dünya",
+      "development_published": "2026-11-26",
+      "world_titles": [
+        "Feedlot flows and cattle trade"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/aae.2025.10018",
+          "url": "https://doi.org/10.1017/aae.2025.10018",
+          "title": "Feed Prices, Substitution Patterns, and Technical Efficiency in Feedlot Cattle",
+          "year": 2025,
+          "venue": "Journal of Agricultural and Applied Economics",
+          "cited_by": 4,
+          "term_overlap": 2,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/610E2D9B123E242AF9F626AAF282C88E/S1074070825100187a.pdf/div-class-title-feed-prices-substitution-patterns-and-technical-efficiency-in-feedlot-cattle-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414412631"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "595cbb8d73d9afac",
+      "type": "practice_absent",
+      "title": "Education series to explore what drives cattle value — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.32585/ags.v10i1.7060",
+        "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value",
+      "development_title": "Education series to explore what drives cattle value",
+      "development_region": "ABD",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Education series to explore what drives cattle value"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.32585/ags.v10i1.7060",
+          "url": "https://doi.org/10.32585/ags.v10i1.7060",
+          "title": "THE INFLUENCE OF PRODUCTION FACTORS ON THE INCOME OF DAIRY CATTLE FARMERS IN MALANG REGENCY",
+          "year": 2026,
+          "venue": "Agrisaintifika: Jurnal Ilmu-Ilmu Pertanian",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://journal.univetbantara.ac.id/index.php/agrisaintifika/article/download/7060/3817",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131662746"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "6aba90017a3940ea",
+      "type": "practice_absent",
+      "title": "Cattle markets push higher despite stock market turmoil — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.47672/aje.890",
+        "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil",
+      "development_title": "Cattle markets push higher despite stock market turmoil",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Cattle markets push higher despite stock market turmoil"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.47672/aje.890",
+          "url": "https://doi.org/10.47672/aje.890",
+          "title": "TEST OF PRICE VOLATILITY: A CASE OF THE NIGERIAN CATTLE MARKET",
+          "year": 2022,
+          "venue": "American Journal of Economics",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://ajpojournals.org/journals/index.php/AJE/article/download/890/1013",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4225006688"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "74be7ede25dc8383",
+      "type": "practice_absent",
+      "title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "goat"
+      ],
+      "evidence": [
+        "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
+        "https://doi.org/10.19137/cienvet-202022103"
+      ],
+      "evidence_publishers": [
+        "bichosdecampo.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
+      "development_title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-06",
+      "world_titles": [
+        "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.19137/cienvet-202022103",
+          "url": "https://doi.org/10.19137/cienvet-202022103",
+          "title": "Characterization of some parameters of goat production in the Department of Chical-Co, La Pampa, Argentina",
+          "year": 2020,
+          "venue": "Ciencia Veterinaria",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.19137/cienvet-202022103",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3099602746"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -3319,22 +3671,21 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
-      "id": "0a1683da082efd85",
+      "id": "eda95a081263c826",
       "type": "practice_absent",
-      "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
+      "title": "What is the value of Quality Assurance for the pig and poultry sectors? — Türkiye karşılığı bulunamadı",
       "topic": "livestock",
       "metric": null,
       "subjects": [
-        "cattle"
+        "poultry"
       ],
       "evidence": [
-        "https://doi.org/10.1002/jaa2.70051",
-        "https://doi.org/10.1093/jas/skag326",
-        "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html"
+        "https://doi.org/10.3390/su18020626",
+        "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/"
       ],
       "evidence_publishers": [
-        "doi.org",
-        "illinois.edu"
+        "agriland.ie",
+        "doi.org"
       ],
       "evidence_domains": 2,
       "confidence": "orta",
@@ -3346,63 +3697,49 @@
       "status": "open",
       "requires_editor": true,
       "publishable": false,
-      "development_url": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
-      "development_title": "Projected Cattle Finishing Breakeven Prices for 2027",
-      "development_region": "ABD",
-      "development_published": "2026-12-04",
+      "development_url": "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/",
+      "development_title": "What is the value of Quality Assurance for the pig and poultry sectors?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-06",
       "world_titles": [
-        "Projected Cattle Finishing Breakeven Prices for 2027"
+        "What is the value of Quality Assurance for the pig and poultry sectors?"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1002/jaa2.70051",
-          "url": "https://doi.org/10.1002/jaa2.70051",
-          "title": "Forward‐looking breakeven cattle feeding conditions in futures markets",
+          "doi": "10.3390/su18020626",
+          "url": "https://doi.org/10.3390/su18020626",
+          "title": "Poultry Farming in the Republic of Moldova: Current Trends, Best Practices, Product Quality Assurance, and Sustainable Development Strategies",
           "year": 2026,
-          "venue": "Journal of the Agricultural and Applied Economics Association",
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jaa2.70051",
+          "venue": "Sustainability",
+          "cited_by": 4,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/18/2/626/pdf?version=1767793115",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W7221766913"
-        },
-        {
-          "doi": "10.1093/jas/skag326",
-          "url": "https://doi.org/10.1093/jas/skag326",
-          "title": "Stochastic simulation of breakeven cost distributions for mortality-reducing interventions in feedlot cattle",
-          "year": 2026,
-          "venue": "Journal of Animal Science",
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": "https://academic.oup.com/jas/advance-article-pdf/doi/10.1093/jas/skag326/71718190/skag326.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7220942178"
+          "openalex": "https://openalex.org/W7118906517"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
-      "id": "2069e77928d4ad04",
+      "id": "fbd940ebde034098",
       "type": "practice_absent",
-      "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
+      "title": "Why cattle market may have more room to run — Türkiye karşılığı bulunamadı",
       "topic": "livestock",
       "metric": null,
       "subjects": [
         "cattle"
       ],
       "evidence": [
-        "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
-        "https://doi.org/10.1016/j.animal.2020.100126",
-        "https://doi.org/10.47278/journal.ijvs/2024.246"
+        "https://doi.org/10.32317/2221-1055.202011052",
+        "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run"
       ],
       "evidence_publishers": [
         "doi.org",
-        "ufl.edu"
+        "farmprogress.com"
       ],
       "evidence_domains": 2,
       "confidence": "orta",
@@ -3414,42 +3751,83 @@
       "status": "open",
       "requires_editor": true,
       "publishable": false,
-      "development_url": "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
-      "development_title": "Parasite Control in Beef Cattle",
+      "development_url": "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run",
+      "development_title": "Why cattle market may have more room to run",
       "development_region": "ABD",
-      "development_published": "2026-12-02",
+      "development_published": "2026-12-07",
       "world_titles": [
-        "Parasite Control in Beef Cattle"
+        "Why cattle market may have more room to run"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.47278/journal.ijvs/2024.246",
-          "url": "https://doi.org/10.47278/journal.ijvs/2024.246",
-          "title": "Epidemiological Surveillance of Zoonotic Intestinal Parasites in Beef and Dairy Cattle in a Central Area of Northeastern Thailand",
-          "year": 2024,
-          "venue": "International Journal of Veterinary Science",
-          "cited_by": 4,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.47278/journal.ijvs/2024.246",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4404831145"
-        },
-        {
-          "doi": "10.1016/j.animal.2020.100126",
-          "url": "https://doi.org/10.1016/j.animal.2020.100126",
-          "title": "Tolerance of liver fluke infection varies between breeds and producers in beef cattle",
+          "doi": "10.32317/2221-1055.202011052",
+          "url": "https://doi.org/10.32317/2221-1055.202011052",
+          "title": "Analysis of the price situation in the cattle meat market",
           "year": 2020,
-          "venue": "animal",
-          "cited_by": 19,
-          "term_overlap": 2,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S1751731120301282/pdf",
+          "venue": "Ekonomika APK",
+          "cited_by": 2,
+          "term_overlap": 4,
+          "open_access": "http://www.eapk.org.ua/sites/default/files/eapk/2020/11/ekonomikaapk_2020_11_p_52_59.pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W3114393643"
+          "openalex": "https://openalex.org/W3139254060"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "fe843c600ca9825a",
+      "type": "practice_absent",
+      "title": "Iowa farmers morph muddy mess into reliable cattle water source — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.21139/wej.2024.001",
+        "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source",
+      "development_title": "Iowa farmers morph muddy mess into reliable cattle water source",
+      "development_region": "ABD",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Iowa farmers morph muddy mess into reliable cattle water source"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.21139/wej.2024.001",
+          "url": "https://doi.org/10.21139/wej.2024.001",
+          "title": "A risk management framework for Taenia saginata eggs in recycled water to minimise the risk of Cysticercus bovis in cattle",
+          "year": 2024,
+          "venue": "Water e-Journal",
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "https://info.awa.asn.au/hubfs/Water%20e-journal/2024/Water_E-journal_February_2024_001.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4396618570"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -3489,60 +3867,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "269a70ea09c47c88",
-      "type": "practice_absent",
-      "title": "Feedlot flows and cattle trade — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.1017/aae.2025.10018",
-        "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade"
-      ],
-      "evidence_publishers": [
-        "beefmagazine.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade",
-      "development_title": "Feedlot flows and cattle trade",
-      "development_region": "Dünya",
-      "development_published": "2026-11-26",
-      "world_titles": [
-        "Feedlot flows and cattle trade"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1017/aae.2025.10018",
-          "url": "https://doi.org/10.1017/aae.2025.10018",
-          "title": "Feed Prices, Substitution Patterns, and Technical Efficiency in Feedlot Cattle",
-          "year": 2025,
-          "venue": "Journal of Agricultural and Applied Economics",
-          "cited_by": 4,
-          "term_overlap": 2,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/610E2D9B123E242AF9F626AAF282C88E/S1074070825100187a.pdf/div-class-title-feed-prices-substitution-patterns-and-technical-efficiency-in-feedlot-cattle-div.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4414412631"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "311d80001ba5b393",
@@ -3746,60 +4070,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "595cbb8d73d9afac",
-      "type": "practice_absent",
-      "title": "Education series to explore what drives cattle value — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.32585/ags.v10i1.7060",
-        "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/cattle-news/education-series-to-explore-what-drives-cattle-value",
-      "development_title": "Education series to explore what drives cattle value",
-      "development_region": "ABD",
-      "development_published": "2026-12-02",
-      "world_titles": [
-        "Education series to explore what drives cattle value"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.32585/ags.v10i1.7060",
-          "url": "https://doi.org/10.32585/ags.v10i1.7060",
-          "title": "THE INFLUENCE OF PRODUCTION FACTORS ON THE INCOME OF DAIRY CATTLE FARMERS IN MALANG REGENCY",
-          "year": 2026,
-          "venue": "Agrisaintifika: Jurnal Ilmu-Ilmu Pertanian",
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": "https://journal.univetbantara.ac.id/index.php/agrisaintifika/article/download/7060/3817",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7131662746"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "5e915711d98a0598",
       "type": "indicator_behind",
       "title": "İnek başına süt verimi (süt, 2023): Türkiye 3285 kg/An; İtalya 7223 kg/An; Türkiye ayrıca ABD, Fransa, Yunanistan, İspanya ülkelerinin gerisinde",
@@ -3968,114 +4238,6 @@
       ],
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "6aba90017a3940ea",
-      "type": "practice_absent",
-      "title": "Cattle markets push higher despite stock market turmoil — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.47672/aje.890",
-        "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil"
-      ],
-      "evidence_publishers": [
-        "beefmagazine.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil",
-      "development_title": "Cattle markets push higher despite stock market turmoil",
-      "development_region": "Dünya",
-      "development_published": "2026-11-25",
-      "world_titles": [
-        "Cattle markets push higher despite stock market turmoil"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.47672/aje.890",
-          "url": "https://doi.org/10.47672/aje.890",
-          "title": "TEST OF PRICE VOLATILITY: A CASE OF THE NIGERIAN CATTLE MARKET",
-          "year": 2022,
-          "venue": "American Journal of Economics",
-          "cited_by": 2,
-          "term_overlap": 3,
-          "open_access": "https://ajpojournals.org/journals/index.php/AJE/article/download/890/1013",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4225006688"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "74be7ede25dc8383",
-      "type": "practice_absent",
-      "title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "goat"
-      ],
-      "evidence": [
-        "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
-        "https://doi.org/10.19137/cienvet-202022103"
-      ],
-      "evidence_publishers": [
-        "bichosdecampo.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://bichosdecampo.com/loco-como-una-cabra-santiagueno-y-experto-del-inta-en-caprinocultura-aldo-smeriglio-estudio-veterinaria-en-esperanza-donde-no-se-ensenaba-nada-sobre-esa-especie-pero-junto-a-un-grupo-de-alumnos-lo/",
-      "development_title": "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-06",
-      "world_titles": [
-        "Loco como una cabra: Santiagueño y experto del INTA en caprinocultura, Aldo Smeriglio estudió Veterinaria en Esperanza, donde no se enseñaba nada sobre esa especie, pero junto a un grupo de alumnos logró incorporarla a la currícula"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.19137/cienvet-202022103",
-          "url": "https://doi.org/10.19137/cienvet-202022103",
-          "title": "Characterization of some parameters of goat production in the Department of Chical-Co, La Pampa, Argentina",
-          "year": 2020,
-          "venue": "Ciencia Veterinaria",
-          "cited_by": 1,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.19137/cienvet-202022103",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3099602746"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "7562558bff0fa40c",
@@ -4292,60 +4454,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "eda95a081263c826",
-      "type": "practice_absent",
-      "title": "What is the value of Quality Assurance for the pig and poultry sectors? — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "poultry"
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/su18020626",
-        "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/"
-      ],
-      "evidence_publishers": [
-        "agriland.ie",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agriland.ie/farming-news/what-is-the-value-of-quality-assurance-for-the-pig-and-poultry-sectors/",
-      "development_title": "What is the value of Quality Assurance for the pig and poultry sectors?",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-06",
-      "world_titles": [
-        "What is the value of Quality Assurance for the pig and poultry sectors?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/su18020626",
-          "url": "https://doi.org/10.3390/su18020626",
-          "title": "Poultry Farming in the Republic of Moldova: Current Trends, Best Practices, Product Quality Assurance, and Sustainable Development Strategies",
-          "year": 2026,
-          "venue": "Sustainability",
-          "cited_by": 4,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2071-1050/18/2/626/pdf?version=1767793115",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7118906517"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "f845bd00d60ce3f2",
       "type": "practice_absent",
       "title": "BioLumic and rice institute field-test technology for climate-smart production — Türkiye karşılığı bulunamadı",
@@ -4380,114 +4488,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "fbd940ebde034098",
-      "type": "practice_absent",
-      "title": "Why cattle market may have more room to run — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.32317/2221-1055.202011052",
-        "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run",
-      "development_title": "Why cattle market may have more room to run",
-      "development_region": "ABD",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Why cattle market may have more room to run"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.32317/2221-1055.202011052",
-          "url": "https://doi.org/10.32317/2221-1055.202011052",
-          "title": "Analysis of the price situation in the cattle meat market",
-          "year": 2020,
-          "venue": "Ekonomika APK",
-          "cited_by": 2,
-          "term_overlap": 4,
-          "open_access": "http://www.eapk.org.ua/sites/default/files/eapk/2020/11/ekonomikaapk_2020_11_p_52_59.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3139254060"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "fe843c600ca9825a",
-      "type": "practice_absent",
-      "title": "Iowa farmers morph muddy mess into reliable cattle water source — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.21139/wej.2024.001",
-        "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source",
-      "development_title": "Iowa farmers morph muddy mess into reliable cattle water source",
-      "development_region": "ABD",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "Iowa farmers morph muddy mess into reliable cattle water source"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.21139/wej.2024.001",
-          "url": "https://doi.org/10.21139/wej.2024.001",
-          "title": "A risk management framework for Taenia saginata eggs in recycled water to minimise the risk of Cysticercus bovis in cattle",
-          "year": 2024,
-          "venue": "Water e-Journal",
-          "cited_by": 1,
-          "term_overlap": 2,
-          "open_access": "https://info.awa.asn.au/hubfs/Water%20e-journal/2024/Water_E-journal_February_2024_001.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4396618570"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     }
   ],
   "counts": {
