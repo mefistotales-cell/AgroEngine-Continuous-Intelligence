@@ -55,3 +55,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
+
+`config/golden_set.json` + `scripts/golden_eval.py`: Altın değerlendirme seti; konu sınıflandırma (20), tarım süzgeci (12) ve taslak denetimi (10) örnekleriyle regresyon ölçümü, eşik altı test kırmızı. Şema: `config/schemas/golden_set.schema.json`.

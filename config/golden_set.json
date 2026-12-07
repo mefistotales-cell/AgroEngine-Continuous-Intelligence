@@ -1,0 +1,52 @@
+{
+  "note": "Altın değerlendirme seti: elle etiketlenmiş sabit örnekler. Etiketler ilk sürümde Claude taslağıdır; editör düzelttikçe 'label_by' güncellenir. Başlıklar örnek amaçlıdır, gerçek haber değildir.",
+  "thresholds": {"topic": 0.85, "agri_filter": 0.9, "draft_check": 1.0},
+  "topic": [
+    {"title": "Türkiye'nin tahıl üretimi geriledi", "expected": "production", "label_by": "claude-taslak"},
+    {"title": "Wheat yields rise after new drought-tolerant variety trial", "expected": "crops", "label_by": "claude-taslak"},
+    {"title": "Süt sığırcılığında yeni dönem", "expected": "livestock", "label_by": "claude-taslak"},
+    {"title": "Dairy cattle herd shrinks in Ireland", "expected": "livestock", "label_by": "claude-taslak"},
+    {"title": "Gübre fiyatlarında yeni artış", "expected": "inputs", "label_by": "claude-taslak"},
+    {"title": "Fertilizer imports fall as gas prices climb", "expected": "inputs", "label_by": "claude-taslak"},
+    {"title": "Silaj ve kaba yem stokları azaldı", "expected": "feed", "label_by": "claude-taslak"},
+    {"title": "Preço da ração para frango sobe no Brasil", "expected": "feed", "label_by": "claude-taslak"},
+    {"title": "Yeni traktör satışları geriledi", "expected": "machinery", "label_by": "claude-taslak"},
+    {"title": "Drone ile ilaçlama denemesi sonuç verdi", "expected": "technology", "label_by": "claude-taslak"},
+    {"title": "Precision agriculture sensors cut water use", "expected": "technology", "label_by": "claude-taslak"},
+    {"title": "Çiftçiye faizsiz kredi dönemi", "expected": "finance", "label_by": "claude-taslak"},
+    {"title": "Crédito rural deve ficar mais seletivo", "expected": "finance", "label_by": "claude-taslak"},
+    {"title": "Fındık ihracatında rekor", "expected": "trade", "label_by": "claude-taslak"},
+    {"title": "Hayvancılığa yeni hibe yönetmeliği yayımlandı", "expected": "policy", "label_by": "claude-taslak"},
+    {"title": "EU agrees new farm subsidy regulation", "expected": "policy", "label_by": "claude-taslak"},
+    {"title": "New study links cover crops to soil carbon", "expected": "science", "label_by": "claude-taslak"},
+    {"title": "Pamukta üretim maliyeti ve kârlılık hesabı", "expected": "economics", "label_by": "claude-taslak"},
+    {"title": "Gıda tüketiminde değişen alışkanlıklar", "expected": "consumption", "label_by": "claude-taslak"},
+    {"title": "Precio del maíz en el mercado de Rosario", "expected": "market", "label_by": "claude-taslak"}
+  ],
+  "agri_filter": [
+    {"title": "Çiftçiler mazot desteği bekliyor", "expected": true},
+    {"title": "Buğday rekoltesi açıklandı", "expected": true},
+    {"title": "Çiğ süt fiyatı belirlendi", "expected": true},
+    {"title": "Mısır hasadı başladı", "expected": true},
+    {"title": "Farmers protest in Brussels", "expected": true},
+    {"title": "Livestock exports resume", "expected": true},
+    {"title": "Seracılar dolu zararını anlattı", "expected": true},
+    {"title": "Merkez Bankası faiz kararını açıkladı", "expected": false},
+    {"title": "Mısır'da cumhurbaşkanlığı seçimi", "expected": false},
+    {"title": "Süper Lig'de derbi heyecanı", "expected": false},
+    {"title": "Yeni akıllı telefon modeli tanıtıldı", "expected": false},
+    {"title": "Stock markets close higher", "expected": false}
+  ],
+  "draft_check": [
+    {"id": "temiz", "extra": "Türkiye'de verim 3219.9 kg/ha [1].", "expected": [], "computed": []},
+    {"id": "kaynaksiz-sayi", "extra": "Verim 4500 kg/ha düzeyine çıkabilir [1].", "expected": ["Kaynaksız sayı"], "computed": []},
+    {"id": "hesaplanan-fark", "extra": "İki ülke arasındaki fark 471.8 kg/ha [1].", "expected": [], "computed": ["471.8"]},
+    {"id": "hesaplanan-yuzde", "extra": "İtalya yaklaşık %14.7 önde [1].", "expected": [], "computed": ["14.7"]},
+    {"id": "atif-yok", "extra": "Türkiye'de verim 3219.9 kg/ha.", "cite": false, "expected": ["Kaynak atfı yok"], "computed": []},
+    {"id": "eksik-bolum", "extra": "Türkiye'de verim 3219.9 kg/ha [1].", "drop_heading": 1, "expected": ["Eksik bölüm"], "computed": []},
+    {"id": "seo", "extra": "Türkiye'de verim 3219.9 kg/ha [1].", "seo_title": "Tarımda verim farkı", "expected": ["SEO başlığı"], "computed": []},
+    {"id": "doi-sayi-degil", "extra": "Benzer bulgu: doi:10.1002/aepp.13335 [1].", "expected": [], "computed": []},
+    {"id": "kaynaksiz-yil", "extra": "Bu uygulama 2019 yılında başladı [1].", "expected": ["Kaynaksız sayı"], "computed": []},
+    {"id": "kanit-yok-notu", "extra": "Türkiye'de verim 3219.9 kg/ha [1].", "omit_no_evidence": true, "expected": ["Kanıtsız sorular"], "computed": []}
+  ]
+}
