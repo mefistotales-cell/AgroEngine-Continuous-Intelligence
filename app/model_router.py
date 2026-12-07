@@ -97,8 +97,11 @@ def _valid(text):
     return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
 
 
-def route(payload, call=None, _names=None, _retrying=False):
-    """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError."""
+def route(payload, call=None, _names=None, _retrying=False, system=None, validate=None):
+    """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError.
+
+    system/validate verilirse taslak dışı görevler (ör. olay eşleştirme) aynı sıra, kota ve geçişle çalışır."""
+    validate = validate or _valid
     table = call or providers()
     names = _names or order()
     if not names:
@@ -110,13 +113,13 @@ def route(payload, call=None, _names=None, _retrying=False):
             errors.append(f"{name}: günlük kota doldu ({caps[name]})")
             continue
         try:
-            text = table[name](payload)
+            text = table[name](payload, system) if system else table[name](payload)
         except RuntimeError as e:
             record(name, False, str(e))
             errors.append(f"{name}: {e}")
             failed[name] = str(e)
             continue
-        if not _valid(text):
+        if not validate(text):
             record(name, False, "geçersiz JSON")
             errors.append(f"{name}: geçersiz JSON")
             continue
@@ -127,7 +130,7 @@ def route(payload, call=None, _names=None, _retrying=False):
     if retry and RETRY_WAIT_S >= 0:
         time.sleep(RETRY_WAIT_S)
         try:
-            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=True)
+            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=True, system=system, validate=validate)
         except RuntimeError as e:
             errors.append(f"yeniden deneme: {e}")
     raise RuntimeError("Tüm sağlayıcılar başarısız — " + " | ".join(errors))

@@ -41,3 +41,5 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 `app/source_discovery.py` + `.github/workflows/source-discovery.yml`: Kaynak keşif ve doğrulama (aday havuzu `config/source_candidates.json` ve kapalı kayıtlar; robots + RSS/Atom doğrulaması, kapsam raporu). Etkinleştirme yalnızca PR ile. V10 iş tanımı: `docs/V10_SPEC.md`.
 
 `app/run_ledger.py`: Her çalışmanın tek satırlık özeti (`run_ledger` tablosu, data dalında kalıcı) ve kaynak devre kesici (3 çalışma üst üste başarısız kaynak "degraded").
+
+`app/comparison/events.py`: Çok dilli olay tekilleştirme; kural tabanlı aday çiftler (±3 gün, ortak ürün + ülke/kurum ya da başlık benzerliği), "aynı gelişme mi" kararı model yönlendiricisinden tek toplu çağrıyla; hata olursa birleştirme yapılmaz. Onaylı çiftler `gaps.practice_gaps` içinde gelişmeleri birleştirir.

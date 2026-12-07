@@ -126,11 +126,12 @@ def record(kind, key, title, evidence, confidence, subjects=(), topic=None, metr
 SAME_STORY = 0.6
 
 
-def practice_gaps(comparisons, candidates):
+def practice_gaps(comparisons, candidates, links=()):
     """Türkiye karşılığı bulunamayan somut dünya gelişmeleri.
 
-    Her gelişme ayrı eksiktir; farklı yayıncıların aynı haberi (başlık benzerliği) tek gelişmede birleşir.
-    Konu ve ürün yalnızca etikettir; ilgisiz haberler aynı konu+ürün diye birleştirilmez.
+    Her gelişme ayrı eksiktir; aynı haber birleşir: başlık benzerliği (aynı dil) ya da çok dilli olay
+    tekilleştirmenin onayladığı çiftler (links, app/comparison/events.py). Konu ve ürün yalnızca etikettir;
+    ilgisiz haberler aynı konu+ürün diye birleştirilmez.
     """
     from app.site_memory import similarity
     by_url = {c["url"]: c for c in candidates}
@@ -142,14 +143,31 @@ def practice_gaps(comparisons, candidates):
         if world and world.get("title"):
             items.append((world, row))
     items.sort(key=lambda x: (x[0].get("published") or "", x[0]["url"]))
-    clusters = []
-    for world, row in items:
-        for c in clusters:
-            if similarity(world["title"], c[0][0]["title"]) >= SAME_STORY:
-                c.append((world, row))
-                break
-        else:
-            clusters.append([(world, row)])
+    parent = list(range(len(items)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i, j):
+        a, b = find(i), find(j)
+        if a != b:
+            parent[max(a, b)] = min(a, b)  # en erken haber küme başı kalır
+
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if similarity(items[i][0]["title"], items[j][0]["title"]) >= SAME_STORY:
+                union(i, j)
+    index = {w["url"]: i for i, (w, _) in enumerate(items)}
+    for a, b in links:
+        if a in index and b in index:
+            union(index[a], index[b])
+    groups = {}
+    for i in range(len(items)):
+        groups.setdefault(find(i), []).append(items[i])
+    clusters = [groups[k] for k in sorted(groups)]
     out = []
     for cluster in clusters:
         lead, row = cluster[0]
@@ -378,7 +396,8 @@ def run(output, observations=None, existing=None, day=None, known=None):
         raise FileNotFoundError(f"Girdi dosyası yok: {report_path} (önce app.comparison.match çalıştırılmalı)")
     comparisons = json.loads(report_path.read_text())["matches"]
     observations = observations or []
-    found = practice_gaps(comparisons, intake["candidates"]) + data_gaps(observations, catalog) + known_gaps(known or [], catalog)
+    events = json.loads((p / "events.json").read_text()) if (p / "events.json").exists() else {}
+    found = practice_gaps(comparisons, intake["candidates"], [tuple(x) for x in events.get("confirmed", [])]) + data_gaps(observations, catalog) + known_gaps(known or [], catalog)
     if observations:
         from app.comparison.indicators import compare
         pairs = []
