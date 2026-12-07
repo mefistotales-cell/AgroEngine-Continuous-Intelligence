@@ -68,6 +68,13 @@ def record(output, db_path, run_id=None):
         history = [json.loads(r[0]) for r in db.execute(
             "SELECT failed_sources FROM run_ledger WHERE run_id <> ? ORDER BY ts DESC LIMIT ?", [run_id, DEGRADED_AFTER]).fetchall()]
         summary["degraded_sources"] = degraded(history, failed)
+        # Motor kaydı: hazine sayımı, motor başına katkı (önceki çalışmaya göre) ve kanıt sözleşmesi uyumu.
+        from app import engine_registry
+        previous = db.execute("SELECT summary FROM run_ledger WHERE run_id <> ? ORDER BY ts DESC LIMIT 1", [run_id]).fetchone()
+        prev_counts = json.loads(previous[0]).get("store_counts") if previous else None
+        summary["store_counts"] = engine_registry.store_counts(db)
+        summary["engine_contributions"] = engine_registry.contributions(summary["store_counts"], prev_counts)
+        summary["evidence_contract"] = engine_registry.contract(db)
         db.execute("INSERT OR REPLACE INTO run_ledger VALUES (?, ?, ?, ?)",
                    [run_id, datetime.now(timezone.utc).replace(tzinfo=None), json.dumps(summary, ensure_ascii=False), json.dumps(failed)])
     (Path(output) / "run-ledger.json").write_text(json.dumps({"run_id": run_id, **summary}, ensure_ascii=False, indent=2))
