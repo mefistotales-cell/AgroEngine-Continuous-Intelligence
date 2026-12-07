@@ -161,6 +161,9 @@ jobs:
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           MODEL_USAGE_DB: pilot-output/research.duckdb
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
+          # Sıfır harcama (varsayılan açık) ve Claude son denetim maliyet izni (CLAUDE_REVIEW=1 girilmedikçe kapalı).
+          ZERO_SPEND: ${{ vars.ZERO_SPEND }}
+          CLAUDE_REVIEW: ${{ vars.CLAUDE_REVIEW }}
           # Yalnızca okuma: taslak issue'larındaki editör kararları (iş izni issues: read).
           GH_TOKEN: ${{ github.token }}
         run: |

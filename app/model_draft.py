@@ -48,6 +48,39 @@ def _post(url,body,headers,timeout=60):
     except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
+# Model döndürme: bir sağlayıcıda günlük kotası dolan, isteği büyük bulan ya da geçersiz yanıt veren model bu
+# çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir (her modelin ücretsiz kotası ayrıdır).
+EXHAUSTED={}
+ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
+                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|geçersiz JSON|yanıtında metin yok",re.I)
+OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
+MAX_MODELS=4
+
+def _rotate(provider,models,attempt):
+    """models sırasıyla denenir; dönen hata ROTATE ile eşleşirse model bu çalışmada atlanır. Dakikalık hız sınırı
+    gibi geçici hatalar yukarı iletilir (yönlendirici bekleyip yeniden dener)."""
+    tried=EXHAUSTED.setdefault(provider,set())
+    errors=[]
+    for model in [m for m in models if m not in tried][:MAX_MODELS]:
+        try:
+            return attempt(model)
+        except RuntimeError as e:
+            if not ROTATE.search(str(e)):
+                raise
+            tried.add(model)
+            errors.append(f"{model}: {str(e)[:140]}")
+    raise RuntimeError(f"{provider}: kullanılabilir model kalmadı — "+(" | ".join(errors) or "hepsi bu çalışmada tükendi"))
+
+def _json_object(text,provider,model):
+    """Yanıt JSON nesnesi değilse döndürme için hata verir (modele özgü sorun)."""
+    text=_strip_fences(text)
+    try:
+        ok=isinstance(json.loads(text),dict)
+    except ValueError:
+        ok=False
+    if not ok:raise RuntimeError(f"{provider} {model}: geçersiz JSON")
+    return text
+
 def claude(payload,system=None):
     key=os.environ.get("ANTHROPIC_API_KEY")
     # Model girilmezse güncel Sonnet kullanılır (ANTHROPIC_MODEL ile değiştirilebilir).
@@ -62,36 +95,50 @@ def claude(payload,system=None):
 def gemini(payload,system=None):
     key=os.environ.get("GEMINI_API_KEY")
     if not key:raise RuntimeError("Gemini API key not configured")
-    model=os.environ.get("GEMINI_MODEL") or gemini_default_model(key)
-    _announce("gemini",model)
-    body={"systemInstruction":{"parts":[{"text":system or SYSTEM}]},
-          "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
-          "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":16384}}
-    data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=150)
-    try:
-        return "".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
-    except (KeyError,IndexError,TypeError):
-        raise RuntimeError("Gemini yanıtında metin yok") from None
+    models=[os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else gemini_models(key)
+    def attempt(model):
+        _announce("gemini",model)
+        body={"systemInstruction":{"parts":[{"text":system or SYSTEM}]},
+              "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
+              "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":8192}}
+        data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=150)
+        try:
+            text="".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
+        except (KeyError,IndexError,TypeError):
+            raise RuntimeError("Gemini yanıtında metin yok") from None
+        return _json_object(text,"gemini",model)
+    return _rotate("gemini",models,attempt)
 
 def _version(name):
     return tuple(int(x) for x in re.findall(r"\d+",name.split("gemini-",1)[-1])[:2])
 
-def choose_gemini_model(models):
-    """GEMINI_MODEL girilmemişse: generateContent destekleyen, önizleme/deneysel olmayan en yeni 'flash' model."""
+def choose_gemini_models(models):
+    """Ücretsiz katmanda denenecek Gemini modelleri: generateContent destekleyen, önizleme/deneysel olmayan 'flash'
+    modeller; en yeni önce, aynı sürümde tam model 'lite'tan önce (lite yedek: kotası genelde daha yüksek)."""
     names=[m["name"].split("/",1)[-1] for m in models
            if "generateContent" in m.get("supportedGenerationMethods",[])]
-    stable=[n for n in names if n.startswith("gemini-") and "flash" in n and not re.search(r"preview|exp|lite|image|tts|live|audio|thinking|\d{3}$",n)]
+    stable=[n for n in names if n.startswith("gemini-") and "flash" in n and not re.search(r"preview|exp|image|tts|live|audio|thinking|\d{3}$",n)]
     if not stable:raise RuntimeError("Uygun Gemini modeli bulunamadı; GEMINI_MODEL girin")
-    return max(stable,key=lambda n:(_version(n),-len(n)))
+    return sorted(stable,key=lambda n:(_version(n),"lite" not in n,-len(n)),reverse=True)
 
-def gemini_default_model(key):
+def choose_gemini_model(models):
+    """Varsayılan (ilk) Gemini modeli: en yeni tam 'flash'."""
+    full=[n for n in choose_gemini_models(models) if "lite" not in n]
+    return (full or choose_gemini_models(models))[0]
+
+def _gemini_list(key):
     req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000",headers={"x-goog-api-key":key})
     try:
         with urllib.request.urlopen(req,timeout=30) as r:
-            data=json.loads(r.read(5_000_001))
+            return json.loads(r.read(5_000_001)).get("models",[])
     except (OSError,ValueError) as e:
         raise RuntimeError(f"Gemini model listesi alınamadı: {type(e).__name__}") from None
-    return choose_gemini_model(data.get("models",[]))
+
+def gemini_models(key):
+    return choose_gemini_models(_gemini_list(key))
+
+def gemini_default_model(key):
+    return choose_gemini_model(_gemini_list(key))
 
 def _strip_fences(text):
     """Modelin JSON'u kod çiti ya da açıklama metniyle sarmasına dayanıklı ayıklama."""
@@ -113,44 +160,65 @@ def _strip_fences(text):
                 pass
     return text
 
-def choose_groq_model(models):
-    """GROQ_MODEL girilmemişse: etkin, metin üreten modellerden bağlam penceresi en geniş olan."""
-    skip=re.compile(r"whisper|guard|tts|embed|speech|audio|vision|safeguard|orpheus|playai",re.I)
-    text=[m for m in models if m.get("active",True) and not skip.search(m.get("id",""))]
-    if not text:raise RuntimeError("Uygun Groq modeli bulunamadı; GROQ_MODEL girin")
-    return max(text,key=lambda m:(m.get("context_window") or 0,m["id"]))["id"]
+GROQ_SKIP=re.compile(r"whisper|guard|tts|embed|speech|audio|vision|safeguard|orpheus|playai",re.I)
 
-def groq_default_model(key):
+def choose_groq_models(models):
+    """Etkin, metin üreten Groq modelleri; bağlam penceresi geniş olan önce."""
+    text=[m for m in models if m.get("active",True) and not GROQ_SKIP.search(m.get("id",""))]
+    if not text:raise RuntimeError("Uygun Groq modeli bulunamadı; GROQ_MODEL girin")
+    return [m["id"] for m in sorted(text,key=lambda m:(m.get("context_window") or 0,m["id"]),reverse=True)]
+
+def choose_groq_model(models):
+    return choose_groq_models(models)[0]
+
+def _groq_list(key):
     req=urllib.request.Request("https://api.groq.com/openai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
     try:
         with urllib.request.urlopen(req,timeout=30) as r:
-            data=json.loads(r.read(2_000_001))
+            return json.loads(r.read(2_000_001)).get("data",[])
     except (OSError,ValueError) as e:
         raise RuntimeError(f"Groq model listesi alınamadı: {type(e).__name__}") from None
-    return choose_groq_model(data.get("data",[]))
+
+def groq_default_model(key):
+    return choose_groq_model(_groq_list(key))
+
+GROQ_MAX_OUT=4000
+MIN_OUT=1500  # taslak için gereken en az çıktı; dakikalık çıktı sınırı bunun altındaki model atlanır
 
 def groq(payload,system=None):
     key=os.environ.get("GROQ_API_KEY")
     if not key:raise RuntimeError("Groq API key not configured")
-    model=os.environ.get("GROQ_MODEL") or groq_default_model(key)
-    _announce("groq",model)
-    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
-          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    models=[os.environ["GROQ_MODEL"]] if os.environ.get("GROQ_MODEL") else choose_groq_models(_groq_list(key))
     headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
     url="https://api.groq.com/openai/v1/chat/completions"
-    try:
-        data=_post(url,body,headers,timeout=90)
-    except RuntimeError:
-        # Bazı modeller JSON kipini desteklemez: bir kez kipsiz dene, metindeki kod çitlerini temizle.
-        body.pop("response_format")
-        data=_post(url,body,headers,timeout=90)
-    try:
-        return _strip_fences(data["choices"][0]["message"]["content"] or "")
-    except (KeyError,IndexError,TypeError):
-        raise RuntimeError("Groq yanıtında metin yok") from None
+    def attempt(model):
+        _announce("groq",model)
+        body={"model":model,"max_tokens":GROQ_MAX_OUT,"temperature":0.3,"response_format":{"type":"json_object"},
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+        for _ in range(3):
+            try:
+                data=_post(url,body,headers,timeout=90)
+                break
+            except RuntimeError as e:
+                m=OTPM.search(str(e))
+                if m and MIN_OUT<=int(m.group(1))<body["max_tokens"]:
+                    body["max_tokens"]=int(m.group(1))  # modelin dakikalık çıktı sınırına uy
+                    continue
+                if "response_format" in body and "400" in str(e) and not ROTATE.search(str(e)):
+                    body.pop("response_format")  # JSON kipini desteklemeyen model
+                    continue
+                raise
+        else:
+            raise RuntimeError(f"Groq {model}: istek uyarlanamadı (Request too large)")
+        try:
+            text=data["choices"][0]["message"]["content"] or ""
+        except (KeyError,IndexError,TypeError):
+            raise RuntimeError("Groq yanıtında metin yok") from None
+        return _json_object(text,"groq",model)
+    return _rotate("groq",models,attempt)
 
-def choose_openrouter_free(models):
-    """Fiyatı (girdi ve çıktı) sıfır olan, metin üreten modellerden bağlam penceresi en geniş olan."""
+def choose_openrouter_frees(models):
+    """Fiyatı (girdi, çıktı, istek) sıfır olan metin modelleri; bağlam penceresi geniş olan önce."""
     def free(m):
         p=m.get("pricing") or {}
         try:
@@ -160,16 +228,24 @@ def choose_openrouter_free(models):
     text=[m for m in models if free(m) and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])
           and m.get("id")!="openrouter/auto"]
     if not text:raise RuntimeError("Ücretsiz OpenRouter modeli bulunamadı; OPENROUTER_MODEL girin")
-    return max(text,key=lambda m:(m.get("context_length") or 0,m["id"]))["id"]
+    return [m["id"] for m in sorted(text,key=lambda m:(m.get("context_length") or 0,m["id"]),reverse=True)]
 
-def openrouter_free_model(key):
+def choose_openrouter_free(models):
+    return choose_openrouter_frees(models)[0]
+
+def _openrouter_list(key):
     req=urllib.request.Request("https://openrouter.ai/api/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
     try:
         with urllib.request.urlopen(req,timeout=30) as r:
-            data=json.loads(r.read(20_000_001))
+            return json.loads(r.read(20_000_001)).get("data",[])
     except (OSError,ValueError) as e:
         raise RuntimeError(f"OpenRouter model listesi alınamadı: {type(e).__name__}") from None
-    return choose_openrouter_free(data.get("data",[]))
+
+def openrouter_free_model(key):
+    return choose_openrouter_free(_openrouter_list(key))
+
+def openrouter_free_models(key):
+    return choose_openrouter_frees(_openrouter_list(key))
 
 def sambanova_default_model(key):
     req=urllib.request.Request("https://api.sambanova.ai/v1/models",headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"})
@@ -198,25 +274,31 @@ def sambanova(payload,system=None):
 def openrouter(payload,system=None):
     key=os.environ.get("OPENROUTER_API_KEY")
     if not key:raise RuntimeError("OpenRouter API key not configured")
-    # Sıfır harcama: model girilmezse yalnızca fiyatı 0 olan modeller arasından seçilir
+    # Sıfır harcama: model girilmezse yalnızca fiyatı 0 olan modeller arasından seçilir ve sırayla denenir
     # ("openrouter/auto" ücretli modele gidebildiği için kullanılmaz).
-    model=os.environ.get("OPENROUTER_MODEL") or openrouter_free_model(key)
+    manual=os.environ.get("OPENROUTER_MODEL")
     # Sıfır harcama kipinde elle girilen model de ücretsiz (":free") olmak zorunda.
-    # (Otomatik seçim zaten yalnızca fiyatı 0 olan modelleri alır.)
-    if os.environ.get("OPENROUTER_MODEL") and (os.environ.get("ZERO_SPEND") or "1").strip().lower() not in ("0","false","hayır","no","off") and not str(model).endswith(":free"):
-        raise RuntimeError(f"Sıfır harcama: OpenRouter modeli ücretsiz değil ({model}); ':free' ile biten model gerekli")
-    _announce("openrouter",model)
-    body={"model":model,"max_tokens":4000,"temperature":0.3,
-          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    if manual and (os.environ.get("ZERO_SPEND") or "1").strip().lower() not in ("0","false","hayır","no","off") and not manual.endswith(":free"):
+        raise RuntimeError(f"Sıfır harcama: OpenRouter modeli ücretsiz değil ({manual}); ':free' ile biten model gerekli")
+    models=[manual] if manual else openrouter_free_models(key)
     headers={"Authorization":"Bearer "+key,"HTTP-Referer":"https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence","X-Title":"AgroEngine"}
-    try:
-        data=_post("https://openrouter.ai/api/v1/chat/completions",body|{"response_format":{"type":"json_object"}},headers,timeout=120)
-    except RuntimeError:
-        data=_post("https://openrouter.ai/api/v1/chat/completions",body,headers,timeout=120)
-    try:
-        return _strip_fences(data["choices"][0]["message"]["content"] or "")
-    except (KeyError,IndexError,TypeError):
-        raise RuntimeError("OpenRouter yanıtında metin yok") from None
+    url="https://openrouter.ai/api/v1/chat/completions"
+    def attempt(model):
+        _announce("openrouter",model)
+        body={"model":model,"max_tokens":4000,"temperature":0.3,
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+        try:
+            data=_post(url,body|{"response_format":{"type":"json_object"}},headers,timeout=120)
+        except RuntimeError as e:
+            if ROTATE.search(str(e)) and "HTTP 400" not in str(e):
+                raise
+            data=_post(url,body,headers,timeout=120)
+        try:
+            text=data["choices"][0]["message"]["content"] or ""
+        except (KeyError,IndexError,TypeError):
+            raise RuntimeError("OpenRouter yanıtında metin yok") from None
+        return _json_object(text,"openrouter",model)
+    return _rotate("openrouter",models,attempt)
 
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.

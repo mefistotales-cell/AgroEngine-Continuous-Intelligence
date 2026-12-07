@@ -107,7 +107,7 @@ def test_openrouter_request(monkeypatch):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
     assert md.default_provider() is md.openrouter
-    monkeypatch.setattr(md, "openrouter_free_model", lambda key: "free/x:free")
+    monkeypatch.setattr(md, "openrouter_free_models", lambda key: ["free/x:free"])
     seen = {}
     monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: seen.update(url=url, body=body, headers=headers)
                         or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
@@ -167,8 +167,11 @@ def test_sambanova_request(monkeypatch):
                         or {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]})
     assert _json.loads(md.sambanova({"x": 1}))["draft"] == "D"
     assert seen["url"] == "https://api.sambanova.ai/v1/chat/completions" and seen["headers"]["Authorization"] == "Bearer sk"
-    for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "MODEL_ORDER", "MODEL_PROVIDER"):
+    for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "MODEL_ORDER", "MODEL_PROVIDER", "ZERO_SPEND"):
         monkeypatch.delenv(k, raising=False)
+    assert "sambanova" not in r.order()  # ödeme yöntemi istediği için sıfır harcama kipinde çağrılmaz
+    monkeypatch.setenv("ZERO_SPEND", "0")
+    monkeypatch.setenv("MODEL_PROVIDER", "sambanova")
     assert r.order()[0] == "sambanova"
 
 
@@ -181,3 +184,56 @@ def test_openrouter_manual_paid_model_blocked_in_zero_spend(monkeypatch):
     monkeypatch.setattr(md, "_post", lambda *a, **k: pytest.fail("ücretli modele istek gitmemeli"))
     with pytest.raises(RuntimeError, match="Sıfır harcama"):
         md.openrouter({"x": 1})
+
+
+def test_rotation_skips_exhausted_models_and_adapts_output_limit(monkeypatch):
+    import json as _json
+    import pytest
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    monkeypatch.setattr(md, "_groq_list", lambda key: [{"id": "a", "context_window": 3}, {"id": "b", "context_window": 2},
+                                                       {"id": "c", "context_window": 1}])
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append((body["model"], body["max_tokens"]))
+        if body["model"] == "a":
+            raise RuntimeError("Model çağrısı başarısız: HTTP 429 Rate limit reached for model `a` on tokens per day (TPD): Limit 200000")
+        if body["model"] == "b" and body["max_tokens"] > 2000:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 413 Request too large for model `b` on output tokens per minute (OTPM): Limit 2000, Requested 4000")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"x": 1}))["draft"] == "D"
+    assert calls == [("a", 4000), ("b", 4000), ("b", 2000)]
+    # "a" bu çalışmada tükendi: bir sonraki çağrı doğrudan "b" ile başlar
+    calls.clear()
+    md.groq({"x": 1})
+    assert calls[0][0] == "b"
+    # dakikalık hız sınırı döndürme yapmaz, yönlendiriciye iletilir
+    monkeypatch.setattr(md, "_post", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("HTTP 429 Rate limit reached ... tokens per minute (TPM)")))
+    with pytest.raises(RuntimeError, match="per minute"):
+        md.groq({"x": 1})
+
+
+def test_invalid_json_rotates_to_next_free_model(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    monkeypatch.setattr(md, "openrouter_free_models", lambda key: ["x:free", "y:free"])
+    monkeypatch.setattr(md, "_post", lambda url, body, headers, timeout=60: {"choices": [{"message": {
+        "content": "Üzgünüm, yardımcı olamam." if body["model"] == "x:free" else _json.dumps({"seo_title": "T", "draft": "D"})}}]})
+    assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
+    assert md.EXHAUSTED["openrouter"] == {"x:free"}
+
+
+def test_gemini_candidate_order():
+    from app.model_draft import choose_gemini_model, choose_gemini_models
+    models = [{"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+              for n in ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.0-flash", "gemini-3.5-pro", "gemini-3.6-flash-preview")]
+    assert choose_gemini_models(models) == ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.0-flash"]
+    assert choose_gemini_model(models) == "gemini-3.5-flash"

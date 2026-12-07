@@ -19,10 +19,13 @@ from datetime import datetime, timezone
 from app import model_draft as md
 
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
-DEFAULT_ORDER = ("groq", "gemini", "openrouter", "sambanova", "claude")
+# SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
+# Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
+# olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
+DEFAULT_ORDER = ("groq", "openrouter", "claude")
 PAID = {"claude"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde hiç çağrılmaz.
-BILLABLE = PAID | {"ollama"}
+BILLABLE = PAID | {"ollama", "sambanova"}
 DEFAULT_PAID_DAILY_LIMIT = 10
 
 
@@ -31,12 +34,13 @@ REVIEWER = "claude"
 
 
 def review_order(env=None):
-    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW kapalı değilse) önce, sonra ücretsizler.
+    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW=1 ile maliyet izni verildiyse) önce, sonra ücretsizler.
     Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
     env = os.environ if env is None else env
     free = order(env)
-    off = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("0", "false", "hayır", "no", "off")
-    if off or not env.get(KEYS[REVIEWER][0]):
+    # Maliyet izni şartı: Claude denetimi yalnızca CLAUDE_REVIEW=1 (açık izin) girildiyse çalışır.
+    allowed = (env.get("CLAUDE_REVIEW") or "").strip().lower() in ("1", "true", "evet", "yes", "on")
+    if not allowed or not env.get(KEYS[REVIEWER][0]):
         return free
     return [REVIEWER] + [n for n in free if n != REVIEWER]
 
