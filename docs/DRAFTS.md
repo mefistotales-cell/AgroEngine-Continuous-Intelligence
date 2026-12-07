@@ -28,7 +28,7 @@ Taslak modeli GitHub Secrets/Variables ile seçilir; kod değişmez.
 - Groq: secret `GROQ_API_KEY` (console.groq.com), variable `GROQ_MODEL` isteğe bağlı: girilmezse etkin metin modelleri arasından bağlam penceresi en geniş olan seçilir.
 - OpenRouter: secret `OPENROUTER_API_KEY`, variable `OPENROUTER_MODEL` isteğe bağlı (girilmezse `openrouter/auto`; ücret hesaba göre değişebilir).
 - Ollama: secret `OLLAMA_API_KEY` (ollama.com hesabı), variable `OLLAMA_HOST` isteğe bağlı (varsayılan Ollama bulut; kendi sunucunuz için https adresi), `OLLAMA_MODEL` isteğe bağlı. GitHub Actions kişisel bilgisayardaki yerel Ollama'ya erişemez.
-- Öncelik: Claude, Gemini, Groq, OpenRouter, Ollama. `MODEL_PROVIDER` (`claude` / `gemini` / `groq` / `openrouter` / `ollama`) seçimi zorlar.
+- Öncelik (ücretsizler önce): Groq, Gemini, OpenRouter, SambaNova, Claude (bütçeli yedek). Ollama varsayılan sırada değil; `MODEL_ORDER` ya da `MODEL_PROVIDER` (`claude` / `gemini` / `groq` / `sambanova` / `openrouter` / `ollama`) ile seçilebilir.
 
 ## Model yönlendirici (`app/model_router.py`)
 LiteLLM'in kota ve model yönetimi işini bağımlılıksız yapar:
