@@ -54,6 +54,8 @@ EXHAUSTED={}
 ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
                   r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
+TPM=re.compile(r"tokens per minute \(TPM\): Limit (\d+), Requested (\d+)")
+MAX_OUT_CAP=re.compile(r"max_tokens.{0,20}less than or equal to .?(\d+)")
 MAX_MODELS=4
 
 def _rotate(provider,models,attempt):
@@ -189,7 +191,7 @@ def _groq_list(key):
 def groq_default_model(key):
     return choose_groq_model(_groq_list(key))
 
-GROQ_MAX_OUT=6000
+GROQ_MAX_OUT=4000  # 7 Aralık: 6000 dakikalık token sınırını aştı, gpt-oss modelleri atlandı
 MIN_OUT=1500  # taslak için gereken en az çıktı; dakikalık çıktı sınırı bunun altındaki model atlanır
 
 def groq(payload,system=None):
@@ -211,6 +213,16 @@ def groq(payload,system=None):
                 if m and MIN_OUT<=int(m.group(1))<body["max_tokens"]:
                     body["max_tokens"]=int(m.group(1))  # modelin dakikalık çıktı sınırına uy
                     continue
+                cap=MAX_OUT_CAP.search(str(e))
+                if cap and MIN_OUT<=int(cap.group(1))<body["max_tokens"]:
+                    body["max_tokens"]=int(cap.group(1))  # modelin en çok çıktı sınırına uy
+                    continue
+                t=TPM.search(str(e))
+                if t:
+                    reduced=body["max_tokens"]-(int(t.group(2))-int(t.group(1)))-50
+                    if MIN_OUT<=reduced<body["max_tokens"]:
+                        body["max_tokens"]=reduced  # dakikalık toplam token sınırına sığacak kadar kısalt
+                        continue
                 if "response_format" in body and "400" in str(e) and not ROTATE.search(str(e)):
                     body.pop("response_format")  # JSON kipini desteklemeyen model
                     continue

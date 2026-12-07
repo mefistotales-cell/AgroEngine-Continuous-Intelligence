@@ -207,7 +207,7 @@ def test_rotation_skips_exhausted_models_and_adapts_output_limit(monkeypatch):
 
     monkeypatch.setattr(md, "_post", fake_post)
     assert _json.loads(md.groq({"x": 1}))["draft"] == "D"
-    assert calls == [("a", 6000), ("b", 6000), ("b", 2000)]
+    assert calls == [("a", 4000), ("b", 4000), ("b", 2000)]
     # "a" bu çalışmada tükendi: bir sonraki çağrı doğrudan "b" ile başlar
     calls.clear()
     md.groq({"x": 1})
@@ -312,3 +312,24 @@ def test_openrouter_skips_tool_only_and_rotates_on_model_400(monkeypatch):
 
     monkeypatch.setattr(md, "_post", post)
     assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
+
+
+def test_groq_adapts_to_max_tokens_cap_and_tpm(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_MODEL", "m")
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append(body["max_tokens"])
+        if body["max_tokens"] > 3500:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `3500`")
+        if body["max_tokens"] > 3000:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 413 Request too large for model `m` on tokens per minute (TPM): Limit 8000, Requested 8450")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"x": 1}))["draft"] == "D"
+    assert calls == [4000, 3500, 3000]
