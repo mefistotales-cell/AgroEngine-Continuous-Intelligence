@@ -87,6 +87,10 @@ def render(data, period, up, golden=None):
         lines.append(f"- {NOT_MEASURED}")
     lines += ["", "## Kalıcı hafıza ve editör"]
     lines.append("- Eklenen bilgi kayıtları: " + (", ".join(f"{k} {v}" for k, v in data.get("knowledge_added", {}).items()) or NOT_MEASURED))
+    if (ROOT / "docs/PILOT_IMPACT.md").exists():
+        # Pilot sırasında birleşen değişiklikler bazı sayıları bir kerelik etkiledi (ör. AGROVOC alanı → eksik kayıtlarının yeni
+        # sürümü, bilimsel künyelerin hazineye girmesi). Okurken docs/PILOT_IMPACT.md dikkate alınmalı.
+        lines.append("- Not: pilot sırasında birleşen değişikliklerin ölçümlere etkisi: docs/PILOT_IMPACT.md")
     lines.append("- Editör kararları: " + (", ".join(f"{k} {v}" for k, v in data.get("editor_decisions", {}).items()) or "henüz yok"))
     lines.append(f"- Arşivdeki tekil haber (tüm zamanlar): {data.get('archive_articles', NOT_MEASURED)}")
     lines += ["", "## Kalite (altın değerlendirme seti)"]
