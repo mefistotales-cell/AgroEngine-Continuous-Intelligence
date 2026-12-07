@@ -13,6 +13,7 @@ on:
       - 'app/analysis_queue.py'
       - 'app/server_sync.py'
       - 'app/pdf_tables.py'
+      - 'app/cost_discovery.py'
       - 'app/comparison/science.py'
       - 'app/comparison/events.py'
       - 'app/comparison/indicators.py'
@@ -192,6 +193,8 @@ jobs:
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
+          # Öneri kartlarına ekonomik kanıt: aday maliyetler, onaylı maliyetler ve aynı ürünlerdeki bilimsel yayınlar.
+          python -m app.cost_discovery attach pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb

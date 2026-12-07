@@ -1,0 +1,140 @@
+{
+  "note": "Üretim maliyeti keşfi (app/cost_discovery.py). Her kaynak bir kurum arşiv sayfasıdır; motor bu sayfadan rapor bağlantılarını kendisi bulur (yalnızca izinli alan adları, robots.txt'e uyarak), indirir ve tablolarından maliyet kalemlerini çıkarır. Bulunan değerler 'aday'dır: editör onaylayıp knowledge_entries.json'a production_cost kaydı olarak eklemeden ekonomik hesaba girmez. Erişilemeyen kaynak raporda görünür; değer tahmin edilmez.",
+  "sources": [
+    {
+      "id": "tepge-durum-tahmin",
+      "institution": "TEPGE",
+      "region": "Türkiye",
+      "seed": "https://arastirma.tarimorman.gov.tr/tepge/Menu/36/Durum-Ve-Tahmin-Raporlari",
+      "hosts": [
+        "arastirma.tarimorman.gov.tr"
+      ],
+      "link_pattern": "Durum.{0,4}Tahmin.*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 6
+    },
+    {
+      "id": "tepge-piyasa",
+      "institution": "TEPGE",
+      "region": "Türkiye",
+      "seed": "https://arastirma.tarimorman.gov.tr/tepge/Menu/27/TarimUrunleri-Piyasa-Raporlari",
+      "hosts": [
+        "arastirma.tarimorman.gov.tr"
+      ],
+      "link_pattern": "(Bu[gğ]day|M[iı]s[iı]r|Pamuk|S[uü]t|Ay[cç]i[cç]e[gğ]i|Soya|Patates|Portakal).*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 6
+    },
+    {
+      "id": "usda-ers-costs-returns",
+      "institution": "USDA ERS",
+      "region": "ABD",
+      "seed": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns/",
+      "hosts": [
+        "www.ers.usda.gov",
+        "ers.usda.gov"
+      ],
+      "link_pattern": "/(wheat|corn|cotton|soybeans|rice|milk)\\.csv",
+      "formats": [
+        "csv"
+      ],
+      "max_documents": 6
+    },
+    {
+      "id": "usda-ers-forecasts",
+      "institution": "USDA ERS",
+      "region": "ABD",
+      "seed": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns/",
+      "hosts": [
+        "www.ers.usda.gov",
+        "ers.usda.gov"
+      ],
+      "link_pattern": "cost-of-production-forecasts.*\\.csv",
+      "formats": [
+        "csv"
+      ],
+      "max_documents": 1
+    },
+    {
+      "id": "eu-agridata-analyses",
+      "institution": "Avrupa Komisyonu (FADN/FSDN)",
+      "region": "AB",
+      "seed": "https://agridata.ec.europa.eu/extensions/FarmEconomyFocus/AgricultureSectorsResults.html",
+      "hosts": [
+        "agridata.ec.europa.eu",
+        "agriculture.ec.europa.eu"
+      ],
+      "link_pattern": "(cost|cereal|dairy|milk|economic).*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 3
+    },
+    {
+      "id": "tzob",
+      "institution": "TZOB",
+      "region": "Türkiye",
+      "seed": "https://www.tzob.org.tr/",
+      "hosts": [
+        "www.tzob.org.tr",
+        "tzob.org.tr"
+      ],
+      "link_pattern": "(maliyet|Maliyet|girdi|Girdi)",
+      "formats": [
+        "pdf",
+        "html"
+      ],
+      "max_documents": 3
+    },
+    {
+      "id": "usk",
+      "institution": "Ulusal Süt Konseyi",
+      "region": "Türkiye",
+      "seed": "https://ulusalsutkonseyi.org.tr/",
+      "hosts": [
+        "ulusalsutkonseyi.org.tr",
+        "www.ulusalsutkonseyi.org.tr"
+      ],
+      "link_pattern": "(maliyet|Maliyet|MALIYET|MALİYET)",
+      "formats": [
+        "pdf",
+        "html"
+      ],
+      "max_documents": 3
+    },
+    {
+      "id": "tagem",
+      "institution": "TAGEM",
+      "region": "Türkiye",
+      "seed": "https://www.tarimorman.gov.tr/TAGEM",
+      "hosts": [
+        "www.tarimorman.gov.tr",
+        "tarimorman.gov.tr"
+      ],
+      "link_pattern": "(maliyet|Maliyet|ekonomik|Ekonomik).*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 3
+    },
+    {
+      "id": "tuik",
+      "institution": "TÜİK",
+      "region": "Türkiye",
+      "seed": "https://data.tuik.gov.tr/",
+      "hosts": [
+        "data.tuik.gov.tr"
+      ],
+      "link_pattern": "(Tar[iı]msal-Girdi|Tarim-Urunleri-Uretici|Girdi-Fiyat)",
+      "formats": [
+        "pdf",
+        "html"
+      ],
+      "max_documents": 2
+    }
+  ]
+}
