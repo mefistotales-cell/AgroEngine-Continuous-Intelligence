@@ -21,7 +21,7 @@ from pathlib import Path
 from app import knowledge
 from app import model_draft
 from app.comparison.gaps import PRODUCT_TR, publisher, valid_source
-from app.comparison.recommend import STATUS_READY
+from app.comparison.recommend import STATUS_NEEDS_TARGET, STATUS_READY
 
 CATEGORY_BY_TYPE = {"practice_absent": "dunyadan", "indicator_behind": "sorunlar", "data_missing": "arastirma"}
 TOPIC_TR = {"technology": "tarım teknolojisi", "machinery": "tarım makinesi", "policy": "tarım politikası",
@@ -47,8 +47,13 @@ def seo_phrase(gap):
     return " ".join([*products[:2], theme, "Türkiye"]).strip()
 
 
+def draftable(card, gap):
+    """Hazır kart ya da sayısal hedefi henüz olmayan dünya gelişmesi (hedef sorusu 'kanıt gerekli' olarak kalır)."""
+    return card.get("status") == STATUS_READY or (card.get("status") == STATUS_NEEDS_TARGET and gap.get("type") == "practice_absent")
+
+
 def brief(card, gap):
-    if card.get("status") != STATUS_READY:
+    if not draftable(card, gap):
         raise ValueError("Yalnızca hazır öneri kartından brif üretilir: " + str(card.get("status")))
     if card["gap_id"] != gap["id"]:
         raise ValueError("Kart ve eksik eşleşmiyor")
@@ -127,6 +132,8 @@ def check_draft(result, brief_doc, evidence):
     allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
     # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
     body = re.sub(r"\[\d+\]", "", draft)
+    # DOI ve bağlantılar sayı değildir (ör. 10.1002/aepp.13335).
+    body = re.sub(r"https?://\S+|\b(?:doi:\s*)?10\.\d{4,9}/\S+", "", body, flags=re.I)
     candidates = sorted(n for n in numbers(body) if n not in allowed)
     derived = derived_from(allowed)
     unsourced = [n for n in candidates if not matches_derived(n, derived)]
@@ -208,7 +215,7 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None):
     started = time.monotonic()
     known = knowledge.latest(knowledge_db) if knowledge_db else []
     for c in cards:
-        if c.get("status") != STATUS_READY or c["gap_id"] not in gaps:
+        if c["gap_id"] not in gaps or not draftable(c, gaps[c["gap_id"]]):
             continue
         b = brief(c, gaps[c["gap_id"]])
         if known:

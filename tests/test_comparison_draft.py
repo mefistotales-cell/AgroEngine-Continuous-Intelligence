@@ -37,8 +37,11 @@ def test_seo_phrase_turkish_and_without_numbers():
 
 def test_brief_only_from_ready_card():
     gap = practice_gap()
+    # Dünya gelişmesi hedef olmadan da brif alır (hedef sorusu "kanıt gerekli" kalır).
+    assert brief(card(gap), gap)["gap_id"] == gap["id"]
+    weak = dict(gap, weak_evidence=True, evidence=gap["evidence"][:1], evidence_publishers=gap["evidence_publishers"][:1], evidence_domains=1)
     with pytest.raises(ValueError):
-        brief(card(gap), gap)  # hedef yok → hazır değil
+        brief(card(weak), weak)  # kanıtı zayıf kart taslağa girmez
     b = brief(card(gap, {"target": TARGET}), gap)
     assert b["category"] == "dunyadan" and b["outline"] == OUTLINE and b["publishable"] is False
     ib = brief(card(indicator_gap()), indicator_gap())
@@ -164,3 +167,21 @@ def test_router_exclude(monkeypatch):
     good = json.dumps({"seo_title": "T", "draft": "D"})
     r.route({}, {"gemini": lambda p: good, "groq": lambda p: good}, exclude=("gemini",))
     assert r.LAST_PROVIDER["name"] == "groq"
+
+
+def test_world_development_without_numeric_target_is_draftable():
+    from app.comparison.draft import draftable
+    from app.comparison.recommend import STATUS_NEEDS_TARGET, STATUS_WEAK
+    dev = {"type": "practice_absent"}
+    assert draftable({"status": STATUS_NEEDS_TARGET}, dev)
+    assert not draftable({"status": STATUS_NEEDS_TARGET}, {"type": "indicator_behind"})
+    assert not draftable({"status": STATUS_WEAK}, dev)
+
+
+def test_doi_and_links_not_counted_as_numbers():
+    gap = indicator_gap()
+    b = brief(card(gap), gap)
+    ev = evidence(urls=gap["evidence"], text="Türkiye 300 kg/da.")
+    body = "\n".join(f"## {h}\nMetin [1]." for h in b["outline"]) + "\nBu kanıt için yeterli kanıt yok.\nBkz. 10.1002/aepp.13335 ve https://doi.org/10.3389/fpls.2022.881965 [1]."
+    res = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
+    assert not [p for p in check_draft(res, b, ev) if p.startswith("Kaynaksız")]
