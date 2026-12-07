@@ -70,3 +70,17 @@ def test_inputs_need_valid_sources():
 def test_failure_is_never_a_numeric_probability():
     q = by_key(card(gap(), {"failure_note": {"text": "İspanya'da iki pilot ölçek nedeniyle durdu", "source": "https://k.example/f"}}))
     assert "%" not in q["failure"]["answer"] and q["failure"]["editor_assessment"]["source"] == "https://k.example/f"
+
+
+def test_economics_case_answers_investment_and_gain():
+    from app.comparison.decision import answers
+    src = "https://kaynak.example/rapor"
+    pp = lambda v, lo=None, hi=None, kind="varsayım": {"value": v, "kind": kind, "source": src, **({"low": lo, "high": hi} if lo is not None else {})}
+    CASE = {"name": "x", "currency": "TRY", "unit": "da", "params": {"capex": pp(1000, kind="ölçülmüş"), "years": pp(5),
+            "discount_rate": pp(0.25), "yield_gain": pp(100, 50, 150), "price": pp(12, 10, 14, kind="ölçülmüş")}}
+    g = gap()
+    res = answers(g, {"economics": CASE}, None, None, ["TAGEM"], "Çukurova", False)
+    q = {x["key"]: x for x in res["questions"]}
+    assert q["investment"]["status"] == "cevaplandı" and "NBD" in q["investment"]["answer"] and "hesaplanan" in q["investment"]["answer"]
+    assert q["farmer_gain"]["status"] == "cevaplandı" and "ölçülmüş: capex, price" in q["farmer_gain"]["label"]
+    assert q["investment"]["economics"]["uncertainty"]["runs"] == 5000

@@ -18,9 +18,11 @@ def clean(monkeypatch):
 def test_order_uses_only_configured_and_preferred_first(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
-    assert r.order() == ["gemini", "groq"]
-    monkeypatch.setenv("MODEL_PROVIDER", "groq")
-    assert r.order() == ["groq", "gemini"]
+    assert r.order() == ["groq", "gemini"]  # ücretsizler önce
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
+    assert r.order()[-1] == "claude"  # ücretli en sonda
+    monkeypatch.setenv("MODEL_PROVIDER", "gemini")
+    assert r.order()[0] == "gemini"
     monkeypatch.setenv("MODEL_ORDER", "groq,nope")
     with pytest.raises(RuntimeError):
         r.order()
@@ -30,6 +32,7 @@ def test_falls_back_on_error_and_invalid_json(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
+    monkeypatch.setenv("MODEL_ORDER", "gemini,groq,openrouter")
 
     def gemini(p):
         raise RuntimeError("Model çağrısı başarısız: HTTP 429 quota")
@@ -44,6 +47,7 @@ def test_all_fail_and_daily_limit(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
     monkeypatch.setenv("MODEL_DAILY_LIMITS", "gemini=1")
+    monkeypatch.setenv("MODEL_ORDER", "gemini,groq")
     calls = {"gemini": lambda p: GOOD, "groq": lambda p: GOOD}
     assert r.route({}, calls) == GOOD and r.USAGE[-1]["provider"] == "gemini"
     assert r.route({}, calls) == GOOD and r.USAGE[-1]["provider"] == "groq"  # gemini kotası doldu
@@ -95,3 +99,8 @@ def test_openrouter_free_model_only():
     assert choose_openrouter_free(models) == "free/b:free"
     with pytest.raises(RuntimeError):
         choose_openrouter_free(models[:2])
+
+
+def test_paid_provider_has_default_daily_budget(monkeypatch):
+    assert r.limits({})["claude"] == r.DEFAULT_PAID_DAILY_LIMIT
+    assert r.limits({"MODEL_DAILY_LIMITS": "claude=50"})["claude"] == 50
