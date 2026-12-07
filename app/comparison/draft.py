@@ -12,6 +12,7 @@ Kapılar:
 """
 import argparse
 import json
+from decimal import Decimal, InvalidOperation
 import os
 import time
 import re
@@ -76,6 +77,37 @@ def brief(card, gap):
     }
 
 
+def _value(token):
+    try:
+        return Decimal(token) if token.count(".") <= 1 else None
+    except InvalidOperation:
+        return None
+
+
+def derived_from(allowed, limit=150):
+    """Kaynaklı sayılardan türetilebilen değerler: mutlak fark ve yüzde fark (iki sayı arasında)."""
+    values = sorted({v for v in (_value(n) for n in allowed) if v is not None and v != 0})[:limit]
+    out = set()
+    for i, a in enumerate(values):
+        for b in values[i + 1:]:
+            out.add(abs(a - b))
+            out.add(abs(a - b) / abs(b) * 100)
+            out.add(abs(a - b) / abs(a) * 100)
+    return out
+
+
+def matches_derived(token, derived):
+    """Yazıdaki sayı, türetilmiş bir değerin tam sayıya ya da bir ondalığa yuvarlanmış hâli mi?"""
+    v = _value(token)
+    if v is None:
+        return False
+    places = -v.as_tuple().exponent if v.as_tuple().exponent < 0 else 0
+    if places > 1:
+        return False
+    step = Decimal(1).scaleb(-places)
+    return any(abs(d - v) <= step / 2 for d in derived)
+
+
 def numbers(text):
     return {n.replace(",", ".") for n in NUMBER.findall(text or "")}
 
@@ -95,9 +127,14 @@ def check_draft(result, brief_doc, evidence):
     allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
     # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
     body = re.sub(r"\[\d+\]", "", draft)
-    unsourced = sorted(n for n in numbers(body) if n not in allowed)
+    candidates = sorted(n for n in numbers(body) if n not in allowed)
+    derived = derived_from(allowed)
+    unsourced = [n for n in candidates if not matches_derived(n, derived)]
+    computed = [n for n in candidates if n not in unsourced]
     if unsourced:
         problems.append("Kaynaksız sayı: " + ", ".join(unsourced[:10]))
+    # Kaynaklı sayılardan hesaplanan fark ve yüzde farklar kabul edilir ama ayrıca işaretlenir.
+    result["computed_numbers"] = computed
     required = brief_doc["seo_required"].lower()
     if required not in result.get("seo_title", "").lower():
         problems.append(f"SEO başlığı ana sözcüğü içermiyor: {brief_doc['seo_required']}")
