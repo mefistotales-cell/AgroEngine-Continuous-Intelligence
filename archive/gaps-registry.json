@@ -135,19 +135,6 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.2135/cropsci2016.05.0408",
-          "url": "https://doi.org/10.2135/cropsci2016.05.0408",
-          "title": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: II. CIMMYT Open‐Pollinated Variety Breeding Pipeline",
-          "year": 2017,
-          "venue": "Crop Science",
-          "cited_by": 97,
-          "term_overlap": 5,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.05.0408",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2560464339"
-        },
-        {
           "doi": "10.2135/cropsci2016.05.0343",
           "url": "https://doi.org/10.2135/cropsci2016.05.0343",
           "title": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: I. CIMMYT Hybrid Breeding Pipeline",
@@ -172,6 +159,19 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W2747274235"
+        },
+        {
+          "doi": "10.2134/agronj2015.0540",
+          "url": "https://doi.org/10.2134/agronj2015.0540",
+          "title": "On‐Farm Yield Gains with Stress‐Tolerant Maize in Eastern and Southern Africa",
+          "year": 2017,
+          "venue": "Agronomy Journal",
+          "cited_by": 112,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/agronj2015.0540",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2584254179"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -859,6 +859,8 @@
       ],
       "evidence": [
         "https://doi.org/10.1016/j.wace.2019.100208",
+        "https://doi.org/10.1371/journal.pone.0179086",
+        "https://doi.org/10.1504/ijcee.2022.120502",
         "https://www.farmprogress.com/tv-and-radio/strong-el-ni-o-may-boost-wheat-cut-global-food-supply"
       ],
       "evidence_publishers": [
@@ -887,17 +889,30 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1016/j.wace.2019.100208",
-          "url": "https://doi.org/10.1016/j.wace.2019.100208",
-          "title": "Assessment of El Niño and La Niña impacts on China: Enhancing the Early Warning System on Food and Agriculture",
-          "year": 2019,
-          "venue": "Weather and Climate Extremes",
-          "cited_by": 88,
-          "term_overlap": 2,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S2212094718301762/pdf",
+          "doi": "10.1371/journal.pone.0179086",
+          "url": "https://doi.org/10.1371/journal.pone.0179086",
+          "title": "Impacts of El Niño-Southern Oscillation on the wheat market: A global dynamic analysis",
+          "year": 2017,
+          "venue": "PLOS ONE",
+          "cited_by": 62,
+          "term_overlap": 3,
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0179086&type=printable",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W2941649586"
+          "openalex": "https://openalex.org/W2623859649"
+        },
+        {
+          "doi": "10.1504/ijcee.2022.120502",
+          "url": "https://doi.org/10.1504/ijcee.2022.120502",
+          "title": "Simulating the effect of El Niño Southern Oscillation on the worldwide wheat prices",
+          "year": 2022,
+          "venue": "International Journal of Computational Economics and Econometrics",
+          "cited_by": 3,
+          "term_overlap": 2,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4206720883"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -943,6 +958,19 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
+          "doi": "10.6090/jarq.24s23",
+          "url": "https://doi.org/10.6090/jarq.24s23",
+          "title": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot",
+          "year": 2026,
+          "venue": "Japan Agricultural Research Quarterly: JARQ",
+          "cited_by": 1,
+          "term_overlap": 6,
+          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_24S23/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160184048"
+        },
+        {
           "doi": "10.1038/s41598-022-18905-2",
           "url": "https://doi.org/10.1038/s41598-022-18905-2",
           "title": "Identification of Pseudomonas strains for the biological control of soybean red crown root rot",
@@ -954,19 +982,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4293089079"
-        },
-        {
-          "doi": "10.6090/jarq.24s23",
-          "url": "https://doi.org/10.6090/jarq.24s23",
-          "title": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot",
-          "year": 2026,
-          "venue": "Japan Agricultural Research Quarterly: JARQ",
-          "cited_by": 1,
-          "term_overlap": 4,
-          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_24S23/_pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7160184048"
         },
         {
           "doi": "10.1007/s00122-025-05056-x",
@@ -1550,10 +1565,92 @@
         "potato"
       ],
       "evidence": [
+        "https://doi.org/10.1017/s1473550426100275",
+        "https://doi.org/10.1038/s41526-026-00668-z",
+        "https://doi.org/10.3389/fspas.2021.747821",
         "https://www.sciencedaily.com/releases/2026/12/261201005903.htm"
       ],
       "evidence_publishers": [
+        "doi.org",
         "sciencedaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm",
+      "development_title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Scientists grow potatoes in simulated Moon soil with remarkable results"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41526-026-00668-z",
+          "url": "https://doi.org/10.1038/s41526-026-00668-z",
+          "title": "Growth and molecular responses of potato to lunar regolith simulants",
+          "year": 2026,
+          "venue": "npj Microgravity",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131216768"
+        },
+        {
+          "doi": "10.3389/fspas.2021.747821",
+          "url": "https://doi.org/10.3389/fspas.2021.747821",
+          "title": "The Potential for Lunar and Martian Regolith Simulants to Sustain Plant Growth: A Multidisciplinary Overview",
+          "year": 2022,
+          "venue": "Frontiers in Astronomy and Space Sciences",
+          "cited_by": 140,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fspas.2021.747821/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4205652835"
+        },
+        {
+          "doi": "10.1017/s1473550426100275",
+          "url": "https://doi.org/10.1017/s1473550426100275",
+          "title": "Lunar regolith simulant for cultivation of plants: seed germination and early growth study of plant vitality",
+          "year": 2026,
+          "venue": "International Journal of Astrobiology",
+          "cited_by": 3,
+          "term_overlap": 4,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9DBEFEB1921B7FA7430F2DEF0CFBDD85/S1473550426100275a.pdf/div-class-title-lunar-regolith-simulant-for-cultivation-of-plants-seed-germination-and-early-growth-study-of-plant-vitality-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7133489065"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "44a1b7988b878cc1",
+      "type": "practice_absent",
+      "title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://www.reussir.fr/articles/tomate-un-robot-pour-la-pollinisation-par-biobest-et-arugga-ai-farming"
+      ],
+      "evidence_publishers": [
+        "reussir.fr"
       ],
       "evidence_domains": 1,
       "confidence": "düşük",
@@ -1565,12 +1662,12 @@
       "status": "open",
       "requires_editor": true,
       "publishable": false,
-      "development_url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm",
-      "development_title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
-      "development_region": "Dünya",
-      "development_published": "2026-12-01",
+      "development_url": "https://www.reussir.fr/articles/tomate-un-robot-pour-la-pollinisation-par-biobest-et-arugga-ai-farming",
+      "development_title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-07",
       "world_titles": [
-        "Scientists grow potatoes in simulated Moon soil with remarkable results"
+        "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -1802,18 +1899,21 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.18697/ajfand.125.ed135",
+        "https://doi.org/10.5897/ajar2025.17006",
         "https://www.aatf-africa.org/aged-kano-farmer-hails-tela-maize-as-turning-point-for-nigerias-food-security-push/"
       ],
       "evidence_publishers": [
-        "aatf-africa.org"
+        "aatf-africa.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1826,7 +1926,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.18697/ajfand.125.ed135",
+          "url": "https://doi.org/10.18697/ajfand.125.ed135",
+          "title": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties",
+          "year": 2023,
+          "venue": "African Journal of Food, Agriculture, Nutrition and Development",
+          "cited_by": 5,
+          "term_overlap": 6,
+          "open_access": "https://doi.org/10.18697/ajfand.125.ed135",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4394628440"
+        },
+        {
+          "doi": "10.5897/ajar2025.17006",
+          "url": "https://doi.org/10.5897/ajar2025.17006",
+          "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
+          "year": 2025,
+          "venue": "African Journal of Agricultural Research",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414466880"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -2252,18 +2381,22 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.30682/nm2502b",
+        "https://doi.org/10.3390/agriculture11080799",
+        "https://doi.org/10.3390/agriculture15010091",
         "https://www.agrolink.com.br/noticias/mercado-do-trigo-fica-atento-ao-mar-negro_521942.html"
       ],
       "evidence_publishers": [
-        "agrolink.com.br"
+        "agrolink.com.br",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2276,7 +2409,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/agriculture15010091",
+          "url": "https://doi.org/10.3390/agriculture15010091",
+          "title": "Price Volatility in the European Wheat and Corn Market in the Black Sea Agreement Context",
+          "year": 2025,
+          "venue": "Agriculture",
+          "cited_by": 24,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2077-0472/15/1/91/pdf?version=1735874692",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4405988215"
+        },
+        {
+          "doi": "10.30682/nm2502b",
+          "url": "https://doi.org/10.30682/nm2502b",
+          "title": "To what extent the non-Extension of the Black Sea Grain Deal is Disrupting Global and Arab Wheat Markets",
+          "year": 2025,
+          "venue": "New Medit",
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://newmedit.ciheam.org/bup/wp-content/uploads/2025/06/02-To-what-extent.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4411187764"
+        },
+        {
+          "doi": "10.3390/agriculture11080799",
+          "url": "https://doi.org/10.3390/agriculture11080799",
+          "title": "Global Wheat Market Dynamics: What Is the Role of the EU and the Black Sea Wheat Exporters?",
+          "year": 2021,
+          "venue": "Agriculture",
+          "cited_by": 36,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/11/8/799/pdf?version=1629946509",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3193941014"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "cccb4836953a5b4a",
@@ -3494,7 +3669,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 49,
+    "practice_absent": 50,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
