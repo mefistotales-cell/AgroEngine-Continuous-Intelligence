@@ -1,5 +1,6 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,urllib.error,urllib.parse,urllib.request
+import json
+import sys,os,re,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -52,7 +53,7 @@ def _post(url,body,headers,timeout=60):
 # çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir (her modelin ücretsiz kotası ayrıdır).
 EXHAUSTED={}
 ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
-                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
+                  r"context length|maximum context|reduce the length|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 TPM=re.compile(r"tokens per minute \(TPM\): Limit (\d+), Requested (\d+)")
 MAX_OUT_CAP=re.compile(r"max_tokens.{0,20}less than or equal to .?(\d+)")
@@ -67,7 +68,11 @@ def _rotate(provider,models,attempt):
         try:
             return attempt(model)
         except RuntimeError as e:
+            # Her model hatası günlüğe yazılır: döndürmede kaybolan nedenler (kota, uzunluk) görünür kalsın.
+            print(json.dumps({"model_error":provider,"model":model,"error":str(e)[:300]},ensure_ascii=False),file=sys.stderr)
             if not ROTATE.search(str(e)):
+                if errors:
+                    raise RuntimeError(f"{e} (önceki modeller: {' | '.join(errors)})") from None
                 raise
             tried.add(model)
             errors.append(f"{model}: {str(e)[:140]}")
