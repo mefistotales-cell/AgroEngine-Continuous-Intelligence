@@ -61,7 +61,8 @@ def render(doc):
              *image_lines(doc.get("images")),
              "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
-    lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
+    lines += ["", "**Karar:** yorumun ilk satırına `onay`, `düzelt: <ne değişmeli>` ya da `ret: <neden>` yazın. "
+                  "Kararlar araştırma hafızasına işlenir; onay yayın anlamına gelmez. Kapatmak yeni taslak istemez."]
     return f"Taslak: {d['seo_title']}", "\n".join(lines) + "\n", key
 
 
