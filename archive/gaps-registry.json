@@ -2708,6 +2708,42 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "0d206d68d51892aa",
+      "type": "practice_absent",
+      "title": "DNA tools are reshaping modern cattle breeding — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/cattle-news/dna-tools-are-reshaping-modern-cattle-breeding"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/cattle-news/dna-tools-are-reshaping-modern-cattle-breeding",
+      "development_title": "DNA tools are reshaping modern cattle breeding",
+      "development_region": "ABD",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "DNA tools are reshaping modern cattle breeding"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "2069e77928d4ad04",
       "type": "practice_absent",
       "title": "Parasite Control in Beef Cattle — Türkiye karşılığı bulunamadı",
@@ -3619,6 +3655,42 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "fbd940ebde034098",
+      "type": "practice_absent",
+      "title": "Why cattle market may have more room to run — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/livestock/why-cattle-market-may-have-more-room-to-run",
+      "development_title": "Why cattle market may have more room to run",
+      "development_region": "ABD",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Why cattle market may have more room to run"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "fe843c600ca9825a",
       "type": "practice_absent",
       "title": "Iowa farmers morph muddy mess into reliable cattle water source — Türkiye karşılığı bulunamadı",
@@ -3656,7 +3728,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 50,
+    "practice_absent": 52,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
