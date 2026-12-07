@@ -107,6 +107,7 @@
         "https://doi.org/10.2135/cropsci2016.05.0343",
         "https://doi.org/10.2135/cropsci2016.05.0408",
         "https://doi.org/10.2135/cropsci2016.09.0754",
+        "https://doi.org/10.3389/fpls.2023.1321308",
         "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/"
       ],
       "evidence_publishers": [
@@ -159,6 +160,19 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W2747274235"
+        },
+        {
+          "doi": "10.3389/fpls.2023.1321308",
+          "url": "https://doi.org/10.3389/fpls.2023.1321308",
+          "title": "Genetic gains in early maturing maize hybrids developed by the International Maize and Wheat Improvement Center in Southern Africa during 2000–2018",
+          "year": 2024,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 39,
+          "term_overlap": 4,
+          "open_access": "https://doi.org/10.3389/fpls.2023.1321308",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390917289"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -173,8 +187,10 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s11248-023-00345-x",
         "https://doi.org/10.18697/ajfand.125.ed135",
         "https://doi.org/10.5897/ajar2025.17006",
+        "https://doi.org/10.62050/fjst2026.v10n1.710",
         "https://www.aatf-africa.org/farmers-testify-to-tela-maizes-yield-advantage-at-eating-is-believing-event-in-zaria/"
       ],
       "evidence_publishers": [
@@ -209,24 +225,37 @@
           "year": 2025,
           "venue": "African Journal of Agricultural Research",
           "cited_by": 1,
-          "term_overlap": 4,
+          "term_overlap": 3,
           "open_access": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/E4DC07773773.pdf",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4414466880"
         },
         {
-          "doi": "10.18697/ajfand.125.ed135",
-          "url": "https://doi.org/10.18697/ajfand.125.ed135",
-          "title": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties",
+          "doi": "10.1007/s11248-023-00345-x",
+          "url": "https://doi.org/10.1007/s11248-023-00345-x",
+          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
           "year": 2023,
-          "venue": "African Journal of Food, Agriculture, Nutrition and Development",
-          "cited_by": 5,
-          "term_overlap": 6,
-          "open_access": "https://doi.org/10.18697/ajfand.125.ed135",
+          "venue": "Transgenic Research",
+          "cited_by": 18,
+          "term_overlap": 2,
+          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4394628440"
+          "openalex": "https://openalex.org/W4365135013"
+        },
+        {
+          "doi": "10.62050/fjst2026.v10n1.710",
+          "url": "https://doi.org/10.62050/fjst2026.v10n1.710",
+          "title": "COMPARATIVE EVALUATION OF MORPHOLOGICAL AND NUTRACEUTICAL TRAITS OF GENETICALLY MODIFIED TELA MAIZE AND OTHER MAIZE (Zea mays L.)VARIETIES IN LAFIA, NASARAWA STATE, NIGERIA",
+          "year": 2026,
+          "venue": "FULafia Journal of Science and Technology",
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://lafiascijournals.org.ng/index.php/fjst/article/download/710/468",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7140278890"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -325,6 +354,7 @@
       "evidence": [
         "https://doi.org/10.1017/s1473550426100275",
         "https://doi.org/10.1038/s41526-026-00668-z",
+        "https://doi.org/10.1038/s42003-023-05391-z",
         "https://doi.org/10.3389/fspas.2021.747821",
         "https://www.sciencedaily.com/releases/2026/12/261201005903.htm"
       ],
@@ -354,43 +384,30 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1038/s41526-026-00668-z",
-          "url": "https://doi.org/10.1038/s41526-026-00668-z",
-          "title": "Growth and molecular responses of potato to lunar regolith simulants",
-          "year": 2026,
-          "venue": "npj Microgravity",
-          "cited_by": 2,
-          "term_overlap": 3,
-          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7131216768"
-        },
-        {
           "doi": "10.3389/fspas.2021.747821",
           "url": "https://doi.org/10.3389/fspas.2021.747821",
           "title": "The Potential for Lunar and Martian Regolith Simulants to Sustain Plant Growth: A Multidisciplinary Overview",
           "year": 2022,
           "venue": "Frontiers in Astronomy and Space Sciences",
           "cited_by": 140,
-          "term_overlap": 2,
+          "term_overlap": 3,
           "open_access": "https://www.frontiersin.org/articles/10.3389/fspas.2021.747821/pdf",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4205652835"
         },
         {
-          "doi": "10.1017/s1473550426100275",
-          "url": "https://doi.org/10.1017/s1473550426100275",
-          "title": "Lunar regolith simulant for cultivation of plants: seed germination and early growth study of plant vitality",
-          "year": 2026,
-          "venue": "International Journal of Astrobiology",
-          "cited_by": 3,
-          "term_overlap": 4,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9DBEFEB1921B7FA7430F2DEF0CFBDD85/S1473550426100275a.pdf/div-class-title-lunar-regolith-simulant-for-cultivation-of-plants-seed-germination-and-early-growth-study-of-plant-vitality-div.pdf",
+          "doi": "10.1038/s42003-023-05391-z",
+          "url": "https://doi.org/10.1038/s42003-023-05391-z",
+          "title": "Phosphorus-solubilizing bacteria improve the growth of Nicotiana benthamiana on lunar regolith simulant by dissociating insoluble inorganic phosphorus",
+          "year": 2023,
+          "venue": "Communications Biology",
+          "cited_by": 42,
+          "term_overlap": 3,
+          "open_access": "https://www.nature.com/articles/s42003-023-05391-z.pdf",
           "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7133489065"
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W4388524125"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -927,8 +944,10 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s11248-023-00345-x",
         "https://doi.org/10.18697/ajfand.125.ed135",
         "https://doi.org/10.5897/ajar2025.17006",
+        "https://doi.org/10.62050/fjst2026.v10n1.710",
         "https://www.aatf-africa.org/aged-kano-farmer-hails-tela-maize-as-turning-point-for-nigerias-food-security-push/"
       ],
       "evidence_publishers": [
@@ -957,6 +976,19 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
+          "doi": "10.1007/s11248-023-00345-x",
+          "url": "https://doi.org/10.1007/s11248-023-00345-x",
+          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
+          "year": 2023,
+          "venue": "Transgenic Research",
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4365135013"
+        },
+        {
           "doi": "10.5897/ajar2025.17006",
           "url": "https://doi.org/10.5897/ajar2025.17006",
           "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
@@ -970,17 +1002,17 @@
           "openalex": "https://openalex.org/W4414466880"
         },
         {
-          "doi": "10.18697/ajfand.125.ed135",
-          "url": "https://doi.org/10.18697/ajfand.125.ed135",
-          "title": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties",
-          "year": 2023,
-          "venue": "African Journal of Food, Agriculture, Nutrition and Development",
-          "cited_by": 5,
-          "term_overlap": 6,
-          "open_access": "https://doi.org/10.18697/ajfand.125.ed135",
+          "doi": "10.62050/fjst2026.v10n1.710",
+          "url": "https://doi.org/10.62050/fjst2026.v10n1.710",
+          "title": "COMPARATIVE EVALUATION OF MORPHOLOGICAL AND NUTRACEUTICAL TRAITS OF GENETICALLY MODIFIED TELA MAIZE AND OTHER MAIZE (Zea mays L.)VARIETIES IN LAFIA, NASARAWA STATE, NIGERIA",
+          "year": 2026,
+          "venue": "FULafia Journal of Science and Technology",
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://lafiascijournals.org.ng/index.php/fjst/article/download/710/468",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4394628440"
+          "openalex": "https://openalex.org/W7140278890"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1190,19 +1222,6 @@
           "openalex": "https://openalex.org/W4293089079"
         },
         {
-          "doi": "10.6090/jarq.24s23",
-          "url": "https://doi.org/10.6090/jarq.24s23",
-          "title": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot",
-          "year": 2026,
-          "venue": "Japan Agricultural Research Quarterly: JARQ",
-          "cited_by": 1,
-          "term_overlap": 4,
-          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_24S23/_pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7160184048"
-        },
-        {
           "doi": "10.1007/s00122-025-05056-x",
           "url": "https://doi.org/10.1007/s00122-025-05056-x",
           "title": "Identification and field validation of QTLs for soybean red crown rot resistance from wild soybean accessions",
@@ -1214,6 +1233,19 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4415143364"
+        },
+        {
+          "doi": "10.6090/jarq.24s23",
+          "url": "https://doi.org/10.6090/jarq.24s23",
+          "title": "A Hypovirulent Strain of Calonectria ilicicola for Biological Control of Soybean Red Crown Rot",
+          "year": 2026,
+          "venue": "Japan Agricultural Research Quarterly: JARQ",
+          "cited_by": 1,
+          "term_overlap": 4,
+          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_24S23/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160184048"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1928,18 +1960,21 @@
         "maize"
       ],
       "evidence": [
+        "https://doi.org/10.59331/njaat.v2i1.2",
+        "https://doi.org/10.7441/joc.2017.04.06",
         "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en"
       ],
       "evidence_publishers": [
+        "doi.org",
         "fao.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1952,7 +1987,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.59331/njaat.v2i1.2",
+          "url": "https://doi.org/10.59331/njaat.v2i1.2",
+          "title": "EVALUATING MAIZE PRICE VOLATILITY AND ITS IMPLICATION FOR FOOD SECURITY IN NIGERIA",
+          "year": 2022,
+          "venue": "Nigerian Journal of Agriculture and Agricultural Technology",
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://njaat.com.ng/index.php/njaat/article/download/2/2",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4380190896"
+        },
+        {
+          "doi": "10.7441/joc.2017.04.06",
+          "url": "https://doi.org/10.7441/joc.2017.04.06",
+          "title": "THE ROLE OF BIOFUELS IN FOOD COMMODITY PRICES VOLATILITY AND LAND USE",
+          "year": 2017,
+          "venue": "Journal of Competitiveness",
+          "cited_by": 96,
+          "term_overlap": 2,
+          "open_access": "https://www.cjournal.cz/files/267.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2791051263"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "690014ec1a997d8c",
@@ -1964,18 +2028,20 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1007/s00438-018-1523-5",
         "https://jic.ac.uk/news/application-for-field-trial-of-genetically-modified-organism-improving-grain-weight-and-yield-potential-in-wheat/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "jic.ac.uk"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -1988,7 +2054,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s00438-018-1523-5",
+          "url": "https://doi.org/10.1007/s00438-018-1523-5",
+          "title": "Genetic modification of spikelet arrangement in wheat increases grain number without significantly affecting grain weight",
+          "year": 2018,
+          "venue": "Molecular Genetics and Genomics",
+          "cited_by": 79,
+          "term_overlap": 3,
+          "open_access": "https://link.springer.com/content/pdf/10.1007/s00438-018-1523-5.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2907629213"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6a0ddaf7ff638e62",
