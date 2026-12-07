@@ -104,3 +104,13 @@ def test_openrouter_free_model_only():
 def test_paid_provider_has_default_daily_budget(monkeypatch):
     assert r.limits({})["claude"] == r.DEFAULT_PAID_DAILY_LIMIT
     assert r.limits({"MODEL_DAILY_LIMITS": "claude=50"})["claude"] == 50
+
+
+def test_ollama_not_in_default_order_but_selectable(monkeypatch):
+    from app import model_router as mr
+    assert "ollama" not in mr.DEFAULT_ORDER
+    assert mr.DEFAULT_ORDER[0] == "groq" and mr.DEFAULT_ORDER[-1] == "claude"
+    env = {"OLLAMA_API_KEY": "x", "GROQ_API_KEY": "y"}
+    assert mr.order(env) == ["groq"]
+    assert mr.order(env | {"MODEL_PROVIDER": "ollama"})[0] == "ollama"
+    assert mr.order(env | {"MODEL_ORDER": "ollama,groq"}) == ["ollama", "groq"]
