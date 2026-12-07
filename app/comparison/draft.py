@@ -132,6 +132,8 @@ def check_draft(result, brief_doc, evidence):
     allowed = numbers(json.dumps(brief_doc, ensure_ascii=False)) | numbers(" ".join(s["excerpt"] for s in evidence["sources"]))
     # Kaynak atıfları ([1]) dışındaki her sayı (yıllar dahil) brifte ya da alıntılarda geçmeli.
     body = re.sub(r"\[\d+\]", "", draft)
+    # DOI ve bağlantılar sayı değildir (ör. 10.1002/aepp.13335).
+    body = re.sub(r"https?://\S+|\b(?:doi:\s*)?10\.\d{4,9}/\S+", "", body, flags=re.I)
     candidates = sorted(n for n in numbers(body) if n not in allowed)
     derived = derived_from(allowed)
     unsourced = [n for n in candidates if not matches_derived(n, derived)]

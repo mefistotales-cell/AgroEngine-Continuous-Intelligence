@@ -176,3 +176,12 @@ def test_world_development_without_numeric_target_is_draftable():
     assert draftable({"status": STATUS_NEEDS_TARGET}, dev)
     assert not draftable({"status": STATUS_NEEDS_TARGET}, {"type": "indicator_behind"})
     assert not draftable({"status": STATUS_WEAK}, dev)
+
+
+def test_doi_and_links_not_counted_as_numbers():
+    gap = indicator_gap()
+    b = brief(card(gap), gap)
+    ev = evidence(urls=gap["evidence"], text="Türkiye 300 kg/da.")
+    body = "\n".join(f"## {h}\nMetin [1]." for h in b["outline"]) + "\nBu kanıt için yeterli kanıt yok.\nBkz. 10.1002/aepp.13335 ve https://doi.org/10.3389/fpls.2022.881965 [1]."
+    res = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
+    assert not [p for p in check_draft(res, b, ev) if p.startswith("Kaynaksız")]
