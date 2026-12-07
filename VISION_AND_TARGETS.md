@@ -223,3 +223,38 @@ AgroEngine’in başarısı motor sayısı, haber sayısı veya yapay zekâ ça�
 Başarı; üretilen bilginin doğruluğu, özgünlüğü, kalıcılığı, ekonomik değeri ve Türkiye’deki tarımsal sorunların çözümüne yaptığı katkıyla ölçülecektir.
 
 AgroEngine’in temel görevi yalnızca bilgiyi toplamak değil, bilgiden çözüm üretmektir.
+---
+
+## Ek: Stratejik plan özeti (AgroEngine_Stratejik_Plan, 7 Aralık 2026)
+
+Amaç: Dünya ve Türkiye tarım/hayvancılık bilgisini toplamak, doğrulamak, ilişkilendirmek, saklamak ve uygulanabilir bilimsel ve ekonomik çözümler üretmek. Yapay zekâ değişebilir; bilgi hazinesi kalıcıdır. Hibrit mimari ve kaynak izlenebilirliği korunur.
+
+| Tarih | Doğrulanmış benzersiz kayıt hedefi | Diğer hedefler |
+|---|---:|---|
+| 14 Aralık 2026 | Pilot kabul | Döngüler, motor uyumu, ekonomi, geri yükleme, AI olmadan veri toplama |
+| 7 Ocak 2027 | 5.000 | 150 kaynak, 81 il keşif altyapısı, kaynak sağlık hafızası |
+| 7 Mart 2027 | 25.000 | 300 kaynak, 30 ülke, 25 ürün, 1.000 bilimsel yayın, 250 teknoloji, 100 karşılaştırma |
+| 7 Haziran 2027 | 60.000 | 500 kaynak, 50 ülke, 3.000 yayın, 750 teknoloji, 250 karşılaştırma, 100 çözüm, 25 fizibilite, sorun atlası, bilgi grafiği |
+| 7 Aralık 2027 | 150.000 | 1.000 kaynak, 75 ülke, 10.000 yayın, 2.000 teknoloji, 500 karşılaştırma, 250 çözüm, 100 fizibilite, 81 il profili, erken uyarı, Türkçe asistan |
+| 2028 | 500.000 | 100 ülke, çok dilli araştırma, kurumsal panel ve API, pilot iş birlikleri |
+| 2029 | 1.000.000 | Uluslararası araştırma ağı, senaryo modelleri, sürdürülebilir hizmetler |
+
+### Bilgi kategorileri
+Dünya ve Türkiye tarımı; bilim; teknoloji; maliyet; yatırım; politika; hayvancılık ve yem; iklim, su ve çevre; sorunlar; dünya çözümleri; Türkiye uyarlamaları; başarılı/başarısız uygulamalar; kurumsal eksiklikler; üretici deneyimleri; risk ve erken uyarı.
+
+### Kaynak dağılımı
+%45 bilgi hazinesi, %25 ilişkilendirme ve analiz, %15 kalite, %10 optimizasyon ve güvenlik, %5 yeni motorlar.
+
+### Kalite hedefleri
+Döngü başarısı ≥%98; aktif kaynak erişimi ≥%90; kabul edilen kayıtlarda kaynak ve sayısal veride dönem/birim %100; örneklem doğruluğu ≥%98; mükerrer kayıt <%2; haftalık yedekleme %100; kritik açık ve yetkisiz yayın 0. Aday, doğrulanmış ve editör onaylı kayıtlar ayrı ölçülür.
+
+### Araştırma soruları
+Dünyada ne yapılıyor? Türkiye nerede? Eksikler neler? Nasıl giderilir? Maliyet ve üretici faydası nedir? Hangi kurum ve yatırım gerekir? Başarı nasıl ölçülür?
+
+### Hizmet hedefleri
+Kurumsal abonelik, veri bankası, sektör raporu, fizibilite, banka sektör analizi, kooperatif planlama, uzman asistan, veri API. Gerçek kullanıcı pilotuyla doğrulanır.
+
+### Takip
+TARGET_PROGRESS.json, MONTHLY_PROGRESS.md, KNOWLEDGE_GROWTH.md, RESEARCH_IMPACT.md. Günlük ölçüm, haftalık rapor, aylık değerlendirme. Sayısal hedefler öneridir; ilk 30 günlük kapasite ölçümüyle gözden geçirilir. Başarı motor sayısı değil doğruluk, özgünlük, kalıcılık ve çözüm katkısıdır.
+
+Teknik karşılığı: `MASTER_INFRASTRUCTURE_ROADMAP.md`.
