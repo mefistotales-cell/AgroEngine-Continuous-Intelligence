@@ -49,3 +49,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `.github/workflows/backup.yml` + `scripts/backup_verify.py`: Bağımsız yedek; data dalı arşivi haftalık GitHub Releases’a (ayrı depolama, son 8 yedek) yüklenir, indirilir, sha256 ve tablo sayılarıyla geri yükleme doğrulanır. Sunucuya geçince Restic ile ek şifreli yedek eklenecek.
 `app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
+
+`config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.

@@ -23,3 +23,6 @@ Her parametre `value`, `kind` ("ölçülmüş" ya da "varsayım") ve `source` (h
              "price": {"value": 0, "kind": "ölçülmüş", "source": "https://..."}}}}}
 ```
 Değerler kaynaklardan girilir; örnekteki sıfırlar yer tutucudur.
+
+## İlk vaka: mısırda damla sulama (eksik `6eb8f8b6d6911011`)
+Çukurova'da çiftçi ölçeğinde karık yerine yüzey damla sulama, hibesiz. Girdiler `config/scenario_assumptions.json` içinde, her biri kaynak ve not taşır. Hesaplanan sonuç (2026 girdileriyle): yıllık net fayda ≈ 1.754 TL/da, NBD ≈ −7.565 TL/da; Monte Carlo'da NBD'nin pozitif olduğu senaryo yok. En etkili girdi kurulum maliyeti. Yorum: hibe (%50'ye kadar) ve su/işçilik tasarrufu kaynaklı girilmeden damla sulama tek başına çiftçiye kazanç göstermiyor; Adana'da düşük benimsemenin olası açıklamalarından biri. Kurulum maliyeti ve fiyat birincil kaynakla (bayi teklifi, Adana TB bülteni) doğrulanmalı.
