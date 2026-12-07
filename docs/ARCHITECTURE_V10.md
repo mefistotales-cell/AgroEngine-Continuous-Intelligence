@@ -68,5 +68,16 @@ Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar Hetzne
 
 Geçiş kuralları: sunucu kurulumu sırasında GitHub Actions düzeni çalışmaya devam eder; iki düzen bir süre paralel çalışır ve sonuçlar karşılaştırılır. Sunucu anahtarları yalnızca sunucuda ve GitHub Secrets'ta tutulur. Yedekler Restic ile şifrelenir ve geri yükleme denenmeden geçiş tamamlanmış sayılmaz. Sunucu kiralama bir maliyet kararıdır; editör onayı gerekir.
 
+## Teknoloji ekleme eşikleri (ölçülmüş darboğaz)
+Ölçüler `run_ledger` tablosundan (her çalışmanın tek satırlık özeti) okunur.
+
+| Bileşen | Eklenme koşulu |
+|---|---|
+| Playwright / Crawl4AI / Firecrawl | RSS/HTTP ile alınamayan kritik kaynak oranı iki hafta boyunca %25'i aşarsa |
+| Vektör araması (sqlite-vec ya da pgvector) | Varlık + tarih penceresiyle çok dilli mükerrer yakalama yetersiz kalırsa (aynı gelişmenin ayrı kayıt olarak kaldığı örnekler editör geri bildirimiyle görülürse) |
+| Temporal / LangGraph | Günlük akış GitHub Actions süre ya da zamanlama sınırlarını düzenli olarak aşarsa |
+| PostgreSQL | Birden çok yazar (site, editör aracı) aynı hafızaya eşzamanlı yazmak zorunda kalırsa |
+| Prometheus / Grafana | `run_ledger` ve sağlık issue'ları izlemeye yetmezse |
+
 ## Değişmeyen kurallar
 Otomatik yayın kapalı; kaynaksız sayı yok; her öneri altı soruya cevap verir; `main` ve `data` korunur; her yapay zekâ ayrı görev dalında çalışır.
