@@ -41,6 +41,10 @@
 
 **Güncel ve tarihsel ayrımı:** Dönem türü her okumada yeniden hesaplanır (içinde bulunulan yıl ve bir önceki yıl `güncel`, daha eskisi `tarihsel`, yılı belli olmayan `belirsiz`). Öneri kartlarında `cost_candidates` yalnızca güncel adayları, `historical_candidates` tarihselleri taşır. Tarihsel değer güncel maliyet yerine kullanılmaz.
 
+**Alt sayfa keşfi (`depth: 2`):** İl müdürlükleri, TZYMB, Kalkınma Kütüphanesi, istatistik ve USK için ana sayfadaki rapor/yayın/faaliyet/maliyet adlı en çok 6 alt sayfaya da bakılır. İzinli alandaki `http://` bağlantıları `https://` olarak okunur. Değer çıkmayan PDF için tablo başlıkları loga yazılır (tanı; değer üretmez).
+
+**İlk gerçek veri sonucu (7 Aralık):** erişim 34/42 (%81), değerli belge 11/18 (%61). TZOB sertifika zinciri eksik olduğu için okunamadı (doğrulama kapatılmaz); TAGEM ve istatistik.tarimorman robots.txt ile kapalı (uyulur); TÜİK zaman aşımı; Tokat 2019 belgesi 404. Yozgat makalesi okundu ama değer çıkmadı: birim ayrı hücrede ve başlık ikinci satırdaydı (düzeltildi).
+
 **Erişim ve çıkarım ayrı ölçülür:** Raporda her kaynak için `access` (denenen/başarılı istek: kaynak sayfası + belgeler) ve `extraction` (okunan belge / değer bulunan belge / değer sayısı); toplamda `access_rate` ve `extraction_rate`. Bir sayfanın açılması, içinden değer çıktığı anlamına gelmez; ikisi ayrı raporlanır.
 
 **Ortak hazine:** Bilimsel motor (makale künyeleri, `knowledge_entries`) ve ekonomik motor (aday ve onaylı maliyetler) aynı `research.duckdb` üzerinden `economics_evidence`'ta birleşir. Ücretli servis yoktur; canlı siteye yazılmaz; pilot iş akışları değişmez.

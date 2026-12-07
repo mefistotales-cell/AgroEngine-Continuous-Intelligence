@@ -127,27 +127,55 @@ def robots_ok(url, hosts, opener=None):
     return rp.can_fetch(AGENT, url)
 
 
-def discover(spec, opener=None):
-    """Kurum sayfasından desene uyan belge bağlantıları (en çok max_documents, sayfadaki sırayla)."""
-    html = get(spec["seed"], spec["hosts"], opener).decode("utf-8", errors="replace")
+SUBPAGE = re.compile(r"(faaliyet|rapor|yay[ıi]n|maliyet|brifing|belge|istatistik|dok[uü]man|fizibilite|kütüphane|kutuphane)", re.I)
+
+
+def links_of(page_url, spec, opener=None):
+    html = get(page_url, spec["hosts"], opener).decode("utf-8", errors="replace")
     p = Anchors()
     p.feed(html)
-    pattern = re.compile(spec["link_pattern"], re.I)
-    out, seen = [], set()
+    out = []
     for href, text in p.links:
-        url = urllib.parse.urljoin(spec["seed"], href.strip())
-        url = urllib.parse.quote(url, safe=":/?&=%#+,;@~")
-        host = urllib.parse.urlsplit(url).hostname
-        if host not in spec["hosts"] or url in seen:
-            continue
-        fmt = fmt_of(url)
-        if fmt not in spec["formats"] or not (pattern.search(urllib.parse.unquote(url)) or pattern.search(text)):
-            continue
-        seen.add(url)
-        out.append({"url": url, "text": text[:200], "format": fmt})
-        if len(out) >= spec["max_documents"]:
-            break
+        url = urllib.parse.urljoin(page_url, (href or "").strip())
+        if url.startswith("http://") and urllib.parse.urlsplit(url).hostname in spec["hosts"]:
+            url = "https://" + url[len("http://"):]  # izinli alanda güvenli bağlantı
+        out.append((urllib.parse.quote(url, safe=":/?&=%#+,;@~"), text))
     return out
+
+
+def discover(spec, opener=None):
+    """Kurum sayfasından desene uyan belge bağlantıları (en çok max_documents). depth=2 ise rapor/yayın/faaliyet
+    adlı alt sayfalara (en çok 6, aynı alan) da bakılır."""
+    pattern = re.compile(spec["link_pattern"], re.I)
+    pages = [(spec["seed"], links_of(spec["seed"], spec, opener))]
+    if spec.get("depth", 1) >= 2:
+        subs = []
+        for url, text in pages[0][1]:
+            if (urllib.parse.urlsplit(url).hostname in spec["hosts"] and fmt_of(url) == "html" and url not in subs
+                    and url.rstrip("/") != spec["seed"].rstrip("/") and SUBPAGE.search(urllib.parse.unquote(url) + " " + text)):
+                subs.append(url)
+        for url in subs[:6]:
+            try:
+                pages.append((url, links_of(url, spec, opener)))
+            except Exception:
+                continue  # alt sayfa okunamazsa ana sayfa sonuçları geçerli
+    out, seen = [], set()
+    for _, links in pages:
+        for url, text in links:
+            if _accept(url, text, spec, pattern, seen):
+                seen.add(url)
+                out.append({"url": url, "text": text[:200], "format": fmt_of(url)})
+                if len(out) >= spec["max_documents"]:
+                    return out
+    return out
+
+
+def _accept(url, text, spec, pattern, seen):
+    host = urllib.parse.urlsplit(url).hostname
+    if host not in spec["hosts"] or url in seen:
+        return False
+    fmt = fmt_of(url)
+    return fmt in spec["formats"] and bool(pattern.search(urllib.parse.unquote(url)) or pattern.search(text))
 
 
 def fmt_of(url):
@@ -189,7 +217,9 @@ def from_tables(tables, doc):
         rows = [[str(c or "").strip() for c in r] for r in t["rows"] if r]
         if len(rows) < 2:
             continue
-        header = rows[0]
+        h_at = next((i for i, r in enumerate(rows[:3]) if any(j and (period(c) or product_of(c)) for j, c in enumerate(r))), 0)
+        header, body = rows[h_at], rows[h_at + 1:]
+        unit_cols = [j for j, c in enumerate(header) if low(c).strip() in ("birim", "unit", "units")]
         periods = {j: period(h) for j, h in enumerate(header) if j and period(h)}
         columns = {}
         if periods:
@@ -201,14 +231,15 @@ def from_tables(tables, doc):
             columns = {j: ((year.group(1) if year else "belirtilmedi", False), h) for j, h in prods.items()}
         if not columns:
             continue
-        for r in rows[1:]:
+        for r in body:
             label = r[0]
             item = item_of(label)
             if not item:
                 continue
             # Birim yalnızca satırın kendi etiketinden, ilk sütun başlığından ya da tablo başlığından alınır;
             # başka satırın birimi bu satıra taşınmaz.
-            unit = unit_of(label, header[0], t.get("caption"))
+            own = [r[j] for j in range(1, len(r)) if j not in columns and number(r[j]) is None]  # aynı satırın birim hücresi
+            unit = unit_of(label, *own, *[r[j] for j in unit_cols if j < len(r)], header[0], t.get("caption"))
             if not unit:
                 continue  # birim yazmıyor: değer alınmaz
             for j, (p, hint) in columns.items():
@@ -227,6 +258,9 @@ def product_of(*texts):
     return sorted(found)
 
 
+_LAST_TABLES = []
+
+
 def extract(doc, raw, tables_of=None):
     if doc["format"] == "csv":
         values = from_ers_csv(raw, doc)
@@ -241,7 +275,10 @@ def extract(doc, raw, tables_of=None):
             f.write(raw)
             path = f.name
         try:
-            values = from_tables(tables_of(path), doc)
+            tables = tables_of(path)
+            _LAST_TABLES[:] = [{"page": t.get("page"), "caption": str(t.get("caption") or "")[:80],
+                                "head": [r[:6] for r in t["rows"][:2]]} for t in tables]
+            values = from_tables(tables, doc)
         finally:
             os.unlink(path)
     products = product_of(doc["url"], doc.get("text"), doc.get("article"))
@@ -472,6 +509,9 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         except Exception as e:
             entry["errors"].append(f"çıkarım {doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
             values = []
+        if not values and doc["format"] in ("pdf", "xlsx"):  # tanı: değer çıkmayan belgenin tablo başlıkları loga
+            print(json.dumps({"diagnose": doc["url"][-80:], "tables": len(_LAST_TABLES), "head": _LAST_TABLES[:6]},
+                             ensure_ascii=False), flush=True)
         entry["extraction"]["read"] += 1
         entry["extraction"]["with_values"] += 1 if values else 0
         entry["extraction"]["values"] += len(values)

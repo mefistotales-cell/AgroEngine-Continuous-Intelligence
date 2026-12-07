@@ -79,7 +79,8 @@
         "html"
       ],
       "max_documents": 3,
-      "method": "belirtilmedi"
+      "method": "belirtilmedi",
+      "depth": 2
     },
     {
       "id": "tagem",
@@ -248,7 +249,8 @@
       ],
       "provinces_per_run": 6,
       "method": "İl müdürlüğü ürün maliyet çalışması / faaliyet raporu (TÜMSİS tabanlı olabilir; yöntem belgede)",
-      "rotate": true
+      "rotate": true,
+      "depth": 2
     },
     {
       "id": "tokat-maliyet-2019",
@@ -323,7 +325,8 @@
         "html"
       ],
       "max_documents": 3,
-      "method": "Bakanlık istatistik yayını (yöntem metaveride)"
+      "method": "Bakanlık istatistik yayını (yöntem metaveride)",
+      "depth": 2
     },
     {
       "id": "tzymb",
@@ -340,7 +343,8 @@
         "html"
       ],
       "max_documents": 3,
-      "method": "Meslek birliği raporu/açıklaması (yöntem belgede)"
+      "method": "Meslek birliği raporu/açıklaması (yöntem belgede)",
+      "depth": 2
     },
     {
       "id": "kalkinma-kutuphanesi",
@@ -357,7 +361,8 @@
       ],
       "max_documents": 2,
       "method": "Ön fizibilite raporu (yatırım varsayımları; işletme maliyeti değil)",
-      "rotate": true
+      "rotate": true,
+      "depth": 2
     }
   ]
 }

@@ -238,3 +238,24 @@ def test_product_column_table_from_article():
     assert ("wheat", "total_cost", "1814.58", "TL/da", "2023") in got and ("wheat", "total_cost", "5.39", "TL/kg", "2023") in got
     assert ("wheat", "composite_cost", "811.5", "TL/da", "2023") in got  # tohuma ya da yakıta yazılmaz
     assert len(vals) == 6  # "Nohut" ürün sözlüğünde yok: sütun alınmaz (uydurma eşleme yapılmaz)
+
+
+def test_unit_in_own_cell_and_header_below_title():
+    table = {"page": 6, "index": 3, "caption": None, "rows": [
+        ["Çizelge 3. 2023 yılı masraf ve maliyet analizi", "", "", ""],
+        ["Masraf unsurları", "Birim", "Buğday", "Arpa"],
+        ["Toplam üretim maliyeti", "TL/da", "1.814,58", "1.700,00"],
+        ["Birim maliyet", "TL/kg", "5,39", "5,90"],
+        ["Verim", "", "318", "300"]]}  # birim yok: alınmaz
+    got = {(v["product_hint"], v["value"], v["unit"]) for v in cd.from_tables([table], {})}
+    assert got == {("Buğday", "1814.58", "TL/da"), ("Arpa", "1700", "TL/da"), ("Buğday", "5.39", "TL/kg"), ("Arpa", "5.9", "TL/kg")}
+
+
+def test_depth_two_discovery_and_https_upgrade():
+    spec = {"id": "il", "institution": "İl", "region": "il", "seed": "https://kilis.tarimorman.gov.tr/", "hosts": ["kilis.tarimorman.gov.tr"],
+            "link_pattern": "(maliyet|faaliyet raporu)", "formats": ["pdf"], "max_documents": 3, "depth": 2, "method": "m"}
+    pages = {"https://kilis.tarimorman.gov.tr/": b'<a href="/Menu/12/Faaliyet-Raporlari">Faaliyet Raporlar\xc4\xb1</a><a href="/iletisim">x</a>',
+             "https://kilis.tarimorman.gov.tr/Menu/12/Faaliyet-Raporlari":
+                 b'<a href="http://kilis.tarimorman.gov.tr/Belgeler/Faaliyet Raporu.pdf">2025</a><a href="https://evil.example/maliyet.pdf">d</a>'}
+    docs = cd.discover(spec, opener=lambda u: pages[u])
+    assert [d["url"] for d in docs] == ["https://kilis.tarimorman.gov.tr/Belgeler/Faaliyet%20Raporu.pdf"]
