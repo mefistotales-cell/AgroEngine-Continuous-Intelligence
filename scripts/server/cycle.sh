@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# AgroEngine sunucu döngüsü (systemd zamanlayıcısıyla). Kaynak okuma → hafıza → karşılaştırma → eksikler → bilim →
+# öneri → bilgi birikimi → çalışma kaydı. Yalnızca okur ve yerel arşive yazar: yayın yok, GitHub'a ve siteye yazma yok,
+# yapay zekâ anahtarı yok (model gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+set -uo pipefail
+
+APP=/opt/agroengine/app
+STATE=/var/lib/agroengine
+ARCHIVE="$STATE/research.duckdb"
+PY="/opt/agroengine/venv/bin/python"
+KEEP_RUNS=12
+TS=$(date -u +%Y%m%dT%H%M%SZ)
+RUN="$STATE/runs/$TS"
+OUT="$RUN/pilot-output"
+mkdir -p "$OUT"
+cd "$APP"
+
+failed=()
+step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
+  local name=$1; shift
+  if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
+  else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
+}
+
+[ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
+step inventory curl --fail --max-time 25 --max-filesize 8000000 -s https://www.cukurovadefteri.com/haber/icerik.json -o "$OUT/inventory.json"
+step source_intake "$PY" -m app.source_intake "$OUT"
+step content_intake "$PY" -m app.content_intake "$OUT"
+step corroboration "$PY" -m app.corroboration "$OUT"
+step research_scoring "$PY" -m app.research_scoring "$OUT"
+step research_memory "$PY" -m app.research_memory "$OUT"
+step match "$PY" -m app.comparison.match "$OUT" --archive "$OUT/research.duckdb"
+step events "$PY" -m app.comparison.events "$OUT"
+step faostat "$PY" -m app.comparison.faostat "$OUT" --years 2022,2023
+step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --registry "$OUT/gaps-registry.json" --status config/gap_status.json
+step science "$PY" -m app.comparison.science "$OUT"
+step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
+step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
+step run_ledger "$PY" -m app.run_ledger "$OUT"
+
+# Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
+if [ -f "$OUT/research.duckdb" ] && ! printf '%s\n' "${failed[@]:-}" | grep -qx research_memory; then
+  if "$PY" -c 'import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}' "$OUT/research.duckdb"; then
+    cp "$OUT/research.duckdb" "$ARCHIVE.tmp" && mv "$ARCHIVE.tmp" "$ARCHIVE"
+  fi
+fi
+
+status=ok; [ ${#failed[@]} -gt 0 ] && status=degraded
+news=$("$PY" -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("candidates",[])))' "$OUT/source-intake.json" 2>/dev/null || echo 0)
+printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"run":"%s","publish_enabled":false}\n' \
+  "$TS" "$status" "${failed[*]:-}" "$news" "$RUN" | tee "$STATE/heartbeat.json" >>"$STATE/uptime.log"
+
+# Eski çalışma klasörleri temizlenir (son KEEP_RUNS kalır).
+ls -1d "$STATE"/runs/*/ 2>/dev/null | sort | head -n -"$KEEP_RUNS" | xargs -r rm -rf
+exit 0

@@ -57,3 +57,19 @@ def test_prune_ports_keeps_ssh_and_web():
     block = SCRIPT[SCRIPT.index("prune_ports() {"):SCRIPT.index('case "$STEP" in')]
     assert 'keep=" ${SSH_PORT}/tcp 80/tcp 443/tcp "' in block
     assert "sort -rn" in block  # numaralar kaymasın diye sondan başa
+
+
+def test_service_is_unprivileged_and_read_only():
+    unit = (ROOT / "deploy/systemd/agroengine-cycle.service").read_text(encoding="utf-8")
+    assert "User=agroengine" in unit and "ProtectSystem=strict" in unit and "ReadWritePaths=/var/lib/agroengine" in unit
+    timer = (ROOT / "deploy/systemd/agroengine-cycle.timer").read_text(encoding="utf-8")
+    assert "Persistent=true" in timer
+    cycle = (ROOT / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    assert "API_KEY" not in cycle and "comparison.draft" not in cycle and "git push" not in cycle
+    assert '"publish_enabled":false' in cycle
+
+
+def test_deploy_pins_commit_and_records_service_start():
+    block = SCRIPT[SCRIPT.index("deploy() {"):SCRIPT.index("status() {")]
+    assert 'DEPLOY_REF:?' in block and "checkout --quiet --force FETCH_HEAD" in block
+    assert "service-start" in block and "useradd --system" in block

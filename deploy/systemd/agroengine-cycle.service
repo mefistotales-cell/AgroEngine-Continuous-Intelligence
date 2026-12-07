@@ -1,0 +1,22 @@
+[Unit]
+Description=AgroEngine araştırma döngüsü (okuma, hafıza, karşılaştırma; yayın yok)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=agroengine
+Group=agroengine
+ExecStart=/opt/agroengine/app/scripts/server/cycle.sh
+TimeoutStartSec=45min
+Nice=10
+# Sertleştirme: yalnızca kendi durum klasörüne yazabilir.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/agroengine
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=2G
