@@ -201,6 +201,10 @@ def openrouter(payload,system=None):
     # Sıfır harcama: model girilmezse yalnızca fiyatı 0 olan modeller arasından seçilir
     # ("openrouter/auto" ücretli modele gidebildiği için kullanılmaz).
     model=os.environ.get("OPENROUTER_MODEL") or openrouter_free_model(key)
+    # Sıfır harcama kipinde elle girilen model de ücretsiz (":free") olmak zorunda.
+    # (Otomatik seçim zaten yalnızca fiyatı 0 olan modelleri alır.)
+    if os.environ.get("OPENROUTER_MODEL") and (os.environ.get("ZERO_SPEND") or "1").strip().lower() not in ("0","false","hayır","no","off") and not str(model).endswith(":free"):
+        raise RuntimeError(f"Sıfır harcama: OpenRouter modeli ücretsiz değil ({model}); ':free' ile biten model gerekli")
     _announce("openrouter",model)
     body={"model":model,"max_tokens":4000,"temperature":0.3,
           "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}

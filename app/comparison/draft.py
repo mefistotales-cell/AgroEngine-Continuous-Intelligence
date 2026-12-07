@@ -162,7 +162,9 @@ def independent_review(result, brief_doc, evidence, reviewer=None):
     from app import model_router
     writer = model_router.LAST_PROVIDER.get("name")
     if reviewer is None:
+        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı ücretsiz model.
         reviewer = lambda payload, system, validate: model_router.route(payload, system=system, validate=validate,
+                                                                          _names=model_router.review_order(),
                                                                           exclude=(writer,) if writer else ())
 
     def valid(text):

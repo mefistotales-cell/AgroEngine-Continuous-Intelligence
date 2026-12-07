@@ -185,3 +185,25 @@ def test_doi_and_links_not_counted_as_numbers():
     body = "\n".join(f"## {h}\nMetin [1]." for h in b["outline"]) + "\nBu kanıt için yeterli kanıt yok.\nBkz. 10.1002/aepp.13335 ve https://doi.org/10.3389/fpls.2022.881965 [1]."
     res = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
     assert not [p for p in check_draft(res, b, ev) if p.startswith("Kaynaksız")]
+
+
+def test_independent_review_uses_claude_as_manager(monkeypatch):
+    import json as _json
+    from app import model_router
+    from app.comparison.draft import independent_review
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    monkeypatch.delenv("CLAUDE_REVIEW", raising=False)
+    monkeypatch.setitem(model_router.LAST_PROVIDER, "name", "groq")
+    seen = {}
+
+    def fake_route(payload, system=None, validate=None, _names=None, exclude=()):
+        seen.update(names=_names, exclude=exclude)
+        model_router.LAST_PROVIDER["name"] = "claude"
+        return _json.dumps({"verdict": "uygun", "issues": []})
+
+    monkeypatch.setattr(model_router, "route", fake_route)
+    ev = {"sources": [{"url": "https://a.example", "excerpt": "x"}]}
+    r = independent_review({"draft": "Metin"}, {"facts": []}, ev)
+    assert seen["names"][0] == "claude" and seen["exclude"] == ("groq",)
+    assert r["writer"] == "groq" and r["reviewer"] == "claude"
