@@ -69,3 +69,9 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
 
 Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC gününe çevrilir ve `date_confidence: yüksek` alır; saat dilimsiz ya da yalnızca gün olan tarih `orta`. Türkiye'de gece 00–03 arası yayınlanan haberler artık 'gelecek tarihli' sayılıp atılmaz. Tarih güveni içerik sürümü sayılmaz (`research_memory.DERIVED`).
+
+Model döndürme (`app/model_draft._rotate`): Groq, Gemini ve OpenRouter'da günlük kotası dolan, isteği büyük bulan ya da geçersiz JSON veren model çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir; Groq'ta dakikalık çıktı sınırına uyulur. Varsayılan sıra groq → openrouter; Claude yalnızca `CLAUDE_REVIEW=1` ile son denetimde. Gemini ve SambaNova geçici olarak devre dışı.
+
+`scripts/provider_eval.py` + `provider-check.yml` `eval` işi: Yapay zekâ görev başarısı testi. Her sağlayıcı/model için Türkçe taslak, uzun metinde bilgi bulma (~25 bin karakter), bilimsel yayın seçimi, sayıları değiştirmeden özetleme; JSON oranı, ortalama süre, hata türü (günlük kota, dakikalık sınır, istek büyük, geçersiz JSON, ödeme) ve yönlendiricinin otomatik geçişi ölçülür. Ücretlendirilebilir sağlayıcılar denenmez. Sonuç iş özetinde ve `provider-eval` artefaktında.
+
+Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu uç nokta; modeller sırayla denenir (`MISTRAL_PREFERRED`), varsayılan sırada Groq'tan sonra. Anahtar: `MISTRAL_API_KEY`.
