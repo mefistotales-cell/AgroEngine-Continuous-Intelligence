@@ -54,9 +54,10 @@ def claude(payload):
     model=os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5"
     if not key:raise RuntimeError("Model credentials not configured")
     _announce("claude",model)
-    body={"model":model,"max_tokens":1800,"system":SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
-    data=_post("https://api.anthropic.com/v1/messages",body,{"x-api-key":key,"anthropic-version":"2023-06-01"})
-    return "\n".join(x["text"] for x in data["content"] if x.get("type")=="text")
+    body={"model":model,"max_tokens":8000,"system":SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=_post("https://api.anthropic.com/v1/messages",body,{"x-api-key":key,"anthropic-version":"2023-06-01"},timeout=150)
+    if data.get("stop_reason")=="max_tokens":raise RuntimeError("Claude yanıtı çıktı sınırında kesildi")
+    return _strip_fences("\n".join(x["text"] for x in data["content"] if x.get("type")=="text"))
 
 def gemini(payload):
     key=os.environ.get("GEMINI_API_KEY")
