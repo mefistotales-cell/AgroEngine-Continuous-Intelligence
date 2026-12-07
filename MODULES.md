@@ -55,3 +55,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
+
+`app/model_router.py`: varsayılan sıra groq → gemini → openrouter → sambanova → claude (bütçeli). Ollama varsayılan sıradan çıkarıldı (bulut kredisi 402, 4 GB sunucuda yerel model yok); `MODEL_ORDER`/`MODEL_PROVIDER` ile seçilebilir.
