@@ -8,11 +8,11 @@ V9 karşılaştırma planı: [ROADMAP](ROADMAP.md) · [MODULES](MODULES.md).
 Çukurova Defteri için bağımsız, birikimli ve sürekli gelişen küresel tarım ve hayvancılık araştırma motoru.
 
 ## Durum
-V7 çekirdeği ve araştırma pilotu geliştirilmiştir. Son doğrulanmış çekirdek sonucu 72 testtir; bu dalın yeni testleri ayrıca CI tarafından doğrulanır. Bu depo canlı Cloudflare dağıtımı değildir.
+V9 tamamlandı, V10 "çalışan sistem" aşamasında (bkz. `docs/ARCHITECTURE_V10.md`, `docs/V10_SPEC.md`). Testler CI'da doğrulanır. Bu depo canlı Cloudflare dağıtımı değildir.
 
 ## Değişmez mimari
-- Temporal, LangGraph, Firecrawl, Agent-Reach, Last30days, Playwright, LiteLLM ve mevcut araştırma motorları korunur; üretim entegrasyonları ayrı ayrı doğrulanır.
-- PostgreSQL, DuckDB, Qdrant, Polars ve R2 hedef veri altyapısıdır; yerel MVP SQLite kullanır.
+- **Bugünkü yığın:** GitHub Actions + SQLite + DuckDB (`data` dalında kalıcı arşiv) + kendi model yönlendiricimiz (`app/model_router.py`: ücretsiz sağlayıcılar, otomatik geçiş, kota).
+- **Ağır bileşenler peşin kurulmaz;** yalnızca ölçülmüş darboğaz eşiği aşılınca eklenir (eşikler: `docs/ARCHITECTURE_V10.md`). Örnek: vektör araması gerekirse önce tek ek (sqlite-vec ya da pgvector); Temporal, Qdrant, Firecrawl, Playwright, Polars, R2 ancak eşik aşılırsa.
 - ABD, Güney Amerika, Avrupa öncelikli küresel ve çok dilli kaynak keşfi; tarım, hayvancılık, gübre, yem, zirai ilaç sektörü, kredi, pazar, üretim, tüketim, teknoloji ve makineler.
 - Kalıcı araştırma hafızası, kaynak çeşitliliği, editör geri bildirimi, mükerrer olay denetimi, seri yazılar, Türkiye karşılaştırması, ekonomik analiz ve kanıta dayalı politika seçenekleri.
 - Yeni kaynak ve yazılım güncellemeleri önce denetim ve testten geçer. Canlı site kodu kendiliğinden değiştirilmez.
