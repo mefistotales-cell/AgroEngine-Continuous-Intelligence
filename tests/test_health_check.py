@@ -72,3 +72,15 @@ def test_queue_problems_reported_from_data_branch(monkeypatch):
         raise urllib.error.HTTPError(path, 404, "yok", None, None)
     monkeypatch.setattr(api, "request", missing)
     assert api.queue_report() is None and problems(api.queue_report() or {}) == []
+
+
+def test_server_problems():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
+    ok = {"synced_at": "20261208T110000Z", "latest_run": {"ts": "20261208T090000Z", "status": "ok"}, "recent_statuses": ["ok", "ok"]}
+    assert health.server_problems(ok, now) == [] and health.server_problems(None, now) == []
+    stale = dict(ok, synced_at="20261208T010000Z", latest_run={"ts": "20261207T200000Z", "status": "ok"})
+    text = " ".join(health.server_problems(stale, now))
+    assert "okunamıyor" in text and "çalışma bildirmedi" in text
+    bad = dict(ok, recent_statuses=["ok", "degraded", "degraded"], latest_run={"ts": "20261208T090000Z", "failed": ["science"]})
+    assert "science" in " ".join(health.server_problems(bad, now))

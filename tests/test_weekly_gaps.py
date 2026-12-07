@@ -82,3 +82,12 @@ def test_editor_closing_is_permanent():
     g = gap("wheat")
     closed = apply_status([g], {g["id"]: "Veri hatası: dönemler uyuşmuyor"})
     assert closed[0]["status"] == "closed" and closed[0]["closed_reason"].startswith("Veri hatası")
+
+
+def test_possible_turkey_counterparts_listed_as_not_evidence():
+    from app.comparison.weekly_gaps import render
+    gap = {"id": "g1", "title": "Robot hasat", "type": "practice_absent", "status": "open", "confidence": "orta",
+           "evidence_publishers": ["a.example"], "subjects": ["tomato"], "cukurova_priority": True, "evidence_domains": 2,
+           "possible_turkey_counterparts": [{"domain": "tarimorman.gov.tr", "url": "https://tarimorman.gov.tr/x"}]}
+    body = render({"gaps": [gap]}, None, "2026-12-08")
+    assert "Olası Türkiye karşılıkları" in body and "kanıtı değildir" in body and "tarimorman.gov.tr" in body
