@@ -34,9 +34,21 @@ def fetch(url,hosts):
         raw=r.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("Response too large")
         return raw,r.url
+def date_info(s):
+    """Yayın tarihi ve güveni. Saat dilimli tarih UTC gününe çevrilir (Türkiye'de gece 00-03 arası yayınlar
+    UTC'de önceki gündür; yerel tarih 'gelecek' sayılıp atılmamalı). Saat dilimsiz ya da yalnızca gün → 'orta'."""
+    s=(s or "").strip()
+    if not s:raise ValueError("Tarih yok")
+    try:stamp=datetime.fromisoformat(s.replace("Z","+00:00"))
+    except ValueError:
+        stamp=parsedate_to_datetime(s)
+        if stamp is None:raise ValueError("Tarih çözülemedi")
+    if stamp.tzinfo is None:
+        return stamp.date().isoformat(),"orta"
+    if len(s)<=10:return stamp.date().isoformat(),"orta"
+    return stamp.astimezone(timezone.utc).date().isoformat(),"yüksek"
 def date_value(s):
-    try:return datetime.fromisoformat(s.replace("Z","+00:00")).date().isoformat()
-    except ValueError:return parsedate_to_datetime(s).date().isoformat()
+    return date_info(s)[0]
 def parse_feed(raw,source,day):
     root=ET.fromstring(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
@@ -54,7 +66,9 @@ def parse_feed(raw,source,day):
             if source.get("filter")=="agri_only" and not is_agricultural(title):continue
             classification=classify_topic(title,summary,source.get("topics",[]))
             topic=classification["topic"]
-            item=intake(dict(url=link,publisher=source["name"],title=title,published=date_value(stamp),region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
+            published,confidence=date_info(stamp)
+            item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
+            item["date_confidence"]=confidence
             out.append({**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))})
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(out)>=30:break

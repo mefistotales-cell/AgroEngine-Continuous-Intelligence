@@ -68,4 +68,6 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
 
+Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC gününe çevrilir ve `date_confidence: yüksek` alır; saat dilimsiz ya da yalnızca gün olan tarih `orta`. Türkiye'de gece 00–03 arası yayınlanan haberler artık 'gelecek tarihli' sayılıp atılmaz. Tarih güveni içerik sürümü sayılmaz (`research_memory.DERIVED`).
+
 `scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi". İş akışı: `.github/workflows/pilot-report.yml` (her gün 07:13 TSİ ve elle); rapor iş özetinde ve `pilot-report` artefaktında. Sunucuda servis başlayınca depo değişkeni `SERVER_SERVICE_START` girilir.
