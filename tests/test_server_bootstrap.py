@@ -34,7 +34,8 @@ def test_workflow_manual_only_and_guarded():
 def test_no_secrets_or_addresses_in_repo_files():
     for text in (SCRIPT, WORKFLOW):
         assert "BEGIN OPENSSH PRIVATE KEY" not in text
-        assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", text)
+        ips = {m.group(0) for m in re.finditer(r"\b\d{1,3}(\.\d{1,3}){3}\b", text)}
+        assert ips <= {"127.0.0.1"}  # yalnızca yerel adres; sunucu IP'si depoda olmaz
 
 
 def test_key_normalization_handles_crlf_and_joined_lines():
