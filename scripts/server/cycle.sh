@@ -48,7 +48,7 @@ step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_ob
 step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --output "$OUT"
 # V10-C: SearXNG ile olası Türkiye karşılıkları (kurulduysa; kurulu değilse adım atlanır ve kaydedilir).
 if [ -f /etc/agroengine/searxng/settings.yml ]; then
-  step turkey_search "$PY" -m app.turkey_search "$OUT"
+  step turkey_search "$PY" -m app.turkey_search "$OUT" --archive "$OUT/research.duckdb"
 else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
