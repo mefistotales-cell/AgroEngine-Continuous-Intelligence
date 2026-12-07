@@ -39,3 +39,6 @@ LiteLLM'in kota ve model yönetimi işini bağımlılıksız yapar:
 Denetimden geçen her taslak `taslak-inceleme` etiketli bir issue olarak açılır (`app/comparison/draft_issues.py`). Yayın yapılmaz. Aynı kanıt ve brifle ikinci issue açılmaz, açık issue'nun metni değiştirilmez; editör issue'yu kapatırsa aynı taslak yeniden açılmaz. Kanıt ya da brif değişirse eski issue kapanır, yeni taslak yeni issue olarak gelir.
 - SambaNova: secret `SAMBANOVA_API_KEY` (cloud.sambanova.ai), variable `SAMBANOVA_MODEL` isteğe bağlı (girilmezse en geniş bağlamlı metin modeli).
 - Varsayılan sıra: Claude, Gemini, Groq, SambaNova, OpenRouter, Ollama.
+
+## Ücretsiz öncelikli sıra (7 Aralık 2026)
+Varsayılan sıra: Groq → Gemini → OpenRouter (ücretsiz model) → SambaNova → Claude → Ollama. Claude (ücretli) yalnızca ücretsizler başarısız olursa ve günlük bütçe içinde çağrılır; varsayılan bütçe günde 10 çağrı (`MODEL_DAILY_LIMITS=claude=N` ile değiştirilir). Bağımsız denetim her zaman yazandan farklı sağlayıcıyla yapılır.

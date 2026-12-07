@@ -16,7 +16,10 @@ from datetime import datetime, timezone
 
 from app import model_draft as md
 
-DEFAULT_ORDER = ("claude", "gemini", "groq", "sambanova", "openrouter", "ollama")
+# Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
+DEFAULT_ORDER = ("groq", "gemini", "openrouter", "sambanova", "claude", "ollama")
+PAID = {"claude"}
+DEFAULT_PAID_DAILY_LIMIT = 10
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST")}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
@@ -47,8 +50,9 @@ def order(env=None):
 
 
 def limits(env=None):
+    """Günlük çağrı sınırları. Ücretli sağlayıcıya, açıkça başka değer verilmedikçe varsayılan bütçe uygulanır."""
     env = os.environ if env is None else env
-    out = {}
+    out = {name: DEFAULT_PAID_DAILY_LIMIT for name in PAID}
     for part in (env.get("MODEL_DAILY_LIMITS") or "").split(","):
         if "=" in part:
             name, value = part.split("=", 1)
