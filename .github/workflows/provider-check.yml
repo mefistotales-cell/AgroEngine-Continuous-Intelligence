@@ -2,8 +2,10 @@ name: AI provider check
 # Her sağlayıcıya kısa bir test isteği: hangi model gerçekten çalışıyor? Yanıt içeriği ve anahtarlar yazılmaz.
 on:
   workflow_dispatch:
+  # İstikrar testi: bağlantı ve görev başarısı her gün (07:17 TSİ öncesi); sonuçlar artefaktta günden güne karşılaştırılır.
+  # Ücretsiz günlük kotaları korumak için zamanlanmış çalışmada sağlayıcı başına en çok 2 model denenir.
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 4 * * *'
   pull_request:
     paths:
       - 'scripts/provider_check.py'
@@ -71,12 +73,14 @@ jobs:
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}
         run: |
-          PYTHONPATH=. python scripts/provider_eval.py --models-per-provider 3 --out .
+          n=3; [ "$GITHUB_EVENT_NAME" = schedule ] && n=2
+          PYTHONPATH=. python scripts/provider_eval.py --models-per-provider "$n" --out .
           cat provider-eval.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: provider-eval
+          name: provider-eval-${{ github.run_id }}
+          retention-days: 90
           path: |
             provider-eval.json
             provider-eval.md

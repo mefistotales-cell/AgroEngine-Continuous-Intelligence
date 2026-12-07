@@ -75,3 +75,5 @@ Model döndürme (`app/model_draft._rotate`): Groq, Gemini ve OpenRouter'da gün
 `scripts/provider_eval.py` + `provider-check.yml` `eval` işi: Yapay zekâ görev başarısı testi. Her sağlayıcı/model için Türkçe taslak, uzun metinde bilgi bulma (~25 bin karakter), bilimsel yayın seçimi, sayıları değiştirmeden özetleme; JSON oranı, ortalama süre, hata türü (günlük kota, dakikalık sınır, istek büyük, geçersiz JSON, ödeme) ve yönlendiricinin otomatik geçişi ölçülür. Ücretlendirilebilir sağlayıcılar denenmez. Sonuç iş özetinde ve `provider-eval` artefaktında.
 
 Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu uç nokta; modeller sırayla denenir (`MISTRAL_PREFERRED`), varsayılan sırada Groq'tan sonra. Anahtar: `MISTRAL_API_KEY`.
+
+İstikrar testi: `provider-check.yml` artık her gün (bağlantı + görev başarısı; zamanlanmış çalışmada sağlayıcı başına 2 model). Sonuçlar 90 gün saklanan `provider-eval-<run_id>` artefaktlarında; üretimdeki başarı oranı pilot raporunda `model_usage` üzerinden izlenir.
