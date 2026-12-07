@@ -261,6 +261,88 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "120d6666edf4cd5c",
+      "type": "practice_absent",
+      "title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1108/jadee-06-2017-0065",
+        "https://doi.org/10.15226/2572-3154/3/1/00117",
+        "https://doi.org/10.26832/24566632.2023.080409",
+        "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "namc.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/",
+      "development_title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH",
+      "development_region": "Afrika",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1108/jadee-06-2017-0065",
+          "url": "https://doi.org/10.1108/jadee-06-2017-0065",
+          "title": "Agricultural innovation and inclusive value-chain development: a review",
+          "year": 2018,
+          "venue": "Journal of Agribusiness in Developing and Emerging Economies",
+          "cited_by": 389,
+          "term_overlap": 3,
+          "open_access": "https://www.emerald.com:443/insight/content/doi/10.1108/JADEE-06-2017-0065/full/pdf?title=agricultural-innovation-and-inclusive-value-chain-development-a-review",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2787968442"
+        },
+        {
+          "doi": "10.15226/2572-3154/3/1/00117",
+          "url": "https://doi.org/10.15226/2572-3154/3/1/00117",
+          "title": "Value Chain Analysis of Potato: The Case of Sheka Zone, Southwest Ethiopia",
+          "year": 2018,
+          "venue": "International Journal of Horticulture &amp; Agriculture",
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://symbiosisonlinepublishing.com/horticulture-agriculture/horticulture-agriculture17.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2808918235"
+        },
+        {
+          "doi": "10.26832/24566632.2023.080409",
+          "url": "https://doi.org/10.26832/24566632.2023.080409",
+          "title": "Value chain analysis of potato in Bajhang district, Nepal",
+          "year": 2023,
+          "venue": "Archives of Agriculture and Environmental Science",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://journals.aesacademy.org/index.php/aaes/article/download/08-04-09/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390235547"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "133b872a8ff88f69",
       "type": "practice_absent",
       "title": "For Nigerian Farmers, Hybrid TELA Maize Isn’t Just Better Seed — It’s a Better Life — Türkiye karşılığı bulunamadı",
@@ -397,6 +479,60 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4415967654"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "2672a0c0d0e40dc8",
+      "type": "practice_absent",
+      "title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
+        "https://doi.org/10.55885/jprsp.v4i3.446"
+      ],
+      "evidence_publishers": [
+        "beefpoint.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
+      "development_title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.55885/jprsp.v4i3.446",
+          "url": "https://doi.org/10.55885/jprsp.v4i3.446",
+          "title": "Policies for Overcoming the Impact of El Nino on the Agricultural Sector in Sinjai Regency",
+          "year": 2024,
+          "venue": "Journal of Public  Representative and Society Provision",
+          "cited_by": 2,
+          "term_overlap": 2,
+          "open_access": "https://psppjournals.org/index.php/jprsp/article/download/446/526",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4405695470"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -846,6 +982,60 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "6a0ddaf7ff638e62",
+      "type": "practice_absent",
+      "title": "Who wants to be a part of the Canadian National Wheat Cluster? — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1139/cjps-2018-0183",
+        "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "realagriculture.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/",
+      "development_title": "Who wants to be a part of the Canadian National Wheat Cluster?",
+      "development_region": "Kanada",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Who wants to be a part of the Canadian National Wheat Cluster?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1139/cjps-2018-0183",
+          "url": "https://doi.org/10.1139/cjps-2018-0183",
+          "title": "Marker-assisted breeding of hexaploid spring wheat in the Canadian prairies",
+          "year": 2018,
+          "venue": "Canadian Journal of Plant Science",
+          "cited_by": 60,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.1139/cjps-2018-0183",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2902988899"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "6a1bff89672bbc53",
       "type": "practice_absent",
       "title": "Dünyada science konusunda potato gelişmesi; Türkiye karşılığı bulunamadı",
@@ -1218,6 +1408,60 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "965a4105900de97a",
+      "type": "practice_absent",
+      "title": "L’excès de soja peut tuer — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.14218/jcth.2017.00019",
+        "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "web-agri.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer",
+      "development_title": "L’excès de soja peut tuer",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "L’excès de soja peut tuer"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.14218/jcth.2017.00019",
+          "url": "https://doi.org/10.14218/jcth.2017.00019",
+          "title": "Oral Co-administration of Soy-derived Extracts with Alcohol or with Sugar-sweetened Beverages Exerts Liver and Sugar Protective Effects",
+          "year": 2017,
+          "venue": "Journal of Clinical and Translational Hepatology",
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "http://publine.xiahepublishing.com/journals/10.14218/JCTH.2017.00019.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2620951232"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "a5001bf7e0ab6851",
       "type": "practice_absent",
       "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
@@ -1368,6 +1612,60 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "c8903976228f0f72",
+      "type": "practice_absent",
+      "title": "Wheat supply risks put millers’ buying strategies to the test — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/rfs/hhx051",
+        "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/",
+      "development_title": "Wheat supply risks put millers’ buying strategies to the test",
+      "development_region": "Afrika",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Wheat supply risks put millers’ buying strategies to the test"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/rfs/hhx051",
+          "url": "https://doi.org/10.1093/rfs/hhx051",
+          "title": "Risk Management with Supply Contracts",
+          "year": 2017,
+          "venue": "The Review of Financial Studies",
+          "cited_by": 90,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.2139/ssrn.2788131",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3122421515"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "c89b266bd14f235b",
       "type": "practice_absent",
       "title": "Mercado do trigo fica atento ao Mar Negro — Türkiye karşılığı bulunamadı",
@@ -1447,6 +1745,60 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4405988215"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "d009c69c4f05c800",
+      "type": "practice_absent",
+      "title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.33140/jahr.09.01.06",
+        "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/"
+      ],
+      "evidence_publishers": [
+        "aatf-africa.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/",
+      "development_title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests",
+      "development_region": "Afrika",
+      "development_published": "2026-11-19",
+      "world_titles": [
+        "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.33140/jahr.09.01.06",
+          "url": "https://doi.org/10.33140/jahr.09.01.06",
+          "title": "How Understanding Farmers Risk Preference Can Aid Insurance Providers to Scale Up Crop Insurance: An Experimental Risk Study for Maize Farmers In Tanzania",
+          "year": 2026,
+          "venue": "Journal of Agriculture and Horticulture Research",
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://www.opastpublishers.com/open-access-articles/how-understanding-farmers-risk-preference-can-aid-insurance-providers-to-scale-up-crop-insurance-an-experimental-risk-st.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7128716522"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1827,88 +2179,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "120d6666edf4cd5c",
-      "type": "practice_absent",
-      "title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1108/jadee-06-2017-0065",
-        "https://doi.org/10.15226/2572-3154/3/1/00117",
-        "https://doi.org/10.26832/24566632.2023.080409",
-        "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "namc.co.za"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.namc.co.za/growing-together-potatoes-transformation-and-inclusive-growth/",
-      "development_title": "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH",
-      "development_region": "Afrika",
-      "development_published": "2026-12-01",
-      "world_titles": [
-        "GROWING TOGETHER: POTATOES, TRANSFORMATION AND INCLUSIVE GROWTH"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1108/jadee-06-2017-0065",
-          "url": "https://doi.org/10.1108/jadee-06-2017-0065",
-          "title": "Agricultural innovation and inclusive value-chain development: a review",
-          "year": 2018,
-          "venue": "Journal of Agribusiness in Developing and Emerging Economies",
-          "cited_by": 389,
-          "term_overlap": 3,
-          "open_access": "https://www.emerald.com:443/insight/content/doi/10.1108/JADEE-06-2017-0065/full/pdf?title=agricultural-innovation-and-inclusive-value-chain-development-a-review",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2787968442"
-        },
-        {
-          "doi": "10.15226/2572-3154/3/1/00117",
-          "url": "https://doi.org/10.15226/2572-3154/3/1/00117",
-          "title": "Value Chain Analysis of Potato: The Case of Sheka Zone, Southwest Ethiopia",
-          "year": 2018,
-          "venue": "International Journal of Horticulture &amp; Agriculture",
-          "cited_by": 18,
-          "term_overlap": 3,
-          "open_access": "https://symbiosisonlinepublishing.com/horticulture-agriculture/horticulture-agriculture17.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2808918235"
-        },
-        {
-          "doi": "10.26832/24566632.2023.080409",
-          "url": "https://doi.org/10.26832/24566632.2023.080409",
-          "title": "Value chain analysis of potato in Bajhang district, Nepal",
-          "year": 2023,
-          "venue": "Archives of Agriculture and Environmental Science",
-          "cited_by": 2,
-          "term_overlap": 3,
-          "open_access": "https://journals.aesacademy.org/index.php/aaes/article/download/08-04-09/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4390235547"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "126452410b5aaaea",
       "type": "practice_absent",
       "title": "Dünyada production konusunda grape gelişmesi; Türkiye karşılığı bulunamadı",
@@ -2068,60 +2338,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "2672a0c0d0e40dc8",
-      "type": "practice_absent",
-      "title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño — Türkiye karşılığı bulunamadı",
-      "topic": "finance",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
-        "https://doi.org/10.55885/jprsp.v4i3.446"
-      ],
-      "evidence_publishers": [
-        "beefpoint.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://beefpoint.com.br/senado-aprova-credito-de-r-925-milhoes-para-enfrentar-impactos-do-el-nino/",
-      "development_title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.55885/jprsp.v4i3.446",
-          "url": "https://doi.org/10.55885/jprsp.v4i3.446",
-          "title": "Policies for Overcoming the Impact of El Nino on the Agricultural Sector in Sinjai Regency",
-          "year": 2024,
-          "venue": "Journal of Public  Representative and Society Provision",
-          "cited_by": 2,
-          "term_overlap": 2,
-          "open_access": "https://psppjournals.org/index.php/jprsp/article/download/446/526",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4405695470"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "28a42b352bef490e",
       "type": "indicator_behind",
       "title": "Bitkisel verim (karpuz, 2023): Türkiye 49132.5 kg/ha; Yunanistan 61657.9 kg/ha",
@@ -2218,6 +2434,42 @@
       "development_published": "2026-12-07",
       "world_titles": [
         "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "4f5a04a2695f8c33",
+      "type": "practice_absent",
+      "title": "Biofortified Corn Shows Promise for Improving Nutrition and Gut Health — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.morningagclips.com/biofortified-corn-shows-promise-for-improving-nutrition-and-gut-health/"
+      ],
+      "evidence_publishers": [
+        "morningagclips.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/biofortified-corn-shows-promise-for-improving-nutrition-and-gut-health/",
+      "development_title": "Biofortified Corn Shows Promise for Improving Nutrition and Gut Health",
+      "development_region": "ABD",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Biofortified Corn Shows Promise for Improving Nutrition and Gut Health"
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
@@ -2330,60 +2582,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "6a0ddaf7ff638e62",
-      "type": "practice_absent",
-      "title": "Who wants to be a part of the Canadian National Wheat Cluster? — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "wheat"
-      ],
-      "evidence": [
-        "https://doi.org/10.1139/cjps-2018-0183",
-        "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "realagriculture.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.realagriculture.com/2026/11/who-wants-to-be-a-part-of-the-canadian-national-wheat-cluster/",
-      "development_title": "Who wants to be a part of the Canadian National Wheat Cluster?",
-      "development_region": "Kanada",
-      "development_published": "2026-11-30",
-      "world_titles": [
-        "Who wants to be a part of the Canadian National Wheat Cluster?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1139/cjps-2018-0183",
-          "url": "https://doi.org/10.1139/cjps-2018-0183",
-          "title": "Marker-assisted breeding of hexaploid spring wheat in the Canadian prairies",
-          "year": 2018,
-          "venue": "Canadian Journal of Plant Science",
-          "cited_by": 60,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.1139/cjps-2018-0183",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2902988899"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -2548,60 +2746,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "965a4105900de97a",
-      "type": "practice_absent",
-      "title": "L’excès de soja peut tuer — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.14218/jcth.2017.00019",
-        "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "web-agri.fr"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.web-agri.fr/cas-clinique/article/906441/l-exces-de-soja-peut-tuer",
-      "development_title": "L’excès de soja peut tuer",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "L’excès de soja peut tuer"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.14218/jcth.2017.00019",
-          "url": "https://doi.org/10.14218/jcth.2017.00019",
-          "title": "Oral Co-administration of Soy-derived Extracts with Alcohol or with Sugar-sweetened Beverages Exerts Liver and Sugar Protective Effects",
-          "year": 2017,
-          "venue": "Journal of Clinical and Translational Hepatology",
-          "cited_by": 1,
-          "term_overlap": 2,
-          "open_access": "http://publine.xiahepublishing.com/journals/10.14218/JCTH.2017.00019.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2620951232"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "99bcb6d3cc50d346",
       "type": "practice_absent",
       "title": "La helada y el granizo dejan una campaña de trigo “decepcionante” en el sudeste cordobés: los rindes no llegan a 10 qq/ha — Türkiye karşılığı bulunamadı",
@@ -2637,6 +2781,88 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b2d1e9ae0bf991f3",
+      "type": "practice_absent",
+      "title": "Help Improve Corn Earworm Management — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/jipm/pmab030",
+        "https://doi.org/10.1093/jipm/pmz017",
+        "https://doi.org/10.1371/journal.pone.0169115",
+        "https://www.morningagclips.com/help-improve-corn-earworm-management/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "morningagclips.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/help-improve-corn-earworm-management/",
+      "development_title": "Help Improve Corn Earworm Management",
+      "development_region": "ABD",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Help Improve Corn Earworm Management"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/jipm/pmz017",
+          "url": "https://doi.org/10.1093/jipm/pmz017",
+          "title": "Pest Status and Management of Corn Earworm (Lepidoptera: Noctuidae) in Field Corn in the United States",
+          "year": 2019,
+          "venue": "Journal of Integrated Pest Management",
+          "cited_by": 84,
+          "term_overlap": 3,
+          "open_access": "https://academic.oup.com/jipm/article-pdf/10/1/19/29104551/pmz017.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2951213976"
+        },
+        {
+          "doi": "10.1371/journal.pone.0169115",
+          "url": "https://doi.org/10.1371/journal.pone.0169115",
+          "title": "Field-Evolved Resistance in Corn Earworm to Cry Proteins Expressed by Transgenic Sweet Corn",
+          "year": 2016,
+          "venue": "PLOS ONE",
+          "cited_by": 210,
+          "term_overlap": 2,
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0169115&type=printable",
+          "crossref_verified": true,
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W2569711465"
+        },
+        {
+          "doi": "10.1093/jipm/pmab030",
+          "url": "https://doi.org/10.1093/jipm/pmab030",
+          "title": "Pest Management Needs and Limitations for Corn Earworm (Lepidoptera: Noctuidae), an Emergent Key Pest of Hemp in the United States",
+          "year": 2021,
+          "venue": "Journal of Integrated Pest Management",
+          "cited_by": 25,
+          "term_overlap": 3,
+          "open_access": "https://academic.oup.com/jipm/article-pdf/12/1/34/40347296/pmab030.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3199153261"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
@@ -2710,60 +2936,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "c8903976228f0f72",
-      "type": "practice_absent",
-      "title": "Wheat supply risks put millers’ buying strategies to the test — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "wheat"
-      ],
-      "evidence": [
-        "https://doi.org/10.1093/rfs/hhx051",
-        "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmersweekly.co.za"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/wheat-supply-risks-put-millers-buying-strategies-to-the-test/",
-      "development_title": "Wheat supply risks put millers’ buying strategies to the test",
-      "development_region": "Afrika",
-      "development_published": "2026-12-03",
-      "world_titles": [
-        "Wheat supply risks put millers’ buying strategies to the test"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.1093/rfs/hhx051",
-          "url": "https://doi.org/10.1093/rfs/hhx051",
-          "title": "Risk Management with Supply Contracts",
-          "year": 2017,
-          "venue": "The Review of Financial Studies",
-          "cited_by": 90,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.2139/ssrn.2788131",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3122421515"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "cccb4836953a5b4a",
       "type": "practice_absent",
       "title": "Timing is everything when rolling emerged soybeans | Soybean School — Türkiye karşılığı bulunamadı",
@@ -2798,60 +2970,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "d009c69c4f05c800",
-      "type": "practice_absent",
-      "title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.33140/jahr.09.01.06",
-        "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/"
-      ],
-      "evidence_publishers": [
-        "aatf-africa.org",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.aatf-africa.org/kano-banks-on-insurance-maize-to-beat-drought-and-pests/",
-      "development_title": "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests",
-      "development_region": "Afrika",
-      "development_published": "2026-11-19",
-      "world_titles": [
-        "NEWS: Kano Banks on ‘Insurance Maize’ to Beat Drought and Pests"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "scientific_evidence": [
-        {
-          "doi": "10.33140/jahr.09.01.06",
-          "url": "https://doi.org/10.33140/jahr.09.01.06",
-          "title": "How Understanding Farmers Risk Preference Can Aid Insurance Providers to Scale Up Crop Insurance: An Experimental Risk Study for Maize Farmers In Tanzania",
-          "year": 2026,
-          "venue": "Journal of Agriculture and Horticulture Research",
-          "cited_by": 0,
-          "term_overlap": 3,
-          "open_access": "https://www.opastpublishers.com/open-access-articles/how-understanding-farmers-risk-preference-can-aid-insurance-providers-to-scale-up-crop-insurance-an-experimental-risk-st.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7128716522"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
@@ -3094,18 +3212,22 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.1556/004.2018.020",
+        "https://doi.org/10.22271/veterinary.2026.v11.i7d.3633",
+        "https://doi.org/10.2298/bah1802127t",
         "https://www.farmprogress.com/cattle-news/dna-tools-are-reshaping-modern-cattle-breeding"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3118,7 +3240,49 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.2298/bah1802127t",
+          "url": "https://doi.org/10.2298/bah1802127t",
+          "title": "Short tandem repeats (STR) in cattle genomics and breeding",
+          "year": 2018,
+          "venue": "Biotechnology in Animal Husbandry",
+          "cited_by": 7,
+          "term_overlap": 2,
+          "open_access": "http://www.doiserbia.nb.rs/ft.aspx?id=1450-91561802127T",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2884762679"
+        },
+        {
+          "doi": "10.22271/veterinary.2026.v11.i7d.3633",
+          "url": "https://doi.org/10.22271/veterinary.2026.v11.i7d.3633",
+          "title": "Targeted gene editing strategies in modern cattle breeding",
+          "year": 2026,
+          "venue": "International Journal of Veterinary Sciences and Animal Husbandry",
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://www.veterinarypaper.com/pdf/2026/vol11issue7/PartD/11-7-82-104.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7170797593"
+        },
+        {
+          "doi": "10.1556/004.2018.020",
+          "url": "https://doi.org/10.1556/004.2018.020",
+          "title": "Effect of single-nucleotide polymorphisms on the breeding value of fertility and breeding value of beef in Hungarian Simmental cattle",
+          "year": 2018,
+          "venue": "Acta Veterinaria Hungarica",
+          "cited_by": 11,
+          "term_overlap": 2,
+          "open_access": "https://akjournals.com/downloadpdf/journals/004/66/2/article-p215.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2809988982"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "2069e77928d4ad04",
@@ -3826,18 +3990,21 @@
       ],
       "evidence": [
         "https://blogs.ifas.ufl.edu/calhounco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
-        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/"
+        "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/gift-idea-for-the-cattle-rancher-in-your-life-cow-calf-ranch-record-book/",
+        "https://doi.org/10.21423/bovine-vol55no1p26-36",
+        "https://doi.org/10.21423/bovine-vol56no2p16-28"
       ],
       "evidence_publishers": [
+        "doi.org",
         "ufl.edu"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -3851,7 +4018,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.21423/bovine-vol55no1p26-36",
+          "url": "https://doi.org/10.21423/bovine-vol55no1p26-36",
+          "title": "Survey of the cattle health and production record-keeping methods and opinions of cow-calf producers in Mississippi",
+          "year": 2021,
+          "venue": "The Bovine Practitioner",
+          "cited_by": 8,
+          "term_overlap": 5,
+          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8197/8136",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3196793491"
+        },
+        {
+          "doi": "10.21423/bovine-vol56no2p16-28",
+          "url": "https://doi.org/10.21423/bovine-vol56no2p16-28",
+          "title": "Survey of U.S. cow-calf producer access to and use of technology for cattle health and production record-keeping purposes",
+          "year": 2022,
+          "venue": "The Bovine Practitioner",
+          "cited_by": 3,
+          "term_overlap": 5,
+          "open_access": "https://bovine-ojs-tamu.tdl.org/bovine/article/download/8543/8332",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4324291643"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "bbb29b6a03f3c072",
@@ -4105,7 +4301,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 54,
+    "practice_absent": 56,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
