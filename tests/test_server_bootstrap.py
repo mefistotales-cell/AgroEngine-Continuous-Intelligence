@@ -35,3 +35,19 @@ def test_no_secrets_or_addresses_in_repo_files():
     for text in (SCRIPT, WORKFLOW):
         assert "BEGIN OPENSSH PRIVATE KEY" not in text
         assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", text)
+
+
+def test_key_normalization_handles_crlf_and_joined_lines():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("nk", ROOT / "scripts/server/normalize_key.py")
+    nk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nk)
+    body = "QUJD" * 40
+    lines = "\n".join(body[i:i + 70] for i in range(0, len(body), 70))
+    good = f"{nk.BEGIN}\n{lines}\n{nk.END}\n"
+    assert nk.normalize(good) == good
+    assert nk.normalize(good.replace("\n", "\r\n")) == good
+    assert nk.normalize(f"  {nk.BEGIN} {body} {nk.END}  ") == good
+    import pytest
+    with pytest.raises(ValueError):
+        nk.normalize("ssh-ed25519 AAAA public-key")

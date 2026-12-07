@@ -68,8 +68,10 @@ jobs:
         run: |
           if [ -z "$SSH_KEY" ]; then echo "::error::GitHub Secrets eksik: SERVER_SSH_KEY"; exit 1; fi
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          # Windows'tan kopyalanan anahtar: CRLF satır sonları temizlenir; satırları birleşmişse yeniden kurulur.
+          python3 scripts/server/normalize_key.py > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+          ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null && echo "Özel anahtar okunabildi"
           ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
           seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
           echo "Sunucu ed25519 parmak izi: $seen"
