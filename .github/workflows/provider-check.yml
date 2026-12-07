@@ -1,0 +1,46 @@
+name: AI provider check
+# Her sağlayıcıya kısa bir test isteği: hangi model gerçekten çalışıyor? Yanıt içeriği ve anahtarlar yazılmaz.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  pull_request:
+    paths:
+      - 'scripts/provider_check.py'
+      - 'app/model_draft.py'
+      - 'app/model_router.py'
+      - '.github/workflows/provider-check.yml'
+permissions:
+  contents: read
+jobs:
+  providers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Sağlayıcıları dene
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          SAMBANOVA_MODEL: ${{ vars.SAMBANOVA_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
+          OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+          # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+          MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
+          MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
+        run: PYTHONPATH=. python scripts/provider_check.py
