@@ -56,5 +56,6 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 
 `app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.
 
+`app/model_router.py`: varsayılan sıra groq → gemini → openrouter → sambanova → claude (bütçeli). Ollama varsayılan sıradan çıkarıldı (bulut kredisi 402, 4 GB sunucuda yerel model yok); `MODEL_ORDER`/`MODEL_PROVIDER` ile seçilebilir.
 
 `app/comparison/editor_feedback.py`: Taslak issue'larındaki editör kararları (onay / düzelt / ret; yalnızca güvenilir yazarlar) okunur ve kalıcı hafızaya `recommendation_outcome` ve `editor_correction` olarak işlenir; sonraki taslaklar bu geçmişi görür. Yalnızca okuma (iş izni `issues: read`).
