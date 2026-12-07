@@ -4,11 +4,15 @@ Denetlenenler:
   - Kaynak okuma iş akışının main üzerindeki son çalışmaları: üst üste başarısızlık
   - Son başarılı çalışmanın yaşı (her 4 saatte bir çalışması beklenir)
   - `data` dalındaki son araştırma hafızası kaydının yaşı
+  - Bekleyen analiz kuyruğu (`data` dalı, archive/analysis-queue.json): 48 saatten uzun süredir yapay zekâ bekleyen
+    ya da model çıktısı üst üste denetimden geçtiği için editör bekleyen analizler
 Sorun varsa "Sistem sağlığı" issue'su açılır ya da güncellenir; sorun kalmayınca issue kapatılır.
 """
+import base64
 import json
 import os
 import sys
+from pathlib import Path
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -78,6 +82,14 @@ class GitHub:
             return None
         return commit["commit"]["committer"]["date"]
 
+    def queue_report(self):
+        """data dalındaki bekleyen analiz özeti; yoksa None (kuyruk henüz kurulmadı)."""
+        try:
+            data = self.request("GET", "/contents/archive/analysis-queue.json?ref=data")
+        except urllib.error.HTTPError:
+            return None
+        return json.loads(base64.b64decode(data["content"]))
+
     def ensure_label(self):
         try:
             self.request("GET", "/labels/" + LABEL)
@@ -114,6 +126,9 @@ def main():
     api = GitHub(os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY"))
     now = datetime.now(timezone.utc)
     problems = evaluate(api.runs(), api.data_commit_time(), now)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from app.analysis_queue import problems as queue_problems
+    problems += queue_problems(api.queue_report() or {})
     run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}"
     action = report(api, problems, now, run_url)
     print(json.dumps({"problems": problems, "action": action}, ensure_ascii=False))

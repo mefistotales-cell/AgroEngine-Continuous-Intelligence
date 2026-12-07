@@ -263,3 +263,84 @@ def test_turkey_by_climate_region_detail_and_cukurova_required():
     assert "iklim bölgelerine göre" in joined and "Çukurova üzerinden" in joined
     short = check_draft({"seo_title": "Domates robotu", "draft": "\n".join(f"## {h}\n{REGION_TEXT}" for h in OUTLINE)}, b, evidence())
     assert any(p.startswith("Taslak yeterince ayrıntılı değil") for p in short)
+
+
+def _setup_run(tmp_path):
+    gap = practice_gap()
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [gap]}))
+    (tmp_path / "recommendations.json").write_text(json.dumps({"cards": [card(gap, {"target": TARGET})]}))
+    reviewed = tmp_path / "reviewed"
+    reviewed.mkdir()
+    (reviewed / f"{gap['id']}.json").write_text(json.dumps(evidence()))
+    return gap, reviewed
+
+
+def test_queue_failed_draft_completes_later_and_is_reused(tmp_path):
+    """Kota dolunca taslak kuyrukta bekler; sağlayıcı dönünce tamamlanır; sonra girdi aynıysa model çağrılmaz."""
+    from app.analysis_queue import Queue
+    gap, reviewed = _setup_run(tmp_path)
+    q = Queue()
+
+    def quota(_):
+        raise RuntimeError("Tüm sağlayıcılar başarısız — groq: HTTP 429 quota")
+    first = run(tmp_path, reviewed, provider=quota, queue=q)
+    assert first["items"][0]["status"] == "blocked" and q.pending_subjects("draft") == {gap["id"]}
+    calls = []
+    second = run(tmp_path, reviewed, provider=lambda p: calls.append(p) or good_draft(p), queue=q)
+    assert second["items"][0]["status"] == "editor_review" and len(calls) == 1
+    assert q.summary()["this_run"]["completed_from_queue"] == 1
+    third = run(tmp_path, reviewed, provider=lambda p: calls.append(p) or good_draft(p), queue=q)
+    assert len(calls) == 1 and third["items"][0]["queue"] == "saklanan sonuç (model çağrılmadı)"
+    saved = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
+    assert saved["draft"]["status"] == "editor_review"  # draft_issues aynı parmak izini görür, yeni issue açmaz
+
+
+def test_queue_not_configured_opens_no_task(tmp_path, monkeypatch):
+    from app.analysis_queue import Queue
+    for k in ("ANTHROPIC_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "MODEL_ORDER",
+              "MODEL_PROVIDER", "OLLAMA_API_KEY", "OLLAMA_HOST", "SAMBANOVA_API_KEY", "MODEL_USAGE_DB"):
+        monkeypatch.delenv(k, raising=False)
+    gap, reviewed = _setup_run(tmp_path)
+    q = Queue()
+    report = run(tmp_path, reviewed, queue=q)
+    assert report["items"][0]["status"] == "blocked" and q.tasks == {}
+
+
+def test_queue_rejected_draft_escalates_to_editor(tmp_path):
+    from app.analysis_queue import MAX_QUALITY_FAILURES, Queue
+    gap, reviewed = _setup_run(tmp_path)
+    q = Queue()
+    bad = lambda _: json.dumps({"seo_title": "Tarımda yenilik", "draft": "## Dünyada ne oluyor\nVerim %47 arttı [1]."})
+    for _ in range(MAX_QUALITY_FAILURES):
+        run(tmp_path, reviewed, provider=bad, queue=q)
+    assert q.get("draft", gap["id"])["status"] == "needs_editor"
+    calls = []
+    report = run(tmp_path, reviewed, provider=lambda p: calls.append(p) or bad(p), queue=q)
+    assert not calls and "editör bekliyor" in report["items"][0]["queue"]
+
+
+def test_queue_retries_only_review_when_reviewer_was_down(tmp_path, monkeypatch):
+    """Taslak yazıldı ama bağımsız denetim kesinti yüzünden yapılamadı: sonraki çalışmada yalnızca denetim denenir."""
+    from app.analysis_queue import Queue, key
+    from app.comparison import draft as d
+    from app.comparison.draft_issues import fingerprint
+    gap, reviewed = _setup_run(tmp_path)
+    b = brief(card(gap, {"target": TARGET}), gap)
+    written = {**draft(b, evidence(), good_draft), "independent_review": {"verdict": "yapılamadı", "writer": "groq",
+                                                                          "reason": "RuntimeError: HTTP 429"}}
+    q = Queue()
+    ik = key({"brief": fingerprint(b), "evidence": evidence()["sources"]})
+    q.fail("draft", gap["id"], ik, "Bağımsız denetim yapılamadı", partial=written)
+    seen = {}
+
+    def review(result, brief_doc, ev, reviewer=None, writer=None):
+        seen["writer"] = writer
+        return {"verdict": "uygun", "issues": [], "writer": writer, "reviewer": "openrouter"}
+    monkeypatch.setattr(d, "independent_review", review)
+    monkeypatch.setattr(d, "draft", lambda *a: (_ for _ in ()).throw(AssertionError("yeniden yazılmamalı")))
+    report = d.run(tmp_path, reviewed, queue=q)
+    assert report["items"][0]["status"] == "editor_review" and seen["writer"] == "groq"
+    assert q.get("draft", gap["id"])["status"] == "done"
+    # Tek sağlayıcı (denetçi yok) kesinti sayılmaz: taslak denetimsiz olarak editöre gider.
+    assert not d.review_waits({"independent_review": {"verdict": "yapılamadı",
+                                                      "reason": "RuntimeError: Model credentials or model ID not configured"}})

@@ -79,3 +79,61 @@ def test_irrelevant_or_unjudged_papers_not_attached():
     def broken(*a, **k):
         raise RuntimeError("yok")
     assert sc.judge_relevance(items, broken)[0] == set()
+
+
+def _science_inputs(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [dict(GAP)]}))
+    (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
+
+
+def test_queue_pending_on_outage_then_completed_and_reused(tmp_path):
+    """Model kotası dolunca analiz bekler; sonra tamamlanır; sonraki çalışmalar saklanan sonucu kullanır."""
+    from app.analysis_queue import Queue
+    q = Queue()
+    _science_inputs(tmp_path)
+
+    def down(*a, **k):
+        raise RuntimeError("Tüm sağlayıcılar başarısız — groq: HTTP 429")
+    s = sc.run(tmp_path, router=down, fetcher=fetcher(PAGES), year_from=2016, queue=q)
+    assert s["with_papers"] == 0 and q.pending_subjects("science") == {"g1"}
+    assert "HTTP 429" in q.get("science", "g1")["last_error"]
+
+    def router(payload, system=None, validate=None):
+        return json.dumps({"queries": {"g1": "drone spraying pesticide wheat"}} if "queries" in system else {"relevant": ["r0"]})
+    _science_inputs(tmp_path)
+    s = sc.run(tmp_path, router=router, fetcher=fetcher(PAGES), year_from=2016, queue=q)
+    assert s["with_papers"] == 1 and q.get("science", "g1")["status"] == "done"
+
+    _science_inputs(tmp_path)
+    nothing = lambda url: (_ for _ in ()).throw(AssertionError("ağ çağrılmamalı"))
+    s = sc.run(tmp_path, router=down, fetcher=nothing, year_from=2016, queue=q)
+    gap = json.loads((tmp_path / "gaps-report.json").read_text())["gaps"][0]
+    assert (s["reused"], s["checked"], s["with_papers"]) == (1, 0, 1) and "https://doi.org/10.1/good" in gap["evidence"]
+
+
+def test_queue_network_error_and_unconfigured_ai(tmp_path):
+    from app.analysis_queue import Queue
+    q = Queue()
+    _science_inputs(tmp_path)
+    unconfigured = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("Model credentials or model ID not configured"))
+    sc.run(tmp_path, router=unconfigured, fetcher=fetcher(PAGES), year_from=2016, queue=q)
+    assert q.tasks == {}  # anahtarsız çalışma kesinti değildir
+    _science_inputs(tmp_path)
+    offline = lambda url: (_ for _ in ()).throw(OSError("bağlantı yok"))
+    ok = lambda payload, system=None, validate=None: json.dumps({"queries": {"g1": "drone spraying pesticide wheat"}})
+    sc.run(tmp_path, router=ok, fetcher=offline, year_from=2016, queue=q)
+    assert q.get("science", "g1")["error_kind"] == "network" and q.pending_subjects("science") == {"g1"}
+
+
+def test_queue_pending_gaps_selected_first_and_obsolete_when_closed(tmp_path):
+    from app.analysis_queue import Queue
+    q = Queue()
+    gaps = [dict(GAP, id=f"g{i}", cukurova_priority=True) for i in range(sc.MAX_GAPS + 5)]
+    last = gaps[-1]["id"]
+    q.fail("science", last, sc.input_key(gaps[-1]), "HTTP 429")
+    assert sc.select(gaps, hour="2026120712", queue=q)[0]["id"] == last
+    gaps[-1]["status"] = "closed"
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": gaps}))
+    (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
+    sc.run(tmp_path, router=lambda *a, **k: json.dumps({"queries": {}, "relevant": []}), fetcher=fetcher({}), year_from=2016, queue=q)
+    assert q.get("science", last)["status"] == "obsolete"

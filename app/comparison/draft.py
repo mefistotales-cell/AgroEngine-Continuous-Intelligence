@@ -23,6 +23,7 @@ from app import knowledge
 from app import model_draft
 from app.comparison.gaps import PRODUCT_TR, publisher, valid_source
 from app.comparison.recommend import STATUS_NEEDS_TARGET, STATUS_READY
+from app.analysis_queue import not_configured
 
 CATEGORY_BY_TYPE = {"practice_absent": "dunyadan", "indicator_behind": "sorunlar", "data_missing": "arastirma"}
 TOPIC_TR = {"technology": "tarım teknolojisi", "machinery": "tarım makinesi", "policy": "tarım politikası",
@@ -229,11 +230,12 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
-    taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır."""
+    taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
+    writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa)."""
     from app import model_router
-    writer = model_router.LAST_PROVIDER.get("name")
+    writer = writer or model_router.LAST_PROVIDER.get("name")
     if reviewer is None:
         # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı ücretsiz model.
         reviewer = lambda payload, system, validate: model_router.route(payload, system=system, validate=validate,
@@ -278,7 +280,55 @@ def draft(brief_doc, evidence, provider=None):
             **({"independent_review": review} if review else {})}
 
 
-def run(output, reviewed_dir=None, provider=None, knowledge_db=None):
+def review_waits(result):
+    """Bağımsız denetim kesinti yüzünden yapılamadıysa taslak kuyrukta bekler. Başka sağlayıcı hiç tanımlı değilse
+    (tek sağlayıcı) bu kesinti değildir: taslak denetimsiz olarak editöre gider ve issue'da 'yapılamadı' yazar."""
+    review = result.get("independent_review")
+    return bool(review and review.get("verdict") == "yapılamadı" and not not_configured(review.get("reason", "")))
+
+
+def queued_draft(queue, gid, input_key, b, evidence, provider, started):
+    """Bir eksiğin taslağı, bekleyen analiz kuyruğuyla. Dönüş: (sonuç, kuyruk notu)."""
+    stored = queue.stored("draft", gid, input_key)
+    if stored is not None:
+        return stored, "saklanan sonuç (model çağrılmadı)"
+    if queue.blocked("draft", gid, input_key):
+        return {"status": "blocked", "reason": "Model çıktısı üst üste denetimden geçmedi; editör bekliyor (girdiyi düzeltin)",
+                "publishable": False}, "editör bekliyor"
+    task = queue.get("draft", gid)
+    partial = task["result"] if task and task["status"] == "pending" and task["input_key"] == input_key else None
+    if evidence and time.monotonic() - started > TIME_BUDGET_S:
+        reason = f"Süre bütçesi doldu ({TIME_BUDGET_S} sn); taslak sonraki çalışmada denenecek"
+        queue.fail("draft", gid, input_key, reason, error_kind="time", partial=partial)
+        return {"status": "blocked", "reason": reason, "publishable": False}, "kuyrukta (süre)"
+    try:
+        if partial and partial.get("status") == "editor_review" and provider is None:
+            # Taslak önceki çalışmada yazıldı; yalnızca bağımsız denetim yeniden denenir (yazım kotası harcanmaz).
+            writer = (partial.get("independent_review") or {}).get("writer")
+            result = {**partial, "independent_review": independent_review(partial, b, evidence, writer=writer)}
+        else:
+            result = draft(b, evidence, provider)
+    except RuntimeError as e:  # sağlayıcılar başarısız ya da hiç tanımlı değil
+        result = {"status": "blocked", "reason": str(e), "publishable": False}
+        task = queue.fail("draft", gid, input_key, e, error_kind="ai", partial=partial)
+        return result, "kuyrukta (yapay zekâ)" if task else "sağlayıcı tanımlı değil"
+    if result["status"] == "rejected":
+        task = queue.fail("draft", gid, input_key, "; ".join(result["problems"])[:300], error_kind="quality")
+        return result, "editör bekliyor" if task["status"] == "needs_editor" else "kuyrukta (denetim)"
+    if result["status"] == "editor_review" and review_waits(result):
+        queue.fail("draft", gid, input_key, "Bağımsız denetim yapılamadı: " + result["independent_review"].get("reason", ""),
+                   error_kind="ai", partial=result)
+        return {**result, "status": "review_pending"}, "kuyrukta (bağımsız denetim)"
+    if result["status"] == "editor_review":
+        queue.done("draft", gid, input_key, result)
+        return result, "tamamlandı"
+    return result, None  # kanıt kapısı (yapay zekâ dışı): kuyruğa girmez
+
+
+def run(output, reviewed_dir=None, provider=None, knowledge_db=None, queue=None):
+    from app.analysis_queue import Queue, key
+    from app.comparison.draft_issues import fingerprint
+    queue = queue if queue is not None else Queue()
     p = Path(output)
     for name in ("gaps-report.json", "recommendations.json"):
         if not (p / name).exists():
@@ -291,7 +341,8 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None):
     items = []
     started = time.monotonic()
     known = knowledge.latest(knowledge_db) if knowledge_db else []
-    for c in cards:
+    present = set()
+    for c in queue.order("draft", cards, lambda c: c["gap_id"]):
         if c["gap_id"] not in gaps or not draftable(c, gaps[c["gap_id"]]):
             continue
         b = brief(c, gaps[c["gap_id"]])
@@ -300,23 +351,28 @@ def run(output, reviewed_dir=None, provider=None, knowledge_db=None):
             b["prior_knowledge"] = knowledge.context(known, g.get("subjects"), {publisher(u) for u in g.get("evidence", [])})
         evidence_path = reviewed / f"{c['gap_id']}.json" if reviewed else None
         evidence = json.loads(evidence_path.read_text()) if evidence_path and evidence_path.exists() else None
-        try:
-            if evidence and time.monotonic() - started > TIME_BUDGET_S:
-                raise RuntimeError(f"Süre bütçesi doldu ({TIME_BUDGET_S} sn); taslak sonraki çalışmada denenecek")
-            result = draft(b, evidence, provider)
-        except RuntimeError as e:  # model anahtarı tanımlı değil
-            result = {"status": "blocked", "reason": str(e), "publishable": False}
+        if evidence:
+            present.add(c["gap_id"])
+            # Girdi anahtarı: issue parmak iziyle aynı brif alanları + editörün incelediği alıntılar.
+            input_key = key({"brief": fingerprint(b), "evidence": evidence.get("sources")})
+            result, note = queued_draft(queue, c["gap_id"], input_key, b, evidence, provider, started)
+        else:
+            result, note = draft(b, evidence, provider), None
         (out_dir / f"{c['gap_id']}.json").write_text(json.dumps({"brief": b, "draft": result}, ensure_ascii=False, indent=2))
-        items.append({"gap_id": c["gap_id"], "category": b["category"], "seo_phrase": b["seo_phrase"], "status": result["status"]})
+        items.append({"gap_id": c["gap_id"], "category": b["category"], "seo_phrase": b["seo_phrase"], "status": result["status"],
+                      **({"queue": note} if note else {})})
         # Teşhis: taslak çıkmadıysa nedeni kayıtta görünsün (anahtar ya da alıntı içeriği yazılmaz).
         if result["status"] != "editor_review":
             print(json.dumps({"gap_id": c["gap_id"], "status": result["status"],
                               "reason": result.get("reason"), "problems": result.get("problems")}, ensure_ascii=False))
     from app.model_router import report as usage_report
-    report = {"items": items, "model_usage": usage_report(), "publish_enabled": False}
+    queue.obsolete("draft", present)
+    report = {"items": items, "model_usage": usage_report(), "queue": queue.summary()["counts"].get("draft", {}),
+              "publish_enabled": False}
     (p / "drafts-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"briefs": len(items), "drafts": sum(i["status"] == "editor_review" for i in items),
-                      "model_usage": report["model_usage"], "publish_enabled": False}, ensure_ascii=False))
+                      "reused": sum(i.get("queue") == "saklanan sonuç (model çağrılmadı)" for i in items),
+                      "queue": report["queue"], "model_usage": report["model_usage"], "publish_enabled": False}, ensure_ascii=False))
     return report
 
 
@@ -325,8 +381,14 @@ def main(argv=None):
     parser.add_argument("output", nargs="?", default="pilot-output")
     parser.add_argument("--knowledge", help="Bilgi birikimi veritabanı (research.duckdb): brife geçmiş bilgi eklenir")
     parser.add_argument("--reviewed", help="Editörün incelediği alıntılar: <eksik-id>.json dosyalarının klasörü")
+    parser.add_argument("--queue", help="Bekleyen analiz kuyruğu (research.duckdb); verilmezse kalıcı değildir")
     args = parser.parse_args(argv)
-    return run(args.output, args.reviewed, knowledge_db=args.knowledge)
+    from app.analysis_queue import Queue
+    queue = Queue.load(args.queue)
+    report = run(args.output, args.reviewed, knowledge_db=args.knowledge, queue=queue)
+    queue.save()
+    queue.write_report(args.output)
+    return report
 
 
 if __name__ == "__main__":
