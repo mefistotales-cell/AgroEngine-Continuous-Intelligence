@@ -32,6 +32,18 @@ def review_lines(review):
     return lines
 
 
+def image_lines(images):
+    """Openverse adayları (app.image_check): lisans doğrulandı, kullanım editör onayına bağlı."""
+    if not images:
+        return []
+    out = ["### Görsel adayları (lisans ve bağlam denetlendi; temsili görsel, kullanım editör onayına bağlı)"]
+    for i in images:
+        notes = f" — {'; '.join(i['notes'])}" if i.get("notes") else ""
+        out.append(f"- [{i.get('title') or i.get('id')}]({i['source']}) · {i['license']} {i.get('license_version') or ''}".rstrip()
+                   + f" · atıf: {i.get('attribution') or i.get('creator') or 'gerekmez'}{notes}")
+    return [*out, ""]
+
+
 def render(doc):
     b, d = doc["brief"], doc["draft"]
     key = fingerprint(b)
@@ -46,6 +58,7 @@ def render(doc):
              *review_lines(d.get("independent_review")),
              "", "---", "", d["draft"].strip(), "", "---", "",
              *([*evidence_kinds.lines(b["evidence_kinds"]), ""] if b.get("evidence_kinds") else []),
+             *image_lines(doc.get("images")),
              "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
     lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
