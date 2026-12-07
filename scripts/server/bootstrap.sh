@@ -5,6 +5,8 @@
 #   harden           — güncellemeler, otomatik güvenlik güncellemesi, swap, ufw, fail2ban, Docker
 #   disable-password — şifreyle girişi kapatır (yalnızca anahtarla bağlanıldığı doğrulandıktan sonra)
 #   prune-ports      — güvenlik duvarında SSH portu, 80 ve 443 dışındaki izinleri kaldırır
+#   deploy           — AgroEngine'i DEPLOY_REF (commit) ile /opt/agroengine'e kurar, 4 saatlik systemd zamanlayıcısını açar
+#   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
 
@@ -114,10 +116,64 @@ prune_ports() {
   ufw status verbose
 }
 
+REPO_URL="https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence.git"
+ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/research.duckdb"
+
+deploy() {
+  REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
+  say "Paketler"
+  apt-get -y -q install git python3-venv curl
+  say "Servis kullanıcısı ve klasörler (yönetici yetkisi yok)"
+  id agroengine >/dev/null 2>&1 || useradd --system --home-dir /var/lib/agroengine --shell /usr/sbin/nologin agroengine
+  install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine /var/lib/agroengine/runs
+  install -d -m 755 /opt/agroengine
+  say "Kod: $REF"
+  [ -d /opt/agroengine/app/.git ] || git clone --quiet "$REPO_URL" /opt/agroengine/app
+  git -C /opt/agroengine/app fetch --quiet origin "$REF"
+  git -C /opt/agroengine/app checkout --quiet --force FETCH_HEAD
+  git -C /opt/agroengine/app log -1 --format='%h %s'
+  say "Python ortamı"
+  [ -x /opt/agroengine/venv/bin/python ] || python3 -m venv /opt/agroengine/venv
+  /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements.txt
+  chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
+  say "Arşiv (ilk kurulumda data dalından)"
+  if [ ! -f /var/lib/agroengine/research.duckdb ]; then
+    curl -fsSL --max-filesize 90000000 -o /var/lib/agroengine/research.duckdb "$ARCHIVE_URL" || echo "arşiv indirilemedi; boş başlanır"
+    chown agroengine:agroengine /var/lib/agroengine/research.duckdb 2>/dev/null || true
+  fi
+  ls -la /var/lib/agroengine/research.duckdb 2>/dev/null || true
+  say "systemd zamanlayıcısı"
+  install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-cycle.service /opt/agroengine/app/deploy/systemd/agroengine-cycle.timer /etc/systemd/system/
+  systemctl daemon-reload
+  systemctl enable --now agroengine-cycle.timer
+  if [ ! -f /var/lib/agroengine/service-start ]; then
+    date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start
+    chown agroengine:agroengine /var/lib/agroengine/service-start
+  fi
+  systemctl start --no-block agroengine-cycle.service
+  status
+}
+
+status() {
+  say "Zamanlayıcı"
+  systemctl list-timers agroengine-cycle.timer --no-pager || true
+  say "Servis"
+  systemctl status agroengine-cycle.service --no-pager -n 0 2>&1 | head -8 || true
+  say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"
+  cat /var/lib/agroengine/service-start 2>/dev/null || echo "kurulmadı"
+  say "Son kalp atışları"
+  tail -n 6 /var/lib/agroengine/uptime.log 2>/dev/null || echo "henüz döngü tamamlanmadı"
+  say "Son çalışmanın adımları"
+  last=$(ls -1d /var/lib/agroengine/runs/*/ 2>/dev/null | sort | tail -1)
+  [ -n "$last" ] && cat "$last/steps.txt" 2>/dev/null || true
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
   disable-password) disable_password ;;
   prune-ports) prune_ports ;;
-  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports)" >&2; exit 2 ;;
+  deploy) deploy ;;
+  status) status ;;
+  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | status)" >&2; exit 2 ;;
 esac
