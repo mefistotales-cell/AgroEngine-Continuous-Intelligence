@@ -67,3 +67,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `ZERO_SPEND` (`app/model_router.py`) + `scripts/spend_audit.py` + `health-check.yml` `spend` işi: Sıfır harcama varsayılan açık: yazma ve sınıflandırma yalnızca ücretsiz modellerle; Claude yalnızca son bağımsız denetçi (yönetici rolü, günlük bütçe), Ollama bulut çağrılmaz, OpenRouter'da yalnızca ücretsiz model; arşivdeki `model_usage` her saat denetlenir, ücretlendirilebilir çağrı işi kırmızı yapar. Ayrıntı: `docs/ZERO_SPEND.md`.
 
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
+
+Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC gününe çevrilir ve `date_confidence: yüksek` alır; saat dilimsiz ya da yalnızca gün olan tarih `orta`. Türkiye'de gece 00–03 arası yayınlanan haberler artık 'gelecek tarihli' sayılıp atılmaz. Tarih güveni içerik sürümü sayılmaz (`research_memory.DERIVED`).

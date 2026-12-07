@@ -5,6 +5,8 @@ from contextlib import closing
 import duckdb
 from app.site_memory import canonical
 
+DERIVED={"site_review","date_confidence"}
+
 def digest(payload):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -18,7 +20,8 @@ def store(db_path, candidates, day):
                 identity=canonical(item["url"])
                 # Editorial triage is dynamic and is not a source-content revision.
                 payload=json.dumps({k:v for k,v in item.items() if k!="site_review"},ensure_ascii=False,sort_keys=True)
-                h=digest(payload)
+                # Türetilmiş üst veri (tarih güveni) içerik sürümü sayılmaz: eklenmesi eski kayıtları yeniden sürümlemez.
+                h=digest(json.dumps({k:v for k,v in item.items() if k not in DERIVED},ensure_ascii=False,sort_keys=True))
                 db.execute("INSERT OR IGNORE INTO intake_versions VALUES (?,?,?,?)",[identity,h,payload,day])
                 db.execute("INSERT OR IGNORE INTO intake_sightings VALUES (?,?,?)",[identity,h,day])
             db.execute("COMMIT")
