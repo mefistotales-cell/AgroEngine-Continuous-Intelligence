@@ -67,8 +67,8 @@ def queries(gaps, router=None):
 
     try:
         text = router({"headlines": [{"id": g["id"], "headline": fallback[g["id"]][:200]} for g in gaps]}, system=SYSTEM, validate=valid)
-    except RuntimeError as e:
-        return fallback, f"model sorgusu alınamadı: {str(e)[:120]}"
+    except Exception as e:  # model sorgusu yardımcıdır; hatası bilimsel aramayı durdurmaz
+        return fallback, f"model sorgusu alınamadı: {type(e).__name__}: {str(e)[:120]}"
     out = json.loads(text)["queries"]
     return {k: (str(out.get(k) or v)[:120]) for k, v in fallback.items()}, "model sorgusu"
 
