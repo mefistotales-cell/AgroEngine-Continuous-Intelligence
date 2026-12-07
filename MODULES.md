@@ -9,6 +9,7 @@
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
 | model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E. PR kontrollerinde model anahtarı verilmez (günlük ücretsiz kota main ve sunucuya kalır) |
+| analysis_queue | Hibrit çalışma: model isteyen analizler (olay eşleştirme, bilimsel sorgu ve ilgi denetimi, taslak ve bağımsız denetim) kota ya da sağlayıcı hatasında kalıcı kuyrukta bekler, sonraki çalışmada önce denenir; tamamlanan sonuç saklanır, girdi değişmedikçe model yeniden çağrılmaz; uzun bekleyenler sistem sağlığı issue'sunda görünür |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
 | comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı; elle doğrulanmış ve FAOSTAT gözlemleri her çalışmada data dalı arşivine (`indicator_observations`) eklenir, eski sürümler silinmez |
 | comparison.faostat | FAOSTAT'tan Türkiye ve Akdeniz ülkeleri verim gözlemleri (dönüştürmeden); erişilemezse "unavailable" |

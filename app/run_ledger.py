@@ -24,7 +24,7 @@ def summarize(output):
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else {}
     intake, gaps, drafts = load("source-intake.json"), load("gaps-report.json"), load("drafts-report.json")
     knowledge, comparison = load("knowledge-report.json"), load("comparison-report.json")
-    science = load("science-report.json")
+    science, queue = load("science-report.json"), load("analysis-queue.json")
     sources = intake.get("sources", [])
     failed = sorted(s["name"] for s in sources if s.get("status") != "ok")
     open_gaps = [g for g in gaps.get("gaps", []) if g.get("status") == "open"]
@@ -42,6 +42,8 @@ def summarize(output):
         "science": {k: science.get(k) for k in ("checked", "with_papers", "papers")} if science else None,
         "drafts": {s: sum(i["status"] == s for i in items) for s in sorted({i["status"] for i in items})},
         "model_usage": drafts.get("model_usage", {}),
+        # Hibrit çalışma: model bekleyen analizler ve bu çalışmada kuyruktan tamamlananlar.
+        "analysis_queue": {k: queue.get(k) for k in ("pending", "needs_editor", "stale_pending", "this_run")} if queue else None,
         "publish_enabled": False,
     }
     return summary, failed

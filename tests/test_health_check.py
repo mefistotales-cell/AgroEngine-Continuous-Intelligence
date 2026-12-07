@@ -55,3 +55,20 @@ def test_issue_lifecycle():
     closing = Fake({"number": 9})
     assert health.report(closing, [], NOW, "u") == "closed" and ("PATCH", "/issues/9") in closing.calls
     assert health.report(Fake(), [], NOW, "u") == "healthy"
+
+
+
+def test_queue_problems_reported_from_data_branch(monkeypatch):
+    import base64
+    import json as _json
+    import urllib.error
+    from app.analysis_queue import problems
+    api = health.GitHub("t", health.REPO)
+    payload = {"stale_pending": 2, "oldest_pending_hours": 60, "needs_editor": 0, "waiting": []}
+    monkeypatch.setattr(api, "request", lambda m, path, p=None: {"content": base64.b64encode(_json.dumps(payload).encode()).decode()})
+    assert any("yapay zekâ bekliyor" in p for p in problems(api.queue_report()))
+
+    def missing(m, path, p=None):
+        raise urllib.error.HTTPError(path, 404, "yok", None, None)
+    monkeypatch.setattr(api, "request", missing)
+    assert api.queue_report() is None and problems(api.queue_report() or {}) == []

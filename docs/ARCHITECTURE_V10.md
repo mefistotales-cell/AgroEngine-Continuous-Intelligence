@@ -45,6 +45,18 @@ Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = öl
 | Gözlem ve işletim | `scripts/health_check.py` (sistem sağlığı issue'su), main koruması | Prometheus + Grafana (performans paneli), Apache ECharts (etkileşimli grafik) | C (ECharts: B) |
 | Yedekleme | `data` dalı (Git geçmişi) | Restic (şifreli yedek) | B |
 
+## Hibrit çalışma (yapay zekâ olmadan da çalışan sistem)
+Ayrıntı: `docs/ANALYSIS_QUEUE.md`.
+
+| İlke | Nasıl sağlanır |
+|---|---|
+| Yapay zekâ çalışmadığında sistem durmaz | Kaynak okuma, içerik, eşleştirme, FAOSTAT, eksik tespiti, öneri ve arşiv adımları modelsizdir; model adımları hata verince güvenli yola düşer |
+| Kota dolunca araştırma ve veri toplama sürer | Aynı; sunucu döngüsü anahtarsız çalışır |
+| Tamamlanamayan analizler kuyruğa alınır | `app/analysis_queue.py`, `analysis_queue` tablosu (data dalı) |
+| Yapay zekâ dönünce bekleyenler tamamlanır | Her çalışmada önce bekleyen görevler denenir (en eskisi önce); tamamlanan sonuç saklanır ve yeniden kullanılır |
+| Modeller uzmanlığa göre görevlendirilir | Yazar ve bağımsız denetçi ayrı sağlayıcı; görev testine göre model sırası (`docs/ZERO_SPEND.md`) |
+| Bilgi hazinesi sağlayıcıya bağlı değildir | Arşiv DuckDB + `data` dalı; model çıktısı yalnızca kaynaklı ve denetimli olarak eklenir |
+
 ## Aşama kapıları
 
 - **Not (7 Aralık 2026):** B aşaması, A → B kapısı ölçülmeden editör kararıyla erken başlatıldı. Kapı ölçümü (14 Aralık pilot raporu) yine yapılır; B bileşenleri kapı sonucuna göre gözden geçirilir.

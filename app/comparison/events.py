@@ -68,8 +68,8 @@ def day(value):
         return None
 
 
-def candidate_pairs(items, products_of, publisher_of, similarity):
-    """items: dünya haberleri. Kural tabanlı aday çiftler, puana göre sıralı (en çok MAX_PAIRS)."""
+def candidate_pairs(items, products_of, publisher_of, similarity, limit=MAX_PAIRS):
+    """items: dünya haberleri. Kural tabanlı aday çiftler, puana göre sıralı (en çok limit; None: hepsi)."""
     enriched = []
     for it in items:
         text = f"{it.get('title', '')} {it.get('summary', '')}"
@@ -85,7 +85,12 @@ def candidate_pairs(items, products_of, publisher_of, similarity):
                 continue
             pairs.append((shared + sim, a, b))
     pairs.sort(key=lambda x: -x[0])
-    return [(a, b) for _, a, b in pairs[:MAX_PAIRS]]
+    return [(a, b) for _, a, b in (pairs if limit is None else pairs[:limit])]
+
+
+def pair_id(a, b):
+    from app.analysis_queue import key
+    return key(sorted([a["url"], b["url"]]))
 
 
 def judge(pairs, router=None):
@@ -113,7 +118,9 @@ def judge(pairs, router=None):
     return [(a["url"], b["url"]) for i, (a, b) in enumerate(pairs) if f"p{i}" in same], "model kararı"
 
 
-def run(output, router=None):
+def run(output, router=None, queue=None):
+    from app.analysis_queue import Queue
+    queue = queue if queue is not None else Queue()
     from app.comparison.gaps import publisher
     from app.comparison.match import products
     from app.site_memory import similarity
@@ -123,10 +130,25 @@ def run(output, router=None):
     by_url = {c["url"]: c for c in intake["candidates"]}
     eligible = [by_url[r["world_url"]] for r in comparison.get("matches", [])
                 if r.get("world_url") in by_url and r.get("topic") in PRACTICE_TOPICS and r.get("products") and not r.get("matches")]
-    pairs = candidate_pairs(eligible, products, lambda u: publisher(u), similarity)
-    confirmed, method = judge(pairs, router)
-    report = {"eligible_items": len(eligible), "candidate_pairs": len(pairs), "confirmed": [list(x) for x in confirmed],
-              "method": method, "publish_enabled": False}
+    every = candidate_pairs(eligible, products, lambda u: publisher(u), similarity, limit=None)
+    # Kuyruk: daha önce karar verilmiş çift yeniden sorulmaz; bekleyen çiftler önce; çağrı başına en çok MAX_PAIRS.
+    reused, fresh = [], []
+    for a, b in every:
+        stored = queue.stored("event_pair", pair_id(a, b), pair_id(a, b))
+        (reused if stored is not None else fresh).append(((a, b), stored))
+    pairs = queue.order("event_pair", [ab for ab, _ in fresh], lambda ab: pair_id(*ab))[:MAX_PAIRS]
+    judged, method = judge(pairs, router)
+    if method == "model kararı":
+        same = set(judged)
+        for a, b in pairs:
+            queue.done("event_pair", pair_id(a, b), pair_id(a, b), {"same": (a["url"], b["url"]) in same})
+    else:
+        for a, b in pairs:  # kota/sağlayıcı hatası: bekler (sağlayıcı hiç tanımlı değilse görev açılmaz)
+            queue.fail("event_pair", pair_id(a, b), pair_id(a, b), method, error_kind="ai")
+    queue.obsolete("event_pair", {pair_id(a, b) for a, b in every})
+    confirmed = judged + [(a["url"], b["url"]) for (a, b), stored in reused if stored.get("same")]
+    report = {"eligible_items": len(eligible), "candidate_pairs": len(every), "judged_now": len(pairs), "reused": len(reused),
+              "confirmed": [list(x) for x in confirmed], "method": method, "publish_enabled": False}
     (p / "events.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({k: v for k, v in report.items() if k != "confirmed"} | {"confirmed_pairs": len(confirmed)}, ensure_ascii=False))
     return report
@@ -135,7 +157,14 @@ def run(output, router=None):
 def main(argv=None):
     a = argparse.ArgumentParser(description="Çok dilli olay tekilleştirme (yayın yok)")
     a.add_argument("output", nargs="?", default="pilot-output")
-    run(a.parse_args(argv).output)
+    a.add_argument("--queue", help="Bekleyen analiz kuyruğu (research.duckdb); verilmezse kalıcı değildir")
+    args = a.parse_args(argv)
+    from app.analysis_queue import Queue
+    queue = Queue.load(args.queue)
+    report = run(args.output, queue=queue)
+    queue.save()
+    queue.write_report(args.output)
+    return report
 
 
 if __name__ == "__main__":

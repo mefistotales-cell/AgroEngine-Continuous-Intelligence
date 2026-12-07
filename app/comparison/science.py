@@ -148,16 +148,28 @@ def judge_relevance(items, router=None):
     try:
         text = router(payload, system=RELEVANCE_SYSTEM, validate=valid)
     except Exception as e:
-        return set(), f"ilgi denetimi yapılamadı: {type(e).__name__}"
+        return set(), f"ilgi denetimi yapılamadı: {type(e).__name__}: {str(e)[:160]}"
     keep = {str(x) for x in json.loads(text)["relevant"]}
     return {i for i in range(len(items)) if f"r{i}" in keep}, "model ilgi denetimi"
 
 
-def select(gaps, hour=None):
-    cands = [g for g in gaps if g.get("type") == "practice_absent" and g.get("status") == "open" and g.get("development_url")]
+def eligible(gaps):
+    return [g for g in gaps if g.get("type") == "practice_absent" and g.get("status") == "open" and g.get("development_url")]
+
+
+def select(gaps, hour=None, queue=None, skip=()):
+    """Bekleyen (kuyruktaki) eksikler önce; sonra Çukurova önceliği ve saatlik dönüşüm. Tamamlananlar (skip) atlanır."""
+    cands = [g for g in eligible(gaps) if g["id"] not in skip]
     hour = hour or time.strftime("%Y%m%d%H", time.gmtime())
     cands.sort(key=lambda g: (not g.get("cukurova_priority"), hashlib.sha256((hour + g["id"]).encode()).hexdigest()))
+    if queue is not None:
+        cands = queue.order("science", cands, lambda g: g["id"])
     return cands[:MAX_GAPS]
+
+
+def input_key(gap):
+    from app.analysis_queue import key
+    return key(gap.get("development_title") or gap["title"])
 
 
 def attach(gap, papers):
@@ -189,20 +201,29 @@ def evidence_lines(report, p):
         print("EVIDENCE " + json.dumps({"gap_id": g["id"], "title": g.get("development_title") or g["title"], "sources": sources}, ensure_ascii=False))
 
 
-def run(output, router=None, fetcher=None, year_from=None):
+def run(output, router=None, fetcher=None, year_from=None, queue=None):
+    from app.analysis_queue import Queue
+    queue = queue if queue is not None else Queue()
     p = Path(output)
     report = json.loads((p / "gaps-report.json").read_text())
     year_from = year_from or (time.gmtime().tm_year - MIN_YEAR_SPAN)
-    chosen = select(report["gaps"])
+    by_id = {g["id"]: g for g in report["gaps"]}
+    # Tamamlanmış analiz: aynı gelişme için saklanan yayınlar kullanılır (OpenAlex, Crossref ve model çağrılmaz).
+    reused = {}
+    for g in eligible(report["gaps"]):
+        stored = queue.stored("science", g["id"], input_key(g))
+        if stored is not None:
+            reused[g["id"]] = stored
+    chosen = select(report["gaps"], queue=queue, skip=reused)
     qs, method = queries(chosen, router)
-    results, errors = {}, []
+    results, errors, failed = {}, [], {}
     for g in chosen:
         try:
             results[g["id"]] = papers_for(g, qs[g["id"]], year_from, fetcher)
         except Exception as e:  # tek eksikteki ağ hatası ötekileri durdurmaz
             errors.append(f"{g['id']}: {type(e).__name__}")
+            failed[g["id"]] = f"{type(e).__name__}: {str(e)[:160]}"
             results[g["id"]] = []
-    by_id = {g["id"]: g for g in report["gaps"]}
     flat = [(by_id[gid], paper) for gid, papers in results.items() for paper in papers]
     keep, relevance = judge_relevance(flat, router)
     found = sum(len(v) for v in results.values())
@@ -210,10 +231,25 @@ def run(output, router=None, fetcher=None, year_from=None):
     for i in sorted(keep):
         gap, paper = flat[i]
         results[gap["id"]].append(paper)
+    # Kuyruk: sorgu ve ilgi denetimi modelle yapıldıysa tamamlandı; yoksa (kota, sağlayıcı, ağ) beklemeye alınır.
+    query_ok = method == "model sorgusu"
+    relevance_ok = relevance in ("model ilgi denetimi", "yayın yok")
+    for g in chosen:
+        gid, ik = g["id"], input_key(g)
+        if gid in failed:
+            queue.fail("science", gid, ik, failed[gid], error_kind="network")
+        elif query_ok and relevance_ok:
+            queue.done("science", gid, ik, {"query": qs[gid], "papers": results[gid]})
+        else:
+            # Sağlayıcı hiç tanımlı değilse (anahtarsız çalışma) fail() görev açmaz: kesinti sayılmaz.
+            queue.fail("science", gid, ik, method if not query_ok else relevance, error_kind="ai")
+    queue.obsolete("science", {g["id"] for g in eligible(report["gaps"])})
+    for gid, stored in reused.items():
+        results[gid], qs[gid] = stored.get("papers", []), stored.get("query", "")
     for gid, papers in results.items():
         attach(by_id[gid], papers)
     (p / "gaps-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    summary = {"checked": len(chosen), "with_papers": sum(bool(v) for v in results.values()),
+    summary = {"checked": len(chosen), "reused": len(reused), "with_papers": sum(bool(v) for v in results.values()),
                "papers": sum(len(v) for v in results.values()), "papers_found_before_relevance": found,
                "query_method": method, "relevance_method": relevance, "errors": errors[:10],
                "publish_enabled": False}
@@ -230,7 +266,14 @@ def run(output, router=None, fetcher=None, year_from=None):
 def main(argv=None):
     a = argparse.ArgumentParser(description="Dünya gelişmelerini hakemli yayınlarla ilişkilendir (OpenAlex + Crossref; yayın yok)")
     a.add_argument("output", nargs="?", default="pilot-output")
-    run(a.parse_args(argv).output)
+    a.add_argument("--queue", help="Bekleyen analiz kuyruğu (research.duckdb); verilmezse kalıcı değildir")
+    args = a.parse_args(argv)
+    from app.analysis_queue import Queue
+    queue = Queue.load(args.queue)
+    summary = run(args.output, queue=queue)
+    queue.save()
+    queue.write_report(args.output)
+    return summary
 
 
 if __name__ == "__main__":

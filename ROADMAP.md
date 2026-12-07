@@ -27,3 +27,6 @@ Kaynaklı sayı; aynı birim/dönem/yöntem yoksa karşılaştırılamaz. Her ö
 
 # V10 — Motorlu mimari (V9 üzerine)
 Hedef çatı ve teknoloji yerleşimi: `docs/ARCHITECTURE_V10.md`. Sıra: A (çalışan sistem: mevcut parçaların bağlanması ve main üzerinde doğrulama) → B (ücretsiz API ve kütüphanelerle güçlendirme) → C (sunucu gerektiren ölçekleme). Her aşama bir önceki gerçek verilerle doğrulanmadan başlamaz. İstisna: B, 7 Aralık'ta editör kararıyla kapı ölçümünden önce başlatıldı (bilimsel keşif çalışıyor; Trafilatura bağlandı).
+
+## Hibrit çalışma (7 Aralık 2026)
+Yapay zekâ olmadan veri toplama ve analiz sürer; model isteyen analizler kalıcı kuyrukta bekler ve sağlayıcı dönünce tamamlanır (`docs/ANALYSIS_QUEUE.md`). Sıradaki yapay zekâdan bağımsız altyapılar: AGROVOC (kavram sınıflandırma), Restic (sunucu arşivi yedeği; hedef depolama kararı editörde), SearXNG, Scrapy, Docling (sunucu, C aşaması).

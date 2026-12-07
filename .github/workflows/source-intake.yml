@@ -10,6 +10,9 @@ on:
       - 'app/comparison/draft_issues.py'
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
+      - 'app/analysis_queue.py'
+      - 'app/comparison/science.py'
+      - 'app/comparison/events.py'
       - 'app/comparison/indicators.py'
       - 'reviewed-evidence/**'
       - 'app/comparison/decision.py'
@@ -174,16 +177,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python -m app.comparison.match pilot-output --archive pilot-output/research.duckdb
-          python -m app.comparison.events pilot-output
+          # Bekleyen analiz kuyruğu (hibrit): model isteyen işler kota/sağlayıcı hatasında beklemeye alınır, sonraki
+          # çalışmada önce denenir; tamamlanan sonuç saklanır ve girdi değişmedikçe model yeniden çağrılmaz.
+          python -m app.comparison.events pilot-output --queue pilot-output/research.duckdb
           python -m app.comparison.faostat pilot-output --years 2022,2023
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
           python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
-          python -m app.comparison.science pilot-output
+          python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
-          python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb
+          python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb
           python -m app.image_check pilot-output || echo "::warning::Görsel adayları denetlenemedi"
           python -m app.run_ledger pilot-output
       - name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
@@ -211,6 +216,7 @@ jobs:
             pilot-output/weekly-gaps.md
             pilot-output/faostat-observations.json
             pilot-output/indicator-store.json
+            pilot-output/analysis-queue.json
             pilot-output/recommendations.json
             pilot-output/drafts-report.json
             pilot-output/image-candidates.json
@@ -289,12 +295,23 @@ jobs:
                   from app.comparison.indicators import DDL as INDICATOR_DDL
                   c.execute(INDICATOR_DDL)
                   c.execute("INSERT OR IGNORE INTO indicator_observations SELECT * FROM incoming.indicator_observations")
+              # Bekleyen analiz kuyruğu: görev durumu değişir (bekliyor → tamamlandı), bu yüzden en son çalışmanın
+              # satırı geçerlidir (INSERT OR REPLACE). Gelen arşiv data dalından geri yüklenip güncellendiği için eskisini içerir.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='analysis_queue'").fetchone()[0]:
+                  from app.analysis_queue import DDL as QUEUE_DDL, COLUMNS as QUEUE_COLUMNS
+                  c.execute(QUEUE_DDL)
+                  cols = ", ".join(QUEUE_COLUMNS)
+                  c.execute(f"INSERT OR REPLACE INTO analysis_queue ({cols}) SELECT {cols} FROM incoming.analysis_queue")
               c.execute("COMMIT")
               c.close()
           if dest.stat().st_size > 90_000_000:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
-          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations") if t in names}); c.close()'
+          python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations","analysis_queue") if t in names}); c.close()'
+      - name: Bekleyen analiz özeti
+        env:
+          PYTHONPATH: queue-code
+        run: python -m app.analysis_queue memory-data/archive/research.duckdb --out memory-data/archive/analysis-queue.json
       - name: Commit and push archive
         working-directory: memory-data
         run: |
@@ -305,6 +322,8 @@ jobs:
             cp ../incoming/gaps-report.json archive/gaps-registry.json
             git add archive/gaps-registry.json
           fi
+          # Bekleyen analiz özeti (sistem sağlığı denetimi bunu okur); bir önceki adımda üretilir.
+          if [ -f archive/analysis-queue.json ]; then git add archive/analysis-queue.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Archive research run ${GITHUB_RUN_ID}"
             timeout 90s git push origin HEAD:refs/heads/data

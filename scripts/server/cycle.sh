@@ -30,11 +30,11 @@ step corroboration "$PY" -m app.corroboration "$OUT"
 step research_scoring "$PY" -m app.research_scoring "$OUT"
 step research_memory "$PY" -m app.research_memory "$OUT"
 step match "$PY" -m app.comparison.match "$OUT" --archive "$OUT/research.duckdb"
-step events "$PY" -m app.comparison.events "$OUT"
+step events "$PY" -m app.comparison.events "$OUT" --queue "$OUT/research.duckdb"
 step faostat "$PY" -m app.comparison.faostat "$OUT" --years 2022,2023
 step gaps "$PY" -m app.comparison.gaps "$OUT" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --registry "$OUT/gaps-registry.json" --status config/gap_status.json
 step indicators "$PY" -m app.comparison.indicators "$OUT/research.duckdb" --observations config/indicator_observations.json "$OUT/faostat-observations.json" --output "$OUT"
-step science "$PY" -m app.comparison.science "$OUT"
+step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
 step run_ledger "$PY" -m app.run_ledger "$OUT"

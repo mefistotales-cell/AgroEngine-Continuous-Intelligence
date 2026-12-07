@@ -1,0 +1,99 @@
+from datetime import datetime, timedelta
+
+from app.analysis_queue import MAX_QUALITY_FAILURES, NOT_CONFIGURED, Queue, key, problems
+
+
+class Clock:
+    def __init__(self):
+        self.t = datetime(2026, 12, 7, 12, 0)
+
+    def __call__(self):
+        return self.t
+
+
+def test_fail_then_complete_from_queue_and_reuse():
+    clock = Clock()
+    q = Queue(clock=clock)
+    k = key({"brief": 1})
+    q.fail("draft", "g1", k, "Tüm sağlayıcılar başarısız — groq: HTTP 429")
+    assert q.pending_subjects("draft") == {"g1"} and q.stored("draft", "g1", k) is None
+    q.done("draft", "g1", k, {"draft": "metin"})
+    assert q.stored("draft", "g1", k) == {"draft": "metin"}
+    assert q.pending_subjects("draft") == set()
+    assert q.summary()["this_run"]["completed_from_queue"] == 1
+    # Girdi değişince saklanan sonuç kullanılmaz: model yeniden çağrılmalı.
+    assert q.stored("draft", "g1", key({"brief": 2})) is None
+
+
+def test_not_configured_is_not_an_outage():
+    q = Queue()
+    assert q.fail("draft", "g1", "k", "RuntimeError: " + NOT_CONFIGURED) is None
+    assert q.tasks == {} and q.summary()["pending"] == 0
+
+
+def test_pending_first_oldest_first():
+    clock = Clock()
+    q = Queue(clock=clock)
+    q.fail("science", "b", "k", "x")
+    clock.t += timedelta(hours=1)
+    q.fail("science", "a", "k", "x")
+    assert q.order("science", ["c", "a", "d", "b"], lambda s: s) == ["b", "a", "c", "d"]
+
+
+def test_quality_failures_escalate_but_outages_do_not():
+    q = Queue()
+    for _ in range(MAX_QUALITY_FAILURES + 3):
+        q.fail("draft", "kota", "k", "HTTP 429", error_kind="ai")
+    assert q.get("draft", "kota")["status"] == "pending"
+    for _ in range(MAX_QUALITY_FAILURES):
+        q.fail("draft", "kalite", "k", "kaynaksız sayı", error_kind="quality")
+    assert q.get("draft", "kalite")["status"] == "needs_editor" and q.blocked("draft", "kalite", "k")
+    # Editör girdiyi düzeltince (yeni anahtar) görev sıfırdan başlar.
+    assert not q.blocked("draft", "kalite", "k2")
+    assert q.fail("draft", "kalite", "k2", "x", error_kind="quality")["quality_failures"] == 1
+
+
+def test_obsolete_keeps_history_and_done_untouched():
+    q = Queue()
+    q.fail("event_pair", "p1", "k", "x")
+    q.done("event_pair", "p2", "k", {"same": True})
+    assert q.obsolete("event_pair", present={"p3"}) == ["event_pair|p1"]
+    assert q.get("event_pair", "p1")["status"] == "obsolete"
+    assert q.get("event_pair", "p2")["status"] == "done"
+
+
+def test_stale_and_editor_problems_for_health_issue():
+    clock = Clock()
+    q = Queue(clock=clock)
+    q.fail("draft", "g1", "k", "HTTP 429")
+    for _ in range(MAX_QUALITY_FAILURES):
+        q.fail("draft", "g2", "k", "denetim", error_kind="quality")
+    clock.t += timedelta(hours=49)
+    report = q.summary()
+    assert (report["pending"], report["needs_editor"], report["stale_pending"]) == (1, 1, 1)
+    text = " ".join(problems(report))
+    assert "yapay zekâ bekliyor" in text and "draft|g2" in text
+    assert problems(Queue().summary()) == []
+
+
+def test_partial_result_kept_while_pending():
+    q = Queue()
+    q.fail("draft", "g1", "k", "denetim yapılamadı", partial={"draft": "yazıldı"})
+    q.fail("draft", "g1", "k", "yine yapılamadı")
+    assert q.get("draft", "g1")["result"] == {"draft": "yazıldı"}
+
+
+def test_persistence_roundtrip(tmp_path):
+    db = tmp_path / "research.duckdb"
+    q = Queue.load(db)
+    q.fail("draft", "g1", "k", "HTTP 429")
+    q.done("science", "g2", "k", {"papers": [{"doi": "10.1/x"}]})
+    assert q.save() == 2
+    again = Queue.load(db)
+    assert again.pending_subjects("draft") == {"g1"}
+    assert again.stored("science", "g2", "k") == {"papers": [{"doi": "10.1/x"}]}
+    again.done("draft", "g1", "k", {"draft": "ok"})
+    again.save()
+    assert Queue.load(db).get("draft", "g1")["status"] == "done"
+    report = again.write_report(tmp_path)
+    assert (tmp_path / "analysis-queue.json").exists() and report["pending"] == 0
