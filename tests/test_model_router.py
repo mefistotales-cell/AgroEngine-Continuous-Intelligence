@@ -10,7 +10,7 @@ GOOD = json.dumps({"seo_title": "T", "draft": "D"})
 @pytest.fixture(autouse=True)
 def clean(monkeypatch):
     for k in ("MODEL_ORDER", "MODEL_PROVIDER", "MODEL_DAILY_LIMITS", "MODEL_USAGE_DB", "ANTHROPIC_API_KEY",
-              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST"):
+              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "ZERO_SPEND"):
         monkeypatch.delenv(k, raising=False)
     r.USAGE.clear()
 
@@ -20,7 +20,9 @@ def test_order_uses_only_configured_and_preferred_first(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "q")
     assert r.order() == ["groq", "gemini"]  # ücretsizler önce
     monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
-    assert r.order()[-1] == "claude"  # ücretli en sonda
+    assert "claude" not in r.order()  # sıfır harcama varsayılan açık
+    monkeypatch.setenv("ZERO_SPEND", "0")
+    assert r.order()[-1] == "claude"  # kapatılırsa ücretli en sonda
     monkeypatch.setenv("MODEL_PROVIDER", "gemini")
     assert r.order()[0] == "gemini"
     monkeypatch.setenv("MODEL_ORDER", "groq,nope")
@@ -104,3 +106,12 @@ def test_openrouter_free_model_only():
 def test_paid_provider_has_default_daily_budget(monkeypatch):
     assert r.limits({})["claude"] == r.DEFAULT_PAID_DAILY_LIMIT
     assert r.limits({"MODEL_DAILY_LIMITS": "claude=50"})["claude"] == 50
+
+
+def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
+    env = {"ANTHROPIC_API_KEY": "c", "OLLAMA_API_KEY": "o", "GROQ_API_KEY": "q"}
+    assert r.zero_spend({}) is True
+    assert r.order(env) == ["groq"]
+    assert r.order(env | {"MODEL_PROVIDER": "claude"}) == ["groq"]
+    assert r.order(env | {"MODEL_ORDER": "ollama,claude"}) == []
+    assert r.order(env | {"ZERO_SPEND": "0", "MODEL_PROVIDER": "claude"})[0] == "claude"

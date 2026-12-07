@@ -170,3 +170,14 @@ def test_sambanova_request(monkeypatch):
     for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "MODEL_ORDER", "MODEL_PROVIDER"):
         monkeypatch.delenv(k, raising=False)
     assert r.order()[0] == "sambanova"
+
+
+def test_openrouter_manual_paid_model_blocked_in_zero_spend(monkeypatch):
+    import pytest
+    from app import model_draft as md
+    monkeypatch.delenv("ZERO_SPEND", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    monkeypatch.setenv("OPENROUTER_MODEL", "anthropic/claude-sonnet")
+    monkeypatch.setattr(md, "_post", lambda *a, **k: pytest.fail("ücretli modele istek gitmemeli"))
+    with pytest.raises(RuntimeError, match="Sıfır harcama"):
+        md.openrouter({"x": 1})
