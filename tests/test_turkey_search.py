@@ -76,7 +76,9 @@ def test_query_specific_to_development():
 def test_recently_searched_gaps_skipped(tmp_path):
     duckdb = pytest.importorskip("duckdb")
     from datetime import datetime, timezone
-    from app.server_sync import CAND_DDL
+    # Tablo biçimi app/server_sync.py ile aynı (turkey_candidates).
+    CAND_DDL = ("CREATE TABLE IF NOT EXISTS turkey_candidates (gap_id VARCHAR, url VARCHAR, domain VARCHAR, title VARCHAR, "
+                "query VARCHAR, turkish_domain BOOLEAN, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (gap_id, url))")
     archive = tmp_path / "research.duckdb"
     now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     con = duckdb.connect(str(archive))
