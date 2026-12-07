@@ -1,0 +1,24 @@
+{
+  "review_status": "reviewed",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria",
+  "sources": [
+    {
+      "url": "https://www.aatf-africa.org/farmers-testify-to-tela-maizes-yield-advantage-at-eating-is-believing-event-in-zaria/",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "Farmers Testify to TELA Maize’s Yield Advantage at ‘Eating Is Believing’ Event in Zaria"
+    },
+    {
+      "url": "https://doi.org/10.5897/ajar2025.17006",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Enhancing farm-level yield and revenue using TELA maize in Nigeria (African Journal of Agricultural Research, 2025)"
+    },
+    {
+      "url": "https://doi.org/10.18697/ajfand.125.ed135",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Progress in developing and deploying drought-tolerant and insect-pest resistant climate-resilient droughtTEGO® and TELA® maize varieties (African Journal of Food, Agriculture, Nutrition and Development, 2023)"
+    }
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
+}

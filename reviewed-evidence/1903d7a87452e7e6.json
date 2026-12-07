@@ -1,0 +1,24 @@
+{
+  "review_status": "reviewed",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "USDA Exports: China buys more soybeans",
+  "sources": [
+    {
+      "url": "https://www.farmprogress.com/marketing/flash-sales",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "USDA Exports: China buys more soybeans"
+    },
+    {
+      "url": "https://doi.org/10.12677/sa.2019.81014",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Analysis on the Changes of Soybean Import Trade in China under the Situation of Trade War—Analysis of Imports by 2017-2018 (Statistics and Application, 2019)"
+    },
+    {
+      "url": "https://doi.org/10.1002/jaa2.71",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Brazilian soybean expansion, US–China trade war, and US soybean exports (Journal of the Agricultural and Applied Economics Association, 2023)"
+    }
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
+}

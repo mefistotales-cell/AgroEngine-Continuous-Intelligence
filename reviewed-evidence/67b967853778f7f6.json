@@ -1,0 +1,24 @@
+{
+  "review_status": "reviewed",
+  "prepared_by": "Claude, 7 Aralık 2026 (toplu kanıt hazırlığı 1)",
+  "editor_action": "Bu dosyalar toplu onay PR'ı ile gelir. Editör alıntıları kontrol eder; onaylıyorsa review_status değerini \"reviewed\" yapar. Bu yapılmadan taslak yazılmaz.",
+  "gap": "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2",
+  "sources": [
+    {
+      "url": "https://www.realagriculture.com/2026/12/yellow-wheat-worries-cover-crops-that-save-water-ip-soybean-economics-wheat-petes-word-dec-2/",
+      "excerpt_type": "besleme başlığı ve özeti",
+      "excerpt": "Yellow wheat worries, cover crops that save water, & IP soybean economics | Wheat Pete's Word, Dec 2"
+    },
+    {
+      "url": "https://doi.org/10.1002/csc2.20365",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Cover‐crop water use and productivity in the high plains wheat–fallow crop rotation (Crop Science, 2021)"
+    },
+    {
+      "url": "https://doi.org/10.1002/agj2.70053",
+      "excerpt_type": "bilimsel yayın künyesi (OpenAlex + Crossref doğrulamalı)",
+      "excerpt": "Biomass production, weed suppression, and soil water use of cover crops in dryland wheat production systems (Agronomy Journal, 2025)"
+    }
+  ],
+  "approved_by": "Editör (depo sahibi), sohbette açık onay: \"7'sini onaylıyorum\", 7 Aralık 2026"
+}
