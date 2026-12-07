@@ -21,7 +21,30 @@ from app import model_draft as md
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
 DEFAULT_ORDER = ("groq", "gemini", "openrouter", "sambanova", "claude")
 PAID = {"claude"}
+# Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde hiç çağrılmaz.
+BILLABLE = PAID | {"ollama"}
 DEFAULT_PAID_DAILY_LIMIT = 10
+
+
+# Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
+REVIEWER = "claude"
+
+
+def review_order(env=None):
+    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW kapalı değilse) önce, sonra ücretsizler.
+    Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
+    env = os.environ if env is None else env
+    free = order(env)
+    off = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("0", "false", "hayır", "no", "off")
+    if off or not env.get(KEYS[REVIEWER][0]):
+        return free
+    return [REVIEWER] + [n for n in free if n != REVIEWER]
+
+
+def zero_spend(env=None):
+    """Kesin sıfır API harcaması: varsayılan AÇIK. Yalnızca ZERO_SPEND=0 ile kapatılır (bütçeli Claude yedeği)."""
+    env = os.environ if env is None else env
+    return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
         "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST")}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
@@ -48,6 +71,8 @@ def order(env=None):
         if first not in KEYS:
             raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(KEYS) + " olabilir")
         names = [first] + [n for n in names if n != first]
+    if zero_spend(env):
+        names = [n for n in names if n not in BILLABLE]
     return [n for n in names if any(env.get(k) for k in KEYS[n])]
 
 
