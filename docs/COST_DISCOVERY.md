@@ -45,6 +45,8 @@
 
 **İlk gerçek veri sonucu (7 Aralık):** erişim 34/42 (%81), değerli belge 11/18 (%61). TZOB sertifika zinciri eksik olduğu için okunamadı (doğrulama kapatılmaz); TAGEM ve istatistik.tarimorman robots.txt ile kapalı (uyulur); TÜİK zaman aşımı; Tokat 2019 belgesi 404. Yozgat makalesi okundu ama değer çıkmadı: birim ayrı hücrede ve başlık ikinci satırdaydı (düzeltildi).
 
+**İkinci gerçek veri sonucu:** erişim 39/46 (%85). Alt sayfa keşfi il faaliyet raporlarını buldu (Kars, Kastamonu, Kilis); bu raporlarda maliyet tablosu yok (bina, araç, envanter), değer çıkmaması doğru. Tanı kaydı Yozgat makalesinde ürünlerin satırda, kalem ve birimin sütun başlığında olduğunu gösterdi; bu "devrik tablo" biçimi eklendi. Tablo başlığında yıl olmadığı için dönem "belirtilmedi" yazılır, uydurulmaz.
+
 **Erişim ve çıkarım ayrı ölçülür:** Raporda her kaynak için `access` (denenen/başarılı istek: kaynak sayfası + belgeler) ve `extraction` (okunan belge / değer bulunan belge / değer sayısı); toplamda `access_rate` ve `extraction_rate`. Bir sayfanın açılması, içinden değer çıktığı anlamına gelmez; ikisi ayrı raporlanır.
 
 **Ortak hazine:** Bilimsel motor (makale künyeleri, `knowledge_entries`) ve ekonomik motor (aday ve onaylı maliyetler) aynı `research.duckdb` üzerinden `economics_evidence`'ta birleşir. Ücretli servis yoktur; canlı siteye yazılmaz; pilot iş akışları değişmez.

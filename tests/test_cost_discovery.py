@@ -259,3 +259,20 @@ def test_depth_two_discovery_and_https_upgrade():
                  b'<a href="http://kilis.tarimorman.gov.tr/Belgeler/Faaliyet Raporu.pdf">2025</a><a href="https://evil.example/maliyet.pdf">d</a>'}
     docs = cd.discover(spec, opener=lambda u: pages[u])
     assert [d["url"] for d in docs] == ["https://kilis.tarimorman.gov.tr/Belgeler/Faaliyet%20Raporu.pdf"]
+
+
+def test_transposed_article_table_real_layout():
+    """Gerçek Docling çıktısı (dergipark 4614292, s.6–7): ürünler satırda, kalem ve birim sütun başlığında."""
+    t6 = {"page": 6, "index": 2, "caption": "", "rows": [
+        ["Ürün Adı", "Toprak hazırlığı (tohum, işgücü, enerji, akaryakıt ve yağ) 1", "Bakım (gübre, ilaç) 2",
+         "Hasat-harman (hasat, taşıma) 3", "Döner sermaye faizi 4 (1+2+3) · %4.87", "Değişken masraflar toplamı (TL/da) 5"],
+        ["Buğday", "811.50", "497.00", "57.50", "66.52", "1,432.52"]]}
+    t7 = {"page": 7, "index": 3, "caption": "", "rows": [
+        ["Ürün Adı", "Birim fiyat (TL/kg) 1", "Verim (kg/da) 2", "Yan ürün geliri (TL/da) 3", "Toplam üretim değeri (TL/da) 4",
+         "Toplam üretim masrafları (TL/da) 5"],
+        ["Buğday", "7.48", "318", "100", "2,478.64", "1,814.58"], ["Nohut", "30", "100", "0", "3000", "2500"]]}
+    vals = cd.from_tables([t6, t7], {})
+    got = {(v["product_hint"], v["item"], v["value"], v["unit"]) for v in vals}
+    assert got == {("Buğday", "operating_cost", "1432.52", "TL/da"), ("Buğday", "price", "7.48", "TL/kg"),
+                   ("Buğday", "yield", "318", "kg/da"), ("Buğday", "total_cost", "1814.58", "TL/da")}
+    assert all(v["period"] == "belirtilmedi" for v in vals)  # yıl tablo başlığında yok: uydurulmaz

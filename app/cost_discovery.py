@@ -35,7 +35,7 @@ ITEMS = [
     ("net_return", ("net getiri", "kâr ", "net kâr", "net return", "less total costs", "less operating costs", "gross margin",
                     "net margin", "brüt kâr")),
     ("total_cost", ("toplam maliyet", "üretim maliyeti", "birim maliyet", "total cost", "total, costs listed", "costs listed",
-                    "cost of production", "production cost")),
+                    "cost of production", "production cost", "üretim masraf")),
     ("operating_cost", ("total, operating costs", "operating costs", "değişken masraf", "işletme masraf")),
     ("fertilizer", ("gübre", "fertilizer", "fertiliser")),
     ("fuel", ("mazot", "akaryakıt", "motorin", "fuel")),
@@ -230,6 +230,7 @@ def from_tables(tables, doc):
             prods = {j: h for j, h in enumerate(header) if j and product_of(h)}
             columns = {j: ((year.group(1) if year else "belirtilmedi", False), h) for j, h in prods.items()}
         if not columns:
+            out += _transposed(header, body, t)
             continue
         for r in body:
             label = r[0]
@@ -247,6 +248,29 @@ def from_tables(tables, doc):
                     out.append({"product_hint": hint, "item": item, "label": label, "period": p[0], "estimate": p[1],
                                 "value": number(r[j]), "raw": r[j], "unit": unit,
                                 "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{label}', sütun '{header[j]}'"})
+    return out
+
+
+def _transposed(header, body, t):
+    """Ürünler satırda, kalemler sütunda (makalelerde yaygın; ör. Yozgat 2023 Çizelge 3–4). Birim yalnızca sütun
+    başlığından; dönem tablo başlığındaki yıldan, yoksa 'belirtilmedi'. Ürün sözlüğünde olmayan satır alınmaz."""
+    from app.pdf_tables import number
+    year = re.search(r"\b((?:19|20)\d\d)\b", str(t.get("caption") or ""))
+    cols = {}
+    for j, h in enumerate(header):
+        if j and item_of(h) and unit_of(h):
+            cols[j] = (item_of(h), unit_of(h), re.sub(r"\s+\d+$", "", h).strip())
+    out = []
+    if not cols:
+        return out
+    for r in body:
+        if not r or not product_of(r[0]):
+            continue
+        for j, (item, unit, label) in cols.items():
+            if j < len(r) and number(r[j]) is not None:
+                out.append({"product_hint": r[0], "item": item, "label": label, "period": year.group(1) if year else "belirtilmedi",
+                            "estimate": False, "value": number(r[j]), "raw": r[j], "unit": unit,
+                            "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{r[0]}', sütun '{label}'"})
     return out
 
 
