@@ -166,6 +166,7 @@ jobs:
           python -m app.comparison.recommend pilot-output --assumptions config/scenario_assumptions.json
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb
+          python -m app.image_check pilot-output || echo "::warning::Görsel adayları denetlenemedi"
           python -m app.run_ledger pilot-output
       - name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
         run: python -m app.review_queue pilot-output
@@ -193,6 +194,7 @@ jobs:
             pilot-output/faostat-observations.json
             pilot-output/recommendations.json
             pilot-output/drafts-report.json
+            pilot-output/image-candidates.json
             pilot-output/knowledge-report.json
             pilot-output/run-ledger.json
             pilot-output/science-report.json
