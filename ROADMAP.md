@@ -26,4 +26,4 @@ Mevcut modüller korunur. Her adım ayrı küçük PR, test ve editör denetimi 
 Kaynaklı sayı; aynı birim/dönem/yöntem yoksa karşılaştırılamaz. Her öneride iki bağımsız kaynak alan adı; tek alan adı zayıf kanıt. Eşleşme bulunmaması Türkiye'de uygulamanın bulunmadığını kanıtlamaz. Uçtan uca test: dünya haberi → Türkiye eşleşmesi → eksik → öneri → taslak → editör onayında durma. Otomatik yayın kapalı.
 
 # V10 — Motorlu mimari (V9 üzerine)
-Hedef çatı ve teknoloji yerleşimi: `docs/ARCHITECTURE_V10.md`. Sıra: A (çalışan sistem: mevcut parçaların bağlanması ve main üzerinde doğrulama) → B (ücretsiz API ve kütüphanelerle güçlendirme) → C (sunucu gerektiren ölçekleme). Her aşama bir önceki gerçek verilerle doğrulanmadan başlamaz.
+Hedef çatı ve teknoloji yerleşimi: `docs/ARCHITECTURE_V10.md`. Sıra: A (çalışan sistem: mevcut parçaların bağlanması ve main üzerinde doğrulama) → B (ücretsiz API ve kütüphanelerle güçlendirme) → C (sunucu gerektiren ölçekleme). Her aşama bir önceki gerçek verilerle doğrulanmadan başlamaz. İstisna: B, 7 Aralık'ta editör kararıyla kapı ölçümünden önce başlatıldı (bilimsel keşif çalışıyor; Trafilatura bağlandı).
