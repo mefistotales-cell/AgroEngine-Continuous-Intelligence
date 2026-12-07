@@ -5,7 +5,7 @@
 | research_network / source_intake / sitemap_intake | Dünya ve Türkiye kaynaklarını bulma, tarihli aday toplama |
 | category_map | Konu ve site kategorisi eşleştirmesi |
 | site_memory / research_memory | Önceki yazılar, mükerrer kontrolü ve araştırma hafızası |
-| content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil |
+| content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil. V10 B: `<article>`/`<main>` etiketi olmayan sayfalarda Trafilatura yedeği; hangi yolun kullanıldığı kayıtta (`extractor`) |
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
 | model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
