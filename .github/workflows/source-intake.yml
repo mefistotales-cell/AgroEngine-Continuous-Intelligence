@@ -50,8 +50,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # GitHub zamanlanmış çalışmaları geciktirebilir ya da atlayabilir (7 Aralık gecesi bir çalışma atlandı).
+  # Bu yüzden her saat tetiklenir; "gate" işi araştırma hafızası son 3,5 saatte güncellendiyse okumayı atlar.
+  # Böylece atlanan bir tetikleme en geç bir saat sonra telafi edilir, kota ise 4 saatlik düzende kalır.
   schedule:
-    - cron: '23 */4 * * *'
+    - cron: '23 * * * *'
 permissions:
   contents: read
   actions: read
@@ -59,7 +62,35 @@ concurrency:
   group: source-intake-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Ölçü, araştırma hafızasının (data dalı) son güncellenmesidir: atlanan çalışmalar sayılmaz,
+          # hafızaya yazamayan bir çalışma da bir saat sonra yeniden denenir.
+          last=$(gh api "repos/$REPO/commits/data" --jq '.commit.committer.date' 2>/dev/null || true)
+          python3 - "$last" >> "$GITHUB_OUTPUT" <<'PY'
+          import sys
+          from datetime import datetime, timezone
+          last = sys.argv[1]
+          if not last:
+              print("run=true")
+          else:
+              age = (datetime.now(timezone.utc) - datetime.fromisoformat(last.replace("Z", "+00:00"))).total_seconds() / 3600
+              print("run=" + ("true" if age >= 3.5 else "false"))
+          PY
   intake:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

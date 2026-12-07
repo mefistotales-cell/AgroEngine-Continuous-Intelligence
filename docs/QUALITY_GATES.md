@@ -15,3 +15,8 @@ Kurallar:
 - Kapsam alt sınırı yalnızca yükseltilir.
 - Yeni yapılandırma dosyası eklenirse şeması ve `CONFIGS` listesine kaydı aynı PR'da gelir.
 - Action sürümü yükseltilirken yeni SHA ve sürüm yorumu birlikte güncellenir.
+
+## Zamanlama güvencesi (7 Aralık 2026)
+GitHub'ın ücretsiz zamanlayıcısı deneme haftasının ilk gecesinde bir kaynak okumasını atladı, birini 2,5 saat geciktirdi; sağlık denetimi hiç tetiklenmedi.
+- Kaynak okuma her saat tetiklenir; `gate` işi `data` dalının son güncellemesine bakar, 3,5 saatten yeniyse okumayı atlar. Atlanan tetikleme en geç bir saatte telafi edilir; model kotası 4 saatlik düzende kalır.
+- Sağlık denetimi her saat ve her kaynak okuma çalışması bitince (`workflow_run`) çalışır.
