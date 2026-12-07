@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'scripts/provider_check.py'
+      - 'scripts/provider_eval.py'
       - 'app/model_draft.py'
       - 'app/model_router.py'
       - '.github/workflows/provider-check.yml'
@@ -44,3 +45,34 @@ jobs:
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
         run: PYTHONPATH=. python scripts/provider_check.py
+  eval:
+    # Görev başarısı testi: Türkçe yazım, uzun metin, bilimsel seçim, sayıları koruma, JSON, süre, hata türü,
+    # otomatik geçiş. Ücretlendirilebilir sağlayıcılar (Claude, SambaNova, Ollama) denenmez.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Görev başarısı testi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+        run: |
+          PYTHONPATH=. python scripts/provider_eval.py --models-per-provider 3 --out .
+          cat provider-eval.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: provider-eval
+          path: |
+            provider-eval.json
+            provider-eval.md
