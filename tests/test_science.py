@@ -64,8 +64,18 @@ def test_queries_fall_back_to_title_when_model_fails():
 def test_run_updates_gaps_and_prints_evidence(tmp_path, capsys):
     (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [dict(GAP)]}))
     (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": [{"url": "https://news.example/1", "title": "Drone spraying cuts pesticide use in wheat", "summary": "Farmers..."}]}))
-    s = sc.run(tmp_path, router=lambda *a, **k: json.dumps({"queries": {"g1": "drone spraying pesticide wheat"}}), fetcher=fetcher(PAGES), year_from=2016)
+    def router(payload, system=None, validate=None):
+        return json.dumps({"queries": {"g1": "drone spraying pesticide wheat"}} if "queries" in system else {"relevant": ["r0"]})
+    s = sc.run(tmp_path, router=router, fetcher=fetcher(PAGES), year_from=2016)
     gap = json.loads((tmp_path / "gaps-report.json").read_text())["gaps"][0]
     assert s["with_papers"] == 1 and gap["evidence_domains"] == 2 and "https://doi.org/10.1/good" in gap["evidence"]
     out = capsys.readouterr().out
     assert "EVIDENCE " in out and "SCIENCE " in out
+
+
+def test_irrelevant_or_unjudged_papers_not_attached():
+    items = [(GAP, {"title": "Tomato biostimulants"}), (GAP, {"title": "UAV spraying in wheat"})]
+    assert sc.judge_relevance(items, lambda p, system=None, validate=None: json.dumps({"relevant": ["r1"]}))[0] == {1}
+    def broken(*a, **k):
+        raise RuntimeError("yok")
+    assert sc.judge_relevance(items, broken)[0] == set()
