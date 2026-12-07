@@ -301,19 +301,6 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1007/s11248-023-00345-x",
-          "url": "https://doi.org/10.1007/s11248-023-00345-x",
-          "title": "Efficacy of drought-tolerant and insect-protected transgenic TELA® maize traits in Nigeria",
-          "year": 2023,
-          "venue": "Transgenic Research",
-          "cited_by": 18,
-          "term_overlap": 3,
-          "open_access": "https://www.researchsquare.com/article/rs-2033138/latest.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4365135013"
-        },
-        {
           "doi": "10.5897/ajar2025.17006",
           "url": "https://doi.org/10.5897/ajar2025.17006",
           "title": "Enhancing farm-level yield and revenue using TELA maize in Nigeria",
@@ -434,11 +421,24 @@
           "year": 2022,
           "venue": "Frontiers in Astronomy and Space Sciences",
           "cited_by": 140,
-          "term_overlap": 3,
+          "term_overlap": 2,
           "open_access": "https://www.frontiersin.org/articles/10.3389/fspas.2021.747821/pdf",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4205652835"
+        },
+        {
+          "doi": "10.1017/s1473550426100275",
+          "url": "https://doi.org/10.1017/s1473550426100275",
+          "title": "Lunar regolith simulant for cultivation of plants: seed germination and early growth study of plant vitality",
+          "year": 2026,
+          "venue": "International Journal of Astrobiology",
+          "cited_by": 3,
+          "term_overlap": 3,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9DBEFEB1921B7FA7430F2DEF0CFBDD85/S1473550426100275a.pdf/div-class-title-lunar-regolith-simulant-for-cultivation-of-plants-seed-germination-and-early-growth-study-of-plant-vitality-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7133489065"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1361,6 +1361,7 @@
         "wheat"
       ],
       "evidence": [
+        "https://doi.org/10.1111/agec.12656",
         "https://doi.org/10.30682/nm2502b",
         "https://doi.org/10.3390/agriculture11080799",
         "https://doi.org/10.3390/agriculture15010091",
@@ -1399,37 +1400,37 @@
           "year": 2021,
           "venue": "Agriculture",
           "cited_by": 36,
-          "term_overlap": 5,
+          "term_overlap": 4,
           "open_access": "https://www.mdpi.com/2077-0472/11/8/799/pdf?version=1629946509",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3193941014"
         },
         {
-          "doi": "10.30682/nm2502b",
-          "url": "https://doi.org/10.30682/nm2502b",
-          "title": "To what extent the non-Extension of the Black Sea Grain Deal is Disrupting Global and Arab Wheat Markets",
-          "year": 2025,
-          "venue": "New Medit",
-          "cited_by": 1,
-          "term_overlap": 3,
-          "open_access": "https://newmedit.ciheam.org/bup/wp-content/uploads/2025/06/02-To-what-extent.pdf",
+          "doi": "10.1111/agec.12656",
+          "url": "https://doi.org/10.1111/agec.12656",
+          "title": "Price formation within Egypt's wheat tender market: Implications for Black Sea exporters",
+          "year": 2021,
+          "venue": "Agricultural Economics",
+          "cited_by": 19,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/agec.12656",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4411187764"
+          "openalex": "https://openalex.org/W3183619053"
         },
         {
-          "doi": "10.52825/gjae.v73i2.1343",
-          "url": "https://doi.org/10.52825/gjae.v73i2.1343",
-          "title": "Grain Futures Market Response to the Black Sea Grain Initiative",
-          "year": 2024,
-          "venue": "German Journal of Agricultural Economics",
-          "cited_by": 7,
-          "term_overlap": 3,
-          "open_access": "https://www.tib-op.org/ojs/index.php/gjae/article/download/1343/1226",
+          "doi": "10.3390/agriculture15010091",
+          "url": "https://doi.org/10.3390/agriculture15010091",
+          "title": "Price Volatility in the European Wheat and Corn Market in the Black Sea Agreement Context",
+          "year": 2025,
+          "venue": "Agriculture",
+          "cited_by": 24,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/15/1/91/pdf?version=1735874692",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4398781137"
+          "openalex": "https://openalex.org/W4405988215"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1476,19 +1477,6 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1371/journal.pone.0179086",
-          "url": "https://doi.org/10.1371/journal.pone.0179086",
-          "title": "Impacts of El Niño-Southern Oscillation on the wheat market: A global dynamic analysis",
-          "year": 2017,
-          "venue": "PLOS ONE",
-          "cited_by": 62,
-          "term_overlap": 3,
-          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0179086&type=printable",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2623859649"
-        },
-        {
           "doi": "10.1504/ijcee.2022.120502",
           "url": "https://doi.org/10.1504/ijcee.2022.120502",
           "title": "Simulating the effect of El Niño Southern Oscillation on the worldwide wheat prices",
@@ -1500,6 +1488,19 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4206720883"
+        },
+        {
+          "doi": "10.1371/journal.pone.0179086",
+          "url": "https://doi.org/10.1371/journal.pone.0179086",
+          "title": "Impacts of El Niño-Southern Oscillation on the wheat market: A global dynamic analysis",
+          "year": 2017,
+          "venue": "PLOS ONE",
+          "cited_by": 62,
+          "term_overlap": 3,
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0179086&type=printable",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2623859649"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
