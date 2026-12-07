@@ -164,8 +164,8 @@ status() {
   say "Son kalp atışları"
   tail -n 6 /var/lib/agroengine/uptime.log 2>/dev/null || echo "henüz döngü tamamlanmadı"
   say "Son çalışmanın adımları"
-  last=$(ls -1d /var/lib/agroengine/runs/*/ 2>/dev/null | sort | tail -1)
-  [ -n "$last" ] && cat "$last/steps.txt" 2>/dev/null || true
+  last=$(find /var/lib/agroengine/runs -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | tail -1 || true)
+  if [ -n "$last" ]; then echo "$last"; cat "$last/steps.txt" 2>/dev/null || echo "çalışma sürüyor"; fi
 }
 
 case "$STEP" in
