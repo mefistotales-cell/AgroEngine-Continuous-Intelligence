@@ -96,8 +96,10 @@ def test_persist_and_attach_economics_evidence(tmp_path):
     (out / "recommendations.json").write_text(json.dumps({"cards": [{"gap_id": "g1"}]}))
     assert cd.attach(out, archive) == 1
     ev = json.loads((out / "recommendations.json").read_text())["cards"][0]["economics_evidence"]
-    assert ev["approved_costs"][0]["value"] == "5083" and ev["cost_candidates_total"] == 1  # destek maliyet sayılmaz
-    assert ev["cost_candidates"][0]["status"] == "aday" and "onaylı" in ev["rule"] and "Tarihsel" in ev["rule"]
+    # 2024 değeri tarihsel (güncel: içinde bulunulan ve önceki yıl); destek maliyet sayılmaz
+    assert ev["approved_costs"][0]["value"] == "5083" and ev["cost_candidates_total"] + ev["historical_total"] == 1
+    cand = (ev["cost_candidates"] + ev["historical_candidates"])[0]
+    assert cand["status"] == "aday" and cand["vintage"] == cd.vintage("2024")[0] and "onaylı" in ev["rule"] and "Tarihsel" in ev["rule"]
 
 
 def test_time_budget_reports_skipped_documents(tmp_path):
