@@ -22,6 +22,7 @@ KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq":
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
+LAST_PROVIDER = {}  # son başarılı çağrının sağlayıcısı (bağımsız denetimde yazarı dışlamak için)
 RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
@@ -97,13 +98,13 @@ def _valid(text):
     return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
 
 
-def route(payload, call=None, _names=None, _retrying=False, system=None, validate=None):
+def route(payload, call=None, _names=None, _retrying=False, system=None, validate=None, exclude=()):
     """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError.
 
     system/validate verilirse taslak dışı görevler (ör. olay eşleştirme) aynı sıra, kota ve geçişle çalışır."""
     validate = validate or _valid
     table = call or providers()
-    names = _names or order()
+    names = [n for n in (_names or order()) if n not in exclude]
     if not names:
         raise RuntimeError("Model credentials or model ID not configured")
     caps, day = limits(), datetime.now(timezone.utc).date().isoformat()
@@ -124,6 +125,7 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
             errors.append(f"{name}: geçersiz JSON")
             continue
         record(name, True)
+        LAST_PROVIDER["name"] = name
         return text
     # Dakikalık hız sınırı (günlük kota değil) geçicidir: bir kez bekleyip yalnızca o sağlayıcıları yeniden dene.
     retry = [n for n, e in failed.items() if rate_limited(e)] if not _retrying else []

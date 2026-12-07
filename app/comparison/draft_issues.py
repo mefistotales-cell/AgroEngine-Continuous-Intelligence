@@ -19,6 +19,17 @@ def fingerprint(brief):
     return hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+def review_lines(review):
+    if not review:
+        return []
+    who = f"{review.get('writer') or '?'} yazdı, {review.get('reviewer') or '?'} denetledi"
+    lines = [f"**Bağımsız denetim:** {review['verdict']} ({who})"]
+    lines += [f"- {i}" for i in review.get("issues", [])]
+    if review.get("reason"):
+        lines.append(f"- denetim yapılamadı: {review['reason']}")
+    return lines
+
+
 def render(doc):
     b, d = doc["brief"], doc["draft"]
     key = fingerprint(b)
@@ -30,6 +41,7 @@ def render(doc):
              f"**Kategori:** {b['category']} · **Güven:** {b.get('confidence')} · **Denetim:** {d.get('checks', '-')}",
              *([f"**Hesaplanan sayılar** (kaynaklı değerlerin farkı ya da yüzde farkı; kontrol edin): {', '.join(d['computed_numbers'])}"]
                if d.get("computed_numbers") else []),
+             *review_lines(d.get("independent_review")),
              "", "---", "", d["draft"].strip(), "", "---", "", "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
     lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
