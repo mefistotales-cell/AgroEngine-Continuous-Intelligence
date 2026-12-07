@@ -289,3 +289,26 @@ def test_mistral_request_and_model_choice(monkeypatch):
     assert _json.loads(md.mistral({"x": 1}))["draft"] == "D"
     assert seen == ["mistral-large-latest", "mistral-small-latest"]
     assert r.order({"MISTRAL_API_KEY": "k", "GROQ_API_KEY": "g"}) == ["groq", "mistral"]
+
+
+def test_openrouter_skips_tool_only_and_rotates_on_model_400(monkeypatch):
+    import json as _json
+    from app import model_draft as md
+    zero = {"prompt": "0", "completion": "0"}
+    arch = {"output_modalities": ["text"], "input_modalities": ["text"]}
+    orr = [{"id": "scaledown/toolcall:free", "pricing": zero, "context_length": 10**6, "architecture": arch},
+           {"id": "a/x:free", "pricing": zero, "context_length": 10, "architecture": arch},
+           {"id": "b/y:free", "pricing": zero, "context_length": 5, "architecture": arch}]
+    assert "scaledown/toolcall:free" not in md.choose_openrouter_frees(orr)
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    monkeypatch.setattr(md, "openrouter_free_models", lambda key: ["a/x:free", "b/y:free"])
+
+    def post(url, body, headers, timeout=60):
+        if body["model"] == "a/x:free":
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 No endpoints found for a/x:free")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+
+    monkeypatch.setattr(md, "_post", post)
+    assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"

@@ -77,3 +77,5 @@ Model döndürme (`app/model_draft._rotate`): Groq, Gemini ve OpenRouter'da gün
 Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu uç nokta; modeller sırayla denenir (`MISTRAL_PREFERRED`), varsayılan sırada Groq'tan sonra. Anahtar: `MISTRAL_API_KEY`.
 
 İstikrar testi: `provider-check.yml` artık her gün (bağlantı + görev başarısı; zamanlanmış çalışmada sağlayıcı başına 2 model). Sonuçlar 90 gün saklanan `provider-eval-<run_id>` artefaktlarında; üretimdeki başarı oranı pilot raporunda `model_usage` üzerinden izlenir.
+
+`scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi". İş akışı: `.github/workflows/pilot-report.yml` (her gün 07:13 TSİ ve elle); rapor iş özetinde ve `pilot-report` artefaktında. Sunucuda servis başlayınca depo değişkeni `SERVER_SERVICE_START` girilir.

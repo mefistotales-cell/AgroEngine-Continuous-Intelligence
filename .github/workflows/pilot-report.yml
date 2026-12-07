@@ -1,0 +1,58 @@
+name: Pilot report
+# Pilot raporu: data dalındaki arşivden ölçülen değerler + altın değerlendirme seti. Yalnızca okur, yayın yok.
+# Sonuç iş özetinde (Summary) ve "pilot-report" artefaktında görülür.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Pilot başlangıç günü (YYYY-AA-GG)'
+        required: false
+        default: '2026-12-07'
+  schedule:
+    - cron: '13 4 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/pilot-report.yml'
+      - 'scripts/pilot_report.py'
+permissions:
+  contents: read
+concurrency:
+  group: pilot-report
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SINCE: ${{ inputs.since || '2026-12-07' }}
+      # Servis sunucuda başlatıldığında depo değişkenine girilir (ISO zaman); yoksa kesintisiz çalışma "ölçülmedi".
+      UPTIME_START: ${{ vars.SERVER_SERVICE_START }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: data
+          path: data-branch
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Altın değerlendirme seti
+        run: |
+          python scripts/golden_eval.py > golden.txt || echo "::warning::Altın sette eşik altı sonuç var (rapora yazıldı)"
+          cat golden.txt
+      - name: Pilot raporu
+        run: |
+          args=(--db data-branch/archive/research.duckdb --since "$SINCE" --golden golden.txt --out pilot-report.md)
+          if [ -n "$UPTIME_START" ]; then args+=(--uptime-start "$UPTIME_START"); fi
+          python scripts/pilot_report.py "${args[@]}"
+          cat pilot-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pilot-report
+          path: |
+            pilot-report.md
+            golden.txt

@@ -52,7 +52,7 @@ def _post(url,body,headers,timeout=60):
 # çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir (her modelin ücretsiz kotası ayrıdır).
 EXHAUSTED={}
 ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
-                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|geçersiz JSON|yanıtında metin yok",re.I)
+                  r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 MAX_MODELS=4
 
@@ -240,7 +240,9 @@ def choose_openrouter_frees(models):
     def chat(m):
         a=m.get("architecture") or {}
         return a.get("output_modalities",["text"])==["text"] and "text" in (a.get("input_modalities") or ["text"])
-    text=[m for m in models if free(m) and chat(m) and str(m.get("id","")).endswith(":free")]
+    # Yalnızca araç çağrısı yapan modeller (ör. "toolcall") metin üretemez.
+    text=[m for m in models if free(m) and chat(m) and str(m.get("id","")).endswith(":free")
+          and not re.search(r"toolcall|tool-call|function-call",str(m.get("id","")),re.I)]
     if not text:raise RuntimeError("Ücretsiz OpenRouter modeli bulunamadı; OPENROUTER_MODEL girin")
     ids=[m["id"] for m in sorted(text,key=lambda m:(m.get("context_length") or 0,m["id"]),reverse=True)]
     pref=[x.strip() for x in (os.environ.get("OPENROUTER_PREFERRED") or "").split(",") if x.strip()] or list(OPENROUTER_PREFERRED)
