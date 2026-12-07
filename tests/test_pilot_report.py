@@ -23,7 +23,7 @@ def test_render_marks_missing_and_counts():
             "models": {"groq": {"calls": 40, "ok": 38}, "claude": {"calls": 7, "ok": 7}},
             "editor_decisions": {"editör onayladı": 2}}
     text = pr.render(data, ("2026-12-07", "2026-12-14"), pr.uptime(None, NOW))
-    assert "ölçülmedi" in text and "Ücretli (Claude, yalnızca son denetim): 7 çağrı" in text
+    assert "ölçülmedi" in text and "Ücretli: Claude 7 çağrı" in text and "groq: 40 çağrı, 38 başarılı (%95)" in text
     assert "onaylı taslak: 2/5" in text and "7 günlük pilot: tamamlanmadı" in text
 
 
@@ -36,3 +36,20 @@ def test_collect_from_archive(tmp_path):
     con.execute("INSERT INTO model_usage VALUES ('2026-12-08 10:00', '2026-12-08', 'groq', 'm', true, '')")
     con.close()
     assert pr.collect(db, "2026-12-07", "2026-12-14")["models"] == {"groq": {"calls": 1, "ok": 1}}
+
+
+def test_dead_provider_flagged():
+    data = {"models": {"gemini": {"calls": 48, "ok": 0}, "groq": {"calls": 82, "ok": 28}}}
+    text = pr.render(data, ("2026-12-07", "2026-12-07"), pr.uptime(None, NOW))
+    assert "Hiç başarılı çağrısı olmayan sağlayıcı: gemini" in text
+
+
+def test_knowledge_includes_end_day(tmp_path):
+    import pytest
+    duckdb = pytest.importorskip("duckdb")
+    db = tmp_path / "k.duckdb"
+    con = duckdb.connect(str(db))
+    con.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE)")
+    con.execute("INSERT INTO knowledge_entries VALUES ('development','k','d','{}','[]','system','2026-12-07')")
+    con.close()
+    assert pr.collect(db, "2026-12-07", "2026-12-07T12:00:00")["knowledge_added"] == {"development": 1}

@@ -40,7 +40,8 @@ def collect(db, since, until):
                                "WHERE ts >= ? AND ts < ? GROUP BY provider ORDER BY provider", [since, until]).fetchall()
             out["models"] = {p: {"calls": n, "ok": int(ok or 0)} for p, n, ok in rows}
         if "knowledge_entries" in names:
-            rows = con.execute("SELECT kind, count(*) FROM knowledge_entries WHERE recorded >= ? AND recorded < ? "
+            # recorded bir GÜN'dür: bitiş günü dahil sayılır.
+            rows = con.execute("SELECT kind, count(*) FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? "
                                "GROUP BY kind ORDER BY kind", [since[:10], until[:10]]).fetchall()
             out["knowledge_added"] = dict(rows)
             dec = con.execute("SELECT payload FROM knowledge_entries WHERE kind='recommendation_outcome' AND origin='editor'").fetchall()
@@ -67,22 +68,27 @@ def render(data, period, up, golden=None):
     lines.append(f"- {up['status']}: {up.get('reason') or str(up['hours']) + ' saat (7 gün tamam: ' + ('evet' if up['seven_days_complete'] else 'hayır') + ')'}")
     lines += ["", "## Çalışmalar"]
     if runs:
-        lines += [f"- Çalışma sayısı: {runs['count']} (ilk {runs['first']}, son {runs['last']})",
-                  f"- Toplanan haber (toplam): {runs['news_items']}; ortalama çalışan kaynak: {runs['avg_sources_ok']}",
+        lines += [f"- Çalışma sayısı: {runs['count']} (ilk {runs['first'][:16]}, son {runs['last'][:16]})",
+                  f"- Okunan haber (çalışmaların toplamı, tekrarlar dahil): {runs['news_items']}; ortalama çalışan kaynak: {runs['avg_sources_ok']}",
                   f"- En fazla açık eksik: {runs['max_open_gaps']}"]
     else:
         lines.append(f"- {NOT_MEASURED}")
     lines += ["", "## Model çağrıları ve harcama"]
     if models:
-        lines += [f"- {p}: {v['calls']} çağrı, {v['ok']} başarılı" for p, v in models.items()]
+        lines += [f"- {p}: {v['calls']} çağrı, {v['ok']} başarılı (%{round(100 * v['ok'] / v['calls']) if v['calls'] else 0})"
+                  for p, v in models.items()]
         paid = models.get("claude", {}).get("calls", 0)
-        lines.append(f"- Ücretli (Claude, yalnızca son denetim): {paid} çağrı; Ollama: {models.get('ollama', {}).get('calls', 0)}")
+        lines.append(f"- Ücretli: Claude {paid} çağrı, Ollama {models.get('ollama', {}).get('calls', 0)} çağrı "
+                     "(sıfır harcama kipinden önceki çağrılar dahil; ayrıntı: spend_audit)")
+        dead = [p for p, v in models.items() if v["calls"] >= 5 and v["ok"] == 0]
+        if dead:
+            lines.append(f"- Hiç başarılı çağrısı olmayan sağlayıcı: {', '.join(dead)} — anahtar, kota ya da model kontrol edilmeli")
     else:
         lines.append(f"- {NOT_MEASURED}")
     lines += ["", "## Kalıcı hafıza ve editör"]
     lines.append("- Eklenen bilgi kayıtları: " + (", ".join(f"{k} {v}" for k, v in data.get("knowledge_added", {}).items()) or NOT_MEASURED))
     lines.append("- Editör kararları: " + (", ".join(f"{k} {v}" for k, v in data.get("editor_decisions", {}).items()) or "henüz yok"))
-    lines.append(f"- Arşivdeki tekil haber: {data.get('archive_articles', NOT_MEASURED)}")
+    lines.append(f"- Arşivdeki tekil haber (tüm zamanlar): {data.get('archive_articles', NOT_MEASURED)}")
     lines += ["", "## Kalite (altın değerlendirme seti)"]
     if golden:
         lines += [f"- {g['section']}: doğruluk {g['accuracy']} (eşik {g['threshold']}, {g['status']})" for g in golden]
