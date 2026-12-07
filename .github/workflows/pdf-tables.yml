@@ -9,6 +9,8 @@ on:
     paths:
       - 'app/pdf_tables.py'
       - 'config/pdf_sources.json'
+      - 'app/cost_discovery.py'
+      - 'config/cost_sources.json'
       - 'requirements-pdf.txt'
       - '.github/workflows/pdf-tables.yml'
 permissions:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     permissions:
       contents: read
       issues: write
@@ -43,11 +45,22 @@ jobs:
           else
             python -m app.pdf_tables pdf-output
           fi
+      - name: Üretim maliyeti keşfi (kurum arşivleri; adaylar editöre)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] && [ "$GITHUB_REF" = refs/heads/main ]; then
+            python -m app.cost_discovery pdf-output --apply
+          else
+            python -m app.cost_discovery pdf-output
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: pdf-tables
-          path: pdf-output/pdf-tables.json
+          path: |
+            pdf-output/pdf-tables.json
+            pdf-output/cost-discovery.json
   persist:
     # Çıkan değerler ortak hazineye (data dalı) yazılır; kaynak okuma bunları gösterge eksiklerine işler.
     needs: extract
@@ -78,6 +91,9 @@ jobs:
       - name: Hazineye yaz
         run: |
           python -m app.pdf_tables persist incoming/pdf-tables.json --archive memory-data/archive/research.duckdb
+          if [ -f incoming/cost-discovery.json ]; then
+            python -m app.cost_discovery persist incoming/cost-discovery.json --archive memory-data/archive/research.duckdb
+          fi
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
       - name: data dalına yaz ve doğrula
         working-directory: memory-data
@@ -86,7 +102,7 @@ jobs:
           git config user.email 'agroengine-memory@users.noreply.github.com'
           git add archive/research.duckdb
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
-          git commit -q -m "PDF tables ${GITHUB_RUN_ID}"
+          git commit -q -m "PDF tables and cost discovery ${GITHUB_RUN_ID}"
           timeout 90s git push origin HEAD:refs/heads/data
           timeout 60s git fetch --depth=1 origin refs/heads/data
           git show FETCH_HEAD:archive/research.duckdb > ../remote.duckdb

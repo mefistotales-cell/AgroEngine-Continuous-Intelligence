@@ -11,7 +11,7 @@ from pathlib import Path
 
 REGISTRY = Path(__file__).resolve().parents[1] / "config/engines.json"
 TABLES = ("intake_versions", "intake_sightings", "knowledge_entries", "indicator_observations", "indicator_verifications",
-          "analysis_queue", "model_usage", "review_queue_listings", "run_ledger", "server_runs", "turkey_candidates")
+          "analysis_queue", "model_usage", "review_queue_listings", "run_ledger", "server_runs", "turkey_candidates", "cost_observations")
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 
 
@@ -96,6 +96,9 @@ def contract(db, sample=3):
     if "turkey_candidates" in names:
         rows = db.execute("SELECT gap_id, url FROM turkey_candidates").fetchall()
         run("turkey_candidates", rows, lambda r: str(r[1]).startswith(("https://", "http://")), lambda r: f"{r[0]}|{r[1][:60]}")
+    if "cost_observations" in names:
+        rows = db.execute("SELECT source, product, label, unit, status FROM cost_observations").fetchall()
+        run("cost_observations", rows, lambda r: _https(r[0]) and bool(r[3]) and r[4] == "aday", lambda r: f"{r[1]}|{r[2][:40]}")
     if "analysis_queue" in names:
         rows = db.execute("SELECT task_id, status, result FROM analysis_queue WHERE status='done'").fetchall()
         run("analysis_queue", rows, lambda r: r[2] is not None, lambda r: r[0])

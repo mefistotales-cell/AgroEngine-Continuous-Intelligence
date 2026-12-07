@@ -25,4 +25,5 @@ Doğrulama durumu kuralları: Yapay zekâ çıktısı ve sözlük/arama sonucu e
 | indicator_observations | payload `source`, `source_record`, `unit` | elle girilen/FAOSTAT gözlemi | https kaynak, kaynaktaki yer ve birim dolu |
 | indicator_verifications | `source`, `source_record` | `doğrulandı` / `uyuşmuyor` / `aday` | https kaynak, kaynaktaki yer dolu |
 | turkey_candidates | `url` | aday | adres http(s) |
+| cost_observations | `source` | `aday` (editör onayıyla `production_cost`) | https kaynak, birim dolu, durum `aday` |
 | analysis_queue | — | `done` görevin sonucu saklı | tamamlanan görevde sonuç dolu |

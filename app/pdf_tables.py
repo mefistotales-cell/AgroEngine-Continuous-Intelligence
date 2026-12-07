@@ -146,10 +146,27 @@ def download(url, dest, opener=None):
     return dest
 
 
+_CONVERTER = []
+
+
+def converter():
+    """Tek Docling dönüştürücü (modeller bir kez yüklenir). Metinli resmi PDF'lerde OCR gereksiz: kapalı."""
+    if not _CONVERTER:
+        from docling.document_converter import DocumentConverter
+        try:
+            from docling.datamodel.base_models import InputFormat
+            from docling.datamodel.pipeline_options import PdfPipelineOptions
+            from docling.document_converter import PdfFormatOption
+            opts = PdfPipelineOptions(do_ocr=False, do_table_structure=True)
+            _CONVERTER.append(DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)}))
+        except (ImportError, TypeError, AttributeError):
+            _CONVERTER.append(DocumentConverter())
+    return _CONVERTER[0]
+
+
 def docling_tables(path):
     """Docling ile tablolar: [{"page", "index", "rows"}]. Docling kurulu değilse ImportError."""
-    from docling.document_converter import DocumentConverter
-    doc = DocumentConverter().convert(str(path)).document
+    doc = converter().convert(str(path)).document
     out = []
     for i, t in enumerate(doc.tables, start=1):
         try:
