@@ -53,3 +53,5 @@ Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): tas
 `app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
 
 `config/scenario_assumptions.json` → `economics`: ilk kaynaklı ekonomik vaka (mısırda damla sulama, eksik 6eb8f8b6d6911011); şema `economics` alanını doğrular.
+
+`app/comparison/evidence_kinds.py`: Kanıtı dört kategoriye ayırır (olay, bilimsel, ekonomik, Türkiye); taslak brifinde `evidence_kinds` ve taslak issue'sunda "Kanıt kategorileri" bölümü. Boş kategori "kanıt gerekli" yazılır; bilimsel yayın olayı doğrulamış sayılmaz.

@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 
+from app.comparison import evidence_kinds
+
 LABEL = "taslak-inceleme"
 MARK = "<!-- agroengine-draft gap={gap} key={key} -->"
 
@@ -42,7 +44,9 @@ def render(doc):
              *([f"**Hesaplanan sayılar** (kaynaklı değerlerin farkı ya da yüzde farkı; kontrol edin): {', '.join(d['computed_numbers'])}"]
                if d.get("computed_numbers") else []),
              *review_lines(d.get("independent_review")),
-             "", "---", "", d["draft"].strip(), "", "---", "", "### Kaynaklar"]
+             "", "---", "", d["draft"].strip(), "", "---", "",
+             *([*evidence_kinds.lines(b["evidence_kinds"]), ""] if b.get("evidence_kinds") else []),
+             "### Kaynaklar"]
     lines += [f"{i}. {u}" for i, u in enumerate(d.get("sources", []), 1)]
     lines += ["", "Onay, düzeltme ya da ret için bu issue'ya yorum yazın; kapatmak yeni taslak istemez."]
     return f"Taslak: {d['seo_title']}", "\n".join(lines) + "\n", key
