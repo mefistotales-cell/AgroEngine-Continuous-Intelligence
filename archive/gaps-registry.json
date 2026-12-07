@@ -272,6 +272,7 @@
       "evidence": [
         "https://doi.org/10.1016/j.jmse.2022.12.002",
         "https://doi.org/10.12677/sa.2019.81014",
+        "https://doi.org/10.3389/fsufs.2025.1549463",
         "https://doi.org/10.62051/yn2a9b13",
         "https://www.farmprogress.com/marketing/flash-sales"
       ],
@@ -301,43 +302,17 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.12677/sa.2019.81014",
-          "url": "https://doi.org/10.12677/sa.2019.81014",
-          "title": "Analysis on the Changes of Soybean Import Trade in China under the Situation of Trade War—Analysis of Imports by 2017-2018",
-          "year": 2019,
-          "venue": "Statistics and Application",
-          "cited_by": 2,
-          "term_overlap": 4,
-          "open_access": null,
+          "doi": "10.3389/fsufs.2025.1549463",
+          "url": "https://doi.org/10.3389/fsufs.2025.1549463",
+          "title": "Optimization of grain import market layout in the context of food security: a study of soybean in China",
+          "year": 2025,
+          "venue": "Frontiers in Sustainable Food Systems",
+          "cited_by": 9,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1549463/pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W4254767854"
-        },
-        {
-          "doi": "10.62051/yn2a9b13",
-          "url": "https://doi.org/10.62051/yn2a9b13",
-          "title": "China’s Evolution of Soybean Import Trade Pattern Under the Impact of Reciprocal Tariffs",
-          "year": 2026,
-          "venue": "Transactions on Computer Science and Intelligent Systems Research",
-          "cited_by": 0,
-          "term_overlap": 3,
-          "open_access": "https://tcsisr.com/index.php/ojs/article/download/40/37",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7238807565"
-        },
-        {
-          "doi": "10.1016/j.jmse.2022.12.002",
-          "url": "https://doi.org/10.1016/j.jmse.2022.12.002",
-          "title": "Market reactions to trade friction between China and the United States: Evidence from the soybean futures market",
-          "year": 2023,
-          "venue": "Journal of Management Science and Engineering",
-          "cited_by": 19,
-          "term_overlap": 5,
-          "open_access": "https://doi.org/10.1016/j.jmse.2022.12.002",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4323045819"
+          "openalex": "https://openalex.org/W4409345161"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -410,7 +385,10 @@
       ],
       "evidence": [
         "https://doi.org/10.1002/nzc2.70249",
+        "https://doi.org/10.1016/j.cropro.2019.05.013",
         "https://doi.org/10.26480/sfna.01.2020.48.54",
+        "https://doi.org/10.3389/fpls.2022.903819",
+        "https://doi.org/10.62773/jcocs.v5i4.292",
         "https://www.cimmyt.org/blogs/from-zinc-rich-wheat-varieties-to-healthier-diets-strengthening-nepals-biofortified-wheat-value-chain/"
       ],
       "evidence_publishers": [
@@ -439,30 +417,43 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
-          "doi": "10.1002/nzc2.70249",
-          "url": "https://doi.org/10.1002/nzc2.70249",
-          "title": "Grain Zinc Biofortification and Productivity of Diverse Bread Wheat Genotypes",
-          "year": 2026,
-          "venue": "New Zealand Journal of Crop and Horticultural Science",
-          "cited_by": 0,
+          "doi": "10.1016/j.cropro.2019.05.013",
+          "url": "https://doi.org/10.1016/j.cropro.2019.05.013",
+          "title": "Economic benefits of blast-resistant biofortified wheat in Bangladesh: The case of BARI Gom 33",
+          "year": 2019,
+          "venue": "Crop Protection",
+          "cited_by": 43,
           "term_overlap": 2,
-          "open_access": null,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S026121941930153X/pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W7223285839"
+          "openalex": "https://openalex.org/W2945616699"
         },
         {
-          "doi": "10.26480/sfna.01.2020.48.54",
-          "url": "https://doi.org/10.26480/sfna.01.2020.48.54",
-          "title": "BIOFORTIFICATION OF WHEAT: GENETIC AND AGRONOMIC APPROACHES AND STRATEGIES TO COMBAT IRON AND ZINC DEFICIENCY",
-          "year": 2020,
-          "venue": "Sustainability in Food and Agriculture",
-          "cited_by": 9,
+          "doi": "10.62773/jcocs.v5i4.292",
+          "url": "https://doi.org/10.62773/jcocs.v5i4.292",
+          "title": "Key Considerations during seed production of biofortified crop varieties",
+          "year": 2024,
+          "venue": "Journal of Current Opinion in Crop Science",
+          "cited_by": 1,
           "term_overlap": 2,
-          "open_access": "https://doi.org/10.26480/sfna.01.2020.48.54",
+          "open_access": "https://www.jcocs.com/index.php/ej/article/download/292/257",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W3081378142"
+          "openalex": "https://openalex.org/W4410565474"
+        },
+        {
+          "doi": "10.3389/fpls.2022.903819",
+          "url": "https://doi.org/10.3389/fpls.2022.903819",
+          "title": "Genome-Wide Association Mapping Identifies Key Genomic Regions for Grain Zinc and Iron Biofortification in Bread Wheat",
+          "year": 2022,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 26,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.3389/fpls.2022.903819",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4283728432"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1021,24 +1012,11 @@
           "year": 2023,
           "venue": "Agriculture",
           "cited_by": 41,
-          "term_overlap": 5,
+          "term_overlap": 2,
           "open_access": "https://www.mdpi.com/2077-0472/13/11/2111/pdf?version=1699368548",
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4388452776"
-        },
-        {
-          "doi": "10.5194/nhess-19-1215-2019",
-          "url": "https://doi.org/10.5194/nhess-19-1215-2019",
-          "title": "The impact of drought on the productivity of two rainfed crops in Spain",
-          "year": 2019,
-          "venue": "Natural Hazards and Earth System Sciences",
-          "cited_by": 154,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.5194/nhess-19-1215-2019",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2910900855"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -1249,6 +1227,19 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
+          "doi": "10.3390/agriculture11080799",
+          "url": "https://doi.org/10.3390/agriculture11080799",
+          "title": "Global Wheat Market Dynamics: What Is the Role of the EU and the Black Sea Wheat Exporters?",
+          "year": 2021,
+          "venue": "Agriculture",
+          "cited_by": 36,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/11/8/799/pdf?version=1629946509",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3193941014"
+        },
+        {
           "doi": "10.3390/agriculture15010091",
           "url": "https://doi.org/10.3390/agriculture15010091",
           "title": "Price Volatility in the European Wheat and Corn Market in the Black Sea Agreement Context",
@@ -1260,32 +1251,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4405988215"
-        },
-        {
-          "doi": "10.30682/nm2502b",
-          "url": "https://doi.org/10.30682/nm2502b",
-          "title": "To what extent the non-Extension of the Black Sea Grain Deal is Disrupting Global and Arab Wheat Markets",
-          "year": 2025,
-          "venue": "New Medit",
-          "cited_by": 1,
-          "term_overlap": 4,
-          "open_access": "https://newmedit.ciheam.org/bup/wp-content/uploads/2025/06/02-To-what-extent.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4411187764"
-        },
-        {
-          "doi": "10.3390/agriculture11080799",
-          "url": "https://doi.org/10.3390/agriculture11080799",
-          "title": "Global Wheat Market Dynamics: What Is the Role of the EU and the Black Sea Wheat Exporters?",
-          "year": 2021,
-          "venue": "Agriculture",
-          "cited_by": 36,
-          "term_overlap": 5,
-          "open_access": "https://www.mdpi.com/2077-0472/11/8/799/pdf?version=1629946509",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3193941014"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -2221,18 +2186,20 @@
         "tomato"
       ],
       "evidence": [
+        "https://doi.org/10.1093/fqsafe/fyad045",
         "https://www.freshplaza.com/article/9899343/uk-regulator-clears-two-gene-edited-tomato-trials-in-england/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "freshplaza.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2245,7 +2212,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/fqsafe/fyad045",
+          "url": "https://doi.org/10.1093/fqsafe/fyad045",
+          "title": "Development and prospect of gene-edited fruits and vegetables",
+          "year": 2023,
+          "venue": "Food Quality and Safety",
+          "cited_by": 29,
+          "term_overlap": 2,
+          "open_access": "https://academic.oup.com/fqs/advance-article-pdf/doi/10.1093/fqsafe/fyad045/52037263/fyad045.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4387579277"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "942831a7903d03a4",
@@ -2458,18 +2441,20 @@
         "potato"
       ],
       "evidence": [
-        "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/"
+        "https://cipotato.org/pressreleases/cip-advances-strategic-partnerships-in-bangladesh-to-strengthen-potato-and-sweetpotato-research/",
+        "https://doi.org/10.3389/fpls.2023.1105079"
       ],
       "evidence_publishers": [
-        "cipotato.org"
+        "cipotato.org",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -2482,7 +2467,23 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-07",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2023.1105079",
+          "url": "https://doi.org/10.3389/fpls.2023.1105079",
+          "title": "Targeting market segment needs with public-good crop breeding investments: A case study with potato and sweetpotato focused on poverty alleviation, nutrition and gender",
+          "year": 2023,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 38,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1105079/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4324376168"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
