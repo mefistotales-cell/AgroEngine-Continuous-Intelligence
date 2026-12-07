@@ -105,6 +105,7 @@
       "evidence": [
         "https://doi.org/10.2134/agronj2015.0540",
         "https://doi.org/10.2135/cropsci2016.05.0343",
+        "https://doi.org/10.2135/cropsci2016.05.0408",
         "https://doi.org/10.2135/cropsci2016.09.0754",
         "https://www.cimmyt.org/news/three-new-cimmyt-maize-hybrids-available-from-southern-africa-breeding-program-2/"
       ],
@@ -134,6 +135,19 @@
       "last_seen": "2026-12-07",
       "scientific_evidence": [
         {
+          "doi": "10.2135/cropsci2016.05.0408",
+          "url": "https://doi.org/10.2135/cropsci2016.05.0408",
+          "title": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: II. CIMMYT Open‐Pollinated Variety Breeding Pipeline",
+          "year": 2017,
+          "venue": "Crop Science",
+          "cited_by": 97,
+          "term_overlap": 5,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.05.0408",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2560464339"
+        },
+        {
           "doi": "10.2135/cropsci2016.05.0343",
           "url": "https://doi.org/10.2135/cropsci2016.05.0343",
           "title": "Gains in Maize Genetic Improvement in Eastern and Southern Africa: I. CIMMYT Hybrid Breeding Pipeline",
@@ -147,17 +161,17 @@
           "openalex": "https://openalex.org/W2544058667"
         },
         {
-          "doi": "10.2134/agronj2015.0540",
-          "url": "https://doi.org/10.2134/agronj2015.0540",
-          "title": "On‐Farm Yield Gains with Stress‐Tolerant Maize in Eastern and Southern Africa",
+          "doi": "10.2135/cropsci2016.09.0754",
+          "url": "https://doi.org/10.2135/cropsci2016.09.0754",
+          "title": "Genetic Diversity among Selected Elite CIMMYT Maize Hybrids in East and Southern Africa",
           "year": 2017,
-          "venue": "Agronomy Journal",
-          "cited_by": 112,
-          "term_overlap": 4,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/agronj2015.0540",
+          "venue": "Crop Science",
+          "cited_by": 23,
+          "term_overlap": 5,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.09.0754",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W2584254179"
+          "openalex": "https://openalex.org/W2747274235"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -2458,6 +2472,44 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "97500cc7aeac6992",
+      "type": "practice_absent",
+      "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
+        "https://www.drovers.com/news/tight-u-s-cattle-supplies-keep-beef-prices-high-through-2027"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "drovers.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
+      "development_title": "Tight cattle supplies reshape beef industry outlook",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Tight cattle supplies reshape beef industry outlook"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
       "id": "0a1683da082efd85",
       "type": "practice_absent",
       "title": "Projected Cattle Finishing Breakeven Prices for 2027 — Türkiye karşılığı bulunamadı",
@@ -3113,42 +3165,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "97500cc7aeac6992",
-      "type": "practice_absent",
-      "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook"
-      ],
-      "evidence_publishers": [
-        "beefmagazine.com"
-      ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": true,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
-      "development_title": "Tight cattle supplies reshape beef industry outlook",
-      "development_region": "Dünya",
-      "development_published": "2026-12-02",
-      "world_titles": [
-        "Tight cattle supplies reshape beef industry outlook"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07"
     },
     {
       "id": "9dcb740efc4c4697",
