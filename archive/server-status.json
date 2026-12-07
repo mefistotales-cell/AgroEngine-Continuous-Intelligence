@@ -1,0 +1,22 @@
+{
+  "exported_at": "20261207T213551Z",
+  "code_version": null,
+  "resources": {
+    "mem_total_mb": 3915,
+    "mem_available_mb": 3079,
+    "disk_free_gb": 71.3,
+    "load1": 0.99
+  },
+  "latest_run": {
+    "ts": "20261207T212124Z",
+    "status": "ok",
+    "failed": [],
+    "news_items": 1193
+  },
+  "recent_statuses": [
+    "ok",
+    "ok",
+    "ok"
+  ],
+  "synced_at": "20261207T213924Z"
+}
