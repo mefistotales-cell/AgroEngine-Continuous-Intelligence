@@ -47,7 +47,7 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md`. Depo koruma kurall
 
 Bağımsız taslak denetimi (`app/comparison/draft.py: independent_review`): taslağı yazan sağlayıcı dışındaki bir model, her iddiayı kanıta karşı denetler; sonuç ("uygun" / "düzeltilmeli" + sorunlar) taslak issue’sunda gösterilir, taslağı engellemez.
 
-`.github/workflows/backup.yml` + `scripts/backup_verify.py`: Bağımsız yedek; data dalı arşivi haftalık GitHub Releases’a (ayrı depolama, son 8 yedek) yüklenir, indirilir, sha256 ve tablo sayılarıyla geri yükleme doğrulanır. Sunucuya geçince Restic ile ek şifreli yedek eklenecek.
+`.github/workflows/backup.yml` + `scripts/backup_verify.py`: Bağımsız yedek; data dalı arşivi haftalık GitHub Releases’a (ayrı depolama, son 8 yedek) yüklenir, indirilir, sha256 ve tablo sayılarıyla geri yükleme doğrulanır. Sunucuya geçince Restic ile ek şifreli yedek eklenecek. Şifreleme: `BACKUP_PASSPHRASE` sırrı varsa yalnızca AES-256 (gpg) şifreli paket yüklenir; geri yükleme testi paketin şifreli olduğunu ve parolayla açıldığını doğrular. Parola yalnızca GitHub Secrets'ta ve editörün kendi kasasında tutulur; kaybolursa yedek açılamaz.
 
 `scripts/server/bootstrap.sh` + `.github/workflows/server-bootstrap.yml`: Ubuntu 24.04 sunucu kurulumu, yalnızca elle (check → harden → disable-password). Güncellemeler ve otomatik güvenlik güncellemesi, 2 GB swap, ufw (SSH portu önce açılır; 80, 443), fail2ban, Docker. Bağlantı yalnızca GitHub Secrets'taki anahtarla; şifre kapatma EVET onayı ister ve anahtarla yeniden bağlanarak doğrulanır.
 `app/economics.py`: Ekonomik analiz motoru; NBD, İVO, geri ödeme, Monte Carlo ve duyarlılık; girdiler kaynaklı ve "ölçülmüş/varsayım" işaretli; `decision.py` altı soruda kullanır. Ayrıntı: `docs/ECONOMICS.md`.
