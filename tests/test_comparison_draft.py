@@ -164,3 +164,12 @@ def test_router_exclude(monkeypatch):
     good = json.dumps({"seo_title": "T", "draft": "D"})
     r.route({}, {"gemini": lambda p: good, "groq": lambda p: good}, exclude=("gemini",))
     assert r.LAST_PROVIDER["name"] == "groq"
+
+
+def test_world_development_without_numeric_target_is_draftable():
+    from app.comparison.draft import draftable
+    from app.comparison.recommend import STATUS_NEEDS_TARGET, STATUS_WEAK
+    dev = {"type": "practice_absent"}
+    assert draftable({"status": STATUS_NEEDS_TARGET}, dev)
+    assert not draftable({"status": STATUS_NEEDS_TARGET}, {"type": "indicator_behind"})
+    assert not draftable({"status": STATUS_WEAK}, dev)
