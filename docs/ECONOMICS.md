@@ -1,0 +1,25 @@
+# Ekonomik analiz motoru (`app/economics.py`)
+
+Altı sorudan "Çiftçiye ne kazandırabilir?" ve "Yatırım maliyeti nedir?" sorularını kaynaklı girdilerle hesaplar. Bağımlılıksızdır (Python standart kütüphanesi), 4 GB sunucuda rahat çalışır.
+
+## Hesaplar
+- Yıllık net fayda = verim artışı × fiyat + maliyet tasarrufu − ek işletme gideri
+- Net bugünkü değer (NBD/NPV), iç verim oranı (İVO/IRR, ikiye bölme), basit ve iskontolu geri ödeme
+- Monte Carlo (üçgen dağılım, 5.000 çalışma, sabit tohum → tekrarlanabilir): NBD P10/P50/P90, NBD'nin pozitif olduğu senaryo payı
+- Tek değişkenli duyarlılık: hangi girdi sonucu en çok değiştiriyor
+
+## Girdi kuralları
+Her parametre `value`, `kind` ("ölçülmüş" ya da "varsayım") ve `source` (https) taşır; `low`/`high` verilirse belirsizliğe girer. Para birimi TRY/USD/EUR, birim zorunlu. Kaynaksız girdi reddedilir. Çıktılar "hesaplanan" olarak işaretlenir; Monte Carlo sonucu "varsayım aralıklarına dayalı, gerçek olasılık değildir" notu taşır.
+
+## Kullanım
+`config/scenario_assumptions.json` içinde eksik kimliği altında `"economics": {...}` girilir:
+
+```json
+{"<eksik-id>": {"economics": {"name": "Damla sulama, mısır", "currency": "TRY", "unit": "da", "period": "2026",
+  "params": {"capex": {"value": 0, "kind": "ölçülmüş", "source": "https://..."},
+             "years": {"value": 10, "kind": "varsayım", "source": "https://..."},
+             "discount_rate": {"value": 0.25, "kind": "varsayım", "source": "https://..."},
+             "yield_gain": {"value": 0, "low": 0, "high": 0, "kind": "varsayım", "source": "https://..."},
+             "price": {"value": 0, "kind": "ölçülmüş", "source": "https://..."}}}}}
+```
+Değerler kaynaklardan girilir; örnekteki sıfırlar yer tutucudur.
