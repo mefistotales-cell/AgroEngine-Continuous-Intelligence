@@ -10,7 +10,7 @@
 | policy | Sayısal kıyas ve senaryolar; V9 entegrasyonu PR B/D |
 | model_draft / seo_preview | Taslak ve SEO; V9 entegrasyonu PR E |
 | comparison.match | PR A: aynı konu ve ürün/hayvan için Türkiye karşılığı arama |
-| comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı |
+| comparison.indicators | PR B: gösterge kataloğu, katı karşılaştırma, sürümlü gözlem kaydı; elle doğrulanmış ve FAOSTAT gözlemleri her çalışmada data dalı arşivine (`indicator_observations`) eklenir, eski sürümler silinmez |
 | comparison.faostat | FAOSTAT'tan Türkiye ve Akdeniz ülkeleri verim gözlemleri (dönüştürmeden); erişilemezse "unavailable" |
 | comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok |
 | comparison.decision | Karar destek: altı soru (neden uygulanmıyor, çiftçi kazancı, yatırım ve geri ödeme, sorumlu kurumlar, Çukurova pilotu, belirsizlik düzeyi); kanıtsız soruya "kanıt gerekli"; sayısal olasılık uydurmaz |
