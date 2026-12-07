@@ -45,6 +45,12 @@ def render(registry, cards, day):
                      ", ".join(g.get("evidence_publishers") or []), g.get("first_seen", "—"),
                      card.get("status", "kart yok"), answered, missing]
             lines.append("| " + " | ".join(c.replace("|", "/").replace("\n", " ") for c in cells) + " |")
+    with_tr = [g for g in top if g.get("possible_turkey_counterparts")]
+    if with_tr:
+        lines += ["", "**Olası Türkiye karşılıkları** (sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler):"]
+        for g in with_tr:
+            links = ", ".join(f"[{c['domain']}]({c['url']})" for c in g["possible_turkey_counterparts"])
+            lines.append(f"- {g['title'].replace('|', '/')}: {links}")
     total = len([g for g in registry.get("gaps", []) if g.get("status") == "open"])
     closed = len([g for g in registry.get("gaps", []) if g.get("status") == "closed"])
     lines += ["", f"- Açık eksik: {total}", f"- Kapanmış eksik: {closed}", f"- Rapor tarihi: {day}"]

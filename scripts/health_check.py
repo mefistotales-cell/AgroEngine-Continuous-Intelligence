@@ -55,6 +55,30 @@ def evaluate(runs, data_commit_time, now):
     return problems
 
 
+MAX_SERVER_SILENCE_H = 9  # 4 saatlik döngü + bir kaçırma payı
+MAX_SYNC_AGE_H = 6        # paket 2 saatte bir okunur
+
+
+def stamp_hours(ts, now):
+    return (now - datetime.strptime(ts, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+
+
+def server_problems(status, now):
+    """Sunucu: son çalışma çok eskiyse, paket okunamıyorsa ya da son iki çalışma 'degraded' ise sorun."""
+    if not status:
+        return []
+    out = []
+    latest = status.get("latest_run") or {}
+    if status.get("synced_at") and stamp_hours(status["synced_at"], now) > MAX_SYNC_AGE_H:
+        out.append(f"Sunucu paketi {stamp_hours(status['synced_at'], now):.0f} saattir okunamıyor (server-sync.yml).")
+    if latest.get("ts") and stamp_hours(latest["ts"], now) > MAX_SERVER_SILENCE_H:
+        out.append(f"Sunucu {stamp_hours(latest['ts'], now):.0f} saattir çalışma bildirmedi (beklenen en çok {MAX_SERVER_SILENCE_H} saat).")
+    recent = status.get("recent_statuses") or []
+    if len(recent) >= 2 and recent[-2:] == ["degraded", "degraded"]:
+        out.append("Sunucunun son iki çalışması 'degraded': başarısız adımlar " + ", ".join(latest.get("failed") or []) + ".")
+    return out
+
+
 class GitHub:
     def __init__(self, token, repo):
         if repo != REPO or not token:
@@ -86,6 +110,14 @@ class GitHub:
         """data dalındaki bekleyen analiz özeti; yoksa None (kuyruk henüz kurulmadı)."""
         try:
             data = self.request("GET", "/contents/archive/analysis-queue.json?ref=data")
+        except urllib.error.HTTPError:
+            return None
+        return json.loads(base64.b64decode(data["content"]))
+
+    def server_status(self):
+        """Sunucunun son paketi (data: archive/server-status.json); yoksa None (eşitleme henüz kurulmadı)."""
+        try:
+            data = self.request("GET", "/contents/archive/server-status.json?ref=data")
         except urllib.error.HTTPError:
             return None
         return json.loads(base64.b64decode(data["content"]))
@@ -129,6 +161,7 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from app.analysis_queue import problems as queue_problems
     problems += queue_problems(api.queue_report() or {})
+    problems += server_problems(api.server_status(), now)
     run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}"
     action = report(api, problems, now, run_url)
     print(json.dumps({"problems": problems, "action": action}, ensure_ascii=False))
