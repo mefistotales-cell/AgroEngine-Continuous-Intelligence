@@ -344,3 +344,38 @@ def test_queue_retries_only_review_when_reviewer_was_down(tmp_path, monkeypatch)
     # Tek sağlayıcı (denetçi yok) kesinti sayılmaz: taslak denetimsiz olarak editöre gider.
     assert not d.review_waits({"independent_review": {"verdict": "yapılamadı",
                                                       "reason": "RuntimeError: Model credentials or model ID not configured"}})
+
+
+def test_editor_correction_redrafts_and_reaches_new_issue(tmp_path):
+    """Y1: editör 'düzelt' derse saklanan taslak kullanılmaz; düzeltme brife girer, yeni parmak iziyle yeniden yazılır."""
+    from app.analysis_queue import Queue
+    from app.comparison.draft_issues import fingerprint, plan
+    gap, reviewed = _setup_run(tmp_path)
+    q, calls = Queue(), []
+    provider = lambda p: calls.append(p) or good_draft(p)
+    run(tmp_path, reviewed, provider=provider, queue=q)
+    first = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
+    old_key = fingerprint(first["brief"])
+    (tmp_path / "editor-feedback.json").write_text(json.dumps({"feedback": [
+        {"gap_id": gap["id"], "draft_key": old_key, "issue": 12, "kind": "correction", "text": "Çukurova örneğini genişlet",
+         "at": "2026-12-08T10:00:00Z", "by": "editor"},
+        {"gap_id": "baska", "kind": "approved", "text": ""}]}))
+    run(tmp_path, reviewed, provider=provider, queue=q)
+    assert len(calls) == 2 and calls[1]["brief"]["editor_corrections"][0]["text"] == "Çukurova örneğini genişlet"
+    second = json.loads((tmp_path / "drafts" / f"{gap['id']}.json").read_text())
+    assert fingerprint(second["brief"]) != old_key
+    old_issue = {"number": 12, "state": "open", "body": f"<!-- agroengine-draft gap={gap['id']} key={old_key} -->"}
+    actions = plan([second], [old_issue])
+    assert ("close", 12) in actions and actions[-1][0] == "create" and "Uygulanan editör düzeltmeleri" in actions[-1][2]
+    run(tmp_path, reviewed, provider=provider, queue=q)
+    assert len(calls) == 2  # aynı düzeltmeyle yeniden yazılmaz
+
+
+def test_fingerprint_unchanged_without_corrections():
+    """Düzeltmesi olmayan taslakların parmak izi değişmez (mevcut issue'lar yeniden açılmaz)."""
+    import hashlib
+    from app.comparison.draft_issues import fingerprint
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    basis = {k: b.get(k) for k in ("facts", "recommendation", "required_sources", "seo_phrase", "outline")}
+    assert fingerprint(b) == hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]

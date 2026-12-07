@@ -11,6 +11,7 @@ on:
       - 'config/indicator_observations.json'
       - 'app/comparison/faostat.py'
       - 'app/analysis_queue.py'
+      - 'app/server_sync.py'
       - 'app/pdf_tables.py'
       - 'app/comparison/science.py'
       - 'app/comparison/events.py'
@@ -184,6 +185,8 @@ jobs:
           python -m app.comparison.faostat pilot-output --years 2022,2023
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
+          # Sunucunun bulduğu olası Türkiye karşılıkları (hazineden; kanıt değil) açık eksiklere eklenir.
+          python -m app.server_sync attach pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
           # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
@@ -300,6 +303,7 @@ jobs:
                   c.execute("INSERT OR IGNORE INTO indicator_observations SELECT * FROM incoming.indicator_observations")
               # Bekleyen analiz kuyruğu: görev durumu değişir (bekliyor → tamamlandı), bu yüzden en son çalışmanın
               # satırı geçerlidir (INSERT OR REPLACE). Gelen arşiv data dalından geri yüklenip güncellendiği için eskisini içerir.
+              # Sunucu tabloları (server_runs, turkey_candidates) yalnızca server-sync.yml ile yazılır; burada dokunulmaz.
               if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='analysis_queue'").fetchone()[0]:
                   from app.analysis_queue import DDL as QUEUE_DDL, COLUMNS as QUEUE_COLUMNS
                   c.execute(QUEUE_DDL)
