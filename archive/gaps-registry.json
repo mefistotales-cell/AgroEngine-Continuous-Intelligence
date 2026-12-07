@@ -927,6 +927,7 @@
         "https://blogs.ifas.ufl.edu/jacksonco/2026/12/03/northwest-florida-beef-cattle-conference-trade-show-wednesday-february-10-2027/",
         "https://blogs.ifas.ufl.edu/waltonco/2026/12/02/parasite-control-in-beef-cattle/",
         "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
+        "https://www.beefcentral.com/news/us-feed-cattle-carcase-weights-reach-historic-1000lb-milestone-is-australia-following-suit/",
         "https://www.beefmagazine.com/farm-business-management/tight-cattle-supplies-reshape-beef-industry-outlook",
         "https://www.beefmagazine.com/market-news/cattle-markets-push-higher-despite-stock-market-turmoil",
         "https://www.beefmagazine.com/market-news/feedlot-flows-and-cattle-trade",
@@ -934,12 +935,13 @@
         "https://www.farmprogress.com/conservation-and-sustainability/iowa-farmers-morph-muddy-mess-into-reliable-cattle-water-source"
       ],
       "evidence_publishers": [
+        "beefcentral.com",
         "beefmagazine.com",
         "farmprogress.com",
         "illinois.edu",
         "ufl.edu"
       ],
-      "evidence_domains": 4,
+      "evidence_domains": 5,
       "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
@@ -1015,6 +1017,38 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "42220418ac9fa894",
+      "type": "practice_absent",
+      "title": "Dünyada feed konusunda dairy gelişmesi; Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.web-agri.fr/prix-du-lait/article/906677/lait-bio-la-secheresse-a-fait-decrocher-la-collecte-le-prix-creuse-l-ecart"
+      ],
+      "evidence_publishers": [
+        "web-agri.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "world_titles": [
+        "Lait bio : la sécheresse a fait décrocher la collecte, le prix creuse l'écart"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
     },
     {
@@ -1317,7 +1351,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 18,
+    "practice_absent": 19,
     "indicator_behind": 6,
     "data_missing": 1
   },
