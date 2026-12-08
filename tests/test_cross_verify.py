@@ -132,6 +132,8 @@ def test_pdf_candidate_values_verified_against_fao_but_not_estimates(tmp_path):
     src = "https://arastirma.tarimorman.gov.tr/tepge/r.pdf"
     db.execute(v, [src, "crop_yield", "wheat", "Türkiye", "2022/23", "320", "aday", "s1", False, "t", "t", "kg/da"])
     db.execute(v, [src, "crop_yield", "wheat", "Türkiye", "2023/24", "310", "aday", "s2", True, "t", "t", "kg/da"])  # tahmin
+    # FAO 2023 ile birebir uyuşan ama elle girilmiş gözlemle 'uyuşmuyor' değer: editör kontrolüne kadar girmez
+    db.execute(v, [src + "?x", "crop_yield", "wheat", "Türkiye", "2023/24", "310", "uyuşmuyor", "s3", False, "t", "t", "kg/da"])
     out = cv.verify(cv.collect(db))
     db.close()
     assert [(r["period"], r["status"], r["evidence_kind"]) for r in out] == [("2022", "doğrulandı", "aktarım tutarlılığı")]

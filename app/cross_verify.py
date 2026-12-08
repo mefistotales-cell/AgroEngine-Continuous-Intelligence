@@ -127,11 +127,12 @@ def collect(db):
     if "indicator_verifications" in names:
         cols = {r[0] for r in db.execute("DESCRIBE indicator_verifications").fetchall()}
         unit = "unit" if "unit" in cols else "NULL"
-        # Resmî rapor tablosundan okunan değer (PDF; kaynak ve tablo yeriyle) yayıncısının değeridir: elle girilmiş gözlemle
-        # eşleşmese de ikinci yayıncıyla karşılaştırılır. Tahmin (ör. "2024/25 (t)") karşılaştırılmaz.
+        # Resmî rapor tablosundan okunan değer (PDF; kaynak ve tablo yeriyle) yayıncısının değeridir: elle girilmiş gözlem
+        # yoksa (aday) ikinci yayıncıyla karşılaştırılır. Elle girilmiş gözlemle 'uyuşmuyor' olan değer editör kontrolüne
+        # kadar girmez. Tahmin (ör. "2024/25 (t)") karşılaştırılmaz.
         est = "coalesce(estimate, false) = false" if "estimate" in cols else "true"
         for row in db.execute(f"SELECT DISTINCT metric, subject, region, period, {unit}, value, source FROM indicator_verifications "
-                              f"WHERE status IN ('doğrulandı', 'aday', 'uyuşmuyor') AND {est}").fetchall():
+                              f"WHERE status IN ('doğrulandı', 'aday') AND {est}").fetchall():
             metric, subject, region, period, u, value, source = row
             # PDF doğrulaması birimi gözlemden alır: aynı ölçünün gözlemindeki birim kullanılır
             add("indicator", metric, subject, region, period, u or _unit_of_observation(db, names, metric, subject, region, period),
