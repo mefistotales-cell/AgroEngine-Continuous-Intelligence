@@ -1,17 +1,17 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 8500,
-    "künye": 80,
-    "doğrulandı": 2,
-    "editör onaylı": 18
+    "aday": 8577,
+    "künye": 83,
+    "doğrulandı": 38,
+    "editör onaylı": 23
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2957,
-      "künye": 80,
+      "aday": 3024,
+      "künye": 83,
       "doğrulandı": 0,
-      "editör onaylı": 12
+      "editör onaylı": 17
     },
     "indicator_verifications": {
       "aday": 3,
@@ -31,15 +31,15 @@
     "cross_verifications": {
       "aday": 0,
       "künye": 0,
-      "doğrulandı": 0,
+      "doğrulandı": 36,
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 286
+      "aday": 296
     }
   },
   "metrics": {
-    "scientific_publications": 85,
+    "scientific_publications": 88,
     "technology_records": 0,
     "indicator_countries": 8,
     "cost_products": 9,
@@ -47,7 +47,7 @@
     "cost_products_candidate": 9,
     "cost_products_approved": 0,
     "cost_products_historical": 0,
-    "comparisons": 80,
+    "comparisons": 81,
     "tuik_series": {
       "auto": 169335,
       "dairy": 86,
@@ -60,29 +60,132 @@
       "Hatay": 9276,
       "Mersin": 8850
     },
-    "conflicts": 2,
-    "cross_verified": 0,
-    "cross_transfer": 409,
+    "conflicts": 103,
+    "cross_verified": 36,
+    "cross_transfer": 393,
     "feasibility_studies": 1,
     "active_sources": 116,
-    "cycle_success_rate": 91.7,
-    "_cycles": 12,
+    "cycle_success_rate": 92.3,
+    "_cycles": 13,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
-    "duplicate_rate": 0.36,
-    "verified_records": 20
+    "duplicate_rate": 0.54,
+    "verified_records": 61,
+    "a2_independent_verified": 36,
+    "a1_consistent_records": 12747,
+    "a1_review": {
+      "sıçrama işaretli": 489,
+      "tutarlılık testinden kaldı": 1726
+    },
+    "a1_cell_coverage_pct": 25.5,
+    "a1_province_coverage_pct": 0.0,
+    "a1_product_coverage_pct": 17.4,
+    "a1_coverage": {
+      "yıllar": "2015–2025",
+      "ürün_listesi": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
+      "hücre": {
+        "üretimi_olan": 603,
+        "kapsanan": 154,
+        "yüzde": 25.5
+      },
+      "il": {
+        "verisi_olan": 3,
+        "tam_kapsanan": 0,
+        "yüzde_81": 0.0
+      },
+      "ürün": {
+        "verisi_olan": 20,
+        "tam_kapsanan": 4,
+        "toplam": 23,
+        "yüzde": 17.4
+      },
+      "il_başına": {
+        "Adana": 22.8,
+        "Hatay": 24.6,
+        "Mersin": 29.3
+      },
+      "ürün_başına": {
+        "arpa": 0.0,
+        "ayçiçeği": 0.0,
+        "biber": 0.0,
+        "buğday": 0.0,
+        "domates": 0.0,
+        "fındık": 13.3,
+        "karpuz": 0.0,
+        "kavun": 0.0,
+        "kuru soğan": 0.0,
+        "mısır": 0.0,
+        "nar": 100.0,
+        "narenciye": 6.1,
+        "pamuk": 0.0,
+        "patates": 100.0,
+        "soya": 93.8,
+        "yerfıstığı": 100.0,
+        "zeytin": 6.1,
+        "çeltik": 100.0,
+        "üzüm": 6.1,
+        "şeker pancarı": 0.0
+      }
+    },
+    "a2_tolerances": {
+      "varsayılan": 1.0,
+      "usda.gov": 5.0
+    },
+    "b_approved_drafts_week": 7
   },
   "targets": [
     {
-      "id": "verified_records",
-      "name": "Doğrulanmış benzersiz bilgi kaydı",
-      "value": 20,
-      "target": 5000,
+      "id": "a2_independent_verified",
+      "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
+      "value": 36,
+      "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 161,
-      "percent_of_target": 0.4,
+      "expected_by_now": 10,
+      "percent_of_target": 12.0,
+      "status": "yolunda"
+    },
+    {
+      "id": "a1_cell_coverage_pct",
+      "name": "A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
+      "value": 25.5,
+      "target": 100,
+      "due": "2027-01-07",
+      "status": "geride"
+    },
+    {
+      "id": "a1_province_coverage_pct",
+      "name": "A1 kapsam: 81 ilin tam kapsanan yüzdesi",
+      "value": 0.0,
+      "target": 100,
+      "due": "2027-01-07",
+      "status": "geride"
+    },
+    {
+      "id": "a1_product_coverage_pct",
+      "name": "A1 kapsam: 23 ürünün tam kapsanan yüzdesi",
+      "value": 17.4,
+      "target": 100,
+      "due": "2027-01-07",
+      "status": "geride"
+    },
+    {
+      "id": "b_approved_drafts_week",
+      "name": "B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok)",
+      "value": 7,
+      "target": 10,
+      "due": "2027-01-07",
+      "status": "geride"
+    },
+    {
+      "id": "verified_records",
+      "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
+      "value": 61,
+      "target": 25000,
+      "due": "2027-03-07",
+      "expected_by_now": 278,
+      "percent_of_target": 0.2,
       "status": "geride"
     },
     {
@@ -98,11 +201,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 85,
+      "value": 88,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 8.5,
+      "percent_of_target": 8.8,
       "status": "yolunda"
     },
     {
@@ -118,11 +221,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 80,
+      "value": 81,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 80.0,
+      "percent_of_target": 81.0,
       "status": "yolunda"
     },
     {
@@ -158,7 +261,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 91.7,
+      "value": 92.3,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -182,7 +285,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.36,
+      "value": 0.54,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"
