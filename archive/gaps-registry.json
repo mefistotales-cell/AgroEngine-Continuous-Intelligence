@@ -1140,7 +1140,11 @@
           "period": "2022/23",
           "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
           "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2022/23 sütunu",
-          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"
+          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular",
+          "pdf_check": {
+            "status": "doğrulandı",
+            "last_checked": "2026-12-08T04:37+00:00"
+          }
         },
         {
           "value": "322",
@@ -1148,7 +1152,11 @@
           "period": "2023/24",
           "source": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
           "source_record": "Türkiye buğday verileri tablosu, Verim/Yield (kg/da), 2023/24 sütunu",
-          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular"
+          "note": "Ulusal kaynak; birim ve dönem farklı olabilir, tutarlılığı editör doğrular",
+          "pdf_check": {
+            "status": "doğrulandı",
+            "last_checked": "2026-12-08T04:37+00:00"
+          }
         }
       ],
       "comparisons": [
@@ -1226,7 +1234,8 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-08",
+      "turkey_pdf_check": "doğrulandı"
     },
     {
       "id": "67b967853778f7f6",
@@ -4513,6 +4522,77 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "b99deccf791768ca",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/age.2016.4",
+        "https://doi.org/10.3390/su131810420",
+        "https://www.web-agri.fr/vaches-allaitantes-pmtva/article/906924/la-secheresse-2026-genere-jusqu-a-800-de-surcout-par-ugb-dans-les-elevages-bovin"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "web-agri.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.web-agri.fr/vaches-allaitantes-pmtva/article/906924/la-secheresse-2026-genere-jusqu-a-800-de-surcout-par-ugb-dans-les-elevages-bovin",
+      "development_title": "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/age.2016.4",
+          "url": "https://doi.org/10.1017/age.2016.4",
+          "title": "Dynamic Effects of Drought on the U.S. Beef Supply Chain",
+          "year": 2016,
+          "venue": "Agricultural and Resource Economics Review",
+          "cited_by": 34,
+          "term_overlap": 2,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BBA774D67C3D20B768D076FDDFD6659D/S2372261416000047a.pdf/div-class-title-dynamic-effects-of-drought-on-the-u-s-beef-supply-chain-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2555806411"
+        },
+        {
+          "doi": "10.3390/su131810420",
+          "url": "https://doi.org/10.3390/su131810420",
+          "title": "Beef Cattle Price and Production Patterns in Relation to Drought in New Mexico",
+          "year": 2021,
+          "venue": "Sustainability",
+          "cited_by": 2,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/13/18/10420/pdf?version=1632463876",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3201016420"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "eda95a081263c826",
       "type": "practice_absent",
       "title": "What is the value of Quality Assurance for the pig and poultry sectors? — Türkiye karşılığı bulunamadı",
@@ -5558,77 +5638,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-08"
-    },
-    {
-      "id": "b99deccf791768ca",
-      "agrovoc": [
-        "c_1391"
-      ],
-      "type": "practice_absent",
-      "title": "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande — Türkiye karşılığı bulunamadı",
-      "topic": "feed",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.1017/age.2016.4",
-        "https://doi.org/10.3390/su131810420",
-        "https://www.web-agri.fr/vaches-allaitantes-pmtva/article/906924/la-secheresse-2026-genere-jusqu-a-800-de-surcout-par-ugb-dans-les-elevages-bovin"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "web-agri.fr"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.web-agri.fr/vaches-allaitantes-pmtva/article/906924/la-secheresse-2026-genere-jusqu-a-800-de-surcout-par-ugb-dans-les-elevages-bovin",
-      "development_title": "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "La sécheresse 2026 génère jusqu’à 800 € de surcoût par UGB dans les élevages bovin viande"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.1017/age.2016.4",
-          "url": "https://doi.org/10.1017/age.2016.4",
-          "title": "Dynamic Effects of Drought on the U.S. Beef Supply Chain",
-          "year": 2016,
-          "venue": "Agricultural and Resource Economics Review",
-          "cited_by": 34,
-          "term_overlap": 2,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BBA774D67C3D20B768D076FDDFD6659D/S2372261416000047a.pdf/div-class-title-dynamic-effects-of-drought-on-the-u-s-beef-supply-chain-div.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2555806411"
-        },
-        {
-          "doi": "10.3390/su131810420",
-          "url": "https://doi.org/10.3390/su131810420",
-          "title": "Beef Cattle Price and Production Patterns in Relation to Drought in New Mexico",
-          "year": 2021,
-          "venue": "Sustainability",
-          "cited_by": 2,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2071-1050/13/18/10420/pdf?version=1632463876",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3201016420"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "bbb29b6a03f3c072",
