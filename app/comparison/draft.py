@@ -9,6 +9,7 @@ Kapılar:
     eksiğin kanıtlarından en az iki yayıncıyı kapsamalıdır.
   - Taslaktaki her sayı brifte ya da kaynak alıntılarında geçmelidir; geçmiyorsa taslak reddedilir.
   - Taslak, brifteki bölüm başlıklarının hepsini ve en az bir kaynak atfını ([1] gibi) içermelidir.
+  - Yedi iklim bölgesinden birinin adı geçen her cümlede kendi [n] atfı bulunmalıdır; bölümdeki başka bir atıf yetmez.
   - Taslakta başka alfabe harfi (Çince, Kiril, Arap vb.) bulunamaz; kaynak alıntısında aynen geçen dizi hariç.
 """
 import argparse
@@ -47,7 +48,8 @@ MIN_DRAFT_CHARS = 6000
 # Türkiye geneli değerlendirme iklim bölgelerine göre yapılır, ama yalnızca kaynak varsa. Editör kararı (8 Aralık
 # 2026): "en az 4 bölge yaz" zorunluluğu kaynak olmadığında modeli bölge uygunluk tablosu uydurmaya itiyordu (#122,
 # #123, #124, #143, #150). Kural artık: kaynak varsa bölge değerlendirmesi atıfla yapılır; yoksa "kaynak bulunamadı"
-# yazılır. Yapay zekâ bilgi üretmez.
+# yazılır. Bölge adı geçen her cümlede kendi [n] atfı aranır; bölümün başka cümlesindeki atıf yetmez.
+# Yapay zekâ bilgi üretmez.
 REGIONS = ("Akdeniz", "Ege", "Marmara", "Karadeniz", "İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu")
 MIN_REGIONS = 4
 NO_SOURCE = "kaynak bulunamadı"
@@ -110,14 +112,15 @@ def brief(card, gap):
                             f"gerektiğini ve nereden/nasıl toplanacağını (kurum, veri seti, saha denemesi) belirt."),
         "turkey_rule": (f"'{TURKEY}' bölümünde Türkiye'deki durumu yalnızca kaynaklara dayanarak yaz. Kaynak ya da "
                         f"brief.facts iklim bölgelerine ({', '.join(REGIONS)}) göre uygunluk bilgisi veriyorsa bölge "
-                        f"değerlendirmesini atıfla ([n]) yap; vermiyorsa bölge tablosu, bölge uygunluğu ya da öncelik "
+                        f"adı geçen her cümleye kendi [n] atfını koy (aynı bölümdeki başka cümlenin atfı yetmez); "
+                        f"vermiyorsa bölge tablosu, bölge uygunluğu ya da öncelik "
                         f"sırası yazma, '{NO_SOURCE.capitalize()}' de. Çukurova için de aynı kural geçerli: üretici yapısı, "
                         f"işletme büyüklüğü, ekim nöbeti, mevzuat, girdi, pazar ve finansman yalnızca kaynak varsa yazılır, "
                         f"yoksa '{NO_SOURCE}' denir. Ardından gereken veriyi (TÜİK, MGM iklim verisi, Bakanlık, TAGEM, "
                         f"ziraat odaları) belirt."),
         "expected_rule": (f"'{EXPECTED}' bölümünde uygulama Türkiye'de yapılırsa ne olacağını ayrıntılı ve somut yaz: "
                           f"çiftçiye (verim, maliyet, gelir, iş yükü, risk), iklim bölgelerine (hangi bölgede fayda büyük, "
-                          f"hangisinde sınırlı ve neden) ve ülkeye "
+                          f"hangisinde sınırlı ve neden; bölge adı geçen her cümlede [n] atfı) ve ülkeye "
                           f"(üretim, ithalat, su, iklim, istihdam) faydaları ve olası olumsuz etkileri. Her beklenen sonucu "
                           f"'senaryo:' ile başlat; dünyadaki örnekte ölçülen sonucu kaynağıyla ver ve Türkiye'de hangi "
                           f"koşulda benzer sonuç beklenebileceğini yaz. Bölgeye ya da Çukurova'ya özgü sonuç için kaynak "
@@ -198,6 +201,23 @@ def named_regions(text):
     return [r for r in REGIONS if r.lower() in text]
 
 
+def sentences(text):
+    """Cümleler. Satır sonu böler; sayı içindeki nokta (3.482) bölmez."""
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+|\n+", text or "") if part.strip()]
+
+
+def uncited_region_sentences(text):
+    """İklim bölgesi adı geçen ama kendi [n] atfı olmayan cümleler. Aynı cümle bir kez döner."""
+    seen, missing = set(), []
+    for sentence in sentences(text):
+        low = sentence.lower()
+        if not named_regions(low) or re.search(r"\[\d+\]", sentence) or low in seen:
+            continue
+        seen.add(low)
+        missing.append(sentence)
+    return missing
+
+
 def section(draft, heading, outline):
     """Taslaktaki bir bölümün metni: başlıktan sonraki ilk anahat başlığına kadar."""
     flat = draft.replace("’", "'")
@@ -234,8 +254,6 @@ def check_draft(result, brief_doc, evidence):
         if has_turkey and len(named) < MIN_REGIONS and NO_SOURCE not in turkey:
             problems.append(f"Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok ({len(named)} bölge) ve "
                             f"'{NO_SOURCE}' de yazılmamış")
-        if len(named) >= 2 and not re.search(r"\[\d+\]", turkey):
-            problems.append(f"Türkiye uyarlaması: {len(named)} bölge değerlendirilmiş ama atıf yok (kaynaksız bölge değerlendirmesi)")
         if "çukurova" not in flat.lower():
             problems.append("Çukurova üzerinden somut örnek yok")
     expected = section(draft, EXPECTED, brief_doc["outline"])
@@ -272,6 +290,11 @@ def check_draft(result, brief_doc, evidence):
     required = brief_doc["seo_required"].lower()
     if required not in result.get("seo_title", "").lower():
         problems.append(f"SEO başlığı ana sözcüğü içermiyor: {brief_doc['seo_required']}")
+    # Bölümde herhangi bir [n] yetmez: bölge adı geçen her cümlenin kendi atfı olur (taslağın tamamı).
+    missing_cite = uncited_region_sentences(draft)
+    if missing_cite:
+        sample = " | ".join(s[:140] for s in missing_cite[:2])
+        problems.append("Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): " + sample)
     return problems
 
 
