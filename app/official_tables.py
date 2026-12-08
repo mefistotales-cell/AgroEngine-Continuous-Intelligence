@@ -157,7 +157,18 @@ def main(argv=None):
     m.add_argument("files", nargs="+")
     st = sub.add_parser("store-medas")
     st.add_argument("--archive", required=True)
+    rm = sub.add_parser("medas-reminder")
+    rm.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "medas-reminder":
+        body = medas_reminder()
+        print(body)
+        if a.apply:
+            import os
+            from app.pdf_tables import GitHub
+            print({"issue": medas_issue(GitHub(os.environ.get("GH_TOKEN"), os.environ["GITHUB_REPOSITORY"]), body,
+                                        date.today().strftime("%Y-%m"))})
+        return
     if a.cmd == "import":
         import_files(a.files)
     elif a.cmd == "import-medas":
@@ -320,6 +331,54 @@ def store_medas(archive):
         db.execute("COMMIT")
     print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": len(rows), "files": len(shas)}, ensure_ascii=False))
     return len(rows)
+
+
+MEDAS_LABEL, MEDAS_TITLE = "medas-aylik", "MEDAS aylık indirme"
+
+
+def medas_reminder(today=None, robots=None):
+    """Aylık hatırlatma metni: son içe aktarma, robots durumu, indirilecek tablolar. robots(url) → Rules (test için)."""
+    from app import robots_gate
+    today = today or date.today()
+    _, manifest = _medas_load()
+    last = max((f["imported"] for f in manifest["files"]), default="hiç")
+    rules = robots("https://biruni.tuik.gov.tr/medas/") if robots else robots_gate.rules_for(
+        "https://biruni.tuik.gov.tr/medas/", lambda u: _robots_fetch(u))
+    auto = rules.can_fetch("AgroEngineResearch", "https://biruni.tuik.gov.tr/medas/")
+    lines = [f"Ay: {today:%Y-%m}. Son MEDAS içe aktarma: **{last}**.", "",
+             f"MEDAS robots.txt durumu: {rules.reason} → otomatik bağlantı {'mümkün olabilir, yeniden değerlendirilsin' if auto else 'yok'}.",
+             "", "Bu ay indirilecek tablolar (Adana-1, Hatay-31, Mersin-33; tüm yıllar; Excel):", ""]
+    for f in manifest["files"] or [{"group": g} for g in ("Tahıllar Ve Diğer Bitkisel Ürünler", "Sebzeler",
+                                                             "Meyveler Içecek Ve Baharat Bitkileri")]:
+        lines.append(f"- [ ] {f['group']}" + (f" (son dosya: `{f['file']}`, {f['years'][0]}–{f['years'][1]})" if f.get("file") else ""))
+    lines += ["", "Adres: https://biruni.tuik.gov.tr/medas/ → Tarım → Bitkisel Üretim → il bazında. Dosyaları Claude'a gönder; "
+              "`python -m app.official_tables import-medas <dosyalar>` ile içe aktarılır. Değişmeyen dosya yeniden yazılmaz.",
+              "", "İçe aktarılınca bu issue'yu kapat; gelecek ay yenisi açılır."]
+    return "\n".join(lines) + "\n"
+
+
+def _robots_fetch(url):
+    from app import tls
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "AgroEngineResearch"})
+    with tls.urlopen(req, timeout=30) as r:
+        return r.read(200_000)
+
+
+def medas_issue(api, body, month):
+    """Ayda bir issue: bu ayın başlığıyla açık issue varsa gövdesi güncellenir, yoksa açılır."""
+    title = f"{MEDAS_TITLE}: {month}"
+    open_ = [i for i in api.request("GET", f"/issues?state=all&labels={MEDAS_LABEL}&per_page=20") if "pull_request" not in i]
+    same = next((i for i in open_ if i["title"] == title), None)
+    if same:
+        if same.get("state") == "open" and same.get("body") != body:
+            api.request("PATCH", f"/issues/{same['number']}", {"body": body})
+        return same["number"]
+    try:
+        api.request("GET", "/labels/" + MEDAS_LABEL)
+    except Exception:
+        api.request("POST", "/labels", {"name": MEDAS_LABEL, "color": "0e8a16", "description": "MEDAS il tablolarının aylık indirmesi"})
+    return api.request("POST", "/issues", {"title": title, "body": body, "labels": [MEDAS_LABEL]})["number"]
 
 
 if __name__ == "__main__":

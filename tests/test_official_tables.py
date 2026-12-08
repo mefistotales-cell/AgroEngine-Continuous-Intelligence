@@ -122,3 +122,32 @@ def test_medas_store_idempotent(tmp_path):
     a = tmp_path / "a.duckdb"
     n = ot.store_medas(a)
     assert n > 20000 and ot.store_medas(a) == 0  # değişmediyse yazılmaz
+
+
+def test_medas_monthly_reminder_and_issue():
+    from datetime import date as d
+    from app import robots_gate
+    body = ot.medas_reminder(today=d(2027, 1, 2), robots=lambda u: robots_gate.evaluate(503))
+    assert "Ay: 2027-01" in body and "otomatik bağlantı yok" in body and "- [ ] Sebzeler" in body
+    assert "2004–2025" in body or "2004" in body
+
+    class Api:
+        def __init__(self):
+            self.calls = []
+
+        def request(self, m, path, payload=None):
+            self.calls.append((m, path, payload))
+            if path.startswith("/issues?"):
+                return [{"number": 5, "title": "MEDAS aylık indirme: 2027-01", "state": "closed", "body": "x"}]
+            return {"number": 6}
+    api = Api()
+    assert ot.medas_issue(api, body, "2027-01") == 5 and not any(c[0] == "POST" for c in api.calls)  # bu ay kapatıldıysa yeniden açılmaz
+    assert ot.medas_issue(api, body, "2027-02") == 6
+
+
+def test_medas_workflow_monthly():
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/medas-monthly.yml").read_text(encoding="utf-8"))
+    on = wf.get("on", wf.get(True))
+    assert on["schedule"][0]["cron"] == "23 6 2 * *" and "secrets." not in str(wf)
