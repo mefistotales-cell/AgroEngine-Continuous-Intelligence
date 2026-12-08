@@ -22,6 +22,8 @@ def test_evaluate_pace_and_unmeasured():
 def test_knowledge_status_ladder():
     assert tp._status_of_knowledge("research", "science", {"verification": "künye"}) == "künye"
     assert tp._status_of_knowledge("editor_correction", "editor", {}) == "editör onaylı"
+    # sistemin her kart için yazdığı "öneri" kaydı onay değildir
+    assert tp._status_of_knowledge("recommendation_outcome", "system", {"gap_id": "g", "status": "open", "outcome": "öneri"}) == "aday"
     assert tp._status_of_knowledge("technology", "curated", {}) == "aday"  # açık onay yoksa aday
     assert tp._status_of_knowledge("technology", "curated", {"review_status": "onaylandı"}) == "editör onaylı"
 
