@@ -98,8 +98,9 @@
       2015,
       2025
     ],
-    "note": "A1 hedefi kapsamdır, kayıt sayısı değil (editör kararı 8 Aralık 2026): 81 il × 23 ürün (grup; editör onaylı liste) × 2015–2025. Hücre (il, ürün, yıl) 'kapsandı' sayılır: üründe en az bir alt kalemin üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez.",
+    "note": "A1 hedefi kapsamdır, kayıt sayısı değil (editör kararı 8 Aralık 2026): 81 il × 23 ürün (grup; editör onaylı liste) × 2015–2025. Hücre (il, ürün, yıl) 'kapsandı' sayılır: üründe en az bir alt kalemin üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez. cell_share_min, hücrelerinin en az bu oranı kapsanan il ve ürün sayısını verir. Tam kapsanan yüzde ve onun hedefi durur.",
     "provinces_total": 81,
+    "cell_share_min": 0.90,
     "products_status": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
     "products": {
       "buğday": [

@@ -8,6 +8,8 @@
 - `target_progress` tablosu (`research.duckdb`): günlük geçmiş; bilgi büyümesi 7 günlük farkla hesaplanır
 - `archive/consistency.duckdb`: doğrulama fabrikası A1 sonuçları (`app/consistency.py`). `research.duckdb` içinde tutulmaz. `eşleşti ve tutarlı`, `tutarlılık testinden kaldı` ve `sıçrama işaretli` satırları `consistency_checks` tablosundadır. `test edilemedi` satırları tek tek yazılmaz; toplam `consistency_counts` tablosunda, kapsamı etkileyen üretim hücreleri (il, ürün, yıl) `consistency_untested_cells` tablosunda durur. A1 kayıt sayıları ve kapsam yüzdesi, satırların tamamı duruyormuş gibi aynıdır. Eski `consistency_checks` tablosu `research.duckdb` içindeyse bir sonraki çalışma onu bu dosyaya taşır, düşürür ve dosyayı küçültür. `server-sync` her iki dosyayı da data dalına yazar; her biri 90.000.000 baytın altında olmalıdır.
 
+**A1 eşik sayısı:** Tam kapsanan il yüzdesi ve ürün yüzdesi, hedefleriyle birlikte durur. Rapor satırında ve `archive/target-progress.json` metriklerinde bir de sayı vardır: üretimi olan hücrelerinin en az `coverage.cell_share_min` kadarı kapsanan il sayısı ve aynı kuraldaki ürün sayısı. Varsayılan eşik 0,90 (`config/consistency_checks.json`, şema `cell_share_min`). Bu sayılar tam kapsanan hedefin yerine geçmez.
+
 **Durumlar ayrı sayılır:** aday, künye, doğrulandı, editör onaylı. Hedefe ("doğrulanmış benzersiz kayıt") yalnızca **doğrulandı** ve **editör onaylı** kayıtlar girer:
 
 | Kaynak | Doğrulandı / editör onaylı sayılan |

@@ -247,11 +247,16 @@ def coverage(results, cfg=None):
     n_prov, n_prod = cov["provinces_total"], len(cov["products"])
     full_prov = sum(1 for t, o in by_prov.values() if t and o == t)
     full_prod = sum(1 for t, o in by_prod.values() if t and o == t)
+    min_share = float(cov.get("cell_share_min", 0.9))
+
+    def share(pairs):
+        return sum(1 for total, covered in pairs.values() if total and covered / total >= min_share)
     return {"yıllar": f"{lo}–{hi}", "ürün_listesi": cov.get("products_status", ""),
             "hücre": {"üretimi_olan": len(grown), "kapsanan": len(ok),
                       "yüzde": round(100 * len(ok) / len(grown), 1) if grown else 0.0},
             "il": {"verisi_olan": len(by_prov), "tam_kapsanan": full_prov, "yüzde_81": round(100 * full_prov / n_prov, 1)},
             "ürün": {"verisi_olan": len(by_prod), "tam_kapsanan": full_prod, "toplam": n_prod, "yüzde": round(100 * full_prod / n_prod, 1)},
+            "eşik": {"oran": min_share, "il": share(by_prov), "ürün": share(by_prod)},
             "il_başına": {p: round(100 * o / t, 1) for p, (t, o) in sorted(by_prov.items())},
             "ürün_başına": {g: round(100 * o / t, 1) for g, (t, o) in sorted(by_prod.items())}}
 
@@ -803,7 +808,11 @@ def _issue_lines(results, s, cfg, grouped):
             f"test edilemedi {s['test_edilemedi']}. İl toplamı testi: {s['il_toplamı_testi']}.",
             f"**A1 kapsamı ({s['kapsam']['yıllar']}; ürün listesi {s['kapsam']['ürün_listesi']}):** hücre %{s['kapsam']['hücre']['yüzde']} "
             f"({s['kapsam']['hücre']['kapsanan']}/{s['kapsam']['hücre']['üretimi_olan']}), 81 ilin %{s['kapsam']['il']['yüzde_81']}'i tam kapsandı, "
-            f"{s['kapsam']['ürün']['toplam']} ürünün %{s['kapsam']['ürün']['yüzde']}'i tam kapsandı. Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
+            f"{s['kapsam']['ürün']['toplam']} ürünün %{s['kapsam']['ürün']['yüzde']}'i tam kapsandı. "
+            + threshold_clause((s["kapsam"].get("eşik") or {}).get("oran"),
+                               (s["kapsam"].get("eşik") or {}).get("il"),
+                               (s["kapsam"].get("eşik") or {}).get("ürün"))
+            + "Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
             "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
             "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
             "Türkiye toplamıdır.",
@@ -821,6 +830,14 @@ def _issue_lines(results, s, cfg, grouped):
     if grouped["individual"]:
         sections.append((_ind_header(), [_ind_row(g) for g in grouped["individual"]]))
     return head, sections, fails
+
+
+def threshold_clause(oran, provinces, products):
+    """Tam kapsanan yüzdenin yanındaki eşik sayısı. Eşik config'tedir; cümle neden kurmaz."""
+    if provinces is None or products is None:
+        return ""
+    shown = f"{100 * float(oran):g}" if isinstance(oran, (int, float)) else "90"
+    return f"Hücrelerinin en az %{shown}'ı kapsanan il {provinces}, ürün {products}. "
 
 
 def render(results, s=None, body_limit=GITHUB_BODY_MAX):

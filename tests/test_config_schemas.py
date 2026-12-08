@@ -63,6 +63,18 @@ def test_fair_dates_ordered_and_ids_unique():
             assert f["next_start"] <= f["next_end"], f["id"]
 
 
+def test_coverage_threshold_is_bounded():
+    schema = load(ROOT / "config" / "schemas" / "consistency_checks.schema.json")
+    data = load(ROOT / "config" / "consistency_checks.json")
+    assert data["coverage"]["cell_share_min"] == 0.9
+    data["coverage"]["cell_share_min"] = 0
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(data, schema)
+    data["coverage"]["cell_share_min"] = 1.1
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(data, schema)
+
+
 def test_scenario_assumptions_require_currency_period_source():
     schema = load(ROOT / "config" / "schemas" / "scenario_assumptions.schema.json")
     good = {"assumptions": {"0123456789abcdef": {"scenario": {"cost": 1000, "share": 40, "reduction": {"low": 5, "mid": 10, "high": 20},

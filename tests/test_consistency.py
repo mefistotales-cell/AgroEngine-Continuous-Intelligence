@@ -134,6 +134,27 @@ def test_coverage_is_the_a1_target_not_record_count():
     assert cov["il"]["tam_kapsanan"] == 1 and cov["il_başına"] == {"Adana": 100.0, "Mersin": 50.0}
     assert cov["ürün_başına"] == {"buğday": 75.0} and cov["ürün"]["tam_kapsanan"] == 0 and cov["ürün"]["toplam"] == 23
     assert cov["il"]["yüzde_81"] == round(100 / 81, 1)
+    assert cov["eşik"] == {"oran": 0.9, "il": 1, "ürün": 0}  # Mersin %50 ve buğday %75 eşiğin altında
+
+
+def test_threshold_count_includes_partial_provinces_without_replacing_full_coverage():
+    rows = []
+    for year in range(2015, 2026):
+        rows += triplet("325", "1000", "325", year=str(year), province="Adana")
+        if year < 2025:
+            rows += triplet("325", "1000", "325", year=str(year), province="Hatay")
+        else:
+            rows += triplet("325", "1000", "340", year=str(year), province="Hatay")
+    rows += triplet("325", "1000", "325", year="2015", province="Mersin")
+    rows += triplet("325", "1000", "340", year="2016", province="Mersin")
+    cov = c.summary(c.evaluate(rows))["kapsam"]
+    assert cov["il"]["tam_kapsanan"] == 1 and cov["il"]["yüzde_81"] == round(100 / 81, 1)
+    assert cov["ürün"]["tam_kapsanan"] == 0
+    assert cov["eşik"] == {"oran": 0.9, "il": 2, "ürün": 1}  # Hatay 10/11 ve buğday eşiği geçer, tam kapsama girmez
+    cfg = c.rules()
+    cfg["coverage"] = {**cfg["coverage"], "cell_share_min": 0.95}
+    tighter = c.summary(c.evaluate(rows), cfg)["kapsam"]
+    assert tighter["il"]["tam_kapsanan"] == 1 and tighter["eşik"] == {"oran": 0.95, "il": 1, "ürün": 0}
 
 
 def test_citrus_subtypes_form_one_product_group():
