@@ -90,3 +90,16 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 `scripts/server/cycle.sh` + `deploy/systemd/agroengine-cycle.{service,timer}` + `server-bootstrap.yml` `deploy`/`status`: Sunucuda 4 saatte bir araştırma döngüsü (okuma, hafıza, karşılaştırma, eksikler, bilim, öneri, bilgi, çalışma kaydı). Yetkisiz `agroengine` kullanıcısı, salt okunur sistem, yalnızca `/var/lib/agroengine` yazılabilir; yapay zekâ anahtarı yok, taslak/yayın yok, GitHub'a yazma yok. Kod commit'e sabitlenir; servis başlangıcı `service-start`, her döngü `heartbeat.json` ve `uptime.log` ile kaydedilir.
 
 `scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi". İş akışı: `.github/workflows/pilot-report.yml` (her gün 07:13 TSİ ve elle); rapor iş özetinde ve `pilot-report` artefaktında. Sunucuda servis başlayınca depo değişkeni `SERVER_SERVICE_START` girilir.
+
+## MZA belge araması
+
+`app.document_search` her araştırma döngüsünde kaynaklı göstergeleri, web önizlemelerini, bilimsel künyeleri ve varsa PDF tablo denetimlerini yerel SQLite FTS5 indeksinde birleştirir. İndeks tamamlanınca atomik olarak değiştirilir. CI çıktısı `document-search.sqlite` dosyasıdır. MZA tüketicisi kayıt kimliğini, kanıt durumunu, özgün adresi, dönem/birim alanlarını ve kaynaktaki konumu okur. Ortak arşive yazmaz. Örneğin:
+
+```sh
+python -m app.document_search build pilot-output
+python -m app.document_search search pilot-output 'buğday' --verified-only
+```
+
+Kelime araması model gerektirmez. Boş liste, aranan sözcüklerle kullanılabilir kayıt bulunamadığını bildirir. `metadata` yalnızca künyeyi, `excerpt` çıkarılmış önizlemeyi, `unread` okunamayan içeriği belirtir. `verified` kaynak konumlu ve doğrulanmış sayısal gözlemdir. Tablo uyuşmazlıkları ayrıca görünür.
+
+Yetkili olarak edinilmiş yerel bir PDF için `python -m app.document_pages DOSYA.pdf KAYNAK_URL pilot-output --start 1 --count 10` çalıştırılır, ardından indeks yeniden kurulur. Poppler ve Tesseract ile seçilen sayfalar sırayla okunur. Taranmış Türkçe sayfalar için `tur` ve `eng` dil paketleri gerekir. Her kayıtta belge sürümü, sayfa numarası, kesilme bilgisi ve okuma yöntemi vardır. OCR metni doğrulanmış veri sayılmaz. PDF indirme ve erişim izinleri mevcut kaynak edinme katmanına aittir. Worker bağlantısı ve anlamsal arama ayrı entegrasyon adımlarıdır.
