@@ -55,7 +55,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z_]+$"
+            "pattern": "^[a-z][a-z0-9_]*$"
           },
           "name": {
             "type": "string",
@@ -65,7 +65,8 @@
             "enum": [
               "count",
               "percent_min",
-              "percent_max"
+              "percent_max",
+              "weekly_min"
             ]
           },
           "targets": {
@@ -78,6 +79,9 @@
               "type": "number",
               "minimum": 0
             }
+          },
+          "note": {
+            "type": "string"
           }
         }
       }
