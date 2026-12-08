@@ -138,3 +138,16 @@ def test_citrus_subtypes_form_one_product_group():
             for m, v, u in (("crop_production", "33", "Ton"), ("bearing_trees", "10000", "Adet Sayısı"), ("crop_yield", "3", "Kg/Meyve Veren Ağaç"))]
     cov = c.summary(c.evaluate(rows))["kapsam"]
     assert cov["ürün_başına"] == {"narenciye": 100.0}
+
+
+def test_national_province_sum_with_definition_groups():
+    """MEDAS'ta Türkiye satırı yok: 81 il toplamı TÜİK ulusal tablosuyla karşılaştırılır (ürün kapsamı eşlemesiyle)."""
+    rows = [rec("crop_production", "100", "Ton", province="A", code="y", product="sunflower"),
+            rec("crop_production", "20", "Ton", province="B", code="c", product="sunflower_confectionery"),
+            rec("crop_production", "30", "Ton", province="B", code="y", product="sunflower")]
+    nat = [{"subject": "sunflower", "metric": "crop_production", "year": "2023", "value": "150", "source_record": "TD 6.1_2"}]
+    out = c.evaluate(rows, national=nat)
+    assert {r["status"] for r in out} == {c.OK} and all("il toplamı" in r["tests"] for r in out)
+    nat[0]["value"] = "130"  # yalnız yağlık toplamı: tanım farkı yakalanır
+    out = c.evaluate(rows, national=nat)
+    assert {r["status"] for r in out} == {c.FAILED} and "TÜİK Türkiye 130" in out[0]["reason"]

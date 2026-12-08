@@ -67,9 +67,10 @@ def _key(r):
     return "|".join([r["source"], r["province"], r["product_code"], r["year"], r["metric"], r["unit"]])
 
 
-def evaluate(records, cfg=None):
+def evaluate(records, cfg=None, national=None):
     """records: [{source, province, product_code, product_name, year, metric, unit, value, file_sha}] →
-    aynı sırada sonuç listesi (status, tests, reason). Sıfır/boş değerler alınmaz."""
+    aynı sırada sonuç listesi (status, tests, reason). Sıfır/boş değerler alınmaz.
+    national: [{subject, metric, year, value, source_record}] — TÜİK veri portalının Türkiye toplamları (il toplamı testi)."""
     cfg = cfg or rules()
     tol = Decimal(str(cfg["ratio"]["tolerance_pct"]))
     half = Decimal(str(cfg["ratio"]["rounding_half_unit"]))
@@ -125,6 +126,32 @@ def evaluate(records, cfg=None):
             x["tests"].append("il toplamı")
             if not passed:
                 x["fail"].append(f"il toplamı {s} ≠ Türkiye {total['_v']} (tolerans %{ps['tolerance_pct']})")
+
+    # 2b) il toplamı ≈ TÜİK ulusal tablosu (MEDAS'ta Türkiye satırı yok; ulusal değer TÜİK veri portalı tablosundan).
+    # DÜRÜST NOT: TÜİK ulusal değeri illerin toplamıdır; test bağımsız doğrulama değil, eksik il, aktarım ve tanım
+    # (ürün kapsamı) farkını yakalar.
+    if national:
+        nat_cfg = ps.get("national_groups") or {}
+        sums = defaultdict(lambda: [Decimal(0), [], set()])
+        for r in recs:
+            for subject, products in nat_cfg.items():
+                if r.get("product") in products and r["metric"] in ("crop_production", "sown_area") and r["province"].lower() not in TURKEY:
+                    cell = sums[(subject, r["metric"], r["year"])]
+                    cell[0] += r["_v"]
+                    cell[1].append(r)
+                    cell[2].add(r["province"])
+        for n in national:
+            key = (n["subject"], n["metric"], str(n["year"]))
+            nv = _num(n.get("value"))
+            if key not in sums or not nv:
+                continue
+            total, members, provs = sums[key]
+            passed = abs(total - nv) <= nv * Decimal(str(ps["tolerance_pct"])) / 100
+            for x in members:
+                x["tests"].append("il toplamı")
+                if not passed:
+                    x["fail"].append(f"il toplamı: {len(provs)} il toplamı {total} ≠ TÜİK Türkiye {nv} ({n.get('source_record', '')}; "
+                                     f"fark %{(total - nv) / nv * 100:.2f}, tolerans %{ps['tolerance_pct']})")
 
     # 3) yıldan yıla sıçrama
     limits = cfg["jump"]["limits"]
@@ -218,11 +245,25 @@ def load(db):
     return [dict(zip(cols, row)) for row in db.execute(f"SELECT {', '.join(cols)} FROM regional_statistics").fetchall()]
 
 
+def load_national(db):
+    """TÜİK veri portalının Türkiye toplamları (gösterge gözlemleri; config/official_tables.json üzerinden hazinede)."""
+    if "indicator_observations" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+        return []
+    out = []
+    for (payload,) in db.execute("SELECT payload FROM indicator_observations").fetchall():
+        o = json.loads(payload) if isinstance(payload, str) else payload
+        if ("tuik.gov.tr" in str(o.get("source", "")) and str(o.get("region", "")).lower() in TURKEY
+                and o.get("metric") in ("crop_production", "sown_area")):
+            out.append({"subject": o.get("subject"), "metric": o["metric"], "year": str(o.get("period")), "value": o.get("value"),
+                        "source_record": o.get("source_record", "")})
+    return out
+
+
 def run(archive):
     import duckdb
     with duckdb.connect(str(archive)) as db:
         db.execute(DDL)
-        results = evaluate(load(db))
+        results = evaluate(load(db), national=load_national(db))
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         db.execute("BEGIN")
         try:

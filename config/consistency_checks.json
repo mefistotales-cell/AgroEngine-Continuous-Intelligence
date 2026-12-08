@@ -34,7 +34,62 @@
   "province_sum": {
     "tolerance_pct": 1.0,
     "min_provinces": 81,
-    "note": "il toplamı ≈ Türkiye toplamı; yalnızca 81 ilin tamamı ve Türkiye toplamı aynı ürün, ölçü ve yılda varsa uygulanır"
+    "note": "il toplamı ≈ Türkiye toplamı. MEDAS il dışa aktarımında Türkiye satırı yok; ulusal değer TÜİK veri portalı tablolarından (config/official_tables.json). national_groups: TÜİK tablo konusu → MEDAS ürün anahtarları (tanım eşleşmesi; ör. TÜİK 'Ayçiçeği' yağlık+çerezlik, 'Buğday' ekmeklik+durum). Projede 'citrus' anahtarı TÜİK/FAO 'Portakal' sütununu tutar (adı yanıltıcı; ayrı düzeltme). TÜİK ulusal değeri illerin toplamıdır: test bağımsız doğrulama değildir, eksik il, aktarım ve tanım farkını yakalar.",
+    "national_groups": {
+      "wheat": [
+        "wheat",
+        "durum_wheat"
+      ],
+      "barley": [
+        "barley"
+      ],
+      "maize": [
+        "maize"
+      ],
+      "cotton": [
+        "cotton"
+      ],
+      "sunflower": [
+        "sunflower",
+        "sunflower_confectionery"
+      ],
+      "sugar_beet": [
+        "sugar_beet"
+      ],
+      "tomato": [
+        "tomato"
+      ],
+      "watermelon": [
+        "watermelon"
+      ],
+      "melon": [
+        "melon"
+      ],
+      "onion": [
+        "onion"
+      ],
+      "cucumber": [
+        "cucumber"
+      ],
+      "grape": [
+        "grape"
+      ],
+      "olive": [
+        "olive"
+      ],
+      "hazelnut": [
+        "hazelnut"
+      ],
+      "apple": [
+        "apple"
+      ],
+      "tea": [
+        "tea"
+      ],
+      "citrus": [
+        "orange"
+      ]
+    }
   },
   "coverage": {
     "years": [
