@@ -59,6 +59,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Hafıza taze olsa da okumayı çalıştır (elle)'
+        type: boolean
+        default: false
   # GitHub zamanlanmış çalışmaları geciktirebilir ya da atlayabilir (7 Aralık gecesi bir çalışma atlandı).
   # Bu yüzden her saat tetiklenir; "gate" işi araştırma hafızası son 3,5 saatte güncellendiyse okumayı atlar.
   # Böylece atlanan bir tetikleme en geç bir saat sonra telafi edilir, kota ise 4 saatlik düzende kalır.
@@ -82,11 +87,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force }}
         run: |
-          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # Ölçü, araştırma hafızasının (data dalı) son güncellenmesidir: atlanan çalışmalar sayılmaz,
-          # hafızaya yazamayan bir çalışma da bir saat sonra yeniden denenir.
-          last=$(gh api "repos/$REPO/commits/data" --jq '.commit.committer.date' 2>/dev/null || true)
+          # Kapı zamanlanmış ve elle/sunucu bekçisiyle başlatılan (workflow_dispatch) çalışmalara uygulanır;
+          # elle zorlamak için force=true. PR ve push çalışmaları her zaman çalışır (testler).
+          if { [ "$EVENT" != "schedule" ] && [ "$EVENT" != "workflow_dispatch" ]; } || [ "$FORCE" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Ölçü, araştırma hafızasının (data dalı) son "Archive research run" kaydıdır. Sunucu eşitlemesi ve
+          # editör kuyruğu kayıtları da data dalına yazdığı için dalın son commit'i hafıza tazeliği sayılmaz.
+          last=$(gh api "repos/$REPO/commits?sha=data&per_page=50" \
+                 --jq '[.[] | select(.commit.message | startswith("Archive research run"))][0].commit.committer.date' 2>/dev/null || true)
+          [ "$last" = "null" ] && last=""
           python3 - "$last" >> "$GITHUB_OUTPUT" <<'PY'
           import sys
           from datetime import datetime, timezone

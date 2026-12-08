@@ -91,8 +91,13 @@ def export(state, out, code_version=None):
                                           capture_output=True, text=True, timeout=10).stdout.strip() or None
         except (OSError, subprocess.SubprocessError):
             code_version = None
+    watch = None  # saatlik bekçinin son sonucu (tetikleme ve hataları dahil)
+    try:
+        watch = json.loads((state / "watch" / "github-watch.json").read_text())
+    except (OSError, ValueError):
+        pass
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
-              "code_version": code_version, "resources": resources(), "runs": runs, "publish_enabled": False}
+              "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch, "publish_enabled": False}
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
@@ -157,7 +162,8 @@ def ingest(bundle, archive, status_path=None):
               "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}
                                                                    if latest else None),
               "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
-              "github_schedule": (latest or {}).get("github_watch"),
+              # saatlik bekçi daha tazedir; yoksa son döngünün gözlemi
+              "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     if status_path:
         Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))

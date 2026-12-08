@@ -86,5 +86,9 @@ def test_server_problems():
     assert "science" in " ".join(health.server_problems(bad, now))
     late = dict(ok, github_schedule={"status": "gecikme", "stale": ["Server sync"], "checked_at": "20261208T042000Z",
                                      "workflows": {"Server sync": {"age_h": 10.5}}})
-    assert "GitHub zamanlanmış işleri gecikiyor" in " ".join(health.server_problems(late, now))
+    assert "GitHub işleri gecikiyor" in " ".join(health.server_problems(late, now))
+    nokey = dict(ok, github_schedule=dict(late["github_schedule"], kick="anahtar yok (yalnızca izleniyor)"))
+    assert "Tetikleme: anahtar yok" in " ".join(health.server_problems(nokey, now))
+    err = dict(ok, github_schedule={"status": "ok", "kick_errors": {"Server sync": "HTTPError: 401"}})
+    assert "başlatamadı" in " ".join(health.server_problems(err, now)) and "401" in " ".join(health.server_problems(err, now))
     assert health.server_problems(dict(ok, github_schedule={"status": "bilinmiyor"}), now) == []

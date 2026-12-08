@@ -19,18 +19,24 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
-API = f"https://api.github.com/repos/{REPO}/actions/runs?event=schedule&per_page=50"
-# İş akışı adı → en çok kaç saat zamanlanmış çalışma görülmeyebilir (cron aralığı + GitHub gecikme payı).
-WATCH = {"Source intake and category validation": 3, "Server sync": 5, "Health check": 3}
+API = f"https://api.github.com/repos/{REPO}/actions/runs?status=success&per_page=100"
+DATA_COMMITS = f"https://api.github.com/repos/{REPO}/commits?sha=data&per_page=50"
+# Tazelik, hangi olayla başlatıldığına bakılmaksızın gerçek işin son başarıyla yapıldığı zamandır:
+#  - kaynak okuma: hafızanın (data dalı) son "Archive research run" kaydı; kapı işinin atladığı çalışmalar sayılmaz
+#  - eşitleme ve sağlık kontrolü: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son başarılı çalışma
+# İş akışı adı → en çok kaç saat tazelik kaybı kabul edilir.
+WATCH = {"Source intake and category validation": 5, "Server sync": 3, "Health check": 3}
+MEMORY_COMMIT = "Archive research run"
+EVENTS = {"schedule", "workflow_dispatch", "workflow_run"}  # PR çalışmaları üretim işi değildir
 FILES = {"Source intake and category validation": "source-intake.yml", "Server sync": "server-sync.yml", "Health check": "health-check.yml"}
 TOKEN_FILE = Path("/etc/agroengine/github-dispatch.token")
 KICK_EVERY_H = 2
 
 
-def fetch(opener=None):
+def fetch(url=API, opener=None):
     if opener:
-        return json.loads(opener(API))
-    req = urllib.request.Request(API, headers={"Accept": "application/vnd.github+json", "User-Agent": "AgroEngine-server-watch"})
+        return json.loads(opener(url))
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "AgroEngine-server-watch"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read(4_000_000))
 
@@ -42,14 +48,23 @@ def _parse(ts):
 def check(opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     try:
-        runs = fetch(opener).get("workflow_runs", [])
+        runs = fetch(API, opener).get("workflow_runs", [])
+        commits = fetch(DATA_COMMITS, opener)
     except Exception as e:  # ağ yoksa: bilinmiyor (sorun sayılmaz, tahmin yapılmaz)
         return {"status": "bilinmiyor", "error": f"{type(e).__name__}: {str(e)[:120]}", "checked_at": now.strftime("%Y%m%dT%H%M%SZ")}
     latest = {}
     for r in runs:
-        name, at = r.get("name"), r.get("created_at")
-        if name in WATCH and at and (name not in latest or at > latest[name]):
+        name, at = r.get("name"), r.get("updated_at") or r.get("created_at")
+        if (name in WATCH and name != "Source intake and category validation" and r.get("conclusion") == "success"
+                and r.get("event") in EVENTS and at and (name not in latest or at > latest[name])):
             latest[name] = at
+    for c in commits if isinstance(commits, list) else []:
+        msg, at = (c.get("commit") or {}).get("message", ""), ((c.get("commit") or {}).get("committer") or {}).get("date")
+        if msg.startswith(MEMORY_COMMIT) and at:
+            at = at.replace("+00:00", "Z")
+            key = "Source intake and category validation"
+            if key not in latest or at > latest[key]:
+                latest[key] = at
     workflows, stale = {}, []
     for name, limit in WATCH.items():
         if name not in latest:
@@ -89,6 +104,22 @@ def kick(result, state_file, token=None, now=None, opener=None):
     if not token:
         result["kick"] = "anahtar yok (yalnızca izleniyor)"
         return []
+    import fcntl
+    lock = open(str(state_file) + ".lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # aynı anda iki bekçi tetikleme yapmaz
+    except OSError:
+        result["kick"] = "başka bir bekçi çalışıyor; atlandı"
+        lock.close()
+        return []
+    try:
+        return _kick(result, state_file, token, now, opener)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+def _kick(result, state_file, token, now, opener):
     try:
         last = json.loads(Path(state_file).read_text())
     except (OSError, ValueError):
@@ -110,14 +141,18 @@ def kick(result, state_file, token=None, now=None, opener=None):
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
+    """python -m app.github_watch <klasör> [--kick]. Tetikleme yalnızca --kick ile (saatlik zamanlayıcı);
+    araştırma döngüsü yalnızca gözler, böylece iki yerden çift tetikleme olmaz."""
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    out = Path(args[0]) if args else Path(".")
     out.mkdir(parents=True, exist_ok=True)
     result = check()
-    state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
-    kick(result, (state if state.is_dir() else out) / "github-kick.json")
+    if "--kick" in sys.argv:
+        state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
+        kick(result, (state if state.is_dir() else out) / "github-kick.json")
     (out / "github-watch.json").write_text(json.dumps(result, ensure_ascii=False))
-    print("GITHUB_WATCH " + json.dumps({"status": result["status"], "stale": result.get("stale", []),
-                                         "kicked": result.get("kicked", [])}, ensure_ascii=False))
+    print("GITHUB_WATCH " + json.dumps({k: result[k] for k in ("status", "stale", "kicked", "kick", "kick_errors", "error")
+                                        if k in result}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

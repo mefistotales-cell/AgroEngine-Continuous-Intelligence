@@ -6,24 +6,57 @@ from app import github_watch as gw
 NOW = datetime(2026, 12, 8, 4, 0, tzinfo=timezone.utc)
 
 
-def runs(*items):
-    payload = {"workflow_runs": [{"name": n, "created_at": t} for n, t in items]}
-    return lambda url: json.dumps(payload).encode()
+def gh(runs=(), memory=()):
+    """Sahte GitHub: (ad, olay, sonuç, zaman) çalışmaları ve data dalı hafıza commit zamanları."""
+    payload = {"workflow_runs": [{"name": n, "event": e, "conclusion": c, "updated_at": t} for n, e, c, t in runs]}
+    commits = [{"commit": {"message": f"Archive research run {i}", "committer": {"date": t}}} for i, t in enumerate(memory)]
+    commits.append({"commit": {"message": "Server sync 1", "committer": {"date": "2026-12-08T03:59:00Z"}}})
+
+    def opener(url):
+        return json.dumps(commits if url == gw.DATA_COMMITS else payload).encode()
+    return opener
+
+
+OK_RUNS = (("Server sync", "schedule", "success", "2026-12-08T01:53:00Z"), ("Health check", "schedule", "success", "2026-12-08T03:47:00Z"))
 
 
 def test_ok_when_recent():
-    opener = runs(("Source intake and category validation", "2026-12-08T03:23:00Z"), ("Server sync", "2026-12-08T01:53:00Z"),
-                  ("Health check", "2026-12-08T03:47:00Z"), ("Source intake and category validation", "2026-12-07T23:23:00Z"))
-    r = gw.check(opener, NOW)
+    r = gw.check(gh(OK_RUNS, ["2026-12-08T01:20:00Z"]), NOW)
     assert r["status"] == "ok" and r["stale"] == [] and r["workflows"]["Server sync"]["age_h"] == 2.1
 
 
 def test_schedule_gap_like_7_december():
-    """7 Aralık 17:21'den sonra zamanlanmış çalışma yok: üç iş de gecikmede."""
-    opener = runs(("Source intake and category validation", "2026-12-07T17:21:26Z"), ("Health check", "2026-12-07T16:21:14Z"))
-    r = gw.check(opener, NOW)
+    """7 Aralık 17:21'den sonra iş yok: üç iş de gecikmede."""
+    r = gw.check(gh((("Health check", "schedule", "success", "2026-12-07T16:21:14Z"),), ["2026-12-07T17:40:00Z"]), NOW)
     assert r["status"] == "gecikme" and set(r["stale"]) == set(gw.WATCH)
     assert r["workflows"]["Server sync"]["last"] is None and r["workflows"]["Health check"]["age_h"] > 11
+
+
+def test_manual_run_is_not_late():
+    """Elle (workflow_dispatch) ya da başka iş akışıyla başlatılmış başarılı çalışma tazelik sayılır."""
+    runs = (("Server sync", "workflow_dispatch", "success", "2026-12-08T03:37:00Z"),
+            ("Health check", "workflow_run", "success", "2026-12-08T03:58:00Z"))
+    r = gw.check(gh(runs, ["2026-12-08T03:40:00Z"]), NOW)
+    assert r["status"] == "ok"
+
+
+def test_server_sync_never_scheduled_but_ran_manually():
+    runs = (("Server sync", "workflow_dispatch", "success", "2026-12-08T02:10:00Z"),) + OK_RUNS[1:]
+    r = gw.check(gh(runs, ["2026-12-08T02:00:00Z"]), NOW)
+    assert "Server sync" not in r["stale"] and r["workflows"]["Server sync"]["last"] == "2026-12-08T02:10:00Z"
+
+
+def test_failed_pr_and_skipped_runs_do_not_count():
+    runs = (("Server sync", "pull_request", "success", "2026-12-08T03:50:00Z"),
+            ("Server sync", "workflow_dispatch", "failure", "2026-12-08T03:55:00Z")) + OK_RUNS[1:]
+    assert "Server sync" in gw.check(gh(runs, ["2026-12-08T03:00:00Z"]), NOW)["stale"]
+
+
+def test_intake_freshness_is_memory_commit_not_run():
+    """Kapının atladığı çalışma 'başarılı' görünür; tazelik hafıza commit'inden ölçülür (sunucu eşitlemesi sayılmaz)."""
+    runs = (("Source intake and category validation", "schedule", "success", "2026-12-08T03:23:00Z"),) + OK_RUNS
+    r = gw.check(gh(runs, ["2026-12-07T21:00:00Z"]), NOW)
+    assert "Source intake and category validation" in r["stale"]
 
 
 def test_network_failure_is_unknown_not_problem(tmp_path):
@@ -33,10 +66,10 @@ def test_network_failure_is_unknown_not_problem(tmp_path):
     assert r["status"] == "bilinmiyor" and "ağ yok" in r["error"]
 
 
-def test_only_reads_public_schedule_runs():
+def test_only_reads_public_endpoints():
     seen = []
-    gw.check(lambda u: seen.append(u) or b'{"workflow_runs": []}', NOW)
-    assert seen == [gw.API] and "event=schedule" in seen[0]
+    gw.check(lambda u: seen.append(u) or b"[]" if u == gw.DATA_COMMITS else seen.append(u) or b'{"workflow_runs": []}', NOW)
+    assert seen == [gw.API, gw.DATA_COMMITS]
 
 
 def test_kick_dispatches_stale_once_per_window(tmp_path):
@@ -68,3 +101,12 @@ def test_dispatch_failure_recorded_not_raised(tmp_path):
         raise OSError("403")
     r = {"status": "gecikme", "stale": ["Health check"]}
     assert gw.kick(r, tmp_path / "k.json", token="t", now=NOW, opener=fail) == [] and "403" in r["kick_errors"]["Health check"]
+
+
+def test_concurrent_kick_is_skipped(tmp_path):
+    import fcntl
+    state = tmp_path / "kick.json"
+    with open(str(state) + ".lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        r = {"status": "gecikme", "stale": ["Server sync"]}
+        assert gw.kick(r, state, token="t", now=NOW, opener=lambda u, b: 204) == [] and "başka bir bekçi" in r["kick"]
