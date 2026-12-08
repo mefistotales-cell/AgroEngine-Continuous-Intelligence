@@ -49,7 +49,7 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - **Yeniden değerlendirme:** robots.txt açılır ve izin verirse otomatik bağlantı yeniden değerlendirilir.
 - **İçe aktarma:** `python -m app.official_tables import-medas <dosyalar>` ile yapılır.
   - Aynı dosya yeniden verilirse hiçbir şey değişmez.
-  - Aynı grubun aynı illerle yeni sürümü, eskisinin değerlerinin yerine geçer.
+  - Aynı grubun aynı illerle ve çakışan yıllarla yeni sürümü, eskisinin değerlerinin yerine geçer; yılları çakışmayan dosyalar (ör. 2004–2006 ve 2007–2009) birlikte kalır.
 - **Değerler:** Boş hücre alınmaz. Sıfır alınır (o yıl üretim yok).
 - **Ürün anahtarları:** Yalnız tam adla atanır; silaj, yeşilot ve hasıl ayrı ürünlerdir.
 

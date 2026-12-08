@@ -306,11 +306,13 @@ def import_medas(paths, today=None):
             raise ValueError(f"{Path(path).name}: değer çıkmadı")
         group = new[0]["group"]
         provinces = sorted({f"{r['province']}-{r['province_code']}" for r in new})
-        old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces]
+        years = sorted({r["year"] for r in new})
+        # Yalnız aynı grup, aynı iller ve ÇAKIŞAN yıllar yerini alır; ardışık yıl dosyaları (2004–2006, 2007–2009, …) birbirini silmez
+        old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces
+               and f["years"][0] <= years[-1] and years[0] <= f["years"][1]]
         old_sha = {f["sha256"][:12] for f in old}
         rows = [r for r in rows if r["file_sha"] not in old_sha]
         manifest["files"] = [f for f in manifest["files"] if f not in old]
-        years = sorted({r["year"] for r in new})
         manifest["files"].append({"file": Path(path).name, "sha256": digest, "group": group, "provinces": provinces,
                                   "years": [years[0], years[-1]], "values": len(new),
                                   "metrics": sorted({r["metric"] for r in new}), "imported": (today or date.today()).isoformat()})
@@ -337,7 +339,10 @@ def national_harvest_observations(rows):
     need = int(spec["min_provinces"])
     subjects = spec["subjects"]
     area_of, yield_of = defaultdict(Decimal), defaultdict(Decimal)  # (ürün, kod, yıl, il) → dekar ya da kg/dekar
+    covered = defaultdict(set)  # yıl → hasat alanı tablosunda yer alan iller (ürün anahtarından bağımsız)
     for r in rows:
+        if r.get("metric") == "harvested_area" and str(r.get("province") or "").lower() not in ("türkiye", "turkiye", "turkey"):
+            covered[str(r.get("year"))].add(str(r["province"]))
         product = str(r.get("product") or "")
         if not product or str(r.get("province") or "").lower() in ("türkiye", "turkiye", "turkey"):
             continue
@@ -358,17 +363,11 @@ def national_harvest_observations(rows):
     years = sorted({k[2] for k in area_of})
     for subject, parts in subjects.items():
         for year in years:
-            prov_sets = []
-            ok = True
-            for part in parts:
-                provs = {k[3] for k in area_of if k[0] == part and k[2] == year}
-                if len(provs) != need:
-                    ok = False
-                    break
-                prov_sets.append(provs)
-            if not ok or not prov_sets or set.intersection(*prov_sets) != prov_sets[0] or len(prov_sets[0]) != need:
+            # Kapsam tablo düzeyindedir: o yılın hasat alanı tablosunda 81 ilin hepsi varsa, ürünün bulunmadığı
+            # (boş hücre) iller o ürünü ekmemiştir; eksik kapsam (ör. 3 il) ulusal sayılmaz.
+            if len(covered[year]) != need:
                 continue
-            provinces = prov_sets[0]
+            provinces = covered[year]
             area = sum(area_of[k] for k in area_of if k[0] in parts and k[2] == year and k[3] in provinces)
             if area <= 0:
                 continue
