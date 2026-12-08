@@ -250,6 +250,78 @@ FLOWS_DDL = ("CREATE TABLE IF NOT EXISTS tuik_flows (flow VARCHAR PRIMARY KEY, l
              "rows INTEGER, status VARCHAR, last_seen VARCHAR, last_changed VARCHAR)")
 
 
+TUIK_DB_NAME = "tuik.duckdb"  # hazineyle aynı klasörde (archive/tuik.duckdb)
+_TABLES = ("tuik_observations", "tuik_flows")
+
+
+def tuik_file(archive):
+    """TÜİK SDMX tabloları research.duckdb'de değil, kardeş tuik.duckdb dosyasındadır (8 Aralık 2026: hazine 17 MB'tan
+    76 MB'a çıktı, iş akışlarının sınırı 90 MB; TÜİK SDMX tek başına ~32 MB)."""
+    return Path(archive).with_name(TUIK_DB_NAME)
+
+
+def migrate_from_archive(archive):
+    """Eski TÜİK tabloları research.duckdb içindeyse tuik.duckdb'ye kopyalar, hazineden düşürür ve hazineyi küçültür.
+    tuik.duckdb'de tablo zaten varsa üzerine yazılmaz (yalnız hazineden düşürülür). Taşıma olduysa True."""
+    import duckdb
+    from app import consistency
+    archive = Path(archive)
+    if not archive.exists():
+        return False
+    with duckdb.connect(str(archive), read_only=True) as db:
+        present = [t for t in _TABLES if t in {r[0] for r in db.execute("SHOW TABLES").fetchall()}]
+    if not present:
+        return False
+    target = tuik_file(archive)
+    with duckdb.connect(str(target)) as tdb:
+        tdb.execute(DDL)
+        tdb.execute(FLOWS_DDL)
+        tdb.execute(f"ATTACH '{archive.as_posix()}' AS src (READ_ONLY)")
+        for t in present:
+            if tdb.execute(f"SELECT count(*) FROM {t}").fetchone()[0] == 0:
+                tdb.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
+        tdb.execute("DETACH src")
+        tdb.execute("CHECKPOINT")
+    with duckdb.connect(str(archive)) as db:
+        for t in present:
+            db.execute(f"DROP TABLE IF EXISTS {t}")
+        db.execute("CHECKPOINT")
+    consistency._rewrite_database(archive)  # DuckDB VACUUM dosyayı küçültmez; canlı tablolar yeni dosyaya yazılır
+    return True
+
+
+def merge_file(archive, section, stamp):
+    """server-sync: eski tabloları taşır, paket bölümünü tuik.duckdb'ye yazar."""
+    import duckdb
+    migrated = migrate_from_archive(archive)
+    if not section and not tuik_file(archive).exists():
+        return {"new": 0, "migrated": migrated}
+    with duckdb.connect(str(tuik_file(archive))) as tdb:
+        tdb.execute("BEGIN")
+        try:
+            out = merge(tdb, section or {}, stamp)
+            tdb.execute("COMMIT")
+        except Exception:
+            tdb.execute("ROLLBACK")
+            raise
+        if "total" not in out:
+            out["total"] = tdb.execute("SELECT count(*) FROM tuik_observations").fetchone()[0] if \
+                "tuik_observations" in {r[0] for r in tdb.execute("SHOW TABLES").fetchall()} else 0
+    return {**out, "migrated": migrated}
+
+
+def series_counts(archive):
+    """Hedef raporu için: tür başına gözlem sayısı (tuik.duckdb; yoksa boş)."""
+    import duckdb
+    path = tuik_file(archive)
+    if not path.exists():
+        return {}
+    with duckdb.connect(str(path), read_only=True) as tdb:
+        if "tuik_observations" not in {r[0] for r in tdb.execute("SHOW TABLES").fetchall()}:
+            return {}
+        return dict(tdb.execute("SELECT kind, count(*) FROM tuik_observations GROUP BY kind ORDER BY kind").fetchall())
+
+
 def merge(db, section, stamp):
     """GitHub tarafı (server-sync): paket bölümünü hazineye yazar. Aynı (akış, seri, dönem, değer) yeniden yazılmaz;
     değer değişirse yeni satır olur (eskisi silinmez)."""

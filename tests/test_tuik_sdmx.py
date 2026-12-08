@@ -185,3 +185,45 @@ def test_bundle_carries_only_recently_changed_flows(tmp_path, monkeypatch):
     later = datetime.now(timezone.utc) + timedelta(hours=ts.RESEND_HOURS + 1)
     b = ts.bundle(tmp_path, now=later)
     assert b["observations"] == [] and "DF_X" in b["flows"]  # değişmeyen akış hazinede, pakete yeniden girmez
+
+
+def test_tables_move_to_sibling_file_and_archive_shrinks(tmp_path, monkeypatch):
+    """8 Aralık 2026: TÜİK SDMX hazineyi 90 MB sınırına yaklaştırdı; tablolar archive/tuik.duckdb'ye taşınır."""
+    duckdb = pytest.importorskip("duckdb")
+    archive = tmp_path / "research.duckdb"
+    with duckdb.connect(str(archive)) as db:
+        db.execute("CREATE TABLE intake_versions (x INTEGER)")
+        db.execute(ts.DDL)
+        db.execute(ts.FLOWS_DDL)
+        db.executemany("INSERT INTO tuik_observations VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                       [["DF_X", "labor_wage", f"s{i}", "{}", "2025", str(i), "TRY", "https://nsiws.tuik.gov.tr/x", "c", "t", "t"]
+                        for i in range(20000)])
+        db.execute("INSERT INTO tuik_flows VALUES ('DF_X','Ücret','labor_wage','h',20000,'yeni','t','t')")
+    before = archive.stat().st_size
+    out = ts.merge_file(archive, {"observations": [{"flow": "DF_X", "kind": "labor_wage", "series": "s1", "period": "2025",
+                                                     "value": "1", "source": "https://nsiws.tuik.gov.tr/x"},
+                                                    {"flow": "DF_X", "kind": "labor_wage", "series": "yeni", "period": "2025",
+                                                     "value": "9", "source": "https://nsiws.tuik.gov.tr/x"}]}, "t2")
+    assert out["migrated"] is True and out["new"] == 1 and out["total"] == 20001
+    with duckdb.connect(str(archive), read_only=True) as db:
+        tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    assert "tuik_observations" not in tables and "intake_versions" in tables
+    assert archive.stat().st_size < before
+    assert ts.series_counts(archive) == {"labor_wage": 20001}
+    # ikinci çalışma: taşınacak bir şey yok, tekrar yazılmaz
+    again = ts.merge_file(archive, None, "t3")
+    assert again["migrated"] is False and again["total"] == 20001
+
+
+def test_target_progress_reads_tuik_from_sibling_file(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app import target_progress as tp
+    archive = tmp_path / "research.duckdb"
+    with duckdb.connect(str(ts.tuik_file(archive))) as tdb:
+        tdb.execute(ts.DDL)
+        tdb.execute("INSERT INTO tuik_observations VALUES ('DF_X','dairy','s','{}','2025','1','TRY','https://nsiws.tuik.gov.tr/x','c','t','t')")
+    with duckdb.connect(str(archive)) as db:
+        db.execute("CREATE TABLE x (a INTEGER)")
+        from datetime import date
+        m = tp.measure(db, date(2026, 12, 8))
+    assert m["metrics"]["tuik_series"] == {"dairy": 1}

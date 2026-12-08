@@ -157,8 +157,16 @@ def measure(db, today=None, archive=None):
     # TÜİK SDMX (app/tuik_sdmx.py): fiyat, ücret, endeks ve süt serileri. Tek yayıncılı resmî seri; doğrulanmış
     # sayıya KATILMAZ (çapraz doğrulama yok), raporda ayrı satırdır.
     m["tuik_series"] = {}
-    if "tuik_observations" in names:
+    if "tuik_observations" in names:  # eski düzen (hazine içinde)
         m["tuik_series"] = dict(db.execute("SELECT kind, count(*) FROM tuik_observations GROUP BY kind ORDER BY kind").fetchall())
+    else:  # yeni düzen: kardeş archive/tuik.duckdb
+        try:
+            path = next((r[2] for r in db.execute("PRAGMA database_list").fetchall() if r[2]), None)
+            if path:
+                from app import tuik_sdmx
+                m["tuik_series"] = tuik_sdmx.series_counts(path)
+        except Exception:  # noqa: BLE001 — rapor TÜİK dosyası okunamadı diye durmaz
+            m["tuik_series"] = {}
     # Çukurova il istatistikleri (TÜİK MEDAS; editörün indirdiği tablolar): il başına değer sayısı, bilgi amaçlı
     m["regional_statistics"] = {}
     if "regional_statistics" in names:
