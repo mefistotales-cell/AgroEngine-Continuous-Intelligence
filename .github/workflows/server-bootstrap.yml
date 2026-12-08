@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | tuik-key | probe-tuik | probe-certs'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | tuik-key | probe-tuik | probe-certs | probe-medas'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, tuik-key, probe-tuik, probe-certs]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, tuik-key, probe-tuik, probe-certs, probe-medas]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false

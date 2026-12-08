@@ -333,6 +333,19 @@ probe_certs() {
   done
 }
 
+probe_medas() {
+  # Salt okur: TÜİK MEDAS (biruni.tuik.gov.tr) robots.txt ve giriş sayfasının durumu; form gönderilmez.
+  say "MEDAS denemesi (salt okur)"
+  ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
+  for u in https://biruni.tuik.gov.tr/robots.txt https://biruni.tuik.gov.tr/medas/; do
+    t=$(mktemp)
+    out=$(curl -sS -L --max-redirs 5 -A "$ua" -o "$t" -w '%{http_code} -> %{url_effective} %{size_download}B %{content_type}' --max-time 30 "$u" 2>&1) || true
+    echo "$u : $out"
+    case "$u" in *robots.txt) cat "$t" 2>/dev/null || true; echo ;; *) head -c 300 "$t" 2>/dev/null | tr -s '\n\r' '  ' || true; echo ;; esac
+    rm -f "$t"
+  done
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -343,5 +356,6 @@ case "$STEP" in
   status) status ;;
   probe-tuik) probe_tuik ;;
   probe-certs) probe_certs ;;
+  probe-medas) probe_medas ;;
   *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac
