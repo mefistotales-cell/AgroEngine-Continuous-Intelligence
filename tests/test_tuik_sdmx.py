@@ -4,10 +4,12 @@ import pytest
 
 from app import tuik_sdmx as ts
 
-CSV = (b"STRUCTURE,STRUCTURE_ID,ACTION,REF_AREA,FAALIYET,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,OBS_STATUS\n"
-       b"dataflow,TR:DF_X(1.0),I,TR62,HASAT,A,2024,1250.5,TRY,A\n"
-       b"dataflow,TR:DF_X(1.0),I,TR62,HASAT,A,2025,1500,TRY,A\n"
-       b"dataflow,TR:DF_X(1.0),I,TR62,CAPA,A,2025,,TRY,M\n")  # değer yok: alınmaz
+# Sunucudan alınan gerçek başlık biçimi (DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2, 8 Aralık 2026)
+CSV = (b"STRUCTURE,STRUCTURE_ID,ACTION,REF_AREA,FREQ,INDICATOR,TARIM_ISGUCU_GOSTERGE,TARIMSAL_HIZMET,SEX,TARIM_URUN,TIME_PERIOD,"
+       b"OBS_VALUE,UNIT_MEAS,OBS_STATUS,CONF_STATUS,DECIMALS,TIME_FORMAT,UNIT_MULT\n"
+       b"DATAFLOW,TR:DF_X(1.0),I,TR62,A,IM_TIIUY,1,_Z,1,_Z,2024,1250.5,TRY,,F,,,\n"
+       b"DATAFLOW,TR:DF_X(1.0),I,TR62,A,IM_TIIUY,1,_Z,1,_Z,2025,1500,TRY,,F,,,\n"
+       b"DATAFLOW,TR:DF_X(1.0),I,TR62,A,IM_TIIUY,2,_Z,1,_Z,2025,,TRY,M,F,,,\n")  # değer yok: alınmaz
 
 
 def fake(csv=CSV, calls=None):
@@ -25,7 +27,9 @@ def test_parse_series_period_unit_and_citation():
     spec = {"id": "DF_X", "label": "Ücret", "kind": "labor_wage"}
     rows = ts.parse(CSV, spec, "https://nsiws.tuik.gov.tr/rest/data/DF_X/all?startPeriod=2019", "2026-12-08", 100)
     assert [(r["period"], r["value"]) for r in rows] == [("2024", "1250.5"), ("2025", "1500")]
-    assert rows[0]["series"] == "FAALIYET=HASAT.FREQ=A.REF_AREA=TR62" and rows[0]["unit"] == "TRY"
+    assert rows[0]["series"] == ("FREQ=A.INDICATOR=IM_TIIUY.REF_AREA=TR62.SEX=1.TARIMSAL_HIZMET=_Z.TARIM_ISGUCU_GOSTERGE=1."
+                                 "TARIM_URUN=_Z") and rows[0]["unit"] == "TRY"
+    assert "CONF_STATUS" not in rows[0]["dims"]  # özellik boyut sayılmaz
     assert "TÜİK" in rows[0]["citation"] and "DF_X" in rows[0]["citation"] and "2026-12-08" in rows[0]["citation"]
 
 

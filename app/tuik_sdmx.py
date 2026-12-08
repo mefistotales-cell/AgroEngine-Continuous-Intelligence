@@ -59,12 +59,18 @@ def fetch_csv(flow, start, tok, opener=None):
 
 
 def parse(raw, spec, url, accessed, limit):
-    """SDMX-CSV → gözlemler. Seri anahtarı: boyutların (TIME_PERIOD, OBS_VALUE ve özellikler hariç) değerleri.
-    Değeri sayı olmayan, dönemi olmayan satır alınmaz."""
-    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
-    attrs = set(spec.get("attributes", ["UNIT_MEASURE", "UNIT_MULT", "OBS_STATUS", "CONF_STATUS", "DECIMALS", "BASE_PER"]))
+    """SDMX-CSV 2.0 → gözlemler. Boyutlar başlıkta ACTION ile TIME_PERIOD arasındaki sütunlardır (özellikler
+    OBS_VALUE'dan sonra gelir; akıştan akışa adları değişir: UNIT_MEAS, GOZLEM_DURUMU, ONDALIK...). Seri anahtarı
+    boyut değerlerinden kurulur. Değeri sayı olmayan ya da dönemi olmayan satır alınmaz."""
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    header = next(reader, [])
+    if "TIME_PERIOD" not in header or "OBS_VALUE" not in header:
+        raise ValueError("SDMX-CSV başlığı beklenen biçimde değil")
+    start = header.index("ACTION") + 1 if "ACTION" in header else 0
+    dim_cols = [c for c in header[start:header.index("TIME_PERIOD")] if c not in META_COLS]
     out = []
-    for r in rows:
+    for values in reader:
+        r = dict(zip(header, values))
         period, value = (r.get("TIME_PERIOD") or "").strip(), (r.get("OBS_VALUE") or "").strip()
         try:
             float(value)
@@ -72,11 +78,14 @@ def parse(raw, spec, url, accessed, limit):
             continue
         if not period:
             continue
-        dims = {k: v for k, v in r.items() if k and k not in META_COLS | attrs | {"TIME_PERIOD", "OBS_VALUE"} and v not in (None, "")}
+        dims = {c: r[c] for c in dim_cols if r.get(c) not in (None, "")}
         series = ".".join(f"{k}={dims[k]}" for k in sorted(dims))
-        unit = " ".join(x for x in (r.get("UNIT_MEASURE"), ("×10^" + r["UNIT_MULT"]) if r.get("UNIT_MULT") not in (None, "", "0") else None) if x)
+        unit = r.get("UNIT_MEASURE") or r.get("UNIT_MEAS") or spec.get("unit") or ""
+        mult = r.get("UNIT_MULT")
+        if mult not in (None, "", "0"):
+            unit = f"{unit} ×10^{mult}".strip()
         out.append({"flow": spec["id"], "kind": spec["kind"], "series": series, "dims": dims, "period": period, "value": value,
-                    "unit": unit or spec.get("unit") or "", "source": url,
+                    "unit": unit, "source": url,
                     "citation": config()["citation"].format(label=spec["label"], flow=spec["id"], date=accessed)})
         if len(out) >= limit:
             break
