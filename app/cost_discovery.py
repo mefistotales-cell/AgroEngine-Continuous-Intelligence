@@ -101,7 +101,41 @@ class Anchors(HTMLParser):
             self._href = None
 
 
-def get(url, hosts, opener=None):
+RETRY_WAIT_S = 20
+
+
+def transient(e):
+    """Geçici ağ hatası mı (bağlantı koptu, zaman aşımı, el sıkışma zaman aşımı, 429/5xx)? Sertifika, 404, robots,
+    izinli olmayan adres kalıcıdır: yeniden denenmez."""
+    import ssl
+    import urllib.error
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code == 429 or e.code >= 500
+    if isinstance(e, ssl.SSLCertVerificationError) or "CERTIFICATE_VERIFY_FAILED" in str(e):
+        return False
+    if isinstance(e, (TimeoutError, ConnectionError)):
+        return True
+    if isinstance(e, urllib.error.URLError):
+        r = e.reason
+        return isinstance(r, (TimeoutError, ConnectionError, OSError)) and "CERTIFICATE" not in str(r) or "timed out" in str(r)
+    return False
+
+
+def get(url, hosts, opener=None, retries=1, sleep=None):
+    """İzinli alandan okuma. Geçici hata bir kez, RETRY_WAIT_S bekledikten sonra yeniden denenir (kontrollü:
+    en çok 1 ek istek); kalıcı hata hemen bildirilir."""
+    import time
+    sleep = time.sleep if sleep is None else sleep
+    for attempt in range(retries + 1):
+        try:
+            return _get_once(url, hosts, opener)
+        except Exception as e:
+            if attempt >= retries or not transient(e):
+                raise
+            sleep(RETRY_WAIT_S)
+
+
+def _get_once(url, hosts, opener=None):
     u = urllib.parse.urlsplit(url)
     if u.scheme != "https" or u.hostname not in hosts or u.username or u.password:
         raise ValueError("İzinli olmayan adres")

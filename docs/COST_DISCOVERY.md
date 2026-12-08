@@ -49,6 +49,8 @@
 
 **Etiket–değer tabloları (Ulusal Süt Konseyi):** Dönem ve ürün sütunu olmayan tablolarda birim satır etiketinde ("Maliyet (TL/lt)") ya da sütun başlığında ("Birim fiyat (TL/kg)") yazmalıdır; "TL", "TL/gün" gibi neye göre olduğu belirsiz birimler alınmaz. Bölge tablonun kendi başlığından okunur, okunamazsa "belirtilmedi". Dönem adresteki ay-yıldan ("OCAK-2026" → 2026-01). Rasyon tablosundaki "Mısır silajı" mısır fiyatı sayılmaz. Büyük harfli Türkçe etiketlerdeki "İ" hatası düzeltildi: "MALİYET", "GÜBRE GİDERİ" gibi etiketler önceden hiçbir kalemle eşleşmiyordu.
 
+**Kontrollü yeniden deneme:** Geçici ağ hatası (bağlantı kopması, zaman aşımı, el sıkışma zaman aşımı, 429/5xx) 20 saniye sonra bir kez yeniden denenir. Kalıcı hatalar (sertifika, 404, robots.txt, izinli olmayan adres) yeniden denenmez. 8 Aralık çalışmasında TEPGE, Kilis, Kastamonu ve Tokat belgeleri geçici hatayla kaybolmuştu.
+
 **Erişim ve çıkarım ayrı ölçülür:** Raporda her kaynak için `access` (denenen/başarılı istek: kaynak sayfası + belgeler) ve `extraction` (okunan belge / değer bulunan belge / değer sayısı); toplamda `access_rate` ve `extraction_rate`. Bir sayfanın açılması, içinden değer çıktığı anlamına gelmez; ikisi ayrı raporlanır.
 
 **Ortak hazine:** Bilimsel motor (makale künyeleri, `knowledge_entries`) ve ekonomik motor (aday ve onaylı maliyetler) aynı `research.duckdb` üzerinden `economics_evidence`'ta birleşir. Ücretli servis yoktur; canlı siteye yazılmaz; pilot iş akışları değişmez.
