@@ -8,7 +8,7 @@ Durumlara göre kayıtlar: aday 8863, künye 87, doğrulandı 68, editör onayl�
 
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 66 — toleranslar %: varsayılan 1, usda.gov 5
-- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %64.7, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 0, ürün 9. Kayıt sayısı (bilgi, hedef değil): 261223
+- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %92.0, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 61, ürün 14. Kayıt sayısı (bilgi, hedef değil): 261223
 - Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
 - A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 13177, 3775 grupta
 - A1 test edilemedi (sayılmaz): 230647
@@ -25,7 +25,7 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
 | A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 10 | yolunda |
-| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 64.7 | 100 (2027-01-07) | — | geride |
+| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 92.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
@@ -37,7 +37,7 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 0 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 0 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 93.3 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 93.8 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.62 | 2 (2027-01-07) | — | yolunda |
