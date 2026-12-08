@@ -37,3 +37,34 @@ def test_only_reads_public_schedule_runs():
     seen = []
     gw.check(lambda u: seen.append(u) or b'{"workflow_runs": []}', NOW)
     assert seen == [gw.API] and "event=schedule" in seen[0]
+
+
+def test_kick_dispatches_stale_once_per_window(tmp_path):
+    state = tmp_path / "kick.json"
+    sent = []
+    opener = lambda url, body: sent.append((url, json.loads(body))) or 204
+    result = {"status": "gecikme", "stale": ["Server sync", "Health check"]}
+    assert gw.kick(result, state, token="t", now=NOW, opener=opener) == ["Server sync", "Health check"]
+    assert sent[0] == ("https://api.github.com/repos/mefistotales-cell/AgroEngine-Continuous-Intelligence/actions/workflows/"
+                       "server-sync.yml/dispatches", {"ref": "main"})
+    sent.clear()
+    later = NOW.replace(hour=5)  # 1 saat sonra: pencere dolmadı
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, state, token="t", now=later, opener=opener) == [] and sent == []
+    much_later = NOW.replace(hour=7)
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, state, token="t", now=much_later, opener=opener) == ["Server sync"]
+
+
+def test_no_token_or_ok_means_no_dispatch(tmp_path):
+    def boom(url, body):
+        raise AssertionError("tetiklenmemeli")
+    r = {"status": "gecikme", "stale": ["Server sync"]}
+    assert gw.kick(r, tmp_path / "k.json", token="", now=NOW, opener=boom) == [] and r["kick"].startswith("anahtar yok")
+    assert gw.kick({"status": "ok", "stale": []}, tmp_path / "k.json", token="t", now=NOW, opener=boom) == []
+    assert gw.kick({"status": "bilinmiyor"}, tmp_path / "k.json", token="t", now=NOW, opener=boom) == []
+
+
+def test_dispatch_failure_recorded_not_raised(tmp_path):
+    def fail(url, body):
+        raise OSError("403")
+    r = {"status": "gecikme", "stale": ["Health check"]}
+    assert gw.kick(r, tmp_path / "k.json", token="t", now=NOW, opener=fail) == [] and "403" in r["kick_errors"]["Health check"]

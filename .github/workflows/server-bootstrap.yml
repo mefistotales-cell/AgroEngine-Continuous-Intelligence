@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -87,7 +87,21 @@ jobs:
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" 'echo anahtar-tamam'
+      - name: İş başlatma anahtarını sunucuya kur (yalnızca dispatch-token)
+        if: inputs.step == 'dispatch-token'
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SERVER_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then echo "::error::GitHub Secrets eksik: SERVER_DISPATCH_TOKEN"; exit 1; fi
+          # Anahtar komut satırına ve loga yazılmaz; ssh standart girdisinden okunur.
+          printf '%s' "$DISPATCH_TOKEN" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/github-dispatch.token.new && \
+               chgrp agroengine /etc/agroengine/github-dispatch.token.new && chmod 640 /etc/agroengine/github-dispatch.token.new && \
+               mv /etc/agroengine/github-dispatch.token.new /etc/agroengine/github-dispatch.token && \
+               systemctl start --no-block agroengine-watch.service 2>/dev/null; echo anahtar-kuruldu'
       - name: Adımı çalıştır
+        if: inputs.step != 'dispatch-token'
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \

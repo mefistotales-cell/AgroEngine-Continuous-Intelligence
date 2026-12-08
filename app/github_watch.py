@@ -3,7 +3,12 @@
 GitHub'ın zamanlayıcısı durduğunda (7–8 Aralık 2026'da saatlerce olduğu gibi) kaynak okuma, sunucu eşitleme ve
 sağlık kontrolü kendiliğinden çalışmaz; sağlık kontrolü de zamanlanmış olduğu için bunu kendisi fark edemez.
 Sunucu bağımsız çalıştığından, son zamanlanmış çalışmaların yaşını herkese açık GitHub API'sinden okur ve
-sonucu döngü kaydına yazar. Yazma yetkisi yoktur, iş tetiklemez; yalnızca gözler (tek yazar kuralı).
+sonucu döngü kaydına yazar.
+
+Tetikleme (editör kararı, 8 Aralık 2026): /etc/agroengine/github-dispatch.token varsa (yalnızca bu depoda
+"Actions: Read and write" yetkili ince taneli anahtar), gecikmiş iş akışı `workflow_dispatch` ile başlatılır.
+Her iş akışı en çok 2 saatte bir tetiklenir; adres ve iş akışı listesi sabittir. Sunucu yine hiçbir şey yazmaz:
+işi GitHub çalıştırır ve hazineye yine GitHub yazar (tek yazar kuralı korunur).
 
 Kullanım: python -m app.github_watch <çıktı klasörü>   (her durumda 0 ile çıkar; döngüyü bozmaz)
 """
@@ -17,6 +22,9 @@ REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
 API = f"https://api.github.com/repos/{REPO}/actions/runs?event=schedule&per_page=50"
 # İş akışı adı → en çok kaç saat zamanlanmış çalışma görülmeyebilir (cron aralığı + GitHub gecikme payı).
 WATCH = {"Source intake and category validation": 3, "Server sync": 5, "Health check": 3}
+FILES = {"Source intake and category validation": "source-intake.yml", "Server sync": "server-sync.yml", "Health check": "health-check.yml"}
+TOKEN_FILE = Path("/etc/agroengine/github-dispatch.token")
+KICK_EVERY_H = 2
 
 
 def fetch(opener=None):
@@ -56,12 +64,60 @@ def check(opener=None, now=None):
             "checked_at": now.strftime("%Y%m%dT%H%M%SZ")}
 
 
+def dispatch(name, token, opener=None):
+    url = f"https://api.github.com/repos/{REPO}/actions/workflows/{FILES[name]}/dispatches"
+    body = json.dumps({"ref": "main"}).encode()
+    if opener:
+        return opener(url, body)
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                          "User-Agent": "AgroEngine-server-watch"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.status
+
+
+def kick(result, state_file, token=None, now=None, opener=None):
+    """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok KICK_EVERY_H saatte bir."""
+    now = now or datetime.now(timezone.utc)
+    if token is None:
+        try:
+            token = TOKEN_FILE.read_text().strip()
+        except OSError:
+            token = ""
+    if result.get("status") != "gecikme":
+        return []
+    if not token:
+        result["kick"] = "anahtar yok (yalnızca izleniyor)"
+        return []
+    try:
+        last = json.loads(Path(state_file).read_text())
+    except (OSError, ValueError):
+        last = {}
+    kicked = []
+    for name in result.get("stale", []):
+        prev = last.get(name)
+        if prev and (now - _parse(prev)).total_seconds() < KICK_EVERY_H * 3600:
+            continue
+        try:
+            dispatch(name, token, opener)
+            last[name] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            kicked.append(name)
+        except Exception as e:  # tetikleme başarısızsa döngü bozulmaz; raporda görünür
+            result.setdefault("kick_errors", {})[name] = f"{type(e).__name__}: {str(e)[:100]}"
+    Path(state_file).write_text(json.dumps(last))
+    result["kicked"] = kicked
+    return kicked
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
     out.mkdir(parents=True, exist_ok=True)
     result = check()
+    state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
+    kick(result, (state if state.is_dir() else out) / "github-kick.json")
     (out / "github-watch.json").write_text(json.dumps(result, ensure_ascii=False))
-    print("GITHUB_WATCH " + json.dumps({"status": result["status"], "stale": result.get("stale", [])}, ensure_ascii=False))
+    print("GITHUB_WATCH " + json.dumps({"status": result["status"], "stale": result.get("stale", []),
+                                         "kicked": result.get("kicked", [])}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

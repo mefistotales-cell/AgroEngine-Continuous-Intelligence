@@ -91,7 +91,7 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `scripts/pilot_report.py`: 14 Aralık pilot raporu; arşivden (run_ledger, model_usage, knowledge_entries, intake_versions) ölçülen değerler, altın set sonucu ve yayın köprüsü şartları. Kesintisiz çalışma yalnızca `--uptime-start` (sunucuda servis başlangıcı) verilirse hesaplanır, aksi hâlde "ölçülmedi". İş akışı: `.github/workflows/pilot-report.yml` (her gün 07:13 TSİ ve elle); rapor iş özetinde ve `pilot-report` artefaktında. Sunucuda servis başlayınca depo değişkeni `SERVER_SERVICE_START` girilir.
 
-`app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`).
+`app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`). Anahtar varsa gecikmiş iş akışını `workflow_dispatch` ile başlatır (saatte bir, iş akışı başına en çok 2 saatte bir; `agroengine-watch.timer`).
 
 `app/sample_audit.py`: Editör örneklem denetimi: haftalık 20 kayıtlık tabakalı örnek issue olarak; kapanan issue'daki Doğru/Yanlış kararları `audit_results`'a; doğruluk oranı hedef takibinde (≥%98).
 

@@ -36,3 +36,13 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler Hetzner sunucusunda Do
 
 Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi yalnızca okur: yazma yetkisi yoktur, iş tetiklemez, döngünün başarı durumunu etkilemez.
 
+### Gecikmede iş başlatma (editör kararı, 8 Aralık 2026)
+Bekçi saatte bir ayrı bir zamanlayıcıyla da çalışır (`agroengine-watch.timer`, her saatin 41. dakikası). `/etc/agroengine/github-dispatch.token` varsa gecikmiş iş akışını `workflow_dispatch` ile başlatır; her iş akışı en çok 2 saatte bir. Sunucu yine hiçbir şey yazmaz: işi GitHub çalıştırır ve hazineye GitHub yazar.
+
+**Kurulum (editör):**
+1. GitHub → Settings → Developer settings → Fine-grained personal access tokens → Generate new token. Repository access: yalnızca `AgroEngine-Continuous-Intelligence`. Permissions: **Actions: Read and write**, başka hiçbir izin yok. Süre: en çok 1 yıl.
+2. Depo → Settings → Secrets and variables → Actions → New repository secret: `SERVER_DISPATCH_TOKEN`.
+3. Actions → Server bootstrap → Run workflow → step: `deploy` (zamanlayıcı kurulur), sonra step: `dispatch-token` (anahtar sunucuya kurulur; loga yazılmaz).
+
+Anahtar yoksa bekçi yalnızca izler ve sağlık kontrolüne bildirir.
+
