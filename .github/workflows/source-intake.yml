@@ -11,6 +11,7 @@ on:
       - 'app/category_map.py'
       - 'app/site_memory.py'
       - 'config/global_sources.json'
+      - 'app/comparison/tuik.py'
       - '.github/workflows/source-intake.yml'
   pull_request:
     branches: [main]
@@ -172,11 +173,13 @@ jobs:
           # çalışmada önce denenir; tamamlanan sonuç saklanır ve girdi değişmedikçe model yeniden çağrılmaz.
           python -m app.comparison.events pilot-output --queue pilot-output/research.duckdb
           python -m app.comparison.faostat pilot-output --years 2022,2023
+          # İkinci yayıncı: TÜİK bitkisel üretim (yalnız data.tuik.gov.tr, robots zorunlu); okunamazsa boş rapor yazılır.
+          python -m app.comparison.tuik pilot-output || echo '{"observations": []}' > pilot-output/tuik-observations.json
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
           # Sunucunun bulduğu olası Türkiye karşılıkları (hazineden; kanıt değil) açık eksiklere eklenir.
           python -m app.server_sync attach pilot-output --archive pilot-output/research.duckdb
-          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json --output pilot-output
+          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json pilot-output/tuik-observations.json --output pilot-output
           # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb
@@ -214,6 +217,7 @@ jobs:
             pilot-output/gaps-report.json
             pilot-output/weekly-gaps.md
             pilot-output/faostat-observations.json
+            pilot-output/tuik-observations.json
             pilot-output/indicator-store.json
             pilot-output/analysis-queue.json
             pilot-output/recommendations.json

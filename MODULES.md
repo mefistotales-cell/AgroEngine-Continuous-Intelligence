@@ -101,7 +101,9 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/comparison/store.py`: Türkiye–dünya karşılaştırmalarının sürümlü kalıcı tablosu (`comparisons`): eksik kaydındaki her karşılaştırma değiştiğinde yeni sürüm, geçmiş silinmez; server-sync içinde.
 
-`app/cross_verify.py`: Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer `doğrulandı`, uyuşmayan `çelişkili` (editöre); `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`).
+`app/cross_verify.py`: Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer `doğrulandı`, uyuşmayan `çelişkili` (editöre); `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`); yıllık hasat ürünlerinde pazarlama yılı hasat yılına eşlenir, FAO–ulusal kaynak uyuşması "aktarım tutarlılığı" etiketlidir (`docs/QUALITY_GATES.md`).
+
+`app/comparison/tuik.py`: TÜİK bitkisel üretim toplayıcısı (salt okur, yalnız data.tuik.gov.tr, robots okunamazsa istek yok): Türkiye × buğday, mısır, pamuk, domates, portakal, yerfıstığı × 2019–2024 alan/üretim/verim; verim tablosundan ya da hasat alanı + üretimden (hesaplanan) `crop_yield` adayları, kaynak sayfa, tablo yeri, atıf ve kullanım notuyla; source-intake'te gösterge hazinesine, oradan çapraz doğrulamaya.
 
 `app/feasibility.py`: Ekonomik fizibilite çalışmaları: senaryo varsayımlarındaki vakalar `economics.analyze` ile çözülüp `feasibility_studies`'e sürümlü; girdiler hazinedeki maliyet verisiyle eşlenir (onaylı = kullanılabilir, aday = onay bekleyen); server-sync içinde.
 

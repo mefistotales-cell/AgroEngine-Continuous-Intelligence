@@ -154,13 +154,18 @@ def measure(db, today=None):
             "SELECT count(*) FROM (SELECT id, status, row_number() OVER (PARTITION BY id ORDER BY recorded_at DESC, digest) rn "
             "FROM comparisons) WHERE rn = 1 AND status <> 'superseded'").fetchone()[0]
     # Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer (app/cross_verify.py)
-    m["conflicts"] = 0
+    m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = 0
     if "cross_verifications" in names:
         counts = {s: 0 for s in STATUSES}
+        cols = {r[0] for r in db.execute("DESCRIBE cross_verifications").fetchall()}
+        if "evidence_kind" in cols:
+            m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı' "
+                                             "AND evidence_kind = 'aktarım tutarlılığı'").fetchone()[0]
         for domain, metric, subject, region, period, unit, st in db.execute(
                 "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
             if st == "doğrulandı":
                 counts["doğrulandı"] += 1
+                m["cross_verified"] += 1
                 unique_verified.add(("v", metric, subject, _region(region), period) if domain == "indicator"
                                     else ("x", domain, metric, subject, region, period, unit))
             else:
@@ -279,6 +284,9 @@ def record(archive, out=None, today=None):
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
+             f"Doğrulandı (çapraz): {rep['metrics'].get('cross_verified', 0)} (aktarım tutarlılığı: "
+             f"{rep['metrics'].get('cross_transfer', 0)}; FAO ile ulusal kaynak uyuşması, bağımsız ölçüm değil)",
+             f"Editör onaylı: {rep['status_counts'].get('editör onaylı', 0)}",
              f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}",
              f"Güncel maliyet verisi olan ürün: aday {rep['metrics'].get('cost_products_candidate', 0)}, editör onaylı "
              f"{rep['metrics'].get('cost_products_approved', 0)}; yalnız tarihsel verisi olan ürün: "

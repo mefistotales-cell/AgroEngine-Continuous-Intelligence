@@ -1,0 +1,46 @@
+{
+  "note": "Çapraz doğrulama ve TÜİK toplayıcısı ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır.",
+  "harvest_year_crops": [
+    "wheat",
+    "maize",
+    "barley",
+    "rice",
+    "oats",
+    "rye",
+    "cotton",
+    "sunflower",
+    "soy",
+    "peanut",
+    "sugar_beet",
+    "chickpea",
+    "lentil",
+    "dry_bean"
+  ],
+  "tuik": {
+    "seed": "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111",
+    "hosts": [
+      "data.tuik.gov.tr"
+    ],
+    "link_pattern": "Bitkisel-Uretim-Istatistikleri",
+    "known_documents": [],
+    "max_documents": 8,
+    "years": [
+      2019,
+      2024
+    ],
+    "products": {
+      "Buğday": "wheat",
+      "Buğday (toplam)": "wheat",
+      "Mısır (dane)": "maize",
+      "Mısır": "maize",
+      "Kütlü pamuk": "cotton",
+      "Pamuk (kütlü)": "cotton",
+      "Domates": "tomato",
+      "Portakal": "citrus",
+      "Yer fıstığı": "peanut",
+      "Yerfıstığı": "peanut"
+    },
+    "citation": "Kaynak: TÜİK, Bitkisel Üretim İstatistikleri, {year} ({url}); erişim {date}.",
+    "terms": "TÜİK kullanım koşulları 8 Aralık 2026'da okunamadı (data.tuik.gov.tr robots.txt ve sayfalar erişilemedi). Koşullar okunana kadar yalnız sayı + atıf saklanır; metin, tablo ya da bülten yeniden yayımlanmaz."
+  }
+}

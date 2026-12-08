@@ -77,3 +77,10 @@ def test_cost_products_split_candidate_approved_historical(tmp_path):
     assert m["cost_products"] == 2 and m["cost_products_candidate"] == 1 and m["cost_products_approved"] == 1
     assert m["cost_products_historical"] == 1
     db.close()
+
+
+def test_render_separates_cross_verified_and_editor_approved():
+    rep = {"day": "2026-12-08", "rule": "r", "status_counts": {"aday": 1, "künye": 0, "doğrulandı": 3, "editör onaylı": 2},
+           "metrics": {"cross_verified": 3, "cross_transfer": 2, "conflicts": 1}, "targets": [], "not_measured": []}
+    text = tp.render(rep)
+    assert "Doğrulandı (çapraz): 3 (aktarım tutarlılığı: 2;" in text and "Editör onaylı: 2" in text
