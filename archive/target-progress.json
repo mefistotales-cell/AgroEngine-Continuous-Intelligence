@@ -1,15 +1,15 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 3068,
-    "künye": 70,
+    "aday": 3076,
+    "künye": 72,
     "doğrulandı": 0,
     "editör onaylı": 9
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2715,
-      "künye": 70,
+      "aday": 2723,
+      "künye": 72,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -27,12 +27,12 @@
     }
   },
   "metrics": {
-    "scientific_publications": 75,
+    "scientific_publications": 77,
     "technology_records": 0,
     "indicator_countries": 8,
     "cost_products": 0,
     "cost_provinces": 0,
-    "comparisons": 70,
+    "comparisons": 71,
     "conflicts": 0,
     "feasibility_studies": 1,
     "active_sources": 112,
@@ -69,11 +69,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 75,
+      "value": 77,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 7.5,
+      "percent_of_target": 7.7,
       "status": "yolunda"
     },
     {
@@ -89,11 +89,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 70,
+      "value": 71,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 70.0,
+      "percent_of_target": 71.0,
       "status": "yolunda"
     },
     {
