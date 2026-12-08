@@ -324,7 +324,8 @@ probe_certs() {
       if openssl x509 -inform DER -in "$t/inter.bin" -out "$t/inter.pem" 2>/dev/null || openssl x509 -in "$t/inter.bin" -out "$t/inter.pem" 2>/dev/null; then
         openssl x509 -in "$t/inter.pem" -noout -subject -issuer -fingerprint -sha256 -enddate
         openssl x509 -in "$t/inter.pem" -noout -text | grep -A1 'Basic Constraints' | tail -1
-        echo "PEM-BASLA $h"; cat "$t/inter.pem"; echo "PEM-BITTI $h"
+        # Günlük maskelemesi base64 içinde rastgele dizgeleri bozabildiği için DER onaltılık yazdırılır
+        echo "HEX-BASLA $h"; openssl x509 -in "$t/inter.pem" -outform DER | od -An -v -tx1 | tr -d ' \n' | fold -w 96; echo; echo "HEX-BITTI $h"
         if openssl verify -untrusted "$t/inter.pem" "$t/leaf.pem" >/dev/null 2>&1; then echo "zincir: sistem kökleriyle DOĞRULANDI"; else echo "zincir: doğrulanamadı"; fi
       fi
     fi
