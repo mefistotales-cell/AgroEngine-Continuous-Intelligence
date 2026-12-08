@@ -4590,7 +4590,31 @@
           "openalex": "https://openalex.org/W3201016420"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.istib.org.tr/resim/siteici/files/b%C3%BCy%C3%BCkba%C5%9F%20hayvanc%C4%B1l%C4%B1k%20ve%20s%C3%BCt%20sekt%C3%B6rleri%20raporu%20Aral%C4%B1k.pdf",
+          "domain": "istib.org.tr",
+          "title": "Büyükbaş Hayvancılık ve Süt Sektörleri Raporu",
+          "turkish_domain": true,
+          "last_seen": "20261208T051744Z"
+        },
+        {
+          "url": "http://www.tgdd.org.tr/de/muss-es-eine-meisterprufung-fur-grafikerinnen-geben/",
+          "domain": "tgdd.org.tr",
+          "title": "Muss es eine Meisterprüfung für GrafikerInnen geben? | TGDD",
+          "turkish_domain": true,
+          "last_seen": "20261208T051744Z"
+        },
+        {
+          "url": "https://rothy.com.tr/turkiyede-en-cok-sigir-nerede/",
+          "domain": "rothy.com.tr",
+          "title": "Türkiye'de en çok sığır nerede ? - Şıklık ve İlham",
+          "turkish_domain": true,
+          "last_seen": "20261208T051744Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "eda95a081263c826",
