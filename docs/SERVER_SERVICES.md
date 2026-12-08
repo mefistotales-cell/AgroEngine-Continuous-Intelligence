@@ -24,3 +24,15 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler Hetzner sunucusunda Do
 - `server-sync.yml` (2 saatte bir, elle de): paketi SSH ile **yalnızca okur** ve `server_runs` ile `turkey_candidates` tablolarına birleştirir; `archive/server-status.json` yazar. Aynı çalışma/aday iki kez gelirse çoğalmaz. Paket yoksa (ilk döngü öncesi) bildirim verip çıkar. `source-intake` kalıcılaştırmasıyla aynı sırada çalışır.
 - Kaynak okuma çalışması (`server_sync attach`) açık eksiklere `possible_turkey_counterparts` ekler (en çok 3, `.tr` önce). Eksik kanıtına ve güvenine eklenmez; haftalık eksikler raporunda "olası karşılık" olarak görünür.
 - Sistem sağlığı: son sunucu çalışması 9 saatten eskiyse, paket 6 saattir okunamıyorsa ya da son iki çalışma `degraded` ise "Sistem sağlığı" issue'su açılır.
+
+## GitHub zamanlayıcı bekçisi (`app/github_watch.py`)
+7–8 Aralık 2026'da GitHub'ın zamanlanmış işleri saatlerce başlamadı; sağlık kontrolü de zamanlanmış olduğu için bunu fark edemedi. Sunucu her döngünün sonunda herkese açık GitHub API'sinden son zamanlanmış çalışmaların yaşını okur:
+
+| İş akışı | En çok sessizlik |
+|---|---|
+| Source intake and category validation | 3 saat |
+| Server sync | 5 saat |
+| Health check | 3 saat |
+
+Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi yalnızca okur: yazma yetkisi yoktur, iş tetiklemez, döngünün başarı durumunu etkilemez.
+

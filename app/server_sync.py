@@ -63,9 +63,14 @@ def run_record(run_dir, heartbeat):
                   "items": [{"gap_id": i["gap_id"], "query": i["query"],
                              "results": [{k: r.get(k) for k in ("url", "domain", "title", "turkish_domain")} for r in i.get("results", [])]}
                             for i in turkey.get("items", [])]}
+    gw_file = run_dir / "pilot-output" / "github-watch.json"
+    try:
+        github = json.loads(gw_file.read_text()) if gw_file.exists() else None
+    except ValueError:
+        github = None
     return {"ts": heartbeat["ts"], "status": heartbeat.get("status"),
             "failed": [f for f in str(heartbeat.get("failed") or "").split() if f],
-            "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey}
+            "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey, "github_watch": github}
 
 
 def export(state, out, code_version=None):
@@ -152,6 +157,7 @@ def ingest(bundle, archive, status_path=None):
               "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}
                                                                    if latest else None),
               "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
+              "github_schedule": (latest or {}).get("github_watch"),
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     if status_path:
         Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))

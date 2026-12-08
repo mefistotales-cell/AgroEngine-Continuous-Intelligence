@@ -84,3 +84,7 @@ def test_server_problems():
     assert "okunamıyor" in text and "çalışma bildirmedi" in text
     bad = dict(ok, recent_statuses=["ok", "degraded", "degraded"], latest_run={"ts": "20261208T090000Z", "failed": ["science"]})
     assert "science" in " ".join(health.server_problems(bad, now))
+    late = dict(ok, github_schedule={"status": "gecikme", "stale": ["Server sync"], "checked_at": "20261208T042000Z",
+                                     "workflows": {"Server sync": {"age_h": 10.5}}})
+    assert "GitHub zamanlanmış işleri gecikiyor" in " ".join(health.server_problems(late, now))
+    assert health.server_problems(dict(ok, github_schedule={"status": "bilinmiyor"}), now) == []

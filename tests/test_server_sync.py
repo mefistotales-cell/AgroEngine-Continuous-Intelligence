@@ -33,6 +33,16 @@ def test_export_bundle_small_and_atomic(tmp_path):
     assert [r["status"] for r in b["runs"]] == ["ok", "degraded"] and b["runs"][1]["failed"] == ["science"]
     assert "snippet" not in json.dumps(b) and b["runs"][0]["turkey_search"]["items"][0]["gap_id"] == GAP
     assert b["code_version"] == "abc1234" and b["publish_enabled"] is False
+    assert b["runs"][0]["github_watch"] is None  # bekçi çıktısı yoksa boş
+
+
+def test_export_carries_github_watch(tmp_path):
+    state = make_state(tmp_path, statuses=("ok",))
+    run = next((state / "runs").iterdir())
+    (run / "pilot-output" / "github-watch.json").write_text(json.dumps({"status": "gecikme", "stale": ["Server sync"]}))
+    b = ss.export(state, tmp_path / "e.json", code_version="x")
+    assert b["runs"][0]["github_watch"]["status"] == "gecikme"
+    ss.validate(b)
 
 
 def test_validate_rejects_bad_bundles():
@@ -54,6 +64,7 @@ def test_ingest_idempotent_and_attach(tmp_path):
     assert (again["new_runs"], again["new_candidates"], again["server_runs"], again["turkey_candidates"]) == (0, 0, 2, 2)
     st = json.loads(status.read_text())
     assert st["latest_run"]["status"] == "degraded" and st["recent_statuses"] == ["ok", "degraded"]
+    assert "github_schedule" in st  # bekçi sonucu (bu pakette yok: None)
     out = tmp_path / "out"
     out.mkdir()
     (out / "gaps-report.json").write_text(json.dumps({"gaps": [{"id": GAP, "status": "open"}, {"id": "x" * 16, "status": "open"}]}))
