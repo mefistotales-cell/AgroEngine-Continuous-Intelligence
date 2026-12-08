@@ -8,9 +8,9 @@ Durumlara göre kayıtlar: aday 8577, künye 83, doğrulandı 38, editör onayl�
 
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 36 — toleranslar %: varsayılan 1, usda.gov 5
-- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %25.5, 81 ilin %0.0'i, 23 ürünün %17.4'i tam kapsandı; kayıt sayısı (bilgi, hedef değil): 12747
+- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %64.2, 81 ilin %0.0'i, 23 ürünün %26.1'i tam kapsandı; kayıt sayısı (bilgi, hedef değil): 13703
 - Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
-- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 489, tutarlılık testinden kaldı 1726
+- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 534
 **B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak 7 (haftalık kalite hedefi 10–20 sağlam taslak)
 
 Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 36
@@ -24,9 +24,9 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
 | A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 36 | 300 (2027-01-07) | 10 | yolunda |
-| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 25.5 | 100 (2027-01-07) | — | geride |
+| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 64.2 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
-| A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 17.4 | 100 (2027-01-07) | — | geride |
+| A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 26.1 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 61 | 25000 (2027-03-07) | 278 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 116 | 150 (2027-01-07) | 5 | yolunda |

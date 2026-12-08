@@ -75,21 +75,20 @@
     "duplicate_rate": 0.54,
     "verified_records": 61,
     "a2_independent_verified": 36,
-    "a1_consistent_records": 12747,
+    "a1_consistent_records": 13703,
     "a1_review": {
-      "sıçrama işaretli": 489,
-      "tutarlılık testinden kaldı": 1726
+      "sıçrama işaretli": 534
     },
-    "a1_cell_coverage_pct": 25.5,
+    "a1_cell_coverage_pct": 64.2,
     "a1_province_coverage_pct": 0.0,
-    "a1_product_coverage_pct": 17.4,
+    "a1_product_coverage_pct": 26.1,
     "a1_coverage": {
       "yıllar": "2015–2025",
       "ürün_listesi": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
       "hücre": {
         "üretimi_olan": 603,
-        "kapsanan": 154,
-        "yüzde": 25.5
+        "kapsanan": 387,
+        "yüzde": 64.2
       },
       "il": {
         "verisi_olan": 3,
@@ -98,36 +97,36 @@
       },
       "ürün": {
         "verisi_olan": 20,
-        "tam_kapsanan": 4,
+        "tam_kapsanan": 6,
         "toplam": 23,
-        "yüzde": 17.4
+        "yüzde": 26.1
       },
       "il_başına": {
-        "Adana": 22.8,
-        "Hatay": 24.6,
-        "Mersin": 29.3
+        "Adana": 63.4,
+        "Hatay": 63.1,
+        "Mersin": 66.2
       },
       "ürün_başına": {
-        "arpa": 0.0,
-        "ayçiçeği": 0.0,
+        "arpa": 100.0,
+        "ayçiçeği": 90.9,
         "biber": 0.0,
-        "buğday": 0.0,
+        "buğday": 97.0,
         "domates": 0.0,
-        "fındık": 13.3,
+        "fındık": 80.0,
         "karpuz": 0.0,
         "kavun": 0.0,
         "kuru soğan": 0.0,
-        "mısır": 0.0,
+        "mısır": 100.0,
         "nar": 100.0,
-        "narenciye": 6.1,
-        "pamuk": 0.0,
+        "narenciye": 69.7,
+        "pamuk": 97.0,
         "patates": 100.0,
         "soya": 93.8,
         "yerfıstığı": 100.0,
-        "zeytin": 6.1,
+        "zeytin": 45.5,
         "çeltik": 100.0,
-        "üzüm": 6.1,
-        "şeker pancarı": 0.0
+        "üzüm": 69.7,
+        "şeker pancarı": 72.7
       }
     },
     "a2_tolerances": {
@@ -150,7 +149,7 @@
     {
       "id": "a1_cell_coverage_pct",
       "name": "A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
-      "value": 25.5,
+      "value": 64.2,
       "target": 100,
       "due": "2027-01-07",
       "status": "geride"
@@ -166,7 +165,7 @@
     {
       "id": "a1_product_coverage_pct",
       "name": "A1 kapsam: 23 ürünün tam kapsanan yüzdesi",
-      "value": 17.4,
+      "value": 26.1,
       "target": 100,
       "due": "2027-01-07",
       "status": "geride"
