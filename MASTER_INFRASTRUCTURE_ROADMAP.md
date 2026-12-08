@@ -94,6 +94,24 @@ Mevcut 30 motorla eşleştir; yeni servis sayısı hedef değildir.
 59. Rapor ve yayın
 60. Sürekli iyileştirme
 
+## Yapay zekâ katmanı (editör kararı, 8 Aralık 2026)
+İlke: Sıfırdan model eğitilmez. Yapay zekâ, ortak bilgi hazinesinin üstünde çalışan, kaynak gösteren ve kanıt yoksa cevap vermeyen bir katmandır. Model değiştirilebilir; değer hazinede ve editör kararlarındadır. Her aşama bir öncekinin ölçülen sonucuna bağlıdır.
+
+| Aşama | Dönem | Kapsam | Başarı ölçütü | Bağımlılık |
+|---|---|---|---|---|
+| 1. Yapay zekâsız akıllı arama | Ocak–Mart 2027 | Küçük çok dilli anlam (embedding) modeli, CPU (ONNX Runtime); anlam + kelime araması birlikte; vektörler DuckDB'de; mükerrer yakalama ve AGROVOC kavram bağlama | Mükerrer oranı <%2; altın sette doğru kaydı ilk 5'te bulma | Doğrulanmış kayıt sayımı, 14 Aralık pilotu |
+| 2. Kaynaklı cevap motoru | Haziran 2027 | Soru → hazineden kayıtlar → mevcut AI Router yalnızca bu kayıtlarla cevap yazar; her cümlede kayıt kimliği ve kaynak; sayılar kayıttan kopyalanır, modele ürettirilmez; kanıt yoksa "kaynak yok". Yapay zekâ erişilemezse sıralı kanıt listesi döner. | Kaynak gösterme doğruluğu ≥%98; uydurma sayı 0; kanıtsız soruda ret | Aşama 1 |
+| 3. Bize özel küçük modeller | 2027 ikinci yarı | Editör kararlarından (`editor_correction`, `recommendation_outcome`) eğitilen dar görev modelleri: ilgi sınıflama, maliyet kalemi çıkarımı, Türkiye'ye uyarlanabilirlik puanı, Türkçe tarım terimleri | Altın sette büyük modelle eşit ya da daha iyi; daha düşük maliyet ve süre | Birkaç bin etiketli örnek |
+| 4. Kendi sunucumuzda model | 2028, ihtiyaç olursa | Yerel model (Ollama / llama.cpp); veri dışarı çıkmaz, sağlayıcı bağımlılığı kalkar | Gerçek kullanım ve kurumsal talep ölçümü | Sunucu kapasite planı |
+
+Değişmez kurallar:
+- Yapay zekânın ürettiği hiçbir şey hazineye "doğrulandı" olarak girmez; durum `aday` olur (ortak kanıt sözleşmesi).
+- Kaynaksız sayı olmaz; uydurma sayı oranı hedefi 0.
+- Her sürüm `config/golden_set.json` ile ölçülür: kaynak doğruluğu, kanıtsız soruda ret, sayı doğruluğu. Ölçülmeyen sürüm devreye alınmaz.
+- Model ve eğitim verisi lisansı kayıt altındadır; ticari hizmet hedefi nedeniyle açık lisanslı (Apache-2.0, MIT gibi) modeller tercih edilir.
+- Eğitim için ücretli GPU gerekirse önce editör onayı alınır; varsayılan ücretsiz seçeneklerdir.
+- Yapay zekânın kalitesi hazinenin kalitesini aşamaz: önce doğrulanmış kayıt sayımı ve pilot, sonra aşama 1.
+
 ## Sunucu kapasitesi
 - Mevcut: 4 vCPU, 4 GB RAM, GPU yok; ağır işlemler sırayla.
 - Gerektiğinde 2027: 8–16 vCPU, 16–32 GB RAM, 250–500 GB NVMe.
@@ -107,7 +125,7 @@ Bunlar satın alma talimatı değil, ölçüme bağlı planlama seçenekleridir.
 | Ocak 2027 | PyMuPDF/pdfplumber, PaddleOCR, Parquet/PyArrow, AGRIS/Unpaywall, bölgesel maliyet |
 | Şubat–Mart | NetworkX/RDFLib, anlamsal arama, bilgi eksikliği, bilimsel çelişki, araştırma hafızası |
 | Nisan–Haziran | SciPy/Statsmodels, OR-Tools/Pyomo, GeoPandas, iklim/toprak, ekonomik senaryolar |
-| Temmuz–Aralık | RAG asistanı, cevap değerlendirmesi, erken uyarı, sorun atlası, API prototipi |
+| Temmuz–Aralık | RAG asistanı (Yapay zekâ katmanı aşama 2–3), cevap değerlendirmesi, erken uyarı, sorun atlası, API prototipi |
 | 2028–2029 | Gerektiğinde PostgreSQL/pgvector, çok kullanıcılı hizmet, çok dilli araştırma, coğrafi analiz, kurumsal karar desteği |
 
 ## Uygulama talimatı
