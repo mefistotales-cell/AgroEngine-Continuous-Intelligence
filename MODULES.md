@@ -95,7 +95,7 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/schedule_limits.py`: çalışma düzeni eşikleri tek yerde: döngü 4 sa, kabul edilen boşluk 5 sa, sağlık kontrolü sessizlik sınırı 9 sa, bekçi iş akışı sınırları; `scripts/health_check.py`, `app/github_watch.py` ve `scripts/uptime_report.py` buradan okur.
 
-`app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`). Tazelik tüm olaylardaki son başarılı çalışmadan (kaynak okumada hafıza commit'inden) ölçülür; anahtar varsa gecikmiş iş akışı yalnızca saatlik zamanlayıcıdan (`--kick`, flock kilidi) `workflow_dispatch` ile başlatılır (iş akışı başına en çok 2 saatte bir).
+`app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda; sunucu `status` adımı bekçi zamanlayıcısını, son sonucunu ve tetikleme anahtarının yalnızca var/yok bilgisini gösterir): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`). Tazelik tüm olaylardaki son başarılı çalışmadan (kaynak okumada hafıza commit'inden) ölçülür; anahtar varsa gecikmiş iş akışı yalnızca saatlik zamanlayıcıdan (`--kick`, flock kilidi) `workflow_dispatch` ile başlatılır (iş akışı başına en çok 2 saatte bir).
 
 `app/sample_audit.py`: Editör örneklem denetimi: haftalık 20 kayıtlık tabakalı örnek issue olarak; kapanan issue'daki Doğru/Yanlış kararları `audit_results`'a; doğruluk oranı hedef takibinde (≥%98).
 
