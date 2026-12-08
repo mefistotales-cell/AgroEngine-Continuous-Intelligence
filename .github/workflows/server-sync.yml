@@ -14,7 +14,7 @@ on:
       - 'app/comparison/store.py'
       - 'app/cross_verify.py'
       - 'app/official_tables.py'
-      - 'data/official/medas_il.csv.gz'
+      - 'datasets/official/medas_il.csv.gz'
       - 'app/feasibility.py'
       - 'config/scenario_assumptions.json'
       - 'config/targets.json'

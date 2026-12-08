@@ -182,7 +182,7 @@ def main(argv=None):
 # TÜİK MEDAS (biruni.tuik.gov.tr/medas) etkileşimli bir sorgu uygulamasıdır; robots.txt 503 döndürüyor (8 Aralık 2026,
 # sunucudan denendi) ve RFC 9309'a göre bu "tümü yasak" demektir. Bu yüzden MEDAS'a otomatik bağlanılmaz: editör
 # sorguyu Excel olarak indirir, burada değişiklik kontrolüyle içe aktarılır. robots.txt açılırsa yeniden değerlendirilir.
-MEDAS_CSV = OUT.parent.parent / "data/official/medas_il.csv.gz"
+MEDAS_CSV = OUT.parent.parent / "datasets/official/medas_il.csv.gz"  # data/ .gitignore içinde; datasets/ depoda
 MEDAS_MANIFEST = OUT.parent / "medas_files.json"
 MEDAS_SOURCE = "https://biruni.tuik.gov.tr/medas/"
 MEDAS_METRICS = {"ekilen alan": "sown_area", "hasat edilen alan": "harvested_area", "üretim miktarı": "crop_production",
