@@ -1,5 +1,5 @@
 {
-  "note": "Çapraz doğrulama ve TÜİK toplayıcısı ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır.",
+  "note": "Çapraz doğrulama ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır. TÜİK yolları: docs/QUALITY_GATES.md.",
   "harvest_year_crops": [
     "wheat",
     "maize",
@@ -15,39 +15,5 @@
     "chickpea",
     "lentil",
     "dry_bean"
-  ],
-  "tuik": {
-    "seed": "https://veriportali.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111",
-    "hosts": [
-      "veriportali.tuik.gov.tr",
-      "data.tuik.gov.tr"
-    ],
-    "link_pattern": "Bitkisel-Uretim-Istatistikleri",
-    "known_documents": [],
-    "max_documents": 8,
-    "years": [
-      2019,
-      2024
-    ],
-    "products": {
-      "Buğday": "wheat",
-      "Buğday (toplam)": "wheat",
-      "Mısır (dane)": "maize",
-      "Mısır": "maize",
-      "Kütlü pamuk": "cotton",
-      "Pamuk (kütlü)": "cotton",
-      "Domates": "tomato",
-      "Portakal": "citrus",
-      "Yer fıstığı": "peanut",
-      "Yerfıstığı": "peanut"
-    },
-    "citation": "Kaynak: TÜİK, Bitkisel Üretim İstatistikleri, {year} ({url}); erişim {date}.",
-    "terms": "TÜİK kullanım koşulları 8 Aralık 2026'da okunamadı (data.tuik.gov.tr robots.txt ve sayfalar erişilemedi). Koşullar okunana kadar yalnız sayı + atıf saklanır; metin, tablo ya da bülten yeniden yayımlanmaz.",
-    "enabled": false,
-    "status": "Kapalı (8 Aralık 2026, sunucudan denendi): data.tuik.gov.tr veriportali.tuik.gov.tr'ye yönleniyor; robots.txt herkese izin veriyor ama sayfalar tablo içermiyor (veri sonradan yükleniyor) ve resmî SDMX servisi (nsiws.tuik.gov.tr) ile portal arayüzü oturum istiyor (401). Hesap açılmadan veri alınmaz; giriş istenen servisler denenmez.",
-    "alternatives": [
-      "TEPGE Tarım Ürünleri Piyasaları raporları (TÜİK verisinden; arastirma.tarimorman.gov.tr; config/pdf_sources.json)",
-      "FAOSTAT QCL (Türkiye verisi TÜİK'ten; aktarım tutarlılığı)"
-    ]
-  }
+  ]
 }

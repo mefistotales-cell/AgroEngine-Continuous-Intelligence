@@ -50,6 +50,33 @@ def token(api_key, opener=None):
     return tok
 
 
+def list_flows(tok, opener=None):
+    """Servisteki veri akışları: [(id, ad)] (Türkçe ad varsa o)."""
+    url = BASE + "dataflow/TR/all/latest"
+    if opener:
+        raw = opener(url, None)
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Authorization": "Bearer " + tok,
+                                                   "Accept": "application/vnd.sdmx.structure+json;version=1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read(30_000_000)
+    flows = json.loads(raw)["data"]["dataflows"]
+    return [(f["id"], (f.get("names") or {}).get("tr") or f.get("name") or f["id"]) for f in flows]
+
+
+def discover(flows, cfg):
+    """Tarımla ilgili bütün erişilebilir akışlar: ad ya da kimlikte anahtar sözcük geçenler (yapılandırmadakiler hariç),
+    en çok max_flows. Tür 'auto' (fiyat/ücret/endeks/üretim ayrımı yapılmaz; doğrulanmış sayıya katılmaz)."""
+    import re
+    d = cfg.get("discover") or {}
+    if not d:
+        return []
+    pattern = re.compile("|".join(d["keywords"]), re.I)
+    known = {f["id"] for f in cfg["flows"]}
+    out = [{"id": fid, "label": name, "kind": "auto"} for fid, name in flows if fid not in known and pattern.search(f"{fid} {name}")]
+    return sorted(out, key=lambda f: f["id"])[: d.get("max_flows", 40)]
+
+
 def fetch_csv(flow, start, tok, opener=None):
     url = f"{BASE}data/{flow}/all?" + urllib.parse.urlencode({"startPeriod": start})
     if opener:
@@ -137,7 +164,16 @@ def collect(state, key_file=KEY_FILE, opener=None, today=None, sleep=None, clock
         _write(state, report, meta, observations)
         return report
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    for spec in cfg["flows"]:
+    specs = list(cfg["flows"])
+    if cfg.get("discover"):
+        try:
+            pacer.wait()
+            extra = discover(list_flows(tok, opener), cfg)
+            specs += extra
+            report["discovered"] = [f["id"] for f in extra]
+        except Exception as e:
+            report["errors"].append(f"akış listesi: {type(e).__name__}: {getattr(e, 'code', '')}")
+    for spec in specs:
         fid = spec["id"]
         try:
             start = spec.get("start_period", cfg["start_period"])
@@ -182,14 +218,29 @@ def _write(state, report, meta, observations):
         tmp.replace(state / name)
 
 
-def bundle(state):
-    """Sunucu paketine giren bölüm: akış kayıtları + gözlemler (değişmeyen akışlar da; birleştirme tekrarı yazmaz)."""
+RESEND_HOURS = 72  # değişen akış 3 gün boyunca pakette kalır (eşitleme 2 saatte bir; kaçırılırsa yeniden denenir)
+
+
+def bundle(state, now=None):
+    """Sunucu paketine giren bölüm: bütün akış kayıtları + yalnız son 72 saatte değişen akışların gözlemleri.
+    Değişmeyen akışlar hazinede zaten vardır (birleştirme tekrar yazmaz); paket küçük kalır."""
     d = Path(state) / "tuik"
     try:
-        return {"report": json.loads((d / "report.json").read_text()), "flows": json.loads((d / "meta.json").read_text()),
-                "observations": [o for rows in json.loads((d / "observations.json").read_text()).values() for o in rows]}
+        meta = json.loads((d / "meta.json").read_text())
+        obs = json.loads((d / "observations.json").read_text())
+        report = json.loads((d / "report.json").read_text())
     except (OSError, ValueError):
         return None
+    now = now or datetime.now(timezone.utc)
+    cutoff = (now.replace(tzinfo=timezone.utc) if now.tzinfo is None else now).timestamp() - RESEND_HOURS * 3600
+
+    def recent(m):
+        try:
+            return datetime.fromisoformat(m.get("last_changed") or "").timestamp() >= cutoff
+        except ValueError:
+            return True
+    fresh = [fid for fid, m in meta.items() if recent(m)]
+    return {"report": report, "flows": meta, "observations": [o for fid in fresh for o in obs.get(fid, [])]}
 
 
 DDL = ("CREATE TABLE IF NOT EXISTS tuik_observations (flow VARCHAR, kind VARCHAR, series VARCHAR, dims JSON, period VARCHAR, "

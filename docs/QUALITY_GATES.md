@@ -30,21 +30,7 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - Eşlenmeyenler: çok yıllı aralık ("2019-2023"), ardışık olmayan yıllar, ay ya da çeyrek içeren dönem, belirsiz biçim ve izinli listede olmayan ürünler (ör. süt). Bunlar olduğu gibi kalır ve başka dönemle eşleşmez.
 - Eşleme değeri değiştirmez. %1 tolerans ve "farklı yayıncı" kuralı aynıdır; tolerans dışı değer çelişkili olur.
 - FAO ile ulusal kaynak (TÜİK, Bakanlık/TEPGE) uyuşması **aktarım tutarlılığı** olarak etiketlenir (`evidence_kind`). FAO ulusal veriyi yeniden yayımladığı için buna "bağımsız ölçüm" denmez.
-- TÜİK toplayıcısı (`app/comparison/tuik.py`) yalnız `data.tuik.gov.tr`'den okur. robots.txt okunamazsa istek göndermez. Kaynak sayfa, tablo yeri, birim ve dönem olmayan değeri almaz. Ekilen alanla verim hesaplamaz.
 
-## TÜİK erişimi ve resmî alternatifler (8 Aralık 2026)
-
-- **TÜİK kapalı:** Sunucudan yapılan salt okur denemede `data.tuik.gov.tr` adresi `veriportali.tuik.gov.tr`'ye yönlendi.
-  - robots.txt herkese izin veriyor.
-  - Portal sayfaları tablo içermiyor; veri sonradan, ayrı servislerden yükleniyor.
-  - Resmî SDMX servisi (`nsiws.tuik.gov.tr`) ve portal arayüzü oturum istiyor (401).
-  - Hesap olmadan veri alınmaz ve giriş isteyen servisler denenmez. Toplayıcı `config/cross_verify.json` → `tuik.enabled: false` ile kapalı; istek göndermiyor.
-- **İzinli resmî alternatifler:**
-  - TEPGE Tarım Ürünleri Piyasaları raporlarındaki TÜİK kaynaklı verim tabloları (`config/pdf_sources.json`, `arastirma.tarimorman.gov.tr`).
-  - FAOSTAT (2019–2024).
-  - İkisinin uyuşması aktarım tutarlılığıdır, bağımsız ölçüm değil.
-- **PDF değerlerinin çapraz doğrulamaya girmesi:** PDF'ten kaynak ve tablo yeriyle okunan değer, elle girilmiş gözlemle eşleşmese de (`aday`) ikinci yayıncıyla karşılaştırılır. Tahmin olarak işaretli dönem ("t", "*") karşılaştırılmaz.
-- **Değişiklik kontrolü:** Rapor dosyaları koşullu istek ve SHA-256 ile denetlenir. Değişmeyen dosya yeniden işlenmez (`app/source_files.py`, `source_files` tablosu).
 
 ## TÜİK istatistiksel tabloları (editör indirir)
 
@@ -65,4 +51,21 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
   - Aynı grubun aynı illerle yeni sürümü, eskisinin değerlerinin yerine geçer.
 - **Değerler:** Boş hücre alınmaz. Sıfır alınır (o yıl üretim yok).
 - **Ürün anahtarları:** Yalnız tam adla atanır; silaj, yeşilot ve hasıl ayrı ürünlerdir.
+
+## TÜİK: projenin birinci resmî kaynağı (karar, 8 Aralık 2026)
+
+Erişilebilen bütün TÜİK yolları kullanılır. Hepsinde yalnız sayı ve atıf saklanır, yayın yoktur:
+1. **SDMX veri servisi** (`app/tuik_sdmx.py`, sunucuda, kullanıcının API anahtarıyla).
+   - Yapılandırmadaki akışlar: girdi fiyat endeksi, tarım işçisi ücretleri, üretici fiyatları, süt.
+   - Ayrıca tarımla ilgili bütün erişilebilir akışlar her döngüde otomatik bulunur (`discover`, en çok 40).
+   - İstekler arası en az 12,5 sn beklenir. Değişmeyen akış yeniden ayrıştırılmaz. Son 72 saatte değişen akış pakette taşınır.
+   - Hazinede `tuik_observations` tablosuna yazılır. Bunlar fiyat, ücret ve endeks serileridir; doğrulanmış sayıya katılmaz.
+2. **Veri portalı istatistiksel tabloları** (`app/official_tables.py import`; bitkisel üretim, Türkiye geneli).
+   - Serviste olmayan tablolar editör tarafından portaldan indirilir.
+   - FAO ile çapraz doğrulamaya girer ("aktarım tutarlılığı").
+3. **MEDAS il tabloları** (`import-medas`; Adana, Hatay, Mersin).
+   - Editör ayda bir indirir; `medas-monthly.yml` hatırlatma issue'su açar.
+   - MEDAS'a otomatik bağlanılmaz, çünkü robots.txt 503 döndürüyor; bu, RFC 9309'a göre "tümü yasak" demektir.
+
+Eski sayfa okuyucusu (`app/comparison/tuik.py`) kaldırıldı. Portal sayfaları tablo içermiyor; portalın oturum isteyen iç arayüzü kullanılmaz.
 
