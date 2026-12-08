@@ -929,6 +929,77 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "5a247bf17b59099f",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.18517/ijaseit.13.1.16988",
+        "https://doi.org/10.3390/insects14120929",
+        "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "infocampo.com.ar"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/",
+      "development_title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/insects14120929",
+          "url": "https://doi.org/10.3390/insects14120929",
+          "title": "The Efficiency of Pest Control Options against Two Major Sweet Corn Ear Pests in China",
+          "year": 2023,
+          "venue": "Insects",
+          "cited_by": 17,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2075-4450/14/12/929/pdf?version=1701853789",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4389398714"
+        },
+        {
+          "doi": "10.18517/ijaseit.13.1.16988",
+          "url": "https://doi.org/10.18517/ijaseit.13.1.16988",
+          "title": "Corn Pests and Evaluation of the Implementation of Integrated Pest Management in West Sumatra, Indonesia",
+          "year": 2023,
+          "venue": "International Journal on Advanced Science, Engineering and Information Technology",
+          "cited_by": 23,
+          "term_overlap": 2,
+          "open_access": "https://www.insightsociety.org/ojaseit/index.php/ijaseit/article/download/16988/3618",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4322208154"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "5d7c26539e6d2851",
       "type": "practice_absent",
       "title": "FAO Food Price Index declines in November, led by maize and sugar prices — Türkiye karşılığı bulunamadı",
@@ -3252,77 +3323,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "5a247bf17b59099f",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.18517/ijaseit.13.1.16988",
-        "https://doi.org/10.3390/insects14120929",
-        "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "infocampo.com.ar"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/",
-      "development_title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/insects14120929",
-          "url": "https://doi.org/10.3390/insects14120929",
-          "title": "The Efficiency of Pest Control Options against Two Major Sweet Corn Ear Pests in China",
-          "year": 2023,
-          "venue": "Insects",
-          "cited_by": 17,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2075-4450/14/12/929/pdf?version=1701853789",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4389398714"
-        },
-        {
-          "doi": "10.18517/ijaseit.13.1.16988",
-          "url": "https://doi.org/10.18517/ijaseit.13.1.16988",
-          "title": "Corn Pests and Evaluation of the Implementation of Integrated Pest Management in West Sumatra, Indonesia",
-          "year": 2023,
-          "venue": "International Journal on Advanced Science, Engineering and Information Technology",
-          "cited_by": 23,
-          "term_overlap": 2,
-          "open_access": "https://www.insightsociety.org/ojaseit/index.php/ijaseit/article/download/16988/3618",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4322208154"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
