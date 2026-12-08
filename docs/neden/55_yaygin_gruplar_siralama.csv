@@ -1,0 +1,56 @@
+sira,yil,urun,olcu,il,yon,oran,skor,kume,anahtar
+1,2025,Kiraz (01.24.24.00.01),crop_production,24,düşüş,0.14,47.2,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş`
+2,2025,Vişne (01.24.24.00.02),crop_production,24,düşüş,0.15,45.5,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_24_00_02:crop_production:Ton:düşüş`
+3,2025,Kayısı (01.24.23.00.01),crop_production,18,düşüş,0.08,45.5,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş`
+4,2025,Şeftali (01.24.25.00.00),crop_production,20,düşüş,0.13,40.8,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş`
+5,2025,Erik (01.24.27.00.00),crop_production,17,düşüş,0.12,36.0,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_27_00_00:crop_production:Ton:düşüş`
+6,2025,"Elma (Golden), Elma (Starking), Elma (Amasya) (apple)",crop_production,20,düşüş,0.18,34.3,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:apple:crop_production:Ton:düşüş`
+7,2025,Badem (01.25.31.00.00),crop_production,16,düşüş,0.12,33.9,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_25_31_00_00:crop_production:Ton:düşüş`
+8,2025,Zerdali (01.24.23.00.02),crop_production,15,düşüş,0.14,29.5,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_23_00_02:crop_production:Ton:düşüş`
+9,2025,Armut (01.24.21.00.00),crop_production,16,düşüş,0.16,29.3,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_21_00_00:crop_production:Ton:düşüş`
+10,2025,Nektarin (01.24.26.00.00),crop_production,14,düşüş,0.13,28.6,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_26_00_00:crop_production:Ton:düşüş`
+11,2010,Yonca (Yeşilot) (01.19.10.12.00),crop_production,42,artış,8.9,27.5,2010,`doğru: grup:yaygin:2010:01_19_10_12_00:crop_production:Ton:artış`
+12,2025,Ceviz (01.25.35.00.00),crop_production,15,düşüş,0.16,27.5,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_25_35_00_00:crop_production:Ton:düşüş`
+13,2025,Ayva (01.24.22.00.00),crop_production,14,düşüş,0.15,26.6,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:01_24_22_00_00:crop_production:Ton:düşüş`
+14,2020,Bezelye (Yemlik) (01.19.10.31.00),harvested_area,12,artış,6.84,23.1,2020,`doğru: grup:yaygin:2020:01_19_10_31_00:harvested_area:Dekar:artış`
+15,2022,Ayçiçeği Tohumu (Yağlık) (sunflower),crop_production,11,artış,7.25,21.8,2022,`doğru: grup:yaygin:2022:sunflower:crop_production:Ton:artış`
+16,2020,Bezelye (Yemlik) (01.19.10.31.00),crop_production,12,artış,5.73,20.9,2020,`doğru: grup:yaygin:2020:01_19_10_31_00:crop_production:Ton:artış`
+17,2022,Ayçiçeği Tohumu (Yağlık) (sunflower),harvested_area,12,artış,5.54,20.5,2022,`doğru: grup:yaygin:2022:sunflower:harvested_area:Dekar:artış`
+18,2025,"Sofralık Üzüm, Çekirdekli, Kurutmalık Üzüm, Çekirdekli, Şaraplık Üzüml",crop_production,12,düşüş,0.22,18.2,2025 meyve/sert kabuklu,`doğru: grup:yaygin:2025:grape:crop_production:Ton:düşüş`
+19,2024,"Sofralık Zeytinler, Yağlık Zeytinler (Zeytinyağı Üretimi İçin) (olive)",crop_production,12,artış,3.92,16.4,2024,`doğru: grup:yaygin:2024:olive:crop_production:Ton:artış`
+20,2025,"Mercimek, Kuru (Kırmızı), Mercimek, Kuru (Yeşil) (lentil)",crop_production,12,düşüş,0.27,15.7,2025 tahıl/baklagil,`doğru: grup:yaygin:2025:lentil:crop_production:Ton:düşüş`
+21,2020,Lavanta (01.28.30.00.19),crop_production,10,artış,4.48,15.0,2020,`doğru: grup:yaygin:2020:01_28_30_00_19:crop_production:Ton:artış`
+22,2023,Çörek Otu Tohumu (01.28.19.00.08),crop_production,11,düşüş,0.26,14.8,2023,`doğru: grup:yaygin:2023:01_28_19_00_08:crop_production:Ton:düşüş`
+23,2014,Ceviz (01.25.35.00.00),crop_production,14,düşüş,0.18,14.4,2014,`doğru: grup:yaygin:2014:01_25_35_00_00:crop_production:Ton:düşüş`
+24,2023,Şeker Pancarı (sugar_beet),crop_production,10,artış,4.06,14.0,2023,`doğru: grup:yaygin:2023:sugar_beet:crop_production:Ton:artış`
+25,2014,Kayısı (01.24.23.00.01),crop_production,13,düşüş,0.17,13.8,2014,`doğru: grup:yaygin:2014:01_24_23_00_01:crop_production:Ton:düşüş`
+26,2014,Zerdali (01.24.23.00.02),crop_production,13,düşüş,0.17,13.8,2014,`doğru: grup:yaygin:2014:01_24_23_00_02:crop_production:Ton:düşüş`
+27,2010,Korunga (Yeşilot) (01.19.10.13.00),crop_production,24,artış,6.48,13.5,2010,`doğru: grup:yaygin:2010:01_19_10_13_00:crop_production:Ton:artış`
+28,2025,"Arpa (Diğer), Arpa (Biralık) (barley)",crop_yield,16,düşüş,0.44,13.1,2025 tahıl/baklagil,`doğru: grup:yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş`
+29,2014,Aspir Tohumu (01.11.99.00.03),harvested_area,10,artış,8.23,12.6,2014,`doğru: grup:yaygin:2014:01_11_99_00_03:harvested_area:Dekar:artış`
+30,2022,"Arpa (Biralık), Arpa (Diğer) (barley)",crop_yield,14,artış,2.42,12.4,2022,`doğru: grup:yaygin:2022:barley:crop_yield:Kg_Dekar:artış`
+31,2013,Haşhaş Kapsülü (Haşhaş Kellesi) (01.28.30.00.08),crop_production,11,artış,6.54,12.4,2012-2013 haşhaş,`doğru: grup:yaygin:2013:01_28_30_00_08:crop_production:Ton:artış`
+32,2013,Haşhaş Tohumu (01.11.99.00.02),crop_production,11,artış,5.94,11.8,2012-2013 haşhaş,`doğru: grup:yaygin:2013:01_11_99_00_02:crop_production:Ton:artış`
+33,2015,Ceviz (01.25.35.00.00),crop_production,10,artış,6.05,10.8,2015,`doğru: grup:yaygin:2015:01_25_35_00_00:crop_production:Ton:artış`
+34,2012,Haşhaş Tohumu (01.11.99.00.02),crop_production,13,düşüş,0.07,10.4,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_11_99_00_02:crop_production:Ton:düşüş`
+35,2012,Haşhaş Kapsülü (Haşhaş Kellesi) (01.28.30.00.08),crop_production,13,düşüş,0.07,10.4,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_28_30_00_08:crop_production:Ton:düşüş`
+36,2007,"Elma (Starking), Elma (Golden), Diğer Elmalar (apple)",crop_production,19,artış,5.19,9.4,2007,`doğru: grup:yaygin:2007:apple:crop_production:Ton:artış`
+37,2007,"Şaraplık Üzümler, Sofralık Üzüm, Çekirdekli, Kurutmalık Üzüm, Çekirdek",crop_production,14,artış,8.18,8.8,2007,`doğru: grup:yaygin:2007:grape:crop_production:Ton:artış`
+38,2015,"Elma (Granny Smith), Elma (Amasya), Diğer Elmalar (apple)",crop_production,10,artış,4.27,8.7,2015,`doğru: grup:yaygin:2015:apple:crop_production:Ton:artış`
+39,2007,Kanola Veya Kolza Tohumu (01.11.93.00.00),harvested_area,11,artış,11.59,8.1,2007,`doğru: grup:yaygin:2007:01_11_93_00_00:harvested_area:Dekar:artış`
+40,2005,Mısır (Slaj) (01.19.10.20.00),crop_production,12,artış,7.5,7.3,2005,`doğru: grup:yaygin:2005:01_19_10_20_00:crop_production:Ton:artış`
+41,2007,Yonca (Yeşilot) (01.19.10.12.00),crop_production,12,artış,5.84,6.4,2007,`doğru: grup:yaygin:2007:01_19_10_12_00:crop_production:Ton:artış`
+42,2006,Soğan (Kuru) (onion),crop_production,13,düşüş,0.21,6.1,2006,`doğru: grup:yaygin:2006:onion:crop_production:Ton:düşüş`
+43,2007,Kanola Veya Kolza Tohumu (01.11.93.00.00),crop_production,11,artış,6.32,6.1,2007,`doğru: grup:yaygin:2007:01_11_93_00_00:crop_production:Ton:artış`
+44,2012,"Sofralık Üzüm, Çekirdeksiz, Kurutmalık Üzüm, Çekirdeksiz, Sofralık Üzü",crop_production,11,artış,6.38,6.1,2012,`doğru: grup:yaygin:2012:grape:crop_production:Ton:artış`
+45,2007,"Sofralık Üzüm, Çekirdeksiz, Sofralık Üzüm, Çekirdekli, Kurutmalık Üzüm",crop_production,10,düşüş,0.14,5.9,2007,`doğru: grup:yaygin:2007:grape:crop_production:Ton:düşüş`
+46,2008,Kanola Veya Kolza Tohumu (01.11.93.00.00),crop_production,12,düşüş,0.21,5.6,2008,`doğru: grup:yaygin:2008:01_11_93_00_00:crop_production:Ton:düşüş`
+47,2009,"Elma (Golden), Elma (Granny Smith), Diğer Elmalar (apple)",crop_production,10,artış,6.56,5.6,2009,`doğru: grup:yaygin:2009:apple:crop_production:Ton:artış`
+48,2008,"Arpa (Diğer), Arpa (Biralık) (barley)",crop_production,11,düşüş,0.19,5.5,2008,`doğru: grup:yaygin:2008:barley:crop_production:Ton:düşüş`
+49,2012,Haşhaş Tohumu (01.11.99.00.02),harvested_area,11,düşüş,0.21,5.2,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_11_99_00_02:harvested_area:Dekar:düşüş`
+50,2012,Haşhaş Kapsülü (Haşhaş Kellesi) (01.28.30.00.08),harvested_area,11,düşüş,0.21,5.2,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_28_30_00_08:harvested_area:Dekar:düşüş`
+51,2010,"Diğer Elmalar, Elma (Golden), Elma (Starking) (apple)",crop_production,10,artış,5.6,5.2,2010,`doğru: grup:yaygin:2010:apple:crop_production:Ton:artış`
+52,2006,"Elma (Starking), Elma (Golden), Elma (Amasya) (apple)",crop_production,12,düşüş,0.24,5.1,2006,`doğru: grup:yaygin:2006:apple:crop_production:Ton:düşüş`
+53,2012,Haşhaş Kapsülü (Haşhaş Kellesi) (01.28.30.00.08),crop_yield,11,düşüş,0.31,3.9,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_28_30_00_08:crop_yield:Kg_Dekar:düşüş`
+54,2012,Haşhaş Tohumu (01.11.99.00.02),crop_yield,10,düşüş,0.29,3.7,2012-2013 haşhaş,`doğru: grup:yaygin:2012:01_11_99_00_02:crop_yield:Kg_Dekar:düşüş`
+55,2010,Aspir Tohumu (01.11.99.00.03),crop_yield,11,artış,2.12,2.5,2010,`doğru: grup:yaygin:2010:01_11_99_00_03:crop_yield:Kg_Dekar:artış`
