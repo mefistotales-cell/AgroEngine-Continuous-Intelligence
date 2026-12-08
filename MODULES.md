@@ -106,3 +106,4 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 `app/comparison/match.py` ürün sözlüğü: maliyet kaynaklarındaki 9 ürün eklendi (nohut, mercimek, kuru fasulye, kuru soğan, yaş çay, fındık, kayısı, şeker pancarı, yulaf); belirsiz sözcükler (dere anlamında "çay", "Fındıklı", taze fasulye) testle dışlanır.
 
 `.github/workflows/source-intake.yml` PR kontrolü (`intake`): ağsız; şema, kategori sınıflandırıcı, kaynak/içerik okuma testleri ve sabit RSS ile duman testi (`tests/test_intake_smoke.py`, `tests/test_workflows.py`). Canlı okuma ve hazine yazımı yalnız push/schedule/workflow_dispatch'te; main push'u yalnız kaynak okumayı etkileyen dosyalarla tetiklenir.
+`.github/workflows/main-guard.yml` (`scripts/main_guard.py`): yumuşak koruma denetimi; her olay ve commit kendi eşzamanlılık grubunda (denetimler birbirini iptal etmez), dal silme yalnız `main`/`data` için denetlenir, aynı tür uyarıya çift issue açılmaz (`docs/BRANCHING.md`).

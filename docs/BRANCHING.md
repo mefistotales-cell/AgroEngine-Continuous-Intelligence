@@ -25,6 +25,8 @@ GitHub ücretsiz planında özel depoda ruleset ve dal koruması açılamaz. Bu 
 - `main` veya `data` dalına force push yapılması
 - `main` veya `data` dalının silinmesi
 
+**Koruma denetimi: iptal olmaz; her push ve korunan dal silme ayrı denetlenir.** Her olay ve commit kendi eşzamanlılık grubunda çalışır (`main-guard-<olay>-<sha>`); PR dallarının silinmesi denetimi tetiklemez, yalnız `main` veya `data` silinirse denetlenir. Aynı türden uyarı için issue açılmadan hemen önce etiketle yeniden aranır; iki paralel denetim çift issue açmaz.
+
 Depo GitHub Pro'ya geçerse ya da herkese açık yapılırsa aşağıdaki ruleset'ler içe aktarılarak gerçek engelleme açılır.
 
 ## Depo koruma kuralları (GitHub ruleset)

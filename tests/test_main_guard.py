@@ -87,3 +87,31 @@ def test_one_issue_per_kind_then_comments():
     guard.report(api, [("direct_push", "ikinci")], "https://run/2")
     assert len(api.issues) == 1 and api.comments == [(1, "ikinci\n\nİş akışı: https://run/2")]
     assert guard.report(api, [], "https://run/3") == []
+
+
+def test_rechecks_before_creating_issue():
+    """Başka bir denetim aynı türün issue'sunu arada açtıysa ikinci issue açılmaz, yorum yazılır."""
+    class Racy(Fake):
+        def __init__(self):
+            super().__init__()
+            self.calls = 0
+
+        def open_issues(self):
+            self.calls += 1
+            if self.calls == 2:  # ilk listelemeden sonra paralel çalışma issue açtı
+                self.issues.append({"number": 7, "title": guard.TITLES["direct_push"]})
+            return list(self.issues)
+    api = Racy()
+    assert guard.report(api, [("direct_push", "x")], "https://run/9") == [7]
+    assert len(api.issues) == 1 and api.comments[0][0] == 7
+
+
+def test_workflow_never_cancels_and_skips_branch_deletes():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/main-guard.yml").read_text())
+    conc = wf.get("concurrency")
+    if conc:
+        assert "github.sha" in conc["group"] and "github.event_name" in conc["group"]
+        assert conc.get("cancel-in-progress") is not True
+    cond = wf["jobs"]["guard"]["if"]
+    assert "github.event_name != 'delete'" in cond and '["main","data"]' in cond and "github.event.ref" in cond

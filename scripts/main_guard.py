@@ -116,6 +116,14 @@ def report(api, alerts, run_url):
             api.comment(existing[title]["number"], body)
             done.append(existing[title]["number"])
         else:
+            # Yarış koşulu: aynı anda çalışan başka bir denetim bu türün issue'sunu az önce açmış olabilir;
+            # oluşturmadan hemen önce etiketle yeniden aranır.
+            fresh = {i["title"]: i for i in api.open_issues()}
+            if title in fresh:
+                existing[title] = fresh[title]
+                api.comment(fresh[title]["number"], body)
+                done.append(fresh[title]["number"])
+                continue
             created = api.create_issue(title, body + "\n\nİnceledikten sonra bu issue'yu kapatın.")
             existing[title] = created
             done.append(created["number"])
