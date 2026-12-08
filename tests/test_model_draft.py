@@ -348,3 +348,25 @@ def test_groq_cap_below_minimum_is_not_used(monkeypatch):
         RuntimeError("HTTP 400 `max_tokens` must be less than or equal to `1024`")))
     with pytest.raises(RuntimeError, match="1024"):
         md.groq({"x": 1})  # taslak için gereken en az çıktının (MIN_OUT) altına inilmez
+
+
+def test_groq_shrinks_payload_when_context_too_long(monkeypatch):
+    """8 Aralık: 'Please reduce the length of the messages' ile iki taslak 11 denemede düştü."""
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_MODEL", "m")
+    sizes = []
+
+    def fake_post(url, body, headers, timeout=60):
+        sizes.append(len(body["messages"][1]["content"]))
+        if sizes[-1] > 5000:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion.")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+    monkeypatch.setattr(md, "_post", fake_post)
+    payload = {"evidence": {"sources": [{"id": 1, "excerpt": "kelime " * 1500, "url": "https://a"}] * 3}, "brief": {"facts": ["3482 kg/ha"]}}
+    assert _json.loads(md.groq(payload))["draft"] == "D"
+    assert len(sizes) == 2 and sizes[1] < sizes[0]
+    shrunk = md.shrink(payload, 700)
+    assert shrunk["brief"] == payload["brief"] and len(shrunk["evidence"]["sources"][0]["excerpt"]) <= 702

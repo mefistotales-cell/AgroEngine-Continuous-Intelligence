@@ -394,3 +394,11 @@ def test_turkish_and_english_number_formats_are_same_value():
     assert not [p for p in check_draft(ok, b, ev) if p.startswith("Kaynaksız")]
     bad = dict(ok, draft=body + "\nVerim 987.654 kg/ha olur [1].")  # kaynakta yok: biçim değişikliği kaynak yaratmaz
     assert any(p.startswith("Kaynaksız sayı: 987.654") for p in check_draft(bad, b, ev))
+
+
+def test_space_thousands_separator_is_one_number():
+    """8 Aralık: '3 219,9' (boşluklu binlik) '219,9' diye bölünüp kaynaksız sayılıyordu."""
+    from app.comparison.draft import NUMBER, forms
+    assert NUMBER.findall("Türkiye 3 219,9 kg/ha, İtalya 3\u202f691,7 kg/ha; 2023 yılı") == ["3 219,9", "3\u202f691,7", "2023"]
+    assert forms("3 219,9") == {"3219.9"} and forms("3\u202f691,7") == {"3691.7"}
+    assert NUMBER.findall("1 2 3") == ["1", "2", "3"]  # tek haneler ayrı kalır
