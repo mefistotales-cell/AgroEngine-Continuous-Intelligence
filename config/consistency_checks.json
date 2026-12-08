@@ -8,7 +8,7 @@
       "ton/kg karışıklığı": 1000
     },
     "unit_error_tolerance_pct": 5.0,
-    "note": "Dürüst tanım (editör kararı 8 Aralık 2026): TÜİK MEDAS verimi üretim/alan bölümünden türetilir; bu yüzden bu test bağımsız bir doğrulama DEĞİLDİR. Ölçtüğü şey aktarım ve birim bütünlüğüdür: yayımlanan verim, yayımlanan üretim×1000/alan ile yuvarlama payı içinde tutmalı. Tutmuyorsa neden sınıflanır: oran ≈10 ya da ≈0,1 → dekar/hektar karışıklığı; ≈1000 ya da ≈0,001 → ton/kg karışıklığı; diğer → yuvarlama/aktarım hatası."
+    "note": "Dürüst tanım (editör kararı 8 Aralık 2026): TÜİK MEDAS verimi üretim/alan bölümünden türetilir; bu yüzden bu test bağımsız bir doğrulama DEĞİLDİR. Ölçtüğü şey aktarım ve birim bütünlüğüdür. Yayımlanan üretim tam tona, alan tam dekara yuvarlanır. Kayıt geçer: üretim [üretim−rounding_half_unit, üretim+rounding_half_unit] ve alan [alan−rounding_half_unit, alan+rounding_half_unit] aralığından (alt sınır 0) bir çiftin verdiği verim, yayımlanan verime kendi ±rounding_half_unit komşuluğunda half-up yuvarlanır (tam yarım bir üst birime gider; 0,500 → 1). tolerance_pct eski göreli banttır; geçiş kararı yuvarlama aralığıdır. Tutmuyorsa neden sınıflanır: oran ≈10 ya da ≈0,1 → dekar/hektar karışıklığı; ≈1000 ya da ≈0,001 → ton/kg karışıklığı; diğer → yuvarlama/aktarım hatası."
   },
   "jump": {
     "note": "Yıldan yıla oran bu aralığın dışındaysa kayıt işaretlenir: otomatik sayılmaz, editör incelemesine gider. Aynı yıl, aynı ürün, aynı gösterge ve aynı yönde en az group_min_provinces ilde görülen sıçramalar editör listesinde tek satırdır. Olay adı yazılmaz; satır yalnız aynı yıl kaç ilde olduğunu söyler.",
