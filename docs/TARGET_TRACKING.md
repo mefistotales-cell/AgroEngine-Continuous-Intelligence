@@ -14,13 +14,18 @@
 | `indicator_verifications` | Kaynak tablosuyla bağımsız doğrulanan gösterge değeri (`status = doğrulandı`) |
 | `knowledge_entries` | `verification = doğrulandı`; `review_status = onaylandı`; editör düzeltmesi ve öneri sonucu kayıtları |
 | `cost_observations` | `status = onaylı` (editör) |
+| `cross_verifications` | En az iki farklı yayıncıda (alan adı) aynı ölçü, bölge, dönem ve birimde, göreli farkı ≤ %1 olan değer (`app/cross_verify.py`) |
+
+**Çapraz doğrulama (`app/cross_verify.py`):** Gösterge gözlemleri, PDF'ten doğrulanan gösterge değerleri ve maliyet adayları aynı ölçüye göre gruplanır. Birim (kg/ha, t/ha, kg/da) ve sayı yazımı (3.482 / 3,482) tek biçime çevrilir. İki farklı yayıncı uyuşursa kayıt **doğrulandı** olur. Yayıncılar uyuşmazsa **çelişkili** olur: hiçbir değer doğru sayılmaz, editöre gösterilir. Tek yayıncılı kayıt aday kalır. Sınır: FAO gibi kuruluşlar ulusal veriyi yeniden yayımlayabilir; bu durumda uyuşma aktarım tutarlılığını gösterir, bağımsız ölçüm tekrarını değil (yöntem alanında yazar). `server-sync` içinde, hedef ölçümünden önce çalışır.
 
 Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber kayıtları hedefe sayılmaz; ayrı raporlanır.
 
-**Metrikler:** doğrulanmış kayıt, aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı.
+**Metrikler:** doğrulanmış kayıt, Türkiye–dünya karşılaştırması (`comparisons` tablosu, aşılmamış benzersiz kayıt), aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı.
 
 **Hız:** Sayısal hedeflerde başlangıçtan (7 Aralık 2026) kilometre taşına doğrusal beklenen değer hesaplanır; altındaysa "geride". Hedefler ilk 30 günlük ölçümle editör kararıyla gözden geçirilir; gerekçesiz değiştirilmez.
 
-**Ölçülmeyenler** (`not_measured`, gerekçesiyle): karşılaştırma sayısı, çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde). Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde). Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+
+**Karşılaştırma tablosu (`app/comparison/store.py`):** Kaynak okuma eksik kaydını (`gaps-registry.json`) her çalışmada yeniden yazdığı için geçmiş durumlar kayboluyordu. Her karşılaştırma artık `comparisons` tablosunda sürümlü tutulur: değerler, durum, güven, kanıt değişirse yeni sürüm eklenir, eskisi silinmez. Yalnızca son görülme tarihi ve olası Türkiye karşılıkları değiştiğinde yeni sürüm açılmaz. `server-sync` içinde çalışır.
 
 **Editör örneklem denetimi (`app/sample_audit.py`):** Her ISO haftası hazineden tabakalı, haftaya bağlı belirlenimci 20 kayıt seçilir (çapraz doğrulanmış değer, PDF doğrulaması, maliyet adayı, bilimsel künye, Türkiye–dünya karşılaştırması). `ornekleme-denetimi` etiketli bir issue açılır: her kayıt için iddia, kaynak bağlantısı, **Doğru / Yanlış** kutuları. Editör işaretleyip kapatınca kararlar `audit_results` tablosuna yazılır. Doğruluk = doğru / (doğru + yanlış); boş ya da iki kutusu işaretli kayıt sayılmaz. Hedef ≥ %98. `server-sync` içinde çalışır; issue yazma dışında dışarıya yazmaz.
