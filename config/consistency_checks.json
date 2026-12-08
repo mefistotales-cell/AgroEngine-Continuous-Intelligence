@@ -41,9 +41,9 @@
       2015,
       2025
     ],
-    "note": "A1 hedefi kapsamdır, kayıt sayısı değil (editör kararı 8 Aralık 2026): 81 il × ilk 20 ürün (grup) × 2015–2025. Hücre (il, ürün, yıl) 'kapsandı' sayılır: üründe en az bir alt kalemin üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez. Ürün listesi taslaktır, editör onayı bekler.",
+    "note": "A1 hedefi kapsamdır, kayıt sayısı değil (editör kararı 8 Aralık 2026): 81 il × 23 ürün (grup; editör onaylı liste) × 2015–2025. Hücre (il, ürün, yıl) 'kapsandı' sayılır: üründe en az bir alt kalemin üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez.",
     "provinces_total": 81,
-    "products_status": "taslak (editör onayı bekliyor)",
+    "products_status": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
     "products": {
       "buğday": [
         "wheat",
@@ -62,7 +62,8 @@
         "cotton"
       ],
       "ayçiçeği": [
-        "sunflower"
+        "sunflower",
+        "sunflower_confectionery"
       ],
       "soya": [
         "soy"
@@ -108,6 +109,15 @@
       ],
       "nar": [
         "pomegranate"
+      ],
+      "elma": [
+        "apple"
+      ],
+      "nohut": [
+        "chickpea"
+      ],
+      "mercimek": [
+        "lentil"
       ]
     }
   }

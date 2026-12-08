@@ -129,7 +129,7 @@ def test_coverage_is_the_a1_target_not_record_count():
     # Mersin 2021 sıçrama işaretli → hücre kapsanmaz; Adana tam
     assert cov["hücre"] == {"üretimi_olan": 4, "kapsanan": 3, "yüzde": 75.0}
     assert cov["il"]["tam_kapsanan"] == 1 and cov["il_başına"] == {"Adana": 100.0, "Mersin": 50.0}
-    assert cov["ürün_başına"] == {"buğday": 75.0} and cov["ürün"]["tam_kapsanan"] == 0
+    assert cov["ürün_başına"] == {"buğday": 75.0} and cov["ürün"]["tam_kapsanan"] == 0 and cov["ürün"]["toplam"] == 23
     assert cov["il"]["yüzde_81"] == round(100 / 81, 1)
 
 
