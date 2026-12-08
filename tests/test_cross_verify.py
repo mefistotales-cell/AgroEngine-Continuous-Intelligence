@@ -145,3 +145,14 @@ def test_tuik_table_and_fao_production_transfer_consistency():
     out = cv.verify(facts)
     assert out[0]["status"] == "doğrulandı" and out[0]["evidence_kind"] == "aktarım tutarlılığı"
     assert out[0]["publishers"] == ["fao.org", "tuik.gov.tr"]
+
+
+def test_preview_from_observation_files(tmp_path):
+    a = tmp_path / "a.json"
+    b = tmp_path / "b.json"
+    a.write_text(json.dumps({"observations": [{"metric": "crop_production", "subject": "wheat", "region": "Türkiye", "period": "2023",
+                                               "unit": "t", "value": "22000000", "source": "https://veriportali.tuik.gov.tr/x"}]}))
+    b.write_text(json.dumps({"observations": [{"metric": "crop_production", "subject": "wheat", "region": "Türkiye", "period": "2023",
+                                               "unit": "t", "value": "22000000", "source": "https://www.fao.org/faostat/x"}]}))
+    s = cv.preview([str(a), str(b), str(tmp_path / "yok.json")])
+    assert s["doğrulandı"] == 1 and s["aktarım_tutarlılığı"] == 1 and s["by_metric"] == {"crop_production": 1}

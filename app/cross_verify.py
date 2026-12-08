@@ -222,12 +222,39 @@ def run(archive):
     return summary
 
 
+def preview(paths):
+    """Hazineye yazmadan önizleme: gözlem dosyaları ({"observations": [...]}) arasında çapraz doğrulama sayısı."""
+    from collections import Counter
+    from pathlib import Path
+    crops, facts = harvest_crops(), []
+    for path in paths:
+        if not Path(path).exists():
+            continue
+        for o in json.loads(Path(path).read_text(encoding="utf-8")).get("observations", []):
+            unit, v = _norm(o.get("unit"), _num(o.get("value")))
+            pub = publisher(o.get("source", ""))
+            if v is None or not pub or not o.get("period"):
+                continue
+            facts.append((("indicator", o["metric"], o["subject"], _region(o.get("region")),
+                           normalize_period(o["period"], o["subject"], crops), unit), v, pub, o["source"]))
+    out = verify(facts)
+    summary = {"facts": len(facts), **Counter(r["status"] for r in out),
+               "aktarım_tutarlılığı": sum(r.get("evidence_kind") == TRANSFER for r in out),
+               "by_metric": dict(Counter(r["metric"] for r in out if r["status"] == "doğrulandı"))}
+    print("CROSS_VERIFY_PREVIEW " + json.dumps(summary, ensure_ascii=False))
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--archive", required=True)
+    ap.add_argument("--archive")
+    ap.add_argument("--preview", nargs="+", help="Gözlem dosyaları: hazineye yazmadan önizleme")
     a = ap.parse_args()
     from pathlib import Path
-    if not Path(a.archive).exists():
+    if a.preview:
+        preview(a.preview)
+        return
+    if not a.archive or not Path(a.archive).exists():
         print("CROSS_VERIFY hazine yok")
         return
     run(a.archive)

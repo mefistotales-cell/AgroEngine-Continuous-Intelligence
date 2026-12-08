@@ -64,6 +64,9 @@ def parse_psd(raw, accessed):
             if country != "TU" and str(r.get("Country_Name", "")).strip().lower() not in TURKEY_NAMES:
                 continue
             seen["turkey"] += 1
+            if seen["turkey"] <= 3:
+                seen.setdefault("sample", []).append({k: r.get(k) for k in ("Commodity_Code", "Market_Year", "Month",
+                                                                             "Attribute_Description", "Unit_Description")})
             if code not in PSD_COMMODITIES:
                 continue
             attr = str(r.get("Attribute_Description", "")).strip()
@@ -78,7 +81,7 @@ def parse_psd(raw, accessed):
                         "series": f"{code}|{r.get('Attribute_ID')}|{attr}", "source_url": PSD_URL,
                         "citation": f"USDA FAS, Production, Supply and Distribution (PSD) Online; erişim {accessed}"})
     if not out:  # tanı: başlık ve Türkiye satır sayısı (değer uydurulmaz)
-        raise ValueError(f"PSD'de Türkiye kaydı çıkmadı: {seen}; başlık {reader.fieldnames}")
+        raise ValueError(f"PSD'de Türkiye kaydı çıkmadı: {seen}; örnek {seen.get('sample')}")
     return out
 
 
