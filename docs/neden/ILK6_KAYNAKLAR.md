@@ -1,6 +1,6 @@
 # Kapsamı değiştiren 6 yaygın sıçrama grubu: kaynak dosyası
 
-Hazırlayan: Claude · İsteyen: editör (8 Aralık 2026, "hepsini önce kaynak al") · Durum: **kaynak toplandı, karar editörde**.
+Hazırlayan: Claude · İsteyen: editör (8 Aralık 2026, "hepsini önce kaynak al") · Durum: **kaynak toplandı; 9 Aralık 2026'da editör 15 kaydı kabul etti (aşağıda), kalanlar editörde**.
 
 Kurallar `docs/NEDEN_PLANI.md` ve `docs/NEDEN_ARASTIRMASI.md` ile aynıdır:
 - Yapay zekâ neden yazmaz. Bu dosya yalnız kaynağın ne söylediğini ve hangi ile, yıla, ürüne dokunduğunu yazar.
@@ -53,7 +53,7 @@ Bütün kaynaklar G1 ya da G2 düzeyindedir; hiçbir grup "açıklandı" değild
 - 2021 bülteni arpa üretiminin %30,7 düştüğünü yazıyor (https://www.alomaliye.com/2021/12/30/2021-bitkisel-uretim-istatistikleri/amp/).
 
 **Kaynaklar (2021 tabanı):**
-- **G2, Bakanlık BÜGEM Buğday Bülteni, 31 Ağustos 2021:** Nisan–mayıs kuraklığının bitki gelişimini bozduğunu ve İç, Doğu ve Güneydoğu Anadolu'daki kuru tarım alanlarında verim kaybı olduğunu söylüyor. Ürün buğday olduğu için arpa için yalnız bağlamdır. https://www.tarimorman.gov.tr/BUGEM/Belgeler/Bültenler/AĞUSTOS%202021/Buğday%20Ağustos%20Bülteni%2031.08.2021.pdf
+- **G2, Bakanlık BÜGEM Buğday Bülteni, 31 Ağustos 2021:** Nisan–mayıs kuraklığının bitki gelişimini bozduğunu ve İç, Doğu ve Güneydoğu Anadolu'daki kuru tarım alanlarında verim kaybı olduğunu söylüyor. Ürün buğday olduğu için arpa için yalnız bağlamdır. **Adres 9 Aralık 2026 denetiminde 404 verdi**; içerik arama dizinindeki metinden okunmuştu, yeniden açılamadığı için bu satır kanıt sayılmaz. (eski adres: https://www.tarimorman.gov.tr/BUGEM/Belgeler/Bültenler/AĞUSTOS%202021/Buğday%20Ağustos%20Bülteni%2031.08.2021.pdf)
 - **G1, Türkiye Gazetesi (2021):** İç Anadolu'da ilkbahar yağışı yetersizliğinin hububatta kuraklık yarattığını yazıyor. İl olarak Yozgat, Kırıkkale, Kayseri, Sivas, Nevşehir, Konya ve Kırşehir'i adıyla sayıyor. https://www.turkiyegazetesi.com.tr/ekonomi/790872.aspx
 - **G1, Cumhuriyet:** Konya Ovası'nda kuraklığın hububatta yaklaşık 1 milyon ton kayba yol açtığını yazıyor. https://www.cumhuriyet.com.tr/haber/konya-ovasinin-urun-kaybi-1-milyon-ton-1858873
 
@@ -91,7 +91,13 @@ Bütün kaynaklar G1 ya da G2 düzeyindedir; hiçbir grup "açıklandı" değild
 **Kaynaklar:**
 - **G1, TBMM yazılı soru önergesi (Gaziantep milletvekili, 13 Mayıs 2025):** 2025'te Güneydoğu Anadolu'da şiddetli kuraklık olduğunu yazıyor. İl olarak Gaziantep, Kilis, Şanlıurfa, Adıyaman, Diyarbakır, Batman, Şırnak ve Mardin'i sayıyor. Önerge bir iddiadır, ölçüm değildir. https://files.hudapar.org/media/Soru%20Önergeleri/Güneydoğu%20Anadolu%20Bölgesi'nde%20yaşanan%20kuraklıktan%20etkilenen%20çiftçilerin%20mağduriyetinin%20giderilmesine%20ilişkin.pdf
 - **G1, Habertürk:** Gaziantep, Kilis, Diyarbakır, Mardin ve Adıyaman'da yağış yetersizliğinin arpa, buğday ve mercimeği etkilediğini yazıyor. https://www.haberturk.com/sanliurfa-da-ekinleri-kuraklik-vurdu-3784341
-- **G1, TZOB açıklaması:** Güneydoğu'da arpa, buğday ve mercimekte büyük verim kaybı bildiriyor. Kırıkkale ve Kırşehir'de kuraklık ve don kayıplarından, Aksaray'da nisan donundan söz ediyor. https://www.aydinlik.com.tr/haber/tzob-baskani-semsi-bayraktar-kurakliktan-zarar-goren-ciftcilerimiz-yardim-kapsamina-alinmalidir-533579
+- **G1, TZOB açıklaması (Haziran 2025):** Bu dosyanın ilk sürümü açıklamayı genel sanmıştı; **metin il il sayı veriyor** (düzeltme: Zeynep, 9 Aralık 2026). Bu dosyadaki gruplar için:
+  - Kilis: arpada ortalama %84, kırmızı mercimekte ortalama %77 rekolte kaybı beklentisi (Merkez, Musabeyli, Elbeyli, Polateli).
+  - Mardin: arpada %50, mercimekte %55 kuraklık zararı.
+  - Konya: arpa verimi dekarda 250–300 kg yerine 50–150 kg.
+  - Karaman ve Kayseri için de arpa kaybı veriyor; Kırıkkale ve Kırşehir'de kuraklık ve dondan, Aksaray'da nisan donundan söz ediyor.
+  - Sayılar haziran ayındaki tahmin ve oda bildirimidir, ölçüm değildir.
+  - Aydınlık sayfası 9 Aralık'ta bu çalışmadan açılmadı; aynı açıklamanın tam metni başka yayınlarda okundu. https://www.aydinlik.com.tr/haber/tzob-baskani-semsi-bayraktar-kurakliktan-zarar-goren-ciftcilerimiz-yardim-kapsamina-alinmalidir-533579 · kopya: https://www.halk54.com/kurakliktan-zarar-goren-ciftcilerimiz-yardim-kapsamina-alinmalidir · https://www.sebingundem.com/haber/tzob-baskani-bayraktar-kuraklik-tarimi-vurdu-ciftciler-yardim-kapsamina-alinmali-18187.html
 - **G1, Habertürk:** Yozgat'ta zirai don ve yetersiz yağışın kıraç alanlarda verim kaybına yol açtığını yazıyor. https://www.haberturk.com/18-yilin-en-dusugu-barajlar-kuruyor-3803014
 - **Bağlam, G1 Dünya:** 2025'in şubat–nisan zirai donuyla başladığını ve kuraklıkla sürdüğünü yazıyor. https://www.dunya.com/sektorler/tarim/tarimin-en-zor-yilinda-14-temel-urunde-zarar-var-haberi-809454
 
@@ -197,6 +203,18 @@ Bütün kaynaklar G1 ya da G2 düzeyindedir; hiçbir grup "açıklandı" değild
 **Not:** KARAR_LISTESI'ne göre iki grup birlikte karara bağlanırsa yaklaşık 11 hücre açılıyor; tek başına biri 0–1 hücre açıyor.
 
 ---
+
+## Editör kararları (9 Aralık 2026)
+
+Editör #170'e 15 kayıt için `doğru:` yazdı (tek anahtar; grup kararı yok). Dayanak, Zeynep'in il il önerisinin A kademesi: il adıyla, ürünüyle ve yönüyle kaynak var.
+- **Arpa verimi 2022:** Konya, Kırıkkale, Kırşehir. Kaynak 2021'in düşük tabanını anlatıyor; 2022 değeri ilin kendi medyanına yakın. Dolaylı kanıt.
+- **Arpa verimi 2025:** Karaman, Kayseri, Kilis, Konya, Mardin, Şanlıurfa.
+- **Mercimek üretimi 2025:** Kilis, Mardin.
+- **Ayçiçeği 2022, alan ve üretim:** Sivas, Yozgat.
+
+Eşitleme sonucu (9 Aralık, server-sync): 15 karar okundu; sıçrama işaretli 13.177 → 13.162; hücre kapsamı 13.282 → 13.290 (%92,1); hücrelerinin ≥%90'ı kapsanan il 61 → 63. Eşitleme ve hedef raporu aynı sayıyı veriyor.
+
+Bekleyenler: B kademesi (yalnız genel ya da iddia düzeyinde kaynak: TBMM önergesi; Gaziantep mercimekte büyüklük uyuşmuyor; Karabük ayçiçeği) ve kaynaksız C kademesi (şeker pancarının 10 ilinin hepsi dahil).
 
 ## Editöre sorular (öneri değil, seçenek)
 
