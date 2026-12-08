@@ -32,4 +32,8 @@ Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik pla
 
 Canlı yayın deposu `mefistotales-cell/tarimdapusula-brecete` bağımsızdır; bu depo ona ve Cloudflare'a yazmaz. Yayın yalnızca editör eliyle yapılır (`docs/PUBLISH_BRIDGE.md`).
 
+## Lisans
+
+Tüm hakları saklıdır (`LICENSE`): depo incelenmek üzere açıktır, izinsiz kullanılamaz. Hazinedeki üçüncü taraf veriler kendi kaynaklarının koşullarına tabidir.
+
 Eski sürüm belgeleri (V7): [`docs/archive/`](docs/archive/).
