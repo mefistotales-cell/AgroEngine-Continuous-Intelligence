@@ -9,11 +9,15 @@ permissions:
   issues: write
   pull-requests: read
   checks: read
+# Her olay ve commit kendi grubunda: GitHub bir grupta yalnız 1 bekleyen tuttuğu için ortak grup, birleşmede
+# gelen push denetimini aynı anda gelen dal silme olayıyla iptal ettiriyordu (run 47992231156).
 concurrency:
-  group: main-guard
+  group: main-guard-${{ github.event_name }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   guard:
+    # Dal silme yalnızca main veya data silindiyse denetlenir; PR dallarının silinmesi atlanır.
+    if: github.event_name != 'delete' || contains(fromJSON('["main","data"]'), github.event.ref)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
