@@ -271,6 +271,10 @@ def _medas_save(rows, manifest):
         r["product"] = MEDAS_PRODUCTS.get(r["product_name"], r.get("product") or "")
         unique[(r["metric"], r["product_code"], r["province_code"], str(r["year"]))] = r
     rows[:] = list(unique.values())
+    # Değerlerinin tamamı daha kapsamlı bir dosyayla (ör. 3 il yerine 81 il) yer değiştirmiş dosya kaydı düşer: aksi hâlde
+    # hazinedeki dosya kimlikleri ile kayıtlar hiç eşleşmez ve her eşitleme tüm tabloyu yeniden yazar (store_medas)
+    alive = {r["file_sha"] for r in rows}
+    manifest["files"] = [f for f in manifest["files"] if f["sha256"][:12] in alive]
     rows.sort(key=lambda x: (x["group"], x["metric"], x["product_code"], x["province_code"], x["year"]))
     # mtime=0: aynı içerik aynı baytları üretir (değişiklik yokken depo farkı olmaz)
     with open(MEDAS_CSV, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
@@ -308,14 +312,16 @@ def import_medas(paths, today=None):
         provinces = sorted({f"{r['province']}-{r['province_code']}" for r in new})
         years = sorted({r["year"] for r in new})
         # Yalnız aynı grup, aynı iller ve ÇAKIŞAN yıllar yerini alır; ardışık yıl dosyaları (2004–2006, 2007–2009, …) birbirini silmez
+        # ve aynı ölçü kümesi (üretim, ekilen alan, hasat alanı+verim aynı grupta ayrı dosyalardır; biri ötekini silmez)
+        metrics = sorted({r["metric"] for r in new})
         old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces
-               and f["years"][0] <= years[-1] and years[0] <= f["years"][1]]
+               and f["metrics"] == metrics and f["years"][0] <= years[-1] and years[0] <= f["years"][1]]
         old_sha = {f["sha256"][:12] for f in old}
         rows = [r for r in rows if r["file_sha"] not in old_sha]
         manifest["files"] = [f for f in manifest["files"] if f not in old]
         manifest["files"].append({"file": Path(path).name, "sha256": digest, "group": group, "provinces": provinces,
                                   "years": [years[0], years[-1]], "values": len(new),
-                                  "metrics": sorted({r["metric"] for r in new}), "imported": (today or date.today()).isoformat()})
+                                  "metrics": metrics, "imported": (today or date.today()).isoformat()})
         rows += new
         report.append({"file": Path(path).name, "status": "değişti" if old else "yeni", "values": len(new)})
     _medas_save(rows, manifest)

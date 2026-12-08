@@ -134,13 +134,57 @@ def test_medas_consecutive_year_files_do_not_replace_each_other(tmp_path, monkey
     assert len(rows) == 6 and sorted(f["file"] for f in manifest["files"]) == ["a.xls", "c.xls"]
 
 
+def test_medas_different_metrics_same_group_years_do_not_replace_each_other(tmp_path, monkeypatch):
+    """Aynı grup, aynı iller, aynı yıllar; ama ölçü kümesi farklı dosyalar (hasat alanı+verim ve üretim) birbirini silmez."""
+    monkeypatch.setattr(ot, "MEDAS_CSV", tmp_path / "m.csv.gz")
+    monkeypatch.setattr(ot, "MEDAS_MANIFEST", tmp_path / "m.json")
+    from pathlib import Path
+    head = [MEDAS[0], MEDAS[1], MEDAS[2], MEDAS[3]]
+    tables = {"verim.xls": head + [["Tahıllar Ve Diğer Bitkisel Ürünler", "Verim ve 01.11.12.00.00. (Mısır) - Kg/Dekar", "2005", 1.0, 2.0, 3.0]],
+              "uretim.xls": head + [["Tahıllar Ve Diğer Bitkisel Ürünler", "Üretim Miktarı ve 01.11.12.00.00. (Mısır) - Ton", "2005", 4.0, 5.0, 6.0]],
+              "uretim2.xls": head + [["Tahıllar Ve Diğer Bitkisel Ürünler", "Üretim Miktarı ve 01.11.12.00.00. (Mısır) - Ton", "2005", 7.0, 8.0, 9.0]]}
+    monkeypatch.setattr(ot, "rows_of", lambda p: ("s", tables[Path(p).name]))
+    for name in tables:
+        (tmp_path / name).write_bytes(name.encode())
+    assert [r["status"] for r in ot.import_medas([tmp_path / "verim.xls", tmp_path / "uretim.xls"])] == ["yeni", "yeni"]
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 6 and len(manifest["files"]) == 2
+    assert ot.import_medas([tmp_path / "uretim2.xls"])[0]["status"] == "değişti"  # aynı ölçü kümesi: yerini alır
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 6 and sorted(f["file"] for f in manifest["files"]) == ["uretim2.xls", "verim.xls"]
+    assert {r["value"] for r in rows if r["metric"] == "crop_production"} == {"7", "8", "9"}
+
+
+def test_medas_manifest_drops_fully_superseded_file(tmp_path, monkeypatch):
+    """3 il dosyasının bütün anahtarları 81 il dosyasında varsa 3 il kaydı manifestten düşer (store_medas idempotent kalır)."""
+    monkeypatch.setattr(ot, "MEDAS_CSV", tmp_path / "m.csv.gz")
+    monkeypatch.setattr(ot, "MEDAS_MANIFEST", tmp_path / "m.json")
+    from pathlib import Path
+    row = ["Tahıllar Ve Diğer Bitkisel Ürünler", "Verim ve 01.11.12.00.00. (Mısır) - Kg/Dekar", "2005"]
+    tables = {"uc.xls": [MEDAS[0], MEDAS[1], MEDAS[2], MEDAS[3], row + [1.0, 2.0, 3.0]],
+              "iki.xls": [MEDAS[0], ["Satırlar", "", "", "Adana-1", "Hatay-31", "Mersin-33", "Ankara-6"], MEDAS[2], MEDAS[3],
+                          row + [1.0, 2.0, 3.0, 4.0]]}
+    monkeypatch.setattr(ot, "rows_of", lambda p: ("s", tables[Path(p).name]))
+    for name in tables:
+        (tmp_path / name).write_bytes(name.encode())
+    ot.import_medas([tmp_path / "uc.xls", tmp_path / "iki.xls"])
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 4 and [f["file"] for f in manifest["files"]] == ["iki.xls"]
+
+
 def test_committed_medas_data():
     rows, manifest = ot._medas_load()
     three = [f for f in manifest["files"] if f["provinces"] == ["Adana-1", "Hatay-31", "Mersin-33"]]
-    harvest81 = [f for f in manifest["files"] if len(f["provinces"]) == 81]
-    assert len(three) == 3 and len(harvest81) == 8
-    assert sorted(y for f in harvest81 for y in range(int(f["years"][0]), int(f["years"][1]) + 1)) == list(range(2004, 2026))
-    assert all(set(f["metrics"]) == {"harvested_area", "crop_yield"} for f in harvest81)
+    il81 = [f for f in manifest["files"] if len(f["provinces"]) >= 80]  # sebze 2009–2013 dosyasında 80 il (Kars sütunu yok)
+    assert len(three) == 1 and len(il81) == 29  # tahıl ve sebze 3 il dosyalarının değerleri 81 il dosyalarıyla tamamen yer değiştirdi
+    # her tablo (grup + ölçü kümesi) 2004–2025 yıllarını tam, çakışmasız örter; üretim dosyaları hasat/verim dosyalarını silmemiştir
+    tables = {}
+    for f in il81:
+        tables.setdefault((f["group"], tuple(f["metrics"])), []).extend(range(int(f["years"][0]), int(f["years"][1]) + 1))
+    assert len(tables) == 5 and all(sorted(y) == list(range(2004, 2026)) for y in tables.values())
+    assert any(set(k[1]) == {"harvested_area", "crop_yield"} for k in tables)
+    assert {r["province_code"] for r in rows if r["metric"] == "harvested_area"} >= {str(i) for i in range(1, 82)}
+    assert len({r["province_code"] for r in rows if r["metric"] in ("sown_area", "orchard_area")}) == 81
     assert 0 < len(rows) <= sum(f["values"] for f in manifest["files"])
     assert any(r["product"] == "orange" and r["metric"] == "crop_yield" and r["province"] == "Adana" for r in rows)
     national = ot.national_harvest_observations(rows)
