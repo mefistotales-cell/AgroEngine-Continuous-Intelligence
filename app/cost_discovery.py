@@ -54,7 +54,8 @@ UNIT = re.compile(r"(TL\s*/\s*(da|dekar|kg|ton|lt|litre|l|ha|baş)|kr\s*/\s*kg|\
 
 
 def low(text):
-    return str(text or "").lower().replace("ı", "i").replace("İ", "i").replace("â", "a")
+    # "İ" önce çevrilir: Python'da "İ".lower() birleşik nokta (U+0307) bırakır ve "MALİYET" hiçbir kalemle eşleşmez.
+    return str(text or "").replace("İ", "i").replace("I", "ı").lower().replace("ı", "i").replace("â", "a").replace("\u0307", "")
 
 
 INPUTS = ("fertilizer", "fuel", "seed", "irrigation", "labor", "energy", "feed")
@@ -264,7 +265,8 @@ def from_tables(tables, doc):
             prods = {j: h for j, h in enumerate(header) if j and product_of(h)}
             columns = {j: ((year.group(1) if year else "belirtilmedi", False), h) for j, h in prods.items()}
         if not columns:
-            out += _transposed(header, body, t)
+            found = _transposed(header, body, t)
+            out += found or _label_value(rows, t, doc)
             continue
         for r in body:
             label = r[0]
@@ -285,6 +287,66 @@ def from_tables(tables, doc):
     return out
 
 
+MONTHS = {"ocak": 1, "subat": 2, "şubat": 2, "mart": 3, "nisan": 4, "mayis": 5, "mayıs": 5, "haziran": 6, "temmuz": 7,
+          "agustos": 8, "ağustos": 8, "eylul": 9, "eylül": 9, "ekim": 10, "kasim": 11, "kasım": 11, "aralik": 12, "aralık": 12}
+REGION = re.compile(r"((?:marmara|ege|akdeniz|karadeniz|iç anadolu|ic anadolu|doğu anadolu|dogu anadolu|güneydoğu anadolu|"
+                    r"guneydogu anadolu)\s+bölgesi|türkiye\s+ortalamas[ıi])", re.I)
+
+
+def period_of_text(*texts):
+    """'OCAK-2026' → '2026-01'; yalnızca yıl varsa yıl; yoksa 'belirtilmedi'."""
+    for t in texts:
+        t = urllib.parse.unquote(str(t or "")).lower()
+        m = re.search(r"(" + "|".join(MONTHS) + r")[\s_\-]*((?:19|20)\d\d)", t)
+        if m:
+            return f"{m.group(2)}-{MONTHS[m.group(1)]:02d}"
+    for t in texts:
+        m = re.search(r"\b((?:19|20)\d\d)\b", urllib.parse.unquote(str(t or "")))
+        if m:
+            return m.group(1)
+    return "belirtilmedi"
+
+
+def _label_value(rows, t, doc):
+    """Etiket–değer tabloları (ör. Ulusal Süt Konseyi aylık çiğ süt maliyeti): dönem ve ürün sütunu yok.
+    Birim satır etiketinde ("Maliyet (TL/lt)") ya da değerin sütun başlığında ("BİRİM FİYAT (TL/kg)") yazmalıdır;
+    "TL", "TL/gün" gibi neye göre olduğu belirsiz birimler alınmaz. Bölge tablonun kendi başlığından okunur;
+    okunamazsa 'belirtilmedi' yazılır (başka tablodan taşınmaz). Dönem belge adresi ya da başlığından (ay-yıl)."""
+    from app.pdf_tables import number
+    head_text = " ".join([str(t.get("caption") or "")] + [c for r in rows[:2] for c in r])
+    regions = {low(m.group(1)) for m in REGION.finditer(head_text)}
+    region = next(iter(regions)).title() if len(regions) == 1 else None
+    period = period_of_text(doc.get("url"), t.get("caption"), doc.get("text"))
+    header = rows[0]
+    col_units = {j: unit_of(h) for j, h in enumerate(header) if j and unit_of(h)}
+    out = []
+    for r in rows[1:]:
+        cells = [c for c in r if c]
+        if not cells or number(cells[0]) is not None:
+            continue
+        label = cells[0]
+        unit, item = unit_of(label), item_of(label)
+        found = []
+        if unit and item:
+            nums = [c for c in r[1:] if number(c) is not None]
+            if nums:
+                found.append((item, unit, label, nums[-1]))
+        for j, u in col_units.items():
+            it = "feed" if "yem" in low(header[0]) else (item_of(r[0]) or item_of(header[j]))  # rasyon tablosu: girdi yemdir
+            if j < len(r) and number(r[j]) is not None and it and r[0]:
+                found.append((it, u, f"{r[0]} — {header[j]}", r[j]))
+        for it, u, lab, raw in found:
+            out.append({"product_hint": f"{doc.get('text') or ''} {head_text}", "item": it, "label": f"{lab} ({region or 'bölge belirtilmedi'})",
+                        "period": period, "estimate": False, "value": number(raw), "raw": raw, "unit": u,
+                        "region": region or "belirtilmedi",
+                        "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{lab[:60]}'"})
+    return out
+
+
+# Ürün adı geçse de ürünün kendisi olmayan satırlar (yan ürün, yem, tohumluk): ürüne yazılmaz.
+BYPRODUCT = ("silaj", "saman", " sap", "küspe", "kepek", "posa", "tohumluk", "fide", " yemi")
+
+
 def _transposed(header, body, t):
     """Ürünler satırda, kalemler sütunda (makalelerde yaygın; ör. Yozgat 2023 Çizelge 3–4). Birim yalnızca sütun
     başlığından; dönem tablo başlığındaki yıldan, yoksa 'belirtilmedi'. Ürün sözlüğünde olmayan satır alınmaz."""
@@ -297,8 +359,10 @@ def _transposed(header, body, t):
     out = []
     if not cols:
         return out
+    if "yem" in low(header[0]):
+        return []  # rasyon tablosu: satırlar yem girdisidir, ürün değil (ör. "MISIR SİLAJI" mısır fiyatı değildir)
     for r in body:
-        if not r or not product_of(r[0]):
+        if not r or not product_of(r[0]) or any(w in low(r[0]) for w in BYPRODUCT):
             continue
         for j, (item, unit, label) in cols.items():
             if j < len(r) and number(r[j]) is not None:

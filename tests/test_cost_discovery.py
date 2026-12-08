@@ -278,6 +278,40 @@ def test_transposed_article_table_real_layout():
     assert all(v["period"] == "belirtilmedi" for v in vals)  # yıl tablo başlığında yok: uydurulmaz
 
 
+def test_usk_raw_milk_label_value_tables():
+    """Ulusal Süt Konseyi OCAK-2026-MALIYET.pdf yapısı (Docling tanı çıktısı ve belge): rasyon tablosu ve gider tablosu."""
+    doc = {"url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/OCAK-2026-MALIYET.pdf", "text": "", "format": "pdf"}
+    ration = {"page": 1, "index": 0, "caption": "", "rows": [
+        ["YEMİN ADI", "YEM MİKTARI (kg/gün)", "BİRİM FİYAT (TL/kg)", "YEM MALİYETİ (TL/gün)"],
+        ["KARMA YEM", "8", "16,34", "130,72"], ["MISIR SİLAJI", "20", "4,48", "89,60"], ["TOPLAM", "", "", "298,25"]]}
+    costs = {"page": 1, "index": 3, "caption": "EGE BÖLGESİ 1 LİTRE ÇİĞ SÜT MALİYETİ", "rows": [
+        ["", "%", "TL"],
+        ["1- YEM(KABA-KESİF) GİDERİ +%3 FİRE", "63,35", "298,25"],   # birim "TL": neye göre belirsiz, alınmaz
+        ["TOPLAM", "100", "470,79"],
+        ["MALİYET (TL/lt)", "", "20,04"]]}
+    vals = cd.from_tables([ration, costs], doc)
+    got = {(v["item"], v["value"], v["unit"], v["period"], v["region"]) for v in vals}
+    assert ("total_cost", "20.04", "TL/lt", "2026-01", "Ege Bölgesi") in got
+    assert ("feed", "16.34", "TL/kg", "2026-01", "belirtilmedi") in got and ("feed", "4.48", "TL/kg", "2026-01", "belirtilmedi") in got
+    assert not any(v["unit"] in ("TL", "TL/gün") or v["value"] in ("298.25", "470.79", "130.72") for v in vals)
+    milk = next(v for v in vals if v["unit"] == "TL/lt")
+    assert cd.product_of(milk["product_hint"]) == ["dairy"] and "Ege Bölgesi" in milk["label"]
+    assert not any("maize" in cd.product_of(v["product_hint"]) and v["unit"] == "TL/kg" and v["value"] == "4.48" and v["item"] != "feed"
+                   for v in vals)  # "MISIR SİLAJI" mısır fiyatı sayılmaz
+
+
+def test_period_of_text_months():
+    assert cd.period_of_text("https://x/OCAK-2026-MALIYET.pdf") == "2026-01"
+    assert cd.period_of_text("Kasım 2025 raporu") == "2025-11" and cd.period_of_text("rapor-2024.pdf") == "2024"
+    assert cd.period_of_text("rapor.pdf") == "belirtilmedi"
+
+
+def test_uppercase_turkish_labels_match():
+    """'MALİYET', 'GÜBRE GİDERİ', 'TOPLAM ÜRETİM MALİYETİ' gibi büyük harfli etiketler (PDF tablolarında yaygın)."""
+    assert cd.item_of("MALİYET (TL/lt)") == "total_cost" and cd.item_of("GÜBRE GİDERİ") == "fertilizer"
+    assert cd.low("MALİYET") == "maliyet" and cd.low("ISPARTA") == "isparta"
+
+
 def test_transient_errors_retried_once_permanent_not():
     import ssl
     import urllib.error
