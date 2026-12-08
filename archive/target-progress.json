@@ -60,9 +60,10 @@
       "Hatay": 9276,
       "Mersin": 8850
     },
-    "conflicts": 103,
+    "conflicts": 186,
     "cross_verified": 36,
-    "cross_transfer": 393,
+    "cross_transfer": 310,
+    "cross_incomparable": 125,
     "feasibility_studies": 1,
     "active_sources": 116,
     "cycle_success_rate": 92.3,

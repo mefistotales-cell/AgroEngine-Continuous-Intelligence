@@ -9,7 +9,7 @@ Durumlara göre kayıtlar: aday 8577, künye 83, doğrulandı 38, editör onayl�
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 36 — toleranslar %: varsayılan 1, usda.gov 5
 - A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %25.5, 81 ilin %0.0'i, 23 ürünün %17.4'i tam kapsandı; kayıt sayısı (bilgi, hedef değil): 12747
-- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; hiçbir hedefe sayılmaz): 393
+- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
 - A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 489, tutarlılık testinden kaldı 1726
 **B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak 7 (haftalık kalite hedefi 10–20 sağlam taslak)
 
@@ -17,7 +17,8 @@ Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 36
 Editör onaylı: 23
 Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): Adana 9222, Hatay 9276, Mersin 8850
 TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 169335, dairy 86, input_price_index 5427, labor_wage 844, producer_price 2746
-Çapraz doğrulamada çelişkili değer (editör incelemesi): 103
+Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 186
+Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 125
 Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0 (fiyat, verim, destek ve endeks maliyet sayılmaz)
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
