@@ -73,6 +73,11 @@ def server_problems(status, now):
         out.append(f"Sunucu paketi {stamp_hours(status['synced_at'], now):.0f} saattir okunamıyor (server-sync.yml).")
     if latest.get("ts") and stamp_hours(latest["ts"], now) > MAX_SERVER_SILENCE_H:
         out.append(f"Sunucu {stamp_hours(latest['ts'], now):.0f} saattir çalışma bildirmedi (beklenen en çok {MAX_SERVER_SILENCE_H} saat).")
+    gh = status.get("github_schedule") or {}
+    if gh.get("status") == "gecikme":
+        detail = ", ".join(f"{n} ({(gh.get('workflows') or {}).get(n, {}).get('age_h') or '?'} saat)" for n in gh.get("stale", []))
+        out.append(f"GitHub zamanlanmış işleri gecikiyor (sunucu bekçisi, {gh.get('checked_at')}): {detail}. "
+                   "İşler Actions sekmesinden elle başlatılabilir; sunucu araştırmaya devam ediyor.")
     recent = status.get("recent_statuses") or []
     if len(recent) >= 2 and recent[-2:] == ["degraded", "degraded"]:
         out.append("Sunucunun son iki çalışması 'degraded': başarısız adımlar " + ", ".join(latest.get("failed") or []) + ".")

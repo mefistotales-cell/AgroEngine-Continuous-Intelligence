@@ -56,6 +56,8 @@ step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckd
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
 step run_ledger "$PY" -m app.run_ledger "$OUT"
+# GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
+step github_watch "$PY" -m app.github_watch "$OUT"
 
 # Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
 if [ -f "$OUT/research.duckdb" ] && ! printf '%s\n' "${failed[@]:-}" | grep -qx research_memory; then
@@ -66,8 +68,9 @@ fi
 
 status=ok; [ ${#failed[@]} -gt 0 ] && status=degraded
 news=$("$PY" -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("candidates",[])))' "$OUT/source-intake.json" 2>/dev/null || echo 0)
-printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"run":"%s","publish_enabled":false}\n' \
-  "$TS" "$status" "${failed[*]:-}" "$news" "$RUN" | tee "$STATE/heartbeat.json" >>"$STATE/uptime.log"
+github=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status","bilinmiyor"))' "$OUT/github-watch.json" 2>/dev/null || echo bilinmiyor)
+printf '{"ts":"%s","status":"%s","failed":"%s","news_items":%s,"github_schedule":"%s","run":"%s","publish_enabled":false}\n' \
+  "$TS" "$status" "${failed[*]:-}" "$news" "$github" "$RUN" | tee "$STATE/heartbeat.json" >>"$STATE/uptime.log"
 
 # Sunucu paketi (GitHub server-sync.yml okur): son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü.
 "$PY" -m app.server_sync export --state "$STATE" --out "$EXPORT" >>"$RUN/log.txt" 2>&1 || echo "paket yazılamadı" >>"$RUN/log.txt"
