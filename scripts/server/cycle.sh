@@ -58,6 +58,12 @@ step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
+# TÜİK resmî SDMX servisi (kullanıcının API anahtarıyla, salt okur; değişmeyen akış yeniden ayrıştırılmaz).
+if [ -r /etc/agroengine/tuik-api-key ]; then
+  step tuik_sdmx "$PY" -m app.tuik_sdmx --state "$STATE"
+else
+  echo "skip tuik_sdmx (anahtar yok)" >>"$RUN/steps.txt"
+fi
 
 # Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
 if [ -f "$OUT/research.duckdb" ] && ! printf '%s\n' "${failed[@]:-}" | grep -qx research_memory; then
