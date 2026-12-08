@@ -1,0 +1,71 @@
+{
+  "note": "TÜİK MEDAS il tablolarının dosya kayıtları (editör indirir; ham dosya depoda değil). Değerler data/official/medas_il.csv.gz içinde; app/official_tables.py yazar, elle düzenlenmez.",
+  "source": "https://biruni.tuik.gov.tr/medas/",
+  "files": [
+    {
+      "file": "medas_il_meyveler_icecek_baharat_Adana_Hatay_Mersin_2004-2025.xls",
+      "sha256": "5a62f56c63f626f9c281c4e135121d7974d4babb70625f282b585be12797f8f0",
+      "group": "Meyveler Içecek Ve Baharat Bitkileri",
+      "provinces": [
+        "Adana-1",
+        "Hatay-31",
+        "Mersin-33"
+      ],
+      "years": [
+        "2004",
+        "2025"
+      ],
+      "values": 14612,
+      "metrics": [
+        "bearing_trees",
+        "crop_production",
+        "crop_yield",
+        "non_bearing_trees",
+        "orchard_area"
+      ],
+      "imported": "2026-12-08"
+    },
+    {
+      "file": "medas_il_sebzeler_Adana_Hatay_Mersin_2004-2025.xls",
+      "sha256": "8cf1441287e10c6c1490a0b7149433c0968ad8f60ae6edcb57a6b77d4eb329fc",
+      "group": "Sebzeler",
+      "provinces": [
+        "Adana-1",
+        "Hatay-31",
+        "Mersin-33"
+      ],
+      "years": [
+        "2004",
+        "2025"
+      ],
+      "values": 5241,
+      "metrics": [
+        "crop_production",
+        "sown_area"
+      ],
+      "imported": "2026-12-08"
+    },
+    {
+      "file": "medas_il_tahillar_ve_diger_bitkisel_urunler_Adana_Hatay_Mersin_2004-2025.xls",
+      "sha256": "6dabb99f11275116ea4f78032579035a124f971cd1657c40051fc6503ca7c68d",
+      "group": "Tahıllar Ve Diğer Bitkisel Ürünler",
+      "provinces": [
+        "Adana-1",
+        "Hatay-31",
+        "Mersin-33"
+      ],
+      "years": [
+        "2004",
+        "2025"
+      ],
+      "values": 7495,
+      "metrics": [
+        "crop_production",
+        "crop_yield",
+        "harvested_area",
+        "sown_area"
+      ],
+      "imported": "2026-12-08"
+    }
+  ]
+}

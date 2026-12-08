@@ -56,3 +56,13 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - **Verim:** Ekilen alanla verim hesaplanmaz, çünkü FAO hasat alanını kullanır. Karşılaştırma üretim miktarı üzerinden yapılır: FAOSTAT Türkiye üretimi (`crop_production`, ton).
 - **Kanıt türü:** FAO Türkiye verisini ulusal kaynaktan aldığı için uyuşma **aktarım tutarlılığıdır**, bağımsız ölçüm değildir.
 
+## TÜİK MEDAS il tabloları
+
+- **Otomatik bağlantı yok:** 8 Aralık 2026'da sunucudan denendi; `biruni.tuik.gov.tr/robots.txt` 503 döndürdü. RFC 9309'a göre bu "tümü yasak" demektir. Uygulama ayrıca form ve oturumla çalışan etkileşimli bir arayüz. Bu yüzden MEDAS'a otomatik bağlanılmaz; editör sorguyu Excel olarak indirir.
+- **Yeniden değerlendirme:** robots.txt açılır ve izin verirse otomatik bağlantı yeniden değerlendirilir.
+- **İçe aktarma:** `python -m app.official_tables import-medas <dosyalar>` ile yapılır.
+  - Aynı dosya yeniden verilirse hiçbir şey değişmez.
+  - Aynı grubun aynı illerle yeni sürümü, eskisinin değerlerinin yerine geçer.
+- **Değerler:** Boş hücre alınmaz. Sıfır alınır (o yıl üretim yok).
+- **Ürün anahtarları:** Yalnız tam adla atanır; silaj, yeşilot ve hasıl ayrı ürünlerdir.
+

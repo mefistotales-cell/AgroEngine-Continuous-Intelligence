@@ -159,6 +159,11 @@ def measure(db, today=None):
     m["tuik_series"] = {}
     if "tuik_observations" in names:
         m["tuik_series"] = dict(db.execute("SELECT kind, count(*) FROM tuik_observations GROUP BY kind ORDER BY kind").fetchall())
+    # Çukurova il istatistikleri (TÜİK MEDAS; editörün indirdiği tablolar): il başına değer sayısı, bilgi amaçlı
+    m["regional_statistics"] = {}
+    if "regional_statistics" in names:
+        m["regional_statistics"] = dict(db.execute("SELECT province, count(*) FROM regional_statistics GROUP BY province "
+                                                   "ORDER BY province").fetchall())
     m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = 0
     if "cross_verifications" in names:
         counts = {s: 0 for s in STATUSES}
@@ -292,6 +297,8 @@ def render(rep):
              f"Doğrulandı (çapraz): {rep['metrics'].get('cross_verified', 0)} (aktarım tutarlılığı: "
              f"{rep['metrics'].get('cross_transfer', 0)}; FAO ile ulusal kaynak uyuşması, bağımsız ölçüm değil)",
              f"Editör onaylı: {rep['status_counts'].get('editör onaylı', 0)}",
+             "Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): "
+             + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('regional_statistics') or {}).items()) or "henüz yok"),
              "TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('tuik_series') or {}).items()) or "henüz yok"),
              f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}",
