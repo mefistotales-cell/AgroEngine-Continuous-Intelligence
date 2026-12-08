@@ -1,0 +1,235 @@
+"""TÜİK resmî SDMX servisi toplayıcısı (sunucuda; kullanıcının kendi API anahtarıyla, salt okur).
+
+Akışlar config/tuik_sdmx.json'da: tarımsal girdi fiyat endeksi, tarım işçisi ücretleri, tarım ürünleri üretici
+fiyatları, süt ürünleri. Bitkisel üretim (alan/üretim/verim) SDMX servisinde henüz yok (8 Aralık 2026, 539 akış
+tarandı); o tablolar editörün portaldan indirdiği Excel dosyalarından okunur (app/tuik_tables.py).
+
+Kimlik doğrulama: API anahtarı → erişim belirteci (giris.tuik.gov.tr, client_id nsi-ws-consumer) → Bearer.
+Anahtar /etc/agroengine/tuik-api-key dosyasından okunur; anahtar ve belirteç hiçbir yere yazılmaz.
+
+Değişiklik kontrolü: her akışın SDMX-CSV yanıtının SHA-256 özeti son özetle karşılaştırılır; aynıysa yeniden
+ayrıştırılmaz. Değişen yanıt yerel arşive yazılır ($STATE/tuik/files/<akış>-<özet>.csv), gözlemler
+$STATE/tuik/observations.json'a. Sunucu paketi bunu taşır; GitHub (server_sync merge) hazineye
+`tuik_observations` ve `tuik_flows` tablolarına yazar (tek yazar kuralı).
+
+Kullanım (sunucu döngüsü): python -m app.tuik_sdmx --state /var/lib/agroengine
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+CONFIG = Path(__file__).resolve().parents[1] / "config/tuik_sdmx.json"
+TOKEN_URL = "https://giris.tuik.gov.tr/realms/web/protocol/openid-connect/token"
+BASE = "https://nsiws.tuik.gov.tr/rest/"
+KEY_FILE = "/etc/agroengine/tuik-api-key"
+AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
+CSV_ACCEPT = "application/vnd.sdmx.data+csv;version=2.0"
+MIN_INTERVAL_S = 12.5  # TÜİK servisine iki istek arasında en az bekleme (belirteç dahil)
+META_COLS = {"STRUCTURE", "STRUCTURE_ID", "STRUCTURE_NAME", "ACTION", "DATAFLOW"}
+
+
+def config():
+    return json.loads(CONFIG.read_text(encoding="utf-8"))
+
+
+def token(api_key, opener=None):
+    body = urllib.parse.urlencode({"grant_type": "password", "client_id": "nsi-ws-consumer", "api_key": api_key}).encode()
+    if opener:
+        return opener("token", body)
+    req = urllib.request.Request(TOKEN_URL, data=body, headers={"User-Agent": AGENT})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        tok = json.loads(r.read()).get("access_token")
+    if not tok:
+        raise PermissionError("erişim belirteci alınamadı")
+    return tok
+
+
+def fetch_csv(flow, start, tok, opener=None):
+    url = f"{BASE}data/{flow}/all?" + urllib.parse.urlencode({"startPeriod": start})
+    if opener:
+        return url, opener(url, None)
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": CSV_ACCEPT, "Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return url, r.read(60_000_000)
+
+
+def parse(raw, spec, url, accessed, limit):
+    """SDMX-CSV 2.0 → gözlemler. Boyutlar başlıkta ACTION ile TIME_PERIOD arasındaki sütunlardır (özellikler
+    OBS_VALUE'dan sonra gelir; akıştan akışa adları değişir: UNIT_MEAS, GOZLEM_DURUMU, ONDALIK...). Seri anahtarı
+    boyut değerlerinden kurulur. Değeri sayı olmayan ya da dönemi olmayan satır alınmaz."""
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    header = next(reader, [])
+    if "TIME_PERIOD" not in header or "OBS_VALUE" not in header:
+        raise ValueError("SDMX-CSV başlığı beklenen biçimde değil")
+    start = header.index("ACTION") + 1 if "ACTION" in header else 0
+    dim_cols = [c for c in header[start:header.index("TIME_PERIOD")] if c not in META_COLS]
+    out = []
+    for values in reader:
+        r = dict(zip(header, values))
+        period, value = (r.get("TIME_PERIOD") or "").strip(), (r.get("OBS_VALUE") or "").strip()
+        try:
+            float(value)
+        except ValueError:
+            continue
+        if not period:
+            continue
+        dims = {c: r[c] for c in dim_cols if r.get(c) not in (None, "")}
+        series = ".".join(f"{k}={dims[k]}" for k in sorted(dims))
+        unit = r.get("UNIT_MEASURE") or r.get("UNIT_MEAS") or spec.get("unit") or ""
+        mult = r.get("UNIT_MULT")
+        if mult not in (None, "", "0"):
+            unit = f"{unit} ×10^{mult}".strip()
+        out.append({"flow": spec["id"], "kind": spec["kind"], "series": series, "dims": dims, "period": period, "value": value,
+                    "unit": unit, "source": url,
+                    "citation": config()["citation"].format(label=spec["label"], flow=spec["id"], date=accessed)})
+        if len(out) >= limit:
+            return out, True  # satır sınırına takıldı: raporda "kesildi"
+    return out, False
+
+
+class Pacer:
+    """İstekler arası en az MIN_INTERVAL_S bekleme (sahte saatle test edilir)."""
+
+    def __init__(self, interval=MIN_INTERVAL_S, sleep=None, clock=None):
+        import time
+        self.interval, self.sleep, self.clock, self.last = interval, sleep or time.sleep, clock or time.monotonic, None
+
+    def wait(self):
+        if self.last is not None:
+            gap = self.interval - (self.clock() - self.last)
+            if gap > 0:
+                self.sleep(gap)
+        self.last = self.clock()
+
+
+def _unauthorized(e):
+    return getattr(e, "code", None) == 401
+
+
+def collect(state, key_file=KEY_FILE, opener=None, today=None, sleep=None, clock=None):
+    cfg = config()
+    state = Path(state) / "tuik"
+    files = state / "files"
+    files.mkdir(parents=True, exist_ok=True)
+    meta_path, obs_path = state / "meta.json", state / "observations.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    observations = json.loads(obs_path.read_text()) if obs_path.exists() else {}
+    accessed = (today or datetime.now(timezone.utc).date()).isoformat()
+    report = {"status": "ok", "flows": {}, "errors": []}
+    key_path = Path(key_file)
+    if not key_path.exists():
+        report.update(status="anahtar yok")
+        _write(state, report, meta, observations)
+        return report
+    pacer = Pacer(sleep=sleep, clock=clock)
+    api_key = key_path.read_text(encoding="utf-8").strip()
+    try:
+        pacer.wait()
+        tok = token(api_key, opener)
+    except Exception as e:  # anahtar ya da belirteç metni hata iletisine konmaz
+        report.update(status="belirteç alınamadı", errors=[f"belirteç: {type(e).__name__}"])
+        _write(state, report, meta, observations)
+        return report
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    for spec in cfg["flows"]:
+        fid = spec["id"]
+        try:
+            start = spec.get("start_period", cfg["start_period"])
+            pacer.wait()
+            try:
+                url, raw = fetch_csv(fid, start, tok, opener)
+            except Exception as e:
+                if not _unauthorized(e):
+                    raise
+                pacer.wait()  # belirtecin süresi dolmuş olabilir: bir kez yenilenir, istek bir kez tekrarlanır
+                tok = token(api_key, opener)
+                pacer.wait()
+                url, raw = fetch_csv(fid, start, tok, opener)
+            digest = hashlib.sha256(raw).hexdigest()
+            prev = meta.get(fid, {})
+            if prev.get("sha256") == digest and fid in observations:
+                meta[fid] = {**prev, "last_seen": now, "status": "değişmedi"}
+            else:
+                (files / f"{fid}-{digest[:16]}.csv").write_bytes(raw)  # yerel arşiv (özet adıyla)
+                observations[fid], cut = parse(raw, spec, url, accessed, cfg.get("max_rows_per_flow", 20000))
+                meta[fid] = {"sha256": digest, "size": len(raw), "url": url, "first_seen": prev.get("first_seen") or now,
+                             "last_seen": now, "last_changed": now, "status": "yeni" if not prev else "değişti",
+                             "rows": len(observations[fid]), "truncated": cut, "label": spec["label"], "kind": spec["kind"]}
+            report["flows"][fid] = {k: meta[fid].get(k) for k in ("status", "rows")}
+            if meta[fid].get("truncated"):
+                report["flows"][fid]["kesildi"] = True
+                report.setdefault("kesildi", []).append(fid)
+        except Exception as e:
+            report["errors"].append(f"{fid}: {type(e).__name__}: {getattr(e, 'code', '')}")
+    if report["errors"]:
+        report["status"] = "kısmi" if report["flows"] else "erişilemedi"
+    _write(state, report, meta, observations)
+    print("TUIK_SDMX " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
+def _write(state, report, meta, observations):
+    state.mkdir(parents=True, exist_ok=True)
+    for name, data in (("meta.json", meta), ("observations.json", observations), ("report.json", report)):
+        tmp = state / (name + ".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False))
+        tmp.replace(state / name)
+
+
+def bundle(state):
+    """Sunucu paketine giren bölüm: akış kayıtları + gözlemler (değişmeyen akışlar da; birleştirme tekrarı yazmaz)."""
+    d = Path(state) / "tuik"
+    try:
+        return {"report": json.loads((d / "report.json").read_text()), "flows": json.loads((d / "meta.json").read_text()),
+                "observations": [o for rows in json.loads((d / "observations.json").read_text()).values() for o in rows]}
+    except (OSError, ValueError):
+        return None
+
+
+DDL = ("CREATE TABLE IF NOT EXISTS tuik_observations (flow VARCHAR, kind VARCHAR, series VARCHAR, dims JSON, period VARCHAR, "
+       "value VARCHAR, unit VARCHAR, source VARCHAR, citation VARCHAR, first_seen VARCHAR, last_seen VARCHAR, "
+       "PRIMARY KEY (flow, series, period, value))")
+FLOWS_DDL = ("CREATE TABLE IF NOT EXISTS tuik_flows (flow VARCHAR PRIMARY KEY, label VARCHAR, kind VARCHAR, sha256 VARCHAR, "
+             "rows INTEGER, status VARCHAR, last_seen VARCHAR, last_changed VARCHAR)")
+
+
+def merge(db, section, stamp):
+    """GitHub tarafı (server-sync): paket bölümünü hazineye yazar. Aynı (akış, seri, dönem, değer) yeniden yazılmaz;
+    değer değişirse yeni satır olur (eskisi silinmez)."""
+    if not section:
+        return {"new": 0}
+    db.execute(DDL)
+    db.execute(FLOWS_DDL)
+    new = 0
+    for o in section.get("observations", []):
+        key = [o["flow"], o["series"], o["period"], o["value"]]
+        if db.execute("SELECT count(*) FROM tuik_observations WHERE flow=? AND series=? AND period=? AND value=?", key).fetchone()[0]:
+            db.execute("UPDATE tuik_observations SET last_seen=? WHERE flow=? AND series=? AND period=? AND value=?", [stamp, *key])
+            continue
+        db.execute("INSERT INTO tuik_observations VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                   [o["flow"], o["kind"], o["series"], json.dumps(o.get("dims"), ensure_ascii=False), o["period"], o["value"],
+                    o.get("unit"), o["source"], o.get("citation"), stamp, stamp])
+        new += 1
+    for fid, m in (section.get("flows") or {}).items():
+        db.execute("INSERT OR REPLACE INTO tuik_flows VALUES (?,?,?,?,?,?,?,?)",
+                   [fid, m.get("label"), m.get("kind"), m.get("sha256"), m.get("rows"), m.get("status"), m.get("last_seen"),
+                    m.get("last_changed")])
+    return {"new": new, "total": db.execute("SELECT count(*) FROM tuik_observations").fetchone()[0]}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--state", default="/var/lib/agroengine")
+    ap.add_argument("--key-file", default=KEY_FILE)
+    a = ap.parse_args(argv)
+    collect(a.state, a.key_file)
+
+
+if __name__ == "__main__":
+    main()

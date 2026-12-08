@@ -1,5 +1,5 @@
 """Read-only bounded article screening. No paywall bypass or automatic evidence approval."""
-import json,hashlib,re,urllib.robotparser
+import json,hashlib,re
 from pathlib import Path
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
@@ -54,9 +54,9 @@ def inspect_item(item,source):
     # Check exact host robots before requesting an article. Redirects across hosts
     # are rejected for article requests.
     exact={host}
-    raw,_=fetch("https://"+host+"/robots.txt",exact)
-    rp=urllib.robotparser.RobotFileParser();rp.parse(raw.decode("utf-8",errors="replace").splitlines())
-    if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows article")
+    from app import robots_gate  # RFC 9309: 4xx serbest, 5xx/erişilemez/HTML yasak
+    rp=robots_gate.rules_for(url,lambda u:fetch(u,exact))
+    if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows article: "+rp.reason)
     raw,final=fetch(url,exact)
     if not rp.can_fetch(AGENT,final):raise ValueError("robots disallows final URL")
     return {"url":url,"publisher":source["name"],"category":item["suggested_category"],"feed_published":item["published"],**screen(raw)}

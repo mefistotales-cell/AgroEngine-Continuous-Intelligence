@@ -1,0 +1,38 @@
+{
+  "note": "TÜİK SDMX akışları (nsiws.tuik.gov.tr). Bitkisel üretim akışı serviste yok; Excel tabloları app/tuik_tables.py.",
+  "start_period": "2019",
+  "max_rows_per_flow": 20000,
+  "citation": "Kaynak: TÜİK, {label} (SDMX akışı {flow}); erişim {date}.",
+  "flows": [
+    {
+      "id": "DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2",
+      "label": "Tarımsal Girdi Fiyat Endeksi ve değişim oranları (2020=100)",
+      "kind": "input_price_index"
+    },
+    {
+      "id": "DF_TARIMSAL_ISLETME_ISGUCU_FAALIYETE_GORE_V2",
+      "label": "Mevsimlik tarım işçilerinin seçilmiş faaliyetlere göre ortalama günlük ücreti",
+      "kind": "labor_wage"
+    },
+    {
+      "id": "DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2",
+      "label": "İllere göre tarım işçilerine ödenen ortalama ücret",
+      "kind": "labor_wage"
+    },
+    {
+      "id": "DF_TARIMSAL_ISLETME_ISGUCU_ORTALAMA_UCRET_V2",
+      "label": "Tarım işçilerinin ortalama günlük ve aylık ücreti",
+      "kind": "labor_wage"
+    },
+    {
+      "id": "DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2",
+      "label": "Tarım ürünleri üretici fiyatları (madde fiyatları, TL)",
+      "kind": "producer_price"
+    },
+    {
+      "id": "DF_SUT_URUNLERI_YILLIK_V2",
+      "label": "Süt ve süt ürünleri (yıllık)",
+      "kind": "dairy"
+    }
+  ]
+}
