@@ -1,20 +1,32 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 3076,
-    "künye": 72,
-    "doğrulandı": 0,
-    "editör onaylı": 9
+    "aday": 5630,
+    "künye": 74,
+    "doğrulandı": 2,
+    "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2723,
-      "künye": 72,
+      "aday": 2741,
+      "künye": 74,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
+    "indicator_verifications": {
+      "aday": 3,
+      "künye": 0,
+      "doğrulandı": 2,
+      "editör onaylı": 0
+    },
     "indicator_observations": {
       "aday": 103
+    },
+    "cost_observations": {
+      "aday": 2528,
+      "künye": 0,
+      "doğrulandı": 0,
+      "editör onaylı": 0
     },
     "cross_verifications": {
       "aday": 0,
@@ -23,37 +35,37 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 250
+      "aday": 255
     }
   },
   "metrics": {
-    "scientific_publications": 77,
+    "scientific_publications": 79,
     "technology_records": 0,
     "indicator_countries": 8,
-    "cost_products": 0,
+    "cost_products": 10,
     "cost_provinces": 0,
-    "comparisons": 71,
+    "comparisons": 72,
     "conflicts": 0,
     "feasibility_studies": 1,
     "active_sources": 112,
     "cycle_success_rate": 100.0,
-    "_cycles": 8,
+    "_cycles": 9,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
-    "numeric_period_unit": 100.0,
+    "numeric_period_unit": 97.4,
     "duplicate_rate": 0.39,
-    "verified_records": 9
+    "verified_records": 17
   },
   "targets": [
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı",
-      "value": 9,
+      "value": 17,
       "target": 5000,
       "due": "2027-01-07",
       "expected_by_now": 161,
-      "percent_of_target": 0.2,
+      "percent_of_target": 0.3,
       "status": "geride"
     },
     {
@@ -69,11 +81,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 77,
+      "value": 79,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 7.7,
+      "percent_of_target": 7.9,
       "status": "yolunda"
     },
     {
@@ -89,22 +101,22 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 71,
+      "value": 72,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 71.0,
+      "percent_of_target": 72.0,
       "status": "yolunda"
     },
     {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
-      "value": 0,
+      "value": 10,
       "target": 25,
       "due": "2027-03-07",
       "expected_by_now": 0,
-      "percent_of_target": 0.0,
-      "status": "geride"
+      "percent_of_target": 40.0,
+      "status": "yolunda"
     },
     {
       "id": "cost_provinces",
@@ -145,10 +157,10 @@
     {
       "id": "numeric_period_unit",
       "name": "Sayısal verilerde dönem ve birim",
-      "value": 100.0,
+      "value": 97.4,
       "target": 100,
       "due": "2027-01-07",
-      "status": "yolunda"
+      "status": "geride"
     },
     {
       "id": "duplicate_rate",
