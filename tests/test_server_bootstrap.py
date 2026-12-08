@@ -99,3 +99,37 @@ def test_status_shows_watchdog_without_printing_token():
     for line in block.splitlines():
         if "github-dispatch.token" in line:
             assert not any(cmd in line for cmd in ("cat ", "head ", "tail ", "less ", "echo $(")), line
+
+
+def _run_refresh(tmp_path, curl_codes):
+    """cycle.sh içindeki refresh_archive işlevini sahte curl ile çalıştırır; (çıkış kodu, günlük) döner."""
+    import subprocess
+    cycle = (ROOT / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    fn = cycle[cycle.index("refresh_archive() {"):cycle.index("\n}\n", cycle.index("refresh_archive() {")) + 3]
+    codes = tmp_path / "codes"
+    codes.write_text("\n".join(str(c) for c in curl_codes) + "\n")
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    (bindir / "curl").write_text(
+        '#!/usr/bin/env bash\nc=$(head -1 "$CODES"); sed -i 1d "$CODES"\n'
+        'while [ $# -gt 0 ]; do [ "$1" = -o ] && { echo x > "$2"; }; shift; done\nexit "$c"\n')
+    (bindir / "curl").chmod(0o755)
+    script = (f'set -uo pipefail\nOUT="{tmp_path}"; RUN="{tmp_path}"; ARCHIVE_URL=u\n'
+              'valid_archive() { [ -s "$1" ]; }\nsleep() { :; }\n' + fn + '\nrefresh_archive\n')
+    env = {"PATH": f"{bindir}:/usr/bin:/bin", "CODES": str(codes)}
+    rc = subprocess.run(["bash", "-c", script], env=env).returncode
+    return rc, (tmp_path / "log.txt").read_text(encoding="utf-8")
+
+
+def test_archive_refresh_retries_transient_errors(tmp_path):
+    rc, log = _run_refresh(tmp_path, [28, 22, 0])  # zaman aşımı, HTTP hatası, sonra başarı
+    assert rc == 0 and "deneme 3 başarılı" in log and "curl çıkış 28" in log
+
+
+def test_archive_refresh_gives_up_and_stops_on_size_limit(tmp_path):
+    rc, log = _run_refresh(tmp_path, [28, 28, 28])
+    assert rc == 1 and log.count("başarısız") == 3
+    other = tmp_path / "boyut"
+    other.mkdir()
+    rc, log = _run_refresh(other, [63, 0])  # boyut sınırı: yeniden denenmez
+    assert rc == 1 and "curl çıkış 63" in log and "deneme 2" not in log
