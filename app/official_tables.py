@@ -387,24 +387,40 @@ def national_harvest_observations(rows):
 
 
 def store_medas(archive):
-    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya kayıtları değişmediyse hiçbir şey yazılmaz."""
+    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya özetleri aynıysa hiçbir satır yazılmaz.
+
+    Değişince csv tek okumayla geçici tabloya alınır. Eskimiş dosyanın satırları silinir; yeni satır tek
+    INSERT ile, hazinede zaten duran anahtar atlanarak eklenir (satır satır yazılmaz).
+    """
     import duckdb
-    rows, manifest = _medas_load()
-    shas = sorted(f["sha256"][:12] for f in manifest["files"])
+    manifest = json.loads(MEDAS_MANIFEST.read_text(encoding="utf-8")) if MEDAS_MANIFEST.exists() else {"files": []}
+    shas = sorted(f["sha256"][:12] for f in manifest.get("files", []))
     with duckdb.connect(str(archive)) as db:
         db.execute(MEDAS_DDL)
-        stored = sorted(r[0] for r in db.execute("SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
+        stored = sorted(r[0] for r in db.execute(
+            "SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
         if stored == shas:
-            print("MEDAS_STORE " + json.dumps({"status": "değişmedi", "rows": len(rows)}, ensure_ascii=False))
+            n = db.execute("SELECT count(*) FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchone()[0]
+            print("MEDAS_STORE " + json.dumps({"status": "değişmedi", "rows": n}, ensure_ascii=False))
             return 0
         db.execute("BEGIN")
-        db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS'")
-        db.executemany("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       [["TÜİK MEDAS", r["group"], r["metric"], r["measure"], r["unit"], r["product_code"], r["product_name"],
-                         r["product"], r["province"], r["province_code"], r["year"], r["value"], r["file_sha"]] for r in rows])
+        if not MEDAS_CSV.exists() or MEDAS_CSV.stat().st_size == 0:
+            db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS'")
+            db.execute("COMMIT")
+            print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": 0, "files": len(shas)}, ensure_ascii=False))
+            return 0
+        db.execute("CREATE TEMP TABLE medas_load AS SELECT 'TÜİK MEDAS' AS source, \"group\" AS grp, metric, measure, unit, "
+                   "product_code, product_name, product, province, province_code, year, value, file_sha "
+                   "FROM read_csv(?, header=true, all_varchar=true)", [str(MEDAS_CSV)])
+        db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS' "
+                   "AND file_sha NOT IN (SELECT file_sha FROM medas_load)")
+        db.execute("INSERT INTO regional_statistics SELECT * FROM medas_load s WHERE NOT EXISTS ("
+                   "SELECT 1 FROM regional_statistics r WHERE r.source=s.source AND r.metric=s.metric "
+                   "AND r.product_code=s.product_code AND r.province_code=s.province_code AND r.year=s.year)")
+        n = db.execute("SELECT count(*) FROM medas_load").fetchone()[0]
         db.execute("COMMIT")
-    print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": len(rows), "files": len(shas)}, ensure_ascii=False))
-    return len(rows)
+    print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": n, "files": len(shas)}, ensure_ascii=False))
+    return n
 
 
 MEDAS_LABEL, MEDAS_TITLE = "medas-aylik", "MEDAS aylık indirme"
