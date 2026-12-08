@@ -1,30 +1,35 @@
 # AgroEngine — Continuous Intelligence
 
-## Amaç
-Dünya ve Türkiye tarım/hayvancılık haberlerini sunmak; dünyadaki uygulamaları Türkiye ile karşılaştırmak; Türkiye'deki eksikleri görünür kılmak ve uygulanabilir, kanıta dayalı öneriler geliştirmek. Her modül bu amaca hangi adımda katkı verdiğini MODULES.md'de belirtir.
+Çukurova Defteri için bağımsız tarım ve hayvancılık araştırma ve karar destek sistemi. Dünyadaki tarım kaynaklarını sürekli tarar, bulguları Türkiye ile karşılaştırır, maliyet ve bilimsel kanıtı ortak bir bilgi hazinesinde biriktirir ve editör onayına taslak hazırlar. **Haber değil, karar destek.** Otomatik yayın kapalıdır (`publish_enabled` hiçbir yerde `true` olmaz).
 
-V9 karşılaştırma planı: [ROADMAP](ROADMAP.md) · [MODULES](MODULES.md).
+Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik plan: [`MASTER_INFRASTRUCTURE_ROADMAP.md`](MASTER_INFRASTRUCTURE_ROADMAP.md) · yol haritası: [`ROADMAP.md`](ROADMAP.md) · modüller: [`MODULES.md`](MODULES.md) · ajan kuralları: [`AGENTS.md`](AGENTS.md)
 
-Çukurova Defteri için bağımsız, birikimli ve sürekli gelişen küresel tarım ve hayvancılık araştırma motoru.
+## Nasıl çalışır
 
-## Durum
-V9 tamamlandı, V10 "çalışan sistem" aşamasında (bkz. `docs/ARCHITECTURE_V10.md`, `docs/V10_SPEC.md`). Testler CI'da doğrulanır. Bu depo canlı Cloudflare dağıtımı değildir.
+| Katman | Nerede | Ne yapar |
+|---|---|---|
+| Araştırma döngüsü | Hetzner sunucusu, 4 saatte bir (`scripts/server/cycle.sh`, systemd) | Kaynak okuma, hafıza, karşılaştırma, eksikler, bilim, öneri, bilgi birikimi; SearXNG ile Türkiye karşılığı arama; GitHub zamanlayıcı bekçisi. Yazma yetkisi yoktur. |
+| Hazine ve eşitleme | GitHub Actions (`server-sync.yml`, 2 saatte bir) | Sunucu paketini okur; tek bilgi hazinesine (`data` dalı, `archive/research.duckdb`) yazar; karşılaştırma tablosu, çapraz doğrulama, fizibilite, örneklem denetimi ve hedef ölçümü. |
+| Taslak ve inceleme | GitHub Actions (`source-intake.yml`) | Yapay zekâ gerektiren analizler kuyrukta (`analysis_queue`); ücretsiz modeller (Groq, Mistral, OpenRouter) uzmanlığa göre; model yoksa sistem durmaz, iş kuyrukta bekler. Taslaklar `taslak-inceleme` issue'su olarak editöre gelir. |
+| Belge ve maliyet | GitHub Actions (`pdf-tables.yml`, 3 günde bir) | Docling ile PDF tabloları; TEPGE, il müdürlükleri, DergiPark, USK, USDA ERS maliyet keşfi (aday). |
+| Sağlık ve yedek | `health-check.yml`, `backup.yml` | Kesinti uyarısı; haftalık şifreli yedek ve geri yükleme denemesi. |
 
-## Değişmez mimari
-- **Bugünkü yığın:** GitHub Actions + SQLite + DuckDB (`data` dalında kalıcı arşiv) + kendi model yönlendiricimiz (`app/model_router.py`: ücretsiz sağlayıcılar, otomatik geçiş, kota).
-- **Ağır bileşenler peşin kurulmaz;** yalnızca ölçülmüş darboğaz eşiği aşılınca eklenir (eşikler: `docs/ARCHITECTURE_V10.md`). Örnek: vektör araması gerekirse önce tek ek (sqlite-vec ya da pgvector); Temporal, Qdrant, Firecrawl, Playwright, Polars, R2 ancak eşik aşılırsa.
-- ABD, Güney Amerika, Avrupa öncelikli küresel ve çok dilli kaynak keşfi; tarım, hayvancılık, gübre, yem, zirai ilaç sektörü, kredi, pazar, üretim, tüketim, teknoloji ve makineler.
-- Kalıcı araştırma hafızası, kaynak çeşitliliği, editör geri bildirimi, mükerrer olay denetimi, seri yazılar, Türkiye karşılaştırması, ekonomik analiz ve kanıta dayalı politika seçenekleri.
-- Yeni kaynak ve yazılım güncellemeleri önce denetim ve testten geçer. Canlı site kodu kendiliğinden değiştirilmez.
+**Kanıt sözleşmesi** (`docs/EVIDENCE_CONTRACT.md`): her kayıt kaynaklıdır ve durumu ayrıdır: varsayım / aday / künye / doğrulandı / editör onaylı. Doğrulama: iki farklı yayıncıda uyuşma (`app/cross_verify.py`), PDF tablosuyla eşleşme ya da editör kararı. Hedeflere yalnızca doğrulanmış kayıtlar sayılır (`docs/TARGET_TRACKING.md`).
 
-## Site entegrasyonu
-Canlı yayın deposu `mefistotales-cell/tarimdapusula-brecete` bağımsız kalır. `yayin/YAYIN.md` yetkili yayın sözleşmesidir. Envanter `yayin/site/haber/icerik.json`; yeni yazılar mevcut `yayin/araclar/yazi-ekle.mjs` üzerinden, denetim ve editör onayıyla eklenir. Mevcut kategori ve adresler korunur. Wix kullanılmaz. Otomatik yayın varsayılan olarak kapalıdır.
+## Durum (Aralık 2026)
 
-## Kaynak paket
-`AgroEngine_Continuous_Intelligence_v7.zip` (45 dosya); 35 test bilgisi eski paket raporuna aittir; güncel sonuçlar GitHub Actions kayıtlarındadır. Harici motorlar, Docker ve canlı Cloudflare kurulumu ayrıca doğrulanacaktır.
+- V10 çalışan sistem aşaması; **14 Aralık 2026 pilot kabulü** (`docs/PILOT.md`, `docs/PILOT_IMPACT.md`).
+- Günlük hedef ölçümü: `data` dalında `archive/TARGET_PROGRESS.md`.
+- Haftalık editör örneklem denetimi: `ornekleme-denetimi` etiketli issue.
 
-## Geliştirme kuralı
-V7 temeli üzerine sürümlü geliştirme yapılır; hafıza, eski içerikler ve çalışan özellikler korunur. Gizli anahtarlar depoya konmaz.
+## Geliştirme
 
-## Kaynak okuyucusu
-86 kayıtlı kaynak için RSS/Atom keşfi ve tarih doğrulamalı intake pilotu `python -m app.source_intake pilot-output`. Site kategorileri `app/category_map.py` ile eşleştirilir. Kaynak adresleri çalıştırma raporunda kaydedilir; başarısız bağlantılar ve robots kısıtları atlanmaz. Sitemap üzerinden haber tarihi doğrulama, model sentezi ve yayın deposuna PR açma henüz uygulanmamıştır.
+- Her görev ayrı dalda (`ai/<ajan>/<görev>`), yalnızca PR ile; `lint`, `tests`, `intake` yeşil olmadan birleştirme yok (`AGENTS.md`, `docs/BRANCHING.md`).
+- Testler: `python -m pytest -q` (DuckDB gerektiren testler CI'da çalışır).
+- Gizli anahtarlar depoya konmaz; GitHub Secrets kullanılır. Ücretli servis editör onayı olmadan açılmaz (`docs/ZERO_SPEND.md`).
+
+## Site
+
+Canlı yayın deposu `mefistotales-cell/tarimdapusula-brecete` bağımsızdır; bu depo ona ve Cloudflare'a yazmaz. Yayın yalnızca editör eliyle yapılır (`docs/PUBLISH_BRIDGE.md`).
+
+Eski sürüm belgeleri (V7): [`docs/archive/`](docs/archive/).
