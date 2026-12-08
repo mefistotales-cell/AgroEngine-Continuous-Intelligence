@@ -276,3 +276,38 @@ def test_transposed_article_table_real_layout():
     assert got == {("Buğday", "operating_cost", "1432.52", "TL/da"), ("Buğday", "price", "7.48", "TL/kg"),
                    ("Buğday", "yield", "318", "kg/da"), ("Buğday", "total_cost", "1814.58", "TL/da")}
     assert all(v["period"] == "belirtilmedi" for v in vals)  # yıl tablo başlığında yok: uydurulmaz
+
+
+def test_transient_errors_retried_once_permanent_not():
+    import ssl
+    import urllib.error
+    hosts = ["a.gov.tr"]
+    calls, waits = [], []
+
+    def flaky(url):
+        calls.append(url)
+        if len(calls) == 1:
+            raise urllib.error.URLError(ConnectionResetError(104, "Connection reset by peer"))
+        return b"ok"
+    assert cd.get("https://a.gov.tr/x.pdf", hosts, flaky, sleep=waits.append) == b"ok" and len(calls) == 2 and waits == [cd.RETRY_WAIT_S]
+
+    for permanent in (urllib.error.URLError(ssl.SSLCertVerificationError("CERTIFICATE_VERIFY_FAILED")),
+                      urllib.error.HTTPError("https://a.gov.tr/x", 404, "nf", {}, None), PermissionError("robots")):
+        calls.clear()
+
+        def fail(url, e=permanent):
+            calls.append(url)
+            raise e
+        with pytest.raises(Exception):
+            cd.get("https://a.gov.tr/x.pdf", hosts, fail, sleep=waits.append)
+        assert len(calls) == 1  # kalıcı hata: tek istek
+
+    calls.clear()
+
+    def always_timeout(url):
+        calls.append(url)
+        raise TimeoutError("The read operation timed out")
+    with pytest.raises(TimeoutError):
+        cd.get("https://a.gov.tr/x.pdf", hosts, always_timeout, sleep=waits.append)
+    assert len(calls) == 2  # en çok bir yeniden deneme
+    assert cd.transient(urllib.error.HTTPError("u", 503, "x", {}, None)) and not cd.transient(ValueError("İzinli olmayan adres"))
