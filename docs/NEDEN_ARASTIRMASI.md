@@ -44,6 +44,21 @@ Komut robots.txt kapısından geçer, TLS doğrulamasını kapatmaz, gövdenin i
 
 `access_note` alanındaki 2026-12-08 kayıtları plan taramasının notudur. Bu komut çalışmadan o not yenilenmez.
 
+## N2 — grup betimlemesi
+
+`app/cause_groups.py` sıralama dosyasındaki 55 grubu kümesiyle birlikte okur. Üyelik, sonraki yılın düzeyi, önceki yılın ters sıçraması ve ulusal yön hazineden hesaplanır. Hepsi `gözlem` etiketlidir.
+
+- Kalıcı kayma (sonraki yıl sıçramanın yarısından az geri geldi): `veri_tanim_adayı`.
+- Geri dönüş (yarıdan fazla geri geldi): `olay_adayı`.
+- Sonraki yıl yoksa `ölçülemedi`. Bu, kalıcı kayma diye yazılmaz.
+- Çukurova: Adana, Mersin, Hatay. Üyelik okunamadıysa sayı uydurulmaz.
+
+Tablo `cause.duckdb` dosyasındadır, 5 MB sınırındadır ve `research.duckdb` içine yazılmaz. server-sync bu adımı çağırmaz.
+
+```bash
+python -m app.cause_groups build --archive ARCHIVE --out cause.duckdb
+```
+
 ## Bu dilimde olmayanlar
 
-Hazine tablosu, kanıt alıntısı, iklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. server-sync bu kataloğu çalıştırmaz. `#170` değişmez.
+Kanıt alıntısı, iklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. `#170` değişmez.
