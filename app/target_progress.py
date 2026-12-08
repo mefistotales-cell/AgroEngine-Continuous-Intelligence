@@ -1,0 +1,258 @@
+"""Vizyon hedeflerinin günlük ölçümü (VISION_AND_TARGETS.md, config/targets.json).
+
+Bilgi hazinesinden (research.duckdb) ölçülür; tahmin yapılmaz. Ölçülemeyen hedef 'ölçülmüyor' olarak gerekçesiyle
+raporlanır. Kayıtlar durumlarına göre ayrı sayılır: aday, künye, doğrulandı, editör onaylı. Hedefe yalnızca
+'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır.
+
+Kullanım (GitHub, server-sync iş akışı; tek yazar):
+  python -m app.target_progress record --archive memory-data/archive/research.duckdb \
+      --out memory-data/archive/target-progress.json
+"""
+import argparse
+import hashlib
+import json
+import re
+import urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGETS = ROOT / "config" / "targets.json"
+DDL = "CREATE TABLE IF NOT EXISTS target_progress (day DATE PRIMARY KEY, report JSON, recorded_at TIMESTAMP)"
+STATUSES = ("aday", "künye", "doğrulandı", "editör onaylı")
+EDITOR_KINDS = {"editor_correction", "recommendation_outcome"}
+
+
+def _tables(db):
+    return {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+
+
+def _status_of_knowledge(kind, origin, payload):
+    if kind in EDITOR_KINDS or payload.get("review_status") in ("onaylandı", "editör onaylı"):
+        return "editör onaylı"
+    v = payload.get("verification")
+    if v in STATUSES:
+        return v
+    if origin == "science":
+        return "künye"
+    return "aday"
+
+
+def _year(period):
+    m = re.match(r"(19|20)\d\d", str(period or ""))
+    return int(m.group(0)) if m else None
+
+
+def measure(db, today=None):
+    """Ham ölçümler: durum sayımları ve hedef metrikleri. Yalnızca hazinede olanı sayar."""
+    today = today or datetime.now(timezone.utc).date()
+    names = _tables(db)
+    status = {s: 0 for s in STATUSES}
+    by_table = {}
+    m = {}
+
+    # Bilgi kayıtları: her (tür, anahtar) için en son sürüm; mükerrer = aynı içerik başka anahtarda
+    unique_verified = set()
+    dup_total = dup_count = 0
+    if "knowledge_entries" in names:
+        rows = db.execute("SELECT kind, key, payload, origin FROM (SELECT *, row_number() OVER "
+                          "(PARTITION BY kind, key ORDER BY recorded DESC, digest) rn FROM knowledge_entries) WHERE rn = 1").fetchall()
+        seen, counts = {}, {s: 0 for s in STATUSES}
+        for kind, key, payload, origin in rows:
+            p = json.loads(payload) if isinstance(payload, str) else (payload or {})
+            st = _status_of_knowledge(kind, origin, p)
+            counts[st] += 1
+            if st in ("doğrulandı", "editör onaylı"):
+                unique_verified.add(("k", kind, key))
+            body = hashlib.sha256(json.dumps({k: v for k, v in p.items() if k not in ("verification", "review_status")},
+                                             sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            seen.setdefault((kind, body), []).append(key)
+        dup_total = len(rows)
+        dup_count = sum(len(v) - 1 for v in seen.values())
+        by_table["knowledge_entries"] = counts
+        kinds = {}
+        for kind, key, _, _ in rows:
+            kinds[kind] = kinds.get(kind, 0) + 1
+        m["scientific_publications"] = kinds.get("research", 0)
+        m["technology_records"] = kinds.get("technology", 0)
+    else:
+        m["scientific_publications"] = m["technology_records"] = 0
+
+    # Göstergeler: kaynak tablosuyla bağımsız doğrulanan değerler 'doğrulandı'
+    numeric_total = numeric_ok = 0
+    if "indicator_verifications" in names:
+        rows = db.execute("SELECT DISTINCT metric, subject, region, period, status FROM indicator_verifications").fetchall()
+        counts = {s: 0 for s in STATUSES}
+        for metric, subject, region, period, st in rows:
+            st = "doğrulandı" if st == "doğrulandı" else "aday"
+            counts[st] += 1
+            if st == "doğrulandı":
+                unique_verified.add(("v", metric, subject, region, period))
+        by_table["indicator_verifications"] = counts
+    if "indicator_observations" in names:
+        rows = db.execute("SELECT region, period, payload FROM indicator_observations").fetchall()
+        by_table["indicator_observations"] = {"aday": len(rows)}
+        regions = set()
+        for region, period, payload in rows:
+            p = json.loads(payload) if isinstance(payload, str) else (payload or {})
+            numeric_total += 1
+            numeric_ok += 1 if (p.get("unit") and _year(period or p.get("period"))) else 0
+            if region:
+                regions.add(region)
+        m["indicator_countries"] = len(regions)
+    else:
+        m["indicator_countries"] = 0
+
+    # Maliyet: aday / onaylı; güncel ürünler ve iller
+    if "cost_observations" in names:
+        rows = db.execute("SELECT DISTINCT source, product, label, period, unit, region, status FROM cost_observations").fetchall()
+        counts = {s: 0 for s in STATUSES}
+        products, provinces = set(), set()
+        for source, product, label, period, unit, region, st in rows:
+            st = "editör onaylı" if st in ("onaylı", "editör onaylı") else "aday"
+            counts[st] += 1
+            if st == "editör onaylı":
+                unique_verified.add(("c", source, product, label, period, unit))
+            numeric_total += 1
+            numeric_ok += 1 if (unit and _year(period)) else 0
+            y = _year(period)
+            if y and y >= today.year - 1 and product and product != "belirlenmedi":
+                products.add(product)
+            if region and "(il)" in str(region):
+                provinces.add(str(region).replace("(il)", "").strip().split()[0].lower())
+        by_table["cost_observations"] = counts
+        m["cost_products"] = len(products)
+        m["cost_provinces"] = len(provinces)
+    else:
+        m["cost_products"] = m["cost_provinces"] = 0
+
+    if "turkey_candidates" in names:
+        by_table["turkey_candidates"] = {"aday": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
+
+    for counts in by_table.values():
+        for s, n in counts.items():
+            status[s] += n
+
+    # Aktif kaynak: son 7 günde görülen haberlerin alan adları
+    hosts = set()
+    if {"intake_versions", "intake_sightings"} <= names:
+        since = today - timedelta(days=7)
+        for (url,) in db.execute("SELECT DISTINCT json_extract_string(v.payload, '$.url') FROM intake_versions v "
+                                 "JOIN intake_sightings s ON s.identity = v.identity AND s.digest = v.digest "
+                                 "WHERE s.observed >= ?", [since]).fetchall():
+            host = urllib.parse.urlsplit(url or "").hostname
+            if host:
+                hosts.add(host.removeprefix("www."))
+    m["active_sources"] = len(hosts)
+
+    # Döngü başarısı: sunucu döngüleri, son 7 gün
+    if "server_runs" in names:
+        since = (today - timedelta(days=7)).strftime("%Y%m%d")
+        rows = db.execute("SELECT status FROM server_runs WHERE ts >= ?", [since]).fetchall()
+        m["cycle_success_rate"] = round(100 * sum(r[0] == "ok" for r in rows) / len(rows), 1) if rows else None
+        m["_cycles"] = len(rows)
+    else:
+        m["cycle_success_rate"] = None
+
+    from app.engine_registry import contract
+    m["contract_compliance"] = contract(db)["percent"]
+    m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
+    m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
+    m["verified_records"] = len(unique_verified)
+    return {"status_counts": status, "by_table": by_table, "metrics": m}
+
+
+def evaluate(measured, targets, today):
+    """Her metrik için sıradaki kilometre taşı, beklenen hız ve durum (yolunda / geride / ölçülmüyor)."""
+    start = date.fromisoformat(targets["start"])
+    out = []
+    for spec in targets["metrics"]:
+        value = measured["metrics"].get(spec["id"])
+        upcoming = sorted((d, v) for d, v in spec["targets"].items() if date.fromisoformat(d) >= today)
+        row = {"id": spec["id"], "name": spec["name"], "value": value}
+        if not upcoming:
+            row["status"] = "hedef tarihi geçti"
+            out.append(row)
+            continue
+        due, goal = upcoming[0]
+        row.update({"target": goal, "due": due})
+        if value is None:
+            row["status"] = "ölçülmüyor (veri yok)"
+        elif spec["kind"] == "count":
+            span = (date.fromisoformat(due) - start).days or 1
+            expected = goal * max(0, (today - start).days) / span
+            row["expected_by_now"] = round(expected)
+            row["percent_of_target"] = round(100 * value / goal, 1) if goal else None
+            row["status"] = "yolunda" if value >= expected else "geride"
+        elif spec["kind"] == "percent_min":
+            row["status"] = "yolunda" if value >= goal else "geride"
+        else:
+            row["status"] = "yolunda" if value <= goal else "geride"
+        out.append(row)
+    return out
+
+
+def report(db, targets=None, today=None, previous=None):
+    targets = targets or json.loads(TARGETS.read_text(encoding="utf-8"))
+    today = today or datetime.now(timezone.utc).date()
+    measured = measure(db, today)
+    rows = evaluate(measured, targets, today)
+    growth = None
+    if previous:
+        pm = previous.get("metrics", {})
+        growth = {k: measured["metrics"][k] - pm[k] for k in ("verified_records", "scientific_publications", "technology_records",
+                                                               "active_sources", "cost_products") if isinstance(pm.get(k), (int, float))}
+    return {"day": today.isoformat(), "status_counts": measured["status_counts"], "by_table": measured["by_table"],
+            "metrics": measured["metrics"], "targets": rows, "growth_7d": growth,
+            "not_measured": targets["not_measured"],
+            "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
+            "publish_enabled": False}
+
+
+def record(archive, out=None, today=None):
+    import duckdb
+    today = today or datetime.now(timezone.utc).date()
+    with duckdb.connect(str(archive)) as db:
+        db.execute(DDL)
+        prev = db.execute("SELECT report FROM target_progress WHERE day <= ? ORDER BY day DESC LIMIT 1",
+                          [today - timedelta(days=7)]).fetchone()
+        rep = report(db, today=today, previous=json.loads(prev[0]) if prev else None)
+        db.execute("INSERT OR REPLACE INTO target_progress VALUES (?, ?, current_timestamp)",
+                   [today, json.dumps(rep, ensure_ascii=False)])
+    if out:
+        Path(out).write_text(json.dumps(rep, ensure_ascii=False, indent=2))
+    return rep
+
+
+def render(rep):
+    lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
+             "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()), "",
+             "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
+    for r in rep["targets"]:
+        lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "
+                     f"{r.get('expected_by_now', '—')} | {r['status']} |")
+    lines += ["", "Ölçülmeyen hedefler:"] + [f"- {n['name']}: {n['reason']}" for n in rep["not_measured"]]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("record")
+    r.add_argument("--archive", required=True)
+    r.add_argument("--out")
+    r.add_argument("--markdown")
+    a = ap.parse_args()
+    if not Path(a.archive).exists():
+        print("TARGET_PROGRESS hazine yok; ölçüm yapılmadı")
+        return
+    rep = record(a.archive, a.out)
+    if a.markdown:
+        Path(a.markdown).write_text(render(rep), encoding="utf-8")
+    print("TARGET_PROGRESS " + json.dumps({"status_counts": rep["status_counts"],
+                                           "targets": {t["id"]: [t["value"], t.get("target"), t["status"]] for t in rep["targets"]}},
+                                          ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
