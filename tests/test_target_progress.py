@@ -113,9 +113,10 @@ def test_factory_three_numbers_and_weekly_drafts(tmp_path):
     db.close()
     m = rep["metrics"]
     assert (m["a2_independent_verified"], m["a1_consistent_records"], m["cross_transfer"], m["b_approved_drafts_week"]) == (1, 2, 2, 1)
-    assert m["a1_review"] == {consistency.JUMP: 1} and m["a2_tolerances"]["usda.gov"] == 5.0
+    assert m["a1_review"] == {consistency.JUMP: 1} and m["a1_jump_groups"] == 1 and m["a2_tolerances"]["usda.gov"] == 5.0
     text = tp.render(rep)
     assert "A2 doğrulandı (bağımsız iki köken" in text and "hedef kapsam (81 il × 23 ürün (editör onaylı)" in text and "usda.gov 5" in text
+    assert "sıçrama işaretli 1, 1 grupta" in text
     targets = {r["id"]: r for r in rep["targets"]}
     assert targets["a1_cell_coverage_pct"]["target"] == 100 and targets["a2_independent_verified"]["target"] == 300
     assert "a1_consistent_records" not in targets  # kayıt sayısı bilgi amaçlı, hedef değil

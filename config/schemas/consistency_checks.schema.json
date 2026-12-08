@@ -59,6 +59,16 @@
         "note": {
           "type": "string"
         },
+        "group_min_provinces": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 81
+        },
+        "example_provinces": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
         "limits": {
           "type": "object",
           "minProperties": 1,

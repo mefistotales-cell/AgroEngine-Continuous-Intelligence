@@ -41,6 +41,15 @@ def test_publication_cannot_be_enabled_by_config():
         jsonschema.validate(data, schema)
 
 
+def test_jump_group_threshold_rejects_below_two():
+    schema = load(ROOT / "config" / "schemas" / "consistency_checks.schema.json")
+    data = load(ROOT / "config" / "consistency_checks.json")
+    assert data["jump"]["group_min_provinces"] >= 2
+    data["jump"]["group_min_provinces"] = 1
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(data, schema)
+
+
 def test_indicator_ids_unique():
     ids = [i["id"] for i in load(ROOT / "config" / "indicators.json")["indicators"]]
     assert len(ids) == len(set(ids))

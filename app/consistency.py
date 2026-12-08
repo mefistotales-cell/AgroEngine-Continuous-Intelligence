@@ -12,19 +12,23 @@ Bir değer A1 sayılır, ancak şunların hepsi doğruysa:
      - il toplamı ≈ Türkiye toplamı (±%1): yalnızca 81 ilin tamamı ve Türkiye toplamı aynı ürün, ölçü ve yılda
        varsa uygulanır; uygulanamıyorsa rapora "uygulanamadı" yazılır.
   3. Yıldan yıla aşırı sıçrama yok: oran config'deki aralığın dışındaysa kayıt "sıçrama işaretli" olur, otomatik
-     sayılmaz, editör incelemesine gider (sıçrama hata demek değildir; karar editöründür).
+     sayılmaz, editör incelemesine gider (sıçrama hata demek değildir; karar editöründür). Aynı yıl, aynı ürün,
+     aynı gösterge ve aynı yönde yeterince çok ilde (eşik config'de) görülen sıçramalar editör listesinde tek
+     satırdır; olay adı yazılmaz. Kalanlar il × ürün özetidir. Issue gövdesi kısadır; tam liste hazinede ve
+     `--review` raporundadır.
 
 Durumlar: "eşleşti ve tutarlı" (A1), "tutarlılık testinden kaldı" (editöre), "sıçrama işaretli" (editöre),
 "test edilemedi" (sayılmaz; ör. ekilen alan, meyve vermeyen ağaç). Sıfır ya da boş değer (ürün o yıl yok) alınmaz.
 Eşikler: config/consistency_checks.json. Yapay zekâ kullanılmaz.
 
 Kullanım (GitHub, server-sync; tek yazar):
-  python -m app.consistency run --archive A [--review REVIEW.md]
-  python -m app.consistency issue --archive A        (GITHUB_TOKEN ile editör issue'su; liste boşsa kapanır)
+  python -m app.consistency run --archive A [--review RAPOR.md]  # RAPOR.md tam grup listesi
+  python -m app.consistency issue --archive A        (özet issue; liste boşsa kapanır)
 """
 import argparse
 import json
 import os
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -38,7 +42,15 @@ DDL = ("CREATE TABLE IF NOT EXISTS consistency_checks (key VARCHAR PRIMARY KEY, 
        "product_code VARCHAR, product_name VARCHAR, product VARCHAR, year VARCHAR, metric VARCHAR, unit VARCHAR, value VARCHAR, status VARCHAR, "
        "tests JSON, reason VARCHAR, file_sha VARCHAR, checked_at TIMESTAMP)")
 LABEL, TITLE = "tutarlilik-incelemesi", "Tutarlılık incelemesi: testten kalan ve sıçrama işaretli resmî değerler"
-REVIEW_LIMIT = 60
+GITHUB_BODY_MAX = 65000  # GitHub issue gövdesi 65.536 karakter; pay bırakılır
+METRIC_TR = {"crop_yield": "verim", "crop_production": "üretim", "harvested_area": "hasat edilen alan",
+             "bearing_trees": "meyve veren ağaç", "sown_area": "ekilen alan", "orchard_area": "toplu meyvelik alanı"}
+_RATIO = re.compile(r"yıldan yıla oran ([0-9]+(?:\.[0-9]+)?)")
+_DECISION_HEAD = re.compile(r"^(doğru|hatalı):\s*(.*)$", re.S)
+_SLUG = re.compile(r"[^0-9A-Za-zÇĞİÖŞÜçğıöşü_]+")
+_FULL_NOTE = ("Tam liste hazinede `consistency_checks` tablosunda (status = sıçrama işaretli). "
+              "Gruplanmış tam rapor: `python -m app.consistency run --archive <hazine> --review RAPOR.md`. "
+              "Bu issue özettir.")
 
 
 def rules():
@@ -297,33 +309,339 @@ def stored(db):
     return rows
 
 
-def render(results, s=None, limit=REVIEW_LIMIT):
-    """Editör listesi: testten kalanlar önce, sonra sıçrama işaretliler. Tam liste hazinede (consistency_checks)."""
+def _slug(value):
+    text = _SLUG.sub("_", str(value or "").strip().replace(" ", "_")).strip("_")
+    return text or "yok"
+
+
+def _claim(gid, seen):
+    base, n = gid, 2
+    while gid in seen:
+        gid = f"{base}_{n}"
+        n += 1
+    seen.add(gid)
+    return gid
+
+
+def _product_key(row):
+    return str(row.get("product") or row.get("product_code") or row.get("product_name") or "?")
+
+
+def _product_label(members):
+    names = []
+    for r in members:
+        name = r.get("product_name")
+        if name and str(name) not in names:
+            names.append(str(name))
+    key = _product_key(members[0]) if members else "?"
+    if not names:
+        return key
+    if len(names) == 1:
+        return f"{names[0]} ({key})" if key and names[0] != key else names[0]
+    shown = ", ".join(names[:3])
+    if len(names) > 3:
+        shown += f" (+{len(names) - 3} ad)"
+    return f"{shown} ({key})" if key and key not in names else shown
+
+
+def _metric_label(metric):
+    metric = str(metric or "")
+    tr = METRIC_TR.get(metric)
+    return f"{tr} ({metric})" if tr else (metric or "?")
+
+
+def _ratio(row):
+    match = _RATIO.search(row.get("reason") or "")
+    if not match:
+        return None
+    try:
+        value = Decimal(match.group(1))
+    except InvalidOperation:
+        return None
+    return value if value > 0 else None
+
+
+def _median(values):
+    vals = sorted(values)
+    n = len(vals)
+    if not n:
+        return None
+    mid = n // 2
+    if n % 2:
+        return vals[mid]
+    return (vals[mid - 1] + vals[mid]) / 2
+
+
+def _keys(members):
+    return sorted({str(r.get("key") or "") for r in members})
+
+
+def group_jumps(rows, cfg=None):
+    """Sıçrama işaretlileri editör gruplarına böler. Bellekte tek geçiş; tabloya yazılmaz.
+
+    Yaygın grup: aynı yıl, aynı ürün, aynı gösterge (ölçü ve birim), aynı yön ve en az
+    group_min_provinces farklı il. Medyan, önce ilin kendi oranlarının medyanı, sonra illerin
+    medyanıdır. Olay adı üretilmez. Eşiğin altındakiler il × ürün satırında toplanır.
+    Her sıçrama tam bir gruptadır.
+    """
+    cfg = cfg or rules()
+    jump = cfg.get("jump") or {}
+    min_provinces = int(jump.get("group_min_provinces", 10))
+    example_n = int(jump.get("example_provinces", 3))
+    jumps = [r for r in rows if r.get("status") == JUMP]
+    buckets = defaultdict(lambda: defaultdict(list))
+    loose = []
+    for r in jumps:
+        ratio = _ratio(r)
+        province = str(r.get("province") or "")
+        if ratio is None or ratio == 1 or not province or province.lower() in TURKEY:
+            loose.append(r)
+            continue
+        key = (str(r.get("year") or ""), _product_key(r), str(r.get("metric") or ""), str(r.get("unit") or ""),
+               "düşüş" if ratio < 1 else "artış")
+        buckets[key][province].append((ratio, r))
+    widespread, rest = [], list(loose)
+    for key, by_prov in buckets.items():
+        members = [row for items in by_prov.values() for _, row in items]
+        if len(by_prov) >= min_provinces:
+            prov_medians = [_median([ratio for ratio, _ in items]) for items in by_prov.values()]
+            year, product, metric, unit, direction = key
+            widespread.append({"year": year, "product": product, "label": _product_label(members), "metric": metric,
+                               "metric_label": _metric_label(metric), "unit": unit, "direction": direction,
+                               "province_count": len(by_prov), "median": _median(prov_medians),
+                               "examples": sorted(by_prov, key=str.casefold)[:max(example_n, 0)],
+                               "provinces": sorted(by_prov, key=str.casefold), "keys": _keys(members),
+                               "row_count": len(members)})
+        else:
+            rest.extend(row for items in by_prov.values() for _, row in items)
+    grouped = defaultdict(list)
+    for r in rest:
+        grouped[(str(r.get("province") or "?"), _product_key(r))].append(r)
+    individual = []
+    for (province, product), members in grouped.items():
+        ranked = []
+        for r in members:
+            ratio = _ratio(r)
+            if ratio is not None and ratio != 1:
+                distance = ratio if ratio >= 1 else 1 / ratio
+                ranked.append((distance, str(r.get("year") or ""), str(r.get("metric") or ""), ratio, r))
+        years = sorted({str(r.get("year")) for r in members if r.get("year") not in (None, "")})
+        if ranked:
+            distance, year, metric, ratio, _row = max(ranked, key=lambda item: item[:4])
+            extreme = f"{year} {_metric_label(metric)} oran {ratio:.2f}"
+        else:
+            distance, extreme = Decimal(0), "oran okunamadı"
+        individual.append({"province": province, "product": product, "label": _product_label(members),
+                           "year_count": len(years), "years": years, "extreme": extreme, "extreme_distance": distance,
+                           "keys": _keys(members), "row_count": len(members)})
+    widespread.sort(key=lambda g: (-g["province_count"], g["year"], g["product"], g["metric"], g["unit"], g["direction"]))
+    individual.sort(key=lambda g: (-g["extreme_distance"], g["province"], g["product"]))
+    seen, index = set(), {}
+    for g in widespread:
+        g["id"] = _claim("yaygin:" + ":".join(_slug(x) for x in (g["year"], g["product"], g["metric"], g["unit"], g["direction"])), seen)
+        index[g["id"]] = list(g["keys"])
+    for g in individual:
+        g["id"] = _claim("il:" + ":".join(_slug(x) for x in (g["province"], g["product"])), seen)
+        index[g["id"]] = list(g["keys"])
+    return {"jumps": len(jumps), "groups": len(widespread) + len(individual), "widespread": widespread,
+            "individual": individual, "index": index, "min_provinces": min_provinces, "example_provinces": example_n}
+
+
+def parse_decision(line, index):
+    """Karar satırını satır anahtarlarına açar. Yorum okunmaz, hazineye yazılmaz.
+
+    `doğru: <anahtar>` tek anahtara uygulanır; anahtarın geri kalanı satırın sonuna kadardır
+    (kaynak adında boşluk olabilir). `hatalı:` nedeni boşlukla ayrıldığı için anahtar ters tırnak
+    içinde yazılır: `hatalı: `<anahtar>` <neden>`. `doğru: grup:<kimlik>` ve
+    `hatalı: grup:<kimlik> <neden>` o gruptaki her anahtara açılır. Bilinmeyen grup kimliği
+    anahtar üretmez. Issue kapanması liste boşalınca olur.
+    """
+    match = _DECISION_HEAD.match((line or "").strip())
+    if not match or not match.group(2).strip():
+        return None
+    verdict, rest = match.group(1), match.group(2).strip()
+    reason = ""
+    if rest.startswith("`"):
+        end = rest.find("`", 1)
+        if end < 0:
+            return None
+        token, reason = rest[1:end].strip(), rest[end + 1:].strip()
+    elif rest.startswith("grup:"):
+        token, _, reason = rest.partition(" ")
+    elif verdict == "doğru":
+        token = rest
+    else:
+        token, _, reason = rest.partition(" ")
+    if not token:
+        return None
+    if token.startswith("grup:"):
+        keys = list(index.get(token[len("grup:"):], []))
+    else:
+        keys = [token]
+    return {"verdict": verdict, "token": token, "reason": reason.strip(), "keys": keys}
+
+
+def _fail_row(r):
+    return (f"| {r['status']} | {r.get('province')} | {r.get('product_name') or r.get('product_code')} | {r.get('year')} | "
+            f"{r.get('metric')} | {r.get('value')} {r.get('unit')} | {r.get('reason')} | `{r.get('key')}` |")
+
+
+def _wide_row(g):
+    indicator = g["metric_label"] + (f", {g['unit']}" if g.get("unit") else "")
+    return (f"| {JUMP} | {g['year']} | {g['label']} | {indicator} | {g['province_count']} | {g['direction']} | "
+            f"oran {g['median']:.2f} | {', '.join(g['examples'])} | aynı yıl {g['province_count']} ilde | "
+            f"`doğru: grup:{g['id']}` |")
+
+
+def _ind_row(g):
+    return (f"| {JUMP} | {g['province']} | {g['label']} | {g['year_count']} | {g['extreme']} | `doğru: grup:{g['id']}` |")
+
+
+def _wide_header(grouped):
+    return ["", f"### Yaygın sıçramalar (aynı yıl, aynı ürün, aynı gösterge, aynı yön; en az {grouped['min_provinces']} il)",
+            "", "Neden ve olay adı yazılmaz. Not sütunu yalnız aynı yıl kaç ilde olduğunu söyler. "
+            "Medyan değişim, il başına bir yıldan yıla oranın iller arasındaki medyanıdır.", "",
+            "| Durum | Yıl | Ürün | Gösterge | İl sayısı | Yön | Medyan değişim | Örnek iller | Not | Karar |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+
+
+def _ind_header():
+    return ["", "### Kalan sıçramalar (il × ürün)", "",
+            "Yaygın eşiğin altındaki sıçramalar. Satır başına il ve ürün: kaç yılda görüldüğü ve en büyük sapma.", "",
+            "| Durum | İl | Ürün | Yıl sayısı | En büyük sapma | Karar |", "|---|---|---|---|---|---|"]
+
+
+def _fit_sections(head, sections, footer, limit):
+    """Öncelik sırasındaki bölümleri karakter sınırına sığdırır. Düşük öncelikli satırlar düşer."""
+    def cost(lines):
+        return sum(len(x) + 1 for x in lines)
+
+    budget = limit - 220
+    used = cost(head) + cost(footer)
+    cuts = []
+    for header, rows in sections:
+        if not rows or used + cost(header) > budget:
+            cuts.append(0)
+            continue
+        used += cost(header)
+        n = 0
+        for row in rows:
+            row_cost = len(row) + 1
+            if used + row_cost > budget:
+                break
+            used += row_cost
+            n += 1
+        if n == 0:
+            used -= cost(header)
+        cuts.append(n)
+
+    def build(notes):
+        lines = list(head)
+        for (header, rows), n in zip(sections, cuts):
+            if n:
+                lines.extend(header)
+                lines.extend(rows[:n])
+        if notes:
+            lines += ["", "*Kısaltma:* " + " ".join(notes)]
+        lines.extend(footer)
+        return "\n".join(lines) + "\n"
+
+    def notes_for():
+        out = []
+        for (_, rows), n in zip(sections, cuts):
+            if rows and n < len(rows):
+                out.append(f"{n}/{len(rows)} satır gösterildi; kalanı tam raporda.")
+        return out
+
+    text = build(notes_for())
+    while len(text) > limit:
+        for i in range(len(cuts) - 1, -1, -1):
+            if cuts[i] > 0:
+                cuts[i] -= 1
+                break
+        else:
+            break
+        text = build(notes_for())
+    return text
+
+
+def _issue_lines(results, s, cfg, grouped):
+    review = [r for r in results if r.get("status") in REVIEW]
+    by_reason = Counter((r["status"], r.get("metric")) for r in review)
+    fails = sorted((r for r in review if r["status"] == FAILED),
+                   key=lambda r: (str(r.get("province") or ""), str(r.get("product_code") or ""), str(r.get("year") or "")))
+    limits = ", ".join(f"{k} {v[0]}–{v[1]}" for k, v in cfg["jump"]["limits"].items())
+    head = ["> Otomatik liste. Bu değerler resmî kaynakta birebir yazıyor ama iç tutarlılık testinden kaldı ya da yıldan yıla "
+            "aşırı değişti; **A1 'kaynakla eşleşti ve tutarlı' sayısına girmez.** Editör kararı: yorumun ilk satırına "
+            "`doğru: <anahtar>` (değer gerçek; sayılabilir) ya da `hatalı: <anahtar> <neden>` yazın. "
+            "Anahtar boşluk içeriyorsa tablodaki gibi ters tırnak içinde yazılır. "
+            "Grup kararı aynı biçimdedir ve o gruptaki her satır anahtarına açılır: "
+            "`doğru: grup:<kimlik>` ya da `hatalı: grup:<kimlik> <neden>`. "
+            "Tek anahtar biçimi durur. Karar hazineye kendiliğinden yazılmaz. Liste boşalınca issue kapanır.", "",
+            f"**Özet:** eşleşti ve tutarlı {s['eşleşti_ve_tutarlı']}, testten kaldı {s['testten_kaldı']}, "
+            f"sıçrama işaretli {grouped['jumps']}, {grouped['groups']} grupta "
+            f"({len(grouped['widespread'])} yaygın, {len(grouped['individual'])} il×ürün), "
+            f"test edilemedi {s['test_edilemedi']}. İl toplamı testi: {s['il_toplamı_testi']}.",
+            f"**A1 kapsamı ({s['kapsam']['yıllar']}; ürün listesi {s['kapsam']['ürün_listesi']}):** hücre %{s['kapsam']['hücre']['yüzde']} "
+            f"({s['kapsam']['hücre']['kapsanan']}/{s['kapsam']['hücre']['üretimi_olan']}), 81 ilin %{s['kapsam']['il']['yüzde_81']}'i tam kapsandı, "
+            f"{s['kapsam']['ürün']['toplam']} ürünün %{s['kapsam']['ürün']['yüzde']}'i tam kapsandı. Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
+            "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
+            "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
+            "Türkiye toplamıdır.",
+            f"**Eşikler:** türetme ±%{cfg['ratio']['tolerance_pct']} (ya da {cfg['ratio']['rounding_half_unit']} birim yuvarlama); "
+            f"sıçrama aralıkları {limits}; yaygın grup eşiği {grouped['min_provinces']} il "
+            f"(örnek il sayısı {grouped['example_provinces']}).", "",
+            "**Dağılım:** " + (", ".join(f"{st} / {m}: {n}" for (st, m), n in sorted(by_reason.items())) or "yok")]
+    sections = []
+    if fails:
+        sections.append((["", "### Tutarlılık testinden kalanlar", "",
+                          "| Durum | İl | Ürün | Yıl | Ölçü | Değer | Neden | Anahtar |",
+                          "|---|---|---|---|---|---|---|---|"], [_fail_row(r) for r in fails]))
+    if grouped["widespread"]:
+        sections.append((_wide_header(grouped), [_wide_row(g) for g in grouped["widespread"]]))
+    if grouped["individual"]:
+        sections.append((_ind_header(), [_ind_row(g) for g in grouped["individual"]]))
+    return head, sections, fails
+
+
+def render(results, s=None, body_limit=GITHUB_BODY_MAX):
+    """Editör issue özeti. Testten kalanlar önce, sonra yaygın sıçrama grupları, sonra il × ürün.
+
+    Gövde body_limit karakterin altında kalır (varsayılan GitHub sınırının altı). Tam liste hazinede
+    ve render_report çıktısındadır. Gruplama tabloya yazılmaz.
+    """
     s = s or summary(results)
     cfg = rules()
-    review = sorted((r for r in results if r["status"] in REVIEW), key=lambda r: (r["status"] != FAILED, r["province"], r["product_code"], r["year"]))
-    by_reason = Counter((r["status"], r["metric"]) for r in review)
-    lines = ["> Otomatik liste. Bu değerler resmî kaynakta birebir yazıyor ama iç tutarlılık testinden kaldı ya da yıldan yıla "
-             "aşırı değişti; **A1 'kaynakla eşleşti ve tutarlı' sayısına girmez.** Editör kararı: yorumun ilk satırına "
-             "`doğru: <anahtar>` (değer gerçek; sayılabilir) ya da `hatalı: <anahtar> <neden>` yazın.", "",
-             f"**Özet:** eşleşti ve tutarlı {s['eşleşti_ve_tutarlı']}, testten kaldı {s['testten_kaldı']}, sıçrama işaretli "
-             f"{s['sıçrama_işaretli']}, test edilemedi {s['test_edilemedi']}. İl toplamı testi: {s['il_toplamı_testi']}.",
-             f"**A1 kapsamı ({s['kapsam']['yıllar']}; ürün listesi {s['kapsam']['ürün_listesi']}):** hücre %{s['kapsam']['hücre']['yüzde']} "
-             f"({s['kapsam']['hücre']['kapsanan']}/{s['kapsam']['hücre']['üretimi_olan']}), 81 ilin %{s['kapsam']['il']['yüzde_81']}'i tam kapsandı, "
-             f"{s['kapsam']['ürün']['toplam']} ürünün %{s['kapsam']['ürün']['yüzde']}'i tam kapsandı. Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
-             "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
-             "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
-             "Türkiye toplamıdır.",
-             f"**Eşikler:** türetme ±%{cfg['ratio']['tolerance_pct']} (ya da {cfg['ratio']['rounding_half_unit']} birim yuvarlama); "
-             "sıçrama aralıkları " + ", ".join(f"{k} {v[0]}–{v[1]}" for k, v in cfg["jump"]["limits"].items()) + ".", "",
-             "**Dağılım:** " + (", ".join(f"{st} / {m}: {n}" for (st, m), n in sorted(by_reason.items())) or "yok"), "",
-             "| Durum | İl | Ürün | Yıl | Ölçü | Değer | Neden | Anahtar |", "|---|---|---|---|---|---|---|---|"]
-    for r in review[:limit]:
-        lines.append(f"| {r['status']} | {r['province']} | {r.get('product_name') or r['product_code']} | {r['year']} | {r['metric']} | "
-                     f"{r['value']} {r['unit']} | {r['reason']} | `{r['key']}` |")
-    if len(review) > limit:
-        lines.append(f"\nİlk {limit} satır gösterildi; toplam {len(review)}. Tam liste: hazinede `consistency_checks` tablosu.")
-    return "\n".join(lines) + "\n", bool(review)
+    grouped = group_jumps(results, cfg)
+    head, sections, fails = _issue_lines(results, s, cfg, grouped)
+    body = _fit_sections(head, sections, ["", _FULL_NOTE], body_limit)
+    return body, bool(fails or grouped["jumps"])
+
+
+def render_report(results, s=None):
+    """Tam grup raporu: her yaygın grubun illeri ve her grubun satır anahtarları. Issue'ya yazılmaz."""
+    s = s or summary(results)
+    cfg = rules()
+    grouped = group_jumps(results, cfg)
+    head, sections, _fails = _issue_lines(results, s, cfg, grouped)
+    lines = list(head)
+    for header, rows in sections:
+        # Issue tablosu yerine, yaygın ve tekil grupların anahtarlarını da dök
+        lines.extend(header)
+        lines.extend(rows)
+    if grouped["widespread"]:
+        lines += ["", "### Yaygın grupların illeri ve anahtarları", ""]
+        for g in grouped["widespread"]:
+            lines.append(f"**{g['id']}** — iller: {', '.join(g['provinces'])}")
+            lines += [f"- `{k}`" for k in g["keys"]]
+    if grouped["individual"]:
+        lines += ["", "### İl × ürün gruplarının anahtarları", ""]
+        for g in grouped["individual"]:
+            years = ", ".join(g["years"]) or "yıl yok"
+            lines.append(f"**{g['id']}** — yıllar: {years}")
+            lines += [f"- `{k}`" for k in g["keys"]]
+    lines += ["", _FULL_NOTE]
+    return "\n".join(lines) + "\n"
 
 
 def sync_issue(api, body, needed):
@@ -349,7 +667,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--archive", required=True)
-    r.add_argument("--review", help="Editör listesi (markdown)")
+    r.add_argument("--review", help="Tam grup raporu (markdown); issue gövdesi değildir")
     i = sub.add_parser("issue")
     i.add_argument("--archive", required=True)
     a = ap.parse_args(argv)
@@ -359,7 +677,7 @@ def main(argv=None):
     if a.cmd == "run":
         results, s = run(a.archive)
         if a.review:
-            Path(a.review).write_text(render(results, s)[0], encoding="utf-8")
+            Path(a.review).write_text(render_report(results, s), encoding="utf-8")
         return
     import duckdb
     with duckdb.connect(str(a.archive), read_only=True) as db:
