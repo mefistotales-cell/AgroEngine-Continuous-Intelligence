@@ -123,7 +123,8 @@ def render(server, github):
         lines += [f"- {t} saat: **{server[f'target_{t}h']}**" for t in UPTIME_TARGETS_H]
     lines += ["", "## GitHub tarafı (sunucu kesintisizliğine karışmaz)", "", f"- Zamanlayıcı durumu: {github['status']}"]
     for name, w in github["workflows"].items():
-        lines.append(f"- {name}: son başarılı {w['last_success'] or 'yok'} (yaş {w['age_h']} sa, sınır {w['limit_h']} sa)")
+        age = f"yaş {w['age_h']} sa, " if w.get("age_h") is not None else ""
+        lines.append(f"- {name}: son başarılı {w['last_success'] or 'yok'} ({age}sınır {w['limit_h']} sa)")
     if github.get("scheduled_runs") is not None:
         lines.append(f"- {github['counted_since']} sonrası zamanlanmış çalışma: {github['scheduled_runs']}, "
                      f"elle/bekçi başlatılan (workflow_dispatch): {github['dispatched_runs']}")
