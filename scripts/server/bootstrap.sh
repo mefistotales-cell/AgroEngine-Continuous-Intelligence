@@ -135,6 +135,10 @@ deploy() {
   git -C /opt/agroengine/app fetch --quiet origin "$REF"
   git -C /opt/agroengine/app checkout --quiet --force FETCH_HEAD
   git -C /opt/agroengine/app log -1 --format='%h %s'
+  # Tam commit: döngü agroengine kullanıcısıyla çalışır, depo root'a aittir.
+  # git "dubious ownership" (çıkış 128) verir; export önce bu dosyayı okur.
+  git -C /opt/agroengine/app rev-parse HEAD > /opt/agroengine/CODE_VERSION
+  chmod 644 /opt/agroengine/CODE_VERSION
   say "Python ortamı"
   [ -x /opt/agroengine/venv/bin/python ] || python3 -m venv /opt/agroengine/venv
   /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements.txt
