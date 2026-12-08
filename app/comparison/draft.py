@@ -49,7 +49,8 @@ MIN_REGIONS = 4
 # Taslak adımının toplam süre sınırı: model yavaşsa kaynak okuma ve arşivleme işi düşmesin.
 TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
-NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+# Boşluklu binlik ayraç ("3 219,9", ince boşluk dahil) tek sayıdır; yoksa "219,9" ayrı ve kaynaksız sayılır.
+NUMBER = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?(?!\d)|\d+(?:[.,]\d+)*")
 
 
 def seo_phrase(gap):
@@ -156,7 +157,7 @@ def forms(token):
     "3,482" / "1,432.52" (binlik virgül) aynı değer sayılır; tek ayraçlı belirsiz yazımda iki okunuş da tutulur.
     8 Aralık: brifteki 3482, taslakta "3.482" yazıldığı için kaynaksız sayılıyordu."""
     from decimal import Decimal, InvalidOperation
-    t = token.strip()
+    t = re.sub(r"[ \u00a0\u202f]", ".", token.strip()) if re.search(r"\d[ \u00a0\u202f]\d", token) else token.strip()
     if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", t):        # Türkçe binlik
         raw = {t.replace(".", "").replace(",", ".")} | ({t} if t.count(".") == 1 and "," not in t else set())
     elif re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", t):      # İngilizce binlik

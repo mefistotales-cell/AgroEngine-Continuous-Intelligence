@@ -97,3 +97,15 @@ def test_persistence_roundtrip(tmp_path):
     assert Queue.load(db).get("draft", "g1")["status"] == "done"
     report = again.write_report(tmp_path)
     assert (tmp_path / "analysis-queue.json").exists() and report["pending"] == 0
+
+
+def test_order_gives_starved_tasks_a_turn():
+    """Süre bütçesi yüzünden hiç denenemeyen görev, her çalışmada başarısız olan eski görevlerin önüne geçer."""
+    from app.analysis_queue import Queue
+    q = Queue()
+    q.tasks = {
+        "a": {"kind": "draft", "subject": "a", "status": "pending", "attempts": 11, "error_kind": "ai", "created_at": "2026-12-07T01"},
+        "b": {"kind": "draft", "subject": "b", "status": "pending", "attempts": 10, "error_kind": "time", "created_at": "2026-12-07T02"},
+        "c": {"kind": "draft", "subject": "c", "status": "pending", "attempts": 2, "error_kind": "quality", "created_at": "2026-12-07T03"},
+    }
+    assert q.order("draft", ["a", "b", "c", "new"], lambda i: i) == ["b", "c", "a", "new"]

@@ -194,6 +194,19 @@ def groq_default_model(key):
 GROQ_MAX_OUT=6000
 MIN_OUT=1500  # taslak için gereken en az çıktı; dakikalık çıktı sınırı bunun altındaki model atlanır
 
+CONTEXT_TOO_LONG=re.compile(r"reduce the length|context length|maximum context",re.I)
+SHRINK_STEPS=(1500,700)  # bağlam aşımında uzun metin alanlarının kısaltıldığı üst sınırlar (karakter)
+
+def shrink(value,limit):
+    """Uzun metin alanlarını kısaltır (kaynak alıntıları); yapı, anahtarlar, sayılar ve kısa alanlar korunur."""
+    if isinstance(value,str):
+        return value if len(value)<=limit else value[:limit].rsplit(" ",1)[0]+" …"
+    if isinstance(value,list):
+        return [shrink(v,limit) for v in value]
+    if isinstance(value,dict):
+        return {k:shrink(v,limit) for k,v in value.items()}
+    return value
+
 def groq(payload,system=None):
     key=os.environ.get("GROQ_API_KEY")
     if not key:raise RuntimeError("Groq API key not configured")
@@ -204,11 +217,16 @@ def groq(payload,system=None):
         _announce("groq",model)
         body={"model":model,"max_tokens":GROQ_MAX_OUT,"temperature":0.3,"response_format":{"type":"json_object"},
               "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
-        for _ in range(4):
+        steps=list(SHRINK_STEPS)
+        for _ in range(4+len(SHRINK_STEPS)):
             try:
                 data=_post(url,body,headers,timeout=90)
                 break
             except RuntimeError as e:
+                if CONTEXT_TOO_LONG.search(str(e)) and steps:
+                    # 8 Aralık: iki taslak 11 denemede "Please reduce the length of the messages" ile düştü
+                    body["messages"][1]["content"]=json.dumps(shrink(payload,steps.pop(0)),ensure_ascii=False)
+                    continue
                 m=OTPM.search(str(e))
                 if m and MIN_OUT<=int(m.group(1))<body["max_tokens"]:
                     body["max_tokens"]=int(m.group(1))  # modelin dakikalık çıktı sınırına uy

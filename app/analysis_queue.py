@@ -110,8 +110,11 @@ class Queue:
         return {t["subject"] for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"}
 
     def order(self, kind, items, subject_of):
-        """Bekleyen görevler önce (en eski önce), sonra yeniler; sıra başka bakımdan korunur."""
-        pend = {t["subject"]: t["created_at"] for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"}
+        """Bekleyen görevler önce, sonra yeniler. Bekleyenler arasında: süre bütçesi yüzünden hiç denenemeyen (time)
+        önce, sonra daha az denenen, sonra en eski. Böylece her çalışmada başarısız olan görevler bütçeyi tüketip
+        sıradakileri aç bırakmaz (8 Aralık: iki taslak 10 çalışma boyunca 'süre bütçesi doldu')."""
+        pend = {t["subject"]: (0 if t.get("error_kind") == "time" else 1, t.get("attempts", 0), t["created_at"])
+                for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"}
         first = sorted((i for i in items if subject_of(i) in pend), key=lambda i: pend[subject_of(i)])
         return first + [i for i in items if subject_of(i) not in pend]
 
