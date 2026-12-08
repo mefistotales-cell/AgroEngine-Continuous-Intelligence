@@ -1,17 +1,17 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 5647,
-    "künye": 74,
+    "aday": 8500,
+    "künye": 80,
     "doğrulandı": 2,
-    "editör onaylı": 15
+    "editör onaylı": 18
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2758,
-      "künye": 74,
+      "aday": 2957,
+      "künye": 80,
       "doğrulandı": 0,
-      "editör onaylı": 9
+      "editör onaylı": 12
     },
     "indicator_verifications": {
       "aday": 3,
@@ -20,10 +20,10 @@
       "editör onaylı": 0
     },
     "indicator_observations": {
-      "aday": 103
+      "aday": 2716
     },
     "cost_observations": {
-      "aday": 2528,
+      "aday": 2538,
       "künye": 0,
       "doğrulandı": 0,
       "editör onaylı": 0
@@ -35,60 +35,74 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 255
+      "aday": 286
     }
   },
   "metrics": {
-    "scientific_publications": 79,
+    "scientific_publications": 85,
     "technology_records": 0,
     "indicator_countries": 8,
     "cost_products": 9,
-    "cost_provinces": 0,
+    "cost_provinces": 1,
     "cost_products_candidate": 9,
     "cost_products_approved": 0,
     "cost_products_historical": 0,
-    "comparisons": 72,
-    "conflicts": 0,
+    "comparisons": 80,
+    "tuik_series": {
+      "auto": 169335,
+      "dairy": 86,
+      "input_price_index": 5427,
+      "labor_wage": 844,
+      "producer_price": 2746
+    },
+    "regional_statistics": {
+      "Adana": 9222,
+      "Hatay": 9276,
+      "Mersin": 8850
+    },
+    "conflicts": 2,
+    "cross_verified": 0,
+    "cross_transfer": 409,
     "feasibility_studies": 1,
-    "active_sources": 112,
-    "cycle_success_rate": 100.0,
-    "_cycles": 9,
+    "active_sources": 116,
+    "cycle_success_rate": 91.7,
+    "_cycles": 12,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
-    "numeric_period_unit": 97.4,
-    "duplicate_rate": 0.35,
-    "verified_records": 17
+    "numeric_period_unit": 98.7,
+    "duplicate_rate": 0.36,
+    "verified_records": 20
   },
   "targets": [
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı",
-      "value": 17,
+      "value": 20,
       "target": 5000,
       "due": "2027-01-07",
       "expected_by_now": 161,
-      "percent_of_target": 0.3,
+      "percent_of_target": 0.4,
       "status": "geride"
     },
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 112,
+      "value": 116,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 5,
-      "percent_of_target": 74.7,
+      "percent_of_target": 77.3,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 79,
+      "value": 85,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 7.9,
+      "percent_of_target": 8.5,
       "status": "yolunda"
     },
     {
@@ -104,11 +118,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 72,
+      "value": 80,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 72.0,
+      "percent_of_target": 80.0,
       "status": "yolunda"
     },
     {
@@ -124,12 +138,12 @@
     {
       "id": "cost_provinces",
       "name": "Maliyet verisi olan il",
-      "value": 0,
+      "value": 1,
       "target": 81,
       "due": "2027-12-07",
       "expected_by_now": 0,
-      "percent_of_target": 0.0,
-      "status": "geride"
+      "percent_of_target": 1.2,
+      "status": "yolunda"
     },
     {
       "id": "indicator_countries",
@@ -144,10 +158,10 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 100.0,
+      "value": 91.7,
       "target": 98,
       "due": "2027-01-07",
-      "status": "yolunda"
+      "status": "geride"
     },
     {
       "id": "contract_compliance",
@@ -160,7 +174,7 @@
     {
       "id": "numeric_period_unit",
       "name": "Sayısal verilerde dönem ve birim",
-      "value": 97.4,
+      "value": 98.7,
       "target": 100,
       "due": "2027-01-07",
       "status": "geride"
@@ -168,7 +182,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.35,
+      "value": 0.36,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"

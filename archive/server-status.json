@@ -1,44 +1,48 @@
 {
-  "exported_at": "20261208T053313Z",
+  "exported_at": "20261208T113904Z",
   "code_version": null,
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3073,
-    "disk_free_gb": 72.0,
-    "load1": 0.91
+    "mem_available_mb": 3124,
+    "disk_free_gb": 71.5,
+    "load1": 0.2
   },
   "latest_run": {
-    "ts": "20261208T051744Z",
+    "ts": "20261208T111456Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1172
+    "news_items": 1136
   },
   "recent_statuses": [
-    "ok",
+    "degraded",
     "ok",
     "ok"
   ],
   "github_schedule": {
-    "status": "ok",
-    "stale": [],
+    "status": "gecikme",
+    "stale": [
+      "Server sync",
+      "Health check"
+    ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-08T04:37:56Z",
-        "age_h": 0.7,
+        "last": "2026-12-08T06:08:53Z",
+        "age_h": 4.5,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-08T05:15:10Z",
-        "age_h": 0.1,
+        "last": "2026-12-08T06:18:00Z",
+        "age_h": 4.4,
         "limit_h": 3
       },
       "Health check": {
-        "last": "2026-12-08T04:38:42Z",
-        "age_h": 0.7,
+        "last": "2026-12-08T06:09:39Z",
+        "age_h": 4.5,
         "limit_h": 3
       }
     },
-    "checked_at": "20261208T052153Z"
+    "checked_at": "20261208T104125Z",
+    "kick": "anahtar yok (yalnızca izleniyor)"
   },
-  "synced_at": "20261208T061749Z"
+  "synced_at": "20261208T124304Z"
 }
