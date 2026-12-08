@@ -167,10 +167,8 @@ def measure(db, today=None):
     m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = 0
     if "cross_verifications" in names:
         counts = {s: 0 for s in STATUSES}
-        cols = {r[0] for r in db.execute("DESCRIBE cross_verifications").fetchall()}
-        if "evidence_kind" in cols:
-            m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı' "
-                                             "AND evidence_kind = 'aktarım tutarlılığı'").fetchone()[0]
+        # Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK) ayrı durumdur; doğrulanmış sayısına girmez.
+        m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'aktarım tutarlılığı'").fetchone()[0]
         for domain, metric, subject, region, period, unit, st in db.execute(
                 "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
             if st == "doğrulandı":
@@ -178,7 +176,7 @@ def measure(db, today=None):
                 m["cross_verified"] += 1
                 unique_verified.add(("v", metric, subject, _region(region), period) if domain == "indicator"
                                     else ("x", domain, metric, subject, region, period, unit))
-            else:
+            elif st == "çelişkili":
                 m["conflicts"] += 1
         by_table["cross_verifications"] = counts
     # Örneklem denetiminde editörün 'Doğru' dediği karşılaştırmalar editör onaylıdır (maliyet adayları status ile sayılır;
@@ -294,8 +292,9 @@ def record(archive, out=None, today=None):
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
-             f"Doğrulandı (çapraz): {rep['metrics'].get('cross_verified', 0)} (aktarım tutarlılığı: "
-             f"{rep['metrics'].get('cross_transfer', 0)}; FAO ile ulusal kaynak uyuşması, bağımsız ölçüm değil)",
+             f"Doğrulandı (bağımsız iki köken): {rep['metrics'].get('cross_verified', 0)}",
+             f"Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; doğrulanmış sayısına girmez): "
+             f"{rep['metrics'].get('cross_transfer', 0)}",
              f"Editör onaylı: {rep['status_counts'].get('editör onaylı', 0)}",
              "Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('regional_statistics') or {}).items()) or "henüz yok"),

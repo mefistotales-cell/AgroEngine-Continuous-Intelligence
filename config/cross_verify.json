@@ -1,5 +1,5 @@
 {
-  "note": "Çapraz doğrulama ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır. TÜİK yolları: docs/QUALITY_GATES.md.",
+  "note": "Çapraz doğrulama ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır. TÜİK yolları: docs/QUALITY_GATES.md. Tolerans: varsayılan %1 (yuvarlama payı); tahmin kurumlarında (USDA PSD) %5, ürün bazında by_subject ile değiştirilebilir (editör kararı 8 Aralık 2026). Kullanılan tolerans her kayda ve rapora yazılır.",
   "harvest_year_crops": [
     "wheat",
     "maize",
@@ -15,5 +15,14 @@
     "chickpea",
     "lentil",
     "dry_bean"
-  ]
+  ],
+  "tolerance_pct": {
+    "default": 1.0,
+    "publishers": {
+      "usda.gov": {
+        "default": 5.0,
+        "by_subject": {}
+      }
+    }
+  }
 }

@@ -39,6 +39,17 @@
           },
           "note": {
             "type": "string"
+          },
+          "national_for": {
+            "type": "string",
+            "minLength": 2
+          },
+          "primary_by_region": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 2
+            }
           }
         }
       }
