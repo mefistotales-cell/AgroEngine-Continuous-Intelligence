@@ -8,14 +8,20 @@
         "https://doi.org/10.24925/turjaf.v6i10.1339-1346.1825"
       ],
       "payload": {
-        "title": "Türkiye'de buğday verimi ile potansiyel verim arasındaki açık (Atar, 2018)",
+        "title": "Determination and Assessments the Yield Gap Between the Wheat Yield and Potential Yield in Turkey",
         "subjects": [
           "wheat"
         ],
         "finding": "Mevcut buğday üretimi potansiyelin yaklaşık %39'u. Adana'da sulu buğday 3482 kg/ha, yağışa dayalı 2203 kg/ha (Tablo 2).",
         "location": "Türkiye; Adana bölge verisi",
         "design": "istatistik ve potansiyel verim analizi",
-        "year": 2018
+        "year": 2018,
+        "citation": "Atar, B. (2018). Turkish Journal of Agriculture - Food Science and Technology, 6(10): 1339-1346.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://agrifoodscience.com/index.php/TURJAF/article/download/1825/914",
+          "checked": "2026-12-08"
+        }
       }
     },
     {
@@ -25,14 +31,20 @@
         "https://mel.cgiar.org/reporting/downloadmelspace/hash/mt1BWySt/v/b29d105f25f0af372d467ab0671b31aa"
       ],
       "payload": {
-        "title": "Akdeniz'de buğday verim açığı: Fas, Suriye ve Türkiye (ICARDA, 2011)",
+        "title": "Assessment of wheat yield gap in the Mediterranean: Case studies from Morocco, Syria, and Turkey",
         "subjects": [
           "wheat"
         ],
         "finding": "Akdeniz Bölgesi yağışa dayalı buğdayda çiftçi verimi 2802 kg/ha, araştırma istasyonu verimi 4873 kg/ha (1990–2001, Tablo 14).",
         "location": "Türkiye, Akdeniz Bölgesi",
         "design": "araştırma istasyonu–çiftçi karşılaştırması",
-        "year": 2011
+        "year": 2011,
+        "citation": "Pala, M., Oweis, T., Benli, B., De Pauw, E., El Mourid, M., Karrou, M., Jamal, M., Zencirci, N. (2011). ICARDA, Aleppo. ISBN 92-9127-257-4.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://mel.cgiar.org/reporting/downloadmelspace/hash/mt1BWySt/v/b29d105f25f0af372d467ab0671b31aa",
+          "checked": "2026-12-08"
+        }
       }
     },
     {
@@ -42,13 +54,20 @@
         "https://dergipark.org.tr/en/download/article-file/1161694"
       ],
       "payload": {
-        "title": "Çukurova'da ana ürün koşullarında tanelik mısır çeşitlerinin verim performansı (Akgün, IJEMAR 3(1))",
+        "title": "Çukurova'da Ana Ürün Koşullarında Bazı Tanelik Mısır Çeşitlerinin Verim Performansının Belirlenmesi",
         "subjects": [
           "maize"
         ],
         "finding": "En yüksek tane verimi 1831 kg/da (72MAY80 çeşidi).",
         "location": "Çukurova",
-        "design": "saha denemesi (çeşit)"
+        "design": "saha denemesi (çeşit)",
+        "citation": "Akgün, R., Dokuyucu, T. (2020). International Journal of Eastern Mediterranean Agricultural Research, 3(1): 31-38.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/en/download/article-file/1161694",
+          "checked": "2026-12-08"
+        },
+        "year": 2020
       }
     },
     {
@@ -58,14 +77,20 @@
         "https://dergipark.org.tr/en/download/article-file/892911"
       ],
       "payload": {
-        "title": "Çukurova'da ikinci ürün koşullarında tanelik mısır çeşitlerinin verim performansı (IJEMAR 2(2), 2019)",
+        "title": "Çukurova'da İkinci Ürün Koşullarında Bazı Tanelik Mısır Çeşitlerinin Verim Performansının Belirlenmesi",
         "subjects": [
           "maize"
         ],
         "finding": "2014 denemesinde tane verimi 828,5–1012,5 kg/da; en yüksek P32T83 çeşidi.",
         "location": "Çukurova",
         "design": "saha denemesi (çeşit, ikinci ürün)",
-        "year": 2019
+        "year": 2019,
+        "citation": "Akgün, R., Dokuyucu, T., Sevilmiş, U. (2019). Uluslararası Doğu Akdeniz Tarımsal Araştırma Enstitüsü Dergisi, 2(2): 166-175.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/en/download/article-file/892911",
+          "checked": "2026-12-08"
+        }
       }
     },
     {
@@ -75,14 +100,20 @@
         "https://dergipark.org.tr/tr/download/article-file/891451"
       ],
       "payload": {
-        "title": "Farklı toprak işleme ve ekim yöntemlerinin buğdayda etkisi (Aykanat ve ark., 2019)",
+        "title": "Farklı Toprak İşleme ve Ekim Yöntemlerinin Buğdayda Bazı Agronomik Özellikler Üzerine Etkisi",
         "subjects": [
           "wheat"
         ],
         "finding": "Çukurova koşullarında buğday için en uygun yöntem olarak azaltılmış toprak işlemeli ekim belirlendi.",
         "location": "Çukurova (Doğu Akdeniz Tarımsal Araştırma Enstitüsü, Adana)",
         "design": "saha denemesi (toprak işleme)",
-        "year": 2019
+        "year": 2019,
+        "citation": "Aykanat, S., Karaağaç, H. A., Barut, H., Sevilmiş, U. (2019). Uluslararası Doğu Akdeniz Tarımsal Araştırma Enstitüsü Dergisi, 2(2): 136-144.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/891451",
+          "checked": "2026-12-08"
+        }
       }
     }
   ]

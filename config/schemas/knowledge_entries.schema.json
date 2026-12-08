@@ -51,7 +51,58 @@
               "editor"
             ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "research"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "required": [
+                    "title",
+                    "title_verified"
+                  ],
+                  "properties": {
+                    "title_verified": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "method",
+                        "source",
+                        "checked"
+                      ],
+                      "properties": {
+                        "method": {
+                          "enum": [
+                            "pdf",
+                            "crossref"
+                          ]
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^https://"
+                        },
+                        "checked": {
+                          "type": "string",
+                          "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   }
