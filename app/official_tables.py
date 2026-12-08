@@ -23,7 +23,9 @@ import hashlib
 import json
 import re
 import sys
+from collections import defaultdict
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "config/official_tables.json"
@@ -324,6 +326,67 @@ MEDAS_DDL = ("CREATE TABLE IF NOT EXISTS regional_statistics (source VARCHAR, gr
              "year VARCHAR, value VARCHAR, file_sha VARCHAR, PRIMARY KEY (source, metric, product_code, province_code, year))")
 
 
+def national_harvest_observations(rows):
+    """81 ilin tahıl hasat alanı toplamı ve hasat alanı verimi (alanla ağırlıklı).
+
+    MEDAS'ta Türkiye satırı yoktur. Üç il gibi eksik kapsam ulusal sayılmaz. Sebze, silaj, hasıl ve yeşilot
+    (ürün anahtarı yok) girmez. Köken TÜİK'tir; seri TÜİK MEDAS olarak etiketlenir.
+    rows: product, metric, unit, province, year, value, product_code.
+    """
+    spec = json.loads((OUT.parent / "cross_verify.json").read_text(encoding="utf-8"))["medas_harvest"]
+    need = int(spec["min_provinces"])
+    subjects = spec["subjects"]
+    area_of, yield_of = defaultdict(Decimal), defaultdict(Decimal)  # (ürün, kod, yıl, il) → dekar ya da kg/dekar
+    for r in rows:
+        product = str(r.get("product") or "")
+        if not product or str(r.get("province") or "").lower() in ("türkiye", "turkiye", "turkey"):
+            continue
+        metric, unit = r.get("metric"), str(r.get("unit") or "").lower()
+        raw = str(r.get("value") or "").strip().replace(",", ".")
+        value = Decimal(raw) if re.fullmatch(r"\d+(\.\d+)?", raw) else None
+        if value is None:
+            parsed = _num(r.get("value"))
+            value = Decimal(parsed) if parsed else None
+        if value is None:
+            continue
+        key = (product, str(r.get("product_code") or ""), str(r.get("year")), str(r["province"]))
+        if metric == "harvested_area" and "dekar" in unit:
+            area_of[key] += Decimal(value)
+        elif metric == "crop_yield" and "dekar" in unit:
+            yield_of[key] += Decimal(value)
+    out = []
+    years = sorted({k[2] for k in area_of})
+    for subject, parts in subjects.items():
+        for year in years:
+            prov_sets = []
+            ok = True
+            for part in parts:
+                provs = {k[3] for k in area_of if k[0] == part and k[2] == year}
+                if len(provs) != need:
+                    ok = False
+                    break
+                prov_sets.append(provs)
+            if not ok or not prov_sets or set.intersection(*prov_sets) != prov_sets[0] or len(prov_sets[0]) != need:
+                continue
+            provinces = prov_sets[0]
+            area = sum(area_of[k] for k in area_of if k[0] in parts and k[2] == year and k[3] in provinces)
+            if area <= 0:
+                continue
+            out.append({"metric": "crop_area", "subject": subject, "region": "Türkiye", "period": year, "unit": "dekar",
+                        "value": format(area, "f"), "source": MEDAS_SOURCE,
+                        "method": (f"TÜİK MEDAS; {need} il hasat edilen alan toplamı ({', '.join(parts)}); "
+                                   "köken TÜİK; ekilen alan değildir")})
+            codes = {k for k in area_of if k[0] in parts and k[2] == year and k[3] in provinces}
+            if any(k not in yield_of for k in codes):
+                continue
+            weighted = sum(yield_of[k] * area_of[k] for k in codes)
+            out.append({"metric": "crop_yield", "subject": subject, "region": "Türkiye", "period": year, "unit": "kg/da",
+                        "value": format(weighted / area, "f"), "source": MEDAS_SOURCE,
+                        "method": (f"TÜİK MEDAS; {need} il hasat alanı verimi (alanla ağırlıklı toplam); "
+                                   "köken TÜİK; ekilen alan verimi değildir")})
+    return out
+
+
 def store_medas(archive):
     """Hazineye yazar (GitHub server-sync, tek yazar). Dosya kayıtları değişmediyse hiçbir şey yazılmaz."""
     import duckdb
@@ -359,7 +422,9 @@ def medas_reminder(today=None, robots=None):
     auto = rules.can_fetch("AgroEngineResearch", "https://biruni.tuik.gov.tr/medas/")
     lines = [f"Ay: {today:%Y-%m}. Son MEDAS içe aktarma: **{last}**.", "",
              f"MEDAS robots.txt durumu: {rules.reason} → otomatik bağlantı {'mümkün olabilir, yeniden değerlendirilsin' if auto else 'yok'}.",
-             "", "Bu ay indirilecek tablolar (Adana-1, Hatay-31, Mersin-33; tüm yıllar; Excel):", ""]
+             "", "Bu ay indirilecek tablolar (Adana-1, Hatay-31, Mersin-33; tüm yıllar; Excel):", "",
+             "Ayrıca, USDA hasat alanı kıyası için: tahıllar, 81 il, yalnız hasat edilen alan ve verim (2004–2025). "
+             "Sebze hasat alanı ve sebze verimi MEDAS'ta yoktur; istenmez.", ""]
     for f in manifest["files"] or [{"group": g} for g in ("Tahıllar Ve Diğer Bitkisel Ürünler", "Sebzeler",
                                                              "Meyveler Içecek Ve Baharat Bitkileri")]:
         lines.append(f"- [ ] {f['group']}" + (f" (son dosya: `{f['file']}`, {f['years'][0]}–{f['years'][1]})" if f.get("file") else ""))

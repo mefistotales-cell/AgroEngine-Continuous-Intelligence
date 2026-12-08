@@ -124,6 +124,33 @@ def test_medas_store_idempotent(tmp_path):
     assert n > 20000 and ot.store_medas(a) == 0  # değişmediyse yazılmaz
 
 
+def test_national_harvest_sums_81_provinces_and_skips_partial_and_vegetables():
+    from decimal import Decimal
+    rows = []
+    for i in range(1, 82):
+        prov = f"İl{i}"
+        for product, code, area, yld in (("wheat", "w", "1000", "200"), ("durum_wheat", "d", "1000", "100")):
+            rows.append({"product": product, "product_code": code, "metric": "harvested_area", "unit": "Dekar",
+                         "province": prov, "year": "2015", "value": area})
+            rows.append({"product": product, "product_code": code, "metric": "crop_yield", "unit": "Kg/Dekar",
+                         "province": prov, "year": "2015", "value": yld})
+        rows.append({"product": "tomato", "product_code": "t", "metric": "harvested_area", "unit": "Dekar",
+                     "province": prov, "year": "2015", "value": "5"})
+    for prov in ("Adana", "Hatay", "Mersin"):
+        rows.append({"product": "maize", "product_code": "m", "metric": "harvested_area", "unit": "Dekar",
+                     "province": prov, "year": "2015", "value": "100"})
+    out = ot.national_harvest_observations(rows)
+    assert {o["subject"] for o in out} == {"wheat"}
+    area = next(o for o in out if o["metric"] == "crop_area")
+    yld = next(o for o in out if o["metric"] == "crop_yield")
+    assert Decimal(area["value"]) == Decimal("162000") and area["unit"] == "dekar"  # 81 × (1000+1000) dekar = 16.200 ha
+    assert Decimal(yld["value"]) == Decimal("150") and yld["unit"] == "kg/da"  # (200×1000 + 100×1000) / 2000
+    assert area["source"] == ot.MEDAS_SOURCE and "köken TÜİK" in area["method"] and "ekilen alan değildir" in area["method"]
+    from app.cross_verify import _norm, _num
+    unit, ha = _norm("dekar", _num(area["value"]))
+    assert unit == "ha" and ha == Decimal("16200")
+
+
 def test_medas_monthly_reminder_and_issue():
     from datetime import date as d
     from app import robots_gate

@@ -16,6 +16,16 @@
     "lentil",
     "dry_bean"
   ],
+  "medas_harvest": {
+    "min_provinces": 81,
+    "note": "TÜİK MEDAS tahıl hasat alanı ve hasat alanı verimi. Ulusal değer yalnız 81 il varken illerin toplamıdır (verim: alanla ağırlıklı, yani toplam üretime denk). Sebze hasat alanı ve sebze verimi MEDAS'ta yoktur; bu listeye girmez. Silaj, hasıl ve yeşilot ürün anahtarı almaz, toplama girmez. Köken TÜİK; seri etiketi TÜİK MEDAS.",
+    "subjects": {
+      "wheat": ["wheat", "durum_wheat"],
+      "barley": ["barley"],
+      "maize": ["maize"],
+      "rice": ["rice"]
+    }
+  },
   "tolerance_pct": {
     "default": 1.0,
     "publishers": {

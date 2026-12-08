@@ -262,6 +262,39 @@ def test_harvested_area_is_not_compared_with_sown_area():
     assert compared[0]["status"] == "doğrulandı"
 
 
+def test_eighty_one_province_harvest_area_is_compared_and_sown_area_is_not(tmp_path):
+    """81 il hasat alanı USDA ile kıyaslanır; ekilen alan yasağı durur; 3 il ulusal sayılmaz."""
+    duckdb = pytest.importorskip("duckdb")
+    from app.official_tables import MEDAS_DDL, national_harvest_observations
+    db = duckdb.connect(str(tmp_path / "a.duckdb"))
+    db.execute(MEDAS_DDL)
+    from app.open_data import DDL as ODDL
+    db.execute(ODDL)
+    rows = []
+    for i in range(1, 82):
+        prov = f"İl{i}"
+        db.execute("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   ["TÜİK MEDAS", "Tahıllar", "harvested_area", "Hasat Edilen Alan", "Dekar", "w",
+                    "Buğday, Durum Buğdayı Hariç", "wheat", prov, str(i), "2015", "1000", "sha"])
+        db.execute("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   ["TÜİK MEDAS", "Tahıllar", "harvested_area", "Hasat Edilen Alan", "Dekar", "d",
+                    "Durum Buğdayı", "durum_wheat", prov, str(i), "2015", "1000", "sha"])
+        rows.append(prov)
+    # USDA 16.200 ha = 16,2 bin ha. MEDAS 162.000 dekar.
+    db.execute("INSERT INTO open_data_records VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+               ["USDA PSD", "psd_alldata", "410000|4|Area Harvested", "wheat", "Türkiye", "2015/16", "Area Harvested",
+                "16.2", "(1000 HA)", USDA, "c", "t"])
+    facts = cv.collect(db)
+    db.close()
+    compared = [r for r in cv.verify(facts) if r["metric"] == "crop_area"]
+    assert len(compared) == 1 and compared[0]["status"] == "doğrulandı"
+    assert set(compared[0]["publishers"]) == {"tuik.gov.tr", "usda.gov"}
+    assert cv.incomparable_areas(facts) == []
+    assert national_harvest_observations([
+        {"product": "wheat", "product_code": "w", "metric": "harvested_area", "unit": "Dekar",
+         "province": p, "year": "2015", "value": "1"} for p in ("Adana", "Hatay", "Mersin")]) == []
+
+
 def test_usda_yield_groups_only_with_harvested_area_yield():
     fao = (("indicator", "crop_yield", "wheat", "türkiye", "2017", "kg/ha", cv.HARVEST), cv._num("2806"), "fao.org",
            "https://www.fao.org/faostat/x", None)
