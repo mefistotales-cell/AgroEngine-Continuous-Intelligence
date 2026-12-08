@@ -48,6 +48,7 @@ from pathlib import Path
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "consistency_checks.json"
 OK, FAILED, JUMP, UNTESTED = "eşleşti ve tutarlı", "tutarlılık testinden kaldı", "sıçrama işaretli", "test edilemedi"
 REVIEW = (FAILED, JUMP)
+PAIR_AREA_METRICS = ("harvested_area", "sown_area", "orchard_area", "bearing_trees")  # sebze kuralında alan sayılır
 TURKEY = {"türkiye", "turkiye", "turkey", "tr"}
 DDL = ("CREATE TABLE IF NOT EXISTS consistency_checks (key VARCHAR PRIMARY KEY, source VARCHAR, province VARCHAR, "
        "product_code VARCHAR, product_name VARCHAR, product VARCHAR, year VARCHAR, metric VARCHAR, unit VARCHAR, value VARCHAR, status VARCHAR, "
@@ -306,8 +307,7 @@ def coverage(results, cfg=None):
             cell["ok_codes"][r["product_code"]].add(metric)
         # Verimi yayımlanmayan ürünler (editör kararı 8 Aralık 2026: sebzede alan ve üretim yeterli): üçlü kurulamadığı için
         # satırlar 'test edilemedi' kalır; bu gruplarda üretim ve alan birlikte varsa hücre kapsanır.
-        if g in pair_groups and r["status"] in (OK, UNTESTED) and r["metric"] in (
-                "crop_production", "harvested_area", "sown_area", "orchard_area", "bearing_trees"):
+        if g in pair_groups and r["status"] in (OK, UNTESTED) and r["metric"] in ("crop_production", *PAIR_AREA_METRICS):
             cell["pair"].add(metric)
     full = {"alan", "crop_production", "crop_yield"}
     grown = {k: v for k, v in cells.items() if v["grown"]}
@@ -384,29 +384,35 @@ def _has_store(db):
 
 
 def _untested_cells(results, cfg=None):
-    """Kapsamı değiştiren test edilemedi üretim hücreleri: (il, ürün, yıl) başına sayı.
+    """Kapsamı değiştiren test edilemedi hücreleri: (il, ürün, yıl, ölçü) başına sayı.
 
-    coverage() hücreyi 'üretimi olan' saymak için crop_production satırına bakar. Diğer test edilemedi
-    satırları yüzdeyi değiştirmez; yalnız toplam sayıda durur.
+    coverage() hücreyi 'üretimi olan' saymak için crop_production satırına bakar. area_production_groups
+    gruplarında (verimi yayımlanmayan sebzeler) hücre üretim ve alanla kapsanır; bu yüzden o gruplarda test
+    edilemedi alan satırları da saklanır (8 Aralık 2026: saklanmadıkları için hedef raporu sebzeyi %0 gördü).
+    Diğer test edilemedi satırları yüzdeyi değiştirmez; yalnız toplam sayıda durur.
     """
     cfg = cfg or rules()
     cov = cfg["coverage"]
     lo, hi = cov["years"]
     group_of = {p: g for g, ps in cov["products"].items() for p in ps}
+    pair_groups = set(cov.get("area_production_groups", []))
     cells = Counter()
     for r in results:
-        if r.get("status") != UNTESTED or r.get("metric") != "crop_production":
+        metric = r.get("metric")
+        if r.get("status") != UNTESTED:
             continue
         province = str(r.get("province") or "")
         product = r.get("product") or ""
         if province.lower() in TURKEY or product not in group_of:
+            continue
+        if metric != "crop_production" and not (group_of[product] in pair_groups and metric in PAIR_AREA_METRICS):
             continue
         try:
             year = int(r["year"])
         except (TypeError, ValueError):
             continue
         if lo <= year <= hi:
-            cells[(province, product, str(r["year"]), "crop_production")] += 1
+            cells[(province, product, str(r["year"]), metric)] += 1
     return cells
 
 
@@ -470,7 +476,7 @@ def write_store(path, results, now=None):
 
 
 def coverage_inputs(db):
-    """Kapsam: saklanan satırlar. Yeni dosyada test edilemedi üretim hücresi başına bir satır eklenir."""
+    """Kapsam: saklanan satırlar. Yeni dosyada test edilemedi hücresi (üretim; sebzede alan da) başına bir satır eklenir."""
     rows = stored(db)
     if "consistency_untested_cells" not in _tables(db):
         return rows

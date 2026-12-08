@@ -416,3 +416,34 @@ def test_vegetables_without_yield_are_covered_by_area_and_production():
 def test_area_production_groups_are_coverage_groups():
     cov = c.rules()["coverage"]
     assert set(cov["area_production_groups"]) <= set(cov["products"])
+
+
+def _stored_path_coverage(full):
+    """coverage_inputs(db) ile aynı girdi, duckdb olmadan: saklanan ayrıntı + test edilemedi hücre satırları."""
+    detail = [r for r in full if r["status"] != c.UNTESTED]
+    extra = [{"province": p, "product": prod, "year": y, "metric": m, "status": c.UNTESTED, "product_code": ""}
+             for (p, prod, y, m) in c._untested_cells(full)]
+    return c.coverage(detail + extra)
+
+
+def test_stored_path_keeps_vegetable_area_and_production_coverage():
+    """8 Aralık 2026: eşitleme %92,0, hedef raporu %64,7 gördü; sebze alan satırları saklanmıyordu.
+    Saklanan yoldan hesaplanan kapsam bellekteki kapsamla aynı olmalı."""
+    tomato = dict(code="01.13.34.00.00", name="Domates (Sofralık)", product="tomato")
+    rows = ([rec("crop_production", "5000", "Ton", "2020", **tomato), rec("sown_area", "1000", "Dekar", "2020", **tomato),
+             rec("crop_production", "5000", "Ton", "2021", **tomato)]
+            + triplet("325", "1000", "325", year="2020"))
+    full = c.evaluate(rows)
+    assert _stored_path_coverage(full) == c.coverage(full)
+    assert c.coverage(full)["hücre"]["alan_ve_üretimle"] == 1
+
+
+def test_vegetable_coverage_survives_write_store(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    tomato = dict(code="01.13.34.00.00", name="Domates (Sofralık)", product="tomato")
+    rows = [rec("crop_production", "5000", "Ton", "2020", **tomato), rec("sown_area", "1000", "Dekar", "2020", **tomato)]
+    full = c.evaluate(rows)
+    path = c.consistency_file(tmp_path / "research.duckdb")
+    c.write_store(path, full)
+    with duckdb.connect(str(path)) as db:
+        assert c.coverage(c.coverage_inputs(db)) == c.coverage(full)
