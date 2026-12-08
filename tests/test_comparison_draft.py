@@ -260,7 +260,7 @@ def test_turkey_by_climate_region_detail_and_cukurova_required():
     thin = body_for(OUTLINE).replace(REGION_TEXT * 4, "Türkiye'de uygulanabilir [1]. ")
     problems = check_draft({"seo_title": "Domates robotu", "draft": thin.replace("Çukurova", "bölge")}, b, evidence())
     joined = " ".join(problems)
-    assert "iklim bölgelerine göre" in joined and "Çukurova üzerinden" in joined
+    assert "kaynaklı bölge değerlendirmesi yok" in joined and "Çukurova üzerinden" in joined
     short = check_draft({"seo_title": "Domates robotu", "draft": "\n".join(f"## {h}\n{REGION_TEXT}" for h in OUTLINE)}, b, evidence())
     assert any(p.startswith("Taslak yeterince ayrıntılı değil") for p in short)
 
@@ -417,3 +417,20 @@ def test_foreign_script_in_turkish_draft_rejected():
     ev = evidence(text="大豆红冠腐病 研究")
     ok = check_draft({"seo_title": "Domates robotu", "draft": body_for(OUTLINE, "\nKaynak başlığı: 大豆红冠腐病 [1].")}, b, ev)
     assert not [p for p in ok if p.startswith("Türkçe metinde")]
+def test_region_assessment_needs_source_or_explicit_no_source():
+    """Editör kararı (8 Aralık 2026): bölge değerlendirmesi zorunlu değil; kaynak yoksa 'kaynak bulunamadı' yeterli,
+    kaynaksız bölge tablosu ise reddedilir."""
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    honest = body_for(OUTLINE).replace(REGION_TEXT * 4, "Bölge uygunluğu için kaynak bulunamadı. Çukurova için veri TÜİK'ten alınmalı. " * 3)
+    problems = check_draft({"seo_title": "Domates robotu", "draft": honest}, b, evidence())
+    assert not [p for p in problems if p.startswith("Türkiye uyarlaması")]
+    invented = body_for(OUTLINE).replace(REGION_TEXT * 4, REGION_TEXT.replace(" [1]", "") * 4)
+    problems = check_draft({"seo_title": "Domates robotu", "draft": invented}, b, evidence())
+    assert any("atıf yok (kaynaksız bölge değerlendirmesi)" in p for p in problems)
+    # Beklenen sonuçlar bölümünde de kaynak yoksa uydurmak yerine "kaynak bulunamadı" kabul edilir.
+    from app.comparison.draft import EXPECTED, TURKEY
+    no_scenario = body_for(OUTLINE).replace("## " + EXPECTED + "\n" + FILL * 3, "## " + EXPECTED + "\nTürkiye'deki sonuç için kaynak bulunamadı.\n")
+    assert not [p for p in check_draft({"seo_title": "Domates robotu", "draft": no_scenario}, b, evidence()) if EXPECTED in p]
+    rules = b["turkey_rule"] + b["expected_rule"] + b["conclusion_rule"]
+    assert "kaynak bulunamadı" in rules.lower() and TURKEY in b["turkey_rule"]

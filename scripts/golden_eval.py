@@ -18,7 +18,10 @@ EXCERPT = "Bitkisel verim (buğday, 2023): Türkiye 3219.9 kg/ha; İtalya 3691.7
 PAD = ("Bu bölüm kaynaklardaki bilgiyi Türkiye'deki üretim koşulları, işletme yapısı, girdi maliyetleri ve pazar "
        "erişimi açısından ayrıntılı olarak tartışır; belirsizlikler açıkça belirtilir. ") * 3
 REGIONS_TEXT = ("Akdeniz ve Çukurova uygun; Ege ve Marmara koşullu; İç Anadolu su nedeniyle sınırlı; Karadeniz, "
-                "Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli; buğday ekim alanı ve sulama durumu dikkate alınmalı. ")
+                "Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli; buğday ekim alanı ve sulama durumu dikkate alınmalı [1]. ")
+# Kaynak olmayan durumda dürüst yazım: bölge değerlendirmesi uydurulmaz (editör kararı, 8 Aralık 2026).
+NO_REGION_SOURCE = ("Türkiye'de bölge uygunluğu için kaynak bulunamadı; Çukurova için gereken veri TÜİK ve TAGEM'den "
+                    "toplanmalı. ")
 FILL = ("senaryo: Uygulama Çukurova'da benimsenirse üreticinin verimi artabilir, girdi kullanımı azalabilir ve gelir "
         "dalgalanması düşebilir. Önerilen karar: bir üretici birliğiyle saha denemesi tasarlanmalı; eksik kanıt olarak "
         "maliyet ve verim kayıtları toplanmalı; güven düzeyi orta, çünkü Türkiye verisi sınırlı. ")
@@ -36,7 +39,11 @@ def draft_case(case):
         elif h in (EXPECTED, CONCLUSION):
             body.append("Kısa." if case.get("short_conclusion") else FILL * 3)
         elif h == TURKEY:
-            body.append(REGIONS_TEXT * 4)
+            if case.get("no_region_source"):
+                body.append(NO_REGION_SOURCE * 4)
+            else:
+                body.append(REGIONS_TEXT.replace(" [1]", "") * 4
+                            if case.get("uncited_regions") or not case.get("cite", True) else REGIONS_TEXT * 4)
         elif h != "Kaynaklar":
             body.append(("Bkz. kaynak [1]. " if case.get("cite", True) else "") +
                         ("" if case.get("omit_no_evidence") else NO_EVIDENCE + ".") + " " + PAD)
