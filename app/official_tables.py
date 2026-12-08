@@ -202,7 +202,12 @@ MEDAS_PRODUCTS = {
     "Nar": "pomegranate", "Avokado": "avocado", "Muz, Plantain Ve Benzerleri": "banana", "Fındık": "hazelnut",
     "Sofralık Zeytinler": "olive", "Yağlık Zeytinler (Zeytinyağı Üretimi İçin)": "olive",
     "Sofralık Üzüm, Çekirdekli": "grape", "Sofralık Üzüm, Çekirdeksiz": "grape", "Şaraplık Üzümler": "grape",
-    "Kurutmalık Üzüm, Çekirdekli": "grape", "Kurutmalık Üzüm, Çekirdeksiz": "grape"}
+    "Kurutmalık Üzüm, Çekirdekli": "grape", "Kurutmalık Üzüm, Çekirdeksiz": "grape",
+    # 8 Aralık 2026 (editör: ürün listesi 23 ürün; elma, nohut, mercimek eklendi) ve il toplamı testi için tanım eşleşmesi
+    "Elma (Amasya)": "apple", "Elma (Golden)": "apple", "Elma (Granny Smith)": "apple", "Elma (Starking)": "apple",
+    "Diğer Elmalar": "apple", "Nohut, Kuru": "chickpea", "Mercimek, Kuru (Kırmızı)": "lentil", "Mercimek, Kuru (Yeşil)": "lentil",
+    "Ayçiçeği Tohumu (Çerezlik)": "sunflower_confectionery", "Hıyar (Sofralık)": "cucumber", "Hıyar (Turşuluk)": "cucumber",
+    "Çay Yaprakları": "tea"}
 MEDAS_COLUMNS = ("group", "metric", "measure", "unit", "product_code", "product_name", "product", "province", "province_code",
                  "year", "value", "file_sha")
 _LABEL = re.compile(r"(.+?) ve (\d\d\.\d\d\.\d\d\.\d\d\.\d\d\.) \((.+)\) - (.+)$")
@@ -257,6 +262,13 @@ def _medas_save(rows, manifest):
     import csv
     import gzip
     MEDAS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    # Aynı ölçü/ürün/il/yıl birden çok dosyada (ör. 3 il ve 81 il indirmesi) olabilir: son eklenen kalır.
+    # Ürün anahtarı her kayıtta güncel eşleme tablosundan yeniden yazılır (eşleme genişleyince eski kayıtlar da kazanır).
+    unique = {}
+    for r in rows:
+        r["product"] = MEDAS_PRODUCTS.get(r["product_name"], r.get("product") or "")
+        unique[(r["metric"], r["product_code"], r["province_code"], str(r["year"]))] = r
+    rows[:] = list(unique.values())
     rows.sort(key=lambda x: (x["group"], x["metric"], x["product_code"], x["province_code"], x["year"]))
     # mtime=0: aynı içerik aynı baytları üretir (değişiklik yokken depo farkı olmaz)
     with open(MEDAS_CSV, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
