@@ -57,7 +57,7 @@ def test_measure_counts_only_verified(tmp_path):
     db.close()
     rep = tp.record(tmp_path / "a.duckdb", tmp_path / "p.json", today=date(2026, 12, 8))
     assert json.loads((tmp_path / "p.json").read_text())["metrics"]["verified_records"] == 2
-    assert "| Doğrulanmış benzersiz bilgi kaydı |" in tp.render(rep)
+    assert "| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü" in tp.render(rep)
 
 
 def test_cost_products_split_candidate_approved_historical(tmp_path):
