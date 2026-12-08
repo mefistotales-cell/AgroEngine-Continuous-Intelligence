@@ -48,7 +48,7 @@ Sıçrama gruplarının kaynaklı açıklaması. Bağlayıcı kararlar `docs/NED
 | Dilim | Kapsam | Durum |
 |---|---|---|
 | N1 | Kaynak kataloğu, şema, elle erişim komutu | katalog var |
-| N2 | Olay kümesi ve hazine tablosu | yok |
+| N2 | Olay kümesi ve hazine içi gözlem (`cause.duckdb`) | gözlem var; neden cümlesi yok |
 | N3 | İlk parti kanıt kayıtları | yok |
 | N4 | İklim özeti (MGM, NASA POWER) ve ayrı iş akışı | yok |
 | N5 | Aday kaynak ve alıntı | yok |
