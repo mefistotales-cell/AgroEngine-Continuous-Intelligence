@@ -74,6 +74,8 @@ def test_deploy_pins_commit_and_records_service_start():
     block = SCRIPT[SCRIPT.index("deploy() {"):SCRIPT.index("status() {")]
     assert 'DEPLOY_REF:?' in block and "checkout --quiet --force FETCH_HEAD" in block
     assert "service-start" in block and "useradd --system" in block
+    assert "rev-parse HEAD > /opt/agroengine/CODE_VERSION" in block
+    assert "chmod 644 /opt/agroengine/CODE_VERSION" in block
 
 
 def test_searxng_local_only_and_verified():
