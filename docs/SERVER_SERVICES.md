@@ -18,7 +18,7 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
 - Sonraki adım: RSS/Atom ile okunamayan kaynaklar için sistematik tarama (robots.txt'e uyar, hız sınırlı).
 
 ## Tek bilgi hazinesi (sunucu ↔ `data` dalı)
-- Ortak hazine `data` dalındaki `archive/research.duckdb`'dir. Sunucu GitHub'a yazmaz.
+- Ortak hazine `data` dalındaki `archive/research.duckdb`'dir. A1 tutarlılık sonuçları aynı dalda `archive/consistency.duckdb` dosyasındadır (`docs/TARGET_TRACKING.md`). Sunucu GitHub'a yazmaz. Her dosya 90.000.000 baytın altında kalır.
 - Döngü başında sunucu hazineyi `data` dalından indirir ve doğrular (`archive_refresh`); indirilemezse yerel kopyayla sürer ve adım `FAIL archive_refresh` olarak kaydedilir. Böylece sunucu ayrı bir hazine büyütmez.
 - Döngü sonunda `python -m app.server_sync export` `/var/lib/agroengine/export/latest.json` paketini atomik yazar: son 6 çalışmanın zamanı, durumu, başarısız adımları, adım listesi, Türkiye karşılığı adayları; kod sürümü; bellek, disk, yük.
 - `server-sync.yml` (2 saatte bir, elle de): paketi SSH ile **yalnızca okur** ve `server_runs` ile `turkey_candidates` tablolarına birleştirir; `archive/server-status.json` yazar. Aynı çalışma/aday iki kez gelirse çoğalmaz. Paket yoksa (ilk döngü öncesi) bildirim verip çıkar. `source-intake` kalıcılaştırmasıyla aynı sırada çalışır.

@@ -20,3 +20,11 @@ def test_bundle_is_transferred_compressed_and_checked():
     assert int(step["env"]["MAX_GZ"]) >= 20_000_000
     # Aşım ve eksik gelme durumunda açık hata verilir.
     assert "aşıyor" in run and "eksik geldi" in run and "stat -c%s" in run
+
+
+def test_each_archive_database_is_under_the_size_guard():
+    text = WF.read_text(encoding="utf-8")
+    assert text.count('memory-data/archive/research.duckdb)" -le 90000000') >= 2
+    assert text.count('memory-data/archive/consistency.duckdb)" -le 90000000') >= 2
+    commit = text.split("data dalına yaz", 1)[-1]
+    assert "archive/consistency.duckdb" in commit and "remote-consistency.duckdb" in commit
