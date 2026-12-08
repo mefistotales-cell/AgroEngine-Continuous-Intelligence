@@ -345,3 +345,21 @@ def test_transient_errors_retried_once_permanent_not():
         cd.get("https://a.gov.tr/x.pdf", hosts, always_timeout, sleep=waits.append)
     assert len(calls) == 2  # en çok bir yeniden deneme
     assert cd.transient(urllib.error.HTTPError("u", 503, "x", {}, None)) and not cd.transient(ValueError("İzinli olmayan adres"))
+
+
+def test_approved_value_change_returns_to_candidate_and_rejected_hidden(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    archive = tmp_path / "a.duckdb"
+    rep = {"values": [{"source": "https://a.gov.tr/x", "institution": "TEPGE", "region": "Türkiye", "products": ["wheat"], "item": "total_cost",
+                       "label": "Maliyet", "period": "2025", "value": "9", "unit": "TL/kg", "record": "r", "method": "m"}]}
+    cd.persist(rep, archive)
+    with duckdb.connect(str(archive)) as db:
+        db.execute("UPDATE cost_observations SET status = 'onaylı'")
+    cd.persist(rep, archive)  # aynı değer: onay korunur
+    assert cd.summary_for(archive, ["wheat"])[0]["status"] == "onaylı"
+    rep["values"][0]["value"] = "10"
+    cd.persist(rep, archive)  # değer değişti: yeniden aday
+    assert cd.summary_for(archive, ["wheat"])[0]["status"] == "aday"
+    with duckdb.connect(str(archive)) as db:
+        db.execute("UPDATE cost_observations SET status = 'reddedildi'")
+    assert cd.summary_for(archive, ["wheat"]) == []

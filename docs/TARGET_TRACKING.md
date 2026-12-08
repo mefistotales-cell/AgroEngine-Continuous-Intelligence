@@ -33,3 +33,10 @@ Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber 
 **Denetim kuralları (8 Aralık 2026):** Sayısal maddeler (karşılaştırma, maliyet, doğrulanmış değer) en az %60, künye en çok %40; yeterli sayısal madde yoksa örnek küçülür, oran bozulmaz. Aynı eksik kaydına (gap id) ya da aynı DOI'ye bağlı iki madde aynı haftaya düşmez. Karşılaştırma maddelerinde kayıttaki **tüm** kaynaklar ülke ve yılıyla etiketlenir (ör. "FAOSTAT – Türkiye 2023"); iddiadaki her ülke/yıl bir kaynakla eşleşmezse madde "kaynak eksik" uyarısı alır. Denetimden önce her kaynak bağlantısı denenir: 404/410 dönen "açılmıyor" diye işaretlenir ve varsa Wayback Machine arşivi eklenir (ağ hatası ölü sayılmaz). Künye başlığı DOI varsa Crossref'le karşılaştırılır; elle girilen künyelerde `title_verified` (PDF/Crossref, tarih) zorunludur (şema).
 
 **Fizibilite çalışmaları (`app/feasibility.py`):** `config/scenario_assumptions.json`'daki her ekonomik vaka `app/economics.py` ile çözülür (NBD, İVO, geri ödeme, Monte Carlo, duyarlılık) ve `feasibility_studies` tablosuna sürümlü yazılır. Kaynaksız ya da eksik girdili vaka hesaplanmaz, raporda hata olarak görünür. Her vaka için hazinedeki maliyet verisi aranır: editör onaylı maliyet "kullanılabilir kanıt", aday "editör onayı bekleyen kanıt" olarak listelenir. Girdi kendiliğinden değiştirilmez. Hedef: 25 (Haziran 2027), 100 (Aralık 2027).
+
+**Denetim kararlarının kayda yansıması (editör kararı, 8 Aralık 2026):** Kapanan denetimdeki son karar her eşitlemede uygulanır.
+- Maliyet adayı: **Doğru** → `onaylı` (öneri kartında ve fizibilitede "kullanılabilir kanıt"), **Yanlış** → `reddedildi` (adaylardan ve sayımdan çıkar). Kaynakta değer sonradan değişirse onay eski değer içindir; kayıt yeniden `aday` olur.
+- Türkiye–dünya karşılaştırması: **Doğru** → editör onaylı sayılır.
+- Bilimsel künye: **Doğru** yalnızca künyenin (başlık, adres) doğruluğudur; bulgu onayı sayılmaz, künye olarak kalır.
+- **Yanlış** işaretlenen kayıtlar editörün notuyla `denetim-duzeltme` etiketli "Denetimde yanlış bulunan kayıtlar" issue'sunda listelenir.
+

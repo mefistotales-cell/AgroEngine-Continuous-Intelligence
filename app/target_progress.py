@@ -116,6 +116,8 @@ def measure(db, today=None):
         counts = {s: 0 for s in STATUSES}
         products, provinces = set(), set()
         for source, product, label, period, unit, region, st in rows:
+            if st == "reddedildi":
+                continue  # denetimde yanlış bulunan maliyet adayı sayılmaz
             st = "editör onaylı" if st in ("onaylı", "editör onaylı") else "aday"
             counts[st] += 1
             if st == "editör onaylı":
@@ -152,6 +154,14 @@ def measure(db, today=None):
             else:
                 m["conflicts"] += 1
         by_table["cross_verifications"] = counts
+    # Örneklem denetiminde editörün 'Doğru' dediği karşılaştırmalar editör onaylıdır (maliyet adayları status ile sayılır;
+    # künye 'Doğru' yalnızca künye doğruluğudur, bulgu onayı sayılmaz)
+    if "audit_results" in names:
+        from app.sample_audit import latest_verdicts
+        for (table, key), (verdict, _, _) in latest_verdicts(db).items():
+            if table == "comparisons" and verdict == "doğru":
+                unique_verified.add(("cmp", key.split("|")[0]))
+                status["editör onaylı"] += 1
     m["feasibility_studies"] = (db.execute("SELECT count(DISTINCT gap_id) FROM feasibility_studies").fetchone()[0]
                                 if "feasibility_studies" in names else 0)
     if "turkey_candidates" in names:

@@ -694,7 +694,9 @@ def persist(report, archive):
                     key = [r["source"], product, r["label"], r["period"], r["unit"]]
                     where = "source=? AND product=? AND label=? AND period=? AND unit=?"
                     if db.execute(f"SELECT count(*) FROM cost_observations WHERE {where}", key).fetchone()[0]:
-                        db.execute(f"UPDATE cost_observations SET value=?, last_seen=? WHERE {where}", [r["value"], stamp, *key])
+                        # Değer değiştiyse editör onayı eski değer içindir: kayıt yeniden aday olur
+                        db.execute(f"UPDATE cost_observations SET status = CASE WHEN value <> ? THEN 'aday' ELSE status END, "
+                                   f"value=?, last_seen=? WHERE {where}", [r["value"], r["value"], stamp, *key])
                     else:
                         db.execute(f"INSERT INTO cost_observations ({', '.join(COLS)}) VALUES ({', '.join('?' * len(COLS))})",
                                    [r["source"], r["institution"], r.get("region"), product, r["item"], r["label"], r["period"],
@@ -721,13 +723,15 @@ def summary_for(archive, subjects):
             return []
         cols_now = {r[0] for r in db.execute("DESCRIBE cost_observations").fetchall()}
         method = "method" if "method" in cols_now else "NULL"
-        q = (f"SELECT institution, region, product, item, label, period, value, unit, source, {method} FROM cost_observations "
-             "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity') ORDER BY product, item, period DESC")
+        q = (f"SELECT institution, region, product, item, label, period, value, unit, source, {method}, status FROM cost_observations "
+             "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity') AND coalesce(status, 'aday') <> 'reddedildi' "
+             "ORDER BY product, item, period DESC")
         rows = db.execute(q, [list(subjects)]).fetchall()
-    cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source", "method")
+    cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source", "method", "status")
     out = []
     for r in rows:
-        d = dict(zip(cols, r), status="aday")
+        d = dict(zip(cols, r))
+        d["status"] = d["status"] or "aday"
         d["method"] = d["method"] or "belirtilmedi"
         d["vintage"] = vintage(d["period"])[0]
         out.append(d)
@@ -752,12 +756,16 @@ def attach(output, archive):
         subj = subjects.get(c["gap_id"]) or []
         if not subj:
             continue
-        cands = summary_for(archive, subj)
+        rows = summary_for(archive, subj)
+        audited = [r for r in rows if r["status"] == "onaylı"]  # örneklem denetiminde editörün 'Doğru' dediği maliyet
+        cands = [r for r in rows if r["status"] != "onaylı"]
         cands.sort(key=lambda r: (r["vintage"] != "güncel", not str(r["region"]).startswith(("Türkiye",)) and "(il)" not in str(r["region"]),
                                   r["product"], r["item"]))
         approved = [{"subject": e["payload"].get("subject"), "region": e["payload"].get("region"), "period": e["payload"].get("period"),
                      "value": e["payload"].get("value"), "unit": e["payload"].get("unit"), "currency": e["payload"].get("currency"),
                      "sources": e["sources"]} for e in known if e["kind"] == "production_cost" and e["payload"].get("subject") in subj]
+        approved += [{"subject": r["product"], "region": r["region"], "period": r["period"], "value": r["value"], "unit": r["unit"],
+                      "item": r["item"], "sources": [r["source"]], "approval": "örneklem denetimi (editör)"} for r in audited]
         research = [{"title": e["payload"].get("title"), "doi": e["payload"].get("doi"), "verification": e["payload"].get("verification", "kayıt")}
                     for e in known if e["kind"] == "research" and set(e["payload"].get("subjects") or []) & set(subj)]
         if cands or approved or research:
