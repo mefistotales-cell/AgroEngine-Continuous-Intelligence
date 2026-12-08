@@ -307,6 +307,31 @@ for r_ in rows:
 PY
 }
 
+probe_certs() {
+  # Salt okur: eksik ara sertifika zinciri gönderen sitelerin (TMO, TZOB, TOBB) ara sertifikaları, sunucu
+  # sertifikasındaki AIA "CA Issuers" adresinden alınır ve PEM olarak yazdırılır (genel sertifikalar; gizli değil).
+  say "Ara sertifika denemesi (salt okur)"
+  for h in www.tmo.gov.tr www.tzob.org.tr www.tobb.org.tr; do
+    t=$(mktemp -d)
+    echo | timeout 20 openssl s_client -connect "$h:443" -servername "$h" -showcerts 2>/dev/null > "$t/chain.txt" || true
+    echo "== $h: gönderilen sertifika sayısı $(grep -c 'BEGIN CERTIFICATE' "$t/chain.txt")"
+    awk '/BEGIN CERT/{f=1} f{print} /END CERT/{exit}' "$t/chain.txt" > "$t/leaf.pem"
+    openssl x509 -in "$t/leaf.pem" -noout -subject -issuer 2>/dev/null || true
+    aia=$(openssl x509 -in "$t/leaf.pem" -noout -text 2>/dev/null | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/CA Issuers - URI://')
+    echo "AIA: ${aia:-yok}"
+    if [ -n "$aia" ]; then
+      curl -sS -L --max-time 20 -o "$t/inter.bin" "$aia" || true
+      if openssl x509 -inform DER -in "$t/inter.bin" -out "$t/inter.pem" 2>/dev/null || openssl x509 -in "$t/inter.bin" -out "$t/inter.pem" 2>/dev/null; then
+        openssl x509 -in "$t/inter.pem" -noout -subject -issuer -fingerprint -sha256 -enddate
+        openssl x509 -in "$t/inter.pem" -noout -text | grep -A1 'Basic Constraints' | tail -1
+        echo "PEM-BASLA $h"; cat "$t/inter.pem"; echo "PEM-BITTI $h"
+        if openssl verify -untrusted "$t/inter.pem" "$t/leaf.pem" >/dev/null 2>&1; then echo "zincir: sistem kökleriyle DOĞRULANDI"; else echo "zincir: doğrulanamadı"; fi
+      fi
+    fi
+    rm -rf "$t"
+  done
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -316,5 +341,6 @@ case "$STEP" in
   services) services ;;
   status) status ;;
   probe-tuik) probe_tuik ;;
+  probe-certs) probe_certs ;;
   *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac
