@@ -306,11 +306,13 @@ def import_medas(paths, today=None):
             raise ValueError(f"{Path(path).name}: değer çıkmadı")
         group = new[0]["group"]
         provinces = sorted({f"{r['province']}-{r['province_code']}" for r in new})
-        old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces]
+        years = sorted({r["year"] for r in new})
+        # Yalnız aynı grup, aynı iller ve ÇAKIŞAN yıllar yerini alır; ardışık yıl dosyaları (2004–2006, 2007–2009, …) birbirini silmez
+        old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces
+               and f["years"][0] <= years[-1] and years[0] <= f["years"][1]]
         old_sha = {f["sha256"][:12] for f in old}
         rows = [r for r in rows if r["file_sha"] not in old_sha]
         manifest["files"] = [f for f in manifest["files"] if f not in old]
-        years = sorted({r["year"] for r in new})
         manifest["files"].append({"file": Path(path).name, "sha256": digest, "group": group, "provinces": provinces,
                                   "years": [years[0], years[-1]], "values": len(new),
                                   "metrics": sorted({r["metric"] for r in new}), "imported": (today or date.today()).isoformat()})
@@ -337,7 +339,10 @@ def national_harvest_observations(rows):
     need = int(spec["min_provinces"])
     subjects = spec["subjects"]
     area_of, yield_of = defaultdict(Decimal), defaultdict(Decimal)  # (ürün, kod, yıl, il) → dekar ya da kg/dekar
+    covered = defaultdict(set)  # yıl → hasat alanı tablosunda yer alan iller (ürün anahtarından bağımsız)
     for r in rows:
+        if r.get("metric") == "harvested_area" and str(r.get("province") or "").lower() not in ("türkiye", "turkiye", "turkey"):
+            covered[str(r.get("year"))].add(str(r["province"]))
         product = str(r.get("product") or "")
         if not product or str(r.get("province") or "").lower() in ("türkiye", "turkiye", "turkey"):
             continue
@@ -358,17 +363,11 @@ def national_harvest_observations(rows):
     years = sorted({k[2] for k in area_of})
     for subject, parts in subjects.items():
         for year in years:
-            prov_sets = []
-            ok = True
-            for part in parts:
-                provs = {k[3] for k in area_of if k[0] == part and k[2] == year}
-                if len(provs) != need:
-                    ok = False
-                    break
-                prov_sets.append(provs)
-            if not ok or not prov_sets or set.intersection(*prov_sets) != prov_sets[0] or len(prov_sets[0]) != need:
+            # Kapsam tablo düzeyindedir: o yılın hasat alanı tablosunda 81 ilin hepsi varsa, ürünün bulunmadığı
+            # (boş hücre) iller o ürünü ekmemiştir; eksik kapsam (ör. 3 il) ulusal sayılmaz.
+            if len(covered[year]) != need:
                 continue
-            provinces = prov_sets[0]
+            provinces = covered[year]
             area = sum(area_of[k] for k in area_of if k[0] in parts and k[2] == year and k[3] in provinces)
             if area <= 0:
                 continue
@@ -388,24 +387,40 @@ def national_harvest_observations(rows):
 
 
 def store_medas(archive):
-    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya kayıtları değişmediyse hiçbir şey yazılmaz."""
+    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya özetleri aynıysa hiçbir satır yazılmaz.
+
+    Değişince csv tek okumayla geçici tabloya alınır. Eskimiş dosyanın satırları silinir; yeni satır tek
+    INSERT ile, hazinede zaten duran anahtar atlanarak eklenir (satır satır yazılmaz).
+    """
     import duckdb
-    rows, manifest = _medas_load()
-    shas = sorted(f["sha256"][:12] for f in manifest["files"])
+    manifest = json.loads(MEDAS_MANIFEST.read_text(encoding="utf-8")) if MEDAS_MANIFEST.exists() else {"files": []}
+    shas = sorted(f["sha256"][:12] for f in manifest.get("files", []))
     with duckdb.connect(str(archive)) as db:
         db.execute(MEDAS_DDL)
-        stored = sorted(r[0] for r in db.execute("SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
+        stored = sorted(r[0] for r in db.execute(
+            "SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
         if stored == shas:
-            print("MEDAS_STORE " + json.dumps({"status": "değişmedi", "rows": len(rows)}, ensure_ascii=False))
+            n = db.execute("SELECT count(*) FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchone()[0]
+            print("MEDAS_STORE " + json.dumps({"status": "değişmedi", "rows": n}, ensure_ascii=False))
             return 0
         db.execute("BEGIN")
-        db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS'")
-        db.executemany("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       [["TÜİK MEDAS", r["group"], r["metric"], r["measure"], r["unit"], r["product_code"], r["product_name"],
-                         r["product"], r["province"], r["province_code"], r["year"], r["value"], r["file_sha"]] for r in rows])
+        if not MEDAS_CSV.exists() or MEDAS_CSV.stat().st_size == 0:
+            db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS'")
+            db.execute("COMMIT")
+            print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": 0, "files": len(shas)}, ensure_ascii=False))
+            return 0
+        db.execute("CREATE TEMP TABLE medas_load AS SELECT 'TÜİK MEDAS' AS source, \"group\" AS grp, metric, measure, unit, "
+                   "product_code, product_name, product, province, province_code, year, value, file_sha "
+                   "FROM read_csv(?, header=true, all_varchar=true)", [str(MEDAS_CSV)])
+        db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS' "
+                   "AND file_sha NOT IN (SELECT file_sha FROM medas_load)")
+        db.execute("INSERT INTO regional_statistics SELECT * FROM medas_load s WHERE NOT EXISTS ("
+                   "SELECT 1 FROM regional_statistics r WHERE r.source=s.source AND r.metric=s.metric "
+                   "AND r.product_code=s.product_code AND r.province_code=s.province_code AND r.year=s.year)")
+        n = db.execute("SELECT count(*) FROM medas_load").fetchone()[0]
         db.execute("COMMIT")
-    print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": len(rows), "files": len(shas)}, ensure_ascii=False))
-    return len(rows)
+    print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": n, "files": len(shas)}, ensure_ascii=False))
+    return n
 
 
 MEDAS_LABEL, MEDAS_TITLE = "medas-aylik", "MEDAS aylık indirme"
