@@ -4280,6 +4280,77 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "91241b951e70c7ca",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "From soya bean roots to the bread aisle: how biosolutions work — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1186/s12870-023-04058-5",
+        "https://doi.org/10.3389/fpls.2024.1433828",
+        "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/",
+      "development_title": "From soya bean roots to the bread aisle: how biosolutions work",
+      "development_region": "Afrika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "From soya bean roots to the bread aisle: how biosolutions work"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1186/s12870-023-04058-5",
+          "url": "https://doi.org/10.1186/s12870-023-04058-5",
+          "title": "Biochar and biofertilizer reduced nitrogen input and increased soybean yield in the maize soybean relay strip intercropping system",
+          "year": 2023,
+          "venue": "BMC Plant Biology",
+          "cited_by": 29,
+          "term_overlap": 2,
+          "open_access": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-023-04058-5",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4316653548"
+        },
+        {
+          "doi": "10.3389/fpls.2024.1433828",
+          "url": "https://doi.org/10.3389/fpls.2024.1433828",
+          "title": "Effect of a Bacillus velezensis and Lysinibacillus fusiformis-based biofertilizer on phosphorus acquisition and grain yield of soybean",
+          "year": 2024,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 39,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1433828/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4401811244"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "942831a7903d03a4",
       "type": "indicator_behind",
       "title": "Bitkisel verim (domates, 2023): Türkiye 79964.9 kg/ha; ABD 101889.3 kg/ha; Türkiye ayrıca Fransa ülkelerinin gerisinde",
@@ -4842,6 +4913,91 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08"
+    },
+    {
+      "id": "be45556448339054",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Ferrugem pode tirar até 60% da produção de soja — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/ppa.70069",
+        "https://doi.org/10.1590/0100-5405/231561",
+        "https://doi.org/10.1590/0103-8478cr20170496",
+        "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html",
+      "development_title": "Ferrugem pode tirar até 60% da produção de soja",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Ferrugem pode tirar até 60% da produção de soja"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/ppa.70069",
+          "url": "https://doi.org/10.1111/ppa.70069",
+          "title": "Quantifying ENSO ‐Mediated Shifts in Soybean Rust Impact: Yield Loss Dynamics and Management Implications in Brazil",
+          "year": 2025,
+          "venue": "Plant Pathology",
+          "cited_by": 3,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ppa.70069",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414483570"
+        },
+        {
+          "doi": "10.1590/0103-8478cr20170496",
+          "url": "https://doi.org/10.1590/0103-8478cr20170496",
+          "title": "Rust effect estimation in soybean crosses for tolerance to Asian rust",
+          "year": 2018,
+          "venue": "Ciência Rural",
+          "cited_by": 8,
+          "term_overlap": 2,
+          "open_access": "https://www.scielo.br/j/cr/a/wK83QX3SqyDSSM9fBvY9PyG/?format=pdf&lang=en",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2798190969"
+        },
+        {
+          "doi": "10.1590/0100-5405/231561",
+          "url": "https://doi.org/10.1590/0100-5405/231561",
+          "title": "Alternative products on Asian soybean rust control and their influence on defoliation, productivity and yield components",
+          "year": 2020,
+          "venue": "Summa Phytopathologica",
+          "cited_by": 23,
+          "term_overlap": 3,
+          "open_access": "https://www.scielo.br/j/sp/a/ndpPvdKJHyjPvsqGHvHjCtp/?lang=en&format=pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3034590215"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
@@ -5749,6 +5905,63 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3099602746"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "817c883d799aeb4e",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased? — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/s0021859622000272",
+        "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/"
+      ],
+      "evidence_publishers": [
+        "agriland.ie",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/",
+      "development_title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/s0021859622000272",
+          "url": "https://doi.org/10.1017/s0021859622000272",
+          "title": "Modelling the effects of stocking rate, soil type, agroclimate location and nitrogen input on the grass DM yield and forage self-sufficiency of Irish grass-based dairy production systems",
+          "year": 2022,
+          "venue": "The Journal of Agricultural Science",
+          "cited_by": 10,
+          "term_overlap": 4,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1AB3BD3A5B8DD3E42F33FD9FFABFCC4D/S0021859622000272a.pdf/div-class-title-modelling-the-effects-of-stocking-rate-soil-type-agroclimate-location-and-nitrogen-input-on-the-grass-dm-yield-and-forage-self-sufficiency-of-irish-grass-based-dairy-production-systems-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4292232950"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -6895,63 +7108,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "817c883d799aeb4e",
-      "agrovoc": [
-        "c_4826"
-      ],
-      "type": "practice_absent",
-      "title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased? — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "dairy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1017/s0021859622000272",
-        "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/"
-      ],
-      "evidence_publishers": [
-        "agriland.ie",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/",
-      "development_title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.1017/s0021859622000272",
-          "url": "https://doi.org/10.1017/s0021859622000272",
-          "title": "Modelling the effects of stocking rate, soil type, agroclimate location and nitrogen input on the grass DM yield and forage self-sufficiency of Irish grass-based dairy production systems",
-          "year": 2022,
-          "venue": "The Journal of Agricultural Science",
-          "cited_by": 10,
-          "term_overlap": 4,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1AB3BD3A5B8DD3E42F33FD9FFABFCC4D/S0021859622000272a.pdf/div-class-title-modelling-the-effects-of-stocking-rate-soil-type-agroclimate-location-and-nitrogen-input-on-the-grass-dm-yield-and-forage-self-sufficiency-of-irish-grass-based-dairy-production-systems-div.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4292232950"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8e1aeaf9e19eeeb2",
@@ -8877,7 +9033,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 67,
+    "practice_absent": 69,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
