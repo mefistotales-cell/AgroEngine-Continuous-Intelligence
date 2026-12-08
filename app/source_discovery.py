@@ -13,7 +13,6 @@ doğrulanan kaynaklar PR ile global_sources.json'a eklenir.
 import argparse
 import json
 import urllib.parse
-import urllib.robotparser
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
@@ -82,13 +81,12 @@ def verify(source, fetcher=fetch):
     out = {k: source.get(k) for k in ("name", "homepage", "region", "country", "language", "kind", "topics")}
     try:
         host = urllib.parse.urlsplit(home).hostname
-        raw, _ = fetcher("https://" + host + "/robots.txt", hosts)
-        rp = urllib.robotparser.RobotFileParser()
-        rp.parse(raw.decode("utf-8", errors="replace").splitlines())
-    except Exception as e:  # robots alınamazsa izin varsayılmaz
+        from app import robots_gate  # RFC 9309: 4xx serbest, 5xx/erişilemez/HTML yasak
+        rp = robots_gate.rules_for("https://" + host + "/", lambda u: fetcher(u, hosts), cache=False)
+    except Exception as e:  # beklenmeyen hata: izin varsayılmaz
         return out | {"status": "failed", "reason": f"robots.txt alınamadı: {str(e)[:120]}"}
     if not rp.can_fetch(AGENT, home):
-        return out | {"status": "failed", "reason": "robots.txt ana sayfayı yasaklıyor"}
+        return out | {"status": "failed", "reason": f"robots.txt ana sayfayı yasaklıyor ({rp.reason})"}
     candidates = []
     if source.get("feed_url"):
         candidates.append(source["feed_url"])

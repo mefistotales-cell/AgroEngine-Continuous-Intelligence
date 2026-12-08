@@ -197,8 +197,9 @@ def test_known_documents_survive_seed_failure(tmp_path):
     def opener(url):
         if url == "https://www.tzob.org.tr/":
             raise OSError("zaman aşımı")
-        if url.endswith("robots.txt"):
-            raise OSError("yok")
+        if url.endswith("robots.txt"):  # RFC 9309: 404 → robots yok, serbest
+            import urllib.error
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
         return TZOB_HTML
     report = cd.run(tmp_path, sources, opener=opener)
     s = report["sources"][0]

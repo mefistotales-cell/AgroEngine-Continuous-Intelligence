@@ -18,7 +18,6 @@ import json
 import re
 import sys
 import urllib.parse
-import urllib.robotparser
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -192,16 +191,10 @@ def _allowed(url, hosts):
 
 
 def robots_allows(url, hosts, fetch):
-    """robots.txt okunamazsa izin YOK sayılır (istek gönderilmez)."""
-    u = urllib.parse.urlsplit(url)
-    try:
-        raw = fetch(f"https://{u.hostname}/robots.txt")
-    except Exception:
-        return False
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(raw.decode("utf-8", errors="replace").splitlines())
+    """RFC 9309 kapısı (app/robots_gate.py): 5xx/erişilemez/HTML sayfası → istek gönderilmez; 4xx → serbest."""
+    from app import robots_gate
     from app.cost_discovery import AGENT
-    return rp.can_fetch(AGENT, url)
+    return robots_gate.allowed(url, AGENT, fetch)
 
 
 def _fetch(hosts, opener=None):

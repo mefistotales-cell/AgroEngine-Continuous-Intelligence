@@ -1,5 +1,5 @@
 """Bounded RSS/Atom discovery for registered public publishers."""
-import json, re, urllib.request, urllib.parse, urllib.robotparser
+import json, re, urllib.request, urllib.parse
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -28,7 +28,8 @@ class Redirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 def fetch(url,hosts):
     if not allowed(url,hosts):raise ValueError("Unapproved publisher URL")
-    opener=urllib.request.build_opener(Redirect(hosts))
+    from app import tls
+    opener=urllib.request.build_opener(Redirect(hosts),tls.handler())
     req=urllib.request.Request(url,headers={"User-Agent":AGENT})
     with opener.open(req,timeout=7) as r:
         raw=r.read(2_000_001)
@@ -82,9 +83,9 @@ def read_source(source,day):
         if not feed:
             robots_url="https://"+host+"/robots.txt"
             try:
-                raw,_=fetch(robots_url,hosts)
-                rp=urllib.robotparser.RobotFileParser();rp.parse(raw.decode("utf-8",errors="replace").splitlines())
-                if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage")
+                from app import robots_gate  # RFC 9309: 4xx serbest, 5xx/erişilemez/HTML yasak
+                rp=robots_gate.rules_for(robots_url,lambda u:fetch(u,hosts))
+                if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage: "+rp.reason)
             except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
             if source.get("sitemap_url"):
                 return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)

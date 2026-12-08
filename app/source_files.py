@@ -55,7 +55,8 @@ def fetch(url, meta=None, opener=None, cache_dir=None, agent="AgroEngineResearch
     else:
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            from app import tls
+            with tls.urlopen(req, timeout=timeout) as r:
                 code, resp_headers, data = r.status, dict(r.headers), r.read(max_bytes + 1)
         except urllib.error.HTTPError as e:
             if e.code != 304:

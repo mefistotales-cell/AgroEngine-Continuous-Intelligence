@@ -19,7 +19,6 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -142,7 +141,8 @@ def _get_once(url, hosts, opener=None):
     if opener:
         return opener(url)
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    from app import tls
+    with tls.urlopen(req, timeout=60) as r:
         if urllib.parse.urlsplit(r.url).hostname not in hosts:
             raise ValueError("İzinli alan dışına yönlendirme")
         data = r.read(MAX_BYTES + 1)
@@ -152,14 +152,9 @@ def _get_once(url, hosts, opener=None):
 
 
 def robots_ok(url, hosts, opener=None):
-    u = urllib.parse.urlsplit(url)
-    try:
-        raw = get(f"https://{u.hostname}/robots.txt", hosts, opener)
-    except Exception:
-        return True  # robots.txt yoksa kısıt yok sayılır (standart davranış)
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(raw.decode("utf-8", errors="replace").splitlines())
-    return rp.can_fetch(AGENT, url)
+    """RFC 9309 kapısı (app/robots_gate.py): 4xx serbest, 5xx/erişilemez/HTML sayfası yasak."""
+    from app import robots_gate
+    return robots_gate.allowed(url, AGENT, lambda u: _get_once(u, robots_gate.hosts_with_aliases(hosts), opener))
 
 
 SUBPAGE = re.compile(r"(faaliyet|rapor|yay[ıi]n|maliyet|brifing|belge|istatistik|dok[uü]man|fizibilite|kütüphane|kutuphane)", re.I)
