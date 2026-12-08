@@ -10,6 +10,9 @@ on:
       - 'app/server_sync.py'
       - '.github/workflows/server-sync.yml'
       - 'app/target_progress.py'
+      - 'app/sample_audit.py'
+      - 'app/comparison/store.py'
+      - 'app/cross_verify.py'
       - 'app/feasibility.py'
       - 'config/scenario_assumptions.json'
       - 'config/targets.json'
@@ -26,6 +29,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      issues: write
     env:
       HOST: ${{ secrets.SERVER_HOST }}
       PORT: ${{ secrets.SERVER_PORT }}
@@ -76,8 +80,15 @@ jobs:
           python -m app.server_sync ingest bundle.json --archive memory-data/archive/research.duckdb \
               --status memory-data/archive/server-status.json
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+      - name: editör örneklem denetimi (haftalık issue, kapanan kararlar hazineye)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m app.sample_audit sync --archive memory-data/archive/research.duckdb || echo "::warning::Örneklem denetimi bu çalışmada yapılamadı"
       - name: hedef ilerlemesi (vizyon hedefleri, günlük)
         run: |
+          python -m app.comparison.store --registry memory-data/archive/gaps-registry.json \
+              --archive memory-data/archive/research.duckdb
+          python -m app.cross_verify --archive memory-data/archive/research.duckdb
           python -m app.feasibility --assumptions config/scenario_assumptions.json \
               --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \

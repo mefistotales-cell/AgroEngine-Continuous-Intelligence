@@ -73,6 +73,16 @@
       }
     },
     {
+      "id": "comparisons",
+      "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 100,
+        "2027-06-07": 250,
+        "2027-12-07": 500
+      }
+    },
+    {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
       "kind": "count",
@@ -132,6 +142,14 @@
       }
     },
     {
+      "id": "accuracy_sample",
+      "name": "Örneklem denetiminde doğruluk (editör kararı)",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 98
+      }
+    },
+    {
       "id": "feasibility_studies",
       "name": "Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler)",
       "kind": "count",
@@ -143,11 +161,6 @@
   ],
   "not_measured": [
     {
-      "id": "comparisons",
-      "name": "Türkiye–dünya karşılaştırmalı araştırma",
-      "reason": "Karşılaştırma sonuçları henüz hazinede kalıcı tablo değil (gaps-registry.json)."
-    },
-    {
       "id": "solutions",
       "name": "Uygulanabilir çözüm önerisi",
       "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
@@ -156,11 +169,6 @@
       "id": "backup_success",
       "name": "Haftalık yedekleme başarısı",
       "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
-    },
-    {
-      "id": "accuracy_sample",
-      "name": "Örneklem denetiminde doğruluk",
-      "reason": "Editör örneklem denetimi süreci henüz kurulmadı."
     }
   ]
 }

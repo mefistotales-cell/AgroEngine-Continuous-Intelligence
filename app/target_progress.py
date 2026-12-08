@@ -40,6 +40,11 @@ def _status_of_knowledge(kind, origin, payload):
     return "aday"
 
 
+def _region(r):
+    from app.cross_verify import _region as norm
+    return norm(r)
+
+
 def _year(period):
     m = re.match(r"(19|20)\d\d", str(period or ""))
     return int(m.group(0)) if m else None
@@ -89,7 +94,7 @@ def measure(db, today=None):
             st = "doğrulandı" if st == "doğrulandı" else "aday"
             counts[st] += 1
             if st == "doğrulandı":
-                unique_verified.add(("v", metric, subject, region, period))
+                unique_verified.add(("v", metric, subject, _region(region), period))
         by_table["indicator_verifications"] = counts
     if "indicator_observations" in names:
         rows = db.execute("SELECT region, period, payload FROM indicator_observations").fetchall()
@@ -128,6 +133,25 @@ def measure(db, today=None):
     else:
         m["cost_products"] = m["cost_provinces"] = 0
 
+    # Türkiye–dünya karşılaştırmaları (app/comparison/store.py): en son sürümü aşılmamış olan benzersiz karşılaştırma
+    m["comparisons"] = 0
+    if "comparisons" in names:
+        m["comparisons"] = db.execute(
+            "SELECT count(*) FROM (SELECT id, status, row_number() OVER (PARTITION BY id ORDER BY recorded_at DESC, digest) rn "
+            "FROM comparisons) WHERE rn = 1 AND status <> 'superseded'").fetchone()[0]
+    # Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer (app/cross_verify.py)
+    m["conflicts"] = 0
+    if "cross_verifications" in names:
+        counts = {s: 0 for s in STATUSES}
+        for domain, metric, subject, region, period, unit, st in db.execute(
+                "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
+            if st == "doğrulandı":
+                counts["doğrulandı"] += 1
+                unique_verified.add(("v", metric, subject, _region(region), period) if domain == "indicator"
+                                    else ("x", domain, metric, subject, region, period, unit))
+            else:
+                m["conflicts"] += 1
+        by_table["cross_verifications"] = counts
     m["feasibility_studies"] = (db.execute("SELECT count(DISTINCT gap_id) FROM feasibility_studies").fetchone()[0]
                                 if "feasibility_studies" in names else 0)
     if "turkey_candidates" in names:
@@ -160,6 +184,8 @@ def measure(db, today=None):
 
     from app.engine_registry import contract
     m["contract_compliance"] = contract(db)["percent"]
+    from app.sample_audit import accuracy
+    m["accuracy_sample"], m["_audited"] = accuracy(db)
     m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
     m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
     m["verified_records"] = len(unique_verified)
@@ -230,7 +256,8 @@ def record(archive, out=None, today=None):
 
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
-             "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()), "",
+             "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
+             f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}", "",
              "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
     for r in rep["targets"]:
         lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "
