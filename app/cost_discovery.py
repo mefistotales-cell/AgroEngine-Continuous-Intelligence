@@ -32,7 +32,7 @@ SOURCES = Path(__file__).resolve().parents[1] / "config/cost_sources.json"
 ITEMS = [
     ("support", ("destek", "desteğ", "support", "fark ödeme", "deficiency payment")),
     ("parity", ("parite", "parity", "/gübre", "/mazot", "/tohum", "/fertilizer", "/fuel", "/seed")),
-    ("net_return", ("net getiri", "kâr ", "net kâr", "net return", "less total costs", "less operating costs", "gross margin",
+    ("net_return", ("net getiri", " kâr ", "net kâr", "net return", "less total costs", "less operating costs", "gross margin",
                     "net margin", "brüt kâr")),
     ("total_cost", ("toplam maliyet", "üretim maliyeti", "birim maliyet", "total cost", "total, costs listed", "costs listed",
                     "cost of production", "production cost", "üretim masraf")),
@@ -466,9 +466,12 @@ def from_text(raw, doc):
             continue
         year = (re.search(r"(20\d\d)\s*yıl", s) or re.search(r"(20\d\d)", s) or [None, page_year])[1]
         for m in MONEY.finditer(s):
+            # Kalem tutarın bulunduğu cümle parçasından (virgül/noktalı virgül arası) okunur; bulunamazsa cümleden
+            clause = re.split(r"[,;]", s[:m.start()])[-1] + s[m.start():].split(",")[0]
+            item = item_of(clause) or item_of(s.replace("maliyet", "")) or "total_cost"
             lira = m.group(1).replace(".", "").replace(",", ".")
             value = f"{float(lira) + (int(m.group(2)) / 100 if m.group(2) else 0):.2f}".rstrip("0").rstrip(".")
-            out.append({"product_hint_text": f"{title} {s}", "product_hint": None, "item": item_of(s.replace("maliyet", "")) or "total_cost",
+            out.append({"product_hint_text": f"{title} {s}", "product_hint": None, "item": item,
                         "label": s[:200], "period": year or "belirtilmedi", "value": value, "unit": unit,
                         "record": f"metin: \"{s[:120]}\"", "method": doc.get("method") or "basın açıklaması (yöntem belirtilmemiş)"})
     return out
@@ -493,9 +496,13 @@ def expand(specs, today=None):
     out = []
     for spec in specs:
         if spec.get("kind") == "provinces":
-            for slug in rotate(spec["provinces"], spec["provinces_per_run"], today):
+            # Öncelikli iller (Çukurova: Adana, Mersin, Hatay) her çalışmada; kalanlar sırayla
+            first = [p for p in spec.get("priority", []) if p in spec["provinces"]]
+            rest = [p for p in spec["provinces"] if p not in first]
+            for slug in first + rotate(rest, spec["provinces_per_run"], today):
                 host = spec["host_template"].format(slug=slug)
-                out.append({**{k: v for k, v in spec.items() if k not in ("provinces", "provinces_per_run", "host_template", "seed_template")},
+                out.append({**{k: v for k, v in spec.items() if k not in ("provinces", "provinces_per_run", "host_template", "seed_template",
+                                                                          "priority")},
                             "id": f"{spec['id']}:{slug}", "seed": spec["seed_template"].format(slug=slug), "hosts": [host],
                             "region": f"{slug} (il)"})
         else:
@@ -577,6 +584,9 @@ def vintage(period, today=None):
 
 
 TIME_BUDGET_S = int(os.environ.get("COST_TIME_BUDGET_S", "3000"))
+# Maliyet sayılmayan kalemler: fiyat, verim, destek, parite, girdi fiyat endeksi (maliyet güncelleme çarpanı), net getiri
+NOT_COST = ("price", "yield", "support", "parity", "input_price_index", "net_return")
+INDEX_ITEM = "input_price_index"
 
 
 def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, today=None):
@@ -614,7 +624,9 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
     # ucuz belgeler (CSV, HTML) önce: ağır PDF'ler süre bütçesini tüketse de onlar kaybolmaz
     order.sort(key=lambda sd: sd[1]["format"] in ("pdf", "xlsx"))
     results = []
-    for spec, doc in order:
+    for done, (spec, doc) in enumerate(order):
+        if done and done % 5 == 0:
+            _write(p, _build(status, results))  # ara kayıt: iş zaman aşımına uğrarsa kısmi sonuç kalır
         entry = status[spec["id"]]
         if time.monotonic() - started > budget:
             entry["errors"].append(f"süre bütçesi doldu ({budget} sn): {doc['url'][-80:]} sonraki çalışmada")
@@ -628,6 +640,8 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         except Exception as e:
             entry["errors"].append(f"erişim {doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
             continue
+        if spec.get("method") and spec["method"] != "belirtilmedi":
+            doc.setdefault("method", spec["method"])  # basın açıklaması adaptörü kaynağın yöntem notunu kullanır
         try:
             values = extract(doc, raw, tables_of)
         except Exception as e:
@@ -636,6 +650,15 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         if not values and doc["format"] in ("pdf", "xlsx"):  # tanı: değer çıkmayan belgenin tablo başlıkları loga
             print(json.dumps({"diagnose": doc["url"][-80:], "tables": len(_LAST_TABLES), "head": _LAST_TABLES[:6]},
                              ensure_ascii=False), flush=True)
+        if spec.get("series") == "index":
+            # Girdi fiyat endeksi: yalnız endeks serisi (TL tutarı değil); maliyet sayılmaz, güncelleme çarpanıdır
+            values = [{**v, "item": INDEX_ITEM, "unit": "endeks"} for v in values if "TL" not in str(v.get("unit")) and "₺" not in str(v.get("unit"))]
+        if spec.get("record_table_presence"):
+            # Ürün bazında maliyet tablosu var mı: "maliyet tablosu yok" geçerli sonuçtur, hata sayılmaz, değer uydurulmaz
+            costs = [v for v in values if v.get("item") not in NOT_COST]
+            entry.setdefault("table_presence", []).append({
+                "document": doc["url"], "products": product_of(doc["url"], doc.get("text")) or ["belirlenmedi"],
+                "cost_table": "var" if costs else "maliyet tablosu yok", "cost_values": len(costs)})
         entry["extraction"]["read"] += 1
         entry["extraction"]["with_values"] += 1 if values else 0
         entry["extraction"]["values"] += len(values)
@@ -647,6 +670,23 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
                             "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
                             "vintage": kind, "data_year": year, "article": doc.get("article"),
                             **{k: v[k] for k in v if k not in ("region", "method")}})
+    report = _build(status, results)
+    _write(p, report)
+    rows, totals, counts = report["sources"], report["totals"], report["by_item"]
+    print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
+                                           "table_presence": [(t["products"], t["cost_table"]) for t in report["table_presence"]],
+                                           "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
+                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
+    return report
+
+
+def _write(p, report):
+    tmp = p / "cost-discovery.json.tmp"
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    tmp.replace(p / "cost-discovery.json")
+
+
+def _build(status, results):
     counts = {}
     for r in results:
         counts[r["item"]] = counts.get(r["item"], 0) + 1
@@ -656,13 +696,11 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
               "documents_with_values": sum(r["extraction"]["with_values"] for r in rows)}
     totals["access_rate"] = round(totals["access_ok"] / totals["access_attempted"], 3) if totals["access_attempted"] else None
     totals["extraction_rate"] = round(totals["documents_with_values"] / totals["documents_read"], 3) if totals["documents_read"] else None
+    presence = [dict(p, source_id=r["source_id"]) for r in rows for p in r.get("table_presence", [])]
     report = {"retrieved": datetime.now(timezone.utc).isoformat(timespec="minutes"), "sources": rows, "totals": totals,
+              "table_presence": presence,
               "by_item": counts, "by_vintage": {k: sum(r["vintage"] == k for r in results) for k in ("güncel", "tarihsel", "belirsiz")},
               "values": results, "note": "Adaylar; editör onayı olmadan ekonomik hesaba girmez.", "publish_enabled": False}
-    (p / "cost-discovery.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
-                                           "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
-                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
     return report
 
 
@@ -724,7 +762,8 @@ def summary_for(archive, subjects):
         cols_now = {r[0] for r in db.execute("DESCRIBE cost_observations").fetchall()}
         method = "method" if "method" in cols_now else "NULL"
         q = (f"SELECT institution, region, product, item, label, period, value, unit, source, {method}, status FROM cost_observations "
-             "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity') AND coalesce(status, 'aday') <> 'reddedildi' "
+             "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity','input_price_index') "
+             "AND coalesce(status, 'aday') <> 'reddedildi' "
              "ORDER BY product, item, period DESC")
         rows = db.execute(q, [list(subjects)]).fetchall()
     cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source", "method", "status")
@@ -782,6 +821,36 @@ def attach(output, archive):
     return n
 
 
+CURRENCY = (("TRY", ("TL", "₺", "lira")), ("USD", ("$", "USD", "dollar")), ("EUR", ("€", "EUR", "euro")))
+
+
+def currency_of(unit):
+    u = str(unit or "")
+    return next((c for c, marks in CURRENCY if any(m.lower() in u.lower() for m in marks)), None)
+
+
+def knowledge_line(v, product):
+    """Editörün onaylarsa config/knowledge_entries.json'a yapıştıracağı production_cost satırı. Para birimi birimden
+    çıkarılamıyorsa ya da kayıt doğrulamadan geçmiyorsa None (satır üretilmez; sayı uydurulmaz)."""
+    from app.knowledge import entry
+    cur = currency_of(v.get("unit"))
+    if not cur or v.get("item") in NOT_COST:
+        return None
+    key = re.sub(r"[^a-z0-9]+", "-", low(f"{v.get('source_id', 'kaynak')}-{product}-{v['item']}-{v['period']}")).strip("-")
+    payload = {"subject": product, "region": v.get("region"), "period": str(v["period"]), "value": str(v["value"]),
+               "unit": v["unit"], "currency": cur, "item": v["item"], "label": str(v.get("label", ""))[:200],
+               "method": v.get("method") or "belirtilmedi", "record": str(v.get("record", ""))[:200]}
+    try:
+        entry("production_cost", key, payload, [v["source"]], origin="editor")
+    except (ValueError, TypeError):
+        return None
+    return json.dumps({"kind": "production_cost", "key": key, "sources": [v["source"]], "payload": payload}, ensure_ascii=False)
+
+
+def _turkish(v):
+    return str(v.get("region") or "") not in ("ABD", "AB") and "usda" not in str(v.get("source_id", "")) and "eu-" not in str(v.get("source_id", ""))
+
+
 LABEL = "maliyet-adaylari"
 TITLE = "Maliyet verisi adayları: editör onayı bekliyor"
 
@@ -806,6 +875,31 @@ def render(report, limit=40):
             lines.append(f"| {', '.join(v['products'])} | {v['item']} | {v['period']} ({v.get('vintage', '?')}) | {v['value']} | {v['unit']} | "
                          f"{v.get('region')} | {str(v.get('method', 'belirtilmedi'))[:60].replace('|', '/')} | "
                          f"[{v.get('record', 'kaynak')[:80].replace('|', '/')}]({v['source']}) |")
+    presence = report.get("table_presence") or []
+    if presence:
+        lines += ["", "**Ürün raporlarında maliyet tablosu** (\"maliyet tablosu yok\" geçerli sonuçtur, hata değildir):", "",
+                  "| Ürün | Belge | Maliyet tablosu |", "|---|---|---|"]
+        for t in presence:
+            lines.append(f"| {', '.join(t['products'])} | [{urllib.parse.unquote(t['document'])[-70:].replace('|', '/')}]({t['document']}) | "
+                         f"{t['cost_table']} |")
+    ready = [v for v in report["values"] if v["item"] not in NOT_COST and _turkish(v) and v.get("vintage") == "güncel"]
+    ready += [v for v in report["values"] if v["item"] not in NOT_COST and _turkish(v) and v.get("vintage") != "güncel"]
+    shown = 0
+    for v in ready:
+        if shown >= 15:
+            break
+        product = v["products"][0]
+        line = knowledge_line(v, product)
+        if shown == 0:
+            lines += ["", "### Onay için hazır satırlar (Türkiye; önce güncel)", "",
+                      "Onaylamadan eklemeyin. Kaynağı açıp belgedeki satırı kontrol edin; doğruysa JSON satırını "
+                      "`config/knowledge_entries.json` içindeki `entries` listesine PR ile ekleyin.", ""]
+        lines += [f"<details><summary>{product} · {v['item']} · {v['period']} · {v['value']} {v['unit']} · {v.get('region')}</summary>", "",
+                  f"- Kaynak: {v['source']}", f"- Belgedeki satır: {str(v.get('record', ''))[:200]}",
+                  f"- Yöntem: {v.get('method', 'belirtilmedi')}", ""]
+        lines += (["```json", line, "```"] if line else ["Para birimi birimden çıkarılamadı ya da kayıt doğrulamadan geçmedi; JSON üretilmedi."])
+        lines += ["", "</details>"]
+        shown += 1
     return "\n".join(lines) + "\n", bool(vals) or any(s["errors"] for s in report["sources"])
 
 

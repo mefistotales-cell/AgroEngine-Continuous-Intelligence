@@ -58,3 +58,22 @@ def test_measure_counts_only_verified(tmp_path):
     rep = tp.record(tmp_path / "a.duckdb", tmp_path / "p.json", today=date(2026, 12, 8))
     assert json.loads((tmp_path / "p.json").read_text())["metrics"]["verified_records"] == 2
     assert "| Doğrulanmış benzersiz bilgi kaydı |" in tp.render(rep)
+
+
+def test_cost_products_split_candidate_approved_historical(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app.cost_discovery import DDL as CDDL
+    db = duckdb.connect(str(tmp_path / "c.duckdb"))
+    db.execute(CDDL)
+    ins = ("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, record, status, "
+           "first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    rows = [("https://a/1", "wheat", "total_cost", "2026", "aday"), ("https://a/2", "maize", "total_cost", "2025", "onaylı"),
+            ("https://a/3", "cotton", "price", "2026", "aday"),  # fiyat maliyet sayılmaz
+            ("https://a/4", "barley", "total_cost", "2019", "aday"),  # yalnız tarihsel
+            ("https://a/5", "soy", "total_cost", "2026", "reddedildi")]
+    for src, prod, item, period, st in rows:
+        db.execute(ins, [src, "TEPGE", "Türkiye", prod, item, "m", period, "9", "TL/kg", "r", st, "t", "t"])
+    m = tp.measure(db, date(2026, 12, 8))["metrics"]
+    assert m["cost_products"] == 2 and m["cost_products_candidate"] == 1 and m["cost_products_approved"] == 1
+    assert m["cost_products_historical"] == 1
+    db.close()

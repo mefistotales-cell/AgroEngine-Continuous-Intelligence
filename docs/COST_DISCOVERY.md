@@ -54,3 +54,18 @@
 **Erişim ve çıkarım ayrı ölçülür:** Raporda her kaynak için `access` (denenen/başarılı istek: kaynak sayfası + belgeler) ve `extraction` (okunan belge / değer bulunan belge / değer sayısı); toplamda `access_rate` ve `extraction_rate`. Bir sayfanın açılması, içinden değer çıktığı anlamına gelmez; ikisi ayrı raporlanır.
 
 **Ortak hazine:** Bilimsel motor (makale künyeleri, `knowledge_entries`) ve ekonomik motor (aday ve onaylı maliyetler) aynı `research.duckdb` üzerinden `economics_evidence`'ta birleşir. Ücretli servis yoktur; canlı siteye yazılmaz; pilot iş akışları değişmez.
+
+**İlk main sonucu hazinede (8 Aralık, run 47985788524):** 23 belge okundu, 15'inde değer bulundu; 2.539 aday değer çıktı. `data` dalına "PDF tables and cost discovery 47985788524" commit'iyle yazıldı (6816f3c): `cost_observations` 2.528 satır (aynı anahtarlı tekrarlar birleşir), PDF doğrulamaları 5 satır. Değerlerin çoğu USDA ERS tarihsel serisi (2.243); Türkiye kaynaklarından TEPGE 26, USK 17, DergiPark 79, TEPGE ürün raporları 12. Keşif tek başına 52 dakika sürdü.
+
+**İşler ayrıldı (`pdf-tables.yml`):** PDF tabloları (`extract`) ve maliyet keşfi (`cost-discovery`) ayrı işlerdir, her biri en çok 45 dakika; maliyet keşfinin süre bütçesi 35 dakikadır ve her 5 belgede ara kayıt yazılır. Elle çalıştırmada `job` girdisi `all`, `pdf` ya da `cost` seçer. `persist` işi biri başarısız ya da zaman aşımına uğrasa da elde edilen dosyayı hazineye yazar; dosya yoksa atlar. Eşzamanlılık grubu dal başınadır, PR çalışmaları main'i bekletmez.
+
+**Çukurova önceliği:** Adana, Mersin ve Hatay il müdürlükleri her çalışmada okunur (`priority`); diğer iller sırayla. DergiPark sorgularına "Adana", "Çukurova" ve "Tarsus" eklendi.
+
+**TEPGE Tarım Ürünleri Piyasaları raporları (Menu/27):** mısır, pamuk, soya, ayçiçeği, süt ve arpa raporları okunur ve her rapor için ürün bazında maliyet tablosu olup olmadığı kaydedilir (`table_presence`). "Maliyet tablosu yok" geçerli sonuçtur, hata sayılmaz, değer uydurulmaz; editör issue'sunda ayrı tabloda görünür.
+
+**Birlik ve oda açıklamaları:** HTML adaptörü yalnız "maliyet" geçen cümledeki TL tutarını, cümlede birimi (dekar, kg, litre, ton) ve yılı varsa alır; birimsiz tutar alınmaz. Kalem, tutarın geçtiği cümle parçasından okunur ("dekar" içindeki "kar" artık kâr sayılmaz). Yöntem kaynaktan yazılır: "birlik/oda hesabı, resmî değil", durum aday. Adana Çiftçiler Birliği'nin 2026 buğday maliyet açıklaması, birliğin resmî sitesi doğrulanamadığı için Bloomberg HT haber aktarımından okunur (yöntem notunda yazılı). Adana ve Mersin ziraat odalarının resmî web adresleri doğrulanamadı; adres tahmin edilmez, editör adres verince aynı adaptörle eklenir.
+
+**Fiyat ve endeks maliyet değildir:** FAOSTAT üretici (çiftçi satış) fiyatı `app/comparison/faostat.py` içinde ayrı `producer_prices` anahtarında, "fiyat" etiketiyle ve "FAO. <yıl>. FAOSTAT: Agricultural producer prices. Accessed on <tarih>. URL Licence: CC-BY-4.0" atfıyla tutulur. TÜİK Tarım-GFE yalnız endeks serisi olarak (`input_price_index`, birim "endeks") alınır; TL tutarı alınmaz, maliyet güncelleme çarpanıdır. Fiyat, verim, destek, parite, endeks ve net getiri maliyet ürün sayısına girmez.
+
+**Editör akışı:** "Maliyet verisi adayları" issue'sunda Türkiye adayları (önce güncel) için kaynak bağlantısı, belgedeki satır, yöntem ve `config/knowledge_entries.json` biçiminde hazır `production_cost` JSON satırı bulunur. Satır yalnız para birimi birimden çıkarılabiliyor ve kayıt doğrulamasından geçiyorsa üretilir. Onaylamadan eklenmez.
+
