@@ -104,3 +104,5 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 `app/target_progress.py`: Vizyon hedeflerinin günlük ölçümü (`config/targets.json`): aday/künye/doğrulandı/editör onaylı ayrı sayım; doğrulanmış benzersiz kayıt, aktif kaynak, yayın, maliyet ürün/il, döngü başarısı, sözleşme, dönem-birim, mükerrer oranı; server-sync içinde data dalına (`docs/TARGET_TRACKING.md`).
 
 `app/comparison/match.py` ürün sözlüğü: maliyet kaynaklarındaki 9 ürün eklendi (nohut, mercimek, kuru fasulye, kuru soğan, yaş çay, fındık, kayısı, şeker pancarı, yulaf); belirsiz sözcükler (dere anlamında "çay", "Fındıklı", taze fasulye) testle dışlanır.
+
+`.github/workflows/source-intake.yml` PR kontrolü (`intake`): ağsız; şema, kategori sınıflandırıcı, kaynak/içerik okuma testleri ve sabit RSS ile duman testi (`tests/test_intake_smoke.py`, `tests/test_workflows.py`). Canlı okuma ve hazine yazımı yalnız push/schedule/workflow_dispatch'te; main push'u yalnız kaynak okumayı etkileyen dosyalarla tetiklenir.
