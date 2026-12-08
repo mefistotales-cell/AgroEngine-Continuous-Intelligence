@@ -14,6 +14,7 @@ on:
       - 'app/comparison/store.py'
       - 'app/cross_verify.py'
       - 'app/consistency.py'
+      - 'app/tuik_sdmx.py'
       - 'config/consistency_checks.json'
       - 'app/official_tables.py'
       - 'datasets/official/medas_il.csv.gz'
@@ -115,6 +116,7 @@ jobs:
           python -m app.consistency run --archive memory-data/archive/research.duckdb
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
           test "$(stat -c%s memory-data/archive/consistency.duckdb)" -le 90000000
+          if [ -f memory-data/archive/tuik.duckdb ]; then test "$(stat -c%s memory-data/archive/tuik.duckdb)" -le 90000000; fi
           python -m app.feasibility --assumptions config/scenario_assumptions.json \
               --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \
@@ -130,7 +132,7 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          for f in archive/research.duckdb archive/consistency.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in archive/research.duckdb archive/consistency.duckdb archive/tuik.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Server sync ${GITHUB_RUN_ID}"
           timeout 90s git push origin HEAD:refs/heads/data
@@ -140,4 +142,8 @@ jobs:
           if [ -f archive/consistency.duckdb ]; then
             git show FETCH_HEAD:archive/consistency.duckdb > ../remote-consistency.duckdb
             cmp archive/consistency.duckdb ../remote-consistency.duckdb
+          fi
+          if [ -f archive/tuik.duckdb ]; then
+            git show FETCH_HEAD:archive/tuik.duckdb > ../remote-tuik.duckdb
+            cmp archive/tuik.duckdb ../remote-tuik.duckdb
           fi
