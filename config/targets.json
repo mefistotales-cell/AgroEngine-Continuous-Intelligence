@@ -1,5 +1,5 @@
 {
-  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × ilk 20 ürün × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz.",
+  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz.",
   "start": "2026-12-07",
   "milestones": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "a1_cell_coverage_pct",
-      "name": "A1 kapsam: 81 il × ilk 20 ürün × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
+      "name": "A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
       "kind": "percent_min",
       "targets": {
         "2027-01-07": 100
@@ -56,7 +56,7 @@
     },
     {
       "id": "a1_product_coverage_pct",
-      "name": "A1 kapsam: 20 ürünün tam kapsanan yüzdesi",
+      "name": "A1 kapsam: 23 ürünün tam kapsanan yüzdesi",
       "kind": "percent_min",
       "targets": {
         "2027-01-07": 100
