@@ -379,3 +379,18 @@ def test_fingerprint_unchanged_without_corrections():
     b = brief(card(gap, {"target": TARGET}), gap)
     basis = {k: b.get(k) for k in ("facts", "recommendation", "required_sources", "seo_phrase", "outline")}
     assert fingerprint(b) == hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def test_turkish_and_english_number_formats_are_same_value():
+    """8 Aralık: brifte 3482 ve 3691,7; taslakta '3.482' ve '3.691,7' yazıldı, kaynaksız sayıldı (9 deneme)."""
+    from app.comparison.draft import check_draft, forms
+    assert forms("3.482") == {"3482", "3.482"} and forms("3.691,7") == {"3691.7"} and forms("1,432.52") == {"1432.52"}
+    assert forms("3,5") == {"3.5"} and forms("12.000.000") == {"12000000"}
+    gap = indicator_gap()
+    b = brief(card(gap), gap)
+    ev = evidence(urls=gap["evidence"], text="Adana'da sulu buğday 3482 kg/ha; İtalya 3691,7 kg/ha; maliyet 1432.52 TL/da.")
+    body = body_for(b["outline"], "\nBu kanıt için yeterli kanıt yok.\nAdana 3.482 kg/ha, İtalya 3.691,7 kg/ha [1]. Maliyet 1.432,52 TL/da [1].")
+    ok = {"seo_title": b["seo_required"] + " neden geride", "draft": body}
+    assert not [p for p in check_draft(ok, b, ev) if p.startswith("Kaynaksız")]
+    bad = dict(ok, draft=body + "\nVerim 987.654 kg/ha olur [1].")  # kaynakta yok: biçim değişikliği kaynak yaratmaz
+    assert any(p.startswith("Kaynaksız sayı: 987.654") for p in check_draft(bad, b, ev))
