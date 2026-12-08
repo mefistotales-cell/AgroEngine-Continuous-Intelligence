@@ -24,6 +24,8 @@ Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber 
 
 **Hız:** Sayısal hedeflerde başlangıçtan (7 Aralık 2026) kilometre taşına doğrusal beklenen değer hesaplanır; altındaysa "geride". Hedefler ilk 30 günlük ölçümle editör kararıyla gözden geçirilir; gerekçesiz değiştirilmez.
 
-**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde), örneklem doğruluğu. Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde). Gerçekleşmeyen hedef tamamlanmış gösterilmez.
 
 **Karşılaştırma tablosu (`app/comparison/store.py`):** Kaynak okuma eksik kaydını (`gaps-registry.json`) her çalışmada yeniden yazdığı için geçmiş durumlar kayboluyordu. Her karşılaştırma artık `comparisons` tablosunda sürümlü tutulur: değerler, durum, güven, kanıt değişirse yeni sürüm eklenir, eskisi silinmez. Yalnızca son görülme tarihi ve olası Türkiye karşılıkları değiştiğinde yeni sürüm açılmaz. `server-sync` içinde çalışır.
+
+**Editör örneklem denetimi (`app/sample_audit.py`):** Her ISO haftası hazineden tabakalı, haftaya bağlı belirlenimci 20 kayıt seçilir (çapraz doğrulanmış değer, PDF doğrulaması, maliyet adayı, bilimsel künye, Türkiye–dünya karşılaştırması). `ornekleme-denetimi` etiketli bir issue açılır: her kayıt için iddia, kaynak bağlantısı, **Doğru / Yanlış** kutuları. Editör işaretleyip kapatınca kararlar `audit_results` tablosuna yazılır. Doğruluk = doğru / (doğru + yanlış); boş ya da iki kutusu işaretli kayıt sayılmaz. Hedef ≥ %98. `server-sync` içinde çalışır; issue yazma dışında dışarıya yazmaz.

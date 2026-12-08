@@ -140,6 +140,14 @@
       "targets": {
         "2027-01-07": 2
       }
+    },
+    {
+      "id": "accuracy_sample",
+      "name": "Örneklem denetiminde doğruluk (editör kararı)",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 98
+      }
     }
   ],
   "not_measured": [
@@ -157,11 +165,6 @@
       "id": "backup_success",
       "name": "Haftalık yedekleme başarısı",
       "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
-    },
-    {
-      "id": "accuracy_sample",
-      "name": "Örneklem denetiminde doğruluk",
-      "reason": "Editör örneklem denetimi süreci henüz kurulmadı."
     }
   ]
 }
