@@ -254,6 +254,19 @@ status() {
   fi
 }
 
+probe_tuik() {
+  # Salt okur erişim denemesi: sunucudan TÜİK'e (data.tuik.gov.tr) robots.txt ve kategori sayfası; hiçbir şey yazılmaz.
+  say "TÜİK erişim denemesi (salt okur)"
+  ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
+  for u in https://data.tuik.gov.tr/robots.txt "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111"; do
+    out=$(curl -sS -A "$ua" -o /tmp/tuik-probe.body -w '%{http_code} %{time_total}s %{size_download}B' --max-time 30 "$u" 2>&1) || true
+    echo "$u -> $out"
+    head -c 600 /tmp/tuik-probe.body 2>/dev/null | tr -s '\n' ' ' ; echo
+  done
+  grep -oiE 'href="[^"]*Bitkisel[^"]*"' /tmp/tuik-probe.body 2>/dev/null | head -5 || true
+  rm -f /tmp/tuik-probe.body
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -262,5 +275,6 @@ case "$STEP" in
   deploy) deploy ;;
   services) services ;;
   status) status ;;
+  probe-tuik) probe_tuik ;;
   *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac
