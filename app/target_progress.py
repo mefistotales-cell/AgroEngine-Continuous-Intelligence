@@ -164,11 +164,13 @@ def measure(db, today=None):
     if "regional_statistics" in names:
         m["regional_statistics"] = dict(db.execute("SELECT province, count(*) FROM regional_statistics GROUP BY province "
                                                    "ORDER BY province").fetchall())
-    m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = 0
+    m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = m["cross_incomparable"] = 0
     if "cross_verifications" in names:
         counts = {s: 0 for s in STATUSES}
-        # Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK) ayrı durumdur; doğrulanmış sayısına girmez.
+        # Aktarım tutarlılığı yalnız bağımsız köken yokken sayılır; doğrulanmış sayısına girmez.
+        # Karşılaştırılamaz (tanım farkı) ne doğrulanmışa ne çelişkiliye girer.
         m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'aktarım tutarlılığı'").fetchone()[0]
+        m["cross_incomparable"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'karşılaştırılamaz (tanım farkı)'").fetchone()[0]
         for domain, metric, subject, region, period, unit, st in db.execute(
                 "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
             if st == "doğrulandı":
@@ -231,7 +233,8 @@ def measure(db, today=None):
 def _factory(db, names, m, today):
     """Doğrulama fabrikası (editör kararı, 8 Aralık 2026): A türü sayısal resmî veri iki hedefle, B türü taslaklar
     haftalık kaliteyle ölçülür. Üç sayı ayrı: A2 doğrulandı (bağımsız iki köken), A1 kaynakla eşleşti ve tutarlı,
-    aktarım tutarlılığı (hiçbir hedefe sayılmaz)."""
+    aktarım tutarlılığı yalnız bağımsız köken yokken (hiçbir hedefe sayılmaz). Bağımsız köken toleransın dışındaysa
+    çelişkilidir. Tanım farkı (hasat alanı serisi yok) doğrulanmış sayılmaz."""
     m["a2_independent_verified"] = (db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı'").fetchone()[0]
                                     if "cross_verifications" in names else 0)
     m["a1_consistent_records"] = None  # bilgi amaçlı; A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026)
@@ -342,7 +345,8 @@ def render(rep):
                 f"23 ürünün %{rep['metrics']['a1_product_coverage_pct']}'i tam kapsandı"
                 if rep['metrics'].get('a1_cell_coverage_pct') is not None else "henüz ölçülmedi")
              + f"; kayıt sayısı (bilgi, hedef değil): {rep['metrics'].get('a1_consistent_records') if rep['metrics'].get('a1_consistent_records') is not None else '—'}",
-             f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; hiçbir hedefe sayılmaz): {rep['metrics'].get('cross_transfer', 0)}",
+             f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): "
+             f"{rep['metrics'].get('cross_transfer', 0)}",
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('a1_review') or {}).items()) or "yok"),
              f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
@@ -353,7 +357,10 @@ def render(rep):
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('regional_statistics') or {}).items()) or "henüz yok"),
              "TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('tuik_series') or {}).items()) or "henüz yok"),
-             f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}",
+             f"Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): "
+             f"{rep['metrics'].get('conflicts', 0)}",
+             f"Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): "
+             f"{rep['metrics'].get('cross_incomparable', 0)}",
              f"Güncel maliyet verisi olan ürün: aday {rep['metrics'].get('cost_products_candidate', 0)}, editör onaylı "
              f"{rep['metrics'].get('cost_products_approved', 0)}; yalnız tarihsel verisi olan ürün: "
              f"{rep['metrics'].get('cost_products_historical', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)", "",
