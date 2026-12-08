@@ -255,19 +255,24 @@ status() {
 }
 
 probe_tuik() {
-  # Salt okur erişim denemesi: sunucudan TÜİK veri portalına; yönlendirmeler izlenir, hiçbir şey yazılmaz.
+  # Salt okur erişim denemesi: TÜİK veri portalı (robots.txt herkese izin verir). Site haritası ve uygulama
+  # betiğinden veri dosyası/API adresleri aranır; hiçbir şey yazılmaz.
   say "TÜİK erişim denemesi (salt okur)"
   ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
-  for u in https://veriportali.tuik.gov.tr/robots.txt https://veriportali.tuik.gov.tr/ \
-           "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111"; do
-    out=$(curl -sS -L --max-redirs 5 -A "$ua" -D /tmp/tuik-probe.head -o /tmp/tuik-probe.body \
-          -w '%{http_code} -> %{url_effective} %{time_total}s %{size_download}B' --max-time 30 "$u" 2>&1) || true
-    echo "$u : $out"
-    grep -i '^location:' /tmp/tuik-probe.head 2>/dev/null | head -3 || true
-    case "$u" in *robots.txt) cat /tmp/tuik-probe.body 2>/dev/null || true; echo ;; *) head -c 400 /tmp/tuik-probe.body 2>/dev/null | tr -s '\n\r' '  ' || true; echo ;; esac
-    grep -oiE 'href="[^"]*(xls|xlsx|csv|Bitkisel|bitkisel|tarim|Tarim)[^"]*"' /tmp/tuik-probe.body 2>/dev/null | sort -u | head -15 || true
+  base=https://veriportali.tuik.gov.tr
+  t=$(mktemp -d)
+  curl -sS -L -A "$ua" --max-time 40 "$base/sitemap.xml" -o "$t/sm.xml" -w 'sitemap %{http_code} %{size_download}B\n' || true
+  echo "sitemap url sayısı: $(grep -o '<loc>' "$t/sm.xml" 2>/dev/null | wc -l)"
+  grep -oE '<loc>[^<]*</loc>' "$t/sm.xml" 2>/dev/null | grep -iE 'bitkisel|tarim|tar%C4%B1m|uretim|üretim' | head -25 || true
+  grep -oE '<loc>[^<]*</loc>' "$t/sm.xml" 2>/dev/null | head -8 || true
+  curl -sS -L -A "$ua" --max-time 30 "$base/" -o "$t/index.html" || true
+  for js in $(grep -oE '(src|href)="[^"]+\.js"' "$t/index.html" | sed -E 's/.*="([^"]+)"/\1/' | head -5); do
+    case "$js" in http*) u="$js" ;; *) u="$base$js" ;; esac
+    curl -sS -L -A "$ua" --max-time 40 "$u" -o "$t/app.js" -w "js $u %{http_code} %{size_download}B\n" || true
+    grep -oE '"(https?://[^"]*|/api[^"]*|/Api[^"]*)"' "$t/app.js" 2>/dev/null | sort -u | grep -viE 'google|plausible|w3\.org|github|facebook|twitter|youtube|linkedin|instagram' | head -40 || true
+    grep -oiE '[a-z/]*(xlsx|csv|excel|download|indir)[a-z/]*' "$t/app.js" 2>/dev/null | sort -u | head -20 || true
   done
-  rm -f /tmp/tuik-probe.body /tmp/tuik-probe.head
+  rm -rf "$t"
 }
 
 case "$STEP" in
