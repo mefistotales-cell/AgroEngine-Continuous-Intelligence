@@ -1102,14 +1102,140 @@
       ],
       "evidence": [
         "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2025-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Bu%C4%9Fday%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2025.pdf",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2022",
-        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2023"
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=15&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=15&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=15&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=15&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=15&year=2014"
       ],
       "evidence_publishers": [
         "fao.org",
@@ -1450,13 +1576,129 @@
       ],
       "evidence": [
         "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2024-Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2024-v5.pdf",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=106&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=56&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=56&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=56&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=56&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=84&item=56&year=2023"
       ],
@@ -2937,7 +3179,21 @@
         "citrus"
       ],
       "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2012",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=490&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=490&year=2012",
         "https://www.fao.org/faostat/en/#data/QCL?area=84&item=490&year=2022"
       ],
       "evidence_publishers": [
@@ -3025,10 +3281,62 @@
         "watermelon"
       ],
       "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=567&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=567&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=567&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=567&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=567&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=567&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=567&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=567&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2018",
         "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2022",
-        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2023"
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=567&year=2024"
       ],
       "evidence_publishers": [
         "fao.org"
@@ -3334,6 +3642,610 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "67085faaa72f7309",
+      "agrovoc": [
+        "c_aad037e4"
+      ],
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (ayçiçeği, 2024): Türkiye 2260.5 kg/ha; İtalya 2605.8 kg/ha; Türkiye ayrıca Mısır ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "sunflower"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=267&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2011"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "bağımsız değil: Türkiye değerinin tüm kaynakları TÜİK kökenli; ikinci kaynak yalnızca aktarımı doğrular",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-13.25120884181441399953948883",
+      "comparison_world_region": "İtalya",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2024",
+      "turkey_value": "2260.5",
+      "world_value": "2605.8",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "turkey_value_check": "ikinci kaynak yok",
+      "turkey_primary_sources": [
+        "TÜİK"
+      ],
+      "primary_sources": [
+        "Agreste / INSEE",
+        "CAPMAS / Mısır Tarım Bakanlığı",
+        "ISTAT",
+        "TÜİK",
+        "USDA NASS"
+      ],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2024",
+          "world_value": "2605.8",
+          "turkey_value": "2260.5",
+          "unit": "kg/ha",
+          "percent_difference": "-13.25120884181441399953948883",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2024"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2024",
+          "world_value": "3085.2",
+          "turkey_value": "2260.5",
+          "unit": "kg/ha",
+          "percent_difference": "-26.73084402956048230260598989",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2024"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2023",
+          "world_value": "3327.4",
+          "turkey_value": "2307.4",
+          "unit": "kg/ha",
+          "percent_difference": "-30.65456512592414497806094849",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2023"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2017",
+          "world_value": "2905.1",
+          "turkey_value": "2520.3",
+          "unit": "kg/ha",
+          "percent_difference": "-13.24567140545936456576365702",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2017"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2016",
+          "world_value": "2961.9",
+          "turkey_value": "2325.9",
+          "unit": "kg/ha",
+          "percent_difference": "-21.47270333232046996860123569",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2016"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2015",
+          "world_value": "3375.1",
+          "turkey_value": "2453",
+          "unit": "kg/ha",
+          "percent_difference": "-27.32067198008947883025688128",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2015"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2014",
+          "world_value": "3146.2",
+          "turkey_value": "2507",
+          "unit": "kg/ha",
+          "percent_difference": "-20.31657237302142266861610832",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2014"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2013",
+          "world_value": "2988.6",
+          "turkey_value": "2498.1",
+          "unit": "kg/ha",
+          "percent_difference": "-16.41236699457940172656093154",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2013"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2012",
+          "world_value": "2689.8",
+          "turkey_value": "2265.9",
+          "unit": "kg/ha",
+          "percent_difference": "-15.75953602498327013160829801",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2012"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2011",
+          "world_value": "2324.2",
+          "turkey_value": "2036.3",
+          "unit": "kg/ha",
+          "percent_difference": "-12.38705791239996557955425523",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2011"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2011",
+          "world_value": "2508.2",
+          "turkey_value": "2036.3",
+          "unit": "kg/ha",
+          "percent_difference": "-18.81428913164819392392951120",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2011"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2011",
+          "world_value": "2539",
+          "turkey_value": "2036.3",
+          "unit": "kg/ha",
+          "percent_difference": "-19.79913351713272942103190232",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2011"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2010",
+          "world_value": "2515.8",
+          "turkey_value": "2058.2",
+          "unit": "kg/ha",
+          "percent_difference": "-18.18904523412035932904046427",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2010"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2010",
+          "world_value": "2361.2",
+          "turkey_value": "2058.2",
+          "unit": "kg/ha",
+          "percent_difference": "-12.83245807216669490089784855",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2010"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2009",
+          "world_value": "2263.3",
+          "turkey_value": "1810.2",
+          "unit": "kg/ha",
+          "percent_difference": "-20.01944063977378164626872266",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2009"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2009",
+          "world_value": "2407.6",
+          "turkey_value": "1810.2",
+          "unit": "kg/ha",
+          "percent_difference": "-24.81309187572686492772885861",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2009"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2009",
+          "world_value": "2373.1",
+          "turkey_value": "1810.2",
+          "unit": "kg/ha",
+          "percent_difference": "-23.72002865450254940794741056",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2009"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2008",
+          "world_value": "2279.2",
+          "turkey_value": "1716.4",
+          "unit": "kg/ha",
+          "percent_difference": "-24.69287469287469287469287469",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2008"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2008",
+          "world_value": "2544.8",
+          "turkey_value": "1716.4",
+          "unit": "kg/ha",
+          "percent_difference": "-32.55265639735932096824897831",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2008"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2008",
+          "world_value": "2538",
+          "turkey_value": "1716.4",
+          "unit": "kg/ha",
+          "percent_difference": "-32.37194641449960598896769110",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2008"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2007",
+          "world_value": "2207.6",
+          "turkey_value": "1547.3",
+          "unit": "kg/ha",
+          "percent_difference": "-29.91030983873890197499547019",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2007"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2007",
+          "world_value": "2456.3",
+          "turkey_value": "1547.3",
+          "unit": "kg/ha",
+          "percent_difference": "-37.00688026706835484264951350",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2007"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2007",
+          "world_value": "2524.1",
+          "turkey_value": "1547.3",
+          "unit": "kg/ha",
+          "percent_difference": "-38.69894219721881066518759162",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2007"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2006",
+          "world_value": "2130.8",
+          "turkey_value": "1910.3",
+          "unit": "kg/ha",
+          "percent_difference": "-10.34822601839684625492772668",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2006"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2006",
+          "world_value": "2424.7",
+          "turkey_value": "1910.3",
+          "unit": "kg/ha",
+          "percent_difference": "-21.21499566956736915907122531",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2006"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2006",
+          "world_value": "2232.7",
+          "turkey_value": "1910.3",
+          "unit": "kg/ha",
+          "percent_difference": "-14.43991579701706454069064362",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2006"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2005",
+          "world_value": "2228",
+          "turkey_value": "1723.8",
+          "unit": "kg/ha",
+          "percent_difference": "-22.63016157989228007181328546",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2005"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2005",
+          "world_value": "2340.1",
+          "turkey_value": "1723.8",
+          "unit": "kg/ha",
+          "percent_difference": "-26.33648134695098500064099825",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2005"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2005",
+          "world_value": "2337.6",
+          "turkey_value": "1723.8",
+          "unit": "kg/ha",
+          "percent_difference": "-26.25770020533880903490759754",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2005"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2004",
+          "world_value": "2209.9",
+          "turkey_value": "1641.4",
+          "unit": "kg/ha",
+          "percent_difference": "-25.72514593420516765464500656",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2004"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2004",
+          "world_value": "2351.6",
+          "turkey_value": "1641.4",
+          "unit": "kg/ha",
+          "percent_difference": "-30.20071440721211090321483245",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2004"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2004",
+          "world_value": "2366.3",
+          "turkey_value": "1641.4",
+          "unit": "kg/ha",
+          "percent_difference": "-30.63432362760427671892828466",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2004"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2003",
+          "world_value": "2337.5",
+          "turkey_value": "1475.2",
+          "unit": "kg/ha",
+          "percent_difference": "-36.88983957219251336898395722",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2003"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2003",
+          "world_value": "2176.8",
+          "turkey_value": "1475.2",
+          "unit": "kg/ha",
+          "percent_difference": "-32.23079750091877986034546123",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2003"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2002",
+          "world_value": "2100.4",
+          "turkey_value": "1551.4",
+          "unit": "kg/ha",
+          "percent_difference": "-26.13787849933346029327747096",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2002"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2002",
+          "world_value": "2258",
+          "turkey_value": "1551.4",
+          "unit": "kg/ha",
+          "percent_difference": "-31.29317980513728963684676705",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2002"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2002",
+          "world_value": "2430.5",
+          "turkey_value": "1551.4",
+          "unit": "kg/ha",
+          "percent_difference": "-36.16951244599876568607282452",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2002"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2001",
+          "world_value": "1973.2",
+          "turkey_value": "1276.5",
+          "unit": "kg/ha",
+          "percent_difference": "-35.30812892763024528684370566",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=267&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2001"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2001",
+          "world_value": "2279.6",
+          "turkey_value": "1276.5",
+          "unit": "kg/ha",
+          "percent_difference": "-44.00333391823126864362168802",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=267&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2001"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2001",
+          "world_value": "2238.7",
+          "turkey_value": "1276.5",
+          "unit": "kg/ha",
+          "percent_difference": "-42.98030106758386563630678519",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=267&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2001"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2001",
+          "world_value": "1499.8",
+          "turkey_value": "1276.5",
+          "unit": "kg/ha",
+          "percent_difference": "-14.88865182024269902653687158",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=267&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=267&year=2001"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
       "id": "89130a75b336f17b",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -3377,12 +4289,100 @@
         "tomato"
       ],
       "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=388&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=388&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=388&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=388&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=388&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2022",
-        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2023"
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=388&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=388&year=2001"
       ],
       "evidence_publishers": [
         "fao.org"
@@ -3531,6 +4531,317 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b79c39f020e0ff61",
+      "agrovoc": [
+        "c_11368"
+      ],
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (yer fıstığı, 2021): Türkiye 4043 kg/ha; ABD 4634.4 kg/ha",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "peanut"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=242&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=242&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=242&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2012"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "bağımsız değil: Türkiye değerinin tüm kaynakları TÜİK kökenli; ikinci kaynak yalnızca aktarımı doğrular",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-12.76109097186259278439495943",
+      "comparison_world_region": "ABD",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2021",
+      "turkey_value": "4043",
+      "world_value": "4634.4",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "turkey_value_check": "ikinci kaynak yok",
+      "turkey_primary_sources": [
+        "TÜİK"
+      ],
+      "primary_sources": [
+        "CAPMAS / Mısır Tarım Bakanlığı",
+        "ELSTAT",
+        "INE / MAPA (İspanya)",
+        "TÜİK",
+        "USDA NASS"
+      ],
+      "comparisons": [
+        {
+          "region": "ABD",
+          "period": "2021",
+          "world_value": "4634.4",
+          "turkey_value": "4043",
+          "unit": "kg/ha",
+          "percent_difference": "-12.76109097186259278439495943",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2021"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2018",
+          "world_value": "4484.9",
+          "turkey_value": "3924.9",
+          "unit": "kg/ha",
+          "percent_difference": "-12.48634306227563602309973467",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2018"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2017",
+          "world_value": "4491.6",
+          "turkey_value": "3941.1",
+          "unit": "kg/ha",
+          "percent_difference": "-12.25621159497729094309377505",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2017"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2015",
+          "world_value": "4442.3",
+          "turkey_value": "3905.9",
+          "unit": "kg/ha",
+          "percent_difference": "-12.07482610359498458005987889",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2015"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2014",
+          "world_value": "4397.5",
+          "turkey_value": "3708.7",
+          "unit": "kg/ha",
+          "percent_difference": "-15.66344513928368391131324616",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2014"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2013",
+          "world_value": "4484.6",
+          "turkey_value": "3568.6",
+          "unit": "kg/ha",
+          "percent_difference": "-20.42545600499487133746599474",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2013"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2012",
+          "world_value": "3690.1",
+          "turkey_value": "3301",
+          "unit": "kg/ha",
+          "percent_difference": "-10.54442969025229668572667407",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2012"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2012",
+          "world_value": "4719.5",
+          "turkey_value": "3301",
+          "unit": "kg/ha",
+          "percent_difference": "-30.05615001589151393156054667",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2012"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2008",
+          "world_value": "3839.6",
+          "turkey_value": "3434.3",
+          "unit": "kg/ha",
+          "percent_difference": "-10.55578706115220335451609543",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2008"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2004",
+          "world_value": "3542.9",
+          "turkey_value": "3076.9",
+          "unit": "kg/ha",
+          "percent_difference": "-13.15306669677382934883852211",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2004"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2004",
+          "world_value": "3447.9",
+          "turkey_value": "3076.9",
+          "unit": "kg/ha",
+          "percent_difference": "-10.76017285884161373589721280",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2004"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2003",
+          "world_value": "3461.5",
+          "turkey_value": "3035.7",
+          "unit": "kg/ha",
+          "percent_difference": "-12.30102556695074389715441283",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=242&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2003"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2003",
+          "world_value": "3584.5",
+          "turkey_value": "3035.7",
+          "unit": "kg/ha",
+          "percent_difference": "-15.31036406751290277584042405",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2003"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2003",
+          "world_value": "3540.4",
+          "turkey_value": "3035.7",
+          "unit": "kg/ha",
+          "percent_difference": "-14.25545136142808722178284940",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2003"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2002",
+          "world_value": "3474.2",
+          "turkey_value": "2727.3",
+          "unit": "kg/ha",
+          "percent_difference": "-21.49847446894249035749237234",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2002"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2002",
+          "world_value": "3222.2",
+          "turkey_value": "2727.3",
+          "unit": "kg/ha",
+          "percent_difference": "-15.35907144187201291043386506",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=242&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2002"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2001",
+          "world_value": "3792.2",
+          "turkey_value": "2667.2",
+          "unit": "kg/ha",
+          "percent_difference": "-29.66615684826749644006117821",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=242&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2001"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2001",
+          "world_value": "3237.2",
+          "turkey_value": "2667.2",
+          "unit": "kg/ha",
+          "percent_difference": "-17.60780921784258000741381441",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=242&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2001"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2001",
+          "world_value": "3395.1",
+          "turkey_value": "2667.2",
+          "unit": "kg/ha",
+          "percent_difference": "-21.43972195222526582427616271",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=242&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=242&year=2001"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
     },
     {
       "id": "beca22ef33038aa3",
@@ -3773,6 +5084,83 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "f12b68b5b314e51c",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (soya, 2002): Türkiye 2941.2 kg/ha; İtalya 3861.3 kg/ha",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=236&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=236&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=236&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=236&year=2002"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "bağımsız değil: Türkiye değerinin tüm kaynakları TÜİK kökenli; ikinci kaynak yalnızca aktarımı doğrular",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-23.82876233392898764664750214",
+      "comparison_world_region": "İtalya",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2002",
+      "turkey_value": "2941.2",
+      "world_value": "3861.3",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "turkey_value_check": "ikinci kaynak yok",
+      "turkey_primary_sources": [
+        "TÜİK"
+      ],
+      "primary_sources": [
+        "ISTAT",
+        "TÜİK"
+      ],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2002",
+          "world_value": "3861.3",
+          "turkey_value": "2941.2",
+          "unit": "kg/ha",
+          "percent_difference": "-23.82876233392898764664750214",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=236&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=236&year=2002"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2001",
+          "world_value": "3812.2",
+          "turkey_value": "3306.4",
+          "unit": "kg/ha",
+          "percent_difference": "-13.26792927968102408058339017",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=236&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=236&year=2001"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
     },
     {
       "id": "fd8cbce79bcf73ac",
@@ -5182,18 +6570,150 @@
         "dairy"
       ],
       "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=882&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=882&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=882&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=882&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2022",
         "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=882&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2021",
         "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2022",
-        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2023"
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=882&year=2024"
       ],
       "evidence_publishers": [
         "fao.org"
@@ -5375,6 +6895,63 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "817c883d799aeb4e",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased? — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/s0021859622000272",
+        "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/"
+      ],
+      "evidence_publishers": [
+        "agriland.ie",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agriland.ie/farming-news/scenario-what-would-happen-to-irish-dairy-if-fertiliser-spreading-ceased/",
+      "development_title": "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Scenario: What would happen to Irish dairy if fertiliser-spreading ceased?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/s0021859622000272",
+          "url": "https://doi.org/10.1017/s0021859622000272",
+          "title": "Modelling the effects of stocking rate, soil type, agroclimate location and nitrogen input on the grass DM yield and forage self-sufficiency of Irish grass-based dairy production systems",
+          "year": 2022,
+          "venue": "The Journal of Agricultural Science",
+          "cited_by": 10,
+          "term_overlap": 4,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1AB3BD3A5B8DD3E42F33FD9FFABFCC4D/S0021859622000272a.pdf/div-class-title-modelling-the-effects-of-stocking-rate-soil-type-agroclimate-location-and-nitrogen-input-on-the-grass-dm-yield-and-forage-self-sufficiency-of-irish-grass-based-dairy-production-systems-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4292232950"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8e1aeaf9e19eeeb2",
@@ -5724,6 +7301,1475 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "c5c33a80aca28766",
+      "agrovoc": [
+        "c_823"
+      ],
+      "type": "indicator_behind",
+      "title": "Bitkisel verim (arpa, 2024): Türkiye 2536.3 kg/ha; Yunanistan 2869.2 kg/ha; Türkiye ayrıca ABD, Fransa, Mısır, İspanya, İtalya ülkelerinin gerisinde",
+      "topic": null,
+      "metric": "crop_yield",
+      "subjects": [
+        "barley"
+      ],
+      "evidence": [
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2002",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2003",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2004",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2005",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2006",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2007",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2009",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2010",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2011",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2012",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2013",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2015",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2017",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2018",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2019",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2020",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2022",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2023",
+        "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2024",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2001",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2008",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2014",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2016",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2021",
+        "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2024"
+      ],
+      "evidence_publishers": [
+        "fao.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "bağımsız değil: Türkiye değerinin tüm kaynakları TÜİK kökenli; ikinci kaynak yalnızca aktarımı doğrular",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "percent_difference": "-11.60253729262512198522236163",
+      "comparison_world_region": "Yunanistan",
+      "reference_rule": "Akdeniz ülkeleri öncelikli; en güncel dönemde Türkiye'ye en yakın olan",
+      "period": "2024",
+      "turkey_value": "2536.3",
+      "world_value": "2869.2",
+      "unit": "kg/ha",
+      "direction": "higher",
+      "turkey_corroboration": [],
+      "turkey_value_check": "ikinci kaynak yok",
+      "turkey_primary_sources": [
+        "TÜİK"
+      ],
+      "primary_sources": [
+        "Agreste / INSEE",
+        "CAPMAS / Mısır Tarım Bakanlığı",
+        "ELSTAT",
+        "INE / MAPA (İspanya)",
+        "ISTAT",
+        "TÜİK",
+        "USDA NASS"
+      ],
+      "comparisons": [
+        {
+          "region": "İtalya",
+          "period": "2024",
+          "world_value": "3842.1",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-33.98662189948205408500559590",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2024",
+          "world_value": "3286.3",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-22.82201868362596232845449289",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2024",
+          "world_value": "2869.2",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-11.60253729262512198522236163",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2024",
+          "world_value": "4090.9",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-38.00141778092840206311569581",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2024",
+          "world_value": "5346.6",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-52.56237608947742490554745072",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2024",
+          "world_value": "4127.2",
+          "turkey_value": "2536.3",
+          "unit": "kg/ha",
+          "percent_difference": "-38.54671447955030044582283388",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2024",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2024"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2023",
+          "world_value": "4112.7",
+          "turkey_value": "2806.4",
+          "unit": "kg/ha",
+          "percent_difference": "-31.76258905341989447321710798",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2023"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2023",
+          "world_value": "4096.3",
+          "turkey_value": "2806.4",
+          "unit": "kg/ha",
+          "percent_difference": "-31.48939286673339355027707932",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2023"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2023",
+          "world_value": "6688.8",
+          "turkey_value": "2806.4",
+          "unit": "kg/ha",
+          "percent_difference": "-58.04329625642865685922736515",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2023"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2023",
+          "world_value": "3896.3",
+          "turkey_value": "2806.4",
+          "unit": "kg/ha",
+          "percent_difference": "-27.97269204116726124785052486",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2023",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2023"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2022",
+          "world_value": "4323.1",
+          "turkey_value": "2665.8",
+          "unit": "kg/ha",
+          "percent_difference": "-38.33591635631838264208554047",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2022"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2022",
+          "world_value": "4176.2",
+          "turkey_value": "2665.8",
+          "unit": "kg/ha",
+          "percent_difference": "-36.16685024663569752406493942",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2022"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2022",
+          "world_value": "6046.2",
+          "turkey_value": "2665.8",
+          "unit": "kg/ha",
+          "percent_difference": "-55.90949687406966359035427210",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2022"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2022",
+          "world_value": "3858.5",
+          "turkey_value": "2665.8",
+          "unit": "kg/ha",
+          "percent_difference": "-30.91097576778540883763120384",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2022",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2022"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2021",
+          "world_value": "4337.3",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-56.99859359509372190072164711",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2021",
+          "world_value": "3688.9",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-49.44021252948033289056358264",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2021",
+          "world_value": "2928",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-36.30122950819672131147540984",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2021",
+          "world_value": "3907.8",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-52.27237832028251189927836634",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2021",
+          "world_value": "6542.7",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-71.49342014764546746755926452",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2021",
+          "world_value": "3253.7",
+          "turkey_value": "1865.1",
+          "unit": "kg/ha",
+          "percent_difference": "-42.67756707748102160617143560",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2021",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2021"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2020",
+          "world_value": "4265.8",
+          "turkey_value": "2684",
+          "unit": "kg/ha",
+          "percent_difference": "-37.08096957194430118617844250",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2020",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2020",
+          "world_value": "4170.7",
+          "turkey_value": "2684",
+          "unit": "kg/ha",
+          "percent_difference": "-35.64629438703335171553935790",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2020",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2020",
+          "world_value": "3776.8",
+          "turkey_value": "2684",
+          "unit": "kg/ha",
+          "percent_difference": "-28.93454776530396102520652404",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2020",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2020",
+          "world_value": "5205.9",
+          "turkey_value": "2684",
+          "unit": "kg/ha",
+          "percent_difference": "-48.44311262221709982904012755",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2020",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2020",
+          "world_value": "4150.8",
+          "turkey_value": "2684",
+          "unit": "kg/ha",
+          "percent_difference": "-35.33776621374192926664739327",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2020",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2020"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2019",
+          "world_value": "4227",
+          "turkey_value": "2656.5",
+          "unit": "kg/ha",
+          "percent_difference": "-37.15400993612491128459900639",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2019",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2019"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2019",
+          "world_value": "3740.6",
+          "turkey_value": "2656.5",
+          "unit": "kg/ha",
+          "percent_difference": "-28.98198150029407046997807838",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2019",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2019"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2019",
+          "world_value": "6977.4",
+          "turkey_value": "2656.5",
+          "unit": "kg/ha",
+          "percent_difference": "-61.92707885458766875913664116",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2019",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2019"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2019",
+          "world_value": "4178.5",
+          "turkey_value": "2656.5",
+          "unit": "kg/ha",
+          "percent_difference": "-36.42455426588488692114395118",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2019",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2019"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2018",
+          "world_value": "3966",
+          "turkey_value": "2691.1",
+          "unit": "kg/ha",
+          "percent_difference": "-32.14573877962682803832576904",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2018",
+          "world_value": "3718.4",
+          "turkey_value": "2691.1",
+          "unit": "kg/ha",
+          "percent_difference": "-27.62747418244406196213425129",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2018",
+          "world_value": "3659.4",
+          "turkey_value": "2691.1",
+          "unit": "kg/ha",
+          "percent_difference": "-26.46062195988413401104006121",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2018",
+          "world_value": "6246",
+          "turkey_value": "2691.1",
+          "unit": "kg/ha",
+          "percent_difference": "-56.91482548831252001280819725",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2018",
+          "world_value": "4167.4",
+          "turkey_value": "2691.1",
+          "unit": "kg/ha",
+          "percent_difference": "-35.42496520612372222488841964",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2018",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2018"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2017",
+          "world_value": "3928.9",
+          "turkey_value": "2935.9",
+          "unit": "kg/ha",
+          "percent_difference": "-25.27424979001756216752780677",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2017"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2017",
+          "world_value": "4020.6",
+          "turkey_value": "2935.9",
+          "unit": "kg/ha",
+          "percent_difference": "-26.97856041386857682932895588",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2017"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2017",
+          "world_value": "6345.2",
+          "turkey_value": "2935.9",
+          "unit": "kg/ha",
+          "percent_difference": "-53.73037886906638088633928009",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2017"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2017",
+          "world_value": "3928.3",
+          "turkey_value": "2935.9",
+          "unit": "kg/ha",
+          "percent_difference": "-25.26283634141995265127408803",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2017",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2017"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2016",
+          "world_value": "4011.4",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-38.13880440743879942164830234",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2016",
+          "world_value": "3580",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-30.68435754189944134078212291",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2016",
+          "world_value": "2879.5",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-13.82184407015106789373155062",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2016",
+          "world_value": "3966.8",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-37.44327921750529393969950590",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2016",
+          "world_value": "5444",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-54.41770756796473181484202792",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2016",
+          "world_value": "4193.1",
+          "turkey_value": "2481.5",
+          "unit": "kg/ha",
+          "percent_difference": "-40.81944146335646657604159214",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2016",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2016"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2015",
+          "world_value": "3932.3",
+          "turkey_value": "2883.2",
+          "unit": "kg/ha",
+          "percent_difference": "-26.67904279937949800371283981",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2015"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2015",
+          "world_value": "3852.4",
+          "turkey_value": "2883.2",
+          "unit": "kg/ha",
+          "percent_difference": "-25.15834285120963555186377323",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2015"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2015",
+          "world_value": "7123.7",
+          "turkey_value": "2883.2",
+          "unit": "kg/ha",
+          "percent_difference": "-59.52665047657818268596375479",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2015"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2015",
+          "world_value": "3708.3",
+          "turkey_value": "2883.2",
+          "unit": "kg/ha",
+          "percent_difference": "-22.25008764123722460426610576",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2015",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2015"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2014",
+          "world_value": "3637.4",
+          "turkey_value": "2317.1",
+          "unit": "kg/ha",
+          "percent_difference": "-36.29790509704734150767031396",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2014"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2014",
+          "world_value": "2832.3",
+          "turkey_value": "2317.1",
+          "unit": "kg/ha",
+          "percent_difference": "-18.19016347138368110722734174",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2014"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2014",
+          "world_value": "6647.5",
+          "turkey_value": "2317.1",
+          "unit": "kg/ha",
+          "percent_difference": "-65.14328694998119593832267770",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2014"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2014",
+          "world_value": "3911.5",
+          "turkey_value": "2317.1",
+          "unit": "kg/ha",
+          "percent_difference": "-40.76185606544803783714687460",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2014",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2014"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2013",
+          "world_value": "3690.1",
+          "turkey_value": "2907",
+          "unit": "kg/ha",
+          "percent_difference": "-21.22164710983442183138668329",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2013"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2013",
+          "world_value": "3593.4",
+          "turkey_value": "2907",
+          "unit": "kg/ha",
+          "percent_difference": "-19.10168642511270662881950242",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2013"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2013",
+          "world_value": "6307.9",
+          "turkey_value": "2907",
+          "unit": "kg/ha",
+          "percent_difference": "-53.91493206930991296628037857",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2013"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2013",
+          "world_value": "3835.8",
+          "turkey_value": "2907",
+          "unit": "kg/ha",
+          "percent_difference": "-24.21398404504927264195213515",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2013",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2013"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2012",
+          "world_value": "3820.1",
+          "turkey_value": "2583.1",
+          "unit": "kg/ha",
+          "percent_difference": "-32.38135127352687102431873511",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2012"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2012",
+          "world_value": "6738.6",
+          "turkey_value": "2583.1",
+          "unit": "kg/ha",
+          "percent_difference": "-61.66711186299824889442910990",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2012"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2012",
+          "world_value": "3598.6",
+          "turkey_value": "2583.1",
+          "unit": "kg/ha",
+          "percent_difference": "-28.21930750847551825709998333",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2012",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2012"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2011",
+          "world_value": "3520.8",
+          "turkey_value": "2661.2",
+          "unit": "kg/ha",
+          "percent_difference": "-24.41490570324926153147012043",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2011"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2011",
+          "world_value": "3068.5",
+          "turkey_value": "2661.2",
+          "unit": "kg/ha",
+          "percent_difference": "-13.27358644288740426918689914",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2011"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2011",
+          "world_value": "5680.9",
+          "turkey_value": "2661.2",
+          "unit": "kg/ha",
+          "percent_difference": "-53.15530989807952965199176187",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2011"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2011",
+          "world_value": "3716",
+          "turkey_value": "2661.2",
+          "unit": "kg/ha",
+          "percent_difference": "-28.38536060279870828848223897",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2011",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2011"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2010",
+          "world_value": "3622.3",
+          "turkey_value": "2411.4",
+          "unit": "kg/ha",
+          "percent_difference": "-33.42903679982331667724926152",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2010"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2010",
+          "world_value": "2825.9",
+          "turkey_value": "2411.4",
+          "unit": "kg/ha",
+          "percent_difference": "-14.66789341448741993701121767",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2010"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2010",
+          "world_value": "6385.2",
+          "turkey_value": "2411.4",
+          "unit": "kg/ha",
+          "percent_difference": "-62.23454237925202029693666604",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2010"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2010",
+          "world_value": "3933.9",
+          "turkey_value": "2411.4",
+          "unit": "kg/ha",
+          "percent_difference": "-38.70205139937466636162586746",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2010",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2010"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2009",
+          "world_value": "3419.8",
+          "turkey_value": "2451.9",
+          "unit": "kg/ha",
+          "percent_difference": "-28.30282472659219837417392830",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2009"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2009",
+          "world_value": "6836.3",
+          "turkey_value": "2451.9",
+          "unit": "kg/ha",
+          "percent_difference": "-64.13410763132103623305004169",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2009"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2009",
+          "world_value": "3915",
+          "turkey_value": "2451.9",
+          "unit": "kg/ha",
+          "percent_difference": "-37.37164750957854406130268199",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2009",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2009"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2008",
+          "world_value": "3746.8",
+          "turkey_value": "2167.9",
+          "unit": "kg/ha",
+          "percent_difference": "-42.13995943204868154158215010",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2008",
+          "world_value": "3252.4",
+          "turkey_value": "2167.9",
+          "unit": "kg/ha",
+          "percent_difference": "-33.34460705940228754150780962",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2008",
+          "world_value": "2743",
+          "turkey_value": "2167.9",
+          "unit": "kg/ha",
+          "percent_difference": "-20.96609551585854903390448414",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2008",
+          "world_value": "6764.4",
+          "turkey_value": "2167.9",
+          "unit": "kg/ha",
+          "percent_difference": "-67.95133345159955058837443084",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2008",
+          "world_value": "3407.2",
+          "turkey_value": "2167.9",
+          "unit": "kg/ha",
+          "percent_difference": "-36.37297487673162714252171871",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2008",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2008"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2007",
+          "world_value": "3554.8",
+          "turkey_value": "2204.2",
+          "unit": "kg/ha",
+          "percent_difference": "-37.99369866096545515922133453",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2007"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2007",
+          "world_value": "3700.1",
+          "turkey_value": "2204.2",
+          "unit": "kg/ha",
+          "percent_difference": "-40.42863706386313883408556525",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2007"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2007",
+          "world_value": "5577",
+          "turkey_value": "2204.2",
+          "unit": "kg/ha",
+          "percent_difference": "-60.47695893849740003586157432",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2007"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2007",
+          "world_value": "3227.9",
+          "turkey_value": "2204.2",
+          "unit": "kg/ha",
+          "percent_difference": "-31.71411753771802100436816506",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2007",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2007"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2006",
+          "world_value": "3877",
+          "turkey_value": "2622.8",
+          "unit": "kg/ha",
+          "percent_difference": "-32.34975496517926231622388445",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2006"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2006",
+          "world_value": "6237.9",
+          "turkey_value": "2622.8",
+          "unit": "kg/ha",
+          "percent_difference": "-57.95379855400054505522691932",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2006"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2006",
+          "world_value": "3284.6",
+          "turkey_value": "2622.8",
+          "unit": "kg/ha",
+          "percent_difference": "-20.14857212445959934238567862",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2006",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2006"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2005",
+          "world_value": "3794.6",
+          "turkey_value": "2616.8",
+          "unit": "kg/ha",
+          "percent_difference": "-31.03884467401043588256996785",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2005"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2005",
+          "world_value": "6436.2",
+          "turkey_value": "2616.8",
+          "unit": "kg/ha",
+          "percent_difference": "-59.34246915882042198812964171",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2005"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2005",
+          "world_value": "3487.3",
+          "turkey_value": "2616.8",
+          "unit": "kg/ha",
+          "percent_difference": "-24.96200498953344994695036274",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2005",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2005"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2004",
+          "world_value": "3793.7",
+          "turkey_value": "2509.3",
+          "unit": "kg/ha",
+          "percent_difference": "-33.85612989957034030102538419",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2004"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2004",
+          "world_value": "3347.2",
+          "turkey_value": "2509.3",
+          "unit": "kg/ha",
+          "percent_difference": "-25.03286328871892925430210325",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2004"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2004",
+          "world_value": "6765.7",
+          "turkey_value": "2509.3",
+          "unit": "kg/ha",
+          "percent_difference": "-62.91145040424494139556882510",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2004"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2004",
+          "world_value": "3742.9",
+          "turkey_value": "2509.3",
+          "unit": "kg/ha",
+          "percent_difference": "-32.95840123968046167410296829",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2004",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2004"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2003",
+          "world_value": "3295.8",
+          "turkey_value": "2393.1",
+          "unit": "kg/ha",
+          "percent_difference": "-27.38940469688694702348443474",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2003",
+          "world_value": "2743.6",
+          "turkey_value": "2393.1",
+          "unit": "kg/ha",
+          "percent_difference": "-12.77518588715556203528211109",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2003",
+          "world_value": "2886.1",
+          "turkey_value": "2393.1",
+          "unit": "kg/ha",
+          "percent_difference": "-17.08187519489969162537680607",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2003",
+          "world_value": "5599.5",
+          "turkey_value": "2393.1",
+          "unit": "kg/ha",
+          "percent_difference": "-57.26225555853201178676667560",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2003",
+          "world_value": "3167.3",
+          "turkey_value": "2393.1",
+          "unit": "kg/ha",
+          "percent_difference": "-24.44353234616234647807280649",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2003",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2003"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2002",
+          "world_value": "3472.1",
+          "turkey_value": "2306.9",
+          "unit": "kg/ha",
+          "percent_difference": "-33.55894127473287059704501598",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002"
+          ]
+        },
+        {
+          "region": "İspanya",
+          "period": "2002",
+          "world_value": "2696.2",
+          "turkey_value": "2306.9",
+          "unit": "kg/ha",
+          "percent_difference": "-14.43883984867591424968474149",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=203&item=44&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2002",
+          "world_value": "3053.8",
+          "turkey_value": "2306.9",
+          "unit": "kg/ha",
+          "percent_difference": "-24.45805226275460082520138843",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2002",
+          "world_value": "6687.6",
+          "turkey_value": "2306.9",
+          "unit": "kg/ha",
+          "percent_difference": "-65.50481488127280339733237634",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2002",
+          "world_value": "2960.9",
+          "turkey_value": "2306.9",
+          "unit": "kg/ha",
+          "percent_difference": "-22.08787868553480360701138167",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2002",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2002"
+          ]
+        },
+        {
+          "region": "İtalya",
+          "period": "2001",
+          "world_value": "3380.5",
+          "turkey_value": "2134.5",
+          "unit": "kg/ha",
+          "percent_difference": "-36.85845289158408519449785535",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=106&item=44&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001"
+          ]
+        },
+        {
+          "region": "Yunanistan",
+          "period": "2001",
+          "world_value": "2393",
+          "turkey_value": "2134.5",
+          "unit": "kg/ha",
+          "percent_difference": "-10.80234015879648976180526536",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=84&item=44&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001"
+          ]
+        },
+        {
+          "region": "Mısır",
+          "period": "2001",
+          "world_value": "3039.1",
+          "turkey_value": "2134.5",
+          "unit": "kg/ha",
+          "percent_difference": "-29.76539106972458951663321378",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=59&item=44&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001"
+          ]
+        },
+        {
+          "region": "Fransa",
+          "period": "2001",
+          "world_value": "5747.2",
+          "turkey_value": "2134.5",
+          "unit": "kg/ha",
+          "percent_difference": "-62.86017538975501113585746102",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=68&item=44&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001"
+          ]
+        },
+        {
+          "region": "ABD",
+          "period": "2001",
+          "world_value": "3126.7",
+          "turkey_value": "2134.5",
+          "unit": "kg/ha",
+          "percent_difference": "-31.73313717337768254069786036",
+          "sources": [
+            "https://www.fao.org/faostat/en/#data/QCL?area=231&item=44&year=2001",
+            "https://www.fao.org/faostat/en/#data/QCL?area=223&item=44&year=2001"
+          ]
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "d3606eed44019223",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Mart prices: Cattle buyers remain eager ahead of final sales of 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.agriland.ie/farming-news/mart-prices-cattle-buyers-remain-eager-ahead-of-final-sales-of-2026/"
+      ],
+      "evidence_publishers": [
+        "agriland.ie"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agriland.ie/farming-news/mart-prices-cattle-buyers-remain-eager-ahead-of-final-sales-of-2026/",
+      "development_title": "Mart prices: Cattle buyers remain eager ahead of final sales of 2026",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Mart prices: Cattle buyers remain eager ahead of final sales of 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
       "id": "d68706cb804bc7db",
       "type": "practice_absent",
       "title": "Tight U.S. Cattle Supplies to Keep Beef Prices High Through 2027 — Türkiye karşılığı bulunamadı",
@@ -5831,8 +8877,8 @@
     }
   ],
   "counts": {
-    "practice_absent": 65,
-    "indicator_behind": 6,
+    "practice_absent": 67,
+    "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
   },
