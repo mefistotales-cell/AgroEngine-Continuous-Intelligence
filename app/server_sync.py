@@ -195,14 +195,15 @@ def ingest(bundle, archive, status_path=None):
                                        [*key, res.get("domain"), (res.get("title") or "")[:200], item.get("query"),
                                         bool(res.get("turkish_domain")), r["ts"], r["ts"]])
                             new_cands += 1
-            from app import tuik_sdmx
-            tuik = tuik_sdmx.merge(db, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
             raise
         totals = {"server_runs": db.execute("SELECT count(*) FROM server_runs").fetchone()[0],
                   "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
+    # TÜİK SDMX ayrı dosyada (archive/tuik.duckdb); eski tablolar hazineden taşınır ve hazine küçülür.
+    from app import tuik_sdmx
+    tuik = tuik_sdmx.merge_file(archive, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
     latest = max(bundle["runs"], key=lambda r: r["ts"]) if bundle["runs"] else None
     status = {"exported_at": bundle.get("exported_at"), "code_version": bundle.get("code_version"),
               "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}

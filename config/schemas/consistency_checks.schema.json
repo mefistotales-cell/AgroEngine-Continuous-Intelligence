@@ -123,7 +123,8 @@
       "required": [
         "years",
         "provinces_total",
-        "products"
+        "products",
+        "cell_share_min"
       ],
       "properties": {
         "note": {
@@ -142,6 +143,11 @@
           "type": "integer",
           "minimum": 1
         },
+        "cell_share_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
         "products_status": {
           "type": "string"
         },
@@ -157,6 +163,17 @@
               "pattern": "^[a-z_]+$"
             }
           }
+        },
+        "area_production_groups": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "area_production_note": {
+          "type": "string"
         }
       }
     }

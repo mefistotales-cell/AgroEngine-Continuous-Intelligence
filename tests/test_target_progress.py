@@ -120,6 +120,8 @@ def test_factory_three_numbers_and_weekly_drafts(tmp_path):
     assert "sıçrama işaretli 1, 1 grupta" in text and "test edilemedi (sayılmaz): 1" in text
     targets = {r["id"]: r for r in rep["targets"]}
     assert targets["a1_cell_coverage_pct"]["target"] == 100 and targets["a2_independent_verified"]["target"] == 300
+    assert targets["a1_province_coverage_pct"]["target"] == 100 and targets["a1_product_coverage_pct"]["target"] == 100
+    assert "a1_province_threshold_count" not in targets and "a1_product_threshold_count" not in targets
     assert "a1_consistent_records" not in targets  # kayıt sayısı bilgi amaçlı, hedef değil
     assert targets["b_approved_drafts_week"]["status"] == "geride"  # 1 < 10
 
@@ -133,6 +135,23 @@ def test_tuik_series_reported_separately_not_verified(tmp_path):
     m = tp.measure(db, date(2026, 12, 8))
     assert m["metrics"]["tuik_series"] == {"labor_wage": 1} and m["metrics"]["verified_records"] == 0
     db.close()
+
+
+def test_render_shows_threshold_count_beside_full_coverage():
+    rep = {"day": "d", "rule": "r", "status_counts": {}, "not_measured": [], "targets": [
+        {"id": "a1_province_coverage_pct", "name": "A1 kapsam: 81 ilin tam kapsanan yüzdesi", "value": 1.2,
+         "target": 100, "due": "2027-01-07", "status": "geride", "expected_by_now": "—"},
+    ], "metrics": {
+        "a2_tolerances": {}, "a1_cell_coverage_pct": 40.0, "a1_province_coverage_pct": 1.2,
+        "a1_product_coverage_pct": 0.0, "a1_consistent_records": 10, "a1_coverage_threshold": 0.9,
+        "a1_province_threshold_count": 12, "a1_product_threshold_count": 4,
+    }}
+    text = tp.render(rep)
+    assert "81 ilin %1.2'i, 23 ürünün %0.0'i tam kapsandı." in text
+    assert "Hücrelerinin en az %90'ı kapsanan il 12, ürün 4." in text
+    assert "| A1 kapsam: 81 ilin tam kapsanan yüzdesi | 1.2 | 100 (2027-01-07) |" in text
+    dumped = json.dumps(rep["metrics"])
+    assert '"a1_province_threshold_count": 12' in dumped and '"a1_product_threshold_count": 4' in dumped
 
 
 def test_render_names_tuik_series_line():

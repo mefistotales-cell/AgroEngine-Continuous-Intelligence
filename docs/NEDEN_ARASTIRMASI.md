@@ -44,6 +44,34 @@ Komut robots.txt kapısından geçer, TLS doğrulamasını kapatmaz, gövdenin i
 
 `access_note` alanındaki 2026-12-08 kayıtları plan taramasının notudur. Bu komut çalışmadan o not yenilenmez.
 
+## N2 — grup betimlemesi
+
+`app/cause_groups.py` sıralama dosyasındaki 55 grubu kümesiyle birlikte okur. Üyelik, sonraki yılın düzeyi, önceki yılın ters sıçraması ve ulusal yön hazineden hesaplanır. Hepsi `gözlem` etiketlidir.
+
+- Kalıcı kayma (sonraki yıl sıçramanın yarısından az geri geldi): `veri_tanim_adayı`.
+- Geri dönüş (yarıdan fazla geri geldi): `olay_adayı`.
+- Sonraki yıl yoksa `ölçülemedi`. Bu, kalıcı kayma diye yazılmaz.
+- Çukurova: Adana, Mersin, Hatay. Üyelik okunamadıysa sayı uydurulmaz.
+
+Tablo `cause.duckdb` dosyasındadır, 5 MB sınırındadır ve `research.duckdb` içine yazılmaz. server-sync bu adımı çağırmaz.
+
+```bash
+python -m app.cause_groups build --archive ARCHIVE --out cause.duckdb
+```
+
+## N3 — ilk parti kanıt
+
+`config/cause_evidence.json` on grubu tutar: 2025 kiraz, kayısı, şeftali; 2010 yonca ve korunga; 2025 ve 2022 arpa verimi; 2025 mercimek; 2020 bezelye (yemlik) hasat alanı; 2022 ayçiçeği.
+
+Alıntılar 8 Aralık 2026’da indirilen metinde birebir bulundu. Kod, adres ulaşılırsa alıntıyı yeniden arar. Ulaşılmazsa kayıt `erişilemedi` olur ve CI düşmez. Alıntı metinde yoksa `reddedildi`.
+
+Bu partide hiçbir grup G3 değil; "açıklandı" yazılmaz. Şeftali ve mercimek bülten cümlesiyle, 2025 arpa verimi TMO öngörüsüyle adaydır. Kiraz, kayısı, yonca ve korunga için bulunan cümle grubun ürününü ya da ölçüsünü tam karşılamaz: açıklama "Neden bilinmiyor.", aday ayrıca durur. 2022 arpa verimi, 2020 bezelye hasat alanı ve 2022 ayçiçeği için bu taramada kaynak cümlesi yok: "Neden bilinmiyor." Veri/tanım değişikliği on grupta da adaydır.
+
+```bash
+python -m app.cause_evidence validate
+python -m app.cause_evidence reverify
+```
+
 ## Bu dilimde olmayanlar
 
-Hazine tablosu, kanıt alıntısı, iklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. server-sync bu kataloğu çalıştırmaz. `#170` değişmez.
+İklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. `#170` değişmez.

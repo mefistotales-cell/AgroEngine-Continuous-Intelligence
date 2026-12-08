@@ -157,8 +157,16 @@ def measure(db, today=None, archive=None):
     # TÜİK SDMX (app/tuik_sdmx.py): fiyat, ücret, endeks ve süt serileri. Tek yayıncılı resmî seri; doğrulanmış
     # sayıya KATILMAZ (çapraz doğrulama yok), raporda ayrı satırdır.
     m["tuik_series"] = {}
-    if "tuik_observations" in names:
+    if "tuik_observations" in names:  # eski düzen (hazine içinde)
         m["tuik_series"] = dict(db.execute("SELECT kind, count(*) FROM tuik_observations GROUP BY kind ORDER BY kind").fetchall())
+    else:  # yeni düzen: kardeş archive/tuik.duckdb
+        try:
+            path = next((r[2] for r in db.execute("PRAGMA database_list").fetchall() if r[2]), None)
+            if path:
+                from app import tuik_sdmx
+                m["tuik_series"] = tuik_sdmx.series_counts(path)
+        except Exception:  # noqa: BLE001 — rapor TÜİK dosyası okunamadı diye durmaz
+            m["tuik_series"] = {}
     # Çukurova il istatistikleri (TÜİK MEDAS; editörün indirdiği tablolar): il başına değer sayısı, bilgi amaçlı
     m["regional_statistics"] = {}
     if "regional_statistics" in names:
@@ -240,6 +248,7 @@ def _factory(db, names, m, today, archive=None):
     m["a1_consistent_records"] = None  # bilgi amaçlı; A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026)
     m["a1_review"] = {}
     m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
+    m["a1_province_threshold_count"] = m["a1_product_threshold_count"] = m["a1_coverage_threshold"] = None
     m["a1_coverage"] = None
     m["a1_jump_groups"] = None
     m["a1_untested"] = None
@@ -265,6 +274,10 @@ def _factory(db, names, m, today, archive=None):
             m["a1_cell_coverage_pct"] = cov["hücre"]["yüzde"]
             m["a1_province_coverage_pct"] = cov["il"]["yüzde_81"]
             m["a1_product_coverage_pct"] = cov["ürün"]["yüzde"]
+            esik = cov.get("eşik") or {}
+            m["a1_province_threshold_count"] = esik.get("il")
+            m["a1_product_threshold_count"] = esik.get("ürün")
+            m["a1_coverage_threshold"] = esik.get("oran")
     # A2 toleransları rapora açıkça yazılır (config/cross_verify.json)
     from app import cross_verify
     tol = cross_verify.tolerances() if hasattr(cross_verify, "tolerances") else {"default": cross_verify.TOLERANCE_PCT, "publishers": {}}
@@ -360,6 +373,22 @@ def _a1_review_text(metrics):
     return ", ".join(parts) or "yok"
 
 
+def _a1_coverage_text(metrics):
+    from app.consistency import threshold_clause
+    if metrics.get("a1_cell_coverage_pct") is None:
+        lead = "henüz ölçülmedi"
+    else:
+        lead = (f"hücre %{metrics['a1_cell_coverage_pct']}, 81 ilin %{metrics['a1_province_coverage_pct']}'i, "
+                f"23 ürünün %{metrics['a1_product_coverage_pct']}'i tam kapsandı. "
+                + threshold_clause(metrics.get("a1_coverage_threshold"), metrics.get("a1_province_threshold_count"),
+                                   metrics.get("a1_product_threshold_count"))).rstrip()
+    if not lead.endswith("."):
+        lead += "."
+    records = metrics.get("a1_consistent_records")
+    shown = records if records is not None else "—"
+    return f"{lead} Kayıt sayısı (bilgi, hedef değil): {shown}"
+
+
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
@@ -368,10 +397,7 @@ def render(rep):
              f"- A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): {rep['metrics'].get('a2_independent_verified', 0)} "
              f"— toleranslar %: " + ", ".join(f"{k} {v:g}" for k, v in (rep['metrics'].get('a2_tolerances') or {}).items()),
              "- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): "
-             + (f"hücre %{rep['metrics']['a1_cell_coverage_pct']}, 81 ilin %{rep['metrics']['a1_province_coverage_pct']}'i, "
-                f"23 ürünün %{rep['metrics']['a1_product_coverage_pct']}'i tam kapsandı"
-                if rep['metrics'].get('a1_cell_coverage_pct') is not None else "henüz ölçülmedi")
-             + f"; kayıt sayısı (bilgi, hedef değil): {rep['metrics'].get('a1_consistent_records') if rep['metrics'].get('a1_consistent_records') is not None else '—'}",
+             + _a1_coverage_text(rep["metrics"]),
              f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): "
              f"{rep['metrics'].get('cross_transfer', 0)}",
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "

@@ -28,7 +28,23 @@ step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
 
 # Hazine `data` dalından tazelenir; indirilemez ya da geçersizse yerel kopya kullanılır (adım "FAIL" olarak kaydedilir).
 valid_archive() { "$PY" -c 'import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}' "$1" >/dev/null 2>&1; }
-if curl -fsSL --max-time 180 --max-filesize 90000000 -o "$OUT/research.duckdb" "$ARCHIVE_URL" && valid_archive "$OUT/research.duckdb"; then
+# 8 Aralık 2026 09:17 UTC: tek bir indirme hatası döngüyü "degraded" yaptı ve pilotun kesintisiz penceresini sıfırladı.
+# İndirme artık geçici hatalarda bekleyerek yeniden denenir (her deneme en çok 180 sn); neden günlüğe yazılır.
+refresh_archive() {
+  local attempt rc
+  for attempt in 1 2 3; do
+    rm -f "$OUT/research.duckdb"
+    curl -fsSL --max-time 180 --max-filesize 90000000 -o "$OUT/research.duckdb" "$ARCHIVE_URL"; rc=$?
+    if [ "$rc" -eq 0 ] && valid_archive "$OUT/research.duckdb"; then
+      echo "archive_refresh: deneme $attempt başarılı" >>"$RUN/log.txt"; return 0
+    fi
+    echo "archive_refresh: deneme $attempt başarısız (curl çıkış $rc$([ "$rc" -eq 0 ] && echo ', dosya geçersiz'))" >>"$RUN/log.txt"
+    [ "$rc" -eq 63 ] && return 1  # dosya boyut sınırını aşıyor: yeniden denemek işe yaramaz
+    [ "$attempt" -lt 3 ] && sleep $((attempt * 30))
+  done
+  return 1
+}
+if refresh_archive; then
   echo "ok archive_refresh" >>"$RUN/steps.txt"
 else
   echo "FAIL archive_refresh" >>"$RUN/steps.txt"; failed+=("archive_refresh")

@@ -176,17 +176,21 @@ def test_committed_medas_data():
     rows, manifest = ot._medas_load()
     three = [f for f in manifest["files"] if f["provinces"] == ["Adana-1", "Hatay-31", "Mersin-33"]]
     il81 = [f for f in manifest["files"] if len(f["provinces"]) >= 80]  # sebze 2009–2013 dosyasında 80 il (Kars sütunu yok)
-    assert len(three) == 1 and len(il81) == 29  # tahıl ve sebze 3 il dosyalarının değerleri 81 il dosyalarıyla tamamen yer değiştirdi
+    # 3 il dosyalarının değerleri 81 il dosyalarıyla tamamen yer değiştirdi (meyve verimi ve ağaç sayısı: 8 Aralık 2026, 12 xls)
+    assert len(three) == 0 and len(il81) == 41
     # her tablo (grup + ölçü kümesi) 2004–2025 yıllarını tam, çakışmasız örter; üretim dosyaları hasat/verim dosyalarını silmemiştir
     tables = {}
     for f in il81:
         tables.setdefault((f["group"], tuple(f["metrics"])), []).extend(range(int(f["years"][0]), int(f["years"][1]) + 1))
-    assert len(tables) == 5 and all(sorted(y) == list(range(2004, 2026)) for y in tables.values())
+    assert len(tables) == 7 and all(sorted(y) == list(range(2004, 2026)) for y in tables.values())
     assert any(set(k[1]) == {"harvested_area", "crop_yield"} for k in tables)
     assert {r["province_code"] for r in rows if r["metric"] == "harvested_area"} >= {str(i) for i in range(1, 82)}
     assert len({r["province_code"] for r in rows if r["metric"] in ("sown_area", "orchard_area")}) == 81
     assert 0 < len(rows) <= sum(f["values"] for f in manifest["files"])
     assert any(r["product"] == "orange" and r["metric"] == "crop_yield" and r["province"] == "Adana" for r in rows)
+    # meyve verimi ve meyve veren ağaç 81 ilde (elma: kg/meyve veren ağaç; üzüm: kg/dekar)
+    assert len({r["province_code"] for r in rows if r["metric"] == "bearing_trees"}) == 81
+    assert len({r["province_code"] for r in rows if r["metric"] == "crop_yield" and r["product"] == "apple"}) >= 70
     national = ot.national_harvest_observations(rows)
     wheat = next(o for o in national if o["metric"] == "crop_area" and o["subject"] == "wheat" and o["period"] == "2015")
     assert 78_000_000 < float(wheat["value"]) < 79_500_000  # dekar; 7,8 milyon ha (USDA 7,86 milyon ha)
