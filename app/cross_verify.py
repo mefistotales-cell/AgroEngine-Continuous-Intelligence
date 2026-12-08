@@ -15,14 +15,21 @@ vb.) ardışık iki yıllık "YYYY/YY", "YYYY/YYYY" ya da "YYYY-YY" biçimi ilk 
 ("2019-2023"), ardışık olmayan yıllar, ay/çeyrek içeren ya da belirsiz biçim eşlenmez; izinli listede olmayan ürün
 (ör. süt) eşlenmez. Eşlenen kayıt değeri değiştirilmez; tolerans dışıysa çelişkili olur.
 
-Köken ve üç sınıf (editör kararı, 8 Aralık 2026; doğrulama fabrikası A2):
+Köken ve sınıflar (editör kararı, 8 Aralık 2026; aynı gün düzeltme: bağımsız köken uyuşmazsa çelişkili):
   - Her yayıncının verisinin asıl kaynağı (köken) config/source_provenance.json'dan okunur. FAO ve Eurostat gibi
     derleyiciler bir ülkenin verisini o ülkenin resmî istatistik kurumundan alır (Türkiye için TÜİK); TEPGE de
     Türkiye üretim/alan/verimde TÜİK'i kullanır (ihtiyatlı varsayılan). Gözlemde `primary_source` yazılıysa (ör. TEPGE
     tablosunun kaynak satırında TÜİK dışı kendi anketi) köken odur ve kayıtta not edilir.
   - **doğrulandı**: farklı KÖKENDEN en az iki değer tolerans içinde uyuşuyor (bağımsız kaynak uyumu).
-  - **aktarım tutarlılığı**: farklı yayıncılar uyuşuyor ama köken aynı (ör. FAO–TÜİK). Doğrulanmış sayısına GİRMEZ.
-  - **çelişkili**: iki ya da daha fazla yayıncı var, hiçbir çift uyuşmuyor.
+  - **aktarım tutarlılığı**: farklı yayıncılar uyuşuyor, hepsi aynı köken (ör. FAO–TÜİK) ve grupta başka köken yok.
+    Doğrulanmış sayısına GİRMEZ.
+  - **çelişkili**: ya hiçbir yayıncı çifti uyuşmuyor ya da aynı kökenliler uyuşsa bile bağımsız bir köken (ör. USDA FAS)
+    toleransın dışında. Neden (köken çifti, sapma, tolerans) kayda yazılır. Hiçbir değer doğru sayılmaz.
+  - **karşılaştırılamaz (tanım farkı)**: USDA hasat edilen alan ile TÜİK ekilen alanı aynı miktar değildir. Hazinede
+    o ürün/yıl için hasat alanı serisi yoksa kıyaslama yapılmaz; doğrulanmış ve çelişkili sayılmaz.
+Verim: USDA verimi (hasat alanı başına) yalnız hasat alanı verimiyle kıyaslanır. FAOSTAT QCL element 5412
+(yöntem metninde "hasat alanı") budur. Alan türü yazılmayan verim (TEPGE "üretim / alan") bu gruba girmez.
+PSD satırında tahmin işareti yok (Month son güncelleme ayıdır); tahmin etiketi üretilmez.
 Tolerans (config/cross_verify.json → tolerance_pct): varsayılan %1. Tahmin kurumu yayıncılarında (USDA: kendi
 ataşe tahmini) karşılaştırmaya giren çiftin toleransı o kurumun toleransıdır (varsayılan %5, ürün bazında
 değiştirilebilir); kullanılan tolerans her kayda yazılır. USDA PSD ve Eurostat kayıtları `open_data_records`
@@ -43,8 +50,9 @@ DDL = ("CREATE TABLE IF NOT EXISTS cross_verifications (key VARCHAR PRIMARY KEY,
        "publishers JSON, sources JSON, spread_pct DOUBLE, method VARCHAR, checked_at TIMESTAMP)")
 TOLERANCE_PCT = 1.0
 METHOD = ("Doğrulandı: en az iki farklı kökende (asıl kaynak) aynı ölçü, bölge, dönem ve birimde tolerans içinde uyuşan değer. "
-          "Yeniden yayımlanan ulusal veri (ör. FAO–TÜİK) aktarım tutarlılığını gösterir, bağımsız ölçüm tekrarını değil; "
-          "doğrulanmış sayısına girmez.")
+          "Aktarım tutarlılığı yalnız bütün yayıncılar aynı kökense (ör. FAO–TÜİK) ve grupta başka köken yoksa yazılır; "
+          "doğrulanmış sayısına girmez. Bağımsız köken (ör. USDA FAS) toleransın dışındaysa kayıt çelişkilidir; "
+          "aynı kökenlilerin kendi aralarında uyuşması bunu değiştirmez. Hasat alanı ile ekilen alan kıyaslanmaz.")
 TR_2LD = ("gov.tr", "org.tr", "com.tr", "edu.tr", "gen.tr", "bel.tr", "k12.tr")
 # Birim dönüşümü: aynı büyüklüğün farklı yazımları tek birime çevrilir (kg/ha esas).
 UNIT_FACTORS = {"kg/ha": ("kg/ha", 1), "t/ha": ("kg/ha", 1000), "ton/ha": ("kg/ha", 1000), "kg/da": ("kg/ha", 10),
@@ -55,6 +63,11 @@ UNIT_FACTORS = {"kg/ha": ("kg/ha", 1), "t/ha": ("kg/ha", 1000), "ton/ha": ("kg/h
 NATIONAL = ("tuik.gov.tr", "tarimorman.gov.tr")
 TRANSFER = "aktarım tutarlılığı"
 INDEPENDENT = "bağımsız kaynak uyumu"
+INCOMPARABLE = "karşılaştırılamaz (tanım farkı)"
+HARVEST = "hasat"
+SOWN = "ekilen"
+# FAOSTAT QCL element 5412: verim = üretim / hasat alanı (hg/ha). Yöntem metni de bunu yazar.
+HARVEST_YIELD_MARK = ("hasat alanı", "element=5412")
 # Açık veri kayıtları (app/open_data.py → open_data_records): ölçü adı → (gösterge, birim yazımı tek biçime)
 OPEN_MEASURES = {"Production": "crop_production", "Area Harvested": "crop_area", "Yield": "crop_yield",
                  "PR_HU_EU": "crop_production", "AR": "crop_area", "YI_HU_EU": "crop_yield"}
@@ -170,31 +183,51 @@ def _region(r):
     return REGION_ALIASES.get(r.lower(), r.lower())
 
 
+def yield_basis(text):
+    """Hasat alanı verimi mi? Metin bunu söylemiyorsa boş: ekilen alan verimiyle aynı gruba konmaz, USDA ile de kıyaslanmaz."""
+    blob = text or ""
+    return HARVEST if any(mark in blob for mark in HARVEST_YIELD_MARK) else ""
+
+
 def collect(db):
-    """Hazinedeki sayısal kayıtlar: (grup anahtarı, değer, yayıncı, kaynak)."""
+    """Hazinedeki sayısal kayıtlar: (grup anahtarı, değer, yayıncı, kaynak).
+
+    Anahtarın son parçası alan türüdür (hasat / ekilen / boş). Hasat alanı ile ekilen alan aynı gruba girmez.
+    """
     names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     facts = []
     crops = harvest_crops()
 
-    def add(domain, metric, subject, region, period, unit, raw, source, primary=None):
+    def add(domain, metric, subject, region, period, unit, raw, source, primary=None, basis=""):
         v, pub = _num(raw), publisher(source)
         if v is None or not pub or not unit or not period or str(period).startswith("belirtil"):
             return
         period = normalize_period(period, subject, crops)
         unit_n, v = _norm(unit, v)
-        facts.append(((domain, str(metric), str(subject), _region(region), str(period), unit_n), v, pub, source, primary))
+        facts.append(((domain, str(metric), str(subject), _region(region), str(period), unit_n, basis), v, pub, source, primary))
 
     if "indicator_observations" in names:
         for (payload,) in db.execute("SELECT payload FROM indicator_observations").fetchall():
             p = json.loads(payload) if isinstance(payload, str) else payload
-            add("indicator", p.get("metric"), p.get("subject"), p.get("region"), p.get("period"), p.get("unit"), p.get("value"),
-                p.get("source"), p.get("primary_source"))
+            metric = p.get("metric")
+            basis = ""
+            if metric == "crop_yield":
+                basis = yield_basis(f"{p.get('method') or ''} {p.get('source_record') or ''}")
+            elif metric == "sown_area":
+                basis = SOWN
+            elif metric == "harvested_area":
+                basis = HARVEST
+            add("indicator", metric, p.get("subject"), p.get("region"), p.get("period"), p.get("unit"), p.get("value"),
+                p.get("source"), p.get("primary_source"), basis)
     if "open_data_records" in names:
-        # USDA PSD (bağımsız tahmin) ve Eurostat (ulusal veriden derleme): alan, üretim, verim
+        # USDA PSD (bağımsız tahmin) ve Eurostat (ulusal veriden derleme): alan, üretim, verim.
+        # USDA Area Harvested ve Yield hasat alanına göredir. Eurostat AR / YI_HU_EU alan türü dosyada yazılmadığı
+        # için hasat sayılmaz (USDA hasat alanıyla aynı gruba girmez).
         for subject, region, period, measure, value, unit, url in db.execute(
                 "SELECT DISTINCT subject, region, period, measure, value, unit, source_url FROM open_data_records").fetchall():
             if measure in OPEN_MEASURES:
-                add("indicator", OPEN_MEASURES[measure], subject, region, period, unit, value, url)
+                basis = HARVEST if measure in ("Area Harvested", "Yield") else ""
+                add("indicator", OPEN_MEASURES[measure], subject, region, period, unit, value, url, basis=basis)
     if "indicator_verifications" in names:
         cols = {r[0] for r in db.execute("DESCRIBE indicator_verifications").fetchall()}
         unit = "unit" if "unit" in cols else "NULL"
@@ -238,8 +271,39 @@ def _spread(vals):
     return round(float((max(vals) - min(vals)) / big * 100), 3) if big else 0.0
 
 
+def _shown(value):
+    text = format(value, "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def _pair_note(left, right, subject, unit, tol):
+    """Uyuşmayan çift: köken (yayıncı), iki değer, sapma, bu çifte uygulanan tolerans."""
+    pair_tol = tolerance_for({left[1], right[1]}, subject, tol)
+    spread = _spread([left[0], right[0]])
+    note = (f"{left[3]} ({left[1]}) ile {right[3]} ({right[1]}) uyuşmuyor: {_shown(left[0])} ve {_shown(right[0])} {unit}, "
+            f"sapma %{spread:.3f}, tolerans %{float(pair_tol):g}")
+    return spread, float(pair_tol), note
+
+
+def _widest_pair(rows, subject, unit, tol):
+    best = None
+    for i, left in enumerate(rows):
+        for right in rows[i + 1:]:
+            if left[1] == right[1]:
+                continue
+            spread, used, note = _pair_note(left, right, subject, unit, tol)
+            if best is None or spread > best[0]:
+                best = (spread, used, note)
+    return best
+
+
 def verify(facts, prov=None, tol=None):
-    """Grup başına sınıf: doğrulandı (iki köken) > aktarım tutarlılığı (tek köken, iki yayıncı) > çelişkili."""
+    """Grup başına sınıf.
+
+    doğrulandı: iki farklı köken tolerans içinde uyuşur.
+    aktarım tutarlılığı: uyuşan yayıncıların hepsi aynı köken ve grupta başka köken yok.
+    çelişkili: hiçbir çift uyuşmaz ya da aynı köken uyuşsa bile bağımsız köken toleransın dışındadır.
+    """
     prov = prov or provenance()
     tol = tol or tolerances()
     groups = {}
@@ -252,7 +316,7 @@ def verify(facts, prov=None, tol=None):
         pubs = {r[1] for r in rows}
         if len(pubs) < 2:
             continue  # tek yayıncı: burada sınıflanmaz (A1 'kaynakla eşleşti ve tutarlı' ayrı denetlenir)
-        domain, metric, subject, region, period, unit = key
+        domain, metric, subject, region, period, unit = key[:6]
         best = None  # (köken sayısı, yayıncı sayısı, uyuşanlar, tolerans)
         for v, p, *_ in rows:
             agreeing, used = [], Decimal(str(tol["default"]))
@@ -266,25 +330,92 @@ def verify(facts, prov=None, tol=None):
                 score = (len(ao), len(ap))
                 if best is None or score > best[0]:
                     best = (score, agreeing, used)
-        record = {"key": "|".join(key), "domain": domain, "metric": metric, "subject": subject, "region": region,
-                  "period": period, "unit": unit}
-        if best:
+        record = {"key": "|".join(str(part) for part in key), "domain": domain, "metric": metric, "subject": subject,
+                  "region": region, "period": period, "unit": unit}
+        if best and len({r[3] for r in best[1]}) >= 2:
             agreeing, used = best[1], best[2]
             vals = [r[0] for r in agreeing]
             origins = sorted({r[3] for r in agreeing})
-            status = "doğrulandı" if len(origins) >= 2 else TRANSFER
             notes = sorted({f"{r[1]}: köken kayıtta yazılı ({r[4]})" for r in agreeing if r[4]})
-            out.append({**record, "status": status, "value": str(statistics.median(vals)),
-                        "evidence_kind": INDEPENDENT if status == "doğrulandı" else TRANSFER,
-                        "publishers": sorted({r[1] for r in agreeing}), "origins": origins,
+            out.append({**record, "status": "doğrulandı", "value": str(statistics.median(vals)),
+                        "evidence_kind": INDEPENDENT, "publishers": sorted({r[1] for r in agreeing}), "origins": origins,
                         "sources": sorted({r[2] for r in agreeing}), "spread_pct": _spread(vals),
                         "tolerance_pct": float(used), "notes": notes})
+            continue
+        outside = []
+        if best:
+            kept = {r[3] for r in best[1]}
+            outside = [r for r in rows if r[3] not in kept]
+        if best and not outside:
+            agreeing, used = best[1], best[2]
+            vals = [r[0] for r in agreeing]
+            notes = sorted({f"{r[1]}: köken kayıtta yazılı ({r[4]})" for r in agreeing if r[4]})
+            out.append({**record, "status": TRANSFER, "value": str(statistics.median(vals)),
+                        "evidence_kind": TRANSFER, "publishers": sorted({r[1] for r in agreeing}),
+                        "origins": sorted({r[3] for r in agreeing}), "sources": sorted({r[2] for r in agreeing}),
+                        "spread_pct": _spread(vals), "tolerance_pct": float(used), "notes": notes})
+            continue
+        # Bağımsız köken uyuşmuyorsa, aynı kökenlilerin kendi aralarında uyuşması aktarım sayılmaz.
+        if best and outside:
+            base = statistics.median([r[0] for r in best[1]])
+            base_origin = sorted({r[3] for r in best[1]})[0]
+            base_pub = sorted({r[1] for r in best[1]})[0]
+            seed = (base, base_pub, "", base_origin, None)
+            notes, spread, used = [], None, None
+            seen = set()
+            for row in outside:
+                if row[3] in seen:
+                    continue
+                seen.add(row[3])
+                med = statistics.median([r[0] for r in outside if r[3] == row[3]])
+                pair = (med, row[1], row[2], row[3], row[4])
+                sp, used_i, note = _pair_note(pair, seed, subject, unit, tol)
+                notes.append(note)
+                if spread is None or sp > spread:
+                    spread, used = sp, used_i
+            notes = sorted(notes)
         else:
-            values = [r[0] for r in rows]
-            out.append({**record, "status": "çelişkili", "value": None, "evidence_kind": None, "publishers": sorted(pubs),
-                        "origins": sorted({r[3] for r in rows}), "sources": sorted({r[2] for r in rows}),
-                        "spread_pct": _spread(values), "tolerance_pct": None, "notes": [],
-                        "values": {r[1]: str(r[0]) for r in rows}})
+            widest = _widest_pair(rows, subject, unit, tol)
+            spread, used = (widest[0], widest[1]) if widest else (_spread([r[0] for r in rows]), None)
+            notes = [widest[2]] if widest else []
+        out.append({**record, "status": "çelişkili", "value": None, "evidence_kind": None, "publishers": sorted(pubs),
+                    "origins": sorted({r[3] for r in rows}), "sources": sorted({r[2] for r in rows}),
+                    "spread_pct": spread, "tolerance_pct": used, "notes": notes,
+                    "values": {r[1]: str(r[0]) for r in rows}})
+    return out
+
+
+def incomparable_areas(facts, prov=None):
+    """USDA hasat alanı var, aynı ürün/yıl/bölgede yalnız ekilen alan var, hasat alanı serisi yok.
+
+    Ekilen alanla kıyaslanmaz. Tek yayıncılı (karşı taraf hiç yok) kayıt burada da üretilmez.
+    """
+    prov = prov or provenance()
+    harvested, sown = {}, {}
+    for fact in facts:
+        key = fact[0]
+        metric, subject, region, period = key[1], key[2], key[3], key[4]
+        basis = key[6] if len(key) > 6 else ""
+        slot = (subject, region, period)
+        if metric in ("crop_area", "harvested_area") and basis == HARVEST:
+            harvested.setdefault(slot, []).append(fact)
+        elif metric == "sown_area" or basis == SOWN:
+            sown.setdefault(slot, []).append(fact)
+    out = []
+    reason = ("USDA hasat edilen alan (Area Harvested). Bu ürün ve yılda hazinede hasat edilen alan serisi yok; "
+              "karşı tarafta yalnız ekilen alan var. Ekilen alan ile hasat alanı aynı miktar değildir; "
+              "kıyaslama yapılmadı, doğrulanmış sayılmaz. TÜİK SDMX gözlemlerinde bitkisel hasat alanı serisi yok.")
+    for slot, rows in sorted(harvested.items()):
+        pubs = {r[2] for r in rows}
+        if len(pubs) >= 2 or "usda.gov" not in pubs or slot not in sown:
+            continue
+        usda = next(r for r in rows if r[2] == "usda.gov")
+        key = usda[0]
+        out.append({"key": "|".join(str(part) for part in key), "domain": key[0], "metric": key[1], "subject": key[2],
+                    "region": key[3], "period": key[4], "unit": key[5], "status": INCOMPARABLE, "value": str(usda[1]),
+                    "evidence_kind": None, "publishers": ["usda.gov"],
+                    "origins": [origin("usda.gov", key[3], None, prov)], "sources": [usda[3]],
+                    "spread_pct": None, "tolerance_pct": None, "notes": [reason]})
     return out
 
 
@@ -295,7 +426,8 @@ def run(archive):
         for col in ("evidence_kind VARCHAR", "origins JSON", "tolerance_pct DOUBLE", "notes JSON"):
             db.execute("ALTER TABLE cross_verifications ADD COLUMN IF NOT EXISTS " + col)
         before = dict(db.execute("SELECT status, count(*) FROM cross_verifications GROUP BY status").fetchall())
-        results = verify(collect(db))
+        facts = collect(db)
+        results = verify(facts) + incomparable_areas(facts)
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         db.execute("BEGIN")
         try:
@@ -303,20 +435,24 @@ def run(archive):
             # 'doğrulandı' sayılması) kalmaz.
             db.execute("DELETE FROM cross_verifications")
             for r in results:
+                detail = ""
+                if r.get("evidence_kind"):
+                    detail = f" Bu kayıt: {r['evidence_kind']}; tolerans %{r['tolerance_pct']:g}."
+                if r.get("notes"):
+                    detail += " " + " ".join(r["notes"])
                 db.execute("INSERT OR REPLACE INTO cross_verifications (key, domain, metric, subject, region, period, unit, value, "
                            "status, publishers, sources, spread_pct, method, checked_at, evidence_kind, origins, tolerance_pct, notes) "
                            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                            [r["key"], r["domain"], r["metric"], r["subject"], r["region"], r["period"], r["unit"], r["value"],
                             r["status"], json.dumps(r["publishers"]), json.dumps(r["sources"]), r["spread_pct"],
-                            METHOD + (f" Bu kayıt: {r['evidence_kind']}; tolerans %{r['tolerance_pct']:g}." if r.get("evidence_kind") else ""),
-                            now, r.get("evidence_kind"), json.dumps(r["origins"], ensure_ascii=False), r["tolerance_pct"],
-                            json.dumps(r["notes"], ensure_ascii=False)])
+                            METHOD + detail, now, r.get("evidence_kind"), json.dumps(r["origins"], ensure_ascii=False),
+                            r["tolerance_pct"], json.dumps(r["notes"], ensure_ascii=False)])
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
             raise
         summary = {s: db.execute("SELECT count(*) FROM cross_verifications WHERE status = ?", [s]).fetchone()[0]
-                   for s in ("doğrulandı", TRANSFER, "çelişkili")}
+                   for s in ("doğrulandı", TRANSFER, "çelişkili", INCOMPARABLE)}
     print("CROSS_VERIFY " + json.dumps({"this_run": len(results), **summary, "önceki": before}, ensure_ascii=False))
     return summary
 
@@ -338,7 +474,7 @@ def preview(paths):
                            normalize_period(o["period"], o["subject"], crops), unit), v, pub, o["source"], o.get("primary_source")))
     out = verify(facts)
     counts = Counter(r["status"] for r in out)
-    summary = {"facts": len(facts), **{k: counts.get(k, 0) for k in ("doğrulandı", TRANSFER, "çelişkili")},
+    summary = {"facts": len(facts), **{k: counts.get(k, 0) for k in ("doğrulandı", TRANSFER, "çelişkili", INCOMPARABLE)},
                "aktarım_tutarlılığı": sum(r["status"] == TRANSFER for r in out),
                "by_metric": dict(Counter(r["metric"] for r in out if r["status"] == "doğrulandı"))}
     print("CROSS_VERIFY_PREVIEW " + json.dumps(summary, ensure_ascii=False))

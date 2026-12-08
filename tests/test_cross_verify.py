@@ -58,8 +58,9 @@ def test_run_persists_and_target_progress_counts(tmp_path):
                    [str(i), p["metric"], p["region"], p["period"], json.dumps(p)])
     db.close()
     # FAO–TÜİK buğday: aynı köken → aktarım tutarlılığı (doğrulanmış sayısına girmez)
-    assert cv.run(path) == {"doğrulandı": 0, "aktarım tutarlılığı": 1, "çelişkili": 1}
-    assert cv.run(path) == {"doğrulandı": 0, "aktarım tutarlılığı": 1, "çelişkili": 1}  # tekrar çalıştırma çoğaltmaz
+    expected = {"doğrulandı": 0, "aktarım tutarlılığı": 1, "çelişkili": 1, "karşılaştırılamaz (tanım farkı)": 0}
+    assert cv.run(path) == expected
+    assert cv.run(path) == expected  # tekrar çalıştırma çoğaltmaz
     with duckdb.connect(str(path)) as db:
         m = tp.measure(db, date(2026, 12, 8))
     assert m["metrics"]["verified_records"] == 0 and m["metrics"]["conflicts"] == 1 and m["metrics"]["cross_transfer"] == 1
@@ -114,7 +115,7 @@ def test_milk_marketing_year_not_mapped_so_no_group():
 def test_independent_publishers_not_called_transfer():
     assert cv.evidence_kind({"usda.gov", "europa.eu"}) == "farklı yayıncı uyumu"
     assert cv.evidence_kind({"fao.org", "tuik.gov.tr"}) == "aktarım tutarlılığı"
-    assert "bağımsız ölçüm tekrarını değil" in cv.METHOD
+    assert "doğrulanmış sayısına girmez" in cv.METHOD and "Bağımsız köken" in cv.METHOD
 
 
 def test_pdf_candidate_values_verified_against_fao_but_not_estimates(tmp_path):
@@ -219,3 +220,55 @@ def test_psd_and_eurostat_open_data_records_are_collected(tmp_path):
     keys = sorted((f[0][1], f[0][4], f[0][5], str(f[1]), f[2]) for f in facts)
     assert ("crop_yield", "2023", "kg/ha", "2850.00", "usda.gov") in keys and ("crop_production", "2023", "t", "21500000", "usda.gov") in keys
     assert ("crop_yield", "2023", "kg/ha", "2730.00", "europa.eu") in keys and len(keys) == 3  # stok kalemi alınmaz
+
+
+def test_independent_origin_outside_tolerance_is_conflict_even_if_same_origin_agrees():
+    """FAO ve TÜİK uyuşsa da USDA toleransın dışındaysa aktarım değil, çelişkili. Neden kayda yazılır."""
+    facts = [fact_p("9500000", "https://www.fao.org/x", "2005", unit="t", subject="barley"),
+             fact_p("9500000", "https://veriportali.tuik.gov.tr/y", "2005", unit="t", subject="barley"),
+             fact_p("7600", USDA, "2005", unit="(1000 MT)", subject="barley")]
+    out = cv.verify(facts)
+    assert len(out) == 1 and out[0]["status"] == "çelişkili" and out[0]["evidence_kind"] is None
+    assert set(out[0]["publishers"]) == {"fao.org", "tuik.gov.tr", "usda.gov"}
+    note = " ".join(out[0]["notes"])
+    assert "USDA FAS (ataşe tahmini)" in note and "TÜİK" in note and "sapma %" in note and "tolerans %5" in note
+    assert out[0]["spread_pct"] == pytest.approx(20.0, abs=0.01)
+
+
+def test_same_origin_agreement_without_independent_source_stays_transfer():
+    facts = [fact_p("9500000", "https://www.fao.org/x", "2005", unit="t", subject="barley"),
+             fact_p("9500000", "https://veriportali.tuik.gov.tr/y", "2005", unit="t", subject="barley")]
+    out = cv.verify(facts)
+    assert out[0]["status"] == "aktarım tutarlılığı" and out[0]["notes"] == []
+
+
+def _area(value, source, metric, basis, subject="wheat", period="2015", unit="ha"):
+    unit_n, v = cv._norm(unit, cv._num(value))
+    return (("indicator", metric, subject, "türkiye", period, unit_n, basis), v, cv.publisher(source), source, None)
+
+
+def test_harvested_area_is_not_compared_with_sown_area():
+    """USDA hasat alanı ile TÜİK ekilen alanı aynı grup değildir; hasat serisi yoksa karşılaştırılamaz."""
+    sown = _area("7866887.4", "https://veriportali.tuik.gov.tr/x", "sown_area", cv.SOWN, unit="ha")
+    harvested = _area("7860", USDA, "crop_area", cv.HARVEST, unit="(1000 HA)")
+    assert cv.verify([sown, harvested]) == []
+    gap = cv.incomparable_areas([sown, harvested])
+    assert len(gap) == 1 and gap[0]["status"] == "karşılaştırılamaz (tanım farkı)"
+    assert gap[0]["metric"] == "crop_area" and "ekilen alan" in gap[0]["notes"][0] and "doğrulanmış sayılmaz" in gap[0]["notes"][0]
+    # İki hasat alanı varsa tanım farkı üretilmez; verify kıyaslar.
+    other = _area("7860", "https://www.fao.org/faostat/x", "crop_area", cv.HARVEST, unit="(1000 HA)")
+    assert cv.incomparable_areas([sown, harvested, other]) == []
+    compared = cv.verify([harvested, other])
+    assert compared[0]["status"] == "doğrulandı"
+
+
+def test_usda_yield_groups_only_with_harvested_area_yield():
+    fao = (("indicator", "crop_yield", "wheat", "türkiye", "2017", "kg/ha", cv.HARVEST), cv._num("2806"), "fao.org",
+           "https://www.fao.org/faostat/x", None)
+    usda = (("indicator", "crop_yield", "wheat", "türkiye", "2017", "kg/ha", cv.HARVEST), cv._num("2690"), "usda.gov", USDA, None)
+    tepge = (("indicator", "crop_yield", "wheat", "türkiye", "2017", "kg/ha", ""), cv._num("2806"), "tarimorman.gov.tr",
+             "https://arastirma.tarimorman.gov.tr/tepge/r.pdf", None)
+    out = cv.verify([fao, usda, tepge])
+    assert len(out) == 1 and out[0]["status"] == "doğrulandı" and set(out[0]["publishers"]) == {"fao.org", "usda.gov"}
+    assert cv.yield_basis("FAOSTAT QCL verim (üretim / hasat alanı); element=5412") == cv.HARVEST
+    assert cv.yield_basis("TEPGE buğday piyasa raporu: üretim / alan (pazarlama yılı)") == ""

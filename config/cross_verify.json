@@ -1,5 +1,5 @@
 {
-  "note": "Çapraz doğrulama ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır. TÜİK yolları: docs/QUALITY_GATES.md. Tolerans: varsayılan %1 (yuvarlama payı); tahmin kurumlarında (USDA PSD) %5, ürün bazında by_subject ile değiştirilebilir (editör kararı 8 Aralık 2026). Kullanılan tolerans her kayda ve rapora yazılır.",
+  "note": "Çapraz doğrulama ayarları. Dönem eşlemesi yalnız izinli yıllık hasat ürünlerinde yapılır. TÜİK yolları: docs/QUALITY_GATES.md. Tolerans: varsayılan %1 (yuvarlama payı); tahmin kurumlarında (USDA PSD) %5, ürün bazında by_subject ile değiştirilebilir (editör kararı 8 Aralık 2026). Kullanılan tolerans her kayda ve rapora yazılır. Bağımsız köken toleransın dışındaysa kayıt çelişkilidir; aktarım tutarlılığı yalnız başka köken yokken yazılır. USDA verimi yalnız hasat alanı verimiyle (FAOSTAT element 5412) kıyaslanır. Hasat edilen alan serisi yoksa ekilen alanla kıyaslanmaz (karşılaştırılamaz). PSD satırında tahmin işareti yoktur.",
   "harvest_year_crops": [
     "wheat",
     "maize",
