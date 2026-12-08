@@ -41,3 +41,16 @@ Motorların tek başına çalışması yeterli değildir; birbirlerinin üretti�
 - **D3:** 14 Aralık pilot değerlendirmesinden sonra sunucu birincil araştırma merkezi olur; GitHub kontrollü yedek kalır; aynı kaynaklar iki kez okunmaz.
 - **O2:** Üretim maliyeti kurum arşivlerinden otomatik keşfedilir (`docs/COST_DISCOVERY.md`); bilimsel ve ekonomik motor öneri kartında ortak kanıtı kullanır.
 - **O2 genişletme:** 81 il müdürlüğü (sırayla), TEPGE ürün raporları, DergiPark (OpenAlex), TZOB HTML, TZYMB, istatistik.tarimorman, Kalkınma Kütüphanesi; TAMSİS giriş istediği için okunmaz. Güncel/tarihsel ayrımı ve erişim/çıkarım başarısı ayrı ölçülür. Ürün sözlüğüne nohut, mercimek, kuru fasulye, kuru soğan, yaş çay, fındık, kayısı, şeker pancarı ve yulaf eklendi (AGROVOC karşılıkları bir sonraki `agrovoc_build` çalışmasında).
+
+# Neden araştırması (8 Aralık 2026)
+Sıçrama gruplarının kaynaklı açıklaması. Bağlayıcı kararlar `docs/NEDEN_PLANI.md` bölüm 9. Çalışma notu: `docs/NEDEN_ARASTIRMASI.md`. Sıralama girdisi: `docs/neden/55_yaygin_gruplar_siralama.csv`.
+
+| Dilim | Kapsam | Durum |
+|---|---|---|
+| N1 | Kaynak kataloğu, şema, elle erişim komutu | katalog var |
+| N2 | Olay kümesi ve hazine tablosu | yok |
+| N3 | İlk parti kanıt kayıtları | yok |
+| N4 | İklim özeti (MGM, NASA POWER) ve ayrı iş akışı | yok |
+| N5 | Aday kaynak ve alıntı | yok |
+| N6 | neden-incelemesi raporu | yok |
+| N7 | Sonraki partiler | yok |
