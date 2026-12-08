@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "official_tables.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "files",
+    "observations"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "sha256",
+          "sheet",
+          "title",
+          "source_note",
+          "imported",
+          "observations",
+          "provisional"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "source_note": {
+            "type": "string"
+          },
+          "imported": {
+            "type": "string",
+            "format": "date"
+          },
+          "observations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "provisional": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "subject",
+          "region",
+          "period",
+          "unit",
+          "value",
+          "method",
+          "source",
+          "source_record",
+          "publisher",
+          "citation"
+        ],
+        "properties": {
+          "metric": {
+            "enum": [
+              "crop_production",
+              "sown_area",
+              "harvested_area"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "region": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^(19|20)\\d\\d$"
+          },
+          "unit": {
+            "enum": [
+              "t",
+              "da"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "method": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "source_record": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "flag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "citation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

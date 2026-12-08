@@ -135,3 +135,11 @@ def test_pdf_candidate_values_verified_against_fao_but_not_estimates(tmp_path):
     out = cv.verify(cv.collect(db))
     db.close()
     assert [(r["period"], r["status"], r["evidence_kind"]) for r in out] == [("2022", "doğrulandı", "aktarım tutarlılığı")]
+
+
+def test_tuik_table_and_fao_production_transfer_consistency():
+    facts = [fact_p("22000000", "https://veriportali.tuik.gov.tr/tr/statistical-themes", "2023", unit="t"),
+             fact_p("22000000", "https://www.fao.org/faostat/en/#data/QCL", "2023", unit="t")]
+    out = cv.verify(facts)
+    assert out[0]["status"] == "doğrulandı" and out[0]["evidence_kind"] == "aktarım tutarlılığı"
+    assert out[0]["publishers"] == ["fao.org", "tuik.gov.tr"]

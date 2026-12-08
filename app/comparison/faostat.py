@@ -27,6 +27,13 @@ ITEMS = {15: ("crop_yield", "wheat"), 56: ("crop_yield", "maize"), 328: ("crop_y
          # TEPGE piyasa raporlarındaki ürünlerle çapraz doğrulama için (arpa, soya, ayçiçeği)
          44: ("crop_yield", "barley"), 236: ("crop_yield", "soy"), 267: ("crop_yield", "sunflower")}
 YIELD_ELEMENTS = (5412, 5417, 5420)
+# Üretim miktarı (ton): yalnız Türkiye; TÜİK tablolarıyla çapraz doğrulama için (verim gözlemlerine ve eksiklere karışmaz).
+PRODUCTION_ELEMENT = 5510
+PRODUCTION_ITEMS = {15: "wheat", 44: "barley", 56: "maize", 267: "sunflower", 328: "cotton", 157: "sugar_beet",
+                    388: "tomato", 397: "cucumber", 568: "melon", 567: "watermelon", 403: "onion", 560: "grape",
+                    515: "apple", 260: "olive", 490: "citrus", 225: "hazelnut", 667: "tea"}
+TURKEY = 223
+PRODUCTION_METHOD = "FAOSTAT QCL üretim miktarı (ton); Türkiye verisi ulusal kaynaktan (TÜİK/Bakanlık) aktarılır"
 # Üretici (çiftçi satış) fiyatı: FAOSTAT PP. MALİYET DEĞİLDİR; "fiyat" etiketiyle ayrı tutulur, maliyet hesabına girmez.
 PP_API = "https://fenixservices.fao.org/faostat/api/v1/en/data/PP"
 PP_METHOD = "FAOSTAT PP üretici fiyatı (çiftçi satış fiyatı, USD/ton); maliyet değil"
@@ -35,8 +42,9 @@ METHOD = "FAOSTAT QCL verim (üretim / hasat alanı veya hayvan başına); değe
 
 
 def url(years):
-    query = {"area": ",".join(map(str, AREAS)), "item": ",".join(map(str, ITEMS)),
-             "element": ",".join(map(str, YIELD_ELEMENTS)), "year": ",".join(map(str, years)),
+    items = list(ITEMS) + [i for i in PRODUCTION_ITEMS if i not in ITEMS]
+    query = {"area": ",".join(map(str, AREAS)), "item": ",".join(map(str, items)),
+             "element": ",".join(map(str, YIELD_ELEMENTS + (PRODUCTION_ELEMENT,))), "year": ",".join(map(str, years)),
              "show_codes": "true", "output_type": "objects"}
     return API + "?" + urllib.parse.urlencode(query)
 
@@ -101,6 +109,26 @@ def fetch_prices(years, opener=urllib.request.urlopen):
         return json.loads(r.read(20_000_000))
 
 
+def parse_production(payload, years):
+    """Türkiye üretim miktarı (ton) gözlemleri: metric crop_production. Eksik/bozuk satır atlanır."""
+    out = []
+    for row in payload.get("data", []):
+        try:
+            area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
+        except (TypeError, ValueError):
+            continue
+        year, value, unit = str(row.get("Year")), row.get("Value"), str(row.get("Unit") or "").strip()
+        if (area != TURKEY or item not in PRODUCTION_ITEMS or year not in {str(y) for y in years}
+                or str(row.get("Element", "")).lower() != "production" or value in (None, "") or unit not in ("t", "tonnes")):
+            continue
+        out.append({"metric": "crop_production", "subject": PRODUCTION_ITEMS[item], "region": "Türkiye", "period": year, "unit": "t",
+                    "method": PRODUCTION_METHOD, "value": str(value),
+                    "source": f"https://www.fao.org/faostat/en/#data/QCL?area={area}&item={item}&year={year}",
+                    "source_record": f"FAOSTAT QCL area={area} item={item} element={row.get('Element Code')} year={year}",
+                    "flag": row.get("Flag")})
+    return out
+
+
 def fetch(years, opener=urllib.request.urlopen):
     req = urllib.request.Request(url(years), headers={"User-Agent": "AgroEngineResearch", "Accept": "application/json"})
     with opener(req, timeout=60) as r:
@@ -115,10 +143,15 @@ def bulk_rows(path, years):
         with z.open(name) as raw:
             reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"))
             for row in reader:
-                if str(row.get("Year")) not in wanted_years or "yield" not in str(row.get("Element", "")).lower():
+                element = str(row.get("Element", "")).lower()
+                if str(row.get("Year")) not in wanted_years or ("yield" not in element and element != "production"):
                     continue
                 try:
-                    if int(row.get("Area Code") or 0) not in AREAS or int(row.get("Item Code") or 0) not in ITEMS:
+                    area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
+                    if element == "production":
+                        if area != TURKEY or item not in PRODUCTION_ITEMS:
+                            continue
+                    elif area not in AREAS or item not in ITEMS:
                         continue
                 except ValueError:
                     continue
@@ -144,9 +177,12 @@ def run(output, years, opener=urllib.request.urlopen):
     p.mkdir(parents=True, exist_ok=True)
     attempts = []
     observations, status, method = [], "unavailable", None
+    production = []
     for name, getter in (("api", fetch), ("bulk", fetch_bulk)):
         try:
-            observations = parse(getter(years, opener), years)
+            payload = getter(years, opener)
+            observations = parse(payload, years)
+            production = parse_production(payload, years) or production
             status, method = ("ok" if observations else "empty"), name
             attempts.append({"method": name, "status": status})
             if observations:
@@ -166,6 +202,9 @@ def run(output, years, opener=urllib.request.urlopen):
               "producer_prices": {"status": price_status, "error": price_error, "label": "fiyat (maliyet değil)",
                                   "observations": prices}}
     (p / "faostat-observations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    # Üretim miktarı ayrı dosyada: yalnız gösterge hazinesine (çapraz doğrulama) girer, eksik motoruna verilmez.
+    (p / "faostat-production.json").write_text(json.dumps({"source": "FAOSTAT QCL", "observations": production},
+                                                          ensure_ascii=False, indent=2))
     print(json.dumps({"faostat": status, "method": method, "observations": len(observations),
                       "attempts": attempts}, ensure_ascii=False))
     return report

@@ -12,6 +12,7 @@ on:
       - 'app/site_memory.py'
       - 'config/global_sources.json'
       - 'app/comparison/tuik.py'
+      - 'config/official_tables.json'
       - '.github/workflows/source-intake.yml'
   pull_request:
     branches: [main]
@@ -179,7 +180,7 @@ jobs:
           # V9 B: gösterge gözlemleri sürümlü olarak arşive (data dalı) yazılır; aynı gözlem tekrar eklenmez.
           # Sunucunun bulduğu olası Türkiye karşılıkları (hazineden; kanıt değil) açık eksiklere eklenir.
           python -m app.server_sync attach pilot-output --archive pilot-output/research.duckdb
-          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json pilot-output/tuik-observations.json --output pilot-output
+          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json pilot-output/tuik-observations.json config/official_tables.json pilot-output/faostat-production.json --output pilot-output
           # Gösterge eksiklerine PDF (Docling) denetimi ve arşivdeki değer düzeltmeleri eklenir; uyuşmayan değer kanıtı zayıflatır.
           python -m app.pdf_tables annotate pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.science pilot-output --queue pilot-output/research.duckdb

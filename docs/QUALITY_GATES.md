@@ -46,3 +46,13 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - **PDF değerlerinin çapraz doğrulamaya girmesi:** PDF'ten kaynak ve tablo yeriyle okunan değer, elle girilmiş gözlemle eşleşmese de (`aday`) ikinci yayıncıyla karşılaştırılır. Tahmin olarak işaretli dönem ("t", "*") karşılaştırılmaz.
 - **Değişiklik kontrolü:** Rapor dosyaları koşullu istek ve SHA-256 ile denetlenir. Değişmeyen dosya yeniden işlenmez (`app/source_files.py`, `source_files` tablosu).
 
+## TÜİK istatistiksel tabloları (editör indirir)
+
+- **Kaynak:** TÜİK veri portalındaki Excel tabloları editör tarafından indirilir. `python -m app.official_tables import <dosyalar>` ile `config/official_tables.json`'a aktarılır ve PR ile gelir.
+- **Saklanan:** Ham dosya depoya konmaz; yalnız sayı, atıf, tablo yeri ve dosya özeti saklanır.
+- **Değişiklik kontrolü:** Aynı dosya yeniden verilirse hiçbir şey değişmez. Aynı tablonun (aynı sayfa kodu) yeni sürümü eskisinin yerine geçer.
+- **Tablonun kaynak notu:** Not (ör. "Kaynak: Tarım ve Orman Bakanlığı") yöntem alanına yazılır.
+- **Geçici değerler:** "*" geçici yıllar karşılaştırmaya girmez. "(r)" revize değerler alınır.
+- **Verim:** Ekilen alanla verim hesaplanmaz, çünkü FAO hasat alanını kullanır. Karşılaştırma üretim miktarı üzerinden yapılır: FAOSTAT Türkiye üretimi (`crop_production`, ton).
+- **Kanıt türü:** FAO Türkiye verisini ulusal kaynaktan aldığı için uyuşma **aktarım tutarlılığıdır**, bağımsız ölçüm değildir.
+

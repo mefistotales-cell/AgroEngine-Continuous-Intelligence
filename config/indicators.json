@@ -440,6 +440,52 @@
           "url": "https://www.oecd.org/"
         }
       ]
+    },
+    {
+      "id": "crop_production",
+      "label": "Bitkisel üretim miktarı",
+      "unit": "t",
+      "direction": "higher",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://veriportali.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        }
+      ]
+    },
+    {
+      "id": "sown_area",
+      "label": "Ekilen alan",
+      "unit": "da",
+      "direction": "higher",
+      "frequency": "annual",
+      "turkey_sources": [
+        {
+          "name": "TÜİK",
+          "url": "https://veriportali.tuik.gov.tr/"
+        },
+        {
+          "name": "Tarım ve Orman Bakanlığı",
+          "url": "https://www.tarimorman.gov.tr/"
+        }
+      ],
+      "world_sources": [
+        {
+          "name": "FAOSTAT",
+          "url": "https://www.fao.org/faostat/"
+        }
+      ]
     }
   ]
 }

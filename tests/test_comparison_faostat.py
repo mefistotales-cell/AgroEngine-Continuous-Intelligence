@@ -144,3 +144,16 @@ def test_producer_prices_labelled_price_not_cost(tmp_path):
     # yanlışlıkla maliyete yazılsa bile maliyet kalemi sayılmaz
     from app.cost_discovery import NOT_COST
     assert "price" in NOT_COST
+
+
+def test_turkey_production_separate_from_yield():
+    from app.comparison.faostat import parse, parse_production
+    rows = {"data": [
+        {"Area Code": 223, "Item Code": 15, "Year": 2023, "Element": "Production", "Element Code": 5510, "Unit": "t", "Value": 22000000},
+        {"Area Code": 203, "Item Code": 15, "Year": 2023, "Element": "Production", "Unit": "t", "Value": 7000000},  # yalnız Türkiye
+        {"Area Code": 223, "Item Code": 225, "Year": 2023, "Element": "Production", "Unit": "t", "Value": 650000},
+        {"Area Code": 223, "Item Code": 15, "Year": 2023, "Element": "Yield", "Element Code": 5412, "Unit": "kg/ha", "Value": 3200}]}
+    prod = parse_production(rows, [2023])
+    assert {(p["subject"], p["value"], p["unit"]) for p in prod} == {("wheat", "22000000", "t"), ("hazelnut", "650000", "t")}
+    assert all(p["metric"] == "crop_production" and p["region"] == "Türkiye" for p in prod)
+    assert [o["metric"] for o in parse(rows, [2023])] == ["crop_yield"]  # verim gözlemleri değişmedi
