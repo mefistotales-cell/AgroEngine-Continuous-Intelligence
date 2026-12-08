@@ -18,6 +18,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.schedule_limits import GITHUB_LIMITS_H
+
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
 API = f"https://api.github.com/repos/{REPO}/actions/workflows/{{file}}/runs?status=success&per_page=30"
 DATA_COMMITS = f"https://api.github.com/repos/{REPO}/commits?sha=data&per_page=50"
@@ -25,7 +27,7 @@ DATA_COMMITS = f"https://api.github.com/repos/{REPO}/commits?sha=data&per_page=5
 #  - kaynak okuma: hafızanın (data dalı) son "Archive research run" kaydı; kapı işinin atladığı çalışmalar sayılmaz
 #  - eşitleme ve sağlık kontrolü: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son başarılı çalışma
 # İş akışı adı → en çok kaç saat tazelik kaybı kabul edilir.
-WATCH = {"Source intake and category validation": 5, "Server sync": 3, "Health check": 3}
+WATCH = dict(GITHUB_LIMITS_H)  # eşikler app/schedule_limits.py içinde
 MEMORY_COMMIT = "Archive research run"
 EVENTS = {"schedule", "workflow_dispatch", "workflow_run"}  # PR çalışmaları üretim işi değildir
 FILES = {"Source intake and category validation": "source-intake.yml", "Server sync": "server-sync.yml", "Health check": "health-check.yml"}

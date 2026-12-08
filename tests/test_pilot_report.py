@@ -53,3 +53,16 @@ def test_knowledge_includes_end_day(tmp_path):
     con.execute("INSERT INTO knowledge_entries VALUES ('development','k','d','{}','[]','system','2026-12-07')")
     con.close()
     assert pr.collect(db, "2026-12-07", "2026-12-07T12:00:00")["knowledge_added"] == {"development": 1}
+
+
+def test_estimated_start_from_server_runs(tmp_path):
+    duckdb = __import__("pytest").importorskip("duckdb")
+    p = tmp_path / "r.duckdb"
+    with duckdb.connect(str(p)) as db:
+        db.execute("CREATE TABLE server_runs (ts VARCHAR, status VARCHAR)")
+        db.execute("INSERT INTO server_runs VALUES ('20261207T140900Z','ok')")
+    start = pr.first_server_run(p)
+    assert start.startswith("2026-12-07T14:09")
+    u = pr.uptime(start, NOW, "tahmini başlangıç (ilk server_runs kaydı)")
+    assert "tahmini" in pr.render({}, ("2026-12-07", "2026-12-14"), u)
+    assert pr.first_server_run(tmp_path / "yok.duckdb") is None

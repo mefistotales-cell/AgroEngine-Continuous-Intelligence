@@ -52,12 +52,19 @@ def collect(db, since, until):
     return out
 
 
-def uptime(start, now):
+def uptime(start, now, label="servis başlangıcı"):
     if not start:
         return {"status": NOT_MEASURED, "reason": "Servis sunucuda henüz başlatılmadı; GitHub çalışmaları kesintisiz çalışma sayılmaz."}
     t0 = datetime.fromisoformat(start.replace("Z", "+00:00"))
     hours = (now - t0).total_seconds() / 3600
-    return {"status": "ölçülüyor", "since": start, "hours": round(hours, 1), "seven_days_complete": hours >= 168}
+    return {"status": "ölçülüyor", "since": start, "label": label, "hours": round(hours, 1), "seven_days_complete": hours >= 168}
+
+
+def first_server_run(db):
+    """SERVER_SERVICE_START yoksa: server_runs'taki ilk kayıt (tahmini başlangıç); kayıt yoksa None."""
+    from scripts.uptime_report import load_runs
+    runs = load_runs(db)
+    return runs[0][0].isoformat() if runs else None
 
 
 def render(data, period, up, golden=None):
@@ -65,7 +72,8 @@ def render(data, period, up, golden=None):
     lines = [f"# AgroEngine pilot raporu ({period[0][:10]} – {period[1][:10]})", "",
              "> Ölçülen değerler arşivden okunmuştur; ölçülmeyenler açıkça belirtilmiştir. Yayın yoktur.", "",
              "## Kesintisiz çalışma (sunucu)"]
-    lines.append(f"- {up['status']}: {up.get('reason') or str(up['hours']) + ' saat (7 gün tamam: ' + ('evet' if up['seven_days_complete'] else 'hayır') + ')'}")
+    lines.append(f"- {up['status']}: {up.get('reason') or str(up['hours']) + ' saat (7 gün tamam: ' + ('evet' if up['seven_days_complete'] else 'hayır') + ')'}"
+                 + (f" — başlangıç {up['since']} ({up['label']})" if up.get("since") else ""))
     lines += ["", "## Çalışmalar"]
     if runs:
         lines += [f"- Çalışma sayısı: {runs['count']} (ilk {runs['first'][:16]}, son {runs['last'][:16]})",
@@ -110,6 +118,7 @@ def main(argv=None):
     ap.add_argument("--since", required=True)
     ap.add_argument("--until", default=None)
     ap.add_argument("--uptime-start", default=None)
+    ap.add_argument("--uptime-report", default=None, help="scripts/uptime_report.py çıktısı (markdown), rapora eklenir")
     ap.add_argument("--golden", default=None, help="golden_eval.py çıktısı (GOLDEN satırları)")
     ap.add_argument("--out", default="pilot-report.md")
     a = ap.parse_args(argv)
@@ -119,7 +128,13 @@ def main(argv=None):
     if a.golden and Path(a.golden).exists():
         golden = [json.loads(line[7:]) for line in Path(a.golden).read_text(encoding="utf-8").splitlines() if line.startswith("GOLDEN ")]
     data = collect(a.db, a.since, until)
-    text = render(data, (a.since, until), uptime(a.uptime_start, now), golden)
+    if a.uptime_start:
+        up = uptime(a.uptime_start, now)
+    else:
+        up = uptime(first_server_run(a.db), now, "tahmini başlangıç (ilk server_runs kaydı)")
+    text = render(data, (a.since, until), up, golden)
+    if a.uptime_report and Path(a.uptime_report).exists():
+        text += "\n" + Path(a.uptime_report).read_text(encoding="utf-8")
     Path(a.out).write_text(text, encoding="utf-8")
     print(text)
     return 0
