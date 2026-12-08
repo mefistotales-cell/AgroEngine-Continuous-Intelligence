@@ -59,6 +59,19 @@ Tablo `cause.duckdb` dosyasındadır, 5 MB sınırındadır ve `research.duckdb`
 python -m app.cause_groups build --archive ARCHIVE --out cause.duckdb
 ```
 
+## N3 — ilk parti kanıt
+
+`config/cause_evidence.json` on grubu tutar: 2025 kiraz, kayısı, şeftali; 2010 yonca ve korunga; 2025 ve 2022 arpa verimi; 2025 mercimek; 2020 bezelye (yemlik) hasat alanı; 2022 ayçiçeği.
+
+Alıntılar 8 Aralık 2026’da indirilen metinde birebir bulundu. Kod, adres ulaşılırsa alıntıyı yeniden arar. Ulaşılmazsa kayıt `erişilemedi` olur ve CI düşmez. Alıntı metinde yoksa `reddedildi`.
+
+Bu partide hiçbir grup G3 değil; "açıklandı" yazılmaz. Şeftali ve mercimek bülten cümlesiyle, 2025 arpa verimi TMO öngörüsüyle adaydır. Kiraz, kayısı, yonca ve korunga için bulunan cümle grubun ürününü ya da ölçüsünü tam karşılamaz: açıklama "Neden bilinmiyor.", aday ayrıca durur. 2022 arpa verimi, 2020 bezelye hasat alanı ve 2022 ayçiçeği için bu taramada kaynak cümlesi yok: "Neden bilinmiyor." Veri/tanım değişikliği on grupta da adaydır.
+
+```bash
+python -m app.cause_evidence validate
+python -m app.cause_evidence reverify
+```
+
 ## Bu dilimde olmayanlar
 
-Kanıt alıntısı, iklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. `#170` değişmez.
+İklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. `#170` değişmez.
