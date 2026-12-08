@@ -1,0 +1,179 @@
+{
+  "note": "Doğrulama fabrikası A1 'kaynakla eşleşti ve tutarlı' iç tutarlılık testleri (editör kararı, 8 Aralık 2026). Değerler resmî dosyadan birebir okunmuş olmalı; testler değer üretmez, yalnızca denetler. Eşikler değiştirilirse rapora yazılır.",
+  "ratio": {
+    "tolerance_pct": 2.0,
+    "rounding_half_unit": 0.5,
+    "unit_error_factors": {
+      "dekar/hektar karışıklığı": 10,
+      "ton/kg karışıklığı": 1000
+    },
+    "unit_error_tolerance_pct": 5.0,
+    "note": "Dürüst tanım (editör kararı 8 Aralık 2026): TÜİK MEDAS verimi üretim/alan bölümünden türetilir; bu yüzden bu test bağımsız bir doğrulama DEĞİLDİR. Ölçtüğü şey aktarım ve birim bütünlüğüdür: yayımlanan verim, yayımlanan üretim×1000/alan ile yuvarlama payı içinde tutmalı. Tutmuyorsa neden sınıflanır: oran ≈10 ya da ≈0,1 → dekar/hektar karışıklığı; ≈1000 ya da ≈0,001 → ton/kg karışıklığı; diğer → yuvarlama/aktarım hatası."
+  },
+  "jump": {
+    "note": "Yıldan yıla oran bu aralığın dışındaysa kayıt işaretlenir: otomatik sayılmaz, editör incelemesine gider",
+    "limits": {
+      "crop_yield": [
+        0.5,
+        2.0
+      ],
+      "crop_production": [
+        0.333,
+        3.0
+      ],
+      "harvested_area": [
+        0.333,
+        3.0
+      ],
+      "bearing_trees": [
+        0.333,
+        3.0
+      ]
+    }
+  },
+  "province_sum": {
+    "tolerance_pct": 1.0,
+    "min_provinces": 81,
+    "note": "il toplamı ≈ Türkiye toplamı. MEDAS il dışa aktarımında Türkiye satırı yok; ulusal değer TÜİK veri portalı tablolarından (config/official_tables.json). national_groups: TÜİK tablo konusu → MEDAS ürün anahtarları (tanım eşleşmesi; ör. TÜİK 'Ayçiçeği' yağlık+çerezlik, 'Buğday' ekmeklik+durum). Projede 'citrus' anahtarı TÜİK/FAO 'Portakal' sütununu tutar (adı yanıltıcı; ayrı düzeltme). TÜİK ulusal değeri illerin toplamıdır: test bağımsız doğrulama değildir, eksik il, aktarım ve tanım farkını yakalar.",
+    "national_groups": {
+      "wheat": [
+        "wheat",
+        "durum_wheat"
+      ],
+      "barley": [
+        "barley"
+      ],
+      "maize": [
+        "maize"
+      ],
+      "cotton": [
+        "cotton"
+      ],
+      "sunflower": [
+        "sunflower",
+        "sunflower_confectionery"
+      ],
+      "sugar_beet": [
+        "sugar_beet"
+      ],
+      "tomato": [
+        "tomato"
+      ],
+      "watermelon": [
+        "watermelon"
+      ],
+      "melon": [
+        "melon"
+      ],
+      "onion": [
+        "onion"
+      ],
+      "cucumber": [
+        "cucumber"
+      ],
+      "grape": [
+        "grape"
+      ],
+      "olive": [
+        "olive"
+      ],
+      "hazelnut": [
+        "hazelnut"
+      ],
+      "apple": [
+        "apple"
+      ],
+      "tea": [
+        "tea"
+      ],
+      "citrus": [
+        "orange"
+      ]
+    }
+  },
+  "coverage": {
+    "years": [
+      2015,
+      2025
+    ],
+    "note": "A1 hedefi kapsamdır, kayıt sayısı değil (editör kararı 8 Aralık 2026): 81 il × 23 ürün (grup; editör onaylı liste) × 2015–2025. Hücre (il, ürün, yıl) 'kapsandı' sayılır: üründe en az bir alt kalemin üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez.",
+    "provinces_total": 81,
+    "products_status": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
+    "products": {
+      "buğday": [
+        "wheat",
+        "durum_wheat"
+      ],
+      "arpa": [
+        "barley"
+      ],
+      "mısır": [
+        "maize"
+      ],
+      "çeltik": [
+        "rice"
+      ],
+      "pamuk": [
+        "cotton"
+      ],
+      "ayçiçeği": [
+        "sunflower",
+        "sunflower_confectionery"
+      ],
+      "soya": [
+        "soy"
+      ],
+      "yerfıstığı": [
+        "peanut"
+      ],
+      "şeker pancarı": [
+        "sugar_beet"
+      ],
+      "patates": [
+        "potato"
+      ],
+      "domates": [
+        "tomato"
+      ],
+      "karpuz": [
+        "watermelon"
+      ],
+      "kavun": [
+        "melon"
+      ],
+      "kuru soğan": [
+        "onion"
+      ],
+      "biber": [
+        "pepper"
+      ],
+      "narenciye": [
+        "orange",
+        "mandarin",
+        "lemon",
+        "grapefruit"
+      ],
+      "üzüm": [
+        "grape"
+      ],
+      "zeytin": [
+        "olive"
+      ],
+      "fındık": [
+        "hazelnut"
+      ],
+      "nar": [
+        "pomegranate"
+      ],
+      "elma": [
+        "apple"
+      ],
+      "nohut": [
+        "chickpea"
+      ],
+      "mercimek": [
+        "lentil"
+      ]
+    }
+  }
+}

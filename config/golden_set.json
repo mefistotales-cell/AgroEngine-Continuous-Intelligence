@@ -193,7 +193,8 @@
       "extra": "Türkiye'de verim 3219.9 kg/ha.",
       "cite": false,
       "expected": [
-        "Kaynak atfı yok"
+        "Kaynak atfı yok",
+        "Türkiye uyarlaması"
       ],
       "computed": []
     },
@@ -248,6 +249,22 @@
         "'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz",
         "Taslak yeterince ayrıntılı değil"
       ],
+      "computed": []
+    },
+    {
+      "id": "kaynaksiz-bolge",
+      "extra": "Türkiye'de verim 3219.9 kg/ha [1].",
+      "uncited_regions": true,
+      "expected": [
+        "Türkiye uyarlaması"
+      ],
+      "computed": []
+    },
+    {
+      "id": "bolge-kaynak-yok",
+      "extra": "Türkiye'de verim 3219.9 kg/ha [1].",
+      "no_region_source": true,
+      "expected": [],
       "computed": []
     }
   ]

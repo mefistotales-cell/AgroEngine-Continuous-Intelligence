@@ -1,5 +1,5 @@
 {
-  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz.",
+  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz.",
   "start": "2026-12-07",
   "milestones": [
     {
@@ -29,11 +29,56 @@
   ],
   "metrics": [
     {
-      "id": "verified_records",
-      "name": "Doğrulanmış benzersiz bilgi kaydı",
+      "id": "a2_independent_verified",
+      "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
       "kind": "count",
       "targets": {
-        "2027-01-07": 5000,
+        "2027-01-07": 300
+      },
+      "note": "Editör kararı 8 Aralık 2026. İlk ölçümden sonra gerçekçi değilse editöre öneri sunulur; sayı uydurulmaz."
+    },
+    {
+      "id": "a1_cell_coverage_pct",
+      "name": "A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 100
+      },
+      "note": "Editör kararı 8 Aralık 2026: A1 hedefi kayıt sayısı değil kapsamdır; kayıt sayısı raporda bilgi amaçlıdır. Ürün listesi config/consistency_checks.json (taslak, editör onayı)."
+    },
+    {
+      "id": "a1_province_coverage_pct",
+      "name": "A1 kapsam: 81 ilin tam kapsanan yüzdesi",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 100
+      }
+    },
+    {
+      "id": "a1_product_coverage_pct",
+      "name": "A1 kapsam: 23 ürünün tam kapsanan yüzdesi",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 100
+      }
+    },
+    {
+      "id": "b_approved_drafts_week",
+      "name": "B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok)",
+      "kind": "weekly_min",
+      "targets": {
+        "2027-01-07": 10,
+        "2027-03-07": 10,
+        "2027-06-07": 10,
+        "2027-12-07": 10
+      },
+      "note": "Hedef sayı değil kalite: haftada 10–20 sağlam taslak. Üst sınır aşımı geride sayılmaz."
+    },
+    {
+      "id": "verified_records",
+      "name": "Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım)",
+      "kind": "count",
+      "targets": {
         "2027-03-07": 25000,
         "2027-06-07": 60000,
         "2027-12-07": 150000,

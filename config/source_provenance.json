@@ -1,7 +1,8 @@
 {
-  "note": "Yayıncıların verisinin asıl (birincil) kaynağı. Aynı birincil kaynağa dayanan iki yayıncı bağımsız sayılmaz.",
+  "note": "Yayıncıların verisinin asıl (birincil) kaynağı (köken). Aynı kökene dayanan iki yayıncı bağımsız sayılmaz; uyuşmaları 'aktarım tutarlılığı'dır (app/cross_verify.py). Derleyiciler bir ülkenin verisini o ülkenin resmî istatistik kurumundan alır.",
   "compilers": {
-    "fao.org": "FAOSTAT ülke verilerini ülkelerin resmi istatistik kurumlarından derler"
+    "fao.org": "FAOSTAT ülke verilerini ülkelerin resmi istatistik kurumlarından derler",
+    "europa.eu": "Eurostat üye ve aday ülke (TR dahil) verisini ulusal istatistik kurumlarından derler; AB-27 toplamının kökeni Eurostat'tır"
   },
   "national_statistics": {
     "Türkiye": "TÜİK",
@@ -14,8 +15,21 @@
     "AB-27": "Eurostat"
   },
   "publishers": {
-    "tarimorman.gov.tr": {"primary": "TÜİK", "note": "TEPGE piyasa raporları üretim ve verimde TÜİK verisini kullanır"},
-    "tuik.gov.tr": {"primary": "TÜİK"},
-    "europa.eu": {"primary": "Eurostat"}
+    "tarimorman.gov.tr": {
+      "primary": "TÜİK",
+      "national_for": "Türkiye",
+      "note": "TEPGE piyasa raporları Türkiye üretim, alan ve verimde TÜİK verisini kullanır (ihtiyatlı varsayılan; editör kararı 8 Aralık 2026). Tablonun kaynak satırında TÜİK dışı kaynak (kendi anketi vb.) yazıyorsa gözlemde primary_source ile belirtilir. Başka ülke verisi derleme sayılır."
+    },
+    "tuik.gov.tr": {
+      "primary": "TÜİK",
+      "national_for": "Türkiye"
+    },
+    "usda.gov": {
+      "primary": "USDA FAS (ataşe tahmini)",
+      "primary_by_region": {
+        "ABD": "USDA NASS"
+      },
+      "note": "USDA PSD kendi tahminidir (FAS ataşe raporları); Türkiye için TÜİK'ten bağımsız köken. ABD verisinin kökeni USDA NASS'tır."
+    }
   }
 }

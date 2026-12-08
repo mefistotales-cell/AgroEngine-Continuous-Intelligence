@@ -145,6 +145,12 @@
           },
           "short_conclusion": {
             "type": "boolean"
+          },
+          "uncited_regions": {
+            "type": "boolean"
+          },
+          "no_region_source": {
+            "type": "boolean"
           }
         }
       }

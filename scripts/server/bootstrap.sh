@@ -229,7 +229,11 @@ services() {
 
 status() {
   say "Zamanlayıcı"
-  systemctl list-timers agroengine-cycle.timer --no-pager || true
+  systemctl list-timers agroengine-cycle.timer agroengine-watch.timer --no-pager || true
+  say "GitHub zamanlayıcı bekçisi (anahtarın kendisi yazdırılmaz; yalnızca var/yok)"
+  if [ -s /etc/agroengine/github-dispatch.token ]; then echo "tetikleme anahtarı: var"; else echo "tetikleme anahtarı: yok (yalnızca izleniyor)"; fi
+  journalctl -u agroengine-watch.service --no-pager -n 40 -o cat 2>/dev/null | grep '^GITHUB_WATCH' | tail -n 3 || echo "bekçi kaydı yok"
+  cat /var/lib/agroengine/github-kick.json 2>/dev/null && echo || echo "henüz tetikleme yapılmadı"
   say "Servis"
   systemctl status agroengine-cycle.service --no-pager -n 0 2>&1 | head -8 || true
   say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"

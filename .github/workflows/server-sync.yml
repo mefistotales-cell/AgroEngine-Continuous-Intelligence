@@ -13,6 +13,8 @@ on:
       - 'app/sample_audit.py'
       - 'app/comparison/store.py'
       - 'app/cross_verify.py'
+      - 'app/consistency.py'
+      - 'config/consistency_checks.json'
       - 'app/official_tables.py'
       - 'datasets/official/medas_il.csv.gz'
       - 'app/feasibility.py'
@@ -28,7 +30,7 @@ jobs:
   sync:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25  # TÜİK SDMX ile paket büyüdü (8 Aralık 2026); birleştirme toplu, sınır payı
     permissions:
       contents: write
       issues: write
@@ -65,11 +67,26 @@ jobs:
             echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."; exit 1
           fi
       - name: Sunucu paketini oku (yalnızca okuma)
+        env:
+          MAX_GZ: '30000000'
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" \
-              'F=/var/lib/agroengine/export/latest.json; if [ -f "$F" ]; then head -c 5000000 "$F"; else echo "{\"missing\": true}"; fi' > bundle.json
+              'F=/var/lib/agroengine/export/latest.json; if [ -f "$F" ]; then stat -c%s "$F" >&2; gzip -c "$F"; else echo "{\"missing\": true}" | gzip -c; fi' \
+              2> bundle.size | head -c $((MAX_GZ + 1)) > bundle.json.gz
+          # Paket sıkıştırılmış aktarılır (TÜİK SDMX gözlemleri ile 5 MB'yi aştı; 8 Aralık 2026'da düz 5 MB bayt kesimi
+          # paketi ortadan kesti ve JSON bozuldu). Sınır aşılırsa ya da açılan boyut sunucudakiyle uyuşmazsa açıkça durulur.
+          if [ "$(stat -c%s bundle.json.gz)" -gt "$MAX_GZ" ]; then
+            echo "::error::Sunucu paketi sıkıştırılmış hâliyle $MAX_GZ baytı aşıyor; birleştirilmedi (paket küçültülmeli)."; exit 1
+          fi
+          grep -Ev '^[0-9]+$' bundle.size >&2 || true  # ssh uyarı/hata satırları görünür kalsın
+          gunzip -c bundle.json.gz > bundle.json
           test -s bundle.json
+          expected=$(grep -Eo '^[0-9]+$' bundle.size | tail -1 || true)
+          if [ -n "$expected" ] && [ "$(stat -c%s bundle.json)" != "$expected" ]; then
+            echo "::error::Paket eksik geldi ($(stat -c%s bundle.json) / $expected bayt); birleştirilmedi."; exit 1
+          fi
+          echo "paket: $(stat -c%s bundle.json) bayt, sıkıştırılmış $(stat -c%s bundle.json.gz) bayt"
           python3 -c 'import json; b=json.load(open("bundle.json")); print({"missing": b.get("missing", False), "runs": len(b.get("runs", [])), "exported_at": b.get("exported_at")})'
       - name: Anahtarı sil
         if: always()
@@ -93,11 +110,17 @@ jobs:
           # TÜİK MEDAS il istatistikleri (editörün indirdiği tablolar; değişmediyse yazılmaz)
           python -m app.official_tables store-medas --archive memory-data/archive/research.duckdb
           python -m app.cross_verify --archive memory-data/archive/research.duckdb
+          # Doğrulama fabrikası A1: resmî değerlerin iç tutarlılık testleri (kalanlar editör issue'suna)
+          python -m app.consistency run --archive memory-data/archive/research.duckdb
           python -m app.feasibility --assumptions config/scenario_assumptions.json \
               --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \
               --out memory-data/archive/target-progress.json --markdown memory-data/archive/TARGET_PROGRESS.md
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+      - name: tutarlılık incelemesi (editör issue'su; liste boşsa kapanır)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m app.consistency issue --archive memory-data/archive/research.duckdb || echo "::warning::Tutarlılık issue'su bu çalışmada güncellenemedi"
       - name: data dalına yaz ve doğrula
         working-directory: memory-data
         run: |

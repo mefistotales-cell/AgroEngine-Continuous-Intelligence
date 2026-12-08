@@ -167,10 +167,8 @@ def measure(db, today=None):
     m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = 0
     if "cross_verifications" in names:
         counts = {s: 0 for s in STATUSES}
-        cols = {r[0] for r in db.execute("DESCRIBE cross_verifications").fetchall()}
-        if "evidence_kind" in cols:
-            m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı' "
-                                             "AND evidence_kind = 'aktarım tutarlılığı'").fetchone()[0]
+        # Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK) ayrı durumdur; doğrulanmış sayısına girmez.
+        m["cross_transfer"] = db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'aktarım tutarlılığı'").fetchone()[0]
         for domain, metric, subject, region, period, unit, st in db.execute(
                 "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
             if st == "doğrulandı":
@@ -178,7 +176,7 @@ def measure(db, today=None):
                 m["cross_verified"] += 1
                 unique_verified.add(("v", metric, subject, _region(region), period) if domain == "indicator"
                                     else ("x", domain, metric, subject, region, period, unit))
-            else:
+            elif st == "çelişkili":
                 m["conflicts"] += 1
         by_table["cross_verifications"] = counts
     # Örneklem denetiminde editörün 'Doğru' dediği karşılaştırmalar editör onaylıdır (maliyet adayları status ile sayılır;
@@ -226,7 +224,48 @@ def measure(db, today=None):
     m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
     m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
     m["verified_records"] = len(unique_verified)
+    _factory(db, names, m, today)
     return {"status_counts": status, "by_table": by_table, "metrics": m}
+
+
+def _factory(db, names, m, today):
+    """Doğrulama fabrikası (editör kararı, 8 Aralık 2026): A türü sayısal resmî veri iki hedefle, B türü taslaklar
+    haftalık kaliteyle ölçülür. Üç sayı ayrı: A2 doğrulandı (bağımsız iki köken), A1 kaynakla eşleşti ve tutarlı,
+    aktarım tutarlılığı (hiçbir hedefe sayılmaz)."""
+    m["a2_independent_verified"] = (db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı'").fetchone()[0]
+                                    if "cross_verifications" in names else 0)
+    m["a1_consistent_records"] = None  # bilgi amaçlı; A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026)
+    m["a1_review"] = {}
+    m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
+    m["a1_coverage"] = None
+    if "consistency_checks" in names:
+        m["a1_consistent_records"] = db.execute("SELECT count(*) FROM consistency_checks WHERE status = 'eşleşti ve tutarlı'").fetchone()[0]
+        m["a1_review"] = dict(db.execute("SELECT status, count(*) FROM consistency_checks WHERE status IN "
+                                         "('tutarlılık testinden kaldı', 'sıçrama işaretli') GROUP BY status ORDER BY status").fetchall())
+        try:
+            from app import consistency
+            cov = consistency.coverage(consistency.stored(db))
+        except (ImportError, AttributeError, KeyError):
+            cov = None  # A1 modülü (#164) henüz yoksa ölçülmez
+        if cov:
+            m["a1_coverage"] = cov
+            m["a1_cell_coverage_pct"] = cov["hücre"]["yüzde"]
+            m["a1_province_coverage_pct"] = cov["il"]["yüzde_81"]
+            m["a1_product_coverage_pct"] = cov["ürün"]["yüzde"]
+    # A2 toleransları rapora açıkça yazılır (config/cross_verify.json)
+    from app import cross_verify
+    tol = cross_verify.tolerances() if hasattr(cross_verify, "tolerances") else {"default": cross_verify.TOLERANCE_PCT, "publishers": {}}
+    m["a2_tolerances"] = {"varsayılan": tol["default"], **{p: spec.get("default") for p, spec in tol["publishers"].items()}}
+    # B: son 7 günde editörün onayladığı taslak (taslak issue'larındaki 'onay' kararı; app/comparison/editor_feedback.py)
+    m["b_approved_drafts_week"] = 0
+    if "knowledge_entries" in names:
+        since = (today - timedelta(days=7)).isoformat()
+        seen = set()
+        for payload, in db.execute("SELECT payload FROM knowledge_entries WHERE kind = 'recommendation_outcome' AND origin = 'editor'").fetchall():
+            p = json.loads(payload) if isinstance(payload, str) else payload
+            if p.get("status") == "editör onayladı" and str(p.get("at") or "")[:10] >= since:
+                seen.add(p.get("issue") or p.get("draft_key"))
+        m["b_approved_drafts_week"] = len(seen)
 
 
 def evaluate(measured, targets, today):
@@ -251,7 +290,7 @@ def evaluate(measured, targets, today):
             row["expected_by_now"] = round(expected)
             row["percent_of_target"] = round(100 * value / goal, 1) if goal else None
             row["status"] = "yolunda" if value >= expected else "geride"
-        elif spec["kind"] == "percent_min":
+        elif spec["kind"] in ("percent_min", "weekly_min"):
             row["status"] = "yolunda" if value >= goal else "geride"
         else:
             row["status"] = "yolunda" if value <= goal else "geride"
@@ -294,8 +333,21 @@ def record(archive, out=None, today=None):
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
-             f"Doğrulandı (çapraz): {rep['metrics'].get('cross_verified', 0)} (aktarım tutarlılığı: "
-             f"{rep['metrics'].get('cross_transfer', 0)}; FAO ile ulusal kaynak uyuşması, bağımsız ölçüm değil)",
+             "", "## Doğrulama fabrikası", "",
+             "**A türü (sayısal resmî veri) — üç sayı ayrı:**",
+             f"- A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): {rep['metrics'].get('a2_independent_verified', 0)} "
+             f"— toleranslar %: " + ", ".join(f"{k} {v:g}" for k, v in (rep['metrics'].get('a2_tolerances') or {}).items()),
+             "- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): "
+             + (f"hücre %{rep['metrics']['a1_cell_coverage_pct']}, 81 ilin %{rep['metrics']['a1_province_coverage_pct']}'i, "
+                f"23 ürünün %{rep['metrics']['a1_product_coverage_pct']}'i tam kapsandı"
+                if rep['metrics'].get('a1_cell_coverage_pct') is not None else "henüz ölçülmedi")
+             + f"; kayıt sayısı (bilgi, hedef değil): {rep['metrics'].get('a1_consistent_records') if rep['metrics'].get('a1_consistent_records') is not None else '—'}",
+             f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; hiçbir hedefe sayılmaz): {rep['metrics'].get('cross_transfer', 0)}",
+             "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
+             + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('a1_review') or {}).items()) or "yok"),
+             f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
+             f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak)", "",
+             f"Doğrulandı (çapraz, eski ölçü; A2 ile aynı): {rep['metrics'].get('cross_verified', 0)}",
              f"Editör onaylı: {rep['status_counts'].get('editör onaylı', 0)}",
              "Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('regional_statistics') or {}).items()) or "henüz yok"),

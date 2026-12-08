@@ -57,7 +57,7 @@ def test_measure_counts_only_verified(tmp_path):
     db.close()
     rep = tp.record(tmp_path / "a.duckdb", tmp_path / "p.json", today=date(2026, 12, 8))
     assert json.loads((tmp_path / "p.json").read_text())["metrics"]["verified_records"] == 2
-    assert "| Doğrulanmış benzersiz bilgi kaydı |" in tp.render(rep)
+    assert "| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü" in tp.render(rep)
 
 
 def test_cost_products_split_candidate_approved_historical(tmp_path):
@@ -83,7 +83,43 @@ def test_render_separates_cross_verified_and_editor_approved():
     rep = {"day": "2026-12-08", "rule": "r", "status_counts": {"aday": 1, "künye": 0, "doğrulandı": 3, "editör onaylı": 2},
            "metrics": {"cross_verified": 3, "cross_transfer": 2, "conflicts": 1}, "targets": [], "not_measured": []}
     text = tp.render(rep)
-    assert "Doğrulandı (çapraz): 3 (aktarım tutarlılığı: 2;" in text and "Editör onaylı: 2" in text
+    assert "Editör onaylı: 2" in text and "Aktarım tutarlılığı (aynı kökenli yayıncılar" in text
+
+
+def test_factory_three_numbers_and_weekly_drafts(tmp_path):
+    """A2 doğrulandı, A1 eşleşti ve tutarlı, aktarım tutarlılığı ayrı; B son 7 günde editör onaylı taslak."""
+    duckdb = pytest.importorskip("duckdb")
+    consistency = pytest.importorskip("app.consistency")  # #164 ile gelir
+    from datetime import date
+    from app import cross_verify
+    if not hasattr(cross_verify, "tolerances"):
+        pytest.skip("#163 ile gelir")
+    from app.knowledge import DDL as KDDL
+    db = duckdb.connect(str(tmp_path / "a.duckdb"))
+    db.execute(cross_verify.DDL)
+    db.execute("ALTER TABLE cross_verifications ADD COLUMN IF NOT EXISTS evidence_kind VARCHAR")
+    for i, st in enumerate(("doğrulandı", "aktarım tutarlılığı", "aktarım tutarlılığı", "çelişkili")):
+        db.execute("INSERT INTO cross_verifications (key, domain, metric, subject, region, period, unit, status) VALUES (?,?,?,?,?,?,?,?)",
+                   [str(i), "indicator", "crop_yield", "wheat", "türkiye", str(2020 + i), "kg/ha", st])
+    db.execute(consistency.DDL)
+    for i, st in enumerate((consistency.OK, consistency.OK, consistency.JUMP, consistency.UNTESTED)):
+        db.execute("INSERT INTO consistency_checks (key, status) VALUES (?, ?)", [str(i), st])
+    db.execute(KDDL)
+    for i, at in enumerate(("2026-12-07T10:00:00Z", "2026-11-20T10:00:00Z")):
+        p = {"status": "editör onayladı", "issue": 40 + i, "at": at}
+        db.execute("INSERT INTO knowledge_entries VALUES (?,?,?,?,?,?,?)",
+                   ["recommendation_outcome", str(i), str(i), json.dumps(p), "[]", "editor", date(2026, 12, 7)])
+    rep = tp.report(db, today=date(2026, 12, 8))
+    db.close()
+    m = rep["metrics"]
+    assert (m["a2_independent_verified"], m["a1_consistent_records"], m["cross_transfer"], m["b_approved_drafts_week"]) == (1, 2, 2, 1)
+    assert m["a1_review"] == {consistency.JUMP: 1} and m["a2_tolerances"]["usda.gov"] == 5.0
+    text = tp.render(rep)
+    assert "A2 doğrulandı (bağımsız iki köken" in text and "hedef kapsam (81 il × 23 ürün (editör onaylı)" in text and "usda.gov 5" in text
+    targets = {r["id"]: r for r in rep["targets"]}
+    assert targets["a1_cell_coverage_pct"]["target"] == 100 and targets["a2_independent_verified"]["target"] == 300
+    assert "a1_consistent_records" not in targets  # kayıt sayısı bilgi amaçlı, hedef değil
+    assert targets["b_approved_drafts_week"]["status"] == "geride"  # 1 < 10
 
 
 def test_tuik_series_reported_separately_not_verified(tmp_path):

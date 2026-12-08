@@ -1,0 +1,22 @@
+"""server-sync paket aktarımı: paket kesilerek bozulmamalı (8 Aralık 2026 olayı)."""
+from pathlib import Path
+
+import yaml
+
+WF = Path(__file__).resolve().parents[1] / ".github/workflows/server-sync.yml"
+
+
+def _read_step():
+    steps = yaml.safe_load(WF.read_text(encoding="utf-8"))["jobs"]["sync"]["steps"]
+    return next(s for s in steps if s.get("name", "").startswith("Sunucu paketini oku"))
+
+
+def test_bundle_is_transferred_compressed_and_checked():
+    step = _read_step()
+    run = step["run"]
+    assert "gzip -c" in run and "gunzip -c bundle.json.gz > bundle.json" in run
+    # Düz JSON'u bayt sınırıyla kesmek yasak: kesilen paket JSON hatasıyla eşitlemeyi durdurur.
+    assert "head -c 5000000" not in run
+    assert int(step["env"]["MAX_GZ"]) >= 20_000_000
+    # Aşım ve eksik gelme durumunda açık hata verilir.
+    assert "aşıyor" in run and "eksik geldi" in run and "stat -c%s" in run
