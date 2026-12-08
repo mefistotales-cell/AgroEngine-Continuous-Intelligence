@@ -71,3 +71,54 @@ def test_real_xls_import_end_to_end(tmp_path, monkeypatch):
     assert data["files"][0]["provisional"] == [{"metric": "crop_production", "subject": "wheat", "period": "2024", "value": "2900000"},
                                                {"metric": "crop_production", "subject": "maize", "period": "2024", "value": "1850000"}]
     assert ot.import_files([f])[0]["status"] == "değişmedi"
+
+
+# xlrd sayısal hücreleri float döndürür (gerçek dosyadaki gibi)
+MEDAS = [["", "", "", "Sütunlar", "", ""], ["Satırlar", "", "", "Adana-1", "Hatay-31", "Mersin-33"],
+         ["", "", "", "", "", ""], ["", "", "", "", "", ""],
+         ["Tahıllar Ve Diğer Bitkisel Ürünler", "Verim ve 01.11.12.00.00. (Mısır) - Kg/Dekar", "2023", 1100.0, "", 950.0],
+         ["", "", "2024", 1150.0, 900.0, 0.0],
+         ["", "Üretim Miktarı ve 01.11.12.00.01. (Mısır (Slaj)) - Ton", "2024", 5000.0, 1.0, 2.0],
+         ["", "Bilinmeyen Ölçü ve 01.11.12.00.00. (Mısır) - Ton", "2024", 7.0, 7.0, 7.0],
+         ["", "bozuk etiket", "2024", 9.0, 9.0, 9.0]]
+
+
+def test_medas_parse_provinces_units_and_exact_products():
+    rows = ot.parse_medas(MEDAS, "c" * 64)
+    yields = {(r["province"], r["year"], r["value"]) for r in rows if r["metric"] == "crop_yield"}
+    assert yields == {("Adana", "2023", "1100"), ("Mersin", "2023", "950"), ("Adana", "2024", "1150"), ("Hatay", "2024", "900"),
+                      ("Mersin", "2024", "0")}  # boş hücre alınmaz, sıfır alınır
+    assert all(r["product"] == "maize" and r["unit"] == "Kg/Dekar" for r in rows if r["metric"] == "crop_yield")
+    silage = [r for r in rows if r["metric"] == "crop_production"]
+    assert len(silage) == 3 and all(r["product"] == "" and r["product_name"] == "Mısır (Slaj)" for r in silage)  # silaj mısır değil
+    assert {r["province_code"] for r in rows} == {"1", "31", "33"} and len(rows) == 8  # bilinmeyen ölçü ve bozuk etiket yok
+
+
+def test_medas_import_change_detection_and_deterministic(tmp_path, monkeypatch):
+    monkeypatch.setattr(ot, "MEDAS_CSV", tmp_path / "m.csv.gz")
+    monkeypatch.setattr(ot, "MEDAS_MANIFEST", tmp_path / "m.json")
+    monkeypatch.setattr(ot, "rows_of", lambda p: ("s", MEDAS))
+    f = tmp_path / "a.xls"
+    f.write_bytes(b"v1")
+    assert ot.import_medas([f])[0] == {"file": "a.xls", "status": "yeni", "values": 8}
+    first = (tmp_path / "m.csv.gz").read_bytes()
+    assert ot.import_medas([f])[0]["status"] == "değişmedi" and (tmp_path / "m.csv.gz").read_bytes() == first
+    f.write_bytes(b"v2")  # aynı grup ve iller: eski dosyanın değerleri yenisiyle değişir
+    assert ot.import_medas([f])[0]["status"] == "değişti"
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 8 and len(manifest["files"]) == 1
+
+
+def test_committed_medas_data():
+    rows, manifest = ot._medas_load()
+    assert len(manifest["files"]) == 3 and all(f["provinces"] == ["Adana-1", "Hatay-31", "Mersin-33"] for f in manifest["files"])
+    assert len(rows) == sum(f["values"] for f in manifest["files"])
+    assert any(r["product"] == "orange" and r["metric"] == "crop_yield" and r["province"] == "Adana" for r in rows)
+
+
+def test_medas_store_idempotent(tmp_path):
+    pytest = __import__("pytest")
+    pytest.importorskip("duckdb")
+    a = tmp_path / "a.duckdb"
+    n = ot.store_medas(a)
+    assert n > 20000 and ot.store_medas(a) == 0  # değişmediyse yazılmaz

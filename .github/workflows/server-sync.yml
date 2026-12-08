@@ -13,6 +13,8 @@ on:
       - 'app/sample_audit.py'
       - 'app/comparison/store.py'
       - 'app/cross_verify.py'
+      - 'app/official_tables.py'
+      - 'data/official/medas_il.csv.gz'
       - 'app/feasibility.py'
       - 'config/scenario_assumptions.json'
       - 'config/targets.json'
@@ -88,6 +90,8 @@ jobs:
         run: |
           python -m app.comparison.store --registry memory-data/archive/gaps-registry.json \
               --archive memory-data/archive/research.duckdb
+          # TÜİK MEDAS il istatistikleri (editörün indirdiği tablolar; değişmediyse yazılmaz)
+          python -m app.official_tables store-medas --archive memory-data/archive/research.duckdb
           python -m app.cross_verify --archive memory-data/archive/research.duckdb
           python -m app.feasibility --assumptions config/scenario_assumptions.json \
               --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json

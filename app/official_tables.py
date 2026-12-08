@@ -153,8 +153,173 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("import")
     i.add_argument("files", nargs="+")
+    m = sub.add_parser("import-medas")
+    m.add_argument("files", nargs="+")
+    st = sub.add_parser("store-medas")
+    st.add_argument("--archive", required=True)
     a = ap.parse_args(argv)
-    import_files(a.files)
+    if a.cmd == "import":
+        import_files(a.files)
+    elif a.cmd == "import-medas":
+        import_medas(a.files)
+    else:
+        store_medas(a.archive)
+
+
+
+# ---------------------------------------------------------------- MEDAS il tabloları (editör indirir)
+# TÜİK MEDAS (biruni.tuik.gov.tr/medas) etkileşimli bir sorgu uygulamasıdır; robots.txt 503 döndürüyor (8 Aralık 2026,
+# sunucudan denendi) ve RFC 9309'a göre bu "tümü yasak" demektir. Bu yüzden MEDAS'a otomatik bağlanılmaz: editör
+# sorguyu Excel olarak indirir, burada değişiklik kontrolüyle içe aktarılır. robots.txt açılırsa yeniden değerlendirilir.
+MEDAS_CSV = OUT.parent.parent / "data/official/medas_il.csv.gz"
+MEDAS_MANIFEST = OUT.parent / "medas_files.json"
+MEDAS_SOURCE = "https://biruni.tuik.gov.tr/medas/"
+MEDAS_METRICS = {"ekilen alan": "sown_area", "hasat edilen alan": "harvested_area", "üretim miktarı": "crop_production",
+                 "verim": "crop_yield", "toplu meyveliklerin alanı": "orchard_area",
+                 "meyve veren yaşta ağaç sayısı": "bearing_trees", "meyve vermeyen yaşta ağaç sayısı": "non_bearing_trees"}
+# Ürün anahtarı yalnız tam adla (yeşilot, hasıl, silaj, çekirdek gibi ayrı ürünler karışmasın); diğerleri kod+adla kalır
+MEDAS_PRODUCTS = {
+    "Buğday, Durum Buğdayı Hariç": "wheat", "Durum Buğdayı": "durum_wheat", "Arpa (Diğer)": "barley", "Arpa (Biralık)": "barley",
+    "Mısır": "maize", "Çeltik": "rice", "Yulaf": "oats", "Ayçiçeği Tohumu (Yağlık)": "sunflower", "Soya Fasulyesi": "soy",
+    "Yerfıstığı, Kabuklu": "peanut", "Pamuk, Çırçırlanmamış (Kütlü)": "cotton", "Şeker Pancarı": "sugar_beet",
+    "Patates (Tatlı Patates Hariç)": "potato", "Domates (Sofralık)": "tomato", "Domates (Salçalık)": "tomato",
+    "Karpuz": "watermelon", "Kavun": "melon", "Soğan (Kuru)": "onion", "Biber (Sivri)": "pepper", "Biber (Dolmalık)": "pepper",
+    "Biber (Salçalık, Kapya)": "pepper", "Biber (Çarliston)": "pepper",
+    "Portakal (Washington)": "orange", "Portakal (Yafa)": "orange", "Diğer Portakallar": "orange",
+    "Mandalina (Satsuma)": "mandarin", "Mandalina (Klemantin)": "mandarin", "Mandalina (King)": "mandarin",
+    "Mandalina (Diğer)": "mandarin", "Limon Ve Misket Limonu": "lemon", "Greyfurt (Altıntop)": "grapefruit",
+    "Nar": "pomegranate", "Avokado": "avocado", "Muz, Plantain Ve Benzerleri": "banana", "Fındık": "hazelnut",
+    "Sofralık Zeytinler": "olive", "Yağlık Zeytinler (Zeytinyağı Üretimi İçin)": "olive",
+    "Sofralık Üzüm, Çekirdekli": "grape", "Sofralık Üzüm, Çekirdeksiz": "grape", "Şaraplık Üzümler": "grape",
+    "Kurutmalık Üzüm, Çekirdekli": "grape", "Kurutmalık Üzüm, Çekirdeksiz": "grape"}
+MEDAS_COLUMNS = ("group", "metric", "measure", "unit", "product_code", "product_name", "product", "province", "province_code",
+                 "year", "value", "file_sha")
+_LABEL = re.compile(r"(.+?) ve (\d\d\.\d\d\.\d\d\.\d\d\.\d\d\.) \((.+)\) - (.+)$")
+
+
+def parse_medas(rows, digest):
+    """MEDAS pivot dışa aktarımı: 'Satırlar' (grup, 'Ölçü ve CPA kodu (ürün) - birim', yıl) × 'Sütunlar' (il-kod).
+    Etiketi çözülemeyen satır, boş hücre ve sayı olmayan değer alınmaz; sıfır alınır (o yıl üretim yok)."""
+    head_i = next((i for i, r in enumerate(rows[:6]) if any(re.fullmatch(r".+-\d{1,2}", str(c).strip()) for c in r)), None)
+    if head_i is None:
+        raise ValueError("MEDAS il başlık satırı (ör. 'Adana-1') bulunamadı")
+    provinces = {j: str(c).strip().rsplit("-", 1) for j, c in enumerate(rows[head_i]) if re.fullmatch(r".+-\d{1,2}", str(c).strip())}
+    out, group, label = [], "", None
+    for r in rows[head_i + 1:]:
+        if str(r[0]).strip():
+            group = str(r[0]).strip()
+        if len(r) > 1 and str(r[1]).strip():
+            label = _LABEL.match(str(r[1]).strip())
+        year = _num(r[2]) if len(r) > 2 else None
+        if not label or not year or not re.fullmatch(r"(19|20)\d\d", year):
+            continue
+        measure, code, name, unit = (x.strip() for x in label.groups())
+        metric = MEDAS_METRICS.get(low(measure))
+        if not metric:
+            continue
+        product = MEDAS_PRODUCTS.get(name, "")
+        for j, (prov, pcode) in provinces.items():
+            v = _num(r[j]) if j < len(r) else None
+            if v is None:
+                continue
+            out.append({"group": group, "metric": metric, "measure": measure, "unit": unit, "product_code": code.rstrip("."),
+                        "product_name": name, "product": product, "province": prov, "province_code": pcode, "year": year,
+                        "value": v, "file_sha": digest[:12]})
+    return out
+
+
+def _medas_load():
+    import csv
+    import gzip
+    rows = []
+    if MEDAS_CSV.exists():
+        with gzip.open(MEDAS_CSV, "rt", encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+    manifest = json.loads(MEDAS_MANIFEST.read_text(encoding="utf-8")) if MEDAS_MANIFEST.exists() else {
+        "note": ("TÜİK MEDAS il tablolarının dosya kayıtları (editör indirir; ham dosya depoda değil). Değerler "
+                 "data/official/medas_il.csv.gz içinde; app/official_tables.py yazar, elle düzenlenmez."),
+        "source": MEDAS_SOURCE, "files": []}
+    return rows, manifest
+
+
+def _medas_save(rows, manifest):
+    import csv
+    import gzip
+    MEDAS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    rows.sort(key=lambda x: (x["group"], x["metric"], x["product_code"], x["province_code"], x["year"]))
+    # mtime=0: aynı içerik aynı baytları üretir (değişiklik yokken depo farkı olmaz)
+    with open(MEDAS_CSV, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+        text = io_text(rows)
+        gz.write(text.encode("utf-8"))
+    manifest["files"].sort(key=lambda f: f["group"])
+    MEDAS_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def io_text(rows):
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=MEDAS_COLUMNS, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()
+
+
+def import_medas(paths, today=None):
+    rows, manifest = _medas_load()
+    known = {f["sha256"] for f in manifest["files"]}
+    report = []
+    for path in paths:
+        raw = Path(path).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest in known:
+            report.append({"file": Path(path).name, "status": "değişmedi"})
+            continue
+        _, table = rows_of(path)
+        new = parse_medas(table, digest)
+        if not new:
+            raise ValueError(f"{Path(path).name}: değer çıkmadı")
+        group = new[0]["group"]
+        provinces = sorted({f"{r['province']}-{r['province_code']}" for r in new})
+        old = [f for f in manifest["files"] if f["group"] == group and f["provinces"] == provinces]
+        old_sha = {f["sha256"][:12] for f in old}
+        rows = [r for r in rows if r["file_sha"] not in old_sha]
+        manifest["files"] = [f for f in manifest["files"] if f not in old]
+        years = sorted({r["year"] for r in new})
+        manifest["files"].append({"file": Path(path).name, "sha256": digest, "group": group, "provinces": provinces,
+                                  "years": [years[0], years[-1]], "values": len(new),
+                                  "metrics": sorted({r["metric"] for r in new}), "imported": (today or date.today()).isoformat()})
+        rows += new
+        report.append({"file": Path(path).name, "status": "değişti" if old else "yeni", "values": len(new)})
+    _medas_save(rows, manifest)
+    print("MEDAS " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
+MEDAS_DDL = ("CREATE TABLE IF NOT EXISTS regional_statistics (source VARCHAR, grp VARCHAR, metric VARCHAR, measure VARCHAR, "
+             "unit VARCHAR, product_code VARCHAR, product_name VARCHAR, product VARCHAR, province VARCHAR, province_code VARCHAR, "
+             "year VARCHAR, value VARCHAR, file_sha VARCHAR, PRIMARY KEY (source, metric, product_code, province_code, year))")
+
+
+def store_medas(archive):
+    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya kayıtları değişmediyse hiçbir şey yazılmaz."""
+    import duckdb
+    rows, manifest = _medas_load()
+    shas = sorted(f["sha256"][:12] for f in manifest["files"])
+    with duckdb.connect(str(archive)) as db:
+        db.execute(MEDAS_DDL)
+        stored = sorted(r[0] for r in db.execute("SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
+        if stored == shas:
+            print("MEDAS_STORE " + json.dumps({"status": "değişmedi", "rows": len(rows)}, ensure_ascii=False))
+            return 0
+        db.execute("BEGIN")
+        db.execute("DELETE FROM regional_statistics WHERE source='TÜİK MEDAS'")
+        db.executemany("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       [["TÜİK MEDAS", r["group"], r["metric"], r["measure"], r["unit"], r["product_code"], r["product_name"],
+                         r["product"], r["province"], r["province_code"], r["year"], r["value"], r["file_sha"]] for r in rows])
+        db.execute("COMMIT")
+    print("MEDAS_STORE " + json.dumps({"status": "yazıldı", "rows": len(rows), "files": len(shas)}, ensure_ascii=False))
+    return len(rows)
 
 
 if __name__ == "__main__":

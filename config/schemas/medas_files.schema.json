@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "medas_files.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "source",
+    "files"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "sha256",
+          "group",
+          "provinces",
+          "years",
+          "values",
+          "metrics",
+          "imported"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "group": {
+            "type": "string"
+          },
+          "provinces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+-\\d{1,2}$"
+            }
+          },
+          "years": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "pattern": "^(19|20)\\d\\d$"
+            }
+          },
+          "values": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imported": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
