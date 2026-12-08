@@ -77,7 +77,8 @@ def check(opener=None, now=None):
             continue
         age = round((now - _parse(latest[name])).total_seconds() / 3600, 1)
         workflows[name] = {"last": latest[name], "age_h": age, "limit_h": limit}
-        if age > limit:
+        # Tam eşik gecikmedir. `>` saatlik bakışta eşit yaşı bir tur (yaklaşık 1 sa) daha bekletir.
+        if age >= limit:
             stale.append(name)
     return {"status": "gecikme" if stale else "ok", "stale": stale, "workflows": workflows,
             "checked_at": now.strftime("%Y%m%dT%H%M%SZ")}
@@ -131,6 +132,8 @@ def _kick(result, state_file, token, now, opener):
     kicked = []
     for name in result.get("stale", []):
         prev = last.get(name)
+        # Tam KICK_EVERY_H saatte yeniden başlatılır (`<` eşit süreyi engellemez).
+        # Başarısız tetikleme last'a yazılmaz; pencere dolmaz, sonraki bakış yeniden dener.
         if prev and (now - _parse(prev)).total_seconds() < KICK_EVERY_H * 3600:
             continue
         try:

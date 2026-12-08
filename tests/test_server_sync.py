@@ -54,6 +54,21 @@ def test_export_carries_hourly_watch_with_kick_errors(tmp_path):
     assert b["github_watch"]["kick_errors"]["Server sync"] == "HTTPError: 401"
 
 
+def test_ingest_writes_kick_errors_to_server_status(tmp_path):
+    """Tetikleme hatası issue'ya kalmadan server-status.json github_schedule içine yazılır."""
+    pytest.importorskip("duckdb")
+    state = make_state(tmp_path, statuses=("ok",))
+    (state / "watch").mkdir()
+    (state / "watch" / "github-watch.json").write_text(json.dumps(
+        {"status": "gecikme", "stale": ["Server sync"], "kicked": [],
+         "kick_errors": {"Server sync": "HTTPError: 403"}}))
+    bundle = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    status = tmp_path / "server-status.json"
+    ss.ingest(bundle, tmp_path / "research.duckdb", status)
+    schedule = json.loads(status.read_text())["github_schedule"]
+    assert schedule["kick_errors"]["Server sync"] == "HTTPError: 403" and schedule["kicked"] == []
+
+
 def test_validate_rejects_bad_bundles():
     for bad in ({"schema": 2, "runs": []}, {"schema": 1, "runs": [{"ts": "dün", "status": "ok"}]},
                 {"schema": 1, "runs": [{"ts": "20261207T120000Z", "status": "ok", "turkey_search": {"items": [
