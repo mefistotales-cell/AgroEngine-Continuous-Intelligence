@@ -255,39 +255,42 @@ status() {
 }
 
 probe_tuik() {
-  # Salt okur erişim denemesi: veri portalı uygulamasında istatistiksel tablo (istab) indirme adresleri.
-  say "TÜİK erişim denemesi (salt okur)"
-  ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
-  base=https://veriportali.tuik.gov.tr
-  t=$(mktemp -d)
-  curl -sS -L -A "$ua" --max-time 30 "$base/" -o "$t/index.html" || true
-  grep -oE '/assets/[A-Za-z0-9_.-]+\.js' "$t/index.html" | sort -u > "$t/q"
-  : > "$t/all.js"
-  : > "$t/seen"
-  for _ in 1 2; do
-    sort -u "$t/q" | head -80 > "$t/batch"
-    while read -r p; do
-      grep -qxF "$p" "$t/seen" && continue
-      echo "$p" >> "$t/seen"
-      curl -sS -L -A "$ua" --max-time 30 "$base$p" -o "$t/c.js" 2>/dev/null || continue
-      cat "$t/c.js" >> "$t/all.js"
-      grep -oE 'assets/[A-Za-z0-9_.-]+\.js' "$t/c.js" | sed 's|^|/|' >> "$t/q" || true
-    done < "$t/batch"
-  done
-  python3 - "$t/all.js" <<'PY' || true
-import re, sys
-s = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-seen = set()
-for pat in (r"istab", r"bulk_download", r"download_istab", r"/api/", r"baseURL", r"VITE_[A-Z_]+", r"\.tuik\.gov\.tr/[a-zA-Z]"):
-    for m in list(re.finditer(pat, s))[:6]:
-        frag = s[max(0, m.start() - 140): m.end() + 140].replace("\n", " ")
-        key = frag[100:180]
-        if key in seen:
-            continue
-        seen.add(key)
-        print("[" + pat + "]", frag)
+  # Salt okur deneme (kullanıcının kendi TÜİK API anahtarıyla): anahtar → erişim belirteci (giris.tuik.gov.tr),
+  # SDMX veri akışı listesinden tarım/bitkisel üretim akışları. Anahtar ve belirteç ekrana/loga yazılmaz.
+  say "TÜİK SDMX denemesi (salt okur)"
+  if [ ! -r /etc/agroengine/tuik-api-key ]; then echo "anahtar dosyası yok"; return 0; fi
+  python3 - <<'PY' || true
+import json, re, urllib.parse, urllib.request
+key = open("/etc/agroengine/tuik-api-key", encoding="utf-8").read().strip()
+ua = {"User-Agent": "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"}
+body = urllib.parse.urlencode({"grant_type": "password", "client_id": "nsi-ws-consumer", "api_key": key}).encode()
+try:
+    with urllib.request.urlopen(urllib.request.Request("https://giris.tuik.gov.tr/realms/web/protocol/openid-connect/token",
+                                                       data=body, headers=ua), timeout=30) as r:
+        tok = json.loads(r.read()).get("access_token")
+    print("belirteç:", "alındı" if tok else "yok")
+except Exception as e:
+    print("belirteç hatası:", type(e).__name__, getattr(e, "code", ""))
+    raise SystemExit(0)
+h = dict(ua, Authorization="Bearer " + tok, Accept="application/vnd.sdmx.structure+json;version=1.0")
+try:
+    with urllib.request.urlopen(urllib.request.Request("https://nsiws.tuik.gov.tr/rest/dataflow/TR/all/latest", headers=h), timeout=120) as r:
+        raw = r.read()
+    print("dataflow", r.status, len(raw), "B")
+except Exception as e:
+    print("dataflow hatası:", type(e).__name__, getattr(e, "code", ""))
+    raise SystemExit(0)
+try:
+    flows = json.loads(raw)["data"]["dataflows"]
+    rows = [(f["id"], f.get("version"), (f.get("names") or {}).get("tr") or f.get("name")) for f in flows]
+except Exception:
+    txt = raw.decode("utf-8", "replace")
+    rows = re.findall(r'<structure:Dataflow[^>]*id="([^"]+)"[^>]*version="([^"]+)".*?<common:Name xml:lang="tr">([^<]+)', txt, re.S)
+print("akış sayısı:", len(rows))
+for r_ in rows:
+    if re.search(r"bitkisel|tarım|tarim|tahıl|tahil|meyve|sebze|hasat|verim|ekili|üretim miktar|crop|agri|hayvan", str(r_[2]) + " " + r_[0], re.I):
+        print("AKIS", r_)
 PY
-  rm -rf "$t"
 }
 
 case "$STEP" in
