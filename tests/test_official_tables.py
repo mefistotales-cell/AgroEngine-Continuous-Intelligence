@@ -109,11 +109,43 @@ def test_medas_import_change_detection_and_deterministic(tmp_path, monkeypatch):
     assert len(rows) == 8 and len(manifest["files"]) == 1
 
 
+def test_medas_consecutive_year_files_do_not_replace_each_other(tmp_path, monkeypatch):
+    """81 il hasat dosyaları yıl aralığına bölünür (2004–2006, 2007–2009, …); aynı grup ve iller olsa da yılları
+    çakışmayan dosya öncekini silmez. Yılları çakışan yeni sürüm eskisinin yerini alır."""
+    monkeypatch.setattr(ot, "MEDAS_CSV", tmp_path / "m.csv.gz")
+    monkeypatch.setattr(ot, "MEDAS_MANIFEST", tmp_path / "m.json")
+    from pathlib import Path
+
+    def table(year):
+        return [MEDAS[0], MEDAS[1], MEDAS[2], MEDAS[3],
+                ["Tahıllar Ve Diğer Bitkisel Ürünler", "Verim ve 01.11.12.00.00. (Mısır) - Kg/Dekar", year, 1100.0, 1000.0, 950.0]]
+    tables = {}
+    monkeypatch.setattr(ot, "rows_of", lambda p: ("s", tables[Path(p).name]))
+    for name, year in (("a.xls", "2004"), ("b.xls", "2005")):
+        tables[name] = table(year)
+        (tmp_path / name).write_bytes(name.encode())
+    assert [r["status"] for r in ot.import_medas([tmp_path / "a.xls", tmp_path / "b.xls"])] == ["yeni", "yeni"]
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 6 and len(manifest["files"]) == 2
+    tables["c.xls"] = table("2005")  # b ile yılı çakışır: b'nin yerini alır, a durur
+    (tmp_path / "c.xls").write_bytes(b"c")
+    assert ot.import_medas([tmp_path / "c.xls"])[0]["status"] == "değişti"
+    rows, manifest = ot._medas_load()
+    assert len(rows) == 6 and sorted(f["file"] for f in manifest["files"]) == ["a.xls", "c.xls"]
+
+
 def test_committed_medas_data():
     rows, manifest = ot._medas_load()
-    assert len(manifest["files"]) == 3 and all(f["provinces"] == ["Adana-1", "Hatay-31", "Mersin-33"] for f in manifest["files"])
-    assert len(rows) == sum(f["values"] for f in manifest["files"])
+    three = [f for f in manifest["files"] if f["provinces"] == ["Adana-1", "Hatay-31", "Mersin-33"]]
+    harvest81 = [f for f in manifest["files"] if len(f["provinces"]) == 81]
+    assert len(three) == 3 and len(harvest81) == 8
+    assert sorted(y for f in harvest81 for y in range(int(f["years"][0]), int(f["years"][1]) + 1)) == list(range(2004, 2026))
+    assert all(set(f["metrics"]) == {"harvested_area", "crop_yield"} for f in harvest81)
+    assert 0 < len(rows) <= sum(f["values"] for f in manifest["files"])
     assert any(r["product"] == "orange" and r["metric"] == "crop_yield" and r["province"] == "Adana" for r in rows)
+    national = ot.national_harvest_observations(rows)
+    wheat = next(o for o in national if o["metric"] == "crop_area" and o["subject"] == "wheat" and o["period"] == "2015")
+    assert 78_000_000 < float(wheat["value"]) < 79_500_000  # dekar; 7,8 milyon ha (USDA 7,86 milyon ha)
 
 
 def test_medas_store_idempotent(tmp_path):
@@ -138,11 +170,15 @@ def test_national_harvest_sums_81_provinces_and_skips_partial_and_vegetables():
                      "province": prov, "year": "2015", "value": "5"})
     for prov in ("Adana", "Hatay", "Mersin"):
         rows.append({"product": "maize", "product_code": "m", "metric": "harvested_area", "unit": "Dekar",
-                     "province": prov, "year": "2015", "value": "100"})
+                     "province": prov, "year": "2016", "value": "100"})  # 2016'da yalnız 3 il tablosu var: ulusal sayılmaz
+    # Ürünün hiç ekilmediği iller (boş hücre) 81 il tablosunda toplamı etkilemez: arpa yalnız 1 ilde
+    rows.append({"product": "barley", "product_code": "b", "metric": "harvested_area", "unit": "Dekar",
+                 "province": "İl1", "year": "2015", "value": "7"})
     out = ot.national_harvest_observations(rows)
-    assert {o["subject"] for o in out} == {"wheat"}
-    area = next(o for o in out if o["metric"] == "crop_area")
-    yld = next(o for o in out if o["metric"] == "crop_yield")
+    assert {o["subject"] for o in out} == {"wheat", "barley"} and {o["period"] for o in out} == {"2015"}
+    assert [o for o in out if o["subject"] == "barley"][0]["value"] == "7" and len([o for o in out if o["subject"] == "barley"]) == 1  # verimi yok: yalnız alan
+    area = next(o for o in out if o["metric"] == "crop_area" and o["subject"] == "wheat")
+    yld = next(o for o in out if o["metric"] == "crop_yield" and o["subject"] == "wheat")
     assert Decimal(area["value"]) == Decimal("162000") and area["unit"] == "dekar"  # 81 × (1000+1000) dekar = 16.200 ha
     assert Decimal(yld["value"]) == Decimal("150") and yld["unit"] == "kg/da"  # (200×1000 + 100×1000) / 2000
     assert area["source"] == ot.MEDAS_SOURCE and "köken TÜİK" in area["method"] and "ekilen alan değildir" in area["method"]
