@@ -158,6 +158,8 @@ def measure(db, today=None):
 
     from app.engine_registry import contract
     m["contract_compliance"] = contract(db)["percent"]
+    from app.sample_audit import accuracy
+    m["accuracy_sample"], m["_audited"] = accuracy(db)
     m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
     m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
     m["verified_records"] = len(unique_verified)

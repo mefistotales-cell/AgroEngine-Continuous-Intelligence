@@ -93,6 +93,8 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`).
 
+`app/sample_audit.py`: Editör örneklem denetimi: haftalık 20 kayıtlık tabakalı örnek issue olarak; kapanan issue'daki Doğru/Yanlış kararları `audit_results`'a; doğruluk oranı hedef takibinde (≥%98).
+
 `app/target_progress.py`: Vizyon hedeflerinin günlük ölçümü (`config/targets.json`): aday/künye/doğrulandı/editör onaylı ayrı sayım; doğrulanmış benzersiz kayıt, aktif kaynak, yayın, maliyet ürün/il, döngü başarısı, sözleşme, dönem-birim, mükerrer oranı; server-sync içinde data dalına (`docs/TARGET_TRACKING.md`).
 
 `app/comparison/match.py` ürün sözlüğü: maliyet kaynaklarındaki 9 ürün eklendi (nohut, mercimek, kuru fasulye, kuru soğan, yaş çay, fındık, kayısı, şeker pancarı, yulaf); belirsiz sözcükler (dere anlamında "çay", "Fındıklı", taze fasulye) testle dışlanır.

@@ -10,6 +10,7 @@ on:
       - 'app/server_sync.py'
       - '.github/workflows/server-sync.yml'
       - 'app/target_progress.py'
+      - 'app/sample_audit.py'
       - 'config/targets.json'
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      issues: write
     env:
       HOST: ${{ secrets.SERVER_HOST }}
       PORT: ${{ secrets.SERVER_PORT }}
@@ -74,6 +76,10 @@ jobs:
           python -m app.server_sync ingest bundle.json --archive memory-data/archive/research.duckdb \
               --status memory-data/archive/server-status.json
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+      - name: editör örneklem denetimi (haftalık issue, kapanan kararlar hazineye)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m app.sample_audit sync --archive memory-data/archive/research.duckdb || echo "::warning::Örneklem denetimi bu çalışmada yapılamadı"
       - name: hedef ilerlemesi (vizyon hedefleri, günlük)
         run: |
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \
