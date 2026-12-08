@@ -255,27 +255,37 @@ status() {
 }
 
 probe_tuik() {
-  # Salt okur erişim denemesi: TÜİK SDMX servisi (nsiws.tuik.gov.tr, veri portalının kullandığı resmî servis).
-  # robots.txt ve veri akışı (dataflow) listesinden tarım/bitkisel üretim akışları aranır; hiçbir şey yazılmaz.
+  # Salt okur erişim denemesi: veri portalı uygulamasında istatistiksel tablo (istab) indirme adresleri.
   say "TÜİK erişim denemesi (salt okur)"
   ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
+  base=https://veriportali.tuik.gov.tr
   t=$(mktemp -d)
-  curl -sS -L -A "$ua" --max-time 30 https://nsiws.tuik.gov.tr/robots.txt -o "$t/r" -w 'robots %{http_code}\n' || true
-  head -c 600 "$t/r" 2>/dev/null || true; echo
-  curl -sS -L -A "$ua" --max-time 90 -H 'Accept: application/vnd.sdmx.structure+json;version=1.0' \
-       "https://nsiws.tuik.gov.tr/rest/dataflow/TR/all/latest" -o "$t/df" -w 'dataflow %{http_code} %{size_download}B %{content_type}\n' || true
-  python3 - "$t/df" <<'PY' || true
-import json, re, sys
-raw = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-try:
-    flows = json.loads(raw)["data"]["dataflows"]
-    rows = [(f["id"], f.get("version"), (f.get("names") or {}).get("tr") or f.get("name")) for f in flows]
-except Exception:
-    rows = [(m[0], m[1], m[2]) for m in re.findall(r'id="([^"]+)"[^>]*version="([^"]+)".*?<common:Name[^>]*xml:lang="tr"[^>]*>([^<]+)', raw, re.S)]
-print("akış sayısı:", len(rows))
-for r in rows:
-    if re.search(r"bitkisel|tarım|tarim|tahıl|meyve|sebze|ürün|urun|hasat|verim|crop|agri", str(r[2]) + r[0], re.I):
-        print("AKIS", r)
+  curl -sS -L -A "$ua" --max-time 30 "$base/" -o "$t/index.html" || true
+  grep -oE '/assets/[A-Za-z0-9_.-]+\.js' "$t/index.html" | sort -u > "$t/q"
+  : > "$t/all.js"
+  : > "$t/seen"
+  for _ in 1 2; do
+    sort -u "$t/q" | head -80 > "$t/batch"
+    while read -r p; do
+      grep -qxF "$p" "$t/seen" && continue
+      echo "$p" >> "$t/seen"
+      curl -sS -L -A "$ua" --max-time 30 "$base$p" -o "$t/c.js" 2>/dev/null || continue
+      cat "$t/c.js" >> "$t/all.js"
+      grep -oE 'assets/[A-Za-z0-9_.-]+\.js' "$t/c.js" | sed 's|^|/|' >> "$t/q" || true
+    done < "$t/batch"
+  done
+  python3 - "$t/all.js" <<'PY' || true
+import re, sys
+s = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+seen = set()
+for pat in (r"istab", r"bulk_download", r"download_istab", r"/api/", r"baseURL", r"VITE_[A-Z_]+", r"\.tuik\.gov\.tr/[a-zA-Z]"):
+    for m in list(re.finditer(pat, s))[:6]:
+        frag = s[max(0, m.start() - 140): m.end() + 140].replace("\n", " ")
+        key = frag[100:180]
+        if key in seen:
+            continue
+        seen.add(key)
+        print("[" + pat + "]", frag)
 PY
   rm -rf "$t"
 }
