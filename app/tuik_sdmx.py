@@ -257,16 +257,27 @@ def merge(db, section, stamp):
         return {"new": 0}
     db.execute(DDL)
     db.execute(FLOWS_DDL)
-    new = 0
+    # Toplu birleştirme (8 Aralık 2026): satır satır SELECT/UPDATE 178 bin gözlemde server-sync'in 10 dakika sınırını
+    # aştı. Geçici tabloya toplu yazılır; var olanların last_seen'i güncellenir, olmayanlar eklenir (aynı kural).
+    before = db.execute("SELECT count(*) FROM tuik_observations").fetchone()[0]
+    db.execute("CREATE OR REPLACE TEMP TABLE tuik_incoming AS SELECT * FROM tuik_observations LIMIT 0")
+    rows, seen = [], set()
     for o in section.get("observations", []):
-        key = [o["flow"], o["series"], o["period"], o["value"]]
-        if db.execute("SELECT count(*) FROM tuik_observations WHERE flow=? AND series=? AND period=? AND value=?", key).fetchone()[0]:
-            db.execute("UPDATE tuik_observations SET last_seen=? WHERE flow=? AND series=? AND period=? AND value=?", [stamp, *key])
+        key = (o["flow"], o["series"], o["period"], o["value"])
+        if key in seen:
             continue
-        db.execute("INSERT INTO tuik_observations VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                   [o["flow"], o["kind"], o["series"], json.dumps(o.get("dims"), ensure_ascii=False), o["period"], o["value"],
-                    o.get("unit"), o["source"], o.get("citation"), stamp, stamp])
-        new += 1
+        seen.add(key)
+        rows.append([o["flow"], o["kind"], o["series"], json.dumps(o.get("dims"), ensure_ascii=False), o["period"], o["value"],
+                     o.get("unit"), o["source"], o.get("citation"), stamp, stamp])
+    if rows:
+        db.executemany("INSERT INTO tuik_incoming VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
+        db.execute("UPDATE tuik_observations AS t SET last_seen = ? FROM tuik_incoming AS i "
+                   "WHERE t.flow = i.flow AND t.series = i.series AND t.period = i.period AND t.value = i.value", [stamp])
+        db.execute("INSERT INTO tuik_observations SELECT i.* FROM tuik_incoming AS i WHERE NOT EXISTS ("
+                   "SELECT 1 FROM tuik_observations AS t WHERE t.flow = i.flow AND t.series = i.series "
+                   "AND t.period = i.period AND t.value = i.value)")
+    db.execute("DROP TABLE IF EXISTS tuik_incoming")
+    new = db.execute("SELECT count(*) FROM tuik_observations").fetchone()[0] - before
     for fid, m in (section.get("flows") or {}).items():
         db.execute("INSERT OR REPLACE INTO tuik_flows VALUES (?,?,?,?,?,?,?,?)",
                    [fid, m.get("label"), m.get("kind"), m.get("sha256"), m.get("rows"), m.get("status"), m.get("last_seen"),

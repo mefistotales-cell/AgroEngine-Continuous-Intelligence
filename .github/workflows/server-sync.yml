@@ -28,7 +28,7 @@ jobs:
   sync:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25  # TÜİK SDMX ile paket büyüdü (8 Aralık 2026); birleştirme toplu, sınır payı
     permissions:
       contents: write
       issues: write
