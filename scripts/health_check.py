@@ -17,6 +17,9 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import app.schedule_limits as _limits  # noqa: E402
+
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
 WORKFLOW = "source-intake.yml"
 LABEL = "sistem-sagligi"
@@ -55,7 +58,7 @@ def evaluate(runs, data_commit_time, now):
     return problems
 
 
-MAX_SERVER_SILENCE_H = 9  # 4 saatlik döngü + bir kaçırma payı
+MAX_SERVER_SILENCE_H = _limits.MAX_SERVER_SILENCE_H  # 4 saatlik döngü + bir kaçırma payı (app/schedule_limits.py)
 MAX_SYNC_AGE_H = 6        # paket 2 saatte bir okunur
 
 

@@ -57,3 +57,10 @@ Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), d�
 2. **GitHub Secrets üzerinden.** `SERVER_DISPATCH_TOKEN` sırrını ekle, sonra Server bootstrap → `dispatch-token` adımını çalıştır. Anahtar ssh'nin standart girdisinden kurulur, loga yazılmaz. **İş bitince sırrı GitHub'dan sil**; sunucudaki kopya yeterlidir.
 
 Önce Server bootstrap → `deploy` adımı (zamanlayıcıyı kurar) çalıştırılmalıdır. Anahtar yoksa bekçi yalnızca izler ve sağlık kontrolüne bildirir.
+
+## Kesintisiz çalışma ölçümü (`scripts/uptime_report.py`)
+
+Eşikler `app/schedule_limits.py` içinde: döngü aralığı 4 sa, iki döngü arasında kabul edilen boşluk 5 sa, sağlık kontrolünün sessizlik sınırı 9 sa. Rapor `server_runs`'tan "geçerli pencere"yi hesaplar: 5 saati aşan boşluk ya da başarısız döngü pencereyi keser. Ara hedef 72 sa, pilot hedefi 168 sa. Servis başlangıcı (`SERVER_SERVICE_START`) girilmemişse ilk `server_runs` kaydı "tahmini başlangıç" olarak yazılır. GitHub zamanlayıcısı ve bekçinin başlattığı çalışmalar ayrı bölümdedir; sunucunun kesintisizliğine sayılmaz. Rapor her gün pilot raporunun içinde (`.github/workflows/pilot-report.yml`).
+
+Sunucuya deploy ve dispatch anahtarının kurulumu kullanıcıdadır (bu belgede anlatıldığı gibi); otomatik ajanlar bunları yapmaz.
+
