@@ -70,7 +70,7 @@ def parse_psd(raw, accessed):
             if code not in PSD_COMMODITIES:
                 continue
             attr = str(r.get("Attribute_Description", "")).strip()
-            if attr not in PSD_ATTRIBUTES or str(r.get("Month", "0")).strip() not in ("0", "00", ""):
+            if attr not in PSD_ATTRIBUTES:  # Month sütunu son güncelleme ayıdır (filtre değil)
                 continue
             value, my = str(r.get("Value", "")).strip(), str(r.get("Market_Year", "")).strip()
             if not value or not my:
@@ -130,7 +130,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
         elif source == "fao":
             rep["note"] = "FAOSTAT toplu dosya " + got["status"] + " (indirme source-intake'te)"
     except Exception as e:
-        rep.update(status="erişilemedi", note=f"{type(e).__name__}: {getattr(e, 'code', '') or str(e)[:120]}")
+        rep.update(status="erişilemedi", note=f"{type(e).__name__}: {getattr(e, 'code', '') or str(e)[:600]}")
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out) / f"open-data-{source}.json").write_text(json.dumps(rep, ensure_ascii=False))
