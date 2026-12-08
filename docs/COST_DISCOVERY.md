@@ -35,7 +35,7 @@
 
 **Metin adaptörü (HTML):** Yalnızca "maliyet" geçen cümlelerdeki TL tutarları alınır ("13 lira 25 kuruş" → 13.25). Birim (kg, dekar, litre, ton) aynı cümlede yazmıyorsa değer alınmaz. Menü, alt bilgi ve betikler okunmaz. Yıl cümleden ya da sayfanın yayın tarihinden; ürün başlık ve cümleden.
 
-**Ürün sütunlu tablolar (makaleler):** Ürünler sütunda, yıl tablo başlığında, birim satırda olan tablolar okunur. Ürün sözlüğünde olmayan sütun (ör. nohut) alınmaz; eşleme uydurulmaz. Etiketi birden çok girdiyi birlikte sayan satır ("Toprak hazırlığı (tohum, işçilik, akaryakıt)") tek bir girdiye yazılmaz, `composite_cost` olur.
+**Ürün sütunlu tablolar (makaleler):** Ürünler sütunda, yıl tablo başlığında, birim satırda olan tablolar okunur. Ürün sözlüğünde olmayan sütun alınmaz; eşleme uydurulmaz. Sözlük maliyet kaynaklarındaki ürünlerle genişletildi (nohut, mercimek, kuru fasulye, kuru soğan, yaş çay, fındık, kayısı, şeker pancarı, yulaf); "çay" tek başına dere de demek olduğu için yalnızca "yaş çay", "çay ürün" gibi çok sözcüklü adlarla eşlenir. Etiketi birden çok girdiyi birlikte sayan satır ("Toprak hazırlığı (tohum, işçilik, akaryakıt)") tek bir girdiye yazılmaz, `composite_cost` olur.
 
 **Her değerde saklanan:** kaynak bağlantısı, kurum, bölge (il kaynaklarında "il"), ürün, kalem, etiket, dönem ve veri yılı, değer, birim, hesaplama yöntemi, kaynaktaki yer, durum (`aday`). Eski `cost_observations` tablosuna `method`, `vintage`, `data_year` sütunları kayıpsız eklenir.
 

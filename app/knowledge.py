@@ -69,10 +69,12 @@ TOPIC_THEMES = {"technology": "teknoloji", "machinery": "makine ve alet", "finan
                 "inputs": "hammadde ve girdi", "feed": "hammadde ve girdi", "policy": "politika ve destek",
                 "science": "bilim ve araştırma", "market": "piyasa", "trade": "dış ticaret", "economics": "tarım ekonomisi",
                 "production": "üretim", "crops": "bitkisel üretim", "livestock": "hayvancılık", "consumption": "tüketim"}
-PRODUCT_THEMES = {"hububat": {"wheat", "maize", "barley", "rice"},
+PRODUCT_THEMES = {"hububat": {"wheat", "maize", "barley", "rice", "oats"},
                   "hayvancılık": {"cattle", "dairy", "sheep", "goat", "poultry", "honey"},
-                  "endüstri bitkileri": {"cotton", "sunflower", "soy", "peanut"},
-                  "meyve ve sebze": {"citrus", "tomato", "pepper", "watermelon", "potato", "olive", "grape", "banana", "avocado"}}
+                  "endüstri bitkileri": {"cotton", "sunflower", "soy", "peanut", "sugar_beet"},
+                  "meyve ve sebze": {"citrus", "tomato", "pepper", "watermelon", "potato", "olive", "grape", "banana", "avocado",
+                                     "onion", "hazelnut", "apricot", "tea"},
+                  "baklagiller": {"chickpea", "lentil", "dry_bean"}}
 
 
 def from_intake(intake, comparison=None):

@@ -27,7 +27,9 @@ PRODUCT_TR = {"wheat": "buğday", "maize": "mısır", "cotton": "kütlü pamuk",
               "sheep": "koyun", "poultry": "tavuk", "citrus": "portakal", "rice": "çeltik", "barley": "arpa",
               "sunflower": "ayçiçeği", "tomato": "domates", "pepper": "biber", "watermelon": "karpuz", "potato": "patates",
               "peanut": "yer fıstığı", "olive": "zeytin", "grape": "üzüm", "banana": "muz", "avocado": "avokado",
-              "goat": "keçi", "honey": "bal"}
+              "goat": "keçi", "honey": "bal", "chickpea": "nohut", "lentil": "mercimek", "dry_bean": "kuru fasulye",
+              "onion": "kuru soğan", "tea": "yaş çay", "hazelnut": "fındık", "apricot": "kayısı", "sugar_beet": "şeker pancarı",
+              "oats": "yulaf"}
 
 
 def num(value):

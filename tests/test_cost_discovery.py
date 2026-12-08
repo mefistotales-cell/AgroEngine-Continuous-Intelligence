@@ -237,7 +237,7 @@ def test_product_column_table_from_article():
     got = {(cd.product_of(v["product_hint"])[0], v["item"], v["value"], v["unit"], v["period"]) for v in vals}
     assert ("wheat", "total_cost", "1814.58", "TL/da", "2023") in got and ("wheat", "total_cost", "5.39", "TL/kg", "2023") in got
     assert ("wheat", "composite_cost", "811.5", "TL/da", "2023") in got  # tohuma ya da yakıta yazılmaz
-    assert len(vals) == 6  # "Nohut" ürün sözlüğünde yok: sütun alınmaz (uydurma eşleme yapılmaz)
+    assert len(vals) == 9  # Nohut sözlükte (chickpea); sözlükte olmayan ürün sütunu alınmaz
 
 
 def test_unit_in_own_cell_and_header_below_title():
@@ -270,7 +270,7 @@ def test_transposed_article_table_real_layout():
     t7 = {"page": 7, "index": 3, "caption": "", "rows": [
         ["Ürün Adı", "Birim fiyat (TL/kg) 1", "Verim (kg/da) 2", "Yan ürün geliri (TL/da) 3", "Toplam üretim değeri (TL/da) 4",
          "Toplam üretim masrafları (TL/da) 5"],
-        ["Buğday", "7.48", "318", "100", "2,478.64", "1,814.58"], ["Nohut", "30", "100", "0", "3000", "2500"]]}
+        ["Buğday", "7.48", "318", "100", "2,478.64", "1,814.58"], ["Bakla", "30", "100", "0", "3000", "2500"]]}  # sözlükte yok
     vals = cd.from_tables([t6, t7], {})
     got = {(v["product_hint"], v["item"], v["value"], v["unit"]) for v in vals}
     assert got == {("Buğday", "operating_cost", "1432.52", "TL/da"), ("Buğday", "price", "7.48", "TL/kg"),
