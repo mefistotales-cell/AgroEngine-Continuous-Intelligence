@@ -2,60 +2,16 @@ name: Source intake and category validation
 on:
   push:
     branches: [main]
+    # Yalnızca kaynak okumayı gerçekten etkileyen dosyalar main push'unda canlı okumayı tetikler. Diğer değişiklikler
+    # (belgeler, README, sunucu eşitlemesi, denetim, bilgi kayıtları) saatlik zamanlanmış/bekçi çalışmasıyla devreye girer.
     paths:
       - 'app/source_intake.py'
-      - 'config/gap_status.json'
-      - 'app/comparison/queue_context.py'
-      - 'app/comparison/weekly_gaps.py'
-      - 'app/comparison/draft_issues.py'
-      - 'config/indicator_observations.json'
-      - 'app/comparison/faostat.py'
-      - 'app/analysis_queue.py'
-      - 'app/server_sync.py'
-      - 'app/pdf_tables.py'
-      - 'app/cost_discovery.py'
-      - 'app/comparison/science.py'
-      - 'app/comparison/events.py'
-      - 'app/comparison/indicators.py'
-      - 'reviewed-evidence/**'
-      - 'app/comparison/decision.py'
-      - 'app/model_draft.py'
-      - 'app/model_router.py'
-      - 'app/comparison/draft.py'
-      - 'config/scenario_assumptions.json'
-      - 'app/comparison/recommend.py'
-      - 'config/fairs.json'
-      - 'app/fairs.py'
-      - 'tests/test_comparison_gaps.py'
-      - 'app/comparison/gaps.py'
-      - 'app/comparison/match.py'
-      - 'app/review_queue.py'
-      - 'tests/test_review_queue.py'
-      - 'app/seo_preview.py'
-      - 'tests/test_seo_preview.py'
-      - 'app/memory_restore.py'
-      - 'tests/test_memory_restore.py'
-      - 'app/research_memory.py'
-      - 'app/knowledge.py'
-      - 'app/run_ledger.py'
-      - 'app/comparison/events.py'
-      - 'config/knowledge_entries.json'
-      - 'tests/test_research_memory.py'
-      - 'app/research_scoring.py'
-      - 'tests/test_research_scoring.py'
-      - 'app/corroboration.py'
-      - 'tests/test_corroboration.py'
       - 'app/sitemap_intake.py'
-      - 'config/global_sources.json'
-      - 'tests/test_category_classifier.py'
-      - 'tests/test_sitemap_intake.py'
       - 'app/content_intake.py'
-      - 'tests/test_content_intake.py'
       - 'app/category_map.py'
       - 'app/site_memory.py'
-      - 'tests/test_source_intake.py'
+      - 'config/global_sources.json'
       - '.github/workflows/source-intake.yml'
-      - 'requirements.txt'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -72,6 +28,8 @@ on:
 permissions:
   contents: read
   actions: read
+# Aynı dalda en çok bir çalışan + bir bekleyen: yeni gelen yalnız BEKLEYENİN yerini alır (GitHub davranışı);
+# çalışan okuma ve hazine yazımı asla iptal edilmez (cancel-in-progress: false).
 concurrency:
   group: source-intake-${{ github.ref }}
   cancel-in-progress: false
@@ -124,22 +82,36 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q
-      - run: |
+      # PR: canlı ağ okuması yok; şema, kategori sınıflandırıcı, kaynak/içerik okuma testleri ve sabit örnekle duman testi.
+      # Zorunlu kontrol adı (intake) değişmez; canlı okuma push/schedule/workflow_dispatch'te aynen sürer.
+      - name: Hızlı PR denetimi (ağsız)
+        if: github.event_name == 'pull_request'
+        run: python -m pytest -q tests/test_config_schemas.py tests/test_category_classifier.py tests/test_source_intake.py tests/test_content_intake.py tests/test_intake_smoke.py tests/test_workflows.py
+      - if: github.event_name != 'pull_request'
+        run: python -m pytest -q
+      - if: github.event_name != 'pull_request'
+        run: |
           mkdir -p pilot-output
           curl --fail --max-time 25 --max-filesize 8000000 https://www.cukurovadefteri.com/haber/icerik.json -o pilot-output/inventory.json
           python -c 'from app.site_memory import read_inventory; print(len(read_inventory("pilot-output/inventory.json")))'
-      - run: python -m app.source_intake pilot-output
-      - run: python -m app.content_intake pilot-output
-      - run: python -m app.corroboration pilot-output
-      - run: python -m app.research_scoring pilot-output
-      - run: python -m app.seo_preview pilot-output
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - if: github.event_name != 'pull_request'
+        run: python -m app.source_intake pilot-output
+      - if: github.event_name != 'pull_request'
+        run: python -m app.content_intake pilot-output
+      - if: github.event_name != 'pull_request'
+        run: python -m app.corroboration pilot-output
+      - if: github.event_name != 'pull_request'
+        run: python -m app.research_scoring pilot-output
+      - if: github.event_name != 'pull_request'
+        run: python -m app.seo_preview pilot-output
+      - if: github.event_name != 'pull_request'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: data
           path: memory-data
           persist-credentials: false
-      - name: Restore durable archive
+      - if: github.event_name != 'pull_request'
+        name: Restore durable archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -152,13 +124,17 @@ jobs:
           else
             echo '{"status":"no_data_archive_read_only_pr"}' > pilot-output/memory-restore.json
           fi
-      - name: Restore gaps registry
+      - if: github.event_name != 'pull_request'
+        name: Restore gaps registry
         run: |
           if [ -f memory-data/archive/gaps-registry.json ]; then cp memory-data/archive/gaps-registry.json pilot-output/gaps-registry.json; echo restored; else echo "no registry yet"; fi
-      - name: Report archive restore origin
+      - if: github.event_name != 'pull_request'
+        name: Report archive restore origin
         run: cat pilot-output/memory-restore.json
-      - run: python -m app.research_memory pilot-output
-      - name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
+      - if: github.event_name != 'pull_request'
+        run: python -m app.research_memory pilot-output
+      - if: github.event_name != 'pull_request'
+        name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
         env:
           # PR kontrollerinde model anahtarı verilmez: her PR'ın gerçek model çağrısı günlük ücretsiz kotayı
           # tüketiyordu (7 Aralık: 9 taslak kota bittiği için üretilemedi). Kota main ve sunucu çalışmalarına kalır;
@@ -212,14 +188,16 @@ jobs:
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb
           python -m app.image_check pilot-output || echo "::warning::Görsel adayları denetlenemedi"
           python -m app.run_ledger pilot-output
-      - name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
+      - if: github.event_name != 'pull_request'
+        name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
         run: python -m app.review_queue pilot-output
-      - name: Haftalık eksikler raporu önizlemesi
+      - if: github.event_name != 'pull_request'
+        name: Haftalık eksikler raporu önizlemesi
         run: |
           cp pilot-output/gaps-report.json pilot-output/gaps-registry.json
           python -m app.comparison.weekly_gaps pilot-output/gaps-registry.json --cards pilot-output/recommendations.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         with:
           name: source-intake
           path: |
