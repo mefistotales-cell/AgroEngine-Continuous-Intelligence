@@ -64,3 +64,13 @@ Eşikler `app/schedule_limits.py` içinde: döngü aralığı 4 sa, iki döngü 
 
 Sunucuya deploy ve dispatch anahtarının kurulumu kullanıcıdadır (bu belgede anlatıldığı gibi); otomatik ajanlar bunları yapmaz.
 
+## TÜİK SDMX toplayıcısı (`app/tuik_sdmx.py`)
+
+- **Anahtar:** Kullanıcının TÜİK API anahtarı sunucuda `/etc/agroengine/tuik-api-key` dosyasında (izin 640 root:agroengine).
+  - Kurulum: `TUIK_SDMX_API_KEY` secret'ı eklenir ve Server Bootstrap → `tuik-key` adımı çalıştırılır. Kurulumdan sonra **secret silinir.**
+  - Anahtar ve erişim belirteci hiçbir loga ya da pakete yazılmaz.
+- **Döngü:** Her döngüde (`cycle.sh` → `tuik_sdmx`) akışların SDMX-CSV yanıtı alınır. Özeti değişmeyen akış yeniden ayrıştırılmaz. Değişen yanıt `/var/lib/agroengine/tuik/files/<akış>-<özet>.csv` olarak arşivlenir.
+  - Anahtar dosyası yoksa adım atlanır ve döngü kaydına yazılır.
+- **Hazineye aktarım:** Gözlemler sunucu paketinin `tuik` bölümünde taşınır. GitHub server-sync bunları `tuik_observations` tablosuna yazar; aynı (akış, seri, dönem, değer) tekrar yazılmaz. Akış durumları `tuik_flows` tablosundadır.
+- **Bitkisel üretim:** Alan, üretim ve verim SDMX servisinde henüz yok (8 Aralık 2026, 539 akış tarandı). Bu tablolar editörün veri portalından indirdiği Excel dosyalarından ayrı modülle okunur.
+

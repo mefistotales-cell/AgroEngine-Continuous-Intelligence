@@ -96,8 +96,10 @@ def export(state, out, code_version=None):
         watch = json.loads((state / "watch" / "github-watch.json").read_text())
     except (OSError, ValueError):
         pass
+    from app import tuik_sdmx
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
-              "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch, "publish_enabled": False}
+              "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
+              "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
@@ -119,6 +121,9 @@ def validate(bundle):
             for res in item.get("results", []):
                 if not str(res.get("url", "")).startswith(("https://", "http://")):
                     raise ValueError("Geçersiz aday adresi")
+    for o in ((bundle.get("tuik") or {}).get("observations") or []):
+        if not str(o.get("source", "")).startswith("https://nsiws.tuik.gov.tr/") or not o.get("flow") or not o.get("period"):
+            raise ValueError("Geçersiz TÜİK gözlemi")
     return bundle
 
 
@@ -151,6 +156,8 @@ def ingest(bundle, archive, status_path=None):
                                        [*key, res.get("domain"), (res.get("title") or "")[:200], item.get("query"),
                                         bool(res.get("turkish_domain")), r["ts"], r["ts"]])
                             new_cands += 1
+            from app import tuik_sdmx
+            tuik = tuik_sdmx.merge(db, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
@@ -167,7 +174,7 @@ def ingest(bundle, archive, status_path=None):
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     if status_path:
         Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
-    summary = {"new_runs": new_runs, "new_candidates": new_cands, **totals, "latest": status["latest_run"]}
+    summary = {"new_runs": new_runs, "new_candidates": new_cands, **totals, "tuik": tuik, "latest": status["latest_run"]}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
     return summary
 
