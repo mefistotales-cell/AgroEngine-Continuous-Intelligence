@@ -434,3 +434,27 @@ def test_region_assessment_needs_source_or_explicit_no_source():
     assert not [p for p in check_draft({"seo_title": "Domates robotu", "draft": no_scenario}, b, evidence()) if EXPECTED in p]
     rules = b["turkey_rule"] + b["expected_rule"] + b["conclusion_rule"]
     assert "kaynak bulunamadı" in rules.lower() and TURKEY in b["turkey_rule"]
+    assert "her cümle" in rules
+
+
+def test_region_citation_is_required_on_each_sentence():
+    """Bölümde tek [n] yetmez: iklim bölgesi adı geçen her cümlenin kendi atfı olur."""
+    from app.comparison.draft import EXPECTED, sentences, uncited_region_sentences
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    assert sentences("Akdeniz'de verim 3.482 kg [1]. Ege'de 2.100 kg.") == [
+        "Akdeniz'de verim 3.482 kg [1].", "Ege'de 2.100 kg."]
+    assert [s[:3] for s in uncited_region_sentences("Akdeniz'de verim 3.482 kg [1]. Ege'de 2.100 kg.")] == ["Ege"]
+    split = ("Akdeniz ve Çukurova uygun [1]. Ege koşullu; Marmara koşullu; İç Anadolu su nedeniyle sınırlı; "
+             "Karadeniz, Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli.")
+    problems = check_draft({"seo_title": "Domates robotu", "draft": body_for(OUTLINE).replace(REGION_TEXT * 4, split)},
+                           b, evidence())
+    assert any("atıf yok (kaynaksız bölge değerlendirmesi)" in p and "Ege koşullu" in p for p in problems)
+    each = ("Akdeniz ve Çukurova uygun [1]. Ege koşullu [1]. Marmara koşullu [2]. İç Anadolu sınırlı [1]. "
+            "Karadeniz, Doğu Anadolu ve Güneydoğu Anadolu ayrıca değerlendirilmeli [1]. ")
+    ok = check_draft({"seo_title": "Domates robotu", "draft": body_for(OUTLINE).replace(REGION_TEXT * 4, each)},
+                     b, evidence())
+    assert not any("atıf yok" in p for p in ok)
+    leaked = body_for(OUTLINE).replace("## " + EXPECTED + "\n", "## " + EXPECTED + "\nEge'de fayda sınırlı kalır.\n", 1)
+    leaked_problems = check_draft({"seo_title": "Domates robotu", "draft": leaked}, b, evidence())
+    assert any("Ege'de fayda sınırlı kalır." in p for p in leaked_problems)
