@@ -234,12 +234,24 @@ def _factory(db, names, m, today):
     aktarım tutarlılığı (hiçbir hedefe sayılmaz)."""
     m["a2_independent_verified"] = (db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı'").fetchone()[0]
                                     if "cross_verifications" in names else 0)
-    m["a1_consistent_records"] = None
+    m["a1_consistent_records"] = None  # bilgi amaçlı; A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026)
     m["a1_review"] = {}
+    m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
+    m["a1_coverage"] = None
     if "consistency_checks" in names:
         m["a1_consistent_records"] = db.execute("SELECT count(*) FROM consistency_checks WHERE status = 'eşleşti ve tutarlı'").fetchone()[0]
         m["a1_review"] = dict(db.execute("SELECT status, count(*) FROM consistency_checks WHERE status IN "
                                          "('tutarlılık testinden kaldı', 'sıçrama işaretli') GROUP BY status ORDER BY status").fetchall())
+        try:
+            from app import consistency
+            cov = consistency.coverage(consistency.stored(db))
+        except (ImportError, AttributeError, KeyError):
+            cov = None  # A1 modülü (#164) henüz yoksa ölçülmez
+        if cov:
+            m["a1_coverage"] = cov
+            m["a1_cell_coverage_pct"] = cov["hücre"]["yüzde"]
+            m["a1_province_coverage_pct"] = cov["il"]["yüzde_81"]
+            m["a1_product_coverage_pct"] = cov["ürün"]["yüzde_20"]
     # A2 toleransları rapora açıkça yazılır (config/cross_verify.json)
     from app import cross_verify
     tol = cross_verify.tolerances() if hasattr(cross_verify, "tolerances") else {"default": cross_verify.TOLERANCE_PCT, "publishers": {}}
@@ -325,8 +337,11 @@ def render(rep):
              "**A türü (sayısal resmî veri) — üç sayı ayrı:**",
              f"- A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): {rep['metrics'].get('a2_independent_verified', 0)} "
              f"— toleranslar %: " + ", ".join(f"{k} {v:g}" for k, v in (rep['metrics'].get('a2_tolerances') or {}).items()),
-             f"- A1 kaynakla eşleşti ve tutarlı (resmî kaynakta birebir + iç tutarlılık testleri): "
-             f"{rep['metrics'].get('a1_consistent_records') if rep['metrics'].get('a1_consistent_records') is not None else 'henüz ölçülmedi'}",
+             "- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × ilk 20 ürün × 2015–2025): "
+             + (f"hücre %{rep['metrics']['a1_cell_coverage_pct']}, 81 ilin %{rep['metrics']['a1_province_coverage_pct']}'i, "
+                f"20 ürünün %{rep['metrics']['a1_product_coverage_pct']}'i tam kapsandı"
+                if rep['metrics'].get('a1_cell_coverage_pct') is not None else "henüz ölçülmedi")
+             + f"; kayıt sayısı (bilgi, hedef değil): {rep['metrics'].get('a1_consistent_records') if rep['metrics'].get('a1_consistent_records') is not None else '—'}",
              f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; hiçbir hedefe sayılmaz): {rep['metrics'].get('cross_transfer', 0)}",
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
              + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('a1_review') or {}).items()) or "yok"),
