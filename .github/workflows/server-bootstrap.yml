@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | probe-tuik'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | tuik-key | probe-tuik'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, probe-tuik]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, tuik-key, probe-tuik]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -100,8 +100,20 @@ jobs:
                chgrp agroengine /etc/agroengine/github-dispatch.token.new && chmod 640 /etc/agroengine/github-dispatch.token.new && \
                mv /etc/agroengine/github-dispatch.token.new /etc/agroengine/github-dispatch.token && \
                systemctl start --no-block agroengine-watch.service 2>/dev/null; echo anahtar-kuruldu'
+      - name: TÜİK API anahtarını sunucuya kur (yalnızca tuik-key)
+        if: inputs.step == 'tuik-key'
+        env:
+          TUIK_KEY: ${{ secrets.TUIK_SDMX_API_KEY }}
+        run: |
+          if [ -z "$TUIK_KEY" ]; then echo "::error::GitHub Secrets eksik: TUIK_SDMX_API_KEY"; exit 1; fi
+          # Anahtar komut satırına ve loga yazılmaz; ssh standart girdisinden okunur. Kurulumdan sonra secret silinmeli.
+          printf '%s' "$TUIK_KEY" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/tuik-api-key.new && \
+               chgrp agroengine /etc/agroengine/tuik-api-key.new && chmod 640 /etc/agroengine/tuik-api-key.new && \
+               mv /etc/agroengine/tuik-api-key.new /etc/agroengine/tuik-api-key && echo tuik-anahtari-kuruldu'
       - name: Adımı çalıştır
-        if: inputs.step != 'dispatch-token'
+        if: inputs.step != 'dispatch-token' && inputs.step != 'tuik-key'
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
