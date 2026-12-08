@@ -30,6 +30,7 @@ BASE = "https://nsiws.tuik.gov.tr/rest/"
 KEY_FILE = "/etc/agroengine/tuik-api-key"
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 CSV_ACCEPT = "application/vnd.sdmx.data+csv;version=2.0"
+MIN_INTERVAL_S = 12.5  # TÜİK servisine iki istek arasında en az bekleme (belirteç dahil)
 META_COLS = {"STRUCTURE", "STRUCTURE_ID", "STRUCTURE_NAME", "ACTION", "DATAFLOW"}
 
 
@@ -88,11 +89,30 @@ def parse(raw, spec, url, accessed, limit):
                     "unit": unit, "source": url,
                     "citation": config()["citation"].format(label=spec["label"], flow=spec["id"], date=accessed)})
         if len(out) >= limit:
-            break
-    return out
+            return out, True  # satır sınırına takıldı: raporda "kesildi"
+    return out, False
 
 
-def collect(state, key_file=KEY_FILE, opener=None, today=None):
+class Pacer:
+    """İstekler arası en az MIN_INTERVAL_S bekleme (sahte saatle test edilir)."""
+
+    def __init__(self, interval=MIN_INTERVAL_S, sleep=None, clock=None):
+        import time
+        self.interval, self.sleep, self.clock, self.last = interval, sleep or time.sleep, clock or time.monotonic, None
+
+    def wait(self):
+        if self.last is not None:
+            gap = self.interval - (self.clock() - self.last)
+            if gap > 0:
+                self.sleep(gap)
+        self.last = self.clock()
+
+
+def _unauthorized(e):
+    return getattr(e, "code", None) == 401
+
+
+def collect(state, key_file=KEY_FILE, opener=None, today=None, sleep=None, clock=None):
     cfg = config()
     state = Path(state) / "tuik"
     files = state / "files"
@@ -107,8 +127,11 @@ def collect(state, key_file=KEY_FILE, opener=None, today=None):
         report.update(status="anahtar yok")
         _write(state, report, meta, observations)
         return report
+    pacer = Pacer(sleep=sleep, clock=clock)
+    api_key = key_path.read_text(encoding="utf-8").strip()
     try:
-        tok = token(key_path.read_text(encoding="utf-8").strip(), opener)
+        pacer.wait()
+        tok = token(api_key, opener)
     except Exception as e:  # anahtar ya da belirteç metni hata iletisine konmaz
         report.update(status="belirteç alınamadı", errors=[f"belirteç: {type(e).__name__}"])
         _write(state, report, meta, observations)
@@ -117,22 +140,35 @@ def collect(state, key_file=KEY_FILE, opener=None, today=None):
     for spec in cfg["flows"]:
         fid = spec["id"]
         try:
-            url, raw = fetch_csv(fid, spec.get("start_period", cfg["start_period"]), tok, opener)
+            start = spec.get("start_period", cfg["start_period"])
+            pacer.wait()
+            try:
+                url, raw = fetch_csv(fid, start, tok, opener)
+            except Exception as e:
+                if not _unauthorized(e):
+                    raise
+                pacer.wait()  # belirtecin süresi dolmuş olabilir: bir kez yenilenir, istek bir kez tekrarlanır
+                tok = token(api_key, opener)
+                pacer.wait()
+                url, raw = fetch_csv(fid, start, tok, opener)
             digest = hashlib.sha256(raw).hexdigest()
             prev = meta.get(fid, {})
             if prev.get("sha256") == digest and fid in observations:
                 meta[fid] = {**prev, "last_seen": now, "status": "değişmedi"}
             else:
                 (files / f"{fid}-{digest[:16]}.csv").write_bytes(raw)  # yerel arşiv (özet adıyla)
-                observations[fid] = parse(raw, spec, url, accessed, cfg.get("max_rows_per_flow", 20000))
+                observations[fid], cut = parse(raw, spec, url, accessed, cfg.get("max_rows_per_flow", 20000))
                 meta[fid] = {"sha256": digest, "size": len(raw), "url": url, "first_seen": prev.get("first_seen") or now,
                              "last_seen": now, "last_changed": now, "status": "yeni" if not prev else "değişti",
-                             "rows": len(observations[fid]), "label": spec["label"], "kind": spec["kind"]}
+                             "rows": len(observations[fid]), "truncated": cut, "label": spec["label"], "kind": spec["kind"]}
             report["flows"][fid] = {k: meta[fid].get(k) for k in ("status", "rows")}
+            if meta[fid].get("truncated"):
+                report["flows"][fid]["kesildi"] = True
+                report.setdefault("kesildi", []).append(fid)
         except Exception as e:
             report["errors"].append(f"{fid}: {type(e).__name__}: {getattr(e, 'code', '')}")
-    if report["errors"] and not report["flows"]:
-        report["status"] = "erişilemedi"
+    if report["errors"]:
+        report["status"] = "kısmi" if report["flows"] else "erişilemedi"
     _write(state, report, meta, observations)
     print("TUIK_SDMX " + json.dumps(report, ensure_ascii=False))
     return report
