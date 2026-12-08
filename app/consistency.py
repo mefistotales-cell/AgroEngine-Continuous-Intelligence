@@ -4,9 +4,11 @@ Bir değer A1 sayılır, ancak şunların hepsi doğruysa:
   1. Resmî kaynaktan birebir okunmuş (bugün: TÜİK MEDAS il tabloları, `regional_statistics`; dosyanın SHA-256'sı
      kayıtta). Değer değiştirilmez, yeni değer üretilmez.
   2. En az bir iç tutarlılık testine girmiş ve girdiği her testten geçmiş:
-     - oran testi: verim ≈ üretim (ton) × 1000 / hasat edilen alan (dekar) ya da / meyve veren ağaç sayısı.
-       Tolerans ±%2; TÜİK verimi tam sayıya yuvarladığı için fark yayımlanan yuvarlama payı (0,5 birim) içindeyse de
-       geçer. Testteki üç değerin (verim, üretim, alan/ağaç) üçü de testten geçmiş sayılır.
+     - türetme ve birim bütünlüğü (eski adı oran testi): verim ≈ üretim (ton) × 1000 / hasat edilen alan (dekar) ya da
+       / meyve veren ağaç. DÜRÜST NOT: MEDAS verimi üretim/alan bölümünden türetilir (ilk ölçümde 4.225 verimin hepsi
+       yuvarlama payı içinde tuttu); bu test bağımsız doğrulama değildir. Ölçtüğü şey aktarım ve birim hatasıdır:
+       tutmazsa neden sınıflanır (oran ≈10/0,1: dekar–hektar karışıklığı; ≈1000/0,001: ton–kg karışıklığı; diğer:
+       yuvarlama/aktarım hatası). Tolerans ±%2 ya da yayımlanan 0,5 birim yuvarlama.
      - il toplamı ≈ Türkiye toplamı (±%1): yalnızca 81 ilin tamamı ve Türkiye toplamı aynı ürün, ölçü ve yılda
        varsa uygulanır; uygulanamıyorsa rapora "uygulanamadı" yazılır.
   3. Yıldan yıla aşırı sıçrama yok: oran config'deki aralığın dışındaysa kayıt "sıçrama işaretli" olur, otomatik
@@ -33,7 +35,7 @@ OK, FAILED, JUMP, UNTESTED = "eşleşti ve tutarlı", "tutarlılık testinden ka
 REVIEW = (FAILED, JUMP)
 TURKEY = {"türkiye", "turkiye", "turkey", "tr"}
 DDL = ("CREATE TABLE IF NOT EXISTS consistency_checks (key VARCHAR PRIMARY KEY, source VARCHAR, province VARCHAR, "
-       "product_code VARCHAR, product_name VARCHAR, year VARCHAR, metric VARCHAR, unit VARCHAR, value VARCHAR, status VARCHAR, "
+       "product_code VARCHAR, product_name VARCHAR, product VARCHAR, year VARCHAR, metric VARCHAR, unit VARCHAR, value VARCHAR, status VARCHAR, "
        "tests JSON, reason VARCHAR, file_sha VARCHAR, checked_at TIMESTAMP)")
 LABEL, TITLE = "tutarlilik-incelemesi", "Tutarlılık incelemesi: testten kalan ve sıçrama işaretli resmî değerler"
 REVIEW_LIMIT = 60
@@ -49,6 +51,16 @@ def _num(v):
     except (InvalidOperation, ValueError):
         return None
     return d if d.is_finite() else None
+
+
+def unit_error(ratio, cfg):
+    """hesaplanan/yayımlanan oranından hata sınıfı: birim karışıklığı (×10, ×1000 ve tersleri) ya da yuvarlama/aktarım."""
+    tol = Decimal(str(cfg["ratio"].get("unit_error_tolerance_pct", 5))) / 100
+    for name, factor in (cfg["ratio"].get("unit_error_factors") or {}).items():
+        for f in (Decimal(str(factor)), 1 / Decimal(str(factor))):
+            if abs(ratio / f - 1) <= tol:
+                return name
+    return "yuvarlama/aktarım hatası"
 
 
 def _key(r):
@@ -77,7 +89,10 @@ def evaluate(records, cfg=None):
         prod = idx.get(base + ("crop_production", "Ton"))
         unit = r["unit"].lower()
         if "dekar" in unit:
-            area, area_name = idx.get(base + ("harvested_area", "Dekar")), "hasat edilen alan"
+            # Tarla ürününde hasat edilen alan; meyve/bağda toplu meyvelik alanı; yalnız ikisi de yoksa ekilen alan
+            area, area_name = next(((idx[base + (m, "Dekar")], n) for m, n in (("harvested_area", "hasat edilen alan"),
+                                    ("orchard_area", "toplu meyvelik alanı"), ("sown_area", "ekilen alan"))
+                                   if base + (m, "Dekar") in idx), (None, ""))
         elif "ağaç" in unit:
             area, area_name = idx.get(base + ("bearing_trees", "Adet Sayısı")), "meyve veren ağaç"
         else:
@@ -87,10 +102,10 @@ def evaluate(records, cfg=None):
         calc = prod["_v"] * 1000 / area["_v"]
         diff = abs(calc - r["_v"])
         passed = diff <= max(r["_v"] * tol / 100, half)
-        note = (f"oran: üretim×1000/{area_name} = {calc:.2f}, yayımlanan verim {r['_v']} "
+        note = (f"{unit_error(calc / r['_v'], cfg)}: üretim×1000/{area_name} = {calc:.2f}, yayımlanan verim {r['_v']} "
                 f"(fark %{diff / r['_v'] * 100:.2f}; tolerans %{tol} ya da {half} birim yuvarlama)")
         for x in (r, prod, area):
-            x["tests"].append("oran")
+            x["tests"].append("türetme")
             if not passed:
                 x["fail"].append(note)
 
@@ -141,19 +156,65 @@ def evaluate(records, cfg=None):
     return out
 
 
-def summary(results):
+def coverage(results, cfg=None):
+    """A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026): 81 il × ilk 20 ürün × yıllar. Hücre (il, ürün, yıl) kapsandı:
+    ürünün en az bir alt kaleminde üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da
+    sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez."""
+    cfg = cfg or rules()
+    cov = cfg["coverage"]
+    lo, hi = cov["years"]
+    group_of = {p: g for g, ps in cov["products"].items() for p in ps}
+    cells = defaultdict(lambda: {"grown": False, "bad": False, "ok_codes": defaultdict(set)})
+    for r in results:
+        g = group_of.get(r.get("product") or "")
+        try:
+            y = int(r["year"])
+        except (TypeError, ValueError):
+            continue
+        if not g or not lo <= y <= hi or r["province"].lower() in TURKEY:
+            continue
+        cell = cells[(r["province"], g, y)]
+        if r["metric"] == "crop_production":
+            cell["grown"] = True
+        if r["status"] in REVIEW:
+            cell["bad"] = True
+        if r["status"] == OK and r["metric"] in ("crop_production", "crop_yield", "harvested_area", "bearing_trees", "orchard_area", "sown_area"):
+            cell["ok_codes"][r["product_code"]].add(r["metric"] if r["metric"] in ("crop_production", "crop_yield") else "alan")
+    full = {"alan", "crop_production", "crop_yield"}
+    grown = {k: v for k, v in cells.items() if v["grown"]}
+    ok = {k for k, v in grown.items() if not v["bad"] and any(m >= full for m in v["ok_codes"].values())}
+    by_prov, by_prod = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    for k in grown:
+        for d, key in ((by_prov, k[0]), (by_prod, k[1])):
+            d[key][0] += 1
+            d[key][1] += k in ok
+    n_prov, n_prod = cov["provinces_total"], len(cov["products"])
+    full_prov = sum(1 for t, o in by_prov.values() if t and o == t)
+    full_prod = sum(1 for t, o in by_prod.values() if t and o == t)
+    return {"yıllar": f"{lo}–{hi}", "ürün_listesi": cov.get("products_status", ""),
+            "hücre": {"üretimi_olan": len(grown), "kapsanan": len(ok),
+                      "yüzde": round(100 * len(ok) / len(grown), 1) if grown else 0.0},
+            "il": {"verisi_olan": len(by_prov), "tam_kapsanan": full_prov, "yüzde_81": round(100 * full_prov / n_prov, 1)},
+            "ürün": {"verisi_olan": len(by_prod), "tam_kapsanan": full_prod, "yüzde_20": round(100 * full_prod / n_prod, 1)},
+            "il_başına": {p: round(100 * o / t, 1) for p, (t, o) in sorted(by_prov.items())},
+            "ürün_başına": {g: round(100 * o / t, 1) for g, (t, o) in sorted(by_prod.items())}}
+
+
+def summary(results, cfg=None):
     c = Counter(r["status"] for r in results)
     province_sum_applied = sum("il toplamı" in r["tests"] for r in results)
+    reasons = Counter(r["reason"].split(":")[0] for r in results if r["status"] == FAILED)
     return {"eşleşti_ve_tutarlı": c.get(OK, 0), "testten_kaldı": c.get(FAILED, 0), "sıçrama_işaretli": c.get(JUMP, 0),
-            "test_edilemedi": c.get(UNTESTED, 0), "toplam": len(results),
-            "il_toplamı_testi": province_sum_applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)"}
+            "test_edilemedi": c.get(UNTESTED, 0), "toplam": len(results), "kalma_nedenleri": dict(reasons),
+            "il_toplamı_testi": province_sum_applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
+            "kapsam": coverage(results, cfg)}
 
 
 def load(db):
     names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     if "regional_statistics" not in names:
         return []
-    cols = ("source", "province", "product_code", "product_name", "year", "metric", "unit", "value", "file_sha")
+    cols = ("source", "province", "product_code", "product_name", "product", "year", "metric", "unit", "value", "file_sha")
     return [dict(zip(cols, row)) for row in db.execute(f"SELECT {', '.join(cols)} FROM regional_statistics").fetchall()]
 
 
@@ -165,9 +226,10 @@ def run(archive):
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         db.execute("BEGIN")
         try:
-            db.execute("DELETE FROM consistency_checks")  # her çalışmada hazineden yeniden hesaplanır
-            db.executemany("INSERT INTO consistency_checks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                           [[r["key"], r["source"], r["province"], r["product_code"], r.get("product_name"), r["year"], r["metric"],
+            db.execute("DROP TABLE IF EXISTS consistency_checks")  # sütun düzeni değişebilir; tablo her çalışmada yeniden kurulur
+            db.execute(DDL)
+            db.executemany("INSERT INTO consistency_checks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                           [[r["key"], r["source"], r["province"], r["product_code"], r.get("product_name"), r.get("product"), r["year"], r["metric"],
                              r["unit"], r["value"], r["status"], json.dumps(r["tests"], ensure_ascii=False), r["reason"],
                              r.get("file_sha"), now] for r in results])
             db.execute("COMMIT")
@@ -177,6 +239,19 @@ def run(archive):
     s = summary(results)
     print("CONSISTENCY " + json.dumps(s, ensure_ascii=False))
     return results, s
+
+
+def stored(db):
+    """Hazinedeki son sonuçlar (hedef raporu ve editör issue'su için)."""
+    if "consistency_checks" not in {t[0] for t in db.execute("SHOW TABLES").fetchall()}:
+        return []
+    cols = ("key", "source", "province", "product_code", "product_name", "product", "year", "metric", "unit", "value", "status", "tests", "reason")
+    have = {r[0] for r in db.execute("DESCRIBE consistency_checks").fetchall()}
+    sel = ", ".join(c if c in have else f"NULL AS {c}" for c in cols)
+    rows = [dict(zip(cols, x)) for x in db.execute(f"SELECT {sel} FROM consistency_checks").fetchall()]
+    for x in rows:
+        x["tests"] = json.loads(x["tests"]) if isinstance(x["tests"], str) else (x["tests"] or [])
+    return rows
 
 
 def render(results, s=None, limit=REVIEW_LIMIT):
@@ -190,7 +265,13 @@ def render(results, s=None, limit=REVIEW_LIMIT):
              "`doğru: <anahtar>` (değer gerçek; sayılabilir) ya da `hatalı: <anahtar> <neden>` yazın.", "",
              f"**Özet:** eşleşti ve tutarlı {s['eşleşti_ve_tutarlı']}, testten kaldı {s['testten_kaldı']}, sıçrama işaretli "
              f"{s['sıçrama_işaretli']}, test edilemedi {s['test_edilemedi']}. İl toplamı testi: {s['il_toplamı_testi']}.",
-             f"**Eşikler:** oran ±%{cfg['ratio']['tolerance_pct']} (ya da {cfg['ratio']['rounding_half_unit']} birim yuvarlama); "
+             f"**A1 kapsamı ({s['kapsam']['yıllar']}; ürün listesi {s['kapsam']['ürün_listesi']}):** hücre %{s['kapsam']['hücre']['yüzde']} "
+             f"({s['kapsam']['hücre']['kapsanan']}/{s['kapsam']['hücre']['üretimi_olan']}), 81 ilin %{s['kapsam']['il']['yüzde_81']}'i tam kapsandı, "
+             f"20 ürünün %{s['kapsam']['ürün']['yüzde_20']}'i tam kapsandı. Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
+             "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
+             "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
+             "Türkiye toplamıdır.",
+             f"**Eşikler:** türetme ±%{cfg['ratio']['tolerance_pct']} (ya da {cfg['ratio']['rounding_half_unit']} birim yuvarlama); "
              "sıçrama aralıkları " + ", ".join(f"{k} {v[0]}–{v[1]}" for k, v in cfg["jump"]["limits"].items()) + ".", "",
              "**Dağılım:** " + (", ".join(f"{st} / {m}: {n}" for (st, m), n in sorted(by_reason.items())) or "yok"), "",
              "| Durum | İl | Ürün | Yıl | Ölçü | Değer | Neden | Anahtar |", "|---|---|---|---|---|---|---|---|"]
@@ -239,11 +320,7 @@ def main(argv=None):
         return
     import duckdb
     with duckdb.connect(str(a.archive), read_only=True) as db:
-        cols = ("key", "source", "province", "product_code", "product_name", "year", "metric", "unit", "value", "status", "tests", "reason")
-        rows = [dict(zip(cols, x)) for x in db.execute(f"SELECT {', '.join(cols)} FROM consistency_checks").fetchall()] \
-            if "consistency_checks" in {t[0] for t in db.execute("SHOW TABLES").fetchall()} else []
-    for x in rows:
-        x["tests"] = json.loads(x["tests"]) if isinstance(x["tests"], str) else x["tests"]
+        rows = stored(db)
     from app.pdf_tables import GitHub
     body, needed = render(rows)
     print("CONSISTENCY_ISSUE", sync_issue(GitHub(os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", GitHub.REPO)),

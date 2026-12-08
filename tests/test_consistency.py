@@ -4,9 +4,9 @@ import pytest
 from app import consistency as c
 
 
-def rec(metric, value, unit, year="2023", province="Adana", code="01.11.12.00.00", name="Buğday"):
-    return {"source": "TÜİK MEDAS", "province": province, "product_code": code, "product_name": name, "year": year,
-            "metric": metric, "unit": unit, "value": value, "file_sha": "abc"}
+def rec(metric, value, unit, year="2023", province="Adana", code="01.11.12.00.00", name="Buğday", product="wheat"):
+    return {"source": "TÜİK MEDAS", "province": province, "product_code": code, "product_name": name, "product": product,
+            "year": year, "metric": metric, "unit": unit, "value": value, "file_sha": "abc"}
 
 
 def triplet(prod, area, yld, year="2023", **kw):
@@ -20,7 +20,7 @@ def by_metric(out):
 
 def test_ratio_pass_counts_all_three_values():
     out = c.evaluate(triplet("325", "1000", "325"))  # 325 t × 1000 / 1000 da = 325 kg/da
-    assert {r["status"] for r in out} == {c.OK} and all(r["tests"] == ["oran"] for r in out)
+    assert {r["status"] for r in out} == {c.OK} and all(r["tests"] == ["türetme"] for r in out)
     assert c.summary(out)["eşleşti_ve_tutarlı"] == 3
 
 
@@ -99,10 +99,42 @@ def test_run_persists_table(tmp_path):
         db.execute(MEDAS_DDL)
         for r in triplet("325", "1000", "325"):
             db.execute("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       [r["source"], "g", r["metric"], "m", r["unit"], r["product_code"], r["product_name"], "wheat", r["province"],
+                       [r["source"], "g", r["metric"], "m", r["unit"], r["product_code"], r["product_name"], r["product"], r["province"],
                         "1", r["year"], r["value"], "abc"])
     _, s = c.run(path)
     _, s2 = c.run(path)  # yeniden hesaplanır, çoğalmaz
     assert s["eşleşti_ve_tutarlı"] == 3 and s2 == s
     with duckdb.connect(str(path)) as db:
         assert db.execute("SELECT count(*) FROM consistency_checks").fetchone()[0] == 3
+        rows = c.stored(db)
+    assert {r["product"] for r in rows} == {"wheat"} and c.summary(rows)["kapsam"]["hücre"]["kapsanan"] == 1
+
+
+def test_unit_errors_are_classified():
+    # verim hektar başına yazılmış (3250 kg/ha), alan dekar: oran 0,1 → dekar/hektar karışıklığı
+    out = by_metric(c.evaluate(triplet("325", "1000", "3250")))
+    assert out[("crop_yield", "2023")]["status"] == c.FAILED and out[("crop_yield", "2023")]["reason"].startswith("dekar/hektar karışıklığı")
+    out = by_metric(c.evaluate(triplet("0.325", "1000", "325")))  # üretim ton yerine bin ton
+    assert out[("crop_yield", "2023")]["reason"].startswith("ton/kg karışıklığı")
+    out = by_metric(c.evaluate(triplet("325", "1000", "340")))
+    assert out[("crop_yield", "2023")]["reason"].startswith("yuvarlama/aktarım hatası")
+    assert c.summary(c.evaluate(triplet("325", "1000", "3250")))["kalma_nedenleri"] == {"dekar/hektar karışıklığı": 3}
+
+
+def test_coverage_is_the_a1_target_not_record_count():
+    rows = (triplet("325", "1000", "325", year="2020") + triplet("330", "1000", "330", year="2021")
+            + triplet("100", "1000", "100", year="2020", province="Mersin") + triplet("400", "1000", "400", year="2021", province="Mersin")
+            + triplet("50", "100", "500", year="2010"))  # 2015 öncesi: kapsam dışı
+    cov = c.summary(c.evaluate(rows))["kapsam"]
+    # Mersin 2021 sıçrama işaretli → hücre kapsanmaz; Adana tam
+    assert cov["hücre"] == {"üretimi_olan": 4, "kapsanan": 3, "yüzde": 75.0}
+    assert cov["il"]["tam_kapsanan"] == 1 and cov["il_başına"] == {"Adana": 100.0, "Mersin": 50.0}
+    assert cov["ürün_başına"] == {"buğday": 75.0} and cov["ürün"]["tam_kapsanan"] == 0
+    assert cov["il"]["yüzde_81"] == round(100 / 81, 1)
+
+
+def test_citrus_subtypes_form_one_product_group():
+    rows = [rec(m, v, u, code="01.23.13.00.01", name="Portakal (Washington)", product="orange")
+            for m, v, u in (("crop_production", "33", "Ton"), ("bearing_trees", "10000", "Adet Sayısı"), ("crop_yield", "3", "Kg/Meyve Veren Ağaç"))]
+    cov = c.summary(c.evaluate(rows))["kapsam"]
+    assert cov["ürün_başına"] == {"narenciye": 100.0}
