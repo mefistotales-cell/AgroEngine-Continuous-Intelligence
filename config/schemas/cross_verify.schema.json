@@ -84,6 +84,18 @@
         "terms": {
           "type": "string",
           "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

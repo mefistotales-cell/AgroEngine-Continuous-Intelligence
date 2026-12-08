@@ -26,8 +26,11 @@ from pathlib import Path
 CONFIG = Path(__file__).resolve().parents[2] / "config/cross_verify.json"
 
 
-def config():
-    return json.loads(CONFIG.read_text(encoding="utf-8"))["tuik"]
+def config(enabled=None):
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))["tuik"]
+    if enabled is not None:
+        cfg["enabled"] = enabled
+    return cfg
 
 
 # ---------------------------------------------------------------- HTML tabloları
@@ -226,13 +229,21 @@ def documents(cfg, fetch):
     return docs[:cfg.get("max_documents", 8)]
 
 
-def run(output, opener=None, accessed=None):
-    cfg = config()
+def run(output, opener=None, accessed=None, cfg=None):
+    cfg = cfg or config()
     accessed = accessed or date.today().isoformat()
     years = set(range(cfg["years"][0], cfg["years"][1] + 1))
     fetch = _fetch(cfg["hosts"], opener)
     report = {"source": "TÜİK", "status": "unavailable", "documents": [], "errors": [], "facts": [], "observations": [],
-              "terms": cfg["terms"], "publish_enabled": False}
+              "terms": cfg["terms"], "alternatives": cfg.get("alternatives", []), "publish_enabled": False}
+    if cfg.get("enabled") is False:
+        # Kapalı: istek gönderilmez; çapraz doğrulama izinli resmî alternatiflerle sürer (TEPGE raporları, FAOSTAT)
+        report.update(status="kapalı", reason=cfg.get("status"))
+        p = Path(output)
+        p.mkdir(parents=True, exist_ok=True)
+        (p / "tuik-observations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("TUIK " + json.dumps({"status": "kapalı", "alternatives": report["alternatives"]}, ensure_ascii=False))
+        return report
     try:
         if not robots_allows(cfg.get("seed") or cfg["known_documents"][0], cfg["hosts"], fetch):
             raise PermissionError("robots.txt okunamadı ya da izin vermiyor; istek gönderilmedi")

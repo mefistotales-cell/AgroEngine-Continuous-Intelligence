@@ -9,6 +9,10 @@ config/pdf_sources.json'daki her rapor indirilir, Docling ile tabloları çıkar
   aday         Elle girilmiş gözlem yok: kaynak adresi ve tablodaki yeriyle editöre sunulur; editör onaylayıp
                indicator_observations.json'a PR ile ekleyene kadar karşılaştırmaya girmez.
 Sayı dönüştürülmez; ham hücre metni de kayda yazılır.
+
+Değişiklik kontrolü (app/source_files.py): rapor dosyası koşullu istekle (ETag / Last-Modified) ve SHA-256 özetiyle
+denetlenir; değişmeyen dosya yeniden indirilip işlenmez (önceki değerleri hazinede durur). Dosya kayıtları
+`source_files` tablosuna, dosyalar yerel arşive (önbellek klasörü) yazılır. --force tümünü yeniden işler.
 """
 import argparse
 import json
@@ -179,16 +183,34 @@ def docling_tables(path):
     return out
 
 
-def run(output, sources_path, observations_path, extract=docling_tables, opener=None):
+def run(output, sources_path, observations_path, extract=docling_tables, opener=None, meta=None, cache_dir=None, force=False,
+        file_opener=None):
+    from app import source_files
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     sources = json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"]
     obs = json.loads(Path(observations_path).read_text(encoding="utf-8")).get("observations", [])
-    results, errors = [], []
+    results, errors, files, unchanged = [], [], [], []
+    meta = meta or {}
+    if opener and not file_opener:  # eski arayüz: opener(url) → bayt
+        file_opener = lambda url, headers: (200, {}, opener(url))  # noqa: E731
     with tempfile.TemporaryDirectory() as tmp:
         for spec in sources:
             try:
-                pdf = download(spec["url"], Path(tmp) / f"{spec['id']}.pdf", opener)
+                if urlsplit(spec["url"]).scheme != "https":
+                    raise ValueError("HTTPS PDF adresi gerekli")
+                got = source_files.fetch(spec["url"], meta.get(spec["url"]), opener=file_opener, cache_dir=cache_dir,
+                                         agent=AGENT, max_bytes=MAX_PDF)
+                files.append(got["meta"])
+                if got["status"] == "değişmedi" and not force:
+                    unchanged.append(spec["id"])  # değerleri hazinede; yeniden işlenmez
+                    print(json.dumps({"source": spec["id"], "file": "değişmedi"}, ensure_ascii=False))
+                    continue
+                data = got["data"]
+                if not data or not data.startswith(b"%PDF"):
+                    raise ValueError("PDF değil ya da arşivde yok")
+                pdf = Path(tmp) / f"{spec['id']}.pdf"
+                pdf.write_bytes(data)
                 tables = extract(pdf)
                 values = [v for t in tables for v in find_values(t, spec)]
                 results += review(values, spec, obs)
@@ -199,9 +221,11 @@ def run(output, sources_path, observations_path, extract=docling_tables, opener=
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
     report = {"retrieved": datetime.now(timezone.utc).isoformat(timespec="minutes"), "counts": counts, "errors": errors,
-              "results": results, "publish_enabled": False}
+              "results": results, "files": files, "unchanged": unchanged, "publish_enabled": False}
     (p / "pdf-tables.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print("PDF_TABLES " + json.dumps({"counts": counts, "errors": errors}, ensure_ascii=False))
+    print("PDF_TABLES " + json.dumps({"counts": counts, "errors": errors, "unchanged": unchanged,
+                                      "files": {f["status"]: sum(x["status"] == f["status"] for x in files) for f in files}},
+                                     ensure_ascii=False))
     for r in results:  # her değer günlükte: editör iş akışı sayfasından da görür
         print("PDF_VALUE " + json.dumps({k: r.get(k) for k in ("status", "subject", "period", "value", "manual_value", "estimate",
                                                                 "source_record")}, ensure_ascii=False))
@@ -221,18 +245,24 @@ def persist(report, archive):
     stamp = report.get("retrieved") or datetime.now(timezone.utc).isoformat(timespec="minutes")
     rows = [r for r in report.get("results", []) if r.get("value") is not None and r.get("status") in ("doğrulandı", "uyuşmuyor", "aday")]
     new = 0
+    if report.get("files"):
+        from app import source_files
+        source_files.persist(report["files"], archive)
     with closing(duckdb.connect(str(archive))) as db:
         db.execute(VERIFY_DDL)
+        db.execute("ALTER TABLE indicator_verifications ADD COLUMN IF NOT EXISTS unit VARCHAR")
         db.execute("BEGIN")
         try:
             for r in rows:
                 key = [r["source"], r["metric"], r["subject"], r["region"], r["period"], r["value"]]
                 where = "source=? AND metric=? AND subject=? AND region=? AND period=? AND value=?"
                 if db.execute(f"SELECT count(*) FROM indicator_verifications WHERE {where}", key).fetchone()[0]:
-                    db.execute(f"UPDATE indicator_verifications SET status=?, last_checked=? WHERE {where}", [r["status"], stamp, *key])
+                    db.execute(f"UPDATE indicator_verifications SET status=?, last_checked=?, unit=? WHERE {where}",
+                               [r["status"], stamp, r.get("unit"), *key])
                 else:
-                    db.execute("INSERT INTO indicator_verifications VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                               [*key, r["status"], r.get("source_record"), bool(r.get("estimate")), stamp, stamp])
+                    db.execute("INSERT INTO indicator_verifications (source, metric, subject, region, period, value, status, "
+                               "source_record, estimate, first_checked, last_checked, unit) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                               [*key, r["status"], r.get("source_record"), bool(r.get("estimate")), stamp, stamp, r.get("unit")])
                     new += 1
             db.execute("COMMIT")
         except Exception:
@@ -375,8 +405,13 @@ def main(argv=None):
     a.add_argument("--sources", default="config/pdf_sources.json")
     a.add_argument("--observations", default="config/indicator_observations.json")
     a.add_argument("--apply", action="store_true", help="Denetim issue'sunu aç/güncelle/kapat (yalnızca main)")
+    a.add_argument("--archive", help="Hazine (salt okunur): önceki dosya kayıtları (değişiklik kontrolü)")
+    a.add_argument("--cache", help="Yerel dosya arşivi (önbellek klasörü)")
+    a.add_argument("--force", action="store_true", help="Değişmeyen dosyaları da yeniden işle")
     args = a.parse_args(argv)
-    report = run(args.output, args.sources, args.observations)
+    from app import source_files
+    report = run(args.output, args.sources, args.observations, meta=source_files.load_meta(args.archive),
+                 cache_dir=args.cache, force=args.force)
     if args.apply:
         if os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("schedule", "workflow_dispatch", "push"):
             raise RuntimeError("Issue yazımı yalnızca main çalışmalarında")

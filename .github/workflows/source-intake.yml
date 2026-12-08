@@ -172,7 +172,7 @@ jobs:
           # Bekleyen analiz kuyruğu (hibrit): model isteyen işler kota/sağlayıcı hatasında beklemeye alınır, sonraki
           # çalışmada önce denenir; tamamlanan sonuç saklanır ve girdi değişmedikçe model yeniden çağrılmaz.
           python -m app.comparison.events pilot-output --queue pilot-output/research.duckdb
-          python -m app.comparison.faostat pilot-output --years 2022,2023
+          python -m app.comparison.faostat pilot-output --years 2019,2020,2021,2022,2023,2024
           # İkinci yayıncı: TÜİK bitkisel üretim (yalnız data.tuik.gov.tr, robots zorunlu); okunamazsa boş rapor yazılır.
           python -m app.comparison.tuik pilot-output || echo '{"observations": []}' > pilot-output/tuik-observations.json
           python -m app.comparison.gaps pilot-output --observations config/indicator_observations.json pilot-output/faostat-observations.json --registry pilot-output/gaps-registry.json --status config/gap_status.json

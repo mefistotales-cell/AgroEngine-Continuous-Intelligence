@@ -32,3 +32,17 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - FAO ile ulusal kaynak (TÜİK, Bakanlık/TEPGE) uyuşması **aktarım tutarlılığı** olarak etiketlenir (`evidence_kind`). FAO ulusal veriyi yeniden yayımladığı için buna "bağımsız ölçüm" denmez.
 - TÜİK toplayıcısı (`app/comparison/tuik.py`) yalnız `data.tuik.gov.tr`'den okur. robots.txt okunamazsa istek göndermez. Kaynak sayfa, tablo yeri, birim ve dönem olmayan değeri almaz. Ekilen alanla verim hesaplamaz.
 
+## TÜİK erişimi ve resmî alternatifler (8 Aralık 2026)
+
+- **TÜİK kapalı:** Sunucudan yapılan salt okur denemede `data.tuik.gov.tr` adresi `veriportali.tuik.gov.tr`'ye yönlendi.
+  - robots.txt herkese izin veriyor.
+  - Portal sayfaları tablo içermiyor; veri sonradan, ayrı servislerden yükleniyor.
+  - Resmî SDMX servisi (`nsiws.tuik.gov.tr`) ve portal arayüzü oturum istiyor (401).
+  - Hesap olmadan veri alınmaz ve giriş isteyen servisler denenmez. Toplayıcı `config/cross_verify.json` → `tuik.enabled: false` ile kapalı; istek göndermiyor.
+- **İzinli resmî alternatifler:**
+  - TEPGE Tarım Ürünleri Piyasaları raporlarındaki TÜİK kaynaklı verim tabloları (`config/pdf_sources.json`, `arastirma.tarimorman.gov.tr`).
+  - FAOSTAT (2019–2024).
+  - İkisinin uyuşması aktarım tutarlılığıdır, bağımsız ölçüm değil.
+- **PDF değerlerinin çapraz doğrulamaya girmesi:** PDF'ten kaynak ve tablo yeriyle okunan değer, elle girilmiş gözlemle eşleşmese de (`aday`) ikinci yayıncıyla karşılaştırılır. Tahmin olarak işaretli dönem ("t", "*") karşılaştırılmaz.
+- **Değişiklik kontrolü:** Rapor dosyaları koşullu istek ve SHA-256 ile denetlenir. Değişmeyen dosya yeniden işlenmez (`app/source_files.py`, `source_files` tablosu).
+

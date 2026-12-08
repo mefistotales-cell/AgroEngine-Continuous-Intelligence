@@ -10,8 +10,13 @@
       "region": "Türkiye",
       "unit": "kg/da",
       "method": "TEPGE buğday piyasa raporu: üretim / alan (pazarlama yılı)",
-      "row_keywords": ["verim", "yield"],
-      "unit_keywords": ["kg/da"]
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
     },
     {
       "id": "tepge-misir-2024-07",
@@ -22,8 +27,98 @@
       "region": "Türkiye",
       "unit": "kg/da",
       "method": "TEPGE mısır piyasa raporu: üretim / alan (pazarlama yılı)",
-      "row_keywords": ["verim", "yield"],
-      "unit_keywords": ["kg/da"]
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
+    },
+    {
+      "id": "tepge-misir-2026-07",
+      "publisher": "TEPGE",
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/M%C4%B1s%C4%B1r%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "metric": "crop_yield",
+      "subject": "maize",
+      "region": "Türkiye",
+      "unit": "kg/da",
+      "method": "TEPGE mısır piyasa raporu (Temmuz 2026): TÜİK verisinden verim (pazarlama yılı)",
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
+    },
+    {
+      "id": "tepge-pamuk-2026-07",
+      "publisher": "TEPGE",
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Pamuk%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "metric": "crop_yield",
+      "subject": "cotton",
+      "region": "Türkiye",
+      "unit": "kg/da",
+      "method": "TEPGE pamuk piyasa raporu (Temmuz 2026): TÜİK verisinden verim (pazarlama yılı)",
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
+    },
+    {
+      "id": "tepge-soya-2026-07",
+      "publisher": "TEPGE",
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Soya%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "metric": "crop_yield",
+      "subject": "soy",
+      "region": "Türkiye",
+      "unit": "kg/da",
+      "method": "TEPGE soya piyasa raporu (Temmuz 2026): TÜİK verisinden verim (pazarlama yılı)",
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
+    },
+    {
+      "id": "tepge-aycicegi-2026-07",
+      "publisher": "TEPGE",
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Ay%C3%A7i%C3%A7e%C4%9Fi%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "metric": "crop_yield",
+      "subject": "sunflower",
+      "region": "Türkiye",
+      "unit": "kg/da",
+      "method": "TEPGE ayçiçeği piyasa raporu (Temmuz 2026): TÜİK verisinden verim (pazarlama yılı)",
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
+    },
+    {
+      "id": "tepge-arpa-2026-07",
+      "publisher": "TEPGE",
+      "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Arpa%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "metric": "crop_yield",
+      "subject": "barley",
+      "region": "Türkiye",
+      "unit": "kg/da",
+      "method": "TEPGE arpa piyasa raporu (Temmuz 2026): TÜİK verisinden verim (pazarlama yılı)",
+      "row_keywords": [
+        "verim",
+        "yield"
+      ],
+      "unit_keywords": [
+        "kg/da"
+      ]
     }
   ]
 }

@@ -23,7 +23,9 @@ AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68:
 # FAOSTAT ürün kodu → (gösterge, eşleştirici ürün anahtarı)
 ITEMS = {15: ("crop_yield", "wheat"), 56: ("crop_yield", "maize"), 328: ("crop_yield", "cotton"),
          490: ("crop_yield", "citrus"), 388: ("crop_yield", "tomato"), 242: ("crop_yield", "peanut"),
-         567: ("crop_yield", "watermelon"), 882: ("milk_yield", "dairy")}
+         567: ("crop_yield", "watermelon"), 882: ("milk_yield", "dairy"),
+         # TEPGE piyasa raporlarındaki ürünlerle çapraz doğrulama için (arpa, soya, ayçiçeği)
+         44: ("crop_yield", "barley"), 236: ("crop_yield", "soy"), 267: ("crop_yield", "sunflower")}
 YIELD_ELEMENTS = (5412, 5417, 5420)
 # Üretici (çiftçi satış) fiyatı: FAOSTAT PP. MALİYET DEĞİLDİR; "fiyat" etiketiyle ayrı tutulur, maliyet hesabına girmez.
 PP_API = "https://fenixservices.fao.org/faostat/api/v1/en/data/PP"

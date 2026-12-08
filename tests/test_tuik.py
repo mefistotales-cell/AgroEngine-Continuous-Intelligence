@@ -6,7 +6,7 @@ from app.comparison import tuik
 
 HTML = (Path(__file__).parent / "fixtures/tuik/bulten.html").read_text(encoding="utf-8")
 URL = "https://data.tuik.gov.tr/Bulten/Index?p=Bitkisel-Uretim-Istatistikleri-2023"
-CFG = tuik.config()
+CFG = tuik.config(enabled=True)
 ALLOW = b"User-agent: *\nAllow: /\n"
 
 
@@ -45,7 +45,7 @@ def test_unreadable_robots_means_no_request(tmp_path, monkeypatch):
     def opener(url):
         calls.append(url)
         raise TimeoutError("timed out")
-    rep = tuik.run(tmp_path, opener=opener)
+    rep = tuik.run(tmp_path, opener=opener, cfg=CFG)
     assert rep["status"] == "unavailable" and rep["observations"] == []
     assert all(u.endswith("robots.txt") for u in calls)  # robots okunamadı: sayfaya istek yok
     assert json.loads((tmp_path / "tuik-observations.json").read_text())["terms"]
@@ -62,6 +62,13 @@ def test_run_end_to_end_only_allowed_host(tmp_path, monkeypatch):
         calls.append(url)
         return ALLOW if url.endswith("robots.txt") else pages[url]
     monkeypatch.setattr("app.cost_discovery.RETRY_WAIT_S", 0)
-    rep = tuik.run(tmp_path, opener=opener, accessed="2026-12-08")
+    rep = tuik.run(tmp_path, opener=opener, accessed="2026-12-08", cfg=CFG)
     assert rep["status"] == "ok" and {o["subject"] for o in rep["observations"]} == {"wheat", "maize", "cotton"}
     assert not any("evil.example" in u for u in calls)
+
+
+def test_disabled_sends_no_request_and_names_alternatives(tmp_path):
+    calls = []
+    rep = tuik.run(tmp_path, opener=lambda u: calls.append(u) or b"")
+    assert rep["status"] == "kapalı" and calls == [] and any("TEPGE" in a for a in rep["alternatives"])
+    assert "401" in rep["reason"]

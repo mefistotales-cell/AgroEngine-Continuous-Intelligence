@@ -113,3 +113,25 @@ def test_independent_publishers_not_called_transfer():
     assert cv.evidence_kind({"usda.gov", "europa.eu"}) == "farklı yayıncı uyumu"
     assert cv.evidence_kind({"fao.org", "tuik.gov.tr"}) == "aktarım tutarlılığı"
     assert "bağımsız ölçüm tekrarını değil" in cv.METHOD
+
+
+def test_pdf_candidate_values_verified_against_fao_but_not_estimates(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app.comparison.indicators import DDL as IDDL
+    from app.pdf_tables import VERIFY_DDL
+    db = duckdb.connect(str(tmp_path / "a.duckdb"))
+    db.execute(IDDL)
+    db.execute(VERIFY_DDL)
+    db.execute("ALTER TABLE indicator_verifications ADD COLUMN unit VARCHAR")
+    for period, value in (("2022", "3200"), ("2023", "3100")):
+        payload = {"metric": "crop_yield", "subject": "wheat", "region": "Türkiye", "period": period, "unit": "kg/ha", "value": value,
+                   "source": "https://www.fao.org/faostat/en/#data/QCL"}
+        db.execute("INSERT INTO indicator_observations (identity, metric, region, period, payload) VALUES (?,?,?,?,?)",
+                   [period, "crop_yield", "Türkiye", period, json.dumps(payload)])
+    v = "INSERT INTO indicator_verifications VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
+    src = "https://arastirma.tarimorman.gov.tr/tepge/r.pdf"
+    db.execute(v, [src, "crop_yield", "wheat", "Türkiye", "2022/23", "320", "aday", "s1", False, "t", "t", "kg/da"])
+    db.execute(v, [src, "crop_yield", "wheat", "Türkiye", "2023/24", "310", "aday", "s2", True, "t", "t", "kg/da"])  # tahmin
+    out = cv.verify(cv.collect(db))
+    db.close()
+    assert [(r["period"], r["status"], r["evidence_kind"]) for r in out] == [("2022", "doğrulandı", "aktarım tutarlılığı")]
