@@ -8,7 +8,7 @@ Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik pla
 
 | Katman | Nerede | Ne yapar |
 |---|---|---|
-| Araştırma döngüsü | Hetzner sunucusu, 4 saatte bir (`scripts/server/cycle.sh`, systemd) | Kaynak okuma, hafıza, karşılaştırma, eksikler, bilim, öneri, bilgi birikimi; SearXNG ile Türkiye karşılığı arama; GitHub zamanlayıcı bekçisi. Yazma yetkisi yoktur. |
+| Araştırma döngüsü | Sunucu, 4 saatte bir (`scripts/server/cycle.sh`, systemd) | Kaynak okuma, hafıza, karşılaştırma, eksikler, bilim, öneri, bilgi birikimi; SearXNG ile Türkiye karşılığı arama; GitHub zamanlayıcı bekçisi. Yazma yetkisi yoktur. |
 | Hazine ve eşitleme | GitHub Actions (`server-sync.yml`, 2 saatte bir) | Sunucu paketini okur; tek bilgi hazinesine (`data` dalı, `archive/research.duckdb`) yazar; karşılaştırma tablosu, çapraz doğrulama, fizibilite, örneklem denetimi ve hedef ölçümü. |
 | Taslak ve inceleme | GitHub Actions (`source-intake.yml`) | Yapay zekâ gerektiren analizler kuyrukta (`analysis_queue`); ücretsiz modeller (Groq, Mistral, OpenRouter) uzmanlığa göre; model yoksa sistem durmaz, iş kuyrukta bekler. Taslaklar `taslak-inceleme` issue'su olarak editöre gelir. |
 | Belge ve maliyet | GitHub Actions (`pdf-tables.yml`, 3 günde bir) | Docling ile PDF tabloları; TEPGE, il müdürlükleri, DergiPark, USK, USDA ERS maliyet keşfi (aday). |

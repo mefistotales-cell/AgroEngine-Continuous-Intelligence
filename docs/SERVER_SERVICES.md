@@ -1,6 +1,6 @@
 # Sunucu servisleri (V10-C başlangıcı)
 
-Sürekli çalışan, yapay zekâdan bağımsız servisler Hetzner sunucusunda Docker ile çalışır. GitHub Actions düzeni aynen sürer; sunucu paralel çalışır.
+Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile çalışır. GitHub Actions düzeni aynen sürer; sunucu paralel çalışır.
 
 ## SearXNG (çok dilli meta arama)
 - `deploy/searxng/compose.yaml`: tek kapsayıcı (`agroengine-searxng`), **yalnızca `127.0.0.1:8888`**. Docker yayınladığı portlarda ufw'yu atladığı için dışarıya açık port yoktur. 512 MB bellek, 1 işlemci sınırı; yetkiler düşürülür (`cap_drop: ALL`, `no-new-privileges`); günlük 3×1 MB ile sınırlı.

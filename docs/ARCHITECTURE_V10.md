@@ -65,11 +65,11 @@ Ayrıntı: `docs/ANALYSIS_QUEUE.md`.
 - **C:** sürekli açık sunucu (SearXNG, Crawl4AI, PostgreSQL/pgvector, Prometheus/Grafana, LangGraph, yerel Ollama). Bu aşama barındırma kararı ve maliyet onayı ister.
 
 ## Sunucu altyapısı (C aşaması)
-Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar Hetzner sunucusuna taşınır.
+Mevcut GitHub ve Cloudflare düzeni korunur; sürekli çalışan motorlar sunucuya taşınır.
 
 | Bileşen | Kullanım | Bugün |
 |---|---|---|
-| Hetzner | Sürekli çalışan araştırma motorları | Var: 4 saatlik döngü (systemd), SearXNG (Docker, yalnızca 127.0.0.1), Scrapy |
+| Sunucu | Sürekli çalışan araştırma motorları | Var: 4 saatlik döngü (systemd), SearXNG (Docker, yalnızca 127.0.0.1), Scrapy |
 | Cloudflare | Web sitesi ve güvenli erişim | Var; AgroEngine siteye yazmaz |
 | GitHub | Kod, test ve sürüm yönetimi | Var |
 | Docker Compose | Motorların izole çalışması | Var: `deploy/searxng/compose.yaml` |

@@ -49,7 +49,7 @@ Yöntem: **salt okunur**. Kod, iş akışı ve sunucu değiştirilmedi. Bulgular
 | source_discovery | Zamanlı | Aday kaynak doğrulaması | Rapor | Editör (PR ile) | Uygun |
 | pilot_report | 14 Aralık | Kapı ölçümü | Rapor | Editör | Bekliyor |
 
-### 1c. Sunucu (Hetzner, systemd, 4 saatte bir)
+### 1c. Sunucu (systemd, 4 saatte bir)
 | Motor | Üretir | Kaydettiği yer | Kullanan | Durum |
 |---|---|---|---|---|
 | cycle.sh (ana zincirin modelsiz kopyası) | Aynı çıktılar | `/var/lib/agroengine/research.duckdb`, `runs/` (son 12 çalışma) | Hiçbir GitHub motoru | **Ayrı hazine** (bkz. K1) |
