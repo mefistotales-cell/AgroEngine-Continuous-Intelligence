@@ -37,6 +37,8 @@ on:
       - 'tests/test_memory_restore.py'
       - 'app/research_memory.py'
       - 'app/knowledge.py'
+      - 'app/document_search.py'
+      - 'app/document_pages.py'
       - 'app/run_ledger.py'
       - 'app/comparison/events.py'
       - 'config/knowledge_entries.json'
@@ -197,6 +199,7 @@ jobs:
           python -m app.cost_discovery attach pilot-output --archive pilot-output/research.duckdb
           python -m app.comparison.editor_feedback pilot-output || echo "::warning::Editör geri bildirimi okunamadı"
           python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
+          python -m app.document_search build pilot-output
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb
           python -m app.image_check pilot-output || echo "::warning::Görsel adayları denetlenemedi"
           python -m app.run_ledger pilot-output
@@ -213,6 +216,7 @@ jobs:
           path: |
             pilot-output/source-intake.json
             pilot-output/content-report.json
+            pilot-output/document-search.sqlite
             pilot-output/corroboration-report.json
             pilot-output/research-scoring.json
             pilot-output/seo-preview.json
