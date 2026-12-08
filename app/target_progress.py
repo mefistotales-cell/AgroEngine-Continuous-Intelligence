@@ -40,6 +40,11 @@ def _status_of_knowledge(kind, origin, payload):
     return "aday"
 
 
+def _region(r):
+    from app.cross_verify import _region as norm
+    return norm(r)
+
+
 def _year(period):
     m = re.match(r"(19|20)\d\d", str(period or ""))
     return int(m.group(0)) if m else None
@@ -89,7 +94,7 @@ def measure(db, today=None):
             st = "doğrulandı" if st == "doğrulandı" else "aday"
             counts[st] += 1
             if st == "doğrulandı":
-                unique_verified.add(("v", metric, subject, region, period))
+                unique_verified.add(("v", metric, subject, _region(region), period))
         by_table["indicator_verifications"] = counts
     if "indicator_observations" in names:
         rows = db.execute("SELECT region, period, payload FROM indicator_observations").fetchall()
@@ -134,6 +139,19 @@ def measure(db, today=None):
         m["comparisons"] = db.execute(
             "SELECT count(*) FROM (SELECT id, status, row_number() OVER (PARTITION BY id ORDER BY recorded_at DESC, digest) rn "
             "FROM comparisons) WHERE rn = 1 AND status <> 'superseded'").fetchone()[0]
+    # Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer (app/cross_verify.py)
+    m["conflicts"] = 0
+    if "cross_verifications" in names:
+        counts = {s: 0 for s in STATUSES}
+        for domain, metric, subject, region, period, unit, st in db.execute(
+                "SELECT domain, metric, subject, region, period, unit, status FROM cross_verifications").fetchall():
+            if st == "doğrulandı":
+                counts["doğrulandı"] += 1
+                unique_verified.add(("v", metric, subject, _region(region), period) if domain == "indicator"
+                                    else ("x", domain, metric, subject, region, period, unit))
+            else:
+                m["conflicts"] += 1
+        by_table["cross_verifications"] = counts
     if "turkey_candidates" in names:
         by_table["turkey_candidates"] = {"aday": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
 
@@ -234,7 +252,8 @@ def record(archive, out=None, today=None):
 
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
-             "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()), "",
+             "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
+             f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}", "",
              "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
     for r in rep["targets"]:
         lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "

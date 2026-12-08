@@ -14,6 +14,9 @@
 | `indicator_verifications` | Kaynak tablosuyla bağımsız doğrulanan gösterge değeri (`status = doğrulandı`) |
 | `knowledge_entries` | `verification = doğrulandı`; `review_status = onaylandı`; editör düzeltmesi ve öneri sonucu kayıtları |
 | `cost_observations` | `status = onaylı` (editör) |
+| `cross_verifications` | En az iki farklı yayıncıda (alan adı) aynı ölçü, bölge, dönem ve birimde, göreli farkı ≤ %1 olan değer (`app/cross_verify.py`) |
+
+**Çapraz doğrulama (`app/cross_verify.py`):** Gösterge gözlemleri, PDF'ten doğrulanan gösterge değerleri ve maliyet adayları aynı ölçüye göre gruplanır. Birim (kg/ha, t/ha, kg/da) ve sayı yazımı (3.482 / 3,482) tek biçime çevrilir. İki farklı yayıncı uyuşursa kayıt **doğrulandı** olur. Yayıncılar uyuşmazsa **çelişkili** olur: hiçbir değer doğru sayılmaz, editöre gösterilir. Tek yayıncılı kayıt aday kalır. Sınır: FAO gibi kuruluşlar ulusal veriyi yeniden yayımlayabilir; bu durumda uyuşma aktarım tutarlılığını gösterir, bağımsız ölçüm tekrarını değil (yöntem alanında yazar). `server-sync` içinde, hedef ölçümünden önce çalışır.
 
 Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber kayıtları hedefe sayılmaz; ayrı raporlanır.
 
