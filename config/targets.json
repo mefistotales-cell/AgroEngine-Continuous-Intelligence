@@ -73,6 +73,16 @@
       }
     },
     {
+      "id": "comparisons",
+      "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 100,
+        "2027-06-07": 250,
+        "2027-12-07": 500
+      }
+    },
+    {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
       "kind": "count",
@@ -133,11 +143,6 @@
     }
   ],
   "not_measured": [
-    {
-      "id": "comparisons",
-      "name": "Türkiye–dünya karşılaştırmalı araştırma",
-      "reason": "Karşılaştırma sonuçları henüz hazinede kalıcı tablo değil (gaps-registry.json)."
-    },
     {
       "id": "solutions",
       "name": "Uygulanabilir çözüm önerisi",

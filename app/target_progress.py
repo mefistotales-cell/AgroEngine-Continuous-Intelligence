@@ -133,6 +133,12 @@ def measure(db, today=None):
     else:
         m["cost_products"] = m["cost_provinces"] = 0
 
+    # Türkiye–dünya karşılaştırmaları (app/comparison/store.py): en son sürümü aşılmamış olan benzersiz karşılaştırma
+    m["comparisons"] = 0
+    if "comparisons" in names:
+        m["comparisons"] = db.execute(
+            "SELECT count(*) FROM (SELECT id, status, row_number() OVER (PARTITION BY id ORDER BY recorded_at DESC, digest) rn "
+            "FROM comparisons) WHERE rn = 1 AND status <> 'superseded'").fetchone()[0]
     # Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer (app/cross_verify.py)
     m["conflicts"] = 0
     if "cross_verifications" in names:

@@ -93,6 +93,8 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/github_watch.py`: GitHub zamanlayıcı bekçisi (sunucuda, döngü sonunda): son zamanlanmış kaynak okuma, eşitleme ve sağlık kontrolü çalışmalarının yaşı; gecikme kalp atışına ve `server-status.json`'a, oradan sağlık kontrolüne (`docs/SERVER_SERVICES.md`).
 
+`app/comparison/store.py`: Türkiye–dünya karşılaştırmalarının sürümlü kalıcı tablosu (`comparisons`): eksik kaydındaki her karşılaştırma değiştiğinde yeni sürüm, geçmiş silinmez; server-sync içinde.
+
 `app/cross_verify.py`: Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer `doğrulandı`, uyuşmayan `çelişkili` (editöre); `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`).
 
 `app/target_progress.py`: Vizyon hedeflerinin günlük ölçümü (`config/targets.json`): aday/künye/doğrulandı/editör onaylı ayrı sayım; doğrulanmış benzersiz kayıt, aktif kaynak, yayın, maliyet ürün/il, döngü başarısı, sözleşme, dönem-birim, mükerrer oranı; server-sync içinde data dalına (`docs/TARGET_TRACKING.md`).
