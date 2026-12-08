@@ -131,6 +131,56 @@ def test_ingest_writes_kick_errors_to_server_status(tmp_path):
     assert schedule["kick_errors"]["Server sync"] == "HTTPError: 403" and schedule["kicked"] == []
 
 
+def test_apply_watch_replaces_stale_bundle_before_ingest(tmp_path, capsys):
+    """Çekim anındaki saatlik dosya, 4 saatlik paketteki kopyadan yeniyse github_schedule onu kullanır."""
+    pytest.importorskip("duckdb")
+    state = make_state(tmp_path, statuses=("ok",))
+    bundle_path = tmp_path / "b.json"
+    bundle = ss.export(state, bundle_path, code_version="abc1234")
+    assert bundle["github_watch"] is None
+    bundle["github_watch"] = {"status": "ok", "checked_at": "20261208T000000Z", "kicked": [], "kick_errors": {}}
+    bundle_path.write_text(json.dumps(bundle))
+    live = {"status": "gecikme", "checked_at": "20261208T154100Z", "kicked": ["Server sync"],
+            "kick_errors": {"Server sync": "HTTPError: 403"}, "stale": ["Server sync"]}
+    watch = tmp_path / "watch.json"
+    watch.write_text(json.dumps(live))
+    assert ss.main(["apply-watch", str(bundle_path), str(watch)]) == 0
+    assert "HTTPError" not in capsys.readouterr().out
+    merged = json.loads(bundle_path.read_text())
+    assert merged["github_watch"]["checked_at"] == "20261208T154100Z"
+    assert merged["github_watch"]["kicked"] == ["Server sync"]
+    assert merged["github_watch"]["kick_errors"]["Server sync"] == "HTTPError: 403"
+    assert merged["publish_enabled"] is False
+    status = tmp_path / "server-status.json"
+    ss.ingest(merged, tmp_path / "research.duckdb", status)
+    schedule = json.loads(status.read_text())["github_schedule"]
+    assert schedule["checked_at"] == "20261208T154100Z" and schedule["kicked"] == ["Server sync"]
+    assert schedule["kick_errors"]["Server sync"] == "HTTPError: 403"
+
+
+def test_apply_watch_keeps_bundle_when_live_missing_or_older(tmp_path):
+    embedded = {"checked_at": "20261208T120000Z", "kicked": ["Health check"], "status": "ok"}
+    bundle = {"schema": 1, "github_watch": dict(embedded)}
+    ss.apply_watch(bundle, None)
+    ss.apply_watch(bundle, {"missing": True})
+    older = {"checked_at": "20261208T040000Z", "kicked": [], "kick_errors": {"Server sync": "HTTPError: 401"}}
+    ss.apply_watch(bundle, older)
+    assert bundle["github_watch"] == embedded
+    same = {"checked_at": "20261208T120000Z", "kicked": ["Server sync"], "kick_errors": {}}
+    ss.apply_watch(bundle, same)
+    assert bundle["github_watch"]["kicked"] == ["Server sync"]
+    path = tmp_path / "b.json"
+    path.write_text(json.dumps({"github_watch": embedded, "publish_enabled": False}))
+    assert ss.main(["apply-watch", str(path), str(tmp_path / "yok.json")]) == 0
+    assert json.loads(path.read_text())["github_watch"]["kicked"] == ["Health check"]
+    missing = tmp_path / "missing.json"
+    missing.write_text('{"missing": true}')
+    (tmp_path / "live.json").write_text(json.dumps({"checked_at": "20261208T180000Z", "kicked": ["Server sync"],
+                                                    "kick_errors": {"Health check": "HTTPError: 403"}}))
+    assert ss.main(["apply-watch", str(missing), str(tmp_path / "live.json")]) == 0
+    assert json.loads(missing.read_text()) == {"missing": True}
+
+
 def test_validate_rejects_bad_bundles():
     for bad in ({"schema": 2, "runs": []}, {"schema": 1, "runs": [{"ts": "dün", "status": "ok"}]},
                 {"schema": 1, "runs": [{"ts": "20261207T120000Z", "status": "ok", "turkey_search": {"items": [
