@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LABEL = "ornekleme-denetimi"
-FORMAT = "<!-- audit-format: 2 -->"  # biçim değişince açık ve işaretlenmemiş haftalık issue yeniden yazılır
+FORMAT = "<!-- audit-format: 3 -->"  # biçim değişince açık ve işaretlenmemiş haftalık issue yeniden yazılır
 TABLE_TR = {"cross_verifications": "Çapraz doğrulanmış değer", "indicator_verifications": "PDF'ten doğrulanan gösterge",
             "cost_observations": "Maliyet adayı", "knowledge_entries": "Bilimsel künye", "comparisons": "Türkiye–dünya karşılaştırması"}
 CHECK_TR = {"cross_verifications": "Bu değer, adı geçen en az iki kaynakta aynı dönem ve birimle yazıyor mu?",
@@ -66,61 +66,254 @@ def week_of(now=None):
     return f"{y}-W{w:02d}"
 
 
+NUMERIC = ("comparisons", "cost_observations", "cross_verifications", "indicator_verifications")
+BIBLIO = ("knowledge_entries",)
+MAX_BIBLIO_SHARE = 0.4  # künye en çok %40; sayısal (karşılaştırma, birim, yıl) en az %60
+GAP_ID = re.compile(r"^[0-9a-f]{16}$")
+FAO_AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
+PUBLISHERS = {"fao.org": ("FAOSTAT", None), "tuik.gov.tr": ("TÜİK", "Türkiye"), "tarimorman.gov.tr": ("Tarım ve Orman Bakanlığı", "Türkiye"),
+              "europa.eu": ("Eurostat / AB", "AB"), "usda.gov": ("USDA", "ABD"), "ulusalsutkonseyi.org.tr": ("Ulusal Süt Konseyi", "Türkiye"),
+              "tzob.org.tr": ("TZOB", "Türkiye")}
+
+
+def _item(table, key, claim, sources, gap=None, warnings=None, **extra):
+    return {"table": table, "key": key, "claim": claim, "sources": [s for s in sources if isinstance(s, str)],
+            "gap": gap, "warnings": list(warnings or []), **extra}
+
+
+def source_label(url, period_hint=None):
+    """Kaynak etiketi: yayıncı – ülke yıl (ör. 'FAOSTAT – Türkiye 2023'). Kapsam okunamazsa yalnızca yayıncı."""
+    from urllib.parse import parse_qs, unquote, urlsplit
+    from app.cross_verify import publisher
+    pub = publisher(url) or ""
+    name, country = PUBLISHERS.get(pub, (pub or "kaynak", None))
+    if pub == "fao.org":
+        frag = urlsplit(url).fragment
+        q = parse_qs(frag.split("?", 1)[1]) if "?" in frag else parse_qs(urlsplit(url).query)
+        area, year = (q.get("area") or [None])[0], (q.get("year") or [None])[0]
+        country = FAO_AREAS.get(int(area)) if area and area.isdigit() else None
+        return name, country, year
+    year = period_hint
+    if not year:
+        m = re.search(r"(?<!\d)(20\d\d)(?!\d)", unquote(url))
+        year = m.group(1) if m else None
+    return name, country, year
+
+
+def comparison_item(gid, digest, title, payload):
+    """Karşılaştırma maddesi: kayıttaki TÜM kaynaklar etiketli; iddiadaki her ülke/yıl bir kaynakla eşleşmeli."""
+    sources = list(payload.get("evidence") or [])
+    for c in payload.get("comparisons") or []:
+        sources += c.get("sources") or []
+    hints = {}
+    for c in payload.get("turkey_corroboration") or []:
+        if c.get("source"):
+            sources.append(c["source"])
+            hints[c["source"]] = str(c.get("period") or "")
+    sources = list(dict.fromkeys(sources))
+    labelled, covered = [], set()
+    for u in sources:
+        name, country, year = source_label(u, hints.get(u))
+        labelled.append({"url": u, "label": " – ".join(x for x in (name, " ".join(y for y in (country, year) if y)) if x)})
+        if country and year:
+            covered.add((country, year[:4]))
+    period = str(payload.get("period") or "")[:4]
+    needed = {("Türkiye", period)} | {(c.get("region"), str(c.get("period"))[:4]) for c in payload.get("comparisons") or []
+                                      if str(c.get("period"))[:4] == period and c.get("region")}
+    if payload.get("comparison_world_region"):
+        needed.add((payload["comparison_world_region"], period))
+    missing = sorted(f"{c} {y}" for c, y in needed if (c, y) not in covered)
+    warnings = [f"kaynak eksik: {', '.join(missing)}"] if missing else []
+    return _item("comparisons", f"{gid}|{digest}", title, sources, gap=gid, warnings=warnings, labelled=labelled)
+
+
 def pool(db):
-    """Denetlenebilir kayıtlar: {tablo: [(anahtar, iddia, kaynaklar)]}."""
+    """Denetlenebilir kayıtlar: {tablo: [madde]}."""
     names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     out = {}
     if "cross_verifications" in names:
-        out["cross_verifications"] = [(k, f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} {u} ({len(json.loads(pubs))} yayıncıda uyuşuyor)", json.loads(src))
+        out["cross_verifications"] = [_item("cross_verifications", k, f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} {u} ({len(json.loads(pubs))} yayıncıda uyuşuyor)",
+                                            json.loads(src))
                                       for k, m, s, r, p, v, u, pubs, src in db.execute(
                                           "SELECT key, metric, subject, region, period, value, unit, publishers, sources "
                                           "FROM cross_verifications WHERE status = 'doğrulandı'").fetchall()]
     if "indicator_verifications" in names:
-        out["indicator_verifications"] = [(f"{src}|{m}|{s}|{r}|{p}|{v}", f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} (PDF'teki yeri: {rec})", [src])
+        out["indicator_verifications"] = [_item("indicator_verifications", f"{src}|{m}|{s}|{r}|{p}|{v}",
+                                                f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} (PDF'teki yeri: {rec})", [src])
                                           for src, m, s, r, p, v, rec in db.execute(
                                               "SELECT source, metric, subject, region, period, value, source_record "
                                               "FROM indicator_verifications WHERE status = 'doğrulandı'").fetchall()]
     if "cost_observations" in names:
-        out["cost_observations"] = [(f"{src}|{prod}|{lab}|{p}|{u}", f"{tr(prod)}, {tr(item)}, {reg}, {p}: {v} {u} (belgedeki satır: \"{lab[:80]}\"; yeri: {rec})", [src])
+        out["cost_observations"] = [_item("cost_observations", f"{src}|{prod}|{lab}|{p}|{u}",
+                                          f"{tr(prod)}, {tr(item)}, {reg}, {p}: {v} {u} (belgedeki satır: \"{lab[:80]}\"; yeri: {rec})", [src])
                                     for src, prod, item, reg, lab, p, v, u, rec in db.execute(
                                         "SELECT DISTINCT source, product, item, region, label, period, value, unit, record "
                                         "FROM cost_observations").fetchall()]
     if "knowledge_entries" in names:
-        out["knowledge_entries"] = [(f"research|{k}", f"Makale (özgün başlığıyla): «{json.loads(pl).get('title') or k}»", json.loads(src))
-                                    for k, pl, src in db.execute(
-                                        "SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
-                                        "ORDER BY recorded DESC, digest) rn FROM knowledge_entries WHERE kind = 'research') WHERE rn = 1").fetchall()]
+        rows = []
+        for k, pl, src, origin in db.execute(
+                "SELECT key, payload, sources, origin FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
+                "ORDER BY recorded DESC, digest) rn FROM knowledge_entries WHERE kind = 'research') WHERE rn = 1").fetchall():
+            p = json.loads(pl)
+            gap = str(k).rsplit("|", 1)[-1] if "|" in str(k) and GAP_ID.match(str(k).rsplit("|", 1)[-1]) else None
+            doi = p.get("doi") or (str(k).split("|")[0][4:] if str(k).startswith("doi:") else None)
+            rows.append(_item("knowledge_entries", f"research|{k}", f"Makale (özgün başlığıyla): «{p.get('title') or k}»",
+                              json.loads(src), gap=gap, title=p.get("title"), doi=doi, curated=origin == "curated",
+                              title_verified=p.get("title_verified")))
+        out["knowledge_entries"] = rows
     if "comparisons" in names:
-        out["comparisons"] = [(f"{i}|{d}", f"{t}", json.loads(ev)[:3])
-                              for i, d, t, ev in db.execute(
-                                  "SELECT id, digest, title, evidence FROM (SELECT *, row_number() OVER (PARTITION BY id "
+        out["comparisons"] = [comparison_item(i, d, t, json.loads(pl))
+                              for i, d, t, pl in db.execute(
+                                  "SELECT id, digest, title, payload FROM (SELECT *, row_number() OVER (PARTITION BY id "
                                   "ORDER BY recorded_at DESC, digest) rn FROM comparisons) WHERE rn = 1 AND status <> 'superseded' "
                                   "AND type = 'indicator_behind'").fetchall()]
     return {t: rows for t, rows in out.items() if rows}
 
 
 def select(pools, week, size=SIZE):
-    """Tabakalı, haftaya bağlı belirlenimci örnek: her tablodan eşit pay, kalan yer sırayla doldurulur."""
+    """Haftaya bağlı belirlenimci, dengeli örnek.
+    - Sayısal maddeler (karşılaştırma, maliyet, doğrulanmış değer) en az %60, künye en çok %40: künye sayısı sayısal
+      madde sayısının 2/3'ünü geçemez (yeterli sayısal madde yoksa örnek küçülür, oran bozulmaz).
+    - Aynı eksik kaydına (gap id) bağlı iki madde aynı haftaya düşmez; aynı DOI da bir kez.
+    - Sayısal tablolar arasında sırayla (tabakalı) seçilir."""
     def order(rows):
-        return sorted(rows, key=lambda r: hashlib.sha256(f"{week}|{r[0]}".encode()).hexdigest())
-    ordered = {t: order(rows) for t, rows in sorted(pools.items())}
-    picked, i = [], 0
-    while len(picked) < size and any(i < len(rows) for rows in ordered.values()):
-        for t, rows in ordered.items():
-            if i < len(rows) and len(picked) < size:
-                picked.append((t, *rows[i]))
+        return sorted(rows, key=lambda r: hashlib.sha256(f"{week}|{r['key']}".encode()).hexdigest())
+    used_gaps, used_doi = set(), set()
+
+    def ok(it):
+        if it.get("gap") and it["gap"] in used_gaps:
+            return False
+        if it.get("doi") and it["doi"].lower() in used_doi:
+            return False
+        return True
+
+    def take(it):
+        if it.get("gap"):
+            used_gaps.add(it["gap"])
+        if it.get("doi"):
+            used_doi.add(it["doi"].lower())
+
+    numeric = {t: order(r) for t, r in sorted(pools.items()) if t in NUMERIC}
+    biblio = [it for t in BIBLIO for it in order(pools.get(t, []))]
+    num_target = size - int(size * MAX_BIBLIO_SHARE)
+    picked_num, i = [], 0
+    while len(picked_num) < num_target and any(i < len(r) for r in numeric.values()):
+        for rows in numeric.values():
+            if i < len(rows) and len(picked_num) < num_target and ok(rows[i]):
+                picked_num.append(rows[i])
+                take(rows[i])
         i += 1
-    return picked
+    bib_cap = min(int(size * MAX_BIBLIO_SHARE), (len(picked_num) * 2) // 3)
+    picked_bib = []
+    for it in biblio:
+        if len(picked_bib) >= bib_cap:
+            break
+        if ok(it):
+            picked_bib.append(it)
+            take(it)
+    return picked_num + picked_bib
+
+
+# ---------------------------------------------------------------- denetim öncesi kontroller (ağ; GitHub'da)
+def _http(url, opener=None, method="GET", timeout=12):
+    """(durum kodu, gövde). Ağ hatası: (None, hata)."""
+    if opener:
+        return opener(url)
+    import urllib.request
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": "AgroEngine-audit (+https://github.com/mefistotales-cell)"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read(200_000)
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+    except Exception as e:
+        return None, str(e).encode()[:200]
+
+
+def check_links(items, opener=None, limit=80):
+    """Ölü bağlantı: 404/410 dönen kaynak işaretlenir, Wayback Machine arşivi varsa eklenir. Ağ hatası 'kontrol
+    edilemedi' sayılır, ölü sayılmaz. FAOSTAT sayfa parçası (#) sunucuya gitmez; ana sayfa kontrol edilir."""
+    from urllib.parse import quote
+    seen, checked = {}, 0
+    for it in items:
+        it["dead"] = {}
+        for u in it["sources"]:
+            base = u.split("#", 1)[0]
+            if base not in seen and checked < limit:
+                code, _ = _http(base, opener)
+                checked += 1
+                archive = None
+                if code in (404, 410):
+                    acode, body = _http("https://archive.org/wayback/available?url=" + quote(base, safe=""), opener)
+                    try:
+                        snap = json.loads(body or b"{}").get("archived_snapshots", {}).get("closest") or {}
+                        archive = snap.get("url") if snap.get("available") else None
+                    except ValueError:
+                        archive = None
+                seen[base] = (code, archive)
+            code, archive = seen.get(base, (None, None))
+            if code in (404, 410):
+                it["dead"][u] = archive
+        if it["dead"]:
+            it["warnings"].append("ölü bağlantı: " + ", ".join(f"{u[-60:]} ({'arşiv: ' + a if a else 'arşiv yok'})"
+                                                                 for u, a in it["dead"].items()))
+    return items
+
+
+def _norm_title(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(t or "")).replace("’", "'").casefold()
+    return re.sub(r"[^\w]+", " ", t).strip()
+
+
+def check_titles(items, opener=None):
+    """Künye başlığı: DOI varsa Crossref'teki başlıkla karşılaştırılır; elle girilen künyede PDF/Crossref doğrulama
+    kaydı (title_verified) aranır. Uyuşmazlık ya da doğrulama yoksa madde uyarı alır."""
+    import difflib
+    from urllib.parse import quote
+    for it in items:
+        if it["table"] != "knowledge_entries":
+            continue
+        if it.get("doi"):
+            code, body = _http("https://api.crossref.org/works/" + quote(it["doi"], safe="/:"), opener)
+            if code == 200:
+                try:
+                    titles = json.loads(body).get("message", {}).get("title") or []
+                except ValueError:
+                    titles = []
+                if titles and max(difflib.SequenceMatcher(None, _norm_title(it["title"]), _norm_title(x)).ratio() for x in titles) < 0.9:
+                    it["warnings"].append(f"başlık Crossref ile uyuşmuyor: «{titles[0][:160]}»")
+                elif titles:
+                    it["title_check"] = "Crossref"
+            continue
+        if it.get("curated"):
+            tv = it.get("title_verified") or {}
+            if tv.get("method") in ("pdf", "crossref"):
+                it["title_check"] = f"{tv['method'].upper()} ({tv.get('checked')})"
+            else:
+                it["warnings"].append("elle girilen künye: başlık PDF ya da Crossref'ten doğrulanmamış")
+    return items
 
 
 def render(week, items):
     lines = [FORMAT, f"Haftalık örneklem denetimi ({week}). Her kaydı kaynağına bakarak denetle ve **bir** kutuyu işaretle; "
              "yanlışsa altına kısa not yaz. Bitince sayfanın altındaki \"Close issue\" düğmesiyle kapat; kararlar hazineye yazılır ve doğruluk oranı hedef "
              "takibinde görünür (hedef ≥ %98). Boş ya da iki kutusu işaretli kayıt sayılmaz.", ""]
-    for n, (table, key, claim, sources) in enumerate(items, 1):
-        lines += [f"### {n}. {TABLE_TR.get(table, table)}", claim, f"**Neye bakılacak:** {CHECK_TR.get(table, 'Kaynakta bu bilgi yazıyor mu?')}",
-                  "Kaynak: " + (" , ".join(sources[:3]) or "—"),
-                  f"<!-- audit-key: {key.replace(' ', '%20')} table: {table} -->", "- [ ] Doğru", "- [ ] Yanlış", ""]
+    for n, it in enumerate(items, 1):
+        table = it["table"]
+        lines += [f"### {n}. {TABLE_TR.get(table, table)}", it["claim"]]
+        for w in it.get("warnings", []):
+            lines.append(f"⚠️ **{w}**")
+        lines.append(f"**Neye bakılacak:** {CHECK_TR.get(table, 'Kaynakta bu bilgi yazıyor mu?')}")
+        if it.get("title_check"):
+            lines.append(f"Başlık doğrulandı: {it['title_check']}")
+        labelled = it.get("labelled") or [{"url": u, "label": None} for u in it["sources"]]
+        lines.append("Kaynaklar:" if labelled else "Kaynak: —")
+        for s in labelled:
+            dead = (it.get("dead") or {})
+            mark = f" — ⚠️ açılmıyor{' · arşiv: ' + dead[s['url']] if dead.get(s['url']) else ''}" if s["url"] in dead else ""
+            lines.append(f"- {s['label'] + ': ' if s.get('label') else ''}{s['url']}{mark}")
+        lines += [f"<!-- audit-key: {it['key'].replace(' ', '%20')} table: {table} -->", "- [ ] Doğru", "- [ ] Yanlış", ""]
     lines.append("Yayın yok; bu sayfa yalnızca denetim içindir.")
     return "\n".join(lines)
 
@@ -168,7 +361,12 @@ class Issues:
         return self.request("PATCH", f"/issues/{number}", {"body": body})
 
 
-def sync(api, archive, now=None):
+def prepare(items, opener=None):
+    """Denetime girmeden önce: ölü bağlantı ve künye başlığı kontrolü."""
+    return check_titles(check_links(items, opener), opener)
+
+
+def sync(api, archive, now=None, opener=None):
     import duckdb
     week = week_of(now)
     title = f"Örneklem denetimi: {week}"
@@ -188,13 +386,13 @@ def sync(api, archive, now=None):
         # Bu haftanın denetimi eski biçimdeyse ve henüz hiçbir kutu işaretlenmemişse yeni biçimle yeniden yazılır
         current = next((i for i in api.audits("open") if i["title"] == title), None)
         if current and FORMAT not in (current.get("body") or "") and not re.search(r"- \[[xX]\]", current.get("body") or ""):
-            items = select(pool(db), week)
+            items = prepare(select(pool(db), week), opener)
             if items:
                 api.update(current["number"], render(week, items))
                 report["refreshed"] = current["number"]
         # Bu haftanın denetimi yoksa açılır
         if not any(i["title"] == title for i in api.audits("all")):
-            items = select(pool(db), week)
+            items = prepare(select(pool(db), week), opener)
             if items:
                 api.ensure_label()
                 report["created"] = api.create(title, render(week, items))["number"]
