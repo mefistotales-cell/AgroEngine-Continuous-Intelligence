@@ -1,0 +1,107 @@
+name: Open data (USDA PSD, Eurostat, FAOSTAT)
+# Açık resmî toplu kaynaklar (salt okur; yayın yok; anahtar yok). app/open_data.py.
+# FAOSTAT toplu dosyası haftalık yalnız başlıkla (HEAD) denetlenir; USDA PSD günlük; Eurostat apro_cpsh1 aylık.
+# Değişmeyen dosya yeniden ayrıştırılmaz (ETag/Last-Modified/SHA-256). Kayıtlar ve çalışma verimi hazineye yazılır;
+# son 7 günün kaynak başına yeni kayıt raporu iş özetine; 2 gündür başarılı okuma olmayan kaynak için issue.
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # FAOSTAT HEAD (haftalık, Pazartesi)
+    - cron: '47 4 * * *'   # USDA PSD (günlük)
+    - cron: '29 5 3 * *'   # Eurostat apro_cpsh1 (aylık)
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'psd | eurostat | fao | all'
+        type: choice
+        options: [all, psd, eurostat, fao]
+        default: all
+  pull_request:
+    paths:
+      - 'app/open_data.py'
+      - 'app/source_files.py'
+      - 'app/robots_gate.py'
+      - 'app/tls.py'
+      - '.github/workflows/open-data.yml'
+permissions:
+  contents: read
+concurrency:
+  group: open-data-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    # main: hazineye tek yazar grubu; PR: kendi grubu (main'i bekletmez)
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/main' && 'agroengine-durable-data' || format('open-data-pr-{0}', github.ref) }}
+      cancel-in-progress: false
+    env:
+      EVENT_SCHEDULE: ${{ github.event.schedule }}
+      INPUT_SOURCE: ${{ inputs.source }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        continue-on-error: true
+        with:
+          ref: data
+          path: memory-data
+          # Yazma yalnız main'de; PR çalışmasında kimlik bilgisi tutulmaz
+          persist-credentials: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install --disable-pip-version-check -r requirements.txt
+      - name: Kaynakları seç
+        id: pick
+        run: |
+          case "$EVENT_SCHEDULE" in
+            '17 3 * * 1') s=fao ;;
+            '47 4 * * *') s=psd ;;
+            '29 5 3 * *') s=eurostat ;;
+            *) s="${INPUT_SOURCE:-all}" ;;
+          esac
+          [ "$s" = all ] && s="psd eurostat fao"
+          echo "sources=$s" >> "$GITHUB_OUTPUT"
+      - name: Topla (değişiklik kontrollü)
+        env:
+          SOURCES: ${{ steps.pick.outputs.sources }}
+        run: |
+          mkdir -p memory-data/archive
+          for s in $SOURCES; do
+            python -m app.open_data collect "$s" --archive memory-data/archive/research.duckdb --out open-data
+          done
+      - name: Hazineye yaz ve verim raporu
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in open-data/open-data-*.json; do
+            [ -f "$f" ] && python -m app.open_data persist "$f" --archive memory-data/archive/research.duckdb
+          done
+          python -m app.open_data report --archive memory-data/archive/research.duckdb --out open-data --apply
+          cat open-data/source-yield.md >> "$GITHUB_STEP_SUMMARY"
+          test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+      - name: data dalına yaz ve doğrula
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: memory-data
+        run: |
+          git config user.name 'agroengine-memory[bot]'
+          git config user.email 'agroengine-memory@users.noreply.github.com'
+          git add archive/research.duckdb
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "Open data ${GITHUB_RUN_ID}"
+          timeout 90s git push origin HEAD:refs/heads/data
+          timeout 60s git fetch --depth=1 origin refs/heads/data
+          git show FETCH_HEAD:archive/research.duckdb > ../remote.duckdb
+          cmp archive/research.duckdb ../remote.duckdb
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: open-data
+          path: open-data/
+          if-no-files-found: ignore

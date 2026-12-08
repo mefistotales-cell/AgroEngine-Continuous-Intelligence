@@ -81,6 +81,45 @@ def fetch(url, meta=None, opener=None, cache_dir=None, agent="AgroEngineResearch
     return {"status": status, "data": data, "meta": meta}
 
 
+def head(url, meta=None, opener=None, agent="AgroEngineResearch", timeout=60):
+    """Yalnız başlık (HEAD, koşullu): büyük dosyayı indirmeden değişti mi? ETag / Last-Modified / boyutla karar verir.
+    → {"status": "yeni" | "değişti" | "değişmedi", "data": None, "meta": kayıt}"""
+    if not str(url).startswith("https://"):
+        raise ValueError("HTTPS adres gerekli")
+    meta = dict(meta or {})
+    headers = {"User-Agent": agent}
+    if meta.get("etag"):
+        headers["If-None-Match"] = meta["etag"]
+    if meta.get("last_modified"):
+        headers["If-Modified-Since"] = meta["last_modified"]
+    if opener:
+        code, resp_headers, _ = opener(url, headers)
+    else:
+        from app import tls
+        req = urllib.request.Request(url, headers=headers, method="HEAD")
+        try:
+            with tls.urlopen(req, timeout=timeout) as r:
+                code, resp_headers = r.status, dict(r.headers)
+        except urllib.error.HTTPError as e:
+            if e.code != 304:
+                raise
+            code, resp_headers = 304, {}
+    now = _now()
+    rh = {k.lower(): v for k, v in (resp_headers or {}).items()}
+    if code == 304:
+        meta.update(last_seen=now, status="değişmedi")
+        return {"status": "değişmedi", "data": None, "meta": meta}
+    sig = "|".join(str(rh.get(k, "")) for k in ("etag", "last-modified", "content-length"))
+    digest = "head:" + hashlib.sha256(sig.encode()).hexdigest()
+    status = "yeni" if not meta.get("sha256") else ("değişmedi" if digest == meta["sha256"] else "değişti")
+    meta.update(url=url, etag=rh.get("etag"), last_modified=rh.get("last-modified"), sha256=digest,
+                size=int(rh["content-length"]) if str(rh.get("content-length", "")).isdigit() else None,
+                first_seen=meta.get("first_seen") or now, last_seen=now, status=status)
+    if status != "değişmedi":
+        meta["last_changed"] = now
+    return {"status": status, "data": None, "meta": meta}
+
+
 def _name(digest, url):
     ext = Path(url.split("?")[0]).suffix.lower()[:6] or ".bin"
     return f"{digest}{ext}"
