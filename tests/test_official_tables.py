@@ -151,3 +151,13 @@ def test_medas_workflow_monthly():
     wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/medas-monthly.yml").read_text(encoding="utf-8"))
     on = wf.get("on", wf.get(True))
     assert on["schedule"][0]["cron"] == "23 6 2 * *" and "secrets." not in str(wf)
+
+
+def test_medas_data_file_is_tracked_not_ignored():
+    """Veri dosyası depoda olmalı: .gitignore'daki data/ kuralına takılırsa main'de veri boş kalır (#155 sonrası hata)."""
+    import subprocess
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    rel = ot.MEDAS_CSV.relative_to(root).as_posix()
+    ignored = subprocess.run(["git", "check-ignore", "-q", rel], cwd=root).returncode == 0
+    assert not ignored and ot.MEDAS_CSV.exists()

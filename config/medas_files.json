@@ -1,5 +1,5 @@
 {
-  "note": "TÜİK MEDAS il tablolarının dosya kayıtları (editör indirir; ham dosya depoda değil). Değerler data/official/medas_il.csv.gz içinde; app/official_tables.py yazar, elle düzenlenmez.",
+  "note": "TÜİK MEDAS il tablolarının dosya kayıtları (editör indirir; ham dosya depoda değil). Değerler datasets/official/medas_il.csv.gz içinde; app/official_tables.py yazar, elle düzenlenmez.",
   "source": "https://biruni.tuik.gov.tr/medas/",
   "files": [
     {
