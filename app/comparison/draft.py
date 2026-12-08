@@ -44,9 +44,13 @@ CONCLUSION = "Sonuç ve karar önerisi"
 OUTLINE = ["Dünyada ne oluyor", TURKEY, EXPECTED] + [question for _, question in QUESTIONS] + [CONCLUSION, "Kaynaklar"]
 MIN_CONCLUSION_CHARS = 600
 MIN_DRAFT_CHARS = 6000
-# Türkiye geneli değerlendirme iklim bölgelerine göre yapılır; somut örnekler Çukurova üzerinden verilir.
+# Türkiye geneli değerlendirme iklim bölgelerine göre yapılır, ama yalnızca kaynak varsa. Editör kararı (8 Aralık
+# 2026): "en az 4 bölge yaz" zorunluluğu kaynak olmadığında modeli bölge uygunluk tablosu uydurmaya itiyordu (#122,
+# #123, #124, #143, #150). Kural artık: kaynak varsa bölge değerlendirmesi atıfla yapılır; yoksa "kaynak bulunamadı"
+# yazılır. Yapay zekâ bilgi üretmez.
 REGIONS = ("Akdeniz", "Ege", "Marmara", "Karadeniz", "İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu")
 MIN_REGIONS = 4
+NO_SOURCE = "kaynak bulunamadı"
 # Taslak adımının toplam süre sınırı: model yavaşsa kaynak okuma ve arşivleme işi düşmesin.
 TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
@@ -104,24 +108,24 @@ def brief(card, gap):
                             f"decision_support içindeki hipotezleri ya da Türkiye koşullarından çıkan makul olasılıkları "
                             f"'varsayım:' etiketiyle yaz (sayı uydurmadan); sonra '{NO_EVIDENCE}' ifadesiyle hangi kanıtın "
                             f"gerektiğini ve nereden/nasıl toplanacağını (kurum, veri seti, saha denemesi) belirt."),
-        "turkey_rule": (f"'{TURKEY}' bölümü ayrıntılı olmalı ve Türkiye genelini iklim bölgelerine göre ele almalı: "
-                        f"{', '.join(REGIONS)}. Her bölge için uygunluğu (uygun / koşullu / uygun değil) iklim, sıcaklık, "
-                        f"yağış ve su, toprak, ürün deseni ve işletme yapısına göre gerekçesiyle yaz; en uygun bölgeleri "
-                        f"öncelik sırasıyla belirt. Somut örnekleri Çukurova üzerinden ver (Adana–Mersin ovası; hangi "
-                        f"ürün, hangi üretici grubu, hangi mevsim). Mevzuat, girdi, pazar ve finansman farklarını da yaz. "
-                        f"Türkiye verisi yoksa bunu açıkça söyle ve gereken veriyi (TÜİK, MGM iklim verisi, Bakanlık, "
-                        f"TAGEM, ziraat odaları) belirt."),
+        "turkey_rule": (f"'{TURKEY}' bölümünde Türkiye'deki durumu yalnızca kaynaklara dayanarak yaz. Kaynak ya da "
+                        f"brief.facts iklim bölgelerine ({', '.join(REGIONS)}) göre uygunluk bilgisi veriyorsa bölge "
+                        f"değerlendirmesini atıfla ([n]) yap; vermiyorsa bölge tablosu, bölge uygunluğu ya da öncelik "
+                        f"sırası yazma, '{NO_SOURCE.capitalize()}' de. Çukurova için de aynı kural geçerli: üretici yapısı, "
+                        f"işletme büyüklüğü, ekim nöbeti, mevzuat, girdi, pazar ve finansman yalnızca kaynak varsa yazılır, "
+                        f"yoksa '{NO_SOURCE}' denir. Ardından gereken veriyi (TÜİK, MGM iklim verisi, Bakanlık, TAGEM, "
+                        f"ziraat odaları) belirt."),
         "expected_rule": (f"'{EXPECTED}' bölümünde uygulama Türkiye'de yapılırsa ne olacağını ayrıntılı ve somut yaz: "
                           f"çiftçiye (verim, maliyet, gelir, iş yükü, risk), iklim bölgelerine (hangi bölgede fayda büyük, "
                           f"hangisinde sınırlı ve neden) ve ülkeye "
                           f"(üretim, ithalat, su, iklim, istihdam) faydaları ve olası olumsuz etkileri. Her beklenen sonucu "
                           f"'senaryo:' ile başlat; dünyadaki örnekte ölçülen sonucu kaynağıyla ver ve Türkiye'de hangi "
-                          f"koşulda benzer sonuç beklenebileceğini yaz; en az bir senaryoyu Çukurova'daki bir üretici örneğiyle "
-                          f"anlat. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
+                          f"koşulda benzer sonuç beklenebileceğini yaz. Bölgeye ya da Çukurova'ya özgü sonuç için kaynak "
+                          f"yoksa uydurma, '{NO_SOURCE}' de. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
                           f"decision_support'taki hesaplanan ekonomik analizden gelir; yeni sayı uydurma."),
         "conclusion_rule": (f"'{CONCLUSION}' bölümü zorunludur ve şu etiketli maddeleri içerir: Bulgu: Türkiye için ne anlama "
-                            f"geldiği. Bölgesel öncelik: uygulamanın önce hangi iklim bölgelerinde denenmesi gerektiği ve "
-                            f"hangilerinde önerilmediği. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da "
+                            f"geldiği. Bölgesel öncelik: yalnızca '{TURKEY}' bölümünde kaynaklı "
+                            f"bölge değerlendirmesi varsa yaz; yoksa 'Bölgesel öncelik: {NO_SOURCE}' de. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da "
                             f"deneme tasarımı, ardından diğer uygun bölgelere yayılım, veri toplama, kurum görüşmesi); brief.recommendation'a dayan, yeni sayı uydurma. "
                             f"Beklenen fayda özeti: '{EXPECTED}' bölümünden en önemli senaryolar. Karar için eksik "
                             f"kanıt: en önemlileri ve nereden alınacağı. Güven düzeyi: "
@@ -224,14 +228,21 @@ def check_draft(result, brief_doc, evidence):
             problems.append(f"Taslak yeterince ayrıntılı değil ({len(flat.strip())} karakter; en az {MIN_DRAFT_CHARS})")
         # Bölüm hiç yoksa "Eksik bölüm" zaten bildirilir; bölge denetimi yalnızca bölüm varken yapılır.
         has_turkey = TURKEY.replace("’", "'").lower() in flat
-        named = named_regions(section(draft, TURKEY, brief_doc["outline"]).lower()) if has_turkey else REGIONS
-        if len(named) < MIN_REGIONS:
-            problems.append(f"Türkiye uyarlaması iklim bölgelerine göre yapılmamış ({len(named)} bölge; en az {MIN_REGIONS})")
+        turkey = section(draft, TURKEY, brief_doc["outline"]).lower() if has_turkey else ""
+        named = named_regions(turkey)
+        # Bölge değerlendirmesi kaynak isteğe bağlıdır: ya atıflı yapılır ya da "kaynak bulunamadı" denir.
+        if has_turkey and len(named) < MIN_REGIONS and NO_SOURCE not in turkey:
+            problems.append(f"Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok ({len(named)} bölge) ve "
+                            f"'{NO_SOURCE}' de yazılmamış")
+        if len(named) >= 2 and not re.search(r"\[\d+\]", turkey):
+            problems.append(f"Türkiye uyarlaması: {len(named)} bölge değerlendirilmiş ama atıf yok (kaynaksız bölge değerlendirmesi)")
         if "çukurova" not in flat.lower():
             problems.append("Çukurova üzerinden somut örnek yok")
     expected = section(draft, EXPECTED, brief_doc["outline"])
-    if EXPECTED in brief_doc["outline"] and ("senaryo" not in expected.lower() or len(expected.strip()) < MIN_CONCLUSION_CHARS):
-        problems.append(f"'{EXPECTED}' bölümü yetersiz: 'senaryo:' etiketli somut faydalar ve etkiler yazılmalı")
+    # Kaynak yoksa "kaynak bulunamadı" demek yeterlidir; uzunluk ya da senaryo şartı uydurmaya itmemeli.
+    expected_ok = NO_SOURCE in expected.lower() or ("senaryo" in expected.lower() and len(expected.strip()) >= MIN_CONCLUSION_CHARS)
+    if EXPECTED in brief_doc["outline"] and not expected_ok:
+        problems.append(f"'{EXPECTED}' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da '{NO_SOURCE}' yazılmalı")
     conclusion = section(draft, CONCLUSION, brief_doc["outline"])
     if CONCLUSION in brief_doc["outline"] and len(conclusion.strip()) < MIN_CONCLUSION_CHARS:
         problems.append(f"Sonuç bölümü yetersiz ({len(conclusion.strip())} karakter; en az {MIN_CONCLUSION_CHARS}): "
