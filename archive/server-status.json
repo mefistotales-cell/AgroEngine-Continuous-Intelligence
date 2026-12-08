@@ -1,22 +1,48 @@
 {
-  "exported_at": "20261208T013321Z",
+  "exported_at": "20261208T041734Z",
   "code_version": null,
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3051,
-    "disk_free_gb": 71.3,
-    "load1": 0.77
+    "mem_available_mb": 3055,
+    "disk_free_gb": 72.0,
+    "load1": 0.93
   },
   "latest_run": {
-    "ts": "20261208T012024Z",
+    "ts": "20261208T040216Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1191
+    "news_items": 1203
   },
   "recent_statuses": [
     "ok",
     "ok",
     "ok"
   ],
-  "synced_at": "20261208T033757Z"
+  "github_schedule": {
+    "status": "gecikme",
+    "stale": [
+      "Source intake and category validation",
+      "Server sync",
+      "Health check"
+    ],
+    "workflows": {
+      "Source intake and category validation": {
+        "last": "2026-12-07T17:21:26Z",
+        "age_h": 10.9,
+        "limit_h": 3
+      },
+      "Server sync": {
+        "last": null,
+        "age_h": null,
+        "limit_h": 5
+      },
+      "Health check": {
+        "last": "2026-12-07T16:21:14Z",
+        "age_h": 11.9,
+        "limit_h": 3
+      }
+    },
+    "checked_at": "20261208T041732Z"
+  },
+  "synced_at": "20261208T041804Z"
 }

@@ -1,0 +1,171 @@
+{
+  "day": "2026-12-08",
+  "status_counts": {
+    "aday": 2952,
+    "künye": 70,
+    "doğrulandı": 0,
+    "editör onaylı": 98
+  },
+  "by_table": {
+    "knowledge_entries": {
+      "aday": 2599,
+      "künye": 70,
+      "doğrulandı": 0,
+      "editör onaylı": 98
+    },
+    "indicator_observations": {
+      "aday": 103
+    },
+    "turkey_candidates": {
+      "aday": 250
+    }
+  },
+  "metrics": {
+    "scientific_publications": 75,
+    "technology_records": 0,
+    "indicator_countries": 8,
+    "cost_products": 0,
+    "cost_provinces": 0,
+    "active_sources": 112,
+    "cycle_success_rate": 100.0,
+    "_cycles": 8,
+    "contract_compliance": 100.0,
+    "numeric_period_unit": 100.0,
+    "duplicate_rate": 0.4,
+    "verified_records": 98
+  },
+  "targets": [
+    {
+      "id": "verified_records",
+      "name": "Doğrulanmış benzersiz bilgi kaydı",
+      "value": 98,
+      "target": 5000,
+      "due": "2027-01-07",
+      "expected_by_now": 161,
+      "percent_of_target": 2.0,
+      "status": "geride"
+    },
+    {
+      "id": "active_sources",
+      "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
+      "value": 112,
+      "target": 150,
+      "due": "2027-01-07",
+      "expected_by_now": 5,
+      "percent_of_target": 74.7,
+      "status": "yolunda"
+    },
+    {
+      "id": "scientific_publications",
+      "name": "Bilimsel yayın kaydı (künye)",
+      "value": 75,
+      "target": 1000,
+      "due": "2027-03-07",
+      "expected_by_now": 11,
+      "percent_of_target": 7.5,
+      "status": "yolunda"
+    },
+    {
+      "id": "technology_records",
+      "name": "Tarımsal teknoloji ve uygulama kaydı",
+      "value": 0,
+      "target": 250,
+      "due": "2027-03-07",
+      "expected_by_now": 3,
+      "percent_of_target": 0.0,
+      "status": "geride"
+    },
+    {
+      "id": "cost_products",
+      "name": "Güncel maliyet verisi olan ürün",
+      "value": 0,
+      "target": 25,
+      "due": "2027-03-07",
+      "expected_by_now": 0,
+      "percent_of_target": 0.0,
+      "status": "geride"
+    },
+    {
+      "id": "cost_provinces",
+      "name": "Maliyet verisi olan il",
+      "value": 0,
+      "target": 81,
+      "due": "2027-12-07",
+      "expected_by_now": 0,
+      "percent_of_target": 0.0,
+      "status": "geride"
+    },
+    {
+      "id": "indicator_countries",
+      "name": "Göstergelerde kapsanan ülke/bölge",
+      "value": 8,
+      "target": 30,
+      "due": "2027-03-07",
+      "expected_by_now": 0,
+      "percent_of_target": 26.7,
+      "status": "yolunda"
+    },
+    {
+      "id": "cycle_success_rate",
+      "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
+      "value": 100.0,
+      "target": 98,
+      "due": "2027-01-07",
+      "status": "yolunda"
+    },
+    {
+      "id": "contract_compliance",
+      "name": "Kaynak gösterme (kanıt sözleşmesi uyumu)",
+      "value": 100.0,
+      "target": 100,
+      "due": "2027-01-07",
+      "status": "yolunda"
+    },
+    {
+      "id": "numeric_period_unit",
+      "name": "Sayısal verilerde dönem ve birim",
+      "value": 100.0,
+      "target": 100,
+      "due": "2027-01-07",
+      "status": "yolunda"
+    },
+    {
+      "id": "duplicate_rate",
+      "name": "Mükerrer bilgi oranı",
+      "value": 0.4,
+      "target": 2,
+      "due": "2027-01-07",
+      "status": "yolunda"
+    }
+  ],
+  "growth_7d": null,
+  "not_measured": [
+    {
+      "id": "comparisons",
+      "name": "Türkiye–dünya karşılaştırmalı araştırma",
+      "reason": "Karşılaştırma sonuçları henüz hazinede kalıcı tablo değil (gaps-registry.json)."
+    },
+    {
+      "id": "solutions",
+      "name": "Uygulanabilir çözüm önerisi",
+      "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
+    },
+    {
+      "id": "feasibility",
+      "name": "Ekonomik fizibilite çalışması",
+      "reason": "Fizibilite kaydı türü henüz yok."
+    },
+    {
+      "id": "backup_success",
+      "name": "Haftalık yedekleme başarısı",
+      "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
+    },
+    {
+      "id": "accuracy_sample",
+      "name": "Örneklem denetiminde doğruluk",
+      "reason": "Editör örneklem denetimi süreci henüz kurulmadı."
+    }
+  ],
+  "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
+  "publish_enabled": false
+}
