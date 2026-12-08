@@ -5,10 +5,13 @@ Bir değer A1 sayılır, ancak şunların hepsi doğruysa:
      kayıtta). Değer değiştirilmez, yeni değer üretilmez.
   2. En az bir iç tutarlılık testine girmiş ve girdiği her testten geçmiş:
      - türetme ve birim bütünlüğü (eski adı oran testi): verim ≈ üretim (ton) × 1000 / hasat edilen alan (dekar) ya da
-       / meyve veren ağaç. DÜRÜST NOT: MEDAS verimi üretim/alan bölümünden türetilir (ilk ölçümde 4.225 verimin hepsi
-       yuvarlama payı içinde tuttu); bu test bağımsız doğrulama değildir. Ölçtüğü şey aktarım ve birim hatasıdır:
-       tutmazsa neden sınıflanır (oran ≈10/0,1: dekar–hektar karışıklığı; ≈1000/0,001: ton–kg karışıklığı; diğer:
-       yuvarlama/aktarım hatası). Tolerans ±%2 ya da yayımlanan 0,5 birim yuvarlama.
+       / meyve veren ağaç. DÜRÜST NOT: MEDAS verimi üretim/alan bölümünden türetilir; bu test bağımsız doğrulama
+       değildir. Ölçtüğü şey aktarım ve birim hatasıdır. Yayımlanan üretim tam tona, alan tam dekara (ağaç tam adede)
+       yuvarlanır; kayıt, üretim ∈ [üretim−0,5, üretim+0,5] ve alan ∈ [alan−0,5, alan+0,5] (alt sınır 0) içinden bir
+       çiftin verdiği verim, yayımlanan verime kendi ±0,5 aralığında half-up yuvarlanıyorsa geçer. Üst sınır yarıma
+       denk gelirse half-up bir üst birime gider, o yüzden verim aralığının üst ucu açık tutulur. Tutmazsa neden
+       sınıflanır (oran ≈10/0,1: dekar–hektar karışıklığı; ≈1000/0,001: ton–kg karışıklığı; diğer:
+       yuvarlama/aktarım hatası).
      - il toplamı ≈ Türkiye toplamı (±%1): yalnızca 81 ilin tamamı ve Türkiye toplamı aynı ürün, ölçü ve yılda
        varsa uygulanır; uygulanamıyorsa rapora "uygulanamadı" yazılır.
   3. Yıldan yıla aşırı sıçrama yok: oran config'deki aralığın dışındaysa kayıt "sıçrama işaretli" olur, otomatik
@@ -39,7 +42,7 @@ import os
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
 from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "consistency_checks.json"
@@ -90,6 +93,66 @@ def unit_error(ratio, cfg):
     return "yuvarlama/aktarım hatası"
 
 
+def _nonneg_interval(value, half):
+    """Yayımlanan değerin yuvarlama aralığı. Alt sınır sıfırdır (negatif üretim veya alan yok)."""
+    lo = value - half
+    if lo < 0:
+        lo = Decimal(0)
+    return lo, value + half
+
+
+def rounds_half_up(value, half):
+    """value'yu 2*half birimine half-up yuvarlar (0,5 → 1; Python round'un çift-e-yuvarlaması değil)."""
+    quantum = half * 2
+    if quantum <= 0:
+        return value
+    return (value / quantum).quantize(Decimal(1), rounding=ROUND_HALF_UP) * quantum
+
+
+def _yield_span(prod, area, half):
+    """üretim×1000/alan görüntüsü, iki yuvarlama aralığının dikdörtgeni üzerinde. Üst uç None ise +∞."""
+    u_lo, u_hi = _nonneg_interval(prod, half)
+    a_lo, a_hi = _nonneg_interval(area, half)
+    if a_hi <= 0 or u_hi < 0:
+        return None
+    y_min = u_lo * 1000 / a_hi
+    if a_lo == 0:
+        y_max = None if u_hi > 0 else y_min
+    else:
+        y_max = u_hi * 1000 / a_lo
+    return y_min, y_max
+
+
+def _half_up_hits(y_min, y_max, published, half):
+    """[y_min, y_max] (y_max None = +∞) içinde bir verim, half-up ile yayımlanan verimin ±half komşuluğuna düşer.
+
+    Kuantum 2*half'tir (half 0,5 iken 1). y, n*kuantum değerine half-up yuvarlanır ancak
+    n*kuantum − half ≤ y < n*kuantum + half. Üst uç açıktır: tam yarı bir üst birime gider.
+    """
+    quantum = half * 2
+    if quantum <= 0:
+        return y_min <= published and (y_max is None or published <= y_max)
+    low_n = ((published - half) / quantum).to_integral_value(rounding=ROUND_CEILING)
+    high_n = ((published + half) / quantum).to_integral_value(rounding=ROUND_FLOOR)
+    n = low_n
+    while n <= high_n:
+        center = n * quantum
+        if abs(center - published) <= half:
+            lo, hi = center - half, center + half
+            if y_min < hi and (y_max is None or y_max >= lo):
+                return True
+        n += 1
+    return False
+
+
+def derivation_matches(prod, area, yield_value, half):
+    """Kayıt geçer: üretim ve alan aralıklarından bir çift, verimi yayımlanan verime half-up ±half ile uyar."""
+    span = _yield_span(prod, area, half)
+    if span is None:
+        return False
+    return _half_up_hits(span[0], span[1], yield_value, half)
+
+
 def _key(r):
     return "|".join([r["source"], r["province"], r["product_code"], r["year"], r["metric"], r["unit"]])
 
@@ -99,7 +162,6 @@ def evaluate(records, cfg=None, national=None):
     aynı sırada sonuç listesi (status, tests, reason). Sıfır/boş değerler alınmaz.
     national: [{subject, metric, year, value, source_record}] — TÜİK veri portalının Türkiye toplamları (il toplamı testi)."""
     cfg = cfg or rules()
-    tol = Decimal(str(cfg["ratio"]["tolerance_pct"]))
     half = Decimal(str(cfg["ratio"]["rounding_half_unit"]))
     recs = []
     for r in records:
@@ -129,9 +191,12 @@ def evaluate(records, cfg=None, national=None):
             continue
         calc = prod["_v"] * 1000 / area["_v"]
         diff = abs(calc - r["_v"])
-        passed = diff <= max(r["_v"] * tol / 100, half)
+        u_lo, u_hi = _nonneg_interval(prod["_v"], half)
+        a_lo, a_hi = _nonneg_interval(area["_v"], half)
+        passed = derivation_matches(prod["_v"], area["_v"], r["_v"], half)
         note = (f"{unit_error(calc / r['_v'], cfg)}: üretim×1000/{area_name} = {calc:.2f}, yayımlanan verim {r['_v']} "
-                f"(fark %{diff / r['_v'] * 100:.2f}; tolerans %{tol} ya da {half} birim yuvarlama)")
+                f"(fark %{diff / r['_v'] * 100:.2f}; üretim [{u_lo}, {u_hi}] ve alan [{a_lo}, {a_hi}] aralığında "
+                f"verim, yayımlanan verime ±{half} half-up uymuyor)")
         for x in (r, prod, area):
             x["tests"].append("türetme")
             if not passed:
@@ -816,7 +881,8 @@ def _issue_lines(results, s, cfg, grouped):
             "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
             "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
             "Türkiye toplamıdır.",
-            f"**Eşikler:** türetme ±%{cfg['ratio']['tolerance_pct']} (ya da {cfg['ratio']['rounding_half_unit']} birim yuvarlama); "
+            f"**Eşikler:** türetme: üretim ve alan ±{cfg['ratio']['rounding_half_unit']} (alt sınır 0); "
+            f"bu aralıktan gelen verim yayımlanan verime aynı payla half-up uyar; "
             f"sıçrama aralıkları {limits}; yaygın grup eşiği {grouped['min_provinces']} il "
             f"(örnek il sayısı {grouped['example_provinces']}).", "",
             "**Dağılım:** " + (", ".join(f"{st} / {m}: {n}" for (st, m), n in sorted(by_reason.items())) or "yok")]

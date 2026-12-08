@@ -37,6 +37,57 @@ def test_integer_rounding_of_published_yield_is_tolerated():
     assert {r["status"] for r in c.evaluate(rows)} == {c.OK}
 
 
+# data dalı 77d5c35 consistency.duckdb: türetme testinden kalan 15 kayıt (5 üçlü).
+# İma edilen üretim = yayımlanan verim × alan / 1000; tam tona half-up yuvarlanınca yayımlanan üretim olur.
+PUBLISHED_ROUNDING = (
+    ("Afyonkarahisar", "01.15.10.00.00", "Tütün, İşlenmemiş", "2012", "15", "347", "42", "14.574"),
+    ("Afyonkarahisar", "01.16.19.00.01", "Keten, Lif", "2015", "1", "15", "40", "0.6"),
+    ("Antalya", "01.28.30.00.17", "Isırgan Otu", "2016", "1", "5", "100", "0.5"),
+    ("Samsun", "01.11.99.00.01", "Kenevir Tohumu", "2016", "1", "25", "50", "1.25"),
+    ("Trabzon", "01.15.10.00.00", "Tütün, İşlenmemiş", "2012", "2", "38", "51", "1.938"),
+)
+
+
+def test_rounding_intervals_of_production_and_area_pass_the_fifteen_records():
+    from decimal import Decimal
+    half = Decimal(str(c.rules()["ratio"]["rounding_half_unit"]))
+    assert len(PUBLISHED_ROUNDING) == 5
+    rows = []
+    for province, code, name, year, prod, area, yld, implied in PUBLISHED_ROUNDING:
+        got = Decimal(yld) * Decimal(area) / Decimal(1000)
+        assert got == Decimal(implied)
+        assert c.rounds_half_up(got, half) == Decimal(prod)
+        rows += triplet(prod, area, yld, year=year, province=province, code=code, name=name)
+    out = c.evaluate(rows)
+    assert len(out) == 15 and {r["status"] for r in out} == {c.OK}
+    # Antalya 2016 ısırgan otu: ima edilen üretim tam 0,500; half-up 1'e gider (çift-e-yuvarlama 0'a giderdi)
+    assert c.rounds_half_up(Decimal("0.5"), half) == Decimal(1)
+    assert round(0.5) == 0
+
+
+def test_half_up_yield_boundary_and_zero_lower_bound():
+    from decimal import Decimal
+    half = Decimal("0.5")
+    # Verim aralığının alt ucu (V−0,5) half-up ile V'ye gider; üst uç (V+0,5) bir üst birime gider.
+    # y_max = 99,5: üretim 0,495, alan 10,5, verim 100
+    assert c.derivation_matches(Decimal("0.495"), Decimal("10.5"), Decimal("100"), half)
+    # y_min = 100,5: üretim 1,505, alan 9,5, verim 100 — 100,5 half-up ile 101'dir, geçmez
+    assert not c.derivation_matches(Decimal("1.505"), Decimal("9.5"), Decimal("100"), half)
+    # Alt sınır sıfır: 0,2 − 0,5 negatif olmaz
+    assert c._nonneg_interval(Decimal("0.2"), half) == (Decimal(0), Decimal("0.7"))
+    # Alan aralığı 0'a değerse payda 0 sayılmaz; verim yukarıdan sınırsız olabilir
+    assert c.derivation_matches(Decimal("0.4"), Decimal("0.4"), Decimal("2000"), half)
+
+
+def test_genuinely_inconsistent_derivation_still_fails():
+    out = by_metric(c.evaluate(triplet("10", "5", "100")))  # ima edilen üretim 0,5; yayımlanan 10
+    assert out[("crop_yield", "2023")]["status"] == c.FAILED
+    assert out[("crop_production", "2023")]["status"] == c.FAILED
+    assert "yayımlanan verim 100" in out[("crop_yield", "2023")]["reason"]
+    # Yarım tonluk yuvarlama, 2 tonluk farkı geçirmez (0,500 half-up 1'dir, 2 değil)
+    assert {r["status"] for r in c.evaluate(triplet("2", "5", "100"))} == {c.FAILED}
+
+
 def test_jump_is_flagged_not_counted():
     rows = triplet("100", "1000", "100", year="2022") + triplet("400", "1000", "400", year="2023")  # verim ×4
     out = by_metric(c.evaluate(rows))
