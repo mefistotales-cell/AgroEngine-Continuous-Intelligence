@@ -63,3 +63,44 @@ def test_sync_creates_weekly_issue_once_and_records_closed(tmp_path):
     assert sa.sync(api, path, now)["recorded"] == 0  # kapanan issue bir kez işlenir
     with duckdb.connect(str(path)) as db:
         assert sa.accuracy(db) == (100.0, 1)
+
+
+def test_turkish_render_and_names():
+    items = [("cost_observations", "k1", f"{sa.tr('wheat')}, {sa.tr('total_cost')}, Türkiye, 2025: 9 TL/kg", ["https://a.gov.tr/x"]),
+             ("knowledge_entries", "k2", "Makale (özgün başlığıyla): «Wheat yield»", ["https://doi.org/x"])]
+    body = sa.render("2026-W50", items)
+    assert sa.FORMAT in body and "### 1. Maliyet adayı" in body and "buğday, toplam maliyet" in body
+    assert "Neye bakılacak:" in body and "Bilimsel künye" in body and "`cost_observations`" not in body
+    assert sa.tr("crop_yield") == "Bitkisel verim" and sa.tr("bilinmeyen") == "bilinmeyen"
+    assert [k for k, _, _ in sa.parse(body)] == ["k1", "k2"]  # gizli anahtarlar korunur
+
+
+def test_old_format_unanswered_issue_is_refreshed(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from datetime import datetime, timezone
+    from app.cost_discovery import DDL as CDDL
+    path = tmp_path / "a.duckdb"
+    with duckdb.connect(str(path)) as db:
+        db.execute(CDDL)
+        db.execute("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, record, "
+                   "status, first_seen, last_seen) VALUES ('https://a.gov.tr/x','TEPGE','Türkiye','wheat','total_cost','Maliyet',"
+                   "'2025','9','TL/kg','s3','aday','t','t')")
+
+    class Api(FakeIssues):
+        def __init__(self):
+            super().__init__()
+            self.open = [{"number": 135, "title": "Örneklem denetimi: 2026-W50", "body": "eski biçim\n- [ ] Doğru"}]
+            self.updated = []
+
+        def audits(self, state):
+            return self.open if state in ("open", "all") else []
+
+        def update(self, number, body):
+            self.updated.append((number, body))
+    api = Api()
+    rep = sa.sync(api, path, datetime(2026, 12, 8, tzinfo=timezone.utc))
+    assert rep["refreshed"] == 135 and sa.FORMAT in api.updated[0][1] and rep["created"] is None
+    api.open[0]["body"] = "eski biçim\n- [x] Doğru"  # editör başlamışsa dokunulmaz
+    api.updated.clear()
+    sa.sync(api, path, datetime(2026, 12, 8, tzinfo=timezone.utc))
+    assert api.updated == []

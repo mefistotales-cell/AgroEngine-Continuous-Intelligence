@@ -22,6 +22,39 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LABEL = "ornekleme-denetimi"
+FORMAT = "<!-- audit-format: 2 -->"  # biçim değişince açık ve işaretlenmemiş haftalık issue yeniden yazılır
+TABLE_TR = {"cross_verifications": "Çapraz doğrulanmış değer", "indicator_verifications": "PDF'ten doğrulanan gösterge",
+            "cost_observations": "Maliyet adayı", "knowledge_entries": "Bilimsel künye", "comparisons": "Türkiye–dünya karşılaştırması"}
+CHECK_TR = {"cross_verifications": "Bu değer, adı geçen en az iki kaynakta aynı dönem ve birimle yazıyor mu?",
+            "indicator_verifications": "PDF'te bu değer bu dönem ve birimle yazıyor mu?",
+            "cost_observations": "Belgede bu değer bu birim ve dönemle yazıyor mu? Ürün ve kalem doğru mu?",
+            "knowledge_entries": "Makale bu başlıkla bu adreste yayımlanmış mı ve tarımla ilgili mi?",
+            "comparisons": "Türkiye ve dünya değerleri kaynaklarda bu dönem ve birimle yazıyor mu, karşılaştırma doğru mu?"}
+ITEM_TR = {"total_cost": "toplam maliyet", "operating_cost": "işletme gideri", "fertilizer": "gübre", "fuel": "yakıt", "seed": "tohum",
+           "irrigation": "sulama", "labor": "işçilik", "energy": "enerji", "feed": "yem", "yield": "verim", "price": "fiyat",
+           "net_return": "net getiri", "support": "destek", "parity": "parite", "composite_cost": "bileşik gider"}
+
+
+def tr(code):
+    """Ürün, kalem ve ölçü kodlarının Türkçe adı (bilinmiyorsa kod)."""
+    from app.comparison.gaps import PRODUCT_TR
+    metrics = _metric_names()
+    return PRODUCT_TR.get(code) or ITEM_TR.get(code) or metrics.get(code) or code
+
+
+_METRICS = {}
+
+
+def _metric_names():
+    if not _METRICS:
+        path = Path(__file__).resolve().parents[1] / "config/indicators.json"
+        try:
+            for m in json.loads(path.read_text(encoding="utf-8")).get("indicators", []):
+                if m.get("id") and m.get("label"):
+                    _METRICS[m["id"]] = m["label"]
+        except (OSError, ValueError):
+            pass
+    return _METRICS
 SIZE = 20
 DDL = ("CREATE TABLE IF NOT EXISTS audit_results (issue INTEGER, week VARCHAR, item_key VARCHAR, source_table VARCHAR, "
        "verdict VARCHAR, recorded_at TIMESTAMP, PRIMARY KEY (issue, item_key))")
@@ -38,22 +71,22 @@ def pool(db):
     names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     out = {}
     if "cross_verifications" in names:
-        out["cross_verifications"] = [(k, f"{s} / {m} / {r} / {p}: {v} {u} ({len(json.loads(pubs))} yayıncıda uyuşuyor)", json.loads(src))
+        out["cross_verifications"] = [(k, f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} {u} ({len(json.loads(pubs))} yayıncıda uyuşuyor)", json.loads(src))
                                       for k, m, s, r, p, v, u, pubs, src in db.execute(
                                           "SELECT key, metric, subject, region, period, value, unit, publishers, sources "
                                           "FROM cross_verifications WHERE status = 'doğrulandı'").fetchall()]
     if "indicator_verifications" in names:
-        out["indicator_verifications"] = [(f"{src}|{m}|{s}|{r}|{p}|{v}", f"{s} / {m} / {r} / {p}: {v} (PDF: {rec})", [src])
+        out["indicator_verifications"] = [(f"{src}|{m}|{s}|{r}|{p}|{v}", f"{tr(s)}, {tr(m).lower()}, {r}, {p}: {v} (PDF'teki yeri: {rec})", [src])
                                           for src, m, s, r, p, v, rec in db.execute(
                                               "SELECT source, metric, subject, region, period, value, source_record "
                                               "FROM indicator_verifications WHERE status = 'doğrulandı'").fetchall()]
     if "cost_observations" in names:
-        out["cost_observations"] = [(f"{src}|{prod}|{lab}|{p}|{u}", f"{prod} / {item} / {reg} / {p}: {v} {u} — \"{lab[:80]}\" ({rec})", [src])
+        out["cost_observations"] = [(f"{src}|{prod}|{lab}|{p}|{u}", f"{tr(prod)}, {tr(item)}, {reg}, {p}: {v} {u} (belgedeki satır: \"{lab[:80]}\"; yeri: {rec})", [src])
                                     for src, prod, item, reg, lab, p, v, u, rec in db.execute(
                                         "SELECT DISTINCT source, product, item, region, label, period, value, unit, record "
                                         "FROM cost_observations").fetchall()]
     if "knowledge_entries" in names:
-        out["knowledge_entries"] = [(f"research|{k}", f"Künye: {json.loads(pl).get('title') or k}", json.loads(src))
+        out["knowledge_entries"] = [(f"research|{k}", f"Makale (özgün başlığıyla): «{json.loads(pl).get('title') or k}»", json.loads(src))
                                     for k, pl, src in db.execute(
                                         "SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
                                         "ORDER BY recorded DESC, digest) rn FROM knowledge_entries WHERE kind = 'research') WHERE rn = 1").fetchall()]
@@ -81,13 +114,14 @@ def select(pools, week, size=SIZE):
 
 
 def render(week, items):
-    lines = [f"Haftalık örneklem denetimi ({week}). Her kaydı kaynağına bakarak denetle ve **bir** kutuyu işaretle; "
-             "yanlışsa altına kısa not yaz. Bitince issue'yu kapat; kararlar hazineye yazılır ve doğruluk oranı hedef "
+    lines = [FORMAT, f"Haftalık örneklem denetimi ({week}). Her kaydı kaynağına bakarak denetle ve **bir** kutuyu işaretle; "
+             "yanlışsa altına kısa not yaz. Bitince sayfanın altındaki \"Close issue\" düğmesiyle kapat; kararlar hazineye yazılır ve doğruluk oranı hedef "
              "takibinde görünür (hedef ≥ %98). Boş ya da iki kutusu işaretli kayıt sayılmaz.", ""]
     for n, (table, key, claim, sources) in enumerate(items, 1):
-        lines += [f"### {n}. {claim}", f"Tablo: `{table}` · Kaynak: " + (" , ".join(sources[:3]) or "—"),
+        lines += [f"### {n}. {TABLE_TR.get(table, table)}", claim, f"**Neye bakılacak:** {CHECK_TR.get(table, 'Kaynakta bu bilgi yazıyor mu?')}",
+                  "Kaynak: " + (" , ".join(sources[:3]) or "—"),
                   f"<!-- audit-key: {key.replace(' ', '%20')} table: {table} -->", "- [ ] Doğru", "- [ ] Yanlış", ""]
-    lines.append("Yayın yok; bu issue yalnızca denetim içindir.")
+    lines.append("Yayın yok; bu sayfa yalnızca denetim içindir.")
     return "\n".join(lines)
 
 
@@ -130,6 +164,9 @@ class Issues:
     def create(self, title, body):
         return self.request("POST", "/issues", {"title": title, "body": body, "labels": [LABEL]})
 
+    def update(self, number, body):
+        return self.request("PATCH", f"/issues/{number}", {"body": body})
+
 
 def sync(api, archive, now=None):
     import duckdb
@@ -148,6 +185,13 @@ def sync(api, archive, now=None):
             for key, table, verdict in parse(issue.get("body")):
                 db.execute("INSERT OR IGNORE INTO audit_results VALUES (?,?,?,?,?,?)", [issue["number"], wk, key, table, verdict, stamp])
                 report["recorded"] += 1
+        # Bu haftanın denetimi eski biçimdeyse ve henüz hiçbir kutu işaretlenmemişse yeni biçimle yeniden yazılır
+        current = next((i for i in api.audits("open") if i["title"] == title), None)
+        if current and FORMAT not in (current.get("body") or "") and not re.search(r"- \[[xX]\]", current.get("body") or ""):
+            items = select(pool(db), week)
+            if items:
+                api.update(current["number"], render(week, items))
+                report["refreshed"] = current["number"]
         # Bu haftanın denetimi yoksa açılır
         if not any(i["title"] == title for i in api.audits("all")):
             items = select(pool(db), week)
