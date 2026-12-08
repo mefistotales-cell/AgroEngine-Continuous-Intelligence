@@ -21,6 +21,7 @@
 | cost_source_catalog | Türkiye ekonomik veri bankası için maliyet kaynak kataloğu (`config/cost_source_catalog.json`, `docs/COST_SOURCE_CATALOG.md`): TEPGE, il müdürlükleri, Bakanlık maliyet çalışmaları, birlikler, borsalar, ziraat odaları, akademik; il kırılımı, erişim, motordaki durum; değer içermez (test), doğrulanmayan adres yazılmaz; rol: asıl kaynak / ara kaynak (resmî il çizelgesinin yerine geçmez, il kapsamına sayılmaz) / bağlam |
 | cause_sources | N1: sıçrama nedeni kaynak kataloğu (`config/cause_sources.json`, `docs/NEDEN_ARASTIRMASI.md`). Adres, kategori, lisans notu ve köken; neden cümlesi, alıntı ve ölçüm yok. İklim özeti yalnız MGM ve NASA POWER. Erişim sınaması elle; CI ağa çıkmaz. Yayın yok |
 | cause_groups | N2: 55 yaygın grubun kümesi ve hazine içi betimlemesi (`app/cause_groups.py`). Kalıcılık, karşı sıçrama, ulusal yön, ortak şok ve Çukurova il sayısı gözlemdir, neden değildir. Tablo `cause.duckdb` (5 MB sınırı); `research.duckdb` içine yazılmaz. server-sync çağırmaz |
+| cause_evidence | N3: ilk 10 grubun kanıtı (`config/cause_evidence.json`). Alıntı kaynaktan birebir; erişilemeyen adres CI'yı düşürmez. Açıklandı yalnız G3/G4. Veri/tanım her grupta aday. Kaynak yoksa "Neden bilinmiyor." `cause.duckdb`; server-sync çağırmaz |
 | comparison.faostat | FAOSTAT'tan Türkiye ve Akdeniz ülkeleri verim gözlemleri (dönüştürmeden); erişilemezse "unavailable" |
 | comparison.gaps | PR C: eksik tespiti (practice_absent, indicator_behind, data_missing); kanıt, güven, Çukurova önceliği; tekil eksik kaydı; salt okunur, yayın yok ; eksiklerde AGROVOC kimlikleri |
 | comparison.decision | Karar destek: altı soru (neden uygulanmıyor, çiftçi kazancı, yatırım ve geri ödeme, sorumlu kurumlar, Çukurova pilotu, belirsizlik düzeyi); kanıtsız soruya "kanıt gerekli"; sayısal olasılık uydurmaz |
@@ -35,6 +36,8 @@ Motorlar arası veri akışı, kopukluklar ve öncelikler: `MOTOR_INTEGRATION_AU
 
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.
 
+
+`app/cause_evidence.py`: İlk 10 grubun hipotez ve kanıtı. Alıntı 400 karakteri geçmez ve https kaynaktadır. Güven kodla kurulur; haber en çok G1. `reverify` ulaşılmayan adresi `erişilemedi` diye işaretler, testi düşürmez. Ayrıntı: `docs/NEDEN_ARASTIRMASI.md`.
 
 `app/cause_groups.py`: 55 yaygın grubu sıralama dosyasından okur, üyelik ve düzeyleri hazineden (MEDAS ve tutarlılık dosyası) salt okur. Çıktı gözlemdir: kalıcı kayma veri/tanım adayı, geri dönüş olay adayı diye işaretlenir; güven düzeyi ve neden cümlesi yazılmaz. Ayrı `cause.duckdb`, 5 MB. `docs/NEDEN_ARASTIRMASI.md`.
 
