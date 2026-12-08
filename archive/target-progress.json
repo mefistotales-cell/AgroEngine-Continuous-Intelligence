@@ -1,15 +1,15 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 8597,
-    "künye": 83,
+    "aday": 8863,
+    "künye": 87,
     "doğrulandı": 68,
     "editör onaylı": 23
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 3024,
-      "künye": 83,
+      "aday": 3283,
+      "künye": 87,
       "doğrulandı": 0,
       "editör onaylı": 17
     },
@@ -35,11 +35,11 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 316
+      "aday": 323
     }
   },
   "metrics": {
-    "scientific_publications": 88,
+    "scientific_publications": 92,
     "technology_records": 0,
     "indicator_countries": 8,
     "cost_products": 9,
@@ -47,7 +47,7 @@
     "cost_products_candidate": 9,
     "cost_products_approved": 0,
     "cost_products_historical": 0,
-    "comparisons": 81,
+    "comparisons": 85,
     "tuik_series": {
       "auto": 169335,
       "dairy": 86,
@@ -144,23 +144,25 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 116,
-    "cycle_success_rate": 92.9,
-    "_cycles": 14,
+    "cycle_success_rate": 93.3,
+    "_cycles": 15,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
-    "duplicate_rate": 0.54,
+    "duplicate_rate": 0.62,
     "verified_records": 91,
     "a2_independent_verified": 66,
-    "a1_consistent_records": 128069,
+    "a1_consistent_records": 128084,
     "a1_review": {
-      "tutarlılık testinden kaldı": 15,
       "sıçrama işaretli": 10104
     },
     "a1_cell_coverage_pct": 45.3,
     "a1_province_coverage_pct": 0.0,
     "a1_product_coverage_pct": 0.0,
+    "a1_province_threshold_count": 0,
+    "a1_product_threshold_count": 8,
+    "a1_coverage_threshold": 0.9,
     "a1_coverage": {
       "yıllar": "2015–2025",
       "ürün_listesi": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
@@ -179,6 +181,11 @@
         "tam_kapsanan": 0,
         "toplam": 23,
         "yüzde": 0.0
+      },
+      "eşik": {
+        "oran": 0.9,
+        "il": 0,
+        "ürün": 8
       },
       "il_başına": {
         "Adana": 65.6,
@@ -363,11 +370,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 88,
+      "value": 92,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 8.8,
+      "percent_of_target": 9.2,
       "status": "yolunda"
     },
     {
@@ -383,11 +390,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 81,
+      "value": 85,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 81.0,
+      "percent_of_target": 85.0,
       "status": "yolunda"
     },
     {
@@ -423,7 +430,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 92.9,
+      "value": 93.3,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -447,7 +454,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.54,
+      "value": 0.62,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"
