@@ -9,6 +9,7 @@ Kapılar:
     eksiğin kanıtlarından en az iki yayıncıyı kapsamalıdır.
   - Taslaktaki her sayı brifte ya da kaynak alıntılarında geçmelidir; geçmiyorsa taslak reddedilir.
   - Taslak, brifteki bölüm başlıklarının hepsini ve en az bir kaynak atfını ([1] gibi) içermelidir.
+  - Taslakta başka alfabe harfi (Çince, Kiril, Arap vb.) bulunamaz; kaynak alıntısında aynen geçen dizi hariç.
 """
 import argparse
 import json
@@ -51,6 +52,18 @@ TIME_BUDGET_S = int(os.environ.get("DRAFT_TIME_BUDGET_S", "300"))
 NO_EVIDENCE = "Bu soru için yeterli kanıt yok"
 # Boşluklu binlik ayraç ("3 219,9", ince boşluk dahil) tek sayıdır; yoksa "219,9" ayrı ve kaynaksız sayılır.
 NUMBER = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?(?!\d)|\d+(?:[.,]\d+)*")
+# Türkçe metne karışan başka alfabe harfleri (ör. "dayanıklılık育种"): Çince/Japonca/Korece, Kiril, Arap, İbrani,
+# Devanagari ve Tay. Yunan harfleri (β, µ) bilimsel gösterimde geçtiği için serbesttir. Kaynak alıntısında aynen
+# geçen bir dizi (yabancı dildeki kaynak başlığı gibi) kabul edilir; bağlantılar denetlenmez.
+FOREIGN_SCRIPT = re.compile(r"[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0750-\u077f\u0900-\u097f\u0e00-\u0e7f"
+                            r"\u1100-\u11ff\u3040-\u30ff\u3100-\u312f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff"
+                            r"\uff66-\uff9f]+")
+
+
+def foreign_script(text, allowed_text=""):
+    """Metindeki yabancı alfabe dizileri; izinli metinde (kaynak alıntıları) aynen geçenler hariç."""
+    plain = re.sub(r"https?://\S+", "", text or "")
+    return sorted({run for run in FOREIGN_SCRIPT.findall(plain) if run not in (allowed_text or "")})
 
 
 def seo_phrase(gap):
@@ -241,6 +254,10 @@ def check_draft(result, brief_doc, evidence):
         problems.append("Kaynaksız sayı: " + ", ".join(unsourced[:10]))
     # Kaynaklı sayılardan hesaplanan fark ve yüzde farklar kabul edilir ama ayrıca işaretlenir.
     result["computed_numbers"] = computed
+    sources_text = " ".join(f"{src.get('title', '')} {src.get('excerpt', '')}" for src in evidence["sources"])
+    foreign = foreign_script(draft + " " + result.get("seo_title", ""), sources_text)
+    if foreign:
+        problems.append("Türkçe metinde yabancı alfabe karakteri: " + ", ".join(foreign[:5]))
     required = brief_doc["seo_required"].lower()
     if required not in result.get("seo_title", "").lower():
         problems.append(f"SEO başlığı ana sözcüğü içermiyor: {brief_doc['seo_required']}")
