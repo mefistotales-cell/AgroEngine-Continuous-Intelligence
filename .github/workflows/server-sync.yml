@@ -10,6 +10,8 @@ on:
       - 'app/server_sync.py'
       - '.github/workflows/server-sync.yml'
       - 'app/target_progress.py'
+      - 'app/feasibility.py'
+      - 'config/scenario_assumptions.json'
       - 'config/targets.json'
 permissions:
   contents: read
@@ -76,6 +78,8 @@ jobs:
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
       - name: hedef ilerlemesi (vizyon hedefleri, günlük)
         run: |
+          python -m app.feasibility --assumptions config/scenario_assumptions.json \
+              --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \
               --out memory-data/archive/target-progress.json --markdown memory-data/archive/TARGET_PROGRESS.md
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000

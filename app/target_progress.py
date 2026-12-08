@@ -128,6 +128,8 @@ def measure(db, today=None):
     else:
         m["cost_products"] = m["cost_provinces"] = 0
 
+    m["feasibility_studies"] = (db.execute("SELECT count(DISTINCT gap_id) FROM feasibility_studies").fetchone()[0]
+                                if "feasibility_studies" in names else 0)
     if "turkey_candidates" in names:
         by_table["turkey_candidates"] = {"aday": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
 
