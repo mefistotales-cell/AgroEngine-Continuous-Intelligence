@@ -213,3 +213,54 @@ def test_old_format_unanswered_issue_is_refreshed(tmp_path):
     api.updated.clear()
     sa.sync(api, path, datetime(2026, 12, 8, tzinfo=timezone.utc), opener=OFFLINE)
     assert api.updated == []
+
+
+def test_notes_from_wrong_items():
+    items = [sa._item("cost_observations", "a|wheat|m|2025|TL/kg", "x", []), sa._item("comparisons", "g|d", "y", [])]
+    body = sa.render("2026-W50", items).replace("- [ ] Yanlış", "- [x] Yanlış\nbirim TL/da olmalı", 1)
+    assert sa.notes(body) == {"a|wheat|m|2025|TL/kg": "birim TL/da olmalı"}
+    assert "editör notu: birim TL/da olmalı" in sa.render_corrections([("2026-W50", "cost_observations", "a|wheat|m|2025|TL/kg", "birim TL/da olmalı")])
+
+
+def test_verdicts_update_cost_status_and_target(tmp_path):
+    """'Doğru' maliyet adayı onaylı, 'Yanlış' reddedildi; karşılaştırma 'Doğru' editör onaylı sayılır; künye sayılmaz."""
+    duckdb = pytest.importorskip("duckdb")
+    from datetime import date, datetime, timezone
+    from app.cost_discovery import DDL as CDDL
+    from app import target_progress as tp
+    path = tmp_path / "a.duckdb"
+    ins = ("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, record, "
+           "status, first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    with duckdb.connect(str(path)) as db:
+        db.execute(CDDL)
+        db.execute(ins, ["https://a.gov.tr/x", "TEPGE", "Türkiye", "wheat", "total_cost", "Maliyet", "2025", "9", "TL/kg", "s", "aday", "t", "t"])
+        db.execute(ins, ["https://a.gov.tr/y", "TEPGE", "Türkiye", "maize", "price", "Fiyat", "2025", "11", "TL/kg", "s", "aday", "t", "t"])
+    good = sa._item("cost_observations", "https://a.gov.tr/x|wheat|Maliyet|2025|TL/kg", "x", [])
+    bad = sa._item("cost_observations", "https://a.gov.tr/y|maize|Fiyat|2025|TL/kg", "y", [])
+    cmp_ = sa._item("comparisons", "6500564cb7308b64|d", "z", [])
+    kun = sa._item("knowledge_entries", "research|doi:10.1/x", "k", [])
+    body = sa.render("2026-W50", [good, bad, cmp_, kun])
+    blocks = body.split("### ")
+    blocks[1] = blocks[1].replace("- [ ] Doğru", "- [x] Doğru")
+    blocks[2] = blocks[2].replace("- [ ] Yanlış", "- [x] Yanlış\nfiyat değil maliyet satırı")
+    blocks[3] = blocks[3].replace("- [ ] Doğru", "- [x] Doğru")
+    blocks[4] = blocks[4].replace("- [ ] Doğru", "- [x] Doğru")
+
+    class Api(FakeIssues):
+        def __init__(self):
+            super().__init__(closed=[{"number": 135, "title": "Örneklem denetimi: 2026-W50", "body": "### ".join(blocks)}])
+            self.corrections = []
+
+        def upsert_corrections(self, text):
+            self.corrections.append(text)
+            return 200
+    api = Api()
+    rep = sa.sync(api, path, datetime(2026, 12, 8, tzinfo=timezone.utc), opener=OFFLINE)
+    assert rep["recorded"] == 4 and rep["applied"] == 2 and rep["corrections_issue"] == 200
+    assert "fiyat değil maliyet satırı" in api.corrections[0]
+    with duckdb.connect(str(path)) as db:
+        st = dict(db.execute("SELECT product, status FROM cost_observations").fetchall())
+        assert st == {"wheat": "onaylı", "maize": "reddedildi"}
+        m = tp.measure(db, date(2026, 12, 8))
+    assert m["metrics"]["verified_records"] == 2  # onaylı maliyet + onaylı karşılaştırma; künye ve reddedilen sayılmaz
+    assert m["status_counts"]["editör onaylı"] == 2 and m["metrics"]["contract_compliance"] == 100.0

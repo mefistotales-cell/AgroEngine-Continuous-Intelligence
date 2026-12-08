@@ -318,6 +318,19 @@ def render(week, items):
     return "\n".join(lines)
 
 
+def notes(body):
+    """{anahtar: editör notu}: 'Yanlış' işaretli maddenin kutularından sonra yazılan metin."""
+    out = {}
+    blocks = KEY.split(body or "")
+    for k in range(1, len(blocks) - 1, 3):
+        rest = blocks[k + 2].split("\n### ", 1)[0]
+        text = re.sub(r"- \[[ xX]\] (Doğru|Yanlış)", "", rest)
+        text = re.sub(r"Yayın yok; bu sayfa yalnızca denetim içindir\.", "", text).strip()
+        if text:
+            out[blocks[k].replace("%20", " ")] = text[:500]
+    return out
+
+
 def parse(body):
     """[(anahtar, tablo, karar)]; karar 'doğru' | 'yanlış' | 'yanıtsız'."""
     out = []
@@ -360,6 +373,22 @@ class Issues:
     def update(self, number, body):
         return self.request("PATCH", f"/issues/{number}", {"body": body})
 
+    def upsert_corrections(self, body):
+        """'Denetimde yanlış bulunan kayıtlar' issue'su: açıksa gövdesi güncellenir, yoksa açılır."""
+        title, label = "Denetimde yanlış bulunan kayıtlar", "denetim-duzeltme"
+        rows = [i for i in self.request("GET", f"/issues?state=open&labels={label}&per_page=10") if "pull_request" not in i]
+        if rows:
+            if rows[0].get("body") != body:
+                self.update(rows[0]["number"], body)
+            return rows[0]["number"]
+        try:
+            self.request("GET", "/labels/" + label)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            self.request("POST", "/labels", {"name": label, "color": "d93f0b", "description": "Denetimde yanlış bulunan kayıtlar"})
+        return self.request("POST", "/issues", {"title": title, "body": body, "labels": [label]})["number"]
+
 
 def prepare(items, opener=None):
     """Denetime girmeden önce: ölü bağlantı ve künye başlığı kontrolü."""
@@ -373,6 +402,7 @@ def sync(api, archive, now=None, opener=None):
     report = {"week": week, "created": None, "recorded": 0}
     with duckdb.connect(str(archive)) as db:
         db.execute(DDL)
+        db.execute("ALTER TABLE audit_results ADD COLUMN IF NOT EXISTS note VARCHAR")
         # Kapanan denetimler: kararlar hazineye (bir kez)
         done = {r[0] for r in db.execute("SELECT DISTINCT issue FROM audit_results").fetchall()}
         for issue in api.audits("closed"):
@@ -380,9 +410,15 @@ def sync(api, archive, now=None, opener=None):
                 continue
             wk = issue["title"].split(":")[-1].strip()
             stamp = datetime.now(timezone.utc).replace(tzinfo=None)
+            note = notes(issue.get("body"))
             for key, table, verdict in parse(issue.get("body")):
-                db.execute("INSERT OR IGNORE INTO audit_results VALUES (?,?,?,?,?,?)", [issue["number"], wk, key, table, verdict, stamp])
+                db.execute("INSERT OR IGNORE INTO audit_results (issue, week, item_key, source_table, verdict, recorded_at, note) "
+                           "VALUES (?,?,?,?,?,?,?)", [issue["number"], wk, key, table, verdict, stamp, note.get(key)])
                 report["recorded"] += 1
+        report["applied"] = apply(db)
+        wrong = wrong_items(db)
+        if wrong and hasattr(api, "upsert_corrections"):
+            report["corrections_issue"] = api.upsert_corrections(render_corrections(wrong))
         # Bu haftanın denetimi eski biçimdeyse ve henüz hiçbir kutu işaretlenmemişse yeni biçimle yeniden yazılır
         current = next((i for i in api.audits("open") if i["title"] == title), None)
         if current and FORMAT not in (current.get("body") or "") and not re.search(r"- \[[xX]\]", current.get("body") or ""):
@@ -398,6 +434,48 @@ def sync(api, archive, now=None, opener=None):
                 report["created"] = api.create(title, render(week, items))["number"]
     print("SAMPLE_AUDIT " + json.dumps(report, ensure_ascii=False))
     return report
+
+
+def latest_verdicts(db):
+    """Her madde için en son (en büyük issue numaralı) yanıtlı karar: {(tablo, anahtar): (karar, not, hafta)}."""
+    cols = {r[0] for r in db.execute("DESCRIBE audit_results").fetchall()}
+    note = "note" if "note" in cols else "NULL"
+    rows = db.execute(f"SELECT source_table, item_key, verdict, {note}, week FROM (SELECT *, row_number() OVER (PARTITION BY "
+                      "source_table, item_key ORDER BY issue DESC) rn FROM audit_results WHERE verdict IN ('doğru','yanlış')) "
+                      "WHERE rn = 1").fetchall()
+    return {(t, k): (v, n, w) for t, k, v, n, w in rows}
+
+
+def apply(db):
+    """Editör kararını kayda yansıtır. Maliyet adayı: 'Doğru' → onaylı (fizibilitede kullanılabilir kanıt), 'Yanlış' →
+    reddedildi (adaylardan çıkar). Karşılaştırma ve künye kayıtları değiştirilmez; karar audit_results'ta kalır ve hedef
+    takibi oradan okur. Künye için 'Doğru' yalnızca künyenin (başlık, adres) doğruluğudur, bulgunun onayı değildir."""
+    names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    if "cost_observations" not in names or "audit_results" not in names:
+        return 0
+    n = 0
+    for (table, key), (verdict, _, _) in latest_verdicts(db).items():
+        if table != "cost_observations":
+            continue
+        parts = key.split("|")
+        if len(parts) != 5:
+            continue
+        status = "onaylı" if verdict == "doğru" else "reddedildi"
+        n += db.execute("UPDATE cost_observations SET status = ? WHERE source=? AND product=? AND label=? AND period=? AND unit=? "
+                        "AND status <> ?", [status, *parts, status]).fetchone()[0]
+    return n
+
+
+def wrong_items(db):
+    return sorted(((w, t, k, note) for (t, k), (v, note, w) in latest_verdicts(db).items() if v == "yanlış"), reverse=True)
+
+
+def render_corrections(items):
+    lines = ["Örneklem denetiminde **Yanlış** işaretlenen kayıtlar. Maliyet adayları otomatik olarak `reddedildi` yapıldı ve "
+             "hesaplara girmez; diğerleri (karşılaştırma, künye, gösterge) düzeltme bekler. Düzeltince ilgili satırı işaretle.", ""]
+    for week, table, key, note in items:
+        lines.append(f"- [ ] **{week}** · {TABLE_TR.get(table, table)} · `{key[:120]}`" + (f" — editör notu: {note}" if note else ""))
+    return "\n".join(lines)
 
 
 def accuracy(db):
