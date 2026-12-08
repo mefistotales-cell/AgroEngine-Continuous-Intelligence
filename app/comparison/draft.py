@@ -151,8 +151,29 @@ def matches_derived(token, derived):
     return any(abs(d - v) <= step / 2 for d in derived)
 
 
+def forms(token):
+    """Bir sayının olası okunuşları (tek biçime çevrilmiş). Türkçe "3.482" / "3.691,7" (binlik nokta) ile İngilizce
+    "3,482" / "1,432.52" (binlik virgül) aynı değer sayılır; tek ayraçlı belirsiz yazımda iki okunuş da tutulur.
+    8 Aralık: brifteki 3482, taslakta "3.482" yazıldığı için kaynaksız sayılıyordu."""
+    from decimal import Decimal, InvalidOperation
+    t = token.strip()
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", t):        # Türkçe binlik
+        raw = {t.replace(".", "").replace(",", ".")} | ({t} if t.count(".") == 1 and "," not in t else set())
+    elif re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", t):      # İngilizce binlik
+        raw = {t.replace(",", "")} | ({t.replace(",", ".")} if t.count(",") == 1 and "." not in t else set())
+    else:
+        raw = {t.replace(",", ".")}
+    out = set()
+    for r in raw:
+        try:
+            out.add(format(Decimal(r).normalize(), "f"))
+        except InvalidOperation:
+            out.add(r)
+    return out
+
+
 def numbers(text):
-    return {n.replace(",", ".") for n in NUMBER.findall(text or "")}
+    return {f for n in NUMBER.findall(text or "") for f in forms(n)}
 
 
 def named_regions(text):
@@ -210,9 +231,10 @@ def check_draft(result, brief_doc, evidence):
     body = re.sub(r"(?m)^\s*\d{1,2}[.)]\s", "", body)
     # DOI ve bağlantılar sayı değildir (ör. 10.1002/aepp.13335).
     body = re.sub(r"https?://\S+|\b(?:doi:\s*)?10\.\d{4,9}/\S+", "", body, flags=re.I)
-    candidates = sorted(n for n in numbers(body) if n not in allowed)
+    candidates = sorted({n for n in NUMBER.findall(body) if not forms(n) & allowed})
     derived = derived_from(allowed)
-    unsourced = [n for n in candidates if not matches_derived(n, derived)]
+    # Hesaplanan değer denetimi yalnızca birincil okunuşla (binlik ayraç): "4.900" 4,9 diye türetilmiş sayıya uydurulmaz.
+    unsourced = [n for n in candidates if not matches_derived(max(forms(n), key=lambda f: len(f.replace(".", ""))), derived)]
     computed = [n for n in candidates if n not in unsourced]
     if unsourced:
         problems.append("Kaynaksız sayı: " + ", ".join(unsourced[:10]))
