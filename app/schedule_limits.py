@@ -8,5 +8,13 @@ GAP_OK_H = 5  # iki sunucu döngüsü arasında kabul edilen en uzun boşluk (d�
 MAX_SERVER_SILENCE_H = 2 * CYCLE_H + 1  # sağlık kontrolü: bir döngü kaçırma payıyla 9 sa
 UPTIME_TARGETS_H = (72, 168)  # ara hedef ve pilot hedefi
 
-# Bekçi (app/github_watch.py): iş akışı başına son başarılı üretim çalışmasının en büyük yaşı
-GITHUB_LIMITS_H = {"Source intake and category validation": GAP_OK_H, "Server sync": 3, "Health check": 3}
+# Bekçi (app/github_watch.py): son başarılı üretim çalışmasının en büyük yaşı (saat).
+# Karşılaştırma `>=`: yaş tam eşiğe eşitse gecikmedir. Bekçi her saat :41'de bakar; `>`
+# eşitliği bir sonraki saate bırakır.
+# Server sync 2 saatte bir (:53) planlanır. Eşik 2 sa iken kaçan tur sonraki :41'de
+# (yaş yaklaşık 2,8 sa) yakalanır; eşitleme en geç yaklaşık 3 saatte bir başlar.
+# Eski 3 saatlik eşik bu 2,8 saati taze sayıp tetiklemeyi yaklaşık 4. saate itiyordu.
+# Health check saatliktir (:47); eşik 3 sa kalır. Sağlıklı turda yaş yaklaşık 1 saattir,
+# bekçi normal tura karışmaz. Zamanlayıcı durursa tetikleme yaklaşık 4. saatte olur.
+# Ayrıntı: docs/SERVER_SERVICES.md.
+GITHUB_LIMITS_H = {"Source intake and category validation": GAP_OK_H, "Server sync": 2, "Health check": 3}

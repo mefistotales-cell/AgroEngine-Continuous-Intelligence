@@ -20,12 +20,43 @@ def gh(runs=(), memory=()):
     return opener
 
 
-OK_RUNS = (("Server sync", "schedule", "success", "2026-12-08T01:53:00Z"), ("Health check", "schedule", "success", "2026-12-08T03:47:00Z"))
+OK_RUNS = (("Server sync", "schedule", "success", "2026-12-08T02:30:00Z"), ("Health check", "schedule", "success", "2026-12-08T03:47:00Z"))
+
+
+def test_watch_limits():
+    assert gw.WATCH["Server sync"] == 2
+    assert gw.WATCH["Health check"] == 3
+    assert gw.WATCH["Source intake and category validation"] == 5
 
 
 def test_ok_when_recent():
     r = gw.check(gh(OK_RUNS, ["2026-12-08T01:20:00Z"]), NOW)
-    assert r["status"] == "ok" and r["stale"] == [] and r["workflows"]["Server sync"]["age_h"] == 2.1
+    assert r["status"] == "ok" and r["stale"] == [] and r["workflows"]["Server sync"]["age_h"] == 1.5
+
+
+def test_server_sync_stale_at_exact_limit_and_fresh_just_under():
+    """Yaş tam 2,0 sa gecikmedir; 1,9 sa tazedir. Eşitlikte bir saat daha beklemek ~3 sa hedefini kaçırır."""
+    exact = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:00:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
+    assert exact["workflows"]["Server sync"]["age_h"] == 2.0 and exact["workflows"]["Server sync"]["limit_h"] == 2
+    assert exact["stale"] == ["Server sync"]
+    under = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:06:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
+    assert under["workflows"]["Server sync"]["age_h"] == 1.9 and "Server sync" not in under["stale"] and under["status"] == "ok"
+
+
+def test_health_stale_at_exact_three_hours_not_lowered():
+    """Sağlık eşiği 3 sa kalır: tam 3,0 sa gecikme, 2,9 sa taze. Saatlik turda yaş ~1 sa olduğu için bekçi karışmaz."""
+    fresh_sync = ("Server sync", "schedule", "success", "2026-12-08T02:30:00Z")
+    exact = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T01:00:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
+    assert exact["workflows"]["Health check"]["age_h"] == 3.0 and exact["workflows"]["Health check"]["limit_h"] == 3
+    assert exact["stale"] == ["Health check"]
+    under = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T01:06:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
+    assert under["workflows"]["Health check"]["age_h"] == 2.9 and "Health check" not in under["stale"] and under["status"] == "ok"
+
+
+def test_intake_stale_at_exact_five_hours():
+    r = gw.check(gh(OK_RUNS, ["2026-12-07T23:00:00Z"]), NOW)
+    assert r["workflows"]["Source intake and category validation"]["age_h"] == 5.0
+    assert r["stale"] == ["Source intake and category validation"]
 
 
 def test_schedule_gap_like_7_december():
@@ -105,6 +136,30 @@ def test_dispatch_failure_recorded_not_raised(tmp_path):
         raise OSError("403")
     r = {"status": "gecikme", "stale": ["Health check"]}
     assert gw.kick(r, tmp_path / "k.json", token="t", now=NOW, opener=fail) == [] and "403" in r["kick_errors"]["Health check"]
+
+
+def test_kick_exact_two_hours_allowed_one_second_early_not(tmp_path):
+    """Tam 2 saatte yeniden başlatılır; 1 sn eksik bekler."""
+    state = tmp_path / "kick.json"
+    sent = []
+    opener = lambda url, body: sent.append(url) or 204
+    state.write_text(json.dumps({"Server sync": "2026-12-08T02:00:01Z"}))
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, state, token="t", now=NOW, opener=opener) == [] and sent == []
+    state.write_text(json.dumps({"Server sync": "2026-12-08T02:00:00Z"}))
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, state, token="t", now=NOW, opener=opener) == ["Server sync"]
+
+
+def test_failed_dispatch_does_not_consume_window(tmp_path):
+    """403 pencereye yazılmaz; bir saat sonra yeniden denenir."""
+    state = tmp_path / "kick.json"
+
+    def fail(url, body):
+        raise OSError("403")
+    missed = {"status": "gecikme", "stale": ["Server sync"]}
+    assert gw.kick(missed, state, token="t", now=NOW, opener=fail) == [] and "403" in missed["kick_errors"]["Server sync"]
+    sent = []
+    opener = lambda url, body: sent.append(url) or 204
+    assert gw.kick({"status": "gecikme", "stale": ["Server sync"]}, state, token="t", now=NOW.replace(hour=5), opener=opener) == ["Server sync"] and sent
 
 
 def test_concurrent_kick_is_skipped(tmp_path):

@@ -26,24 +26,29 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
 - Sistem sağlığı: son sunucu çalışması 9 saatten eskiyse, paket 6 saattir okunamıyorsa ya da son iki çalışma `degraded` ise "Sistem sağlığı" issue'su açılır.
 
 ## GitHub zamanlayıcı bekçisi (`app/github_watch.py`)
-7–8 Aralık 2026'da GitHub'ın zamanlanmış işleri saatlerce başlamadı; sağlık kontrolü de zamanlanmış olduğu için bunu fark edemedi. Sunucu her döngünün sonunda herkese açık GitHub API'sinden son zamanlanmış çalışmaların yaşını okur:
+7–8 Aralık 2026'da GitHub'ın zamanlanmış işleri saatlerce başlamadı; sağlık kontrolü de zamanlanmış olduğu için bunu fark edemedi. Eşikler `app/schedule_limits.py` içindedir. Yaş eşiğe **eşitse** gecikmedir (`>=`): bekçi saatte bir baktığı için eşitliği kaçırmak tetiklemeyi bir sonraki saate bırakır.
 
-| İş akışı | En çok sessizlik |
-|---|---|
-| Source intake and category validation | 3 saat |
-| Server sync | 5 saat |
-| Health check | 3 saat |
+| İş akışı | Eşik | Zamanlayıcı |
+|---|---|---|
+| Source intake and category validation | 5 saat | `23 * * * *` (saatlik, :23); tazelik hafıza kaydından |
+| Server sync | 2 saat | `53 */2 * * *` (2 saatte bir, :53) |
+| Health check | 3 saat | `47 * * * *` (saatlik, :47) |
 
-Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi yalnızca okur: yazma yetkisi yoktur, iş tetiklemez, döngünün başarı durumunu etkilemez.
+Server sync eşiği 2 saattir. Bekçi her saatin 41. dakikasında bakar (en çok 2 dk rastgele gecikme). Kaçan `:53` turunun yaşı bir sonraki bakışta yaklaşık 2,8 saattir ve eşik aşılmış sayılır; eşitleme en geç yaklaşık 3 saatte bir başlar. Eski 3 saatlik eşik bu 2,8 saati taze sayıp tetiklemeyi yaklaşık 4. saate itiyordu. Tetikleme aralığı 2 saattir; süre tam 2 saate eşitse yeniden başlatmaya izin verilir. Bu aralık, başarılı bir eşitlemeden sonraki meşru tetiklemeyi (yaklaşık 3 sa) engellemez.
+
+Sağlık kontrolü saatlik olduğu için eşiği 3 saatte kaldı. Sağlıklı turda :41'deki yaş yaklaşık 1 saattir; bekçi normal tura karışmaz. Zamanlayıcı durursa tetikleme yaklaşık 4. saatte olur (eşik 3 sa + sonraki bakış). Eşiği 2'ye indirmek sessizliği yaklaşık 3 saate çeker; saatlik işte üst üste iki kaçan turu tolere eden pay bilerek duruyor. Karşılaştırma yine `>=`: yaş tam 3,0 sa ise gecikmedir, bir saat daha beklenmez.
+
+Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi hazineye yazmaz ve döngünün başarı durumunu etkilemez. Anahtar varsa gecikmiş işi `workflow_dispatch` ile başlatır; anahtar yoksa yalnızca izler.
 
 ### Gecikmede iş başlatma (editör kararı, 8 Aralık 2026)
 **Tazelik ölçüsü** (yalnızca zamanlanmış çalışmalara bakılmaz):
 - Kaynak okuma: data dalındaki son `Archive research run` kaydı, yani hafızanın gerçekten güncellendiği an. Kapının atladığı çalışmalar ve sunucu eşitlemesi kayıtları sayılmaz. Eşik 5 saat.
-- Eşitleme ve sağlık kontrolü: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son **başarılı** çalışma. PR çalışmaları sayılmaz. Eşik 3 saat.
+- Eşitleme: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son **başarılı** çalışma. PR çalışmaları sayılmaz. Eşik 2 saat.
+- Sağlık kontrolü: aynı ölçü (başarılı üretim çalışması; PR sayılmaz). Eşik 3 saat.
 
-**Tetikleme yalnızca saatlik zamanlayıcıdan yapılır** (`agroengine-watch.timer`, her saatin 41. dakikası, `--kick`). Araştırma döngüsü yalnızca gözler. Durum dosyası `flock` ile kilitlidir; aynı anda iki bekçi tetikleme yapmaz. Her iş akışı en çok 2 saatte bir başlatılır. Kaynak okumada kapı `workflow_dispatch` için de geçerlidir: hafıza son 3,5 saatte güncellendiyse okuma atlanır. Elle zorlamak için `force` seçeneği işaretlenir.
+**Tetikleme yalnızca saatlik zamanlayıcıdan yapılır** (`agroengine-watch.timer`, her saatin 41. dakikası, `--kick`). Araştırma döngüsü yalnızca gözler. Durum dosyası `flock` ile kilitlidir; aynı anda iki bekçi tetikleme yapmaz. Her iş akışı en çok 2 saatte bir başlatılır; süre tam 2 sa ise yeni tetiklemeye izin verilir. Başlatma başarısız olursa (ör. 403, anahtar yetkisi yok) o an pencereye yazılmaz; sonraki bakış yeniden dener. Kaynak okumada kapı `workflow_dispatch` için de geçerlidir: hafıza son 3,5 saatte güncellendiyse okuma atlanır. Elle zorlamak için `force` seçeneği işaretlenir.
 
-**Görünürlük:** Başlatılan işler (`kicked`), hatalar (`kick_errors`) ve "anahtar yok" bilgisi `GITHUB_WATCH` satırında, sunucu paketinde ve `server-status.json`'da görünür. Sağlık kontrolü tetikleme hatasını ayrı bir sorun olarak açar.
+**Görünürlük:** Başlatılan işler (`kicked`), hatalar (`kick_errors`) ve "anahtar yok" bilgisi `GITHUB_WATCH` satırında, saatlik `github-watch.json` dosyasında, sunucu paketinin `github_watch` alanında ve `archive/server-status.json` içindeki `github_schedule` alanında durur. Sağlık kontrolü tetikleme hatasını ayrıca issue'ya yazar. Sağlık kontrolü de zamanlanmış olduğu için kayıt issue'ya bağlı değildir: hata, server-sync birleştirmesiyle `server-status.json`'a geçer.
 
 **Anahtar** (yalnızca bu depo, **Actions: Read and write**, başka izin yok, en çok 1 yıl). GitHub → Settings → Developer settings → Fine-grained personal access tokens. Kurulumun iki yolu var; **GitHub Secrets'a koymak zorunlu değildir**:
 
