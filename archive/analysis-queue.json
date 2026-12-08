@@ -1,7 +1,7 @@
 {
   "counts": {
     "science": {
-      "done": 62
+      "done": 63
     },
     "draft": {
       "pending": 6,
@@ -14,55 +14,55 @@
   "pending": 6,
   "needs_editor": 0,
   "stale_pending": 0,
-  "oldest_pending_hours": 12.3,
+  "oldest_pending_hours": 12.5,
   "waiting": [
     {
       "task": "draft|6500564cb7308b64",
       "status": "pending",
-      "attempts": 8,
+      "attempts": 9,
       "error_kind": "quality",
-      "last_error": "Kaynaksız sayı: 1.500, 2.000, 2.78, 2.780, 2.9, 3.219.9, 3.22, 3.220, 3.482, 3.691.7",
-      "hours": 12.3
+      "last_error": "Kaynaksız sayı: 1.200, 1.280, 100.000, 150.000, 3.219.9, 3.482, 3.691.7, 4.873, 47.18, 5.000",
+      "hours": 12.5
     },
     {
       "task": "draft|6eb8f8b6d6911011",
       "status": "pending",
-      "attempts": 8,
+      "attempts": 9,
       "error_kind": "ai",
-      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: Mode",
-      "hours": 12.3
+      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — mistral-medium-latest: Model çağrısı başarısı",
+      "hours": 12.5
     },
     {
       "task": "draft|ec4bfe301de68447",
       "status": "pending",
-      "attempts": 8,
+      "attempts": 9,
       "error_kind": "ai",
-      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: open",
-      "hours": 12.3
+      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — ministral-14b-latest: Model çağrısı başarısız",
+      "hours": 12.5
     },
     {
       "task": "draft|fb998a44afad7f0e",
       "status": "pending",
-      "attempts": 8,
-      "error_kind": "time",
-      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
-      "hours": 12.3
+      "attempts": 9,
+      "error_kind": "ai",
+      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — mistral-code-latest: Model çağrısı başarısız:",
+      "hours": 12.5
     },
     {
       "task": "draft|1903d7a87452e7e6",
       "status": "pending",
-      "attempts": 7,
-      "error_kind": "time",
-      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
-      "hours": 11.8
+      "attempts": 8,
+      "error_kind": "ai",
+      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: Mode",
+      "hours": 11.9
     },
     {
       "task": "draft|67b967853778f7f6",
       "status": "pending",
-      "attempts": 7,
-      "error_kind": "time",
-      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
-      "hours": 11.8
+      "attempts": 8,
+      "error_kind": "ai",
+      "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value for `max_tokens` is less than the `context_window` for this model | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: Mode",
+      "hours": 11.9
     }
   ],
   "this_run": {

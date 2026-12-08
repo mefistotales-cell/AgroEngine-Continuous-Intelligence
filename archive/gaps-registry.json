@@ -834,6 +834,101 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "5a0a8f1cfe4b4e26",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.envdev.2025.101317",
+        "https://doi.org/10.1590/0103-6351/2761",
+        "https://www.agrolink.com.br/noticias/credito-fundiario-libera-r--490-milhoes-entre-janeiro-e-outubro-de-2026_522014.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/credito-fundiario-libera-r--490-milhoes-entre-janeiro-e-outubro-de-2026_522014.html",
+      "development_title": "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://tarimkredi.org.tr/",
+          "domain": "tarimkredi.org.tr",
+          "title": "Tarım Kredi",
+          "turkish_domain": true,
+          "last_seen": "20261207T212124Z"
+        },
+        {
+          "url": "https://www.garantibbva.com.tr/isim-icin/esnaf-ve-kobilere-ozel/tarima-destek",
+          "domain": "garantibbva.com.tr",
+          "title": "Tarım Sektörüne Destek | Çiftçi ve Hayvancılık Kredisi - Garanti BBVA",
+          "turkish_domain": true,
+          "last_seen": "20261207T212124Z"
+        },
+        {
+          "url": "https://www.tarkimbk.com.tr/tr/program/misir",
+          "domain": "tarkimbk.com.tr",
+          "title": "Mısır - Tarkim Bitki Koruma Sanayi ve Ticaret A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261207T212124Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1590/0103-6351/2761",
+          "url": "https://doi.org/10.1590/0103-6351/2761",
+          "title": "Assessment of rural credit impact on land and labor productivity for Brazilian family farmers",
+          "year": 2016,
+          "venue": "Nova Economia",
+          "cited_by": 36,
+          "term_overlap": 3,
+          "open_access": "https://www.scielo.br/pdf/neco/v26n3/1980-5381-neco-26-03-00721.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2602540058"
+        },
+        {
+          "doi": "10.1016/j.envdev.2025.101317",
+          "url": "https://doi.org/10.1016/j.envdev.2025.101317",
+          "title": "Impact of rural credit on sustainable transformation of Brazilian agriculture: The case of the Low Carbon Agriculture (LCA) Program in Minas Gerais, Brazil",
+          "year": 2025,
+          "venue": "Environmental Development",
+          "cited_by": 4,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.2139/ssrn.5152418",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413043827"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "5d7c26539e6d2851",
       "type": "practice_absent",
       "title": "FAO Food Price Index declines in November, led by maize and sugar prices — Türkiye karşılığı bulunamadı",
@@ -1659,7 +1754,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "scientific_evidence": [
         {
           "doi": "10.14218/jcth.2017.00019",
@@ -2115,6 +2210,91 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4405988215"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "cc57cfa431ee7f74",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Weather gives maize growers a helping hand — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fcr.2021.108368",
+        "https://doi.org/10.1111/gcb.15857",
+        "https://doi.org/10.3390/su18052542",
+        "https://www.farmersweekly.co.nz/news/arable/weather-gives-maize-growers-a-helping-hand/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.nz"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.nz/news/arable/weather-gives-maize-growers-a-helping-hand/",
+      "development_title": "Weather gives maize growers a helping hand",
+      "development_region": "Okyanusya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Weather gives maize growers a helping hand"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/su18052542",
+          "url": "https://doi.org/10.3390/su18052542",
+          "title": "Yield Formation and Stability of Maize Under Monoculture in Response to Biological Amendments, Weather Variability and Cultivar Maturity",
+          "year": 2026,
+          "venue": "Sustainability",
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2071-1050/18/5/2542/pdf?version=1772706702",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7133770421"
+        },
+        {
+          "doi": "10.1016/j.fcr.2021.108368",
+          "url": "https://doi.org/10.1016/j.fcr.2021.108368",
+          "title": "Weather-dependent relationships between topographic variables and yield of maize and soybean",
+          "year": 2021,
+          "venue": "Field Crops Research",
+          "cited_by": 35,
+          "term_overlap": 3,
+          "open_access": "https://www.sciencedirect.com/science/article/am/pii/S0378429021003142",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3216250410"
+        },
+        {
+          "doi": "10.1111/gcb.15857",
+          "url": "https://doi.org/10.1111/gcb.15857",
+          "title": "Diminishing weed control exacerbates maize yield loss to adverse weather",
+          "year": 2021,
+          "venue": "Global Change Biology",
+          "cited_by": 51,
+          "term_overlap": 3,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/gcb.15857",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3193769915"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -3050,101 +3230,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "5a0a8f1cfe4b4e26",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026 — Türkiye karşılığı bulunamadı",
-      "topic": "finance",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.envdev.2025.101317",
-        "https://doi.org/10.1590/0103-6351/2761",
-        "https://www.agrolink.com.br/noticias/credito-fundiario-libera-r--490-milhoes-entre-janeiro-e-outubro-de-2026_522014.html"
-      ],
-      "evidence_publishers": [
-        "agrolink.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agrolink.com.br/noticias/credito-fundiario-libera-r--490-milhoes-entre-janeiro-e-outubro-de-2026_522014.html",
-      "development_title": "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Crédito fundiário libera R$ 490 milhões entre janeiro e outubro de 2026"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://tarimkredi.org.tr/",
-          "domain": "tarimkredi.org.tr",
-          "title": "Tarım Kredi",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://www.garantibbva.com.tr/isim-icin/esnaf-ve-kobilere-ozel/tarima-destek",
-          "domain": "garantibbva.com.tr",
-          "title": "Tarım Sektörüne Destek | Çiftçi ve Hayvancılık Kredisi - Garanti BBVA",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://www.tarkimbk.com.tr/tr/program/misir",
-          "domain": "tarkimbk.com.tr",
-          "title": "Mısır - Tarkim Bitki Koruma Sanayi ve Ticaret A.Ş.",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1590/0103-6351/2761",
-          "url": "https://doi.org/10.1590/0103-6351/2761",
-          "title": "Assessment of rural credit impact on land and labor productivity for Brazilian family farmers",
-          "year": 2016,
-          "venue": "Nova Economia",
-          "cited_by": 36,
-          "term_overlap": 3,
-          "open_access": "https://www.scielo.br/pdf/neco/v26n3/1980-5381-neco-26-03-00721.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2602540058"
-        },
-        {
-          "doi": "10.1016/j.envdev.2025.101317",
-          "url": "https://doi.org/10.1016/j.envdev.2025.101317",
-          "title": "Impact of rural credit on sustainable transformation of Brazilian agriculture: The case of the Low Carbon Agriculture (LCA) Program in Minas Gerais, Brazil",
-          "year": 2025,
-          "venue": "Environmental Development",
-          "cited_by": 4,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.2139/ssrn.5152418",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4413043827"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "89130a75b336f17b",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -3452,91 +3537,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "cc57cfa431ee7f74",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Weather gives maize growers a helping hand — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.fcr.2021.108368",
-        "https://doi.org/10.1111/gcb.15857",
-        "https://doi.org/10.3390/su18052542",
-        "https://www.farmersweekly.co.nz/news/arable/weather-gives-maize-growers-a-helping-hand/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmersweekly.co.nz"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmersweekly.co.nz/news/arable/weather-gives-maize-growers-a-helping-hand/",
-      "development_title": "Weather gives maize growers a helping hand",
-      "development_region": "Okyanusya",
-      "development_published": "2026-12-07",
-      "world_titles": [
-        "Weather gives maize growers a helping hand"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/su18052542",
-          "url": "https://doi.org/10.3390/su18052542",
-          "title": "Yield Formation and Stability of Maize Under Monoculture in Response to Biological Amendments, Weather Variability and Cultivar Maturity",
-          "year": 2026,
-          "venue": "Sustainability",
-          "cited_by": 1,
-          "term_overlap": 5,
-          "open_access": "https://www.mdpi.com/2071-1050/18/5/2542/pdf?version=1772706702",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7133770421"
-        },
-        {
-          "doi": "10.1016/j.fcr.2021.108368",
-          "url": "https://doi.org/10.1016/j.fcr.2021.108368",
-          "title": "Weather-dependent relationships between topographic variables and yield of maize and soybean",
-          "year": 2021,
-          "venue": "Field Crops Research",
-          "cited_by": 35,
-          "term_overlap": 3,
-          "open_access": "https://www.sciencedirect.com/science/article/am/pii/S0378429021003142",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3216250410"
-        },
-        {
-          "doi": "10.1111/gcb.15857",
-          "url": "https://doi.org/10.1111/gcb.15857",
-          "title": "Diminishing weed control exacerbates maize yield loss to adverse weather",
-          "year": 2021,
-          "venue": "Global Change Biology",
-          "cited_by": 51,
-          "term_overlap": 3,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/gcb.15857",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3193769915"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "cccb4836953a5b4a",
@@ -4592,6 +4592,43 @@
       "last_seen": "2026-12-08"
     },
     {
+      "id": "2a5fa55a05190d2f",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Study: Small field robots could cut onion growing costs by 75% — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "onion"
+      ],
+      "evidence": [
+        "https://www.futurefarming.com/tech-in-focus/field-robots/study-small-field-robots-could-cut-onion-growing-costs-by-75/"
+      ],
+      "evidence_publishers": [
+        "futurefarming.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.futurefarming.com/tech-in-focus/field-robots/study-small-field-robots-could-cut-onion-growing-costs-by-75/",
+      "development_title": "Study: Small field robots could cut onion growing costs by 75%",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-11",
+      "world_titles": [
+        "Study: Small field robots could cut onion growing costs by 75%"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
       "id": "311d80001ba5b393",
       "type": "practice_absent",
       "title": "Lait bio : la sécheresse a fait décrocher la collecte, le prix creuse l'écart — Türkiye karşılığı bulunamadı",
@@ -5427,7 +5464,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 62,
+    "practice_absent": 63,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
