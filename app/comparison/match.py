@@ -33,6 +33,17 @@ PRODUCTS = {
     "avocado": ("avokado","avocado","aguacate","abacate"),
     "goat": ("keçi","goat","cabra","caprino","chèvre","ziege"),
     "honey": ("arıcılık","arı yetiştiriciliği","bal üretimi","bal üreticileri","honey","beekeeping","apicultura","apiculture","miel"),
+    # Maliyet kaynaklarında (TEPGE ürün raporları, il maliyet çizelgeleri, DergiPark makaleleri) geçen ürünler.
+    "chickpea": ("nohut","chickpea","chickpeas","garbanzo","pois chiche","kichererbse"),
+    "lentil": ("mercimek","lentil","lentils","lenteja","lentille","linse"),
+    "dry_bean": ("kuru fasulye","dry bean","dry beans","frijol","haricot sec"),
+    "onion": ("soğan","kuru soğan","onion","onions","cebolla","oignon","zwiebel"),
+    # "çay" tek başına dere/akarsu da demek: yalnızca çok sözcüklü adlar
+    "tea": ("çay ürün","yaş çay","çay tarımı","çay üretimi","çay bitkisi","çay yaprağı","tea plantation","tea production","green tea leaf"),
+    "hazelnut": ("fındık","hazelnut","hazelnuts","avellana","noisette","haselnuss"),
+    "apricot": ("kayısı","apricot","apricots","albaricoque","abricot","aprikose"),
+    "sugar_beet": ("şeker pancarı","sugar beet","sugar beets","remolacha azucarera","betterave sucrière","zuckerrübe"),
+    "oats": ("yulaf","oats","avena","avoine","hafer"),
 }
 # AGROVOC (FAO çok dilli tarım sözlüğü, config/agrovoc_concepts.json) adları elle yazılmış adlara eklenir.
 # Başlıkta başka anlama gelen ya da çok genel adlar dışlanır (yanlış eşleşme kanıt üretir):

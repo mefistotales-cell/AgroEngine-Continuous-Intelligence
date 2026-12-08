@@ -93,3 +93,14 @@ def test_agrovoc_ambiguous_labels_excluded():
 def test_agrovoc_file_missing_keeps_hand_aliases(tmp_path):
     from app.comparison.match import agrovoc
     assert agrovoc(tmp_path / "yok.json") == {}
+
+
+def test_cost_source_products_and_ambiguous_words():
+    from app.comparison.match import products
+    cases = {"Nohut": {"chickpea"}, "Yeşil Mercimek": {"lentil"}, "Kuru Fasulye": {"dry_bean"}, "Kuru Soğan Ürün Raporu": {"onion"},
+             "Çay Ürün Raporu 2025": {"tea"}, "Fındık fiyatları": {"hazelnut"}, "Kayısı Ürün Raporu": {"apricot"},
+             "Şeker pancarı alım fiyatı": {"sugar_beet"}, "Yulaf": {"oats"},
+             # belirsiz sözcükler: dere anlamında "çay", ilçe adı "Fındıklı", taze fasulye kuru değil, soya fasulyesi soya
+             "Çay kenarında piknik": set(), "Fındıklı ilçesi": set(), "Taze fasulye": set(), "Soya fasulyesi": {"soy"}}
+    for title, want in cases.items():
+        assert products({"title": title}) == want, title

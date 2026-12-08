@@ -25,6 +25,8 @@ TERMS = {
     "tomato": ["tomatoes"], "pepper": ["sweet peppers", "chillies", "peppers"], "watermelon": ["watermelons"],
     "potato": ["potatoes"], "peanut": ["groundnuts"], "olive": ["olives"], "grape": ["grapes"],
     "banana": ["bananas"], "avocado": ["avocados"], "goat": ["goats"], "honey": ["honey"],
+    "chickpea": ["chickpeas"], "lentil": ["lentils"], "dry_bean": ["dry beans", "beans"], "onion": ["onions"],
+    "tea": ["tea"], "hazelnut": ["hazelnuts"], "apricot": ["apricots"], "sugar_beet": ["sugar beet"], "oats": ["oats"],
 }
 
 
