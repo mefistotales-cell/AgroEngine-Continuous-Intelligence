@@ -255,30 +255,28 @@ status() {
 }
 
 probe_tuik() {
-  # Salt okur erişim denemesi: TÜİK veri portalı (robots.txt herkese izin verir). Uygulama parçalarından veri
-  # API'si ve dosya indirme adresleri aranır; hiçbir şey yazılmaz.
+  # Salt okur erişim denemesi: TÜİK SDMX servisi (nsiws.tuik.gov.tr, veri portalının kullandığı resmî servis).
+  # robots.txt ve veri akışı (dataflow) listesinden tarım/bitkisel üretim akışları aranır; hiçbir şey yazılmaz.
   say "TÜİK erişim denemesi (salt okur)"
   ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
-  base=https://veriportali.tuik.gov.tr
   t=$(mktemp -d)
-  curl -sS -L -A "$ua" --max-time 30 "$base/" -o "$t/index.html" || true
-  grep -oE '/assets/[A-Za-z0-9_.-]+\.js' "$t/index.html" | sort -u > "$t/q"
-  : > "$t/all.js"
-  : > "$t/seen"
-  for _ in 1 2; do
-    sort -u "$t/q" | head -80 > "$t/batch"
-    while read -r p; do
-      grep -qxF "$p" "$t/seen" && continue
-      echo "$p" >> "$t/seen"
-      curl -sS -L -A "$ua" --max-time 30 "$base$p" -o "$t/c.js" 2>/dev/null || continue
-      cat "$t/c.js" >> "$t/all.js"
-      grep -oE 'assets/[A-Za-z0-9_.-]+\.js' "$t/c.js" | sed 's|^|/|' >> "$t/q" || true
-    done < "$t/batch"
-  done
-  echo "parça: $(sort -u "$t/q" | wc -l), toplam $(wc -c < "$t/all.js")B"
-  grep -oE '"[^" ]{0,100}(/api/|/Api/|api\.|apiUrl|baseURL|baseUrl|/v1/|/v2/)[^" ]{0,100}"' "$t/all.js" | sort -u | head -40 || true
-  grep -oiE '"[^" ]{0,80}(download|indir|excel|xlsx|csv|dosya|file)[^" ]{0,80}"' "$t/all.js" | sort -u | head -30 || true
-  grep -oE 'https://[a-zA-Z0-9.-]*tuik\.gov\.tr[^"'"'"' ]*' "$t/all.js" | sort -u | head -20 || true
+  curl -sS -L -A "$ua" --max-time 30 https://nsiws.tuik.gov.tr/robots.txt -o "$t/r" -w 'robots %{http_code}\n' || true
+  head -c 600 "$t/r" 2>/dev/null || true; echo
+  curl -sS -L -A "$ua" --max-time 90 -H 'Accept: application/vnd.sdmx.structure+json;version=1.0' \
+       "https://nsiws.tuik.gov.tr/rest/dataflow/TR/all/latest" -o "$t/df" -w 'dataflow %{http_code} %{size_download}B %{content_type}\n' || true
+  python3 - "$t/df" <<'PY' || true
+import json, re, sys
+raw = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+try:
+    flows = json.loads(raw)["data"]["dataflows"]
+    rows = [(f["id"], f.get("version"), (f.get("names") or {}).get("tr") or f.get("name")) for f in flows]
+except Exception:
+    rows = [(m[0], m[1], m[2]) for m in re.findall(r'id="([^"]+)"[^>]*version="([^"]+)".*?<common:Name[^>]*xml:lang="tr"[^>]*>([^<]+)', raw, re.S)]
+print("akış sayısı:", len(rows))
+for r in rows:
+    if re.search(r"bitkisel|tarım|tarim|tahıl|meyve|sebze|ürün|urun|hasat|verim|crop|agri", str(r[2]) + r[0], re.I):
+        print("AKIS", r)
+PY
   rm -rf "$t"
 }
 
