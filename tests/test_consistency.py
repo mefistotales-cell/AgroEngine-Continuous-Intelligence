@@ -146,8 +146,12 @@ def test_national_province_sum_with_definition_groups():
             rec("crop_production", "20", "Ton", province="B", code="c", product="sunflower_confectionery"),
             rec("crop_production", "30", "Ton", province="B", code="y", product="sunflower")]
     nat = [{"subject": "sunflower", "metric": "crop_production", "year": "2023", "value": "150", "source_record": "TD 6.1_2"}]
-    out = c.evaluate(rows, national=nat)
+    # Varsayılan 81 il: 2 ille test uygulanmaz (8 Aralık 2026 hatası: 3 il toplamı ulusal değerle kıyaslanıp 1.726 yanlış 'kaldı')
+    assert all("il toplamı" not in r["tests"] for r in c.evaluate(rows, national=nat))
+    cfg = c.rules()
+    cfg["province_sum"] = {**cfg["province_sum"], "min_provinces": 2}
+    out = c.evaluate(rows, cfg, national=nat)
     assert {r["status"] for r in out} == {c.OK} and all("il toplamı" in r["tests"] for r in out)
     nat[0]["value"] = "130"  # yalnız yağlık toplamı: tanım farkı yakalanır
-    out = c.evaluate(rows, national=nat)
+    out = c.evaluate(rows, cfg, national=nat)
     assert {r["status"] for r in out} == {c.FAILED} and "TÜİK Türkiye 130" in out[0]["reason"]
