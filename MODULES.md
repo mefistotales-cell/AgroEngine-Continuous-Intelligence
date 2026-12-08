@@ -101,6 +101,8 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/comparison/store.py`: Türkiye–dünya karşılaştırmalarının sürümlü kalıcı tablosu (`comparisons`): eksik kaydındaki her karşılaştırma değiştiğinde yeni sürüm, geçmiş silinmez; server-sync içinde.
 
+`app/consistency.py`: Doğrulama fabrikası A1 "kaynakla eşleşti ve tutarlı": resmî dosyadan birebir okunan değerler (bugün TÜİK MEDAS il tabloları) iç tutarlılık testlerinden geçer: verim ≈ üretim/alan (±%2 ya da yayımlanan 0,5 birim yuvarlama), il toplamı ≈ Türkiye (yalnız 81 il tamken), yıldan yıla sıçrama (işaretlenir, sayılmaz). Kalanlar `tutarlilik-incelemesi` editör issue'suna; `consistency_checks` tablosu her çalışmada yeniden hesaplanır; eşikler `config/consistency_checks.json`; server-sync içinde.
+
 `app/cross_verify.py`: Çapraz doğrulama (doğrulama fabrikası A2): en az iki farklı KÖKENDE (config/source_provenance.json; FAO ve Eurostat ulusal kurumdan derler, TEPGE Türkiye'de TÜİK kökenli) uyuşan değer `doğrulandı`, aynı kökenli yayıncıların uyuşması `aktarım tutarlılığı` (doğrulanmış sayısına girmez), uyuşmayan `çelişkili` (editöre); USDA PSD ve Eurostat kayıtları (`open_data_records`) dahil; tolerans varsayılan %1, USDA %5 (config/cross_verify.json), kayda yazılır; tablo her çalışmada yeniden hesaplanır; `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`); yıllık hasat ürünlerinde pazarlama yılı hasat yılına eşlenir, FAO–ulusal kaynak uyuşması "aktarım tutarlılığı" etiketlidir (`docs/QUALITY_GATES.md`).
 
 

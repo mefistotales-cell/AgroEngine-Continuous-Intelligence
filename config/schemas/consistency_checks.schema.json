@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "consistency_checks.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "ratio", "jump", "province_sum"],
+  "properties": {
+    "note": {"type": "string"},
+    "ratio": {
+      "type": "object", "additionalProperties": false, "required": ["tolerance_pct", "rounding_half_unit"],
+      "properties": {"tolerance_pct": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+                     "rounding_half_unit": {"type": "number", "minimum": 0, "maximum": 1}, "note": {"type": "string"}}
+    },
+    "jump": {
+      "type": "object", "additionalProperties": false, "required": ["limits"],
+      "properties": {"note": {"type": "string"},
+                     "limits": {"type": "object", "minProperties": 1, "additionalProperties": {
+                       "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}}}}
+    },
+    "province_sum": {
+      "type": "object", "additionalProperties": false, "required": ["tolerance_pct", "min_provinces"],
+      "properties": {"tolerance_pct": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+                     "min_provinces": {"type": "integer", "minimum": 2}, "note": {"type": "string"}}
+    }
+  }
+}
