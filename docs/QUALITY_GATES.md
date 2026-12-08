@@ -29,7 +29,7 @@ Elle etiketlenmiş sabit örneklerle üç denetim ölçülür: konu sınıfland�
 - TEPGE gibi kaynaklar pazarlama yılı ("2022/23"), FAO ve TÜİK hasat yılı ("2022") yazar. Yalnız **yıllık hasat ürünlerinde** (`config/cross_verify.json` → `harvest_year_crops`: buğday, mısır, arpa, pirinç, yulaf, çavdar, pamuk, ayçiçeği, soya, yerfıstığı, şeker pancarı, nohut, mercimek, kuru fasulye) ardışık iki yıllık "YYYY/YY", "YYYY/YYYY" ya da "YYYY-YY" dönemi ilk yıla (hasat yılı) eşlenir: "2023/24" → "2023".
 - Eşlenmeyenler: çok yıllı aralık ("2019-2023"), ardışık olmayan yıllar, ay ya da çeyrek içeren dönem, belirsiz biçim ve izinli listede olmayan ürünler (ör. süt). Bunlar olduğu gibi kalır ve başka dönemle eşleşmez.
 - Eşleme değeri değiştirmez. %1 tolerans ve "farklı yayıncı" kuralı aynıdır; tolerans dışı değer çelişkili olur.
-- FAO ile ulusal kaynak (TÜİK, Bakanlık/TEPGE) uyuşması **aktarım tutarlılığı** olarak etiketlenir (`evidence_kind`). FAO ulusal veriyi yeniden yayımladığı için buna "bağımsız ölçüm" denmez.
+- FAO ile ulusal kaynak (TÜİK, Bakanlık/TEPGE) uyuşması **aktarım tutarlılığı** durumundadır (8 Aralık 2026'dan beri ayrı durum, doğrulanmış sayısına girmez). FAO ulusal veriyi yeniden yayımladığı için buna "bağımsız ölçüm" denmez. Türkiye için bağımsız köken pratikte USDA PSD'dir (tolerans %5).
 
 
 ## TÜİK istatistiksel tabloları (editör indirir)

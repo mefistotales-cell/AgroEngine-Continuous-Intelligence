@@ -101,7 +101,7 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/comparison/store.py`: Türkiye–dünya karşılaştırmalarının sürümlü kalıcı tablosu (`comparisons`): eksik kaydındaki her karşılaştırma değiştiğinde yeni sürüm, geçmiş silinmez; server-sync içinde.
 
-`app/cross_verify.py`: Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer `doğrulandı`, uyuşmayan `çelişkili` (editöre); `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`); yıllık hasat ürünlerinde pazarlama yılı hasat yılına eşlenir, FAO–ulusal kaynak uyuşması "aktarım tutarlılığı" etiketlidir (`docs/QUALITY_GATES.md`).
+`app/cross_verify.py`: Çapraz doğrulama (doğrulama fabrikası A2): en az iki farklı KÖKENDE (config/source_provenance.json; FAO ve Eurostat ulusal kurumdan derler, TEPGE Türkiye'de TÜİK kökenli) uyuşan değer `doğrulandı`, aynı kökenli yayıncıların uyuşması `aktarım tutarlılığı` (doğrulanmış sayısına girmez), uyuşmayan `çelişkili` (editöre); USDA PSD ve Eurostat kayıtları (`open_data_records`) dahil; tolerans varsayılan %1, USDA %5 (config/cross_verify.json), kayda yazılır; tablo her çalışmada yeniden hesaplanır; `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`); yıllık hasat ürünlerinde pazarlama yılı hasat yılına eşlenir, FAO–ulusal kaynak uyuşması "aktarım tutarlılığı" etiketlidir (`docs/QUALITY_GATES.md`).
 
 
 `app/feasibility.py`: Ekonomik fizibilite çalışmaları: senaryo varsayımlarındaki vakalar `economics.analyze` ile çözülüp `feasibility_studies`'e sürümlü; girdiler hazinedeki maliyet verisiyle eşlenir (onaylı = kullanılabilir, aday = onay bekleyen); server-sync içinde.

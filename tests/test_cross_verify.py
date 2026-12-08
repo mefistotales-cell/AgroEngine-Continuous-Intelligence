@@ -21,7 +21,8 @@ def test_two_publishers_agree_after_unit_and_format_normalization():
     facts = [fact("3.482", "https://www.fao.org/a", unit="kg/ha"), fact("348,2", "https://data.tuik.gov.tr/b", unit="kg/da"),
              fact("3.5", "https://x.tarimorman.gov.tr/c", unit="t/ha")]  # 3500: %0,5 fark → uyuşur
     out = cv.verify(facts)
-    assert len(out) == 1 and out[0]["status"] == "doğrulandı"
+    # Üç yayıncı da Türkiye verisinde TÜİK kökenli: uyuşma aktarım tutarlılığıdır, doğrulandı değil.
+    assert len(out) == 1 and out[0]["status"] == "aktarım tutarlılığı" and out[0]["origins"] == ["TÜİK"]
     assert out[0]["publishers"] == ["fao.org", "tarimorman.gov.tr", "tuik.gov.tr"] and Decimal(out[0]["value"]) == Decimal("3482")
 
 
@@ -56,11 +57,12 @@ def test_run_persists_and_target_progress_counts(tmp_path):
         db.execute("INSERT INTO indicator_observations (identity, metric, region, period, payload) VALUES (?,?,?,?,?)",
                    [str(i), p["metric"], p["region"], p["period"], json.dumps(p)])
     db.close()
-    assert cv.run(path) == {"doğrulandı": 1, "çelişkili": 1}
-    assert cv.run(path) == {"doğrulandı": 1, "çelişkili": 1}  # tekrar çalıştırma çoğaltmaz
+    # FAO–TÜİK buğday: aynı köken → aktarım tutarlılığı (doğrulanmış sayısına girmez)
+    assert cv.run(path) == {"doğrulandı": 0, "aktarım tutarlılığı": 1, "çelişkili": 1}
+    assert cv.run(path) == {"doğrulandı": 0, "aktarım tutarlılığı": 1, "çelişkili": 1}  # tekrar çalıştırma çoğaltmaz
     with duckdb.connect(str(path)) as db:
         m = tp.measure(db, date(2026, 12, 8))
-    assert m["metrics"]["verified_records"] == 1 and m["metrics"]["conflicts"] == 1
+    assert m["metrics"]["verified_records"] == 0 and m["metrics"]["conflicts"] == 1 and m["metrics"]["cross_transfer"] == 1
 
 
 CROPS = {"wheat", "maize", "cotton"}
@@ -92,7 +94,7 @@ def test_marketing_year_matches_fao_within_tolerance_as_transfer_consistency():
     facts = [fact_p("7.623,5", "https://www.fao.org/faostat/x", "2023"),
              fact_p("7650", "https://arastirma.tarimorman.gov.tr/tepge/r.pdf", "2023/24")]  # %0,35
     out = cv.verify(facts)
-    assert len(out) == 1 and out[0]["status"] == "doğrulandı" and out[0]["period"] == "2023"
+    assert len(out) == 1 and out[0]["status"] == "aktarım tutarlılığı" and out[0]["period"] == "2023"
     assert out[0]["evidence_kind"] == "aktarım tutarlılığı" and "bağımsız ölçüm" not in out[0]["evidence_kind"]
 
 
@@ -136,14 +138,14 @@ def test_pdf_candidate_values_verified_against_fao_but_not_estimates(tmp_path):
     db.execute(v, [src + "?x", "crop_yield", "wheat", "Türkiye", "2023/24", "310", "uyuşmuyor", "s3", False, "t", "t", "kg/da"])
     out = cv.verify(cv.collect(db))
     db.close()
-    assert [(r["period"], r["status"], r["evidence_kind"]) for r in out] == [("2022", "doğrulandı", "aktarım tutarlılığı")]
+    assert [(r["period"], r["status"], r["evidence_kind"]) for r in out] == [("2022", "aktarım tutarlılığı", "aktarım tutarlılığı")]
 
 
 def test_tuik_table_and_fao_production_transfer_consistency():
     facts = [fact_p("22000000", "https://veriportali.tuik.gov.tr/tr/statistical-themes", "2023", unit="t"),
              fact_p("22000000", "https://www.fao.org/faostat/en/#data/QCL", "2023", unit="t")]
     out = cv.verify(facts)
-    assert out[0]["status"] == "doğrulandı" and out[0]["evidence_kind"] == "aktarım tutarlılığı"
+    assert out[0]["status"] == "aktarım tutarlılığı" and out[0]["evidence_kind"] == "aktarım tutarlılığı"
     assert out[0]["publishers"] == ["fao.org", "tuik.gov.tr"]
 
 
@@ -155,4 +157,65 @@ def test_preview_from_observation_files(tmp_path):
     b.write_text(json.dumps({"observations": [{"metric": "crop_production", "subject": "wheat", "region": "Türkiye", "period": "2023",
                                                "unit": "t", "value": "22000000", "source": "https://www.fao.org/faostat/x"}]}))
     s = cv.preview([str(a), str(b), str(tmp_path / "yok.json")])
-    assert s["doğrulandı"] == 1 and s["aktarım_tutarlılığı"] == 1 and s["by_metric"] == {"crop_production": 1}
+    assert s["doğrulandı"] == 0 and s["aktarım_tutarlılığı"] == 1 and s["by_metric"] == {}
+
+
+# ---- Doğrulama fabrikası A2 (editör kararı, 8 Aralık 2026): köken, tahmin kurumu toleransı, üç sınıf
+USDA = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+
+
+def test_usda_within_five_percent_is_independent_verification_with_tolerance_written():
+    facts = [fact_p("2734", "https://data.tuik.gov.tr/b", "2023"), fact_p("2.85", USDA, "2023/24", unit="(MT/HA)")]  # %4,1
+    out = cv.verify(facts)
+    assert out[0]["status"] == "doğrulandı" and out[0]["evidence_kind"] == "bağımsız kaynak uyumu"
+    assert out[0]["origins"] == ["TÜİK", "USDA FAS (ataşe tahmini)"] and out[0]["tolerance_pct"] == 5.0
+
+
+def test_usda_beyond_tolerance_and_default_one_percent_elsewhere():
+    out = cv.verify([fact_p("2734", "https://data.tuik.gov.tr/b", "2023"), fact_p("2.95", USDA, "2023/24", unit="(MT/HA)")])  # %7,3
+    assert out[0]["status"] == "çelişkili"
+    # USDA olmayan çiftte tolerans %1 kalır
+    assert cv.tolerance_for({"fao.org", "tuik.gov.tr"}, "wheat") == 1 and cv.tolerance_for({"usda.gov", "tuik.gov.tr"}, "wheat") == 5
+
+
+def test_transfer_plus_usda_agreement_counts_as_verified():
+    facts = [fact_p("2734", "https://data.tuik.gov.tr/b", "2023"), fact_p("2734", "https://www.fao.org/x", "2023"),
+             fact_p("2.80", USDA, "2023/24", unit="(MT/HA)")]
+    out = cv.verify(facts)
+    assert out[0]["status"] == "doğrulandı" and set(out[0]["publishers"]) == {"tuik.gov.tr", "fao.org", "usda.gov"}
+
+
+def test_eurostat_turkey_is_compiled_from_tuik_but_eu_total_is_eurostat():
+    assert cv.origin("europa.eu", "Türkiye") == "TÜİK" and cv.origin("europa.eu", "AB-27") == "Eurostat"
+    assert cv.origin("fao.org", "İtalya") == "ISTAT" and cv.origin("usda.gov", "Türkiye") == "USDA FAS (ataşe tahmini)"
+    assert cv.origin("usda.gov", "ABD") == "USDA NASS"
+    # TEPGE'nin başka ülke verisi kendi ölçümü değildir: o ülkenin resmî istatistiği kökenli (FAO ile bağımsız sayılmaz)
+    assert cv.origin("tarimorman.gov.tr", "İtalya") == cv.origin("fao.org", "İtalya")
+    out = cv.verify([fact_p("3000", "https://ec.europa.eu/eurostat/x", "2023"), fact_p("3000", "https://data.tuik.gov.tr/b", "2023")])
+    assert out[0]["status"] == "aktarım tutarlılığı"
+
+
+def test_tepge_table_with_own_survey_source_is_independent_and_noted():
+    unit_n, v = cv._norm("kg/ha", cv._num("2734"))
+    key = ("indicator", "crop_yield", "wheat", "türkiye", "2023", unit_n)
+    tepge = (key, v, "tarimorman.gov.tr", "https://arastirma.tarimorman.gov.tr/tepge/r.pdf", "TEPGE saha anketi")
+    out = cv.verify([fact_p("2734", "https://data.tuik.gov.tr/b", "2023"), tepge])
+    assert out[0]["status"] == "doğrulandı" and out[0]["notes"] == ["tarimorman.gov.tr: köken kayıtta yazılı (TEPGE saha anketi)"]
+
+
+def test_psd_and_eurostat_open_data_records_are_collected(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app.open_data import DDL as ODDL
+    db = duckdb.connect(str(tmp_path / "a.duckdb"))
+    db.execute(ODDL)
+    rows = [("USDA PSD", "psd_alldata", "410000|184|Yield", "wheat", "Türkiye", "2023/24", "Yield", "2.85", "(MT/HA)", USDA, "c", "t"),
+            ("USDA PSD", "psd_alldata", "410000|28|Production", "wheat", "Türkiye", "2023/24", "Production", "21500", "(1000 MT)", USDA, "c", "t"),
+            ("USDA PSD", "psd_alldata", "410000|176|Ending Stocks", "wheat", "Türkiye", "2023/24", "Ending Stocks", "1", "(1000 MT)", USDA, "c", "t"),
+            ("Eurostat", "apro_cpsh1", "C1110|YI_HU_EU", "wheat", "Türkiye", "2023", "YI_HU_EU", "2.73", "t/ha",
+             "https://ec.europa.eu/eurostat/api/x", "c", "t")]
+    db.executemany("INSERT INTO open_data_records VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+    facts = cv.collect(db)
+    db.close()
+    keys = sorted((f[0][1], f[0][4], f[0][5], str(f[1]), f[2]) for f in facts)
+    assert ("crop_yield", "2023", "kg/ha", "2850.00", "usda.gov") in keys and ("crop_production", "2023", "t", "21500000", "usda.gov") in keys
+    assert ("crop_yield", "2023", "kg/ha", "2730.00", "europa.eu") in keys and len(keys) == 3  # stok kalemi alınmaz

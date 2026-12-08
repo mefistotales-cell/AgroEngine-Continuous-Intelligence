@@ -83,7 +83,7 @@ def test_render_separates_cross_verified_and_editor_approved():
     rep = {"day": "2026-12-08", "rule": "r", "status_counts": {"aday": 1, "künye": 0, "doğrulandı": 3, "editör onaylı": 2},
            "metrics": {"cross_verified": 3, "cross_transfer": 2, "conflicts": 1}, "targets": [], "not_measured": []}
     text = tp.render(rep)
-    assert "Doğrulandı (çapraz): 3 (aktarım tutarlılığı: 2;" in text and "Editör onaylı: 2" in text
+    assert "Doğrulandı (bağımsız iki köken): 3" in text and "doğrulanmış sayısına girmez): 2" in text and "Editör onaylı: 2" in text
 
 
 def test_tuik_series_reported_separately_not_verified(tmp_path):
