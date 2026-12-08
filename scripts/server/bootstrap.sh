@@ -264,14 +264,16 @@ probe_tuik() {
   curl -sS -L -A "$ua" --max-time 30 "$base/" -o "$t/index.html" || true
   grep -oE '/assets/[A-Za-z0-9_.-]+\.js' "$t/index.html" | sort -u > "$t/q"
   : > "$t/all.js"
-  for round in 1 2; do
-    for p in $(sort -u "$t/q" | head -80); do
-      [ -f "$t/seen_$(echo "$p" | md5sum | cut -c1-12)" ] && continue
-      touch "$t/seen_$(echo "$p" | md5sum | cut -c1-12)"
+  : > "$t/seen"
+  for _ in 1 2; do
+    sort -u "$t/q" | head -80 > "$t/batch"
+    while read -r p; do
+      grep -qxF "$p" "$t/seen" && continue
+      echo "$p" >> "$t/seen"
       curl -sS -L -A "$ua" --max-time 30 "$base$p" -o "$t/c.js" 2>/dev/null || continue
       cat "$t/c.js" >> "$t/all.js"
       grep -oE 'assets/[A-Za-z0-9_.-]+\.js' "$t/c.js" | sed 's|^|/|' >> "$t/q" || true
-    done
+    done < "$t/batch"
   done
   echo "parça: $(sort -u "$t/q" | wc -l), toplam $(wc -c < "$t/all.js")B"
   grep -oE '"[^" ]{0,100}(/api/|/Api/|api\.|apiUrl|baseURL|baseUrl|/v1/|/v2/)[^" ]{0,100}"' "$t/all.js" | sort -u | head -40 || true
