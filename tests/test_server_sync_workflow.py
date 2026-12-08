@@ -22,6 +22,15 @@ def test_bundle_is_transferred_compressed_and_checked():
     assert "aşıyor" in run and "eksik geldi" in run and "stat -c%s" in run
 
 
+def test_pull_reads_hourly_watch_before_ingest():
+    """Eşitleme, 4 saatlik paketi beklemeden saatlik bekçi dosyasını çeker."""
+    text = WF.read_text(encoding="utf-8")
+    assert "/var/lib/agroengine/watch/github-watch.json" in text
+    assert text.index("watch/github-watch.json") < text.index("apply-watch") < text.index("python -m app.server_sync ingest")
+    assert "StrictHostKeyChecking=yes" in text and "PasswordAuthentication=no" in text
+    assert 'memory-data/archive/research.duckdb)" -le 90000000' in text
+
+
 def test_each_archive_database_is_under_the_size_guard():
     text = WF.read_text(encoding="utf-8")
     assert text.count('memory-data/archive/research.duckdb)" -le 90000000') >= 2

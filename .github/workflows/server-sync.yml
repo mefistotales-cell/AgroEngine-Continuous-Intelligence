@@ -88,11 +88,28 @@ jobs:
           fi
           echo "paket: $(stat -c%s bundle.json) bayt, sıkıştırılmış $(stat -c%s bundle.json.gz) bayt"
           python3 -c 'import json; b=json.load(open("bundle.json")); print({"missing": b.get("missing", False), "runs": len(b.get("runs", [])), "exported_at": b.get("exported_at")})'
+          # Saatlik bekçi dosyası pakete 4 saatte bir kopyalanır. Çekim anında yeniden okunur; hata eşitlemeyi durdurmaz.
+          if ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" \
+              'W=/var/lib/agroengine/watch/github-watch.json; if [ -f "$W" ]; then head -c 1000000 "$W" | gzip -c; else echo "{\"missing\":true}" | gzip -c; fi' \
+              > watch.json.gz; then
+            if [ "$(stat -c%s watch.json.gz)" -gt 1000000 ]; then
+              echo "::warning::Bekçi dosyası çok büyük; paketteki kopya kullanılacak."
+              echo '{"missing":true}' > watch.json
+            elif ! gunzip -c watch.json.gz > watch.json; then
+              echo "::warning::Bekçi dosyası açılamadı; paketteki kopya kullanılacak."
+              echo '{"missing":true}' > watch.json
+            fi
+          else
+            echo "::warning::Saatlik bekçi dosyası okunamadı; paketteki kopya kullanılacak."
+            echo '{"missing":true}' > watch.json
+          fi
       - name: Anahtarı sil
         if: always()
         run: rm -f ~/.ssh/id_deploy
       - name: Hazineye birleştir
         run: |
+          python -m app.server_sync apply-watch bundle.json watch.json || echo "::warning::Bekçi sonucu pakete eklenemedi; paketteki kopya kullanılacak."
           if python3 -c 'import json,sys; sys.exit(0 if json.load(open("bundle.json")).get("missing") else 1)'; then
             echo "::notice::Sunucu henüz paket yazmadı (ilk döngü bekleniyor); birleştirilecek veri yok."; exit 0
           fi

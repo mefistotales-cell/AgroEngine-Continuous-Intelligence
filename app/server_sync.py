@@ -8,6 +8,10 @@ Paket (schema 1): son en çok RUNS_IN_BUNDLE çalışmanın zamanı, durumu, ba�
 karşılığı adayları; sunucu kodu sürümü ve kaynak ölçüsü (bellek, disk, yük). Birleştirme yinelenebilirdir: aynı
 çalışma iki kez gelirse kayıt çoğalmaz; paket kaçırılırsa sonraki paket son 6 çalışmayı yine taşır.
 
+Saatlik bekçi `watch/github-watch.json` dosyasına yazar. Döngü bunu pakete 4 saatte bir kopyalar.
+`server-sync` çekiminde `apply-watch` aynı dosyayı yeniden okur; daha yeni `checked_at` kaydı
+(`kicked`, `kick_errors` ile) `github_schedule` olur.
+
 Tablolar:
   server_runs        çalışma başına tek satır (ts birincil anahtar)
   turkey_candidates  (eksik, adres) başına tek satır; ilk/son görülme. Kanıt değildir; editör inceler.
@@ -91,11 +95,7 @@ def export(state, out, code_version=None):
                                           capture_output=True, text=True, timeout=10).stdout.strip() or None
         except (OSError, subprocess.SubprocessError):
             code_version = None
-    watch = None  # saatlik bekçinin son sonucu (tetikleme ve hataları dahil)
-    try:
-        watch = json.loads((state / "watch" / "github-watch.json").read_text())
-    except (OSError, ValueError):
-        pass
+    watch = read_watch(state / "watch" / "github-watch.json")  # saatlik bekçi; döngü 4 saatte bir kopyalar
     from app import tuik_sdmx
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
               "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
@@ -105,6 +105,41 @@ def export(state, out, code_version=None):
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps(bundle, ensure_ascii=False))
     tmp.replace(out)
+    return bundle
+
+
+def read_watch(path):
+    """Saatlik bekçi dosyası. Yoksa ya da JSON değilse None."""
+    try:
+        data = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return None
+    if isinstance(data, dict) and data.get("missing") and "checked_at" not in data:
+        return None
+    return data
+
+
+def _watch_ok(watch):
+    return (isinstance(watch, dict) and isinstance(watch.get("checked_at"), str) and bool(watch["checked_at"])
+            and not watch.get("missing"))
+
+
+def freshest_watch(embedded, live):
+    """Daha yeni checked_at. Eşitlikte dosya kaydı kalır. Dosya yoksa paketteki kopya."""
+    if _watch_ok(live) and (not _watch_ok(embedded) or str(live["checked_at"]) >= str(embedded.get("checked_at") or "")):
+        return live
+    return embedded
+
+
+def apply_watch(bundle, watch):
+    """Pakete gömülü bekçi kopyasını, çekim anındaki dosya daha yeniyse onunla değiştirir."""
+    if not isinstance(bundle, dict) or bundle.get("missing"):
+        return bundle
+    if not isinstance(watch, dict) or (watch.get("missing") and "checked_at" not in watch):
+        watch = None
+    chosen = freshest_watch(bundle.get("github_watch"), watch)
+    if isinstance(chosen, dict):
+        bundle["github_watch"] = chosen
     return bundle
 
 
@@ -219,12 +254,22 @@ def main(argv=None):
     t = sub.add_parser("attach", help="Kaynak okumada: olası Türkiye karşılıklarını eksiklere ekle")
     t.add_argument("output")
     t.add_argument("--archive", required=True)
+    w = sub.add_parser("apply-watch", help="Çekim anındaki saatlik bekçi dosyasını pakete işle")
+    w.add_argument("bundle")
+    w.add_argument("watch")
     args = a.parse_args(argv)
     if args.cmd == "export":
         b = export(args.state, args.out)
         print(json.dumps({"runs": len(b["runs"]), "out": args.out}))
     elif args.cmd == "ingest":
         ingest(json.loads(Path(args.bundle).read_text()), args.archive, args.status)
+    elif args.cmd == "apply-watch":
+        path = Path(args.bundle)
+        bundle = json.loads(path.read_text())
+        apply_watch(bundle, read_watch(args.watch))
+        path.write_text(json.dumps(bundle, ensure_ascii=False))
+        gw = bundle.get("github_watch") if isinstance(bundle.get("github_watch"), dict) else {}
+        print(json.dumps({"checked_at": gw.get("checked_at")}, ensure_ascii=False))
     else:
         attach(args.output, args.archive)
     return 0
