@@ -287,6 +287,18 @@ except Exception:
     txt = raw.decode("utf-8", "replace")
     rows = re.findall(r'<structure:Dataflow[^>]*id="([^"]+)"[^>]*version="([^"]+)".*?<common:Name xml:lang="tr">([^<]+)', txt, re.S)
 print("akış sayısı:", len(rows))
+for fid in ("DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2", "DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2"):
+    try:
+        rq = urllib.request.Request(f"https://nsiws.tuik.gov.tr/rest/data/{fid}/all?startPeriod=2023",
+                                    headers=dict(ua, Authorization="Bearer " + tok, Accept="application/vnd.sdmx.data+csv;version=2.0"))
+        with urllib.request.urlopen(rq, timeout=120) as r:
+            body = r.read()
+        lines = body.decode("utf-8-sig", "replace").splitlines()
+        print("VERI", fid, r.status, len(body), "B", len(lines), "satır")
+        for ln in lines[:4]:
+            print("  ", ln[:300])
+    except Exception as e:
+        print("VERI hatası", fid, type(e).__name__, getattr(e, "code", ""))
 for r_ in rows:
     if re.search(r"bitki|tarim|tahil|meyve|sebze|hasat|verim|ekil|crop|cereal|field|vegetable|fruit|harvest|yield|plant|"
                  r"sown|pulse|industrial crop|fodder|olive|citrus|milk|sut|cattle|livestock|hayvan|animal",
