@@ -181,7 +181,7 @@ def test_coverage_is_the_a1_target_not_record_count():
             + triplet("50", "100", "500", year="2010"))  # 2015 öncesi: kapsam dışı
     cov = c.summary(c.evaluate(rows))["kapsam"]
     # Mersin 2021 sıçrama işaretli → hücre kapsanmaz; Adana tam
-    assert cov["hücre"] == {"üretimi_olan": 4, "kapsanan": 3, "yüzde": 75.0}
+    assert cov["hücre"] == {"üretimi_olan": 4, "kapsanan": 3, "yüzde": 75.0, "alan_ve_üretimle": 0}
     assert cov["il"]["tam_kapsanan"] == 1 and cov["il_başına"] == {"Adana": 100.0, "Mersin": 50.0}
     assert cov["ürün_başına"] == {"buğday": 75.0} and cov["ürün"]["tam_kapsanan"] == 0 and cov["ürün"]["toplam"] == 23
     assert cov["il"]["yüzde_81"] == round(100 / 81, 1)
@@ -400,3 +400,19 @@ def test_legacy_table_moves_out_and_research_file_shrinks(tmp_path):
     with duckdb.connect(str(c.consistency_file(path)), read_only=True) as db:
         assert db.execute("SELECT count(*) FROM consistency_checks").fetchone()[0] == 0
         assert db.execute("SELECT n FROM consistency_counts WHERE status = ?", [c.UNTESTED]).fetchone()[0] == 4000
+
+
+def test_vegetables_without_yield_are_covered_by_area_and_production():
+    """Editör kararı (8 Aralık 2026): verimi yayımlanmayan sebzede alan ve üretim yeterli; tahıl üçlüsü yine gerekir."""
+    tomato = dict(code="01.13.34.00.00", name="Domates (Sofralık)", product="tomato")
+    rows = [rec("crop_production", "5000", "Ton", "2020", **tomato), rec("harvested_area", "1000", "Dekar", "2020", **tomato),
+            rec("crop_production", "5000", "Ton", "2021", **tomato),  # alan yok → kapsanmaz
+            rec("crop_production", "325", "Ton", "2020"), rec("harvested_area", "1000", "Dekar", "2020")]  # buğday, verim yok
+    cov = c.summary(c.evaluate(rows))["kapsam"]
+    assert cov["hücre"] == {"üretimi_olan": 3, "kapsanan": 1, "yüzde": 33.3, "alan_ve_üretimle": 1}
+    assert cov["ürün_başına"] == {"buğday": 0.0, "domates": 50.0}
+
+
+def test_area_production_groups_are_coverage_groups():
+    cov = c.rules()["coverage"]
+    assert set(cov["area_production_groups"]) <= set(cov["products"])

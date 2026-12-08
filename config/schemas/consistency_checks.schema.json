@@ -163,6 +163,17 @@
               "pattern": "^[a-z_]+$"
             }
           }
+        },
+        "area_production_groups": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "area_production_note": {
+          "type": "string"
         }
       }
     }
