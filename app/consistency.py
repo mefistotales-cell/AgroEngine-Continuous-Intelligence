@@ -280,12 +280,14 @@ def evaluate(records, cfg=None, national=None):
 def coverage(results, cfg=None):
     """A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026): 81 il × 23 ürün (onaylı liste) × yıllar. Hücre (il, ürün, yıl) kapsandı:
     ürünün en az bir alt kaleminde üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da
-    sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez."""
+    sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez. area_production_groups gruplarında (verim
+    yayımlanmayan sebzeler) üretim ve alan birlikte yeterlidir."""
     cfg = cfg or rules()
     cov = cfg["coverage"]
     lo, hi = cov["years"]
     group_of = {p: g for g, ps in cov["products"].items() for p in ps}
-    cells = defaultdict(lambda: {"grown": False, "bad": False, "ok_codes": defaultdict(set)})
+    pair_groups = set(cov.get("area_production_groups", []))
+    cells = defaultdict(lambda: {"grown": False, "bad": False, "ok_codes": defaultdict(set), "pair": set()})
     for r in results:
         g = group_of.get(r.get("product") or "")
         try:
@@ -299,11 +301,19 @@ def coverage(results, cfg=None):
             cell["grown"] = True
         if r["status"] in REVIEW:
             cell["bad"] = True
+        metric = r["metric"] if r["metric"] in ("crop_production", "crop_yield") else "alan"
         if r["status"] == OK and r["metric"] in ("crop_production", "crop_yield", "harvested_area", "bearing_trees", "orchard_area", "sown_area"):
-            cell["ok_codes"][r["product_code"]].add(r["metric"] if r["metric"] in ("crop_production", "crop_yield") else "alan")
+            cell["ok_codes"][r["product_code"]].add(metric)
+        # Verimi yayımlanmayan ürünler (editör kararı 8 Aralık 2026: sebzede alan ve üretim yeterli): üçlü kurulamadığı için
+        # satırlar 'test edilemedi' kalır; bu gruplarda üretim ve alan birlikte varsa hücre kapsanır.
+        if g in pair_groups and r["status"] in (OK, UNTESTED) and r["metric"] in (
+                "crop_production", "harvested_area", "sown_area", "orchard_area", "bearing_trees"):
+            cell["pair"].add(metric)
     full = {"alan", "crop_production", "crop_yield"}
     grown = {k: v for k, v in cells.items() if v["grown"]}
-    ok = {k for k, v in grown.items() if not v["bad"] and any(m >= full for m in v["ok_codes"].values())}
+    ok = {k for k, v in grown.items() if not v["bad"] and (
+        any(m >= full for m in v["ok_codes"].values()) or {"alan", "crop_production"} <= v["pair"])}
+    pair_only = sum(1 for k in ok if not any(m >= full for m in grown[k]["ok_codes"].values()))
     by_prov, by_prod = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
     for k in grown:
         for d, key in ((by_prov, k[0]), (by_prod, k[1])):
@@ -318,7 +328,8 @@ def coverage(results, cfg=None):
         return sum(1 for total, covered in pairs.values() if total and covered / total >= min_share)
     return {"yıllar": f"{lo}–{hi}", "ürün_listesi": cov.get("products_status", ""),
             "hücre": {"üretimi_olan": len(grown), "kapsanan": len(ok),
-                      "yüzde": round(100 * len(ok) / len(grown), 1) if grown else 0.0},
+                      "yüzde": round(100 * len(ok) / len(grown), 1) if grown else 0.0,
+                      "alan_ve_üretimle": pair_only},
             "il": {"verisi_olan": len(by_prov), "tam_kapsanan": full_prov, "yüzde_81": round(100 * full_prov / n_prov, 1)},
             "ürün": {"verisi_olan": len(by_prod), "tam_kapsanan": full_prod, "toplam": n_prod, "yüzde": round(100 * full_prod / n_prod, 1)},
             "eşik": {"oran": min_share, "il": share(by_prov), "ürün": share(by_prod)},
@@ -877,6 +888,8 @@ def _issue_lines(results, s, cfg, grouped):
             + threshold_clause((s["kapsam"].get("eşik") or {}).get("oran"),
                                (s["kapsam"].get("eşik") or {}).get("il"),
                                (s["kapsam"].get("eşik") or {}).get("ürün"))
+            + (f"Bunun {s['kapsam']['hücre']['alan_ve_üretimle']} hücresi verimi yayımlanmayan sebzelerde alan ve üretimle "
+               "kapsandı (editör kararı; türetme testi uygulanamaz). " if s["kapsam"]["hücre"].get("alan_ve_üretimle") else "")
             + "Kayıt sayısı bilgi amaçlıdır, hedef kapsamdır.",
             "**Dürüst not:** MEDAS verimi üretim/alan bölümünden türetilir; verim testi bağımsız doğrulama değildir, yalnızca "
             "aktarım ve birim hatasını (dekar–hektar, ton–kg, yuvarlama) yakalar. Anlamlı iç test, 81 il verisiyle il toplamı ≈ "
