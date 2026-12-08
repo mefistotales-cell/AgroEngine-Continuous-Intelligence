@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cause_sources.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "checked", "publish_enabled", "rules", "sources"],
+  "properties": {
+    "note": {"type": "string", "minLength": 40},
+    "checked": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+    "publish_enabled": {"const": false},
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ai_writes_causes",
+        "quote_max_chars",
+        "explained_confidence",
+        "news_max_confidence",
+        "no_source_sentence",
+        "data_definition_always_candidate",
+        "climate_summary_origins",
+        "copernicus_account",
+        "cimer_send",
+        "publish_enabled"
+      ],
+      "properties": {
+        "ai_writes_causes": {"const": false},
+        "quote_max_chars": {"const": 400},
+        "explained_confidence": {"const": ["G3", "G4"]},
+        "news_max_confidence": {"const": "G1"},
+        "no_source_sentence": {"const": "neden bilinmiyor"},
+        "data_definition_always_candidate": {"const": true},
+        "climate_summary_origins": {"const": ["mgm", "nasa"]},
+        "copernicus_account": {"const": false},
+        "cimer_send": {"const": false},
+        "publish_enabled": {"const": false}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "url",
+          "category",
+          "format",
+          "year_coverage",
+          "province_level",
+          "license_note",
+          "publisher",
+          "publisher_id",
+          "origin_id",
+          "same_origin_as",
+          "primary",
+          "news",
+          "document",
+          "confidence_ceiling",
+          "uses",
+          "probe",
+          "access_note",
+          "in_repo",
+          "doc_date",
+          "note"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "name": {"type": "string", "minLength": 3},
+          "url": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^https://"}]},
+          "category": {"enum": ["iklim", "ekonomi", "bilimsel", "veri_tanim"]},
+          "format": {"enum": ["pdf", "html", "api", "arama", "yok"]},
+          "year_coverage": {"type": "string", "minLength": 2},
+          "province_level": {"type": "string", "minLength": 2},
+          "license_note": {
+            "anyOf": [
+              {"const": "doğrulanmadı"},
+              {"type": "string", "pattern": "^okundu: .{8,}"}
+            ]
+          },
+          "publisher": {"type": "string", "minLength": 2},
+          "publisher_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "origin_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "same_origin_as": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+          },
+          "primary": {"type": "boolean"},
+          "news": {"type": "boolean"},
+          "document": {"type": "boolean"},
+          "confidence_ceiling": {"enum": ["G0", "G1", "G2"]},
+          "uses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": ["atif", "iklim_ozet", "arama", "hesap_yok", "kullanilmaz", "gonderilmez", "adres_yok"]
+            }
+          },
+          "probe": {"type": "boolean"},
+          "access_note": {"type": "string", "minLength": 8},
+          "in_repo": {"type": "string", "minLength": 2},
+          "doc_date": {
+            "anyOf": [
+              {"type": "null"},
+              {"type": "string", "pattern": "^20\\d\\d(-\\d\\d(-\\d\\d)?)?$"}
+            ]
+          },
+          "note": {"type": "string", "minLength": 20}
+        }
+      }
+    }
+  }
+}
