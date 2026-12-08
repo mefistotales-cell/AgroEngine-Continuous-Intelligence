@@ -241,15 +241,23 @@ def _factory(db, names, m, today):
     m["a1_review"] = {}
     m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
     m["a1_coverage"] = None
+    m["a1_jump_groups"] = None
     if "consistency_checks" in names:
         m["a1_consistent_records"] = db.execute("SELECT count(*) FROM consistency_checks WHERE status = 'eşleşti ve tutarlı'").fetchone()[0]
         m["a1_review"] = dict(db.execute("SELECT status, count(*) FROM consistency_checks WHERE status IN "
                                          "('tutarlılık testinden kaldı', 'sıçrama işaretli') GROUP BY status ORDER BY status").fetchall())
+        rows = cov = None
         try:
             from app import consistency
-            cov = consistency.coverage(consistency.stored(db))
+            rows = consistency.stored(db)
+            cov = consistency.coverage(rows)
         except (ImportError, AttributeError, KeyError):
             cov = None  # A1 modülü (#164) henüz yoksa ölçülmez
+        if rows is not None:
+            try:
+                m["a1_jump_groups"] = consistency.group_jumps(rows)["groups"]
+            except (AttributeError, KeyError, TypeError):
+                pass
         if cov:
             m["a1_coverage"] = cov
             m["a1_cell_coverage_pct"] = cov["hücre"]["yüzde"]
@@ -333,6 +341,21 @@ def record(archive, out=None, today=None):
     return rep
 
 
+def _a1_review_text(metrics):
+    """Editör incelemesi satırı. Sıçrama varsa grup sayısı da yazılır (sıçrama işaretli N, M grupta)."""
+    review = metrics.get("a1_review") or {}
+    parts = []
+    if "tutarlılık testinden kaldı" in review:
+        parts.append(f"tutarlılık testinden kaldı {review['tutarlılık testinden kaldı']}")
+    if "sıçrama işaretli" in review:
+        n = review["sıçrama işaretli"]
+        groups = metrics.get("a1_jump_groups")
+        parts.append(f"sıçrama işaretli {n}, {groups} grupta" if groups is not None else f"sıçrama işaretli {n}")
+    known = {"tutarlılık testinden kaldı", "sıçrama işaretli"}
+    parts += [f"{k} {v}" for k, v in review.items() if k not in known]
+    return ", ".join(parts) or "yok"
+
+
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
@@ -348,7 +371,7 @@ def render(rep):
              f"- Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): "
              f"{rep['metrics'].get('cross_transfer', 0)}",
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
-             + (", ".join(f"{k} {v}" for k, v in (rep['metrics'].get('a1_review') or {}).items()) or "yok"),
+             + _a1_review_text(rep["metrics"]),
              f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
              f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak)", "",
              f"Doğrulandı (çapraz, eski ölçü; A2 ile aynı): {rep['metrics'].get('cross_verified', 0)}",

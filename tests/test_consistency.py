@@ -155,3 +155,123 @@ def test_national_province_sum_with_definition_groups():
     nat[0]["value"] = "130"  # yalnız yağlık toplamı: tanım farkı yakalanır
     out = c.evaluate(rows, cfg, national=nat)
     assert {r["status"] for r in out} == {c.FAILED} and "TÜİK Türkiye 130" in out[0]["reason"]
+
+
+def jump(province, year="2008", product="wheat", name="Buğday", metric="crop_yield", unit="Kg/Dekar",
+         prev="100", value="40", code="01"):
+    from decimal import Decimal
+    ratio = Decimal(str(value)) / Decimal(str(prev))
+    return {"source": "TÜİK MEDAS", "province": province, "product_code": code, "product_name": name, "product": product,
+            "year": str(year), "metric": metric, "unit": unit, "value": str(value), "status": c.JUMP, "tests": ["türetme"],
+            "reason": f"yıldan yıla oran {ratio:.2f} ({prev} → {value}); izin aralığı 0.5–2.0",
+            "key": f"TÜİK MEDAS|{province}|{code}|{year}|{metric}|{unit}"}
+
+
+PROVINCES = ["Adana", "Ankara", "Antalya", "Aydın", "Balıkesir", "Bursa", "Denizli", "Edirne", "Erzurum", "Eskişehir",
+             "Gaziantep", "Hatay"]
+
+
+def test_widespread_jump_is_one_line_without_an_event_name():
+    rows = [jump(p) for p in PROVINCES]
+    grouped = c.group_jumps(rows)
+    assert grouped["jumps"] == 12 and grouped["groups"] == 1 and grouped["individual"] == []
+    group = grouped["widespread"][0]
+    assert group["province_count"] == 12 and group["direction"] == "düşüş" and f"{group['median']:.2f}" == "0.40"
+    assert group["examples"] == ["Adana", "Ankara", "Antalya"] and group["row_count"] == 12
+    named = [jump(p, product="barley", name="Arpa (Diğer)" if i % 2 == 0 else "Arpa (Biralık)") for i, p in enumerate(PROVINCES)]
+    named_body, _ = c.render(named)
+    assert "Arpa (Diğer)" in named_body and "Arpa (Biralık)" in named_body and "(barley)" in named_body
+    body, needed = c.render(rows)
+    assert needed and "aynı yıl 12 ilde" in body and "oran 0.40" in body and "Buğday (wheat)" in body
+    assert "verim (crop_yield)" in body and "düşüş" in body and f"`doğru: grup:{group['id']}`" in body
+    assert "Hatay" not in body and "kurak" not in body.lower()
+    assert "`doğru: <anahtar>`" in body and "doğru: grup:<kimlik>" in body
+    report = c.render_report(rows)
+    assert "Hatay" in report and all(row["key"] in report for row in rows)
+    assert sum(g["row_count"] for g in grouped["widespread"] + grouped["individual"]) == grouped["jumps"]
+
+
+def test_below_threshold_stays_province_product_summary():
+    rows = [jump(p) for p in PROVINCES[:9]]
+    grouped = c.group_jumps(rows)
+    assert grouped["widespread"] == [] and grouped["groups"] == 9 and all(g["year_count"] == 1 for g in grouped["individual"])
+    # Eşik config'de yoksa da varsayılan 10'dur
+    assert c.group_jumps([jump(f"P{i:02d}") for i in range(10)], {"jump": {}})["groups"] == 1
+    assert c.rules()["jump"]["group_min_provinces"] == 10
+
+
+def test_direction_splits_and_province_median_is_not_row_median():
+    downs = [jump(p, value="40") for p in PROVINCES]
+    ups = [jump(p, value="400") for p in PROVINCES[:3]]  # oran 4.00, artış
+    grouped = c.group_jumps(downs + ups)
+    assert len(grouped["widespread"]) == 1 and grouped["widespread"][0]["direction"] == "düşüş"
+    assert grouped["widespread"][0]["province_count"] == 12 and len(grouped["individual"]) == 3
+    cfg = {"jump": {"group_min_provinces": 2, "example_provinces": 2}}
+    rows = [jump("Adana", value="20"), jump("Adana", value="40", code="02"), jump("Bursa", value="80")]
+    group = c.group_jumps(rows, cfg)["widespread"][0]
+    assert group["province_count"] == 2 and group["row_count"] == 3 and f"{group['median']:.2f}" == "0.55"
+    body, _ = c.render(downs + ups)
+    assert "aynı yıl 12 ilde" in body and "aynı yıl 3 ilde" not in body and "düşüş" in body
+
+
+def test_individual_summary_counts_years_and_largest_deviation():
+    rows = [jump("Adana", year="2019", value="40"), jump("Adana", year="2021", value="20"),
+            jump("Adana", year="2021", value="50", metric="crop_production", unit="Ton", code="09")]
+    group = c.group_jumps(rows)["individual"][0]
+    assert group["year_count"] == 2 and group["extreme"].startswith("2021") and "oran 0.20" in group["extreme"]
+    bare = jump("Mersin")
+    bare["reason"] = "metin yok"
+    assert c.group_jumps([bare])["individual"][0]["extreme"] == "oran okunamadı"
+    # Aynı il, ürün, yıl ve oranda iki satır: karşılaştırma satır sözlüğüne düşmez
+    tied = c.group_jumps([jump("Adana", code="01"), jump("Adana", code="02")])["individual"][0]
+    assert tied["row_count"] == 2 and "oran 0.40" in tied["extreme"]
+    flat = jump("Mersin", value="100")  # oran 1.00: yaygın sayıma girmez
+    many = [jump(f"P{i:02d}") for i in range(10)] + [flat]
+    grouped = c.group_jumps(many, {"jump": {}})
+    assert grouped["widespread"][0]["row_count"] == 10
+    assert any(g["extreme"] == "oran okunamadı" for g in grouped["individual"])
+
+
+def test_turkey_row_does_not_count_as_a_province():
+    rows = [jump(p) for p in PROVINCES[:9]] + [jump("Türkiye")]
+    assert c.group_jumps(rows)["widespread"] == []
+    rows = [jump(p) for p in PROVINCES[:10]] + [jump("Türkiye")]
+    group = c.group_jumps(rows)["widespread"][0]
+    assert group["province_count"] == 10 and "Türkiye" not in group["provinces"]
+
+
+def test_group_decision_expands_to_member_keys_and_row_key_stays():
+    rows = [jump(p) for p in PROVINCES]
+    grouped = c.group_jumps(rows)
+    gid = grouped["widespread"][0]["id"]
+    opened = c.parse_decision(f"doğru: grup:{gid}", grouped["index"])
+    assert opened["verdict"] == "doğru" and opened["keys"] == grouped["widespread"][0]["keys"]
+    one = opened["keys"][0]
+    assert c.parse_decision(f"doğru: {one}", grouped["index"])["keys"] == [one]
+    single = c.parse_decision(f"hatalı: `{one}` birim şüphesi", grouped["index"])
+    assert single["keys"] == [one] and single["reason"] == "birim şüphesi" and single["verdict"] == "hatalı"
+    assert c.parse_decision("doğru: grup:yok-boyle-grup", grouped["index"])["keys"] == []
+    assert c.parse_decision("olur", grouped["index"]) is None
+    # Aynı kısa ada düşen iki ürün kimliği çakışmasın
+    twin = [jump(p, product="a/b", name="Bir") for p in ("Adana", "Ankara")]
+    twin += [jump(p, product="a b", name="İki") for p in ("Adana", "Ankara")]
+    ids = [g["id"] for g in c.group_jumps(twin, {"jump": {"group_min_provinces": 2}})["widespread"]]
+    assert len(ids) == 2 and len(set(ids)) == 2 and any(i.endswith("_2") for i in ids)
+
+
+def test_issue_body_stays_under_github_limit_and_grouping_is_fast():
+    import time
+    rows = [jump(f"Il{p:02d}", year=2000 + year, product=f"urun{product}", name=f"Ürün {product}", code=f"c{product}")
+            for product in range(20) for year in range(15) for p in range(12)]
+    rows += [jump("Tek", year=2000 + i, product=f"tek{i}", name=f"Tek {i}", code=f"t{i}") for i in range(800)]
+    started = time.perf_counter()
+    grouped = c.group_jumps(rows)
+    assert time.perf_counter() - started < 1.5
+    assert grouped["jumps"] == len(rows)
+    assert sum(g["row_count"] for g in grouped["widespread"] + grouped["individual"]) == grouped["jumps"]
+    body, needed = c.render(rows)
+    assert needed and len(body) < 65536 and len(body) <= c.GITHUB_BODY_MAX
+    assert "consistency_checks" in body and "--review RAPOR.md" in body
+    assert f"sıçrama işaretli {grouped['jumps']}, {grouped['groups']} grupta" in body
+    short, _ = c.render(rows, body_limit=8000)
+    assert len(short) <= 8000 and "Kısaltma" in short and "tam raporda" in short
