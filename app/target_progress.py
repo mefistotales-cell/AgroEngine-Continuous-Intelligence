@@ -128,6 +128,12 @@ def measure(db, today=None):
     else:
         m["cost_products"] = m["cost_provinces"] = 0
 
+    # Türkiye–dünya karşılaştırmaları (app/comparison/store.py): en son sürümü aşılmamış olan benzersiz karşılaştırma
+    m["comparisons"] = 0
+    if "comparisons" in names:
+        m["comparisons"] = db.execute(
+            "SELECT count(*) FROM (SELECT id, status, row_number() OVER (PARTITION BY id ORDER BY recorded_at DESC, digest) rn "
+            "FROM comparisons) WHERE rn = 1 AND status <> 'superseded'").fetchone()[0]
     if "turkey_candidates" in names:
         by_table["turkey_candidates"] = {"aday": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
 

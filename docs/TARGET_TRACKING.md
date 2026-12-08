@@ -17,8 +17,10 @@
 
 Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber kayıtları hedefe sayılmaz; ayrı raporlanır.
 
-**Metrikler:** doğrulanmış kayıt, aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı.
+**Metrikler:** doğrulanmış kayıt, Türkiye–dünya karşılaştırması (`comparisons` tablosu, aşılmamış benzersiz kayıt), aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı.
 
 **Hız:** Sayısal hedeflerde başlangıçtan (7 Aralık 2026) kilometre taşına doğrusal beklenen değer hesaplanır; altındaysa "geride". Hedefler ilk 30 günlük ölçümle editör kararıyla gözden geçirilir; gerekçesiz değiştirilmez.
 
-**Ölçülmeyenler** (`not_measured`, gerekçesiyle): karşılaştırma sayısı, çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde), örneklem doğruluğu. Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde), örneklem doğruluğu. Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+
+**Karşılaştırma tablosu (`app/comparison/store.py`):** Kaynak okuma eksik kaydını (`gaps-registry.json`) her çalışmada yeniden yazdığı için geçmiş durumlar kayboluyordu. Her karşılaştırma artık `comparisons` tablosunda sürümlü tutulur: değerler, durum, güven, kanıt değişirse yeni sürüm eklenir, eskisi silinmez. Yalnızca son görülme tarihi ve olası Türkiye karşılıkları değiştiğinde yeni sürüm açılmaz. `server-sync` içinde çalışır.
