@@ -8,15 +8,15 @@ Durumlara göre kayıtlar: aday 8863, künye 87, doğrulandı 68, editör onayl�
 
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 66 — toleranslar %: varsayılan 1, usda.gov 5
-- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %45.3, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 0, ürün 8. Kayıt sayısı (bilgi, hedef değil): 128084
+- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %64.7, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 0, ürün 9. Kayıt sayısı (bilgi, hedef değil): 261223
 - Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
-- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 10104, 3519 grupta
-- A1 test edilemedi (sayılmaz): 244244
+- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 13177, 3775 grupta
+- A1 test edilemedi (sayılmaz): 230647
 **B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak 7 (haftalık kalite hedefi 10–20 sağlam taslak)
 
 Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 66
 Editör onaylı: 23
-Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): Adana 9222, Adıyaman 4641, Afyonkarahisar 6530, Aksaray 4701, Amasya 5460, Ankara 6769, Antalya 7551, Ardahan 1363, Artvin 3707, Aydın 6899, Ağrı 2140, Balıkesir 7798, Bartın 4349, Batman 2867, Bayburt 2409, Bilecik 5174, Bingöl 2820, Bitlis 2976, Bolu 3414, Burdur 6568, Bursa 7293, Denizli 7218, Diyarbakır 4941, Düzce 3597, Edirne 5190, Elazığ 4594, Erzincan 3896, Erzurum 4137, Eskişehir 6429, Gaziantep 4169, Giresun 3924, Gümüşhane 3004, Hakkari 3239, Hatay 9276, Isparta 6129, Iğdır 2569, Kahramanmaraş 5874, Karabük 4283, Karaman 5118, Kars 1793, Kastamonu 5365, Kayseri 4635, Kilis 3170, Kocaeli 4849, Konya 6712, Kütahya 7160, Kırklareli 4930, Kırıkkale 3701, Kırşehir 4542, Malatya 4286, Manisa 7291, Mardin 3875, Mersin 8850, Muğla 8011, Muş 2671, Nevşehir 4650, Niğde 4077, Ordu 3988, Osmaniye 4617, Rize 2400, Sakarya 4964, Samsun 6266, Siirt 2799, Sinop 4934, Sivas 4152, Tekirdağ 5792, Tokat 5884, Trabzon 3297, Tunceli 2616, Uşak 6701, Van 2628, Yalova 3680, Yozgat 4518, Zonguldak 3714, Çanakkale 6391, Çankırı 4134, Çorum 6111, İstanbul 5089, İzmir 7086, Şanlıurfa 4573, Şırnak 3492
+Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): Adana 9222, Adıyaman 6534, Afyonkarahisar 8681, Aksaray 6153, Amasya 7212, Ankara 8991, Antalya 10899, Ardahan 1891, Artvin 6086, Aydın 9799, Ağrı 2718, Balıkesir 10468, Bartın 6116, Batman 4259, Bayburt 2889, Bilecik 7025, Bingöl 3933, Bitlis 4521, Bolu 4707, Burdur 9220, Bursa 9824, Denizli 9738, Diyarbakır 6642, Düzce 5301, Edirne 6795, Elazığ 6352, Erzincan 5486, Erzurum 5709, Eskişehir 8448, Gaziantep 6017, Giresun 6177, Gümüşhane 4264, Hakkari 4850, Hatay 9276, Isparta 8439, Iğdır 3475, Kahramanmaraş 8238, Karabük 5951, Karaman 7050, Kars 2303, Kastamonu 7375, Kayseri 6162, Kilis 4721, Kocaeli 6748, Konya 8728, Kütahya 9434, Kırklareli 6742, Kırıkkale 5075, Kırşehir 6144, Malatya 6140, Manisa 9589, Mardin 5627, Mersin 8850, Muğla 11380, Muş 3592, Nevşehir 6285, Niğde 5538, Ordu 6013, Osmaniye 7019, Rize 4527, Sakarya 6773, Samsun 8240, Siirt 3813, Sinop 6824, Sivas 5595, Tekirdağ 7769, Tokat 7807, Trabzon 5484, Tunceli 3828, Uşak 8920, Van 3795, Yalova 5462, Yozgat 5844, Zonguldak 5322, Çanakkale 8713, Çankırı 5502, Çorum 8127, İstanbul 7150, İzmir 9924, Şanlıurfa 6379, Şırnak 5049
 TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 169335, dairy 86, input_price_index 5427, labor_wage 844, producer_price 2746
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
@@ -25,7 +25,7 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
 | A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 10 | yolunda |
-| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 45.3 | 100 (2027-01-07) | — | geride |
+| A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 64.7 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
