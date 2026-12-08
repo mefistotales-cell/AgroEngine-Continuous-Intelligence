@@ -14,7 +14,15 @@ Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik pla
 | Belge ve maliyet | GitHub Actions (`pdf-tables.yml`, 3 günde bir) | Docling ile PDF tabloları; TEPGE, il müdürlükleri, DergiPark, USK, USDA ERS maliyet keşfi (aday). |
 | Sağlık ve yedek | `health-check.yml`, `backup.yml` | Kesinti uyarısı; haftalık şifreli yedek ve geri yükleme denemesi. |
 
-**Kanıt sözleşmesi** (`docs/EVIDENCE_CONTRACT.md`): her kayıt kaynaklıdır ve durumu ayrıdır: varsayım / aday / künye / doğrulandı / editör onaylı. Doğrulama: iki farklı yayıncıda uyuşma (`app/cross_verify.py`), PDF tablosuyla eşleşme ya da editör kararı. Hedeflere yalnızca doğrulanmış kayıtlar sayılır (`docs/TARGET_TRACKING.md`).
+**Kanıt sözleşmesi** (`docs/EVIDENCE_CONTRACT.md`): her kayıt kaynaklıdır ve durumu ayrı tutulur. Durumlar **zayıftan güçlüye**:
+
+1. **varsayım**: editörün kaynaklı ama ölçülmemiş kabulü (ör. senaryo oranı).
+2. **aday**: kaynaktan otomatik çıkarılmış, henüz doğrulanmamış değer.
+3. **künye**: yayımlanmış bilimsel çalışmanın kaydı; çalışmanın varlığı belli, bulgusu bu sistemce doğrulanmamış.
+4. **doğrulandı**: iki farklı yayıncıda uyuşma (`app/cross_verify.py`) ya da PDF tablosuyla eşleşme.
+5. **editör onaylı**: editörün açık kararı.
+
+Hedeflere yalnızca 4 ve 5 sayılır (`docs/TARGET_TRACKING.md`).
 
 ## Durum (Aralık 2026)
 
@@ -25,7 +33,7 @@ Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik pla
 ## Geliştirme
 
 - Her görev ayrı dalda (`ai/<ajan>/<görev>`), yalnızca PR ile; `lint`, `tests`, `intake` yeşil olmadan birleştirme yok (`AGENTS.md`, `docs/BRANCHING.md`).
-- Testler: `python -m pytest -q` (DuckDB gerektiren testler CI'da çalışır).
+- Testler: `pip install -r requirements.txt` ardından `python -m pytest -q`; tüm testler yerelde de çalışır, CI aynı testleri koşar.
 - Gizli anahtarlar depoya konmaz; GitHub Secrets kullanılır. Ücretli servis editör onayı olmadan açılmaz (`docs/ZERO_SPEND.md`).
 
 ## Site
@@ -34,6 +42,6 @@ Canlı yayın deposu `mefistotales-cell/tarimdapusula-brecete` bağımsızdır; 
 
 ## Lisans
 
-Tüm hakları saklıdır (`LICENSE`): depo incelenmek üzere açıktır, izinsiz kullanılamaz. Hazinedeki üçüncü taraf veriler kendi kaynaklarının koşullarına tabidir.
+Tüm hakları saklıdır (`LICENSE`): depo incelenmek üzere açıktır, izinsiz kullanılamaz. Hazinedeki üçüncü taraf veriler kendi kaynaklarının koşullarına tabidir; kaynak gösterme biçimi `LICENSE` içindeki "Kaynak gösterme" bölümündedir (FAOSTAT: CC BY 4.0).
 
 Eski sürüm belgeleri (V7): [`docs/archive/`](docs/archive/).
