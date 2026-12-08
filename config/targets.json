@@ -148,6 +148,15 @@
       "targets": {
         "2027-01-07": 98
       }
+    },
+    {
+      "id": "feasibility_studies",
+      "name": "Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler)",
+      "kind": "count",
+      "targets": {
+        "2027-06-07": 25,
+        "2027-12-07": 100
+      }
     }
   ],
   "not_measured": [
@@ -155,11 +164,6 @@
       "id": "solutions",
       "name": "Uygulanabilir çözüm önerisi",
       "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
-    },
-    {
-      "id": "feasibility",
-      "name": "Ekonomik fizibilite çalışması",
-      "reason": "Fizibilite kaydı türü henüz yok."
     },
     {
       "id": "backup_success",

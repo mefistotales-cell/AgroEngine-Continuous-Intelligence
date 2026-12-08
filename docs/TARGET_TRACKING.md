@@ -24,8 +24,10 @@ Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber 
 
 **Hız:** Sayısal hedeflerde başlangıçtan (7 Aralık 2026) kilometre taşına doğrusal beklenen değer hesaplanır; altındaysa "geride". Hedefler ilk 30 günlük ölçümle editör kararıyla gözden geçirilir; gerekçesiz değiştirilmez.
 
-**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, fizibilite, yedekleme başarısı (sağlık kontrolünde). Gerçekleşmeyen hedef tamamlanmış gösterilmez.
+**Ölçülmeyenler** (`not_measured`, gerekçesiyle): çözüm önerisi, yedekleme başarısı (sağlık kontrolünde). Gerçekleşmeyen hedef tamamlanmış gösterilmez.
 
 **Karşılaştırma tablosu (`app/comparison/store.py`):** Kaynak okuma eksik kaydını (`gaps-registry.json`) her çalışmada yeniden yazdığı için geçmiş durumlar kayboluyordu. Her karşılaştırma artık `comparisons` tablosunda sürümlü tutulur: değerler, durum, güven, kanıt değişirse yeni sürüm eklenir, eskisi silinmez. Yalnızca son görülme tarihi ve olası Türkiye karşılıkları değiştiğinde yeni sürüm açılmaz. `server-sync` içinde çalışır.
 
 **Editör örneklem denetimi (`app/sample_audit.py`):** Her ISO haftası hazineden tabakalı, haftaya bağlı belirlenimci 20 kayıt seçilir (çapraz doğrulanmış değer, PDF doğrulaması, maliyet adayı, bilimsel künye, Türkiye–dünya karşılaştırması). `ornekleme-denetimi` etiketli bir issue açılır: her kayıt için iddia, kaynak bağlantısı, **Doğru / Yanlış** kutuları. Editör işaretleyip kapatınca kararlar `audit_results` tablosuna yazılır. Doğruluk = doğru / (doğru + yanlış); boş ya da iki kutusu işaretli kayıt sayılmaz. Hedef ≥ %98. `server-sync` içinde çalışır; issue yazma dışında dışarıya yazmaz.
+
+**Fizibilite çalışmaları (`app/feasibility.py`):** `config/scenario_assumptions.json`'daki her ekonomik vaka `app/economics.py` ile çözülür (NBD, İVO, geri ödeme, Monte Carlo, duyarlılık) ve `feasibility_studies` tablosuna sürümlü yazılır. Kaynaksız ya da eksik girdili vaka hesaplanmaz, raporda hata olarak görünür. Her vaka için hazinedeki maliyet verisi aranır: editör onaylı maliyet "kullanılabilir kanıt", aday "editör onayı bekleyen kanıt" olarak listelenir. Girdi kendiliğinden değiştirilmez. Hedef: 25 (Haziran 2027), 100 (Aralık 2027).
