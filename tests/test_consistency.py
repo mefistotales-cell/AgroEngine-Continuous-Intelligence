@@ -447,3 +447,192 @@ def test_vegetable_coverage_survives_write_store(tmp_path):
     c.write_store(path, full)
     with duckdb.connect(str(path)) as db:
         assert c.coverage(c.coverage_inputs(db)) == c.coverage(full)
+
+
+def _editor_comment(body, at="2026-12-08T12:00:00Z", login="mefistotales-cell", assoc="OWNER", kind="User", url=None):
+    return {"body": body, "author_association": assoc, "user": {"login": login, "type": kind},
+            "created_at": at, "updated_at": at,
+            "html_url": url or "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/issues/170#issuecomment-1"}
+
+
+def test_editor_gate_matches_draft_feedback_and_only_the_owner_counts():
+    from app.comparison.editor_feedback import TRUSTED
+    assert c.EDITOR_TRUSTED == TRUSTED and c.EDITOR_LOGIN == "mefistotales-cell" and c.REVIEW_ISSUE == 170
+    assert c.comment_authorized(_editor_comment("doğru: k"))
+    assert not c.comment_authorized(_editor_comment("doğru: k", login="baska"))
+    assert not c.comment_authorized(_editor_comment("doğru: k", assoc="NONE"))
+    assert not c.comment_authorized(_editor_comment("doğru: k", kind="Bot"))
+
+
+def test_decisions_expand_groups_and_later_comment_wins():
+    index = {"gid": ["k1", "k2"]}
+    comments = [
+        _editor_comment("doğru: grup:gid", at="2026-12-08T10:00:00Z", url="https://example.test/c3"),
+        _editor_comment("hatalı: `k1` birim şüphesi", at="2026-12-08T11:00:00Z", url="https://example.test/c2"),
+        _editor_comment("doğru: grup:yok", at="2026-12-08T13:00:00Z"),
+        _editor_comment("doğru: gizli", login="yabanci", assoc="NONE"),
+        _editor_comment("konu dışı"),
+    ]
+    rows = c.decisions_from_comments(comments, index)
+    by = {r["key"]: r for r in rows}
+    assert set(by) == {"k1", "k2"}
+    assert by["k1"]["verdict"] == "hatalı" and by["k1"]["reason"] == "birim şüphesi"
+    assert by["k1"]["comment_url"] == "https://example.test/c2" and by["k1"]["author"] == "mefistotales-cell"
+    assert by["k2"]["verdict"] == "doğru" and by["k2"]["comment_url"] == "https://example.test/c3"
+    again = c.decisions_from_comments(comments, index)
+    assert again == rows
+
+
+def test_empty_decisions_leave_metrics_unchanged_and_verdicts_move_counts():
+    base = c.evaluate(triplet("325", "1000", "340"))
+    assert c.summary(base) == c.summary(c.apply_decisions(base, []))
+    assert "editör_doğru" not in c.summary(base) and c.summary(base)["testten_kaldı"] == 3
+    dogru = c.apply_decisions([dict(r) for r in base],
+                              [{"key": r["key"], "verdict": "doğru", "reason": ""} for r in base])
+    sd = c.summary(dogru)
+    assert sd["eşleşti_ve_tutarlı"] == 3 and sd["testten_kaldı"] == 0 and sd["editör_doğru"] == 3
+    assert sd["kapsam"]["hücre"]["kapsanan"] == 1
+    hatali = c.apply_decisions([dict(r) for r in base],
+                               [{"key": r["key"], "verdict": "hatalı", "reason": "birim"} for r in base])
+    sh = c.summary(hatali)
+    assert sh["eşleşti_ve_tutarlı"] == 0 and sh["testten_kaldı"] == 0 and sh["sıçrama_işaretli"] == 0
+    assert sh["editör_hatalı"] == 3 and sh["kapsam"]["hücre"] == {"üretimi_olan": 1, "kapsanan": 0, "yüzde": 0.0, "alan_ve_üretimle": 0}
+    body, needed = c.render(hatali, sh)
+    assert needed and "Editör hatalı saydı" in body and "birim" in body
+    body_ok, needed_ok = c.render(dogru, sd)
+    assert needed_ok is False and "Editör kararı" in body_ok
+
+
+def test_decisions_table_is_idempotent_and_absent_when_empty(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    path = tmp_path / "research.duckdb"
+    with duckdb.connect(str(path)) as db:
+        db.execute("CREATE TABLE keep_me (id INTEGER)")
+        db.execute("CHECKPOINT")
+    before = path.stat().st_size
+    assert c.save_decisions(path, []) == 0
+    with duckdb.connect(str(path), read_only=True) as db:
+        assert "decisions" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    assert path.stat().st_size == before
+    row = {"key": "TÜİK MEDAS|Adana|01|2023|crop_yield|Kg/Dekar", "verdict": "doğru", "reason": "",
+           "comment_url": "https://example.test/c", "author": "mefistotales-cell", "decided_at": "2026-12-08 12:00:00"}
+    assert c.save_decisions(path, [row]) == 1
+    assert c.save_decisions(path, [row]) == 1
+    assert c.save_decisions(path, [dict(row, verdict="hatalı", reason="birim şüphesi", decided_at="2026-12-08 13:00:00")]) == 1
+    loaded = c.load_decisions(path)
+    assert len(loaded) == 1 and loaded[0]["verdict"] == "hatalı" and loaded[0]["reason"] == "birim şüphesi"
+    assert loaded[0]["author"] == "mefistotales-cell" and "example.test/c" in loaded[0]["comment_url"]
+    assert path.stat().st_size < 90_000_000 and path.stat().st_size - before < 1_000_000
+
+
+def test_sync_decisions_only_gets_and_run_applies_them(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app.official_tables import MEDAS_DDL
+    path = tmp_path / "research.duckdb"
+    with duckdb.connect(str(path)) as db:
+        db.execute(MEDAS_DDL)
+        for r in triplet("325", "1000", "340"):
+            db.execute("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       [r["source"], "g", r["metric"], "m", r["unit"], r["product_code"], r["product_name"], r["product"],
+                        r["province"], "1", r["year"], r["value"], "abc"])
+    calls = []
+    key = "TÜİK MEDAS|Adana|01.11.12.00.00|2023|crop_yield|Kg/Dekar"
+
+    class Api:
+        def request(self, method, path, payload=None):
+            calls.append(method)
+            assert payload is None
+            if path == "/issues/170":
+                return {"title": c.TITLE, "labels": [{"name": c.LABEL}]}
+            if path.startswith("/issues/170/comments"):
+                return [_editor_comment(f"doğru: {key}")]
+            raise AssertionError(path)
+
+    assert c.sync_decisions(path, Api())[0]["key"] == key
+    assert set(calls) == {"GET"}
+    # Eşleşmeyen issue tabloyu silmez
+    class Other:
+        def request(self, method, path, payload=None):
+            return {"title": "başka", "labels": []}
+    assert c.sync_decisions(path, Other(), issue_number=170) == []
+    assert c.load_decisions(path)[0]["verdict"] == "doğru"
+    results, s = c.run(path)
+    got = {r["metric"]: r["status"] for r in results}
+    assert got["crop_yield"] == c.OK and got["crop_production"] == c.FAILED
+    assert s["editör_doğru"] == 1 and s["eşleşti_ve_tutarlı"] == 1 and s["testten_kaldı"] == 2
+
+
+def _medas_archive(path, rows):
+    import duckdb
+    from app.official_tables import MEDAS_DDL
+    with duckdb.connect(str(path)) as db:
+        db.execute(MEDAS_DDL)
+        codes = {}
+        for r in rows:
+            code = codes.setdefault(r["province"], str(len(codes) + 1))
+            db.execute("INSERT INTO regional_statistics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       [r["source"], "g", r["metric"], "m", r["unit"], r["product_code"], r["product_name"], r["product"],
+                        r["province"], code, r["year"], r["value"], "abc"])
+        db.execute("CHECKPOINT")
+    return path
+
+
+def _decision(key, verdict, reason=""):
+    return {"key": key, "verdict": verdict, "reason": reason, "comment_url": "https://example.test/c",
+            "author": "mefistotales-cell", "decided_at": "2026-12-08 12:00:00"}
+
+
+def test_decisions_applied_before_write_store_sync_and_target_report_show_same_count(tmp_path):
+    """Yorum (PR #183): kararlar write_store'dan önce uygulanır; eşitlemedeki CONSISTENCY özeti ile
+    consistency.duckdb'den okunan hedef raporu aynı karar uygulanmış listeyi, aynı sayıyı görür.
+    Sebze kuralında alan satırına ret kararı verilen hücre iki yolda da kapsanmaz."""
+    duckdb = pytest.importorskip("duckdb")
+    tomato = dict(code="01.13.34.00.00", name="Domates (Sofralık)", product="tomato")
+    rows = (triplet("325", "1000", "340", year="2020")  # buğday: türetmeden kalır, editör doğru der
+            + [rec("crop_production", "5000", "Ton", "2020", **tomato),  # Adana domates: alana ret
+               rec("sown_area", "1000", "Dekar", "2020", **tomato),
+               rec("crop_production", "4000", "Ton", "2020", province="Mersin", **tomato),  # Mersin domates: kararsız
+               rec("sown_area", "900", "Dekar", "2020", province="Mersin", **tomato)])
+    path = _medas_archive(tmp_path / "research.duckdb", rows)
+    plain = c.evaluate([dict(r) for r in rows])
+    wheat_keys = [r["key"] for r in plain if r["product"] == "wheat"]
+    bad_area = next(r["key"] for r in plain if r["product"] == "tomato" and r["province"] == "Adana"
+                    and r["metric"] == "sown_area")
+    assert c.coverage(plain)["hücre"]["kapsanan"] == 2  # karar yokken: iki domates hücresi, buğday değil
+    c.save_decisions(path, [_decision(k, "doğru") for k in wheat_keys] + [_decision(bad_area, "hatalı", "alan şüphesi")])
+
+    results, s = c.run(path)
+    assert s["kapsam"]["hücre"] == {"üretimi_olan": 3, "kapsanan": 2, "yüzde": 66.7, "alan_ve_üretimle": 1}
+    assert s["editör_doğru"] == 3 and s["editör_hatalı"] == 1
+    with duckdb.connect(str(c.consistency_file(path)), read_only=True) as db:
+        assert c.coverage(c.coverage_inputs(db)) == s["kapsam"] == c.coverage(results)
+        assert c.store_summary(db) == s
+    saved, _rows = c.read_saved(archive=path)  # hedef raporunun (target_progress) okuduğu yol
+    assert saved["kapsam"]["hücre"]["kapsanan"] == s["kapsam"]["hücre"]["kapsanan"] == 2
+    assert saved["toplam"] == s["toplam"] == len(results)
+
+
+def test_group_decision_survives_the_next_sync_after_run(tmp_path):
+    """Grup kimliği karar uygulanmamış sıçramalardan kurulur; run sonrası ikinci okuma grubu düşürmez."""
+    pytest.importorskip("duckdb")
+    rows = []
+    for i in range(12):
+        prov = f"İl{i:02d}"
+        rows += triplet("100", "1000", "100", year="2022", province=prov)
+        rows += triplet("1000", "1000", "1000", year="2023", province=prov)
+    path = _medas_archive(tmp_path / "research.duckdb", rows)
+    index = c.group_jumps(c.evaluate([dict(r) for r in rows]))["index"]
+    gid = next(g for g, keys in index.items() if len(keys) >= 10)
+
+    class Api:
+        def request(self, method, path_, payload=None):
+            if path_ == "/issues/170":
+                return {"title": c.TITLE, "labels": [{"name": c.LABEL}]}
+            return [_editor_comment(f"doğru: grup:{gid}")]
+
+    first = c.sync_decisions(path, Api())
+    assert len(first) == len(index[gid])
+    _results, s1 = c.run(path)
+    assert c.sync_decisions(path, Api()) == first
+    _results, s2 = c.run(path)
+    assert s1 == s2 and s1["editör_doğru"] == len(index[gid])

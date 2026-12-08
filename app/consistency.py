@@ -31,7 +31,13 @@ Eşleşen, kalan ve sıçrama satırları `consistency_checks` tablosundadır. E
 dosyasındaysa çalıştırma onu taşır, düşürür ve dosyayı küçültür (CHECKPOINT, VACUUM; DuckDB
 VACUUM dosyayı küçültmezse veritabanı yeniden yazılır).
 
+Editör, inceleme issue'sunda (#170) `doğru` ya da `hatalı` yazarsa karar hazine `decisions` tablosuna
+işlenir. `doğru` kayıt eşleşti sayılır; `hatalı` eşleşti, kaldı ve sıçrama sayılarına girmez, ayrıca
+işaretlenir. Karar yoksa sayılar ve kapsam değişmez. Yetkili yazar, taslak geri bildirimindeki gibi
+sahip, üye ya da katkıcıdır ve bot değildir; bu depoda o kişi sahip `mefistotales-cell`'dir.
+
 Kullanım (GitHub, server-sync; tek yazar):
+  python -m app.consistency decisions --archive A  # issue 170 yorumları; yalnız okuma
   python -m app.consistency run --archive A [--review RAPOR.md]  # RAPOR.md tam grup listesi
   python -m app.consistency issue --archive A        (özet issue; liste boşsa kapanır)
 """
@@ -47,8 +53,15 @@ from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "consistency_checks.json"
 OK, FAILED, JUMP, UNTESTED = "eşleşti ve tutarlı", "tutarlılık testinden kaldı", "sıçrama işaretli", "test edilemedi"
+EDITOR_BAD = "editör hatalı"
 REVIEW = (FAILED, JUMP)
 PAIR_AREA_METRICS = ("harvested_area", "sown_area", "orchard_area", "bearing_trees")  # sebze kuralında alan sayılır
+# app.comparison.editor_feedback.TRUSTED ile aynı kapı; ek olarak yalnız depo sahibi.
+EDITOR_TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
+EDITOR_LOGIN = "mefistotales-cell"
+REVIEW_ISSUE = 170
+EDITOR_MARK = "editör"
+MAX_REASON = 500
 TURKEY = {"türkiye", "turkiye", "turkey", "tr"}
 DDL = ("CREATE TABLE IF NOT EXISTS consistency_checks (key VARCHAR PRIMARY KEY, source VARCHAR, province VARCHAR, "
        "product_code VARCHAR, product_name VARCHAR, product VARCHAR, year VARCHAR, metric VARCHAR, unit VARCHAR, value VARCHAR, status VARCHAR, "
@@ -70,6 +83,8 @@ CELLS_DDL = ("CREATE TABLE IF NOT EXISTS consistency_untested_cells (province VA
              "metric VARCHAR, n BIGINT, PRIMARY KEY (province, product, year, metric))")
 _LEGACY = ("consistency_checks", "consistency_counts", "consistency_untested_cells")
 _STATUSES = (OK, FAILED, JUMP, UNTESTED)
+DECISIONS_DDL = ("CREATE TABLE IF NOT EXISTS decisions (key VARCHAR PRIMARY KEY, verdict VARCHAR, reason VARCHAR, "
+                 "comment_url VARCHAR, author VARCHAR, decided_at TIMESTAMP)")
 
 
 def rules():
@@ -280,9 +295,10 @@ def evaluate(records, cfg=None, national=None):
 
 def coverage(results, cfg=None):
     """A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026): 81 il × 23 ürün (onaylı liste) × yıllar. Hücre (il, ürün, yıl) kapsandı:
-    ürünün en az bir alt kaleminde üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan ya da
-    sıçrama işaretli değer yok. Üretimi olmayan hücre paydaya girmez. area_production_groups gruplarında (verim
-    yayımlanmayan sebzeler) üretim ve alan birlikte yeterlidir."""
+    ürünün en az bir alt kaleminde üretim, alan ve verim üçlüsü 'eşleşti ve tutarlı' ve hücrede testten kalan,
+    sıçrama işaretli ya da editörün hatalı saydığı değer yok. Üretimi olmayan hücre paydaya girmez. area_production_groups
+    gruplarında (verim yayımlanmayan sebzeler) üretim ve alan birlikte yeterlidir; alan ya da üretim satırı editör
+    hatalı ise hücre kapsanmaz."""
     cfg = cfg or rules()
     cov = cfg["coverage"]
     lo, hi = cov["years"]
@@ -300,7 +316,7 @@ def coverage(results, cfg=None):
         cell = cells[(r["province"], g, y)]
         if r["metric"] == "crop_production":
             cell["grown"] = True
-        if r["status"] in REVIEW:
+        if r["status"] in REVIEW or r["status"] == EDITOR_BAD:
             cell["bad"] = True
         metric = r["metric"] if r["metric"] in ("crop_production", "crop_yield") else "alan"
         if r["status"] == OK and r["metric"] in ("crop_production", "crop_yield", "harvested_area", "bearing_trees", "orchard_area", "sown_area"):
@@ -341,10 +357,11 @@ def summary(results, cfg=None):
     c = Counter(r["status"] for r in results)
     province_sum_applied = sum("il toplamı" in r["tests"] for r in results)
     reasons = Counter(r["reason"].split(":")[0] for r in results if r["status"] == FAILED)
-    return {"eşleşti_ve_tutarlı": c.get(OK, 0), "testten_kaldı": c.get(FAILED, 0), "sıçrama_işaretli": c.get(JUMP, 0),
-            "test_edilemedi": c.get(UNTESTED, 0), "toplam": len(results), "kalma_nedenleri": dict(reasons),
-            "il_toplamı_testi": province_sum_applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
-            "kapsam": coverage(results, cfg)}
+    out = {"eşleşti_ve_tutarlı": c.get(OK, 0), "testten_kaldı": c.get(FAILED, 0), "sıçrama_işaretli": c.get(JUMP, 0),
+           "test_edilemedi": c.get(UNTESTED, 0), "toplam": len(results), "kalma_nedenleri": dict(reasons),
+           "il_toplamı_testi": province_sum_applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
+           "kapsam": coverage(results, cfg)}
+    return _with_editor(out, results)
 
 
 def load(db):
@@ -458,7 +475,8 @@ def write_store(path, results, now=None):
                            "product, year, metric, unit, value, status, tests::JSON, reason, NULLIF(file_sha, ''), "
                            "checked_at::TIMESTAMP FROM read_csv(?, header=true, all_varchar=true)", [str(csv_path)])
             db.executemany("INSERT INTO consistency_counts VALUES (?, ?)",
-                           [[status, int(counts.get(status, 0))] for status in _STATUSES])
+                           [[status, int(counts.get(status, 0))] for status in _STATUSES]
+                           + ([[EDITOR_BAD, int(counts[EDITOR_BAD])]] if counts.get(EDITOR_BAD) else []))
             if cells:
                 db.executemany("INSERT INTO consistency_untested_cells VALUES (?,?,?,?,?)",
                                [[*key, n] for key, n in cells.items()])
@@ -506,11 +524,12 @@ def store_summary(db, cfg=None):
     detail = stored(db)
     applied = sum("il toplamı" in (r.get("tests") or []) for r in detail)
     reasons = Counter((r.get("reason") or "").split(":")[0] for r in detail if r.get("status") == FAILED)
-    return {"eşleşti_ve_tutarlı": int(counts.get(OK, 0)), "testten_kaldı": int(counts.get(FAILED, 0)),
-            "sıçrama_işaretli": int(counts.get(JUMP, 0)), "test_edilemedi": int(counts.get(UNTESTED, 0)),
-            "toplam": sum(int(counts.get(status, 0)) for status in _STATUSES), "kalma_nedenleri": dict(reasons),
-            "il_toplamı_testi": applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
-            "kapsam": coverage(coverage_inputs(db), cfg)}
+    out = {"eşleşti_ve_tutarlı": int(counts.get(OK, 0)), "testten_kaldı": int(counts.get(FAILED, 0)),
+           "sıçrama_işaretli": int(counts.get(JUMP, 0)), "test_edilemedi": int(counts.get(UNTESTED, 0)),
+           "toplam": sum(int(counts.get(status, 0)) for status in (*_STATUSES, EDITOR_BAD)), "kalma_nedenleri": dict(reasons),
+           "il_toplamı_testi": applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
+           "kapsam": coverage(coverage_inputs(db), cfg)}
+    return _with_editor(out, detail)
 
 
 def read_saved(db=None, archive=None):
@@ -591,10 +610,24 @@ def migrate_legacy(archive):
     return drop_legacy_and_shrink(path)
 
 
-def run(archive):
+def evaluate_archive(archive):
+    """Hazinedeki resmî satırların karar uygulanmamış A1 sonucu (grup kimlikleri bu listeden çıkar)."""
     import duckdb
     with duckdb.connect(str(archive), read_only=True) as db:
-        results = evaluate(load(db), national=load_national(db))
+        return evaluate(load(db), national=load_national(db))
+
+
+def decided_results(archive):
+    """Eşitlemenin ve hedef raporunun gördüğü tek liste: değerlendirme + editör kararı.
+
+    Kararlar write_store'dan ÖNCE uygulanır; CONSISTENCY özeti bellekteki bu listeden, hedef raporu
+    (coverage_inputs / store_summary) consistency.duckdb'ye yazılan aynı listeden okunur, iki sayı ayrışmaz.
+    """
+    return apply_decisions(evaluate_archive(archive), load_decisions(archive))
+
+
+def run(archive):
+    results = decided_results(archive)
     write_store(consistency_file(archive), results)
     drop_legacy_and_shrink(archive)
     s = summary(results)
@@ -753,8 +786,162 @@ def group_jumps(rows, cfg=None):
             "individual": individual, "index": index, "min_provinces": min_provinces, "example_provinces": example_n}
 
 
+def editor_tally(rows):
+    """doğru: eşleşti ve testlerde 'editör'. hatalı: ayrı durum, sayılara girmez."""
+    dogru = hatali = 0
+    for r in rows:
+        if r.get("status") == EDITOR_BAD:
+            hatali += 1
+        elif r.get("status") == OK and EDITOR_MARK in (r.get("tests") or []):
+            dogru += 1
+    return dogru, hatali
+
+
+def _with_editor(out, rows):
+    """Karar yoksa sözlük aynı kalır."""
+    dogru, hatali = editor_tally(rows)
+    if dogru or hatali:
+        out["editör_doğru"] = dogru
+        out["editör_hatalı"] = hatali
+    return out
+
+
+def apply_decisions(results, decisions):
+    """doğru → eşleşti ve tutarlı. hatalı → sayılardan çıkar, ayrıca işaretlenir. Boş liste hiçbir şeyi değiştirmez."""
+    if not decisions:
+        return results
+    by = {d.get("key"): d for d in decisions if d.get("key")}
+    if not by:
+        return results
+    for r in results:
+        d = by.get(r.get("key"))
+        if not d or d.get("verdict") not in ("doğru", "hatalı"):
+            continue
+        tests = list(r.get("tests") or [])
+        if EDITOR_MARK not in tests:
+            tests.append(EDITOR_MARK)
+        r["tests"] = sorted(set(tests))
+        if d["verdict"] == "doğru":
+            r["status"] = OK
+            r["reason"] = ""
+        else:
+            r["status"] = EDITOR_BAD
+            r["reason"] = (d.get("reason") or "editör hatalı")[:MAX_REASON]
+    return results
+
+
+def comment_authorized(comment):
+    """Taslak geri bildirimindeki kapı, bir de depo sahibi oturumu."""
+    user = comment.get("user") or {}
+    if user.get("type") == "Bot" or user.get("login") != EDITOR_LOGIN:
+        return False
+    return comment.get("author_association") in EDITOR_TRUSTED
+
+
+def _comment_stamp(comment):
+    raw = str(comment.get("updated_at") or comment.get("created_at") or "")
+    return raw.replace("T", " ").replace("Z", "").strip()
+
+
+def decisions_from_comments(comments, index):
+    """Yetkili yorumların ilk satırı. Aynı anahtarda zamanı geç olan karar kalır. Bilinmeyen grup yazılmaz."""
+    chosen = {}
+    ordered = sorted(comments or [], key=lambda c: _comment_stamp(c))
+    for comment in ordered:
+        if not comment_authorized(comment):
+            continue
+        body = comment.get("body") or ""
+        first = body.strip().splitlines()[0] if body.strip() else ""
+        parsed = parse_decision(first, index or {})
+        if not parsed or parsed["verdict"] not in ("doğru", "hatalı") or not parsed["keys"]:
+            continue
+        record = {"verdict": parsed["verdict"], "reason": (parsed.get("reason") or "")[:MAX_REASON],
+                  "comment_url": comment.get("html_url") or "", "author": (comment.get("user") or {}).get("login") or "",
+                  "decided_at": _comment_stamp(comment)}
+        for key in parsed["keys"]:
+            if key:
+                chosen[key] = {"key": key, **record}
+    return [chosen[k] for k in sorted(chosen)]
+
+
+def load_decisions(archive):
+    """Hazine `decisions` tablosu. Tablo yoksa boş: sayılar değişmez, dosyaya yazılmaz."""
+    path = Path(archive)
+    if not path.exists():
+        return []
+    import duckdb
+    with duckdb.connect(str(path), read_only=True) as db:
+        if "decisions" not in _tables(db):
+            return []
+        cols = ("key", "verdict", "reason", "comment_url", "author", "decided_at")
+        return [dict(zip(cols, row)) for row in db.execute(
+            "SELECT key, verdict, reason, comment_url, author, decided_at FROM decisions").fetchall()]
+
+
+def save_decisions(archive, rows):
+    """Tabloyu yorumlardan kurulan kümeyle değiştirir. Karar yoksa ve tablo da yoksa dosyaya dokunulmaz."""
+    path = Path(archive)
+    if not path.exists():
+        return 0
+    import duckdb
+    with duckdb.connect(str(path)) as db:
+        if not rows and "decisions" not in _tables(db):
+            return 0
+        db.execute(DECISIONS_DDL)
+        db.execute("DELETE FROM decisions")
+        if rows:
+            db.executemany("INSERT INTO decisions VALUES (?,?,?,?,?,?)",
+                           [[r["key"], r["verdict"], r.get("reason") or "", r.get("comment_url") or "",
+                             r.get("author") or "", r.get("decided_at") or None] for r in rows])
+        db.execute("CHECKPOINT")
+    return len(rows)
+
+
+def _review_issue(issue):
+    labels = []
+    for lab in issue.get("labels") or []:
+        labels.append(lab.get("name") if isinstance(lab, dict) else lab)
+    return issue.get("title") == TITLE or LABEL in labels
+
+
+def fetch_comments(api, number):
+    out = []
+    for page in range(1, 6):
+        batch = api.request("GET", f"/issues/{int(number)}/comments?per_page=100&page={page}")
+        if not isinstance(batch, list):
+            raise RuntimeError("yorum listesi gelmedi")
+        out.extend(batch)
+        if len(batch) < 100:
+            break
+    return out
+
+
+def sync_decisions(archive, api=None, issue_number=REVIEW_ISSUE):
+    """Issue yorumlarını okur (yazmaz) ve hazineye işler. Eşleşmeyen issue tabloyu silmez."""
+    if api is None:
+        from app.pdf_tables import GitHub
+        api = GitHub(os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", GitHub.REPO))
+    number = int(issue_number)
+    issue = api.request("GET", f"/issues/{number}")
+    if not isinstance(issue, dict) or not _review_issue(issue):
+        print("CONSISTENCY_DECISIONS issue eşleşmedi")
+        return []
+    comments = fetch_comments(api, number)
+    # Grup kimlikleri karar uygulanmamış sıçramalardan çıkar. Saklanan satırlarda kararlı kayıtlar artık
+    # 'sıçrama işaretli' değildir; index yalnız onlardan kurulsaydı grup kararı bir sonraki okumada düşer,
+    # sayılar her çalıştırmada gidip gelirdi.
+    rows = evaluate_archive(archive)
+    if not rows:
+        rows, _summary = load_saved(archive)
+    index = group_jumps(rows or []).get("index") or {}
+    decided = decisions_from_comments(comments, index)
+    save_decisions(archive, decided)
+    print("CONSISTENCY_DECISIONS " + json.dumps({"issue": number, "decisions": len(decided)}, ensure_ascii=False))
+    return decided
+
+
 def parse_decision(line, index):
-    """Karar satırını satır anahtarlarına açar. Yorum okunmaz, hazineye yazılmaz.
+    """Karar satırını satır anahtarlarına açar. Bu işlev yorum okumaz; kalıcılık `sync_decisions` işindedir.
 
     `doğru: <anahtar>` tek anahtara uygulanır; anahtarın geri kalanı satırın sonuna kadardır
     (kaynak adında boşluk olabilir). `hatalı:` nedeni boşlukla ayrıldığı için anahtar ters tırnak
@@ -883,7 +1070,8 @@ def _issue_lines(results, s, cfg, grouped):
             "Anahtar boşluk içeriyorsa tablodaki gibi ters tırnak içinde yazılır. "
             "Grup kararı aynı biçimdedir ve o gruptaki her satır anahtarına açılır: "
             "`doğru: grup:<kimlik>` ya da `hatalı: grup:<kimlik> <neden>`. "
-            "Tek anahtar biçimi durur. Karar hazineye kendiliğinden yazılmaz. Liste boşalınca issue kapanır.", "",
+            "Tek anahtar biçimi durur. Depo sahibinin kararı hazine `decisions` tablosuna yazılır; sonraki karar öncekini ezer. "
+            "Doğru kayıt eşleşti sayılır, hatalı kayıt sayılardan çıkarılıp ayrıca işaretlenir. Liste boşalınca issue kapanır.", "",
             f"**Özet:** eşleşti ve tutarlı {s['eşleşti_ve_tutarlı']}, testten kaldı {s['testten_kaldı']}, "
             f"sıçrama işaretli {grouped['jumps']}, {grouped['groups']} grupta "
             f"({len(grouped['widespread'])} yaygın, {len(grouped['individual'])} il×ürün), "
@@ -905,11 +1093,21 @@ def _issue_lines(results, s, cfg, grouped):
             f"sıçrama aralıkları {limits}; yaygın grup eşiği {grouped['min_provinces']} il "
             f"(örnek il sayısı {grouped['example_provinces']}).", "",
             "**Dağılım:** " + (", ".join(f"{st} / {m}: {n}" for (st, m), n in sorted(by_reason.items())) or "yok")]
+    if s.get("editör_doğru") or s.get("editör_hatalı"):
+        head.append(f"**Editör kararı:** doğru {s.get('editör_doğru', 0)} (eşleşti sayılır), "
+                    f"hatalı {s.get('editör_hatalı', 0)} (eşleşti, kaldı ve sıçrama sayılarına girmez).")
     sections = []
     if fails:
         sections.append((["", "### Tutarlılık testinden kalanlar", "",
                           "| Durum | İl | Ürün | Yıl | Ölçü | Değer | Neden | Anahtar |",
                           "|---|---|---|---|---|---|---|---|"], [_fail_row(r) for r in fails]))
+    flagged = sorted((r for r in results if r.get("status") == EDITOR_BAD),
+                     key=lambda r: (str(r.get("province") or ""), str(r.get("product_code") or ""), str(r.get("year") or "")))
+    if flagged:
+        sections.append((["", "### Editör hatalı saydı", "",
+                          "Bu kayıtlar eşleşti, kaldı ve sıçrama sayılarına girmez. Kapsamda hücreyi tutarlı saydırmaz.", "",
+                          "| Durum | İl | Ürün | Yıl | Ölçü | Değer | Neden | Anahtar |",
+                          "|---|---|---|---|---|---|---|---|"], [_fail_row(r) for r in flagged]))
     if grouped["widespread"]:
         sections.append((_wide_header(grouped), [_wide_row(g) for g in grouped["widespread"]]))
     if grouped["individual"]:
@@ -936,7 +1134,8 @@ def render(results, s=None, body_limit=GITHUB_BODY_MAX):
     grouped = group_jumps(results, cfg)
     head, sections, fails = _issue_lines(results, s, cfg, grouped)
     body = _fit_sections(head, sections, ["", _FULL_NOTE], body_limit)
-    return body, bool(fails or grouped["jumps"])
+    flagged = any(r.get("status") == EDITOR_BAD for r in results)
+    return body, bool(fails or grouped["jumps"] or flagged)
 
 
 def render_report(results, s=None):
@@ -1003,9 +1202,15 @@ def main(argv=None):
     r.add_argument("--review", help="Tam grup raporu (markdown); issue gövdesi değildir")
     i = sub.add_parser("issue")
     i.add_argument("--archive", required=True)
+    d = sub.add_parser("decisions")
+    d.add_argument("--archive", required=True)
+    d.add_argument("--issue", type=int, default=REVIEW_ISSUE)
     a = ap.parse_args(argv)
     if not Path(a.archive).exists():
         print("CONSISTENCY hazine yok")
+        return
+    if a.cmd == "decisions":
+        sync_decisions(a.archive, issue_number=a.issue)
         return
     if a.cmd == "run":
         results, s = run(a.archive)

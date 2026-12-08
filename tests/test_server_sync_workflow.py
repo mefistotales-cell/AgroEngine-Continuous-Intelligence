@@ -22,6 +22,13 @@ def test_bundle_is_transferred_compressed_and_checked():
     assert "aşıyor" in run and "eksik geldi" in run and "stat -c%s" in run
 
 
+def test_consistency_decisions_are_read_before_the_run():
+    text = WF.read_text(encoding="utf-8")
+    assert "python -m app.consistency decisions" in text
+    assert text.index("app.consistency decisions") < text.index("app.consistency run")
+    assert "Tutarlılık kararları bu çalışmada okunamadı" in text
+
+
 def test_each_archive_database_is_under_the_size_guard():
     text = WF.read_text(encoding="utf-8")
     assert text.count('memory-data/archive/research.duckdb)" -le 90000000') >= 2
