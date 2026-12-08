@@ -28,7 +28,9 @@ def _tables(db):
 
 
 def _status_of_knowledge(kind, origin, payload):
-    if kind in EDITOR_KINDS or payload.get("review_status") in ("onaylandı", "editör onaylı"):
+    # Editör onayı yalnızca editörden gelen kayıttır. Sistem her öneri kartı için "öneri" durumunda bir
+    # recommendation_outcome kaydı yazar; bu bir öneridir, onay değildir (8 Aralık ilk ölçümde 98 sanıldı).
+    if (kind in EDITOR_KINDS and origin == "editor") or payload.get("review_status") in ("onaylandı", "editör onaylı"):
         return "editör onaylı"
     v = payload.get("verification")
     if v in STATUSES:
