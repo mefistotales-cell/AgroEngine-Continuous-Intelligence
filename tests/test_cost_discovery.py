@@ -61,7 +61,9 @@ def test_run_end_to_end_with_errors_reported(tmp_path):
         return b"%PDF-1.4 fixture"
     report = cd.run(tmp_path, sources, opener=opener, tables_of=lambda path: [TABLE])
     src = {s["source_id"]: s for s in report["sources"]}
-    assert src["tepge"]["documents"] == 2 and src["kapali"]["errors"]
+    assert src["tepge"]["extraction"]["read"] == 2 and src["kapali"]["errors"] and src["kapali"]["access"]["ok"] == 0
+    assert report["totals"]["access_attempted"] == 4 and report["totals"]["access_ok"] == 3  # 2 kaynak + 2 belge
+    assert report["totals"]["extraction_rate"] == 1.0
     assert {v["products"][0] for v in report["values"]} == {"cotton", "wheat"}  # ürün belge adından
     assert all(v["status"] == "aday" for v in report["values"])
     body, needed = cd.render(report)
@@ -94,8 +96,10 @@ def test_persist_and_attach_economics_evidence(tmp_path):
     (out / "recommendations.json").write_text(json.dumps({"cards": [{"gap_id": "g1"}]}))
     assert cd.attach(out, archive) == 1
     ev = json.loads((out / "recommendations.json").read_text())["cards"][0]["economics_evidence"]
-    assert ev["approved_costs"][0]["value"] == "5083" and ev["cost_candidates_total"] == 1  # destek maliyet sayılmaz
-    assert ev["cost_candidates"][0]["status"] == "aday" and "onaylı" in ev["rule"]
+    # 2024 değeri tarihsel (güncel: içinde bulunulan ve önceki yıl); destek maliyet sayılmaz
+    assert ev["approved_costs"][0]["value"] == "5083" and ev["cost_candidates_total"] + ev["historical_total"] == 1
+    cand = (ev["cost_candidates"] + ev["historical_candidates"])[0]
+    assert cand["status"] == "aday" and cand["vintage"] == cd.vintage("2024")[0] and "onaylı" in ev["rule"] and "Tarihsel" in ev["rule"]
 
 
 def test_time_budget_reports_skipped_documents(tmp_path):
@@ -104,4 +108,171 @@ def test_time_budget_reports_skipped_documents(tmp_path):
     opener = lambda url: b"User-agent: *\nAllow: /\n" if url.endswith("robots.txt") else (HTML if url == SEED else b"%PDF-1.4")
     report = cd.run(tmp_path, sources, opener=opener, tables_of=lambda p: [TABLE], budget=-1)
     s = report["sources"][0]
-    assert s["documents"] == 0 and all("süre bütçesi" in e for e in s["errors"]) and len(s["errors"]) == 2
+    assert s["extraction"]["read"] == 0 and all("süre bütçesi" in e for e in s["errors"]) and len(s["errors"]) == 2
+
+
+TZOB_HTML = """<html><head><title>Buğdayda hasada sayılı günler kaldı - TZOB</title>
+<meta property="article:published_time" content="2025-06-02T10:00:00+03:00"></head><body><nav>maliyet 1 TL/kg menü</nav>
+<p>TZOB Genel Başkanı açıklamasında, buğdayın kilogram maliyetinin 13 lira 25 kuruşa ulaştığını belirtti.
+Kuru tarımda dekar başına maliyet 9.850 TL oldu. Üreticiler hasada hazırlanıyor.</p>
+<p>Mazot fiyatı 52 TL oldu.</p><p>Geçen yıl 2024 yılında kilogram maliyeti 9,75 TL idi.</p></body></html>""".encode()
+
+
+def test_text_adapter_needs_cost_word_and_unit():
+    vals = cd.from_text(TZOB_HTML, {"url": "https://www.tzob.org.tr/bugdayda-hasada-sayili-gunler-kaldi/"})
+    got = [(v["value"], v["unit"], v["period"]) for v in vals]
+    assert got == [("13.25", "TL/kg", "2025"), ("9850", "TL/da", "2025"), ("9.75", "TL/kg", "2024")]  # menü ve mazot fiyatı yok
+    assert all("yöntem" in v["method"] for v in vals)
+
+
+def test_html_extract_products_from_title():
+    vals = cd.extract({"url": "https://www.tzob.org.tr/x/", "format": "html"}, TZOB_HTML)
+    assert vals and all(v["products"] == ["wheat"] for v in vals) and all("product_hint_text" not in v for v in vals)
+
+
+def test_vintage_separates_historical():
+    from datetime import date
+    today = date(2026, 12, 7)
+    assert cd.vintage("2025", today) == ("güncel", 2025) and cd.vintage("2019", today) == ("tarihsel", 2019)
+    assert cd.vintage("belirtilmedi", today) == ("belirsiz", None)
+
+
+def test_provinces_rotate_through_all():
+    from datetime import date, timedelta
+    spec = {"id": "il", "kind": "provinces", "institution": "İl", "region": "il", "host_template": "{slug}.tarimorman.gov.tr",
+            "seed_template": "https://{slug}.tarimorman.gov.tr/", "link_pattern": "x", "formats": ["pdf"], "max_documents": 1,
+            "provinces": ["a", "b", "c", "d", "e"], "provinces_per_run": 2, "method": "m"}
+    seen = set()
+    for k in range(0, 30, 3):
+        out = cd.expand([spec], date(2026, 12, 1) + timedelta(days=k))
+        assert len(out) == 2 and out[0]["hosts"] == [out[0]["seed"][8:-1]] and out[0]["region"].endswith("(il)")
+        seen |= {o["id"] for o in out}
+    assert seen == {f"il:{x}" for x in "abcde"}
+
+
+def test_login_system_never_requested(tmp_path):
+    sources = tmp_path / "s.json"
+    spec = {"id": "tamsis", "institution": "TAMSİS", "region": "Türkiye", "access": "giriş-gerektirir", "seed": "https://tbs.tarim.gov.tr/login.aspx",
+            "hosts": ["tbs.tarim.gov.tr"], "link_pattern": "-", "formats": ["html"], "max_documents": 1, "method": "m"}
+    sources.write_text(json.dumps({"note": "", "sources": [spec]}))
+    calls = []
+    report = cd.run(tmp_path, sources, opener=lambda u: calls.append(u) or b"")
+    assert calls == [] and report["sources"][0]["access"]["skipped"] and report["totals"]["access_attempted"] == 0
+
+
+def test_dergipark_via_openalex_and_known_article(tmp_path):
+    sources = tmp_path / "s.json"
+    known = "https://dergipark.org.tr/en/pub/tarekoder/article/1640889"
+    spec = {"id": "dergipark", "kind": "openalex", "institution": "DergiPark", "region": "makaledeki bölge", "seed": "https://dergipark.org.tr/",
+            "hosts": ["dergipark.org.tr"], "link_pattern": "-", "formats": ["pdf"], "max_documents": 1, "queries": ["maliyet"],
+            "known_articles": [known], "method": "makale"}
+    sources.write_text(json.dumps({"note": "", "sources": [spec]}))
+    other = "https://dergipark.org.tr/tr/pub/x/article/2"
+
+    def opener(url):
+        if url.startswith("https://api.openalex.org/"):
+            return json.dumps({"results": [{"primary_location": {"landing_page_url": other}},
+                                           {"primary_location": {"landing_page_url": "https://evil.example/a"}}]}).encode()
+        if url.endswith("robots.txt"):
+            return b"User-agent: *\nAllow: /\n"
+        if url in (known, other):
+            return f'<a href="/en/download/article-file/{url[-1]}">PDF</a>'.encode()
+        return b"%PDF-1.4"
+    table = {"page": 3, "index": 1, "caption": "Buğday üretim maliyeti", "rows": [["", "2024"], ["Birim maliyet (TL/kg)", "8,40"]]}
+    report = cd.run(tmp_path, sources, opener=opener, tables_of=lambda p: [table])
+    s = report["sources"][0]
+    assert s["access"]["ok"] == 3 and s["extraction"] == {"read": 2, "with_values": 2, "values": 2}
+    assert {v["article"] for v in report["values"]} == {known, other}
+    assert all(v["method"] == "makale" and v["data_year"] == 2024 and v["source"].startswith("https://dergipark.org.tr/en/download/")
+               for v in report["values"])
+
+
+def test_known_documents_survive_seed_failure(tmp_path):
+    sources = tmp_path / "s.json"
+    spec = {"id": "tzob", "institution": "TZOB", "region": "Türkiye", "seed": "https://www.tzob.org.tr/", "hosts": ["www.tzob.org.tr"],
+            "link_pattern": "maliyet", "formats": ["html"], "max_documents": 1, "method": "basın açıklaması",
+            "known_documents": ["https://www.tzob.org.tr/bugdayda-hasada-sayili-gunler-kaldi/"]}
+    sources.write_text(json.dumps({"note": "", "sources": [spec]}))
+
+    def opener(url):
+        if url == "https://www.tzob.org.tr/":
+            raise OSError("zaman aşımı")
+        if url.endswith("robots.txt"):
+            raise OSError("yok")
+        return TZOB_HTML
+    report = cd.run(tmp_path, sources, opener=opener)
+    s = report["sources"][0]
+    assert any("keşif sayfası" in e for e in s["errors"]) and s["extraction"]["values"] == 3  # erişim ve çıkarım ayrı
+    assert report["by_vintage"]["tarihsel"] + report["by_vintage"]["güncel"] == 3
+
+
+def test_persist_migrates_old_table(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    archive = tmp_path / "research.duckdb"
+    con = duckdb.connect(str(archive))
+    con.execute("CREATE TABLE cost_observations (source VARCHAR, institution VARCHAR, region VARCHAR, product VARCHAR, item VARCHAR, "
+                "label VARCHAR, period VARCHAR, value VARCHAR, unit VARCHAR, record VARCHAR, status VARCHAR, first_seen VARCHAR, "
+                "last_seen VARCHAR, PRIMARY KEY (source, product, label, period, unit))")
+    con.execute("INSERT INTO cost_observations VALUES ('https://a/x.pdf','TEPGE','Türkiye','wheat','total_cost','Birim maliyet',"
+                "'2019','5','TL/kg','r','aday','t','t')")
+    con.close()
+    report = {"values": [{"source": "https://b/y.pdf", "institution": "TZOB", "region": "Türkiye", "products": ["wheat"], "item": "total_cost",
+                          "label": "kg maliyeti", "period": "2025", "value": "13.25", "unit": "TL/kg", "record": "r", "method": "basın",
+                          "vintage": "güncel", "data_year": 2025}]}
+    assert cd.persist(report, archive)["total"] == 2
+    rows = cd.summary_for(archive, ["wheat"])
+    assert {(r["period"], r["method"]) for r in rows} == {("2025", "basın"), ("2019", "belirtilmedi")}
+    assert {r["vintage"] for r in rows} == {"güncel", "tarihsel"}
+
+
+def test_product_column_table_from_article():
+    """Yozgat makalesi (tarekoder 1640889) Çizelge 3/4 biçimi: ürünler sütunda, yıl başlıkta, birim satırda."""
+    table = {"page": 6, "index": 3, "caption": "Çizelge 3. Önemli tarla bitkilerinin 2023 yılı masraf ve maliyet analizi", "rows": [
+        ["Masraf unsurları", "Buğday", "Arpa", "Nohut"],
+        ["Toprak hazırlığı (tohum, işçilik, enerji, akaryakıt) TL/da", "811,50", "760,00", "900,00"],
+        ["Toplam üretim maliyeti TL/da", "1.814,58", "1.700,00", "2.100,00"],
+        ["Birim maliyet TL/kg", "5,39", "5,90", "14,00"],
+        ["Sıra", "1", "2", "3"]]}
+    vals = cd.from_tables([table], {})
+    got = {(cd.product_of(v["product_hint"])[0], v["item"], v["value"], v["unit"], v["period"]) for v in vals}
+    assert ("wheat", "total_cost", "1814.58", "TL/da", "2023") in got and ("wheat", "total_cost", "5.39", "TL/kg", "2023") in got
+    assert ("wheat", "composite_cost", "811.5", "TL/da", "2023") in got  # tohuma ya da yakıta yazılmaz
+    assert len(vals) == 6  # "Nohut" ürün sözlüğünde yok: sütun alınmaz (uydurma eşleme yapılmaz)
+
+
+def test_unit_in_own_cell_and_header_below_title():
+    table = {"page": 6, "index": 3, "caption": None, "rows": [
+        ["Çizelge 3. 2023 yılı masraf ve maliyet analizi", "", "", ""],
+        ["Masraf unsurları", "Birim", "Buğday", "Arpa"],
+        ["Toplam üretim maliyeti", "TL/da", "1.814,58", "1.700,00"],
+        ["Birim maliyet", "TL/kg", "5,39", "5,90"],
+        ["Verim", "", "318", "300"]]}  # birim yok: alınmaz
+    got = {(v["product_hint"], v["value"], v["unit"]) for v in cd.from_tables([table], {})}
+    assert got == {("Buğday", "1814.58", "TL/da"), ("Arpa", "1700", "TL/da"), ("Buğday", "5.39", "TL/kg"), ("Arpa", "5.9", "TL/kg")}
+
+
+def test_depth_two_discovery_and_https_upgrade():
+    spec = {"id": "il", "institution": "İl", "region": "il", "seed": "https://kilis.tarimorman.gov.tr/", "hosts": ["kilis.tarimorman.gov.tr"],
+            "link_pattern": "(maliyet|faaliyet raporu)", "formats": ["pdf"], "max_documents": 3, "depth": 2, "method": "m"}
+    pages = {"https://kilis.tarimorman.gov.tr/": b'<a href="/Menu/12/Faaliyet-Raporlari">Faaliyet Raporlar\xc4\xb1</a><a href="/iletisim">x</a>',
+             "https://kilis.tarimorman.gov.tr/Menu/12/Faaliyet-Raporlari":
+                 b'<a href="http://kilis.tarimorman.gov.tr/Belgeler/Faaliyet Raporu.pdf">2025</a><a href="https://evil.example/maliyet.pdf">d</a>'}
+    docs = cd.discover(spec, opener=lambda u: pages[u])
+    assert [d["url"] for d in docs] == ["https://kilis.tarimorman.gov.tr/Belgeler/Faaliyet%20Raporu.pdf"]
+
+
+def test_transposed_article_table_real_layout():
+    """Gerçek Docling çıktısı (dergipark 4614292, s.6–7): ürünler satırda, kalem ve birim sütun başlığında."""
+    t6 = {"page": 6, "index": 2, "caption": "", "rows": [
+        ["Ürün Adı", "Toprak hazırlığı (tohum, işgücü, enerji, akaryakıt ve yağ) 1", "Bakım (gübre, ilaç) 2",
+         "Hasat-harman (hasat, taşıma) 3", "Döner sermaye faizi 4 (1+2+3) · %4.87", "Değişken masraflar toplamı (TL/da) 5"],
+        ["Buğday", "811.50", "497.00", "57.50", "66.52", "1,432.52"]]}
+    t7 = {"page": 7, "index": 3, "caption": "", "rows": [
+        ["Ürün Adı", "Birim fiyat (TL/kg) 1", "Verim (kg/da) 2", "Yan ürün geliri (TL/da) 3", "Toplam üretim değeri (TL/da) 4",
+         "Toplam üretim masrafları (TL/da) 5"],
+        ["Buğday", "7.48", "318", "100", "2,478.64", "1,814.58"], ["Nohut", "30", "100", "0", "3000", "2500"]]}
+    vals = cd.from_tables([t6, t7], {})
+    got = {(v["product_hint"], v["item"], v["value"], v["unit"]) for v in vals}
+    assert got == {("Buğday", "operating_cost", "1432.52", "TL/da"), ("Buğday", "price", "7.48", "TL/kg"),
+                   ("Buğday", "yield", "318", "kg/da"), ("Buğday", "total_cost", "1814.58", "TL/da")}
+    assert all(v["period"] == "belirtilmedi" for v in vals)  # yıl tablo başlığında yok: uydurulmaz

@@ -17,4 +17,36 @@
 
 **Sonraki adım:** FAOSTAT üretici fiyatları (PP) ile dünya satış fiyatları, mevcut `faostat` motoruna eklenebilir.
 
-**Hız ve süre:** Docling tek kez yüklenir; metinli resmi PDF'lerde OCR kapalıdır. Keşif adımı 40 dakikalık süre bütçesiyle çalışır (`COST_TIME_BUDGET_S`); bütçe dolarsa kalan belgeler raporda "süre bütçesi" olarak görünür ve sonraki çalışmada (3 gün sonra) işlenir. TEPGE piyasa raporları yalnızca destek tutarı ve girdi paritesi içerdiği için maliyet keşfinden çıkarıldı (ilk denemede 70 dakikayı aştı); bu raporlar `pdf_sources` ile izlenmeye devam eder.
+**Hız ve süre:** Docling tek kez yüklenir; metinli resmi PDF'lerde OCR kapalıdır. Keşif adımı 50 dakikalık süre bütçesiyle çalışır (`COST_TIME_BUDGET_S`); bütçe dolarsa kalan belgeler raporda "süre bütçesi" olarak görünür ve sonraki çalışmada (3 gün sonra) işlenir. TEPGE piyasa raporları yalnızca destek tutarı ve girdi paritesi içerdiği için maliyet keşfinden çıkarıldı (ilk denemede 70 dakikayı aştı); bu raporlar `pdf_sources` ile izlenmeye devam eder.
+
+## Kaynak havuzu genişletmesi
+
+| Kaynak | Nasıl okunur | Not |
+|---|---|---|
+| TEPGE ürün raporları (`Menu/37`) | 18 rapor; her çalışmada sıradaki 3 (`rotate`) | Arpa, patates, kayısı, kuru baklagil, soya, çay, turunçgiller… |
+| 81 İl Tarım ve Orman Müdürlüğü | `{il}.tarimorman.gov.tr`; her çalışmada sıradaki 6 il (yaklaşık 40 günde 81 il) | Maliyet çalışmaları ve faaliyet raporları; erişilemeyen il raporda görünür |
+| Tokat İl Müdürlüğü 2019 maliyetleri | Bilinen belge | Tarihsel örnek; güncel maliyet yerine kullanılmaz |
+| TAMSİS / TÜMSİS | **İstek gönderilmez** | Sistem kullanıcı girişi istiyor (`tbs.tarim.gov.tr`). Raporda "giriş gerektiriyor" olarak atlanır; erişim hatası sayılmaz. Kamuya açık çıktıları il müdürlüğü ve TEPGE raporlarından izlenir. |
+| DergiPark | Mevcut bilimsel motorun OpenAlex erişimiyle makale bulunur; makale sayfasındaki PDF Docling ile okunur | Gerçek veri testi: tarekoder 1640889 (Yozgat, 2023; buğday toplam maliyet 1.814,58 TL/da, birim maliyet 5,39 TL/kg) |
+| istatistik.tarimorman.gov.tr | Arşiv sayfası | Maliyet/girdi/fiyat bağlantıları |
+| TZYMB | Arşiv sayfası | Meslek birliği raporları |
+| Kalkınma Kütüphanesi | Ön fizibilite PDF'leri (sırayla 2) | Yatırım varsayımıdır, işletme maliyeti değildir; yöntem alanında yazar |
+| TZOB | HTML basın açıklaması adaptörü + bilinen iki açıklama | Hesaplama yöntemi açıklanmadığı için yöntem "açıklanmıyor" |
+
+**Metin adaptörü (HTML):** Yalnızca "maliyet" geçen cümlelerdeki TL tutarları alınır ("13 lira 25 kuruş" → 13.25). Birim (kg, dekar, litre, ton) aynı cümlede yazmıyorsa değer alınmaz. Menü, alt bilgi ve betikler okunmaz. Yıl cümleden ya da sayfanın yayın tarihinden; ürün başlık ve cümleden.
+
+**Ürün sütunlu tablolar (makaleler):** Ürünler sütunda, yıl tablo başlığında, birim satırda olan tablolar okunur. Ürün sözlüğünde olmayan sütun (ör. nohut) alınmaz; eşleme uydurulmaz. Etiketi birden çok girdiyi birlikte sayan satır ("Toprak hazırlığı (tohum, işçilik, akaryakıt)") tek bir girdiye yazılmaz, `composite_cost` olur.
+
+**Her değerde saklanan:** kaynak bağlantısı, kurum, bölge (il kaynaklarında "il"), ürün, kalem, etiket, dönem ve veri yılı, değer, birim, hesaplama yöntemi, kaynaktaki yer, durum (`aday`). Eski `cost_observations` tablosuna `method`, `vintage`, `data_year` sütunları kayıpsız eklenir.
+
+**Güncel ve tarihsel ayrımı:** Dönem türü her okumada yeniden hesaplanır (içinde bulunulan yıl ve bir önceki yıl `güncel`, daha eskisi `tarihsel`, yılı belli olmayan `belirsiz`). Öneri kartlarında `cost_candidates` yalnızca güncel adayları, `historical_candidates` tarihselleri taşır. Tarihsel değer güncel maliyet yerine kullanılmaz.
+
+**Alt sayfa keşfi (`depth: 2`):** İl müdürlükleri, TZYMB, Kalkınma Kütüphanesi, istatistik ve USK için ana sayfadaki rapor/yayın/faaliyet/maliyet adlı en çok 6 alt sayfaya da bakılır. İzinli alandaki `http://` bağlantıları `https://` olarak okunur. Değer çıkmayan PDF için tablo başlıkları loga yazılır (tanı; değer üretmez).
+
+**İlk gerçek veri sonucu (7 Aralık):** erişim 34/42 (%81), değerli belge 11/18 (%61). TZOB sertifika zinciri eksik olduğu için okunamadı (doğrulama kapatılmaz); TAGEM ve istatistik.tarimorman robots.txt ile kapalı (uyulur); TÜİK zaman aşımı; Tokat 2019 belgesi 404. Yozgat makalesi okundu ama değer çıkmadı: birim ayrı hücrede ve başlık ikinci satırdaydı (düzeltildi).
+
+**İkinci gerçek veri sonucu:** erişim 39/46 (%85). Alt sayfa keşfi il faaliyet raporlarını buldu (Kars, Kastamonu, Kilis); bu raporlarda maliyet tablosu yok (bina, araç, envanter), değer çıkmaması doğru. Tanı kaydı Yozgat makalesinde ürünlerin satırda, kalem ve birimin sütun başlığında olduğunu gösterdi; bu "devrik tablo" biçimi eklendi. Tablo başlığında yıl olmadığı için dönem "belirtilmedi" yazılır, uydurulmaz.
+
+**Erişim ve çıkarım ayrı ölçülür:** Raporda her kaynak için `access` (denenen/başarılı istek: kaynak sayfası + belgeler) ve `extraction` (okunan belge / değer bulunan belge / değer sayısı); toplamda `access_rate` ve `extraction_rate`. Bir sayfanın açılması, içinden değer çıktığı anlamına gelmez; ikisi ayrı raporlanır.
+
+**Ortak hazine:** Bilimsel motor (makale künyeleri, `knowledge_entries`) ve ekonomik motor (aday ve onaylı maliyetler) aynı `research.duckdb` üzerinden `economics_evidence`'ta birleşir. Ücretli servis yoktur; canlı siteye yazılmaz; pilot iş akışları değişmez.

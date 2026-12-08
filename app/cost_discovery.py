@@ -35,7 +35,7 @@ ITEMS = [
     ("net_return", ("net getiri", "kâr ", "net kâr", "net return", "less total costs", "less operating costs", "gross margin",
                     "net margin", "brüt kâr")),
     ("total_cost", ("toplam maliyet", "üretim maliyeti", "birim maliyet", "total cost", "total, costs listed", "costs listed",
-                    "cost of production", "production cost")),
+                    "cost of production", "production cost", "üretim masraf")),
     ("operating_cost", ("total, operating costs", "operating costs", "değişken masraf", "işletme masraf")),
     ("fertilizer", ("gübre", "fertilizer", "fertiliser")),
     ("fuel", ("mazot", "akaryakıt", "motorin", "fuel")),
@@ -57,12 +57,19 @@ def low(text):
     return str(text or "").lower().replace("ı", "i").replace("İ", "i").replace("â", "a")
 
 
+INPUTS = ("fertilizer", "fuel", "seed", "irrigation", "labor", "energy", "feed")
+
+
 def item_of(label):
+    """Kalem. Etiket birden çok girdiyi birlikte sayıyorsa (ör. 'Toprak hazırlığı (tohum, işçilik, yakıt)') tek bir girdiye
+    yazılmaz: 'composite_cost' olur."""
     t = " " + low(label) + " "
-    for item, words in ITEMS:
-        if any(low(w) in t for w in words):
-            return item
-    return None
+    hits = [item for item, words in ITEMS if any(low(w) in t for w in words)]
+    if not hits:
+        return None
+    if hits[0] in INPUTS and len({h for h in hits if h in INPUTS}) > 1:
+        return "composite_cost"
+    return hits[0]
 
 
 def unit_of(*texts):
@@ -120,27 +127,55 @@ def robots_ok(url, hosts, opener=None):
     return rp.can_fetch(AGENT, url)
 
 
-def discover(spec, opener=None):
-    """Kurum sayfasından desene uyan belge bağlantıları (en çok max_documents, sayfadaki sırayla)."""
-    html = get(spec["seed"], spec["hosts"], opener).decode("utf-8", errors="replace")
+SUBPAGE = re.compile(r"(faaliyet|rapor|yay[ıi]n|maliyet|brifing|belge|istatistik|dok[uü]man|fizibilite|kütüphane|kutuphane)", re.I)
+
+
+def links_of(page_url, spec, opener=None):
+    html = get(page_url, spec["hosts"], opener).decode("utf-8", errors="replace")
     p = Anchors()
     p.feed(html)
-    pattern = re.compile(spec["link_pattern"], re.I)
-    out, seen = [], set()
+    out = []
     for href, text in p.links:
-        url = urllib.parse.urljoin(spec["seed"], href.strip())
-        url = urllib.parse.quote(url, safe=":/?&=%#+,;@~")
-        host = urllib.parse.urlsplit(url).hostname
-        if host not in spec["hosts"] or url in seen:
-            continue
-        fmt = fmt_of(url)
-        if fmt not in spec["formats"] or not (pattern.search(urllib.parse.unquote(url)) or pattern.search(text)):
-            continue
-        seen.add(url)
-        out.append({"url": url, "text": text[:200], "format": fmt})
-        if len(out) >= spec["max_documents"]:
-            break
+        url = urllib.parse.urljoin(page_url, (href or "").strip())
+        if url.startswith("http://") and urllib.parse.urlsplit(url).hostname in spec["hosts"]:
+            url = "https://" + url[len("http://"):]  # izinli alanda güvenli bağlantı
+        out.append((urllib.parse.quote(url, safe=":/?&=%#+,;@~"), text))
     return out
+
+
+def discover(spec, opener=None):
+    """Kurum sayfasından desene uyan belge bağlantıları (en çok max_documents). depth=2 ise rapor/yayın/faaliyet
+    adlı alt sayfalara (en çok 6, aynı alan) da bakılır."""
+    pattern = re.compile(spec["link_pattern"], re.I)
+    pages = [(spec["seed"], links_of(spec["seed"], spec, opener))]
+    if spec.get("depth", 1) >= 2:
+        subs = []
+        for url, text in pages[0][1]:
+            if (urllib.parse.urlsplit(url).hostname in spec["hosts"] and fmt_of(url) == "html" and url not in subs
+                    and url.rstrip("/") != spec["seed"].rstrip("/") and SUBPAGE.search(urllib.parse.unquote(url) + " " + text)):
+                subs.append(url)
+        for url in subs[:6]:
+            try:
+                pages.append((url, links_of(url, spec, opener)))
+            except Exception:
+                continue  # alt sayfa okunamazsa ana sayfa sonuçları geçerli
+    out, seen = [], set()
+    for _, links in pages:
+        for url, text in links:
+            if _accept(url, text, spec, pattern, seen):
+                seen.add(url)
+                out.append({"url": url, "text": text[:200], "format": fmt_of(url)})
+                if len(out) >= spec["max_documents"]:
+                    return out
+    return out
+
+
+def _accept(url, text, spec, pattern, seen):
+    host = urllib.parse.urlsplit(url).hostname
+    if host not in spec["hosts"] or url in seen:
+        return False
+    fmt = fmt_of(url)
+    return fmt in spec["formats"] and bool(pattern.search(urllib.parse.unquote(url)) or pattern.search(text))
 
 
 def fmt_of(url):
@@ -182,25 +217,60 @@ def from_tables(tables, doc):
         rows = [[str(c or "").strip() for c in r] for r in t["rows"] if r]
         if len(rows) < 2:
             continue
-        header = rows[0]
+        h_at = next((i for i, r in enumerate(rows[:3]) if any(j and (period(c) or product_of(c)) for j, c in enumerate(r))), 0)
+        header, body = rows[h_at], rows[h_at + 1:]
+        unit_cols = [j for j, c in enumerate(header) if low(c).strip() in ("birim", "unit", "units")]
         periods = {j: period(h) for j, h in enumerate(header) if j and period(h)}
-        if len(periods) < 1:
+        columns = {}
+        if periods:
+            columns = {j: (p, None) for j, p in periods.items()}
+        else:
+            # ürün sütunlu tablo (makalelerde yaygın): dönem tablo başlığındaki yıldan, yoksa 'belirtilmedi'
+            year = re.search(r"\b((?:19|20)\d\d)\b", str(t.get("caption") or ""))
+            prods = {j: h for j, h in enumerate(header) if j and product_of(h)}
+            columns = {j: ((year.group(1) if year else "belirtilmedi", False), h) for j, h in prods.items()}
+        if not columns:
+            out += _transposed(header, body, t)
             continue
-        for r in rows[1:]:
+        for r in body:
             label = r[0]
             item = item_of(label)
             if not item:
                 continue
             # Birim yalnızca satırın kendi etiketinden, ilk sütun başlığından ya da tablo başlığından alınır;
             # başka satırın birimi bu satıra taşınmaz.
-            unit = unit_of(label, header[0], t.get("caption"))
+            own = [r[j] for j in range(1, len(r)) if j not in columns and number(r[j]) is None]  # aynı satırın birim hücresi
+            unit = unit_of(label, *own, *[r[j] for j in unit_cols if j < len(r)], header[0], t.get("caption"))
             if not unit:
                 continue  # birim yazmıyor: değer alınmaz
-            for j, p in periods.items():
+            for j, (p, hint) in columns.items():
                 if j < len(r) and number(r[j]) is not None:
-                    out.append({"product_hint": None, "item": item, "label": label, "period": p[0], "estimate": p[1],
+                    out.append({"product_hint": hint, "item": item, "label": label, "period": p[0], "estimate": p[1],
                                 "value": number(r[j]), "raw": r[j], "unit": unit,
                                 "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{label}', sütun '{header[j]}'"})
+    return out
+
+
+def _transposed(header, body, t):
+    """Ürünler satırda, kalemler sütunda (makalelerde yaygın; ör. Yozgat 2023 Çizelge 3–4). Birim yalnızca sütun
+    başlığından; dönem tablo başlığındaki yıldan, yoksa 'belirtilmedi'. Ürün sözlüğünde olmayan satır alınmaz."""
+    from app.pdf_tables import number
+    year = re.search(r"\b((?:19|20)\d\d)\b", str(t.get("caption") or ""))
+    cols = {}
+    for j, h in enumerate(header):
+        if j and item_of(h) and unit_of(h):
+            cols[j] = (item_of(h), unit_of(h), re.sub(r"\s+\d+$", "", h).strip())
+    out = []
+    if not cols:
+        return out
+    for r in body:
+        if not r or not product_of(r[0]):
+            continue
+        for j, (item, unit, label) in cols.items():
+            if j < len(r) and number(r[j]) is not None:
+                out.append({"product_hint": r[0], "item": item, "label": label, "period": year.group(1) if year else "belirtilmedi",
+                            "estimate": False, "value": number(r[j]), "raw": r[j], "unit": unit,
+                            "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{r[0]}', sütun '{label}'"})
     return out
 
 
@@ -212,9 +282,14 @@ def product_of(*texts):
     return sorted(found)
 
 
+_LAST_TABLES = []
+
+
 def extract(doc, raw, tables_of=None):
     if doc["format"] == "csv":
         values = from_ers_csv(raw, doc)
+    elif doc["format"] == "html":
+        values = from_text(raw, doc)
     else:
         if doc["format"] == "pdf" and not raw.startswith(b"%PDF"):
             raise ValueError("PDF imzası yok (geçersiz dosya)")
@@ -224,74 +299,285 @@ def extract(doc, raw, tables_of=None):
             f.write(raw)
             path = f.name
         try:
-            values = from_tables(tables_of(path), doc)
+            tables = tables_of(path)
+            _LAST_TABLES[:] = [{"page": t.get("page"), "caption": str(t.get("caption") or "")[:80],
+                                "head": [r[:6] for r in t["rows"][:2]]} for t in tables]
+            values = from_tables(tables, doc)
         finally:
             os.unlink(path)
-    products = product_of(doc["url"], doc.get("text"))
+    products = product_of(doc["url"], doc.get("text"), doc.get("article"))
     for v in values:
         hint = product_of(v.pop("product_hint", None)) if v.get("product_hint") else []
+        hint = hint or (product_of(v.pop("product_hint_text")) if v.get("product_hint_text") else [])
+        v.pop("product_hint_text", None)
         v["products"] = hint or products or ["belirlenmedi"]
     return values
 
 
-TIME_BUDGET_S = int(os.environ.get("COST_TIME_BUDGET_S", "2400"))
+# ---------------------------------------------------------------- metin adaptörü (basın açıklamaları, HTML)
+class _Text(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts, self.skip, self.title, self.in_title, self.date = [], 0, [], False, None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style", "nav", "footer"):
+            self.skip += 1
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and a.get("property") in ("article:published_time", "og:updated_time") and a.get("content"):
+            self.date = self.date or a["content"]
+        if tag == "time" and a.get("datetime"):
+            self.date = self.date or a["datetime"]
+        if tag in ("p", "br", "li", "div", "td", "tr", "h1", "h2", "h3"):
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "nav", "footer") and self.skip:
+            self.skip -= 1
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title.append(data)
+        elif not self.skip:
+            self.parts.append(data)
 
 
-def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None):
+MONEY = re.compile(r"(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(?:TL|lira)(?:\s*(\d{1,2})\s*kuruş)?", re.I)
+BASIS = (("TL/kg", ("kilogram", " kg")), ("TL/da", ("dekar", " da ")), ("TL/lt", ("litre",)), ("TL/ton", (" ton",)))
+
+
+def from_text(raw, doc):
+    """Basın açıklaması / HTML metni: 'maliyet' geçen cümlelerdeki TL tutarları. Birim (kg, dekar, litre, ton) cümlede
+    yazmıyorsa alınmaz. Yıl: sayfa tarihi ya da cümledeki '20xx yılı'; yoksa 'belirtilmedi'."""
+    p = _Text()
+    p.feed(raw.decode("utf-8", errors="replace"))
+    text = re.sub(r"[ \t\r\f\v]+", " ", "".join(p.parts))
+    title = " ".join("".join(p.title).split())
+    page_year = (re.search(r"(20\d\d)", p.date or "") or [None, None])[1] if p.date else None
+    out = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+        s = sentence.strip()
+        if "maliyet" not in low(s) or len(s) < 20:
+            continue
+        unit = next((u for u, words in BASIS if any(w in " " + low(s) + " " for w in words)), None)
+        if not unit:
+            continue
+        year = (re.search(r"(20\d\d)\s*yıl", s) or re.search(r"(20\d\d)", s) or [None, page_year])[1]
+        for m in MONEY.finditer(s):
+            lira = m.group(1).replace(".", "").replace(",", ".")
+            value = f"{float(lira) + (int(m.group(2)) / 100 if m.group(2) else 0):.2f}".rstrip("0").rstrip(".")
+            out.append({"product_hint_text": f"{title} {s}", "product_hint": None, "item": item_of(s.replace("maliyet", "")) or "total_cost",
+                        "label": s[:200], "period": year or "belirtilmedi", "value": value, "unit": unit,
+                        "record": f"metin: \"{s[:120]}\"", "method": doc.get("method") or "basın açıklaması (yöntem belirtilmemiş)"})
+    return out
+
+
+# ---------------------------------------------------------------- kaynak genişletme
+def day_index(today=None):
+    today = today or datetime.now(timezone.utc).date()
+    return today.toordinal()
+
+
+def rotate(items, n, today=None):
+    """Her çalışmada sıradaki n öğe (3 günde bir çalışan iş: zamanla hepsi kapsanır)."""
+    if not items or n >= len(items):
+        return list(items)
+    k = (day_index(today) // 3 * n) % len(items)
+    return (list(items) + list(items))[k:k + n]
+
+
+def expand(specs, today=None):
+    """İl şablonu → il başına kaynak (sırayla); diğerleri olduğu gibi."""
+    out = []
+    for spec in specs:
+        if spec.get("kind") == "provinces":
+            for slug in rotate(spec["provinces"], spec["provinces_per_run"], today):
+                host = spec["host_template"].format(slug=slug)
+                out.append({**{k: v for k, v in spec.items() if k not in ("provinces", "provinces_per_run", "host_template", "seed_template")},
+                            "id": f"{spec['id']}:{slug}", "seed": spec["seed_template"].format(slug=slug), "hosts": [host],
+                            "region": f"{slug} (il)"})
+        else:
+            out.append(spec)
+    return out
+
+
+def openalex_documents(spec, opener=None):
+    """Mevcut bilimsel motorun OpenAlex erişimiyle (science.get_json) DergiPark makaleleri; makale sayfasından PDF."""
+    from app.comparison.science import get_json
+    found = []
+    for q in spec.get("queries", []):
+        params = urllib.parse.urlencode({"search": q, "filter": "from_publication_date:2018-01-01", "per_page": "10",
+                                         "select": "id,doi,title,publication_year,primary_location"})
+        data = get_json("https://api.openalex.org/works?" + params, (lambda u: json.loads(opener(u))) if opener else None)
+        for w in data.get("results", []):
+            page = ((w.get("primary_location") or {}).get("landing_page_url") or "")
+            if urllib.parse.urlsplit(page).hostname in spec["hosts"] and page not in found:
+                found.append(page)
+    return found
+
+
+def article_pdf(page_url, spec, opener=None):
+    html = get(page_url, spec["hosts"], opener).decode("utf-8", errors="replace")
+    a = Anchors()
+    a.feed(html)
+    for href, _ in a.links:
+        if re.search(r"/download/article-file/\d+", href or ""):
+            return urllib.parse.urljoin(page_url, href)
+    return None
+
+
+def documents_for(spec, opener=None):
+    """Erişim aşaması: kaynağın belgeleri. Giriş gerektiren sistemlere istek gönderilmez."""
+    if spec.get("access") == "giriş-gerektirir":
+        raise PermissionError("giriş gerektiriyor; yetkisiz erişim yapılmaz")
+    docs = [{"url": u, "text": "", "format": fmt_of(u)} for u in spec.get("known_documents", [])]
+    if spec.get("kind") == "openalex":
+        known = spec.get("known_articles", [])
+        try:
+            found = openalex_documents(spec, opener)
+        except Exception as e:
+            if not known:
+                raise
+            spec.setdefault("_seed_error", f"OpenAlex: {type(e).__name__}: {str(e)[:120]}")
+            found = []
+        # bilinen makaleler her çalışmada; keşfedilenler sırayla
+        pages = known + rotate([u for u in found if u not in known], spec["max_documents"])
+        for page in pages:
+            try:
+                pdf = article_pdf(page, spec, opener)
+            except Exception as e:
+                spec.setdefault("_page_errors", []).append(f"makale sayfası {page[-60:]}: {type(e).__name__}")
+                continue
+            if pdf:
+                docs.append({"url": pdf, "text": page, "format": "pdf", "article": page})
+        return docs
+    try:
+        if not robots_ok(spec["seed"], spec["hosts"], opener):
+            raise PermissionError("robots.txt izin vermiyor")
+        found = discover({**spec, "max_documents": 50 if spec.get("rotate") else spec["max_documents"]}, opener)
+        found = rotate(found, spec["max_documents"]) if spec.get("rotate") else found  # rotate: her çalışmada sıradakiler
+    except Exception as e:
+        if not docs:
+            raise
+        spec.setdefault("_seed_error", f"keşif sayfası: {type(e).__name__}: {str(e)[:120]}")
+        found = []
+    seen = {d["url"] for d in docs}
+    return docs + [d for d in found if d["url"] not in seen]
+
+
+def vintage(period, today=None):
+    year = re.match(r"(19|20)\d\d", str(period or ""))
+    if not year:
+        return "belirsiz", None
+    y = int(year.group(0))
+    current = (today or datetime.now(timezone.utc).date()).year
+    return ("güncel" if y >= current - 1 else "tarihsel"), y
+
+
+TIME_BUDGET_S = int(os.environ.get("COST_TIME_BUDGET_S", "3000"))
+
+
+def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, today=None):
+    """1) Erişim: her kaynağın belgeleri bulunur. 2) Çıkarım: belgeler kaynaklar arasında sırayla işlenir (bütçe
+    dolduğunda kalanlar raporda). Erişim ve çıkarım başarıları ayrı ölçülür."""
     import time
     started, budget = time.monotonic(), TIME_BUDGET_S if budget is None else budget
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
-    specs = json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"]
-    results, status = [], []
+    specs = expand(json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"], today)
+    status, queues = {}, {}
     for spec in specs:
-        entry = {"source_id": spec["id"], "institution": spec["institution"], "seed": spec["seed"], "documents": 0, "values": 0, "errors": []}
-        try:
-            if not robots_ok(spec["seed"], spec["hosts"], opener):
-                raise ValueError("robots.txt izin vermiyor")
-            docs = discover(spec, opener)
-        except Exception as e:  # kurum sayfası okunamadı: raporda görünür, tahmin yapılmaz
-            entry["errors"].append(f"keşif: {type(e).__name__}: {str(e)[:160]}")
-            status.append(entry)
+        entry = {"source_id": spec["id"], "institution": spec["institution"], "seed": spec.get("seed"),
+                 "access": {"attempted": 1, "ok": 0}, "extraction": {"read": 0, "with_values": 0, "values": 0}, "errors": []}
+        if spec.get("access") == "giriş-gerektirir":  # bilinçli atlama: erişim hatası sayılmaz
+            entry["access"] = {"attempted": 0, "ok": 0, "skipped": "giriş gerektiriyor; yetkisiz erişim yapılmaz"}
+            status[spec["id"]] = entry
             continue
-        entry["documents_found"] = len(docs)
-        for doc in docs:
-            if time.monotonic() - started > budget:
-                entry["errors"].append(f"süre bütçesi doldu ({budget} sn): {doc['url'][-80:]} sonraki çalışmada")
-                continue
-            try:
-                if not robots_ok(doc["url"], spec["hosts"], opener):
-                    raise ValueError("robots.txt izin vermiyor")
-                values = extract(doc, get(doc["url"], spec["hosts"], opener), tables_of)
-            except Exception as e:
-                entry["errors"].append(f"{doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
-                continue
-            entry["documents"] += 1
-            entry["values"] += len(values)
-            print(json.dumps({"document": doc["url"][-90:], "values": len(values), "elapsed_s": round(time.monotonic() - started)},
+        try:
+            docs = documents_for(spec, opener)
+            entry["errors"] += spec.get("_page_errors", [])
+            entry["access"]["ok"] = 0 if spec.get("_seed_error") else 1
+            if spec.get("_seed_error"):
+                entry["errors"].append("erişim: " + spec["_seed_error"])
+            entry["documents_found"] = len(docs)
+            queues[spec["id"]] = [(spec, d) for d in docs]
+        except Exception as e:  # erişilemeyen kaynak: raporda; tahmin yapılmaz
+            entry["errors"].append(f"erişim: {type(e).__name__}: {str(e)[:160]}")
+        status[spec["id"]] = entry
+    order = []
+    while any(queues.values()):  # kaynaklar arasında sırayla: bir kaynak bütçeyi tek başına tüketmez
+        for sid in list(queues):
+            if queues[sid]:
+                order.append(queues[sid].pop(0))
+    # ucuz belgeler (CSV, HTML) önce: ağır PDF'ler süre bütçesini tüketse de onlar kaybolmaz
+    order.sort(key=lambda sd: sd[1]["format"] in ("pdf", "xlsx"))
+    results = []
+    for spec, doc in order:
+        entry = status[spec["id"]]
+        if time.monotonic() - started > budget:
+            entry["errors"].append(f"süre bütçesi doldu ({budget} sn): {doc['url'][-80:]} sonraki çalışmada")
+            continue
+        entry["access"]["attempted"] += 1
+        try:
+            if not robots_ok(doc["url"], spec["hosts"], opener):
+                raise PermissionError("robots.txt izin vermiyor")
+            raw = get(doc["url"], spec["hosts"], opener)
+            entry["access"]["ok"] += 1
+        except Exception as e:
+            entry["errors"].append(f"erişim {doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
+            continue
+        try:
+            values = extract(doc, raw, tables_of)
+        except Exception as e:
+            entry["errors"].append(f"çıkarım {doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
+            values = []
+        if not values and doc["format"] in ("pdf", "xlsx"):  # tanı: değer çıkmayan belgenin tablo başlıkları loga
+            print(json.dumps({"diagnose": doc["url"][-80:], "tables": len(_LAST_TABLES), "head": _LAST_TABLES[:6]},
                              ensure_ascii=False), flush=True)
-            for v in values:
-                v.setdefault("region", spec["region"])
-                results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"],
-                                "status": "aday", **v})
-        status.append(entry)
+        entry["extraction"]["read"] += 1
+        entry["extraction"]["with_values"] += 1 if values else 0
+        entry["extraction"]["values"] += len(values)
+        print(json.dumps({"document": doc["url"][-90:], "values": len(values), "elapsed_s": round(time.monotonic() - started)},
+                         ensure_ascii=False), flush=True)
+        for v in values:
+            kind, year = vintage(v.get("period"), today)
+            results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
+                            "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
+                            "vintage": kind, "data_year": year, "article": doc.get("article"),
+                            **{k: v[k] for k in v if k not in ("region", "method")}})
     counts = {}
     for r in results:
         counts[r["item"]] = counts.get(r["item"], 0) + 1
-    report = {"retrieved": datetime.now(timezone.utc).isoformat(timespec="minutes"), "sources": status, "by_item": counts,
+    rows = list(status.values())
+    totals = {"access_ok": sum(r["access"]["ok"] for r in rows), "access_attempted": sum(r["access"]["attempted"] for r in rows),
+              "documents_read": sum(r["extraction"]["read"] for r in rows),
+              "documents_with_values": sum(r["extraction"]["with_values"] for r in rows)}
+    totals["access_rate"] = round(totals["access_ok"] / totals["access_attempted"], 3) if totals["access_attempted"] else None
+    totals["extraction_rate"] = round(totals["documents_with_values"] / totals["documents_read"], 3) if totals["documents_read"] else None
+    report = {"retrieved": datetime.now(timezone.utc).isoformat(timespec="minutes"), "sources": rows, "totals": totals,
+              "by_item": counts, "by_vintage": {k: sum(r["vintage"] == k for r in results) for k in ("güncel", "tarihsel", "belirsiz")},
               "values": results, "note": "Adaylar; editör onayı olmadan ekonomik hesaba girmez.", "publish_enabled": False}
     (p / "cost-discovery.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print("COST_DISCOVERY " + json.dumps({"values": len(results), "by_item": counts,
-                                           "sources": {s["source_id"]: {"found": s.get("documents_found", 0), "read": s["documents"],
-                                                                        "values": s["values"], "errors": len(s["errors"])}
-                                                       for s in status}}, ensure_ascii=False))
+    print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
+                                           "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
+                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
     return report
 
 
 # ---------------------------------------------------------------- hazine
 DDL = ("CREATE TABLE IF NOT EXISTS cost_observations (source VARCHAR, institution VARCHAR, region VARCHAR, product VARCHAR, "
        "item VARCHAR, label VARCHAR, period VARCHAR, value VARCHAR, unit VARCHAR, record VARCHAR, status VARCHAR, "
-       "first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (source, product, label, period, unit))")
+       "method VARCHAR, vintage VARCHAR, data_year INTEGER, first_seen VARCHAR, last_seen VARCHAR, "
+       "PRIMARY KEY (source, product, label, period, unit))")
+
+
+COLS = ("source", "institution", "region", "product", "item", "label", "period", "value", "unit", "record", "status", "method",
+        "vintage", "data_year", "first_seen", "last_seen")
+MIGRATE = (("method", "VARCHAR"), ("vintage", "VARCHAR"), ("data_year", "INTEGER"))
 
 
 def persist(report, archive):
@@ -301,6 +587,8 @@ def persist(report, archive):
     new = 0
     with closing(duckdb.connect(str(archive))) as db:
         db.execute(DDL)
+        for col, typ in MIGRATE:
+            db.execute(f"ALTER TABLE cost_observations ADD COLUMN IF NOT EXISTS {col} {typ}")
         db.execute("BEGIN")
         try:
             for r in report.get("values", []):
@@ -310,9 +598,10 @@ def persist(report, archive):
                     if db.execute(f"SELECT count(*) FROM cost_observations WHERE {where}", key).fetchone()[0]:
                         db.execute(f"UPDATE cost_observations SET value=?, last_seen=? WHERE {where}", [r["value"], stamp, *key])
                     else:
-                        db.execute("INSERT INTO cost_observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        db.execute(f"INSERT INTO cost_observations ({', '.join(COLS)}) VALUES ({', '.join('?' * len(COLS))})",
                                    [r["source"], r["institution"], r.get("region"), product, r["item"], r["label"], r["period"],
-                                    r["value"], r["unit"], r.get("record"), "aday", stamp, stamp])
+                                    r["value"], r["unit"], r.get("record"), "aday", r.get("method"), r.get("vintage"),
+                                    r.get("data_year"), stamp, stamp])
                         new += 1
             db.execute("COMMIT")
         except Exception:
@@ -332,11 +621,19 @@ def summary_for(archive, subjects):
     with closing(duckdb.connect(str(archive), read_only=True)) as db:
         if "cost_observations" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
-        q = ("SELECT institution, region, product, item, label, period, value, unit, source FROM cost_observations "
+        cols_now = {r[0] for r in db.execute("DESCRIBE cost_observations").fetchall()}
+        method = "method" if "method" in cols_now else "NULL"
+        q = (f"SELECT institution, region, product, item, label, period, value, unit, source, {method} FROM cost_observations "
              "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity') ORDER BY product, item, period DESC")
         rows = db.execute(q, [list(subjects)]).fetchall()
-    cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source")
-    return [dict(zip(cols, r), status="aday") for r in rows]
+    cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source", "method")
+    out = []
+    for r in rows:
+        d = dict(zip(cols, r), status="aday")
+        d["method"] = d["method"] or "belirtilmedi"
+        d["vintage"] = vintage(d["period"])[0]
+        out.append(d)
+    return out
 
 
 def attach(output, archive):
@@ -358,16 +655,21 @@ def attach(output, archive):
         if not subj:
             continue
         cands = summary_for(archive, subj)
-        cands.sort(key=lambda r: (r["region"] != "Türkiye", r["product"], r["item"]))
+        cands.sort(key=lambda r: (r["vintage"] != "güncel", not str(r["region"]).startswith(("Türkiye",)) and "(il)" not in str(r["region"]),
+                                  r["product"], r["item"]))
         approved = [{"subject": e["payload"].get("subject"), "region": e["payload"].get("region"), "period": e["payload"].get("period"),
                      "value": e["payload"].get("value"), "unit": e["payload"].get("unit"), "currency": e["payload"].get("currency"),
                      "sources": e["sources"]} for e in known if e["kind"] == "production_cost" and e["payload"].get("subject") in subj]
         research = [{"title": e["payload"].get("title"), "doi": e["payload"].get("doi"), "verification": e["payload"].get("verification", "kayıt")}
                     for e in known if e["kind"] == "research" and set(e["payload"].get("subjects") or []) & set(subj)]
         if cands or approved or research:
-            c["economics_evidence"] = {"approved_costs": approved, "cost_candidates": cands[:12], "cost_candidates_total": len(cands),
+            current = [x for x in cands if x["vintage"] == "güncel"]
+            historical = [x for x in cands if x["vintage"] != "güncel"]
+            c["economics_evidence"] = {"approved_costs": approved, "cost_candidates": current[:12], "cost_candidates_total": len(current),
+                                       "historical_candidates": historical[:6], "historical_total": len(historical),
                                        "research": research[:5], "research_total": len(research),
-                                       "rule": "Senaryo hesabında yalnızca editör onaylı, kaynaklı maliyet kullanılır; adaylar doğrulanmamıştır."}
+                                       "rule": "Senaryo hesabında yalnızca editör onaylı, kaynaklı maliyet kullanılır; adaylar doğrulanmamıştır. "
+                                               "Tarihsel değerler güncel maliyet yerine kullanılmaz."}
             n += 1
     rec.write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"cards_with_economics_evidence": n}, ensure_ascii=False))
@@ -381,15 +683,22 @@ TITLE = "Maliyet verisi adayları: editör onayı bekliyor"
 def render(report, limit=40):
     lines = ["Kurum raporlarından yapay zekâsız çıkarılan maliyet değerleri. **Adaydır**: onaylanan değer "
              "`config/knowledge_entries.json`'a `production_cost` kaydı olarak (kaynak ve birimle) PR ile eklenir. Yayın yoktur.", ""]
-    lines += ["| Kurum | Okunan belge | Değer | Hata |", "|---|---|---|---|"]
+    t = report.get("totals") or {}
+    lines += [f"Erişim başarısı: {t.get('access_ok', 0)}/{t.get('access_attempted', 0)} · çıkarım başarısı (değer bulunan belge / okunan): "
+              f"{t.get('documents_with_values', 0)}/{t.get('documents_read', 0)} · güncel/tarihsel/belirsiz: "
+              f"{'/'.join(str((report.get('by_vintage') or {}).get(k, 0)) for k in ('güncel', 'tarihsel', 'belirsiz'))}", ""]
+    lines += ["| Kurum | Erişim | Okunan / değerli belge | Değer | Hata |", "|---|---|---|---|---|"]
     for s in report["sources"]:
-        lines.append(f"| {s['institution']} ({s['source_id']}) | {s['documents']}/{s.get('documents_found', 0)} | {s['values']} | "
+        a, x = s["access"], s["extraction"]
+        access = a.get("skipped") or f"{a['ok']}/{a['attempted']}"
+        lines.append(f"| {s['institution']} ({s['source_id']}) | {access} | {x['read']} / {x['with_values']} | {x['values']} | "
                      f"{'; '.join(s['errors'])[:200].replace('|', '/') or '—'} |")
     vals = [v for v in report["values"] if v["item"] not in ("support", "parity")][:limit]
     if vals:
-        lines += ["", "| Ürün | Kalem | Dönem | Değer | Birim | Bölge | Kaynaktaki yer |", "|---|---|---|---|---|---|---|"]
+        lines += ["", "| Ürün | Kalem | Dönem (tür) | Değer | Birim | Bölge | Yöntem | Kaynaktaki yer |", "|---|---|---|---|---|---|---|---|"]
         for v in vals:
-            lines.append(f"| {', '.join(v['products'])} | {v['item']} | {v['period']} | {v['value']} | {v['unit']} | {v.get('region')} | "
+            lines.append(f"| {', '.join(v['products'])} | {v['item']} | {v['period']} ({v.get('vintage', '?')}) | {v['value']} | {v['unit']} | "
+                         f"{v.get('region')} | {str(v.get('method', 'belirtilmedi'))[:60].replace('|', '/')} | "
                          f"[{v.get('record', 'kaynak')[:80].replace('|', '/')}]({v['source']}) |")
     return "\n".join(lines) + "\n", bool(vals) or any(s["errors"] for s in report["sources"])
 
