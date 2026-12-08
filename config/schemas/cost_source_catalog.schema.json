@@ -32,7 +32,8 @@
           "publishes",
           "access",
           "engine",
-          "next"
+          "next",
+          "role"
         ],
         "properties": {
           "id": {
@@ -76,6 +77,10 @@
           },
           "next": {
             "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^(asıl kaynak|ara kaynak|bağlam)"
           }
         }
       }

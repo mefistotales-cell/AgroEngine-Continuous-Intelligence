@@ -21,6 +21,16 @@ Editör kararı (8 Aralık 2026): Türkiye ekonomik veri bankasında önce resm�
 
 Açık kaynaklarla 81 il kapsamına ulaşılamaz. Bu kaynak için editör ya da kurum yoluyla resmî bir talep gerekir: bilgi edinme başvurusu ya da Bakanlık iş birliği.
 
+## Ara kaynaklar (resmî talep gelene kadar)
+
+Editör kararı (8 Aralık 2026): il müdürlüğü maliyet çizelgeleri için resmî bilgi edinme talebi ayrıca yürütülür. O gelene kadar kamuya açık maliyet hesapları **ara kaynak** etiketiyle (`role: "ara kaynak"`) kullanılır:
+- TEPGE maliyet analizleri;
+- TZOB ve ziraat odalarının yayımladığı maliyet hesapları;
+- çiftçi birlikleri ve kooperatiflerin açıklamaları;
+- hakemli makaleler.
+
+**Ara kaynak resmî il çizelgesinin yerine geçmez.** Raporda ayrı gösterilir ve "maliyet verisi olan il" kapsamına sayılmaz. Asıl kaynak gelince aynı il ve ürün için ara kaynak bağlam olarak kalır.
+
 ## Kurallar
 
 - Fiyat, destek tutarı, kredi limiti ve endeks maliyet sayılmaz.

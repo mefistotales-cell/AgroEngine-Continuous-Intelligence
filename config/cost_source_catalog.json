@@ -1,5 +1,5 @@
 {
-  "note": "Türkiye ekonomik veri bankası (81 il, ürün bazında üretim maliyeti) için resmî ve kurumsal kaynak kataloğu. Editör kararı 8 Aralık 2026: önce kaynaklar çıkarılır, kaynaksız maliyet tahmini yazılmaz. Bu dosya DEĞER içermez; yalnızca kaynağın kim olduğunu, ne yayımladığını, erişimini ve motordaki durumunu yazar. Adresler 8 Aralık 2026'da arama sonuçlarında görülerek doğrulandı; doğrulanmayan adres yazılmaz (address_verified=false). TEPGE'nin maliyet ve fiyat analizleri çoğunlukla kendi çalışmasıdır (editör notu): üretim/verimdeki TÜİK kökeni varsayımı maliyete uygulanmaz.",
+  "note": "Türkiye ekonomik veri bankası (81 il, ürün bazında üretim maliyeti) için resmî ve kurumsal kaynak kataloğu. Editör kararı 8 Aralık 2026: önce kaynaklar çıkarılır, kaynaksız maliyet tahmini yazılmaz. Bu dosya DEĞER içermez; yalnızca kaynağın kim olduğunu, ne yayımladığını, erişimini ve motordaki durumunu yazar. Adresler 8 Aralık 2026'da arama sonuçlarında görülerek doğrulandı; doğrulanmayan adres yazılmaz (address_verified=false). TEPGE'nin maliyet ve fiyat analizleri çoğunlukla kendi çalışmasıdır (editör notu): üretim/verimdeki TÜİK kökeni varsayımı maliyete uygulanmaz. Ara kaynak (editör kararı 8 Aralık 2026): il müdürlüğü maliyet çizelgeleri için resmî bilgi edinme talebi ayrıca yürütülür; o gelene kadar kamuya açık maliyet hesapları (TEPGE maliyet analizleri, TZOB ve ziraat odalarının yayımladığı hesaplar) role='ara kaynak' etiketiyle kullanılır. Ara kaynak resmî il çizelgesinin YERİNE GEÇMEZ; raporda ayrı gösterilir ve il kapsamı sayısına katılmaz.",
   "checked": "2026-12-08",
   "sources": [
     {
@@ -12,7 +12,8 @@
       "publishes": "Ürün raporları (inceleme ve araştırma raporları); bazılarında maliyet bölümü",
       "access": "açık",
       "engine": "tepge-urun-raporlari",
-      "next": "Maliyet tablosu olan raporların listesi çıkarılmalı; il kırılımı nadir"
+      "next": "Maliyet tablosu olan raporların listesi çıkarılmalı; il kırılımı nadir",
+      "role": "ara kaynak"
     },
     {
       "id": "tepge-piyasa-raporlari",
@@ -24,7 +25,8 @@
       "publishes": "Tarım Ürünleri Piyasaları raporları (ürün başına, Temmuz); destek ve alım fiyatı bilgisi, maliyet tablosu her raporda yok",
       "access": "açık",
       "engine": "tepge-piyasa-raporlari",
-      "next": "Motor 'maliyet tablosu yok' kaydı tutuyor; ulusal düzey, il kırılımı yok"
+      "next": "Motor 'maliyet tablosu yok' kaydı tutuyor; ulusal düzey, il kırılımı yok",
+      "role": "ara kaynak"
     },
     {
       "id": "tepge-durum-tahmin",
@@ -36,7 +38,8 @@
       "publishes": "Durum-tahmin raporları (ürün başına)",
       "access": "açık",
       "engine": "tepge-durum-tahmin",
-      "next": "Ulusal düzey"
+      "next": "Ulusal düzey",
+      "role": "ara kaynak"
     },
     {
       "id": "il-mudurlugu-urun-maliyet-cizelgesi",
@@ -49,7 +52,8 @@
       "evidence": "https://dergipark.org.tr/en/download/article-file/4614292",
       "access": "kamuya açık değil (il müdürlüğünden talep; Bakanlık sistemi TAMSİS/TÜMSİS giriş istiyor)",
       "engine": "tamsis (istek gönderilmez); il-mudurlukleri (açık sayfalar sırayla taranıyor)",
-      "next": "81 il kapsamının asıl kaynağı. Editör/kurum yoluyla resmî talep (bilgi edinme ya da Bakanlık iş birliği) gerekli; ajan giriş gerektiren sisteme istek göndermez"
+      "next": "81 il kapsamının asıl kaynağı. Editör/kurum yoluyla resmî talep (bilgi edinme ya da Bakanlık iş birliği) gerekli; ajan giriş gerektiren sisteme istek göndermez",
+      "role": "asıl kaynak (resmî talep bekleniyor)"
     },
     {
       "id": "il-mudurlugu-faaliyet-raporlari",
@@ -62,7 +66,8 @@
       "evidence": "https://konya.tarimorman.gov.tr/Belgeler/kitap/konyatarim2025temmuzbrf.pdf",
       "access": "açık",
       "engine": "il-mudurlukleri",
-      "next": "Motor sırayla tarıyor; maliyet çıkmayan il raporda 'değer yok' görünür"
+      "next": "Motor sırayla tarıyor; maliyet çıkmayan il raporda 'değer yok' görünür",
+      "role": "bağlam"
     },
     {
       "id": "bakanlik-maliyet-calismalari",
@@ -75,7 +80,8 @@
       "evidence": "https://www.tarimorman.gov.tr/Haber/7136/Aycicegi-Uretim-Maliyetlerinin-Belirlenmesine-Yonelik-Saha-Ziyaretleri-Gerceklestirildi",
       "access": "haber açık; sonuç tablosu bulunamadı",
       "engine": "eklenmedi",
-      "next": "Çukurova için en değerli resmî kaynak (narenciye). Sonuç raporu yayımlanırsa eklenmeli; editör Bakanlıktan talep edebilir"
+      "next": "Çukurova için en değerli resmî kaynak (narenciye). Sonuç raporu yayımlanırsa eklenmeli; editör Bakanlıktan talep edebilir",
+      "role": "asıl kaynak (sonuç yayımlanırsa)"
     },
     {
       "id": "adana-ciftciler-birligi",
@@ -87,7 +93,8 @@
       "publishes": "Her yıl kalem kalem buğday maliyet hesabı (2025 hesabı basında). Birliğin resmî sitesi doğrulanamadı; basın aktarımı.",
       "access": "açık (basın)",
       "engine": "adana-ciftciler-birligi",
-      "next": "Birliğin kendi yayını bulunursa adres değiştirilmeli"
+      "next": "Birliğin kendi yayını bulunursa adres değiştirilmeli",
+      "role": "ara kaynak"
     },
     {
       "id": "marmarabirlik",
@@ -99,7 +106,8 @@
       "publishes": "Zeytinin kilogram maliyetini yıllık açıklıyor (basında). Birliğin kendi yayın adresi doğrulanmadı.",
       "access": "açık (basın)",
       "engine": "eklenmedi",
-      "next": "Birliğin resmî açıklama sayfası bulunmalı"
+      "next": "Birliğin resmî açıklama sayfası bulunmalı",
+      "role": "ara kaynak"
     },
     {
       "id": "ticaret-borsalari",
@@ -112,11 +120,12 @@
       "evidence": "https://etb.org.tr/public/30012/Cms/0afc465d-cd09-7538-2466-a545c0fe0a9d/Cilt1.pdf; https://itb.org.tr/dosya/rekolteraporu/20252026-sezonu-ege-bolgesi-pamuk-rekolte-tahmini-1.pdf",
       "access": "açık",
       "engine": "eklenmedi",
-      "next": "Fiyat maliyet sayılmaz. Borsalar maliyet için birincil kaynak değil; aktarım yaptıkları asıl kaynak izlenmeli"
+      "next": "Fiyat maliyet sayılmaz. Borsalar maliyet için birincil kaynak değil; aktarım yaptıkları asıl kaynak izlenmeli",
+      "role": "bağlam (birincil maliyet kaynağı değil)"
     },
     {
       "id": "ziraat-odalari",
-      "institution": "Ziraat odaları (il/ilçe) ve TZOB",
+      "institution": "Ziraat odaları (il/ilçe) ve TZOB — yayımlanmış maliyet hesapları",
       "kind": "meslek kuruluşu (resmî değil)",
       "coverage": "il/ilçe",
       "url": "https://www.tzob.org.tr/",
@@ -124,7 +133,8 @@
       "publishes": "Oda başkanlarının basına verdiği maliyet açıklamaları (ör. Söke, Hilvan, Araban pamuk); yöntem çoğunlukla yazılı değil. TZOB maliyet belgeleri motorda bilinen belge olarak var.",
       "access": "açık (TZOB TLS zinciri sorunu kayıtlı)",
       "engine": "tzob",
-      "next": "İl odalarının resmî web adresleri tek tek doğrulanmalı (Adana ve Mersin doğrulanamadı); basındaki açıklama 'resmî değil, yöntemsiz' etiketiyle aday kalır"
+      "next": "İl odalarının resmî web adresleri tek tek doğrulanmalı (Adana ve Mersin doğrulanamadı); basındaki açıklama 'resmî değil, yöntemsiz' etiketiyle aday kalır",
+      "role": "ara kaynak"
     },
     {
       "id": "dergipark-maliyet-makaleleri",
@@ -136,7 +146,8 @@
       "publishes": "İl bazında maliyet analizleri (çoğu il müdürlüğü çizelgesi ya da anket verisiyle); dönem eski olabilir",
       "access": "açık",
       "engine": "dergipark",
-      "next": "İl kapsamı için en geniş açık kaynak; dönem türü (güncel/tarihsel) ayrı tutulur"
+      "next": "İl kapsamı için en geniş açık kaynak; dönem türü (güncel/tarihsel) ayrı tutulur",
+      "role": "ara kaynak"
     },
     {
       "id": "usk",
@@ -148,7 +159,8 @@
       "publishes": "Süt maliyeti",
       "access": "açık",
       "engine": "usk",
-      "next": "Ulusal düzey"
+      "next": "Ulusal düzey",
+      "role": "ara kaynak"
     },
     {
       "id": "tarimsal-yatirim-rehberleri",
@@ -160,7 +172,8 @@
       "publishes": "İl tarımsal yatırım rehberleri: üretim, destek katsayıları, kredi üst limitleri. Ürün üretim maliyeti değil (destek ve kredi maliyet sayılmaz).",
       "access": "açık",
       "engine": "eklenmedi",
-      "next": "Maliyet kaynağı değil; yalnızca bağlam (destek tutarları ayrı tutulur)"
+      "next": "Maliyet kaynağı değil; yalnızca bağlam (destek tutarları ayrı tutulur)",
+      "role": "bağlam (maliyet değil)"
     }
   ]
 }

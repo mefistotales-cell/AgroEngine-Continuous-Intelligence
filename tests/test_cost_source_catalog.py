@@ -29,3 +29,13 @@ def test_core_institution_kinds_covered():
     names = " ".join(s["institution"] for s in CAT["sources"])
     for required in ("TEPGE", "İl Tarım ve Orman Müdürlükleri", "Ticaret borsaları", "Ziraat odaları"):
         assert required in names
+
+
+def test_interim_sources_labelled_and_not_replacing_official():
+    roles = {s["id"]: s["role"] for s in CAT["sources"]}
+    assert roles["il-mudurlugu-urun-maliyet-cizelgesi"].startswith("asıl kaynak")
+    for sid in ("tepge-urun-raporlari", "ziraat-odalari", "adana-ciftciler-birligi"):
+        assert roles[sid] == "ara kaynak"
+    assert "YERİNE GEÇMEZ" in CAT["note"]
+    doc = (ROOT / "docs/COST_SOURCE_CATALOG.md").read_text(encoding="utf-8")
+    assert "resmî il çizelgesinin yerine geçmez" in doc
