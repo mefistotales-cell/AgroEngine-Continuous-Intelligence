@@ -2297,7 +2297,31 @@
           "openalex": "https://openalex.org/W3193769915"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d009c69c4f05c800",
@@ -3228,6 +3252,77 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "5a247bf17b59099f",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.18517/ijaseit.13.1.16988",
+        "https://doi.org/10.3390/insects14120929",
+        "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "infocampo.com.ar"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.infocampo.com.ar/radiografia-rem-2026-el-desafio-del-maiz-las-fallas-de-control-y-el-costo-real-de-proteger-los-cultivos/",
+      "development_title": "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Radiografía REM 2026: el desafío del maíz, las fallas de control y el costo real de proteger los cultivos"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/insects14120929",
+          "url": "https://doi.org/10.3390/insects14120929",
+          "title": "The Efficiency of Pest Control Options against Two Major Sweet Corn Ear Pests in China",
+          "year": 2023,
+          "venue": "Insects",
+          "cited_by": 17,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2075-4450/14/12/929/pdf?version=1701853789",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4389398714"
+        },
+        {
+          "doi": "10.18517/ijaseit.13.1.16988",
+          "url": "https://doi.org/10.18517/ijaseit.13.1.16988",
+          "title": "Corn Pests and Evaluation of the Implementation of Integrated Pest Management in West Sumatra, Indonesia",
+          "year": 2023,
+          "venue": "International Journal on Advanced Science, Engineering and Information Technology",
+          "cited_by": 23,
+          "term_overlap": 2,
+          "open_access": "https://www.insightsociety.org/ojaseit/index.php/ijaseit/article/download/16988/3618",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4322208154"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -4391,7 +4486,31 @@
           "openalex": "https://openalex.org/W4324291643"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.dsymb.org.tr/",
+          "domain": "dsymb.org.tr",
+          "title": "TDSYMB",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijaws/article/1052823",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.adsyb.org.tr/",
+          "domain": "adsyb.org.tr",
+          "title": "ADSYB - Aydın İli Damızlık Sığır Yetiştiricileri Birliği",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "eda95a081263c826",
@@ -4445,7 +4564,31 @@
           "openalex": "https://openalex.org/W7118906517"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/tavukculuk",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Tavukçuluk Araştırma Enstitüsü Müdürlüğü - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/11077/Tavuk-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Tavuk Irkları - Tavuk - Tavuk - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.kalkinmakutuphanesi.gov.tr/dokuman/tavukculuk-sektor-analizi/2083",
+          "domain": "kalkinmakutuphanesi.gov.tr",
+          "title": "Tavukçuluk Sektör Analizi - Kalkınma Kütüphanesi",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "fbd940ebde034098",
@@ -4499,7 +4642,31 @@
           "openalex": "https://openalex.org/W3139254060"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.dsymb.org.tr/",
+          "domain": "dsymb.org.tr",
+          "title": "TDSYMB",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijaws/article/1052823",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://tuketbir.org.tr/duyurular/2026-yili-besilik-sigir-ithalati-hak-edis-listeleri-yayinlandi/82",
+          "domain": "tuketbir.org.tr",
+          "title": "2026 Yılı Besilik Sığır İthalatı Hak Ediş Listeleri Yayınlandı",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "fe843c600ca9825a",
@@ -4553,7 +4720,31 @@
           "openalex": "https://openalex.org/W4396618570"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/jase/article/1826940",
+          "domain": "dergipark.org.tr",
+          "title": "Sığır Eti Üretiminde Türkiye'nin 2025-2030 Dönemindeki ... - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://ulusalsutkonseyi.org.tr/hayvan-varligi/",
+          "domain": "ulusalsutkonseyi.org.tr",
+          "title": "Hayvan Varlığı - Ulusal Süt Konseyi",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/17296/2026-YILI-ITHAL-BESILIK-SIGIR-SATISI-VE-KESIMLIK-SIGIR-TEMINI-HAKKINDA-DUYURU",
+          "domain": "esk.gov.tr",
+          "title": "2026 YILI İTHAL BESİLİK SIĞIR SATIŞI VE KESİMLİK SIĞIR TEMİNİ ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "23eb2619d7893eab",
@@ -4589,7 +4780,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Büyükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
+          "domain": "kayseriyem.com.tr",
+          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/Konu/1719/Yem-Isletmeleri-Listesi",
+          "domain": "tarimorman.gov.tr",
+          "title": "Yem İşletmeleri Listesi - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "2a5fa55a05190d2f",
@@ -4626,7 +4841,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.uludag.edu.tr/bitstreams/cd8cd8d7-52a4-4eba-9b40-3f00ab68ee32/download",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "SOĞANLARDA (Allium cepa L.) HİBRİT TOHUM ÜRETİMİ İÇİN ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2025%20%C3%9Cr%C3%BCn%20Raporu/Kuru%20So%C4%9Fan%20%C3%9Cr%C3%BCn%20Raporu%202025-417%20TEPGE.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "KURU SOĞAN ÜRÜN RAPORU 2025 - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/gbad/article/870224",
+          "domain": "dergipark.org.tr",
+          "title": "Kuru Soğan Üreticilerinin Üretim ve Pazarlama Süreçlerinin ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "311d80001ba5b393",
@@ -5354,7 +5593,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/5075395",
+          "domain": "dergipark.org.tr",
+          "title": "Koyun yetiştiriciliğinde maliyet ve kârlılık analizi: Yozgat ili örneği",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/3-tigem-fizibilite.pdf",
+          "domain": "kalkinmakutuphanesi.gov.tr",
+          "title": "TİGEM Kazım Karabekir Tarım İşletmesinin Damızlık Küçükbaş ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        },
+        {
+          "url": "https://www.konyadayatirim.gov.tr/assets/upload/dosyalar/kucukbas-hayvancilik-uretici-rehberi-kop.pdf",
+          "domain": "konyadayatirim.gov.tr",
+          "title": "ÜRETİCİ REHBERİ – KÜÇÜKBAŞ HAYVANCILIK - Konyada Yatırım",
+          "turkish_domain": true,
+          "last_seen": "20261208T040216Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d68706cb804bc7db",
@@ -5464,7 +5727,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 63,
+    "practice_absent": 64,
     "indicator_behind": 6,
     "data_missing": 1,
     "superseded": 19
