@@ -1,14 +1,14 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 5630,
+    "aday": 5647,
     "künye": 74,
     "doğrulandı": 2,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2741,
+      "aday": 2758,
       "künye": 74,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -42,8 +42,11 @@
     "scientific_publications": 79,
     "technology_records": 0,
     "indicator_countries": 8,
-    "cost_products": 10,
+    "cost_products": 9,
     "cost_provinces": 0,
+    "cost_products_candidate": 9,
+    "cost_products_approved": 0,
+    "cost_products_historical": 0,
     "comparisons": 72,
     "conflicts": 0,
     "feasibility_studies": 1,
@@ -54,7 +57,7 @@
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 97.4,
-    "duplicate_rate": 0.39,
+    "duplicate_rate": 0.35,
     "verified_records": 17
   },
   "targets": [
@@ -111,11 +114,11 @@
     {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
-      "value": 10,
+      "value": 9,
       "target": 25,
       "due": "2027-03-07",
       "expected_by_now": 0,
-      "percent_of_target": 40.0,
+      "percent_of_target": 36.0,
       "status": "yolunda"
     },
     {
@@ -165,7 +168,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.39,
+      "value": 0.35,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"
