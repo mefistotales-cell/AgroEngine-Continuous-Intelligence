@@ -56,3 +56,18 @@ def test_committed_tables_valid_and_match_fao_shape():
     assert {f["sheet"] for f in data["files"]} == {"TD 6.1_2", "TD 6.1_3", "TD 6.1_4"}
     wheat = [o for o in data["observations"] if o["metric"] == "crop_production" and o["subject"] == "wheat" and o["period"] == "2023"]
     assert len(wheat) == 1 and wheat[0]["value"] == "22000000" and wheat[0]["source"].startswith("https://veriportali.tuik.gov.tr/")
+
+
+def test_real_xls_import_end_to_end(tmp_path, monkeypatch):
+    """Gerçek .xls (BIFF8) dosyası xlrd ile okunur; değerler sentetiktir (TÜİK verisi değil)."""
+    from pathlib import Path
+    monkeypatch.setattr(ot, "OUT", tmp_path / "official.json")
+    f = Path(__file__).parent / "fixtures/official/td_6_1_2_sentetik.xls"
+    rep = ot.import_files([f])
+    assert rep == [{"file": f.name, "status": "yeni", "observations": 8, "provisional": 2}]
+    data = json.loads((tmp_path / "official.json").read_text())
+    got = {(o["metric"], o["subject"], o["period"], o["value"]) for o in data["observations"]}
+    assert ("crop_production", "wheat", "2023", "3100000") in got and ("sown_area", "maize", "2022", "200000") in got
+    assert data["files"][0]["provisional"] == [{"metric": "crop_production", "subject": "wheat", "period": "2024", "value": "2900000"},
+                                               {"metric": "crop_production", "subject": "maize", "period": "2024", "value": "1850000"}]
+    assert ot.import_files([f])[0]["status"] == "değişmedi"
