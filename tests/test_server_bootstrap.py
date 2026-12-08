@@ -88,3 +88,14 @@ def test_searxng_local_only_and_verified():
     assert services.index("up -d") < services.index("searx_exposed") < services.index("format=json")
     assert services.count("searx_stop") >= 2 and "scrapy version" in services
     assert "services) services ;;" in SCRIPT and "services" in WORKFLOW
+
+
+def test_status_shows_watchdog_without_printing_token():
+    """Durum adımı bekçinin zamanlayıcısını, son sonucunu ve anahtarın varlığını gösterir; anahtarı asla yazdırmaz."""
+    block = SCRIPT[SCRIPT.index("status() {"):]
+    block = block[:block.index("\n}\n")]
+    assert "agroengine-watch.timer" in block and "GITHUB_WATCH" in block and "github-kick.json" in block
+    assert "-s /etc/agroengine/github-dispatch.token" in block
+    for line in block.splitlines():
+        if "github-dispatch.token" in line:
+            assert not any(cmd in line for cmd in ("cat ", "head ", "tail ", "less ", "echo $(")), line
