@@ -21,11 +21,19 @@ Durumlar: "eşleşti ve tutarlı" (A1), "tutarlılık testinden kaldı" (editör
 "test edilemedi" (sayılmaz; ör. ekilen alan, meyve vermeyen ağaç). Sıfır ya da boş değer (ürün o yıl yok) alınmaz.
 Eşikler: config/consistency_checks.json. Yapay zekâ kullanılmaz.
 
+Sonuçlar `research.duckdb` içinde değil, aynı klasördeki `consistency.duckdb` dosyasındadır.
+`test edilemedi` satırları tek tek yazılmaz: toplam `consistency_counts` tablosunda, kapsamı
+etkileyen üretim hücreleri (il, ürün, yıl) `consistency_untested_cells` tablosunda durur.
+Eşleşen, kalan ve sıçrama satırları `consistency_checks` tablosundadır. Eski tablo hazine
+dosyasındaysa çalıştırma onu taşır, düşürür ve dosyayı küçültür (CHECKPOINT, VACUUM; DuckDB
+VACUUM dosyayı küçültmezse veritabanı yeniden yazılır).
+
 Kullanım (GitHub, server-sync; tek yazar):
   python -m app.consistency run --archive A [--review RAPOR.md]  # RAPOR.md tam grup listesi
   python -m app.consistency issue --archive A        (özet issue; liste boşsa kapanır)
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -48,9 +56,16 @@ METRIC_TR = {"crop_yield": "verim", "crop_production": "üretim", "harvested_are
 _RATIO = re.compile(r"yıldan yıla oran ([0-9]+(?:\.[0-9]+)?)")
 _DECISION_HEAD = re.compile(r"^(doğru|hatalı):\s*(.*)$", re.S)
 _SLUG = re.compile(r"[^0-9A-Za-zÇĞİÖŞÜçğıöşü_]+")
-_FULL_NOTE = ("Tam liste hazinede `consistency_checks` tablosunda (status = sıçrama işaretli). "
+_FULL_NOTE = ("Tam liste `archive/consistency.duckdb` dosyasındaki `consistency_checks` tablosunda "
+              "(status = sıçrama işaretli; test edilemedi satırları sayı olarak durur). "
               "Gruplanmış tam rapor: `python -m app.consistency run --archive <hazine> --review RAPOR.md`. "
               "Bu issue özettir.")
+CONSISTENCY_DB_NAME = "consistency.duckdb"
+COUNTS_DDL = "CREATE TABLE IF NOT EXISTS consistency_counts (status VARCHAR PRIMARY KEY, n BIGINT)"
+CELLS_DDL = ("CREATE TABLE IF NOT EXISTS consistency_untested_cells (province VARCHAR, product VARCHAR, year VARCHAR, "
+             "metric VARCHAR, n BIGINT, PRIMARY KEY (province, product, year, metric))")
+_LEGACY = ("consistency_checks", "consistency_counts", "consistency_untested_cells")
+_STATUSES = (OK, FAILED, JUMP, UNTESTED)
 
 
 def rules():
@@ -273,24 +288,228 @@ def load_national(db):
     return out
 
 
+def consistency_file(archive):
+    """A1 sonuç dosyası: hazine ile aynı klasör, research.duckdb dışında."""
+    return Path(archive).parent / CONSISTENCY_DB_NAME
+
+
+def _tables(db):
+    return {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+
+
+def _has_store(db):
+    names = _tables(db)
+    return "consistency_checks" in names or "consistency_counts" in names
+
+
+def _untested_cells(results, cfg=None):
+    """Kapsamı değiştiren test edilemedi üretim hücreleri: (il, ürün, yıl) başına sayı.
+
+    coverage() hücreyi 'üretimi olan' saymak için crop_production satırına bakar. Diğer test edilemedi
+    satırları yüzdeyi değiştirmez; yalnız toplam sayıda durur.
+    """
+    cfg = cfg or rules()
+    cov = cfg["coverage"]
+    lo, hi = cov["years"]
+    group_of = {p: g for g, ps in cov["products"].items() for p in ps}
+    cells = Counter()
+    for r in results:
+        if r.get("status") != UNTESTED or r.get("metric") != "crop_production":
+            continue
+        province = str(r.get("province") or "")
+        product = r.get("product") or ""
+        if province.lower() in TURKEY or product not in group_of:
+            continue
+        try:
+            year = int(r["year"])
+        except (TypeError, ValueError):
+            continue
+        if lo <= year <= hi:
+            cells[(province, product, str(r["year"]), "crop_production")] += 1
+    return cells
+
+
+def _drop_wal(path):
+    wal = Path(str(path) + ".wal")
+    if wal.exists():
+        wal.unlink()
+
+
+def write_store(path, results, now=None):
+    """A1 sonuçlarını ayrı dosyaya yazar. test edilemedi satırları tek tek durmaz."""
+    import duckdb
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    now = now or datetime.now(timezone.utc).replace(tzinfo=None)
+    detail = [r for r in results if r.get("status") != UNTESTED]
+    counts = Counter(r.get("status") for r in results)
+    cells = _untested_cells(results)
+    tmp = path.with_name(path.name + ".writing")
+    csv_path = path.with_name(path.name + ".writing.csv")
+    if tmp.exists():
+        tmp.unlink()
+    _drop_wal(tmp)
+    stamp = now.strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        if detail:
+            with csv_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["key", "source", "province", "product_code", "product_name", "product", "year",
+                                 "metric", "unit", "value", "status", "tests", "reason", "file_sha", "checked_at"])
+                for r in detail:
+                    writer.writerow([r.get("key"), r.get("source"), r.get("province"), r.get("product_code"),
+                                     r.get("product_name"), r.get("product"), r.get("year"), r.get("metric"),
+                                     r.get("unit"), r.get("value"), r.get("status"),
+                                     json.dumps(r.get("tests") or [], ensure_ascii=False), r.get("reason") or "",
+                                     r.get("file_sha") or "", stamp])
+        with duckdb.connect(str(tmp)) as db:
+            db.execute(DDL)
+            db.execute(COUNTS_DDL)
+            db.execute(CELLS_DDL)
+            if detail:
+                db.execute("INSERT INTO consistency_checks SELECT key, source, province, product_code, product_name, "
+                           "product, year, metric, unit, value, status, tests::JSON, reason, NULLIF(file_sha, ''), "
+                           "checked_at::TIMESTAMP FROM read_csv(?, header=true, all_varchar=true)", [str(csv_path)])
+            db.executemany("INSERT INTO consistency_counts VALUES (?, ?)",
+                           [[status, int(counts.get(status, 0))] for status in _STATUSES])
+            if cells:
+                db.executemany("INSERT INTO consistency_untested_cells VALUES (?,?,?,?,?)",
+                               [[*key, n] for key, n in cells.items()])
+            db.execute("CHECKPOINT")
+        _drop_wal(tmp)
+        _drop_wal(path)  # eski wal yeni dosyaya uygulanmasın
+        os.replace(tmp, path)
+    finally:
+        if csv_path.exists():
+            csv_path.unlink()
+        if tmp.exists():
+            tmp.unlink()
+        _drop_wal(tmp)
+    return path
+
+
+def coverage_inputs(db):
+    """Kapsam: saklanan satırlar. Yeni dosyada test edilemedi üretim hücresi başına bir satır eklenir."""
+    rows = stored(db)
+    if "consistency_untested_cells" not in _tables(db):
+        return rows
+    extra = []
+    for province, product, year, metric, _n in db.execute(
+            "SELECT province, product, year, metric, n FROM consistency_untested_cells").fetchall():
+        extra.append({"province": province, "product": product, "year": str(year), "metric": metric, "status": UNTESTED,
+                      "product_code": "", "tests": [], "value": "0", "source": "", "product_name": "", "unit": "",
+                      "reason": "", "key": ""})
+    return rows + extra
+
+
+def store_summary(db, cfg=None):
+    """Kayıtlı sayıların özeti. test edilemedi, satır adedi değil consistency_counts değeridir.
+
+    Eski tabloda (test edilemedi satır satır) sayılar GROUP BY ile okunur; kapsam aynı kalır.
+    """
+    cfg = cfg or rules()
+    names = _tables(db)
+    if "consistency_counts" in names:
+        counts = {status: int(n) for status, n in db.execute("SELECT status, n FROM consistency_counts").fetchall()}
+    elif "consistency_checks" in names:
+        counts = {status: int(n) for status, n in db.execute(
+            "SELECT status, count(*) FROM consistency_checks GROUP BY status").fetchall()}
+    else:
+        return None
+    detail = stored(db)
+    applied = sum("il toplamı" in (r.get("tests") or []) for r in detail)
+    reasons = Counter((r.get("reason") or "").split(":")[0] for r in detail if r.get("status") == FAILED)
+    return {"eşleşti_ve_tutarlı": int(counts.get(OK, 0)), "testten_kaldı": int(counts.get(FAILED, 0)),
+            "sıçrama_işaretli": int(counts.get(JUMP, 0)), "test_edilemedi": int(counts.get(UNTESTED, 0)),
+            "toplam": sum(int(counts.get(status, 0)) for status in _STATUSES), "kalma_nedenleri": dict(reasons),
+            "il_toplamı_testi": applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
+            "kapsam": coverage(coverage_inputs(db), cfg)}
+
+
+def read_saved(db=None, archive=None):
+    """(özet, satırlar). Açık bağlantıda tablo varsa oradan; yoksa kardeş consistency.duckdb dosyasından."""
+    if db is not None and _has_store(db):
+        return store_summary(db), stored(db)
+    if archive is None:
+        return None, None
+    path = consistency_file(archive)
+    if not path.exists():
+        return None, None
+    import duckdb
+    with duckdb.connect(str(path), read_only=True) as cdb:
+        if not _has_store(cdb):
+            return None, None
+        return store_summary(cdb), stored(cdb)
+
+
+def _rewrite_database(path):
+    """Canlı tabloları yeni dosyaya kopyalar. VACUUM bu DuckDB sürümünde dosyayı küçültmez."""
+    import duckdb
+    path = Path(path)
+    dest = path.with_name(path.name + ".rewrite")
+    if dest.exists():
+        dest.unlink()
+    _drop_wal(dest)
+    with duckdb.connect(str(path)) as src:
+        name = src.execute("SELECT current_database()").fetchone()[0]
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
+            raise RuntimeError("beklenmeyen veritabanı adı")
+        src.execute("CHECKPOINT")
+        src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
+        src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
+        src.execute("DETACH rebuilt")
+    _drop_wal(path)
+    _drop_wal(dest)
+    os.replace(dest, path)
+
+
+def drop_legacy_and_shrink(archive):
+    """research.duckdb içindeki eski A1 tablolarını düşürür ve dosyayı küçültür."""
+    import duckdb
+    path = Path(archive)
+    if not path.exists():
+        return False
+    with duckdb.connect(str(path)) as db:
+        present = [table for table in _LEGACY if table in _tables(db)]
+        if not present:
+            return False
+        for table in present:
+            db.execute(f"DROP TABLE IF EXISTS {table}")
+        db.execute("CHECKPOINT")
+        try:
+            db.execute("VACUUM")
+        except duckdb.Error:
+            pass
+    _rewrite_database(path)
+    _drop_wal(path)
+    return True
+
+
+def migrate_legacy(archive):
+    """Eski consistency_checks hazine dosyasındaysa sıkı kopyasını ayrı dosyaya taşır ve düşürür.
+
+    Ayrı dosya zaten varsa (bu çalışma yeni sonuç yazdıysa) eski satırlar onun üzerine yazılmaz.
+    """
+    import duckdb
+    path = Path(archive)
+    if not path.exists():
+        return False
+    with duckdb.connect(str(path), read_only=True) as db:
+        if "consistency_checks" not in _tables(db):
+            return False
+        need_copy = not consistency_file(path).exists()
+        rows = stored(db) if need_copy else None
+    if need_copy:
+        write_store(consistency_file(path), rows)
+    return drop_legacy_and_shrink(path)
+
+
 def run(archive):
     import duckdb
-    with duckdb.connect(str(archive)) as db:
-        db.execute(DDL)
+    with duckdb.connect(str(archive), read_only=True) as db:
         results = evaluate(load(db), national=load_national(db))
-        now = datetime.now(timezone.utc).replace(tzinfo=None)
-        db.execute("BEGIN")
-        try:
-            db.execute("DROP TABLE IF EXISTS consistency_checks")  # sütun düzeni değişebilir; tablo her çalışmada yeniden kurulur
-            db.execute(DDL)
-            db.executemany("INSERT INTO consistency_checks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                           [[r["key"], r["source"], r["province"], r["product_code"], r.get("product_name"), r.get("product"), r["year"], r["metric"],
-                             r["unit"], r["value"], r["status"], json.dumps(r["tests"], ensure_ascii=False), r["reason"],
-                             r.get("file_sha"), now] for r in results])
-            db.execute("COMMIT")
-        except Exception:
-            db.execute("ROLLBACK")
-            raise
+    write_store(consistency_file(archive), results)
+    drop_legacy_and_shrink(archive)
     s = summary(results)
     print("CONSISTENCY " + json.dumps(s, ensure_ascii=False))
     return results, s
@@ -644,6 +863,18 @@ def render_report(results, s=None):
     return "\n".join(lines) + "\n"
 
 
+def load_saved(archive):
+    """Editör issue'su ve hedef raporu: eski tabloyu taşır, sonra ayrı dosyadaki sonucu okur."""
+    migrate_legacy(archive)
+    summary, rows = read_saved(archive=archive)
+    if summary is None and Path(archive).exists():
+        import duckdb
+        with duckdb.connect(str(archive), read_only=True) as db:
+            if _has_store(db):
+                return stored(db), store_summary(db)
+    return rows or [], summary
+
+
 def sync_issue(api, body, needed):
     issues = [i for i in api.request("GET", f"/issues?state=open&labels={LABEL}&per_page=20") if "pull_request" not in i]
     current = next((i for i in issues if i["title"] == TITLE), None)
@@ -679,11 +910,9 @@ def main(argv=None):
         if a.review:
             Path(a.review).write_text(render_report(results, s), encoding="utf-8")
         return
-    import duckdb
-    with duckdb.connect(str(a.archive), read_only=True) as db:
-        rows = stored(db)
+    rows, saved = load_saved(a.archive)
     from app.pdf_tables import GitHub
-    body, needed = render(rows)
+    body, needed = render(rows, saved)
     print("CONSISTENCY_ISSUE", sync_issue(GitHub(os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", GitHub.REPO)),
                                           body, needed))
 

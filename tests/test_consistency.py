@@ -105,7 +105,10 @@ def test_run_persists_table(tmp_path):
     _, s2 = c.run(path)  # yeniden hesaplanır, çoğalmaz
     assert s["eşleşti_ve_tutarlı"] == 3 and s2 == s
     with duckdb.connect(str(path)) as db:
+        assert "consistency_checks" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    with duckdb.connect(str(c.consistency_file(path))) as db:
         assert db.execute("SELECT count(*) FROM consistency_checks").fetchone()[0] == 3
+        assert db.execute("SELECT n FROM consistency_counts WHERE status = ?", [c.UNTESTED]).fetchone()[0] == 0
         rows = c.stored(db)
     assert {r["product"] for r in rows} == {"wheat"} and c.summary(rows)["kapsam"]["hücre"]["kapsanan"] == 1
 
@@ -275,3 +278,53 @@ def test_issue_body_stays_under_github_limit_and_grouping_is_fast():
     assert f"sıçrama işaretli {grouped['jumps']}, {grouped['groups']} grupta" in body
     short, _ = c.render(rows, body_limit=8000)
     assert len(short) <= 8000 and "Kısaltma" in short and "tam raporda" in short
+
+
+def test_untested_rows_are_counted_and_coverage_stays(tmp_path):
+    """test edilemedi satırı yazılmaz; sayı ve kapsam yüzdesi tam listeyle aynı kalır."""
+    duckdb = pytest.importorskip("duckdb")
+    rows = (triplet("325", "1000", "325", year="2020")
+            + [rec("sown_area", "10", "Dekar", year="2020", province="Mersin")]
+            + [rec("crop_production", "10", "Ton", year="2018", province="Hatay", code="zz")])
+    full = c.evaluate(rows)
+    before = c.summary(full)
+    assert before["test_edilemedi"] >= 2
+    path = c.consistency_file(tmp_path / "research.duckdb")
+    c.write_store(path, full)
+    with duckdb.connect(str(path)) as db:
+        assert db.execute("SELECT count(*) FROM consistency_checks WHERE status = ?", [c.UNTESTED]).fetchone()[0] == 0
+        assert db.execute("SELECT n FROM consistency_counts WHERE status = ?", [c.UNTESTED]).fetchone()[0] == before["test_edilemedi"]
+        assert db.execute("SELECT count(*) FROM consistency_untested_cells").fetchone()[0] >= 1
+        after = c.store_summary(db)
+        body, _ = c.render(c.stored(db), after)
+    assert after["test_edilemedi"] == before["test_edilemedi"]
+    assert after["eşleşti_ve_tutarlı"] == before["eşleşti_ve_tutarlı"]
+    assert after["sıçrama_işaretli"] == before["sıçrama_işaretli"]
+    assert after["testten_kaldı"] == before["testten_kaldı"]
+    assert after["il_toplamı_testi"] == before["il_toplamı_testi"]
+    assert after["kapsam"] == before["kapsam"]
+    assert f"test edilemedi {before['test_edilemedi']}" in body
+
+
+def test_legacy_table_moves_out_and_research_file_shrinks(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    path = tmp_path / "research.duckdb"
+    with duckdb.connect(str(path)) as db:
+        db.execute(c.DDL)
+        db.execute("CREATE TABLE keep_me (id INTEGER PRIMARY KEY, note VARCHAR)")
+        db.execute("INSERT INTO keep_me VALUES (1, 'durur')")
+        blob = "x" * 120
+        db.executemany("INSERT INTO consistency_checks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       [[f"k{i}", "s", "Adana", "c", "n", "wheat", "2020", "sown_area", "Dekar", "1", c.UNTESTED,
+                         "[]", blob, "sha", None] for i in range(4000)])
+        db.execute("CHECKPOINT")
+    before = path.stat().st_size
+    assert c.migrate_legacy(path) is True
+    assert path.stat().st_size < before
+    assert c.migrate_legacy(path) is False
+    with duckdb.connect(str(path), read_only=True) as db:
+        names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+        assert "consistency_checks" not in names and db.execute("SELECT note FROM keep_me").fetchone()[0] == "durur"
+    with duckdb.connect(str(c.consistency_file(path)), read_only=True) as db:
+        assert db.execute("SELECT count(*) FROM consistency_checks").fetchone()[0] == 0
+        assert db.execute("SELECT n FROM consistency_counts WHERE status = ?", [c.UNTESTED]).fetchone()[0] == 4000

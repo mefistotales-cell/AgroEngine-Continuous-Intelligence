@@ -50,7 +50,7 @@ def _year(period):
     return int(m.group(0)) if m else None
 
 
-def measure(db, today=None):
+def measure(db, today=None, archive=None):
     """Ham ölçümler: durum sayımları ve hedef metrikleri. Yalnızca hazinede olanı sayar."""
     today = today or datetime.now(timezone.utc).date()
     names = _tables(db)
@@ -226,11 +226,11 @@ def measure(db, today=None):
     m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
     m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
     m["verified_records"] = len(unique_verified)
-    _factory(db, names, m, today)
+    _factory(db, names, m, today, archive)
     return {"status_counts": status, "by_table": by_table, "metrics": m}
 
 
-def _factory(db, names, m, today):
+def _factory(db, names, m, today, archive=None):
     """Doğrulama fabrikası (editör kararı, 8 Aralık 2026): A türü sayısal resmî veri iki hedefle, B türü taslaklar
     haftalık kaliteyle ölçülür. Üç sayı ayrı: A2 doğrulandı (bağımsız iki köken), A1 kaynakla eşleşti ve tutarlı,
     aktarım tutarlılığı yalnız bağımsız köken yokken (hiçbir hedefe sayılmaz). Bağımsız köken toleransın dışındaysa
@@ -242,17 +242,19 @@ def _factory(db, names, m, today):
     m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
     m["a1_coverage"] = None
     m["a1_jump_groups"] = None
-    if "consistency_checks" in names:
-        m["a1_consistent_records"] = db.execute("SELECT count(*) FROM consistency_checks WHERE status = 'eşleşti ve tutarlı'").fetchone()[0]
-        m["a1_review"] = dict(db.execute("SELECT status, count(*) FROM consistency_checks WHERE status IN "
-                                         "('tutarlılık testinden kaldı', 'sıçrama işaretli') GROUP BY status ORDER BY status").fetchall())
-        rows = cov = None
-        try:
-            from app import consistency
-            rows = consistency.stored(db)
-            cov = consistency.coverage(rows)
-        except (ImportError, AttributeError, KeyError):
-            cov = None  # A1 modülü (#164) henüz yoksa ölçülmez
+    m["a1_untested"] = None
+    summary = rows = None
+    try:
+        from app import consistency
+        summary, rows = consistency.read_saved(db, archive)
+    except (ImportError, AttributeError, KeyError, TypeError):
+        summary = rows = None  # A1 modülü (#164) henüz yoksa ölçülmez
+    if summary:
+        m["a1_consistent_records"] = summary["eşleşti_ve_tutarlı"]
+        m["a1_review"] = {label: summary[key] for label, key in (
+            ("tutarlılık testinden kaldı", "testten_kaldı"), ("sıçrama işaretli", "sıçrama_işaretli")) if summary[key]}
+        m["a1_untested"] = summary["test_edilemedi"]
+        cov = summary.get("kapsam")
         if rows is not None:
             try:
                 m["a1_jump_groups"] = consistency.group_jumps(rows)["groups"]
@@ -309,10 +311,10 @@ def evaluate(measured, targets, today):
     return out
 
 
-def report(db, targets=None, today=None, previous=None):
+def report(db, targets=None, today=None, previous=None, archive=None):
     targets = targets or json.loads(TARGETS.read_text(encoding="utf-8"))
     today = today or datetime.now(timezone.utc).date()
-    measured = measure(db, today)
+    measured = measure(db, today, archive=archive)
     rows = evaluate(measured, targets, today)
     growth = None
     if previous:
@@ -328,12 +330,14 @@ def report(db, targets=None, today=None, previous=None):
 
 def record(archive, out=None, today=None):
     import duckdb
+    from app import consistency
+    consistency.migrate_legacy(archive)
     today = today or datetime.now(timezone.utc).date()
     with duckdb.connect(str(archive)) as db:
         db.execute(DDL)
         prev = db.execute("SELECT report FROM target_progress WHERE day <= ? ORDER BY day DESC LIMIT 1",
                           [today - timedelta(days=7)]).fetchone()
-        rep = report(db, today=today, previous=json.loads(prev[0]) if prev else None)
+        rep = report(db, today=today, previous=json.loads(prev[0]) if prev else None, archive=archive)
         db.execute("INSERT OR REPLACE INTO target_progress VALUES (?, ?, current_timestamp)",
                    [today, json.dumps(rep, ensure_ascii=False)])
     if out:
@@ -372,6 +376,8 @@ def render(rep):
              f"{rep['metrics'].get('cross_transfer', 0)}",
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
              + _a1_review_text(rep["metrics"]),
+             "- A1 test edilemedi (sayılmaz): "
+             + (str(rep["metrics"]["a1_untested"]) if rep["metrics"].get("a1_untested") is not None else "—"),
              f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
              f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak)", "",
              f"Doğrulandı (çapraz, eski ölçü; A2 ile aynı): {rep['metrics'].get('cross_verified', 0)}",

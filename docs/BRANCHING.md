@@ -5,7 +5,7 @@ Tek gerçek kaynak `main`'dir. Kalıcı olarak yalnızca iki dal tutulur:
 | Dal | Amaç |
 |---|---|
 | `main` | Tüm kod, yapılandırma ve iş akışları |
-| `data` | Araştırma hafızası arşivi (`archive/research.duckdb`). Yalnızca `source-intake` iş akışı yazar; kod içermesi beklenmez. |
+| `data` | Araştırma hafızası arşivi (`archive/research.duckdb`; A1 sonuçları `archive/consistency.duckdb`). `source-intake` ve `server-sync` yazar; kod içermesi beklenmez. Her iki veritabanı dosyası 90.000.000 baytın altında kalır. |
 
 Kurallar:
 1. Her iş `main`'den açılan kısa ömürlü bir dalda yapılır, küçük bir PR ile `main`'e gelir. Yapay zekâ ajanları `ai/<ajan>/<görev>` adlı kendi dallarında çalışır (`AGENTS.md`).
