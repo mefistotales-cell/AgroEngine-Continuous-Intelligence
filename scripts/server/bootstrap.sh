@@ -255,16 +255,19 @@ status() {
 }
 
 probe_tuik() {
-  # Salt okur erişim denemesi: sunucudan TÜİK'e (data.tuik.gov.tr) robots.txt ve kategori sayfası; hiçbir şey yazılmaz.
+  # Salt okur erişim denemesi: sunucudan TÜİK veri portalına; yönlendirmeler izlenir, hiçbir şey yazılmaz.
   say "TÜİK erişim denemesi (salt okur)"
   ua="AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
-  for u in https://data.tuik.gov.tr/robots.txt "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111"; do
-    out=$(curl -sS -A "$ua" -o /tmp/tuik-probe.body -w '%{http_code} %{time_total}s %{size_download}B' --max-time 30 "$u" 2>&1) || true
-    echo "$u -> $out"
-    head -c 600 /tmp/tuik-probe.body 2>/dev/null | tr -s '\n' ' ' ; echo
+  for u in https://data.tuik.gov.tr/robots.txt https://veriportali.tuik.gov.tr/robots.txt https://www.tuik.gov.tr/robots.txt \
+           "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111" https://veriportali.tuik.gov.tr/; do
+    out=$(curl -sS -L --max-redirs 5 -A "$ua" -D /tmp/tuik-probe.head -o /tmp/tuik-probe.body \
+          -w '%{http_code} -> %{url_effective} %{time_total}s %{size_download}B' --max-time 30 "$u" 2>&1) || true
+    echo "$u : $out"
+    grep -i '^location:' /tmp/tuik-probe.head 2>/dev/null | head -3
+    head -c 400 /tmp/tuik-probe.body 2>/dev/null | tr -s '\n\r' '  '; echo
+    grep -oiE 'href="[^"]*(xls|xlsx|csv|Bitkisel|bitkisel|tarim|Tarim)[^"]*"' /tmp/tuik-probe.body 2>/dev/null | sort -u | head -15 || true
   done
-  grep -oiE 'href="[^"]*Bitkisel[^"]*"' /tmp/tuik-probe.body 2>/dev/null | head -5 || true
-  rm -f /tmp/tuik-probe.body
+  rm -f /tmp/tuik-probe.body /tmp/tuik-probe.head
 }
 
 case "$STEP" in
