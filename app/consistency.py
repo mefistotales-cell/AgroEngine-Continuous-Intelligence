@@ -146,6 +146,8 @@ def evaluate(records, cfg=None, national=None):
             if key not in sums or not nv:
                 continue
             total, members, provs = sums[key]
+            if len(provs) < ps["min_provinces"]:
+                continue  # eksik il kapsamında toplam ulusal değeri vermez: test uygulanmaz (yanlış 'kaldı' üretmez)
             passed = abs(total - nv) <= nv * Decimal(str(ps["tolerance_pct"])) / 100
             for x in members:
                 x["tests"].append("il toplamı")
