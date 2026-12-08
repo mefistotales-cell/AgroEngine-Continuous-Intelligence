@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
-API = f"https://api.github.com/repos/{REPO}/actions/runs?status=success&per_page=100"
+API = f"https://api.github.com/repos/{REPO}/actions/workflows/{{file}}/runs?status=success&per_page=30"
 DATA_COMMITS = f"https://api.github.com/repos/{REPO}/commits?sha=data&per_page=50"
 # Tazelik, hangi olayla başlatıldığına bakılmaksızın gerçek işin son başarıyla yapıldığı zamandır:
 #  - kaynak okuma: hafızanın (data dalı) son "Archive research run" kaydı; kapı işinin atladığı çalışmalar sayılmaz
@@ -48,7 +48,9 @@ def _parse(ts):
 def check(opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     try:
-        runs = fetch(API, opener).get("workflow_runs", [])
+        # İş akışı başına ayrı sorgu: yoğun PR günlerinde genel listenin ilk sayfası eski işleri dışarıda bırakabilir.
+        runs = [r for name in WATCH if name != "Source intake and category validation"
+                for r in fetch(API.format(file=FILES[name]), opener).get("workflow_runs", [])]
         commits = fetch(DATA_COMMITS, opener)
     except Exception as e:  # ağ yoksa: bilinmiyor (sorun sayılmaz, tahmin yapılmaz)
         return {"status": "bilinmiyor", "error": f"{type(e).__name__}: {str(e)[:120]}", "checked_at": now.strftime("%Y%m%dT%H%M%SZ")}

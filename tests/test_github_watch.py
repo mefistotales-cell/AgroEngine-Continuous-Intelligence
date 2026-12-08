@@ -13,7 +13,10 @@ def gh(runs=(), memory=()):
     commits.append({"commit": {"message": "Server sync 1", "committer": {"date": "2026-12-08T03:59:00Z"}}})
 
     def opener(url):
-        return json.dumps(commits if url == gw.DATA_COMMITS else payload).encode()
+        if url == gw.DATA_COMMITS:
+            return json.dumps(commits).encode()
+        name = next(n for n, f in gw.FILES.items() if f"/workflows/{f}/" in url)
+        return json.dumps({"workflow_runs": [r for r in payload["workflow_runs"] if r["name"] == name]}).encode()
     return opener
 
 
@@ -66,10 +69,11 @@ def test_network_failure_is_unknown_not_problem(tmp_path):
     assert r["status"] == "bilinmiyor" and "ağ yok" in r["error"]
 
 
-def test_only_reads_public_endpoints():
+def test_only_reads_public_endpoints_per_workflow():
     seen = []
     gw.check(lambda u: seen.append(u) or b"[]" if u == gw.DATA_COMMITS else seen.append(u) or b'{"workflow_runs": []}', NOW)
-    assert seen == [gw.API, gw.DATA_COMMITS]
+    assert seen == [gw.API.format(file="server-sync.yml"), gw.API.format(file="health-check.yml"), gw.DATA_COMMITS]
+    assert all(u.startswith("https://api.github.com/repos/mefistotales-cell/AgroEngine-Continuous-Intelligence/") for u in seen)
 
 
 def test_kick_dispatches_stale_once_per_window(tmp_path):
