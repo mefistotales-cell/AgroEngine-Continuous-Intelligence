@@ -1,0 +1,162 @@
+{
+  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz.",
+  "start": "2026-12-07",
+  "milestones": [
+    {
+      "date": "2027-01-07",
+      "name": "Sağlam altyapı"
+    },
+    {
+      "date": "2027-03-07",
+      "name": "Tarımsal bilgi bankası"
+    },
+    {
+      "date": "2027-06-07",
+      "name": "Tarımsal analiz merkezi"
+    },
+    {
+      "date": "2027-12-07",
+      "name": "Uzmanlaşmış tarımsal yapay zekâ"
+    },
+    {
+      "date": "2028-12-31",
+      "name": "Uluslararası araştırma platformu"
+    },
+    {
+      "date": "2029-12-31",
+      "name": "Bağımsız tarımsal istihbarat ekosistemi"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "verified_records",
+      "name": "Doğrulanmış benzersiz bilgi kaydı",
+      "kind": "count",
+      "targets": {
+        "2027-01-07": 5000,
+        "2027-03-07": 25000,
+        "2027-06-07": 60000,
+        "2027-12-07": 150000,
+        "2028-12-31": 500000,
+        "2029-12-31": 1000000
+      }
+    },
+    {
+      "id": "active_sources",
+      "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
+      "kind": "count",
+      "targets": {
+        "2027-01-07": 150,
+        "2027-03-07": 300,
+        "2027-06-07": 500,
+        "2027-12-07": 1000
+      }
+    },
+    {
+      "id": "scientific_publications",
+      "name": "Bilimsel yayın kaydı (künye)",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 1000,
+        "2027-06-07": 3000,
+        "2027-12-07": 10000
+      }
+    },
+    {
+      "id": "technology_records",
+      "name": "Tarımsal teknoloji ve uygulama kaydı",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 250,
+        "2027-06-07": 750,
+        "2027-12-07": 2000
+      }
+    },
+    {
+      "id": "cost_products",
+      "name": "Güncel maliyet verisi olan ürün",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 25
+      }
+    },
+    {
+      "id": "cost_provinces",
+      "name": "Maliyet verisi olan il",
+      "kind": "count",
+      "targets": {
+        "2027-12-07": 81
+      }
+    },
+    {
+      "id": "indicator_countries",
+      "name": "Göstergelerde kapsanan ülke/bölge",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 30,
+        "2027-06-07": 50,
+        "2027-12-07": 75,
+        "2028-12-31": 100
+      }
+    },
+    {
+      "id": "cycle_success_rate",
+      "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 98
+      }
+    },
+    {
+      "id": "contract_compliance",
+      "name": "Kaynak gösterme (kanıt sözleşmesi uyumu)",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 100
+      }
+    },
+    {
+      "id": "numeric_period_unit",
+      "name": "Sayısal verilerde dönem ve birim",
+      "kind": "percent_min",
+      "targets": {
+        "2027-01-07": 100
+      }
+    },
+    {
+      "id": "duplicate_rate",
+      "name": "Mükerrer bilgi oranı",
+      "kind": "percent_max",
+      "targets": {
+        "2027-01-07": 2
+      }
+    }
+  ],
+  "not_measured": [
+    {
+      "id": "comparisons",
+      "name": "Türkiye–dünya karşılaştırmalı araştırma",
+      "reason": "Karşılaştırma sonuçları henüz hazinede kalıcı tablo değil (gaps-registry.json)."
+    },
+    {
+      "id": "solutions",
+      "name": "Uygulanabilir çözüm önerisi",
+      "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
+    },
+    {
+      "id": "feasibility",
+      "name": "Ekonomik fizibilite çalışması",
+      "reason": "Fizibilite kaydı türü henüz yok."
+    },
+    {
+      "id": "backup_success",
+      "name": "Haftalık yedekleme başarısı",
+      "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
+    },
+    {
+      "id": "accuracy_sample",
+      "name": "Örneklem denetiminde doğruluk",
+      "reason": "Editör örneklem denetimi süreci henüz kurulmadı."
+    }
+  ]
+}

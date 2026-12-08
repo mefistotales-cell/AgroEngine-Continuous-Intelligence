@@ -9,6 +9,8 @@ on:
     paths:
       - 'app/server_sync.py'
       - '.github/workflows/server-sync.yml'
+      - 'app/target_progress.py'
+      - 'config/targets.json'
 permissions:
   contents: read
 concurrency:
@@ -72,12 +74,17 @@ jobs:
           python -m app.server_sync ingest bundle.json --archive memory-data/archive/research.duckdb \
               --status memory-data/archive/server-status.json
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+      - name: hedef ilerlemesi (vizyon hedefleri, günlük)
+        run: |
+          python -m app.target_progress record --archive memory-data/archive/research.duckdb \
+              --out memory-data/archive/target-progress.json --markdown memory-data/archive/TARGET_PROGRESS.md
+          test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
       - name: data dalına yaz ve doğrula
         working-directory: memory-data
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          for f in archive/research.duckdb archive/server-status.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in archive/research.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Server sync ${GITHUB_RUN_ID}"
           timeout 90s git push origin HEAD:refs/heads/data
