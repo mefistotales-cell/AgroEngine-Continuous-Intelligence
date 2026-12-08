@@ -39,8 +39,8 @@
     "cycle_success_rate": 100.0,
     "_cycles": 8,
     "contract_compliance": 100.0,
-    "accuracy_sample": null,
-    "_audited": 0,
+    "accuracy_sample": 100.0,
+    "_audited": 20,
     "numeric_period_unit": 100.0,
     "duplicate_rate": 0.39,
     "verified_records": 9
@@ -161,10 +161,10 @@
     {
       "id": "accuracy_sample",
       "name": "Örneklem denetiminde doğruluk (editör kararı)",
-      "value": null,
+      "value": 100.0,
       "target": 98,
       "due": "2027-01-07",
-      "status": "ölçülmüyor (veri yok)"
+      "status": "yolunda"
     },
     {
       "id": "feasibility_studies",

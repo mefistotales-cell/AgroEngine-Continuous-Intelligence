@@ -19,7 +19,7 @@ Durumlara göre kayıtlar: aday 3076, künye 72, doğrulandı 0, editör onaylı
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Mükerrer bilgi oranı | 0.39 | 2 (2027-01-07) | — | yolunda |
-| Örneklem denetiminde doğruluk (editör kararı) | — | 98 (2027-01-07) | — | ölçülmüyor (veri yok) |
+| Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 0 | yolunda |
 
 Ölçülmeyen hedefler:
