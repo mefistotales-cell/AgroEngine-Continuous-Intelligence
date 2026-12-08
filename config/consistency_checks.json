@@ -11,7 +11,9 @@
     "note": "Dürüst tanım (editör kararı 8 Aralık 2026): TÜİK MEDAS verimi üretim/alan bölümünden türetilir; bu yüzden bu test bağımsız bir doğrulama DEĞİLDİR. Ölçtüğü şey aktarım ve birim bütünlüğüdür: yayımlanan verim, yayımlanan üretim×1000/alan ile yuvarlama payı içinde tutmalı. Tutmuyorsa neden sınıflanır: oran ≈10 ya da ≈0,1 → dekar/hektar karışıklığı; ≈1000 ya da ≈0,001 → ton/kg karışıklığı; diğer → yuvarlama/aktarım hatası."
   },
   "jump": {
-    "note": "Yıldan yıla oran bu aralığın dışındaysa kayıt işaretlenir: otomatik sayılmaz, editör incelemesine gider",
+    "note": "Yıldan yıla oran bu aralığın dışındaysa kayıt işaretlenir: otomatik sayılmaz, editör incelemesine gider. Aynı yıl, aynı ürün, aynı gösterge ve aynı yönde en az group_min_provinces ilde görülen sıçramalar editör listesinde tek satırdır. Olay adı yazılmaz; satır yalnız aynı yıl kaç ilde olduğunu söyler.",
+    "group_min_provinces": 10,
+    "example_provinces": 3,
     "limits": {
       "crop_yield": [
         0.5,
