@@ -2041,6 +2041,101 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "91241b951e70c7ca",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "From soya bean roots to the bread aisle: how biosolutions work — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1186/s12870-023-04058-5",
+        "https://doi.org/10.3389/fpls.2024.1433828",
+        "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/",
+      "development_title": "From soya bean roots to the bread aisle: how biosolutions work",
+      "development_region": "Afrika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "From soya bean roots to the bread aisle: how biosolutions work"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1186/s12870-023-04058-5",
+          "url": "https://doi.org/10.1186/s12870-023-04058-5",
+          "title": "Biochar and biofertilizer reduced nitrogen input and increased soybean yield in the maize soybean relay strip intercropping system",
+          "year": 2023,
+          "venue": "BMC Plant Biology",
+          "cited_by": 29,
+          "term_overlap": 2,
+          "open_access": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-023-04058-5",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4316653548"
+        },
+        {
+          "doi": "10.3389/fpls.2024.1433828",
+          "url": "https://doi.org/10.3389/fpls.2024.1433828",
+          "title": "Effect of a Bacillus velezensis and Lysinibacillus fusiformis-based biofertilizer on phosphorus acquisition and grain yield of soybean",
+          "year": 2024,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 39,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1433828/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4401811244"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/soya-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Soya Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "965a4105900de97a",
       "type": "practice_absent",
       "title": "L’excès de soja peut tuer — Türkiye karşılığı bulunamadı",
@@ -2394,6 +2489,115 @@
           "title": "Lay's Cips | ana sayfa | Lay's TR",
           "turkish_domain": true,
           "last_seen": "20261208T012024Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "be45556448339054",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Ferrugem pode tirar até 60% da produção de soja — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/ppa.70069",
+        "https://doi.org/10.1590/0100-5405/231561",
+        "https://doi.org/10.1590/0103-8478cr20170496",
+        "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html",
+      "development_title": "Ferrugem pode tirar até 60% da produção de soja",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Ferrugem pode tirar até 60% da produção de soja"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/ppa.70069",
+          "url": "https://doi.org/10.1111/ppa.70069",
+          "title": "Quantifying ENSO ‐Mediated Shifts in Soybean Rust Impact: Yield Loss Dynamics and Management Implications in Brazil",
+          "year": 2025,
+          "venue": "Plant Pathology",
+          "cited_by": 3,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ppa.70069",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414483570"
+        },
+        {
+          "doi": "10.1590/0103-8478cr20170496",
+          "url": "https://doi.org/10.1590/0103-8478cr20170496",
+          "title": "Rust effect estimation in soybean crosses for tolerance to Asian rust",
+          "year": 2018,
+          "venue": "Ciência Rural",
+          "cited_by": 8,
+          "term_overlap": 2,
+          "open_access": "https://www.scielo.br/j/cr/a/wK83QX3SqyDSSM9fBvY9PyG/?format=pdf&lang=en",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2798190969"
+        },
+        {
+          "doi": "10.1590/0100-5405/231561",
+          "url": "https://doi.org/10.1590/0100-5405/231561",
+          "title": "Alternative products on Asian soybean rust control and their influence on defoliation, productivity and yield components",
+          "year": 2020,
+          "venue": "Summa Phytopathologica",
+          "cited_by": 23,
+          "term_overlap": 3,
+          "open_access": "https://www.scielo.br/j/sp/a/ndpPvdKJHyjPvsqGHvHjCtp/?lang=en&format=pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3034590215"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://www.bantb.org.tr/dosyalar/soyatarimibandirma.pdf",
+          "domain": "bantb.org.tr",
+          "title": "marmara bölgesinde soya tarımı",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4246,6 +4450,91 @@
       "last_seen": "2026-12-08"
     },
     {
+      "id": "7970df6e7cd126a3",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
+        "https://doi.org/10.1111/pbi.14349",
+        "https://doi.org/10.12911/22998993/211611",
+        "https://doi.org/10.3198/jpr2015.09.0057crc"
+      ],
+      "evidence_publishers": [
+        "bichosdecampo.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
+      "development_title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/pbi.14349",
+          "url": "https://doi.org/10.1111/pbi.14349",
+          "title": "Soybean steroids improve crop abiotic stress tolerance and increase yield",
+          "year": 2024,
+          "venue": "Plant Biotechnology Journal",
+          "cited_by": 56,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.14349",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4394722794"
+        },
+        {
+          "doi": "10.12911/22998993/211611",
+          "url": "https://doi.org/10.12911/22998993/211611",
+          "title": "The influence of risogumin on soybean yield components and resistance to abiotic stress",
+          "year": 2026,
+          "venue": "Journal of Ecological Engineering",
+          "cited_by": 1,
+          "term_overlap": 4,
+          "open_access": "https://www.jeeng.net/pdf-211611-134928?filename=The-influence-of-risogumi.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7124271203"
+        },
+        {
+          "doi": "10.3198/jpr2015.09.0057crc",
+          "url": "https://doi.org/10.3198/jpr2015.09.0057crc",
+          "title": "Registration of ‘USDA‐N8002’ Soybean Cultivar with High Yield and Abiotic Stress Resistance Traits",
+          "year": 2016,
+          "venue": "Journal of Plant Registrations",
+          "cited_by": 75,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.3198/jpr2015.09.0057crc",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2434691059"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "89130a75b336f17b",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -4278,77 +4567,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "91241b951e70c7ca",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "From soya bean roots to the bread aisle: how biosolutions work — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1186/s12870-023-04058-5",
-        "https://doi.org/10.3389/fpls.2024.1433828",
-        "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmersweekly.co.za"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmersweekly.co.za/agri-business/agribusinesses/from-soya-bean-roots-to-the-bread-aisle-how-biosolutions-work/",
-      "development_title": "From soya bean roots to the bread aisle: how biosolutions work",
-      "development_region": "Afrika",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "From soya bean roots to the bread aisle: how biosolutions work"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.1186/s12870-023-04058-5",
-          "url": "https://doi.org/10.1186/s12870-023-04058-5",
-          "title": "Biochar and biofertilizer reduced nitrogen input and increased soybean yield in the maize soybean relay strip intercropping system",
-          "year": 2023,
-          "venue": "BMC Plant Biology",
-          "cited_by": 29,
-          "term_overlap": 2,
-          "open_access": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-023-04058-5",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4316653548"
-        },
-        {
-          "doi": "10.3389/fpls.2024.1433828",
-          "url": "https://doi.org/10.3389/fpls.2024.1433828",
-          "title": "Effect of a Bacillus velezensis and Lysinibacillus fusiformis-based biofertilizer on phosphorus acquisition and grain yield of soybean",
-          "year": 2024,
-          "venue": "Frontiers in Plant Science",
-          "cited_by": 39,
-          "term_overlap": 2,
-          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1433828/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4401811244"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "942831a7903d03a4",
@@ -4913,91 +5131,6 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08"
-    },
-    {
-      "id": "be45556448339054",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Ferrugem pode tirar até 60% da produção de soja — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1111/ppa.70069",
-        "https://doi.org/10.1590/0100-5405/231561",
-        "https://doi.org/10.1590/0103-8478cr20170496",
-        "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html"
-      ],
-      "evidence_publishers": [
-        "agrolink.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agrolink.com.br/noticias/ferrugem-pode-tirar-ate-60--da-producao-de-soja_522039.html",
-      "development_title": "Ferrugem pode tirar até 60% da produção de soja",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "Ferrugem pode tirar até 60% da produção de soja"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.1111/ppa.70069",
-          "url": "https://doi.org/10.1111/ppa.70069",
-          "title": "Quantifying ENSO ‐Mediated Shifts in Soybean Rust Impact: Yield Loss Dynamics and Management Implications in Brazil",
-          "year": 2025,
-          "venue": "Plant Pathology",
-          "cited_by": 3,
-          "term_overlap": 4,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ppa.70069",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4414483570"
-        },
-        {
-          "doi": "10.1590/0103-8478cr20170496",
-          "url": "https://doi.org/10.1590/0103-8478cr20170496",
-          "title": "Rust effect estimation in soybean crosses for tolerance to Asian rust",
-          "year": 2018,
-          "venue": "Ciência Rural",
-          "cited_by": 8,
-          "term_overlap": 2,
-          "open_access": "https://www.scielo.br/j/cr/a/wK83QX3SqyDSSM9fBvY9PyG/?format=pdf&lang=en",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2798190969"
-        },
-        {
-          "doi": "10.1590/0100-5405/231561",
-          "url": "https://doi.org/10.1590/0100-5405/231561",
-          "title": "Alternative products on Asian soybean rust control and their influence on defoliation, productivity and yield components",
-          "year": 2020,
-          "venue": "Summa Phytopathologica",
-          "cited_by": 23,
-          "term_overlap": 3,
-          "open_access": "https://www.scielo.br/j/sp/a/ndpPvdKJHyjPvsqGHvHjCtp/?lang=en&format=pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3034590215"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
@@ -5964,7 +6097,31 @@
           "openalex": "https://openalex.org/W4292232950"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.platoentegre.com.tr/tr/plato-organik-gubre",
+          "domain": "platoentegre.com.tr",
+          "title": "Plato Organik Gübre | Plato Entegre Hayvancılık ve Tarım San. Tic. A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://tarimkredi.org.tr/tr/ekosistem",
+          "domain": "tarimkredi.org.tr",
+          "title": "Tarım Kredi Ekosistemi",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://www.ataholding.com.tr/sektorler/gida/atasancak-acipayam-tarim-isletmesi",
+          "domain": "ataholding.com.tr",
+          "title": "AtaSancak Acıpayam Tarım İşletmesi - Ata Holding",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "97500cc7aeac6992",
@@ -8923,7 +9080,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.dsymb.org.tr/",
+          "domain": "dsymb.org.tr",
+          "title": "TDSYMB",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijaws/article/1052823",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        },
+        {
+          "url": "https://tuketbir.org.tr/duyurular/2026-yili-besilik-sigir-ithalati-hak-edis-listeleri-yayinlandi/82",
+          "domain": "tuketbir.org.tr",
+          "title": "2026 Yılı Besilik Sığır İthalatı Hak Ediş Listeleri Yayınlandı",
+          "turkish_domain": true,
+          "last_seen": "20261208T111456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "d68706cb804bc7db",
@@ -9033,7 +9214,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 69,
+    "practice_absent": 70,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
