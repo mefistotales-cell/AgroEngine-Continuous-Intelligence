@@ -5,7 +5,8 @@
   "additionalProperties": false,
   "required": [
     "note",
-    "harvest_year_crops"
+    "harvest_year_crops",
+    "medas_harvest"
   ],
   "properties": {
     "note": {
@@ -17,6 +18,24 @@
       "items": {
         "type": "string",
         "pattern": "^[a-z_]+$"
+      }
+    },
+    "medas_harvest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_provinces", "subjects", "note"],
+      "properties": {
+        "min_provinces": {"type": "integer", "minimum": 81, "maximum": 81},
+        "note": {"type": "string"},
+        "subjects": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "pattern": "^[a-z_]+$"}
+          }
+        }
       }
     },
     "tolerance_pct": {
