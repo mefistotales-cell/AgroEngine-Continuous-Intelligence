@@ -153,14 +153,14 @@
     "duplicate_rate": 0.62,
     "verified_records": 91,
     "a2_independent_verified": 66,
-    "a1_consistent_records": 261223,
+    "a1_consistent_records": 261238,
     "a1_review": {
-      "sıçrama işaretli": 13177
+      "sıçrama işaretli": 13162
     },
-    "a1_cell_coverage_pct": 92.0,
+    "a1_cell_coverage_pct": 92.1,
     "a1_province_coverage_pct": 0.0,
     "a1_product_coverage_pct": 0.0,
-    "a1_province_threshold_count": 61,
+    "a1_province_threshold_count": 63,
     "a1_product_threshold_count": 14,
     "a1_coverage_threshold": 0.9,
     "a1_coverage": {
@@ -168,8 +168,8 @@
       "ürün_listesi": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
       "hücre": {
         "üretimi_olan": 14436,
-        "kapsanan": 13282,
-        "yüzde": 92.0,
+        "kapsanan": 13290,
+        "yüzde": 92.1,
         "alan_ve_üretimle": 3941
       },
       "il": {
@@ -185,7 +185,7 @@
       },
       "eşik": {
         "oran": 0.9,
-        "il": 61,
+        "il": 63,
         "ürün": 14
       },
       "il_başına": {
@@ -227,16 +227,16 @@
         "Iğdır": 88.9,
         "Kahramanmaraş": 90.1,
         "Karabük": 91.2,
-        "Karaman": 95.2,
+        "Karaman": 95.7,
         "Kars": 74.7,
         "Kastamonu": 95.0,
-        "Kayseri": 92.1,
+        "Kayseri": 92.7,
         "Kilis": 83.6,
         "Kocaeli": 96.6,
-        "Konya": 89.8,
+        "Konya": 90.9,
         "Kütahya": 95.8,
         "Kırklareli": 93.4,
-        "Kırıkkale": 90.3,
+        "Kırıkkale": 90.9,
         "Kırşehir": 92.7,
         "Malatya": 91.0,
         "Manisa": 92.1,
@@ -253,7 +253,7 @@
         "Samsun": 97.6,
         "Siirt": 92.6,
         "Sinop": 94.7,
-        "Sivas": 87.2,
+        "Sivas": 87.8,
         "Tekirdağ": 90.4,
         "Tokat": 95.8,
         "Trabzon": 98.0,
@@ -261,19 +261,19 @@
         "Uşak": 91.6,
         "Van": 93.3,
         "Yalova": 91.4,
-        "Yozgat": 89.8,
+        "Yozgat": 90.4,
         "Zonguldak": 93.4,
         "Çanakkale": 93.0,
         "Çankırı": 90.5,
         "Çorum": 94.7,
         "İstanbul": 94.2,
         "İzmir": 92.7,
-        "Şanlıurfa": 87.9,
+        "Şanlıurfa": 88.4,
         "Şırnak": 82.5
       },
       "ürün_başına": {
-        "arpa": 91.6,
-        "ayçiçeği": 88.4,
+        "arpa": 92.3,
+        "ayçiçeği": 88.7,
         "biber": 95.2,
         "buğday": 95.9,
         "domates": 97.7,
@@ -319,7 +319,7 @@
     {
       "id": "a1_cell_coverage_pct",
       "name": "A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler)",
-      "value": 92.0,
+      "value": 92.1,
       "target": 100,
       "due": "2027-01-07",
       "status": "geride"
