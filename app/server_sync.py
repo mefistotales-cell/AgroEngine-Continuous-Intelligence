@@ -11,6 +11,7 @@ karşılığı adayları; sunucu kodu sürümü ve kaynak ölçüsü (bellek, di
 Saatlik bekçi `watch/github-watch.json` dosyasına yazar. Döngü bunu pakete 4 saatte bir kopyalar.
 `server-sync` çekiminde `apply-watch` aynı dosyayı yeniden okur; daha yeni `checked_at` kaydı
 (`kicked`, `kick_errors` ile) `github_schedule` olur.
+
 Kod sürümü önce `/opt/agroengine/CODE_VERSION` dosyasından okunur (deploy, kip 0644, tam commit). Dosya yoksa
 ya da commit değilse git denenir. İkisi de olmazsa `code_version` boştur; git hatası `code_version_error`
 alanına yazılır (gizli bilgi yok).
