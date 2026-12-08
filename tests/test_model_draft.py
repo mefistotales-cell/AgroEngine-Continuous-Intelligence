@@ -312,3 +312,39 @@ def test_openrouter_skips_tool_only_and_rotates_on_model_400(monkeypatch):
 
     monkeypatch.setattr(md, "_post", post)
     assert _json.loads(md.openrouter({"x": 1}))["draft"] == "D"
+
+
+def test_groq_adapts_to_max_tokens_cap_and_tpm(monkeypatch):
+    """8 Aralık gerçek hatası: 5 taslak 9 denemede '`max_tokens` must be less than or equal to `4096`' ile düştü."""
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_MODEL", "allam")
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append(body["max_tokens"])
+        if body["max_tokens"] > 4096:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 `max_tokens` must be less than or equal to `4096`, the maximum value "
+                               "for `max_tokens` is less than the `context_window` for this model")
+        if body["max_tokens"] > 3000:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 413 Request too large for model `allam` on tokens per minute (TPM): "
+                               "Limit 8000, Requested 9046")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"x": 1}))["draft"] == "D"
+    assert calls == [md.GROQ_MAX_OUT, 4096, 4096 - 1046 - 50]
+
+
+def test_groq_cap_below_minimum_is_not_used(monkeypatch):
+    import pytest
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_MODEL", "tiny")
+    monkeypatch.setattr(md, "_post", lambda *a, **k: (_ for _ in ()).throw(
+        RuntimeError("HTTP 400 `max_tokens` must be less than or equal to `1024`")))
+    with pytest.raises(RuntimeError, match="1024"):
+        md.groq({"x": 1})  # taslak için gereken en az çıktının (MIN_OUT) altına inilmez
