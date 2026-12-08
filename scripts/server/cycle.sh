@@ -55,6 +55,7 @@ fi
 step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
+step document_search "$PY" -m app.document_search build "$OUT"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 
 # Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
