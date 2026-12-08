@@ -288,7 +288,9 @@ except Exception:
     rows = re.findall(r'<structure:Dataflow[^>]*id="([^"]+)"[^>]*version="([^"]+)".*?<common:Name xml:lang="tr">([^<]+)', txt, re.S)
 print("akış sayısı:", len(rows))
 for r_ in rows:
-    if re.search(r"bitkisel|tarım|tarim|tahıl|tahil|meyve|sebze|hasat|verim|ekili|üretim miktar|crop|agri|hayvan", str(r_[2]) + " " + r_[0], re.I):
+    if re.search(r"bitki|tarim|tahil|meyve|sebze|hasat|verim|ekil|crop|cereal|field|vegetable|fruit|harvest|yield|plant|"
+                 r"sown|pulse|industrial crop|fodder|olive|citrus|milk|sut|cattle|livestock|hayvan|animal",
+                 str(r_[2]) + " " + r_[0], re.I):
         print("AKIS", r_)
 PY
 }
