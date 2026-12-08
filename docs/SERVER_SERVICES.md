@@ -36,3 +36,24 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler Hetzner sunucusunda Do
 
 Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi yalnızca okur: yazma yetkisi yoktur, iş tetiklemez, döngünün başarı durumunu etkilemez.
 
+### Gecikmede iş başlatma (editör kararı, 8 Aralık 2026)
+**Tazelik ölçüsü** (yalnızca zamanlanmış çalışmalara bakılmaz):
+- Kaynak okuma: data dalındaki son `Archive research run` kaydı, yani hafızanın gerçekten güncellendiği an. Kapının atladığı çalışmalar ve sunucu eşitlemesi kayıtları sayılmaz. Eşik 5 saat.
+- Eşitleme ve sağlık kontrolü: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son **başarılı** çalışma. PR çalışmaları sayılmaz. Eşik 3 saat.
+
+**Tetikleme yalnızca saatlik zamanlayıcıdan yapılır** (`agroengine-watch.timer`, her saatin 41. dakikası, `--kick`). Araştırma döngüsü yalnızca gözler. Durum dosyası `flock` ile kilitlidir; aynı anda iki bekçi tetikleme yapmaz. Her iş akışı en çok 2 saatte bir başlatılır. Kaynak okumada kapı `workflow_dispatch` için de geçerlidir: hafıza son 3,5 saatte güncellendiyse okuma atlanır. Elle zorlamak için `force` seçeneği işaretlenir.
+
+**Görünürlük:** Başlatılan işler (`kicked`), hatalar (`kick_errors`) ve "anahtar yok" bilgisi `GITHUB_WATCH` satırında, sunucu paketinde ve `server-status.json`'da görünür. Sağlık kontrolü tetikleme hatasını ayrı bir sorun olarak açar.
+
+**Anahtar** (yalnızca bu depo, **Actions: Read and write**, başka izin yok, en çok 1 yıl). GitHub → Settings → Developer settings → Fine-grained personal access tokens. Kurulumun iki yolu var; **GitHub Secrets'a koymak zorunlu değildir**:
+
+1. **Doğrudan sunucuya (önerilen; anahtar GitHub'da hiç durmaz).** Sunucuda yönetici olarak:
+   ```
+   sudo install -d -m 755 /etc/agroengine
+   sudo sh -c 'umask 077; cat > /etc/agroengine/github-dispatch.token'   # anahtarı yapıştır, Enter, Ctrl+D
+   sudo chgrp agroengine /etc/agroengine/github-dispatch.token && sudo chmod 640 /etc/agroengine/github-dispatch.token
+   sudo systemctl start agroengine-watch.service
+   ```
+2. **GitHub Secrets üzerinden.** `SERVER_DISPATCH_TOKEN` sırrını ekle, sonra Server bootstrap → `dispatch-token` adımını çalıştır. Anahtar ssh'nin standart girdisinden kurulur, loga yazılmaz. **İş bitince sırrı GitHub'dan sil**; sunucudaki kopya yeterlidir.
+
+Önce Server bootstrap → `deploy` adımı (zamanlayıcıyı kurar) çalıştırılmalıdır. Anahtar yoksa bekçi yalnızca izler ve sağlık kontrolüne bildirir.

@@ -45,6 +45,15 @@ def test_export_carries_github_watch(tmp_path):
     ss.validate(b)
 
 
+def test_export_carries_hourly_watch_with_kick_errors(tmp_path):
+    state = make_state(tmp_path, statuses=("ok",))
+    (state / "watch").mkdir()
+    (state / "watch" / "github-watch.json").write_text(json.dumps({"status": "gecikme", "stale": ["Server sync"],
+                                                                   "kicked": [], "kick_errors": {"Server sync": "HTTPError: 401"}}))
+    b = ss.export(state, tmp_path / "e.json", code_version="x")
+    assert b["github_watch"]["kick_errors"]["Server sync"] == "HTTPError: 401"
+
+
 def test_validate_rejects_bad_bundles():
     for bad in ({"schema": 2, "runs": []}, {"schema": 1, "runs": [{"ts": "dün", "status": "ok"}]},
                 {"schema": 1, "runs": [{"ts": "20261207T120000Z", "status": "ok", "turkey_search": {"items": [

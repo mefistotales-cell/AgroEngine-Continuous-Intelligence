@@ -1,0 +1,21 @@
+[Unit]
+Description=AgroEngine GitHub zamanlayıcı bekçisi (gecikmede yalnızca iş başlatır; yazma yetkisi yok)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=agroengine
+Group=agroengine
+ExecStart=/opt/agroengine/venv/bin/python -m app.github_watch /var/lib/agroengine/watch --kick
+WorkingDirectory=/opt/agroengine/app
+TimeoutStartSec=2min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/agroengine
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=256M

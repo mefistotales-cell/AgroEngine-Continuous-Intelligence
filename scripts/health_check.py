@@ -76,8 +76,13 @@ def server_problems(status, now):
     gh = status.get("github_schedule") or {}
     if gh.get("status") == "gecikme":
         detail = ", ".join(f"{n} ({(gh.get('workflows') or {}).get(n, {}).get('age_h') or '?'} saat)" for n in gh.get("stale", []))
-        out.append(f"GitHub zamanlanmış işleri gecikiyor (sunucu bekçisi, {gh.get('checked_at')}): {detail}. "
+        kick = (f"Sunucu tetikledi: {', '.join(gh['kicked'])}." if gh.get("kicked")
+                else f"Tetikleme: {gh['kick']}." if gh.get("kick") else "")
+        out.append(f"GitHub işleri gecikiyor (sunucu bekçisi, {gh.get('checked_at')}): {detail}. {kick} "
                    "İşler Actions sekmesinden elle başlatılabilir; sunucu araştırmaya devam ediyor.")
+    if gh.get("kick_errors"):
+        out.append("Sunucu bekçisi işi başlatamadı: " + "; ".join(f"{k}: {v}" for k, v in gh["kick_errors"].items())
+                   + " (anahtarın süresi ya da yetkisi kontrol edilmeli).")
     recent = status.get("recent_statuses") or []
     if len(recent) >= 2 and recent[-2:] == ["degraded", "degraded"]:
         out.append("Sunucunun son iki çalışması 'degraded': başarısız adımlar " + ", ".join(latest.get("failed") or []) + ".")

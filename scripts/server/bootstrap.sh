@@ -150,8 +150,11 @@ deploy() {
   ls -la /var/lib/agroengine/research.duckdb 2>/dev/null || true
   say "systemd zamanlayıcısı"
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-cycle.service /opt/agroengine/app/deploy/systemd/agroengine-cycle.timer /etc/systemd/system/
+  # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
+  install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
   systemctl daemon-reload
   systemctl enable --now agroengine-cycle.timer
+  systemctl enable --now agroengine-watch.timer
   if [ ! -f /var/lib/agroengine/service-start ]; then
     date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start
     chown agroengine:agroengine /var/lib/agroengine/service-start
