@@ -5,8 +5,7 @@
   "additionalProperties": false,
   "required": [
     "note",
-    "harvest_year_crops",
-    "tuik"
+    "harvest_year_crops"
   ],
   "properties": {
     "note": {
@@ -18,85 +17,6 @@
       "items": {
         "type": "string",
         "pattern": "^[a-z_]+$"
-      }
-    },
-    "tuik": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "hosts",
-        "link_pattern",
-        "years",
-        "products",
-        "citation",
-        "terms"
-      ],
-      "properties": {
-        "seed": {
-          "type": "string",
-          "pattern": "^https://"
-        },
-        "hosts": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        },
-        "link_pattern": {
-          "type": "string",
-          "minLength": 1
-        },
-        "known_documents": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^https://"
-          }
-        },
-        "max_documents": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 20
-        },
-        "years": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          "items": {
-            "type": "integer",
-            "minimum": 2000,
-            "maximum": 2100
-          }
-        },
-        "products": {
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
-            "type": "string",
-            "pattern": "^[a-z_]+$"
-          }
-        },
-        "citation": {
-          "type": "string",
-          "minLength": 1
-        },
-        "terms": {
-          "type": "string",
-          "minLength": 1
-        },
-        "enabled": {
-          "type": "boolean"
-        },
-        "status": {
-          "type": "string"
-        },
-        "alternatives": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
       }
     }
   }

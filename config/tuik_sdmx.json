@@ -1,5 +1,5 @@
 {
-  "note": "TÜİK SDMX akışları (nsiws.tuik.gov.tr). Bitkisel üretim akışı serviste yok; Excel tabloları app/tuik_tables.py.",
+  "note": "TÜİK SDMX akışları (nsiws.tuik.gov.tr, kullanıcının API anahtarıyla). Listelenenler her döngüde; ayrıca tarımla ilgili bütün erişilebilir akışlar otomatik bulunur (discover). Bitkisel üretim tabloları serviste yok: portal ve MEDAS tabloları editör indirir (app/official_tables.py).",
   "start_period": "2019",
   "max_rows_per_flow": 20000,
   "citation": "Kaynak: TÜİK, {label} (SDMX akışı {flow}); erişim {date}.",
@@ -34,5 +34,40 @@
       "label": "Süt ve süt ürünleri (yıllık)",
       "kind": "dairy"
     }
-  ]
+  ],
+  "discover": {
+    "keywords": [
+      "TARIM",
+      "TARIMSAL",
+      "BITKISEL",
+      "HAYVAN",
+      "SUT",
+      "YUMURTA",
+      "ET_",
+      "SU_URUN",
+      "ORMAN",
+      "GUBRE",
+      "ILAC",
+      "TRAKTOR",
+      "CIFTCI",
+      "ISGUCU_TARIM",
+      "tarım",
+      "tarımsal",
+      "bitkisel",
+      "hayvan",
+      "süt",
+      "yumurta",
+      "su ürün",
+      "orman",
+      "gübre",
+      "traktör",
+      "çiftçi",
+      "agricultur",
+      "crop",
+      "livestock",
+      "milk",
+      "fishery"
+    ],
+    "max_flows": 40
+  }
 }

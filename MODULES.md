@@ -103,7 +103,6 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 
 `app/cross_verify.py`: Çapraz doğrulama: en az iki farklı yayıncıda uyuşan değer `doğrulandı`, uyuşmayan `çelişkili` (editöre); `cross_verifications` tablosu, server-sync içinde (`docs/TARGET_TRACKING.md`); yıllık hasat ürünlerinde pazarlama yılı hasat yılına eşlenir, FAO–ulusal kaynak uyuşması "aktarım tutarlılığı" etiketlidir (`docs/QUALITY_GATES.md`).
 
-`app/comparison/tuik.py`: TÜİK bitkisel üretim toplayıcısı (salt okur, yalnız data.tuik.gov.tr, robots okunamazsa istek yok): Türkiye × buğday, mısır, pamuk, domates, portakal, yerfıstığı × 2019–2024 alan/üretim/verim; verim tablosundan ya da hasat alanı + üretimden (hesaplanan) `crop_yield` adayları, kaynak sayfa, tablo yeri, atıf ve kullanım notuyla; source-intake'te gösterge hazinesine, oradan çapraz doğrulamaya.
 
 `app/feasibility.py`: Ekonomik fizibilite çalışmaları: senaryo varsayımlarındaki vakalar `economics.analyze` ile çözülüp `feasibility_studies`'e sürümlü; girdiler hazinedeki maliyet verisiyle eşlenir (onaylı = kullanılabilir, aday = onay bekleyen); server-sync içinde.
 
@@ -128,3 +127,5 @@ Mistral (`app/model_draft.mistral`): ücretsiz Experiment planı, OpenAI uyumlu 
 `app/official_tables.py` (MEDAS): TÜİK MEDAS il tabloları (Adana, Hatay, Mersin; 2004–2025; tahıllar ve diğer bitkisel ürünler, sebzeler, meyveler): ekilen/hasat alanı, üretim, verim, meyve veren/vermeyen ağaç, toplu meyvelik alanı. `import-medas` ile `data/official/medas_il.csv.gz` (27.348 değer, belirlenimci gzip) ve `config/medas_files.json` (dosya özeti, il, yıl); değişmeyen dosya yeniden yazılmaz. Ürün anahtarı yalnız tam adla (silaj, yeşilot, hasıl ayrı kalır). server-sync `store-medas` ile hazinede `regional_statistics`. MEDAS'a otomatik bağlanılmaz: biruni.tuik.gov.tr robots.txt 503 (RFC 9309: tümü yasak) ve uygulama etkileşimli; editör indirir.
 
 `.github/workflows/medas-monthly.yml`: her ayın 2'sinde MEDAS il tablolarının indirilmesi için `medas-aylik` etiketli issue (son içe aktarma tarihi, robots durumu, indirilecek tablolar); ay içinde kapatılan issue yeniden açılmaz.
+
+TÜİK kararı (8 Aralık 2026): erişilebilen bütün TÜİK yolları kullanılır: SDMX servisi (`app/tuik_sdmx.py`; yapılandırılan akışlar + tarımla ilgili bütün erişilebilir akışların otomatik keşfi), portal tabloları ve MEDAS il tabloları (`app/official_tables.py`). Eski `app/comparison/tuik.py` kaldırıldı (`docs/QUALITY_GATES.md`).

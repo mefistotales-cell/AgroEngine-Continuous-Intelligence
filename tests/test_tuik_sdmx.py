@@ -147,3 +147,41 @@ def test_second_401_not_retried_again(tmp_path, monkeypatch):
         raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, None)
     rep = ts.collect(tmp_path, key, opener=opener, sleep=lambda s: None)
     assert sum(u == "token" for u in calls) == 2 and rep["status"] == "erişilemedi"
+
+
+def test_discover_all_agriculture_flows():
+    cfg = {"flows": [{"id": "DF_KNOWN", "label": "k", "kind": "dairy"}],
+           "discover": {"keywords": ["TARIM", "tarım", "hayvan"], "max_flows": 2}}
+    flows = [("DF_KNOWN", "Tarım bilinen"), ("DF_TARIM_A", "x"), ("DF_B", "Hayvansal üretim"), ("DF_C", "Tarım C"), ("DF_NUFUS", "Nüfus")]
+    got = ts.discover(flows, cfg)
+    assert [f["id"] for f in got] == ["DF_B", "DF_C"] and all(f["kind"] == "auto" for f in got)  # sınır 2, bilinen hariç
+    assert ts.discover(flows, {"flows": []}) == []
+
+
+def test_collect_includes_discovered_flows(tmp_path, monkeypatch):
+    cfg = {"start_period": "2019", "citation": "TÜİK {label} {flow} {date}", "flows": [],
+           "discover": {"keywords": ["TARIM"], "max_flows": 5}}
+    monkeypatch.setattr(ts, "config", lambda: cfg)
+    key = tmp_path / "k"
+    key.write_text("gizli")
+    listing = json.dumps({"data": {"dataflows": [{"id": "DF_TARIM_X", "names": {"tr": "Tarım X"}}, {"id": "DF_NUFUS"}]}}).encode()
+
+    def opener(url, body):
+        if url == "token":
+            return "T"
+        return listing if url.endswith("dataflow/TR/all/latest") else CSV
+    rep = ts.collect(tmp_path, key, opener=opener, sleep=lambda s: None)
+    assert rep["discovered"] == ["DF_TARIM_X"] and rep["flows"]["DF_TARIM_X"]["rows"] == 2 and rep["status"] == "ok"
+
+
+def test_bundle_carries_only_recently_changed_flows(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    monkeypatch.setattr(ts, "config", lambda: {"start_period": "2019", "citation": "TÜİK {label} {flow} {date}",
+                                               "flows": [{"id": "DF_X", "label": "Ücret", "kind": "labor_wage"}]})
+    key = tmp_path / "k"
+    key.write_text("gizli")
+    ts.collect(tmp_path, key, opener=fake(), sleep=lambda s: None)
+    assert len(ts.bundle(tmp_path)["observations"]) == 2
+    later = datetime.now(timezone.utc) + timedelta(hours=ts.RESEND_HOURS + 1)
+    b = ts.bundle(tmp_path, now=later)
+    assert b["observations"] == [] and "DF_X" in b["flows"]  # değişmeyen akış hazinede, pakete yeniden girmez
