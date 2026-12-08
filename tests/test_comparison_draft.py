@@ -402,3 +402,18 @@ def test_space_thousands_separator_is_one_number():
     assert NUMBER.findall("Türkiye 3 219,9 kg/ha, İtalya 3\u202f691,7 kg/ha; 2023 yılı") == ["3 219,9", "3\u202f691,7", "2023"]
     assert forms("3 219,9") == {"3219.9"} and forms("3\u202f691,7") == {"3691.7"}
     assert NUMBER.findall("1 2 3") == ["1", "2", "3"]  # tek haneler ayrı kalır
+
+
+def test_foreign_script_in_turkish_draft_rejected():
+    from app.comparison.draft import foreign_script
+    gap = practice_gap()
+    b = brief(card(gap, {"target": TARGET}), gap)
+    body = body_for(OUTLINE, "\nYönetimde dayanıklılık育种 stratejileri öne çıkıyor [1].")
+    problems = check_draft({"seo_title": "Domates robotu", "draft": body}, b, evidence())
+    assert any(p == "Türkçe metinde yabancı alfabe karakteri: 育种" for p in problems)
+    # Kiril, Arap ve Korece de yakalanır; Yunan harfi (β) ve Türkçe harfler serbesttir; bağlantı denetlenmez.
+    assert foreign_script("verim уровень arttı, كلمة ve 한국 β-karoten çğıöşü https://x.example/育种") == ["уровень", "كلمة", "한국"]
+    # Kaynak alıntısında aynen geçen yabancı başlık kabul edilir.
+    ev = evidence(text="大豆红冠腐病 研究")
+    ok = check_draft({"seo_title": "Domates robotu", "draft": body_for(OUTLINE, "\nKaynak başlığı: 大豆红冠腐病 [1].")}, b, ev)
+    assert not [p for p in ok if p.startswith("Türkçe metinde")]
