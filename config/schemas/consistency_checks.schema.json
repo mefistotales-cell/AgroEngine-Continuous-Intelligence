@@ -123,7 +123,8 @@
       "required": [
         "years",
         "provinces_total",
-        "products"
+        "products",
+        "cell_share_min"
       ],
       "properties": {
         "note": {
@@ -141,6 +142,11 @@
         "provinces_total": {
           "type": "integer",
           "minimum": 1
+        },
+        "cell_share_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
         },
         "products_status": {
           "type": "string"
