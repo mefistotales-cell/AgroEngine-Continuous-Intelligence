@@ -126,3 +126,21 @@ def test_unconvertible_unit_not_assumed_consistent():
     per_tree = [dict(NATIONAL[0], unit="kg/ağaç", value="101")]
     g = indicator_gaps([_pair(3219.9)], CATALOG, national=per_tree)[0]
     assert g["turkey_corroboration"][0]["consistency"] == "denetlenemedi" and g["weak_evidence"]
+
+
+def test_producer_prices_labelled_price_not_cost(tmp_path):
+    from app.comparison.faostat import parse_prices
+    rows = {"data": [
+        {"Area Code": 223, "Item Code": 15, "Year": 2023, "Element": "Producer Price (USD/tonne)", "Element Code": 5532,
+         "Unit": "USD", "Value": 291.2},
+        {"Area Code": 223, "Item Code": 15, "Year": 2023, "Element": "Producer Price (LCU/tonne)", "Element Code": 5530,
+         "Unit": "LCU", "Value": 7000},  # yerel para serisi alınmaz
+        {"Area Code": 223, "Item Code": 15, "Year": 2023, "Element": "Producer Price (USD/tonne)", "Unit": "USD", "Value": None},
+    ]}
+    out = parse_prices(rows, [2023], "2026-12-08")
+    assert len(out) == 1 and out[0]["label"] == "fiyat" and out[0]["metric"] == "producer_price" and out[0]["subject"] == "wheat"
+    assert out[0]["citation"] == ("FAO. 2026. FAOSTAT: Agricultural producer prices. Accessed on 2026-12-08. "
+                                  "https://www.fao.org/faostat/en/#data/PP Licence: CC-BY-4.0")
+    # yanlışlıkla maliyete yazılsa bile maliyet kalemi sayılmaz
+    from app.cost_discovery import NOT_COST
+    assert "price" in NOT_COST

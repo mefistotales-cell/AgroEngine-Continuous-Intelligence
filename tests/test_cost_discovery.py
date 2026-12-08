@@ -363,3 +363,107 @@ def test_approved_value_change_returns_to_candidate_and_rejected_hidden(tmp_path
     with duckdb.connect(str(archive)) as db:
         db.execute("UPDATE cost_observations SET status = 'reddedildi'")
     assert cd.summary_for(archive, ["wheat"]) == []
+
+
+ALLOW = b"User-agent: *\nAllow: /\n"
+PRESS = __import__("pathlib").Path(__file__).parent / "fixtures/cost/ciftciler_birligi.html"
+
+
+def test_press_release_adapter_value_unit_period_method(tmp_path):
+    """Birlik/oda açıklaması: yalnız 'maliyet' cümlesindeki TL tutarı + birim + yıl; birimsiz tutar alınmaz; yöntem kaynaktan."""
+    url = "https://www.bloomberght.com/ciftci-2026-bugday"
+    spec = {"id": "adana-ciftciler-birligi", "institution": "Adana Çiftçiler Birliği", "region": "Adana (il)", "seed": url,
+            "hosts": ["www.bloomberght.com"], "link_pattern": "-", "formats": ["html"], "max_documents": 1,
+            "known_documents": [url], "method": "birlik/oda hesabı, resmî değil"}
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "t", "sources": [spec]}))
+    rep = cd.run(tmp_path, sources, opener=lambda u: ALLOW if u.endswith("robots.txt") else PRESS.read_bytes())
+    got = [(v["value"], v["unit"], v["period"], v["products"], v["region"]) for v in rep["values"]]
+    assert got == [("7093.08", "TL/da", "2026", ["wheat"], "Adana (il)")]  # 5.867,08 (TL yok) ve 450 TL (birim yok) alınmaz
+    assert rep["values"][0]["method"] == "birlik/oda hesabı, resmî değil" and rep["values"][0]["status"] == "aday"
+    line = cd.knowledge_line(rep["values"][0], "wheat")
+    entry = json.loads(line)
+    assert entry["kind"] == "production_cost" and entry["payload"]["currency"] == "TRY" and entry["sources"] == [url]
+    from app.knowledge import entry as validate
+    validate(entry["kind"], entry["key"], entry["payload"], entry["sources"], origin="editor")
+    body, needed = cd.render(rep)
+    assert needed and "Onay için hazır satırlar" in body and '"kind": "production_cost"' in body and "7093.08 TL/da" in body
+    assert rep["values"][0]["item"] == "total_cost"  # "dekar" içindeki "kar" kâr sayılmaz
+
+
+def test_report_without_cost_table_is_recorded_not_error(tmp_path):
+    seed = "https://arastirma.tarimorman.gov.tr/tepge/Menu/27/Tarim-Urunleri-Piyasa-Raporlari"
+    page = ('<a href="/tepge/Belgeler/Pamuk Tarım Ürünleri Piyasaları Raporu Temmuz-2026.pdf">p</a>'
+            '<a href="/tepge/Belgeler/Mısır Tarım Ürünleri Piyasaları Raporu Temmuz-2026.pdf">m</a>').encode()
+    spec = {"id": "tepge-piyasa-raporlari", "institution": "TEPGE", "region": "Türkiye", "seed": seed,
+            "hosts": ["arastirma.tarimorman.gov.tr"], "link_pattern": "(Mısır|Pamuk).*Piyasaları Raporu.*\\.pdf$",
+            "formats": ["pdf"], "max_documents": 6, "record_table_presence": True, "method": "TEPGE piyasa raporu"}
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "t", "sources": [spec]}))
+    price_only = {"page": 3, "caption": "Mısır üretici fiyatı", "rows": [["", "2025", "2026"], ["Üretici fiyatı (TL/kg)", "9,1", "11,2"]]}
+
+    def opener(u):
+        return ALLOW if u.endswith("robots.txt") else (page if u == seed else b"%PDF-1.4")
+
+    def tables(path):
+        return [TABLE] if "pamuk" in tables.next.pop(0) else [price_only]
+    tables.next = []
+    real_extract = cd.extract
+
+    def extract(doc, raw, tables_of=None):
+        tables.next.append(cd.low(__import__("urllib.parse").parse.unquote(doc["url"])))
+        return real_extract(doc, raw, tables)
+    cd.extract, saved = extract, cd.extract
+    try:
+        rep = cd.run(tmp_path, sources, opener=opener)
+    finally:
+        cd.extract = saved
+    presence = {t["products"][0]: t["cost_table"] for t in rep["table_presence"]}
+    assert presence == {"cotton": "var", "maize": "maliyet tablosu yok"}
+    assert rep["sources"][0]["errors"] == []  # maliyet tablosu yok hata değildir
+    assert "maliyet tablosu yok" in cd.render(rep)[0]
+    assert json.loads((tmp_path / "cost-discovery.json").read_text())["table_presence"]
+
+
+def test_price_and_index_not_counted_as_cost():
+    v = {"source": "https://a.gov.tr/x", "source_id": "tepge", "region": "Türkiye", "item": "price", "period": "2026", "value": "11",
+         "unit": "TL/kg", "label": "Üretici fiyatı", "products": ["maize"]}
+    assert cd.knowledge_line(v, "maize") is None
+    assert cd.knowledge_line({**v, "item": cd.INDEX_ITEM, "unit": "endeks"}, "maize") is None
+    assert cd.knowledge_line({**v, "item": "total_cost", "unit": "birim yok"}, "maize") is None  # para birimi çıkarılamıyor
+
+
+def test_index_series_keeps_only_non_monetary_values(tmp_path):
+    seed = "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111"
+    spec = {"id": "tuik-tarim-gfe", "institution": "TÜİK", "region": "Türkiye", "series": "index", "seed": seed,
+            "hosts": ["data.tuik.gov.tr"], "link_pattern": "Girdi-Fiyat-Endeksi", "formats": ["pdf"], "max_documents": 1,
+            "known_documents": ["https://data.tuik.gov.tr/Bulten/Tarim-Urunleri-Girdi-Fiyat-Endeksi-2026.pdf"], "method": "Tarım-GFE"}
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "t", "sources": [spec]}))
+    table = {"page": 1, "caption": "Tarım-GFE", "rows": [["", "2025", "2026"], ["Gübre maliyet endeksi (2020=100)", "410,2", "455,9"],
+                                                          ["Gübre maliyeti (TL/da)", "900", "1000"]]}
+    rep = cd.run(tmp_path, sources, opener=lambda u: ALLOW if u.endswith("robots.txt") else (b"" if u == seed else b"%PDF-1.4"),
+                 tables_of=lambda p: [table])
+    assert all(v["item"] == cd.INDEX_ITEM and v["unit"] == "endeks" for v in rep["values"])
+    assert not [v for v in rep["values"] if "TL" in v["unit"]]
+
+
+def test_priority_provinces_always_first():
+    from datetime import date, timedelta
+    spec = {"id": "il", "kind": "provinces", "institution": "İl", "region": "il", "host_template": "{slug}.tarimorman.gov.tr",
+            "seed_template": "https://{slug}.tarimorman.gov.tr/", "link_pattern": "x", "formats": ["pdf"], "max_documents": 1,
+            "provinces": ["adana", "b", "c", "hatay", "e", "mersin"], "provinces_per_run": 1, "method": "m",
+            "priority": ["adana", "mersin", "hatay"]}
+    for k in range(0, 12, 3):
+        out = cd.expand([spec], date(2026, 12, 1) + timedelta(days=k))
+        assert [o["id"] for o in out][:3] == ["il:adana", "il:mersin", "il:hatay"] and len(out) == 4
+        assert "priority" not in out[0]
+
+
+def test_config_has_cukurova_and_new_sources():
+    cfg = json.loads((cd.SOURCES).read_text())
+    by = {s["id"]: s for s in cfg["sources"]}
+    assert by["il-mudurlukleri"]["priority"] == ["adana", "mersin", "hatay"]
+    assert {"Adana", "Çukurova", "Tarsus"} <= {w for q in by["dergipark"]["queries"] for w in q.split()}
+    assert by["tepge-piyasa-raporlari"]["record_table_presence"] and by["tuik-tarim-gfe"]["series"] == "index"
+    assert "resmî değil" in by["adana-ciftciler-birligi"]["method"]

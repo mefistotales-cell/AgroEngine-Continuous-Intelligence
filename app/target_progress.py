@@ -112,10 +112,13 @@ def measure(db, today=None):
 
     # Maliyet: aday / onaylı; güncel ürünler ve iller
     if "cost_observations" in names:
-        rows = db.execute("SELECT DISTINCT source, product, label, period, unit, region, status FROM cost_observations").fetchall()
+        from app.cost_discovery import NOT_COST
+        rows = db.execute("SELECT DISTINCT source, product, label, period, unit, region, status, item FROM cost_observations").fetchall()
         counts = {s: 0 for s in STATUSES}
         products, provinces = set(), set()
-        for source, product, label, period, unit, region, st in rows:
+        by_state = {"aday": set(), "editör onaylı": set()}
+        historical = set()
+        for source, product, label, period, unit, region, st, item in rows:
             if st == "reddedildi":
                 continue  # denetimde yanlış bulunan maliyet adayı sayılmaz
             st = "editör onaylı" if st in ("onaylı", "editör onaylı") else "aday"
@@ -125,15 +128,24 @@ def measure(db, today=None):
             numeric_total += 1
             numeric_ok += 1 if (unit and _year(period)) else 0
             y = _year(period)
-            if y and y >= today.year - 1 and product and product != "belirlenmedi":
+            if item in NOT_COST or not product or product == "belirlenmedi":
+                pass  # fiyat, verim, destek, endeks maliyet sayılmaz
+            elif y and y >= today.year - 1:  # yalnız güncel dönem (mevcut kural)
                 products.add(product)
+                by_state[st].add(product)
+            elif y:
+                historical.add(product)
             if region and "(il)" in str(region):
                 provinces.add(str(region).replace("(il)", "").strip().split()[0].lower())
         by_table["cost_observations"] = counts
         m["cost_products"] = len(products)
         m["cost_provinces"] = len(provinces)
+        m["cost_products_candidate"] = len(by_state["aday"] - by_state["editör onaylı"])
+        m["cost_products_approved"] = len(by_state["editör onaylı"])
+        m["cost_products_historical"] = len(historical - products)
     else:
         m["cost_products"] = m["cost_provinces"] = 0
+        m["cost_products_candidate"] = m["cost_products_approved"] = m["cost_products_historical"] = 0
 
     # Türkiye–dünya karşılaştırmaları (app/comparison/store.py): en son sürümü aşılmamış olan benzersiz karşılaştırma
     m["comparisons"] = 0
@@ -267,7 +279,10 @@ def record(archive, out=None, today=None):
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
-             f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}", "",
+             f"Çapraz doğrulamada çelişkili değer (editör incelemesi): {rep['metrics'].get('conflicts', 0)}",
+             f"Güncel maliyet verisi olan ürün: aday {rep['metrics'].get('cost_products_candidate', 0)}, editör onaylı "
+             f"{rep['metrics'].get('cost_products_approved', 0)}; yalnız tarihsel verisi olan ürün: "
+             f"{rep['metrics'].get('cost_products_historical', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)", "",
              "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
     for r in rep["targets"]:
         lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "

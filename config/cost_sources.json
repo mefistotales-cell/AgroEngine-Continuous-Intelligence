@@ -106,7 +106,7 @@
       "hosts": [
         "data.tuik.gov.tr"
       ],
-      "link_pattern": "(Tar[iı]msal-Girdi|Tarim-Urunleri-Uretici|Girdi-Fiyat)",
+      "link_pattern": "(Tar[iı]msal-Girdi|Tarim-Urunleri-Uretici)",
       "formats": [
         "pdf",
         "html"
@@ -129,6 +129,57 @@
       "max_documents": 3,
       "method": "TEPGE ürün raporu: TÜİK/TÜMSİS verisinden derleme (yöntem raporda)",
       "rotate": true
+    },
+    {
+      "id": "tepge-piyasa-raporlari",
+      "institution": "TEPGE",
+      "region": "Türkiye",
+      "seed": "https://arastirma.tarimorman.gov.tr/tepge/Menu/27/Tarim-Urunleri-Piyasa-Raporlari",
+      "hosts": [
+        "arastirma.tarimorman.gov.tr"
+      ],
+      "link_pattern": "(Mısır|Pamuk|Soya|Ayçiçeği|Süt|Arpa).*Piyasaları Raporu.*\\.pdf$",
+      "formats": [
+        "pdf"
+      ],
+      "max_documents": 6,
+      "record_table_presence": true,
+      "method": "TEPGE Tarım Ürünleri Piyasaları raporu (fiyat, arz-talep; maliyet tablosu varsa yöntem raporda)"
+    },
+    {
+      "id": "adana-ciftciler-birligi",
+      "institution": "Adana Çiftçiler Birliği",
+      "region": "Adana (il)",
+      "seed": "https://www.bloomberght.com/ciftci-2026-bugday-maliyetini-hesapladi-fiyat-beklentisini-acikladi-3777364",
+      "hosts": [
+        "www.bloomberght.com"
+      ],
+      "link_pattern": "-",
+      "formats": [
+        "html"
+      ],
+      "max_documents": 1,
+      "known_documents": [
+        "https://www.bloomberght.com/ciftci-2026-bugday-maliyetini-hesapladi-fiyat-beklentisini-acikladi-3777364"
+      ],
+      "method": "birlik/oda hesabı, resmî değil (Adana Çiftçiler Birliği basın açıklaması; Bloomberg HT haber aktarımı, birliğin resmî sitesi doğrulanamadı)"
+    },
+    {
+      "id": "tuik-tarim-gfe",
+      "institution": "TÜİK",
+      "region": "Türkiye",
+      "series": "index",
+      "seed": "https://data.tuik.gov.tr/Kategori/GetKategori?p=Tarim-111",
+      "hosts": [
+        "data.tuik.gov.tr"
+      ],
+      "link_pattern": "(Tarim-Urunleri-Girdi-Fiyat-Endeksi|Girdi-Fiyat-Endeksi)",
+      "formats": [
+        "html",
+        "pdf"
+      ],
+      "max_documents": 1,
+      "method": "TÜİK Tarım-GFE (tarımsal girdi fiyat endeksi): yalnız endeks serisi; maliyet değil, maliyet güncelleme çarpanı"
     },
     {
       "id": "tzob",
@@ -250,7 +301,12 @@
       "provinces_per_run": 6,
       "method": "İl müdürlüğü ürün maliyet çalışması / faaliyet raporu (TÜMSİS tabanlı olabilir; yöntem belgede)",
       "rotate": true,
-      "depth": 2
+      "depth": 2,
+      "priority": [
+        "adana",
+        "mersin",
+        "hatay"
+      ]
     },
     {
       "id": "tokat-maliyet-2019",
@@ -303,7 +359,10 @@
       "queries": [
         "üretim maliyeti karlılık analizi",
         "maliyet gelir kar analizi tarla bitkileri",
-        "production cost profitability Turkey farm"
+        "production cost profitability Turkey farm",
+        "Adana üretim maliyeti karlılık",
+        "Çukurova üretim maliyeti",
+        "Tarsus üretim maliyeti"
       ],
       "known_articles": [
         "https://dergipark.org.tr/en/pub/tarekoder/article/1640889"

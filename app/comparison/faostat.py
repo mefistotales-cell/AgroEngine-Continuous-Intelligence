@@ -25,6 +25,10 @@ ITEMS = {15: ("crop_yield", "wheat"), 56: ("crop_yield", "maize"), 328: ("crop_y
          490: ("crop_yield", "citrus"), 388: ("crop_yield", "tomato"), 242: ("crop_yield", "peanut"),
          567: ("crop_yield", "watermelon"), 882: ("milk_yield", "dairy")}
 YIELD_ELEMENTS = (5412, 5417, 5420)
+# Üretici (çiftçi satış) fiyatı: FAOSTAT PP. MALİYET DEĞİLDİR; "fiyat" etiketiyle ayrı tutulur, maliyet hesabına girmez.
+PP_API = "https://fenixservices.fao.org/faostat/api/v1/en/data/PP"
+PP_METHOD = "FAOSTAT PP üretici fiyatı (çiftçi satış fiyatı, USD/ton); maliyet değil"
+PP_CITATION = "FAO. {year}. FAOSTAT: Agricultural producer prices. Accessed on {date}. https://www.fao.org/faostat/en/#data/PP Licence: CC-BY-4.0"
 METHOD = "FAOSTAT QCL verim (üretim / hasat alanı veya hayvan başına); değer FAOSTAT biriminde, dönüştürülmedi"
 
 
@@ -60,6 +64,39 @@ def parse(payload, years):
             "flag": row.get("Flag"),
         })
     return out
+
+
+def pp_url(years):
+    query = {"area": ",".join(map(str, AREAS)), "item": ",".join(map(str, ITEMS)), "year": ",".join(map(str, years)),
+             "show_codes": "true", "output_type": "objects"}
+    return PP_API + "?" + urllib.parse.urlencode(query)
+
+
+def parse_prices(payload, years, accessed):
+    """FAOSTAT PP → çiftçi satış fiyatı gözlemleri (yalnız USD/ton serisi). Etiket 'fiyat'; maliyet değil."""
+    out = []
+    for row in payload.get("data", []):
+        try:
+            area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
+        except (TypeError, ValueError):
+            continue
+        element, unit, value, year = str(row.get("Element") or ""), str(row.get("Unit") or "").strip(), row.get("Value"), str(row.get("Year"))
+        if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
+            continue
+        if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or value in (None, "") or not unit:
+            continue
+        out.append({"metric": "producer_price", "label": "fiyat", "kind": "fiyat", "subject": ITEMS[item][1], "region": AREAS[area],
+                    "period": year, "unit": unit, "value": str(value), "method": PP_METHOD,
+                    "source": f"https://www.fao.org/faostat/en/#data/PP?area={area}&item={item}&year={year}",
+                    "source_record": f"FAOSTAT PP area={area} item={item} element={row.get('Element Code')} year={year}",
+                    "citation": PP_CITATION.format(year=accessed[:4], date=accessed), "flag": row.get("Flag")})
+    return out
+
+
+def fetch_prices(years, opener=urllib.request.urlopen):
+    req = urllib.request.Request(pp_url(years), headers={"User-Agent": "AgroEngineResearch", "Accept": "application/json"})
+    with opener(req, timeout=60) as r:
+        return json.loads(r.read(20_000_000))
 
 
 def fetch(years, opener=urllib.request.urlopen):
@@ -114,8 +151,18 @@ def run(output, years, opener=urllib.request.urlopen):
                 break
         except Exception as e:  # ağ hatası raporlanır; boşmuş gibi davranılmaz
             attempts.append({"method": name, "status": "unavailable", "error": str(e)[:300]})
+    # Çiftçi satış fiyatı (PP) ayrı anahtarda: verim gözlemlerine ve maliyete karışmaz; okunamazsa boş kalır
+    from datetime import date
+    prices, price_status, price_error = [], "unavailable", None
+    try:
+        prices = parse_prices(fetch_prices(years, opener), years, date.today().isoformat())
+        price_status = "ok" if prices else "empty"
+    except Exception as e:
+        price_error = str(e)[:300]
     report = {"source": "FAOSTAT QCL", "years": list(years), "status": status, "method": method,
-              "attempts": attempts, "observations": observations, "publish_enabled": False}
+              "attempts": attempts, "observations": observations, "publish_enabled": False,
+              "producer_prices": {"status": price_status, "error": price_error, "label": "fiyat (maliyet değil)",
+                                  "observations": prices}}
     (p / "faostat-observations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps({"faostat": status, "method": method, "observations": len(observations),
                       "attempts": attempts}, ensure_ascii=False))
