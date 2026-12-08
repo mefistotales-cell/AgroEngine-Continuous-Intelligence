@@ -8,6 +8,10 @@ Paket (schema 1): son en çok RUNS_IN_BUNDLE çalışmanın zamanı, durumu, ba�
 karşılığı adayları; sunucu kodu sürümü ve kaynak ölçüsü (bellek, disk, yük). Birleştirme yinelenebilirdir: aynı
 çalışma iki kez gelirse kayıt çoğalmaz; paket kaçırılırsa sonraki paket son 6 çalışmayı yine taşır.
 
+Kod sürümü önce `/opt/agroengine/CODE_VERSION` dosyasından okunur (deploy, kip 0644, tam commit). Dosya yoksa
+ya da commit değilse git denenir. İkisi de olmazsa `code_version` boştur; git hatası `code_version_error`
+alanına yazılır (gizli bilgi yok).
+
 Tablolar:
   server_runs        çalışma başına tek satır (ts birincil anahtar)
   turkey_candidates  (eksik, adres) başına tek satır; ilk/son görülme. Kanıt değildir; editör inceler.
@@ -25,6 +29,12 @@ from pathlib import Path
 SCHEMA = 1
 RUNS_IN_BUNDLE = 6
 TS = re.compile(r"^\d{8}T\d{6}Z$")
+CODE_VERSION_FILE = Path("/opt/agroengine/CODE_VERSION")
+APP_GIT = "/opt/agroengine/app"
+_SHA = re.compile(r"^[0-9a-f]{7,40}$")
+# Git çıktısında anahtar/belirteç kalmasın (ghp_, Bearer, token=…).
+_SECRET = re.compile(r"(?:ghp_|github_pat_|ghs_|glpat-|xox[baprs]-|AKIA)[A-Za-z0-9_\-]{8,}"
+                     r"|Bearer\s+\S+|(?i:\b(?:token|password|secret|api[_-]?key)=\S+)")
 RUNS_DDL = ("CREATE TABLE IF NOT EXISTS server_runs (ts VARCHAR PRIMARY KEY, status VARCHAR, failed JSON, news_items INTEGER, "
             "code_version VARCHAR, steps JSON, resources JSON, received_at TIMESTAMP)")
 CAND_DDL = ("CREATE TABLE IF NOT EXISTS turkey_candidates (gap_id VARCHAR, url VARCHAR, domain VARCHAR, title VARCHAR, "
@@ -73,9 +83,40 @@ def run_record(run_dir, heartbeat):
             "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey, "github_watch": github}
 
 
-def export(state, out, code_version=None):
+def _public_error(text, limit=200):
+    """Git hatasının ilk satırı; gizli bilgi maskelenir, kesilir."""
+    lines = (text or "").strip().splitlines()
+    msg = lines[0].strip() if lines else ""
+    return _SECRET.sub("***", msg)[:limit]
+
+
+def resolve_code_version(version_file=None, app_dir=None):
+    """(sürüm, hata). Dosya önce; yoksa git. İkisi de olmazsa hata git'in metnidir."""
+    path = Path(version_file) if version_file is not None else CODE_VERSION_FILE
+    try:
+        with path.open(encoding="utf-8") as fh:
+            sha = _SHA.fullmatch(fh.readline(128).strip().lower())
+        if sha:
+            return sha.group(0), None
+    except (OSError, UnicodeError):
+        pass
+    app = str(app_dir or APP_GIT)
+    try:
+        proc = subprocess.run(["git", "-C", app, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, _public_error(f"{type(e).__name__}: {e}") or type(e).__name__
+    out = (proc.stdout or "").strip().lower()
+    if proc.returncode == 0 and _SHA.fullmatch(out):
+        return out, None
+    err = _public_error(proc.stderr) or (f"git exit {proc.returncode}" if proc.returncode else "git sürüm döndürmedi")
+    return None, err
+
+
+def export(state, out, code_version=None, version_file=None, app_dir=None):
     """Son çalışmaların paketini atomik olarak yazar (sunucuda, döngü sonunda)."""
     state = Path(state)
+    version_error = None
     beats = []
     log = state / "uptime.log"
     if log.exists():
@@ -86,11 +127,7 @@ def export(state, out, code_version=None):
                 continue
     runs = [run_record(b.get("run") or state / "runs" / b["ts"], b) for b in beats if TS.match(str(b.get("ts", "")))]
     if code_version is None:
-        try:
-            code_version = subprocess.run(["git", "-C", "/opt/agroengine/app", "rev-parse", "--short", "HEAD"],
-                                          capture_output=True, text=True, timeout=10).stdout.strip() or None
-        except (OSError, subprocess.SubprocessError):
-            code_version = None
+        code_version, version_error = resolve_code_version(version_file, app_dir)
     watch = None  # saatlik bekçinin son sonucu (tetikleme ve hataları dahil)
     try:
         watch = json.loads((state / "watch" / "github-watch.json").read_text())
@@ -100,6 +137,8 @@ def export(state, out, code_version=None):
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
               "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
+    if version_error:
+        bundle["code_version_error"] = version_error
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
@@ -169,6 +208,7 @@ def ingest(bundle, archive, status_path=None):
     status = {"exported_at": bundle.get("exported_at"), "code_version": bundle.get("code_version"),
               "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}
                                                                    if latest else None),
+              **({"code_version_error": bundle["code_version_error"]} if bundle.get("code_version_error") else {}),
               "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
               # saatlik bekçi daha tazedir; yoksa son döngünün gözlemi
               "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),

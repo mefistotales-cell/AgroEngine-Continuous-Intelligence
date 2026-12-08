@@ -1,4 +1,5 @@
 import json
+import subprocess
 
 import pytest
 
@@ -34,6 +35,67 @@ def test_export_bundle_small_and_atomic(tmp_path):
     assert "snippet" not in json.dumps(b) and b["runs"][0]["turkey_search"]["items"][0]["gap_id"] == GAP
     assert b["code_version"] == "abc1234" and b["publish_enabled"] is False
     assert b["runs"][0]["github_watch"] is None  # bekçi çıktısı yoksa boş
+
+
+def test_export_prefers_code_version_file(tmp_path, monkeypatch):
+    """Deploy'un yazdığı tam commit git'ten önce gelir; git hiç çağrılmaz."""
+    state = make_state(tmp_path, statuses=("ok",))
+    version = tmp_path / "CODE_VERSION"
+    full = "0123456789abcdef0123456789abcdef01234567"
+    version.write_text(full + "\n")
+
+    def fail(*_a, **_k):
+        raise AssertionError("dosya varken git çağrılmamalı")
+
+    monkeypatch.setattr(ss.subprocess, "run", fail)
+    b = ss.export(state, tmp_path / "e.json", version_file=version, app_dir=tmp_path)
+    assert b["code_version"] == full and "code_version_error" not in b
+
+
+def test_export_falls_back_to_git(tmp_path, monkeypatch):
+    """Dosya yoksa ya da commit değilse git --short HEAD kullanılır."""
+    state = make_state(tmp_path, statuses=("ok",))
+    bogus = tmp_path / "CODE_VERSION"
+    bogus.write_text("null\n")
+
+    def fake_run(cmd, **_kwargs):
+        assert cmd[0] == "git" and "rev-parse" in cmd and "--short" in cmd and "HEAD" in cmd
+        return subprocess.CompletedProcess(cmd, 0, stdout="abc1234\n", stderr="")
+
+    monkeypatch.setattr(ss.subprocess, "run", fake_run)
+    b = ss.export(state, tmp_path / "e.json", version_file=bogus, app_dir="/opt/agroengine/app")
+    assert b["code_version"] == "abc1234" and "code_version_error" not in b
+    missing = tmp_path / "yok"
+    b2 = ss.export(state, tmp_path / "e2.json", version_file=missing, app_dir="/opt/agroengine/app")
+    assert b2["code_version"] == "abc1234"
+
+
+def test_export_records_git_error_without_secrets(tmp_path, monkeypatch):
+    """Dosya ve git ikisi de olmazsa hata kayda geçer; belirteç yazılmaz."""
+    pytest.importorskip("duckdb")
+    state = make_state(tmp_path, statuses=("ok",))
+
+    def fake_run(cmd, **_kwargs):
+        err = ("fatal: detected dubious ownership in repository at '/opt/agroengine/app' "
+               "ghp_0123456789abcdefghijklmnop\n")
+        return subprocess.CompletedProcess(cmd, 128, stdout="", stderr=err)
+
+    monkeypatch.setattr(ss.subprocess, "run", fake_run)
+    b = ss.export(state, tmp_path / "e.json", version_file=tmp_path / "yok", app_dir=tmp_path)
+    assert b["code_version"] is None and "dubious ownership" in b["code_version_error"]
+    assert "ghp_" not in b["code_version_error"] and "0123456789" not in b["code_version_error"]
+    status = tmp_path / "server-status.json"
+    ss.ingest(b, tmp_path / "research.duckdb", status)
+    st = json.loads(status.read_text())
+    assert st["code_version"] is None and st["code_version_error"] == b["code_version_error"]
+    assert "ghp_" not in status.read_text()
+
+    def missing_git(*_a, **_k):
+        raise FileNotFoundError("git")
+
+    monkeypatch.setattr(ss.subprocess, "run", missing_git)
+    version, err = ss.resolve_code_version(tmp_path / "yok", tmp_path)
+    assert version is None and err.startswith("FileNotFoundError") and "ghp_" not in err
 
 
 def test_export_carries_github_watch(tmp_path):
