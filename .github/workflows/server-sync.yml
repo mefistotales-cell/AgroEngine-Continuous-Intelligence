@@ -104,6 +104,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m app.sample_audit sync --archive memory-data/archive/research.duckdb || echo "::warning::Örneklem denetimi bu çalışmada yapılamadı"
+      - name: tutarlılık editör kararları (issue 170; yalnız depo sahibi, yazma yok)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m app.consistency decisions --archive memory-data/archive/research.duckdb || echo "::warning::Tutarlılık kararları bu çalışmada okunamadı"
       - name: hedef ilerlemesi (vizyon hedefleri, günlük)
         run: |
           python -m app.comparison.store --registry memory-data/archive/gaps-registry.json \
