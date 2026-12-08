@@ -997,7 +997,31 @@
           "openalex": "https://openalex.org/W4322208154"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.inbusiness.com.tr/sanayi-imalat/bshden-misira-50-milyon-euroluk-yatirim",
+          "domain": "inbusiness.com.tr",
+          "title": "BSH'den Mısır'a 50 milyon euroluk yatırım | INBUSINESS",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://www.mfa.gov.tr/turkiye-misir_siyasi-iliskileri-.tr.mfa",
+          "domain": "mfa.gov.tr",
+          "title": "Türkiye - Mısır Siyasi İlişkileri / T.C. Dışişleri Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://www.sha.com.tr/bsh-den-misir-a-50-milyon-euroluk-fabrika-yatirimi/209390/",
+          "domain": "sha.com.tr",
+          "title": "BSH'den Mısır'a 50 milyon euroluk fabrika yatırımı - Silivri Haber Ajansı",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "5d7c26539e6d2851",
@@ -1878,6 +1902,115 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "7970df6e7cd126a3",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
+        "https://doi.org/10.1111/pbi.14349",
+        "https://doi.org/10.12911/22998993/211611",
+        "https://doi.org/10.3198/jpr2015.09.0057crc"
+      ],
+      "evidence_publishers": [
+        "bichosdecampo.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
+      "development_title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/pbi.14349",
+          "url": "https://doi.org/10.1111/pbi.14349",
+          "title": "Soybean steroids improve crop abiotic stress tolerance and increase yield",
+          "year": 2024,
+          "venue": "Plant Biotechnology Journal",
+          "cited_by": 56,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.14349",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4394722794"
+        },
+        {
+          "doi": "10.12911/22998993/211611",
+          "url": "https://doi.org/10.12911/22998993/211611",
+          "title": "The influence of risogumin on soybean yield components and resistance to abiotic stress",
+          "year": 2026,
+          "venue": "Journal of Ecological Engineering",
+          "cited_by": 1,
+          "term_overlap": 4,
+          "open_access": "https://www.jeeng.net/pdf-211611-134928?filename=The-influence-of-risogumi.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7124271203"
+        },
+        {
+          "doi": "10.3198/jpr2015.09.0057crc",
+          "url": "https://doi.org/10.3198/jpr2015.09.0057crc",
+          "title": "Registration of ‘USDA‐N8002’ Soybean Cultivar with High Yield and Abiotic Stress Resistance Traits",
+          "year": 2016,
+          "venue": "Journal of Plant Registrations",
+          "cited_by": 75,
+          "term_overlap": 4,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.3198/jpr2015.09.0057crc",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2434691059"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "8483270292f559ac",
@@ -3594,6 +3727,87 @@
       "last_seen": "2026-12-08"
     },
     {
+      "id": "3314704afc812a53",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/horticulturae8110984",
+        "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "freshplaza.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/",
+      "development_title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties",
+      "development_region": "Dünya",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://akselbahce.com.tr/uzum-cesitleri/",
+          "domain": "akselbahce.com.tr",
+          "title": "Üzüm Çeşitleri - Aksel Bahçe",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/bagcilik/Menu/45/Uzum-Cesitlerimiz",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ÜZÜM ÇEŞİTLERİMİZ - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://diolivo.com.tr/uzum-cesitleri/",
+          "domain": "diolivo.com.tr",
+          "title": "Üzüm Çeşitleri: Türkiye ve Dünya Mutfağında Kullanım - Diolivo",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/horticulturae8110984",
+          "url": "https://doi.org/10.3390/horticulturae8110984",
+          "title": "Phenological Study of 53 Spanish Minority Grape Varieties to Search for Adaptation of Vitiviniculture to Climate Change Conditions",
+          "year": 2022,
+          "venue": "Horticulturae",
+          "cited_by": 26,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2311-7524/8/11/984/pdf?version=1666433455",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4307270392"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "44a1b7988b878cc1",
       "type": "practice_absent",
       "title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming — Türkiye karşılığı bulunamadı",
@@ -3649,6 +3863,69 @@
           "title": "Domates tarımında devrim - | Doğruhaber",
           "turkish_domain": true,
           "last_seen": "20261207T212124Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "4d91a6c6327b3d65",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Dyna-Gro Seed introduces LLANO cotton for southern High Plains growers — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://hpj.com/2026/12/08/dyna-gro-seed-introduces-llano/"
+      ],
+      "evidence_publishers": [
+        "hpj.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://hpj.com/2026/12/08/dyna-gro-seed-introduces-llano/",
+      "development_title": "Dyna-Gro Seed introduces LLANO cotton for southern High Plains growers",
+      "development_region": "ABD",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Dyna-Gro Seed introduces LLANO cotton for southern High Plains growers"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/pamuk-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Pamuk Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://pakmil.com.tr/",
+          "domain": "pakmil.com.tr",
+          "title": "Pakmil Yağ ve Pamuk Sanayi İşletmeleri A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://tarimfiyatlari.com.tr/urun/kutlu-pamuk",
+          "domain": "tarimfiyatlari.com.tr",
+          "title": "Kütlü pamuk fiyatı bugün kaç TL? 6 borsa, Kasım 2026 · Tarım Fiyatları",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4448,91 +4725,6 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08"
-    },
-    {
-      "id": "7970df6e7cd126a3",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
-        "https://doi.org/10.1111/pbi.14349",
-        "https://doi.org/10.12911/22998993/211611",
-        "https://doi.org/10.3198/jpr2015.09.0057crc"
-      ],
-      "evidence_publishers": [
-        "bichosdecampo.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://bichosdecampo.com/el-agronomo-luciano-ruiz-dominguez-tiene-algo-para-decir-sobre-el-estres-abiotico-y-como-afecta-el-rendimiento-de-la-soja/",
-      "development_title": "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "El agrónomo Luciano Ruiz Domínguez tiene algo para decir sobre el estrés abiótico y cómo afecta el rendimiento de la soja"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "scientific_evidence": [
-        {
-          "doi": "10.1111/pbi.14349",
-          "url": "https://doi.org/10.1111/pbi.14349",
-          "title": "Soybean steroids improve crop abiotic stress tolerance and increase yield",
-          "year": 2024,
-          "venue": "Plant Biotechnology Journal",
-          "cited_by": 56,
-          "term_overlap": 4,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.14349",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4394722794"
-        },
-        {
-          "doi": "10.12911/22998993/211611",
-          "url": "https://doi.org/10.12911/22998993/211611",
-          "title": "The influence of risogumin on soybean yield components and resistance to abiotic stress",
-          "year": 2026,
-          "venue": "Journal of Ecological Engineering",
-          "cited_by": 1,
-          "term_overlap": 4,
-          "open_access": "https://www.jeeng.net/pdf-211611-134928?filename=The-influence-of-risogumi.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7124271203"
-        },
-        {
-          "doi": "10.3198/jpr2015.09.0057crc",
-          "url": "https://doi.org/10.3198/jpr2015.09.0057crc",
-          "title": "Registration of ‘USDA‐N8002’ Soybean Cultivar with High Yield and Abiotic Stress Resistance Traits",
-          "year": 2016,
-          "venue": "Journal of Plant Registrations",
-          "cited_by": 75,
-          "term_overlap": 4,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.3198/jpr2015.09.0057crc",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2434691059"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -7614,6 +7806,101 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "c0ed2cf4c2926dc5",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "UConn team working on microalgae-based poultry feed supplement — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.biteb.2023.101746",
+        "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
+        "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "feedstuffs.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement",
+      "development_title": "UConn team working on microalgae-based poultry feed supplement",
+      "development_region": "ABD",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "UConn team working on microalgae-based poultry feed supplement"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abaliogluyem.com.tr/urun-kategori/kanatli-yemleri",
+          "domain": "abaliogluyem.com.tr",
+          "title": "Kanatlı Yemleri - Abalıoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://damizlik.hastavuk.com.tr/tr/uretim/yem-ve-yem-konsantre/",
+          "domain": "damizlik.hastavuk.com.tr",
+          "title": "Yem ve Yem Konsantre - Hastavuk Damızlık",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://tavsiyem.com.tr/",
+          "domain": "tavsiyem.com.tr",
+          "title": "Tavsi Yem",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.biteb.2023.101746",
+          "url": "https://doi.org/10.1016/j.biteb.2023.101746",
+          "title": "Exploring strategies to enhance microalgae nutritional quality for functional poultry-sourced food products",
+          "year": 2023,
+          "venue": "Bioresource Technology Reports",
+          "cited_by": 14,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.1016/j.biteb.2023.101746",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390146624"
+        },
+        {
+          "doi": "10.17582/journal.aavs/2020/8.9.888.897",
+          "url": "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
+          "title": "Microalgae in Poultry Field: A Comprehensive Perspectives",
+          "year": 2020,
+          "venue": "Advances in Animal and Veterinary Sciences",
+          "cited_by": 23,
+          "term_overlap": 2,
+          "open_access": "http://nexusacademicpublishers.com/uploads/files/AAVS_8_9_888-897.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3047527154"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "c5c33a80aca28766",
       "agrovoc": [
         "c_823"
@@ -9177,6 +9464,87 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "f825fc5c28ad67cc",
+      "agrovoc": [
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.29303/jipp.v10i1.2843",
+        "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "reussir.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres",
+      "development_title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://kkbs.tarim.gov.tr/",
+          "domain": "kkbs.tarim.gov.tr",
+          "title": "TARIM",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://tarimokulu.com.tr/turkiyede-yetistirilen-koyun-irklari-ve-ozellikleri-hangi-irk-ne-ise-yarar/",
+          "domain": "tarimokulu.com.tr",
+          "title": "Türkiye'de yetiştirilen koyun ırkları ve özellikleri: Hangi ırk ne işe ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/turkiyede-koyun-sayisi-belli-oldu-o-siniri-asti",
+          "domain": "milligazete.com.tr",
+          "title": "Türkiye'de koyun sayısı belli oldu! O sınırı aştı",
+          "turkish_domain": true,
+          "last_seen": "20261208T162456Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.29303/jipp.v10i1.2843",
+          "url": "https://doi.org/10.29303/jipp.v10i1.2843",
+          "title": "Entrepreneurship Education and Community Empowerment in Islamic Boarding School: Lessons from a Sustainable Sheep Farming Initiative",
+          "year": 2025,
+          "venue": "Jurnal Ilmiah Profesi Pendidikan",
+          "cited_by": 12,
+          "term_overlap": 3,
+          "open_access": "https://jipp.unram.ac.id/index.php/jipp/article/download/2843/1674",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414947806"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "f845bd00d60ce3f2",
       "type": "practice_absent",
       "title": "BioLumic and rice institute field-test technology for climate-smart production — Türkiye karşılığı bulunamadı",
@@ -9214,7 +9582,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 70,
+    "practice_absent": 74,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
