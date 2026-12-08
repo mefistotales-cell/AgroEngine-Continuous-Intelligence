@@ -1,20 +1,26 @@
 {
   "day": "2026-12-08",
   "status_counts": {
-    "aday": 2952,
+    "aday": 3068,
     "künye": 70,
     "doğrulandı": 0,
-    "editör onaylı": 98
+    "editör onaylı": 9
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 2599,
+      "aday": 2715,
       "künye": 70,
       "doğrulandı": 0,
-      "editör onaylı": 98
+      "editör onaylı": 9
     },
     "indicator_observations": {
       "aday": 103
+    },
+    "cross_verifications": {
+      "aday": 0,
+      "künye": 0,
+      "doğrulandı": 0,
+      "editör onaylı": 0
     },
     "turkey_candidates": {
       "aday": 250
@@ -26,23 +32,28 @@
     "indicator_countries": 8,
     "cost_products": 0,
     "cost_provinces": 0,
+    "comparisons": 70,
+    "conflicts": 0,
+    "feasibility_studies": 1,
     "active_sources": 112,
     "cycle_success_rate": 100.0,
     "_cycles": 8,
     "contract_compliance": 100.0,
+    "accuracy_sample": null,
+    "_audited": 0,
     "numeric_period_unit": 100.0,
-    "duplicate_rate": 0.4,
-    "verified_records": 98
+    "duplicate_rate": 0.39,
+    "verified_records": 9
   },
   "targets": [
     {
       "id": "verified_records",
       "name": "Doğrulanmış benzersiz bilgi kaydı",
-      "value": 98,
+      "value": 9,
       "target": 5000,
       "due": "2027-01-07",
       "expected_by_now": 161,
-      "percent_of_target": 2.0,
+      "percent_of_target": 0.2,
       "status": "geride"
     },
     {
@@ -74,6 +85,16 @@
       "expected_by_now": 3,
       "percent_of_target": 0.0,
       "status": "geride"
+    },
+    {
+      "id": "comparisons",
+      "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
+      "value": 70,
+      "target": 100,
+      "due": "2027-03-07",
+      "expected_by_now": 1,
+      "percent_of_target": 70.0,
+      "status": "yolunda"
     },
     {
       "id": "cost_products",
@@ -132,38 +153,41 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.4,
+      "value": 0.39,
       "target": 2,
       "due": "2027-01-07",
+      "status": "yolunda"
+    },
+    {
+      "id": "accuracy_sample",
+      "name": "Örneklem denetiminde doğruluk (editör kararı)",
+      "value": null,
+      "target": 98,
+      "due": "2027-01-07",
+      "status": "ölçülmüyor (veri yok)"
+    },
+    {
+      "id": "feasibility_studies",
+      "name": "Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler)",
+      "value": 1,
+      "target": 25,
+      "due": "2027-06-07",
+      "expected_by_now": 0,
+      "percent_of_target": 4.0,
       "status": "yolunda"
     }
   ],
   "growth_7d": null,
   "not_measured": [
     {
-      "id": "comparisons",
-      "name": "Türkiye–dünya karşılaştırmalı araştırma",
-      "reason": "Karşılaştırma sonuçları henüz hazinede kalıcı tablo değil (gaps-registry.json)."
-    },
-    {
       "id": "solutions",
       "name": "Uygulanabilir çözüm önerisi",
       "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
     },
     {
-      "id": "feasibility",
-      "name": "Ekonomik fizibilite çalışması",
-      "reason": "Fizibilite kaydı türü henüz yok."
-    },
-    {
       "id": "backup_success",
       "name": "Haftalık yedekleme başarısı",
       "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
-    },
-    {
-      "id": "accuracy_sample",
-      "name": "Örneklem denetiminde doğruluk",
-      "reason": "Editör örneklem denetimi süreci henüz kurulmadı."
     }
   ],
   "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
