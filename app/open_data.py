@@ -28,8 +28,9 @@ from pathlib import Path
 
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 PSD_URL = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
-PSD_COMMODITIES = {"0410000": "wheat", "0430000": "barley", "0440000": "maize", "2224000": "sunflower", "2631000": "cotton",
-                   "2222000": "soy", "0422110": "rice"}
+PSD_COMMODITIES = {410000: "wheat", 430000: "barley", 440000: "maize", 2224000: "sunflower", 2631000: "cotton",
+                   2222000: "soy", 422110: "rice"}  # kod sayı olarak karşılaştırılır (baştaki sıfır dosyada olmayabilir)
+TURKEY_NAMES = {"turkey", "türkiye", "turkiye"}
 PSD_ATTRIBUTES = {"Area Harvested", "Production", "Yield", "Beginning Stocks", "Imports", "Exports", "Domestic Consumption",
                   "Ending Stocks", "Feed Dom. Consumption"}
 EUROSTAT_URL = ("https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/apro_cpsh1/A...TR"
@@ -52,10 +53,18 @@ def parse_psd(raw, accessed):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
         reader = csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8", errors="replace"))
-        out = []
+        out, seen = [], {"rows": 0, "turkey": 0}
         for r in reader:
-            code = str(r.get("Commodity_Code", "")).strip()
-            if str(r.get("Country_Code", "")).strip() != "TU" or code not in PSD_COMMODITIES:
+            seen["rows"] += 1
+            try:
+                code = int(str(r.get("Commodity_Code", "")).strip())
+            except ValueError:
+                continue
+            country = str(r.get("Country_Code", "")).strip().upper()
+            if country != "TU" and str(r.get("Country_Name", "")).strip().lower() not in TURKEY_NAMES:
+                continue
+            seen["turkey"] += 1
+            if code not in PSD_COMMODITIES:
                 continue
             attr = str(r.get("Attribute_Description", "")).strip()
             if attr not in PSD_ATTRIBUTES or str(r.get("Month", "0")).strip() not in ("0", "00", ""):
@@ -68,6 +77,8 @@ def parse_psd(raw, accessed):
                         "period": f"{my}/{str(int(my) + 1)[-2:]}", "measure": attr, "value": value, "unit": unit,
                         "series": f"{code}|{r.get('Attribute_ID')}|{attr}", "source_url": PSD_URL,
                         "citation": f"USDA FAS, Production, Supply and Distribution (PSD) Online; erişim {accessed}"})
+    if not out:  # tanı: başlık ve Türkiye satır sayısı (değer uydurulmaz)
+        raise ValueError(f"PSD'de Türkiye kaydı çıkmadı: {seen}; başlık {reader.fieldnames}")
     return out
 
 

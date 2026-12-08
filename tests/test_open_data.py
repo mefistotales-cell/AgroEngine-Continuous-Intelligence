@@ -92,7 +92,8 @@ def test_persist_report_and_silent_source(tmp_path):
     t0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
     rep = od.collect("psd", opener=server(psd_zip()), now=t0)
     assert od.persist(rep, a) == {"new": 3, "total": 3}
-    assert od.persist(rep, a)["new"] == 0  # aynı kayıt yeniden yazılmaz
+    later = {**rep, "run_at": (t0 + timedelta(hours=1)).strftime("%Y%m%dT%H%M%SZ")}
+    assert od.persist(later, a)["new"] == 0  # aynı kayıt yeniden yazılmaz
     bad = {"source": "eurostat", "run_at": t0.strftime("%Y%m%dT%H%M%SZ"), "status": "erişilemedi", "records": [], "note": "x"}
     od.persist(bad, a)
     r = od.report(a, now=t0 + timedelta(days=3))
