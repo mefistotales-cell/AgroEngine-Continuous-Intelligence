@@ -103,3 +103,13 @@ Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 
 - **Denetim:** 2024 il ortalaması ham ızgaradan, tam çözünürlüklü sınırla bağımsız olarak yeniden hesaplandı (Mersin 1.251 / 1.250, Van 1.027 / 1.028, Adana 1.255 / 1.255 mm). Tarsus hücresi Open-Meteo ERA5 ET₀ ile günlük r 0,986.
 - **Tek hücre ile il ortalaması farkı (yıllık, 2015–2025 ortalaması):** 8 ilde 100 mm'den büyük; en büyük Antalya (+286 mm), Konya (+134), Karaman (+127), Malatya (+125); ters yönde Giresun (−109), Kahramanmaraş (−106).
 - **Sınırlılık:** ET₀ referans çim yüzeyi içindir; ürün su ihtiyacı için bitki katsayısı (Kc) gerekir ve bu hesap yapılmadı. Model türevidir, ölçüm değildir. İl ortalaması basitleştirilmiş sınırla hesaplandı.
+
+## Bitki katsayıları (FAO-56)
+
+`config/kc_fao56.json`, ET₀'ı ürün su ihtiyacına çevirmek için gereken katsayıları tutar: ETc = Kc × ET₀ (FAO-56 Denklem 58).
+
+- Kaynak: Allen ve ark. (1998), FAO Irrigation and drainage paper 56, Tablo 11 ve 12 (https://www.fao.org/4/x0490e/x0490e0b.htm), erişim 2026-12-09.
+- Değerler tablodan birebir alınır; aralıklar metin olarak korunur, dipnot numaraları ayrı alanda tutulur.
+- Kc ini birçok tarla bitkisinde satırda değil grup başlığında verilir (tahıllar 0.3, lif ve yağ bitkileri 0.35, baklagiller 0.4, yumrular 0.5, patlıcangiller 0.6); bu değerler `kc_ini_grup` alanındadır. FAO-56, Kc ini için ıslanma sıklığından ayrı hesap önerir.
+- Kc mid ve Kc end alt nemli standart koşul içindir (RHmin ≈ %45, u2 ≈ 2 m/s). Türkiye'nin kurak yazları için Denklem 62 düzeltmesi henüz uygulanmadı; bu yüzden ETc hesaplanmıyor.
+- Evre süreleri yalnız Akdeniz, Mısır, İspanya ve Kaliforniya satırlarıdır; Türkiye'ye özgü ekim tarihleri için yerel kaynak gerekir.
