@@ -75,12 +75,14 @@
       ],
       "link_pattern": "(maliyet|Maliyet|MALIYET|MALİYET)",
       "formats": [
-        "pdf",
-        "html"
+        "pdf"
       ],
       "max_documents": 3,
       "method": "USK aylık çiğ süt maliyet modeli: rasyon (yem miktarı × birim fiyat) + diğer giderler − buzağı/gübre geliri, günlük süt verimine bölünür (temel kabuller tabloda)",
-      "depth": 2
+      "depth": 2,
+      "known_documents": [
+        "https://ulusalsutkonseyi.org.tr/wp-content/uploads/OCAK-2026-MALIYET.pdf"
+      ]
     },
     {
       "id": "tagem",
@@ -209,7 +211,7 @@
       "region": "il",
       "host_template": "{slug}.tarimorman.gov.tr",
       "seed_template": "https://{slug}.tarimorman.gov.tr/",
-      "link_pattern": "(maliyet|Maliyet|MALİYET|faaliyet raporu|Faaliyet Raporu|FAALİYET RAPORU).*\\.(pdf|xlsx)$",
+      "link_pattern": "(maliyet|Maliyet|MALİYET|maliyet çizelgesi|ürün maliyet).*\\.(pdf|xlsx)$",
       "formats": [
         "pdf",
         "xlsx"
@@ -299,7 +301,7 @@
         "zonguldak"
       ],
       "provinces_per_run": 6,
-      "method": "İl müdürlüğü ürün maliyet çalışması / faaliyet raporu (TÜMSİS tabanlı olabilir; yöntem belgede)",
+      "method": "İl müdürlüğü ürün maliyet çalışması (TÜMSİS tabanlı olabilir; yöntem belgede). Faaliyet raporları idari envanter içerdiği için alınmaz (9 Aralık 2026).",
       "rotate": true,
       "depth": 2,
       "priority": [
@@ -321,10 +323,15 @@
         "pdf"
       ],
       "max_documents": 1,
-      "known_documents": [
-        "https://tokat.tarimorman.gov.tr/Belgeler/2019%20Y%C4%B1l%C4%B1%20T%C3%BCm%20%C3%9Cr%C3%BCnler%20Maliyeti.pdf"
-      ],
-      "method": "İl müdürlüğü ürün maliyet hesabı (2019, tarihsel)"
+      "method": "İl müdürlüğü ürün maliyet hesabı (2019, tarihsel)",
+      "retired_documents": [
+        {
+          "url": "https://tokat.tarimorman.gov.tr/Belgeler/2019%20Y%C4%B1l%C4%B1%20T%C3%BCm%20%C3%9Cr%C3%BCnler%20Maliyeti.pdf",
+          "status": "404",
+          "checked": "2026-12-08",
+          "note": "Belge kaldırılmış; her çalışmada yeniden denenmez. Internet Archive'da 22 Mart 2024 tarihli kopyası var; yalnız editör onaylarsa known_documents'a arşiv kopyası notuyla eklenir. Belge tarihseldir (2019)."
+        }
+      ]
     },
     {
       "id": "tamsis",

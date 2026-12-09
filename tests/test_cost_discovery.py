@@ -589,3 +589,69 @@ def test_worker_warmup_reports_problem_without_docling():
         assert problem is None
     except ImportError:
         assert problem and "docling" in problem.lower()
+
+# ---- Maliyet hattı talimatı (Zeynep, 9 Aralık 2026): Adım 5, 8, 9, 10, 11 ----
+class _Resp:
+    def __init__(self, url, body=b"ok"):
+        self.url, self.body = url, body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, n=-1):
+        return self.body
+
+
+@pytest.mark.parametrize("final,ok", [("https://veriportali.tuik.gov.tr/x", True), ("https://evil.example/x", False)])
+def test_t9_tuik_alias_redirect_allowed_other_hosts_rejected(monkeypatch, final, ok):
+    import app.tls as tls
+    monkeypatch.setattr(tls, "urlopen", lambda req, timeout=60: _Resp(final))
+    if ok:
+        assert cd.get("https://data.tuik.gov.tr/Bulten", ["data.tuik.gov.tr"]) == b"ok"
+    else:
+        with pytest.raises(ValueError, match="yönlendirme"):
+            cd.get("https://data.tuik.gov.tr/Bulten", ["data.tuik.gov.tr"])
+
+
+def test_t10_usk_region_rows_become_separate_values():
+    """USK aylık PDF'inin sonundaki 'BÖLGELER / MALİYET(TL/LT)' tablosu: her bölge ayrı kayıt."""
+    t = {"page": 1, "index": 3, "caption": "", "rows": [
+        ["BÖLGELER", "MALİYET(TL/LT)"], ["MARMARA BÖLGESİ", "20,04"], ["EGE BÖLGESİ", "20,04"],
+        ["İÇ ANADOLU BÖLGESİ", "20,04"], ["AKDENİZ BÖLGESİ", "20,04"], ["TÜRKİYE ORTALAMASI", "20,04"]]}
+    doc = {"url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/OCAK-2026-MALIYET.pdf", "text": "çiğ süt", "format": "pdf"}
+    vals = cd.from_tables([t], doc)
+    assert len(vals) == 5 and {v["unit"].lower().replace(" ", "") for v in vals} == {"tl/lt"}
+    assert {v["region"] for v in vals} == {"Marmara", "Ege", "İç Anadolu", "Akdeniz", "Türkiye Ortalaması"}
+    assert all(v["period"].startswith("2026-01") and v["item"] == "total_cost" for v in vals)
+
+
+def test_retired_document_not_retried_and_fragments_deduplicated(tmp_path):
+    spec = dict(SPEC, known_documents=["https://arastirma.tarimorman.gov.tr/tepge/Belgeler/Eski.pdf"],
+                retired_documents=[{"url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/Eski.pdf", "status": "404",
+                                    "checked": "2026-12-08", "note": "kaldırıldı"}])
+    html = HTML.replace(b"Bugday Durum Tahmin 2025.pdf", b"Bugday Durum Tahmin 2025.pdf#language")
+    opener = lambda u: ALLOW if u.endswith("robots.txt") else (html if u == SEED else b"%PDF-1.4")
+    docs = cd.documents_for(dict(spec), opener)
+    urls = [d["url"] for d in docs]
+    assert not any(u.endswith("Eski.pdf") for u in urls) and not any("#" in u for u in urls)
+
+
+def test_province_pattern_rejects_activity_reports():
+    spec = next(s for s in json.load(open(cd.SOURCES, encoding="utf-8"))["sources"] if s["id"] == "il-mudurlukleri")
+    import re
+    pat = re.compile(spec["link_pattern"], re.I)
+    assert not pat.search("/Belgeler/2025 Faaliyet Raporu.pdf")
+    assert pat.search("/Belgeler/2024 Ürün Maliyet Çizelgesi.xlsx") and pat.search("/Belgeler/MALİYET 2025.pdf")
+
+
+def test_feed_rows_get_feed_type_and_only_explicit_products():
+    t = {"page": 4, "index": 1, "caption": "Yem fiyatları", "rows": [
+        ["Kalem", "2025"], ["Etlik piliç yemi (TL/kg)", "17,5"], ["Besi yemi (TL/kg)", "12,1"]]}
+    vals = cd.extract({"url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/Yem-Fiyatlari.pdf", "format": "pdf", "text": ""},
+                      b"%PDF-1.4", lambda p: [t])
+    by = {v["feed_type"]: v for v in vals if v.get("feed_type")}
+    assert by["etlik piliç yemi"]["products"] == ["poultry"]
+    assert by["besi yemi"]["products"] == ["belirlenmedi"]  # emin olunamayan eşleme yapılmaz
