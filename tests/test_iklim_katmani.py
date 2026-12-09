@@ -172,7 +172,9 @@ def test_config_records_decisions_and_pending_item():
     by = {s["id"]: s for s in cfg["kaynaklar"]}
     assert by["copernicus-agera5"]["editor_karari"] == ik.EDITOR_KARARI_AGERA5
     assert by["nasa-power"]["durum"] == "editor_onayi_bekliyor"
-    assert all(s["olcum_degil"] for s in cfg["kaynaklar"]) and cfg["publish_enabled"] is False
+    # model ve yeniden analiz kaynakları ölçüm değildir; istasyon ölçümü (NOAA ISD, 9 Aralık 2026) ölçümdür
+    assert all(s["olcum_degil"] == (s["kok_turu"] != "istasyon_olcumu") for s in cfg["kaynaklar"]) and cfg["publish_enabled"] is False
+    assert by["noaa-isd"]["kok_turu"] == "istasyon_olcumu"
 
 
 def test_no_secret_and_no_server_word_in_outputs():

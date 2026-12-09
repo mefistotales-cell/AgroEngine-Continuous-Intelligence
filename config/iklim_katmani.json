@@ -108,6 +108,41 @@
           "birim": "m/s"
         }
       ]
+    },
+    {
+      "id": "noaa-isd",
+      "durum": "kismen",
+      "kok_turu": "istasyon_olcumu",
+      "olcum_degil": false,
+      "ad": "NOAA NCEI Global Hourly (Integrated Surface Database); MGM gözlemleri (WMO ağı), MGM'den bağımsız değil",
+      "erisim": "AWS Open Data (noaa-global-hourly-pds), yıllık istasyon CSV'si; editör paketi 9 Aralık 2026. Şimdilik Adana (17352) ve Mersin (17340), 2015–2024.",
+      "cozunurluk_derece": 0.01,
+      "lisans": "ABD kamu verisi, NOAA kullanım koşulları; WMO kaynaklı veriler için WMO Res. 40 koşulları: doğrulanmadı",
+      "editor_karari": "editör, MGM yerine NOAA kullanımını önerdi (9 Aralık 2026 16.26; MEVBİS bakımda)",
+      "kaynak_sayfa": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "istek_bicimi": "istasyon × yıl CSV; saatlik TMP ve AA (yağış) alanları, ISD kalite kodları",
+      "degiskenler": [
+        {
+          "sutun": "tmax_c",
+          "cds": "",
+          "birim": "°C (saatlik gözlemlerin en büyüğü)"
+        },
+        {
+          "sutun": "tmin_c",
+          "cds": "",
+          "birim": "°C (saatlik gözlemlerin en küçüğü)"
+        },
+        {
+          "sutun": "tmean_c",
+          "cds": "",
+          "birim": "°C (saatlik ortalama)"
+        },
+        {
+          "sutun": "yagis_24s_06utc_mm",
+          "cds": "",
+          "birim": "mm (06 UTC'de biten 24 saat)"
+        }
+      ]
     }
   ],
   "turetilen": {
