@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cost_open_sources.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "documents",
+    "values",
+    "known_inconsistencies",
+    "documents_without_cost_values",
+    "open_questions"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "title",
+          "publisher",
+          "origin",
+          "kind",
+          "published",
+          "press_report",
+          "official",
+          "label",
+          "robots_checked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published": {
+            "type": "string",
+            "pattern": "^20\\d\\d(-\\d\\d(-\\d\\d)?)?$"
+          },
+          "press_report": {
+            "type": "boolean"
+          },
+          "official": {
+            "const": false
+          },
+          "label": {
+            "const": "resmî değil"
+          },
+          "robots_checked": {
+            "type": "string",
+            "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdf_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "doi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "also_reported_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        }
+      }
+    },
+    "values": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "document",
+          "province",
+          "district",
+          "crop",
+          "crop_key",
+          "item",
+          "item_label",
+          "value",
+          "value_text",
+          "unit",
+          "unit_note",
+          "period",
+          "method",
+          "quote",
+          "role",
+          "official",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+#\\d{3}$"
+          },
+          "document": {
+            "type": "string",
+            "minLength": 1
+          },
+          "province": {
+            "type": "string",
+            "minLength": 1
+          },
+          "district": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "crop": {
+            "type": "string",
+            "minLength": 1
+          },
+          "crop_key": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "item": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "item_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "enum": [
+              "TL/da",
+              "TL/kg",
+              "TL/ton",
+              "TL/dönüm",
+              "TL/acre",
+              "TL/işletme"
+            ]
+          },
+          "unit_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "const": "ara kaynak"
+          },
+          "official": {
+            "const": false
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "known_inconsistencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document",
+          "values",
+          "kind",
+          "description"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "minLength": 1
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "documents_without_cost_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "title",
+          "kind",
+          "period",
+          "result"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
