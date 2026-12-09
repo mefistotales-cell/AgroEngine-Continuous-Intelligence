@@ -31,6 +31,21 @@ Denetim ve rapor:
 - Eşleşme kuralları: anahtar aynı, birim uyumlu (tek izinli dönüşümler ton→kg, kuruş→TL, hektar→dekar), fiyat yılı miktarın dönemi içinde, bölge aynı ya da ülke geneli (not düşülür). Aksi hâlde bileşen eksik sayılır ve neden `issues` içinde yazılır; yılları karıştırarak toplam verilmez. Bir bileşende birden çok fiyat eşleşirse seçilmez.
 - Sonuç: Adana ve Hatay pamuk için çalışılmış örnek **yok**. Nedenler: tarım ilacı ve pamuk tohumu için kaynaklı fiyat bulunamadı; Adana gübre miktarı saf besin (N, P) kg'ı iken kaynaklı fiyat ticari DAP ve üre ton fiyatı; işçilik miktarı saat, fiyat gün (saat uzunluğu yazılı değil); sulama miktarı sulama sayısı, fiyat kWh; Hatay miktarları 2016, mazot ve elektrik fiyatları 2021 (dönem uyuşmuyor, açıkça işaretlenir). EPDK sitesi robots.txt yerine HTML döndürdüğü için (kural: tümü yasak) tarife tablosu doğrudan okunmadı, TZOB'un aktardığı değer alındı. TÜİK bülten sayfası betikle çiziliyor, metin alınamadı; ücretler basın aktarımı.
 
+## Aşama 3: dönüşüm katmanı (`config/agroengine_donusumler.json`)
+
+Motor artık kaynaklı dönüşümlerle çalışır; hepsi kaynak adresi, tarih ve belgeden birebir alıntı taşır, resmî değildir, kapsama sayılmaz, `publish_enabled` false.
+
+- **Saf besin ↔ ticari gübre.** Üre %46 N (en.wikipedia Urea), DAP 18-46-0 (tr.wikipedia). Saf N maliyeti = ürün TL/kg ÷ N oranı. Saf P2O5 için aralık: düşük uç DAP'taki azot saf azot fiyatıyla kredilendikten sonra, yüksek uç kredisiz. Yalnız aynı yıl ve bölgedeki fiyatlar birleştirilir. Kaynağı okunabilen başka gübre (CAN, AN, AS) tanımlı değildir: ilgili siteler robots.txt ile kapalı ya da sunucumuzun kullanıcı kimliğini reddediyor, engel aşılmadı.
+- **İşçilik saat → gün.** Günlük çalışma süresi 8 saat (İHA, 1 Ekim 2026, Adana-Mersin-Hatay 2026 tarifesi). 2020-2021 için ayrı kaynak yok; bu not sonuca düşülür. Saat miktarı gün ücretine bağlanır (erkek ve kadın iki aday, aralık verir); miktarın dönemi yazılı değilse (Adana 61,5 saat/da) bileşen yine eksik sayılır.
+- **Sulama.** Sulama başına ya da dekar başına kWh için kaynaklı değer bulunamadı; dönüşüm tanımlı değildir, bileşen boşluk olarak raporlanır (uydurma yok).
+- **Endeksleme.** Fiyat yılı miktarın dönemi dışındaysa TÜİK Tarım-GFE yıllık değişimiyle (Aralık-Aralık; gübre için "gübre ve toprak geliştiriciler" alt endeksi %152,42, genel %45,61; Aralık 2020→2021) çarpılır. Sonuç "endekslenmiş" etiketlidir, özgün fiyat, yıl ve tarih korunur. Endeks yoksa bileşen eksik sayılır (örn. Hatay 2016 miktarları için 2021→2016 endeksi yok).
+- **Aday fiyatlar.** Aynı anahtarda birden çok fiyat varsa sessiz seçim yapılmaz, aralık verilir (Adana kira: 800 TL/da 2020, 1000 TL/da 2021).
+- **Toplam.** Eksik bileşen varsa tam toplam yoktur; eşleşen bileşenlerin `partial_total_range` değeri ve bileşen bazında `gaps` (neden) verilir. Aday fiyatlar farklıysa toplam tek sayı değil `total_range` olur.
+- **Hata vermez.** Eksik ya da geçersiz girdi, birim uyuşmazlığı, boş yapılandırma, sıfır ya da sonsuz değer ve sıfıra bölme bileşene açık bir neden yazar; en üst düzeyde beklenmeyen hata `error` alanına düşer.
+- **Genel.** Ürün ve il yapılandırmadan gelir (23 ürün: `config/agrovoc_concepts.json`); ürüne özel kod yoktur. `python -m app.agroengine_hesap gaps [--province Adana]` tüm ürünler için bileşen bazında boşluk raporu verir.
+
+Çalışılmış örnek (Adana pamuk, 2020-2021 dönemi miktarları): gübre ve kira bileşenleri kapanır, diğer beş bileşen için neden yazılır; sonuç kısmi toplamdır.
+
 ## Bilinen sorun (ayrı PR)
 
 `app/cost_discovery.py` bu PR'da değiştirilmedi. Actions çıktısını doğrularken iki ayrıştırma hatası görüldü: "6 bin 140 lira" 140 TL/ton okunuyor (TZOB mısır 2023; doğrusu 6.140 TL/ton) ve kâr payı olan 4,28 TL toplam maliyet olarak alınıyor. Bu PR'daki değerler elle doğrulanıp düzeltilmiş hâliyle yazıldı.

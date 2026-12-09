@@ -1,0 +1,141 @@
+{
+ "note": "AgroEngine hesabı dönüşüm katmanı: her dönüşüm kaynak adresi, tarih ve birebir alıntı taşır. Resmî değil; kapsama sayılmaz; publish_enabled false. İzinli yerleşik dönüşümler (tanım): ton→kg ÷1000, kuruş→TL ÷100, hektar→dekar ÷10. Aşağıdakiler kaynaklıdır: gübre besin yüzdeleri, işçilik gün→saat, Tarım-GFE yıllık değişimleri. Sulama (kWh ↔ sulama sayısı) için kaynaklı değer yoktur, bu nedenle dönüşüm tanımlı değildir ve motor boşluk raporlar.",
+ "checked": "2026-12-09",
+ "publish_enabled": false,
+ "sources": [
+  {
+   "id": "wiki-en-urea",
+   "url": "https://en.wikipedia.org/wiki/Urea",
+   "title": "Urea (Wikipedia, İngilizce)",
+   "publisher": "Wikipedia (sürekli güncellenen sayfa; erişim tarihi yazıldı)",
+   "published": "2026-12-09",
+   "press_report": false,
+   "official": false,
+   "label": "resmî değil",
+   "robots_checked": "2026-12-09"
+  },
+  {
+   "id": "wiki-tr-dap",
+   "url": "https://tr.wikipedia.org/wiki/Diamonyum_fosfat",
+   "title": "Diamonyum fosfat (Wikipedia, Türkçe)",
+   "publisher": "Wikipedia (sürekli güncellenen sayfa; erişim tarihi yazıldı)",
+   "published": "2026-12-09",
+   "press_report": false,
+   "official": false,
+   "label": "resmî değil",
+   "robots_checked": "2026-12-09"
+  },
+  {
+   "id": "akdeniz-yevmiye-2026",
+   "url": "https://www.akdenizgazetesi.com/tarim-iscilerinin-2026-yevmiyesi-belli-oldu",
+   "title": "Tarım İşçilerinin 2026 Yevmiyesi Belli Oldu",
+   "publisher": "Akdeniz Gazetesi (İHA)",
+   "published": "2026-10-01",
+   "press_report": true,
+   "official": false,
+   "label": "resmî değil",
+   "robots_checked": "2026-12-09"
+  },
+  {
+   "id": "gidahatti-gfe-2021-12",
+   "url": "https://www.gidahatti.com/haber/11528454/tarimsal-girdi-fiyatlari-2021de-gubre-fiyatlari-yuzde-152-zamlandi",
+   "title": "Tarımsal girdi fiyatları: 2021'de gübre fiyatları yüzde 152 zamlandı",
+   "publisher": "Gıda Hattı (TÜİK Tarım-GFE Aralık 2021 bülteni, 21.02.2022)",
+   "published": "2022-02-21",
+   "press_report": true,
+   "official": false,
+   "label": "resmî değil",
+   "robots_checked": "2026-12-09"
+  }
+ ],
+ "fertilizers": [
+  {
+   "id": "üre",
+   "label": "Üre",
+   "n_pct": 46.0,
+   "p2o5_pct": 0.0,
+   "k2o_pct": 0.0,
+   "source": "wiki-en-urea",
+   "value_text": "46%",
+   "quote": "though not, of course, that of urea itself (46%)",
+   "note": "Saf madde yüzdesi; ticari ürün sapması yazılı değil"
+  },
+  {
+   "id": "DAP",
+   "label": "Diamonyum fosfat (DAP)",
+   "n_pct": 18.0,
+   "p2o5_pct": 46.0,
+   "k2o_pct": 0.0,
+   "source": "wiki-tr-dap",
+   "value_text": "18-46-0",
+   "quote": "Tipik formülasyon 18-46-0 dır. (%18 N, %46 P 2 O 5 , %0 K 2 O)",
+   "note": "Tipik formülasyon"
+  }
+ ],
+ "unit_conversions": [
+  {
+   "id": "gün-saat",
+   "from_per": "gün",
+   "to_per": "saat",
+   "divide_by": 8.0,
+   "source": "akdeniz-yevmiye-2026",
+   "value_text": "8 saat",
+   "quote": "Tarım işçilerinin günlük çalışma süresinin 8 saat olacağı belirtilirken",
+   "valid_for": "Adana, Mersin ve Hatay 2026 yevmiye tarifesi; 2020-2021 için aynı gün uzunluğu ayrıca kaynaklanmadı, sonuçta not düşülür"
+  }
+ ],
+ "irrigation": {
+  "kwh_per_watering": null,
+  "kwh_per_da": null,
+  "note": "Kaynaklı sulama başına kWh ya da dekar başına kWh bulunamadı; sulama bileşeni bu nedenle boşluk olarak raporlanır."
+ },
+ "index_steps": [
+  {
+   "id": "gfe-genel-2021",
+   "group": "genel",
+   "from_year": 2020,
+   "to_year": 2021,
+   "change_pct": 45.61,
+   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, Tarım-GFE genel (2015=100)",
+   "source": "gidahatti-gfe-2021-12",
+   "quote": "Tarımsal Girdi Fiyat Endeksi’nin (Tarım-GFE) yıllık yüzde 45,61, aylık yüzde 9,82 arttığı 2021 yılı Aralık ayında, en yüksek yıllık artış yüzde 152,42 ile gübrede gerçekleşti.",
+   "value_text": "45,61"
+  },
+  {
+   "id": "gfe-gubre-2021",
+   "group": "gübre",
+   "from_year": 2020,
+   "to_year": 2021,
+   "change_pct": 152.42,
+   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, 'gübre ve toprak geliştiriciler' alt grubu",
+   "source": "gidahatti-gfe-2021-12",
+   "quote": "Tarımsal Girdi Fiyat Endeksi’nin (Tarım-GFE) yıllık yüzde 45,61, aylık yüzde 9,82 arttığı 2021 yılı Aralık ayında, en yüksek yıllık artış yüzde 152,42 ile gübrede gerçekleşti.",
+   "value_text": "152,42"
+  }
+ ],
+ "component_index_group": {
+  "gübre": "gübre",
+  "mazot": "genel",
+  "ilaç": "genel",
+  "tohum": "genel",
+  "işçilik": "genel",
+  "sulama": "genel",
+  "kira": "genel"
+ },
+ "nutrient_keys": {
+  "gübre:saf_azot": "n",
+  "gübre:saf_fosfor": "p2o5"
+ },
+ "key_aliases": [
+  {
+   "id": "işçilik-saat-gün",
+   "quantity_key": "işçilik:saat",
+   "price_keys": [
+    "işçilik:gün_erkek",
+    "işçilik:gün_kadın"
+   ],
+   "via": "gün-saat",
+   "note": "Saat başına işçilik miktarı, günlük ücretten gün→saat kaynaklı dönüşümüyle fiyatlanır; erkek ve kadın ücreti iki aday olarak aralık verir."
+  }
+ ]
+}
