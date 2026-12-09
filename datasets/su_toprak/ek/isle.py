@@ -136,3 +136,7 @@ oz = {"il_satir": len(rows), "il_yontem": Counter(r["yontem"] for r in rows), "i
       "eslestirme": Counter(e["kaynak"]+" | "+e["durum"] for e in esl), "nodata_kayit": len(nd)}
 print(json.dumps(oz, ensure_ascii=False, indent=1, default=dict))
 json.dump(hashes, open(f"{IS}/soil_hashes.json","w"), indent=1)
+
+# TÜİK su ve atıksu il tabloları (tarayıcıdan indirilen CSV) ayrı dosyaya: cikti/su_tuik_il.csv
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuik_isle.py")], check=True)

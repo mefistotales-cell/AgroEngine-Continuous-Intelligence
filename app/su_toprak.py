@@ -35,6 +35,8 @@ ROBOTS = {
     "aquastat": "data.apps.fao.org robots.txt: yalnız sorgulu katalog sayfaları yasak, Crawl-delay: 10 (istekler arası 10 sn); "
                 "api.data.apps.fao.org robots.txt 404 (kural yok)",
     "geoboundaries": "www.geoboundaries.org robots.txt: Allow: /",
+    "tuik": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi "
+            "(portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
 }
 TARIH = re.compile(r"^\d{4}-\d{2}-\d{2}")
 SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -233,6 +235,56 @@ AQUASTAT_HAM = "ham/aquastat/aquastat_turkiye_en.csv"
 EK = ("il_eslestirme.csv", "soilgrids_tek_hucre_noktalari.csv", "soilgrids_il_ici_bos_hucreler.csv", "ham_dosyalar_sha256.csv")
 
 
+TUIK_DOSYA = "tuik_su_atiksu_il.csv.gz"
+TUIK_LISANS = "TÜİK yeniden kullanım (kaynak gösterilerek)"
+TUIK_BOS = {"", "-", ":", "..", "...", "c", "x"}
+
+
+def _ad_anahtari(s):
+    """İl adı karşılaştırması için Türkçe duyarlı sade biçim (İ/ı, şapka ve noktalama farkı yok sayılır)."""
+    import unicodedata
+    s = s.replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return "".join(c for c in s if c.isalnum())
+
+
+def tuik_satirlari(paket, iller=None):
+    """TÜİK veri portalı CSV'leri (tarayıcıdan, ';' ayraçlı, kod;etiket çiftleri) → uzun biçim. Değer yalnız ondalık
+    virgülü noktaya çevrilerek birebir alınır. Türkiye toplamı ve il dışı satırlar düşer; il adı MEDAS yazımından alınır.
+    Gösterge adı: boyut etiketlerinin " | " ile birleşimi (etiketi "-" olan ya da kodu "_Z" olan boyut atlanır) + veri akışı."""
+    iller = iller if iller is not None else medas_illeri()
+    ad_of = {_ad_anahtari(i): i for i in iller}
+    rows, dusen = [], Counter()
+    for fp in sorted((Path(paket) / "ham/tuik").glob("*DF_SU_ATIKSU*.csv")):
+        m = re.search(r"\((TR,DF_[A-Z0-9_]+),([\d.]+)\)\.csv$", fp.name)
+        akis = m.group(1)
+        h = sha256_file(fp)
+        with open(fp, encoding="utf-8-sig", newline="") as f:
+            data = [r for r in csv.reader(f, delimiter=";") if any(x.strip() for x in r)]
+        hdr, data = data[0], data[1:]
+        ai, vi = hdr.index("REF_AREA"), hdr.index("Gözlem Değeri")
+        ti, ui = hdr.index("Zaman (TIME_PERIOD)"), hdr.index("UNIT_MEASURE")
+        gd, gz = hdr.index("GOZLEM_DURUMU"), hdr.index("GIZLILIK")
+        boyutlar = [i for i in range(0, ai, 2)]
+        for r in data:
+            kod, ad = r[ai], r[ai + 1]
+            if kod == "TR":
+                dusen["Türkiye toplamı"] += 1
+                continue
+            il = ad_of.get(_ad_anahtari(ad))
+            if len(kod) != 5 or il is None:
+                dusen[f"il dışı ya da eşleşmeyen: {kod} {ad}"] += 1
+                continue
+            parca = [r[i + 1].strip() for i in boyutlar if r[i] != "_Z" and r[i + 1].strip() not in ("", "-")]
+            v = r[vi].strip()
+            rows.append({"il": il, "yil": r[ti].strip(), "ay": "", "gosterge": " | ".join(parca) + f" [{akis}]",
+                         "deger": "" if v.lower() in TUIK_BOS else v.replace(",", "."), "birim": r[ui + 1].strip(),
+                         "kaynak_id": "tuik", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
+                         "erisim_tarihi": "2026-12-09", "ham_dosya": f"ham/tuik/{fp.name}", "sha256": h, "lisans": TUIK_LISANS,
+                         "kaynak_gozlem_durumu": r[gd].strip(), "kaynak_gizlilik": r[gz].strip()})
+    return rows, dict(dusen)
+
+
 def _yaz(rows, path, alanlar):
     path.parent.mkdir(parents=True, exist_ok=True)
     # mtime=0: aynı girdi aynı baytları (ve aynı SHA-256'yı) verir
@@ -277,9 +329,17 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
                        "lisans": "CC BY-NC-SA 4.0", "kaynak_sembol": r["Symbol"], "kaynak_sembol_aciklama": r["SymbolDescription"]})
     aq.sort(key=lambda r: (r["gosterge"], r["yil"]))
     _yaz(aq, hedef / AQUASTAT_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_sembol", "kaynak_sembol_aciklama"])
+    tuik, tuik_dusen = tuik_satirlari(paket)
+    if tuik:
+        _yaz(tuik, hedef / TUIK_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_gozlem_durumu", "kaynak_gizlilik"])
     ekler = []
     for ad in EK:
-        rows = read_rows(paket / "cikti" / ad)
+        if ad == "ham_dosyalar_sha256.csv":
+            # Dosya adlarında tırnaksız virgül var (TÜİK "TR,DF_..."); satır sağdan bölünür: ad, bayt, sha256.
+            lines = (paket / "cikti" / ad).read_text(encoding="utf-8").splitlines()
+            rows = [dict(zip(("ham_dosya", "bayt", "sha256"), x.rsplit(",", 2))) for x in lines[1:] if x.strip()]
+        else:
+            rows = read_rows(paket / "cikti" / ad)
         _yaz(rows, hedef / "ek" / (ad + ".gz"), list(rows[0]))
         ekler.append("ek/" + ad + ".gz")
     dosyalar = [
@@ -289,7 +349,10 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
         {"dosya": AQUASTAT_DOSYA, "kaynak_id": "aquastat", "urun": "FAO AQUASTAT Dissemination System (aquastat-ds), Türkiye",
          "erisim_tarihi": "2026-12-09", "lisans": "CC BY-NC-SA 4.0", "robots": robots.get("aquastat", ""), "satir": len(aq),
          "ham_sha256": h, "sha256": sha256_file(hedef / AQUASTAT_DOSYA)},
-    ] + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
+    ] + ([{"dosya": TUIK_DOSYA, "kaynak_id": "tuik",
+            "urun": "TÜİK veri portalı, Su ve Atıksu İstatistikleri 2024, il düzeyi 4 tablo (tarayıcıdan CSV, varsayılan görünüm)",
+            "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(tuik),
+            "dusen_satir": tuik_dusen, "sha256": sha256_file(hedef / TUIK_DOSYA)}] if tuik else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
           "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
           "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
          for e in ekler]
@@ -297,7 +360,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
                        "SHA-256'ları ek/ham_dosyalar_sha256.csv.gz içinde. Kaynak notları: KAYNAKLAR.md.",
                 "dosyalar": dosyalar}
     (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "ek": ekler}
+    return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen, "ek": ekler}
 
 
 def main(argv=None):

@@ -16,14 +16,14 @@
   "kaynaklar": [
     {
       "id": "tuik",
-      "durum": "bekliyor",
+      "durum": "cekildi",
       "kaynak_turu": "resmi_istatistik",
       "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
       "yontemler": [
         "resmi_tablo"
       ],
-      "duzey": "il × yıl (tablo kırılımı çekimde doğrulanacak)",
-      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Su ve sulama tablolarının varlığı ve il kırılımı doğrulanmadı. 9 Aralık 2026 çekim denemesi: veriportali API uçları kutudan HTTP 403 döndü; engel aşılmadı. Tabloları editör indirecek."
+      "duzey": "il × yıl (2024; Su ve Atıksu İstatistikleri, 4 tablo, 48 gösterge)",
+      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; dört il tablosu editör tarafından tarayıcıdan varsayılan görünümle CSV indirildi (9 Aralık 2026). Yalnız 2024; önceki yıllar ve tarımsal sulama tablosu yok."
     },
     {
       "id": "aquastat",

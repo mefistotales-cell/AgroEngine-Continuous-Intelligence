@@ -1,6 +1,6 @@
-# Su ve toprak katmanı: kaynaklar (erişim 9 Aralık 2026, 14.10–14.25 TSİ)
+# Su ve toprak katmanı: kaynaklar (erişim 9 Aralık 2026, 14.10–14.31 TSİ)
 
-Bu not çekim paketinden kopyalandı (Grok). Depoya alınırken yapılan değişiklikler `docs/SU_TOPRAK.md` "İçe almada yapılan düzeltmeler" bölümünde; özellikle AQUASTAT değerleri ham dosyadan birebir alındı (betik 6 ondalığa yuvarlıyordu). Değeri olmayan hücre boş bırakıldı; hiçbir değer tahmin, ara değer ya da kopyayla doldurulmadı. Ülke değerleri illere dağıtılmadı.
+Bu not çekim paketinden kopyalandı (Grok). Depoya alınırken yapılan değişiklikler `docs/SU_TOPRAK.md` "İçe almada yapılan düzeltmeler" bölümünde; özellikle AQUASTAT ve TÜİK değerleri ham dosyalardan birebir alındı. Değeri olmayan hücre boş bırakıldı; hiçbir değer tahmin, ara değer ya da kopyayla doldurulmadı. Ülke değerleri illere dağıtılmadı.
 
 ## Dosyalar
 
@@ -12,7 +12,8 @@ Bu not çekim paketinden kopyalandı (Grok). Depoya alınırken yapılan değiş
 | `soilgrids_tek_hucre_noktalari.csv` | Her ilin tek hücre noktası, seçilen 1 km hücrenin satır/sütunu ve merkez koordinatı |
 | `soilgrids_il_ici_bos_hucreler.csv` | İl poligonu içindeki SoilGrids nodata hücre sayısı (göl, kentsel alan, kıyı); ortalamaya katılmadı |
 | `ham_dosyalar_sha256.csv` | Ham dosya listesi, boyut ve SHA-256 |
-| `isle.py` | Ham dosyalardan tabloları üreten betik (ağ kullanmaz) |
+| `su_tuik_il.csv` | İl düzeyi TÜİK su ve atıksu (2024), 3.888 satır, 48 gösterge, `yontem = resmi_tablo` |
+| `isle.py`, `tuik_isle.py` | Ham dosyalardan tabloları üreten betikler (ağ kullanmaz) |
 
 Anahtarlar: `il` adı MEDAS (`datasets/official/medas_il.csv.gz`) yazımıyla, plaka koduyla alındı; iklim katmanı (`config/il_merkezleri.json`, `docs/IKLIM_KATMANI.md`) ile aynı küme ve yazım (81 il, birebir eşit, sınandı). Hiçbir il adı elle yazılmadı.
 
@@ -47,9 +48,21 @@ Anahtarlar: `il` adı MEDAS (`datasets/official/medas_il.csv.gz`) yazımıyla, p
 - Eşleme: `shapeISO` (TR-01…TR-81) plaka koduna, plaka MEDAS adına bağlandı. 81/81 eşleşti; 80 birebir, 1 yazım farkı: **Hakkâri → Hakkari** (MEDAS yazımı kullanıldı). Uyumsuz il yok.
 - robots.txt (www.geoboundaries.org): `Allow: /`.
 
-## 4. TÜİK (il düzeyi belediye su / sulama istatistikleri) — ALINAMADI
+## 4. TÜİK (il düzeyi belediye su ve atıksu istatistikleri) — TARAYICIDAN İNDİRİLDİ
 
-- robots.txt: data.tuik.gov.tr → veriportali.tuik.gov.tr yönlendiriyor; veriportali robots.txt `User-agent: * Allow: /` (izinli).
-- Engel: Portal tek sayfalı uygulama; tablolar `/api/tr/press`, `/api/tr/data/search`, `/api/tr/data/statistical-themes` uçlarından geliyor. Bu uçlar kutudan **HTTP 403 "Erişim engellendi"** döndürdü (GET ve POST). Ayrıca tuik.gov.tr alan adlarında tekrarlanan TLS kopması ve 60 sn zaman aşımı görüldü. Engeli aşmak için başka yol denenmedi (oturum, çerez, tarayıcı taklidi yok).
-- SDMX servisi (nsiws.tuik.gov.tr) API anahtarı istiyor; anahtar sunucuda, bu işte kullanılmadı.
-- Sonuç: il tablosunda TÜİK satırı yok. Hedef tablolar: "Su ve Atıksu İstatistikleri 2024" (belediye su çekimi, kişi başı su, il bazında) ve varsa sulama tabloları. Editörün tarayıcıdan indirmesi (mevcut `official_tables` yolu) ya da sunucudaki SDMX anahtarıyla akış aranması gerekir.
+- Önceki denemeler: kutudan ve Mustafa'nın bilgisayarından portalın veri uçları (`/api/tr/press`, `/api/tr/data/search`, `/api/tr/data/statistical-themes`) **HTTP 403 "Erişim engellendi"** döndürdü; portal sayfaları açılıyordu. robots.txt izinli (`User-agent: * Allow: /`). SDMX servisi API anahtarı ister, kullanılmadı.
+- Çözüm: tablolar **normal bir tarayıcı ziyaretiyle** veri tarayıcısından CSV olarak indirildi. Excel dışa aktarımı takıldığı için CSV kullanıldı. Bunlar portalın **varsayılan tablo görünümleridir**.
+- İndirilen dört tablo (hepsi 2024, "İllere göre"), ham dosyalar `ham/tuik/`:
+  1. Belediye Atıksu Arıtma Tesisleri — https://veriportali.tuik.gov.tr/tr/databrowser/tuik/TR,DF_SU_ATIKSU_BELEDIYE_ARITMA_TESIS_V1,1.0
+  2. Belediye İçme ve Kullanma Suyu Arıtma Tesisleri — https://veriportali.tuik.gov.tr/tr/databrowser/tuik/TR,DF_SU_ATIKSU_BELEDIYE_ICME_KULLANMA_TESIS_V1,1.0
+  3. Belediyeler Tarafından Çekilen Dağıtılan Su ve Deşarj Edilen Atıksu Miktarı — https://veriportali.tuik.gov.tr/tr/databrowser/tuik/TR,DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1,1.0
+  4. Şebeke ve Arıtma Tesisi ile Hizmet Verilen Belediye Sayısı ve Nüfusu — https://veriportali.tuik.gov.tr/tr/databrowser/tuik/TR,DF_SU_ATIKSU_SEBEKE_TESIS_BELEDIYE_NITELIK_V1,1.0
+- Çıktı: `cikti/su_tuik_il.csv`, **3.888 satır** = 81 il × 48 gösterge, yalnız 2024. Gösterge sayısı tablo başına: 12 + 10 + 14 + 12. Gösterge adı kaynak etiketlerinin " | " ile birleşimi ve köşeli parantezde veri akışı kimliğidir (aynı etiket farklı tablolarda geçtiği için, ör. "Toplam Belediye Sayısı" üç tabloda).
+- **Kapsam uyarısı:** dört dosyada da 81 ilin tamamı var, eksik il yok. Ama yalnız **2024** yılı içeriyor; önceki yıllar (TÜİK bu istatistikleri iki yılda bir yayımlar: 2022, 2020 …) indirilmedi. Sulama (tarımsal sulama) tablosu bu dört dosyada yoktur. Varsayılan görünümün veri akışındaki bütün boyut kırılımlarını içerip içermediği portalın boyut listesiyle karşılaştırılarak doğrulanmadı.
+- Çıkarılan satırlar: **48 "Türkiye" toplam satırı** (her gösterge için 1). Bölge (İBBS) satırı yoktu.
+- Boş değer: **0**. Gözlem durumu ve gizlilik sütunları bütün satırlarda boş; çıktıya `kaynak_gozlem_durumu`, `kaynak_gizlilik` olarak eklendi. Kaynakta **1.043 sıfır** var; sıfır kaynaktaki değerdir, boş değildir, olduğu gibi bırakıldı.
+- Ondalık ayraç: kaynakta virgül (ör. 7467879,733); çıktıda nokta yapıldı. Yalnız ayraç değişti, basamaklar aynı.
+- İl eşleştirme: TÜİK coğrafi kapsam adı `il_eslestirme.csv`'deki MEDAS adıyla (Türkçe harf duyarsız normalize edilerek) eşlendi: 81/81 birebir, yazım farkı ve uyumsuz yok. İl adı elle yazılmadı.
+- `yontem = resmi_tablo` (Mustafa, 9 Aralık 2026: "TÜİK ve AQUASTAT tabloları için resmi_tablo; SoilGrids için tek_hucre ya da il_ortalamasi"). AQUASTAT dosyasındaki eski `kaynak_tablosu` değeri de `resmi_tablo` yapıldı.
+- Lisans: TÜİK Yasal Uyarı sayfası: internet sitesinden, yayınlardan ve veri tabanlarından elde edilen verilerin kaynak gösterilerek izin gerekmeksizin yeniden kullanımı mümkündür (depo `config/source_inventory.json`, doğrulanmış kayıt). Bu indirmede lisans sayfası yeniden açılmadı.
+- Betik: `tuik_isle.py` (ağ kullanmaz); `isle.py` sonunda çağrılır.
