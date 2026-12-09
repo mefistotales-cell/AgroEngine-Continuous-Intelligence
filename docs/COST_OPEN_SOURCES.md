@@ -56,6 +56,6 @@ Motor artık kaynaklı dönüşümlerle çalışır; hepsi kaynak adresi, tarih 
 - **Eksik kalem açıklaması (Mustafa, 2026-12-09 12:40):** Motor hesaplayamazsa boşluğu gizlemez. Her eksik kalem için düz Türkçe açıklama verir (`gaps[].explanation`, toplu liste `explanations`), ör. "İlaç: kaynaklı fiyat bulunamadı", "İşçilik: miktarın dönemi belgede yok", "Mazot: 2016 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)". Toplam kısmi ya da yoksa tepede bir cümle bulunur (`headline`), ör. "Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik". Kısmi toplam bu cümle olmadan verilmez; sınaması vardır.
 - **Etiket:** Endeksli fiyatlar ve hesaplanan (türetilmiş) maliyetler "türetilmiş / tahmin" etiketlidir; kaynaklı özgün fiyat ve tarihi `original_prices` alanında ve adayın `orig` alanında yanındadır.
 
-## Bilinen sorun (ayrı PR)
+## Bilinen sorun (düzeltildi)
 
-`app/cost_discovery.py` bu PR'da değiştirilmedi. Actions çıktısını doğrularken iki ayrıştırma hatası görüldü: "6 bin 140 lira" 140 TL/ton okunuyor (TZOB mısır 2023; doğrusu 6.140 TL/ton) ve kâr payı olan 4,28 TL toplam maliyet olarak alınıyor. Bu PR'daki değerler elle doğrulanıp düzeltilmiş hâliyle yazıldı.
+"6 bin 140 lira" artık 6.140 TL/ton okunuyor ve kâr payı olan 4,28 TL `net_return` sayılıyor, toplam maliyet değil (`app/cost_discovery.py`, ayrıntı `docs/COST_DOC_VERIFICATION.md`). Düzeltme sonrası sunucuda yeni çalışma görülene kadar bu belgedeki değerler elle doğrulanmış hâliyle kalır.

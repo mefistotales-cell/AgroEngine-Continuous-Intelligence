@@ -51,4 +51,14 @@ Karşılaştırılamadı. Tokat İl Müdürlüğü 2019 maliyet PDF'i ve Adana T
 - Kontrol edilen değer: 21 satır (USK Ocak 17, USK Şubat bölgesel 5 satır tek satırda, TZOB 3). En az 10 değer şartı karşılandı.
 - Sayı eşleşmesi: 20/21 doğru; TZOB mısır 140 yerine 6.140.
 - Birim hatası: USK Ocak 2026'daki 8 gider/gelir/maliyet satırı TL/kg olarak etiketlenmiş.
-- Düzeltme yapılmadı: bu hatalar `app/cost_discovery.py` çıkarımında; bu dosyaya dokunmama kuralı var ve yarınki 07:37 çalışmasından önce riskli değişiklik birleştirilmiyor. Düzeltme ayrı bir PR'da önerilmeli.
+- **Düzeltildi (ayrı PR, `ai/grok/maliyet-okuyucu-devam`):** `app/cost_discovery.py` ayrıştırıcısı düzeltildi; aşağıdaki "Düzeltilen kalemler" tablosundaki her madde için `tests/test_cost_discovery.py` içinde belgedeki metinle regresyon testi var. Sunucu tarafında (Actions) yeni çalışma sonucu doğrulanınca bu belge güncellenecek.
+
+## Düzeltilen kalemler
+
+| Madde | Eski çıktı | Yeni çıktı | Test |
+|---|---|---|---|
+| 21: TZOB mısır, "ton başına 6 bin 140 lira" | 140 TL/ton, kalem `price` | **6140 TL/ton, `total_cost`** (genel "X bin Y", "X milyon Y bin Z" biçimleri) | `test_tzob_misir_6_bin_140_lira_is_6140_total_cost`, `test_x_bin_y_forms_and_kurus` |
+| 5–11: USK gider/gelir tablosu (298,25; 172,55; 470,79; 70; 0,00; 70,00; 400,79) | TL/kg, kalem `feed` | **TL/gün, kalem `daily_account`** (belgede yalnız "TL"; birim tablodaki "TL/gün" rasyon sütunundan türetilir, yoksa değer alınmaz; maliyet özetine girmez) | `test_usk_expense_rows_get_their_own_units_not_header_units` |
+| 12: USK "MALİYET 20,04" | TL/kg, kalem `feed` | **TL/lt, `total_cost`** (tabloda litre geçmiyorsa alınmaz) | aynı test |
+| Adana Çiftçiler Birliği: "yüzde 35 kârına denk gelen 4,28 TL" | 4,28 TL/kg `total_cost` | **4,28 `net_return`** (maliyet sayılmaz); 16,50 `price` | `test_profit_share_4_28_is_not_total_cost` |
+| 1–4 rasyon birim fiyatları (16,34; 4,48; 14,12; 6,38) | TL/kg `feed` | değişmedi (doğruydu) | aynı test |

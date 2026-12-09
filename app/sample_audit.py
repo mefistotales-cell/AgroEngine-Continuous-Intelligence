@@ -32,7 +32,7 @@ CHECK_TR = {"cross_verifications": "Bu değer, adı geçen en az iki kaynakta ay
             "comparisons": "Türkiye ve dünya değerleri kaynaklarda bu dönem ve birimle yazıyor mu, karşılaştırma doğru mu?"}
 ITEM_TR = {"total_cost": "toplam maliyet", "operating_cost": "işletme gideri", "fertilizer": "gübre", "fuel": "yakıt", "seed": "tohum",
            "irrigation": "sulama", "labor": "işçilik", "energy": "enerji", "feed": "yem", "yield": "verim", "price": "fiyat",
-           "net_return": "net getiri", "support": "destek", "parity": "parite", "composite_cost": "bileşik gider"}
+           "net_return": "net getiri", "support": "destek", "parity": "parite", "composite_cost": "bileşik gider", "daily_account": "günlük hesap satırı"}
 
 
 def tr(code):
