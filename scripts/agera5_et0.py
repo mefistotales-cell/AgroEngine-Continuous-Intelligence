@@ -19,7 +19,7 @@ import shapely
 from shapely.geometry import shape
 from shapely.ops import transform
 
-from app.iklim_katmani import AREA, AGERA5_VERSION, CDS_DATASET, cells_for, make_client
+from app.iklim_katmani import AREA, AGERA5_VERSION, CDS_DATASET, cds_ayrinti, cells_for, make_client
 
 VARIABLE = "ReferenceET_PenmanMonteith_FAO56"
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,7 +166,8 @@ def main():
         try:
             make_client().retrieve(CDS_DATASET, request, str(response))
         except Exception as exc:
-            raise SystemExit(f"CDS isteği başarısız: {str(exc).replace(key, '[masked]')}") from None
+            detail = cds_ayrinti(exc)
+            raise SystemExit(f"CDS isteği başarısız: {(str(exc) + detail).replace(key, '[masked]')}") from None
         export_year(response, cli.out, cli.year)
         shutil.move(response, cli.out / f"agera5_et0_turkiye_grid_{cli.year}.zip")
 

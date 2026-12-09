@@ -50,15 +50,23 @@ def test_agera5_request_is_single_variable_yearly_and_has_no_secret(monkeypatch)
     assert ik.agera5_request("nem", 2015)["time"] == ["12_00"]
 
 
-def test_make_client_uses_env_key_and_official_url(monkeypatch):
+def test_make_client_uses_env_key_and_official_url(monkeypatch, capsys):
     seen = {}
     fake = types.SimpleNamespace(Client=lambda **kw: seen.update(kw) or "istemci")
     monkeypatch.setitem(sys.modules, "cdsapi", fake)
-    monkeypatch.setenv("CDSAPI_KEY", "abc123")
+    monkeypatch.delenv("CDSAPI_URL", raising=False)
+    monkeypatch.setenv("CDSAPI_KEY", "  abc123\n\n")
     assert ik.make_client() == "istemci"
     assert seen["url"] == "https://cds.climate.copernicus.eu/api" and seen["key"] == "abc123"
-    monkeypatch.delenv("CDSAPI_KEY")
-    with pytest.raises(KeyError):
+    assert os.environ["CDSAPI_KEY"] == "abc123"
+    monkeypatch.setenv("CDSAPI_URL", " https://cds.climate.copernicus.eu/api \n")
+    assert ik.make_client() == "istemci"
+    assert os.environ["CDSAPI_URL"] == "https://cds.climate.copernicus.eu/api"
+    assert seen["url"] == "https://cds.climate.copernicus.eu/api"
+    cikti = capsys.readouterr()
+    assert "abc123" not in cikti.out and "abc123" not in cikti.err
+    monkeypatch.setenv("CDSAPI_KEY", "\n\n")
+    with pytest.raises(SystemExit, match="CDSAPI_KEY"):
         ik.make_client()
 
 
@@ -284,3 +292,15 @@ def test_no_missing_values_in_any_variable():
     assert all(v == 0 for v in m["eksik_deger_sayisi"].values()), m["eksik_deger_sayisi"]
     for r in _read("agera5_il_yillik.csv.gz"):
         assert 0.3 <= float(r["ruzgar_ort_ms"]) <= 8.0, r
+
+
+def test_cds_ayrinti():
+    from app.iklim_katmani import cds_ayrinti
+
+    class Yanit:
+        text = '{"title": "limit"}'
+
+    class Hata(Exception):
+        response = Yanit()
+
+    assert "limit" in cds_ayrinti(Hata()) and cds_ayrinti(ValueError()) == ""

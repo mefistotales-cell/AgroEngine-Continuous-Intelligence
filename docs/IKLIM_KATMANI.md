@@ -151,7 +151,7 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 `scripts/era5_land_toprak.py`. Veri kümesi `derived-era5-land-daily-statistics`. İstek alanları 2026-12-09'da CDS süreç şemasından okundu: `daily_mean`, `daily_minimum`, `frequency` `1_hourly`, saat dilimi `utc+00:00` (Türkiye yerel günü değil).
 
 - Değişkenler: dört katman hacimsel toprak nemi (m³/m³; 0–7, 7–28, 28–100, 100–289 cm), dört katman toprak sıcaklığı (K, çıktıda °C), kabuk sıcaklığı (don için vekil; çim minimumu değildir).
-- Anahtar yalnız `CDSAPI_KEY`. Editör kararı `config/iklim_ham_veri.json` içinde (9 Aralık 2026 19.50, #236 dalındaki kayıt).
+- Anahtar yalnız `CDSAPI_KEY`. Başındaki ve sonundaki boşluk atılır; boşsa indirme durur. Varsa `CDSAPI_URL` aynı şekilde temizlenir. Anahtar yazdırılmaz. Editör kararı `config/iklim_ham_veri.json` içinde (9 Aralık 2026 19.50, #236 dalındaki kayıt).
 - İl değeri: tek hücre, il alanı ve WorldCover 2021 tarım ağırlığı. Hücre merkezi ağırlık tablosunda yoksa o hücre atılır, değer uydurulmaz.
 - Ham NetCDF depoya girmez. Manifestte URL, SHA-256, lisans ve eksik hücre alanı zorunlu.
 - İş akışı `.github/workflows/era5-land-toprak.yml`, yalnız elle. Varsayılan duman: Tarsus çevresinde bir gün, katman 1 nem. Tam 2015–2025 bu ortamda indirilmedi; anahtar yok.
