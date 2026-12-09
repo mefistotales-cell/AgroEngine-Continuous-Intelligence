@@ -1,0 +1,504 @@
+{
+ "note": "Ham sıcaklık yok. Yalnız HTTP, SHA-256, sütun doluluk ve kaynak sayımı. Lisans CC BY 4.0.",
+ "erisim": "2026-12-09",
+ "kayitlar": [
+  {
+   "istasyon": "17352",
+   "yil": 2015,
+   "url": "https://data.meteostat.net/daily/2015/17352.csv.gz",
+   "http": 200,
+   "sha256": "dd7c8e16e0449138cd12b2b17cc2558dfb60fd10de7c2f0c2bc061ec50f4f185",
+   "bayt": 4804,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "lisans_adresi": "https://meteostat.net/docs/license",
+   "robots": "robots.txt okundu",
+   "satir": 365,
+   "sutun": {
+    "temp": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 361,
+      "isd_lite metar": 4
+     }
+    },
+    "tmin": {
+     "bos": 11,
+     "yalniz_model": 0,
+     "gozlem": 354,
+     "kaynak": {
+      "": 11,
+      "isd_lite": 350,
+      "isd_lite metar": 4
+     }
+    },
+    "tmax": {
+     "bos": 11,
+     "yalniz_model": 0,
+     "gozlem": 354,
+     "kaynak": {
+      "": 11,
+      "isd_lite": 350,
+      "isd_lite metar": 4
+     }
+    },
+    "rhum": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 360,
+      "isd_lite metar": 5
+     }
+    },
+    "prcp": {
+     "bos": 365,
+     "yalniz_model": 0,
+     "gozlem": 0,
+     "kaynak": {
+      "": 365
+     }
+    },
+    "wspd": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 361,
+      "isd_lite metar": 4
+     }
+    },
+    "pres": {
+     "bos": 253,
+     "yalniz_model": 0,
+     "gozlem": 112,
+     "kaynak": {
+      "": 253,
+      "metar isd_lite": 111,
+      "metar": 1
+     }
+    },
+    "cldc": {
+     "bos": 361,
+     "yalniz_model": 0,
+     "gozlem": 4,
+     "kaynak": {
+      "": 361,
+      "isd_lite": 4
+     }
+    }
+   },
+   "eksik_hucre": {
+    "temp": 0,
+    "tmin": 11,
+    "tmax": 11,
+    "rhum": 0,
+    "prcp": 365,
+    "wspd": 0,
+    "pres": 253,
+    "cldc": 361
+   },
+   "ham_depoya": false,
+   "not": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır.",
+   "ad": "Adana"
+  },
+  {
+   "istasyon": "17352",
+   "yil": 2024,
+   "url": "https://data.meteostat.net/daily/2024/17352.csv.gz",
+   "http": 200,
+   "sha256": "048a81bfedd6a207e835a7dc6c33bb6e16310e3abba2ba32c63947573b40ac52",
+   "bayt": 6850,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "lisans_adresi": "https://meteostat.net/docs/license",
+   "robots": "robots.txt okundu",
+   "satir": 366,
+   "sutun": {
+    "temp": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 366,
+     "kaynak": {
+      "isd_lite": 317,
+      "isd_lite metar": 34,
+      "isd_lite metar metno_forecast": 1,
+      "metar": 8,
+      "metar isd_lite": 5,
+      "isd_lite metno_forecast metar": 1
+     }
+    },
+    "tmin": {
+     "bos": 1,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 316,
+      "isd_lite metar": 34,
+      "isd_lite metar metno_forecast": 1,
+      "metar": 8,
+      "metar isd_lite": 5,
+      "": 1,
+      "isd_lite metno_forecast metar": 1
+     }
+    },
+    "tmax": {
+     "bos": 1,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 316,
+      "isd_lite metar": 34,
+      "isd_lite metar metno_forecast": 1,
+      "metar": 8,
+      "metar isd_lite": 5,
+      "": 1,
+      "isd_lite metno_forecast metar": 1
+     }
+    },
+    "rhum": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 366,
+     "kaynak": {
+      "isd_lite": 317,
+      "isd_lite metar": 34,
+      "isd_lite metar metno_forecast": 1,
+      "metar": 8,
+      "metar isd_lite": 5,
+      "isd_lite metno_forecast metar": 1
+     }
+    },
+    "prcp": {
+     "bos": 13,
+     "yalniz_model": 353,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 353,
+      "": 13
+     }
+    },
+    "wspd": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 366,
+     "kaynak": {
+      "isd_lite": 317,
+      "isd_lite metar": 29,
+      "isd_lite metno_forecast": 4,
+      "isd_lite metar metno_forecast": 2,
+      "metar": 1,
+      "metar metno_forecast": 7,
+      "metar isd_lite metno_forecast": 2,
+      "metar isd_lite": 1,
+      "metar metno_forecast isd_lite": 2,
+      "isd_lite metno_forecast metar": 1
+     }
+    },
+    "pres": {
+     "bos": 11,
+     "yalniz_model": 0,
+     "gozlem": 355,
+     "kaynak": {
+      "metar isd_lite": 310,
+      "metar isd_lite metno_forecast": 27,
+      "metno_forecast isd_lite metar": 5,
+      "isd_lite metar metno_forecast": 1,
+      "metar": 8,
+      "metno_forecast isd_lite": 4,
+      "": 11
+     }
+    },
+    "cldc": {
+     "bos": 10,
+     "yalniz_model": 12,
+     "gozlem": 344,
+     "kaynak": {
+      "metno_forecast isd_lite": 333,
+      "isd_lite metno_forecast": 11,
+      "metno_forecast": 12,
+      "": 10
+     }
+    }
+   },
+   "eksik_hucre": {
+    "temp": 0,
+    "tmin": 1,
+    "tmax": 1,
+    "rhum": 0,
+    "prcp": 366,
+    "wspd": 0,
+    "pres": 11,
+    "cldc": 22
+   },
+   "ham_depoya": false,
+   "not": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır.",
+   "ad": "Adana"
+  },
+  {
+   "istasyon": "17352",
+   "yil": 2025,
+   "url": "https://data.meteostat.net/daily/2025/17352.csv.gz",
+   "http": 200,
+   "sha256": "7e176f0ba4d43b4cb4c410d710f9b7c266d54b69e69f2b87b9f51278658a0169",
+   "bayt": 6667,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "lisans_adresi": "https://meteostat.net/docs/license",
+   "robots": "robots.txt okundu",
+   "satir": 365,
+   "sutun": {
+    "temp": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 205,
+      "isd_lite metar": 29,
+      "isd_lite metno_forecast": 2,
+      "metar isd_lite": 1,
+      "metar": 128
+     }
+    },
+    "tmin": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 205,
+      "isd_lite metar": 29,
+      "isd_lite metno_forecast": 2,
+      "metar isd_lite": 1,
+      "metar": 128
+     }
+    },
+    "tmax": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 205,
+      "isd_lite metar": 29,
+      "isd_lite metno_forecast": 2,
+      "metar isd_lite": 1,
+      "metar": 128
+     }
+    },
+    "rhum": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 203,
+      "isd_lite metar": 31,
+      "isd_lite metno_forecast": 2,
+      "metar isd_lite": 1,
+      "metar": 128
+     }
+    },
+    "prcp": {
+     "bos": 8,
+     "yalniz_model": 357,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 357,
+      "": 8
+     }
+    },
+    "wspd": {
+     "bos": 0,
+     "yalniz_model": 0,
+     "gozlem": 365,
+     "kaynak": {
+      "isd_lite": 205,
+      "isd_lite metar": 26,
+      "isd_lite metar metno_forecast": 1,
+      "isd_lite metno_forecast": 3,
+      "isd_lite metno_forecast metar": 1,
+      "metar metno_forecast isd_lite": 1,
+      "metar": 121,
+      "metar metno_forecast": 7
+     }
+    },
+    "pres": {
+     "bos": 7,
+     "yalniz_model": 0,
+     "gozlem": 358,
+     "kaynak": {
+      "metar isd_lite metno_forecast": 2,
+      "metar isd_lite": 225,
+      "metno_forecast isd_lite metar": 1,
+      "metno_forecast isd_lite": 2,
+      "": 7,
+      "metar": 128
+     }
+    },
+    "cldc": {
+     "bos": 7,
+     "yalniz_model": 59,
+     "gozlem": 299,
+     "kaynak": {
+      "metno_forecast isd_lite": 100,
+      "isd_lite metno_forecast": 17,
+      "": 7,
+      "metno_forecast isd_lite metar": 35,
+      "metar isd_lite metno_forecast": 32,
+      "isd_lite metno_forecast metar": 6,
+      "metar isd_lite": 33,
+      "isd_lite metar metno_forecast": 3,
+      "metar metno_forecast isd_lite": 2,
+      "metno_forecast metar isd_lite": 2,
+      "metar metno_forecast": 28,
+      "metno_forecast": 59,
+      "metno_forecast metar": 32,
+      "metar": 9
+     }
+    }
+   },
+   "eksik_hucre": {
+    "temp": 0,
+    "tmin": 0,
+    "tmax": 0,
+    "rhum": 0,
+    "prcp": 365,
+    "wspd": 0,
+    "pres": 7,
+    "cldc": 66
+   },
+   "ham_depoya": false,
+   "not": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır.",
+   "ad": "Adana"
+  },
+  {
+   "istasyon": "17340",
+   "yil": 2024,
+   "url": "https://data.meteostat.net/daily/2024/17340.csv.gz",
+   "http": 200,
+   "sha256": "49f89ddf2bfa42dc222e54b8ce22023e38d107bc4f48d634cfc75172302c7e80",
+   "bayt": 6600,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "lisans_adresi": "https://meteostat.net/docs/license",
+   "robots": "robots.txt okundu",
+   "satir": 366,
+   "sutun": {
+    "temp": {
+     "bos": 0,
+     "yalniz_model": 63,
+     "gozlem": 303,
+     "kaynak": {
+      "ghcnd": 303,
+      "metno_forecast": 63
+     }
+    },
+    "tmin": {
+     "bos": 0,
+     "yalniz_model": 63,
+     "gozlem": 303,
+     "kaynak": {
+      "ghcnd": 303,
+      "metno_forecast": 63
+     }
+    },
+    "tmax": {
+     "bos": 5,
+     "yalniz_model": 103,
+     "gozlem": 258,
+     "kaynak": {
+      "ghcnd": 258,
+      "metno_forecast": 103,
+      "": 5
+     }
+    },
+    "rhum": {
+     "bos": 11,
+     "yalniz_model": 355,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 355,
+      "": 11
+     }
+    },
+    "prcp": {
+     "bos": 1,
+     "yalniz_model": 69,
+     "gozlem": 296,
+     "kaynak": {
+      "ghcnd": 296,
+      "metno_forecast": 69,
+      "": 1
+     }
+    },
+    "snwd": {
+     "bos": 366,
+     "yalniz_model": 0,
+     "gozlem": 0,
+     "kaynak": {
+      "": 366
+     }
+    },
+    "wspd": {
+     "bos": 11,
+     "yalniz_model": 355,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 355,
+      "": 11
+     }
+    },
+    "pres": {
+     "bos": 11,
+     "yalniz_model": 355,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 355,
+      "": 11
+     }
+    },
+    "cldc": {
+     "bos": 11,
+     "yalniz_model": 355,
+     "gozlem": 0,
+     "kaynak": {
+      "metno_forecast": 355,
+      "": 11
+     }
+    }
+   },
+   "eksik_hucre": {
+    "temp": 63,
+    "tmin": 63,
+    "tmax": 108,
+    "rhum": 366,
+    "prcp": 70,
+    "snwd": 366,
+    "wspd": 366,
+    "pres": 366,
+    "cldc": 366
+   },
+   "ham_depoya": false,
+   "not": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır.",
+   "ad": "Mersin"
+  },
+  {
+   "istasyon": "17978",
+   "yil": 2024,
+   "url": "https://data.meteostat.net/daily/2024/17978.csv.gz",
+   "http": 404,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "sha256": null,
+   "eksik_hucre": null,
+   "not": "Dosya yok ya da indirilemedi. Değer uydurulmadı.",
+   "ad": "Tarsus"
+  },
+  {
+   "istasyon": "17199",
+   "yil": 2024,
+   "url": "https://data.meteostat.net/daily/2024/17199.csv.gz",
+   "http": 404,
+   "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+   "sha256": null,
+   "eksik_hucre": null,
+   "not": "Dosya yok ya da indirilemedi. Değer uydurulmadı.",
+   "ad": "Malatya/Bolge"
+  }
+ ]
+}

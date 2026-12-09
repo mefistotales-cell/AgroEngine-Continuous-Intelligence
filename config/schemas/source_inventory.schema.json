@@ -317,6 +317,13 @@
             "type": "string",
             "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
           },
+          "talep_durumu": {
+            "type": "string",
+            "enum": ["talep aşamasında"]
+          },
+          "ham_yeniden_dagitim_izni": {
+            "type": "boolean"
+          },
           "not": {
             "type": "string"
           },

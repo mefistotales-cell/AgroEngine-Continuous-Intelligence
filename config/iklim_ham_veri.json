@@ -1,0 +1,50 @@
+{
+  "note": "Depoya girmeyen büyük iklim ham verilerinin erişim kuralları. Ham dosya GitHub Actions çıktısı olarak kalır; depoda URL, SHA-256 ve il özeti durur. publish_enabled false. #236 dalı aynı dosyaya CHIRPS anahtarını ekler; birleştirmede kaynaklar nesnesi birleşmeli.",
+  "publish_enabled": false,
+  "kaynaklar": {
+    "era5_land": {
+      "ad": "Copernicus C3S ERA5-Land günlük istatistik: toprak nemi, toprak sıcaklığı, kabuk sıcaklığı",
+      "cds_veri_kumesi": "derived-era5-land-daily-statistics",
+      "url": "https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics",
+      "surec_semasi": "https://cds.climate.copernicus.eu/api/retrieve/v1/processes/derived-era5-land-daily-statistics",
+      "donem": [2015, 2025],
+      "bekleme_sn": 2,
+      "time_zone": "utc+00:00",
+      "frequency": "1_hourly",
+      "degiskenler": {
+        "toprak_nemi": ["volumetric_soil_water_layer_1", "volumetric_soil_water_layer_2", "volumetric_soil_water_layer_3", "volumetric_soil_water_layer_4"],
+        "toprak_sicakligi": ["soil_temperature_level_1", "soil_temperature_level_2", "soil_temperature_level_3", "soil_temperature_level_4"],
+        "kabuk_sicakligi": ["skin_temperature"]
+      },
+      "istatistik": ["daily_mean", "daily_minimum"],
+      "lisans": "Veri kümesi tanıtım sayfası lisansı CC-BY diye gösteriyor (https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics?tab=overview, 2026-12-09). Lisans sayfası https://cds.climate.copernicus.eu/licences/cc-by aynı gün HTTP 200 döndü; gövde bu istemcide metin olarak ayrılamadı. Makale: Muñoz-Sabater ve ark. (2021), https://doi.org/10.5194/essd-13-4349-2021.",
+      "robots": "cds.climate.copernicus.eu robots.txt kökü serbest, /api/ yasak (envanter, copernicus-agera5). Erişim lisanslı CDS API istemcisiyle.",
+      "editor_karari": {
+        "tarih": "2026-12-09 19.50 TSİ",
+        "metin": "Editör kararı: lisanslı CDS API kullanımı ERA5-Land için de onaylı; ERA5-Land lisansı CDS hesabında kabul edildi. Anahtar yalnız CDSAPI_KEY Actions gizinden okunur."
+      },
+      "not": "Karar metni #236 dalındaki kayıttan alındı. İstek alanları aynı gün CDS süreç şemasından okundu: daily_statistic daily_mean, daily_maximum, daily_minimum; frequency 1_hourly. Saat dilimi UTC. Türkiye yerel günü değildir."
+    },
+    "mgm": {
+      "ad": "Meteoroloji Genel Müdürlüğü istasyon verisi",
+      "talep_durumu": "talep aşamasında",
+      "ham_yeniden_dagitim_izni": false,
+      "editor_karari": {
+        "tarih": "2026-12-09",
+        "metin": "Ham MGM dosyası, MGM yazılı izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı docs/MGM_VERI_TALEBI.md içindedir; gönderilmedi."
+      }
+    },
+    "meteostat": {
+      "ad": "Meteostat günlük istasyon dökümü",
+      "gunluk_url": "https://data.meteostat.net/daily/{yil}/{istasyon}.csv.gz",
+      "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Paylaşım ve ticari kullanım atıfla serbest.",
+      "lisans_adresi": "https://meteostat.net/docs/license",
+      "erisim": "2026-12-09",
+      "bekleme_sn": 2,
+      "ham_yeniden_dagitim": true,
+      "ham_depoya": false,
+      "model_kaynak_belirtecleri": ["forecast"],
+      "neden_depoya_konmaz": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır."
+    }
+  }
+}

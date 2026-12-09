@@ -180,11 +180,30 @@ def isle(paket, tarim=None):
     return {**denetim, "kayit_aylik": kayit_sayisi(aylik), "kayit_yillik": kayit_sayisi(yillik)}
 
 
+def ozet_yaz(gunluk, cikti_dizini, tarim=None):
+    """Günlük il tablosundan aylık ve yıllık özet. 4.018 gün şartı aranmaz; eksik ayın toplamı yazılmaz.
+
+    Çıktı verilen dizine yazılır. Depodaki 2015–2025 özetlerinin üzerine yazılmaz.
+    """
+    cikti = Path(cikti_dizini)
+    if cikti.resolve() == AYLIK.parent.resolve():
+        raise ValueError("Bu komut datasets/iklim altındaki 2015–2025 özetlerinin üzerine yazmaz.")
+    aylik, yillik, denetim = ozet(gunluk, tarim)
+    cikti.mkdir(parents=True, exist_ok=True)
+    _yaz(aylik, cikti / "agera5_et0_il_aylik.csv.gz")
+    _yaz(yillik, cikti / "agera5_et0_il_yillik.csv.gz")
+    return denetim
+
+
 def main(argv=None):
-    """python -m app.iklim_et0 isle <açılmış paket dizini> [tarım ağırlıklı günlük tablo]"""
+    """python -m app.iklim_et0 isle <paket> [tarım tablosu]
+    python -m app.iklim_et0 ozet <günlük.csv.gz> <çıktı dizini>"""
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["isle"] and len(argv) in (2, 3):
         print(json.dumps(isle(argv[1], argv[2] if len(argv) == 3 else None), ensure_ascii=False))
+        return 0
+    if argv[:1] == ["ozet"] and len(argv) == 3:
+        print(json.dumps(ozet_yaz(argv[1], argv[2]), ensure_ascii=False))
         return 0
     print(main.__doc__)
     return 2

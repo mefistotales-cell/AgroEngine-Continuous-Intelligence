@@ -132,3 +132,32 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 - T aylık ortalama günlük en yüksek sıcaklık, RH aylık ortalama 12.00 bağıl nemidir (il merkezi tek hücre, `agera5_il_aylik`).
 - Aylık yaklaşımdır: günlük THI ortalaması değildir, stres günü vermez. Eşik ve sınıf yazılmadı; hayvan türü ve ırka göre değişir.
 - Günlük THI için günlük AgERA5 sıcaklık ve nem gerekir; şu an depoda yok.
+
+## ERA5-Land toprak nemi ve sıcaklığı
+
+`scripts/era5_land_toprak.py`. Veri kümesi `derived-era5-land-daily-statistics`. İstek alanları 2026-12-09'da CDS süreç şemasından okundu: `daily_mean`, `daily_minimum`, `frequency` `1_hourly`, saat dilimi `utc+00:00` (Türkiye yerel günü değil).
+
+- Değişkenler: dört katman hacimsel toprak nemi (m³/m³; 0–7, 7–28, 28–100, 100–289 cm), dört katman toprak sıcaklığı (K, çıktıda °C), kabuk sıcaklığı (don için vekil; çim minimumu değildir).
+- Anahtar yalnız `CDSAPI_KEY`. Editör kararı `config/iklim_ham_veri.json` içinde (9 Aralık 2026 19.50, #236 dalındaki kayıt).
+- İl değeri: tek hücre, il alanı ve WorldCover 2021 tarım ağırlığı. Hücre merkezi ağırlık tablosunda yoksa o hücre atılır, değer uydurulmaz.
+- Ham NetCDF depoya girmez. Manifestte URL, SHA-256, lisans ve eksik hücre alanı zorunlu.
+- İş akışı `.github/workflows/era5-land-toprak.yml`, yalnız elle. Varsayılan duman: Tarsus çevresinde bir gün, katman 1 nem. Tam 2015–2025 bu ortamda indirilmedi; anahtar yok.
+
+## ET₀, 1981–2014
+
+SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo FAO-56 ET₀'ı CDS'ten alır. `scripts/agera5_et0.py` artık 1979–2025 yıllarını kabul eder. 2015–2025 iş akışı dosyasına dokunulmadı. Yeni dosya `.github/workflows/agera5-et0-1981-2014.yml` tek yıl ister, yalnız elle başlar. `python -m app.iklim_et0 ozet` eksik ayın toplamını yazmaz ve `datasets/iklim` altındaki 2015–2025 özetinin üzerine yazmaz. 1981–2014 arşivi bu PR'da üretilmedi.
+
+## ETc, SPI, SPEI, toprak suyu, GDD, don
+
+`app/iklim_gostergeler.py`. İl sayısı üretilmedi.
+
+- ETc = Kc × ET₀. Kc aralıksa veya ekim tarihi yoksa sonuç "kanıt gerekli". Denklem 62 (kurak iklim) uygulanmaz.
+- SPI: gama ve standart normal. 30 yıldan kısa veya boş değerli dizide indeks yok. Eldeki ET₀ ve yağış arşivi bu eşiğin altında.
+- SPEI: D = P − ET₀, genelleştirilmiş lojistik, Vicente-Serrano, Beguería ve López-Moreno (2010), https://doi.org/10.1175/2009JCLI2909.1 . Aynı 30 yıl eşiği. 1981–2014 ET₀ inmeden il SPEI'si yazılmaz.
+- Toprak suyu: FAO-56 Denklem 85, https://www.fao.org/4/x0490e/x0490e0e.htm . Kapiler yükseliş ve TAW verilmezse hesap yok.
+- GDD: taban çağırandan gelir. Ürüne özgü taban kaynaklı girilmedi; `gdd_taban10` eski yerinde durur, kayıt sayılmaz.
+- Don: hava sıcaklığı eşiği sayılır. Çim minimumu yoksa zirai don alanı boş kalır.
+
+Ekim takvimi `config/ekim_takvimi.json`. Çukurova satırları boş. Akhisar–Manisa tarihleri bir makalenin Tablo 4'ünden, coğrafyası yazılarak alındı. FAO-56 Tablo 11 Türkiye bakanlık tarihi değildir.
+
+CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFLERI.md`. MGM talebi: `docs/MGM_VERI_TALEBI.md`.

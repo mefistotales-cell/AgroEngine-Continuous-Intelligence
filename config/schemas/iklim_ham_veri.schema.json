@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iklim_ham_veri.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "publish_enabled", "kaynaklar"],
+  "properties": {
+    "note": {"type": "string", "minLength": 20},
+    "publish_enabled": {"const": false},
+    "kaynaklar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["era5_land", "mgm", "meteostat"],
+      "properties": {
+        "era5_land": {"type": "object"},
+        "mgm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ad", "talep_durumu", "ham_yeniden_dagitim_izni", "editor_karari"],
+          "properties": {
+            "ad": {"type": "string"},
+            "talep_durumu": {"const": "talep aşamasında"},
+            "ham_yeniden_dagitim_izni": {"type": "boolean"},
+            "editor_karari": {
+              "type": "object",
+              "required": ["tarih", "metin"],
+              "properties": {
+                "tarih": {"type": "string"},
+                "metin": {"type": "string", "minLength": 20}
+              }
+            }
+          }
+        },
+        "meteostat": {"type": "object"}
+      }
+    }
+  }
+}
