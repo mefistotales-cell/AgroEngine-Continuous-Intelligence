@@ -1,5 +1,23 @@
 # AgroEngine — Continuous Intelligence
 
+## İlke
+
+**Bilgiden gerçeğe, gerçekten çözüme.**
+
+AgroEngine; dünya genelindeki bilgileri sürekli araştıran, doğrulayan, sınıflandıran, ilişkilendiren ve kalıcı hafızasında yöneten bağımsız bir tarımsal araştırma ve karar destek sistemidir.
+
+Temel amacı bilgi biriktirmek değil, güvenilir bilgiden toplumsal, bilimsel ve ekonomik fayda üretmektir.
+
+Bilgi kirliliğini azaltmayı, sorunların kök nedenlerine ulaşmayı, farklı bilimsel disiplinleri bir araya getirmeyi ve kanıta dayalı, ekonomik açıdan uygulanabilir çözümler geliştirmeyi hedefler.
+
+Her araştırma sonraki araştırmaları besler. Her çözüm sorgulanır. Her hata yeni bir öğrenme fırsatı olarak değerlendirilir.
+
+Sistem; bilimsel makaleler, ekonomik analizler, araştırma raporları, çözüm önerileri, yatırım projeleri ve karar destek modelleri üretir.
+
+Hiçbir yapay zekâ modeli mutlak doğruluk kaynağı değildir. Bilimsel kanıt, eleştirel düşünce, şeffaflık, insan denetimi ve gerçek uygulama sonuçları sistemin temelidir.
+
+AgroEngine'in nihai başarısı, sahip olduğu bilginin büyüklüğüyle değil, çözüme katkı sağladığı gerçek sorunlarla ölçülür.
+
 Çukurova Defteri için bağımsız tarım ve hayvancılık araştırma ve karar destek sistemi. Dünyadaki tarım kaynaklarını sürekli tarar, bulguları Türkiye ile karşılaştırır, maliyet ve bilimsel kanıtı ortak bir bilgi hazinesinde biriktirir ve editör onayına taslak hazırlar. **Haber değil, karar destek.** Otomatik yayın kapalıdır (`publish_enabled` hiçbir yerde `true` olmaz).
 
 Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik plan: [`MASTER_INFRASTRUCTURE_ROADMAP.md`](MASTER_INFRASTRUCTURE_ROADMAP.md) · yol haritası: [`ROADMAP.md`](ROADMAP.md) · modüller: [`MODULES.md`](MODULES.md) · ajan kuralları: [`AGENTS.md`](AGENTS.md)
