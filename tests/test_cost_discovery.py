@@ -294,7 +294,9 @@ def test_usk_raw_milk_label_value_tables():
     got = {(v["item"], v["value"], v["unit"], v["period"], v["region"]) for v in vals}
     assert ("total_cost", "20.04", "TL/lt", "2026-01", "Ege Bölgesi") in got
     assert ("feed", "16.34", "TL/kg", "2026-01", "belirtilmedi") in got and ("feed", "4.48", "TL/kg", "2026-01", "belirtilmedi") in got
-    assert not any(v["unit"] in ("TL", "TL/gün") or v["value"] in ("298.25", "470.79", "130.72") for v in vals)
+    # plain "TL" sütunu ayrı tabloda (gün/litre bağlamı yok): değer alınmaz; rasyon tablosunun TOPLAM'ı belgedeki TL/gün birimiyle
+    assert not any(v["unit"] == "TL" or v["value"] in ("470.79", "130.72") for v in vals)
+    assert [(v["item"], v["value"], v["unit"]) for v in vals if v["value"] == "298.25"] == [("daily_account", "298.25", "TL/gün")]
     milk = next(v for v in vals if v["unit"] == "TL/lt")
     assert cd.product_of(milk["product_hint"]) == ["dairy"] and "Ege Bölgesi" in milk["label"]
     assert not any("maize" in cd.product_of(v["product_hint"]) and v["unit"] == "TL/kg" and v["value"] == "4.48" and v["item"] != "feed"
@@ -655,3 +657,165 @@ def test_feed_rows_get_feed_type_and_only_explicit_products():
     by = {v["feed_type"]: v for v in vals if v.get("feed_type")}
     assert by["etlik piliç yemi"]["products"] == ["poultry"]
     assert by["besi yemi"]["products"] == ["belirlenmedi"]  # emin olunamayan eşleme yapılmaz
+
+
+# ---------------------------------------------------------------- ayrıştırıcı düzeltmeleri (docs/COST_DOC_VERIFICATION.md'deki metinlerle)
+def _text(sentence):
+    return ("<html><body><p>" + sentence + "</p></body></html>").encode()
+
+
+def test_tzob_misir_6_bin_140_lira_is_6140_total_cost():
+    """TZOB mısır sayfası: eskiden 140 TL/ton ve 'fiyat' okunuyordu; doğrusu 6.140 TL/ton maliyet."""
+    v = cd.from_text(_text("Girdi fiyatlarındaki artışlarla mısır maliyeti son bir yılda yüzde 43 oranında artarak ton başına "
+                           "6 bin 140 lira olarak gerçekleşti."), {})
+    assert [(x["item"], x["value"], x["unit"]) for x in v] == [("total_cost", "6140", "TL/ton")]
+
+
+def test_x_bin_y_forms_and_kurus():
+    def vals(s):
+        return [float(x["value"]) for x in cd.from_text(_text(s), {})]
+    assert vals("Mısır maliyeti ton başına 15 bin lira oldu.") == [15000.0]
+    assert vals("Buğday maliyeti ton başına 12 bin 450 TL oldu.") == [12450.0]
+    assert vals("Arpa maliyeti ton başına 9 bin 5 lira oldu.") == [9005.0]
+    assert vals("Pamuk maliyeti ton başına 2 milyon 500 bin lira oldu.") == [2500000.0]
+    assert vals("2024 yılı 1 kilogram buğday üretim maliyeti 10 lira 87 kuruş olarak hesaplandı.") == [10.87]
+    assert vals("Buğday maliyeti kilogram başına 7.093,08 TL oldu.") == [7093.08]
+
+
+def test_profit_share_4_28_is_not_total_cost():
+    """Adana Çiftçiler Birliği cümlesi: 4,28 TL kâr payıdır (net_return), toplam maliyet değil; 16,50 TL fiyattır."""
+    v = cd.from_text(_text("Söz konusu maliyet hesabına çiftçinin yüzde 35 kârına denk gelen 4,28 TL de eklendiğinde buğday fiyatı "
+                           "kilogram başına 16,50 TL olarak açıklandı."), {})
+    got = {x["value"]: x["item"] for x in v}
+    assert got == {"4.28": "net_return", "16.5": "price"}
+    assert not any(x["item"] == "total_cost" for x in v)
+
+
+def test_usk_expense_rows_get_their_own_units_not_header_units():
+    """USK OCAK-2026 PDF'i: gider/gelir tablosu rasyon sütunlarıyla aynı tabloda gelince 'TL/kg' ve 'feed' yazılıyordu.
+    Belgede bu satırlar yalnız 'TL' (günlük hesap); MALİYET satırı litre başınadır (TL/lt)."""
+    doc = {"url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/OCAK-2026-MALIYET.pdf", "text": "", "format": "pdf"}
+    t = {"page": 1, "index": 0, "caption": "MARMARA BÖLGESİ 1 LİTRE ÇİĞ SÜT MALİYETİ", "rows": [
+        ["YEMİN ADI", "YEM MİKTARI (kg/gün)", "BİRİM FİYAT (TL/kg)", "YEM MALİYETİ (TL/gün)"],
+        ["KARMA YEM", "8", "16,34", "130,72"], ["MISIR SİLAJI", "20", "4,48", "89,60"], ["YONCA", "4", "14,12", "56,48"],
+        ["SAMAN", "2", "6,38", "12,76"], ["TOPLAM", "", "", "298,25"],
+        ["GİDERLER", "%", "TL", ""],
+        ["1- YEM (KABA-KESİF) GİDERİ +%3 FİRE", "63,35", "298,25", ""], ["2- DİĞER GİDERLER", "36,65", "172,55", ""],
+        ["TOPLAM", "100", "470,79", ""], ["BUZAĞI GELİRİ(BUZAĞI FİYATI/450)*0,9", "", "70", ""],
+        ["GÜBRE GELİRİ(14 TON*FİYAT/365)", "", "0,00", ""], ["GELİR TOPLAM", "", "70,00", ""],
+        ["FARK", "", "400,79", ""], ["MALİYET", "", "20,04", ""]]}
+    vals = cd.from_tables([t], doc)
+    by = {(v["item"], v["value"]): v["unit"] for v in vals}
+    assert by[("feed", "16.34")] == "TL/kg" and by[("feed", "4.48")] == "TL/kg"  # rasyon birim fiyatları aynen
+    assert by[("total_cost", "20.04")] == "TL/lt"
+    for money in ("298.25", "172.55", "470.79", "70", "70.00", "400.79"):
+        got = [v for v in vals if v["value"] in (money, money.rstrip("0").rstrip("."))]
+        assert got and all(v["unit"] == "TL/gün" and v["item"] == "daily_account" for v in got), money
+    assert not any(v["unit"] == "TL/kg" and v["value"] in ("298.25", "172.55", "470.79", "70", "400.79", "20.04") for v in vals)
+    assert "daily_account" in cd.NOT_COST  # günlük hesap satırları maliyet özetine girmez
+    assert not any(v["item"] == "total_cost" and v["unit"] != "TL/lt" for v in vals)
+
+
+# ---------------------------------------------------------------- devam ve önbellek
+def _pages_monkey(monkeypatch, n=25):
+    monkeypatch.setattr(cd, "pdf_pages_text", lambda raw: ["Birim maliyet (TL/kg) tablosu"] * n)
+
+
+def _opener(body=lambda url: b"%PDF-1.4 " + url.encode()):
+    return lambda url: ALLOW if url.endswith("robots.txt") else (HTML if url == SEED else body(url))
+
+
+def _fake_tables(calls, fail_on=None):
+    fired = []
+
+    def tables_of(path, page_range):
+        calls.append(tuple(page_range))
+        if fail_on and tuple(page_range) == fail_on and not fired:  # yalnız bir belgede, bir kez
+            fired.append(1)
+            raise cd.DocTimeout("belge süre sınırı aşıldı (300 sn)")
+        return [dict(TABLE, page=page_range[0])]
+    return tables_of
+
+
+def _progress(rep):
+    return {r["url"]: r for r in rep["document_progress"]}
+
+
+def test_timeout_keeps_finished_chunks_and_resumes_on_next_page(tmp_path, monkeypatch):
+    _pages_monkey(monkeypatch)
+    srcs = _two_doc_sources(tmp_path)
+    calls = []
+    first = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables(calls, fail_on=(11, 20)), progress={})
+    prog = _progress(first)
+    part = [r for r in prog.values() if r["status"] == "yarım"]
+    assert len(part) == 1 and part[0]["pages_done"] == 10 and part[0]["sha256"] and part[0]["page_range"] == [1, 25]
+    assert any(v["source"] == part[0]["url"] for v in first["values"])  # biten parçanın değerleri kaybolmadı
+    # ikinci çalışma: yarım belge önce gelir ve 11. sayfadan devam eder; 1-10 yeniden okunmaz
+    calls2 = []
+    second = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables(calls2), progress=prog)
+    assert calls2[0] == (11, 20) and (1, 10) not in calls2[:3] and second["totals"]["resumed"] == 1
+    assert _progress(second)[part[0]["url"]]["status"] == "tamamlandı" and _progress(second)[part[0]["url"]]["pages_done"] == 25
+    assert second["totals"]["unfinished"] == 0
+    # üçüncü çalışma: hepsi tamamlandı ve değişmedi: hiç okunmaz
+    calls3 = []
+    prog3 = {**prog, **_progress(second)}
+    third = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables(calls3), progress=prog3)
+    assert calls3 == [] and third["totals"]["skipped_unchanged"] == 2 and third["values"] == []
+    assert all("yeniden okunmadı" in t["status"] for t in third["sources"][0]["document_times"])
+
+
+def test_changed_document_is_read_again_from_start(tmp_path, monkeypatch):
+    _pages_monkey(monkeypatch)
+    srcs = _two_doc_sources(tmp_path)
+    first = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables([]), progress={})
+    assert {r["status"] for r in first["document_progress"]} == {"tamamlandı"}
+    calls = []
+    cd.run(tmp_path, srcs, opener=_opener(lambda u: b"%PDF-1.4 DEGISTI " + u.encode()), tables_of=_fake_tables(calls),
+           progress=_progress(first))
+    assert calls.count((1, 10)) == 2 and len(calls) == 6  # iki belge de baştan (sha256 değişti)
+
+
+def test_budget_skipped_documents_go_first_next_run(tmp_path, monkeypatch):
+    _pages_monkey(monkeypatch)
+    srcs = _two_doc_sources(tmp_path)
+    skipped = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables([]), progress={}, budget=-1)
+    prog = _progress(skipped)
+    assert {r["status"] for r in prog.values()} == {"atlandı"} and skipped["totals"]["unfinished"] == 2
+    # normalde Pamuk önce gelir; yalnızca Buğday atlanmış olsun: sıradaki çalışmada Buğday önce okunur
+    bugday = next(u for u in prog if "Bugday" in u)
+    only = {bugday: dict(prog[bugday])}
+    seen = []
+
+    def tables_of(path, page_range):
+        seen.append(open(path, "rb").read().decode("latin-1"))
+        return [dict(TABLE, page=page_range[0])]
+    cd.run(tmp_path, srcs, opener=_opener(), tables_of=tables_of, progress=only)
+    docs = list(dict.fromkeys("Bugday" if "Bugday" in x else "Pamuk" for x in seen))  # okunma sırası (parçalar tekilleştirilir)
+    assert docs == ["Bugday", "Pamuk"]  # atlanan belge ilk okunan
+
+
+def test_robots_block_is_recorded_not_retried_first(tmp_path):
+    srcs = _two_doc_sources(tmp_path)
+    opener = lambda u: b"User-agent: *\nDisallow: /tepge/Belgeler/\n" if u.endswith("robots.txt") else HTML  # noqa: E731
+    rep = cd.run(tmp_path, srcs, opener=opener, tables_of=lambda p: [TABLE], progress={})
+    assert {r["status"] for r in rep["document_progress"]} == {"engelli"}
+    assert rep["totals"]["unfinished"] == 0  # engelli belge "önce işlenecek" sayılmaz; baypas edilmez
+
+
+def test_progress_persists_in_archive_and_loads_back(tmp_path, monkeypatch):
+    _pages_monkey(monkeypatch)
+    srcs = _two_doc_sources(tmp_path)
+    rep = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables([], fail_on=(11, 20)), progress={})
+    db = tmp_path / "research.duckdb"
+    out = cd.persist(rep, str(db))
+    assert out["progress_docs"] == 2
+    cd.persist(rep, str(db))  # tekrar yazmak çoğaltmaz
+    loaded = cd.load_progress(str(db))
+    assert set(loaded) == set(_progress(rep)) and {r["status"] for r in loaded.values()} == {"yarım", "tamamlandı"}
+    part = next(r for r in loaded.values() if r["status"] == "yarım")
+    assert part["pages_done"] == 10 and part["page_range"] == [1, 25] and len(part["sha256"]) == 64
+    assert cd.load_progress(str(tmp_path / "yok.duckdb")) == {}
+    # arşivden okuyan run() aynı kaydı kullanır
+    calls = []
+    rep2 = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables(calls), archive=str(db))
+    assert calls[0] == (11, 20) and rep2["totals"]["resumed"] == 1
