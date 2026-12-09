@@ -1,7 +1,7 @@
 {
   "counts": {
     "science": {
-      "done": 76
+      "done": 81
     },
     "draft": {
       "pending": 5,
@@ -14,47 +14,47 @@
   "pending": 5,
   "needs_editor": 0,
   "stale_pending": 0,
-  "oldest_pending_hours": 37.4,
+  "oldest_pending_hours": 45.3,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
       "status": "pending",
-      "attempts": 21,
+      "attempts": 22,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion. | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: Model çağrısı başarısız: HTTP 429 Provider returned error",
-      "hours": 37.4
+      "hours": 45.3
     },
     {
       "task": "draft|1903d7a87452e7e6",
       "status": "pending",
-      "attempts": 20,
+      "attempts": 21,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion. | mistral: mistral: kullanılabilir model kalmadı — mistral-code-latest: Model çağrısı başarısız: HTTP 402 | mistral-vibe-cli-latest: Model çağrısı başarısız: HTTP 402 | openro",
-      "hours": 36.9
+      "hours": 44.8
     },
     {
       "task": "draft|67b967853778f7f6",
       "status": "pending",
-      "attempts": 20,
+      "attempts": 21,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion. | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: Model çağrısı başarısız: HTTP 429 Provider returned error",
-      "hours": 36.9
+      "hours": 44.8
     },
     {
       "task": "draft|6500564cb7308b64",
       "status": "pending",
-      "attempts": 6,
+      "attempts": 7,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion. | mistral: mistral: kullanılabilir model kalmadı — ministral-14b-latest: Model çağrısı başarısız: HTTP 402 | ministral-3b-latest: Model çağrısı başarısız: HTTP 402 | ministral",
-      "hours": 18.1
+      "hours": 26.0
     },
     {
       "task": "draft|6eb8f8b6d6911011",
       "status": "pending",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion. | mistral: mistral: kullanılabilir model kalmadı — mistral-medium-latest: Model çağrısı başarısız: HTTP 402 | mistral-small-latest: Model çağrısı başarısız: HTTP 402 | magistr",
-      "hours": 17.6
+      "hours": 25.5
     }
   ],
   "this_run": {

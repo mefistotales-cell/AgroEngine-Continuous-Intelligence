@@ -3912,6 +3912,91 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": "3c3c4d37321fce87",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Finding the right approach for robotic tomato harvesting — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.compag.2025.109895",
+        "https://doi.org/10.25165/j.ijabe.20171004.3204",
+        "https://doi.org/10.7210/jrsj.36.693",
+        "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "hortidaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/",
+      "development_title": "Finding the right approach for robotic tomato harvesting",
+      "development_region": "Dünya",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Finding the right approach for robotic tomato harvesting"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "scientific_evidence": [
+        {
+          "doi": "10.7210/jrsj.36.693",
+          "url": "https://doi.org/10.7210/jrsj.36.693",
+          "title": "A Research of Construction Method for Autonomous Tomato Harvesting Robot focusing on Harvesting Device and Visual Recognition",
+          "year": 2018,
+          "venue": "Journal of the Robotics Society of Japan",
+          "cited_by": 16,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jrsj/36/10/36_36_693/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2910612977"
+        },
+        {
+          "doi": "10.1016/j.compag.2025.109895",
+          "url": "https://doi.org/10.1016/j.compag.2025.109895",
+          "title": "Semantic segmentation-based observation pose estimation method for tomato harvesting robots",
+          "year": 2025,
+          "venue": "Computers and Electronics in Agriculture",
+          "cited_by": 32,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.2139/ssrn.4979083",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406545117"
+        },
+        {
+          "doi": "10.25165/j.ijabe.20171004.3204",
+          "url": "https://doi.org/10.25165/j.ijabe.20171004.3204",
+          "title": "Development of a tomato harvesting robot used in greenhouse",
+          "year": 2017,
+          "venue": "International Journal of Agricultural and Biological Engineering",
+          "cited_by": 145,
+          "term_overlap": 2,
+          "open_access": "https://ijabe.org/index.php/ijabe/article/download/3204/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4250439049"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "44a1b7988b878cc1",
       "type": "practice_absent",
       "title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming — Türkiye karşılığı bulunamadı",
@@ -4225,6 +4310,47 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "5e7d7b10870d32a7",
+      "agrovoc": [
+        "c_14727",
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Helping tomato and pepper crops absorb more nitrogen and calcium — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "pepper",
+        "tomato"
+      ],
+      "evidence": [
+        "https://www.hortidaily.com/article/9899018/helping-tomato-and-pepper-crops-absorb-more-nitrogen-and-calcium/"
+      ],
+      "evidence_publishers": [
+        "hortidaily.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9899018/helping-tomato-and-pepper-crops-absorb-more-nitrogen-and-calcium/",
+      "development_title": "Helping tomato and pepper crops absorb more nitrogen and calcium",
+      "development_region": "Dünya",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Helping tomato and pepper crops absorb more nitrogen and calcium"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
     },
     {
       "id": "67085faaa72f7309",
@@ -4829,6 +4955,103 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-09"
+    },
+    {
+      "id": "75d5e6889db49bc1",
+      "agrovoc": [
+        "c_12332",
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soja e milho editados por CRISPR avançam em testes de campo — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize",
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/pbi.12603",
+        "https://doi.org/10.3389/fpls.2023.1111680",
+        "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html",
+      "development_title": "Soja e milho editados por CRISPR avançam em testes de campo",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Soja e milho editados por CRISPR avançam em testes de campo"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://nanogen.com.tr/Urun_77_M%C4%B1s%C4%B1rda-Gen-Duzenleme-Mahsulleri-%C4%B0yilestirmek-icin-CRISPR-Kullan%C4%B1m%C4%B1----",
+          "domain": "nanogen.com.tr",
+          "title": "Mısırda Gen Düzenleme: Mahsulleri İyileştirmek için CRISPR Kullanımı",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        },
+        {
+          "url": "https://uskudar.edu.tr/haber/uskudar-universitesinin-crispr-destekli-pamuk-projesi-dikkat-cekiyor/91048",
+          "domain": "uskudar.edu.tr",
+          "title": "Üsküdar Üniversitesinin CRISPR destekli pamuk projesi dikkat çekiyor…",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/tedaviler/crispr-tedavisi/",
+          "domain": "acibadem.com.tr",
+          "title": "CRISPR Tedavisi Nedir? Nasıl Uygulanır? - Acıbadem",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/pbi.12603",
+          "url": "https://doi.org/10.1111/pbi.12603",
+          "title": "ARGOS 8 variants generated by CRISPR ‐Cas9 improve maize grain yield under field drought stress conditions",
+          "year": 2016,
+          "venue": "Plant Biotechnology Journal",
+          "cited_by": 1230,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.12603",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2488393959"
+        },
+        {
+          "doi": "10.3389/fpls.2023.1111680",
+          "url": "https://doi.org/10.3389/fpls.2023.1111680",
+          "title": "Development of new mutant alleles and markers for KTI1 and KTI3 via CRISPR/Cas9-mediated mutagenesis to reduce trypsin inhibitor content and activity in soybean seeds",
+          "year": 2023,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 38,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1111680/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4377940505"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "89130a75b336f17b",
@@ -5669,6 +5892,87 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "ebee19ea0314e320",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Why you need to double-check 2027 soybean seed germination — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/csc2.20821",
+        "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination",
+      "development_title": "Why you need to double-check 2027 soybean seed germination",
+      "development_region": "ABD",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Why you need to double-check 2027 soybean seed germination"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/gaptaem/Menu/32/Soya-Cesidimiz",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya Çeşidimiz",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        },
+        {
+          "url": "https://www.agrodaltarim.com.tr/yerli-dogal-soya-fasulyesi-tohumu-50-adet-tohum",
+          "domain": "agrodaltarim.com.tr",
+          "title": "Yerli Doğal Soya Fasulyesi Tohumu 50 Adet Tohum",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        },
+        {
+          "url": "https://www.koctas.com.tr/karahasanoglu-tarim-yerli-soya-fasulyesi-tohumu-100-gr/p/5000548867",
+          "domain": "koctas.com.tr",
+          "title": "Karahasanoğlu Tarım Yerli Soya Fasulyesi Tohumu 100 Gr - Koçtaş",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/csc2.20821",
+          "url": "https://doi.org/10.1002/csc2.20821",
+          "title": "A power analysis for detecting aging of dry‐stored soybean seeds: Germination versus RNA integrity assessments",
+          "year": 2023,
+          "venue": "Crop Science",
+          "cited_by": 16,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.20821",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4286586253"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f12b68b5b314e51c",
@@ -7739,6 +8043,63 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "87d0076a9eee2240",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "L’Europe s’attaque à l’élevage en cage des volailles — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fvets.2024.1442580",
+        "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/"
+      ],
+      "evidence_publishers": [
+        "agri-mutuel.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/",
+      "development_title": "L’Europe s’attaque à l’élevage en cage des volailles",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "L’Europe s’attaque à l’élevage en cage des volailles"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fvets.2024.1442580",
+          "url": "https://doi.org/10.3389/fvets.2024.1442580",
+          "title": "The cage-free egg sector: perspectives of Indian poultry producers",
+          "year": 2024,
+          "venue": "Frontiers in Veterinary Science",
+          "cited_by": 10,
+          "term_overlap": 3,
+          "open_access": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1442580/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4401403849"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "8e1aeaf9e19eeeb2",
       "agrovoc": [
         "c_4826"
@@ -9686,7 +10047,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 76,
+    "practice_absent": 81,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
