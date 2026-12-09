@@ -1,0 +1,245 @@
+{
+ "note": "Aşama 2 iskeleti: 'AgroEngine hesabı (resmî değil)'. Maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı) yedi bileşen için: gübre, mazot, ilaç, tohum, işçilik, sulama, kira. Her bileşenin fiyatı ve miktarı kendi kaynağını adıyla taşımak zorundadır; kaynaksız ya da eksik bileşen varsa toplam hesaplanmaz. Sonuç resmî il çizelgesinden ve ara kaynak değerlerinden (config/cost_open_sources.json) ayrı tutulur ve 'maliyet verisi olan il' kapsamına hiçbir zaman sayılmaz. Bu dosyada çalışılmış örnek (cases) yoktur: kaynaklı girdi FİYATI bulunamadığı için hiçbir bileşen çifti tamamlanamadı; yalnızca kaynaklı kullanım miktarları vardır.",
+ "label": "AgroEngine hesabı (resmî değil)",
+ "publish_enabled": false,
+ "checked": "2026-12-09",
+ "components": [
+  {
+   "id": "gübre",
+   "label": "Gübre",
+   "price_unit_options": [
+    "TL/kg",
+    "TL/kg saf besin"
+   ],
+   "quantity_unit_hint": "kg/da"
+  },
+  {
+   "id": "mazot",
+   "label": "Mazot",
+   "price_unit_options": [
+    "TL/lt"
+   ],
+   "quantity_unit_hint": "lt/da"
+  },
+  {
+   "id": "ilaç",
+   "label": "İlaç",
+   "price_unit_options": [
+    "TL/lt",
+    "TL/kg",
+    "TL/defa"
+   ],
+   "quantity_unit_hint": "lt/da, kg/da veya defa/da"
+  },
+  {
+   "id": "tohum",
+   "label": "Tohum",
+   "price_unit_options": [
+    "TL/kg"
+   ],
+   "quantity_unit_hint": "kg/da"
+  },
+  {
+   "id": "işçilik",
+   "label": "İşçilik",
+   "price_unit_options": [
+    "TL/saat",
+    "TL/EİB"
+   ],
+   "quantity_unit_hint": "saat/da veya EİB/da"
+  },
+  {
+   "id": "sulama",
+   "label": "Sulama",
+   "price_unit_options": [
+    "TL/defa",
+    "TL/kw",
+    "TL/m3"
+   ],
+   "quantity_unit_hint": "defa/da, kw/da veya m3/da"
+  },
+  {
+   "id": "kira",
+   "label": "Kira",
+   "price_unit_options": [
+    "TL/da"
+   ],
+   "quantity_unit_hint": "da/da (1 dekar için 1)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "bolat-2023-adana-pamuk",
+   "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+   "title": "Pamuk Yetiştiriciliğinde Girdi Maliyeti İçerisindeki Tarım Makinaları Giderlerinin Belirlenmesi: Adana İli Örneği",
+   "publisher": "Kadirli Uygulamalı Bilimler Fakültesi Dergisi 3(2):232-241 (Ali Bolat)",
+   "published": "2023-06-01",
+   "province": "Adana",
+   "crop": "pamuk",
+   "crop_key": "cotton"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk",
+   "url": "https://doi.org/10.24925/turjaf.v7i2.246-252.2227",
+   "title": "Economic Analysis of Cotton Production in Turkey: A Case Study of Hatay City (Türkiye'de Pamuk Üretiminin Ekonomik Analizi: Hatay İli Örneği)",
+   "publisher": "Türk Tarım – Gıda Bilim ve Teknoloji Dergisi 7(2):246-252 (Semerci ve Çelik)",
+   "published": "2019",
+   "province": "Hatay",
+   "crop": "pamuk",
+   "crop_key": "cotton"
+  }
+ ],
+ "quantities": [
+  {
+   "id": "bolat-2023-adana-pamuk:01",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "tohum",
+   "item": "tohum ekim normu",
+   "value": 2.5,
+   "value_text": "2,5",
+   "unit": "kg/da",
+   "period": "2020-2021",
+   "quote": "tohum ekim normu 2,5 kg/da",
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi)"
+  },
+  {
+   "id": "bolat-2023-adana-pamuk:02",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "gübre",
+   "item": "saf fosfor",
+   "value": 10.0,
+   "value_text": "10",
+   "unit": "kg saf besin/da",
+   "period": "2020-2021",
+   "quote": "kullanılan gübre miktarı 10 kg/da saf fosfor",
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi"
+  },
+  {
+   "id": "bolat-2023-adana-pamuk:03",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "gübre",
+   "item": "saf azot",
+   "value": 18.0,
+   "value_text": "18",
+   "unit": "kg saf besin/da",
+   "period": "2020-2021",
+   "quote": "18 kg/da saf azot olacak şekilde hesaplanmıştır",
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi"
+  },
+  {
+   "id": "bolat-2023-adana-pamuk:04",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "ilaç",
+   "item": "kimyasal mücadele uygulaması",
+   "value": 9.0,
+   "value_text": "9",
+   "unit": "defa/da",
+   "period": "2020-2021",
+   "quote": "Ayrıca toplamda 9 defa kimyasal mücadele işlemi yapılmıştır",
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); uygulama sayısı, ilaç miktarı (kg/lt) yok"
+  },
+  {
+   "id": "bolat-2023-adana-pamuk:05",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "sulama",
+   "item": "salma sulama",
+   "value": 3.0,
+   "value_text": "3",
+   "unit": "defa/da",
+   "period": "2020-2021",
+   "quote": "3 defa salma sulama işlemi yapılmıştır",
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); sulama sayısı, su hacmi yok"
+  },
+  {
+   "id": "bolat-2023-adana-pamuk:06",
+   "source": "bolat-2023-adana-pamuk",
+   "component": "işçilik",
+   "item": "pamukta insan işgücü (Sağlam 2000'den aktarım)",
+   "value": 61.5,
+   "value_text": "61,50",
+   "unit": "saat/da",
+   "period": "belirtilmedi (Sağlam 2000)",
+   "quote": "Ayrıca pamuk tarımında 61,50 saat/da işgücü, 2,78 saat/da makine çeki gücü kullanıldığını belirlemiştir",
+   "note": "İkincil atıf: Bolat 2023 literatür bölümünde Adana pamuk için Sağlam (2000) çalışmasını aktarıyor; dönem eski, yöntem Bolat'ın değil"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:07",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "tohum",
+   "item": "tohum",
+   "value": 26.2,
+   "value_text": "26,2",
+   "unit": "kg/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:08",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "gübre",
+   "item": "gübre (ticari, birleşimi belirtilmemiş)",
+   "value": 648.8,
+   "value_text": "648,8",
+   "unit": "kg/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:09",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "ilaç",
+   "item": "tarımsal mücadele ilacı",
+   "value": 8.5,
+   "value_text": "8,5",
+   "unit": "lt/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:10",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "mazot",
+   "item": "mazot",
+   "value": 404.9,
+   "value_text": "404,9",
+   "unit": "lt/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Sulama için kullanılan mazotu da içerebilir (makale yeraltı suyu pompajını anlatıyor); ayrıştırılmadı"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:11",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "sulama",
+   "item": "elektrik",
+   "value": 6417.1,
+   "value_text": "6417,1",
+   "unit": "kw/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Birim makalede 'kw'; kWh olduğu varsayılmadı"
+  },
+  {
+   "id": "semerci-celik-2019-hatay-pamuk:12",
+   "source": "semerci-celik-2019-hatay-pamuk",
+   "component": "işçilik",
+   "item": "insan işgücü (EİB)",
+   "value": 26.7,
+   "value_text": "26,7",
+   "unit": "EİB/ha",
+   "period": "2016",
+   "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); EİB (erkek işgücü birimi) kısaltması makalede açılmıyor; saat karşılığı verilmedi"
+  }
+ ],
+ "prices": [],
+ "cases": [],
+ "missing_notes": [
+  "Kaynaklı girdi fiyatı yok: gübre, mazot, ilaç, tohum, işçilik ve sulama (su/elektrik) için dönem ve bölge belirtilmiş, açık bir fiyat kaynağı bu çalışmada bulunmadı (resmî tarım girdi fiyat bültenleri/TÜİK girdi fiyat endeksi ayrı bir kaynak çalışması gerektirir).",
+  "Kaynaklı kira bedeli kullanım miktarı olarak 1 dekar tanımlıdır; Çukurova için kira değerleri ara kaynak dosyasında (pamuk, Adana/Hatay) 'tarla kirası' kalemi olarak duruyor, ancak onlar maliyet kalemidir, girdi fiyatı değil; hesaba karıştırılmadı.",
+  "Mazot, ilaç (miktar) ve işçilik/sulama miktarları Adana için eksik veya yalnız sayı (defa); Hatay'da mazot sulama mazotuyla karışık."
+ ]
+}

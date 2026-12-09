@@ -37,3 +37,5 @@ Editör kararı (8 Aralık 2026): il müdürlüğü maliyet çizelgeleri için r
 - Basın aktarımı "resmî değil" etiketiyle aday kalır. Birincil yayın bulunursa adres onunla değiştirilir.
 - Doğrulanmayan adres yazılmaz (`address_verified: false`, `url: null`).
 - TEPGE'nin maliyet ve fiyat analizleri çoğunlukla kendi çalışmasıdır (editör notu). Üretim ve verimdeki "TÜİK kökeni" varsayımı maliyete uygulanmaz.
+
+Açık ara kaynaklardan alınmış gerçek değerler ve AgroEngine hesabı iskeleti: `docs/COST_OPEN_SOURCES.md` (`config/cost_open_sources.json`, `config/agroengine_hesap.json`).
