@@ -263,6 +263,7 @@ def _factory(db, names, m, today, archive=None):
         m["a1_review"] = {label: summary[key] for label, key in (
             ("tutarlılık testinden kaldı", "testten_kaldı"), ("sıçrama işaretli", "sıçrama_işaretli")) if summary[key]}
         m["a1_untested"] = summary["test_edilemedi"]
+        m["a1_untested_reasons"] = summary.get("test_edilemedi_nedenleri") or {}
         cov = summary.get("kapsam")
         if rows is not None:
             try:
@@ -403,7 +404,9 @@ def render(rep):
              "- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): "
              + _a1_review_text(rep["metrics"]),
              "- A1 test edilemedi (sayılmaz): "
-             + (str(rep["metrics"]["a1_untested"]) if rep["metrics"].get("a1_untested") is not None else "—"),
+             + (str(rep["metrics"]["a1_untested"]) if rep["metrics"].get("a1_untested") is not None else "—")
+             + (" (" + ", ".join(f"{k} {v}" for k, v in rep["metrics"]["a1_untested_reasons"].items()) + ")"
+                if rep["metrics"].get("a1_untested_reasons") else ""),
              f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
              f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak)", "",
              f"Doğrulandı (çapraz, eski ölçü; A2 ile aynı): {rep['metrics'].get('cross_verified', 0)}",
