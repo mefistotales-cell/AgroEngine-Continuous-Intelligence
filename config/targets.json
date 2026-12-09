@@ -105,7 +105,8 @@
         "2027-03-07": 1000,
         "2027-06-07": 3000,
         "2027-12-07": 10000
-      }
+      },
+      "note": "Yalnız kalıcı bağlantısı (DOI ya da kararlı adres) ve tam künyesi olan yayın sayılır; kalanı 'eksik künye' diye raporlanır (docs/KAYIT_TANIMI.md)."
     },
     {
       "id": "technology_records",
@@ -115,7 +116,17 @@
         "2027-03-07": 250,
         "2027-06-07": 750,
         "2027-12-07": 2000
-      }
+      },
+      "note": "7 Mart 2027 hedefi 250: VISION_AND_TARGETS.md ve aşamalı bilgi hazinesi talimatı (9 Aralık 2026). Yalnız kalıcı bağlantısı ve tam künyesi olan teknoloji sayılır (docs/KAYIT_TANIMI.md)."
+    },
+    {
+      "id": "livestock_records",
+      "name": "Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında)",
+      "kind": "count",
+      "targets": {
+        "2027-03-07": 500
+      },
+      "note": "En az 500: aşamalı bilgi hazinesi genişletme talimatı (9 Aralık 2026, hayvancılık katmanı). Tarih 7 Mart 2027 kilometre taşıdır (VISION_AND_TARGETS.md); talimatın metni depoda yoktur, tarih bu kilometre taşından alındı. Sayım: tekil anahtar, docs/KAYIT_TANIMI.md."
     },
     {
       "id": "comparisons",
@@ -183,8 +194,9 @@
       "name": "Mükerrer bilgi oranı",
       "kind": "percent_max",
       "targets": {
-        "2027-01-07": 2
-      }
+        "2027-01-07": 0.99
+      },
+      "note": "Aşamalı bilgi hazinesi talimatı (9 Aralık 2026): mükerrer oranı %1'in altında; percent_max değer ≤ hedef olduğundan 0,99 yazıldı (ölçüm iki ondalığa yuvarlanır). Mükerrer ÷ gelen satır; anahtar kaynak + il + ürün/tür + dönem + gösterge, bütün kayıt tabloları (docs/KAYIT_TANIMI.md). Önceki hedef %2 idi (VISION_AND_TARGETS.md)."
     },
     {
       "id": "accuracy_sample",

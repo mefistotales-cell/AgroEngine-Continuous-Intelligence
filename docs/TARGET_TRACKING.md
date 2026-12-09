@@ -23,7 +23,7 @@
 
 Künye (bilimsel kayıt), aday maliyet, Türkiye karşılığı adayı ve haber kayıtları hedefe sayılmaz; ayrı raporlanır.
 
-**Metrikler:** doğrulanmış kayıt, Türkiye–dünya karşılaştırması (`comparisons` tablosu, aşılmamış benzersiz kayıt), aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı.
+**Metrikler:** doğrulanmış kayıt, Türkiye–dünya karşılaştırması (`comparisons` tablosu, aşılmamış benzersiz kayıt), aktif kaynak (son 7 günde okunan alan adı), bilimsel yayın, teknoloji kaydı, güncel maliyeti olan ürün, maliyet verisi olan il, göstergelerde ülke/bölge, döngü başarı oranı (sunucu, son 7 gün), kanıt sözleşmesi uyumu, sayısal veride dönem ve birim, mükerrer oranı. Kayıt tanımı (9 Aralık 2026, `docs/KAYIT_TANIMI.md`): mükerrer oranı kaynak + il + ürün/tür + dönem + gösterge anahtarıyla bütün kayıt tablolarında (mükerrer ÷ gelen satır; hedef %1'in altı), bilimsel yayın ve teknoloji yalnız kalıcı bağlantılı ve tam künyeli kayıt (kalanı "eksik künye"), hayvancılık kaydı (hedef 500).
 
 **Hız:** Sayısal hedeflerde başlangıçtan (7 Aralık 2026) kilometre taşına doğrusal beklenen değer hesaplanır; altındaysa "geride". Hedefler ilk 30 günlük ölçümle editör kararıyla gözden geçirilir; gerekçesiz değiştirilmez.
 

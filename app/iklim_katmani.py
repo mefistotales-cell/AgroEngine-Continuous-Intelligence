@@ -52,6 +52,7 @@ KAYNAK_TURU = "model_yeniden_analiz_turevi"  # istasyon ölçümü (MGM) değil;
 KAYIT_SAYILMAYAN = ("gdd_taban10", "tmax_ge35_gun")  # sabit eşikli türetilmiş değerler: tabloda durur, kayıt sayılmaz
 GOSTERGELER = ("tmean_ort_c", "tmax_ort_c", "tmin_ort_c", "yagis_toplam_mm", "radyasyon_ort_mj_m2", "nem12_ort_yuzde", "ruzgar_ort_ms",
                "don_gunu_tmin_lt0", "yaz_gunu_tmax_gt25", "yagisli_gun_ge1mm", "en_uzun_kurak_dizi_gun", "gunluk_yagis_maks_mm")
+KAYIT_ANAHTARI = "kaynak + il + ürün/tür (iklim) + dönem + gösterge"  # docs/KAYIT_TANIMI.md, editör kararı 9 Aralık 2026
 SAMPLE_PROVINCES = (1, 6, 31, 33)  # Adana, Ankara, Hatay, Mersin: depoda günlük örnek (tam dosya depo dışında)
 COLUMNS = ("tmax_c", "tmin_c", "tmean_c", "yagis_mm", "radyasyon_mj_m2", "nem12_yuzde", "ruzgar_ms")
 
@@ -250,6 +251,17 @@ def yearly_summary(daily_rows, gdd_base=10.0, by="yil", names=None):
     return out
 
 
+def kayit_anahtarlari(rows):
+    """İklim kayıt anahtarları: (kaynak, il, "iklim", dönem, gösterge). Dönem yıl (il × yıl) ya da yıl-ay (il × ay). Ölçülmüş günlük
+    değerlerin toplulaştırması (don günü, ortalama, toplam) kayıttır; sabit eşikli türetilmiş göstergeler (KAYIT_SAYILMAYAN) ve
+    değeri boş hücreler kayıt değildir. Günlük satırlar bu işleve verilmez; ham dosyada kalır."""
+    keys = []
+    for r in rows:
+        donem = str(r["yil"]) + (f"-{int(r['ay']):02d}" if str(r.get("ay") or "").strip() else "")
+        keys += [(r["kaynak_id"], r["il"], "iklim", donem, g) for g in GOSTERGELER if str(r.get(g, "")).strip() != ""]
+    return keys
+
+
 def write_table(rows, path):
     rows = list(rows)
     with gzip.open(path, "wt", encoding="utf-8", newline="") as f:
@@ -375,10 +387,12 @@ def main(argv=None):
         "uretim_tarihi": datetime.date.today().isoformat(), "alma_tarihi": datetime.date.today().isoformat(), "surum": "AgERA5 v2.0 (final-v2.0.0)",
         **PROVENANCE_AGERA5, "editor_karari": EDITOR_KARARI_AGERA5, "yil_araligi": [y0, y1],
         "il_sayisi": len({k[0] for k in daily}), "gun_satiri": len(daily), "eksik_deger_sayisi": eksik,
-        "kayit_kurali": ("kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge); günlük satırlar ham dosyadadır ve sayılmaz; "
+        "kayit_kurali": ("kayıt = kaynak + il + gösterge + yıl (aylık tabloda ay); günlük satırlar ham dosyadadır ve sayılmaz; "
+                         "ölçülmüş günlük değerlerin toplulaştırması (don günü, ortalama, toplam) kayıttır; "
                          "sabit eşikli türetilmiş değerler (gdd_taban10, tmax_ge35_gun) tabloda durur ama kayıt sayılmaz"),
+        "kayit_anahtari": KAYIT_ANAHTARI,
         "kayit_sayilan_gostergeler": list(GOSTERGELER),
-        "kayit_sayisi_yillik": len(summary) * len(GOSTERGELER), "kayit_sayisi_aylik": len(monthly) * len(GOSTERGELER),
+        "kayit_sayisi_yillik": len(set(kayit_anahtarlari(summary))), "kayit_sayisi_aylik": len(set(kayit_anahtarlari(monthly))),
         "il_hucreleri": {str(p["plaka"]): {"istek_enlem": p["enlem"], "istek_boylam": p["boylam"], "hucre_enlem": round(cells_all[p["plaka"]][2], 2),
                                            "hucre_boylam": round(cells_all[p["plaka"]][3], 2)} for p in provinces if p["plaka"] in cells_all},
         "kapsam_il_yil_gun": {f"{pl}-{yr}": n for (pl, yr), n in sorted(Counter((k[0], int(k[1][:4])) for k in daily).items())},

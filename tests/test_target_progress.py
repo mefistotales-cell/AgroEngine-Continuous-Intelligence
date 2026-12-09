@@ -38,9 +38,11 @@ def test_measure_counts_only_verified(tmp_path):
     for ddl in (KDDL, VERIFY_DDL, CDDL, RUNS_DDL):
         db.execute(ddl)
     k = "INSERT INTO knowledge_entries VALUES (?,?,?,?,?,?,?)"
-    db.execute(k, ["research", "doi:1", "a", json.dumps({"title": "T", "verification": "künye"}), '["https://doi.org/1"]', "science", "2026-12-01"])
-    db.execute(k, ["technology", "t1", "b", json.dumps({"name": "Damla"}), '["https://x.org"]', "curated", "2026-12-01"])
-    db.execute(k, ["technology", "t2", "c", json.dumps({"name": "Damla"}), '["https://x.org"]', "curated", "2026-12-01"])  # mükerrer
+    pub = {"title": "T", "year": 2020, "citation": "Yazar, A. (2020). Dergi, 1(1): 1-9.", "verification": "künye"}
+    tech = {"name": "Damla", "description": "d", "countries": ["İsrail"], "stage": "ticari"}
+    db.execute(k, ["research", "doi:1", "a", json.dumps(pub), '["https://doi.org/10.1000/abc"]', "science", "2026-12-01"])
+    db.execute(k, ["technology", "t1", "b", json.dumps(tech), '["https://x.org/damla"]', "curated", "2026-12-01"])
+    db.execute(k, ["technology", "t2", "c", json.dumps(tech), '["https://x.org/damla"]', "curated", "2026-12-01"])  # mükerrer
     db.execute(k, ["editor_correction", "e1", "d", json.dumps({"rule": "r"}), "[]", "editor", "2026-12-01"])
     v = "INSERT INTO indicator_verifications VALUES (?,?,?,?,?,?,?,?,?,?,?)"
     db.execute(v, ["https://a/x.pdf", "crop_yield", "wheat", "Türkiye", "2025", "322", "doğrulandı", "s3", False, "t", "t"])
@@ -51,7 +53,9 @@ def test_measure_counts_only_verified(tmp_path):
     m = tp.measure(db, date(2026, 12, 8))
     assert m["metrics"]["verified_records"] == 2  # gösterge doğrulaması + editör düzeltmesi; aday/künye sayılmaz
     assert m["status_counts"]["künye"] == 1 and m["status_counts"]["editör onaylı"] == 1
-    assert m["metrics"]["scientific_publications"] == 1 and m["metrics"]["duplicate_rate"] == 25.0
+    # yeni anahtar: 3 bilgi satırı (editör düzeltmesi ölçüm değildir) + 2 doğrulama + 1 maliyet = 6 satır, 1 mükerrer
+    assert m["metrics"]["scientific_publications"] == 1 and m["metrics"]["technology_records"] == 1  # t2 mükerrer: sayılmaz
+    assert m["metrics"]["duplicate_rate"] == 16.67 and m["metrics"]["duplicate_rate_eski_yontem"] == 25.0
     assert m["metrics"]["cost_products"] == 1 and m["metrics"]["cost_provinces"] == 1
     assert m["metrics"]["cycle_success_rate"] == 50.0
     db.close()
