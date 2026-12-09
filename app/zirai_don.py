@@ -35,6 +35,7 @@ _RATIO = re.compile(r"oran ([0-9]+(?:\.[0-9]+)?)")
 FIT_OK = "uyumlu: düşüş"
 FIT_UP = "uyumsuz: artış (don düşüş bekletir)"
 FIT_METRIC = "ölçü uygun değil: meyve veren ağaç sayısı"
+UNEXPLAINED = "Don ile açıklanamaz"
 
 
 def event_fit(metric, jump):
@@ -81,8 +82,18 @@ def problems(cfg):
 
 
 def candidates(results, cfg=None):
+    """→ (K2 adayları, il Ek-1 dışında kalanlar). Ayrıntı: `classify`."""
+    got = classify(results, cfg)
+    return got["k2"], got["il_disi"]
+
+
+def classify(results, cfg=None):
     """results: A1 sonuç satırları (status, source, province, product_code, product_name, year, metric, unit, reason).
-    → (adaylar, dışarıda kalanlar). Dışarıda kalan: yıl ve ürün tutup il Ek-1'de olmayanlar."""
+
+    k2: yıl 2025, ürün Ek-2, il Ek-1 ve üretimde ya da verimde düşüş (editör kararı, 9 Aralık 2026).
+    don_ile_aciklanamaz: aynı süzmeden geçen ama artış gösteren ya da meyve veren ağaç sayısına ait kayıtlar;
+    silinmez, "Don ile açıklanamaz" notuyla ayrı inceleme listesine gider.
+    il_disi: yıl ve ürün tutup ili Ek-1'de olmayanlar."""
     from app.consistency import JUMP
     cfg = cfg or load()
     msgs = problems(cfg)
@@ -91,7 +102,7 @@ def candidates(results, cfg=None):
     ek1 = set(cfg["ek1"])
     pmap = product_map(cfg)
     year = cfg["event"]["record_year"]
-    kept, dropped = [], []
+    kept, dropped, unexplained = [], [], []
     for r in results:
         if r.get("status") != JUMP or str(r.get("year")) != year:
             continue
@@ -104,9 +115,16 @@ def candidates(results, cfg=None):
                "ek2_product": hit[0], "editor_choice": hit[1], "note": NAME_NOTE if hit[1] else "", "match_level": "il",
                "event_fit": event_fit(r["metric"], r.get("reason")),
                "status": STATUS, "counts_toward_numeric_target": False}
-        (kept if r["province"] in ek1 else dropped).append(row)
-    kept.sort(key=lambda x: (x["ek2_product"], x["province"], x["product_name"], x["metric"]))
-    return kept, dropped
+        if r["province"] not in ek1:
+            dropped.append(row)
+        elif row["event_fit"] != FIT_OK:
+            unexplained.append({**row, "status": UNEXPLAINED, "note": "; ".join(x for x in (row["note"], UNEXPLAINED) if x)})
+        else:
+            kept.append(row)
+    order = lambda x: (x["ek2_product"], x["province"], x["product_name"], x["metric"])  # noqa: E731
+    kept.sort(key=order)
+    unexplained.sort(key=order)
+    return {"k2": kept, "il_disi": dropped, "don_ile_aciklanamaz": unexplained}
 
 
 def editor_groups(rows, size=GROUP_SIZE):
@@ -137,8 +155,8 @@ def render_issue(cfg, groups):
             f"Hasar eşiği %{cfg['event']['damage_threshold_percent']}.\n\n"
             f"Kayıtlar **{STATUS}**. Bağımsız sayısal doğrulama sayılmaz; 300 hedefine girmez; neden-sonuç cümlesi kurulmaz.\n"
             f"{sum(len(g['rows']) for g in groups)} kayıt, {len(groups)} grup; her yorumda en çok {GROUP_SIZE} kayıt. "
-            f"Don üretimi ya da verimi düşürür: artış ve ağaç sayısı kayıtları grupta ayrıca işaretlidir "
-            f"({sum(r['event_fit'] != FIT_OK for g in groups for r in g['rows'])} kayıt).\n\n"
+            f"Yalnız üretimde ve verimde düşüşler K2 adayıdır; artışlar ve meyve veren ağaç sayısı "
+            f"\"{UNEXPLAINED}\" notuyla ayrı listededir (son yorum).\n\n"
             "**Karar yazımı (yorumun ilk satırı):**\n"
             "- `k2-kabul: grup:<kimlik>` ya da `k2-kabul: <anahtar>`\n"
             "- `k2-ret: grup:<kimlik> <neden>` ya da ``k2-ret: `<anahtar>` <neden>``\n\n"
@@ -151,9 +169,17 @@ def render_group(group):
     lines = [f"**Grup {group['id']}** ({len(group['rows'])} kayıt, Ek-2: {group['rows'][0]['ek2_product']})", ""]
     for r in group["rows"]:
         note = f" — **{r['note']}**" if r["note"] else ""
-        if r["event_fit"] != FIT_OK:
-            note += f" — **{r['event_fit']}**"
         lines.append(f"- `{r['key']}` — {r['province']}, {r['product_name']}, {r['metric']}; {r['jump']}{note}")
+    return "\n".join(lines)
+
+
+def render_unexplained(rows, part=1, parts=1):
+    lines = [f"**Ayrı inceleme listesi: {UNEXPLAINED}** (bölüm {part}/{parts}, {len(rows)} kayıt)", "",
+             "Ek-1 ve Ek-2 süzmesinden geçti, ama don bunları açıklamaz: artış (don düşüş bekletir) ya da meyve veren "
+             "ağaç sayısı (bahar donu çiçeği ve meyveyi vurur; ağaç sayısındaki değişim büyük olasılıkla sökme ya da "
+             "kayıt değişikliği). K2 adayı değildir; silinmedi.", ""]
+    for r in rows:
+        lines.append(f"- `{r['key']}` — {r['province']}, {r['product_name']}, {r['metric']}; {r['jump']} — **{r['event_fit']}**")
     return "\n".join(lines)
 
 
@@ -239,15 +265,22 @@ def main(argv=None):
         Path(args.out).write_text(json.dumps(cost_report(cfg), ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
     if args.cmd == "render-issue":
-        groups = numbered_groups(candidates(medas_results(), cfg)[0])
+        got = classify(medas_results(), cfg)
+        groups = numbered_groups(got["k2"])
         out = Path(args.out_dir)
         out.mkdir(parents=True, exist_ok=True)
         (out / "issue.md").write_text(render_issue(cfg, groups), encoding="utf-8")
         for n, group in enumerate(groups, 1):
             (out / f"grup-{n:03d}-{group['id']}.md").write_text(render_group(group), encoding="utf-8")
+        rest = got["don_ile_aciklanamaz"]
+        for n in range(0, len(rest), GROUP_SIZE):
+            part = rest[n:n + GROUP_SIZE]
+            (out / f"zz-don-ile-aciklanamaz-{n // GROUP_SIZE + 1}.md").write_text(
+                render_unexplained(part, n // GROUP_SIZE + 1, -(-len(rest) // GROUP_SIZE)), encoding="utf-8")
         print(f"{len(groups)} grup yazıldı: {out}")
         return 0
-    kept, dropped = candidates(medas_results(), cfg)
+    got = classify(medas_results(), cfg)
+    kept, dropped = got["k2"], got["il_disi"]
     fields = list(kept[0]) if kept else []
     with open(args.out, "w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
@@ -255,7 +288,7 @@ def main(argv=None):
         writer.writerows(kept)
     print(f"K2 adayı {len(kept)} (sayısal doğrulama sayılmaz); il Ek-1 dışında {len(dropped)}; "
           f"editör grubu {len(editor_groups(kept))}; editör yorumu gereken {sum(r['editor_choice'] for r in kept)}; "
-          f"olayla yönü uyumsuz {sum(r['event_fit'] != FIT_OK for r in kept)}")
+          f"{UNEXPLAINED} (ayrı liste) {len(got['don_ile_aciklanamaz'])}")
     return 0
 
 

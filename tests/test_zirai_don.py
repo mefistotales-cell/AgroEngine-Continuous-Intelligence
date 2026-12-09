@@ -52,14 +52,18 @@ def test_editor_groups_are_small_and_single_product():
 
 
 def test_real_medas_reproduces_744():
-    kept, dropped = zd.candidates(zd.medas_results())
-    assert len(kept) == 744
+    got = zd.classify(zd.medas_results())
+    kept, dropped, unexplained = got["k2"], got["il_disi"], got["don_ile_aciklanamaz"]
+    assert len(kept) + len(unexplained) == 744  # Ek-1/Ek-2 süzmesi editör taslağıyla aynı
+    assert len(kept) == 722 and len(unexplained) == 22
     assert sorted((r["province"], r["product_name"]) for r in dropped) == [
         ("Erzurum", "Elma (Granny Smith)"), ("Hakkari", "Kurutmalık Üzüm, Çekirdekli"), ("Kars", "Erik"),
         ("Siirt", "Şeftali"), ("Şırnak", "Şaraplık Üzümler")]
     assert sum(r["editor_choice"] for r in kept) == 2  # Osmaniye limon: üretim ve verim
     from collections import Counter
-    assert Counter(r["event_fit"] for r in kept) == {zd.FIT_OK: 722, zd.FIT_UP: 9, zd.FIT_METRIC: 13}
+    assert {r["event_fit"] for r in kept} == {zd.FIT_OK}
+    assert Counter(r["event_fit"] for r in unexplained) == {zd.FIT_UP: 9, zd.FIT_METRIC: 13}
+    assert all(r["status"] == zd.UNEXPLAINED and zd.UNEXPLAINED in r["note"] for r in unexplained)
 
 
 def test_event_fit_marks_increases_and_tree_counts():
@@ -103,3 +107,14 @@ def test_ek2_costs_are_support_basis_not_production_cost():
     by = {v["products"][0]: v["value"] for v in values}
     assert by["Fındık"] == "4200" and by["Kiraz"] == "6500" and by["Şeftali/ Nektarin"] == "6500"
     assert report["publish_enabled"] is False
+
+
+def test_increase_or_tree_count_never_enters_frost_candidates():
+    rows = [_row(), _row(province="Konya", metric="crop_yield"),
+            {**_row(province="Niğde"), "reason": "yıldan yıla oran 3.40 (10 → 34)"},
+            {**_row(province="Kayseri", metric="bearing_trees"), "unit": "Adet Sayısı"},
+            {**_row(province="Sivas", metric="bearing_trees"), "unit": "Adet Sayısı", "reason": "yıldan yıla oran 5.0"}]
+    got = zd.classify(rows)
+    assert sorted(r["province"] for r in got["k2"]) == ["Konya", "Malatya"]
+    assert sorted(r["province"] for r in got["don_ile_aciklanamaz"]) == ["Kayseri", "Niğde", "Sivas"]
+    assert all(r["counts_toward_numeric_target"] is False for r in got["don_ile_aciklanamaz"])
