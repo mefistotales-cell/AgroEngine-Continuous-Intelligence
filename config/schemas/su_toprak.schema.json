@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "su_toprak.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "il_sayisi",
+    "yontemler",
+    "yontem_karari",
+    "kaynaklar",
+    "il_siniri",
+    "kanit_rolu",
+    "kayit_kurali"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "il_sayisi": {
+      "const": 81
+    },
+    "yontemler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tek_hucre",
+        "il_ortalamasi",
+        "resmi_tablo"
+      ],
+      "properties": {
+        "tek_hucre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "il_ortalamasi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resmi_tablo": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "yontem_karari": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "karar",
+        "tarih",
+        "kaynak"
+      ],
+      "properties": {
+        "karar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tarih": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kaynak": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kaynaklar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "durum",
+          "kaynak_turu",
+          "lisans",
+          "yontemler",
+          "duzey",
+          "not"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "tuik",
+              "aquastat",
+              "soilgrids"
+            ]
+          },
+          "durum": {
+            "enum": [
+              "bekliyor",
+              "cekildi",
+              "durduruldu"
+            ]
+          },
+          "kaynak_turu": {
+            "enum": [
+              "resmi_istatistik",
+              "kurumsal_derleme",
+              "model_tahmini",
+              "istasyon_olcumu",
+              "model_yeniden_analiz_turevi"
+            ]
+          },
+          "lisans": {
+            "type": "string",
+            "minLength": 1
+          },
+          "yontemler": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "tek_hucre",
+                "il_ortalamasi",
+                "resmi_tablo"
+              ]
+            }
+          },
+          "duzey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "koken": {
+            "type": "string",
+            "minLength": 1
+          },
+          "not": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editor_karari": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "karar",
+              "tarih",
+              "kaynak"
+            ],
+            "properties": {
+              "karar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tarih": {
+                "type": "string",
+                "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+              },
+              "kaynak": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "il_siniri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "lisans",
+        "not"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lisans": {
+          "type": "string",
+          "minLength": 1
+        },
+        "not": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kanit_rolu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rol",
+        "g3_adayi",
+        "k1_sayilir",
+        "aciklama"
+      ],
+      "properties": {
+        "rol": {
+          "const": "nedensellik_kaniti"
+        },
+        "g3_adayi": {
+          "const": false
+        },
+        "k1_sayilir": {
+          "const": false
+        },
+        "aciklama": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "kayit_kurali": {
+      "type": "string",
+      "minLength": 20
+    }
+  }
+}
