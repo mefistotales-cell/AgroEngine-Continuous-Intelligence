@@ -170,9 +170,9 @@ def test_repository_data_passes_audit():
     """Depodaki gerçek veri (9 Aralık 2026): SoilGrids 81 il; AQUASTAT Türkiye (E ve I sayılmaz); TÜİK Su ve Atıksu
     81 il × 48 gösterge × 2020/2022/2024, Türkiye geneli 1994–2024; TÜİK 2001 Genel Tarım Sayımı sulama tabloları."""
     r = st.denetle()
-    assert r["durum"] == "gecti" and r["gelen_satir"] == 26431 and r["sorunlu_satir"] == 0
-    assert r["kayit"] == 20546 and r["kaynak_basina"] == {"aquastat": 2418, "dsi": 1781, "soilgrids": 1944, "tuik": 14403}
-    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81, "dsi": 81} and r["bos_deger"] == 318
+    assert r["durum"] == "gecti" and r["gelen_satir"] == 39458 and r["sorunlu_satir"] == 0
+    assert r["kayit"] == 30442 and r["kaynak_basina"] == {"aquastat": 2418, "dsi": 11677, "soilgrids": 1944, "tuik": 14403}
+    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81, "dsi": 81} and r["bos_deger"] == 3449
     assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
     assert r["mukerrer_satir"] == 0 and r["celiskili"] == []
 
@@ -211,13 +211,32 @@ def test_tuik_browser_csv(tmp_path):
     assert dusen["tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_DENEME_V1"] == 1
 
 
-def test_dsi_flood_table_sums_to_national_total():
-    """DSİ 3.1 (taşkın koruma, 2013–2023): 81 il; il toplamı Türkiye satırına eşit (içe almada denetlenir; burada iki yıl)."""
+def test_dsi_2024_set():
+    """DSİ 2024 seti: il tabloları 81 il; 2.5, 3.1, 5.1'de il toplamı Türkiye satırına eşit (içe almada denetlenir);
+    2.14 bölge düzeyi (il değil); 2.4'teki 4 bozuk hücre düzeltilmeden boş, ham metni saklı."""
     from collections import Counter
     rows = st.read_rows(st.DATA_DIR / st.DSI_DOSYA)
-    assert len({r["il"] for r in rows}) == 81 and {r["yil"] for r in rows} == {str(y) for y in range(2013, 2024)}
+    tablo = Counter(r["gosterge"].split("[DSİ tablo ")[1].rstrip("]") for r in rows)
+    assert tablo == {"4.8": 6990, "2.5": 2916, "3.1": 1944, "5.1": 1377, "2.4": 588, "2.13": 486, "2.14": 260, "2.3": 200, "2.2": 48}
+    for t in ("2.5", "2.13", "3.1", "5.1"):
+        assert len({r["il"] for r in rows if r["gosterge"].endswith(f"tablo {t}]")}) == 81, t
+    assert len({r["il"] for r in rows if r["gosterge"].endswith("tablo 4.8]")}) == 75  # izlenen baraj kaynakta 75 ilde
+    assert all(st.DSI_BOLGE.match(r["il"]) for r in rows if r["gosterge"].endswith("tablo 2.14]"))
+    assert {r["il"] for r in rows if r["gosterge"].endswith(("tablo 2.2]", "tablo 2.3]", "tablo 2.4]"))} == {"Türkiye"}
+    bozuk = [r for r in rows if r["kaynak_ham_deger"]]
+    assert sorted(r["kaynak_ham_deger"] for r in bozuk) == ["1,076,0", "1.245.3", "1.441.7", "4.325.8"]
+    assert all(r["deger"] == "" and r["yil"] == "2018" for r in bozuk)
+    m = json.loads((st.DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
+    d = next(x for x in m["dosyalar"] if x["dosya"] == st.DSI_DOSYA)
+    assert set(d["toplam_denetimi"]) == {"2.5", "3.1", "5.1"}
     toplam = Counter()
     for r in rows:
-        if r["deger"]:
+        if r["gosterge"].endswith("tablo 3.1]") and r["deger"]:
             toplam[(r["yil"], r["birim"])] += float(r["deger"])
-    assert toplam[("2013", "adet")] == 7999 and round(toplam[("2023", "ha")], 2) == 1132799.81
+    assert toplam[("2013", "ha")] == 1567910 and toplam[("2024", "adet")] == 11064
+
+
+def test_dsi_region_mapping_helper():
+    rows = st.read_rows(st.DATA_DIR / "ek/dsi_214_il_bolge_eslesmesi.csv.gz")
+    assert len(rows) == 81 and {r["il"] for r in rows} == st.medas_illeri()
+    assert next(r for r in rows if r["il"] == "Adana")["dsi_bolge_no"] == "6"

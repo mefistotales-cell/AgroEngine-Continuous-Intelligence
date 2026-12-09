@@ -52,17 +52,29 @@
    "sha256": "ab82663fa52d6fa3d61dadb291b50b3d03977d8db243c2a571b5ad76ec3d4384"
   },
   {
-   "dosya": "dsi_taskin_koruma_il.csv.gz",
+   "dosya": "dsi_su_kaynaklari_2024.csv.gz",
    "kaynak_id": "dsi",
-   "urun": "DSİ Su Kaynakları İstatistikleri 2023 haber bülteni (12.12.2024), gömülü tablo 3.1 İllere Göre İşletmedeki Taşkın Koruma Tesisleri, 2013-2023",
+   "urun": "DSİ Su Kaynakları İstatistikleri 2024 seti: 2.2, 2.3, 2.4 (Türkiye), 2.5, 2.13, 3.1, 4.8, 5.1 (il), 2.14 (DSİ bölgesi)",
    "erisim_tarihi": "2026-12-09",
    "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
-   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Bülten editör tarafından tarayıcıdan elle indirildi (9 Aralık 2026); otomatik istek gönderilmedi.",
-   "satir": 1782,
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "satir": 14809,
    "dusen_satir": {
-    "Türkiye toplamı": 1
+    "2.13 'Sulama Oranı Değişimi' sütunu alınmadı (DSİ türetmesi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Mısır (01.11.20) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.245.3'": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Şeker Pancarı (01.13.71) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.441.7'": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Yem Bitkileri (01.19.10) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1,076,0'": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 H. Meyve | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '4.325.8'": 1,
+    "5.1 '1961-2007' birikimli ve 'Toplam Alan' sütunları alınmadı (dönem aralığı ve toplam)": 1
    },
-   "sha256": "12c707be870441d8e146f0ee38414f27b7c6b12c9bafa15019922707ca8bc447"
+   "toplam_denetimi": {
+    "2.5": "il toplamı Türkiye satırıyla uyuşuyor (36 hücre)",
+    "3.1": "il toplamı Türkiye satırıyla uyuşuyor (24 hücre)",
+    "5.1": "il toplamı Türkiye satırıyla uyuşuyor (17 hücre)"
+   },
+   "okunamayan_hucre_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış (ör. '1.245.3', '1,076,0'); değer boş, ham metin kaynak_ham_deger sütununda. Tablonun kendi özdeşlikleri (birim fiyat × verim ve önce + artış) 1245.3, 1441.7, 1076.0 ve 4325.8 okumasını destekliyor; düzeltme editör kararıdır.",
+   "not": "3.1 DSİ tarafından revize edildi: 2024 setindeki değerler 2023 bültenindekinden farklı (ör. Türkiye 2013 korunan alan 1.567.910 ha, bültende 967.907,61 ha); güncel set kullanıldı.",
+   "sha256": "e29cd7adbfd060dcfb1bb02cbd2bdb78cf99c159e49aa21007af121d9484a3db"
   },
   {
    "dosya": "ek/il_eslestirme.csv.gz",
@@ -94,7 +106,34 @@
    "erisim_tarihi": "2026-12-09",
    "lisans": "CC BY 4.0",
    "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
-   "sha256": "d1260121e02f61037c63b01e5f5e793ccd13d8e96404b643656c46d54b89539d"
+   "sha256": "122ca7b2408110172cd497b8894481c82b28bdc4f9e39bc54e467bf76d0ae4fd"
+  },
+  {
+   "dosya": "ek/dsi_214_il_bolge_eslesmesi.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "İl → DSİ bölge müdürlüğü eşlemesi (2.14 için; DSİ metaverisi 11.12.2025, 81 il, metaverideki tabloyla birebir denetlendi). Bölge değeri illere dağıtılmaz.",
+   "sha256": "4e2e0ec50e96e8129726ccb830e3284ce8f38ce464d6f4961a58a0629d88eace"
+  },
+  {
+   "dosya": "ek/dsi_idari_yetki_ornekleri.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "Bölge görev alanı istisnaları (DSİ faaliyet raporları 2024–2025): bazı ilçeler başka bölgeye bağlı; eşleme il düzeyindedir.",
+   "sha256": "2629a0626a0200d6749ada5606b69c622dc9de06ed23ca642407a39aa6b1ee5c"
+  },
+  {
+   "dosya": "ek/dsi_sulama_sistem_yontem_ulusal_ek_bulgular.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "2.9 ve 2.10'un yayımlanmayan 2023–2024 yılları için ikincil kaynaklardaki 6 ulusal pay (Tarım Orman Şûrası çalışma belgesi, İDUSEP). K3: DSİ tablosu değildir, kayıt sayılmaz; paydaları farklı, toplanmaz.",
+   "sha256": "36b06c8b451de9a34ada1f22a3edc1e547b17a7bb470616dd9997a0dc050df8f"
   }
  ]
 }

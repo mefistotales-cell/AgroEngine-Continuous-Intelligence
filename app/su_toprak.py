@@ -36,7 +36,8 @@ ROBOTS = {
                 "api.data.apps.fao.org robots.txt 404 (kural yok)",
     "geoboundaries": "www.geoboundaries.org robots.txt: Allow: /",
     "dsi": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt "
-           "okunamadı. Bülten editör tarafından tarayıcıdan elle indirildi (9 Aralık 2026); otomatik istek gönderilmedi.",
+           "okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); "
+           "SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
     "tuik": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi "
             "(portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
 }
@@ -89,7 +90,7 @@ def satir_sorunlari(r, cfg, iller):
     if eksik:
         out.append("eksik alan: " + ", ".join(eksik))
     il = str(r.get("il") or "").strip()
-    if il and il != ULKE and il not in iller:
+    if il and il != ULKE and il not in iller and not (r.get("kaynak_id") == "dsi" and DSI_BOLGE.match(il)):
         out.append(f"il adı MEDAS yazımında değil: {il}")
     y = str(r.get("yil") or "").strip()
     if y and not (y == "sabit" or re.fullmatch(r"\d{4}", y)):
@@ -159,7 +160,8 @@ def say(rows, cfg, iller):
     kayitlar = {k[:5] for k in gorulen}
     yontem_sayisi = Counter(k[5] for k in gorulen)
     kaynak_sayisi = Counter(k[0] for k in kayitlar)
-    il_kapsami = {kid: len({k[1] for k in kayitlar if k[0] == kid and k[1] != ULKE}) for kid in kaynak_sayisi}
+    il_kapsami = {kid: len({k[1] for k in kayitlar if k[0] == kid and k[1] != ULKE and not DSI_BOLGE.match(k[1])})
+                  for kid in kaynak_sayisi}
     return {
         "gelen_satir": len(rows),
         "sorunlu_satir": len(sorunlu),
@@ -370,66 +372,197 @@ def sulama_satirlari(paket, iller=None):
     return rows, uyusmayan
 
 
-DSI_DOSYA = "dsi_taskin_koruma_il.csv.gz"
+DSI_DOSYA = "dsi_su_kaynaklari_2024.csv.gz"
 DSI_LISANS = "DSİ resmî istatistik (lisans doğrulanmadı)"
+DSI_BOLGE = re.compile(r"^DSİ \d{2}\. .*Bölge Müdürlüğü$")  # 2.14 bölge düzeyi alan adı (il değildir)
+
+
+def _hucre(v):
+    """Excel hücresi → metin, değer birebir (float'ın tam gösterimi; tam sayı float'ı sondaki .0 olmadan)."""
+    if v is None:
+        return ""
+    if isinstance(v, float):
+        return str(int(v)) if v.is_integer() else repr(v)
+    v = str(v).strip()
+    return "" if v in ("-", "#DIV/0!") else v
+
+
+def _tablo(fp):
+    if fp.suffix == ".xls":
+        import xlrd
+        sh = xlrd.open_workbook(str(fp)).sheet_by_index(0)
+        return [[sh.cell_value(i, j) for j in range(sh.ncols)] for i in range(sh.nrows)]
+    import openpyxl
+    return [list(r) for r in openpyxl.load_workbook(fp, data_only=True).worksheets[0].iter_rows(values_only=True)]
+
+
+def _yil(v):
+    try:
+        y = int(float(v))
+        return y if 1900 < y < 2100 else None
+    except (TypeError, ValueError):
+        return None
 
 
 def dsi_satirlari(paket, iller=None):
-    """DSİ Su Kaynakları İstatistikleri haber bülteninin (docx) içine gömülü Excel'deki "3.1.İllere Göre İşletmedeki Taşkın
-    Koruma Tesisleri" tablosu → uzun biçim. Değerler hücreden birebir; il adı İBBS-3 kodlu satırdan MEDAS yazımına eşlenir.
-    Türkiye satırı düşer (il toplamı). Bülten Bakanlık sunucusundan editör tarafından elle indirildi."""
-    import io
-    import zipfile
-    import openpyxl
+    """DSİ Su Kaynakları İstatistikleri 2024 seti (`ham/dsi/2024/`, editör elle indirdi) → uzun biçim. Değerler hücreden
+    birebir; DSİ'nin kendi yayımladığı oran ve artışlar alınır, bizim türettiğimiz değer yoktur. Tablo sonundaki "değişim"
+    ve "toplam" sütunları (DSİ'nin satır içi türetmesi) ile "1961-2007" gibi dönem aralığı sütunları alınmaz, raporlanır.
+
+    İl tabloları (2.5, 2.13, 3.1, 4.8, 5.1): İBBS-3 il satırları; Türkiye satırı düşer (il toplamı), il toplamı Türkiye
+    satırıyla denetlenir (2.5, 3.1, 5.1). Türkiye geneli tablolar (2.2, 2.3, 2.4): il = Türkiye.
+    2.14: DSİ bölge müdürlüğü düzeyi (il değildir); il eşlemesi ayrı yardımcı tabloda (ek/), değer illere dağıtılmaz."""
     iller = iller if iller is not None else medas_illeri()
     ad_of = {_ad_anahtari(i): i for i in iller}
-    rows, dusen = [], Counter()
-    for fp in sorted((Path(paket) / "ham/dsi").glob("*.docx")):
-        h, yol = sha256_file(fp), fp.relative_to(Path(paket)).as_posix()
-        with zipfile.ZipFile(fp) as z:
-            for ad in [n for n in z.namelist() if n.startswith("word/embeddings/") and n.endswith(".xlsx")]:
-                wb = openpyxl.load_workbook(io.BytesIO(z.read(ad)), data_only=True)
-                if "3.1.Tablo" not in wb.sheetnames:
+    kok = Path(paket) / "ham/dsi/2024"
+    rows, dusen, denetim = [], Counter(), {}
+
+    def ekle(il, yil, gosterge, deger, birim, fp, tablo):
+        v, ham = _hucre(deger), ""
+        if v and not _sayi(v):  # kaynakta bozuk yazılmış sayı (ör. "1.245.3"): düzeltilmez, boş kalır, ham metin saklanır
+            v, ham = "", v
+            dusen[f"kaynakta sayı olarak okunamayan hücre: {tablo} {yil} {gosterge} = {ham!r}"] += 1
+        rows.append({"il": il, "yil": str(yil), "ay": "", "gosterge": f"{gosterge} [DSİ tablo {tablo}]", "deger": v,
+                     "kaynak_ham_deger": ham,
+                     "birim": birim, "kaynak_id": "dsi", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
+                     "erisim_tarihi": "2026-12-09", "ham_dosya": fp.relative_to(Path(paket)).as_posix(),
+                     "sha256": sha256_file(fp), "lisans": DSI_LISANS})
+
+    def il_satirlari(t, kod_s=1, ad_s=2):
+        for r in t:
+            kod = str(r[kod_s] or "").strip()
+            if not kod.startswith("TR"):
+                continue
+            if kod == "TR":
+                yield ULKE, r
+                continue
+            il = ad_of.get(_ad_anahtari(str(r[ad_s] or "")))
+            if il is None:
+                dusen[f"eşleşmeyen il: {r[ad_s]}"] += 1
+                continue
+            yield il, r
+
+    def toplam_denetle(tablo, turkiye, iller_degerleri):
+        for anahtar, v in turkiye.items():
+            if v in (None, ""):
+                continue
+            t = sum(float(x) for x in iller_degerleri.get(anahtar, []) if x not in (None, ""))
+            if abs(t - float(v)) > max(0.6, abs(float(v)) * 1e-6):
+                raise ValueError(f"DSİ {tablo}: {anahtar} il toplamı {t} Türkiye satırı {v} ile uyuşmuyor")
+        denetim[tablo] = f"il toplamı Türkiye satırıyla uyuşuyor ({len(turkiye)} hücre)"
+
+    for fp in sorted(kok.glob("*")):
+        no = fp.name.split("_")[0].rstrip(".")
+        no = ".".join(no.split(".")[:2])
+        t = _tablo(fp)
+        if no == "2.13":  # il × yıl sulama oranı 2019–2024
+            yillar = {c: _yil(v) for c, v in enumerate(t[3]) if _yil(v)}
+            for il, r in il_satirlari(t):
+                if il == ULKE:
                     continue
-                t = list(wb["3.1.Tablo"].iter_rows(values_only=True))
-                baslik = str(t[1][1]).strip()
-                yillar, olcu = t[2], t[4]
+                for c, y in yillar.items():
+                    ekle(il, y, "Sulama oranı (DSİ'ce işletilen ve devredilen sulamalar)", r[c], "oran (0–1)", fp, "2.13")
+            dusen["2.13 'Sulama Oranı Değişimi' sütunu alınmadı (DSİ türetmesi)"] += 1
+        elif no == "2.5":  # il × yıl × işletme durumu sulama alanı 2019–2024
+            basla = [c for c, v in enumerate(t[3]) if _yil(v)]
+            ust, alt = t[4], t[5]
+            tur, iller_d = {}, {}
+            for il, r in il_satirlari(t):
+                for c0 in basla:
+                    y, son = _yil(t[3][c0]), None
+                    for c in range(c0, c0 + 6):
+                        u = " ".join(str(ust[c] or "").split()) or son
+                        son = u
+                        g = u + (" | " + " ".join(str(alt[c]).split()) if alt[c] else "")
+                        if il == ULKE:
+                            tur[(y, g)] = r[c]
+                        else:
+                            iller_d.setdefault((y, g), []).append(r[c])
+                            ekle(il, y, g, r[c], "ha", fp, "2.5")
+            toplam_denetle("2.5", tur, iller_d)
+        elif no == "3.1":  # il × yıl taşkın koruma 2013–2024
+            tur, iller_d = {}, {}
+            for il, r in il_satirlari(t):
+                for c in range(3, len(r)):
+                    y = _yil(t[2][c]) or _yil(t[2][c - 1])
+                    o = " ".join(str(t[4][c] or "").split())
+                    if not y or not o:
+                        continue
+                    g, birim = ("Taşkın koruma tesisi sayısı", "adet") if o.startswith("Sayı") else ("Taşkından korunan alan", "ha")
+                    if il == ULKE:
+                        tur[(y, g)] = r[c]
+                    else:
+                        iller_d.setdefault((y, g), []).append(r[c])
+                        ekle(il, y, g, r[c], birim, fp, "3.1")
+            toplam_denetle("3.1", tur, iller_d)
+        elif no == "5.1":  # il × yıl arazi toplulaştırma 2008–2024
+            yillar = {c: _yil(v) for c, v in enumerate(t[3]) if _yil(v) and "-" not in str(v)}
+            tur, iller_d = {}, {}
+            for il, r in il_satirlari(t):
+                for c, y in yillar.items():
+                    if il == ULKE:
+                        tur[(y,)] = r[c]
+                    else:
+                        iller_d.setdefault((y,), []).append(r[c])
+                        ekle(il, y, "Toplulaştırılan alan", r[c], "ha", fp, "5.1")
+            toplam_denetle("5.1", tur, iller_d)
+            dusen["5.1 '1961-2007' birikimli ve 'Toplam Alan' sütunları alınmadı (dönem aralığı ve toplam)"] += 1
+        elif no == "4.8":  # il × baraj × yıl doluluk 2010–2024 (aktif hacmi ≥ 3 hm³ barajlar)
+            yillar = {c: _yil(v) for c, v in enumerate(t[3]) if _yil(v)}
+            for il, r in il_satirlari(t):
+                for c, y in yillar.items():
+                    ekle(il, y, f"Baraj doluluk oranı | {str(r[3]).strip()}", r[c], "%", fp, "4.8")
+        elif no == "2.2":  # Türkiye × yıl işletmeye açılan DSİ sulamaları
+            yillar = {c: _yil(v) for c, v in enumerate(t[2]) if _yil(v)}
+            ana = ""
+            for r in t[4:]:
+                etiket = " ".join(str(r[1] or "").split())
+                if etiket:
+                    ana = etiket
+                g = (ana + (" | " + " ".join(str(r[2]).split()) if str(r[2] or "").strip() else "")) if etiket or r[2] else ""
+                if not g or all(r[c] in ("", None) for c in yillar):
+                    continue
+                for c, y in yillar.items():
+                    ekle(ULKE, y, g, r[c], "ha", fp, "2.2")
+        elif no == "2.3":  # Türkiye × yıl sulanan alanda ürün grubu payı
+            for r in t[5:]:
+                y = _yil(r[1])
+                if not y:
+                    continue
+                for c in range(2, len(r)):
+                    if str(t[4][c] or "").strip():
+                        ekle(ULKE, y, f"Sulanan alanda bitki deseni payı | {' '.join(str(t[4][c]).split())}", r[c], "%", fp, "2.3")
+        elif no == "2.4":  # Türkiye × yıl × ürün: proje öncesi/sonrası verim ve üretim değeri
+            basla = [c for c, v in enumerate(t[2]) if _yil(v)] + [len(t[2])]
+            for i, c0 in enumerate(basla[:-1]):
+                y = _yil(t[2][c0])
+                etiket = {}
+                ust = ""
+                for c in range(c0, basla[i + 1]):
+                    if str(t[3][c] or "").strip():
+                        ust = " ".join(str(t[3][c]).split())
+                    a = " ".join(str(t[4][c] or "").split())
+                    if a:
+                        etiket[c] = f"{ust} | {a}" if ust not in ("Birim Fiyat",) else f"Birim fiyat {a}"
                 for r in t[5:]:
+                    urun = " ".join(str(r[2] or "").split())
+                    if not urun:
+                        continue
                     kod = str(r[1] or "").strip()
-                    if not kod.startswith("TR"):
-                        continue
-                    if kod == "TR":
-                        dusen["Türkiye toplamı"] += 1
-                        turkiye = r
-                        continue
-                    il = ad_of.get(_ad_anahtari(str(r[2])))
-                    if il is None:
-                        dusen[f"eşleşmeyen il: {r[2]}"] += 1
-                        continue
-                    for c in range(3, len(r)):
-                        yil = yillar[c] if isinstance(yillar[c], int) else (yillar[c - 1] if isinstance(yillar[c - 1], int) else None)
-                        if yil is None or not olcu[c]:
-                            continue
-                        o = " ".join(str(olcu[c]).split())
-                        g, birim = ("Taşkın koruma tesisi sayısı", "adet") if o.startswith("Sayı") else ("Taşkından korunan alan", "ha")
-                        v = r[c]
-                        rows.append({"il": il, "yil": str(yil), "ay": "", "gosterge": f"{g} [DSİ tablo {baslik.split('.')[0]}.{baslik.split('.')[1]}]",
-                                     "deger": "" if v in (None, "", "-") else repr(v) if isinstance(v, float) else str(v),
-                                     "birim": birim, "kaynak_id": "dsi", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
-                                     "erisim_tarihi": "2026-12-09", "ham_dosya": yol, "sha256": h, "lisans": DSI_LISANS})
-                # İç tutarlılık: her yıl ve göstergede il toplamı Türkiye satırına eşit olmalı (yuvarlama payı 0,01)
-                toplam = Counter()
-                for x in rows:
-                    if x["deger"]:
-                        toplam[(x["yil"], x["birim"])] += float(x["deger"])
-                for c in range(3, len(turkiye)):
-                    yil = yillar[c] if isinstance(yillar[c], int) else (yillar[c - 1] if isinstance(yillar[c - 1], int) else None)
-                    if yil is None or not olcu[c] or turkiye[c] in (None, ""):
-                        continue
-                    birim = "adet" if str(olcu[c]).strip().startswith("Sayı") else "ha"
-                    if abs(toplam[(str(yil), birim)] - float(turkiye[c])) > 0.01:
-                        raise ValueError(f"DSİ 3.1: {yil} {birim} il toplamı Türkiye satırıyla uyuşmuyor")
-    return rows, dict(dusen)
+                    for c, e in etiket.items():
+                        birim = "TL/kg" if e.startswith("Birim fiyat") else "%" if "%" in e else "kg/da" if "kg/da" in e else "TL/da"
+                        ekle(ULKE, y, f"{urun}{' (' + kod + ')' if kod else ''} | {e}", r[c], birim, fp, "2.4")
+        elif no == "2.14":  # DSİ bölge × yıl ihtiyacın karşılanma oranı
+            yillar = {c: _yil(v) for c, v in enumerate(t[3]) if _yil(v)}
+            for r in t[4:]:
+                if not str(r[1] or "").strip().isdigit():
+                    continue
+                bolge = " ".join(str(r[2]).split())
+                bolge = bolge if bolge.endswith("Müdürlüğü") else bolge + " Müdürlüğü"
+                for c, y in yillar.items():
+                    ekle(bolge, y, "İhtiyacın karşılanma oranı (şebekeye alınan su / sulama suyu ihtiyacı)", r[c], "oran", fp, "2.14")
+    rows = [r for r in rows if r["il"] != ULKE or any(t in r["gosterge"] for t in ("tablo 2.2]", "tablo 2.3]", "tablo 2.4]"))]
+    return rows, dict(dusen), denetim
 
 
 def _yaz(rows, path, alanlar):
@@ -443,6 +576,16 @@ def _yaz(rows, path, alanlar):
         w.writerows(rows)
         f.flush()
         f.detach()
+
+
+EK_ACIKLAMA = {}
+
+
+def _ek_kaydi(hedef, e, robots):
+    kid = "dsi" if e in EK_ACIKLAMA else "geoboundaries" if "il_eslestirme" in e else "soilgrids"
+    lis = {"dsi": DSI_LISANS, "geoboundaries": "CC BY-SA 2.0", "soilgrids": "CC BY 4.0"}[kid]
+    return {"dosya": e, "kaynak_id": kid, "erisim_tarihi": "2026-12-09", "lisans": lis, "robots": robots.get(kid, ""),
+            **({"aciklama": EK_ACIKLAMA[e]} if e in EK_ACIKLAMA else {}), "sha256": sha256_file(hedef / e)}
 
 
 def ice_al(paket, hedef=DATA_DIR, robots=None):
@@ -484,9 +627,9 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
     sulama, sulama_uyusmayan = sulama_satirlari(paket) if (paket / "ham/tuik/sulama").is_dir() else ([], [])
     if sulama:
         _yaz(sulama, hedef / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
-    dsi, dsi_dusen = dsi_satirlari(paket) if (paket / "ham/dsi").is_dir() else ([], {})
+    dsi, dsi_dusen, dsi_denetim = dsi_satirlari(paket) if (paket / "ham/dsi/2024").is_dir() else ([], {}, {})
     if dsi:
-        _yaz(dsi, hedef / DSI_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
+        _yaz(dsi, hedef / DSI_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_ham_deger"])
     ekler = []
     for ad in EK:
         if ad == "ham_dosyalar_sha256.csv":
@@ -494,7 +637,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             lines = (paket / "cikti" / ad).read_text(encoding="utf-8").splitlines()
             rows = [dict(zip(("ham_dosya", "bayt", "sha256"), x.rsplit(",", 2))) for x in lines[1:] if x.strip()]
             bilinen = {r["ham_dosya"] for r in rows}
-            for fp in sorted((paket / "ham/tuik").rglob("*")):  # pakete sonradan eklenen TÜİK ham dosyaları
+            for fp in sorted([*(paket / "ham/tuik").rglob("*"), *(paket / "ham/dsi").rglob("*")]):  # sonradan eklenen TÜİK ve DSİ ham dosyaları
                 yol = fp.relative_to(paket / "ham").as_posix()
                 if fp.is_file() and yol not in bilinen:
                     rows.append({"ham_dosya": yol, "bayt": str(fp.stat().st_size), "sha256": sha256_file(fp)})
@@ -502,6 +645,24 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             rows = read_rows(paket / "cikti" / ad)
         _yaz(rows, hedef / "ek" / (ad + ".gz"), list(rows[0]))
         ekler.append("ek/" + ad + ".gz")
+    dsi_ek = {
+        "DSI_214_Il_Bolge_Eslesmesi.csv": "İl → DSİ bölge müdürlüğü eşlemesi (2.14 için; DSİ metaverisi 11.12.2025, 81 il, "
+                                          "metaverideki tabloyla birebir denetlendi). Bölge değeri illere dağıtılmaz.",
+        "DSI_Idari_Yetki_Ornekleri.csv": "Bölge görev alanı istisnaları (DSİ faaliyet raporları 2024–2025): bazı ilçeler başka "
+                                         "bölgeye bağlı; eşleme il düzeyindedir.",
+        "DSI_Sulama_Sistem_Yontem_Ulusal_Ek_Bulgular.csv": "2.9 ve 2.10'un yayımlanmayan 2023–2024 yılları için ikincil kaynaklardaki "
+                                                            "6 ulusal pay (Tarım Orman Şûrası çalışma belgesi, İDUSEP). K3: DSİ tablosu "
+                                                            "değildir, kayıt sayılmaz; paydaları farklı, toplanmaz.",
+    }
+    for ad, aciklama in dsi_ek.items():
+        kaynak = paket / "ham/dsi/ek" / ad
+        if kaynak.is_file():
+            with open(kaynak, encoding="utf-8-sig", newline="") as f:
+                rows_ek = list(csv.DictReader(f))
+            yol = "ek/" + ad.lower() + ".gz"
+            _yaz(rows_ek, hedef / yol, list(rows_ek[0]))
+            ekler.append(yol)
+            EK_ACIKLAMA[yol] = aciklama
     dosyalar = [
         {"dosya": SOILGRIDS_DOSYA, "kaynak_id": "soilgrids", "urun": "ISRIC SoilGrids v2.0, 1000 m toplulaştırılmış (isric-soilgrids-v2.0-1000m)",
          "erisim_tarihi": "2026-12-09", "lisans": "CC BY 4.0", "robots": robots.get("soilgrids", ""), "satir": len(sg),
@@ -519,18 +680,22 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             "yil_dogrulama": "Dosyada yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir: " + SULAMA_YIL_KAYNAK,
             "ortak_sutun_uyusmayan": sulama_uyusmayan, "sha256": sha256_file(hedef / SULAMA_DOSYA)}] if sulama else []) + ([{
             "dosya": DSI_DOSYA, "kaynak_id": "dsi",
-            "urun": "DSİ Su Kaynakları İstatistikleri 2023 haber bülteni (12.12.2024), gömülü tablo 3.1 İllere Göre İşletmedeki Taşkın Koruma Tesisleri, 2013-2023",
+            "urun": "DSİ Su Kaynakları İstatistikleri 2024 seti: 2.2, 2.3, 2.4 (Türkiye), 2.5, 2.13, 3.1, 4.8, 5.1 (il), 2.14 (DSİ bölgesi)",
             "erisim_tarihi": "2026-12-09", "lisans": DSI_LISANS, "robots": robots.get("dsi", ""), "satir": len(dsi),
-            "dusen_satir": dsi_dusen, "sha256": sha256_file(hedef / DSI_DOSYA)}] if dsi else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
-          "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
-          "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
-         for e in ekler]
+            "dusen_satir": dsi_dusen, "toplam_denetimi": dsi_denetim,
+            "okunamayan_hucre_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış (ör. '1.245.3', "
+                                     "'1,076,0'); değer boş, ham metin kaynak_ham_deger sütununda. Tablonun kendi özdeşlikleri "
+                                     "(birim fiyat × verim ve önce + artış) 1245.3, 1441.7, 1076.0 ve 4325.8 okumasını destekliyor; "
+                                     "düzeltme editör kararıdır.",
+            "not": "3.1 DSİ tarafından revize edildi: 2024 setindeki değerler 2023 bültenindekinden farklı (ör. Türkiye 2013 korunan "
+                   "alan 1.567.910 ha, bültende 967.907,61 ha); güncel set kullanıldı.",
+            "sha256": sha256_file(hedef / DSI_DOSYA)}] if dsi else []) + [_ek_kaydi(hedef, e, robots) for e in ekler]
     manifest = {"not": "Ham dosyalar depoda değil (SoilGrids 24 katman, 3,9 GB; geoBoundaries tam sınır dosyası). Listeleri ve "
                        "SHA-256'ları ek/ham_dosyalar_sha256.csv.gz içinde. Kaynak notları: KAYNAKLAR.md.",
                 "dosyalar": dosyalar}
     (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen,
-            "sulama_satir": len(sulama), "dsi_satir": len(dsi), "dsi_dusen": dsi_dusen, "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
+            "sulama_satir": len(sulama), "dsi_satir": len(dsi), "dsi_dusen": dsi_dusen, "dsi_denetim": dsi_denetim, "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
 
 
 def main(argv=None):

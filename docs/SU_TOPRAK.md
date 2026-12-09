@@ -13,8 +13,8 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 | TÜİK Su ve Atıksu, il (4 tablo, 48 gösterge; 2020, 2022, 2024) | 11.664 (81 il × 48 × 3 yıl) | 12.708 (il ve Türkiye geneli birlikte) | Türkiye toplamı 144 satır düştü; tek yıllık 2024 dosyaları tüm yıllar dosyasıyla değiştirildi (2024 değerlerinin 3.888'i de aynı) |
 | TÜİK belediye su ve atıksu göstergeleri, yalnız Türkiye geneli (1994–2024) | 1.083 | (yukarıda) | il kırılımı yok; il alanı `Türkiye` |
 | TÜİK 2001 Genel Tarım Sayımı sulama tabloları 2.8 ve 2.9 (il, XLS) | 1.863 (81 il × 23) | 1.695 | "-" olan 168 hücre boş; yıl aşağıda |
-| DSİ tablo 3.1 İllere göre işletmedeki taşkın koruma tesisleri (2013–2023) | 1.782 (81 il × 11 yıl × 2) | 1.781 | Su Kaynakları İstatistikleri 2023 bülteni (12.12.2024) içine gömülü Excel; il toplamı her yıl Türkiye satırına eşit (içe alma denetler) |
-| **Toplam** | **26.431** | **20.546** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
+| DSİ Su Kaynakları İstatistikleri 2024 seti (9 tablo; aşağıda) | 14.809 | 11.677 | il toplamı Türkiye satırıyla denetlenir (2.5, 3.1, 5.1) |
+| **Toplam** | **39.458** | **30.442** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
 
 - Sayılan AQUASTAT kayıtları: A (resmî) 1.223, X (dış kurum) 1.195.
 - Ham SoilGrids haritaları (24 katman, 3,9 GB) ve tam il sınırı dosyası depoda değil; listeleri ve SHA-256'ları `ek/ham_dosyalar_sha256.csv.gz`. 24 katmanın SHA-256'sı ISRIC'in kendi checksum dosyalarıyla uyuştu (çekim notu).
@@ -29,6 +29,29 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 - Kaynak kimlikleri envanterdeki kimliklere çevrildi: `isric-soilgrids-v2.0-1000m` → `soilgrids` (ürün adı manifestte), `fao-aquastat` → `aquastat`; AQUASTAT türü `kurumsal_derleme`.
 - SoilGrids boş yılı `sabit`; AQUASTAT boş il alanı `Türkiye`.
 - AQUASTAT'ta birimi boş ve açıklaması "No Measure" olan 8 gösterge (226 satır; ör. HDI, yağışlı/sulu verim oranı) `birimsiz` yazıldı.
+
+### DSİ 2024 seti
+
+Editör elle indirdi (beyan, 9 Aralık 2026); 264 dosyanın SHA-256'sı indirme listesiyle uyuştu. Kullanılan tablolar:
+
+| Tablo | Düzey | Dönem | Satır |
+|---|---|---|---|
+| 2.2 İşletmeye açılan DSİ sulamaları | Türkiye | 2019–2024 | 48 |
+| 2.3 Sulanan alanlarda bitki deseni (ürün grubu payı) | Türkiye | 2000–2024 | 200 |
+| 2.4 Sulama ile verim ve üretim değeri artışı (proje öncesi/sonrası) | Türkiye × ürün | 2013–2024 | 588 |
+| 2.5 İşletme durumuna göre sulama alanları | il | 2019–2024 | 2.916 |
+| 2.13 Sulama oranı | il | 2019–2024 | 486 |
+| 2.14 İhtiyacın karşılanma oranı | DSİ bölgesi (il değil) | 2015–2024 | 260 |
+| 3.1 Taşkın koruma tesisleri | il | 2013–2024 | 1.944 |
+| 4.8 Baraj doluluk oranı (aktif hacmi ≥ 3 hm³) | il × baraj (75 il; kalan illerde izlenen baraj yok) | 2010–2024 | 6.990 |
+| 5.1 Arazi toplulaştırma | il | 2008–2024 | 1.377 |
+
+- **3.1 revize edildi:** 2024 setindeki değerler 2023 bültenindekinden farklı (Türkiye 2013 korunan alan 1.567.910 ha, bültende 967.907,61 ha). Güncel set kullanıldı; bülten sürümü kaldırıldı.
+- **2.4'te 4 bozuk hücre:** 2018 üretim değerlerinden dördü kaynakta "1.245.3", "1,076,0" gibi yazılmış. Değer boş, ham metin `kaynak_ham_deger` sütununda. Tablonun kendi özdeşlikleri (birim fiyat × verim, önce + artış) 1245,3 / 1441,7 / 1076,0 / 4325,8 okumasını destekliyor; düzeltme editör kararı.
+- Alınmayan sütunlar: 2.13 "sulama oranı değişimi", 5.1 "1961–2007" birikimli ve "toplam alan" (DSİ'nin satır içi türetmeleri ve dönem aralığı).
+- **2.14 bölge düzeyidir.** İl eşlemesi `ek/dsi_214_il_bolge_eslesmesi.csv.gz` (DSİ metaverisiyle 81/81 denetlendi). Bölge değeri illere dağıtılmaz; "Adana'nın bölgesinde" denir, "Adana'da" denmez. Bazı ilçeler başka bölgeye bağlı (`ek/dsi_idari_yetki_ornekleri.csv.gz`).
+- 2.9/2.10'un yayımlanmayan 2023–2024 yılları için ikincil kaynaklardaki 6 ulusal pay `ek/` altında, K3, kayıt sayılmaz.
+- DSİ verisinin kullanım şartı okunmadı (doğrulanmadı).
 
 ## Editör kararları
 
