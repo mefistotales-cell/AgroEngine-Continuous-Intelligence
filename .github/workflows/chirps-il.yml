@@ -28,4 +28,4 @@ jobs:
         with:
           python-version: '3.11'
       - name: robots.txt ve dizin yapısı
-        run: python -m scripts.chirps_il kesif
+        run: python -m scripts.chirps_il kesif --alt daily/final/ --derinlik 3
