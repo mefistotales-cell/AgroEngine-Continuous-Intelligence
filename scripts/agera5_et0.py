@@ -19,7 +19,7 @@ import shapely
 from shapely.geometry import shape
 from shapely.ops import transform
 
-from app.iklim_katmani import AREA, AGERA5_VERSION, CDS_DATASET, cells_for, make_client
+from app.iklim_katmani import AREA, AGERA5_VERSION, CDS_DATASET, cds_ayrinti, cells_for, make_client
 
 VARIABLE = "ReferenceET_PenmanMonteith_FAO56"
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +146,8 @@ def export_year(source, output, year):
 
 def main():
     args = argparse.ArgumentParser()
-    args.add_argument("--year", type=int, required=True, choices=range(2015, 2026))
+    # AgERA5 1979'da başlar. 2015–2025 iş akışı aynı komutu kullanır; 1981–2014 SPEI için ayrı iş akışındadır.
+    args.add_argument("--year", type=int, required=True, choices=range(1979, 2026))
     args.add_argument("--out", type=Path, required=True)
     cli = args.parse_args()
     key = os.getenv("CDSAPI_KEY", "").strip()
@@ -165,7 +166,8 @@ def main():
         try:
             make_client().retrieve(CDS_DATASET, request, str(response))
         except Exception as exc:
-            raise SystemExit(f"CDS isteği başarısız: {str(exc).replace(key, '[masked]')}") from None
+            detail = cds_ayrinti(exc)
+            raise SystemExit(f"CDS isteği başarısız: {(str(exc) + detail).replace(key, '[masked]')}") from None
         export_year(response, cli.out, cli.year)
         shutil.move(response, cli.out / f"agera5_et0_turkiye_grid_{cli.year}.zip")
 

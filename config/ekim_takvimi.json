@@ -1,0 +1,117 @@
+{
+  "note": "Ekim ve hasat tarihleri yalnız okunan kaynaktan. Çukurova ve bakanlık satırları boş: bu çalışmada o günleri veren bir sayfa okunmadı. FAO-56 Tablo 11 ekim ayları config/kc_fao56.json içindedir; onlar Akdeniz ve benzeri bölge satırıdır, Türkiye bakanlık tarihi değildir. publish_enabled false.",
+  "checked": "2026-12-09",
+  "publish_enabled": false,
+  "satirlar": [
+    {
+      "urun": "Buğday",
+      "bolge": "Beyoba, Akhisar, Manisa",
+      "ekim": "01/03",
+      "hasat": "08/07",
+      "evre_gun": null,
+      "kaynak_ad": "Aydın-Kandemir, F. ve Yıldız, D. (2022). Tablo 4. International Journal of Agriculture, Environment and Food Sciences.",
+      "kaynak_adres": "https://dergipark.org.tr/en/download/article-file/2439757",
+      "erisim": "2026-12-09",
+      "not": "Makale, ekim tarihlerini Türkiye için USDA IPAD 2022 takviminden aldığını, hasadı CROPWAT'ın evre sürelerine göre hesapladığını yazar. Tablo 3'ün ay ızgarası PDF metninde dağılmış olduğu için alınmadı. Çukurova tarihi değildir."
+    },
+    {
+      "urun": "Mısır",
+      "bolge": "Beyoba, Akhisar, Manisa",
+      "ekim": "01/02",
+      "hasat": "28/10",
+      "evre_gun": null,
+      "kaynak_ad": "Aydın-Kandemir, F. ve Yıldız, D. (2022). Tablo 4.",
+      "kaynak_adres": "https://dergipark.org.tr/en/download/article-file/2439757",
+      "erisim": "2026-12-09",
+      "not": "Aynı makale, Tablo 4. Çukurova tarihi değildir."
+    },
+    {
+      "urun": "Pamuk",
+      "bolge": "Beyoba, Akhisar, Manisa",
+      "ekim": "15/03",
+      "hasat": "14/11",
+      "evre_gun": null,
+      "kaynak_ad": "Aydın-Kandemir, F. ve Yıldız, D. (2022). Tablo 4.",
+      "kaynak_adres": "https://dergipark.org.tr/en/download/article-file/2439757",
+      "erisim": "2026-12-09",
+      "not": "Aynı makale, Tablo 4. Çukurova tarihi değildir."
+    },
+    {
+      "urun": "Arpa",
+      "bolge": "Beyoba, Akhisar, Manisa",
+      "ekim": "01/10",
+      "hasat": "27/07",
+      "evre_gun": null,
+      "kaynak_ad": "Aydın-Kandemir, F. ve Yıldız, D. (2022). Tablo 4.",
+      "kaynak_adres": "https://dergipark.org.tr/en/download/article-file/2439757",
+      "erisim": "2026-12-09",
+      "not": "Aynı makale, Tablo 4. Çukurova tarihi değildir."
+    },
+    {
+      "urun": "Üzüm",
+      "bolge": "Beyoba, Akhisar, Manisa",
+      "ekim": "01/02",
+      "hasat": "31/01",
+      "evre_gun": null,
+      "kaynak_ad": "Aydın-Kandemir, F. ve Yıldız, D. (2022). Tablo 4.",
+      "kaynak_adres": "https://dergipark.org.tr/en/download/article-file/2439757",
+      "erisim": "2026-12-09",
+      "not": "Makale üzüm için Türkiye Tohumcular Birliği'ni anar; Tablo 4'teki gün CROPWAT çıktısıdır. Çukurova tarihi değildir."
+    },
+    {
+      "urun": "Buğday",
+      "bolge": "Çukurova",
+      "ekim": null,
+      "hasat": null,
+      "evre_gun": null,
+      "kaynak_ad": null,
+      "kaynak_adres": null,
+      "erisim": "2026-12-09",
+      "not": "Kanıt gerekli. Tarım ve Orman Bakanlığı veya TAGEM sayfasından okunmuş bir Çukurova ekim günü yok. Bakanlık alan adı robots.txt ile genel kullanıcı aracına kapalı olduğu için ek sayfa istenmedi."
+    },
+    {
+      "urun": "Arpa",
+      "bolge": "Çukurova",
+      "ekim": null,
+      "hasat": null,
+      "evre_gun": null,
+      "kaynak_ad": null,
+      "kaynak_adres": null,
+      "erisim": "2026-12-09",
+      "not": "Kanıt gerekli. Bakınız buğday satırı."
+    },
+    {
+      "urun": "Mısır",
+      "bolge": "Çukurova",
+      "ekim": null,
+      "hasat": null,
+      "evre_gun": null,
+      "kaynak_ad": null,
+      "kaynak_adres": null,
+      "erisim": "2026-12-09",
+      "not": "Kanıt gerekli. Bakınız buğday satırı."
+    },
+    {
+      "urun": "Pamuk",
+      "bolge": "Çukurova",
+      "ekim": null,
+      "hasat": null,
+      "evre_gun": null,
+      "kaynak_ad": null,
+      "kaynak_adres": null,
+      "erisim": "2026-12-09",
+      "not": "Kanıt gerekli. Bakınız buğday satırı."
+    },
+    {
+      "urun": "Narenciye",
+      "bolge": "Çukurova",
+      "ekim": null,
+      "hasat": null,
+      "evre_gun": null,
+      "kaynak_ad": null,
+      "kaynak_adres": null,
+      "erisim": "2026-12-09",
+      "not": "Kanıt gerekli. FAO ürün takvimi kataloğu (https://data.apps.fao.org/catalog/dataset/crop-calendar-by-country-crop-and-activity, CC BY 4.0) ülke satırını BigQuery görünümünden verir; bu çalışmada Türkiye satırları ayrılmadı, gün yazılmadı."
+    }
+  ]
+}

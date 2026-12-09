@@ -1,0 +1,164 @@
+{
+  "publish_enabled": false,
+  "weights": {
+    "ekonomi": 25,
+    "uyum": 20,
+    "kanit": 15,
+    "olgunluk": 10,
+    "cevre": 10,
+    "erisim": 10,
+    "yerli": 5,
+    "bakim": 5
+  },
+  "languages": ["tr", "en", "de", "fr", "es", "pt", "zh", "ja", "ko"],
+  "areas": [
+    "Hassas tarım",
+    "Yapay zekâ destekli tarım",
+    "Tarımsal robotlar",
+    "Uydu ve uzaktan algılama",
+    "Tarımsal görüntü işleme",
+    "Tarım dronları",
+    "Akıllı sulama",
+    "Toprak ve bitki sensörleri",
+    "IoT",
+    "Otonom traktörler",
+    "Otomatik hasat",
+    "Değişken oranlı gübreleme",
+    "Bitki hastalıklarının erken tespiti",
+    "Akıllı sera",
+    "Topraksız ve dikey tarım",
+    "Biyolojik mücadele",
+    "Yeni nesil gübreler",
+    "Tarımsal biyoteknoloji",
+    "Tohum ve bitki ıslahı",
+    "Tarımsal enerji",
+    "Agrivoltaik sistemler",
+    "Su geri kazanımı",
+    "Tarımsal atık değerlendirme",
+    "Robotik sağım",
+    "Akıllı yemleme",
+    "Hayvan takip sistemleri",
+    "Hayvancılıkta erken hastalık tespiti",
+    "Soğuk zincir ve depolama",
+    "Hasat sonrası kayıp azaltma",
+    "Tarımsal lojistik",
+    "Dijital tarım yönetimi",
+    "Tarımsal muhasebe ve maliyet",
+    "Ürün izlenebilirliği",
+    "Tarımsal erken uyarı",
+    "Düşük maliyetli açık kaynak donanım ve yazılım"
+  ],
+  "channels": ["arastirma", "proje", "yayin", "veri", "teknoloji_transferi"],
+  "turkey_tracks": [
+    "universite_prototipi",
+    "saha_denemesi",
+    "patent",
+    "ticarilesmemis_arastirma"
+  ],
+  "providers": [
+    {
+      "name": "OpenAlex",
+      "kind": "literatur",
+      "access": "genel_api",
+      "endpoint": "https://api.openalex.org/works",
+      "reason": "Üstveri CC0. Tam metin indirilmez. Ayrı keşif modülü kullanır.",
+      "publish": false
+    },
+    {
+      "name": "Crossref",
+      "kind": "literatur",
+      "access": "genel_api",
+      "endpoint": "https://api.crossref.org/works",
+      "reason": "Anahtarsız okuma. Kota veya robots engelinde durur.",
+      "publish": false
+    },
+    {
+      "name": "DOAJ",
+      "kind": "literatur",
+      "access": "genel_api",
+      "endpoint": "https://doaj.org/api/search/articles/",
+      "reason": "Açık erişim makale araması, salt okunur.",
+      "publish": false
+    },
+    {
+      "name": "Semantic Scholar",
+      "kind": "literatur",
+      "access": "genel_api",
+      "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+      "reason": "Anahtarsız düşük kota. 429 yanıtında durur.",
+      "publish": false
+    },
+    {
+      "name": "GitHub",
+      "kind": "acik_kaynak",
+      "access": "genel_api",
+      "endpoint": "https://api.github.com/search/repositories",
+      "reason": "Herkese açık depo araması. Lisans alanı boşsa bilinmiyor yazılır.",
+      "publish": false
+    },
+    {
+      "name": "Zenodo",
+      "kind": "acik_kaynak",
+      "access": "genel_api",
+      "endpoint": "https://zenodo.org/api/records",
+      "reason": "Yalnız okuma. Bu depodan Zenodo'ya kayıt gönderilmez.",
+      "publish": false
+    },
+    {
+      "name": "Google Patents",
+      "kind": "patent",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Anahtarsız kararlı API yok. Sayfa taraması yapılmaz.",
+      "publish": false
+    },
+    {
+      "name": "Espacenet",
+      "kind": "patent",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "OPS kayıt ve anahtar ister. Anahtar depoya konmaz.",
+      "publish": false
+    },
+    {
+      "name": "WIPO PATENTSCOPE",
+      "kind": "patent",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Kayıtlı hizmet. Anahtar depoya konmaz.",
+      "publish": false
+    },
+    {
+      "name": "TÜRKPATENT",
+      "kind": "patent",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Anahtarsız kararlı sorgu API'si bu turda doğrulanmadı.",
+      "publish": false
+    },
+    {
+      "name": "OSF",
+      "kind": "acik_kaynak",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Okuma koşulları bu turda robots ile birlikte doğrulanmadı.",
+      "publish": false
+    },
+    {
+      "name": "Open Hardware Repository",
+      "kind": "acik_kaynak",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Kararlı anahtarsız API bu turda doğrulanmadı.",
+      "publish": false
+    },
+    {
+      "name": "AGRIS",
+      "kind": "literatur",
+      "access": "kapali",
+      "endpoint": null,
+      "reason": "Kararlı anahtarsız API bu turda doğrulanmadı.",
+      "publish": false
+    }
+  ]
+}

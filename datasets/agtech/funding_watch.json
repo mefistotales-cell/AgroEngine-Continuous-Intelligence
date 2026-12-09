@@ -1,0 +1,36 @@
+{
+  "checked": "2026-12-09",
+  "note": "Program düzeyi defter. Açık çağrı numarası, kapanış, statü ve eş finansman bu turda çağrı metninden yeniden okunmadı.",
+  "calls": [
+    {
+      "program": "TÜBİTAK 1507",
+      "source": "https://tubitak.gov.tr/tr/destekler/destek/sanayi/ulusal-destek-programlari/cagri-1507-kobi-ar-ge-baslangic-destek-programi-2026-yili-2-cagrisi-acildi",
+      "eligibility": "bilinmiyor",
+      "needed": "KOBİ ve Ar-Ge niteliği, güncel kapanış"
+    },
+    {
+      "program": "TKDK IPARD",
+      "source": "https://www.tkdk.gov.tr/Ipard/BasvuruCagriRehberleri",
+      "eligibility": "bilinmiyor",
+      "needed": "101 ve 103 tedbirlerinde işletme ve işleme ayrımı"
+    },
+    {
+      "program": "KOSGEB Kapasite Geliştirme",
+      "source": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/Kapasite_Gelis%CC%A7tirme_Destek_Program%C4%B1_Bas%CC%A7vuru_K%C4%B1lavuzu_04.02.2026.pdf#page=9",
+      "eligibility": "bilinmiyor",
+      "needed": "Güncel program, faaliyet ve başvuru dönemi"
+    },
+    {
+      "program": "EIC",
+      "source": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf&prefLang=pl#page=178",
+      "eligibility": "bilinmiyor",
+      "needed": "Tüzel kişilik, TRL ve ülke koşulu"
+    },
+    {
+      "program": "Horizon Europe",
+      "source": "https://projects.research-and-innovation.ec.europa.eu/en/strategy/strategy-2020-2024/environment-and-climate/european-green-deal/green-deal-projects-support/green-deal-news-archive/news/funding-opportunities",
+      "eligibility": "bilinmiyor",
+      "needed": "Cluster 6 konu kodu ve konsorsiyum koşulu"
+    }
+  ]
+}

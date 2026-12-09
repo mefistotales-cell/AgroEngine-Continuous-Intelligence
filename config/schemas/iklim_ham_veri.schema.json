@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iklim_ham_veri.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "publish_enabled", "kaynaklar"],
+  "properties": {
+    "note": {"type": "string", "minLength": 20},
+    "publish_enabled": {"const": false},
+    "kaynaklar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chirps", "era5_land", "mgm", "meteostat"],
+      "properties": {
+        "chirps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ad", "donem", "bekleme_sn", "robots", "editor_karari", "yil_dosyasi", "lisans"],
+          "properties": {
+            "ad": {"type": "string", "minLength": 5},
+            "indirme_koku": {"type": "string", "pattern": "^https://"},
+            "tanitim_adresi": {"type": "string", "pattern": "^https://"},
+            "donem": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
+            "bekleme_sn": {"type": "number", "minimum": 1},
+            "robots": {"type": "string", "minLength": 20},
+            "editor_karari": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tarih", "metin"],
+              "properties": {
+                "tarih": {"type": "string", "minLength": 10},
+                "metin": {"type": "string", "minLength": 30}
+              }
+            },
+            "yil_dosyasi": {"type": "string", "pattern": "^https://.*\\{yil\\}"},
+            "urun_notu": {"type": "string", "minLength": 20},
+            "lisans": {"type": "string", "minLength": 10}
+          }
+        },
+        "era5_land": {"type": "object"},
+        "mgm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ad", "talep_durumu", "ham_yeniden_dagitim_izni", "editor_karari"],
+          "properties": {
+            "ad": {"type": "string"},
+            "talep_durumu": {"const": "talep aşamasında"},
+            "ham_yeniden_dagitim_izni": {"type": "boolean"},
+            "editor_karari": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tarih", "metin"],
+              "properties": {
+                "tarih": {"type": "string"},
+                "metin": {"type": "string", "minLength": 20}
+              }
+            }
+          }
+        },
+        "meteostat": {"type": "object"}
+      }
+    }
+  }
+}

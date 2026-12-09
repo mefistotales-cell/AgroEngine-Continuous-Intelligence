@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "name": "Sulamada yapay zekâ",
+    "region": "Tarsus, narenciye",
+    "finding": "Picassent’te damla sulama zamanlaması saha koşullarında değerlendirildi. Bu çalışma algoritmanın yerel takvimle karşılaştırılması için dayanak sağlar. Yapay zekânın ilave katkısı ayrıca sınanmalı.",
+    "design": "Üretici takvimi, sensör eşiği ve tahmin modeli aynı çeşit ve toprakta ayrı bloklarda denensin.",
+    "kpi": "m³/pazarlanabilir ton",
+    "economy": "Su ve pompa gideri farkı eksi sensör, veri ve bakım bedeli",
+    "risk": "Debimetre yokluğu ve sulama birliğinin sabit dağıtım saati",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0378377418308448"
+  },
+  {
+    "id": 2,
+    "name": "Düşük maliyetli nem sensörü",
+    "region": "Tarsus, açık tarla",
+    "finding": "Düşük maliyetli kapasitif sensörler için saha kalibrasyon yöntemleri karşılaştırıldı.",
+    "design": "Killi ve kumlu parsellerde aynı derinlikte gravimetrik referansla kör karşılaştırma yapılsın.",
+    "kpi": "hacimsel nem hatası ve kayıp ölçüm oranı",
+    "economy": "Önlenen gereksiz sulama gideri eksi kalibrasyon ve değişim",
+    "risk": "Tuzluluk, sensörler arası sapma ve kısa kablo ömrü",
+    "source": "https://www.mdpi.com/1424-8220/26/11/3291"
+  },
+  {
+    "id": 3,
+    "name": "Kamerayla yabancı ot tespiti",
+    "region": "Adana, sıra bitkileri",
+    "finding": "Sıra bitkilerinde görüntü bölütleme ile gerçek zamanlı yabancı ot haritalaması gösterildi.",
+    "design": "Farklı ışık saatlerinde kamera geçişleri uzman etiketleriyle eşleştirilsin; ürün kaybı ayrıca sayılsın.",
+    "kpi": "kaçırılan ot/m² ve yanlış işaretlenen ürün/m²",
+    "economy": "Önlenen tarla geçişi ve işçilik eksi görüntü işleme gideri",
+    "risk": "Gölge, örtüşen yaprak ve yeni ot türleri",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6308525/"
+  },
+  {
+    "id": 4,
+    "name": "Uydu destekli azot yönetimi",
+    "region": "Konya, buğday",
+    "finding": "Uydu çözünürlüğünün ve işletme büyüklüğünün değişken oranlı azotun ekonomisine etkisi incelendi.",
+    "design": "Sabit uygulamalı kontrol şeritleri ile uydu bölgeleri aynı parselde karşılaştırılsın.",
+    "kpi": "kg azot/pazarlanabilir ton",
+    "economy": "Gübre farkı ve kalite primi eksi harita ve uygulama bedeli",
+    "risk": "Bulut, küçük parsel ve dağıtıcı uyumsuzluğu",
+    "source": "https://www.research.unipd.it/retrieve/e14fb26f-ad7a-3de1-e053-1705fe0ac030/agronomy-11-02098-v2%20%283%29.pdf#page=15"
+  },
+  {
+    "id": 5,
+    "name": "Narenciye hasat teknolojisi",
+    "region": "Mersin, portakal",
+    "finding": "Endülüs’te iki taç sarsıcı; meyve koparma, ağaç hasarı ve kalite açısından denenmiş.",
+    "design": "Taze satış ve sanayi meyvesi ayrı izlenerek aynı olgunluktaki ağaçlar elle hasatla eşleştirilsin.",
+    "kpi": "sınıf I meyve kg/işçi-saat",
+    "economy": "İşçilik farkı eksi sınıf düşüşü, kira ve manevra gideri",
+    "risk": "Dar sıra, kabuk zedelenmesi ve sonraki sezon dal hasarı",
+    "source": "https://ishs.org/ishs-article/1065_237/"
+  },
+  {
+    "id": 6,
+    "name": "Robotik ara çapa",
+    "region": "Konya, şeker pancarı",
+    "finding": "Bir çalışma robot ile traktörün ekim ve ot alma operasyonlarını tarla performansı ve maliyet bakımından karşılaştırdı.",
+    "design": "Robot hizmeti kiralanıp traktörlü çapa ile aynı ot yoğunluğunda sınansın.",
+    "kpi": "başarıyla işlenen da/saat",
+    "economy": "Azalan işçilik ve yakıt eksi gözetmen ve duruş maliyeti",
+    "risk": "Sıra sonu manevrası ve servis bekleme süresi",
+    "source": "https://www.mdpi.com/2624-7402/5/1/299"
+  },
+  {
+    "id": 7,
+    "name": "Serada ısı perdesi yönetimi",
+    "region": "Antalya, domates",
+    "finding": "Topraksız domates serasında iki ısı perdesi yönetimi enerji, kalite ve verim bakımından incelendi.",
+    "design": "Benzer bölmelerde perde zamanlamasını karşılaştırıp dış hava ve nemi eşzamanlı kaydet.",
+    "kpi": "kWh/pazarlanabilir kg",
+    "economy": "Yakıt gideri farkı eksi motor bakımı ve kalite kaybı",
+    "risk": "Yoğuşma ve mantari hastalık baskısı",
+    "source": "https://ishs.org/ishs-article/952_10/"
+  },
+  {
+    "id": 8,
+    "name": "Güneş enerjili sulama",
+    "region": "Konya, şeker pancarı",
+    "finding": "Konya örneği saatlik güneş üretimi ile sulama ihtiyacını eşleştirerek şebekeli ve bağımsız pompayı karşılaştırdı.",
+    "design": "Pompa basma yüksekliği, saatlik debi ve çekişi ölç; mevcut sayaç geçmişiyle eşleştir.",
+    "kpi": "kWh/m³ ve toplam çekilen m³",
+    "economy": "Öz tüketilen elektrik değeri eksi bakım ve inverter değişim karşılığı",
+    "risk": "Enerji ucuzlayınca su çekiminin artması",
+    "source": "https://acikerisim.fsm.edu.tr/items/24e2acee-a544-4a78-9e94-6c7829e62abb"
+  },
+  {
+    "id": 9,
+    "name": "Agrivoltaik üretim",
+    "region": "Adana, açık tarla",
+    "finding": "Almanya APV-RESOLA denemesinde panel altı ve açık referans parseli karşılaştırıldı; sıcak-kurak yılda buğday toprağı daha nemliydi.",
+    "design": "Açık kontrol ve gölge şeritlerinde verim, ışık, nem ve makine geçişini izle.",
+    "kpi": "pazarlanabilir kg/da ve kWh/da",
+    "economy": "Elektrik geliri artı ürün marjı farkı eksi yapı ve işletme gideri",
+    "risk": "Gölge duyarlılığı, arazi izinleri ve bağlantı kapasitesi",
+    "source": "https://www.ise.fraunhofer.de/content/dam/ise/en/documents/publications/studies/APV-Guideline.pdf#page=33"
+  },
+  {
+    "id": 10,
+    "name": "Hasat sonrası kasa kaybı",
+    "region": "Mersin, domates",
+    "finding": "Etiyopya’da aynı araçta taşınan farklı dolulukta ahşap kasalar ile tekrar kullanılabilir kasalar karşılaştırıldı.",
+    "design": "Aynı parti ve araçta kasa konumlarını döndür; çıkışta ve halde tart.",
+    "kpi": "satılabilir kg/sevkiyat",
+    "economy": "Kurtarılan ürün marjı eksi yıkama, iade ve kayıp kasa gideri",
+    "risk": "Boş dönüş lojistiği ve yetersiz temizlik",
+    "source": "https://www.ilri.org/index.php/knowledge/publications/reusable-plastic-crates-vs-wooden-crates-comparing-microbial-contamination"
+  },
+  {
+    "id": 11,
+    "name": "Budama artıklarının değerlendirilmesi",
+    "region": "Balıkesir, zeytin",
+    "finding": "Güney Marmara çalışması zeytin çeşitlerinde budama artığı katsayılarını araştırdı. Toplanabilir miktar saha erişimine bağlı.",
+    "design": "Yaş ve kuru ağırlığı, toplama mesafesi ve alıcı teklifini aynı partiye bağla.",
+    "kpi": "teslim kuru ton başına net TL",
+    "economy": "Teslim satış geliri eksi toplama, kurutma, taşıma ve depolama",
+    "risk": "Yüksek nem, dağınık parseller ve toprağın örtü ihtiyacı",
+    "source": "https://dogadergi.ksu.edu.tr/en/pub/article/690022"
+  },
+  {
+    "id": 12,
+    "name": "Görüntüyle bitki hastalığı erken uyarısı",
+    "region": "Mersin, sera domatesi",
+    "finding": "Laboratuvar görüntüleri ile karmaşık saha görüntülerinde model aktarımı sınandı. Belirti öncesi tespit ayrıca kanıt gerektirir.",
+    "design": "Modeli farklı işletmede ve sezonda uzman tanısıyla kör test et; şüpheli vakayı uzmana aktar.",
+    "kpi": "doğrulanmış vakada duyarlılık ve yanlış alarm/hafta",
+    "economy": "Azalan kontrol işçiliği eksi uzman doğrulama ve kaçırılan vaka maliyeti",
+    "risk": "Telefon kamerası, ışık ve besin eksikliğiyle karışma",
+    "source": "https://www.mdpi.com/2079-9292/14/17/3410"
+  },
+  {
+    "id": 13,
+    "name": "Akıllı yemleme",
+    "region": "Konya, süt sığırı",
+    "finding": "Derleme hassas yemlemenin ekonomik ve çevresel sonuçlarını süt geliri ve yem maliyetiyle birlikte ele alır.",
+    "design": "Benzer laktasyon gruplarında besleme uzmanı gözetiminde yem dağıtımı ve artıkları tart.",
+    "kpi": "yem gideri/kg düzeltilmiş süt",
+    "economy": "Süt geliri eksi yem giderindeki değişimden tartım ve yazılım bedelini çıkar",
+    "risk": "Kuru madde değişimi ve grup seçimi yanlılığı",
+    "source": "https://www.mdpi.com/2077-0472/13/5/1032"
+  },
+  {
+    "id": 14,
+    "name": "Robotik sağım ekonomisi",
+    "region": "İzmir, süt sığırı",
+    "finding": "Meraya dayalı bir karşılaştırmada 14 robotlu çiftlikte 130–360 inek vardı. Genel kârlılık göstergelerinde sistemler arası anlamlı fark bulunmadı.",
+    "design": "Robot kullanan ve konvansiyonel çiftlikleri sürü büyüklüğü, süt fiyatı ve işçilikle eşleştir.",
+    "kpi": "TL/kg süt ve sağım saati/baş",
+    "economy": "İşçilik farkı artı süt marjı eksi servis, elektrik ve sarf",
+    "risk": "Kapasite altında kullanım ve uzun servis kesintisi",
+    "source": "https://www.journalofdairyscience.org/article/S0022-0302%2820%2930484-7/fulltext"
+  },
+  {
+    "id": 15,
+    "name": "Süt sığırında sıcaklık stresi",
+    "region": "Adana, süt sığırı",
+    "finding": "Padova’daki çiftlik gözlemlerinde fan yanında duşlama kullananlarda daha yüksek süt verimi bildirildi; çiftlikler arası fark nedenselliği sınırlar.",
+    "design": "Ahır içi THI ve su tüketimini kaydet; benzer laktasyon grubuyla sıcak günlerde karşılaştır.",
+    "kpi": "sıcak gün başına süt kaybı/inek",
+    "economy": "Korunan süt marjı eksi su, elektrik ve bakım",
+    "risk": "Yüksek nem, drenaj ve su kıtlığı",
+    "source": "https://www.tandfonline.com/doi/pdf/10.4081/ijas.2005.3s.132#page=2"
+  },
+  {
+    "id": 16,
+    "name": "Ortak makine havuzu",
+    "region": "Çukurova, tarla kooperatifi",
+    "finding": "İsveç’te altı işletmenin ortak kullanım örneğinde toplam maliyet yaklaşık %15, yatırım ihtiyacı %50 daha düşük hesaplandı; çalışma gecikme maliyetindeki değişkenliği de gösterdi.",
+    "design": "Rezervasyon ve taşıma sürelerini ortak kullanım öncesiyle aynı çalışma penceresinde karşılaştır.",
+    "kpi": "zamanında işlenen da ve TL/da",
+    "economy": "Kaçınılan sabit gider eksi nakliye, gecikme ve koordinasyon",
+    "risk": "Eşzamanlı talep ve arıza sorumluluğu",
+    "source": "https://research.slu.se/en/publications/machine-cooperation-a-case-study-in-sweden/"
+  },
+  {
+    "id": 17,
+    "name": "Açık kaynak sulama otomasyonu",
+    "region": "Tarsus, bahçe",
+    "finding": "Open_Irr tasarımı toprak su potansiyeliyle tek ünite veya radyo bağlantılı yönetimi tarif ediyor.",
+    "design": "Tek vana bölgesinde kontrol kaydı ve manuel geri dönüşü dene; lisans ile parça listesini sürüme bağla.",
+    "kpi": "kaçırılan sulama ve yıllık servis saati",
+    "economy": "Önlenen ziyaret ve pompa gideri eksi pil, muhafaza ve servis",
+    "risk": "Radyo kapsaması ve yedek parça bulunabilirliği",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10430591/"
+  },
+  {
+    "id": 18,
+    "name": "Soğuk depo izleme",
+    "region": "Mersin, yaş meyve deposu",
+    "finding": "Pusa Farm Sun Fridge örneğinde sıcaklık ve bağıl nem kaydı sınandı.",
+    "design": "Kapı, raf ve dönüş havasında referans kaydedici ile sensör yerleşimini karşılaştır.",
+    "kpi": "sınır dışı derece-saat ve satılabilir kg",
+    "economy": "Önlenen parti kaybı eksi kalibrasyon ve bağlantı gideri",
+    "risk": "Tek noktanın tüm odayı temsil etmemesi",
+    "source": "https://pub.isae.in/index.php/jae/article/view/1545"
+  },
+  {
+    "id": 19,
+    "name": "Zirai don uyarısı",
+    "region": "Niğde Darboğaz, kiraz",
+    "finding": "PEACH çalışması bahçeye dağıtılmış düşük güçlü ticari sensörlerle don olayını öngörmeyi araştırdı.",
+    "design": "Üst ve alt kotta tomurcuk hizasında ölçüm yap; tahmini bağımsız olay kaydıyla eşleştir.",
+    "kpi": "uyarı ön süresi, kaçırılan olay ve yanlış alarm",
+    "economy": "Önlenen ürün kaybı eksi yanlış alarm müdahalesi ve haberleşme",
+    "risk": "Soğuk hava birikmesi, bağlantı kesintisi ve çiçek evresi",
+    "source": "https://publications.eai.eu/index.php/IoT/article/view/727"
+  },
+  {
+    "id": 20,
+    "name": "Dijital maliyet yönetimi",
+    "region": "Tarsus, karma işletme",
+    "finding": "Avrupa çiftliklerinde dijital olgunluk çalışması yazılım lisansı ve teknoloji yatırım bileşenlerini inceliyor.",
+    "design": "Parsel bazlı masrafları fatura, stok ve hasat tartımıyla ay sonunda mutabık kıl.",
+    "kpi": "eşleşmeyen gider oranı ve kapanış saati",
+    "economy": "Azalan kayıt işçiliği ve mutabakat farkı eksi abonelik ve eğitim",
+    "risk": "Çift kayıt, çevrimdışı erişim ve stok birimi dönüşümü",
+    "source": "https://www.mdpi.com/2077-0472/16/14/1565/pdf?version=1784716664#page=21"
+  }
+]
