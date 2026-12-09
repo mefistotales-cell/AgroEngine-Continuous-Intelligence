@@ -66,6 +66,24 @@ def stamp_hours(ts, now):
     return (now - datetime.strptime(ts, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600
 
 
+def github_alarm(gh):
+    """Bekçinin gecikme dediği işlerden uyarı gerektirenler (app/schedule_limits.py GITHUB_ALARM_H).
+
+    Bekçi bu bakışta işi başlattıysa ve yaş uyarı eşiğinin altındaysa olağan düzendir, uyarı yoktur.
+    Başlatılmadıysa (anahtar yok, hata, ya da önceki tetikleme hâlâ işe yaramadı) ya da yaş eşiği aştıysa uyarı.
+    """
+    if gh.get("status") != "gecikme":
+        return []
+    kicked = set(gh.get("kicked") or [])
+    out = []
+    for name in gh.get("stale", []):
+        age = ((gh.get("workflows") or {}).get(name) or {}).get("age_h")
+        limit = _limits.GITHUB_ALARM_H.get(name)
+        if name not in kicked or age is None or limit is None or age >= limit:
+            out.append(name)
+    return out
+
+
 def server_problems(status, now):
     """Sunucu: son çalışma çok eskiyse, paket okunamıyorsa ya da son iki çalışma 'degraded' ise sorun."""
     if not status:
@@ -77,8 +95,9 @@ def server_problems(status, now):
     if latest.get("ts") and stamp_hours(latest["ts"], now) > MAX_SERVER_SILENCE_H:
         out.append(f"Sunucu {stamp_hours(latest['ts'], now):.0f} saattir çalışma bildirmedi (beklenen en çok {MAX_SERVER_SILENCE_H} saat).")
     gh = status.get("github_schedule") or {}
-    if gh.get("status") == "gecikme":
-        detail = ", ".join(f"{n} ({(gh.get('workflows') or {}).get(n, {}).get('age_h') or '?'} saat)" for n in gh.get("stale", []))
+    alarm = github_alarm(gh)
+    if alarm:
+        detail = ", ".join(f"{n} ({(gh.get('workflows') or {}).get(n, {}).get('age_h') or '?'} saat)" for n in alarm)
         kick = (f"Sunucu tetikledi: {', '.join(gh['kicked'])}." if gh.get("kicked")
                 else f"Tetikleme: {gh['kick']}." if gh.get("kick") else "")
         out.append(f"GitHub işleri gecikiyor (sunucu bekçisi, {gh.get('checked_at')}): {detail}. {kick} "

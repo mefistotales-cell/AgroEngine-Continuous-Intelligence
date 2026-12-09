@@ -92,3 +92,41 @@ def test_server_problems():
     err = dict(ok, github_schedule={"status": "ok", "kick_errors": {"Server sync": "HTTPError: 401"}})
     assert "başlatamadı" in " ".join(health.server_problems(err, now)) and "401" in " ".join(health.server_problems(err, now))
     assert health.server_problems(dict(ok, github_schedule={"status": "bilinmiyor"}), now) == []
+
+
+def _watch(name, age, kicked=True):
+    return {"status": "gecikme", "stale": [name], "checked_at": "20261209T074305Z",
+            "workflows": {name: {"age_h": age}}, **({"kicked": [name]} if kicked else {})}
+
+
+def test_github_alarm_limits():
+    import app.schedule_limits as limits
+    assert limits.GITHUB_ALARM_H == {"Source intake and category validation": 5, "Server sync": 3, "Health check": 3}
+    # Tetikleme eşikleri değişmez (#224, editör onayı).
+    assert limits.GITHUB_LIMITS_H == {"Source intake and category validation": 5, "Server sync": 1.5, "Health check": 2}
+
+
+def test_kicked_and_under_alarm_limit_is_not_a_problem():
+    """#223 (9 Aralık 10.17Z): bekçi eşitlemeyi 2,5 sa'te başlattı; olağan düzen, uyarı açılmaz."""
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 9, 10, 17, tzinfo=timezone.utc)
+    ok = {"synced_at": "20261209T102100Z", "latest_run": {"ts": "20261209T091700Z", "status": "ok"}, "recent_statuses": ["ok"]}
+    assert health.github_alarm(_watch("Server sync", 2.5)) == []
+    assert health.server_problems(dict(ok, github_schedule=_watch("Server sync", 2.5)), now) == []
+    assert health.github_alarm(_watch("Health check", 2.9)) == []
+
+
+def test_alarm_at_or_over_limit_even_if_kicked():
+    assert health.github_alarm(_watch("Server sync", 3.0)) == ["Server sync"]
+    assert health.github_alarm(_watch("Health check", 3.4)) == ["Health check"]
+    # 9 Aralık 10.41Z bakışı: kaynak okuma 5,7 sa (eşik 5), tetiklendi; davranış değişmez, uyarı açılır.
+    assert health.github_alarm(_watch("Source intake and category validation", 5.7)) == ["Source intake and category validation"]
+
+
+def test_alarm_when_not_kicked():
+    """Tetiklenmediyse (anahtar yok, hata ya da 2 saatlik pencere: önceki tetikleme işe yaramadı) yaştan bağımsız uyarı."""
+    assert health.github_alarm(_watch("Server sync", 1.6, kicked=False)) == ["Server sync"]
+    gh = dict(_watch("Server sync", 1.6, kicked=False), kick_errors={"Server sync": "HTTPError: 401"})
+    assert health.github_alarm(gh) == ["Server sync"]
+    assert health.github_alarm({"status": "ok"}) == [] and health.github_alarm({}) == []
+    assert health.github_alarm(dict(_watch("Server sync", None), kicked=["Server sync"])) == ["Server sync"]

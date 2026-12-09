@@ -26,7 +26,7 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
 - Sistem sağlığı: son sunucu çalışması 9 saatten eskiyse, paket 6 saattir okunamıyorsa ya da son iki çalışma `degraded` ise "Sistem sağlığı" issue'su açılır.
 
 ## GitHub zamanlayıcı bekçisi (`app/github_watch.py`)
-7–8 Aralık 2026'da GitHub'ın zamanlanmış işleri saatlerce başlamadı; sağlık kontrolü de zamanlanmış olduğu için bunu fark edemedi. Eşikler `app/schedule_limits.py` içindedir. Yaş eşiğe **eşitse** gecikmedir (`>=`): bekçi saatte bir baktığı için eşitliği kaçırmak tetiklemeyi bir sonraki saate bırakır.
+7–8 Aralık 2026'da GitHub'ın zamanlanmış işleri saatlerce başlamadı; sağlık kontrolü de zamanlanmış olduğu için bunu fark edemedi. Eşikler `app/schedule_limits.py` içindedir. Yaş eşiğe **eşitse** gecikmedir (`>=`): bekçi saatte bir baktığı için eşitliği kaçırmak tetiklemeyi bir sonraki saate bırakır. Tetikleme eşiği ile sağlık uyarısı eşiği ayrıdır (`GITHUB_LIMITS_H` / `GITHUB_ALARM_H`): GitHub zamanlayıcısı işlerin çoğunu atladığından (8–9 Aralık 2026'da 13 eşitlemenin 2'si zamanlayıcıdan) bekçinin başlattığı iş olağan düzendir ve uyarı açmaz; iş başlatılamadıysa ya da yaş uyarı eşiğine ulaştıysa uyarı açılır.
 
 | İş akışı | Eşik | Zamanlayıcı |
 |---|---|---|
