@@ -67,7 +67,21 @@ Kanal: Bakanlığın bilgi edinme birimi ya da CİMER. Kanalı editör seçer.
 
 ## Gönderime hazır metinler ve önerilen sıra (9 Aralık 2026)
 
-Dört ayrı taslak `docs/bilgi_edinme/` altında. Her birinin başvuru metni CİMER alanına aynen yapıştırılacak biçimde yazıldı. Hepsi 3.000 karakterin altında: Bakanlık 1.489, Adana 1.177, Mersin 1.176, Hatay 1.180. Test: `tests/test_bilgi_edinme_metinleri.py`. Ek yok; kişisel bilgiler CİMER formunun kendi alanlarına girilir. **Hiçbiri gönderilmedi.**
+Dört ayrı taslak `docs/bilgi_edinme/` altında. Her birinin başvuru metni CİMER alanına aynen yapıştırılacak biçimde yazıldı. Ek yok; kişisel bilgiler CİMER formunun kendi alanlarına girilir. **Hiçbiri gönderilmedi.**
+
+**Kanun atfı** (4982; Kanun metni, Rekabet Kurumu kopyası: https://rekabet.gov.tr/Dosya/bilgi-edinme-hakki-kanunu.pdf):
+- md. 10: erişim ve erişim maliyeti kadar ücret;
+- md. 11: 15 ve 30 iş günlük süreler; ücret bildirilince sürenin durması ve 15 iş günü içinde ödenmezse talepten vazgeçilmiş sayılma.
+
+**CİMER kurallarının doğrulama durumu** (talimat: doğrulanmadan esas alınmaz; cimer.gov.tr 9 Aralık'ta bu çalışmadan açılamadı):
+
+| Kural | Durum | Kaynak |
+|---|---|---|
+| Günde bir başvuru | CİMER'in kendi SSS metni; bir kamu kurumu sitesindeki kopyadan okundu | https://karesi.meb.gov.tr/meb_iys_dosyalar/2024_05/15165226_cumhurbaskanligiiletisimmerkezisikcasorulansorular.pdf (madde 13) |
+| 3.000 karakter | **Doğrulanmadı.** Yalnız e-Devlet yardım ekranını aktaran bir haber | — |
+| Ek yalnız görsel, PDF yok | **Doğrulanmadı.** Yalnız bir hukuk bürosu rehberi; resmî SSS yalnız "dosya, ekran görüntüsü veya fotoğraf" diyor | — |
+
+Metinler doğrulanmamış kurallara dayanmaz: yine de 3.000 karakterin altında tutuldu (Bakanlık 1.548, Adana 1.236, Mersin 1.235, Hatay 1.239) ve ek gerektirmez. Gönderimden önce editör sınırları CİMER ekranında görür.
 
 CİMER'de günde tek başvuru yapılabildiği için önerilen sıra:
 

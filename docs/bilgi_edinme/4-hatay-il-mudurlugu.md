@@ -4,8 +4,8 @@ Durum: **taslak, gönderilmedi.** Gönderim yalnız editörün açık onayıyla.
 
 - **Kurum (CİMER'de seçilecek):** T.C. Hatay Valiliği İl Tarım ve Orman Müdürlüğü
 - **Başvuru türü:** Bilgi edinme
-- **Başvuru metni:** 1180 karakter (CİMER sınırı 3.000; test `tests/test_bilgi_edinme_metinleri.py` denetler)
-- **Ek:** yok. Ek gerekirse yalnız görsel (JPEG/PNG); PDF eklenemez.
+- **Başvuru metni:** 1239 karakter (3.000 altında tutuldu; sınır resmî kaynaktan doğrulanmadı, gönderimden önce CİMER ekranında kontrol edilmeli)
+- **Ek:** yok. Ek dosya kuralı (yalnız görsel mi, PDF kabul ediliyor mu) resmî kaynaktan doğrulanmadı; bu metin ek gerektirmez.
 - **Kişisel bilgiler** (ad, T.C. kimlik no, adres, e-posta) CİMER formunun kendi alanlarına girilir, metne yazılmaz.
 - Ürün sırası TÜİK MEDAS 2024 il üretim miktarından (ton) çıkarıldı, kapsamdaki 23 üründen en büyük altısı (`datasets/official/medas_il.csv.gz`).
 
@@ -18,5 +18,5 @@ Durum: **taslak, gönderilmedi.** Gönderim yalnız editörün açık onayıyla.
 
 Bu çizelgeler Müdürlüğünüzde bulunmuyorsa, hangi birimde tutulduğu bilgisinin verilmesini rica ederim.
 
-Talebim yeni bir çalışma, derleme veya analiz gerektirmemekte olup yalnızca mevcut belgelerin paylaşılmasına ilişkindir. Kişisel veri içeren alanlar (üretici adı, T.C. kimlik numarası vb.) varsa karartılarak verilmesini kabul ederim. Belgelerin bir kısmı verilemiyorsa verilebilen kısmın verilmesini, verilemeyen kısım için gerekçenin bildirilmesini rica ederim. Erişim için 4982 sayılı Kanun'un 11. maddesi uyarınca bir ücret gerekiyorsa tutarın önceden bildirilmesini rica ederim. Cevabın elektronik ortamda (e-posta ya da CİMER üzerinden) verilmesini talep ederim.
+Talebim yeni bir çalışma, derleme veya analiz gerektirmemekte olup yalnızca mevcut belgelerin paylaşılmasına ilişkindir. Kişisel veri içeren alanlar (üretici adı, T.C. kimlik numarası vb.) varsa karartılarak verilmesini kabul ederim. Belgelerin bir kısmı verilemiyorsa verilebilen kısmın verilmesini, verilemeyen kısım için gerekçenin bildirilmesini rica ederim. Erişim için 4982 sayılı Kanun'un 10. maddesi uyarınca bir ücret gerekiyorsa tutarın önceden bildirilmesini, cevabın aynı Kanun'un 11. maddesindeki sürede verilmesini rica ederim. Cevabın elektronik ortamda (e-posta ya da CİMER üzerinden) verilmesini talep ederim.
 <!-- METIN-SONU -->

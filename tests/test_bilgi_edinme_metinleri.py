@@ -22,10 +22,11 @@ def test_four_institutions():
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
 def test_cimer_rules(path):
     text = body(path)
-    assert len(text) <= 3000  # CİMER başvuru alanı sınırı
-    assert "4982" in text and "11. maddesi" in text  # ücret: md. 11
-    assert not re.search(r"md\.\s*10|10\. madde", text)
+    assert len(text) <= 3000  # bildirilen CİMER sınırının altında (sınır resmî kaynaktan doğrulanmadı)
+    assert "4982" in text
+    assert "10. maddesi uyarınca bir ücret" in text  # ücret ve erişim maliyeti: md. 10
+    assert "11. maddesindeki sürede" in text  # cevap süresi: md. 11
     assert "mevcut hâliyle" in text  # md. 7: ayrı çalışma istenmez
     assert not re.search(r"T\.C\. Kimlik No:|\[editör doldurur\]", text)  # kişisel bilgi formun alanlarında
     head = path.read_text(encoding="utf-8")
-    assert "gönderilmedi" in head and "PDF eklenemez" in head
+    assert "gönderilmedi" in head and "doğrulanmadı" in head
