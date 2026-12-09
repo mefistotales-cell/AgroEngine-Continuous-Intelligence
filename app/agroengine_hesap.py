@@ -5,12 +5,12 @@ Kurallar:
 - Her fiyat, miktar ve dönüşüm kaynağını (adres, yayıncı, tarih) ve belgeden birebir alıntıyı taşır.
 - Eşleşme: anahtar (`mazot:lt`), birim, bölge ve yıl uyuşmalı. Tek izinli yerleşik dönüşümler: ton→kg, kuruş→TL, hektar→dekar.
   Kaynaklı dönüşümler `config/agroengine_donusumler.json` içindedir: gübre besin yüzdeleri (saf besin ↔ ticari gübre), gün→saat, Tarım-GFE yıllık değişimleri.
-- Fiyat yılı miktarın dönemi dışındaysa Tarım-GFE değişimiyle "endekslenmiş" değere çevrilir (alt endeks varsa o, yoksa genel); özgün fiyat ve tarih korunur.
+- Fiyat yılı miktarın dönemi dışındaysa, YALNIZ endeksleme açıkça açılırsa (indexing=True / --index), Tarım-GFE değişimiyle "tahmin (endekslenmiş)" değere çevrilir (alt endeks varsa o, yoksa genel); özgün fiyat ve tarih korunur.
   Endeks yoksa bileşen eksik sayılır.
 - Aynı anahtarda birden çok aday fiyat sessizce seçilmez: aralık (düşük-yüksek) olarak raporlanır.
 - Hesap hiçbir zaman hata fırlatmaz: eksik/geçersiz girdi, birim uyuşmazlığı, boş yapılandırma ya da sıfıra bölme durumunda bileşen
   için açık bir neden (`gaps`) yazılır. Eksik bileşen varsa tam toplam yoktur; eşleşen bileşenlerin kısmi toplamı ayrı verilir.
-- Sonuç "AgroEngine hesabı (resmî değil)" etiketlidir, resmî ve ara kaynak değerlerinden ayrıdır, "maliyet verisi olan il" kapsamına SAYILMAZ.
+- Sonuç "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" etiketlidir, resmî ve ara kaynak değerlerinden ayrıdır, "maliyet verisi olan il" kapsamına SAYILMAZ.
 
 Kullanım:
     python -m app.agroengine_hesap check
@@ -28,9 +28,15 @@ PATH = CONFIG / "agroengine_hesap.json"
 PRICES_PATH = CONFIG / "agroengine_girdi_fiyatlari.json"
 CONV_PATH = CONFIG / "agroengine_donusumler.json"
 CROPS_PATH = CONFIG / "agrovoc_concepts.json"
-LABEL = "AgroEngine hesabı (resmî değil)"
+LABEL = "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)"
+FORMULA = "dekar başına maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı); bileşenler: gübre, mazot, ilaç, tohum, işçilik, sulama, kira"
+INDEXED_LABEL = "türetilmiş / tahmin"  # endeksli fiyat ve hesaplanan (türetilmiş) maliyet: kaynaklı değer değildir
+DERIVED_LABEL = "türetilmiş / tahmin"
+# Editör kararı 2026-12-09: AgroEngine hesabı yalnız iç analizdir; Tarım-GFE endekslemesi varsayılan olarak KAPALIDIR (açıkça istenmedikçe).
+INDEXING_DEFAULT = False
 COUNTS_TOWARD_PROVINCE_COVERAGE = False
 IMPLICIT_RENT_ID = "kira:1-dekar"
+IMPLICIT_PREFIX = "bedel:1-dekar:"
 COMPONENTS = ("gübre", "mazot", "ilaç", "tohum", "işçilik", "sulama", "kira")
 HA_PER_DA = 10  # 1 hektar = 10 dekar (tanım)
 
@@ -140,7 +146,7 @@ def _norm_price(p, sources, issues):
         issues.append({"price_id": pid, "reason": "fiyat kaynaksız ya da alıntısız"})
         return None
     return {"id": pid, "component": p["component"], "key": p["key"], "per": per, "low": v * f, "high": v * f, "year": p["year"], "region": p["region"],
-            "date": p.get("date"), "ids": [pid], "labels": [], "adjusted": False, "orig": None, "notes": [], "item": p.get("item")}
+            "date": p.get("date"), "ids": [pid], "labels": [], "adjusted": False, "orig": None, "notes": [], "item": p.get("item"), "crop": p.get("crop")}
 
 
 def _derive_nutrients(prices, conv, issues):
@@ -189,7 +195,8 @@ def _derive_nutrients(prices, conv, issues):
 def _nutrient(key, comp, yr, region, low, high, pairs, note):
     ids = [p["id"] for p, _ in pairs]
     return {"id": f"türetilmiş:{key}:{yr}:{region}:{'+'.join(ids)}", "component": comp, "key": key, "per": "kg saf besin", "low": low, "high": high, "year": yr,
-            "region": region, "date": pairs[0][0].get("date"), "ids": ids, "labels": ["dönüştürülmüş"], "adjusted": False, "orig": None,
+            "region": region, "date": pairs[0][0].get("date"), "ids": ids, "labels": [DERIVED_LABEL], "adjusted": False,
+            "orig": {"kind": "kaynaklı ticari gübre fiyatı", "prices": [{"id": p["id"], "year": p["year"], "date": p.get("date"), "low": p["low"], "high": p["high"], "per": p["per"]} for p, _ in pairs]},
             "notes": [note + "; besin yüzdesi kaynağı: " + ", ".join(f"{f.get('id')}={f.get('value_text')} ({f.get('source')})" for _, f in pairs)], "item": note}
 
 
@@ -223,6 +230,42 @@ def _index_ratio(group, y0, y1, conv):
     return None, f"Tarım-GFE değişimi yok ({y0}→{y1})"
 
 
+def _direct_dekar_keys(conv):
+    """Kaynaklı dekar bedeli (TL/da) olarak kullanılan fiyat anahtarları: yapılandırmadan (ürüne özel kod yok)."""
+    d = conv.get("direct_dekar_bedeli") if isinstance(conv, dict) else None
+    keys = d.get("price_keys") if isinstance(d, dict) else None
+    return [k for k in keys if isinstance(k, str)] if isinstance(keys, list) else []
+
+
+def _crop_names(crop):
+    """Ürün adı ve anahtarı (ör. pamuk ↔ cotton): config/agrovoc_concepts.json ve official_tables PRODUCTS eşlemesinden; kodda sabit liste yok."""
+    names = {crop}
+    concepts = _read(CROPS_PATH, {}).get("concepts", {})
+    try:
+        from app.official_tables import PRODUCTS
+    except Exception:  # noqa: BLE001
+        PRODUCTS = {}
+    pairs = list(PRODUCTS.items()) if isinstance(PRODUCTS, dict) else []
+    for key, c in (concepts.items() if isinstance(concepts, dict) else []):
+        lab = ((c or {}).get("labels") or {}) if isinstance(c, dict) else {}
+        pref = [(lab.get(l) or {}).get("pref") for l in ("tr", "en") if isinstance(lab.get(l), dict)]
+        if key in names or any(x in names for x in pref if x):
+            names |= {key} | {x for x in pref if x}
+    for _ in range(2):
+        for tr, key in pairs:
+            if tr in names or key in names:
+                names |= {tr, key}
+        for key in concepts:
+            if key in names:
+                names.add(key)
+    return names
+
+
+def _crop_ok_price(p, crop):
+    """Fiyat kaydında `crop` yazılıysa yalnız o ürüne uygulanır (ürün adı ya da anahtarı)."""
+    return not p.get("crop") or p.get("crop") in _crop_names(crop)
+
+
 def _implicit_rent_quantity():
     return {"id": IMPLICIT_RENT_ID, "source": None, "component": "kira", "key": "kira:tarla", "value": 1.0, "value_text": "1", "unit": "da/da",
             "period": None, "quote": "1 dekar (tanım)", "item": "1 dekar arazi"}
@@ -237,7 +280,7 @@ def _price_keys(q, conv):
     return keys
 
 
-def _match(p, q, qpd, province, conv):
+def _match(p, q, qpd, province, conv, indexing=False):
     """(eşleşme_dict, None) ya da (None, neden). qpd = (dekar başına değer, birim)."""
     if p["key"] not in _price_keys(q, conv):
         return None, "anahtar"
@@ -252,42 +295,95 @@ def _match(p, q, qpd, province, conv):
             return None, f"bölge uyumsuz ({p['region']} ≠ {province})"
     low, high, labels, adjusted, orig = p["low"] * fac[0], p["high"] * fac[0], list(p["labels"]), p["adjusted"], p["orig"]
     year = p["year"]
-    if q["id"] != IMPLICIT_RENT_ID:
+    if q["id"] != IMPLICIT_RENT_ID and not str(q["id"]).startswith(IMPLICIT_PREFIX):
         qy = years(q.get("period"))
         if not qy:
             return None, "miktarın dönemi belirsiz"
         if year not in qy:
+            if indexing is not True:
+                return None, f"dönem uyuşmuyor (miktar {q.get('period')}, fiyat {year}); endeksleme kapalı (varsayılan), sonuç değer olarak kullanılmaz"
             target = min(qy, key=lambda y: abs(y - year))
             ratio, why = _index_ratio(conv.get("component_index_group", {}).get(p["component"], "genel"), year, target, conv)
             if ratio is None:
                 return None, f"dönem uyuşmuyor (miktar {q.get('period')}, fiyat {year}) ve {why}"
             orig = {"year": year, "date": p["date"], "low": low, "high": high}
             low, high, adjusted = low * ratio, high * ratio, True
-            labels.append("endekslenmiş")
+            labels.append(INDEXED_LABEL)
             notes.append(f"{why}: {year}→{target}, ×{ratio:.4f}; özgün fiyat yılı {year}, tarih {p['date']}")
             year = target
     return {"price_ids": p["ids"], "price_id": p["id"], "year": year, "region": p["region"], "date": p["date"], "low": low, "high": high,
             "labels": labels, "adjusted": adjusted, "orig": orig, "notes": notes}, None
 
 
+def _suffix(n):
+    return {1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si"}.get(n, "i")
+
+
+_PLAIN = (
+    ("kullanım miktarı kaynağı yok", "kullanım miktarı kaynağı bulunamadı"),
+    ("kaynaklı fiyat yok", "kaynaklı fiyat bulunamadı"),
+    ("miktarın dönemi belirsiz", "miktarın dönemi belgede yok"),
+    ("birim uyumsuz", "birimler uyuşmuyor"),
+    ("bölge uyumsuz", "fiyat başka bir ile ait"),
+    ("endeksleme kapalı", "fiyat yılı ile miktar yılı farklı ve endeksleme kapalı (varsayılan)"),
+    ("Tarım-GFE değişimi yok", "aradaki yıllar için endeks yok"),
+    ("miktar kaynaksız", "miktarın kaynağı ya da alıntısı eksik"),
+    ("miktar geçersiz", "miktar değeri ya da birimi geçersiz"),
+    ("il ya da ürün belirtilmedi", "il ya da ürün belirtilmedi"),
+)
+
+
+def _plain(component, reasons):
+    """Eksik kalem için düz Türkçe açıklama: 'İlaç: kaynaklı fiyat bulunamadı'."""
+    name = str(component or "?")
+    name = {"i": "İ", "ı": "I"}.get(name[:1], name[:1].upper()) + name[1:]
+    out = []
+    for r in (reasons if isinstance(reasons, list) else [reasons]):
+        txt = str(r)
+        hit = next((plain for key, plain in _PLAIN if key in txt), None)
+        if hit is None:
+            hit = txt.split(": ", 1)[-1]
+        if "bölge uyumsuz" in txt and any("dönemi belirsiz" in str(x) for x in reasons):
+            continue  # asıl neden miktarın döneminin belgede olmaması; başka il fiyatları ikincil
+        m = re.search(r"miktar (\d{4}(?:-\d{4})?), fiyat (\d{4})", txt)
+        if m and "dönem uyuşmuyor" in txt:
+            hit = f"{m.group(1)} miktarı ile {m.group(2)} fiyatının yılı farklı" + ("; endeksleme kapalı (varsayılan)" if "endeksleme kapalı" in txt else "")
+            m2 = re.search(r"Tarım-GFE değişimi yok \((\d{4})→(\d{4})\)", txt)
+            if m2:
+                hit += f"; {m2.group(1)}→{m2.group(2)} için endeks yok"
+        if hit not in out:
+            out.append(hit)
+    return f"{name}: " + "; ".join(out) if out else f"{name}: neden belirtilmedi"
+
+
 def _empty(province, crop, error=None):
-    return {"label": LABEL, "province": province, "crop": crop, "unit": "TL/da", "total": None, "total_range": None, "partial_total_range": None,
+    return {"label": LABEL, "value_kind": DERIVED_LABEL, "formula": FORMULA, "sources": [], "original_prices": [], "internal_only": True, "publish_enabled": False, "site_visible": False,
+            "indexing_enabled": False, "contains_indexed_estimates": False, "province": province, "crop": crop, "unit": "TL/da", "total": None, "total_range": None, "partial_total_range": None,
             "complete": False, "components": {}, "gaps": [], "missing": [], "issues": [], "price_years": [], "mixed_price_years": False,
             "counts_toward_province_coverage": COUNTS_TOWARD_PROVINCE_COVERAGE, "official": False, "error": error}
 
 
-def calculate(data, province, crop, prices=None, quantities=None, conversions=None):
+def calculate(data, province, crop, prices=None, quantities=None, conversions=None, indexing=None):
     """Ürün-il hesabı. Hata fırlatmaz; sorun varsa `gaps`/`issues`/`error` alanları açıklar."""
     try:
-        return _calculate(data, province, crop, prices, quantities, conversions)
+        return _calculate(data, province, crop, prices, quantities, conversions, indexing)
     except Exception as e:  # noqa: BLE001 - motor hiçbir koşulda çökmemeli
         r = _empty(province, crop, error=f"beklenmeyen hata: {type(e).__name__}: {e}")
         r["gaps"] = r["missing"] = [{"component": c, "reasons": ["hesap tamamlanamadı (beklenmeyen hata)"]} for c in COMPONENTS]
-        return r
+        return _explain(r)
 
 
-def _calculate(data, province, crop, prices, quantities, conversions):
+def indexing_enabled(conversions=None, indexing=None):
+    """Endeksleme yalnız açıkça açılırsa (argüman True ya da yapılandırmada indexing_enabled true) açıktır; aksi hâlde kapalı."""
+    if indexing is not None:
+        return indexing is True
+    conv = conversions if isinstance(conversions, dict) else load_conversions()
+    return conv.get("indexing_enabled") is True
+
+
+def _calculate(data, province, crop, prices, quantities, conversions, indexing=None):
     r = _empty(province, crop)
+    r["indexing_enabled"] = indexing_enabled(conversions, indexing)
     data = data if isinstance(data, dict) else {}
     issues = r["issues"]
     conv = conversions if isinstance(conversions, dict) else load_conversions()
@@ -310,11 +406,29 @@ def _calculate(data, province, crop, prices, quantities, conversions):
     if not isinstance(province, str) or not province.strip() or not isinstance(crop, str) or not crop.strip():
         r["gaps"] = r["missing"] = [{"component": c, "reasons": ["il ya da ürün belirtilmedi"]} for c in COMPONENTS]
         issues.append({"reason": "il ya da ürün belirtilmedi"})
-        return r
+        return _explain(r)
     norm_prices = [x for x in (_norm_price(p, sources, issues) for p in raw) if x]
     all_prices = norm_prices + _derive_nutrients(norm_prices, conv, issues)
     parts, gaps = {}, []
+    direct_keys = _direct_dekar_keys(conv)
     for comp in COMPONENTS:
+        if comp != "kira" and direct_keys:
+            dps = [p for p in all_prices if p["component"] == comp and p["key"] in direct_keys and p["per"] == "da" and _crop_ok_price(p, crop)
+                   and (p["region"] == province or str(p["region"]).startswith("Türkiye"))]
+            if dps:
+                q = _implicit_rent_quantity()
+                q.update(id=IMPLICIT_PREFIX + comp, component=comp, key=dps[0]["key"])
+                ms, why = [], []
+                for p in dps:
+                    m, w = _match(p, q, (1.0, "da"), province, conv, r["indexing_enabled"])
+                    (ms.append(m) if m else why.append(f"{p['id']}: {w}"))
+                if ms:
+                    parts[comp] = {"low": min(m["low"] for m in ms), "high": max(m["high"] for m in ms),
+                                   "lines": [{"quantity_id": q["id"], "quantity": 1.0, "quantity_unit": "da/da", "quantity_period": None,
+                                              "tl_per_da_low": min(m["low"] for m in ms), "tl_per_da_high": max(m["high"] for m in ms),
+                                              "candidates": ms, "multiple_candidates": len(ms) > 1, "excluded": why,
+                                              "basis": "kaynaklı dekar bedeli (TL/da); kullanım miktarıyla çarpılmadı"}]}
+                    continue
         qs = [q for q in quantities if q.get("component") == comp and _crop_match(sources.get(q.get("source"), {}), crop)
               and sources.get(q.get("source"), {}).get("province") == province]
         reasons = []
@@ -335,14 +449,14 @@ def _calculate(data, province, crop, prices, quantities, conversions):
                 ok = False
                 continue
             keys = _price_keys(q, conv)
-            cands = [p for p in all_prices if p["component"] == comp and p["key"] in keys]
+            cands = [p for p in all_prices if p["component"] == comp and p["key"] in keys and _crop_ok_price(p, crop)]
             if not cands:
                 reasons.append(f"{q.get('key')}: kaynaklı fiyat yok")
                 ok = False
                 continue
             ms, why = [], []
             for p in cands:
-                m, w = _match(p, q, qpd, province, conv)
+                m, w = _match(p, q, qpd, province, conv, r["indexing_enabled"])
                 (ms.append(m) if m else why.append(f"{p['id']}: {w}"))
             if not ms:
                 reasons.extend(why)
@@ -358,6 +472,26 @@ def _calculate(data, province, crop, prices, quantities, conversions):
             continue
         parts[comp] = {"low": sum(x["tl_per_da_low"] for x in lines), "high": sum(x["tl_per_da_high"] for x in lines), "lines": lines}
     r["components"], r["gaps"], r["missing"] = parts, gaps, gaps
+    used = []
+    for c in parts.values():
+        for ln in c["lines"]:
+            for m in ln["candidates"]:
+                used += list(m["price_ids"])
+            if ln["quantity_id"] != IMPLICIT_RENT_ID and not str(ln["quantity_id"]).startswith(IMPLICIT_PREFIX):
+                used.append(ln["quantity_id"])
+    pmap = {p.get("id"): p for p in raw if isinstance(p, dict)}
+    qmap = {q.get("id"): q for q in quantities}
+    for i in dict.fromkeys(used):
+        e = pmap.get(i) or qmap.get(i) or {}
+        src_id = e.get("document") or e.get("source")
+        sc = sources.get(src_id) or {}
+        r["sources"].append({"id": i, "source_id": src_id, "url": sc.get("url"), "publisher": sc.get("publisher"), "published": sc.get("published")})
+    pmap2 = {p.get("id"): p for p in raw if isinstance(p, dict)}
+    for i in dict.fromkeys(used):
+        e = pmap2.get(i)
+        if e is not None:
+            r["original_prices"].append({"id": i, "value": e.get("value"), "value_text": e.get("value_text"), "unit": e.get("unit"), "year": e.get("year"), "date": e.get("date")})
+    r["contains_indexed_estimates"] = any(m["adjusted"] for c in parts.values() for ln in c["lines"] for m in ln["candidates"])
     if parts:
         pl, ph = sum(c["low"] for c in parts.values()), sum(c["high"] for c in parts.values())
         r["partial_total_range"] = [pl, ph]
@@ -366,11 +500,29 @@ def _calculate(data, province, crop, prices, quantities, conversions):
         if not gaps:
             r["complete"], r["total_range"] = True, [pl, ph]
             r["total"] = pl if abs(pl - ph) < 1e-9 else None
+    _explain(r)
+    return r
+
+
+def _explain(r):
+    """Her eksik kaleme düz Türkçe açıklama ve tepe cümlesi ekler. Kısmi toplam hiçbir zaman bu cümle olmadan verilmez."""
+    gaps = r.get("gaps") if isinstance(r.get("gaps"), list) else []
+    for g in gaps:
+        if isinstance(g, dict):
+            g["explanation"] = _plain(g.get("component"), g.get("reasons"))
+    r["explanations"] = [g["explanation"] for g in gaps if isinstance(g, dict) and g.get("explanation")]
+    if r.get("complete"):
+        r["headline"] = "Tam maliyet hesaplandı"
+    elif gaps:
+        n = len(gaps)
+        r["headline"] = f"{'Tam maliyet' if r.get('components') else 'Maliyet'} hesaplanamadı: {len(COMPONENTS)} kalemden {n}'{_suffix(n)} eksik"
+    else:
+        r["headline"] = "Maliyet hesaplanamadı"
     return r
 
 
 def _crop_match(source, crop):
-    return isinstance(source, dict) and crop in (source.get("crop"), source.get("crop_key"))
+    return isinstance(source, dict) and bool({source.get("crop"), source.get("crop_key")} & _crop_names(crop))
 
 
 def gap_report(data, provinces=None, crops=None):
@@ -398,7 +550,7 @@ def problems(data):
         return ["yapılandırma boş ya da okunamadı"]
     sources = {s["id"]: s for s in data.get("sources", []) if isinstance(s, dict) and "id" in s}
     if data.get("label") != LABEL:
-        errs.append("etiket 'AgroEngine hesabı (resmî değil)' olmalı")
+        errs.append("etiket 'AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)' olmalı")
     if data.get("publish_enabled") is not False:
         errs.append("publish_enabled false olmalı")
     if tuple(c.get("id") for c in data.get("components", [])) != COMPONENTS:
@@ -492,7 +644,7 @@ def main(argv=None):
         print("\n".join(errs) or "temiz")
         return 1 if errs else 0
     if argv[:1] in (["calculate"], ["missing"]) and opt("--province") and opt("--crop"):
-        print(json.dumps(calculate(data, opt("--province"), opt("--crop")), ensure_ascii=False, indent=1))
+        print(json.dumps(calculate(data, opt("--province"), opt("--crop"), indexing=True if "--index" in argv else None), ensure_ascii=False, indent=1))
         return 0
     if argv[:1] == ["gaps"]:
         pv = opt("--province")

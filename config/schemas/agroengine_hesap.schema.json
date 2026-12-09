@@ -21,7 +21,7 @@
       "minLength": 1
     },
     "label": {
-      "const": "AgroEngine hesabı (resmî değil)"
+      "const": "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)"
     },
     "publish_enabled": {
       "const": false
