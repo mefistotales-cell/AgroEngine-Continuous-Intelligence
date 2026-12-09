@@ -1,0 +1,87 @@
+{
+  "note": "Pilot kaynaklarının yeniden okunması. Her satır kaynağın gerçekte ne dediğini, pilot metniyle tutup tutmadığını, TRL dayanağını ve kaynaklı ölçüleri tutar. Okunamayan ya da doğrulanamayan ayrıntı 'dogrulanmadi' listesindedir; sayı uydurulmaz. Yatırım tavsiyesi verilmez. publish_enabled false.",
+  "okuma_tarihi": "2026-12-09",
+  "robots": {
+    "www.mdpi.com": "User-agent * için Allow: /; makale yolu yasak değil (2026-12-09 okundu).",
+    "www.journalofdairyscience.org": "Makale yolu yasak değil, Crawl-delay 1; sayfa bu istemciye hata verdi, özet katalog kayıtlarından okundu.",
+    "www.tandfonline.com": "/doi/pdf/ ve /doi/abs/ yasak değil; sayfa bu istemciye hata verdi, özet DOAJ kaydından okundu."
+  },
+  "pilotlar": [
+    {
+      "pilot_id": 13,
+      "kaynak": "https://www.mdpi.com/2077-0472/13/5/1032",
+      "okunan": [
+        "https://www.mdpi.com/2077-0472/13/5/1032"
+      ],
+      "kunye": "Chase, L.E., Fortina, R. (2023). Environmental and Economic Responses to Precision Feed Management in Dairy Cattle Diets. Agriculture 13(5): 1032. https://doi.org/10.3390/agriculture13051032",
+      "lisans": "CC BY (sayfa üstverisi)",
+      "calisma_turu": "derleme",
+      "pilot_metniyle": "tutuyor",
+      "bulgu": "Derleme; kendi ölçümü yok. Aktardığı çiftlik çalışmalarının hemen hepsi ABD'de (New York, Vermont, Pensilvanya, Wisconsin); İtalya'da 7 sürülük NIRS çalışması tek Avrupa örneği. Yatırım bedeli ve geri ödeme süresi verilmiyor.",
+      "trl": 9,
+      "trl_dayanagi": "Derleme, süt çiftliklerinde kullanılabilen birden çok elektronik yem yönetim programı bulunduğunu ve ticari sürülerde yürütülen uygulamaları aktarır. Bu, işletme ortamında kullanılan sistemdir (TRL 9). Robotik yemleme yalnız gelecek seçeneği olarak geçer, bu TRL'ye dahil değildir.",
+      "olculer": {
+        "input_saving": {
+          "value": 0.37,
+          "unit": "USD/inek/gün yem gideri düşüşü (4,58 → 4,21; tek sürü, 12 ay, New York; derlemenin aktardığı çalışma [100])",
+          "source": "https://www.mdpi.com/2077-0472/13/5/1032",
+          "origin": "bağımsız saha"
+        }
+      },
+      "dogrulanmadi": [
+        "Türkiye'de uygulama kaydı",
+        "Yem tartım donanımı ve yazılım bedeli",
+        "Aktarılan çalışmaların birincil metni bu turda okunmadı"
+      ]
+    },
+    {
+      "pilot_id": 14,
+      "kaynak": "https://www.journalofdairyscience.org/article/S0022-0302%2820%2930484-7/fulltext",
+      "okunan": [
+        "https://plus.cobiss.net/cobiss/ul/en/discovery/eNqFkEtLxDAURoMoOo5uXUqXbjom6StdiviCAV3oTgi36a1G26Qm7Uj_vRlndCeuQsj5DuQQcsLoImG5OH-r_YJTTmMmElbskBnLeBYnrBS7ZEYp5zFNKD8gh96_hSvjNNsnBwnPKS0KPiPPD6-T1wraCEwdobLGdlpFynY9OO2tiWwT9eCH0WFcgcc6gnGwHQyBWk_CYoVm0NYER6fbd21eIj_5ATt_RPYaaD0eb885ebq-ery8jZf3N3eXF8tYJSIdYl4WOfAMc0h5xkoOlaqgyqsmTViah89lJdZpBjlAA4KHR1qIVGEuOC2rOkvm5HzjHU0P0ye0reyd7sBNklG57iRDJ7nuJL87hcXZZtE7-zGiH2SnvcK2BYN2DGjKSloKysuALjaoctZ7h83_7tOte6w6rH_xn-gBEBsAQ5OVRie90mgU1tqhGmRt9V_uL_nGlSY",
+        "https://milksa.co.za/node/3345",
+        "https://experts.umn.edu/en/publications/finances-and-returns-for-robotic-dairies/"
+      ],
+      "kunye": "Gargiulo, J.I., Lyons, N.A., Kempton, K., Armstrong, D.A., Garcia, S.C. (2020). Physical and economic comparison of pasture-based automatic and conventional milking systems. Journal of Dairy Science 103(9): 8231–8240. https://doi.org/10.3168/jds.2020-18317",
+      "lisans": "dogrulanmadi",
+      "calisma_turu": "gözlemsel karşılaştırma (ticari çiftlik kayıtları)",
+      "pilot_metniyle": "kismen",
+      "bulgu": "Avustralya'nın başlıca süt bölgelerinde 14 robotlu (AMS) ve 100 konvansiyonel çiftlik, 2015–2016, 2016–2017 ve 2017–2018 mali yılları; benzer bölge ve sürü büyüklüğü eşleştirildi. Faiz ve vergi öncesi kazanç, işletme kâr marjı ve toplam varlık getirisi sistemler arasında anlamlı farklı değil.",
+      "trl": 9,
+      "trl_dayanagi": "Çalışma ticari çiftliklerde işleyen sistemleri karşılaştırır; ayrıca otomatik sağım sistemlerinin 1990'ların başından beri ticari olarak satıldığı yazılıdır (Minnesota Üniversitesi kaydı). İşletme ortamında kanıtlanmış sistem (TRL 9).",
+      "olculer": {},
+      "dogrulanmadi": [
+        "Pilot metnindeki '130–360 inek' sürü aralığı özette yok; tam metin bu istemciye açılmadı",
+        "İşçilik ve yatırım sayıları tam metinde olabilir, okunmadı"
+      ]
+    },
+    {
+      "pilot_id": 15,
+      "kaynak": "https://www.tandfonline.com/doi/pdf/10.4081/ijas.2005.3s.132#page=2",
+      "okunan": [
+        "https://doaj.org/article/1b147d855d444ade8345d0b41bedcd3c"
+      ],
+      "kunye": "Gottardo, F., Dorigo, M., Paparella, P., Ossensi, C., Cozzi, G. (2005). Effectiveness of different strategies to prevent from heat stress in a group of dairy farms located in the Province of Padova. Italian Journal of Animal Science 4(Suppl. 3): 132–135. https://doi.org/10.4081/ijas.2005.3s.132",
+      "lisans": "dogrulanmadi (DOAJ dizininde açık erişim)",
+      "calisma_turu": "gözlemsel anket (30 ticari çiftlik)",
+      "pilot_metniyle": "tutuyor",
+      "bulgu": "Padova ilinde 30 süt çiftliği. Hepsinde fanlı soğutma var; fanın yanında duşlama (sprinkler) kullananlarda süt verimi %5,0 yüksek. Günde iki yemlemede kuru madde tüketimi %9,0, süt verimi %15,0 yüksek; sağım çıkışında geniş suluk olanlarda süt yanıtı %8,1. Çiftlikler arası gözlem olduğu için neden-sonuç kurulmaz.",
+      "trl": 9,
+      "trl_dayanagi": "Fan ve duşlama ticari çiftliklerde işleyen soğutma düzenidir; çalışmadaki 30 çiftliğin hepsi fan kullanıyor (TRL 9).",
+      "olculer": {
+        "yield_gain": {
+          "value": 5.0,
+          "unit": "% süt verimi (fan + duşlama, yalnız fana göre; 30 çiftlik gözlemi, Padova)",
+          "source": "https://doaj.org/article/1b147d855d444ade8345d0b41bedcd3c",
+          "origin": "bağımsız saha"
+        }
+      },
+      "dogrulanmadi": [
+        "Irk, sürü büyüklüğü (arama özetinde 73 ± 36 inek görüldü) ve ahır tipi: tam metin (research.unipd.it PDF) bu turda açılmadı",
+        "Çalışmadaki THI ve sıcaklık değerleri özette yok",
+        "Su ve elektrik tüketimi, yatırım bedeli yok",
+        "Adana koşulu: depodaki aylık THI yaklaşımı (datasets/iklim/thi_il_aylik.csv.gz) maruziyet gösterir, süt kaybı değildir"
+      ]
+    }
+  ]
+}

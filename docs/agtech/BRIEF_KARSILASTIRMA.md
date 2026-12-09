@@ -9,9 +9,9 @@ Durum sözcükleri: **karşılandı** kural ve kayıt birlikte duruyor. **kısmi
 ```json
 {
   "teknoloji_kaydi": 20,
-  "olculmus_alan": 0,
-  "trl_bilinen": 0,
-  "dogrulanmis_teknoloji_kaynagi": 0,
+  "olculmus_alan": 2,
+  "trl_bilinen": 3,
+  "dogrulanmis_teknoloji_kaynagi": 5,
   "yeniden_okunmamis_alinti": 4,
   "bibliyografik_aday": 842,
   "openalex_doi": 1460,
@@ -32,10 +32,10 @@ Durum sözcükleri: **karşılandı** kural ve kayıt birlikte duruyor. **kısmi
 
 | Ne sayıldı | Adet | Nasıl okunur |
 |---|---:|---|
-| Şemalı teknoloji kaydı | 20 | Pilot protokolü. Ölçü alanları `bilinmiyor`. Birincil URL bu turda yeniden açılmadı. |
-| Ölçülmüş ekonomi alanı | 0 | Kayıt içindeki capex, opex, su, enerji, girdi, verim, geri ödeme. |
-| Bilinen TRL | 0 | Hepsi `bilinmiyor`. |
-| Doğrulanmış teknoloji kaynağı | 0 | Tanım: kaynak sayfası bu turda yeniden okunmuş ve kayda işlenmiş. Hedef 300. |
+| Şemalı teknoloji kaydı | 20 | Pilot protokolü. 3 kaydın kaynağı yeniden okundu (hayvancılık pilotları 13, 14, 15), 17 kaydınki okunmadı. |
+| Ölçülmüş ekonomi alanı | 2 | Kayıt içindeki capex, opex, su, enerji, girdi, verim, geri ödeme. Akıllı yemlemede yem gideri düşüşü (tek sürü, ABD), sıcaklık stresinde süt verimi (30 çiftlik gözlemi, İtalya); ikisi de bağımsız saha, Türkiye ölçümü değil. |
+| Bilinen TRL | 3 | Pilot 13, 14, 15: TRL 9, dayanak `datasets/agtech/kaynak_dogrulama.json`. Diğer 17 kayıt `bilinmiyor`. |
+| Doğrulanmış teknoloji kaynağı | 5 | Tanım: kaynak sayfası yeniden okunmuş ve kayda işlenmiş; açılamayan adres sayılmaz. Hedef 300. |
 | El kitabı alıntısı | 4 | `datasets/agtech/quoted_claims.json`. Yeniden okunmadı, ölçüm sayılmaz. |
 | Bibliyografik aday | 842 | OpenAlex başlık elemesi. Yöntem doğrulanmadı. Hedef 500 doğrulanmış konu için bu adaylar yetmez. |
 | OpenAlex DOI | 1460 | Örneklem. Tekrarlar DOI ile birleşmiş durumda. |
@@ -46,6 +46,16 @@ Durum sözcükleri: **karşılandı** kural ve kayıt birlikte duruyor. **kısmi
 | İl ön eleme satırı | 1620 | 81 il x 20 pilot. Uygunluk hükmü yok. |
 
 Birincil alan kaydı 19 alanda var. Yapay zekâ ve uydu, sulama ile değişken oranlı gübrelemenin ek alanı olarak geçiyor. Kaydı olmayan 14 alan: hassas tarım, tarım dronları, IoT, otonom traktörler, topraksız ve dikey tarım, biyolojik mücadele, yeni nesil gübreler, tarımsal biyoteknoloji, tohum ve bitki ıslahı, su geri kazanımı, hayvan takip sistemleri, hayvancılıkta erken hastalık tespiti, tarımsal lojistik, ürün izlenebilirliği.
+
+## Kaynak doğrulama, 9 Aralık 2026 gece
+
+`datasets/agtech/kaynak_dogrulama.json`. Hayvancılıkla ortak üç pilotun kaynağı açıldı (robots.txt izinli):
+
+- 13 Akıllı yemleme: Chase ve Fortina (2023) derleme; kendi ölçümü yok, aktarılan çiftlik çalışmaları ağırlıkla ABD. Pilot metniyle tutuyor. Yatırım ve geri ödeme yok.
+- 14 Robotik sağım: Gargiulo ve ark. (2020), Avustralya, 14 robotlu ve 100 konvansiyonel çiftlik, 2015–2018; kârlılık göstergeleri anlamlı farklı değil. Pilot metniyle kısmen: "130–360 inek" aralığı özette yok, tam metin açılmadı.
+- 15 Sıcaklık stresi: Gottardo ve ark. (2005), Padova, 30 çiftlik gözlemi; fan + duşlamada süt verimi %5,0 yüksek. Pilot metniyle tutuyor; neden-sonuç kurulmaz.
+
+Ölçüler ve TRL kayda yalnız bu dosyadan girer. Doğrulanamayan her ayrıntı satırın `dogrulanmadi` listesindedir.
 
 ## Bölümler
 
@@ -99,11 +109,11 @@ Kayıt alanları: patent durumu, lisans, donanım bedeli, bakım, ticarileşme s
 
 ### 8. TRL. Kısmi
 
-`trl_value` 1-9 tam sayı ve dayanak ister. Kanıt yoksa değer `bilinmiyor`. Pazar ürünü işareti, TRL 8 altı ve zayıf kaynak türünde hata verir (`market_guard`). 20 kaydın TRL'si `bilinmiyor`, pazar ürünü işareti kapalı. Kağıt prototip ürün diye yazılmadı.
+`trl_value` 1-9 tam sayı ve dayanak ister. Kanıt yoksa değer `bilinmiyor`. Pazar ürünü işareti, TRL 8 altı ve zayıf kaynak türünde hata verir (`market_guard`). 17 kaydın TRL'si `bilinmiyor`; pilot 13, 14, 15 TRL 9 (dayanaklı). Pazar ürünü işareti kapalı. Kağıt prototip ürün diye yazılmadı.
 
 ### 9. Kayıt alanları. Kısmi
 
-Ad, ülke, geliştirici, tarih, problem, ilke, kullanım, tür, TRL, yatırım, işletme, işçilik, su, enerji, girdi, verim, kalite, geri ödeme, ölçek, iklim ve arazi, Türkiye uyumu, kanıt düzeyi, patent, lisans, kaynak, belirsizlik ve olumsuz sonuç şemada vardır. 20 kayıtta problem, kullanım, belirsizlik ve birincil kaynak pilot metninden gelir. Sayısal alanların 0 tanesi ölçülmüştür. Olumsuz sonuç yalnız robotik sağım kaydında, kaynak metnindeki "anlamlı fark bulunmadı" cümlesiyle durur. Dört el kitabı alıntısı ölçüm değildir.
+Ad, ülke, geliştirici, tarih, problem, ilke, kullanım, tür, TRL, yatırım, işletme, işçilik, su, enerji, girdi, verim, kalite, geri ödeme, ölçek, iklim ve arazi, Türkiye uyumu, kanıt düzeyi, patent, lisans, kaynak, belirsizlik ve olumsuz sonuç şemada vardır. 20 kayıtta problem, kullanım, belirsizlik ve birincil kaynak pilot metninden gelir. Sayısal alanların 2 tanesi kaynaklıdır (pilot 13 ve 15, yurt dışı saha). Olumsuz sonuç yalnız robotik sağım kaydında, kaynak metnindeki "anlamlı fark bulunmadı" cümlesiyle durur. Dört el kitabı alıntısı ölçüm değildir.
 
 ### 10. Türkiye uyarlama motoru. Kısmi
 
@@ -135,4 +145,4 @@ Kayıtlar ortak bilgi hazinesine `knowledge.entry` ile gider. Ekonomi ortak `eco
 
 ### 17. Hedefler. Eksik
 
-300 doğrulanmış teknoloji kaynağı: 0. 500 doğrulanmış araştırma konusu: 842 başlık adayı var, yöntem incelemesi yok, hedef tutmadı. 1000 kaynaklı teknoloji kaydı: 20. 20 kapsamlı pilot: 20 protokol var, kapsamlı ekonomik hesap yok. 81 il uygunluk değerlendirmesi: ön eleme var, veri yeterliliği hüküm için yetmiyor. 10 düşük maliyetli yerli proje: 10 fiş var, bütçe ve yerli üretim kanıtı yok. Kalite, sayıyı doldurmak için düşürülmedi.
+300 doğrulanmış teknoloji kaynağı: 5. 500 doğrulanmış araştırma konusu: 842 başlık adayı var, yöntem incelemesi yok, hedef tutmadı. 1000 kaynaklı teknoloji kaydı: 20. 20 kapsamlı pilot: 20 protokol var, kapsamlı ekonomik hesap yok. 81 il uygunluk değerlendirmesi: ön eleme var, veri yeterliliği hüküm için yetmiyor. 10 düşük maliyetli yerli proje: 10 fiş var, bütçe ve yerli üretim kanıtı yok. Kalite, sayıyı doldurmak için düşürülmedi.
