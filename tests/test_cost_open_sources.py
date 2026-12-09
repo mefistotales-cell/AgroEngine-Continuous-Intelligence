@@ -13,7 +13,7 @@ CROPS_23 = {"wheat", "durum_wheat", "barley", "maize", "rice", "cotton", "sunflo
 @pytest.mark.parametrize("text,expected", [
     ("7.093,08 TL", 7093.08), ("1,432.52", 1432.52), ("811.50", 811.5), ("15 bin lira", 15000.0), ("6 bin 140 lira", 6140.0),
     ("10 lira 87 kuruş", 10.87), ("31 lira", 31.0), ("800,0", 800.0), ("1836,5", 1836.5), ("1085.00", 1085.0), ("320,000", 320000.0),
-    ("43,250", 43250.0), ("1.690 TL", 1690.0), ("8615 TL", 8615.0), ("2,5", 2.5),
+    ("43,250", 43250.0), ("3 bin 500 TL", 3500.0), ("11 bin 400 lira", 11400.0), ("6 lira 68 kuruş", 6.68), ("1.690 TL", 1690.0), ("8615 TL", 8615.0), ("2,5", 2.5),
 ])
 def test_parse_number(text, expected):
     assert cos.parse_number(text) == pytest.approx(expected)
