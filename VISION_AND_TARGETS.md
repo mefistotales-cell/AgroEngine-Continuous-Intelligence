@@ -1,3 +1,23 @@
+**Bilgiden gerçeğe, gerçekten çözüme.**
+
+AgroEngine; dünya genelindeki bilgileri sürekli araştıran, doğrulayan, sınıflandıran, ilişkilendiren ve kalıcı hafızasında yöneten bağımsız bir tarımsal araştırma ve karar destek sistemidir.
+
+Temel amacı bilgi biriktirmek değil, güvenilir bilgiden toplumsal, bilimsel ve ekonomik fayda üretmektir.
+
+Bilgi kirliliğini azaltmayı, sorunların kök nedenlerine ulaşmayı, farklı bilimsel disiplinleri bir araya getirmeyi ve kanıta dayalı, ekonomik açıdan uygulanabilir çözümler geliştirmeyi hedefler.
+
+Her araştırma sonraki araştırmaları besler. Her çözüm sorgulanır. Her hata yeni bir öğrenme fırsatı olarak değerlendirilir.
+
+Sistem; bilimsel makaleler, ekonomik analizler, araştırma raporları, çözüm önerileri, yatırım projeleri ve karar destek modelleri üretir.
+
+Hiçbir yapay zekâ modeli mutlak doğruluk kaynağı değildir. Bilimsel kanıt, eleştirel düşünce, şeffaflık, insan denetimi ve gerçek uygulama sonuçları sistemin temelidir.
+
+AgroEngine'in nihai başarısı, sahip olduğu bilginin büyüklüğüyle değil, çözüme katkı sağladığı gerçek sorunlarla ölçülür.
+
+Mimari ve yetenekler: [docs/MIMARI.md](docs/MIMARI.md)
+
+---
+
 # AGROENGINE — VİZYON VE STRATEJİK HEDEFLER 2027–2029
 
 Başlangıç tarihi: 7 Aralık 2026
