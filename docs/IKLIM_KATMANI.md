@@ -160,6 +160,8 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 
 SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo FAO-56 ET₀'ı CDS'ten alır. `scripts/agera5_et0.py` artık 1979–2025 yıllarını kabul eder. 2015–2025 iş akışı dosyasına dokunulmadı. Yeni dosya `.github/workflows/agera5-et0-1981-2014.yml` tek yıl ister, yalnız elle başlar. `python -m app.iklim_et0 ozet` eksik ayın toplamını yazmaz ve `datasets/iklim` altındaki 2015–2025 özetinin üzerine yazmaz. 1981–2014 arşivi bu PR'da üretilmedi.
 
+**Arşivi toplama.** Yıllık çıktılar ayrı çalışmalarda üretilir ve 14 gün (CHIRPS 90 gün) saklanır. `.github/workflows/iklim-arsiv-topla.yml` (yalnız elle; `kume`: `agera5-et0-1981-2014` ya da `chirps`) her yıl için süresi dolmamış en yeni çıktıyı indirir (`scripts/iklim_arsiv_topla.py`), eksik yıl varsa durur. ET₀ için `python -m app.iklim_et0 donem` 81 il × 12.418 günü denetler, `datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz`, `_il_yillik.csv.gz` ve manifest yazar; CHIRPS için `scripts.chirps_il birlestir` aylık tabloyu ve 1991–2020 normalini yazar. Birleşik günlük tablo depoya girmez (90 günlük çıktı + manifestte SHA-256). Sonuç `ai/claude/arsiv-<küme>-<çalışma>` dalına itilir; ana dala yazılmaz, PR ile girer.
+
 ## ETc, SPI, SPEI, toprak suyu, GDD, don
 
 `app/iklim_gostergeler.py`. İl sayısı üretilmedi.

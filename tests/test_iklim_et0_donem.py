@@ -40,3 +40,49 @@ def test_eksik_ay_toplami_yok_ve_depo_korunur(tmp_path):
         aylar = list(csv.DictReader(f))
     assert {int(r["ay"]) for r in aylar} == {2}
     assert all(float(r["deger"]) in (28.0, 42.0) for r in aylar)
+
+
+def _yil_dosyasi(dizin, yil, eksik_gun=False):
+    import calendar
+    import datetime as dt
+
+    d = Path(dizin) / f"agera5-et0-yil-{yil}"
+    d.mkdir(parents=True)
+    gun = 366 if calendar.isleap(yil) else 365
+    satir = []
+    for i in range(gun - (1 if eksik_gun else 0)):
+        t = (dt.date(yil, 1, 1) + dt.timedelta(days=i)).isoformat()
+        for p in range(1, 82):
+            satir.append({"tarih": t, "il_plaka": str(p), "il": f"İl{p}", "et0_nokta_mm_gun": "2",
+                          "nokta_enlem": "37", "nokta_boylam": "35", "et0_il_alan_agirlikli_mm_gun": "1",
+                          "il_gecerli_grid_alan_payi": "1"})
+    _yaz(d / f"agera5_et0_81il_{yil}.csv.gz", satir)
+    (d / f"agera5_et0_{yil}_metaveri.json").write_text("{}", encoding="utf-8")
+
+
+def test_donem_isle(tmp_path):
+    import json
+
+    from app.iklim_et0 import donem_isle
+
+    for y in (1983, 1984):
+        _yil_dosyasi(tmp_path / "ham", y)
+    hedef = {k: tmp_path / f"{k}.csv.gz" for k in ("aylik", "yillik")}
+    den = donem_isle(tmp_path / "ham", tmp_path / "g.csv.gz", 1983, 1984, hedef["aylik"], hedef["yillik"],
+                     tmp_path / "m.json")
+    assert den["gunluk_satir"] == 81 * 731 and den["kayit"] == {"aylik": 81 * 24, "yillik": 81 * 2}
+    m = json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))
+    assert len(m["ham_dosyalar"]) == 4 and m["donem"] == [1983, 1984]
+    with gzip.open(hedef["yillik"], "rt", encoding="utf-8") as f:
+        assert {float(r["deger"]) for r in csv.DictReader(f)} == {365.0, 366.0, 730.0, 732.0}
+
+
+def test_donem_eksik_yil_ve_gun(tmp_path):
+    from app.iklim_et0 import donem_isle
+
+    _yil_dosyasi(tmp_path / "a", 1983)
+    with pytest.raises(ValueError, match="Eksik yıllar"):
+        donem_isle(tmp_path / "a", tmp_path / "g.csv.gz", 1983, 1984, tmp_path / "x", tmp_path / "y", tmp_path / "z")
+    _yil_dosyasi(tmp_path / "b", 1983, eksik_gun=True)
+    with pytest.raises(ValueError, match="Beklenen"):
+        donem_isle(tmp_path / "b", tmp_path / "g.csv.gz", 1983, 1983, tmp_path / "x", tmp_path / "y", tmp_path / "z")
