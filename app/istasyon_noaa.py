@@ -18,7 +18,7 @@ import hashlib
 import json
 import math
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -222,16 +222,189 @@ def karsilastir(gunluk_yol=GUNLUK, agera5_yol=AGERA5_ORNEK):
 
 
 def main(argv=None):
-    """python -m app.istasyon_noaa isle <ham dizin> | karsilastir"""
+    """python -m app.istasyon_noaa isle <ISD dizini> | ghcn-isle <GHCN dizini> <il sınırı geojson> | karsilastir"""
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["isle"] and len(argv) == 2:
         print(json.dumps(isle(argv[1]), ensure_ascii=False))
         return 0
+    if argv[:1] == ["ghcn-isle"] and len(argv) == 3:
+        print(json.dumps(ghcn_isle(argv[1], argv[2]), ensure_ascii=False))
+        return 0
     if argv[:1] == ["karsilastir"]:
-        print(json.dumps(karsilastir(), ensure_ascii=False, indent=1))
+        print(json.dumps({"isd": karsilastir(), "ghcn": ghcn_karsilastir()}, ensure_ascii=False, indent=1))
         return 0
     print(main.__doc__)
     return 2
+
+
+
+# ---------------------------------------------------------------- GHCN-Daily (NOAA, AWS açık arşivi noaa-ghcn-pds)
+
+GHCN_GUNLUK = ROOT / "datasets/iklim/noaa_ghcn_gunluk_2015_2025.csv.gz"
+GHCN_ISTASYON = ROOT / "datasets/iklim/noaa_ghcn_istasyon.csv"
+GHCN_MANIFEST = ROOT / "datasets/iklim/noaa_ghcn_manifest.json"
+GHCN_ELEMAN = {"TMAX": "tmax_c", "TMIN": "tmin_c", "TAVG": "tavg_c", "PRCP": "yagis_mm"}  # değerler 0,1 birim
+GHCN_YIL = (2015, 2025)  # AgERA5 katmanıyla aynı dönem
+
+
+def _icinde(x, y, halka):
+    """Işın atma: (x, y) noktası kapalı halkanın içinde mi."""
+    ic = False
+    j = len(halka) - 1
+    for i in range(len(halka)):
+        xi, yi = halka[i][0], halka[i][1]
+        xj, yj = halka[j][0], halka[j][1]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            ic = not ic
+        j = i
+    return ic
+
+
+def il_bul(boylam, enlem, sinirlar):
+    """geoBoundaries ADM1 GeoJSON'unda noktanın düştüğü il (plaka) ya da None. Delikli çokgenlerde delik dışlanır."""
+    for f in sinirlar["features"]:
+        g = f["geometry"]
+        poligonlar = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        for pol in poligonlar:
+            if _icinde(boylam, enlem, pol[0]) and not any(_icinde(boylam, enlem, d) for d in pol[1:]):
+                return int(f["properties"]["shapeISO"].split("-")[1])
+    return None
+
+
+def en_yakin_il(boylam, enlem, sinirlar, azami_km=10.0):
+    """Hiçbir il sınırına düşmeyen nokta için en yakın il sınırının (kenar parçası) ili, azami_km içinde, ve uzaklığı."""
+    en, sonuc = azami_km, None
+    kx = math.cos(math.radians(enlem)) * 111.32
+    for f in sinirlar["features"]:
+        g = f["geometry"]
+        for pol in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
+            halka = pol[0]
+            for (x1, y1), (x2, y2) in zip(halka, halka[1:]):  # noktanın kenar parçasına uzaklığı (yerel km düzlemi)
+                ax, ay = (x1 - boylam) * kx, (y1 - enlem) * 110.57
+                bx, by = (x2 - boylam) * kx, (y2 - enlem) * 110.57
+                dx, dy = bx - ax, by - ay
+                t = max(0.0, min(1.0, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) if dx or dy else 0.0
+                d = math.hypot(ax + t * dx, ay + t * dy)
+                if d < en:
+                    en, sonuc = d, int(f["properties"]["shapeISO"].split("-")[1])
+    return sonuc, en
+
+
+def ghcn_isle(dizin, sinir_geojson, hedef=GHCN_GUNLUK, istasyon_yol=GHCN_ISTASYON, manifest=GHCN_MANIFEST):
+    """GHCN-Daily istasyon CSV'leri (`istasyon/TU*.csv`) → 2015–2025 günlük geniş tablo ve istasyon–il eşlemesi.
+
+    Kalite bayrağı (Q_FLAG) dolu değer alınmaz; eksik gün ve eksik öğe boş kalır (yağışın olmaması 'yağış yok' demek değildir).
+    İl, istasyon koordinatının geoBoundaries il sınırında düştüğü ildir; MEDAS yazımı il_merkezleri.json plakasından alınır.
+    """
+    dizin = Path(dizin)
+    plaka_ad = {i["plaka"]: i["ad"] for i in json.loads((ROOT / "config/il_merkezleri.json").read_text(encoding="utf-8"))["iller"]}
+    sinirlar = json.loads(Path(sinir_geojson).read_text(encoding="utf-8"))
+    meta = {}
+    for s in (dizin / "ghcnd-stations.txt").read_text(errors="replace").splitlines():
+        if s.startswith("TU"):
+            meta[s[:11]] = {"enlem": float(s[12:20]), "boylam": float(s[21:30]), "rakim_m": float(s[31:37]), "ad": s[41:71].strip(),
+                            "wmo": s[80:85].strip()}
+    satirlar, istasyonlar, dosyalar, ayiklanan = [], [], [], Counter()
+    for fp in sorted((dizin / "istasyon").glob("TU*.csv")):
+        sid = fp.stem
+        m = meta.get(sid)
+        if m is None:
+            continue
+        plaka, yontem = il_bul(m["boylam"], m["enlem"], sinirlar), "geoBoundaries sınırı"
+        if plaka is None:  # kıyı istasyonu: yuvarlanmış koordinat denize düşebilir; 10 km içindeki en yakın il sınırı
+            plaka, km = en_yakin_il(m["boylam"], m["enlem"], sinirlar)
+            yontem = f"en yakın il sınırı ({km:.1f} km, kıyı)" if plaka else "sınır dışı"
+        il = plaka_ad.get(plaka, "")
+        gun = defaultdict(dict)
+        with open(fp, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                e = GHCN_ELEMAN.get(r["ELEMENT"])
+                y = int(r["DATE"][:4])
+                if e is None or not GHCN_YIL[0] <= y <= GHCN_YIL[1]:
+                    continue
+                if r["Q_FLAG"].strip():
+                    ayiklanan[r["Q_FLAG"].strip()] += 1
+                    continue
+                gun[r["DATE"]][e] = int(r["DATA_VALUE"]) / 10
+        for t in sorted(gun):
+            satirlar.append({"istasyon": sid, "il": il, "tarih": f"{t[:4]}-{t[4:6]}-{t[6:]}",
+                             **{k: gun[t].get(k, "") for k in GHCN_ELEMAN.values()}})
+        istasyonlar.append({"istasyon": sid, "wmo": m["wmo"], "ad": m["ad"], "enlem": m["enlem"], "boylam": m["boylam"],
+                            "rakim_m": m["rakim_m"], "il": il, "il_yontemi": yontem,
+                            "gun_2015_2025": len(gun), "tmax_gun": sum(1 for v in gun.values() if "tmax_c" in v),
+                            "yagis_gun": sum(1 for v in gun.values() if "yagis_mm" in v),
+                            "son_tarih": max(gun) if gun else ""})
+        dosyalar.append({"dosya": fp.name, "sha256": sha256_file(fp)})
+    alanlar = ["istasyon", "il", "tarih", *GHCN_ELEMAN.values()]
+    with open(hedef, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+        import io
+        f = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+        w = csv.DictWriter(f, fieldnames=alanlar, lineterminator="\n")
+        w.writeheader()
+        w.writerows(satirlar)
+        f.flush()
+        f.detach()
+    with open(istasyon_yol, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(istasyonlar[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(istasyonlar)
+    kapsam = Counter(i["il"] for i in istasyonlar if i["il"] and i["tmax_gun"])
+    Path(manifest).write_text(json.dumps({
+        "kaynak": "NOAA NCEI GHCN-Daily, AWS Open Data (noaa-ghcn-pds, csv/by_station); editör paketi 9 Aralık 2026 (arşiv 9 Kasım 2026'ya kadar)",
+        "kaynak_sayfa": "https://registry.opendata.aws/noaa-ghcn/",
+        "lisans": "ABD kamu verisi; NOAA kullanım koşulları. WMO kaynaklı veriler için WMO Res. 40 koşulları: doğrulanmadı.",
+        "koken": "Türkiye istasyonlarının kökeni MGM (WMO ağı); MGM'den bağımsız kaynak değildir.",
+        "il_atamasi": "İstasyon koordinatı geoBoundaries TUR ADM1 (tam çözünürlük) sınırında; paketteki ad ve Highcharts sınırı "
+                      "ataması kullanılmadı (sınır dosyasının lisansı belirsiz).",
+        "donem": f"{GHCN_YIL[0]}–{GHCN_YIL[1]}", "kalite_bayragi_ayiklanan": dict(ayiklanan),
+        "istasyon": len(istasyonlar), "tmax_verisi_olan_il": len(kapsam), "gunluk_dosya": Path(hedef).name,
+        "gunluk_sha256": sha256_file(hedef), "satir": len(satirlar), "dosyalar": dosyalar}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    return {"satir": len(satirlar), "istasyon": len(istasyonlar), "tmax_verisi_olan_il": len(kapsam), "ayiklanan": dict(ayiklanan)}
+
+
+
+def ghcn_karsilastir(gunluk_yol=GHCN_GUNLUK, istasyon_yol=GHCN_ISTASYON, agera5_yol=AGERA5_ORNEK):
+    """GHCN istasyonu (ölçüm) ile AgERA5 il merkezi tek hücresi; AgERA5 günlük örneği olan illerde (Adana, Ankara, Hatay,
+    Mersin). Yanlılık = AgERA5 − istasyon. Aylık yağış yalnız istasyonda ayın bütün günleri varsa."""
+    import calendar
+    ag = defaultdict(dict)
+    for r in _oku_gz(agera5_yol):
+        ag[r["il"]][r["tarih"]] = r
+    st = {r["istasyon"]: r for r in csv.DictReader(open(istasyon_yol, encoding="utf-8"))}
+    gs = defaultdict(dict)
+    for r in _oku_gz(gunluk_yol):
+        if r["il"] in ag:
+            gs[r["istasyon"]][r["tarih"]] = r
+    rapor = {}
+    for sid, gun in sorted(gs.items()):
+        il = st[sid]["il"]
+        ortak = sorted(set(gun) & set(ag[il]))
+        out = {"istasyon": f"{sid} {st[sid]['ad']}", "il": il, "ortak_gun": len(ortak)}
+        for k in ("tmax_c", "tmin_c"):
+            xs = [float(gun[t][k]) for t in ortak if gun[t][k] != "" and ag[il][t][k] != ""]
+            ys = [float(ag[il][t][k]) for t in ortak if gun[t][k] != "" and ag[il][t][k] != ""]
+            out[k] = _ist(xs, ys)
+        don = defaultdict(lambda: [0, 0, 0])
+        for t in ortak:
+            if gun[t]["tmin_c"] != "" and ag[il][t]["tmin_c"] != "":
+                d = don[t[:4]]
+                d[0] += 1
+                d[1] += float(gun[t]["tmin_c"]) < 0
+                d[2] += float(ag[il][t]["tmin_c"]) < 0
+        out["don_gunu_yillik"] = {y: {"gun": v[0], "istasyon": v[1], "agera5": v[2]} for y, v in sorted(don.items())}
+        ay_s, ay_a, ay_n = defaultdict(float), defaultdict(float), defaultdict(int)
+        for t, r in gun.items():
+            if r["yagis_mm"] != "":
+                ay_s[t[:7]] += float(r["yagis_mm"])
+                ay_n[t[:7]] += 1
+        for t, r in ag[il].items():
+            if r["yagis_mm"] != "":
+                ay_a[t[:7]] += float(r["yagis_mm"])
+        tam = sorted(a for a, nn in ay_n.items() if nn == calendar.monthrange(int(a[:4]), int(a[5:]))[1] and a in ay_a)
+        out["aylik_yagis"] = {**_ist([ay_s[a] for a in tam], [ay_a[a] for a in tam]), "tam_ay": len(tam)}
+        rapor[sid] = out
+    return rapor
 
 
 if __name__ == "__main__":

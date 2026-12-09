@@ -65,3 +65,57 @@ def test_repository_station_data():
     assert r["Adana"]["aylik_yagis"]["tam_ay"] == 0
     m = json.loads(noaa.MANIFEST.read_text(encoding="utf-8"))
     assert len(m["dosyalar"]) == 20 and m["gunluk_sha256"] == noaa.sha256_file(noaa.GUNLUK)
+
+
+SINIR = {"features": [
+    {"properties": {"shapeISO": "TR-01"}, "geometry": {"type": "Polygon", "coordinates": [[[35, 37], [36, 37], [36, 38], [35, 38], [35, 37]],
+                                                                                        [[35.4, 37.4], [35.6, 37.4], [35.6, 37.6], [35.4, 37.6], [35.4, 37.4]]]}},
+    {"properties": {"shapeISO": "TR-33"}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[34, 36.5], [35, 36.5], [35, 37], [34, 37], [34, 36.5]]]]}},
+]}
+
+
+def test_point_in_province_and_coastal_fallback():
+    assert noaa.il_bul(35.2, 37.2, SINIR) == 1
+    assert noaa.il_bul(35.5, 37.5, SINIR) is None  # delik
+    assert noaa.il_bul(34.5, 36.8, SINIR) == 33
+    plaka, km = noaa.en_yakin_il(34.5, 36.49, SINIR)  # kıyıdan ~1 km açıkta
+    assert plaka == 33 and km < 10
+    assert noaa.en_yakin_il(30.0, 30.0, SINIR) == (None, 10.0)
+
+
+def test_ghcn_isle_quality_and_period(tmp_path):
+    d = tmp_path / "g"
+    (d / "istasyon").mkdir(parents=True)
+    (d / "ghcnd-stations.txt").write_text(
+        "TUM00017340  36.8000   34.6330    3.0    MERSIN                                  17340\n", encoding="utf-8")
+    with open(d / "istasyon" / "TUM00017340.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ID", "DATE", "ELEMENT", "DATA_VALUE", "M_FLAG", "Q_FLAG", "S_FLAG", "OBS_TIME"])
+        w.writerow(["TUM00017340", "20150101", "TMAX", "165", "", "", "S", ""])
+        w.writerow(["TUM00017340", "20150101", "TMIN", "-12", "", "I", "S", ""])  # kalite bayraklı: alınmaz
+        w.writerow(["TUM00017340", "20150101", "PRCP", "0", "", "", "S", ""])
+        w.writerow(["TUM00017340", "20140101", "TMAX", "100", "", "", "S", ""])  # dönem dışı
+        w.writerow(["TUM00017340", "20150101", "SNWD", "5", "", "", "S", ""])  # alınmayan öğe
+    out = noaa.ghcn_isle(d, tmp_path / "s.json" if False else _sinir(tmp_path), tmp_path / "g.csv.gz", tmp_path / "i.csv", tmp_path / "m.json")
+    assert out["satir"] == 1 and out["ayiklanan"] == {"I": 1}
+    import gzip
+    with gzip.open(tmp_path / "g.csv.gz", "rt", encoding="utf-8") as f:
+        r = list(csv.DictReader(f))
+    assert r == [{"istasyon": "TUM00017340", "il": "Mersin", "tarih": "2015-01-01", "tmax_c": "16.5", "tmin_c": "", "tavg_c": "", "yagis_mm": "0.0"}]
+
+
+def _sinir(tmp_path):
+    p = tmp_path / "sinir.geojson"
+    p.write_text(json.dumps(SINIR), encoding="utf-8")
+    return p
+
+
+def test_repository_ghcn_data():
+    with open(noaa.GHCN_ISTASYON, encoding="utf-8") as f:
+        st = list(csv.DictReader(f))
+    assert len(st) == 59 and all(s["il"] for s in st)
+    assert {s["il"] for s in st if int(s["tmax_gun"])} and len({s["il"] for s in st if int(s["tmax_gun"])}) == 54
+    m = json.loads(noaa.GHCN_MANIFEST.read_text(encoding="utf-8"))
+    assert m["satir"] == 212101 and m["gunluk_sha256"] == noaa.sha256_file(noaa.GHCN_GUNLUK)
+    r = noaa.ghcn_karsilastir()
+    assert r["TUM00017340"]["tmin_c"]["yanlilik"] == -12.33 and r["TUM00017130"]["tmax_c"]["yanlilik"] == -1.84

@@ -143,6 +143,41 @@
           "birim": "mm (06 UTC'de biten 24 saat)"
         }
       ]
+    },
+    {
+      "id": "noaa-ghcnd",
+      "durum": "kismen",
+      "kok_turu": "istasyon_olcumu",
+      "olcum_degil": false,
+      "ad": "NOAA NCEI GHCN-Daily (günlük, kalite denetimli); Türkiye istasyonlarının kökeni MGM (WMO ağı), MGM'den bağımsız değil",
+      "erisim": "AWS Open Data (noaa-ghcn-pds, csv/by_station), toplu indirme için yayımlanmış; editör paketi 9 Aralık 2026, 59 istasyon",
+      "cozunurluk_derece": 0.01,
+      "lisans": "ABD kamu verisi, NOAA kullanım koşulları; WMO Res. 40 koşulları: doğrulanmadı",
+      "editor_karari": "editör, MGM yerine NOAA kullanımını önerdi (9 Aralık 2026 16.26; MEVBİS bakımda)",
+      "kaynak_sayfa": "https://registry.opendata.aws/noaa-ghcn/",
+      "istek_bicimi": "istasyon başına tek CSV (bütün yıllar)",
+      "degiskenler": [
+        {
+          "sutun": "tmax_c",
+          "cds": "",
+          "birim": "°C (TMAX, 0,1 °C kaynak)"
+        },
+        {
+          "sutun": "tmin_c",
+          "cds": "",
+          "birim": "°C (TMIN)"
+        },
+        {
+          "sutun": "tavg_c",
+          "cds": "",
+          "birim": "°C (TAVG)"
+        },
+        {
+          "sutun": "yagis_mm",
+          "cds": "",
+          "birim": "mm (PRCP, 0,1 mm kaynak)"
+        }
+      ]
     }
   ],
   "turetilen": {
