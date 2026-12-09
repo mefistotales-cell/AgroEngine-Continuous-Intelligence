@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
-      max-parallel: 3  # editör kararı güncellemesi 2026-12-09 20.56 TSİ
+      max-parallel: 1  # 3 eşzamanlı işte sunucu zaman aşımları (2026-12-09); sıralı indirmeye dönüldü
       fail-fast: false
       matrix:
         yil: ${{ fromJSON(needs.plan.outputs.yillar) }}
