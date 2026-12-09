@@ -18,6 +18,8 @@ Hiçbir yapay zekâ modeli mutlak doğruluk kaynağı değildir. Bilimsel kanıt
 
 AgroEngine'in nihai başarısı, sahip olduğu bilginin büyüklüğüyle değil, çözüme katkı sağladığı gerçek sorunlarla ölçülür.
 
+Mimari ve yetenekler: [docs/MIMARI.md](docs/MIMARI.md)
+
 Çukurova Defteri için bağımsız tarım ve hayvancılık araştırma ve karar destek sistemi. Dünyadaki tarım kaynaklarını sürekli tarar, bulguları Türkiye ile karşılaştırır, maliyet ve bilimsel kanıtı ortak bir bilgi hazinesinde biriktirir ve editör onayına taslak hazırlar. **Haber değil, karar destek.** Otomatik yayın kapalıdır (`publish_enabled` hiçbir yerde `true` olmaz).
 
 Uzun vadeli yön: [`VISION_AND_TARGETS.md`](VISION_AND_TARGETS.md) · teknik plan: [`MASTER_INFRASTRUCTURE_ROADMAP.md`](MASTER_INFRASTRUCTURE_ROADMAP.md) · yol haritası: [`ROADMAP.md`](ROADMAP.md) · modüller: [`MODULES.md`](MODULES.md) · ajan kuralları: [`AGENTS.md`](AGENTS.md)

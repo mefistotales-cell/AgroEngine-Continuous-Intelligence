@@ -14,6 +14,8 @@ Hiçbir yapay zekâ modeli mutlak doğruluk kaynağı değildir. Bilimsel kanıt
 
 AgroEngine'in nihai başarısı, sahip olduğu bilginin büyüklüğüyle değil, çözüme katkı sağladığı gerçek sorunlarla ölçülür.
 
+Mimari ve yetenekler: [docs/MIMARI.md](docs/MIMARI.md)
+
 ---
 
 # AGROENGINE — VİZYON VE STRATEJİK HEDEFLER 2027–2029
