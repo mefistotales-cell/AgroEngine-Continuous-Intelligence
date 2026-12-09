@@ -64,3 +64,18 @@ Kanal: Bakanlığın bilgi edinme birimi ya da CİMER. Kanalı editör seçer.
 - Aynı il ve ürün için ara kaynaklar bağlam olarak kalır; "maliyet verisi olan il" kapsamına yalnız asıl kaynak sayılır.
 - Ret ya da kısmi ret gelirse, gerekçe ve itiraz süresi (tebliğden itibaren 15 gün) editöre bildirilir. İtiraz kararı editörün.
 - Kişisel veri içeren belge depoya girmez; yalnız il ve ürün düzeyindeki maliyet kalemleri alınır.
+
+## Gönderime hazır metinler ve önerilen sıra (9 Aralık 2026)
+
+Dört ayrı taslak `docs/bilgi_edinme/` altında. Her birinin başvuru metni CİMER alanına aynen yapıştırılacak biçimde yazıldı. Hepsi 3.000 karakterin altında: Bakanlık 1.489, Adana 1.177, Mersin 1.176, Hatay 1.180. Test: `tests/test_bilgi_edinme_metinleri.py`. Ek yok; kişisel bilgiler CİMER formunun kendi alanlarına girilir. **Hiçbiri gönderilmedi.**
+
+CİMER'de günde tek başvuru yapılabildiği için önerilen sıra:
+
+| Gün | Kurum | Dosya | Neden bu sırada |
+|---|---|---|---|
+| 1 | Tarım ve Orman Bakanlığı | `1-tarim-orman-bakanligi.md` | Çizelgeler merkezde toplanıyorsa tek cevap 81 ili kapsar; toplanmıyorsa hangi birimde tutulduğunu öğreniriz |
+| 2 | Adana İl Müdürlüğü | `2-adana-il-mudurlugu.md` | Çukurova pilotu; en geniş ürün yelpazesi (MEDAS 2024: narenciye, mısır, karpuz, buğday, patates, biber) |
+| 3 | Mersin İl Müdürlüğü | `3-mersin-il-mudurlugu.md` | Çukurova pilotu |
+| 4 | Hatay İl Müdürlüğü | `4-hatay-il-mudurlugu.md` | Çukurova pilotu |
+
+Gün 2–4 başvuruları Bakanlığın cevabını beklemeden yapılabilir; cevap süresi 15 iş günü. Bakanlık "çizelgeler il müdürlüklerinde" derse il başvuruları zaten yolda olur. İl müdürlüklerine kurumun kendi bilgi edinme birimi üzerinden başvurulursa CİMER'in günlük sınırı bu başvurulara uygulanmaz. Kanalı editör seçer.
