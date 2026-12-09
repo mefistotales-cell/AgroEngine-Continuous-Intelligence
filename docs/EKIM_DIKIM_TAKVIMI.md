@@ -2,7 +2,40 @@
 
 `config/ekim_dikim_takvimi.json`, `app/ekim_dikim.py`. Erişim 9 Aralık 2026. `publish_enabled` false.
 
-ETc hesabı bu dosyadan ekim günü ister. Sıra akademik, JRC, TKK. Aralık veya birden fazla gün varsa tek gün seçilmez, sonuç "kanıt gerekli" kalır. Seçilen katmanın kanıt düzeyi hesap çıktısında durur. Alt katman silinmez. Eski `config/ekim_takvimi.json` Akhisar satırlarını tutmaya devam eder. O dosya bu seçime girmez.
+Kayıt 81 ilin adıyla durur. Sorgu il adı veya plaka kodudur (`config/il_merkezleri.json`). Bölge adı il yerine geçmez. Çukurova, belgelerde ve Adana örneğinde geçer.
+
+ETc sırası akademik, JRC, TKK, en sonda uzman beyanıdır. Aralık veya birden fazla gün tek güne indirilmez. Uzman beyanı öteki satırlarla birleşmez ve onların yerine geçmez. `ekim_sirasi` üç değerdir: `ana_urun`, `ikinci_urun`, `belirsiz`. Kaynak ana veya ikinci ürün diye yazmıyorsa belirsiz kalır.
+
+## İl kapsamı
+
+Kaynaklı ekim kaydı olan il 15: Adana, Adıyaman, Aydın, Bursa, Denizli, Diyarbakır, Eskişehir, Hatay, İzmir, Konya, Manisa, Mardin, Mersin, Osmaniye, Şanlıurfa.
+
+Boş 66 il: Afyonkarahisar, Ağrı, Aksaray, Amasya, Ankara, Antalya, Ardahan, Artvin, Balıkesir, Bartın, Batman, Bayburt, Bilecik, Bingöl, Bitlis, Bolu, Burdur, Çanakkale, Çankırı, Çorum, Düzce, Edirne, Elazığ, Erzincan, Erzurum, Gaziantep, Giresun, Gümüşhane, Hakkari, Iğdır, Isparta, İstanbul, Kahramanmaraş, Karabük, Karaman, Kars, Kastamonu, Kayseri, Kırıkkale, Kırklareli, Kırşehir, Kilis, Kocaeli, Kütahya, Malatya, Muğla, Muş, Nevşehir, Niğde, Ordu, Rize, Sakarya, Samsun, Siirt, Sinop, Sivas, Şırnak, Tekirdağ, Tokat, Trabzon, Tunceli, Uşak, Van, Yalova, Yozgat, Zonguldak.
+
+## Ekim sırası
+
+TKK 32 satırın hepsi belirsiz. Tablo dikim ve hasat ayı yazar, ana veya ikinci ürün yazmaz. FAO 467 satırın hepsi belirsiz. "Summer season" ikinci ürün sayılmadı. Akademik kayıtlarda ana ürün 9, ikinci ürün 23, belirsiz 25.
+
+## Uzman beyanı
+
+Mustafa Saygı, editör, 9 Aralık 2026. Kanıt düzeyi D. İl Adana, bölge adı Çukurova. Pamukta ana ürün nisan-mayıs, ikinci ürün mayıs-haziran. İki kayıt ayrı durur. Adana pamuk sorgusunda akademik satır seçilir, beyan en sonda kalır. Mersin sorgusuna yazılmaz.
+
+## İkinci ürün, okunan yeni kayıtlar
+
+Kaynakta gün yazan ve il adı geçenler:
+
+- Adana, pamuk, 8 Haziran 2022. Çoban, Y. Çukurova Üniversitesi yüksek lisans tezi, Doğankent. https://avesis.cu.edu.tr/advisingTheses/details/618a148d-7abd-40ef-8a22-e5759c5d3f60/oai
+- Aydın, Söke, pamuk, 12 Haziran 2012 ve 6 Haziran 2013. Kılıç ve Gençsoylu, 2015, Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi 12(1): 109-117.
+- Aydın, pamuk, 1 Haziran ve 15 Haziran 2012. Orhan Baran ve Kaynak, 2015, aynı dergi 12(1): 23-31.
+- Aydın, Söke, pamuk, 10 Haziran 2006 ve 15 Haziran 2007. Sokat ve Gürel, 2010, ANADOLU 20(1): 91-110. Girişteki Ege, Çukurova ve GAP cümlesinden başka il için gün alınmadı.
+- Şanlıurfa, pamuk, 14 Haziran 2013 ve 15 Haziran 2014. Çopur ve Yuka, 2016, YYÜ Tarım Bilimleri Dergisi 26(2): 245-253.
+- Şanlıurfa, Harran, mısır, 3 Temmuz 2008 ve 4 Temmuz 2009. Coşkun, Coşkun ve Koşar, Harran Ovası ikinci ürün denemesi.
+- Diyarbakır, soya, 25 Haziran 2009 ve 20 Haziran 2010. Karaaslan, 2011, Harran Üniversitesi Ziraat Fakültesi Dergisi 15(3): 37-44.
+- Hatay, Amik, mısır, 1 Haziran, 20 Haziran, 10 Temmuz. Kiraç ve Tiryakioğlu, 2025, JAEFS 9(1). Yıl tek güne bağlanmadı.
+
+Ana veya ikinci diye yazmayan, yine de günü olan denemeler: Eskişehir şeker mısır 1 ve 30 Mayıs 2008 (Alan ve arkadaşları, 2011). Bursa buğday 15 Ekim, 1 Kasım, 15 Kasım, 1 Aralık (Uludağ Üniversitesi Ziraat Fakültesi Dergisi, Pehlivan çeşidi). Mardin Kızıltepe buğday 10 Kasım, 25 Kasım, 10 Aralık (Doğan, Toğay ve Toğay, 2015). Diyarbakır tane mısır özeti: ilk ekiliş 15 Nisan, son ekiliş 1 Temmuz, 15 gün arayla. Ara günler sayılmadı.
+
+Daha önce okunan Adana, Mersin ve Osmaniye kayıtları duruyor. Uçak ve arkadaşlarının "Çukurova'da" cümlesi il adı vermiyor. O satır 81 il listesine yazılmadı.
 
 ## TKK ÇSYÇ, Şubat 2025
 

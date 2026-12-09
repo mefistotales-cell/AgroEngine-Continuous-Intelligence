@@ -1,6 +1,6 @@
-"""Kaynaklı ekim ve dikim takvimi.
+"""Kaynaklı ekim ve dikim takvimi. Kayıtlar 81 il adıyla durur.
 
-Öncelik: akademik, sonra JRC, sonra TKK. Ay aralığı tek güne indirilmez.
+Öncelik: akademik, JRC, TKK, en sonda uzman beyanı. Ay aralığı tek güne indirilmez.
 Çok yıllık dikim satırı ekim tarihi sayılmaz. Bilinmeyen alan boş kalır.
 """
 import json
@@ -10,14 +10,39 @@ from app.iklim_gostergeler import etc_urun
 
 KOK = Path(__file__).resolve().parents[1]
 DOSYA = KOK / "config" / "ekim_dikim_takvimi.json"
+ILLER_DOSYA = KOK / "config" / "il_merkezleri.json"
 DISLAMA = "dikim, ekim ile eş anlamlı kabul edilmemeli"
 COK_YILLIK = ("narenciye", "turuncu", "mandarin", "zeytin", "üzüm", "kiraz", "muz")
-ONCELIK = ("akademik", "jrc", "tkk")
-KANIT = {"akademik": "akademik", "jrc": "jrc", "tkk": "ikincil/zayıf kanıt"}
+ONCELIK = ("akademik", "jrc", "tkk", "uzman_beyani")
+KANIT = {"akademik": "akademik", "jrc": "jrc", "tkk": "ikincil/zayıf kanıt", "uzman_beyani": "D"}
+_IL = None
 
 
 def yukle(yol=None):
     return json.loads(Path(yol or DOSYA).read_text(encoding="utf-8"))
+
+
+def il_tablosu():
+    """Resmî 81 il: ad -> plaka. config/il_merkezleri.json."""
+    global _IL
+    if _IL is None:
+        data = json.loads(ILLER_DOSYA.read_text(encoding="utf-8"))
+        _IL = {i["ad"]: i["plaka"] for i in data["iller"]}
+    return _IL
+
+
+def cozumle_il(il):
+    """İl adı veya plaka. Listede yoksa None."""
+    tablo = il_tablosu()
+    if isinstance(il, int) or (isinstance(il, str) and str(il).isdigit()):
+        kod = int(il)
+        for ad, plaka in tablo.items():
+            if plaka == kod:
+                return ad
+        return None
+    if il in tablo:
+        return il
+    return None
 
 
 def _aylar(metin):
@@ -73,6 +98,7 @@ def sinifla_tkk(satir):
         "ekim_olarak_kullan": not cok,
         "dislama_nedeni": DISLAMA if cok else None,
         "bayraklar": bayrak,
+        "ekim_sirasi": "belirsiz",
     }
 
 
@@ -129,15 +155,27 @@ def _tek_gun(satirlar):
     return None
 
 
+def _uzman_uyar(il, urun, satir):
+    return satir.get("il") == il and satir.get("urun", "").casefold() == urun.casefold()
+
+
 def ekim_girdisi(il, urun, sistem=None, veri=None):
-    """İl ve ürün için ekim girdisi. Aralık tek güne çevrilmez, alt katman silinmez."""
+    """İl adı veya plaka. Aralık tek güne çevrilmez. Uzman beyanı en sonda, ötekilerle birleşmez."""
     veri = veri if veri is not None else yukle()
+    il = cozumle_il(il)
+    if il is None:
+        return {
+            "il": None, "urun": urun, "sistem": sistem, "katman": None, "kanit_duzeyi": None,
+            "secilen": [], "adaylar": {"akademik": [], "jrc": [], "tkk": [], "uzman_beyani": []},
+            "celiski": [], "ekim_gun": None, "neden": "il 81 il listesinde yok",
+        }
     akademik = [s for s in veri.get("akademik") or [] if _akademik_uyar(il, urun, sistem, s)]
     jrc = [s for s in (veri.get("jrc_il") or []) if s.get("il") == il and s.get("urun", "").casefold() == urun.casefold()]
     tkk = [s for s in veri.get("tkk") or [] if _tkk_uyar(il, urun, s)]
     if sistem:
         tkk = [s for s in tkk if s.get("sistem") in (None, sistem)]
-    havuz = {"akademik": akademik, "jrc": jrc, "tkk": tkk}
+    uzman = [s for s in veri.get("uzman_beyani") or [] if _uzman_uyar(il, urun, s)]
+    havuz = {"akademik": akademik, "jrc": jrc, "tkk": tkk, "uzman_beyani": uzman}
     katman = next((k for k in ONCELIK if havuz[k]), None)
     secilen = havuz[katman] if katman else []
     celiski = []
@@ -172,7 +210,7 @@ def ekim_girdisi(il, urun, sistem=None, veri=None):
         "katman": katman,
         "kanit_duzeyi": KANIT.get(katman),
         "secilen": secilen,
-        "adaylar": {"akademik": akademik, "jrc": jrc, "tkk": tkk},
+        "adaylar": havuz,
         "celiski": celiski,
         "ekim_gun": gun,
         "neden": neden,
@@ -198,3 +236,29 @@ def etc_takvimden(et0, kc_ini, kc_mid, kc_end, sureler, il, urun, sistem=None, v
     sonuc["celiski"] = girdi["celiski"]
     sonuc["ekim_gun"] = girdi["ekim_gun"]
     return sonuc
+
+
+def il_kapsami(veri=None):
+    """81 il. Dolu: en az bir kaynaklı ekim kaydı (TKK, akademik veya uzman beyanı)."""
+    veri = veri if veri is not None else yukle()
+    tablo = il_tablosu()
+    dolu = set()
+    for s in veri.get("tkk") or []:
+        if s.get("il") in tablo and s.get("ekim_olarak_kullan"):
+            dolu.add(s["il"])
+    for s in veri.get("akademik") or []:
+        if not s.get("ekim_ay") and not s.get("ekim_gun"):
+            continue
+        for ad in s.get("iller") or []:
+            if ad in tablo:
+                dolu.add(ad)
+    for s in veri.get("uzman_beyani") or []:
+        if s.get("il") in tablo:
+            dolu.add(s["il"])
+    sirali = list(tablo)
+    return {
+        "il_sayisi": len(tablo),
+        "dolu_sayisi": len(dolu),
+        "dolu": [ad for ad in sirali if ad in dolu],
+        "bos": [ad for ad in sirali if ad not in dolu],
+    }

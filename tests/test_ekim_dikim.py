@@ -1,11 +1,13 @@
 """Ekim/dikim takvimi: kaynaklı pencere, uydurma gün yok, öncelik akademik > JRC > TKK."""
-from app.ekim_dikim import DISLAMA, ekim_girdisi, etc_takvimden, sinifla_tkk, yukle
+from app.ekim_dikim import DISLAMA, ekim_girdisi, etc_takvimden, il_kapsami, sinifla_tkk, yukle
 
 
 def test_tkk_aylari_aynen_ve_sinif_tutarli():
     data = yukle()
     assert data["publish_enabled"] is False
-    assert data["oncelik"] == ["akademik", "jrc", "tkk"]
+    assert data["oncelik"] == ["akademik", "jrc", "tkk", "uzman_beyani"]
+    assert all(s["ekim_sirasi"] == "belirsiz" for s in data["tkk"])
+    assert all(s["ekim_sirasi"] == "belirsiz" for s in data["fao"])
     assert len(data["tkk"]) == 32
     for s in data["tkk"]:
         for anahtar, deger in sinifla_tkk(s).items():
@@ -90,6 +92,27 @@ def test_etc_takvim_tek_gun_yoksa_hesaplanmaz_varsa_kanit_yazar():
     dolu = etc_takvimden([2, 2, 2, 2], 0.5, 1.0, 0.5, (1, 1, 1, 1), "Adana", "Pamuk", veri=veri)
     assert dolu["durum"] == "hesaplandi" and dolu["etc"][0] == 1.0
     assert dolu["kanit_duzeyi"] == "akademik" and dolu["ekim_gun"] == "2024-04-01"
+
+
+def test_uzman_beyani_sonda_ve_81_il():
+    pamuk = ekim_girdisi("Adana", "Pamuk")
+    assert pamuk["katman"] == "akademik"
+    assert len(pamuk["adaylar"]["uzman_beyani"]) == 2
+    assert all(s["kanit_duzeyi"] == "D" for s in pamuk["adaylar"]["uzman_beyani"])
+    assert all(s.get("kaynak_turu") != "uzman_beyani" for s in pamuk["secilen"])
+    assert ekim_girdisi(1, "Pamuk")["katman"] == "akademik"
+    assert ekim_girdisi("Mersin", "Pamuk")["katman"] is None
+    assert ekim_girdisi(7, "Pamuk")["katman"] is None
+    yalniz = {
+        "akademik": [], "jrc_il": [], "tkk": [],
+        "uzman_beyani": yukle()["uzman_beyani"],
+    }
+    son = ekim_girdisi("Adana", "Pamuk", veri=yalniz)
+    assert son["katman"] == "uzman_beyani" and son["kanit_duzeyi"] == "D" and son["ekim_gun"] is None
+    kapsam = il_kapsami()
+    assert kapsam["il_sayisi"] == 81
+    assert kapsam["dolu_sayisi"] + len(kapsam["bos"]) == 81
+    assert "Adana" in kapsam["dolu"] and "Artvin" in kapsam["bos"]
 
 
 def test_jrc_tkk_den_once_gelir():
