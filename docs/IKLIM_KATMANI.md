@@ -71,7 +71,7 @@ Tam günlük dosya (`agera5_il_gunluk.csv.gz`, 325,458 il × gün satırı) ve i
 - Kapsam: 81 il × 11 yıl × 365/366 gün = 325,458 il × gün satırı; hiçbir değişkende boş değer yok (rüzgâr değişken adı hatası ilk çıkarmada boş değerle görüldü ve düzeltildi).
 - Kayıt sayısı (kayıt kuralına göre): yıllık 10,692 (il × yıl × 12 gösterge), aylık 128,304 (il × ay × 12 gösterge); günlük satırlar ve türetilmiş sabit eşikli değerler (`gdd_taban10`, `tmax_ge35_gun`) sayılmaz.
 - Çıkarma: 92.7 sn, en çok yaklaşık 377 MB RAM, CPU süresi yaklaşık 93 sn (kullanıcı 88 + sistem 5,5), tek süreç.
-- Sınamalar: iklim katmanı 22 sınama geçti (gerçek veri: 81 × 11 fiziksel makullük, bölgesel karşılaştırma, MEDAS ve zirai don anahtar eşleşmesi, kaynak türü, kayıt sayımı, boş değer yok; birim sınamaları); tam takım 888 sınamadan 887 geçti, tek hata ( bulunmuyor) temiz main'de de aynı
+- Sınamalar: iklim katmanı 22 sınama geçti (gerçek veri: 81 × 11 fiziksel makullük, bölgesel karşılaştırma, MEDAS ve zirai don anahtar eşleşmesi, kaynak türü, kayıt sayımı, boş değer yok; birim sınamaları); tam takım (rebase sonrası) sonucu PR gövdesinde. Bilinen tek hata: test_review_queue içindeki duckdb eksikliği, temiz main'de de aynı
 - Çift kayıt: il × yıl, il × ay ve il × yıl × ürün grubu anahtarlarında yinelenen satır yok (sınama kapsamında). Kaynak izlenebilirliği: her satırda `kaynak_id` ve `kaynak_turu`, manifestte sürüm, DOI, lisans, alma tarihi ve SHA-256.
 - Sınırlılık: model değerleri 0,1° tek hücre; örneğin Malatya, nisan 2025 için model `don_gunu_tmin_lt0` = 1 gün çıktı. Yerel kırağı ve dağlık alan modelde seyrelir; aynı olay için istasyon ölçümü (MGM) bu dilimde yoktur ve ayrı bir kaynak olarak değerlendirilmelidir.
 
