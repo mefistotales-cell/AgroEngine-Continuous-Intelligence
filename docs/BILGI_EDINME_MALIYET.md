@@ -8,7 +8,7 @@ Dayanak: `docs/COST_SOURCE_CATALOG.md`, editör kararı (8 Aralık 2026). İl ba
 
 - **Kapsam (md. 7):** Başvuru, kurumun elinde bulunan ya da görevi gereği bulunması gereken bilgi ve belgeler için yapılır. Kurum, ayrı veya özel bir çalışma, araştırma, inceleme ya da analizle oluşturulacak bir bilgi için olumsuz cevap verebilir. **Bu yüzden taslak belgeleri "mevcut hâliyle" ister; derleme, özet ya da hesap istemez.**
 - **Süre (md. 11):** Kurum erişimi 15 iş günü içinde sağlar. Bilgi başka bir birimden gelecekse, görüş alınması gerekiyorsa ya da başvuru birden fazla kurumu ilgilendiriyorsa süre 30 iş günüdür; uzatma gerekçesiyle bildirilir.
-- **Ücret (md. 10):** Erişim için maliyet bedeli istenebilir. Bildirimden sonra 15 iş günü içinde ödenmezse başvurudan vazgeçilmiş sayılır.
+- **Ücret (md. 10 ve 11):** Erişim için maliyet tutarında ücret alınabilir (md. 10). Ücret bildirilince erişim süresi durur; 15 iş günü içinde ödenmezse başvurudan vazgeçilmiş sayılır (md. 11). Kanun metniyle doğrulandı: https://rekabet.gov.tr/Dosya/bilgi-edinme-hakki-kanunu.pdf (9 Aralık 2026 düzeltmesi).
 - **İtiraz (md. 13):** Ret kararına karşı, yargı yoluna gitmeden önce tebliğden itibaren 15 gün içinde Bilgi Edinme Değerlendirme Kurulu'na itiraz edilebilir. Kurul kararını 30 iş günü içinde verir. Cevap verilmezse başvuru, 2577 sayılı Kanun md. 10 uyarınca 30 günün geçmesiyle reddedilmiş sayılır.
 
 Kaynaklar: Kanun metni (Resmî Gazete 24.10.2003, sayı 25269), örneğin https://rekabet.gov.tr/Dosya/bilgi-edinme-hakki-kanunu.pdf ; süreler özeti: Bilgi Edinme Değerlendirme Kurulu, https://bedk.adalet.gov.tr/Resimler/SayfaDokuman/70420221322381.pdf
@@ -21,6 +21,10 @@ Tek, geniş bir "81 ilin bütün maliyetleri" talebi md. 7 gerekçesiyle reddedi
 2. **Pilot il müdürlükleri (Çukurova):** Adana, Mersin, Hatay İl Tarım ve Orman Müdürlüklerine aynı metinle ayrı başvuru. Dönüş gelirse yöntem diğer illere genişletilir.
 
 Kanal: Bakanlığın bilgi edinme birimi ya da CİMER. Kanalı editör seçer.
+
+**CİMER kısıtları (doğrulama durumu, 9 Aralık 2026):** cimer.gov.tr bu çalışmadan açılamadı. Talimat gereği doğrulanmayan kural esas alınmaz.
+- **Günde tek başvuru:** CİMER'in kendi Sıkça Sorulan Sorular metninde var (madde 13), ama bir kamu kurumu sitesindeki kopyadan okundu: https://karesi.meb.gov.tr/meb_iys_dosyalar/2024_05/15165226_cumhurbaskanligiiletisimmerkezisikcasorulansorular.pdf. Dört başvuru CİMER'den gidecekse dört ayrı gün planlanır.
+- **3.000 karakter sınırı ve "ek yalnız görsel, PDF yok" kuralı: doğrulanmadı.** Bunları yalnız bir haber ve bir hukuk bürosu rehberi yazıyor; resmî SSS yalnız "dosya, ekran görüntüsü veya fotoğraf" eklenebileceğini söylüyor. Metinler bu kurallara dayanmaz: kısa tutulur ve ek gerektirmez. Gönderimden önce editör kuralları CİMER ekranında kontrol eder.
 
 ## Başvuru metni (kademe 1, Bakanlık)
 

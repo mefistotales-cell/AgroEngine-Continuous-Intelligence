@@ -78,3 +78,36 @@ def test_site_memory_accepts_editor_choice_but_not_unknown_category():
     cand={"id":"x","kategori":None,"tarih":"2026-12-09","baslik":"Celepler Grubu büyüyor","kaynaklar":[]}
     assert inspect(cand,[])["status"]=="draft_review"
     with pytest.raises(ValueError):inspect({**cand,"kategori":"yok-boyle"},[])
+
+
+# ---- #197 sonrası ince ayar (editör, 9 Aralık 2026) ----
+@pytest.mark.parametrize("title",["Kararlı adımlar sürüyor","Cezaevinde tarım atölyesi açıldı","Gübre fiyat listesi yayımlandı",
+                                  "Kuru incir ihracatı yasaklanacak mı"])
+def test_narrow_roots_do_not_overmatch(title):
+    r=classify(title,"","Türkiye")
+    assert r["suggested_category"]!="destekler-ve-mevzuat", r
+
+@pytest.mark.parametrize("title",["2027 örgütler listesi açıklandı","Bakanlık kararı yayımlandı","İhracat yasağı kalktı",
+                                  "Fidecilere 81,3 milyon lira ceza"])
+def test_narrow_roots_still_match_their_forms(title):
+    assert classify(title,"","Türkiye")["suggested_category"]=="destekler-ve-mevzuat"
+
+def test_alarm_only_for_turkey_world_unchanged():
+    assert classify("Şeker sektöründe alarm","","Türkiye")["suggested_category"]=="sorunlar"
+    for region in ("Avrupa","ABD"):
+        r=classify("Avrupa'da kuş gribi alarmı","",region)
+        assert r["suggested_category"]=="dunyadan" and r["category_reason"]==["region_fallback"]
+
+def test_same_root_counts_once():
+    r=classify("Üreticiye para cezası: ceza 5 milyon lira","","Türkiye")
+    assert r["category_reason"]==["ceza"]
+    # 'ceza' ve 'para cezası' tek isabet (1) < iki sorun sözcüğü (ihmal, mahrum); birleştirme olmasa 2–2 eşitlikte
+    # yaptırım kuralı mevzuata götürürdü
+    assert classify("Birliğin ihmali: para cezası ve ceza","Üretici mahrum kaldı","Türkiye")["suggested_category"]=="sorunlar"
+
+def test_regression_tarim_kredi_insurance_crisis_is_a_problem():
+    """Tarım Kredi kurum adıdır (kredi desteği değil), 'sigorta primi' destek primi değildir; haber Sorunlar'a gider.
+    #197 öncesi Sorunlar idi; #197 puanlaması 'kredi' ve 'prim' ile mevzuata kaydırmıştı."""
+    r=classify("Tarım Kredi'de sigorta primi krizi","","Türkiye")
+    assert r["suggested_category"]=="sorunlar" and r["category_reason"]==["kriz"]
+    assert classify("Çiftçiye faizsiz kredi desteği","","Türkiye")["suggested_category"]=="destekler-ve-mevzuat"
