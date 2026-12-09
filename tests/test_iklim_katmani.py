@@ -292,3 +292,15 @@ def test_no_missing_values_in_any_variable():
     assert all(v == 0 for v in m["eksik_deger_sayisi"].values()), m["eksik_deger_sayisi"]
     for r in _read("agera5_il_yillik.csv.gz"):
         assert 0.3 <= float(r["ruzgar_ort_ms"]) <= 8.0, r
+
+
+def test_cds_ayrinti():
+    from app.iklim_katmani import cds_ayrinti
+
+    class Yanit:
+        text = '{"title": "limit"}'
+
+    class Hata(Exception):
+        response = Yanit()
+
+    assert "limit" in cds_ayrinti(Hata()) and cds_ayrinti(ValueError()) == ""

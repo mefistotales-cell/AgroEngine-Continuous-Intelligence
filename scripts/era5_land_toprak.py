@@ -16,7 +16,7 @@ import json
 import time
 from pathlib import Path
 
-from app.iklim_katmani import AREA, make_client, prepare_cds_env
+from app.iklim_katmani import AREA, cds_ayrinti, make_client, prepare_cds_env
 
 KOK = Path(__file__).resolve().parents[1]
 AYAR = KOK / "config" / "iklim_ham_veri.json"
@@ -183,7 +183,7 @@ def indir(cikti, istek_govdesi, istemci=None):
         gecici.replace(cikti)
     except Exception as e:  # noqa: BLE001
         gecici.unlink(missing_ok=True)
-        ileti = str(e).replace(anahtar, "***")
+        ileti = (str(e) + cds_ayrinti(e)).replace(anahtar, "***")
         raise SystemExit(ileti[:500]) from None
     return cikti, sha256_dosya(cikti)
 

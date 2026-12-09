@@ -80,6 +80,12 @@ def zip_name(group, year):
     return f"agera5_{group}_{year}.zip"
 
 
+def cds_ayrinti(exc):
+    """CDS hata yanıtının gövdesi (title/detail); yalnız HTTP yanıtı taşıyan hatalarda. Çağıran anahtarı maskeler."""
+    metin = getattr(getattr(exc, "response", None), "text", "") or ""
+    return f" | CDS yanıtı: {metin[:400]}" if metin else ""
+
+
 def prepare_cds_env():
     """CDSAPI_KEY ve varsa CDSAPI_URL başındaki ve sonundaki boşluğu atar.
 
