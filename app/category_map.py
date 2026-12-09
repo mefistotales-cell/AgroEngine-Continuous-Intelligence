@@ -13,32 +13,60 @@ def category(topic,region,editorial_intent=None):
 
 import re,unicodedata
 from html import unescape
+# Sıra eşitlik bozucudur (bugünkü sıra). "arastirma" en sondadır: yalnız gerçek araştırma sözcükleri tutarsa verilir.
 RULES={
- "sorunlar":("zarar","kriz","borç","icra","konkordato","maliyet artışı","enflasyon","pahalılık","girdi maliyeti","yükseliş","zam","fiyat düşüşü","mağdur","eylem","protesto","satılamadı","ödenmedi"),
- "destekler-ve-mevzuat":("destek","hibe","prim","kredi","faizsiz","yönetmelik","tebliğ","Resmî Gazete","mevzuat","başvuru"),
+ "sorunlar":("zarar","kriz","borç","icra","konkordato","maliyet artışı","enflasyon","pahalılık","girdi maliyeti","yükseliş","zam","fiyat düşüşü","mağdur","eylem","protesto","satılamadı","ödenmedi",
+             "ihmal","mahrum","alarm","kayıt dışı","rekabet ihlali","atık","kirlilik"),
+ "destekler-ve-mevzuat":("destek","hibe","prim","kredi","faizsiz","yönetmelik","tebliğ","Resmî Gazete","mevzuat","başvuru",
+                         "ceza","para cezası","Rekabet Kurumu","soruşturma","yasak","kanun","karar","liste"),
  "hava-ve-iklim":("kuraklık","don","sel","dolu","yağış","sıcak hava","iklim","zirai don"),
  "muhasebe-ve-vergi":("vergi","KDV","stopaj","müstahsil","e-fatura","e-müstahsil","beyanname"),
  "teknoloji":("drone","sensör","yapay zekâ","otonom","akıllı tarım","robot","uydu"),
  "yapilmasi-gerekenler":("öneri","çözüm","yapılmalı","çözüm modeli","örnek model","örnek uygulama"),
+ "arastirma":("araştırma","çalışma","deneme","bilimsel","AR-GE","üniversite","enstitü"),
 }
+# Yaptırım haberi (ceza, soruşturma) "sorunlar" ile berabere kalırsa mevzuat haberi sayılır; tek istisna budur.
+SANCTION_TERMS=("ceza","para cezası","soruşturma")
+# Piyasa ve ticaret haberleri için kategori açılmaz; kural tutmazsa gerekçe olarak konu adı yazılır, editör seçer.
+MARKET_TRADE_TERMS={"trade":("ihracat","ithalat","export","import"),"market":("fiyat","piyasa","rekor","gerileme","geriledi")}
+EDITOR_CHOICE="editor_choice"
 def normalize(value):
     value=unescape(re.sub(r"<[^>]*>"," ",value or "")).casefold().replace("ı","i")
     value="".join(c for c in unicodedata.normalize("NFKD",value) if not unicodedata.combining(c))
     return " ".join(re.findall(r"[a-z0-9]+",value))
+def _hits(cat_terms,tokens,title_tokens):
+    hits=[]
+    for term in cat_terms:
+        parts=normalize(term).split()
+        def match(t,p):
+            return t==p or (p in ("kriz","eylem") and t.startswith(p) and t[len(p):] in ("i","in","e","de","den","ler","leri","lerin","lerde","lerden","ine","inde","inden","lerle","imiz","iniz")) or (p not in ("kriz","eylem") and ((len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","indan","inden"))))
+        words=title_tokens if term in ("kriz","eylem") else tokens
+        if term=="yükseliş" and not any(w.startswith(("maliyet","girdi","gubre","yem","mazot")) for w in tokens):continue
+        if any(all(match(t,p) for t,p in zip(words[i:i+len(parts)],parts)) and not (term=="eylem" and i+1<len(words) and words[i+1].startswith("plan")) for i in range(len(words)-len(parts)+1)):hits.append(term)
+    return hits
 def classify(title,summary,region,source_topics=()):
+    """İsabet sayısı en yüksek kategori; eşitlikte RULES sırası. Türkiye haberinde kural tutmazsa kategori önerilmez
+    (suggested_category=None): editör seçer. "Dünyadan" davranışı değişmez. Yayın kapalı, inceleme zorunlu."""
     tokens=normalize((title or "")+" "+(summary or "")).split()
     title_tokens=normalize(title).split()
-    for cat,terms in RULES.items():
-        hits=[]
-        for term in terms:
-            parts=normalize(term).split()
-            def match(t,p):
-                return t==p or (p in ("kriz","eylem") and t.startswith(p) and t[len(p):] in ("i","in","e","de","den","ler","leri","lerin","lerde","lerden","ine","inde","inden","lerle","imiz","iniz")) or (p not in ("kriz","eylem") and ((len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","indan","inden"))))
-            words=title_tokens if term in ("kriz","eylem") else tokens
-            if term=="yükseliş" and not any(w.startswith(("maliyet","girdi","gubre","yem","mazot")) for w in tokens):continue
-            if any(all(match(t,p) for t,p in zip(words[i:i+len(parts)],parts)) and not (term=="eylem" and i+1<len(words) and words[i+1].startswith("plan")) for i in range(len(words)-len(parts)+1)):hits.append(term)
-        if hits:return {"suggested_category":cat,"category_reason":hits,"category_review_required":True}
-    return {"suggested_category":"arastirma" if region=="Türkiye" else "dunyadan","category_reason":["region_fallback"],"category_review_required":True}
+    scores={cat:h for cat,terms in RULES.items() if (h:=_hits(terms,tokens,title_tokens))}
+    if scores:
+        order=list(RULES)
+        best=max(len(h) for h in scores.values())
+        tied=[c for c in order if c in scores and len(scores[c])==best]
+        cat=tied[0]
+        if cat=="sorunlar" and "destekler-ve-mevzuat" in tied and any(t in SANCTION_TERMS for t in scores["destekler-ve-mevzuat"]):
+            cat="destekler-ve-mevzuat"
+        if region=="Türkiye" or cat!="arastirma":
+            return {"suggested_category":cat,"category_reason":scores[cat],"category_review_required":True}
+    if region!="Türkiye":
+        return {"suggested_category":"dunyadan","category_reason":["region_fallback"],"category_review_required":True}
+    reason=[EDITOR_CHOICE]
+    for topic,terms in MARKET_TRADE_TERMS.items():
+        if _hits(terms,tokens,title_tokens):
+            reason.append(topic)
+            break
+    return {"suggested_category":None,"category_reason":reason,"category_review_required":True,"category_editor_choice":True}
 
 # Independent research topic classification, with publisher tags only as fallback.
 TOPIC_TERMS={

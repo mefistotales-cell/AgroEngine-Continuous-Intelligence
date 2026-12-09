@@ -20,6 +20,11 @@ def table(with_summary):
 HEADER=table(True).split("\n")[0]
 TABLE=table(True)
 CATS={"dunyadan":"Dünyadan","teknoloji":"Teknoloji","arastirma":"Araştırma","sorunlar":"Sorunlar","yapilmasi-gerekenler":"Yapılması gerekenler","destekler-ve-mevzuat":"Destekler ve mevzuat","hava-ve-iklim":"Hava ve iklim","muhasebe-ve-vergi":"Muhasebe ve vergi","b-recete":"B-Reçete"}
+EDITOR_CHOICE_LABEL="Editör seçsin"
+REASON_LABELS={"region_fallback":"Bölgeye göre varsayılan kategori","editor_choice":"Kural tutmadı; editör seçsin",
+               "market":"konu: piyasa (market)","trade":"konu: ticaret (trade)"}
+def category_label(value):
+    return EDITOR_CHOICE_LABEL if value is None else CATS.get(value,value)
 def esc(value):
     s=" ".join(str(value or "—").split())
     return re.sub(r"([\\|<>\[\]@*_])",r"\\\1",s).replace("<","&lt;").replace(">","&gt;")
@@ -113,12 +118,12 @@ def render(intake,scoring,corroboration,excluded,day,decision=None):
             verify="Evet" if cr.get("independently_verified") else ("Olası eşleşme; doğrulanmadı: "+link(matches[0]["publisher"],matches[0]["url"]) if matches else ("Hayır" if cr else "İncelenmedi"))
             twins=twins_by_id.get(canonical(i["url"]),[])
             if twins:verify="Aynı haber: "+", ".join(link(x["publisher"],x["url"]) for x in twins[:3])+"; "+verify
-            reasons=", ".join("Bölgeye göre varsayılan kategori" if s=="region_fallback" else s for s in i.get("category_reason",[]))
+            reasons=", ".join(REASON_LABELS.get(s,s) for s in i.get("category_reason",[]))
             summary=[esc(i["turkish_title"]) if (i.get("turkish_title") or "").strip() else "—"] if with_summary else []
             cp=queue_context.counterpart(i,ctx)
             cp_cell=(link(cp["text"]+": "+cp["title"],cp["url"]) if isinstance(cp,dict) else esc(cp))
             level,why=queue_context.potential(i,ctx)
-            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(CATS.get(i["suggested_category"],i["suggested_category"])),esc(reasons),dup,verify,cp_cell,esc(level+" — "+why)]
+            cells=[str(idx),str(r["priority_points"]),link(i["title"],i["url"])]+summary+[esc(i["publisher"]),esc(i["region"]),esc(i["published"]),esc(category_label(i["suggested_category"])),esc(reasons),dup,verify,cp_cell,esc(level+" — "+why)]
             lines.append("| "+" | ".join(cells)+" |")
     if fair_rows:
         lines.extend(["","## Fuarlar","| Sıra | Kaynak başlığı | Fuar | Yayıncı | Bölge | Tarih |","| --- | --- | --- | --- | --- | --- |"])
@@ -133,8 +138,8 @@ def render(intake,scoring,corroboration,excluded,day,decision=None):
             when=f"{f['days_until']} gün sonra" if f["days_until"]>0 else "şu anda sürüyor"
             lines.append(f"- {esc(f['name'])} ({esc(f['city'])}, {esc(f['country'])}): {f['next_start']} – {f['next_end']}, {when}{note}")
     lines.extend(queue_context.gaps_section(ctx))
-    counts=Counter(i["suggested_category"] for i in items.values())
-    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}",f"- Başka yayıncıdan gelen aynı haber (birleştirildi): {len(folded)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{CATS.get(k,k)}: {v}" for k,v in sorted(counts.items())) or "Yok")])
+    counts=Counter(category_label(i["suggested_category"]) for i in items.values())
+    lines.extend(["","## Özet",f"- Çalışan kaynak: {sum(s['status']=='ok' for s in intake['sources'])}/{intake['registered_sources']}",f"- Toplam aday: {len(items)}",f"- Tarım dışı olduğu düşünülen ve elenen aday: {filtered}",f"- Elenen teknik duyuru: {sum(technical_notice(i) for i in items.values())}",f"- Mükerrer inceleme uyarısı: {sum(bool(r['duplicate_review']) for r in scoring['ranked'])}",f"- Listelenen yeni aday: {len(rows)}",f"- Başka yayıncıdan gelen aynı haber (birleştirildi): {len(folded)}","- Kategori dağılımı (tüm adaylar): "+(", ".join(f"{k}: {v}" for k,v in sorted(counts.items())) or "Yok")])
     # Folded twins are remembered too, so they do not resurface tomorrow as "new".
     return "\n".join(lines)+"\n",[identity for _,_,identity in rows]+folded+[identity for _,_,identity in fair_rows]
 

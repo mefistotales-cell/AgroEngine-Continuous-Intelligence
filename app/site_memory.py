@@ -41,7 +41,8 @@ def archive(path,db_path):
     return len(rows)
 
 def inspect(candidate,rows):
-    if candidate['kategori'] not in CATEGORIES: raise ValueError('Mevcut olmayan kategori')
+    # None: kural tutmadı, kategoriyi editör seçecek (category_map.classify). Bilinmeyen kategori yine reddedilir.
+    if candidate['kategori'] is not None and candidate['kategori'] not in CATEGORIES: raise ValueError('Mevcut olmayan kategori')
     date.fromisoformat(candidate['tarih'])
     links={canonical(x['url']) for x in candidate.get('kaynaklar',[]) if x.get('url')}
     matches=[]; related=[]

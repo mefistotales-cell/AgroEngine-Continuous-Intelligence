@@ -32,3 +32,10 @@ def test_seo_lines_rendered_in_issue():
     text = "\n".join(lines)
     assert "SEO önerisi" in text and "siteye yazılmadı" in text and "yazi/r.html" in text and "Uyarı: uyarı" in text
     assert seo_lines(None) == []
+
+
+def test_editor_choice_category_is_previewed_without_category():
+    """9 Aralık 2026: kural tutmayan Türkiye haberinde kategori None (editör seçer); source-intake düşmez."""
+    r=preview({"title":"Celepler Grubu büyüyor","url":"https://example.org/n","suggested_category":None})
+    assert r["category"] is None and r["missing"][0]=="category (editor choice)" and r["publishable"] is False
+    with pytest.raises(ValueError):preview({"title":"Test","url":"https://example.org/n","suggested_category":"yok-boyle"})

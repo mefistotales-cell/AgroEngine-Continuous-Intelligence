@@ -240,3 +240,10 @@ def test_queue_shows_turkey_counterpart_and_potential_columns():
     assert "Türkiye karşılığı" in body and "Eksik / öneri potansiyeli" in body
     assert "yüksek — buğday eksiği; öneri kartı hazır" in body
     assert "## Türkiye eksikleri (karar destek)" in body and "2/6" in body
+
+
+def test_editor_choice_label_and_reasons():
+    """9 Aralık 2026: kategorisi önerilmeyen haber kuyrukta 'Editör seçsin' görünür; gerekçe konu adıyla yazılır."""
+    from app import review_queue as rq
+    assert rq.category_label(None) == "Editör seçsin" and rq.category_label("sorunlar") == "Sorunlar"
+    assert rq.REASON_LABELS["editor_choice"].endswith("editör seçsin") and "market" in rq.REASON_LABELS["market"]
