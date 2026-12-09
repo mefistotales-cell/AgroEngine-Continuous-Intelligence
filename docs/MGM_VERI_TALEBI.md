@@ -46,6 +46,16 @@ Aşama, maliyeti sınırlamak için:
 2. Malatya, Nisan 2025 don olayını doğrulamak için.
 3. 81 ilde, tarım alanında duran, il merkezindeki kent istasyonu olmayan birer istasyon.
 
+## Açık kaynak taraması: kap buharlaşması ve çim minimumu (9 Aralık 2026 gece)
+
+Editör paketi `AgroEngine_Buharlasma_Cim_Minimum_Arastirma.zip` (23 kaynak adayı, ham veri yok) denetlendi:
+
+- NOAA GHCN-Daily: depodaki `ghcnd-inventory.txt` taraması (#231 paketi) Türkiye'nin 59 istasyonunda EVAP, MNPN, MXPN, MDEV, DAEV satırı bulmadı. Yalnız sıcaklık, yağış ve kar. NOAA'dan kap buharlaşması yolu kapalı.
+- Bağımsız kap ölçümü: PeerJ 17685 (Kahramanmaraş Sütçü İmam Üniversitesi kampüsü, 37°35′36″K 36°49′20″D, 508 m): yazarların kendi PLC denetimli A sınıfı kabı, Temmuz–Ekim 2020 ve 2021, 123 gün. Gerçek Kp (FAO-56 ET₀ / Epan) sezon ortalaması 2020'de 0,60, 2021'de 0,65. Ek 1 ve 2 günlük iklim, ET₀ ve Epan tablosudur. MGM'den bağımsız tek açık günlük kap serisi adayıdır; ekler editörce indirilirse AgERA5 ET₀ (Kahramanmaraş hücresi) ile eşleşmiş günlerde karşılaştırılabilir. Ek dosya lisansı doğrulanmadı.
+- PeerJ 11571 (GAP, 2008–2017): veri MGM kökenli, ekte yalnız şekiller var; sayısal kap verisi yok.
+- Çim minimumu: açık günlük seri bulunmadı. "Frost Calendar of Turkey" (81 istasyon, 1978–2012, 10 cm çim minimumu) yalnız ilk/son eşik tarihleri verir; lisansı doğrulanmadı. MGM ürün kataloğu topraküstü minimumu ücretli/izinli ürün olarak listeler.
+- Sonuç: kap buharlaşması ve çim minimumu için tek yol MGM. Dilekçeye eklenmesi önerilenler: çim minimumu sensör yüksekliği, cihaz/kap değişiklik kayıtları, gözlem saati, kışın ölçüm yapılmayan günlerin kodu; mümkünse 1981–2025.
+
 ## Dilekçe taslağı
 
 Aşağıdaki köşeli parantezler doldurulmadan gönderilmez.
