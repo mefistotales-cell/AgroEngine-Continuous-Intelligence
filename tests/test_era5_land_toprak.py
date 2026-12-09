@@ -1,4 +1,6 @@
 """ERA5-Land istek, il ortalaması, lisans ve eksik değer. Ağ yok."""
+import os
+
 import pytest
 
 from scripts import era5_land_toprak as era
@@ -69,3 +71,43 @@ def test_worldcover_agirligi_81_il():
     tablo = era.agirlik_tablosu()
     assert set(tablo) == set(range(1, 82))
     assert tablo[1] and tablo[33]
+
+
+def test_anahtar_satir_sonu_temizlenir_ve_yazdirilmaz(monkeypatch, tmp_path, capsys):
+    """Sahte anahtar. CDS'e çıkılmaz."""
+    monkeypatch.setenv("CDSAPI_KEY", "sahte-anahtar\n\n")
+    monkeypatch.setenv("CDSAPI_URL", " https://ornek.example/api \n")
+    hedef = tmp_path / "duman.nc"
+
+    class Sahte:
+        def retrieve(self, veri, govde, yol):
+            assert os.environ["CDSAPI_KEY"] == "sahte-anahtar"
+            assert os.environ["CDSAPI_URL"] == "https://ornek.example/api"
+            with open(yol, "wb") as f:
+                f.write(b"nc")
+
+    yol, sha = era.indir(hedef, era.duman_istegi(), istemci=Sahte())
+    assert yol == hedef and len(sha) == 64
+    cikti = capsys.readouterr()
+    assert "sahte-anahtar" not in cikti.out and "sahte-anahtar" not in cikti.err
+
+    class Patlar:
+        def retrieve(self, *args):
+            raise RuntimeError("yanit sahte-anahtar")
+
+    with pytest.raises(SystemExit) as exc:
+        era.indir(tmp_path / "yok.nc", era.duman_istegi(), istemci=Patlar())
+    assert "sahte-anahtar" not in str(exc.value) and "***" in str(exc.value)
+
+
+def test_anahtar_bos_ise_acik_hata(monkeypatch, tmp_path):
+    monkeypatch.setenv("CDSAPI_KEY", " \n\n")
+    monkeypatch.delenv("CDSAPI_URL", raising=False)
+    with pytest.raises(SystemExit, match="CDSAPI_KEY tanımlı değil"):
+        era.indir(tmp_path / "x.nc", era.duman_istegi(), istemci=object())
+
+    monkeypatch.setenv("CDSAPI_KEY", "sahte-anahtar")
+    monkeypatch.setenv("CDSAPI_URL", "\n")
+    with pytest.raises(SystemExit, match="CDSAPI_URL tanımlı değil") as exc:
+        era.indir(tmp_path / "x.nc", era.duman_istegi(), istemci=object())
+    assert "sahte-anahtar" not in str(exc.value)
