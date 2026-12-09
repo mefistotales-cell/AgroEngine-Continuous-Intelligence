@@ -513,7 +513,8 @@ def candidates(db):
             engine = kind in ENGINE_KINDS or origin == "system"
             title = p.get("title") or p.get("source")
             rec = {"table": "knowledge_entries", "id": f"{kind}|{key}", "type": kind, "url": url, "title": title,
-                   "origin": "motor çıktısı" if engine else "dış kaynak"}
+                   "origin": "motor çıktısı" if engine else "dış kaynak",
+                   "region": p.get("region") or p.get("location"), "subject": ", ".join(p.get("subjects") or [])}
             if kind == "research":
                 rec["numbers"] = re.findall(r"\d{3,}(?:[.,]\d+)?", str(p.get("finding") or ""))
             rec["dedup"] = [("başlık", _lowtr(title))] if title and not engine else [
@@ -527,6 +528,7 @@ def candidates(db):
                 "WHERE status <> 'doğrulandı' GROUP BY metric, subject, region, period, status ORDER BY ALL").fetchall():
             out.append({"table": "indicator_verifications", "id": f"{metric}|{subject}|{region}|{period}", "type": "sayı",
                         "url": source, "value": value, "period": period, "locator": locator, "origin": "dış kaynak",
+                        "region": region, "subject": subject, "metric": metric,
                         "dedup": [("sayı", metric, subject, _region(region), period, _num_key(value), None)]})
     if "indicator_observations" in names:
         for identity, payload in db.execute("SELECT identity, payload FROM indicator_observations ORDER BY identity").fetchall():
@@ -534,6 +536,7 @@ def candidates(db):
             out.append({"table": "indicator_observations", "id": identity, "type": "sayı", "url": p.get("source"),
                         "value": p.get("value"), "unit": p.get("unit"), "period": p.get("period"),
                         "locator": p.get("source_record"), "origin": "dış kaynak",
+                        "region": p.get("region"), "subject": p.get("subject"), "metric": p.get("metric"),
                         "dedup": [("sayı", p.get("metric"), p.get("subject"), _region(p.get("region")), p.get("period"),
                                    _num_key(p.get("value")), p.get("unit"))]})
     if "cost_observations" in names:
@@ -544,7 +547,9 @@ def candidates(db):
                 continue
             out.append({"table": "cost_observations", "id": f"{source}|{product}|{label}|{period}|{unit}|{region}|{item}",
                         "type": "sayı", "url": source, "value": value, "unit": unit, "period": period, "label": label,
-                        "locator": locator, "origin": "dış kaynak",
+                        "locator": locator, "origin": "dış kaynak", "region": region, "subject": product, "item": item,
+                        "institution": db.execute("SELECT min(institution) FROM cost_observations WHERE source = ?",
+                                                  [source]).fetchone()[0],
                         "dedup": [("maliyet", product, _lowtr(label), _lowtr(region), period, _num_key(value), unit)]})
     if "turkey_candidates" in names:
         for gap_id, url, title in db.execute("SELECT gap_id, url, title FROM turkey_candidates ORDER BY gap_id, url").fetchall():
@@ -752,9 +757,15 @@ def audit_network(cands, fetch=None, delay=1.5, cache=None, max_urls=None, worke
         for c in group:
             if not res:
                 continue
-            c["checks"]["erişim"] = "geçti" if res["erişim"] == "erişildi" else f"kaldı: {res['erişim']}"
+            if res["erişim"] == "robots izin vermedi":  # robots aşılmaz; kayıt kusurlu değil, denetlenemedi
+                c["checks"]["erişim"] = "denetlenemedi: robots.txt izin vermedi"
+                c["robots_nedeni"] = res.get("reason")
+            else:
+                c["checks"]["erişim"] = "geçti" if res["erişim"] == "erişildi" else f"kaldı: {res['erişim']}"
             c["checks"]["içerik"] = (res.get("content", {}).get(c["id"]) or "denetlenmedi: önbellekte sonuç yok") \
-                if res["erişim"] == "erişildi" else "denetlenemedi: kaynağa erişilemedi"
+                if res["erişim"] == "erişildi" else ("denetlenemedi: robots.txt izin vermedi"
+                                                     if res["erişim"] == "robots izin vermedi"
+                                                     else "denetlenemedi: kaynağa erişilemedi")
     return cands
 
 
@@ -788,9 +799,179 @@ def audit_summary(cands):
             "tablo_bazında": by_table}
 
 
-def strict_g3(db):
+
+# ------------------------------------------------------------------ ilkelerle güncellenen sayım (editör, 9 Aralık 2026)
+# 1) 5.000 hedefi: yalnız Türkiye kapsamlı, kaynağıyla doğrulanmış SAYISAL kayıt. Haber başlığı sayılmaz (sinyal);
+#    ABD maliyet satırları ve Türkiye dışı FAOSTAT satırları "dünya karşılaştırması" olarak ayrı raporlanır.
+# 2) 300 hedefi: katı G3; USDA FAS ataşe tahmini öngörüdür, bağımsız doğrulama değildir.
+# 3) 700 hedefi: don K2 adayları toplu sayılmaz; yalnız #205'te editörün ilk satırı "k2-kabul:" olan kararıyla
+#    kabul ettikleri ayrı satırda gösterilir.
+# 4) TÜİK portal kayıtları: depodaki config/official_tables.json (ham tablonun SHA-256'sı ve satır atfıyla) ile
+#    karşılaştırılır.
+# 5) robots.txt izin vermeyenler "denetlenemedi"; Bilgi Eksiklikleri Atlası tohumu olarak listelenir.
+SIGNAL_TYPES = {"development", "arama sonucu"}
+NUMERIC_TABLES = {"indicator_observations", "indicator_verifications", "cost_observations"}
+TR_REGIONS = ("türkiye", "turkey")
+TR_GEO_WORDS = ("türkiye", "çukurova", "adana", "mersin", "hatay", "osmaniye", "akdeniz bölgesi")
+TR_PROVINCE_IN_LABEL = re.compile(r"\b(TÜRKİYE|Türkiye|MARMARA|EGE|İÇ ANADOLU|AKDENİZ|KARADENİZ|DOĞU ANADOLU|"
+                                  r"GÜNEYDOĞU ANADOLU)\b")
+CHAIN_CLIMATE = "iklim→verim→üretim maliyeti"
+CHAIN_LIVESTOCK = "hayvancılık→yem→bitkisel üretim→kârlılık"
+CHAIN_TECH = "teknoloji→girdi tasarrufu→ekonomik fizibilite"
+CHAIN_SCIENCE = "bilimsel kanıt→kök neden→uygulanabilir çözüm"
+LIVESTOCK_SUBJECTS = {"milk", "dairy", "cattle", "poultry", "sheep", "goat", "egg", "broiler"}
+FEED_WORDS = ("yem", "feed", "saman", "yonca", "silaj")
+COST_WORDS = ("maliyet", "masraf", "cost")
+OFFICIAL_TABLES = ROOT / "config" / "official_tables.json"
+
+
+def turkey_scope(c):
+    """Kaydın coğrafi kapsamı: 'Türkiye', 'dünya' ya da 'belirlenmedi'. Yalnız kayıtta YAZILI alanlara bakılır."""
+    region = _lowtr(c.get("region"))
+    if region in TR_REGIONS or "(il)" in str(c.get("region") or "").lower():  # ör. "Adana (il)"
+        return "Türkiye", "bölge alanı"
+    if c.get("type") == "research" and any(w in region for w in TR_GEO_WORDS):
+        return "Türkiye", "konum alanı"
+    if region and region not in ("belirtilmedi", "makaledeki bölge"):
+        return "dünya", f"bölge alanı: {c.get('region')}"
+    if c.get("table") == "cost_observations":
+        if "ulusalsutkonseyi" in str(c.get("url")) or TR_PROVINCE_IN_LABEL.search(str(c.get("label") or "")):
+            # USK Türkiye ulusal süt konseyidir; etiketinde bölge adı (MARMARA, TÜRKİYE ORTALAMASI...) yazıyor
+            return "Türkiye", "etiket/kurum (USK ya da bölge adı)"
+    return "belirlenmedi", "bölge alanı boş ya da 'belirtilmedi'"
+
+
+def _official_index(path=None):
+    path = Path(path or OFFICIAL_TABLES)
+    if not path.exists():
+        return {}, {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    files = {f["sheet"]: f for f in data.get("files", [])}
+    idx = {}
+    for o in data.get("observations", []):
+        idx.setdefault((o.get("metric"), o.get("subject"), str(o.get("period"))), []).append(o)
+    return idx, files
+
+
+def check_official_tables(cands, path=None):
+    """TÜİK veri portalından editörün indirdiği tablolardan çıkarılmış depo gözlemleri (config/official_tables.json):
+    aynı ölçü, ürün, dönem, birim ve değer varsa içerik uyumu 'geçti' yazılır, ham dosyanın SHA-256'sı eklenir."""
+    idx, files = _official_index(path)
+    for c in cands:
+        if "veriportali.tuik.gov.tr/tr/statistical-themes" not in str(c.get("url")):
+            continue
+        sheet = re.match(r"(TD [0-9._]+)", str(c.get("locator") or ""))
+        hits = idx.get((c.get("metric"), c.get("subject"), str(c.get("period"))), [])
+        same = [o for o in hits if o.get("unit") == c.get("unit") and _dec(o.get("value")) == _dec(c.get("value"))
+                and (not sheet or o.get("source_record", "").startswith(sheet.group(1)))]
+        if same:
+            sha = files.get(sheet.group(1), {}).get("sha256", "") if sheet else ""
+            c["checks"]["içerik"] = f"geçti: depodaki TÜİK tablo gözlemiyle aynı değer (ham dosya SHA-256 {sha[:12]})"
+            c["official_sha256"] = sha
+        elif hits:
+            c["checks"]["içerik"] = "kaldı: depodaki TÜİK tablo gözleminde değer farklı"
+        else:
+            c["checks"]["içerik"] = "denetlenemedi: depodaki TÜİK tablo gözlemlerinde satır yok"
+    return cands
+
+
+def problem_chain(c):
+    """'Türkiye sorununa katkı': kaydın hizmet ettiği zincir. Yalnız kayıtta yazılı ölçü/kalem/türden çıkarılır;
+    çıkarılamazsa 'belirlenmedi'."""
+    text = _lowtr(" ".join(str(c.get(k) or "") for k in ("label", "item", "subject", "metric", "title")))
+    subject = _lowtr(c.get("subject"))
+    if c.get("type") == "research":
+        return CHAIN_SCIENCE
+    if c.get("item") == "feed" or any(w in text for w in FEED_WORDS) or subject in LIVESTOCK_SUBJECTS \
+            or c.get("metric") == "milk_yield":
+        return CHAIN_LIVESTOCK
+    if c.get("table") == "cost_observations" and any(w in text for w in COST_WORDS):
+        return CHAIN_CLIMATE
+    if c.get("metric") in ("crop_yield", "crop_production", "sown_area", "harvested_area"):
+        return CHAIN_CLIMATE
+    return "belirlenmedi"
+
+
+def counting(cands):
+    """İlkelerle güncellenen sayım. Dört denetimin hepsinden geçen kayıtlar sınıflanır:
+    - 5.000 hedefi (sayılan): Türkiye kapsamlı + sayısal + kaynakla doğrulanmış;
+    - sinyal: haber başlığı, arama sonucu (sayılmaz);
+    - dünya karşılaştırması: Türkiye dışı sayısal kayıt (sayılmaz, ayrı);
+    - kapsam belirlenmedi / sayısal değil: sayılmaz, ayrı."""
+    out = {"sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)": 0, "sinyal (haber/arama sonucu)": 0,
+           "dünya karşılaştırması": 0, "kapsam belirlenmedi": 0, "sayısal değil (künye vb.)": 0,
+           "dört denetimi geçmeyen": 0}
+    chains, detail = {}, {}
+    for c in cands:
+        ok = all(_passed(c["checks"][k]) for k in CHECKS)
+        scope, why = turkey_scope(c)
+        c["kapsam"], c["kapsam_dayanağı"] = scope, why
+        if not ok:
+            c["sayım_sınıfı"] = "dört denetimi geçmeyen"
+        elif c.get("type") in SIGNAL_TYPES:
+            c["sayım_sınıfı"] = "sinyal (haber/arama sonucu)"
+        elif c["table"] in NUMERIC_TABLES or c.get("type") == "research":
+            if scope == "Türkiye":
+                c["sayım_sınıfı"] = "sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"
+                c["turkiye_sorununa_katki"] = problem_chain(c)
+                chains[c["turkiye_sorununa_katki"]] = chains.get(c["turkiye_sorununa_katki"], 0) + 1
+            elif scope == "dünya":
+                c["sayım_sınıfı"] = "dünya karşılaştırması"
+            else:
+                c["sayım_sınıfı"] = "kapsam belirlenmedi"
+        else:
+            c["sayım_sınıfı"] = "sayısal değil (künye vb.)"
+        out[c["sayım_sınıfı"]] += 1
+        key = (c["sayım_sınıfı"], c["table"], c.get("type") if c["table"] == "knowledge_entries" else "")
+        detail[key] = detail.get(key, 0) + 1
+    out["_dağılım"] = {" | ".join(k): v for k, v in sorted(detail.items(), key=lambda x: -x[1])}
+    out["Türkiye sorununa katkı (sayılanlar)"] = dict(sorted(chains.items(), key=lambda x: -x[1]))
+    return out
+
+
+def gap_entries(cands):
+    """Bilgi Eksiklikleri Atlası tohumu: robots.txt izin vermediği için denetlenemeyen kayıtlar. Aşılmaz; yol:
+    resmî yol / elle indirme. TEPGE (arastirma.tarimorman.gov.tr) önce."""
+    gaps = {}
+    for c in cands:
+        if not str(c["checks"]["erişim"]).startswith("denetlenemedi: robots.txt"):
+            continue
+        host = urllib.parse.urlsplit(str(c.get("url") or "")).hostname or ""
+        g = gaps.setdefault(host, {"alan_adı": host, "kayıt": 0, "neden": c.get("robots_nedeni"), "adresler": set(),
+                                   "tablolar": {}})
+        g["kayıt"] += 1
+        g["adresler"].add(str(c.get("url")))
+        g["tablolar"][c["table"]] = g["tablolar"].get(c["table"], 0) + 1
+    rows = []
+    for g in gaps.values():
+        tepge = "arastirma.tarimorman.gov.tr" in g["alan_adı"] or g["alan_adı"].endswith("tarimorman.gov.tr")
+        rows.append({"alan_adı": g["alan_adı"], "kayıt": g["kayıt"], "adres": len(g["adresler"]),
+                     "robots_nedeni": g["neden"], "tablolar": g["tablolar"],
+                     "aranan_bilgi": "kaynağın kendisindeki değer (içerik uyumu)",
+                     "durum": "denetlenemedi: robots.txt izin vermedi",
+                     "izlenecek_yol": ("TEPGE/Bakanlık: resmî yol (bilgi edinme ya da kurumsal paylaşım) / elle indirme"
+                                       if tepge else "resmî yol / elle indirme"),
+                     "öncelik": 1 if tepge else 2})
+    return sorted(rows, key=lambda r: (r["öncelik"], -r["kayıt"], r["alan_adı"]))
+
+
+def frost_k2_accepted(comments):
+    """#205'teki editör kararları: yorumun İLK satırı 'k2-kabul:' ya da 'k2-ret:' ile başlar.
+    Dönen: kabul edilen grup kimlikleri ve anahtarlar (ret edilenler çıkarılır)."""
+    accepted, rejected = set(), set()
+    for body in comments:
+        first = (body or "").strip().splitlines()[0].strip() if (body or "").strip() else ""
+        m = re.match(r"^(k2-kabul|k2-ret):\s*`?([^`\s]+)`?", first)
+        if not m:
+            continue
+        (accepted if m.group(1) == "k2-kabul" else rejected).add(m.group(2))
+    return sorted(accepted - rejected), sorted(rejected)
+
+
+def strict_g3(db, exclude_forecast=True):
     """Katı G3 (#204, app/cause_evidence.assess ile aynı kural): aynı ölçünün en az iki bağımsız K1'i; verinin kendi
-    kökeni (Türkiye için TÜİK), öngörü ve haber sayılmaz. Çapraz doğrulama kayıtlarına uygulanır."""
+    kökeni (Türkiye için TÜİK), öngörü ve haber sayılmaz. Çapraz doğrulama kayıtlarına uygulanır.
+    Editör kararı (9 Aralık 2026): USDA FAS ataşe tahmini öngörüdür, bağımsız doğrulama değildir."""
     out = {"doğrulandı (A2, eski kural)": 0, "katı G3": 0, "K1 kökeni tek kalan": 0, "köken dağılımı": {}}
     if "cross_verifications" not in _tables(db):
         return out
@@ -800,14 +981,15 @@ def strict_g3(db):
         o = json.loads(origins) if isinstance(origins, str) else (origins or [])
         out["doğrulandı (A2, eski kural)"] += 1
         own = "TÜİK" if _lowtr(region) in ("türkiye", "turkey") else None  # verinin kendi kökeni
-        k1 = {x for x in o if x != own and "öngörü" not in x.lower()}
+        k1 = {x for x in o if x != own and "öngörü" not in x.lower()
+              and not (exclude_forecast and x.startswith("USDA FAS"))}
         out["katı G3" if len(k1) >= 2 else "K1 kökeni tek kalan"] += 1
         key = " + ".join(sorted(o))
         out["köken dağılımı"][key] = out["köken dağılımı"].get(key, 0) + 1
     return out
 
 
-def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=None, log=print):
+def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=None, log=print, frost_comments=None):
     import duckdb
     db = duckdb.connect(str(archive), read_only=True)
     measured = measure(db)
@@ -817,10 +999,15 @@ def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=No
         raise SystemExit(f"AUDIT aday listesi {len(cands)} ≠ rapordaki aday {expected}; kural uyuşmuyor")
     if network:
         audit_network(cands, fetch=fetch, cache=cache, max_urls=max_urls, delay=delay, log=log)
+    check_official_tables(cands)
     audit_duplicates(cands)
+    k2_ok, k2_no = frost_k2_accepted(frost_comments or [])
     rep = {"archive": str(archive), "archive_sha256": hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
            "status_counts": measured["status_counts"], "network": network, "summary": audit_summary(cands),
-           "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"]}
+           "counting": counting(cands), "gaps": gap_entries(cands),
+           "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"],
+           "frost_k2": {"editör kabulü (#205 k2-kabul)": len(k2_ok), "ret": len(k2_no), "kararlar": k2_ok,
+                        "okundu": frost_comments is not None}}
     db.close()
     return rep, cands
 
@@ -837,6 +1024,20 @@ def render_audit(rep):
     g = rep["strict_g3"]
     lines += ["", f"Katı G3 (çapraz doğrulama): eski kuralla doğrulandı {g['doğrulandı (A2, eski kural)']}, katı G3 {g['katı G3']}, "
               f"K1 kökeni tek kalan {g['K1 kökeni tek kalan']}; köken dağılımı {g['köken dağılımı']}"]
+    c = rep.get("counting") or {}
+    lines += ["", "İlkelerle güncellenen sayım (editör kararları, 9 Aralık 2026):"]
+    lines += [f"- {k}: {v}" for k, v in c.items() if not k.startswith("_") and not isinstance(v, dict)]
+    lines += [f"  - dağılım {k}: {v}" for k, v in (c.get("_dağılım") or {}).items()]
+    lines += [f"  - Türkiye sorununa katkı, {k}: {v}" for k, v in (c.get("Türkiye sorununa katkı (sayılanlar)") or {}).items()]
+    f = rep.get("frost_k2") or {}
+    lines += ["", f"300 hedefi (bağımsız doğrulama, katı G3): {g['katı G3']}",
+              f"700 hedefi: bugün editör onaylı {rep['editor_approved']}; don K2 editör kabulü (#205, ayrı satır): "
+              + (str(f.get('editör kabulü (#205 k2-kabul)')) if f.get("okundu") else "okunmadı")]
+    gaps = rep.get("gaps") or []
+    lines += ["", f"Bilgi Eksiklikleri Atlası tohumu (robots.txt izin vermedi; aşılmaz): {sum(x['kayıt'] for x in gaps)} kayıt, "
+              f"{len(gaps)} alan adı"]
+    lines += [f"- {x['alan_adı']}: {x['kayıt']} kayıt, {x['adres']} adres; neden: {x['robots_nedeni']}; yol: {x['izlenecek_yol']}"
+              for x in gaps]
     return "\n".join(lines) + "\n"
 
 def main():
@@ -855,13 +1056,22 @@ def main():
     au.add_argument("--out", help="özet JSON")
     au.add_argument("--records", help="kayıt bazında sonuç (JSON Lines)")
     au.add_argument("--markdown")
+    au.add_argument("--frost-decisions", help="#205 yorumlarının gövdeleri (JSON Lines: {\"body\": ...}); k2-kabul sayımı")
+    au.add_argument("--gaps", help="Bilgi Eksiklikleri Atlası tohumu (JSON Lines)")
     a = ap.parse_args()
     if a.cmd == "audit":
-        rep, cands = audit(a.archive, network=a.network, cache=a.cache, max_urls=a.max_urls, delay=a.delay)
+        frost = None
+        if a.frost_decisions:
+            frost = [json.loads(x).get("body", "") for x in Path(a.frost_decisions).read_text(encoding="utf-8").splitlines() if x.strip()]
+        rep, cands = audit(a.archive, network=a.network, cache=a.cache, max_urls=a.max_urls, delay=a.delay,
+                           frost_comments=frost)
+        if a.gaps:
+            Path(a.gaps).write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in rep["gaps"]), encoding="utf-8")
         if a.out:
             Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
         if a.records:
-            Path(a.records).write_text("".join(json.dumps({k: c[k] for k in ("table", "id", "url", "origin", "checks")},
+            Path(a.records).write_text("".join(json.dumps({k: c.get(k) for k in (
+                "table", "id", "url", "origin", "checks", "kapsam", "sayım_sınıfı", "turkiye_sorununa_katki")},
                                                           ensure_ascii=False) + "\n" for c in cands), encoding="utf-8")
         if a.markdown:
             Path(a.markdown).write_text(render_audit(rep), encoding="utf-8")

@@ -130,3 +130,94 @@ Sonuç: Katı G3 ile ~700'e yalnız editörün #205'teki K2 adaylarını büyük
 4. **TÜİK portal kayıtları (569):** Ham tablo depoda olmadığı için içerik denetlenemiyor. Editörün indirdiği
    dosyaların depoya (ya da SHA ile bir sürüme) konması gerekiyor mu?
 5. **robots izin vermeyen kaynaklar (213):** TEPGE PDF'lerinin bir kısmı dahil; editör elle denetleyebilir.
+
+
+## 6. İlkelerle güncellenen sayım (editör kararı, 9 Aralık 2026)
+
+Editör beş sayım sorusunu ilkelere göre karara bağladı: hızdan önce doğruluk, bilgi miktarından önce bilgi
+kalitesi, varsayımlardan önce bilimsel kanıt. Amaç Türkiye'deki tarım sorunlarını çözmek; kayıt sayısı değil.
+
+| Karar | Uygulama |
+|---|---|
+| 1. 5.000 hedefi | Yalnız Türkiye kapsamlı, kaynağıyla doğrulanmış **sayısal** kayıt. Haber başlığı ve arama sonucu sayılmaz, **sinyal** olarak tutulur. ABD (USDA ERS) maliyet satırları ve Türkiye dışı FAOSTAT satırları **dünya karşılaştırması** olarak ayrı raporlanır (teknoloji/dünya katmanı için referans). İki sayı da yazılır. |
+| 2. 300 hedefi | Katı G3 uygulanır. USDA FAS ataşe tahmini **öngörüdür**, ölçüm değildir, bağımsız doğrulama sayılmaz. |
+| 3. 700 hedefi | Don K2 adayları toplu sayılmaz. Yalnız #205'te editörün ilk satırı `k2-kabul:` olan yorumla kabul ettikleri ayrı satırda gösterilir. |
+| 4. TÜİK portalı (569) | Ham tablolar SHA-256 ile depoda sürümlenir (plan aşağıda). Şimdilik depodaki `config/official_tables.json` (aynı ham dosyaların SHA-256'sı ve satır atfıyla çıkarılmış gözlemler) ile karşılaştırılır. |
+| 5. robots.txt izin vermeyenler (213) | robots aşılmaz. Kayıt "denetlenemedi" olur, Bilgi Eksiklikleri Atlası tohumuna yazılır; yol: resmî yol / elle indirme, TEPGE önce. |
+
+**Kapsam kuralı (`turkey_scope`):** yalnız kayıtta yazılı alanlara bakılır: bölge alanı "Türkiye" ya da
+"<il> (il)" ise Türkiye; bölge alanı başka bir ülke/kıta ise dünya; bölge alanı boş ya da "belirtilmedi" ise
+"belirlenmedi". İki istisna, ikisi de kayıtta yazılı: USK (Ulusal Süt Konseyi, Türkiye ulusal kurumu) belgesi ve
+etiketinde Türkiye bölge adı yazan maliyet satırı Türkiye sayılır. Araştırma künyesinde konum alanı
+(Türkiye, Çukurova, Adana ...) okunur. DergiPark maliyet satırları ("makaledeki bölge") belirlenmedi kalır.
+
+**Türkiye sorununa katkı (`problem_chain`):** sayılan kayıtlar dört zincire eşlenir:
+iklim→verim→üretim maliyeti; hayvancılık→yem→bitkisel üretim→kârlılık; teknoloji→girdi tasarrufu→ekonomik
+fizibilite; bilimsel kanıt→kök neden→uygulanabilir çözüm. Eşleme yalnız kayıtta yazılı ölçü, kalem ve türden
+çıkarılır (verim/üretim/alan ve maliyet kalemleri → ilk zincir; yem kalemi, süt verimi → ikinci zincir;
+araştırma künyesi → dördüncü zincir). Çıkarılamazsa "belirlenmedi". Bu bir etiketlemedir, nedensellik hükmü değildir.
+
+### Sonuç (arşiv `a991267`, ağ önbelleği 9 Aralık 2026 sabahı; tam liste)
+
+```
+python -m app.target_progress audit --archive /tmp/r.duckdb --network --cache net_cache.json \
+    --frost-decisions 205_bodies.jsonl --out net2.json --records net2_records.jsonl --markdown net2.md --gaps gaps.jsonl
+```
+
+Dört denetim: toplam aday 9114 | geçti 7212 | kaldı 1902. Artış (7049 → 7212), TÜİK portal kayıtlarının 163
+tekil kaydının depodaki TÜİK tablo gözlemleriyle eşleşmesinden geliyor (kalan 406'sı FAOSTAT'taki aynı sayının
+mükerreri). robots.txt izin vermeyen 213 kayıt artık "kaldı" değil, "denetlenemedi".
+
+| Sayım sınıfı | Kayıt |
+|---|---|
+| **5.000 hedefi: sayılan (Türkiye, sayısal, kaynakla doğrulanmış)** | **857** |
+| sinyal (haber başlığı 2276, arama sonucu 143) | 2419 |
+| dünya karşılaştırması (USDA ABD maliyet 2405, FAOSTAT Türkiye dışı 1471) | 3876 |
+| kapsam belirlenmedi (DergiPark maliyet satırları) | 60 |
+| dört denetimi geçmeyen | 1902 |
+| **Toplam** | **9114** |
+
+Sayılan 857'nin dağılımı:
+- FAOSTAT Türkiye satırları 457 (433 bitkisel ölçü + 24 süt verimi);
+- TÜİK portalı (depodaki tablo gözlemiyle eşleşen, FAOSTAT ile mükerrer olmayan) 378;
+- USK süt maliyeti belgesi 17;
+- Adana (il) buğday maliyeti, Bloomberg HT haberi içindeki Adana Çiftçiler Birliği hesabı 2 (haber kaynağı;
+  birincil belge değil, editör bakabilir);
+- araştırma künyesi 3.
+
+Türkiye sorununa katkı (sayılan 857):
+
+| Zincir | Kayıt |
+|---|---|
+| iklim→verim→üretim maliyeti | 818 |
+| hayvancılık→yem→bitkisel üretim→kârlılık | 36 |
+| bilimsel kanıt→kök neden→uygulanabilir çözüm | 3 |
+| teknoloji→girdi tasarrufu→ekonomik fizibilite | 0 |
+| belirlenmedi | 0 |
+
+Teknoloji zincirine hizmet eden sayılan kayıt yok. Bu, teknoloji katmanının eksikliğini gösteren bir bulgudur.
+
+**300 hedefi (bağımsız doğrulama, katı G3): 0.** Çapraz doğrulamada eski kuralla "doğrulandı" 66 kaydın hepsi
+"TÜİK + USDA FAS (ataşe tahmini)"; TÜİK verinin kendi kökeni, USDA FAS öngörü. Kalan bağımsız K1: 0.
+
+**700 hedefi:** bugün editör onaylı 23. Don K2 editör kabulü (#205, ayrı satır): **0**. 9 Aralık 2026 saat
+09.34 TSİ itibarıyla #205'te ilk satırı `k2-kabul:` ya da `k2-ret:` olan yorum yok.
+
+### TÜİK ham tablolarını sürümlü tutma planı (karar 4)
+
+- **Yer:** `datasets/official/tuik/` (mevcut `datasets/official/medas_il.csv.gz` yanında). Yeni veritabanı yok.
+- **Manifest:** `config/official_tables.json` içindeki `files[]` zaten her tablo için `file`, `sha256`, `sheet`,
+  `title`, `imported` tutuyor. Öneri: her dosyaya `repo_path` (depodaki kopya), `downloaded_at`, `downloaded_by`
+  (editör) alanları eklenir; şema `config/schemas/official_tables.schema.json` ile güncellenir.
+- **Doğrulama:** denetim komutu, depodaki kopyanın SHA-256'sını manifest ile karşılaştırır; uyuşmazsa içerik
+  "denetlenemedi".
+- **Boyut:** ham xls dosyaları küçük (editörün indirdiği 3 tablo); indirme yok, editör dosyaları PR ile ekler.
+  İş akışlarına ve `data` dalına dokunulmaz.
+
+### Bilgi Eksiklikleri Atlası tohumu (karar 5)
+
+213 kayıt, 42 alan adı (`--gaps` çıktısı). En büyükleri: arastirma.tarimorman.gov.tr (TEPGE) 75 kayıt / 20 adres,
+www.farmersweekly.co.nz 30, valenciafruits.com 15, www.hortgro.co.za 11, www.agronewscastillayleon.com 10,
+www.tarimorman.gov.tr 10. "robots izin vermedi" iki farklı nedenden geliyor: robots.txt yerine HTML/engel sayfası
+dönmesi ya da robots.txt'ye bağlantı kurulamaması (RFC 9309'a göre ikisi de yasak sayılır). Atlas alanları:
+alan adı, kayıt, adres, robots nedeni, aranan bilgi, durum, izlenecek yol, öncelik (TEPGE/Bakanlık 1).

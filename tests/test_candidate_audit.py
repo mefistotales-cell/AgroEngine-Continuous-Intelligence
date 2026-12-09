@@ -102,10 +102,10 @@ def test_network_audit_counts_each_failure_separately(tmp_path):
     fao = next(v for k, v in by.items() if k == "i1")
     assert fao["içerik"].startswith("geçti: FAOSTAT") and fao["mükerrerlik"] == "geçti"
     assert by["i2"]["mükerrerlik"].startswith("kaldı: mükerrer")
-    assert by["i2"]["içerik"].startswith("denetlenemedi: dinamik portal")
+    assert by["i2"]["içerik"].startswith("geçti: depodaki TÜİK tablo gözlemiyle")  # config/official_tables.json
     cost = next(v for k, v in by.items() if k.startswith(CSV))
     assert cost["içerik"] == "geçti: CSV satırında dönem ve değer"
-    assert by["g1|https://blocked.example/p"]["erişim"] == "kaldı: robots izin vermedi"
+    assert by["g1|https://blocked.example/p"]["erişim"] == "denetlenemedi: robots.txt izin vermedi"  # aşılmaz
     assert by["g3|https://down.example/x"]["erişim"] == "kaldı: erişilemedi"
     s = rep["summary"]
     assert s["geçti"] == 3 and s["toplam"] == 10 and s["kaldı"] == 7
@@ -126,7 +126,10 @@ def test_strict_g3_excludes_own_origin():
     db.execute("""INSERT INTO cross_verifications VALUES ('doğrulandı', '["TÜİK", "USDA FAS (ataşe tahmini)"]', 'türkiye'),
                   ('doğrulandı', '["IGC", "USDA FAS (ataşe tahmini)"]', 'türkiye'), ('çelişkili', '["IGC", "USDA"]', 'türkiye')""")
     g = tp.strict_g3(db)
-    assert g["doğrulandı (A2, eski kural)"] == 2 and g["katı G3"] == 1 and g["K1 kökeni tek kalan"] == 1
+    # editör kararı: USDA FAS ataşe tahmini öngörüdür → IGC + USDA FAS da katı G3 değildir
+    assert g["doğrulandı (A2, eski kural)"] == 2 and g["katı G3"] == 0 and g["K1 kökeni tek kalan"] == 2
+    g2 = tp.strict_g3(db, exclude_forecast=False)
+    assert g2["katı G3"] == 1
 
 
 def test_number_and_title_matching():
@@ -135,3 +138,69 @@ def test_number_and_title_matching():
     assert tp.number_in_text("2457845", "2.457.845 ton")
     assert tp.title_in_text("İzmir'de Pamuk Hasadı Başladı...", "<p>izmir'de pamuk hasadı başladı bugün</p>")
     assert not tp.title_in_text("Wheat harvest record", "corn prices fall")
+
+
+def test_counting_turkey_numeric_only():
+    cands = [
+        {"table": "indicator_observations", "id": "tr", "type": "sayı", "url": "https://www.fao.org/x", "region": "Türkiye",
+         "metric": "crop_yield", "subject": "wheat", "origin": "dış kaynak", "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "indicator_observations", "id": "eg", "type": "sayı", "url": "https://www.fao.org/y", "region": "Mısır",
+         "metric": "crop_yield", "subject": "wheat", "origin": "dış kaynak", "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "cost_observations", "id": "us", "type": "sayı", "url": "https://www.ers.usda.gov/z.csv", "region": "ABD",
+         "origin": "dış kaynak", "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "knowledge_entries", "id": "development|n", "type": "development", "url": "https://news/x",
+         "region": "Türkiye", "origin": "dış kaynak", "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "cost_observations", "id": "adana", "type": "sayı", "url": "https://www.bloomberght.com/x",
+         "region": "Adana (il)", "label": "brüt üretim maliyeti", "origin": "dış kaynak",
+         "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "cost_observations", "id": "dp", "type": "sayı", "url": "https://dergipark.org.tr/x", "region": "belirtilmedi",
+         "origin": "dış kaynak", "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "cost_observations", "id": "usk", "type": "sayı", "url": "https://ulusalsutkonseyi.org.tr/OCAK-2026-MALIYET.pdf",
+         "region": "belirtilmedi", "item": "feed", "label": "KARMA YEM", "origin": "dış kaynak",
+         "checks": {k: "geçti" for k in tp.CHECKS}},
+        {"table": "indicator_observations", "id": "fail", "type": "sayı", "url": "https://www.fao.org/q", "region": "Türkiye",
+         "origin": "dış kaynak", "checks": {**{k: "geçti" for k in tp.CHECKS}, "içerik": "kaldı: değer kaynakta bulunamadı"}},
+    ]
+    out = tp.counting(cands)
+    assert out["sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"] == 3  # tr, adana, usk
+    assert out["dünya karşılaştırması"] == 2  # Mısır FAOSTAT, ABD USDA
+    assert out["sinyal (haber/arama sonucu)"] == 1  # haber başlığı
+    assert out["kapsam belirlenmedi"] == 1
+    assert out["dört denetimi geçmeyen"] == 1
+    chains = out["Türkiye sorununa katkı (sayılanlar)"]
+    assert chains[tp.CHAIN_CLIMATE] == 2 and chains[tp.CHAIN_LIVESTOCK] == 1
+
+
+def test_gap_entries_robots_tepge_first():
+    cands = [
+        {"table": "turkey_candidates", "id": "a", "url": "https://www.example.nz/a",
+         "checks": {"erişim": "denetlenemedi: robots.txt izin vermedi"}},
+        {"table": "cost_observations", "id": "b", "url": "https://arastirma.tarimorman.gov.tr/tepge/x.pdf",
+         "checks": {"erişim": "denetlenemedi: robots.txt izin vermedi"}},
+        {"table": "cost_observations", "id": "c", "url": "https://ok.example/x", "checks": {"erişim": "geçti"}},
+    ]
+    gaps = tp.gap_entries(cands)
+    assert [g["alan_adı"] for g in gaps] == ["arastirma.tarimorman.gov.tr", "www.example.nz"]
+    assert gaps[0]["öncelik"] == 1 and "elle indirme" in gaps[0]["izlenecek_yol"]
+
+
+def test_frost_k2_only_editor_first_line():
+    comments = ["**Grup visne-01** (10 kayıt)\nk2-kabul: grup:sahte",  # ilk satır değil: karar değil
+                "k2-kabul: grup:armut-01\n...", "k2-kabul: `il|ilce|urun`", "k2-ret: grup:armut-02 neden",
+                "k2-kabul: grup:armut-03", "k2-ret: grup:armut-03 sonradan ret"]
+    ok, no = tp.frost_k2_accepted(comments)
+    assert ok == ["grup:armut-01", "il|ilce|urun"] and "grup:armut-03" in no
+
+
+def test_official_tables_local_check(tmp_path):
+    path = tmp_path / "o.json"
+    path.write_text(json.dumps({"files": [{"sheet": "TD 6.1_2", "sha256": "abc123def456789"}], "observations": [
+        {"metric": "crop_production", "subject": "apple", "period": "2001", "unit": "t", "value": "2450000",
+         "source_record": "TD 6.1_2 (SHA-256 abc123def456), satır 6"}]}), encoding="utf-8")
+    c = {"url": "https://veriportali.tuik.gov.tr/tr/statistical-themes", "locator": "TD 6.1_2 (SHA-256 abc), satır 6",
+         "metric": "crop_production", "subject": "apple", "period": "2001", "unit": "t", "value": "2450000",
+         "checks": {}}
+    bad = {**c, "value": "1", "checks": {}}
+    tp.check_official_tables([c, bad], path)
+    assert c["checks"]["içerik"].startswith("geçti: depodaki TÜİK tablo gözlemiyle")
+    assert bad["checks"]["içerik"].startswith("kaldı")
