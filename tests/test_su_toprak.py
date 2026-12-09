@@ -171,8 +171,8 @@ def test_repository_data_passes_audit():
     81 il × 48 gösterge × 2020/2022/2024, Türkiye geneli 1994–2024; TÜİK 2001 Genel Tarım Sayımı sulama tabloları."""
     r = st.denetle()
     assert r["durum"] == "gecti" and r["gelen_satir"] == 39458 and r["sorunlu_satir"] == 0
-    assert r["kayit"] == 30442 and r["kaynak_basina"] == {"aquastat": 2418, "dsi": 11677, "soilgrids": 1944, "tuik": 14403}
-    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81, "dsi": 81} and r["bos_deger"] == 3449
+    assert r["kayit"] == 30446 and r["kaynak_basina"] == {"aquastat": 2418, "dsi": 11681, "soilgrids": 1944, "tuik": 14403}
+    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81, "dsi": 81} and r["bos_deger"] == 3445
     assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
     assert r["mukerrer_satir"] == 0 and r["celiskili"] == []
 
@@ -225,10 +225,12 @@ def test_dsi_2024_set():
     assert {r["il"] for r in rows if r["gosterge"].endswith(("tablo 2.2]", "tablo 2.3]", "tablo 2.4]"))} == {"Türkiye"}
     bozuk = [r for r in rows if r["kaynak_ham_deger"]]
     assert sorted(r["kaynak_ham_deger"] for r in bozuk) == ["1,076,0", "1.245.3", "1.441.7", "4.325.8"]
-    assert all(r["deger"] == "" and r["yil"] == "2018" for r in bozuk)
+    assert sorted(r["deger"] for r in bozuk) == ["1076.0", "1245.3", "1441.7", "4325.8"]
+    assert all(r["yil"] == "2018" and r["duzeltme"].startswith("editör onaylı") for r in bozuk)
+    assert st.DSI_DUZELTME and len(st.DSI_DUZELTME) == 4
     m = json.loads((st.DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
     d = next(x for x in m["dosyalar"] if x["dosya"] == st.DSI_DOSYA)
-    assert set(d["toplam_denetimi"]) == {"2.5", "3.1", "5.1"}
+    assert set(d["toplam_denetimi"]) == {"2.5", "3.1", "5.1", "2.4 düzeltme"}
     toplam = Counter()
     for r in rows:
         if r["gosterge"].endswith("tablo 3.1]") and r["deger"]:

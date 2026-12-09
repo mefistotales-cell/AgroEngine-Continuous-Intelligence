@@ -29,7 +29,7 @@ AgERA5 isteği: yıllık parça, tek değişken ve tek istatistik, Türkiye sın
 
 ## İl noktaları
 
-`config/il_merkezleri.json`: 81 il merkezi, geoBoundaries gbOpen TUR ADM1 (basitleştirilmiş) sınırlarından alan ağırlıklı merkez olarak hesaplanır; merkez ilin dışına düşerse il içindeki en yakın nokta alınır (2 il). Kaynak dosyanın SHA-256 değeri kayıtlıdır. Lisans: gbOpen, CC-BY 4.0 ya da ODbL ile uyumlu lisanslar, atıf zorunlu (geoBoundaries, www.geoboundaries.org; Runfola ve ark., PLOS ONE 15(4): e0231866, 2020). Her il için en yakın 0,1° AgERA5 hücresi alınır; hücre koordinatları `agera5_manifest.json` içinde. **Tek hücre il ortalaması değildir**; dağlık ve kıyı illerinde il içi değişim bu serilerde görünmez.
+`config/il_merkezleri.json`: 81 il merkezi, geoBoundaries gbOpen TUR ADM1 (basitleştirilmiş) sınırlarından alan ağırlıklı merkez olarak hesaplanır; merkez ilin dışına düşerse il içindeki en yakın nokta alınır (2 il). Kaynak dosyanın SHA-256 değeri kayıtlıdır. Lisans: geoBoundaries API'si TUR ADM1 için CC BY-SA 2.0 bildiriyor (kaynak OpenStreetMap, ODbL); atıf zorunlu (geoBoundaries, Runfola ve ark., PLOS ONE 15(4): e0231866, 2020; © OpenStreetMap katkıcıları). Önceki "CC-BY 4.0 ya da ODbL" ifadesi gbOpen'ın genel notuydu (düzeltme 9 Aralık 2026). Her il için en yakın 0,1° AgERA5 hücresi alınır; hücre koordinatları `agera5_manifest.json` içinde. **Tek hücre il ortalaması değildir**; dağlık ve kıyı illerinde il içi değişim bu serilerde görünmez.
 
 ## Değişkenler ve birimler (günlük)
 

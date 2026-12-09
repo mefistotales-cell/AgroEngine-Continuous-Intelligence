@@ -377,6 +377,30 @@ DSI_LISANS = "DSİ resmî istatistik (lisans doğrulanmadı)"
 DSI_BOLGE = re.compile(r"^DSİ \d{2}\. .*Bölge Müdürlüğü$")  # 2.14 bölge düzeyi alan adı (il değildir)
 
 
+# Kaynakta bozuk yazılmış hücreler için editör onaylı okuma (9 Aralık 2026 16.23). Her biri, içe almada tablonun kendi
+# özdeşlikleriyle (birim fiyat × bugünkü verim ≈ bugünkü üretim değeri; önce + artış = bugünkü) yeniden denetlenir.
+_UD = "ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2)"
+DSI_DUZELTME = {
+    ("2.4", "2018", f"Mısır (01.11.20) | {_UD}", "1.245.3"): "1245.3",
+    ("2.4", "2018", f"Şeker Pancarı (01.13.71) | {_UD}", "1.441.7"): "1441.7",
+    ("2.4", "2018", f"Yem Bitkileri (01.19.10) | {_UD}", "1,076,0"): "1076.0",
+    ("2.4", "2018", f"H. Meyve | {_UD}", "4.325.8"): "4325.8",
+}
+
+
+def _duzeltme_denetle(rows):
+    """Düzeltilen 2.4 hücrelerini tablo özdeşlikleriyle denetler; tutmazsa içe alma durur."""
+    d = {(r["yil"], r["gosterge"].split(" [")[0]): r["deger"] for r in rows if r["gosterge"].endswith("tablo 2.4]")}
+    for (_, yil, g, _), v in DSI_DUZELTME.items():
+        urun = g.split(" | ")[0]
+        fiyat = float(d[(yil, f"{urun} | Birim fiyat (TL/kg)")])
+        verim = float(d[(yil, f"{urun} | VERİM | Bugünkü Durumda (kg/da)")])
+        once = float(d[(yil, f"{urun} | ÜRETİM DEĞERLERİ (TL/da) | Projeden Önce (1)")])
+        artis = float(d[(yil, f"{urun} | ÜRETİM DEĞERLERİ (TL/da) | Artış (TL/da) (2-1)")])
+        if abs(fiyat * verim - float(v)) > 0.5 or abs(once + artis - float(v)) > 0.15:
+            raise ValueError(f"DSİ 2.4 düzeltmesi tablo özdeşliğiyle tutmuyor: {yil} {g} = {v}")
+
+
 def _hucre(v):
     """Excel hücresi → metin, değer birebir (float'ın tam gösterimi; tam sayı float'ı sondaki .0 olmadan)."""
     if v is None:
@@ -418,12 +442,15 @@ def dsi_satirlari(paket, iller=None):
     rows, dusen, denetim = [], Counter(), {}
 
     def ekle(il, yil, gosterge, deger, birim, fp, tablo):
-        v, ham = _hucre(deger), ""
-        if v and not _sayi(v):  # kaynakta bozuk yazılmış sayı (ör. "1.245.3"): düzeltilmez, boş kalır, ham metin saklanır
-            v, ham = "", v
-            dusen[f"kaynakta sayı olarak okunamayan hücre: {tablo} {yil} {gosterge} = {ham!r}"] += 1
+        v, ham, duzeltme = _hucre(deger), "", ""
+        if v and not _sayi(v):  # kaynakta bozuk yazılmış sayı (ör. "1.245.3"): ham metin saklanır
+            ham = v
+            v = DSI_DUZELTME.get((tablo, str(yil), gosterge, ham), "")
+            duzeltme = "editör onaylı düzeltme (9 Aralık 2026 16.23); tablo özdeşliğiyle denetlendi" if v else ""
+            dusen[f"kaynakta sayı olarak okunamayan hücre: {tablo} {yil} {gosterge} = {ham!r}"
+                  + (f" → {v} (düzeltildi)" if v else " (boş)")] += 1
         rows.append({"il": il, "yil": str(yil), "ay": "", "gosterge": f"{gosterge} [DSİ tablo {tablo}]", "deger": v,
-                     "kaynak_ham_deger": ham,
+                     "kaynak_ham_deger": ham, "duzeltme": duzeltme,
                      "birim": birim, "kaynak_id": "dsi", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
                      "erisim_tarihi": "2026-12-09", "ham_dosya": fp.relative_to(Path(paket)).as_posix(),
                      "sha256": sha256_file(fp), "lisans": DSI_LISANS})
@@ -562,6 +589,9 @@ def dsi_satirlari(paket, iller=None):
                 for c, y in yillar.items():
                     ekle(bolge, y, "İhtiyacın karşılanma oranı (şebekeye alınan su / sulama suyu ihtiyacı)", r[c], "oran", fp, "2.14")
     rows = [r for r in rows if r["il"] != ULKE or any(t in r["gosterge"] for t in ("tablo 2.2]", "tablo 2.3]", "tablo 2.4]"))]
+    if any(r["duzeltme"] for r in rows):
+        _duzeltme_denetle(rows)
+        denetim["2.4 düzeltme"] = "4 hücre tablo özdeşlikleriyle tutuyor"
     return rows, dict(dusen), denetim
 
 
@@ -629,7 +659,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
         _yaz(sulama, hedef / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
     dsi, dsi_dusen, dsi_denetim = dsi_satirlari(paket) if (paket / "ham/dsi/2024").is_dir() else ([], {}, {})
     if dsi:
-        _yaz(dsi, hedef / DSI_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_ham_deger"])
+        _yaz(dsi, hedef / DSI_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_ham_deger", "duzeltme"])
     ekler = []
     for ad in EK:
         if ad == "ham_dosyalar_sha256.csv":
@@ -683,10 +713,10 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             "urun": "DSİ Su Kaynakları İstatistikleri 2024 seti: 2.2, 2.3, 2.4 (Türkiye), 2.5, 2.13, 3.1, 4.8, 5.1 (il), 2.14 (DSİ bölgesi)",
             "erisim_tarihi": "2026-12-09", "lisans": DSI_LISANS, "robots": robots.get("dsi", ""), "satir": len(dsi),
             "dusen_satir": dsi_dusen, "toplam_denetimi": dsi_denetim,
-            "okunamayan_hucre_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış (ör. '1.245.3', "
-                                     "'1,076,0'); değer boş, ham metin kaynak_ham_deger sütununda. Tablonun kendi özdeşlikleri "
-                                     "(birim fiyat × verim ve önce + artış) 1245.3, 1441.7, 1076.0 ve 4325.8 okumasını destekliyor; "
-                                     "düzeltme editör kararıdır.",
+            "duzeltme_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış ('1.245.3', '1.441.7', "
+                             "'1,076,0', '4.325.8'). Editör onayıyla (9 Aralık 2026 16.23) 1245.3, 1441.7, 1076.0 ve 4325.8 "
+                             "okundu; ham metin kaynak_ham_deger sütununda. İçe alma her çalıştırmada tablonun özdeşlikleriyle "
+                             "(birim fiyat × verim, önce + artış) denetler.",
             "not": "3.1 DSİ tarafından revize edildi: 2024 setindeki değerler 2023 bültenindekinden farklı (ör. Türkiye 2013 korunan "
                    "alan 1.567.910 ha, bültende 967.907,61 ha); güncel set kullanıldı.",
             "sha256": sha256_file(hedef / DSI_DOSYA)}] if dsi else []) + [_ek_kaydi(hedef, e, robots) for e in ekler]

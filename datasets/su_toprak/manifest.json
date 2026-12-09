@@ -61,20 +61,21 @@
    "satir": 14809,
    "dusen_satir": {
     "2.13 'Sulama Oranı Değişimi' sütunu alınmadı (DSİ türetmesi)": 1,
-    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Mısır (01.11.20) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.245.3'": 1,
-    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Şeker Pancarı (01.13.71) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.441.7'": 1,
-    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Yem Bitkileri (01.19.10) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1,076,0'": 1,
-    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 H. Meyve | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '4.325.8'": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Mısır (01.11.20) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.245.3' → 1245.3 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Şeker Pancarı (01.13.71) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.441.7' → 1441.7 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Yem Bitkileri (01.19.10) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1,076,0' → 1076.0 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 H. Meyve | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '4.325.8' → 4325.8 (düzeltildi)": 1,
     "5.1 '1961-2007' birikimli ve 'Toplam Alan' sütunları alınmadı (dönem aralığı ve toplam)": 1
    },
    "toplam_denetimi": {
     "2.5": "il toplamı Türkiye satırıyla uyuşuyor (36 hücre)",
     "3.1": "il toplamı Türkiye satırıyla uyuşuyor (24 hücre)",
-    "5.1": "il toplamı Türkiye satırıyla uyuşuyor (17 hücre)"
+    "5.1": "il toplamı Türkiye satırıyla uyuşuyor (17 hücre)",
+    "2.4 düzeltme": "4 hücre tablo özdeşlikleriyle tutuyor"
    },
-   "okunamayan_hucre_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış (ör. '1.245.3', '1,076,0'); değer boş, ham metin kaynak_ham_deger sütununda. Tablonun kendi özdeşlikleri (birim fiyat × verim ve önce + artış) 1245.3, 1441.7, 1076.0 ve 4325.8 okumasını destekliyor; düzeltme editör kararıdır.",
+   "duzeltme_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış ('1.245.3', '1.441.7', '1,076,0', '4.325.8'). Editör onayıyla (9 Aralık 2026 16.23) 1245.3, 1441.7, 1076.0 ve 4325.8 okundu; ham metin kaynak_ham_deger sütununda. İçe alma her çalıştırmada tablonun özdeşlikleriyle (birim fiyat × verim, önce + artış) denetler.",
    "not": "3.1 DSİ tarafından revize edildi: 2024 setindeki değerler 2023 bültenindekinden farklı (ör. Türkiye 2013 korunan alan 1.567.910 ha, bültende 967.907,61 ha); güncel set kullanıldı.",
-   "sha256": "e29cd7adbfd060dcfb1bb02cbd2bdb78cf99c159e49aa21007af121d9484a3db"
+   "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
   },
   {
    "dosya": "ek/il_eslestirme.csv.gz",

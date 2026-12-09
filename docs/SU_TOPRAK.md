@@ -13,8 +13,8 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 | TÜİK Su ve Atıksu, il (4 tablo, 48 gösterge; 2020, 2022, 2024) | 11.664 (81 il × 48 × 3 yıl) | 12.708 (il ve Türkiye geneli birlikte) | Türkiye toplamı 144 satır düştü; tek yıllık 2024 dosyaları tüm yıllar dosyasıyla değiştirildi (2024 değerlerinin 3.888'i de aynı) |
 | TÜİK belediye su ve atıksu göstergeleri, yalnız Türkiye geneli (1994–2024) | 1.083 | (yukarıda) | il kırılımı yok; il alanı `Türkiye` |
 | TÜİK 2001 Genel Tarım Sayımı sulama tabloları 2.8 ve 2.9 (il, XLS) | 1.863 (81 il × 23) | 1.695 | "-" olan 168 hücre boş; yıl aşağıda |
-| DSİ Su Kaynakları İstatistikleri 2024 seti (9 tablo; aşağıda) | 14.809 | 11.677 | il toplamı Türkiye satırıyla denetlenir (2.5, 3.1, 5.1) |
-| **Toplam** | **39.458** | **30.442** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
+| DSİ Su Kaynakları İstatistikleri 2024 seti (9 tablo; aşağıda) | 14.809 | 11.681 | il toplamı Türkiye satırıyla denetlenir (2.5, 3.1, 5.1) |
+| **Toplam** | **39.458** | **30.446** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
 
 - Sayılan AQUASTAT kayıtları: A (resmî) 1.223, X (dış kurum) 1.195.
 - Ham SoilGrids haritaları (24 katman, 3,9 GB) ve tam il sınırı dosyası depoda değil; listeleri ve SHA-256'ları `ek/ham_dosyalar_sha256.csv.gz`. 24 katmanın SHA-256'sı ISRIC'in kendi checksum dosyalarıyla uyuştu (çekim notu).
@@ -47,7 +47,7 @@ Editör elle indirdi (beyan, 9 Aralık 2026); 264 dosyanın SHA-256'sı indirme 
 | 5.1 Arazi toplulaştırma | il | 2008–2024 | 1.377 |
 
 - **3.1 revize edildi:** 2024 setindeki değerler 2023 bültenindekinden farklı (Türkiye 2013 korunan alan 1.567.910 ha, bültende 967.907,61 ha). Güncel set kullanıldı; bülten sürümü kaldırıldı.
-- **2.4'te 4 bozuk hücre:** 2018 üretim değerlerinden dördü kaynakta "1.245.3", "1,076,0" gibi yazılmış. Değer boş, ham metin `kaynak_ham_deger` sütununda. Tablonun kendi özdeşlikleri (birim fiyat × verim, önce + artış) 1245,3 / 1441,7 / 1076,0 / 4325,8 okumasını destekliyor; düzeltme editör kararı.
+- **2.4'te 4 bozuk hücre düzeltildi (editör onayı, 9 Aralık 2026 16.23):** 2018 üretim değerlerinden dördü kaynakta "1.245.3", "1.441.7", "1,076,0", "4.325.8" yazılmış; 1245,3 / 1441,7 / 1076,0 / 4325,8 okundu. Ham metin `kaynak_ham_deger`, işaret `duzeltme` sütununda. İçe alma her çalıştırmada tablonun özdeşlikleriyle (birim fiyat × verim, önce + artış) denetler; tutmazsa durur.
 - Alınmayan sütunlar: 2.13 "sulama oranı değişimi", 5.1 "1961–2007" birikimli ve "toplam alan" (DSİ'nin satır içi türetmeleri ve dönem aralığı).
 - **2.14 bölge düzeyidir.** İl eşlemesi `ek/dsi_214_il_bolge_eslesmesi.csv.gz` (DSİ metaverisiyle 81/81 denetlendi). Bölge değeri illere dağıtılmaz; "Adana'nın bölgesinde" denir, "Adana'da" denmez. Bazı ilçeler başka bölgeye bağlı (`ek/dsi_idari_yetki_ornekleri.csv.gz`).
 - 2.9/2.10'un yayımlanmayan 2023–2024 yılları için ikincil kaynaklardaki 6 ulusal pay `ek/` altında, K3, kayıt sayılmaz.
@@ -58,7 +58,7 @@ Editör elle indirdi (beyan, 9 Aralık 2026); 264 dosyanın SHA-256'sı indirme 
 - **AQUASTAT:** ticari kullanım olmayacak; CC BY-NC-SA 4.0 ile kullanılabilir. Türetilip yayımlanan her şey aynı lisansı ve FAO atfını taşır (9 Aralık 2026, 14.06).
 - **Yöntem:** tek hücre ve il ortalaması yan yana tutulur (9 Aralık 2026, 14.08).
 - **AQUASTAT işaretleri:** FAO'nun E (kendi tahmini) ve I (kendi doldurduğu) satırları tabloda kalır, kayıt sayılmaz (9 Aralık 2026, 14.27; `config/su_toprak.json` `sayilmayan_semboller`).
-- **İl sınırı lisansı:** geoBoundaries TUR ADM1, CC BY-SA 2.0 (API `boundaryLicense`), kaynak OpenStreetMap (ODbL). `config/il_merkezleri.json`'daki "CC-BY 4.0 ya da ODbL" notu bu dosya için doğru değil; o not ayrıca düzeltilecek.
+- **İl sınırı lisansı:** geoBoundaries TUR ADM1, CC BY-SA 2.0 (API `boundaryLicense`), kaynak OpenStreetMap (ODbL). `config/il_merkezleri.json` ve `docs/IKLIM_KATMANI.md` lisans notları buna göre düzeltildi.
 
 ## Dosya düzeni (`datasets/su_toprak/`)
 
