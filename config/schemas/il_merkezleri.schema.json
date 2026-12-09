@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "il_merkezleri.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "kaynak",
+    "indirme_adresi",
+    "kaynak_sha256",
+    "lisans",
+    "alma_tarihi",
+    "publish_enabled",
+    "iller"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "kaynak": {
+      "type": "string"
+    },
+    "indirme_adresi": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "kaynak_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "lisans": {
+      "type": "string",
+      "minLength": 10
+    },
+    "alma_tarihi": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "iller": {
+      "type": "array",
+      "minItems": 81,
+      "maxItems": 81,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plaka",
+          "ad",
+          "boylam",
+          "enlem",
+          "yontem"
+        ],
+        "properties": {
+          "plaka": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 81
+          },
+          "ad": {
+            "type": "string",
+            "minLength": 2
+          },
+          "boylam": {
+            "type": "number",
+            "minimum": 25.5,
+            "maximum": 45.0
+          },
+          "enlem": {
+            "type": "number",
+            "minimum": 35.7,
+            "maximum": 42.2
+          },
+          "yontem": {
+            "type": "string",
+            "enum": [
+              "agirlik_merkezi",
+              "yuzey_ici_nokta"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
