@@ -162,6 +162,8 @@ SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo 
 
 **Arşivi toplama.** Yıllık çıktılar ayrı çalışmalarda üretilir ve 14 gün (CHIRPS 90 gün) saklanır. `.github/workflows/iklim-arsiv-topla.yml` (yalnız elle; `kume`: `agera5-et0-1981-2014` ya da `chirps`) her yıl için süresi dolmamış en yeni çıktıyı indirir (`scripts/iklim_arsiv_topla.py`), eksik yıl varsa durur. ET₀ için `python -m app.iklim_et0 donem` 81 il × 12.418 günü denetler, `datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz`, `_il_yillik.csv.gz` ve manifest yazar; CHIRPS için `scripts.chirps_il birlestir` aylık tabloyu ve 1991–2020 normalini yazar. Birleşik günlük tablo depoya girmez (90 günlük çıktı + manifestte SHA-256). Sonuç `ai/claude/arsiv-<küme>-<çalışma>` dalına itilir; ana dala yazılmaz, PR ile girer.
 
+**ET₀ 1981–2014 üretildi** (çalışma 48388187751, 9 Aralık 2026): 81 il × 12.418 gün = 1.005.858 il-gün, eksik yok, geçerli alan payı her gün 1. `datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz` (66.096 satır) ve `_il_yillik.csv.gz` (5.508 satır), iki yöntem (tek hücre, il ortalaması). Kayıt aylık 33.048, yıllık 2.754. Manifestte 102 ham dosyanın (34 yıl × ızgara, il tablosu, metaveri) SHA-256'sı. Birleşik günlük tablo 90 günlük `iklim-arsiv-agera5-et0-1981-2014` çıktısında. Tarım ağırlıklı seri bu dönemde yok. Süreklilik denetimi (il ortalaması, 10 yıllık ortalama, mm/yıl): Adana 1162 → 1205 → 1243 (2015–2025), Konya 1185 → 1241 → 1254, Şanlıurfa 1535 → 1633 → 1650; 2014–2015 geçişinde kırılma yok. SPEI için ET₀ 1981–2025 artık tamam; yağış CHIRPS'i bekliyor.
+
 ## ETc, SPI, SPEI, toprak suyu, GDD, don
 
 `app/iklim_gostergeler.py`. İl sayısı üretilmedi.
