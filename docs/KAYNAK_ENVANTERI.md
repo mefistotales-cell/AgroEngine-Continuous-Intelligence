@@ -43,8 +43,8 @@ Değerlendirilen kaynak sayısı: **34**.
 
 | Durum | Sayı |
 |---|---|
-| serbest | 17 |
-| kısmen yasak | 5 |
+| serbest | 16 |
+| kısmen yasak | 6 |
 | robots.txt yok (4xx) | 3 |
 | engelli | 6 |
 | erişilemedi | 3 |
@@ -59,8 +59,8 @@ Yalnızca erişim yöntemi gerçekleri; sıralama ya da öneri değildir. Ücret
 
 | Kaynak | Öncelik | API | Biçimler | Ücret | robots.txt | Atlas |
 |---|---|---|---|---|---|---|
-| Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri | 1 | evet | NetCDF-4 | ücretsiz, hesap ya da anahtarla | kısmen yasak | evet |
-| NASA POWER (Prediction Of Worldwide Energy Resources) | 1 | evet | JSON, CSV, NetCDF, ASCII | ücretsiz | serbest | hayır |
+| Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri | 1 | evet | NetCDF-4 | ücretsiz, hesap ya da anahtarla | kısmen yasak | hayır |
+| NASA POWER (Prediction Of Worldwide Energy Resources) | 1 | evet | JSON, CSV, NetCDF, ASCII | ücretsiz | kısmen yasak | evet |
 | Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS | 2 | doğrulanamadı | HTML tablo, PDF | kısmen ücretli | serbest | evet |
 | CHIRPS v3 (uydu ve yağış istasyonu birleşik yağış verisi) | 3 | doğrulanamadı | GeoTIFF, NetCDF, BIL, COG | ücretsiz | engelli | evet |
 ### Hayvancılık
@@ -103,12 +103,13 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Güncelleme sıklığı:** Günlük veri 1981/01/01'den yakın gerçek zamana kadar (Daily API sayfası). Aylık meteoroloji verisi 'bir önceki yıla kadar' (Monthly API sayfası).
 - **Coğrafi kapsam:** Küresel; bölgesel günlük istekler 0,5° x 0,5° ızgarada; parametreler kendi kaynak çözünürlüğünde.
 - **Tarihsel kapsam:** Günlük 1981'den; aylık güneş verisi 1984'ten (GEWEX SRB).
-- **robots.txt:** serbest (power.larc.nasa.gov). robots.txt okundu; kök yol serbest.
+- **robots.txt:** kısmen yasak (power.larc.nasa.gov). robots.txt okundu: kök ve /api/pages/ serbest, ancak 'Disallow: /api/'. Günlük veri API'si (/api/temporal/daily/point) bu yolda olduğu için depodaki robots kapısı çekime izin vermez. Önceki kayıttaki 'kök yol serbest' ifadesi yalnızca kök yolu kapsıyordu; düzeltildi.
 - **Ücret:** ücretsiz
 - **Katalogdaki durum:** genişlet: `cause_sources:nasa-power`
-- **Boşluk atlası:** hayır
+- **Boşluk atlası:** evet: Günlük veri API'si robots.txt ile yasak (/api/); lisanslı API kararı yalnız AgERA5 için verildi. Editör kararı bekleniyor; bağlayıcı kodu hazır ama kapalı (app.iklim_katmani.power_fetch → RobotsBlocked). Hiçbir NASA POWER isteği gönderilmedi.
 - **Doğrulama:** kısmen doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://power.larc.nasa.gov/docs/services/api/; https://power.larc.nasa.gov/docs/services/api/temporal/daily/; https://power.larc.nasa.gov/docs/services/api/temporal/monthly/; https://power.larc.nasa.gov/docs/referencing/; https://power.larc.nasa.gov/
+- **Aktivasyon:** bekliyor. Bağlayıcı: app.iklim_katmani. Ortak anahtarlar: il, yil, ay, tur. editör onayı bekliyor (robots /api/ yasağı); AgERA5 aynı il ve yıl anahtarlarıyla birincil iklim akışı olarak çekildi.
 - **Not:** Depodaki kayıt (cause_sources) kapsamı 'belgede; uç nokta bu kayıtta sabit değil' diye bırakmıştı; burada zamansal kapsam ve kaynaklar belge sayfalarından doğrulandı. Resmî bir lisans cümlesi bulunamadığı için lisans alanı kısmen doğrulandı sayıldı.
 
 #### Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri (`copernicus-agera5`)
@@ -130,10 +131,11 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Ücret:** ücretsiz, hesap ya da anahtarla
 - **Katalogdaki durum:** yeni
 - **İlgili depo kayıtları:** `cause_sources:copernicus-era5-land`, `global_sources:Copernicus`
-- **Boşluk atlası:** evet: CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter).
+- **Boşluk atlası:** hayır
 - **Doğrulama:** doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators; https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=quality_assurance_tab; https://cds.climate.copernicus.eu/licences/cc-by; https://cds.climate.copernicus.eu/how-to-api
-- **Editör kararı:** hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1208u, 2026-12-09) Durum: hesap açık.
+- **Editör kararı:** hesap açık; veri seti lisansı kabul edilmiş (istekler 403 vermeden tamamlandı). editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı. Resmî cdsapi istemcisiyle yıllık parçalarla çekildi; hesap kimlik bilgisi depoya konmadı. (editör iletisi t1219u, 2026-12-09) Durum: aktif.
+- **Aktivasyon:** aktif: son başarılı çekim 2026-12-09. Bağlayıcı: app.iklim_katmani. Ortak anahtarlar: il, yil, ay, tur. 81 il × 2015–2025 günlük 7 değişken ve il × yıl 14 gösterge (12 tanesi kayıt sayılır) ve il × ay aylık tablo; model/yeniden analiz türevi, ölçüm değil. Çıktı datasets/iklim/. Zamanlanmış çalışma yok (ayrı onay).
 - **Not:** Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.
 
 #### FAOSTAT (`faostat`)
@@ -893,7 +895,7 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 
 ## Editör kararları (bu envantere işlenen)
 
-- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz. Durum: hesap açık. Kaynak: editör iletisi t1208u, 2026-12-09.
+- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap açık; veri seti lisansı kabul edilmiş (istekler 403 vermeden tamamlandı). editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı. Resmî cdsapi istemcisiyle yıllık parçalarla çekildi; hesap kimlik bilgisi depoya konmadı. Durum: aktif. Kaynak: editör iletisi t1219u, 2026-12-09.
 - **Feedipedia: hayvan yemi kaynakları bilgi sistemi** (`feedipedia`): AgroEngine'in Feedipedia kullanımı ticari değildir (editör, Mustafa, 9 Aralık 2026 10:30). robots.txt'deki Crawl-delay: 10 saniye kuralına uyulur. Kaynak: editör iletisi t1205u, 2026-12-09.
 - **Devlet Su İşleri (DSİ)** (`dsi`): DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı. Kaynak: editör iletisi t1207u, 2026-12-09.
 
@@ -904,7 +906,7 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | Kaynak | robots.txt | Neden |
 |---|---|---|
 | FAO AGRIS (Uluslararası Tarım Bilimi ve Teknolojisi Bilgi Sistemi) (`agris`) | engelli | ODS indirme yolu (agris.fao.org/agris_ods/) robots.txt tarafından izinli yollar arasında değil; depodaki robots kapısı tüm siteyi yasak sayıyor. Bu çalışmada indirme yapılmadı. Çözüm yolu: AGRIS ile yazılı izin ya da başka bir toplu veri kanalı. |
-| Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri (`copernicus-agera5`) | kısmen yasak | CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter). |
+| NASA POWER (Prediction Of Worldwide Energy Resources) (`nasa-power`) | kısmen yasak | Günlük veri API'si robots.txt ile yasak (/api/); lisanslı API kararı yalnız AgERA5 için verildi. Editör kararı bekleniyor; bağlayıcı kodu hazır ama kapalı (app.iklim_katmani.power_fetch → RobotsBlocked). Hiçbir NASA POWER isteği gönderilmedi. |
 | DergiPark (TÜBİTAK ULAKBİM akademik dergi platformu) (`dergipark`) | kısmen yasak | OAI-PMH toplu toplama yolu /api/public/oai/ robots.txt tarafından yasaklı (Disallow: /api/). Bu yolda yalnızca robots dosyası okunmadan önce tek bir Identify isteği gönderildi, başka istek yapılmadı. Toplu künye toplama için DergiPark'tan yazılı izin gerekir. |
 | Devlet Su İşleri (DSİ) (`dsi`) | engelli | robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı. |
 | Tarım ve Orman Bakanlığı İstatistik Bülteni sitesi (`istatistik-tarimorman`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor. Depodaki iki cause_sources kaydı bu alan adındaki bülten sayfasına işaret ediyor. |

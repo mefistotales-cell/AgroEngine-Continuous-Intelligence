@@ -1,0 +1,95 @@
+# İklim katmanı (Aşama 2, ilk dilim)
+
+Kontrol tarihi: 2026-12-09 (Europe/Istanbul). Kod: `app/iklim_katmani.py`. Yapılandırma: `config/iklim_katmani.json`, `config/il_merkezleri.json` (şemaları `config/schemas/` altında). Veri: `datasets/iklim/`.
+
+Kapsam: 81 il, 2015–2025, günlük 7 ham değişken ve il × yıl düzeyinde 14 türetilmiş gösterge; 23 ürünlük bitkisel üretim arşivine il ve yıl anahtarıyla **aday** bağ. Bu katman model ve yeniden analiz türevi veridir, **istasyon ölçümü değildir**. Korelasyon nedensellik değildir; bağ dosyası yalnızca aynı il ve yılda iki tabloyu yan yana koyar. Kök neden, çözüm, karşılaştırma ve karar içermez.
+
+## Bu verinin kanıt rolü (editör düzeltmesi, 9 Aralık 2026)
+
+İklim verisi **katı G3 adayı değildir** ve ikinci kaynak (**K1 sayılmaz**) olarak kullanılmaz: sıcaklık, don günü ve yağış üretim miktarını ölçmez; G3 aynı ölçünün iki bağımsız sayısal kanıtını ister (üretim düşüşü için üretimi ayrıca ölçen kaynaklar: il müdürlüğü hasar tespiti, TARSİM hasar kayıtları, TMO ve birlik alım verileri gibi). İklim kaydının rolü **nedensellik kanıtı** tarafındadır: "il X, yıl Y, ay Z, don günü sayısı" gibi ölçülmüş ya da modellenmiş bir değer, bir grubun "açıklandı" sayılması için G3'e ek olarak aranan nedensellik kanıtını destekleyebilir. Bu PR hiçbir iklim çıktısını G3 adayı diye etiketlemez.
+
+Her iklim kaydı kaynak türünü taşır (`kaynak_turu`): `istasyon_olcumu` (MGM) ile `model_yeniden_analiz_turevi` (NASA POWER, ERA5/AgERA5) ayrı tutulur; bağımsızlık değerlendirmesi farklıdır. Bu dilimdeki tüm kayıtlar `model_yeniden_analiz_turevi` türündedir; istasyon ölçümü (MGM) yoktur.
+
+## Anahtarlar
+
+`il`, `yil` ve `ay` anahtarları MEDAS (`datasets/official/medas_il.csv.gz`) ve zirai don (`config/zirai_don_2025.json`) kayıtlarıyla aynı yazımdadır, Türkçe harfler dahil (ör. Hakkari, Kırıkkale, Şanlıurfa). İl adı plaka koduyla MEDAS'tan alınır (`config/il_merkezleri.json`); sınır dosyasındaki farklı yazım (Hakkâri) `kaynak_ad` alanında kalır. Sınama, iklim tablolarındaki il kümesinin MEDAS ile birebir eşit olduğunu, zirai don Ek-1 illerinin hepsinin bulunduğunu, olay aylarında (şubat–nisan 2025) her Ek-1 ili için aylık kayıt olduğunu ve MEDAS'taki her il × yıl ikilisinin iklim tablosunda karşılığı olduğunu denetler.
+
+## Kaynaklar ve erişim
+
+| Kaynak | Köken türü | Durum | Erişim |
+|---|---|---|---|
+| Copernicus AgERA5 v2.0 (`copernicus-agera5`) | model (yeniden analiz türevi), 0,1° | **çekildi** | Lisanslı CDS API, resmî `cdsapi` istemcisi |
+| NASA POWER (`nasa-power`) | model, 0,5° | **editör onayı bekliyor** | REST API; robots.txt `/api/` yolunu yasaklıyor |
+
+Editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı (yalnız AgERA5 için; NASA POWER için karar yok).
+
+NASA POWER: `power.larc.nasa.gov` robots.txt dosyasında `User-agent: *` için `Disallow: /api/` var, yalnızca `/api/pages/` serbest. Kod bu yüzden robots kapısından geçmeden ve editör kararı verilmeden çalışmaz (`RobotsBlocked`); hiçbir NASA POWER isteği gönderilmedi. Not: Aşama 1 envanterinde NASA POWER "robots serbest" yazıyordu; o kayıt yalnızca kök yolu kapsıyordu ve bu PR'da düzeltildi.
+
+AgERA5 isteği: yıllık parça, tek değişken ve tek istatistik, Türkiye sınır kutusu (K 42,2, B 25,5, G 35,7, D 45,0), sürüm 2_0. Üç istatistiği tek istekte istemek 403 `cost limits exceeded` döndürdü; bu yüzden istekler bölündü. Yıl aralıkları ayrık en çok altı eşzamanlı süreç; her süreçte istekler sırayla, yaklaşık bir dakikada bir parça. API anahtarı yalnızca `CDSAPI_KEY` ortam değişkeninden okunur; yazdırılmaz, dosyaya ya da komut satırına yazılmaz; hata iletilerinde değeri maskelenir.
+
+## İl noktaları
+
+`config/il_merkezleri.json`: 81 il merkezi, geoBoundaries gbOpen TUR ADM1 (basitleştirilmiş) sınırlarından alan ağırlıklı merkez olarak hesaplanır; merkez ilin dışına düşerse il içindeki en yakın nokta alınır (2 il). Kaynak dosyanın SHA-256 değeri kayıtlıdır. Lisans: gbOpen, CC-BY 4.0 ya da ODbL ile uyumlu lisanslar, atıf zorunlu (geoBoundaries, www.geoboundaries.org; Runfola ve ark., PLOS ONE 15(4): e0231866, 2020). Her il için en yakın 0,1° AgERA5 hücresi alınır; hücre koordinatları `agera5_manifest.json` içinde. **Tek hücre il ortalaması değildir**; dağlık ve kıyı illerinde il içi değişim bu serilerde görünmez.
+
+## Değişkenler ve birimler (günlük)
+
+| Sütun | Kaynak değişken | Birim |
+|---|---|---|
+| `tmax_c`, `tmin_c`, `tmean_c` | 2m_temperature, 24 saat en yüksek, en düşük, ortalama | °C (kaynak K) |
+| `yagis_mm` | precipitation_flux | mm/gün |
+| `radyasyon_mj_m2` | solar_radiation_flux | MJ/m²/gün (kaynak J/m²/gün) |
+| `nem12_yuzde` | 2m_relative_humidity, 12:00 yerel saat | % (günlük ortalama değil) |
+| `ruzgar_ms` | 10m_wind_speed, 24 saat ortalama | m/s |
+
+## İl × yıl göstergeleri (14)
+
+Sıcaklık ortalamaları (3), toplam yağış, ortalama ışınım, 12:00 nem ortalaması, rüzgâr ortalaması, don günü (Tmin < 0 °C, ETCCDI FD), yaz günü (Tmax > 25 °C, ETCCDI SU), Tmax ≥ 35 °C gün sayısı (sabit eşik, bilimsel tanım değil), büyüme derece günü (taban 10 °C sabit, ürüne özgü değil), yağışlı gün (≥ 1 mm, ETCCDI R1mm), en uzun kurak dizi (ardışık < 1 mm, ETCCDI CDD), günlük yağış maksimumu (ETCCDI Rx1day). Evapotranspirasyon ve su dengesi bu dilimde yoktur (AgERA5 bu veri kümesinde ET₀ vermiyor; su dilimi için ayrı PR).
+
+## Kayıt sayımı
+
+Kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge). Günlük satırlar ham dosyada kalır ve sayılmaz. Sabit eşikli türetilmiş değerler (`gdd_taban10`, `tmax_ge35_gun`) tabloda durur ama kayıt sayılmaz. Sayılan gösterge: 12 (14 göstergeden sabit eşikli iki tanesi hariç). Yıllık kayıt sayısı: 10,692; aylık: 128,304.
+
+## Depodaki dosyalar ve tam verinin yeri
+
+| Dosya | İçerik | Boyut |
+|---|---|---|
+| `datasets/iklim/agera5_il_yillik.csv.gz` | il × yıl, 14 gösterge, kaynak türü alanıyla (891 satır) | 30 KB |
+| `datasets/iklim/agera5_il_aylik.csv.gz` | il × ay, aynı göstergeler (10.692 satır); zirai don olay aylarına bağlanır | 297 KB |
+| `datasets/iklim/iklim_urun_aday_bagi.csv.gz` | il × yıl × ürün grubu aday bağı (14.535 satır) | 151 KB |
+| `datasets/iklim/agera5_il_gunluk_ornek.csv.gz` | 4 il (Adana, Ankara, Hatay, Mersin) günlük örnek | 299 KB |
+| `datasets/iklim/agera5_manifest.json` | köken, sürüm, hücre koordinatları, kapsam, SHA-256, kayıt kuralı, süre | 27 KB |
+
+Tam günlük dosya (`agera5_il_gunluk.csv.gz`, 325,458 il × gün satırı) ve indirilen ham zip dosyaları depo dışındadır: `/workspace/agroengine-iklim/out/` (çalışma ortamı, SHA-256 değeri manifestte). `main` ve `data` dallarına büyük veri yazılmadı. Yeniden üretim: `CDSAPI_KEY` ortam değişkenini tanımlayıp `python -m app.iklim_katmani agera5-fetch --out DIZIN --years 2015-2025`, ardından `python -m app.iklim_katmani agera5-extract --dir DIZIN --out ÇIKTI`.
+
+## Ürün bağı
+
+`iklim_urun_aday_bagi.csv.gz`: il × yıl × ürün grubu satırları; TÜİK MEDAS il tablosundan (`datasets/official/medas_il.csv.gz`) üretim (ton), hasat alanı ve ekilen alan (dekar), `config/consistency_checks.json` kapsam listesindeki 23 ürün grubu için; alt kalemler (ör. buğday ve durum buğdayı) toplanır. Her satır `baglanti = aday`. Bağ, iklimin üretimi açıkladığı anlamına gelmez.
+
+## Ölçütler (2026-12-09)
+
+- Erişim: 77 yıllık parça isteği (7 değişken grubu × 11 yıl), 77 başarılı, 0 hata; son loglarda yeniden deneme yok. Çekim süresi 77 parça için toplam yaklaşık 18.340 sn süreç süresi, ayrık yıl aralıklarında en çok altı süreç eşzamanlı, saat süresi yaklaşık 1,5 saat. (İlk denemede üç istatistiği tek istekte istemek 403 `cost limits exceeded` verdi; istekler bölündü, sayıma girmedi.)
+- Kapsam: 81 il × 11 yıl × 365/366 gün = 325,458 il × gün satırı; hiçbir değişkende boş değer yok (rüzgâr değişken adı hatası ilk çıkarmada boş değerle görüldü ve düzeltildi).
+- Kayıt sayısı (kayıt kuralına göre): yıllık 10,692 (il × yıl × 12 gösterge), aylık 128,304 (il × ay × 12 gösterge); günlük satırlar ve türetilmiş sabit eşikli değerler (`gdd_taban10`, `tmax_ge35_gun`) sayılmaz.
+- Çıkarma: 92.7 sn, en çok yaklaşık 377 MB RAM, CPU süresi yaklaşık 93 sn (kullanıcı 88 + sistem 5,5), tek süreç.
+- Sınamalar: iklim katmanı 22 sınama geçti (gerçek veri: 81 × 11 fiziksel makullük, bölgesel karşılaştırma, MEDAS ve zirai don anahtar eşleşmesi, kaynak türü, kayıt sayımı, boş değer yok; birim sınamaları); tam takım (rebase sonrası) sonucu PR gövdesinde. Bilinen tek hata: test_review_queue içindeki duckdb eksikliği, temiz main'de de aynı
+- Çift kayıt: il × yıl, il × ay ve il × yıl × ürün grubu anahtarlarında yinelenen satır yok (sınama kapsamında). Kaynak izlenebilirliği: her satırda `kaynak_id` ve `kaynak_turu`, manifestte sürüm, DOI, lisans, alma tarihi ve SHA-256.
+- Sınırlılık: model değerleri 0,1° tek hücre; örneğin Malatya, nisan 2025 için model `don_gunu_tmin_lt0` = 1 gün çıktı. Yerel kırağı ve dağlık alan modelde seyrelir; aynı olay için istasyon ölçümü (MGM) bu dilimde yoktur ve ayrı bir kaynak olarak değerlendirilmelidir.
+
+## Sonraki dilim önerileri: su ve toprak (henüz başlanmadı)
+
+Her kaynak için lisans ve robots.txt, çekimden önce yeniden okunur; aşağıdaki bilgiler 9 Aralık 2026 kontrolüdür.
+
+- **Su, AQUASTAT** (`data.apps.fao.org`): robots.txt serbest, `Crawl-delay: 10`; lisans CC BY-NC-SA 4.0 (ticari olmayan, aynı lisansla paylaşım): sitenin ticari kullanımıyla çakışabilir, editör kararı gerekir.
+- **Su, TÜİK** sulama ve su istatistikleri: resmî tablo (Excel/CSV öncelikli), mevcut `official_tables` motoruyla; il × yıl anahtarı.
+- **Su dengesi:** AgERA5 bu veri kümesinde ET₀ vermiyor; NASA POWER su dengesi değişkenleri robots kararına bağlı.
+- **Toprak, SoilGrids/ISRIC:** CC BY 4.0; WebDAV/WCS ile alınır, REST arayüzü duraklatılmış; il merkez noktası için hücre değeri.
+- **Toprak, HWSD** (`gaez.fao.org`): robots.txt `Crawl-delay: 60`; dosya barındırma yeri doğrulanmadı.
+- **Toprak, LUCAS/ESDAC:** düz GET 403 döndü; erişim yolu belirsiz, izinsiz denenmez.
+
+Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 sayılmaz.
+
+## Açık editör soruları
+
+1. NASA POWER API'si için `/api/` robots engeli: lisanslı API kararı yalnız AgERA5 için verildi. NASA POWER için de benzer bir karar verilecek mi, yoksa NASA'nın belgelediği başka bir toplu erişim yolu mu aranacak?
+2. AgERA5 tek hücre (0,1°) il temsili olarak kabul edilebilir mi, yoksa il içi alan ortalaması (ilin birden çok hücresi) mi istenir?
+3. Ürüne özgü derece gün tabanları ve sıcak hava dalgası tanımı (yüzdelik temelli) için kaynaklı eşikler gerekir; şimdilik sabit eşikler açıkça "bilimsel tanım değil" diye işaretlendi.

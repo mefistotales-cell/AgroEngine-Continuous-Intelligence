@@ -117,10 +117,14 @@ def test_feedipedia_editor_decision_non_commercial(inventory):
     assert "Crawl-delay: 10" in karar
 
 
-def test_agera5_cds_account_open_license_pending_user(inventory):
-    ek = by_id(inventory, "copernicus-agera5")["editor_karari"]
-    assert ek["durum"] == "hesap açık"
-    assert "veri seti lisans kabulü kullanıcıda" in ek["karar"]
+def test_agera5_licensed_api_use_approved_and_active(inventory):
+    src = by_id(inventory, "copernicus-agera5")
+    ek = src["editor_karari"]
+    assert ek["durum"] == "aktif" and ek["kaynak"] == "editör iletisi t1219u"
+    assert "editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı" in ek["karar"]
+    assert src["aktivasyon"]["durum"] == "aktif" and src["aktivasyon"]["son_basarili_cekim"]
+    nasa = by_id(inventory, "nasa-power")  # karar yalnız AgERA5 için; NASA POWER robots /api/ yasağı nedeniyle bekliyor
+    assert nasa["robots"]["durum"] == "kismen" and nasa["aktivasyon"]["durum"] == "bekliyor"
 
 
 def test_no_credentials_in_inventory():
@@ -143,3 +147,12 @@ def test_dsi_alternative_route_without_petition(inventory):
     assert "Başvuru taslağı hazırlanmadı" in dsi["editor_karari"]["karar"]
 
 
+
+
+def test_activation_status_consistent(inventory):
+    for s in inventory["kaynaklar"]:
+        ak = s.get("aktivasyon")
+        if not ak:
+            continue
+        assert (ak["durum"] == "aktif") == bool(ak.get("son_basarili_cekim")), s["id"]
+        assert ak["baglayici"].startswith("app."), s["id"]

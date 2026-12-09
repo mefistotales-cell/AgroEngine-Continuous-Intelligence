@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iklim_katmani.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "yil_araligi",
+    "il_sayisi",
+    "kaynaklar",
+    "turetilen",
+    "urun_baglantisi",
+    "gosterge_sayisi",
+    "kanit_rolu",
+    "kayit_kurali"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "yil_araligi": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "il_sayisi": {
+      "const": 81
+    },
+    "kaynaklar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "durum",
+          "kok_turu",
+          "olcum_degil",
+          "ad",
+          "erisim",
+          "cozunurluk_derece",
+          "lisans",
+          "editor_karari",
+          "kaynak_sayfa",
+          "istek_bicimi",
+          "degiskenler"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "durum": {
+            "type": "string",
+            "enum": [
+              "cekildi",
+              "editor_onayi_bekliyor",
+              "kismen"
+            ]
+          },
+          "kok_turu": {
+            "type": "string",
+            "enum": [
+              "model",
+              "model_yeniden_analiz_turevi",
+              "uydu_tahmini",
+              "istasyon_olcumu"
+            ]
+          },
+          "olcum_degil": {
+            "type": "boolean"
+          },
+          "ad": {
+            "type": "string"
+          },
+          "erisim": {
+            "type": "string"
+          },
+          "cozunurluk_derece": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lisans": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "editor_karari": {
+            "type": "string"
+          },
+          "kaynak_sayfa": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "istek_bicimi": {
+            "type": "string"
+          },
+          "degiskenler": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sutun",
+                "cds",
+                "birim"
+              ],
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "cds": {
+                  "type": "string"
+                },
+                "birim": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "turetilen": {
+      "type": "object"
+    },
+    "urun_baglantisi": {
+      "type": "object",
+      "required": [
+        "kural",
+        "kaynak"
+      ]
+    },
+    "gosterge_sayisi": {
+      "type": "integer",
+      "minimum": 10
+    },
+    "kanit_rolu": {
+      "type": "object",
+      "required": [
+        "rol",
+        "g3_adayi",
+        "k1_sayilir",
+        "aciklama",
+        "kaynak_turleri"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rol": {
+          "const": "nedensellik_kaniti"
+        },
+        "g3_adayi": {
+          "const": false
+        },
+        "k1_sayilir": {
+          "const": false
+        },
+        "aciklama": {
+          "type": "string",
+          "minLength": 20
+        },
+        "kaynak_turleri": {
+          "type": "object",
+          "required": [
+            "istasyon_olcumu",
+            "model_yeniden_analiz_turevi"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kayit_kurali": {
+      "type": "string",
+      "minLength": 20
+    }
+  }
+}
