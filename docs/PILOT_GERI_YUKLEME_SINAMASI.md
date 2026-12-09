@@ -160,3 +160,11 @@ index a0a22a2..a5ce603 100644
 ## 4. Bir sonraki adımlar
 - Pilot kabulünde 11 Aralık 13.50'den sonra aynı sınama bir kez daha, data dalının o günkü anlık görüntüsüyle tekrarlanır (komutlar yukarıdaki tabloda).
 - Pazar 13 Aralık 05.41 TSİ'deki zamanlanmış `backup.yml` çalışması ilk kez zamanlanmış olarak sınanacak (şimdiye dek yalnızca elle ve PR'da çalıştı).
+
+## 5. Eşitleme boşluğu 10.43–13.17 TSİ (9 Aralık 2026) ve bekçi eşiği
+
+- 9 Aralık 10.43 ile 13.17 TSİ arasında sunucu eşitlemesi yapılmadı (yaklaşık 2 saat 34 dakika). Sağlık denetimi de 10.12'den beri çalışmadı. Bu bir **sunucu kesintisi değildir**: sunucu döngüleri sürdü; 12.17 TSİ çevrimi durumu ok.
+- Neden: GitHub'ın zamanlanmış çalışmaları atladı. Sunucudaki bekçi 12.41 TSİ'de baktı (094110Z); eşitleme yaşı 1,9 sa (eşik 2 sa), sağlık denetimi yaşı 2,5 sa (eşik 3 sa) olduğundan gecikme saymadı ve tetiklemedi.
+- Kapanış: 13.17 TSİ'de elle başlatılan eşitleme (çalışma 48279569429, data dalı eadc4bc) ve sağlık denetimi (çalışma 48279578466) başarılı oldu. 12.17 TSİ sunucu çevrimi arşive girdi (`server_runs` 20 → 21).
+- 72 saatlik kanıtta bu aralık "eşitleme boşluğu" olarak işaretlenir; sunucunun kesintisizliğini kesmez.
+- Önlem (editör onayı, 9 Aralık 2026): bekçi eşikleri sunucu eşitlemesi için 1,5 saate, sağlık denetimi için 2 saate indirildi (`app/schedule_limits.py`). 12.41 bakışı yeni eşiklerle gecikme sayılır; sınama `tests/test_github_watch.py`.

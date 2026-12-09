@@ -31,12 +31,14 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
 | İş akışı | Eşik | Zamanlayıcı |
 |---|---|---|
 | Source intake and category validation | 5 saat | `23 * * * *` (saatlik, :23); tazelik hafıza kaydından |
-| Server sync | 2 saat | `53 */2 * * *` (2 saatte bir, :53) |
-| Health check | 3 saat | `47 * * * *` (saatlik, :47) |
+| Server sync | 1,5 saat (9 Aralık 2026'dan önce 2 saat) | `53 */2 * * *` (2 saatte bir, :53) |
+| Health check | 2 saat (9 Aralık 2026'dan önce 3 saat) | `47 * * * *` (saatlik, :47) |
 
 Server sync eşiği 2 saattir. Bekçi her saatin 41. dakikasında bakar (en çok 2 dk rastgele gecikme). Kaçan `:53` turunun yaşı bir sonraki bakışta yaklaşık 2,8 saattir ve eşik aşılmış sayılır; eşitleme en geç yaklaşık 3 saatte bir başlar. Eski 3 saatlik eşik bu 2,8 saati taze sayıp tetiklemeyi yaklaşık 4. saate itiyordu. Tetikleme aralığı 2 saattir; süre tam 2 saate eşitse yeniden başlatmaya izin verilir. Bu aralık, başarılı bir eşitlemeden sonraki meşru tetiklemeyi (yaklaşık 3 sa) engellemez.
 
 Sağlık kontrolü saatlik olduğu için eşiği 3 saatte kaldı. Sağlıklı turda :41'deki yaş yaklaşık 1 saattir; bekçi normal tura karışmaz. Zamanlayıcı durursa tetikleme yaklaşık 4. saatte olur (eşik 3 sa + sonraki bakış). Eşiği 2'ye indirmek sessizliği yaklaşık 3 saate çeker; saatlik işte üst üste iki kaçan turu tolere eden pay bilerek duruyor. Karşılaştırma yine `>=`: yaş tam 3,0 sa ise gecikmedir, bir saat daha beklenmez.
+
+**9 Aralık 2026 değişikliği (editör onayı):** Sunucudaki bekçi 12.41 TSİ'de baktığında eşitleme yaşı 1,9 sa (eşik 2), sağlık denetimi yaşı 2,5 sa (eşik 3) idi; ikisi de gecikme sayılmadı ve 10.43–13.17 TSİ arasında eşitleme yapılmadı. Eşikler sunucu eşitlemesi için 1,5 saate, sağlık denetimi için 2 saate indirildi. Bekçi saatte bir (:41) baktığı için eşitlemede en kötü boşluk yaklaşık 2,5 saattir. Yukarıdaki iki paragraftaki 2 ve 3 saatlik eşikler önceki düzendir. Tetikleme aralığı (aynı iş akışı en çok 2 saatte bir) değişmedi.
 
 Sonuç (`ok` / `gecikme` / `bilinmiyor`) kalp atışına (`github_schedule`), döngü kaydına ve sunucu paketine yazılır; `server-status.json` üzerinden sağlık kontrolü "GitHub zamanlanmış işleri gecikiyor" sorununu açar. Ağ hatası `bilinmiyor` sayılır, sorun açmaz. Bekçi hazineye yazmaz ve döngünün başarı durumunu etkilemez. Anahtar varsa gecikmiş işi `workflow_dispatch` ile başlatır; anahtar yoksa yalnızca izler.
 
