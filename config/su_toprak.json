@@ -22,8 +22,8 @@
       "yontemler": [
         "resmi_tablo"
       ],
-      "duzey": "il × yıl (2024; Su ve Atıksu İstatistikleri, 4 tablo, 48 gösterge)",
-      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; dört il tablosu editör tarafından tarayıcıdan varsayılan görünümle CSV indirildi (9 Aralık 2026). Yalnız 2024; önceki yıllar ve tarımsal sulama tablosu yok."
+      "duzey": "il × yıl (Su ve Atıksu: 2020, 2022, 2024; 4 tablo, 48 gösterge) ve Türkiye × yıl (belediye su ve atıksu göstergeleri, 1994–2024)",
+      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; tablolar editör tarafından tarayıcıdan CSV/XLS indirildi (9 Aralık 2026). Sulama tabloları 2.8 ve 2.9 (il düzeyi XLS) yayın yılını taşımıyor; yıl doğrulanana kadar datasets/su_toprak/bekleyen/ altında, sayılmaz."
     },
     {
       "id": "aquastat",

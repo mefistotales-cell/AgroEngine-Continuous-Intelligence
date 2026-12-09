@@ -236,6 +236,7 @@ EK = ("il_eslestirme.csv", "soilgrids_tek_hucre_noktalari.csv", "soilgrids_il_ic
 
 
 TUIK_DOSYA = "tuik_su_atiksu_il.csv.gz"
+SULAMA_DOSYA = "tuik_sulama_il_yili_bilinmiyor.csv.gz"
 TUIK_LISANS = "TÜİK yeniden kullanım (kaynak gösterilerek)"
 TUIK_BOS = {"", "-", ":", "..", "...", "c", "x"}
 
@@ -250,14 +251,27 @@ def _ad_anahtari(s):
 
 def tuik_satirlari(paket, iller=None):
     """TÜİK veri portalı CSV'leri (tarayıcıdan, ';' ayraçlı, kod;etiket çiftleri) → uzun biçim. Değer yalnız ondalık
-    virgülü noktaya çevrilerek birebir alınır. Türkiye toplamı ve il dışı satırlar düşer; il adı MEDAS yazımından alınır.
-    Gösterge adı: boyut etiketlerinin " | " ile birleşimi (etiketi "-" olan ya da kodu "_Z" olan boyut atlanır) + veri akışı."""
+    virgülü noktaya çevrilerek birebir alınır. Gösterge adı: boyut etiketlerinin " | " ile birleşimi (etiketi "-" olan ya da
+    kodu "_Z" olan boyut atlanır) + veri akışı.
+
+    - Aynı veri akışının `ALLYEARS_` dosyası varsa yalnız o okunur (tek yıllık dosya atlanır, raporlanır).
+    - İl tablolarında Türkiye toplamı düşer (il toplamından türetilmiş tekrar). `ham/tuik/ulusal/` altındaki yalnız Türkiye
+      geneli tablolarda Türkiye satırı `il = Türkiye` olarak kalır.
+    - İl adı MEDAS yazımından alınır; eşleşmeyen satır düşer ve raporlanır.
+    """
     iller = iller if iller is not None else medas_illeri()
     ad_of = {_ad_anahtari(i): i for i in iller}
+    kok = Path(paket) / "ham/tuik"
+    dosyalar = sorted(kok.glob("*DF_SU_ATIKSU*.csv")) + sorted((kok / "ulusal").glob("*DF_SU_ATIKSU*.csv"))
+    akis_of = {fp: re.search(r"\((TR,DF_[A-Z0-9_]+),([\d.]+)\)\.csv$", fp.name).group(1) for fp in dosyalar}
+    tum_yillar = {akis_of[fp] for fp in dosyalar if fp.name.startswith("ALLYEARS_")}
     rows, dusen = [], Counter()
-    for fp in sorted((Path(paket) / "ham/tuik").glob("*DF_SU_ATIKSU*.csv")):
-        m = re.search(r"\((TR,DF_[A-Z0-9_]+),([\d.]+)\)\.csv$", fp.name)
-        akis = m.group(1)
+    for fp in dosyalar:
+        akis = akis_of[fp]
+        if akis in tum_yillar and not fp.name.startswith("ALLYEARS_"):
+            dusen[f"tek yıllık dosya atlandı (ALLYEARS var): {akis}"] += 1
+            continue
+        ulusal = fp.parent.name == "ulusal"
         h = sha256_file(fp)
         with open(fp, encoding="utf-8-sig", newline="") as f:
             data = [r for r in csv.reader(f, delimiter=";") if any(x.strip() for x in r)]
@@ -265,14 +279,15 @@ def tuik_satirlari(paket, iller=None):
         ai, vi = hdr.index("REF_AREA"), hdr.index("Gözlem Değeri")
         ti, ui = hdr.index("Zaman (TIME_PERIOD)"), hdr.index("UNIT_MEASURE")
         gd, gz = hdr.index("GOZLEM_DURUMU"), hdr.index("GIZLILIK")
-        boyutlar = [i for i in range(0, ai, 2)]
+        boyutlar = list(range(0, ai, 2))
+        yol = fp.relative_to(Path(paket)).as_posix()
         for r in data:
             kod, ad = r[ai], r[ai + 1]
-            if kod == "TR":
-                dusen["Türkiye toplamı"] += 1
+            if kod == "TR" and not ulusal:
+                dusen["Türkiye toplamı (il tablosu)"] += 1
                 continue
-            il = ad_of.get(_ad_anahtari(ad))
-            if len(kod) != 5 or il is None:
+            il = ULKE if kod == "TR" else ad_of.get(_ad_anahtari(ad))
+            if (kod != "TR" and len(kod) != 5) or il is None:
                 dusen[f"il dışı ya da eşleşmeyen: {kod} {ad}"] += 1
                 continue
             parca = [r[i + 1].strip() for i in boyutlar if r[i] != "_Z" and r[i + 1].strip() not in ("", "-")]
@@ -280,9 +295,63 @@ def tuik_satirlari(paket, iller=None):
             rows.append({"il": il, "yil": r[ti].strip(), "ay": "", "gosterge": " | ".join(parca) + f" [{akis}]",
                          "deger": "" if v.lower() in TUIK_BOS else v.replace(",", "."), "birim": r[ui + 1].strip(),
                          "kaynak_id": "tuik", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
-                         "erisim_tarihi": "2026-12-09", "ham_dosya": f"ham/tuik/{fp.name}", "sha256": h, "lisans": TUIK_LISANS,
+                         "erisim_tarihi": "2026-12-09", "ham_dosya": yol, "sha256": h, "lisans": TUIK_LISANS,
                          "kaynak_gozlem_durumu": r[gd].strip(), "kaynak_gizlilik": r[gz].strip()})
     return rows, dict(dusen)
+
+
+# TÜİK sulama tabloları (XLS, yayın tablosu 2.8 ve 2.9). Sütun → (gösterge, birim). A = işletme sayısı, B = sulanan alan.
+SULAMA_ORTAK = {1: ("Toplam işletme sayısı", "Sayı"), 2: ("Sulama yapan işletme sayısı", "Sayı"), 3: ("Sulanan alan", "dekar")}
+SULAMA_SUTUN = {
+    "2.8": {4: "Salma sulama", 7: "Yağmurlama sulama", 10: "Damla sulama"},
+    "2.9": {4: "Kuyu", 7: "Kaynak", 10: "Akarsu", 13: "Göl", 16: "Gölet", 19: "Baraj", 22: "Diğer kaynaklar"},
+}
+SULAMA_IL_ESKI_AD = {"afyon": "Afyonkarahisar"}  # yayındaki eski kısa ad → MEDAS yazımı
+
+
+def sulama_satirlari(paket, iller=None):
+    """TÜİK sulama XLS'leri (2.8 sulama sistemi, 2.9 sulama kaynağı) → uzun biçim. Dosyada yıl yazmıyor: `yil` boş kalır,
+    bu yüzden kayıt sayılmaz (dönem eksik) ve `bekleyen/` altına yazılır. "-" boş değerdir (tahminle doldurulmaz).
+    Ortak sütunlar (toplam, sulama yapan işletme, sulanan alan) yalnız 2.8'den alınır; 2.9'dakilerle eşitliği denetlenir."""
+    import xlrd
+    iller = iller if iller is not None else medas_illeri()
+    ad_of = {_ad_anahtari(i): i for i in iller}
+    ad_of.update(SULAMA_IL_ESKI_AD)
+    rows, ortak, uyusmayan = [], {}, []
+    for fp in sorted((Path(paket) / "ham/tuik/sulama").glob("*.xls")):
+        sh = xlrd.open_workbook(str(fp)).sheet_by_index(0)
+        tablo = str(sh.cell_value(0, 0)).split()[0]
+        konu = "sulama sistemi" if tablo == "2.8" else "sulama kaynağı"
+        h, yol = sha256_file(fp), fp.relative_to(Path(paket)).as_posix()
+        for r in range(sh.nrows):
+            ad = str(sh.cell_value(r, 0)).strip()
+            il = ad_of.get(_ad_anahtari(ad))
+            if il is None:
+                continue
+            hucre = {c: sh.cell_value(r, c) for c in range(sh.ncols)}
+            alanlar = []
+            for c, (g, birim) in SULAMA_ORTAK.items():
+                if tablo == "2.8":
+                    alanlar.append((c, g, birim))
+                else:
+                    ortak.setdefault((il, g), None)
+            for c, ad2 in SULAMA_SUTUN[tablo].items():
+                alanlar += [(c, f"{ad2} | Sulama yapan işletme sayısı", "Sayı"), (c + 1, f"{ad2} | Sulanan alan", "dekar")]
+            for c, g, birim in alanlar:
+                v = hucre.get(c, "")
+                v = "" if isinstance(v, str) else (str(int(v)) if float(v).is_integer() else str(v))
+                rows.append({"il": il, "yil": "", "ay": "", "gosterge": f"{g} [TÜİK tablo {tablo}, {konu}]", "deger": v,
+                             "birim": birim, "kaynak_id": "tuik", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
+                             "erisim_tarihi": "2026-12-09", "ham_dosya": yol, "sha256": h, "lisans": TUIK_LISANS})
+            if tablo == "2.9":
+                for c, (g, _) in SULAMA_ORTAK.items():
+                    ortak[(il, g)] = hucre.get(c, "")
+    ilk = {(r["il"], r["gosterge"].split(" [")[0]): r["deger"] for r in rows if "tablo 2.8" in r["gosterge"]}
+    for (il, g), v in ortak.items():
+        v = "" if isinstance(v, str) or v is None else (str(int(v)) if float(v).is_integer() else str(v))
+        if ilk.get((il, g)) != v:
+            uyusmayan.append({"il": il, "gosterge": g, "2.8": ilk.get((il, g)), "2.9": v})
+    return rows, uyusmayan
 
 
 def _yaz(rows, path, alanlar):
@@ -308,6 +377,8 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
     """
     paket, hedef = Path(paket), Path(hedef)
     robots = robots or {}
+    for eski in list(hedef.glob("*.csv.gz")) + list(hedef.glob("bekleyen/*.csv.gz")):
+        eski.unlink()  # yeniden üretim: eski tablolar kalmaz
     sg = []
     for r in read_rows(paket / "cikti/su_toprak_il.csv"):
         if r["kaynak_id"] != "isric-soilgrids-v2.0-1000m":
@@ -332,12 +403,20 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
     tuik, tuik_dusen = tuik_satirlari(paket)
     if tuik:
         _yaz(tuik, hedef / TUIK_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_gozlem_durumu", "kaynak_gizlilik"])
+    sulama, sulama_uyusmayan = sulama_satirlari(paket) if (paket / "ham/tuik/sulama").is_dir() else ([], [])
+    if sulama:
+        _yaz(sulama, hedef / "bekleyen" / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
     ekler = []
     for ad in EK:
         if ad == "ham_dosyalar_sha256.csv":
             # Dosya adlarında tırnaksız virgül var (TÜİK "TR,DF_..."); satır sağdan bölünür: ad, bayt, sha256.
             lines = (paket / "cikti" / ad).read_text(encoding="utf-8").splitlines()
             rows = [dict(zip(("ham_dosya", "bayt", "sha256"), x.rsplit(",", 2))) for x in lines[1:] if x.strip()]
+            bilinen = {r["ham_dosya"] for r in rows}
+            for fp in sorted((paket / "ham/tuik").rglob("*")):  # pakete sonradan eklenen TÜİK ham dosyaları
+                yol = fp.relative_to(paket / "ham").as_posix()
+                if fp.is_file() and yol not in bilinen:
+                    rows.append({"ham_dosya": yol, "bayt": str(fp.stat().st_size), "sha256": sha256_file(fp)})
         else:
             rows = read_rows(paket / "cikti" / ad)
         _yaz(rows, hedef / "ek" / (ad + ".gz"), list(rows[0]))
@@ -352,7 +431,12 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
     ] + ([{"dosya": TUIK_DOSYA, "kaynak_id": "tuik",
             "urun": "TÜİK veri portalı, Su ve Atıksu İstatistikleri 2024, il düzeyi 4 tablo (tarayıcıdan CSV, varsayılan görünüm)",
             "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(tuik),
-            "dusen_satir": tuik_dusen, "sha256": sha256_file(hedef / TUIK_DOSYA)}] if tuik else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
+            "dusen_satir": tuik_dusen, "sha256": sha256_file(hedef / TUIK_DOSYA)}] if tuik else []) + ([{
+            "dosya": "bekleyen/" + SULAMA_DOSYA, "kaynak_id": "tuik",
+            "urun": "TÜİK sulama tabloları 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS; yayın yılı dosyada yok",
+            "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(sulama),
+            "durum": "bekliyor: yıl doğrulanmadan kayıt sayılmaz", "ortak_sutun_uyusmayan": sulama_uyusmayan,
+            "sha256": sha256_file(hedef / "bekleyen" / SULAMA_DOSYA)}] if sulama else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
           "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
           "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
          for e in ekler]
@@ -360,7 +444,8 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
                        "SHA-256'ları ek/ham_dosyalar_sha256.csv.gz içinde. Kaynak notları: KAYNAKLAR.md.",
                 "dosyalar": dosyalar}
     (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen, "ek": ekler}
+    return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen,
+            "sulama_bekleyen_satir": len(sulama), "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
 
 
 def main(argv=None):

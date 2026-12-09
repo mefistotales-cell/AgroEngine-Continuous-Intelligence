@@ -29,11 +29,27 @@
    "erisim_tarihi": "2026-12-09",
    "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
    "robots": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi (portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
-   "satir": 3888,
+   "satir": 12747,
    "dusen_satir": {
-    "Türkiye toplamı": 48
+    "Türkiye toplamı (il tablosu)": 144,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_ARITMA_TESIS_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_ICME_KULLANMA_TESIS_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_SEBEKE_TESIS_BELEDIYE_NITELIK_V1": 1
    },
-   "sha256": "03301f4b4a607758ccde4222e520347f8613e614b65ad94a8d440070e76b915a"
+   "sha256": "876e90a3427d57f5b3bf7da1375bee89cc05393f3284754d2bb81e62ffb5d2e8"
+  },
+  {
+   "dosya": "bekleyen/tuik_sulama_il_yili_bilinmiyor.csv.gz",
+   "kaynak_id": "tuik",
+   "urun": "TÜİK sulama tabloları 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS; yayın yılı dosyada yok",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
+   "robots": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi (portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
+   "satir": 1863,
+   "durum": "bekliyor: yıl doğrulanmadan kayıt sayılmaz",
+   "ortak_sutun_uyusmayan": [],
+   "sha256": "0bd18bdc5de8d8e78b8358c363b1a9078e153fd6f242208a7dccabae4160a0fd"
   },
   {
    "dosya": "ek/il_eslestirme.csv.gz",
@@ -65,7 +81,7 @@
    "erisim_tarihi": "2026-12-09",
    "lisans": "CC BY 4.0",
    "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
-   "sha256": "3ee712d4cabc20bee0360a4fc3c7e374bde06515e574b4dc5d845512fff8968c"
+   "sha256": "d1260121e02f61037c63b01e5f5e793ccd13d8e96404b643656c46d54b89539d"
   }
  ]
 }

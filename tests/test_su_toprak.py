@@ -167,13 +167,23 @@ def test_ice_al_converts_without_touching_values(tmp_path):
 
 
 def test_repository_data_passes_audit():
-    """Depodaki gerçek veri (9 Aralık 2026): SoilGrids 81 il, AQUASTAT Türkiye (E ve I sayılmaz), TÜİK 81 il × 48 gösterge (2024)."""
+    """Depodaki gerçek veri (9 Aralık 2026): SoilGrids 81 il; AQUASTAT Türkiye (E ve I sayılmaz); TÜİK Su ve Atıksu
+    81 il × 48 gösterge × 2020, 2022, 2024 ve Türkiye geneli göstergeler 1994–2024."""
     r = st.denetle()
-    assert r["durum"] == "gecti" and r["gelen_satir"] == 13927 and r["sorunlu_satir"] == 0
-    assert r["kayit"] == 8250 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944, "tuik": 3888}
-    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81} and r["bos_deger"] == 110
+    assert r["durum"] == "gecti" and r["gelen_satir"] == 22786 and r["sorunlu_satir"] == 0
+    assert r["kayit"] == 17070 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944, "tuik": 12708}
+    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81} and r["bos_deger"] == 149
     assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
     assert r["mukerrer_satir"] == 0 and r["celiskili"] == []
+
+
+def test_irrigation_tables_wait_for_year():
+    """Sulama XLS'lerinde yıl yok: bekleyen/ altında durur, sayıma girmez; 2.8 ve 2.9 ortak sütunları uyuşur."""
+    m = json.loads((st.DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
+    s = next(d for d in m["dosyalar"] if d["dosya"].startswith("bekleyen/"))
+    assert s["satir"] == 81 * 23 and s["ortak_sutun_uyusmayan"] == [] and "yıl" in s["durum"]
+    rows = st.read_rows(st.DATA_DIR / s["dosya"])
+    assert {r["yil"] for r in rows} == {""} and len({r["il"] for r in rows}) == 81 and "Afyonkarahisar" in {r["il"] for r in rows}
 
 
 def test_tuik_browser_csv(tmp_path):
@@ -189,4 +199,12 @@ def test_tuik_browser_csv(tmp_path):
     rows, dusen = st.tuik_satirlari(tmp_path, ILLER)
     assert [(r["il"], r["deger"]) for r in rows] == [("Şanlıurfa", "1161020.209"), ("Hakkari", "")]
     assert rows[0]["gosterge"] == "Çekilen Su | Toplam [TR,DF_SU_ATIKSU_DENEME_V1]" and rows[0]["birim"] == "Bin Metreküp"
-    assert dusen["Türkiye toplamı"] == 1 and sum(dusen.values()) == 2
+    assert dusen["Türkiye toplamı (il tablosu)"] == 1 and sum(dusen.values()) == 2
+    # aynı akışın ALLYEARS dosyası gelince tek yıllık dosya atlanır; ulusal tabloda Türkiye satırı kalır
+    (d / "ALLYEARS_X (İllere göre) (TR,DF_SU_ATIKSU_DENEME_V1,1.0).csv").write_text("\ufeff" + "\n".join(lines[:3]), encoding="utf-8")
+    (d / "ulusal").mkdir()
+    (d / "ulusal/Y (TR,DF_SU_ATIKSU_ULUSAL_V1,1.0).csv").write_text("\ufeff" + "\n".join(lines[:2]), encoding="utf-8")
+    rows, dusen = st.tuik_satirlari(tmp_path, ILLER)
+    assert [(r["il"], r["deger"]) for r in rows] == [("Şanlıurfa", "1161020.209"), ("Türkiye", "7467879.733")]
+    assert rows[0]["ham_dosya"].startswith("ham/tuik/ALLYEARS_") and rows[1]["ham_dosya"].startswith("ham/tuik/ulusal/")
+    assert dusen["tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_DENEME_V1"] == 1
