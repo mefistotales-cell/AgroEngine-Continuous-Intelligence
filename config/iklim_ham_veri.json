@@ -1,0 +1,29 @@
+{
+  "note": "Depoya girmeyen büyük iklim ham verilerinin erişim kuralları ve editör kararları. Ham dosyalar GitHub Actions çıktısı olarak üretilir; depoda yalnız il özetleri ve SHA-256 manifesti durur.",
+  "publish_enabled": false,
+  "kaynaklar": {
+    "chirps": {
+      "ad": "CHIRPS v3.0 günlük yağış (Climate Hazards Center, UC Santa Barbara)",
+      "indirme_koku": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "tanitim_adresi": "https://www.chc.ucsb.edu/data/chirps3",
+      "donem": [1981, 2025],
+      "bekleme_sn": 10,
+      "robots": "data.chc.ucsb.edu robots.txt: 'User-agent: *' için 'Disallow: /' (source_inventory, chirps). www.chc.ucsb.edu: kök serbest, Crawl-delay: 10. Her çalışmada yeniden okunur ve manifeste yazılır.",
+      "editor_karari": {
+        "tarih": "2026-12-09 19.50 TSİ",
+        "metin": "Editör kararı: data.chc.ucsb.edu veri indirmek için kurulmuş sunucudur; robots.txt yasağı tarama botlarına yöneliktir. CHIRPS günlük dosyaları GitHub Actions'tan, istekler arasında en az 10 saniye (www.chc.ucsb.edu Crawl-delay) beklenerek, yalnız 1981–2025 için bir kez indirilir. Dizin taraması yapılmaz; yalnız gereken dosyalar istenir."
+      }
+    },
+    "era5_land": {
+      "ad": "Copernicus C3S ERA5-Land, toprak nemi ve toprak sıcaklığı",
+      "cds_veri_kumesi": "derived-era5-land-daily-statistics",
+      "donem": [2015, 2025],
+      "bekleme_sn": 2,
+      "robots": "cds.climate.copernicus.eu robots.txt kökü serbest, /api/ yasak (source_inventory, copernicus-agera5). Erişim lisanslı CDS API istemcisiyle.",
+      "editor_karari": {
+        "tarih": "2026-12-09 19.50 TSİ",
+        "metin": "Editör kararı: lisanslı CDS API kullanımı ERA5-Land için de onaylı; ERA5-Land lisansı CDS hesabında kabul edildi. Anahtar yalnız CDSAPI_KEY Actions gizinden okunur."
+      }
+    }
+  }
+}
