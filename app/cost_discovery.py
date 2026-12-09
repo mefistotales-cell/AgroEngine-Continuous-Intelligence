@@ -142,8 +142,10 @@ def _get_once(url, hosts, opener=None):
         return opener(url)
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
     from app import tls
+    from app.robots_gate import hosts_with_aliases
     with tls.urlopen(req, timeout=60) as r:
-        if urllib.parse.urlsplit(r.url).hostname not in hosts:
+        # Kurumun kendi eş adına yönlendirme izinli (data.tuik.gov.tr → veriportali.tuik.gov.tr); başka alan reddedilir
+        if urllib.parse.urlsplit(r.url).hostname not in set(hosts) | set(hosts_with_aliases(hosts)):
             raise ValueError("İzinli alan dışına yönlendirme")
         data = r.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
@@ -192,6 +194,7 @@ def discover(spec, opener=None):
     out, seen = [], set()
     for _, links in pages:
         for url, text in links:
+            url = urllib.parse.urldefrag(url)[0]  # "…/sayfa/#language" aynı belgedir
             if _accept(url, text, spec, pattern, seen):
                 seen.add(url)
                 out.append({"url": url, "text": text[:200], "format": fmt_of(url)})
@@ -326,7 +329,17 @@ def _label_value(rows, t, doc):
             nums = [c for c in r[1:] if number(c) is not None]
             if nums:
                 found.append((item, unit, label, nums[-1]))
+        row_region = None
+        if "bolge" in low(header[0]).replace("ö", "o"):  # "BÖLGELER | MALİYET(TL/LT)": satır etiketi bölgedir
+            row_region = _tr_title(re.sub(r"\s*B[ÖO]LGES[İI]$", "", r[0].strip(), flags=re.I)) or None
         for j, u in col_units.items():
+            if row_region:
+                if j < len(r) and number(r[j]) is not None and item_of(header[j]):
+                    out.append({"product_hint": f"{doc.get('text') or ''} {head_text}", "item": item_of(header[j]),
+                                "label": f"{header[j]} ({row_region})", "period": period, "estimate": False,
+                                "value": number(r[j]), "raw": r[j], "unit": u, "region": row_region,
+                                "record": f"sayfa {t.get('page')}, tablo {t.get('index')}, satır '{r[0][:60]}'"})
+                continue
             it = "feed" if "yem" in low(header[0]) else (item_of(r[0]) or item_of(header[j]))  # rasyon tablosu: girdi yemdir
             if j < len(r) and number(r[j]) is not None and it and r[0]:
                 found.append((it, u, f"{r[0]} — {header[j]}", r[j]))
@@ -516,6 +529,21 @@ def _picklable(fn):
         return False
 
 
+def _tr_title(text):
+    """Türkçe başlık biçimi: 'AKDENİZ' → 'Akdeniz', 'İÇ ANADOLU' → 'İç Anadolu' (str.title() İ/ı'yı bozar)."""
+    words = []
+    for w in str(text or "").strip().split():
+        w = w.replace("I", "ı").replace("İ", "i").lower()
+        words.append((w[0].replace("i", "İ").replace("ı", "I").upper() + w[1:]) if w else w)
+    return " ".join(words)
+
+
+# Yem adı → ürün (yalnız açık adlar). low() sonrası metinle eşleşir.
+FEED_TYPE = re.compile(r"(etlik pili[cç]|yumurta tavu[gğ]u|yumurta|s[uü]t|besi)\s+yemi")
+FEED_PRODUCT = {"etlik pilic": "poultry", "etlik piliç": "poultry", "yumurta": "poultry", "yumurta tavugu": "poultry",
+                "yumurta tavuğu": "poultry", "sut": "dairy", "süt": "dairy"}
+
+
 def extract(doc, raw, tables_of=None):
     if doc["format"] == "csv":
         values = from_ers_csv(raw, doc)
@@ -559,6 +587,11 @@ def extract(doc, raw, tables_of=None):
         hint = hint or (product_of(v.pop("product_hint_text")) if v.get("product_hint_text") else [])
         v.pop("product_hint_text", None)
         v["products"] = hint or products or ["belirlenmedi"]
+        feed = FEED_TYPE.search(low(v.get("label") or ""))
+        if v.get("item") == "feed" and feed:
+            v["feed_type"] = feed.group(0)  # "etlik piliç yemi" gibi: yem türü ayrı alanda
+            if v["products"] == ["belirlenmedi"] and feed.group(1) in FEED_PRODUCT:
+                v["products"] = [FEED_PRODUCT[feed.group(1)]]  # yalnız açık yem adları; emin olunamayan eşleme yok
     return values
 
 
@@ -689,7 +722,8 @@ def documents_for(spec, opener=None):
     """Erişim aşaması: kaynağın belgeleri. Giriş gerektiren sistemlere istek gönderilmez."""
     if spec.get("access") == "giriş-gerektirir":
         raise PermissionError("giriş gerektiriyor; yetkisiz erişim yapılmaz")
-    docs = [{"url": u, "text": "", "format": fmt_of(u)} for u in spec.get("known_documents", [])]
+    retired = {r["url"] for r in spec.get("retired_documents", [])}  # kaldırılmış (404): yeniden denenmez
+    docs = [{"url": u, "text": "", "format": fmt_of(u)} for u in spec.get("known_documents", []) if u not in retired]
     if spec.get("kind") == "openalex":
         known = spec.get("known_articles", [])
         try:
@@ -720,7 +754,7 @@ def documents_for(spec, opener=None):
             raise
         spec.setdefault("_seed_error", f"keşif sayfası: {type(e).__name__}: {str(e)[:120]}")
         found = []
-    seen = {d["url"] for d in docs}
+    seen = {d["url"] for d in docs} | retired
     return docs + [d for d in found if d["url"] not in seen]
 
 
