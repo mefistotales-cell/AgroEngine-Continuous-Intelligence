@@ -1,0 +1,172 @@
+{
+ "kaynak": "NOAA NCEI Global Hourly (Integrated Surface Database), AWS Open Data (noaa-global-hourly-pds)",
+ "kaynak_sayfa": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+ "lisans": "ABD kamu verisi; NOAA veri kullanım koşulları (atıf önerilir). WMO kaynaklı veriler için WMO Res. 40 koşulları geçerli olabilir: doğrulanmadı.",
+ "koken": "MGM gözlemleri (WMO GTS üzerinden); MGM'den bağımsız kaynak değildir.",
+ "indirme": "Editör paketi (9 Aralık 2026); dosya adresleri ve SHA-256 aşağıda.",
+ "gunluk_dosya": "noaa_istasyon_gunluk.csv.gz",
+ "gunluk_sha256": "24661a54ad4afb74e894ea0280f4b1641ef198077877603de7d6cd3e400d6708",
+ "satir": 7285,
+ "dosyalar": [
+  {
+   "dosya": "Adana_17352_2015.csv",
+   "istasyon_no": "17352",
+   "yil": "2015",
+   "sha256": "5bb0c2fb520ebe25d784888a6b19ba8c04e02facc800c2f2c668ff5fe7e05481",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2015/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2016.csv",
+   "istasyon_no": "17352",
+   "yil": "2016",
+   "sha256": "b9f6399c70c51312579be568e911aa41a1d33e0a374e5d8c80bba126b8c13291",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2016/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2017.csv",
+   "istasyon_no": "17352",
+   "yil": "2017",
+   "sha256": "48833b83f035fb91ab5ef7f3a0dc420fd7dabd7b024b525c19d2741b0392b789",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2017/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2018.csv",
+   "istasyon_no": "17352",
+   "yil": "2018",
+   "sha256": "43c3cd021027a8add49ad63cbed9230d0983d59f17531f66e01f4a3fdca71bea",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2018/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2019.csv",
+   "istasyon_no": "17352",
+   "yil": "2019",
+   "sha256": "25fc9a7d354e825f8ccce8eed17b8189da67a3421734ebbc919c995dc5a18d14",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2020.csv",
+   "istasyon_no": "17352",
+   "yil": "2020",
+   "sha256": "d847a1e131540149ab3fffe08e8b3181c5610c94c11d08256cc39dbe5a22adbd",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2021.csv",
+   "istasyon_no": "17352",
+   "yil": "2021",
+   "sha256": "e8b0d233a69036f8df067fec82e9086b2e5503cb7e0545e9b7db627799e35f17",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2022.csv",
+   "istasyon_no": "17352",
+   "yil": "2022",
+   "sha256": "34c91b7939f88ee661a13c7768381a3869d62e33c22c94720d32099f24a55173",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2023.csv",
+   "istasyon_no": "17352",
+   "yil": "2023",
+   "sha256": "9fd6963814cfa63ba3cde7ae7a80895ebfab7ca97b83f17c6d9efe2bd3996eea",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/17352099999.csv"
+  },
+  {
+   "dosya": "Adana_17352_2024.csv",
+   "istasyon_no": "17352",
+   "yil": "2024",
+   "sha256": "3094b1a7e8d23900bd7dfb9113f6b5279c9e51cae86efd67230e4033da5ec39e",
+   "noaa_ad": "ADANA, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/17352099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2015.csv",
+   "istasyon_no": "17340",
+   "yil": "2015",
+   "sha256": "91ca582d8a34447f38882622bd0a0e214789156245d23f8810ae4de27bc1c4da",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2015/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2016.csv",
+   "istasyon_no": "17340",
+   "yil": "2016",
+   "sha256": "425d4c86980f60903d3eb6f8ab201497ffd8f9a32fef47cbaeaf2128bacea69e",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2016/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2017.csv",
+   "istasyon_no": "17340",
+   "yil": "2017",
+   "sha256": "0f8d31a740741098f8e33fe1b155d33bf6704c2e2d789e2ebd1e6b3d96dbe025",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2017/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2018.csv",
+   "istasyon_no": "17340",
+   "yil": "2018",
+   "sha256": "8177ef7b48c2d9badf000e714f73a3f64149b7b473008c3afadee51fc954e066",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2018/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2019.csv",
+   "istasyon_no": "17340",
+   "yil": "2019",
+   "sha256": "eeac3940841877a705d87a8f01c6a941a172279171240e69c4b6ddebdc7f0ec2",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2020.csv",
+   "istasyon_no": "17340",
+   "yil": "2020",
+   "sha256": "a21d548af22a4ab6e3b8cada38ce00e506b1ce878398d78885a674882aefeb4f",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2021.csv",
+   "istasyon_no": "17340",
+   "yil": "2021",
+   "sha256": "844704a8d2abfa786180eea115a61e4f36c9d1cfb7e8b161f5fc0b25621316bb",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2022.csv",
+   "istasyon_no": "17340",
+   "yil": "2022",
+   "sha256": "ae95e4ab763ba3ca2a961997c5ab8ee2c57bb5425b92c51a3cd79c6eae82aeab",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2023.csv",
+   "istasyon_no": "17340",
+   "yil": "2023",
+   "sha256": "b880e880466e40289234f9f6774339352fb7ef49428db50feeee3a3711d39550",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/17340099999.csv"
+  },
+  {
+   "dosya": "Mersin_17340_2024.csv",
+   "istasyon_no": "17340",
+   "yil": "2024",
+   "sha256": "ffed4f90d4491f66d71a10313d886b7e272235b464490dd047536ceecea7b7bb",
+   "noaa_ad": "MERSIN, TU",
+   "kaynak": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/17340099999.csv"
+  }
+ ]
+}
