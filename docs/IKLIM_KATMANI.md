@@ -75,6 +75,19 @@ Tam günlük dosya (`agera5_il_gunluk.csv.gz`, 325,458 il × gün satırı) ve i
 - Çift kayıt: il × yıl, il × ay ve il × yıl × ürün grubu anahtarlarında yinelenen satır yok (sınama kapsamında). Kaynak izlenebilirliği: her satırda `kaynak_id` ve `kaynak_turu`, manifestte sürüm, DOI, lisans, alma tarihi ve SHA-256.
 - Sınırlılık: model değerleri 0,1° tek hücre; örneğin Malatya, nisan 2025 için model `don_gunu_tmin_lt0` = 1 gün çıktı. Yerel kırağı ve dağlık alan modelde seyrelir; aynı olay için istasyon ölçümü (MGM) bu dilimde yoktur ve ayrı bir kaynak olarak değerlendirilmelidir.
 
+## Sonraki dilim önerileri: su ve toprak (henüz başlanmadı)
+
+Her kaynak için lisans ve robots.txt, çekimden önce yeniden okunur; aşağıdaki bilgiler 9 Aralık 2026 kontrolüdür.
+
+- **Su, AQUASTAT** (`data.apps.fao.org`): robots.txt serbest, `Crawl-delay: 10`; lisans CC BY-NC-SA 4.0 (ticari olmayan, aynı lisansla paylaşım): sitenin ticari kullanımıyla çakışabilir, editör kararı gerekir.
+- **Su, TÜİK** sulama ve su istatistikleri: resmî tablo (Excel/CSV öncelikli), mevcut `official_tables` motoruyla; il × yıl anahtarı.
+- **Su dengesi:** AgERA5 bu veri kümesinde ET₀ vermiyor; NASA POWER su dengesi değişkenleri robots kararına bağlı.
+- **Toprak, SoilGrids/ISRIC:** CC BY 4.0; WebDAV/WCS ile alınır, REST arayüzü duraklatılmış; il merkez noktası için hücre değeri.
+- **Toprak, HWSD** (`gaez.fao.org`): robots.txt `Crawl-delay: 60`; dosya barındırma yeri doğrulanmadı.
+- **Toprak, LUCAS/ESDAC:** düz GET 403 döndü; erişim yolu belirsiz, izinsiz denenmez.
+
+Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 sayılmaz.
+
 ## Açık editör soruları
 
 1. NASA POWER API'si için `/api/` robots engeli: lisanslı API kararı yalnız AgERA5 için verildi. NASA POWER için de benzer bir karar verilecek mi, yoksa NASA'nın belgelediği başka bir toplu erişim yolu mu aranacak?
