@@ -10,13 +10,30 @@
   "gun": 4018,
   "il": 81,
   "en_dusuk_gecerli_alan_payi": 1.0,
-  "aylik_satir": 21384,
-  "yillik_satir": 1782,
+  "aylik_satir": 32076,
+  "yillik_satir": 2673,
+  "tarim_gunluk_satir": 325458,
   "bagimsiz_il_ortalamasi": "2024 için ham ızgaradan, tam çözünürlüklü geoBoundaries sınırında hücre merkezi yöntemiyle yeniden hesaplandı: Mersin 1251 / 1250, Van 1027 / 1028, Adana 1255 / 1255 mm (bağımsız / iş akışı).",
   "tarsus_open_meteo": "Tarsus hücresi (36,9 K 34,9 D) 2024 günlük ET₀, Open-Meteo ERA5 serisiyle r 0,986, yanlılık −0,18 mm/gün."
  },
  "gunluk_dosya": "AgERA5_ET0_81_Il_Gunluk_2015-2025.csv.gz",
  "gunluk_sha256": "baf145239b8ce9a23cd6e15e6d55ff9b6d2b7a85c0d7e285868dd1251373c1a6",
+ "tarim_agirlikli": {
+  "gunluk_dosya": "et0_il_tarim_agirlikli_gunluk_2015_2025.csv.gz",
+  "gunluk_sha256": "755aee7327b472e494522f797744175423554db95259b412b04c424de411c582",
+  "agirlik": {
+   "il": 81,
+   "azami_fark_km2": 0.057,
+   "il_alani_km2": 775947.4,
+   "tarim_alani_km2": 194529.4
+  },
+  "agirlik_sha256": "65c5fae409a6519b5452593e1fb57b1c00908665bbcba349d1961cf380a49b02",
+  "il_tarim_alani_sha256": "a6db61232947debee6a5ca7ba2de89b418a41b84fc4d472d079f81554c1e321b",
+  "kaynak": "ESA WorldCover 10 m 2021 v200, sınıf 40 (Cropland). Zanaga ve ark. (2022), https://doi.org/10.5281/zenodo.7254221, lisans CC BY 4.0; 19 karo, esa-worldcover.s3.eu-central-1.amazonaws.com",
+  "yontem": "10 m karolar 0,002° bloklara (24×24 piksel) toplandı, il sınırı aynı ızgaraya merkez kuralıyla rasterleştirildi, bloklar AgERA5 0,1° hücrelerine toplandı; hücre alanı küresel yaklaşım.",
+  "denetim": "2024 (29.646 il-gün) ham ızgaradan ve ağırlık tablosundan yeniden hesaplandı: tarım ağırlıklı ve alan ağırlıklı değerde azami fark 0,0005 mm/gün (yuvarlama). Alan ağırlıklı aylık toplamlar il_ortalamasi ile 10.692 ayda azami 0,05 mm farkla aynı.",
+  "uyari": "Cropland yalnız tek yıllık ekili alan; bağ-bahçe ve seralar dışarıda. Rize tarım payı %0,01."
+ },
  "ham_dosyalar": [
   {
    "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2015.zip",
@@ -184,8 +201,8 @@
    "sha256": "399e57ba625533a7243f1a2cc562b1b7b26b97f8336230dda33a5a06875dfa93"
   }
  ],
- "aylik_sha256": "c0c4b6c3e2e716c8c62d7e278ab058b4f2f5842a352700908c21cee379f63b3c",
- "yillik_sha256": "16b43cd4f2e31fbbe69d9bf352bc6d376df13447158a43b4c3e36a2b97696992",
+ "aylik_sha256": "9aed00f1c0e12e0ce57f1f9caadab99ad4f2ac5b5b093b343427a9efa8298c3e",
+ "yillik_sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f",
  "kayit": {
   "aylik": 10692,
   "yillik": 891
