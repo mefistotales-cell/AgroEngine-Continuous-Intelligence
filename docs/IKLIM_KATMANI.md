@@ -112,4 +112,23 @@ Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 
 - Değerler tablodan birebir alınır; aralıklar metin olarak korunur, dipnot numaraları ayrı alanda tutulur.
 - Kc ini birçok tarla bitkisinde satırda değil grup başlığında verilir (tahıllar 0.3, lif ve yağ bitkileri 0.35, baklagiller 0.4, yumrular 0.5, patlıcangiller 0.6); bu değerler `kc_ini_grup` alanındadır. FAO-56, Kc ini için ıslanma sıklığından ayrı hesap önerir.
 - Kc mid ve Kc end alt nemli standart koşul içindir (RHmin ≈ %45, u2 ≈ 2 m/s). Türkiye'nin kurak yazları için Denklem 62 düzeltmesi henüz uygulanmadı; bu yüzden ETc hesaplanmıyor.
+- 51 ürün satırı var: ilk 20 sayfadan iki okumayla, kalan 31 editör paketinin Tablo 12 dökümünden alındı ve FAO sayfa kopyasıyla satır satır karşılaştırıldı. Tam tablo ve sayfa kopyası depoya konmadı (FAO yayını "All rights reserved"); kopyanın SHA-256'sı config'te.
 - Evre süreleri yalnız Akdeniz, Mısır, İspanya ve Kaliforniya satırlarıdır; Türkiye'ye özgü ekim tarihleri için yerel kaynak gerekir.
+
+## Tarım alanı ağırlıklı ET₀ (ESA WorldCover)
+
+ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ildeki ESA WorldCover 2021 "Cropland" (sınıf 40) alanıyla ağırlıklandırılır.
+
+- Kaynak: ESA WorldCover 10 m 2021 v200, Zanaga ve ark. (2022), https://doi.org/10.5281/zenodo.7254221, CC BY 4.0 (atıf zorunlu).
+- Türkiye toplamı: 775.947 km² il alanı, 194.529 km² tarım alanı (%25,1). İl tablosu `datasets/iklim/worldcover_il_tarim_alani.csv`, hücre ağırlıkları `worldcover_agera5_hucre_agirlik.csv.gz`. Bu ağırlıklar AgERA5'in başka değişkenlerine de uygulanabilir.
+- Denetim: 2024'ün bütün il-günleri ham ızgaradan yeniden hesaplandı, fark en fazla 0,0005 mm/gün. Alan ağırlıklı aylık değerler mevcut `il_ortalamasi` ile 0,05 mm içinde.
+- Sonuç: 11 yıllık ortalamada 25 ilde tarım ağırlıklı ET₀ il ortalamasından 50 mm/yıl'dan fazla ayrışıyor (en yüksek Şırnak +180, Giresun +175, Hatay +166 mm/yıl).
+- Sınırlar: Cropland yalnız tek yıllık ekili alandır. Bağ, bahçe, zeytin, çay, fındık ağaç ya da çalı sınıfında, seralar yapılaşmış alan sınıfındadır. Bu yüzden Rize (%0,01), Artvin, Trabzon, Mersin ve Antalya'da ağırlık gerçek tarım alanını eksik temsil eder. 2021 haritası bütün yıllara uygulanır.
+
+## Sıcaklık-nem indeksi (THI)
+
+`app/iklim_thi.py`, `datasets/iklim/thi_il_aylik.csv.gz`. Formül NRC (1971): THI = (1,8·T + 32) − (0,55 − 0,0055·RH)·(1,8·T − 26).
+
+- T aylık ortalama günlük en yüksek sıcaklık, RH aylık ortalama 12.00 bağıl nemidir (il merkezi tek hücre, `agera5_il_aylik`).
+- Aylık yaklaşımdır: günlük THI ortalaması değildir, stres günü vermez. Eşik ve sınıf yazılmadı; hayvan türü ve ırka göre değişir.
+- Günlük THI için günlük AgERA5 sıcaklık ve nem gerekir; şu an depoda yok.
