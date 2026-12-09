@@ -28,10 +28,20 @@ def ayar():
     return json.loads(AYAR.read_text(encoding="utf-8"))["kaynaklar"]["chirps"]
 
 
-def getir(url, zaman=120):
+def getir(url, zaman=120, deneme=3, azami_bekleme=600):
+    """HTTP 429/503'te sunucunun Retry-After süresine uyar (yoksa 60, 120… sn); en çok ``deneme`` kez."""
     istek = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(istek, timeout=zaman) as y:
-        return y.read()
+    for i in range(deneme):
+        try:
+            with urllib.request.urlopen(istek, timeout=zaman) as y:
+                return y.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or i == deneme - 1:
+                raise
+            ra = (e.headers.get("Retry-After") or "").strip()
+            bekle = min(int(ra) if ra.isdigit() else 60 * (i + 1), azami_bekleme)
+            print(f"::warning::{url} HTTP {e.code}; Retry-After={ra or '-'}; {bekle} sn bekleniyor")
+            time.sleep(bekle)
 
 
 def robots_durumu(url):
@@ -57,6 +67,7 @@ def baglantilar(html):
 def kesif(a, derinlik=3):
     kok = a["indirme_koku"]
     print(f"::notice::{izin(kok, a)}")
+    time.sleep(a["bekleme_sn"])
     kuyruk, gorulen = [(kok, 0)], 0
     while kuyruk and gorulen < 40:
         url, d = kuyruk.pop(0)
