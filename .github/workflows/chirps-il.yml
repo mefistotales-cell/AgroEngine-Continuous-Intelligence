@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
-      max-parallel: 1
+      max-parallel: 3  # editör kararı güncellemesi 2026-12-09 20.56 TSİ
       fail-fast: false
       matrix:
         yil: ${{ fromJSON(needs.plan.outputs.yillar) }}
@@ -69,6 +69,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check "netCDF4>=1.7,<2"
+      - name: Başlangıcı kaydır (eşzamanlı işler aynı anda istek atmasın)
+        run: sleep $(( (${{ strategy.job-index }} % 3) * 20 ))
       - name: İndir, Türkiye kesiti, 81 il günlük
         run: python -m scripts.chirps_il yil --year "${{ matrix.yil }}" --out output
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

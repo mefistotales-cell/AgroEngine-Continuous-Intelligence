@@ -13,8 +13,8 @@
       "bekleme_sn": 10,
       "robots": "data.chc.ucsb.edu robots.txt: 'User-agent: *' için 'Disallow: /' (source_inventory, chirps). www.chc.ucsb.edu: kök serbest, Crawl-delay: 10. Her çalışmada yeniden okunur ve manifeste yazılır.",
       "editor_karari": {
-        "tarih": "2026-12-09 19.50 TSİ",
-        "metin": "Editör kararı: data.chc.ucsb.edu veri indirmek için kurulmuş sunucudur; robots.txt yasağı tarama botlarına yöneliktir. CHIRPS günlük dosyaları GitHub Actions'tan, istekler arasında en az 10 saniye (www.chc.ucsb.edu Crawl-delay) beklenerek, yalnız 1981–2025 için bir kez indirilir. Dizin taraması yapılmaz; yalnız gereken dosyalar istenir."
+        "tarih": "2026-12-09 19.50 TSİ; güncelleme 2026-12-09 20.56 TSİ",
+        "metin": "Editör kararı: data.chc.ucsb.edu veri indirmek için kurulmuş sunucudur; robots.txt yasağı tarama botlarına yöneliktir. CHIRPS günlük dosyaları GitHub Actions'tan, istekler arasında en az 10 saniye (www.chc.ucsb.edu Crawl-delay) beklenerek, yalnız 1981–2025 için bir kez indirilir. Dizin taraması yapılmaz; yalnız gereken dosyalar istenir. Güncelleme 2026-12-09 20.56 TSİ (kullanıcı onayı, bu oturumda): tam dönem indirmesi en çok 3 eşzamanlı iş ile yapılabilir; işlerin başlangıcı 20 sn arayla kaydırılır, her istekte robots.txt okunur, 429/503'te Retry-After'a uyulur."
       },
       "yil_dosyasi": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/netcdf/byYear/chirps-v3.0.rnl.{yil}.days_p05.nc",
       "urun_notu": "rnl: günlüğe bölme ERA5 ile (1981'den); sat: IMERG ile (1998'den). 1981–2025 tek seri için rnl seçildi. Dizin listesi 2026-12-09 keşif iş akışında okundu.",
