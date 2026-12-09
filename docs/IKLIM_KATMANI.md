@@ -171,6 +171,6 @@ SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo 
 - GDD: taban çağırandan gelir. Ürüne özgü taban kaynaklı girilmedi; `gdd_taban10` eski yerinde durur, kayıt sayılmaz.
 - Don: hava sıcaklığı eşiği sayılır. Çim minimumu yoksa zirai don alanı boş kalır.
 
-Ekim takvimi `config/ekim_takvimi.json`. Çukurova satırları boş. Akhisar–Manisa tarihleri bir makalenin Tablo 4'ünden, coğrafyası yazılarak alındı. FAO-56 Tablo 11 Türkiye bakanlık tarihi değildir.
+Ekim takvimi iki dosyada. `config/ekim_takvimi.json` Akhisar, Manisa satırlarını bir makalenin Tablo 4'ünden, coğrafyası yazılarak tutar; o dosyadaki Çukurova satırları boş bırakıldı. Yeni katman `config/ekim_dikim_takvimi.json` (`docs/EKIM_DIKIM_TAKVIMI.md`). ETc bu katmandan ekim günü ister. Akademik pencere, JRC ve TKK sırasıyla bakılır. Ay aralığı tek güne çevrilmez, kanıt düzeyi sonuçta durur. FAO-56 Tablo 11 Türkiye bakanlık tarihi değildir.
 
 CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFLERI.md`. MGM talebi: `docs/MGM_VERI_TALEBI.md`.
