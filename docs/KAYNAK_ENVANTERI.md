@@ -8,7 +8,7 @@ Kapsam: iklim, su, toprak, hayvancılık ve dünya tarım teknolojileri katmanla
 
 ## Özet
 
-Değerlendirilen kaynak sayısı: **34**.
+Değerlendirilen kaynak sayısı: **35**.
 
 ### Ana katmana göre kaynak sayısı
 
@@ -17,10 +17,10 @@ Değerlendirilen kaynak sayısı: **34**.
 | İklim | 4 | 4 |
 | Su | 2 | 3 |
 | Toprak | 1 | 2 |
-| Hayvancılık | 7 | 10 |
+| Hayvancılık | 8 | 11 |
 | Teknoloji | 1 | 1 |
 | Bilim | 13 | 15 |
-| Ekonomi | 4 | 8 |
+| Ekonomi | 4 | 9 |
 | Bitkisel üretim | 2 | 7 |
 
 (Son sütun kaynağın katman listesinde ana ya da ikincil olarak geçtiği sayıdır; bir kaynak birden çok katmanda sayılabilir.)
@@ -28,7 +28,7 @@ Değerlendirilen kaynak sayısı: **34**.
 ### Önceliğe göre
 
 - Öncelik 1: 8 kaynak
-- Öncelik 2: 10 kaynak
+- Öncelik 2: 11 kaynak
 - Öncelik 3: 16 kaynak
 
 ### Katalogdaki durum
@@ -36,20 +36,20 @@ Değerlendirilen kaynak sayısı: **34**.
 | Durum | Sayı | Anlamı |
 |---|---|---|
 | mükerrer | 4 | Depoda kaydı ve çalışan kullanımı var; bu envanter yalnızca erişim ve lisans gerçeklerini ekler |
-| genişlet | 22 | Depoda kayıt var (çoğu yalnızca ana sayfa ya da haber akışı düzeyinde); veri düzeyinde yeni bilgi eklendi |
+| genişlet | 23 | Depoda kayıt var (çoğu yalnızca ana sayfa ya da haber akışı düzeyinde); veri düzeyinde yeni bilgi eklendi |
 | yeni | 8 | Depoda kaydı yok |
 
 ### robots.txt ve erişim
 
 | Durum | Sayı |
 |---|---|
-| serbest | 16 |
+| serbest | 17 |
 | kısmen yasak | 6 |
 | robots.txt yok (4xx) | 3 |
 | engelli | 6 |
 | erişilemedi | 3 |
 
-Bilgi Eksiklikleri Atlası listesine giren kaynak sayısı: **16** (aşağıda). Bunlardan robots nedeniyle engelli ya da erişilemeyen: **9**.
+Bilgi Eksiklikleri Atlası listesine giren kaynak sayısı: **17** (aşağıda). Bunlardan robots nedeniyle engelli ya da erişilemeyen: **9**.
 
 ## İklim, hayvancılık ve teknoloji katmanlarında erişim dökümü
 
@@ -73,7 +73,8 @@ Yalnızca erişim yöntemi gerçekleri; sıralama ya da öneri değildir. Ücret
 | ILRI (Uluslararası Hayvancılık Araştırma Enstitüsü) veri portalı ve çıktıları | 1 | evet | CSV, STATA, SPSS, XML, JSON, SQL, ZIP, PDF | ücretsiz | serbest | hayır |
 | Et ve Süt Kurumu (ESK): fiyat listeleri ve raporlar | 2 | doğrulanamadı | HTML | ücretsiz | serbest | hayır |
 | TÜİK (Türkiye İstatistik Kurumu): Veri Portalı, SDMX servisi, bülten ve bölgesel tablolar | 2 | evet | Excel, CSV, SDMX-CSV, PDF | kısmen ücretli | serbest | hayır |
-| Ulusal Süt Konseyi (USK) istatistikleri ve raporları | 2 | doğrulanamadı | HTML | ücretsiz | serbest | evet |
+| TÜRKİYEM-BİR karma yem istatistikleri ve sektör raporları | 2 | doğrulanamadı | PDF | ücretsiz | serbest | evet |
+| Ulusal Süt Konseyi (USK) istatistikleri ve raporları | 2 | doğrulanamadı | HTML, PDF | ücretsiz | serbest | evet |
 | FAO GLEAM (Küresel Hayvancılık Çevresel Değerlendirme Modeli) araçları ve verisi | 3 | doğrulanamadı | Etkileşimli panolar, R paketi | ücretsiz | serbest | hayır |
 | FAO Gridded Livestock of the World (GLW4), 2020, 10 km | 3 | doğrulanamadı | GeoTIFF, WMTS | ücretsiz | serbest | hayır |
 | WOAH WAHIS (Dünya Hayvan Sağlığı Bilgi Sistemi) | 3 | doğrulanamadı | Arayüzden dışa aktarma (biçimler doğrulanamadı) | ücretsiz | serbest | evet |
@@ -155,11 +156,11 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Tarihsel kapsam:** doğrulanamadı
 - **robots.txt:** serbest (www.fao.org; bulks-faostat.fao.org). www.fao.org robots.txt okundu, kök serbest. bulks-faostat.fao.org robots.txt 403 döndürdü (4xx: kural yok sayılır).
 - **Ücret:** ücretsiz
-- **Katalogdaki durum:** mükerrer: `global_sources:FAOSTAT`, `cause_sources:faostat`, `kod:app/open_data.py`
+- **Katalogdaki durum:** mükerrer: `global_sources:FAOSTAT`, `cause_sources:faostat`, `kod:app/open_data.py`, `kod:app/hayvancilik.py`
 - **Boşluk atlası:** hayır
 - **Doğrulama:** kısmen doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://www.fao.org/contact-us/terms/db-terms-of-use/en; https://www.fao.org/faostat/en/docs/redoc-static.html
-- **Not:** Mükerrer: toplu dosya adresi depoda tanımlı (app/open_data.py: FAO_BULK, Production_Crops_Livestock). Bu çalışmada eklenen yeni bilgi yalnızca lisans ve API yetkilendirme gerçekleri. Kapsam sayfası okunamadığı için güncelleme sıklığı ve tarihsel kapsam doğrulanamadı.
+- **Not:** Mükerrer: toplu dosya adresi depoda tanımlı (app/open_data.py: FAO_BULK, Production_Crops_Livestock). Bu çalışmada eklenen yeni bilgi yalnızca lisans ve API yetkilendirme gerçekleri. Kapsam sayfası okunamadığı için güncelleme sıklığı ve tarihsel kapsam doğrulanamadı. 9 Aralık 2026 hayvancılık dilimi: fenixservices.fao.org zaman aşımına düştü, API kullanılmadı. faostatservices veri yolu 404 verdi. Kayıtlar bulks-faostat toplu dosyalarından türetildi.
 
 #### Feedipedia: hayvan yemi kaynakları bilgi sistemi (`feedipedia`)
 
@@ -470,11 +471,34 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Tarihsel kapsam:** doğrulanamadı
 - **robots.txt:** serbest (www.tuik.gov.tr; veriportali.tuik.gov.tr). www.tuik.gov.tr robots.txt 404 (kural yok sayılır); veriportali.tuik.gov.tr robots.txt okundu, kök serbest. Bağlantı denemelerinde ara sıra TLS 'beklenmedik EOF' hatası görüldü (sertifika doğrulaması kapatılmadı).
 - **Ücret:** kısmen ücretli. Kapsam dışı: Özel veri, mikro veri ve grid düzeyi talepleri ücretli; envanter yalnızca kamuya açık portal ve SDMX akışlarını kapsar.
-- **Katalogdaki durum:** genişlet: `cost_sources:tuik`, `cause_sources:tuik-fiyat`, `kod:app/tuik_sdmx.py`, `kod:app/official_tables.py`
+- **Katalogdaki durum:** genişlet: `cost_sources:tuik`, `cause_sources:tuik-fiyat`, `kod:app/tuik_sdmx.py`, `kod:app/official_tables.py`, `kod:app/hayvancilik.py`
 - **Boşluk atlası:** hayır
 - **Doğrulama:** kısmen doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://www.tuik.gov.tr/Kurumsal/Veri_Bilgilerin_Ucretlendirilmesi; https://takvim.tuik.gov.tr/Kurumsal/Yasal_Uyari; https://veriportali.tuik.gov.tr/
-- **Not:** Mükerrer değil: depodaki SDMX akışları girdi fiyatı, işçi ücreti, üretici fiyatı ve süt ürünleri; bitkisel üretim SDMX'te yok (depo notu, 8 Aralık 2026). Hayvancılık il düzeyi tablolarının hangi akışta ya da portal tablosunda olduğu ayrıca taranmalı.
+- **Not:** Mükerrer değil: depodaki SDMX akışları girdi fiyatı, işçi ücreti, üretici fiyatı ve süt ürünleri; bitkisel üretim SDMX'te yok (depo notu, 8 Aralık 2026). Hayvancılık il düzeyi tablolarının hangi akışta ya da portal tablosunda olduğu ayrıca taranmalı. 9 Aralık 2026 hayvancılık dilimi: veri portalı JavaScript kabuğu verdi, bülten tablosu gelmedi. biruni.tuik.gov.tr robots.txt 503 olduğu için istek atılmadı. SDMX anahtarsız 401 döndü. İl düzeyi hayvan sayısı bu çalışmada TÜİK dosyasından alınamadı.
+
+#### TÜRKİYEM-BİR karma yem istatistikleri ve sektör raporları (`turkiyembir`)
+
+- **Kurum:** Türkiye Yem Sanayicileri Birliği
+- **Öncelik:** 2
+- **Katman:** Hayvancılık, Ekonomi (ana katman: Hayvancılık)
+- **Adres:** https://www.yem.org.tr/; erişim: https://yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20105/105.pdf
+- **Erişim yöntemi:** Dosya merkezindeki PDF. Ana sayfa bu çalışmada HTTP 403 verdi, yeniden denenmedi. robots.txt yasak koymuyor ve içerik sinyali satırı yok.
+- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: hayır; PDF: evet
+- **Biçimler:** PDF
+- **Lisans:** doğrulanamadı [doğrulanamadı]
+- **Veri kökeni:** Yem Magazin sayı 105 il tablosunun kaynak satırı Gıda ve Kontrol Genel Müdürlüğü kayıtları diyor. Üretim cümlesi de aynı kurumu anıyor. Birliğin kendi fiyat tablosu 2019 raporunda duruyor, sütunları bu çalışmada ayrılmadı.
+- **Güvenilirlik türü:** kurumsal derleme. İl üretim tablosu bakanlık kaydının aktarımıdır, bağımsız sayım değildir. Kapaktaki ilan kanıt değildir.
+- **Güncelleme sıklığı:** Sayı 105 kapağı Nisan 2026 diyor. Gün yok.
+- **Coğrafi kapsam:** Türkiye, il tablosu. K.MARAŞ ve Ş.URFA yazımı kaynaktaki gibi durur.
+- **Tarihsel kapsam:** Okunan tablo 2025 üretim yılı. 2019 raporundaki fiyat serisi ayrılmadı.
+- **robots.txt:** serbest (www.yem.org.tr). robots.txt okundu, User-agent yasağı yok. Ana sayfa HTTP 403. Dosya merkezi PDF 200.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** genişlet: `source_candidates:Türkiye Yem Sanayicileri Birliği`, `kod:app/hayvancilik.py`
+- **Boşluk atlası:** evet: Ana sayfa HTTP 403. Fiyat arşivinin tamamı listelenemedi. 2019 rapor fiyat tablosu ayrılmadı. Lisans doğrulanamadı.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20105/105.pdf
+- **Not:** 9 Aralık 2026. Ana sayfa zorlanmadı. Dergideki ilan satıra girmedi.
 
 #### Ulusal Süt Konseyi (USK) istatistikleri ve raporları (`usk`)
 
@@ -483,8 +507,8 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Katman:** Hayvancılık, Ekonomi (ana katman: Hayvancılık)
 - **Adres:** https://ulusalsutkonseyi.org.tr/; erişim: https://ulusalsutkonseyi.org.tr/istatistikler/
 - **Erişim yöntemi:** HTML sayfaları ve rapor dosyaları. İstatistik menüsü: dış ticaret, üretim, hayvan varlığı (il ve ilçe bazında), fiyatlar, çiğ süt üretim maliyeti, çiğ süt tavsiye fiyatları, yem fiyatları, dünya fiyatları, çiğ süt/yem paritesi; raporlar bölümünde USK, IDF ve IFCN raporları. API belgesi bulunamadı.
-- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: evet; PDF: doğrulanamadı
-- **Biçimler:** HTML
+- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: evet; PDF: evet
+- **Biçimler:** HTML, PDF
 - **Lisans:** doğrulanamadı [doğrulanamadı]
 - **Veri kökeni:** Üretim sayfası: 'Kaynak: Türkiye İstatistik Kurumu', Agrimetre tarafından aylık TÜİK bültenlerinden hazırlanmış. Yani üretim verisi TÜİK kökenli, bağımsız değil.
 - **Güvenilirlik türü:** kurumsal derleme. Sektör kuruluşunun derlemesi; üretim istatistikleri TÜİK'ten aktarılıyor.
@@ -493,11 +517,11 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Tarihsel kapsam:** doğrulanamadı
 - **robots.txt:** serbest (ulusalsutkonseyi.org.tr). robots.txt okundu; yalnızca iki kullanım kılavuzu dosyası yasak; Crawl-Delay: 7.
 - **Ücret:** ücretsiz
-- **Katalogdaki durum:** genişlet: `cost_source_catalog:usk`, `cost_sources:usk`
+- **Katalogdaki durum:** genişlet: `cost_source_catalog:usk`, `cost_sources:usk`, `kod:app/hayvancilik.py`
 - **Boşluk atlası:** evet: Atlas satırı 'İl bazında süt üretim maliyeti → USK ve üretici birlikleri': 'ÇİĞ SÜT ÜRETİM MALİYETİ' menüsü var ancak içeriği bu çalışmada okunmadı; il bazında maliyet doğrulanamadı.
 - **Doğrulama:** kısmen doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://ulusalsutkonseyi.org.tr/istatistikler/; https://ulusalsutkonseyi.org.tr/uretimler/
-- **Not:** Depoda USK maliyet kaynağı olarak kayıtlı; hayvan varlığı, yem fiyatları ve parite sayfaları yeni bilgi.
+- **Not:** Depoda USK maliyet kaynağı olarak kayıtlı; hayvan varlığı, yem fiyatları ve parite sayfaları yeni bilgi. 9 Aralık 2026: tavsiye fiyat, parite ve yem fiyatı HTML tabloları ile maliyet PDF arşivi okundu. Lisans sayfası bulunamadı. Aralık hücre orta noktaya çekilmedi. Bölge sütunları karışan PDF yazılmadı.
 
 #### YÖK Ulusal Tez Merkezi (`yok-tez`)
 
@@ -912,6 +936,7 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | Tarım ve Orman Bakanlığı İstatistik Bülteni sitesi (`istatistik-tarimorman`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor. Depodaki iki cause_sources kaydı bu alan adındaki bülten sayfasına işaret ediyor. |
 | Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS (`mgm`) | serbest | 81 il için günlük ya da saatlik istasyon serisi kamuya açık sayfalarda yok; MEVBİS ücretli ya da kurum talebiyle sağlanıyor. Bilgi Eksiklikleri Atlası'na iklim serisi boşluğu olarak yazılır. |
 | TAGEM'e bağlı araştırma enstitüleri (grup kaydı) (`tagem-enstituleri`) | erişilemedi | Enstitü listesi ve yayın adresleri kaynak sayfadan çıkarılamadı (JavaScript ağacı, zaman aşımı). Enstitü bazlı erişim yolu belirlenemedi. |
+| TÜRKİYEM-BİR karma yem istatistikleri ve sektör raporları (`turkiyembir`) | serbest | Ana sayfa HTTP 403. Fiyat arşivinin tamamı listelenemedi. 2019 rapor fiyat tablosu ayrılmadı. Lisans doğrulanamadı. |
 | Ulusal Süt Konseyi (USK) istatistikleri ve raporları (`usk`) | serbest | Atlas satırı 'İl bazında süt üretim maliyeti → USK ve üretici birlikleri': 'ÇİĞ SÜT ÜRETİM MALİYETİ' menüsü var ancak içeriği bu çalışmada okunmadı; il bazında maliyet doğrulanamadı. |
 | YÖK Ulusal Tez Merkezi (`yok-tez`) | erişilemedi | robots.txt ve site bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); API ve lisans doğrulanamadı. |
 | CAAS (Çin Tarım Bilimleri Akademisi) ve Ulusal Tarımsal Bilim Veri Merkezi (`caas`) | erişilemedi | www.caas.cn bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); veri merkezi erişim ve lisans koşulları doğrulanamadı; Çince kaynak. |

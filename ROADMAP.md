@@ -54,3 +54,19 @@ Sıçrama gruplarının kaynaklı açıklaması. Bağlayıcı kararlar `docs/NED
 | N5 | Aday kaynak ve alıntı | yok |
 | N6 | neden-incelemesi raporu | yok |
 | N7 | Sonraki partiler | yok |
+
+# Hayvancılık araştırma sistemi
+Birinci dilim bu depoda: dört arşiv, soru-kanıt katmanı, iki pilot. Ayrıntı `docs/HAYVANCILIK.md`. Proje hedefi 500 konu, 300 nitelikli kaynak, 20 pilot. Birinci dilim hedefi doldurmuş sayılmaz.
+
+| Dilim | Kapsam | Durum |
+|---|---|---|
+| 1 | TÜİK, FAOSTAT, USK, TÜRKİYEM-BİR. Soru, köken, çelişki, belirsizlik, kök neden, parite ve litre maliyeti. İki pilot. | bu PR |
+| 2 | Türkiye kurum arşivi: Hayvancılık GM, TAGEM, TEPGE, Gıda ve Kontrol, ESK, TİGEM, TKDK, Ulusal Kırmızı Et Konseyi, SETBİR, ASÜD, BESD-BİR, YUM-BİR, TAB, damızlık birlikleri, Lalahan, Şap Enstitüsü, veteriner kontrol ve su ürünleri enstitüleri, TVHB, ticaret borsaları | sonraki |
+| 3 | Dünya kurumları: WOAH, ILRI, OECD, ICAR, Feedipedia, IFCN, IDF, Agri Benchmark, WorldFish, USDA, Eurostat, EFSA, Wageningen, INRAE, Teagasc, AHDB, Embrapa ve listedeki diğerleri | sonraki |
+| 4 | Dergi künyesi: OpenAlex, Crossref, PubMed, AGRIS, Europe PMC, DOAJ. Yöntem, sonuç, örneklem, ekonomik etki, sınır | sonraki |
+| 5 | 2000'den bugüne 81 il, ilçe varsa ilçe. Sayı, verim, fiyat, ticaret, kayıp, hastalık, mera, destek | sonraki |
+| 6 | Besleme standartları: NASEM, INRAE, Feedipedia, CVB, DLG. Kuru madde, enerji, protein kaydı | sonraki |
+| 7 | Hayvancılık teknolojisi #238 agtech protokolüne bağlanır (pilot 13 akıllı yemleme, 14 robotik sağım, 15 sıcak stres). Ayrı TRL motoru açılmaz. Biyogaz ve ahır yatırımı sonraki kayıt | sonraki |
+| 8 | Kalan 18 pilot. Sığır ithalatı, Brezilya eti, Yeni Zelanda merası, Hollanda verimi, İrlanda, buzağı kaybı, küçük işletme, alternatif yem, sıcak stres, küçükbaş, kooperatif, robot, gübre, kanatlı FCR, bal, hastalık, destek, ölçülmüş model | sonraki |
+
+Diller: TR, EN, DE, FR, ES, PT, ZH, JA. Birinci dilimde FAOSTAT İngilizce alan adı ve Türkçe kayıt yan yana durur. Diğer diller sonraki dilimdedir. Her dilde de kaynak zorunludur.

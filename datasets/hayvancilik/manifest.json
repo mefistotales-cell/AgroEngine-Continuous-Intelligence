@@ -1,0 +1,101 @@
+{
+  "note": "Türetilmiş kayıt. Ham zip ve PDF depoda yok. Lisansı yeniden dağıtımı kapatan dosya konmadı.",
+  "publish_enabled": false,
+  "erisim_tarihi": "2026-12-09",
+  "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+  "kayit": 30460,
+  "koken": {
+    "fao-model": 4343,
+    "fao-tahmin": 3217,
+    "fao-tier1": 1728,
+    "faostat-dis": 441,
+    "gkgm": 892,
+    "tuik": 2656,
+    "ulusal-resmi-abd": 2262,
+    "ulusal-resmi-almanya": 2438,
+    "ulusal-resmi-brezilya": 1913,
+    "ulusal-resmi-fransa": 2563,
+    "ulusal-resmi-hollanda": 2167,
+    "ulusal-resmi-irlanda": 1874,
+    "ulusal-resmi-yeni-zelanda": 1968,
+    "unfccc": 799,
+    "usk": 1199
+  },
+  "usk_html": [
+    {
+      "url": "https://ulusalsutkonseyi.org.tr/yillara-gore-cig-sut-fiyatlari-2194/",
+      "kayit": 42,
+      "aralik_atlandi": 1
+    },
+    {
+      "url": "https://ulusalsutkonseyi.org.tr/cig-sut-yem-paritesi-627/",
+      "kayit": 138
+    },
+    {
+      "url": "https://ulusalsutkonseyi.org.tr/yemlerin-ortalama-fiyatlari/",
+      "kayit": 804
+    }
+  ],
+  "faostat": [
+    {
+      "dosya": "qcl.zip",
+      "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+      "bayt": 33921825,
+      "yayin_tarihi": "2025-12-31",
+      "kayit": 5359,
+      "ham_depoda": false
+    },
+    {
+      "dosya": "pp.zip",
+      "url": "https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalized).zip",
+      "sha256": "327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d",
+      "bayt": 11684078,
+      "yayin_tarihi": "2026-10-09",
+      "kayit": 4555,
+      "ham_depoda": false
+    },
+    {
+      "dosya": "em_tot.zip",
+      "url": "https://bulks-faostat.fao.org/production/Emissions_Totals_E_All_Data_(Normalized).zip",
+      "sha256": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+      "bayt": 20636182,
+      "yayin_tarihi": "2026-11-06",
+      "kayit": 2527,
+      "ham_depoda": false
+    },
+    {
+      "dosya": "em_int.zip",
+      "url": "https://bulks-faostat.fao.org/production/Environment_Emissions_intensities_E_All_Data_(Normalized).zip",
+      "sha256": "f6e54bae4b548e2629529937564b104f40eb73011da3f07d762f07b2965213f9",
+      "bayt": 3720129,
+      "yayin_tarihi": "2026-11-06",
+      "kayit": 4343,
+      "ham_depoda": false
+    },
+    {
+      "dosya": "trade.zip",
+      "url": "https://bulks-faostat.fao.org/production/Trade_CropsLivestock_E_All_Data_(Normalized).zip",
+      "sha256": "effb07f6ee6c1f086e2dd4c11742d2ba9495552fb11c11ea64aa7edbd7a32380",
+      "bayt": 273514210,
+      "yayin_tarihi": "2026-07-24",
+      "kayit": 11585,
+      "ham_depoda": false
+    }
+  ],
+  "eksik": [
+    "TÜİK il düzeyi hayvan varlığı",
+    "SAGP katsayısı",
+    "yem kuru maddesi",
+    "yem enerjisi",
+    "yem proteini",
+    "hakemli makale"
+  ],
+  "lisans": {
+    "faostat": "CC BY 4.0",
+    "usk": "doğrulanamadı",
+    "turkiyembir": "doğrulanamadı",
+    "gkgm": "TÜRKİYEM-BİR aktarımı, lisans doğrulanamadı"
+  },
+  "not_238": "Teknoloji kartı ve TRL #238 agtech katmanında. Bu dosya o katmanı tekrarlamaz."
+}

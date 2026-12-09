@@ -542,6 +542,17 @@
       "fallback": "live-pilot.yml içinde"
     },
     {
+      "name": "hayvancilik",
+      "role": "Hayvancılık kayıtları, soru-kanıt ve maliyet hesabı",
+      "kind": "klasik",
+      "runs_on": ["github"],
+      "status": "aktif",
+      "inputs": ["config/hayvancilik.json", "datasets/hayvancilik/kayitlar.jsonl"],
+      "outputs": [],
+      "depends_on": [],
+      "fallback": "Kayıt yoksa pilot veri_yok döner, sayı üretilmez"
+    },
+    {
       "name": "continuous",
       "role": "Yerel MVP görev/kanıt tabloları (V6)",
       "kind": "klasik",

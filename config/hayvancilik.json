@@ -1,0 +1,90 @@
+{
+  "note": "Hayvancılık araştırma katmanı, birinci dilim (9 Aralık 2026). Yayın kapalı. Pilot tanımındaki boş alt soru kasıtlıdır: kanıt yoksa cevap yazılmaz.",
+  "publish_enabled": false,
+  "pilotlar": [
+    {
+      "id": "sut_maliyeti",
+      "soru": "Türkiye'de süt üretim maliyeti neden yüksek?",
+      "alt": [
+        {
+          "id": "litre",
+          "zorunlu": true,
+          "slot": "turkiye_durumu",
+          "filtre": {"gosterge": "litre_maliyeti", "ulke": "Türkiye"},
+          "bos": "litre başı çiğ süt maliyeti kaydı yok"
+        },
+        {
+          "id": "parite",
+          "zorunlu": false,
+          "slot": "ekonomik_etki",
+          "filtre": {"gosterge": "sut_yem_paritesi", "ulke": "Türkiye"},
+          "bos": "süt-yem paritesi kaydı yok"
+        },
+        {
+          "id": "dunya_fiyat",
+          "zorunlu": false,
+          "slot": "dunya_ornekleri",
+          "filtre": {"gosterge": "fao_uretici_fiyat_usd", "tur": "sigir", "kalem": "Raw milk of cattle"},
+          "uyari": "Bu satırlar üretici fiyatıdır, maliyet değildir.",
+          "bos": "FAOSTAT çiğ sığır sütü USD fiyatı yok"
+        },
+        {
+          "id": "bilim",
+          "zorunlu": true,
+          "slot": "bilimsel_kanit",
+          "filtre": {"gosterge": "bilimsel_kanit"},
+          "bos": "bu dört arşivde hakemli çalışma yok"
+        },
+        {
+          "id": "neden",
+          "zorunlu": true,
+          "slot": "uygulanabilir_secenekler",
+          "filtre": {"gosterge": "neden_mekanizma"},
+          "bos": "maliyetin neden yüksek olduğunu ayıran karşılaştırmalı çalışma bu kayıtlarda yok"
+        }
+      ]
+    },
+    {
+      "id": "yem_maliyeti",
+      "soru": "Yem maliyetleri nasıl düşürülebilir?",
+      "alt": [
+        {
+          "id": "yem_fiyat",
+          "zorunlu": false,
+          "slot": "ekonomik_etki",
+          "filtre": {"gosterge": "sut_yemi_fiyati", "ulke": "Türkiye"},
+          "bos": "süt yemi fiyat serisi yok"
+        },
+        {
+          "id": "uretim",
+          "zorunlu": false,
+          "slot": "turkiye_durumu",
+          "filtre": {"gosterge": "karma_yem_uretim", "ulke": "Türkiye"},
+          "bos": "karma yem üretim kaydı yok"
+        },
+        {
+          "id": "hammadde",
+          "zorunlu": false,
+          "slot": "dunya_ornekleri",
+          "filtre": {"gosterge": "fao_ithalat_miktar", "tur": "yem_hammaddesi", "ulke": "Türkiye"},
+          "uyari": "İthalat miktarı bir düşürme yöntemi değildir.",
+          "bos": "yem hammaddesi ithalat kaydı yok"
+        },
+        {
+          "id": "bilim",
+          "zorunlu": true,
+          "slot": "bilimsel_kanit",
+          "filtre": {"gosterge": "bilimsel_kanit"},
+          "bos": "alternatif yem için besin değeri ve deneme sonucu yok"
+        },
+        {
+          "id": "secenek",
+          "zorunlu": true,
+          "slot": "uygulanabilir_secenekler",
+          "filtre": {"gosterge": "yem_dusurme_secenegi"},
+          "bos": "kaynaklı uygulama seçeneği yok. Reçete yazılmaz"
+        }
+      ]
+    }
+  ]
+}
