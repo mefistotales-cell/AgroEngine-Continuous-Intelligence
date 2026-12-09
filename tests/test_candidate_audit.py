@@ -99,17 +99,17 @@ def test_network_audit_counts_each_failure_separately(tmp_path):
     by = {c["id"]: c["checks"] for c in cands}
     assert by["development|d1"] == {"köken": "geçti", "mükerrerlik": "geçti", "erişim": "geçti", "içerik": "geçti: başlık sayfada"}
     assert by["development|d2"]["mükerrerlik"].startswith("kaldı: mükerrer")  # aynı haber başka adreste: tek kayıt
-    # FAOSTAT ile TÜİK aynı sayıyı yayımlıyor: tek kayıt; doğrulanabilen (FAOSTAT toplu dosyası) temsilci olur
+    # Kayıt tanımı (9 Aralık 2026): anahtar kaynağı içerir. FAOSTAT ile TÜİK aynı sayıyı yayımlasa da iki ayrı kaynaktır: iki kayıt
     fao = next(v for k, v in by.items() if k == "i1")
     assert fao["içerik"].startswith("geçti: FAOSTAT") and fao["mükerrerlik"] == "geçti"
-    assert by["i2"]["mükerrerlik"].startswith("kaldı: mükerrer")
+    assert by["i2"]["mükerrerlik"] == "geçti"
     assert by["i2"]["içerik"].startswith("geçti: depodaki TÜİK tablo gözlemiyle")  # config/official_tables.json
     cost = next(v for k, v in by.items() if k.startswith(CSV))
     assert cost["içerik"] == "geçti: CSV satırında dönem ve değer"
     assert by["g1|https://blocked.example/p"]["erişim"] == "denetlenemedi: robots.txt izin vermedi"  # aşılmaz
     assert by["g3|https://down.example/x"]["erişim"] == "kaldı: erişilemedi"
     s = rep["summary"]
-    assert s["geçti"] == 3 and s["toplam"] == 10 and s["kaldı"] == 7
+    assert s["geçti"] == 4 and s["toplam"] == 10 and s["kaldı"] == 6  # i2 (TÜİK) artık FAOSTAT'ın mükerreri değil: ayrı kaynak
     assert json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))  # önbellek yazıldı (kaldığı yerden sürer)
 
 

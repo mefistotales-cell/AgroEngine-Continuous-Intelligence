@@ -47,7 +47,7 @@ Sıcaklık ortalamaları (3), toplam yağış, ortalama ışınım, 12:00 nem or
 
 ## Kayıt sayımı
 
-Kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge). Günlük satırlar ham dosyada kalır ve sayılmaz. Sabit eşikli türetilmiş değerler (`gdd_taban10`, `tmax_ge35_gun`) tabloda durur ama kayıt sayılmaz. Sayılan gösterge: 12 (14 göstergeden sabit eşikli iki tanesi hariç). Yıllık kayıt sayısı: 10,692; aylık: 128,304.
+Anahtar: kaynak + il + gösterge + dönem (`KAYIT_ANAHTARI`, `kayit_anahtarlari`; ayrıntı `docs/KAYIT_TANIMI.md`). Kayıt = kaynak × il × yıl × gösterge (aylık tabloda kaynak × il × ay × gösterge). Günlük satırlar ham dosyada kalır ve sayılmaz. Ölçülmüş günlük değerlerin toplulaştırması (don günü, ortalamalar, toplamlar) kayıttır. Sabit eşikli türetilmiş değerler (`gdd_taban10`, `tmax_ge35_gun`) tabloda durur ama kayıt sayılmaz; değeri boş hücre de kayıt değildir. Sayılan gösterge: 12 (14 göstergeden sabit eşikli iki tanesi hariç). Yıllık kayıt sayısı: 10,692; aylık: 128,304. Kaynak anahtarda olduğu için ikinci bir kaynak (ör. NASA POWER) eklenirse aynı il × yıl × gösterge ayrı kayıt olur.
 
 ## Depodaki dosyalar ve tam verinin yeri
 

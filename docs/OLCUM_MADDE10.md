@@ -2,7 +2,7 @@
 
 Talimat: "Bilimsel kalite ve hedefler için uygulama talimatı (9 Aralık 2026)", madde 10.
 Komut: `python -m app.target_progress audit` (hazineye yazmaz; arşivin kopyası salt okunur açılır).
-Kayıt tanımı (aşamalı bilgi hazinesi ölçümleri, Mustafa, 9 Aralık 2026) ve bu belgedeki sayımla farkları: `docs/KAYIT_TANIMI.md`.
+Kayıt tanımı (aşamalı bilgi hazinesi ölçümleri, Mustafa, 9 Aralık 2026): `docs/KAYIT_TANIMI.md`. **Not:** Bu belgedeki sayılar eski mükerrer anahtarıyla (değer ve birim dahil, kaynak yok) ölçüldü. Kayıt tanımıyla anahtar kaynak + il + ürün/tür + dönem + gösterge oldu; aynı anahtarda farklı değer "çelişkili" sayılır ve tek kayıt kalır. Aynı sayıyı farklı kaynaklar yayımlıyorsa (FAOSTAT ve TÜİK) artık iki kayıttır (canlı arşiv kopyasında 406 gösterge gözlemi önceden TÜİK mükerreri sayılıyordu).
 
 ## 1. "9.114 aday kayıt" nereden geliyor
 

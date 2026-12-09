@@ -25,7 +25,8 @@
   "nem12_yuzde": 0,
   "ruzgar_ms": 0
  },
- "kayit_kurali": "kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge); günlük satırlar ham dosyadadır ve sayılmaz; sabit eşikli türetilmiş değerler (gdd_taban10, tmax_ge35_gun) tabloda durur ama kayıt sayılmaz",
+ "kayit_kurali": "kayıt = kaynak + il + gösterge + yıl (aylık tabloda ay); günlük satırlar ham dosyadadır ve sayılmaz; ölçülmüş günlük değerlerin toplulaştırması (don günü, ortalama, toplam) kayıttır; sabit eşikli türetilmiş değerler (gdd_taban10, tmax_ge35_gun) tabloda durur ama kayıt sayılmaz",
+ "kayit_anahtari": "kaynak + il + ürün/tür (iklim) + dönem + gösterge",
  "kayit_sayilan_gostergeler": [
   "tmean_ort_c",
   "tmax_ort_c",

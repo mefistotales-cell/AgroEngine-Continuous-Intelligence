@@ -1,6 +1,6 @@
 # Kayıt tanımı (aşamalı bilgi hazinesi ölçümleri için)
 
-Karar: Mustafa, 9 Aralık 2026. Bu belge yalnızca "kayıt" sözcüğünün neyi kapsadığını tanımlar; kod, sayım betiği ya da yapılandırma değiştirmez.
+Karar: Mustafa, 9 Aralık 2026. Bu belge "kayıt" sözcüğünün neyi kapsadığını tanımlar. Sayım kodu bu tanıma uyarlandı (bölüm 8).
 
 Kapsam: aşamalı bilgi hazinesi genişletme talimatının (9 Aralık 2026) sayımları. Talimatın metni depoda ayrı bir dosya olarak yoktur; ilgili kaynak listesi `config/source_inventory.json` ve `docs/KAYNAK_ENVANTERI.md` içindedir. Talimatta adı geçen ölçümler: iklim, hayvancılık (en az 500 kayıt), teknoloji (en az 250 kayıt), izlenebilirlik (%100) ve mükerrer oranı (%1'in altında).
 
@@ -24,26 +24,31 @@ Her kayıt şu alanları taşır:
 
 Alanları eksik olan satır kayıt sayılmaz; eksik alan tahminle doldurulmaz.
 
-## 2. Tekillik anahtarı ve mükerrer
+## 2. Tekillik anahtarı, mükerrer ve çelişkili kayıt
 
-**Anahtar:** kaynak + il + ürün/tür + dönem + gösterge.
+**Anahtar:** kaynak + il + ürün/tür + dönem + gösterge. **Değer ve birim anahtarın parçası değildir.**
 
-Aynı anahtarı taşıyan ikinci ve sonraki satırlar **mükerrerdir** ve sayılmaz. Aynı anahtarda farklı değerler varsa ne yapılacağı bu kararda yazılı değildir; editör kararı gerekir.
+- **Aynı anahtar, aynı değer:** ikinci ve sonraki satırlar **mükerrerdir**, sayılmaz.
+- **Aynı anahtar, farklı değer** (karar 9 Aralık 2026): iki satır da saklanır, **"çelişkili"** işaretlenir, **tek kayıt** sayılır ve çelişki raporda listelenir (denetim raporunda `conflicts`, hedef raporunda örnekler). Çelişki yalnız sayısal kayıtlarda aranır; haber, yayın ve teknoloji kaydında değer olmadığı için tekrar salt mükerrerdir.
+- **Kaynak** adres olarak gelirse kayıtlı alan adıdır (`www.fao.org` ve `data.fao.org` aynı kaynak, `fao.org`); ad olarak gelirse normalize addır. Aynı sayıyı iki ayrı kaynak yayımlıyorsa (ör. FAOSTAT ve TÜİK) iki kayıttır.
 
-Mükerrer oranı hedefi %1'in altıdır. Oranın paydasının (tekilleştirmeden önceki bütün satırlar mı, tekil kayıtlar mı) nasıl alınacağı bu kararda yazılı değildir.
+**Mükerrer oranı** = mükerrer satır ÷ gelen bütün satırlar (karar 9 Aralık 2026). Bütün kayıt tablolarında yeni anahtarla hesaplanır: `knowledge_entries` (haber, yayın, teknoloji), `indicator_verifications`, `indicator_observations`, `cost_observations`, `regional_statistics` (TÜİK MEDAS; ürün kimliği ürün kodudur), `open_data_records`. Anahtar tablo içinde değerlendirilir. Hedef: %1'in altı (`config/targets.json` içinde `percent_max` değer ≤ hedef olduğu için 0,99; ölçüm iki ondalığa yuvarlanır). `duplicate_rate` adı korunur; eski ölçü (yalnız `knowledge_entries`, tür + içerik özeti) süreklilik için `duplicate_rate_eski_yontem` adıyla durur.
 
 ## 3. Kayıt sayılmayanlar
 
 - **Türetilmiş ya da tahmini değerler:** AgroEngine hesabı sonuçları, endekslenmiş fiyatlar ve benzeri hesap ürünleri. Bunlar "türetilmiş / tahmin" etiketiyle ayrı tutulur, yalnız iç analizde kalır ve sitede görünmez (bkz. `docs/COST_OPEN_SOURCES.md`, editör kararı 2026-12-09).
 - **Üst veri ve kaynak adresleri:** kaynağın kendisi, ana sayfası, haber akışı ya da envanter satırı kayıt değildir. Envanterdeki 34 kaynak, 34 kayıt demek değildir.
 - **Değeri olmayan satırlar.**
+- **Motor çıktısı ve editör kararı bilgi kayıtları:** `source_reliability`, `institutional_gap`, `recommendation_outcome`, `editor_correction` türleri (ve `origin = system` kayıtlar) ölçüm değildir; mükerrer sayımına girmez.
 - **Haber başlıkları ve arama sonuçları:** Madde 10 sayımında bunlar zaten "sinyal" olarak ayrı tutulur ve 5.000 hedefine sayılmaz (`docs/OLCUM_MADDE10.md`, bölüm 6).
 
 ## 4. İklim
 
-- İklim kaydı **il × yıl × gösterge** düzeyinde sayılır; aylık tabloda **il × ay × gösterge**.
+- İklim kaydı **il × yıl × gösterge** düzeyinde sayılır; aylık tabloda **il × ay × gösterge**. Anahtara **kaynak** da girer: (kaynak, il, "iklim", dönem, gösterge). Dönem yıl ya da yıl-ay yazılır.
+- Ölçülmüş günlük değerlerin toplulaştırması (don günü, ortalamalar, toplamlar) **kayıttır**. Sabit eşikli türetilmiş göstergeler (`gdd_taban10`, `tmax_ge35_gun`) tabloda durur ama **kayıt sayılmaz**. Değeri boş hücre kayıt değildir.
 - Günlük satırlar ham dosyada kalır ve sayılmaz.
-- Her iklim kaydı **kaynak türünü** taşır (`kaynak_turu`): `istasyon_olcumu` (MGM) ile `model_yeniden_analiz_turevi` (NASA POWER, ERA5/AgERA5) ayrı tutulur. İki tür aynı olayı gösterse de bağımsızlık değerlendirmesi farklıdır.
+- Her iklim kaydı **kaynak türünü** taşır (`kaynak_turu`): `istasyon_olcumu` (MGM) ile `model_yeniden_analiz_turevi` (NASA POWER, ERA5/AgERA5) ayrı tutulur. İki tür aynı olayı gösterse de bağımsızlık değerlendirmesi farklıdır. Kaynak anahtarda olduğu için NASA POWER eklenirse aynı il × yıl × gösterge iki kaynakta iki kayıt olur.
+- Kod: `app/iklim_katmani.py`, `kayit_anahtarlari`. Sayı: yıllık 10.692, aylık 128.304 (AgERA5, 12 gösterge).
 
 ### İklim ve katı G3
 
@@ -58,7 +63,14 @@ Bilim ve teknoloji tarafında bir **kayıt**, tek bir yayın ya da teknoloji kü
 - kalıcı bir bağlantısı olmalı: DOI ya da değişmeyen bir adres;
 - künye alanları tam olmalı.
 
-"Tam künye"nin hangi alanları kapsadığı bu kararda tek tek sayılmadı. Depodaki `app/knowledge.py` içindeki zorunlu alanlar şunlardır: `research` için başlık, konu, bulgu, konum ve tasarım; `technology` için ad, açıklama, ülkeler ve aşama. `knowledge_entries` şeması `research` için başlık doğrulamasını (`title_verified`) zorunlu tutar; `sources` alanı zorunlu değildir, doluysa https bağlantısı olmalıdır. Yani depodaki şema kalıcı bağlantıyı her künye için zorunlu kılmaz.
+**Kalıcı bağlantı** (kod: `app/kayit.py`, `persistent_link`): DOI (`10.xxxx/...`, `doi` alanında ya da kaynak adresinde) ya da kararlı adres. Kararlı adres: https, kök olmayan yol, arama ya da liste sayfası değil (`/search`, `/arama`, `/browse`, `/rss`, `/feed`), `q`, `search`, `session`, `token` gibi parametre yok.
+
+**Tam künye** (karar 9 Aralık 2026):
+
+- Yayın (`research`): başlık, yıl (dört hane) ve atıf. Atıf, `citation` alanı ya da `authors` ile `venue` (ya da `journal`) birlikte doluysa tamdır.
+- Teknoloji (`technology`): ad, açıklama, ülkeler ve aşama.
+
+Kalıcı bağlantısı olmayan ya da künyesi eksik kayıt **"eksik künye"** olarak raporlanır ve sayılmaz; eksik alan adları nedenleriyle birlikte yazılır. Aynı anahtarın tekrarı mükerrerdir, ne sayılır ne eksik künye yazılır. Sayılan kayıtlar `scientific_publications` ve `technology_records` metrikleridir; eksikler `scientific_publications_eksik_kunye`, `technology_records_eksik_kunye` ve `eksik_kunye_nedenleri` alanlarındadır.
 
 Künye, yayının bulgusunun doğru olduğunu göstermez; yalnızca yayının var olduğunu ve izlenebildiğini gösterir.
 
@@ -70,23 +82,25 @@ Künye, yayının bulgusunun doğru olduğunu göstermez; yalnızca yayının va
 
 Bir kayıt, ham dosyasına kadar izlenebiliyorsa (yol ya da adres ve varsa SHA-256) izlenebilir sayılır. İzlenebilirlik = izlenebilir kayıt sayısı / sayılan kayıt sayısı. Hedef: %100. Ham dosyası depoda olmayan ya da erişilemeyen kayıt "izlenemedi" diye ayrı yazılır; izlenebilir sayılmaz.
 
-## 8. Depodaki mevcut sayımlarla farklar
+## 8. Depodaki mevcut sayımlarla farklar (9 Aralık 2026: düzeltildi)
 
-Bu belge kodu değiştirmez. Aşağıdaki farklar, sayım kodu bu tanıma uyarlanırken ele alınmalıdır; uyarlama ayrı bir PR ve editör kararı ister.
+Bu bölümde ilk yazımda saptanan farklar ve durumları yer alır. Düzeltmeler `app/target_progress.py`, `app/kayit.py` ve `app/iklim_katmani.py` içindedir; sınamalar `tests/test_kayit_tanimi.py` dosyasındadır.
 
-1. **Mükerrer anahtarı, Madde 10 denetimi** (`app/target_progress.py`, `audit_duplicates`; `docs/OLCUM_MADDE10.md`, bölüm 2): sayısal kayıtlarda anahtar ölçü, konu, bölge, dönem, **değer ve birim**; maliyette ürün, etiket, bölge, dönem, değer ve birimdir. **Kaynak anahtarda yoktur**, değer ise vardır. Sonuç: aynı ölçüyü aynı değerle veren iki ayrı kaynak Madde 10'da tek kayıt sayılır; bu tanımda kaynak farklı olduğu için iki kayıttır. Aynı kaynaktan aynı anahtarda farklı değer gelirse Madde 10 ikisini ayrı sayar; bu tanımda mükerrerdir (çelişki olarak işaretlenir).
-2. **Mükerrer oranı metriği** (`app/target_progress.py`, `duplicate_rate`): yalnızca `knowledge_entries` tablosunda tür ve içerik özetine göre hesaplanır (doğrulama ve inceleme alanları hariç). Bu tanımın anahtarıyla (kaynak + il + ürün/tür + dönem + gösterge) aynı değildir.
-3. **Gösterge gözlemleri** (`docs/INDICATORS.md`): `indicator_observations` kimliği gözlemin tamamının özetidir; değer, kaynak, dönem ya da yöntem değişirse yeni satır olur. Bu tanımda değer anahtarın parçası değildir.
-4. **Bilimsel yayın ve teknoloji sayıları** (`app/target_progress.py`, `scientific_publications`, `technology_records`): `knowledge_entries` içinde `research` ve `technology` türündeki satırları sayar. Kalıcı bağlantı ve tam künye şartı aranmaz. Bu tanıma göre kalıcı bağlantısı olmayan künyeler sayılmamalıdır.
-5. **İklim katmanı** (`ai/grok/iklim-katmani` dalı, #219, henüz `main`'de değil; `docs/IKLIM_KATMANI.md` ve `datasets/iklim/agera5_manifest.json` içindeki `kayit_kurali`): il × yıl × gösterge ve aylık düzey uyumludur; günlük satırlar sayılmaz. İki fark var:
-   - İklim sayımı **kaynağı** anahtara yazmaz. Şimdilik tek kaynak (AgERA5) olduğu için sayı değişmez; NASA POWER eklenirse aynı il × yıl × gösterge iki kaynakta iki kayıt olur mu, karar gerekir.
-   - İklim katmanı sabit eşikli türetilmiş göstergeleri (`gdd_taban10`, `tmax_ge35_gun`) tabloda tutar ama saymaz. Bu, 3. bölümdeki "türetilmiş değerler sayılmaz" kuralıyla uyumludur. Ancak günlük değerlerden toplanan don günü, yaz günü ve ortalama gibi göstergeler sayılıyor; bunların da "türetilmiş" sayılıp sayılmayacağı bu kararda açıkça yazılmadı. Editör netleştirmeli.
-6. **İzlenebilirlik ve mükerrer hedefi:** Hedef takibinde (`config/targets.json`) `contract_compliance` "Kaynak gösterme (kanıt sözleşmesi uyumu)" adıyla %100 hedeflidir; ham dosyaya kadar izi (yol/adres + SHA-256) ölçüp ölçmediği bu belgede incelenmedi. Aynı dosyada `duplicate_rate` ("Mükerrer bilgi oranı") hedefi 7 Ocak 2027 için en çok %2'dir; aşamalı talimattaki %1'in altı hedefinden gevşektir.
-7. **Katman hedefleri:** `config/targets.json` içinde hayvancılık için 500 kayıtlık ayrı bir hedef yoktur; teknoloji için `technology_records` 7 Mart 2027 hedefi 250'dir.
+| # | Fark | Durum |
+|---|---|---|
+| 1 | Madde 10 mükerrer anahtarı kaynağı içermiyor, değeri içeriyordu | **Düzeltildi.** `audit_duplicates` sayısal kayıtta anahtar olarak kaynak + il + ürün/tür + dönem + gösterge kullanır. Aynı anahtarda farklı değer "çelişkili" işaretlenir, tek kayıt sayılır, denetim raporunda listelenir. Haber, yayın ve arama sonucundaki eski anahtarlar (başlık, adres, içerik özeti) değişmedi. Sonuç: FAOSTAT'ın TÜİK'ten aktardığı sayılar (canlı arşivde 406 gösterge gözlemi) artık TÜİK kaydının mükerreri sayılmaz; ayrı kaynak oldukları için ayrı kayıttır. `docs/OLCUM_MADDE10.md` içindeki 9 Aralık sabahı sayıları eski anahtarla ölçülmüştü. |
+| 2 | `duplicate_rate` yalnız `knowledge_entries` tablosunu ölçüyordu | **Düzeltildi.** Bütün kayıt tablolarında yeni anahtarla, mükerrer ÷ gelen satır. Eski ölçü `duplicate_rate_eski_yontem` adıyla durur. |
+| 3 | `indicator_observations` kimliği gözlemin tamamının özeti (değer dahil) | **Depolama kimliği değişmedi** (sürümleme için gerekli: değer değişince yeni satır olur). Ölçüm ve mükerrer oranı artık yeni anahtarı kullanır; değer farkı çelişki olarak görünür. |
+| 4 | Yayın ve teknoloji sayıları kalıcı bağlantı ve tam künye aramıyordu | **Düzeltildi.** Yalnız kalıcı bağlantılı ve tam künyeli kayıt sayılır; kalanı "eksik künye" (bölüm 5). |
+| 5 | İklim sayımında kaynak yoktu | **Düzeltildi.** Kaynak anahtarın başında. Ölçülmüş günlük değerlerin toplulaştırması kayıttır; `gdd_taban10` ve `tmax_ge35_gun` kayıt değildir. |
+| 6 | `duplicate_rate` hedefi %2, talimat %1'in altı | **Düzeltildi.** `config/targets.json`: 0,99. `VISION_AND_TARGETS.md` içindeki özgün %2 ifadesine dokunulmadı. |
+| 7 | Hayvancılık için 500 kayıtlık hedef yoktu | **Düzeltildi.** `livestock_records`, 500, 7 Mart 2027. Talimatın metni depoda olmadığı için tarih 7 Mart 2027 kilometre taşından alındı (hedefin notunda yazılı). Teknoloji 250 (7 Mart 2027) ve fizibilite çalışması 25 (7 Haziran 2027) hedefleri zaten vardı. |
+| 8 | İzlenebilirlik (%100) | **Açık.** `contract_compliance` ("Kaynak gösterme") hedefi var; ham dosyaya kadar izi (yol/adres + SHA-256) ölçmüyor. Bu PR'ın kapsamı dışında. |
 
 ## 9. İlgili belgeler
 
 - `docs/KAYNAK_ENVANTERI.md`: 34 kaynağın envanteri (kaynak id'leri buradan alınır).
 - `docs/OLCUM_MADDE10.md`: aday kayıtların dört denetimi ve ilkelerle güncellenen sayım.
+- `docs/IKLIM_KATMANI.md`: iklim katmanı ve kayıt sayımı.
 - `docs/TARGET_TRACKING.md`: hedef takibi metrikleri.
 - `docs/COST_OPEN_SOURCES.md`: AgroEngine hesabı "türetilmiş / tahmin", iç analiz kararı.

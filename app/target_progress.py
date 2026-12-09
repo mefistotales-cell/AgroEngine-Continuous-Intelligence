@@ -95,13 +95,15 @@ def measure(db, today=None, archive=None):
         dup_total = len(rows)
         dup_count = sum(len(v) - 1 for v in seen.values())
         by_table["knowledge_entries"] = counts
-        kinds = {}
-        for kind, key, _, _ in rows:
-            kinds[kind] = kinds.get(kind, 0) + 1
-        m["scientific_publications"] = kinds.get("research", 0)
-        m["technology_records"] = kinds.get("technology", 0)
-    else:
-        m["scientific_publications"] = m["technology_records"] = 0
+    # Kayıt tanımı (docs/KAYIT_TANIMI.md, editör kararı 9 Aralık 2026): bilimsel yayın ve teknoloji yalnız kalıcı bağlantısı ve
+    # tam künyesi olan kayıttır; kalanı "eksik künye" diye ayrı raporlanır, sayılmaz.
+    from app import kayit
+    ks = kayit.kunye_sayimi(db, names)
+    m["scientific_publications"] = ks["research"]["sayılan"]
+    m["technology_records"] = ks["technology"]["sayılan"]
+    m["scientific_publications_eksik_kunye"] = ks["research"]["eksik künye"]
+    m["technology_records_eksik_kunye"] = ks["technology"]["eksik künye"]
+    m["eksik_kunye_nedenleri"] = {"research": ks["research"]["eksik nedenleri"], "technology": ks["technology"]["eksik nedenleri"]}
 
     # Göstergeler: kaynak tablosuyla bağımsız doğrulanan değerler 'doğrulandı'
     numeric_total = numeric_ok = 0
@@ -250,7 +252,13 @@ def measure(db, today=None, archive=None):
     from app.sample_audit import accuracy
     m["accuracy_sample"], m["_audited"] = accuracy(db)
     m["numeric_period_unit"] = round(100 * numeric_ok / numeric_total, 1) if numeric_total else None
-    m["duplicate_rate"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
+    # Mükerrer oranı: yeni anahtar (kaynak + il + ürün/tür + dönem + gösterge) ile bütün kayıt tablolarında; mükerrer ÷ gelen satır.
+    # Eski ölçü (yalnız knowledge_entries, tür + içerik özeti) süreklilik için ayrı adla durur.
+    ks_dup = kayit.summarize(db, names)
+    m["duplicate_rate"] = ks_dup["mükerrer_oranı"]
+    m["duplicate_rate_eski_yontem"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
+    m["duplicate_detail"] = {k: ks_dup[k] for k in ("satır", "tekil", "mükerrer", "çelişkili_anahtar", "çelişkiler", "tablo_bazında")}
+    m["livestock_records"] = ks_dup["hayvancılık_kaydı"]
     m["verified_records"] = len(unique_verified)
     _factory(db, names, m, today, archive)
     return {"status_counts": status, "by_table": by_table, "metrics": m}
@@ -408,6 +416,24 @@ def _a1_coverage_text(metrics):
     return f"{lead} Kayıt sayısı (bilgi, hedef değil): {shown}"
 
 
+def _kayit_lines(m):
+    """Kayıt tanımı satırları (docs/KAYIT_TANIMI.md). Eski raporlarda bu alanlar yoksa satır yazılmaz."""
+    d = m.get("duplicate_detail")
+    if not d:
+        return []
+    out = [f"Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır {d['satır']}, tekil kayıt {d['tekil']}, "
+           f"mükerrer {d['mükerrer']} (oran %{m.get('duplicate_rate')}; eski ölçü %{m.get('duplicate_rate_eski_yontem')}); "
+           f"çelişkili anahtar {d['çelişkili_anahtar']} (iki satır da saklanır, tek kayıt sayılır)"]
+    out += [f"- mükerrer, {t}: {v['mükerrer']} / {v['satır']} (%{v['oran']}), çelişkili anahtar {v['çelişkili anahtar']}"
+            for t, v in d["tablo_bazında"].items()]
+    out += ["- çelişki örneği ({}): {} → değerler {}".format(c["tablo"], " | ".join(c["anahtar"]), c["değerler"] or "(tabloda)")
+            for c in d["çelişkiler"][:5]]
+    out.append(f"Eksik künye (sayılmaz): bilimsel yayın {m.get('scientific_publications_eksik_kunye', 0)}, teknoloji "
+               f"{m.get('technology_records_eksik_kunye', 0)}; nedenler {m.get('eksik_kunye_nedenleri')}")
+    out.append(f"Hayvancılık kaydı (tekil anahtar): {m.get('livestock_records', 0)}")
+    return out
+
+
 def render(rep):
     lines = [f"# Hedef ilerlemesi — {rep['day']}", "", rep["rule"], "",
              "Durumlara göre kayıtlar: " + ", ".join(f"{k} {v}" for k, v in rep["status_counts"].items()),
@@ -439,7 +465,8 @@ def render(rep):
              f"{rep['metrics'].get('cross_incomparable', 0)}",
              f"Güncel maliyet verisi olan ürün: aday {rep['metrics'].get('cost_products_candidate', 0)}, editör onaylı "
              f"{rep['metrics'].get('cost_products_approved', 0)}; yalnız tarihsel verisi olan ürün: "
-             f"{rep['metrics'].get('cost_products_historical', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)", "",
+             f"{rep['metrics'].get('cost_products_historical', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)",
+             *_kayit_lines(rep["metrics"]), "",
              "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
     for r in rep["targets"]:
         lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "
@@ -549,7 +576,7 @@ def candidates(db):
             out.append({"table": "indicator_verifications", "id": f"{metric}|{subject}|{region}|{period}", "type": "sayı",
                         "url": source, "value": value, "period": period, "locator": locator, "origin": "dış kaynak",
                         "region": region, "subject": subject, "metric": metric,
-                        "dedup": [("sayı", metric, subject, _region(region), period, _num_key(value), None)]})
+                        "dedup": [("kayıt", *kayit_anahtari(source, region, subject, period, metric))]})
     if "indicator_observations" in names:
         for identity, payload in db.execute("SELECT identity, payload FROM indicator_observations ORDER BY identity").fetchall():
             p = json.loads(payload) if isinstance(payload, str) else (payload or {})
@@ -557,8 +584,8 @@ def candidates(db):
                         "value": p.get("value"), "unit": p.get("unit"), "period": p.get("period"),
                         "locator": p.get("source_record"), "origin": "dış kaynak",
                         "region": p.get("region"), "subject": p.get("subject"), "metric": p.get("metric"),
-                        "dedup": [("sayı", p.get("metric"), p.get("subject"), _region(p.get("region")), p.get("period"),
-                                   _num_key(p.get("value")), p.get("unit"))]})
+                        "dedup": [("kayıt", *kayit_anahtari(p.get("source"), p.get("region"), p.get("subject"), p.get("period"),
+                                                           p.get("metric")))]})
     if "cost_observations" in names:
         for source, product, label, period, unit, region, st, item, value, locator in db.execute(
                 "SELECT source, product, label, period, unit, region, status, item, min(value), min(record) FROM cost_observations "
@@ -572,7 +599,7 @@ def candidates(db):
                                                   [source]).fetchone()[0],
                         "method": (db.execute("SELECT min(method) FROM cost_observations WHERE source = ?", [source]).fetchone()[0]
                                    if "method" in _columns(db, "cost_observations") else None),
-                        "dedup": [("maliyet", product, _lowtr(label), _lowtr(region), period, _num_key(value), unit)]})
+                        "dedup": [("kayıt", *kayit_anahtari(source, region, product, period, f"{item}|{label}"))]})
     if "turkey_candidates" in names:
         for gap_id, url, title in db.execute("SELECT gap_id, url, title FROM turkey_candidates ORDER BY gap_id, url").fetchall():
             out.append({"table": "turkey_candidates", "id": f"{gap_id}|{url}", "type": "arama sonucu", "url": url,
@@ -588,20 +615,61 @@ def audit_offline(cands):
     return cands
 
 
+def kayit_deger(v):
+    from app import kayit
+    return kayit.value_key(v)
+
+
+def kayit_anahtari(kaynak, il, urun, donem, gosterge):
+    from app import kayit
+    return kayit.anahtar(kaynak, il, urun, donem, gosterge)
+
+
 def audit_duplicates(cands):
-    """Mükerrerlik: aynı bilgi (aynı başlık, aynı adres ya da aynı ölçü/konu/bölge/dönem/değer/birim) bir kez sayılır.
-    Grubun temsilcisi önce dış kaynaklı, sonra erişim ve içerik denetiminden geçmiş kayıttır; ötekiler mükerrerdir.
-    Ağ denetiminden SONRA çağrılır (yoksa temsilci tablo sırasıyla seçilir)."""
+    """Mükerrerlik (kayıt tanımı, editör kararı 9 Aralık 2026). Sayısal kayıtta anahtar kaynak + il + ürün/tür + dönem + gösterge;
+    değer ve birim anahtarın parçası değildir. Aynı anahtar, aynı değer: mükerrer. Aynı anahtar, farklı değer: iki satır da
+    saklanır, "çelişkili" işaretlenir ve tek kayıt sayılır (temsilci geçer, öteki kalır; `çelişki` alanı ikisinde de dolu).
+    Haber, yayın ve arama sonucunda eski anahtarlar (başlık, adres, içerik özeti) değişmedi.
+    Grubun temsilcisi önce dış kaynaklı, sonra erişim ve içerik denetiminden geçmiş kayıttır. Ağ denetiminden SONRA çağrılır."""
     def rank(c):
         return (c["origin"] != "dış kaynak", not _passed(c["checks"]["erişim"]), not _passed(c["checks"]["içerik"]),
                 c["table"], c["id"])
-    seen = {}
+    seen, first_value, first_cand = {}, {}, {}
     for c in sorted(cands, key=rank):
-        first = next((seen[k] for k in map(tuple, c["dedup"]) if k in seen), None)
-        c["checks"]["mükerrerlik"] = "geçti" if first is None else f"kaldı: mükerrer ({first})"
+        first, conflict_key = None, None
         for k in map(tuple, c["dedup"]):
-            seen.setdefault(k, f"{c['table']}:{c['id'][:80]}")
+            if k in seen:
+                first = seen[k]
+                if k[0] == "kayıt" and first_value[k] != kayit_deger(c.get("value")):
+                    conflict_key = k
+                break
+        label = f"{c['table']}:{c['id'][:80]}"
+        if first is None:
+            c["checks"]["mükerrerlik"] = "geçti"
+        elif conflict_key:
+            c["checks"]["mükerrerlik"] = f"kaldı: mükerrer, çelişkili ({first})"
+            c["çelişki"] = list(conflict_key)
+            first_cand[conflict_key]["çelişki"] = list(conflict_key)
+        else:
+            c["checks"]["mükerrerlik"] = f"kaldı: mükerrer ({first})"
+        for k in map(tuple, c["dedup"]):
+            seen.setdefault(k, label)
+            if k[0] == "kayıt":
+                first_value.setdefault(k, kayit_deger(c.get("value")))
+                first_cand.setdefault(k, c)
     return cands
+
+
+def conflict_list(cands):
+    """Çelişkili kayıtlar: aynı anahtar, farklı değer. Her grupta temsilci ve çelişen satırlar, değer ve birimle."""
+    groups = {}
+    for c in cands:
+        if c.get("çelişki"):
+            groups.setdefault(tuple(c["çelişki"]), []).append(
+                {"tablo": c["table"], "id": c["id"], "değer": c.get("value"), "birim": c.get("unit"), "adres": c.get("url"),
+                 "temsilci": c["checks"]["mükerrerlik"] == "geçti"})
+    return [{"anahtar": list(k), "satırlar": sorted(v, key=lambda r: (not r["temsilci"], r["tablo"], r["id"]))}
+            for k, v in sorted(groups.items())]
 
 
 def _faostat_index(raw_zip, wanted):
@@ -1110,7 +1178,7 @@ def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=No
     k2_ok, k2_no = frost_k2_accepted(frost_comments or [])
     rep = {"archive": str(archive), "archive_sha256": hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
            "status_counts": measured["status_counts"], "network": network, "summary": audit_summary(cands),
-           "counting": counting(cands), "gaps": gap_entries(cands), "g3_analysis": g3_analysis(db),
+           "counting": counting(cands), "conflicts": conflict_list(cands), "gaps": gap_entries(cands), "g3_analysis": g3_analysis(db),
            "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"],
            "frost_k2": {"editör kabulü (#205 k2-kabul)": len(k2_ok), "ret": len(k2_no), "kararlar": k2_ok,
                         "okundu": frost_comments is not None},
@@ -1137,6 +1205,11 @@ def render_audit(rep):
     lines += [f"  - dağılım {k}: {v}" for k, v in (c.get("_dağılım") or {}).items()]
     lines += [f"  - Türkiye sorununa katkı, {k}: {v}" for k, v in (c.get("Türkiye sorununa katkı (sayılanlar)") or {}).items()]
     lines += [f"  - sayılan, kaynak grubu {k}: {v}" for k, v in (c.get("sayılanlar, kaynak grubuna göre") or {}).items()]
+    cf = rep.get("conflicts") or []
+    lines += ["", f"Çelişkili kayıt (aynı anahtar, farklı değer; tek kayıt sayılır): {len(cf)} anahtar"]
+    for grp in cf:
+        lines.append("- " + " | ".join(grp["anahtar"][1:]) + ": " + "; ".join(
+            f"{r['değer']} {r['birim'] or ''}".strip() + (" (temsilci)" if r["temsilci"] else "") for r in grp["satırlar"]))
     f = rep.get("frost_k2") or {}
     lines += ["", f"300 hedefi (bağımsız doğrulama, katı G3): {g['katı G3']}",
               f"700 hedefi: bugün editör onaylı {rep['editor_approved']}; don K2 editör kabulü (#205, ayrı satır): "
