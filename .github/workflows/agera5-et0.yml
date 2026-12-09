@@ -1,0 +1,88 @@
+name: Copernicus AgERA5 erişim testi
+
+on:
+  push:
+    branches: [ai/codex/agera5-et0]
+    paths:
+      - '.github/workflows/agera5-et0.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  et0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: CDS istemcisini kur
+        run: python -m pip install --disable-pip-version-check "cdsapi>=0.7.7,<0.8" "netCDF4>=1.7,<2"
+      - name: Tarsus çevresinde AgERA5 ET₀ indir ve doğrula
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime
+          import math
+          import os
+          import shutil
+          import tempfile
+          import zipfile
+          from pathlib import Path
+
+          from app.iklim_katmani import AGERA5_VERSION, CDS_DATASET, make_client, read_day
+
+          if not os.getenv("CDSAPI_KEY"):
+              raise SystemExit("CDSAPI_KEY GitHub Actions secret bulunamadı.")
+
+          expected_date = datetime.date(2024, 7, 15)
+          request = {
+              "variable": "reference_evapotranspiration",
+              "year": ["2024"],
+              "month": ["07"],
+              "day": ["15"],
+              "area": [37.1, 34.7, 36.8, 35.1],
+              "version": AGERA5_VERSION,
+          }
+          with tempfile.TemporaryDirectory() as directory:
+              response = Path(directory) / "response"
+              sample = Path(directory) / "sample.nc"
+              try:
+                  make_client().retrieve(CDS_DATASET, request, str(response))
+              except Exception as exc:
+                  detail = str(exc).replace(os.environ["CDSAPI_KEY"], "[masked]")
+                  raise SystemExit(f"CDS isteği başarısız: {detail}") from None
+
+              if zipfile.is_zipfile(response):
+                  with zipfile.ZipFile(response) as archive:
+                      members = [name for name in archive.namelist() if name.lower().endswith(".nc")]
+                      if len(members) != 1:
+                          raise SystemExit("Bir günlük NetCDF dosyası bekleniyordu.")
+                      with archive.open(members[0]) as source, sample.open("wb") as target:
+                          shutil.copyfileobj(source, target)
+              else:
+                  response.rename(sample)
+
+              day, _, _, fields = read_day(sample)
+              values = fields.get("ReferenceET_PenmanMonteith_FAO56", [])
+              if day != expected_date or not any(
+                  math.isfinite(value) and value >= 0 for row in values for value in row
+              ):
+                  raise SystemExit("Beklenen tarihte geçerli bir FAO-56 ET₀ hücresi bulunamadı.")
+              output = Path("agera5-et0-smoke")
+              output.mkdir()
+              shutil.copyfile(sample, output / "AgERA5_ET0_Tarsus_2024-07-15.nc")
+              print(f"AgERA5 v2 FAO-56 ET₀ doğrulandı: {day.isoformat()}")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agera5-et0-smoke
+          path: agera5-et0-smoke/
+          if-no-files-found: error
+          retention-days: 7
