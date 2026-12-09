@@ -1,8 +1,8 @@
-# Hedef ilerlemesi — 2026-12-08
+# Hedef ilerlemesi — 2026-12-09
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 8863, künye 87, doğrulandı 68, editör onaylı 23
+Durumlara göre kayıtlar: aday 9114, künye 87, doğrulandı 68, editör onaylı 23
 
 ## Doğrulama fabrikası
 
@@ -24,23 +24,23 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
-| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 10 | yolunda |
+| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 19 | yolunda |
 | A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 92.1 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
-| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 91 | 25000 (2027-03-07) | 278 | geride |
-| Aktif veri kaynağı (son 7 günde okunan alan adı) | 116 | 150 (2027-01-07) | 5 | yolunda |
-| Bilimsel yayın kaydı (künye) | 92 | 1000 (2027-03-07) | 11 | yolunda |
-| Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 3 | geride |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 85 | 100 (2027-03-07) | 1 | yolunda |
-| Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 0 | yolunda |
+| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 91 | 25000 (2027-03-07) | 556 | geride |
+| Aktif veri kaynağı (son 7 günde okunan alan adı) | 116 | 150 (2027-01-07) | 10 | yolunda |
+| Bilimsel yayın kaydı (künye) | 92 | 1000 (2027-03-07) | 22 | yolunda |
+| Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 6 | geride |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 85 | 100 (2027-03-07) | 2 | yolunda |
+| Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
-| Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 0 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 94.1 | 98 (2027-01-07) | — | geride |
+| Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 94.4 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
-| Mükerrer bilgi oranı | 0.62 | 2 (2027-01-07) | — | yolunda |
+| Mükerrer bilgi oranı | 0.58 | 2 (2027-01-07) | — | yolunda |
 | Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 0 | yolunda |
 

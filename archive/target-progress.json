@@ -1,14 +1,14 @@
 {
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "status_counts": {
-    "aday": 8863,
+    "aday": 9114,
     "künye": 87,
     "doğrulandı": 68,
     "editör onaylı": 23
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 3283,
+      "aday": 3529,
       "künye": 87,
       "doğrulandı": 0,
       "editör onaylı": 17
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 323
+      "aday": 328
     }
   },
   "metrics": {
@@ -144,13 +144,13 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 116,
-    "cycle_success_rate": 94.1,
-    "_cycles": 17,
+    "cycle_success_rate": 94.4,
+    "_cycles": 18,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
-    "duplicate_rate": 0.62,
+    "duplicate_rate": 0.58,
     "verified_records": 91,
     "a2_independent_verified": 66,
     "a1_consistent_records": 261238,
@@ -312,7 +312,7 @@
       "value": 66,
       "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 10,
+      "expected_by_now": 19,
       "percent_of_target": 22.0,
       "status": "yolunda"
     },
@@ -354,7 +354,7 @@
       "value": 91,
       "target": 25000,
       "due": "2027-03-07",
-      "expected_by_now": 278,
+      "expected_by_now": 556,
       "percent_of_target": 0.4,
       "status": "geride"
     },
@@ -364,7 +364,7 @@
       "value": 116,
       "target": 150,
       "due": "2027-01-07",
-      "expected_by_now": 5,
+      "expected_by_now": 10,
       "percent_of_target": 77.3,
       "status": "yolunda"
     },
@@ -374,7 +374,7 @@
       "value": 92,
       "target": 1000,
       "due": "2027-03-07",
-      "expected_by_now": 11,
+      "expected_by_now": 22,
       "percent_of_target": 9.2,
       "status": "yolunda"
     },
@@ -384,7 +384,7 @@
       "value": 0,
       "target": 250,
       "due": "2027-03-07",
-      "expected_by_now": 3,
+      "expected_by_now": 6,
       "percent_of_target": 0.0,
       "status": "geride"
     },
@@ -394,7 +394,7 @@
       "value": 85,
       "target": 100,
       "due": "2027-03-07",
-      "expected_by_now": 1,
+      "expected_by_now": 2,
       "percent_of_target": 85.0,
       "status": "yolunda"
     },
@@ -404,7 +404,7 @@
       "value": 9,
       "target": 25,
       "due": "2027-03-07",
-      "expected_by_now": 0,
+      "expected_by_now": 1,
       "percent_of_target": 36.0,
       "status": "yolunda"
     },
@@ -424,14 +424,14 @@
       "value": 8,
       "target": 30,
       "due": "2027-03-07",
-      "expected_by_now": 0,
+      "expected_by_now": 1,
       "percent_of_target": 26.7,
       "status": "yolunda"
     },
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 94.1,
+      "value": 94.4,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -455,7 +455,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.62,
+      "value": 0.58,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"
