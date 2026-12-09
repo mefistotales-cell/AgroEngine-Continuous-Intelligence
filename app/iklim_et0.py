@@ -22,6 +22,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -195,12 +196,78 @@ def ozet_yaz(gunluk, cikti_dizini, tarim=None):
     return denetim
 
 
+DONEM_AYLIK = ROOT / "datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz"
+DONEM_YILLIK = ROOT / "datasets/iklim/agera5_et0_1981_2014_il_yillik.csv.gz"
+DONEM_MANIFEST = ROOT / "datasets/iklim/agera5_et0_1981_2014_manifest.json"
+
+
+def donem_isle(dizin, gunluk_cikti, bas=1981, son=2014, aylik=DONEM_AYLIK, yillik=DONEM_YILLIK, manifest=DONEM_MANIFEST):
+    """Yıllık iş akışı çıktılarını (agera5_et0_81il_YYYY.csv.gz, alt dizinlerde olabilir) birleştirir, özetler.
+
+    Her yıl tam bir kez bulunmalı ve 81 il × yılın bütün günleri olmalı; yoksa hata. Günlük birleşik tablo depoya
+    girmez (`gunluk_cikti`), SHA-256'sı manifeste yazılır. 2015–2025 özetlerine dokunmaz.
+    """
+    dizin = Path(dizin)
+    yillar = {}
+    for p in dizin.rglob("agera5_et0_81il_*.csv.gz"):
+        y = int(p.name[-11:-7])
+        if bas <= y <= son:
+            if y in yillar:
+                raise ValueError(f"{y} iki kez bulundu: {yillar[y]} ve {p}")
+            yillar[y] = p
+    eksik = [y for y in range(bas, son + 1) if y not in yillar]
+    if eksik:
+        raise ValueError(f"Eksik yıllar: {eksik}")
+    gun_sayisi = sum(366 if calendar.isleap(y) else 365 for y in range(bas, son + 1))
+    gunluk_cikti = Path(gunluk_cikti)
+    gunluk_cikti.parent.mkdir(parents=True, exist_ok=True)
+    with open(gunluk_cikti, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+        f = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+        w = None
+        for y in sorted(yillar):
+            with gzip.open(yillar[y], "rt", encoding="utf-8") as g:
+                r = csv.DictReader(g)
+                if w is None:
+                    w = csv.DictWriter(f, fieldnames=r.fieldnames, lineterminator="\n")
+                    w.writeheader()
+                for row in r:
+                    w.writerow(row)
+        f.flush()
+        f.detach()
+    ay, yil, denetim = ozet(gunluk_cikti)
+    if denetim["gunluk_satir"] != 81 * gun_sayisi or denetim["il"] != 81 or denetim["gun"] != gun_sayisi:
+        raise ValueError(f"Beklenen 81 il × {gun_sayisi} gün değil: {denetim}")
+    _yaz(ay, aylik)
+    _yaz(yil, yillik)
+    desen = re.compile(r"^agera5_et0_(?:turkiye_grid_|81il_)?(\d{4})(?:_metaveri)?\.(?:zip|csv\.gz|json)$")
+    ham = sorted((p for p in dizin.rglob("*") if p.is_file() and (m := desen.match(p.name)) and bas <= int(m.group(1)) <= son),
+                 key=lambda p: p.name)
+    kayit = {"aylik": kayit_sayisi(ay), "yillik": kayit_sayisi(yil)}
+    Path(manifest).write_text(json.dumps({
+        "kaynak": "Copernicus C3S AgERA5 v2.0, reference_evapotranspiration (FAO-56 Penman–Monteith)",
+        "doi": "https://doi.org/10.24381/cds.6c68c9bb", "lisans": "CC BY (CDS lisansı)",
+        "donem": [bas, son],
+        "uretim": "GitHub Actions 'AgERA5 ET₀ 1981–2014' yıllık çalışmaları; 'İklim arşivi topla' iş akışında birleştirildi",
+        "yontem": "2015–2025 ile aynı (scripts/agera5_et0.py): tek_hucre ve il_ortalamasi; tarım ağırlığı bu dönemde yok",
+        "denetimler": denetim,
+        "gunluk_dosya": gunluk_cikti.name, "gunluk_sha256": sha256_file(gunluk_cikti),
+        "ham_dosyalar": [{"dosya": p.name, "bayt": p.stat().st_size, "sha256": sha256_file(p)} for p in ham],
+        "aylik_sha256": sha256_file(aylik), "yillik_sha256": sha256_file(yillik), "kayit": kayit,
+        "not": "Ham ızgaralar ve günlük tablo Actions çıktısıdır (yıl çalışmaları 14 gün, birleşik 90 gün saklanır).",
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return {**denetim, "kayit": kayit}
+
+
 def main(argv=None):
     """python -m app.iklim_et0 isle <paket> [tarım tablosu]
-    python -m app.iklim_et0 ozet <günlük.csv.gz> <çıktı dizini>"""
+    python -m app.iklim_et0 ozet <günlük.csv.gz> <çıktı dizini>
+    python -m app.iklim_et0 donem <yıl çıktıları dizini> <birleşik günlük.csv.gz>"""
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["isle"] and len(argv) in (2, 3):
         print(json.dumps(isle(argv[1], argv[2] if len(argv) == 3 else None), ensure_ascii=False))
+        return 0
+    if argv[:1] == ["donem"] and len(argv) == 3:
+        print(json.dumps(donem_isle(argv[1], argv[2]), ensure_ascii=False))
         return 0
     if argv[:1] == ["ozet"] and len(argv) == 3:
         print(json.dumps(ozet_yaz(argv[1], argv[2]), ensure_ascii=False))

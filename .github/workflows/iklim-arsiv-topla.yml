@@ -1,0 +1,66 @@
+name: İklim arşivi topla
+
+# Farklı çalışmalardaki yıllık Actions çıktılarını birleştirir, il özetini yeni bir dala yazar.
+# Ana dala yazmaz; sonuç dalından PR açılır, editör birleştirir.
+on:
+  workflow_dispatch:
+    inputs:
+      kume:
+        description: Hangi arşiv
+        required: true
+        default: agera5-et0-1981-2014
+        type: choice
+        options:
+          - agera5-et0-1981-2014
+          - chirps
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iklim-arsiv-topla-${{ inputs.kume }}
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Yıllık çıktıları indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUME: ${{ inputs.kume }}
+        run: python -m scripts.iklim_arsiv_topla "$KUME" yillar
+      - name: AgERA5 ET₀ 1981–2014 özeti
+        if: inputs.kume == 'agera5-et0-1981-2014'
+        run: python -m app.iklim_et0 donem yillar birlesik/AgERA5_ET0_81_Il_Gunluk_1981-2014.csv.gz
+      - name: CHIRPS il özeti
+        if: inputs.kume == 'chirps'
+        run: |
+          python -m scripts.chirps_il birlestir --dizin yillar --out birlesik
+          cp birlesik/chirps_il_aylik.csv.gz birlesik/chirps_il_normal_1991_2020.csv.gz birlesik/chirps_manifest.json datasets/iklim/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: iklim-arsiv-${{ inputs.kume }}
+          path: birlesik/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Sonucu yeni dala yaz
+        env:
+          KUME: ${{ inputs.kume }}
+        run: |
+          dal="ai/claude/arsiv-${KUME}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$dal"
+          git add datasets/iklim
+          git commit -m "İklim arşivi: ${KUME} özeti (çalışma ${GITHUB_RUN_ID})"
+          git push origin "$dal"
+          echo "::notice::Sonuç dalı: $dal"
