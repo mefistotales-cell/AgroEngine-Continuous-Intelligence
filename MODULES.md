@@ -38,6 +38,8 @@
 
 Motorlar arası veri akışı, kopukluklar ve öncelikler: `MOTOR_INTEGRATION_AUDIT.md` (7 Aralık 2026). Belgelerde barındırma sağlayıcısının adı yerine "sunucu" yazılır. Pilot sırasında birleşen değişikliklerin etkisi: `docs/PILOT_IMPACT.md`.
 
+Kayıt tanımı (aşamalı bilgi hazinesi ölçümleri: neyin kayıt sayıldığı, tekillik anahtarı, iklim, bilim ve teknoloji; Mustafa, 9 Aralık 2026): `docs/KAYIT_TANIMI.md`.
+
 İlke metni ("Bilgiden gerçeğe, gerçekten çözüme."): `README.md` (İlke bölümü) ve `VISION_AND_TARGETS.md` başında, editör metni birebir (9 Aralık 2026). Mimari (8 katman), temel yetenekler ve narenciye örneği: `docs/MIMARI.md` (iki dosyadaki ilke bölümünün sonunda bağlantı var).
 
 Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam envanteri değildir. Yeni modül eklendiğinde katkısı ve doğrulama durumu kaydedilir.

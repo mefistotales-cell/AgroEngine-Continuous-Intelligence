@@ -2,6 +2,7 @@
 
 Talimat: "Bilimsel kalite ve hedefler için uygulama talimatı (9 Aralık 2026)", madde 10.
 Komut: `python -m app.target_progress audit` (hazineye yazmaz; arşivin kopyası salt okunur açılır).
+Kayıt tanımı (aşamalı bilgi hazinesi ölçümleri, Mustafa, 9 Aralık 2026) ve bu belgedeki sayımla farkları: `docs/KAYIT_TANIMI.md`.
 
 ## 1. "9.114 aday kayıt" nereden geliyor
 
