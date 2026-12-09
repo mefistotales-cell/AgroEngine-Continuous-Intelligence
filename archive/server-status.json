@@ -19,31 +19,26 @@
     "ok"
   ],
   "github_schedule": {
-    "status": "gecikme",
-    "stale": [
-      "Server sync"
-    ],
+    "status": "ok",
+    "stale": [],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-09T00:57:09Z",
-        "age_h": 1.8,
+        "age_h": 2.7,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-08T23:49:39Z",
-        "age_h": 2.9,
+        "last": "2026-12-09T02:46:07Z",
+        "age_h": 0.9,
         "limit_h": 2
       },
       "Health check": {
-        "last": "2026-12-09T00:58:12Z",
-        "age_h": 1.7,
+        "last": "2026-12-09T02:55:21Z",
+        "age_h": 0.8,
         "limit_h": 3
       }
     },
-    "checked_at": "20261209T024215Z",
-    "kicked": [
-      "Server sync"
-    ]
+    "checked_at": "20261209T034137Z"
   },
-  "synced_at": "20261209T024249Z"
+  "synced_at": "20261209T035348Z"
 }
