@@ -115,6 +115,235 @@
           "checked": "2026-12-08"
         }
       }
+    },
+    {
+      "kind": "research",
+      "key": "chase-fortina-2023-hassas-yemleme",
+      "sources": [
+        "https://doi.org/10.3390/agriculture13051032"
+      ],
+      "payload": {
+        "title": "Environmental and Economic Responses to Precision Feed Management in Dairy Cattle Diets",
+        "subjects": [
+          "dairy",
+          "feed"
+        ],
+        "finding": "Derleme; kendi ölçümü yok. Aktarılan çiftlik çalışmaları ağırlıkla ABD'de: tek sürüde (New York, 12 ay) yem gideri 4,58'den 4,21 USD/inek/gün'e indi; yatırım bedeli ve geri ödeme verilmiyor.",
+        "location": "ABD ağırlıklı; İtalya'da 7 sürülük NIRS çalışması",
+        "design": "derleme",
+        "year": 2023,
+        "citation": "Chase, L.E., Fortina, R. (2023). Agriculture 13(5): 1032.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.3390/agriculture13051032",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.3390/agriculture13051032"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "gargiulo-2020-robotik-sagim",
+      "sources": [
+        "https://doi.org/10.3168/jds.2020-18317"
+      ],
+      "payload": {
+        "title": "Physical and economic comparison of pasture-based automatic and conventional milking systems",
+        "subjects": [
+          "dairy",
+          "milking"
+        ],
+        "finding": "14 robotlu ve 100 konvansiyonel meraya dayalı çiftlik, 2015–2018: faiz ve vergi öncesi kazanç, işletme kâr marjı ve toplam varlık getirisi sistemler arasında anlamlı farklı değil.",
+        "location": "Avustralya",
+        "design": "gözlemsel karşılaştırma, ticari çiftlik kayıtları",
+        "year": 2020,
+        "citation": "Gargiulo, J.I., Lyons, N.A., Kempton, K., Armstrong, D.A., Garcia, S.C. (2020). Journal of Dairy Science 103(9): 8231–8240.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.3168/jds.2020-18317",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.3168/jds.2020-18317"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "gottardo-2005-sicak-stres-padova",
+      "sources": [
+        "https://doi.org/10.4081/ijas.2005.3s.132"
+      ],
+      "payload": {
+        "title": "Effectiveness of different strategies to prevent from heat stress in a group of dairy farms located in the Province of Padova",
+        "subjects": [
+          "dairy",
+          "heat stress"
+        ],
+        "finding": "30 süt çiftliği gözlemi: hepsinde fan var; fan yanında duşlama kullananlarda süt verimi %5,0, günde iki yemlemede %15,0, sağım çıkışında geniş suluk olanlarda %8,1 yüksek. Çiftlikler arası gözlem; neden-sonuç kurulmaz.",
+        "location": "İtalya, Padova",
+        "design": "gözlemsel anket",
+        "year": 2005,
+        "citation": "Gottardo, F., Dorigo, M., Paparella, P., Ossensi, C., Cozzi, G. (2005). Italian Journal of Animal Science 4(Suppl. 3): 132–135.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.4081/ijas.2005.3s.132",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.4081/ijas.2005.3s.132"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "alkay-2020-bingol-karabugday",
+      "sources": [
+        "https://doi.org/10.46810/tdfd.705168"
+      ],
+      "payload": {
+        "title": "Bingöl Koşullarında Karabuğday Çeşitlerinde Ekim Zamanının Ot Verimi ve Kalitesi Üzerine Etkileri",
+        "subjects": [
+          "buckwheat",
+          "forage"
+        ],
+        "finding": "2018; 25 Nisan, 5, 15, 25 Mayıs ekimleri. Ot verimi için nisan son haftası öneriliyor.",
+        "location": "Türkiye, Bingöl",
+        "design": "tarla denemesi",
+        "year": 2020,
+        "citation": "Alkay, R., Kökten, K. (2020). Türk Doğa ve Fen Dergisi 9(1): 29-34.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.46810/tdfd.705168",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.46810/tdfd.705168"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "ercan-2019-kayseri-nohut-ekim",
+      "sources": [
+        "https://doi.org/10.31590/ejosat.548763"
+      ],
+      "payload": {
+        "title": "Kayseri Ekolojik Koşullarında Farklı Ekim Zamanlarının Nohut (Cicer arietinum L.) Bitkisinde verim, verim unsurları ve kalite üzerine etkileri",
+        "subjects": [
+          "chickpea"
+        ],
+        "finding": "2016; 10, 20, 30 Nisan ve 15 Mayıs ekimleri. Bölge için nisan başı en uygun bulundu.",
+        "location": "Türkiye, Kayseri",
+        "design": "tarla denemesi",
+        "year": 2019,
+        "citation": "Ercan, M.Y.İ., Uzun, S., Özaktan, H. (2019). European Journal of Science and Technology (Avrupa Bilim ve Teknoloji Dergisi) 16: 434-440.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.31590/ejosat.548763",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.31590/ejosat.548763"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "karadavut-2020-kirsehir-nohut",
+      "sources": [
+        "https://doi.org/10.30910/turkjans.776630"
+      ],
+      "payload": {
+        "title": "Farklı Ekim Zamanlarında Yetiştirilen Nohut Bitkilerinin (Cicerarietinum L.) Bazı Agronomik ve Fizyolojik Özelliklerinin Belirlenmesi",
+        "subjects": [
+          "chickpea"
+        ],
+        "finding": "2016-2017; şubat, mart, nisan ekimleri. Özet şubatı en uygun buluyor ama denenmeyen kasım ekimini öneriyor: çelişkili, öneri kullanılmaz.",
+        "location": "Türkiye, Kırşehir",
+        "design": "tarla denemesi",
+        "year": 2020,
+        "citation": "Karadavut, U., Sözen, Ö. (2020). Türk Tarım ve Doğa Bilimleri Dergisi 7(4): 904-912.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.30910/turkjans.776630",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.30910/turkjans.776630"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "temel-2021-agri-yem-bezelyesi",
+      "sources": [
+        "https://doi.org/10.24180/ijaws.927195"
+      ],
+      "payload": {
+        "title": "Ağrı-Eleşkirt Koşullarında Yazlık Olarak Farklı Zamanlarda Ekilen Yem Bezelyesi Çeşitlerinin Ot Verimi ve Bazı Kalite Özelliklerinin Belirlenmesi",
+        "subjects": [
+          "forage pea"
+        ],
+        "finding": "2018, sulu; nisan başı, nisan sonu, mayıs başı ekimleri. Nisan başı ekimler en yüksek ham protein ve ot verimini verdi.",
+        "location": "Türkiye, Ağrı Eleşkirt",
+        "design": "tarla denemesi",
+        "year": 2021,
+        "citation": "Temel, S., Yazıcı, E. (2021). Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi 7(2): 306-314.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.24180/ijaws.927195",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.24180/ijaws.927195"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "kulaz-2022-van-nohut-ekim",
+      "sources": [
+        "https://doi.org/10.21597/jist.1176165"
+      ],
+      "payload": {
+        "title": "Ekim Zamanı ve Sıra Arası Uygulamalarının Nohut Çeşitlerinde Verim ve Verim Özellikleri Üzerine Etkileri",
+        "subjects": [
+          "chickpea"
+        ],
+        "finding": "2016 ve 2017; 28 Mart, 8 Nisan, 22 Nisan ekimleri ve 15/30/45 cm sıra arası. Yüksek tane verimi için 28 Mart ve 15 cm uygun bulundu.",
+        "location": "Türkiye, Van",
+        "design": "tarla denemesi",
+        "year": 2022,
+        "citation": "Kulaz, H., Çirka, M., Erdin, F., Baran, İ. (2022). Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi 12(4): 2520-2531.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.21597/jist.1176165",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.21597/jist.1176165"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "aydin-2021-gap-et0-modelleri",
+      "sources": [
+        "https://doi.org/10.7717/peerj.11571"
+      ],
+      "payload": {
+        "title": "Assessing of evapotranspiration models using limited climatic data in Southeast Anatolian Project Region of Turkey",
+        "subjects": [
+          "evapotranspiration"
+        ],
+        "finding": "Kilis, Diyarbakır, Mardin, Batman, 2008–2017; veri MGM kökenli; ek dosyada yalnız şekiller var, sayısal kap verisi yok.",
+        "location": "Türkiye, GAP",
+        "design": "model karşılaştırması",
+        "year": 2021,
+        "citation": "Aydın, Y. (2021). PeerJ 9: e11571.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.7717/peerj.11571",
+          "checked": "2026-12-09"
+        },
+        "doi": "10.7717/peerj.11571"
+      },
+      "origin": "curated"
     }
   ]
 }
