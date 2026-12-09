@@ -430,6 +430,415 @@ def render(rep):
     return "\n".join(lines) + "\n"
 
 
+
+# ------------------------------------------------------------------ madde 10: aday kayıtların dürüst ölçümü
+# Talimat (9 Aralık 2026) madde 10: raporda "aday" sayılan kayıtlar (ör. data dalı a991267: 9114) dört yönden
+# denetlenir: köken, mükerrerlik, kaynağa erişim, içerik uyumu. Denetimden geçmeyen kayıt 5.000 hedefine eklenmez.
+# Hazineye yazılmaz; sonuç JSON/Markdown dosyasıdır. Ağ denetimi isteğe bağlıdır (--network): robots.txt kapısı,
+# alan adı başına bekleme, erişilemeyen ayrı sayılır ve geçti sayılmaz.
+ENGINE_KINDS = {"source_reliability", "institutional_gap", "recommendation_outcome"}  # sistemin kendi ürettiği kayıt
+CHECKS = ("köken", "mükerrerlik", "erişim", "içerik")
+NOT_CHECKED = "denetlenmedi"
+FAO_RE = re.compile(r"area=(\d+)\s+item=(\d+)\s+element=(\d+)\s+year=(\d{4})")
+
+
+def _lowtr(text):
+    import html
+    import unicodedata
+    t = unicodedata.normalize("NFKC", html.unescape(str(text or ""))).replace("İ", "i").replace("I", "ı").lower()
+    return " ".join(re.sub(r"[^\w.,%]+", " ", t).split())
+
+
+def _dec(v):
+    from decimal import Decimal, InvalidOperation
+    try:
+        d = Decimal(str(v).strip())
+    except (InvalidOperation, ValueError):
+        return None
+    return d.normalize() if d == d else None
+
+
+def _num_key(v):
+    d = _dec(v)
+    return format(d, "f") if d is not None else str(v or "").strip()
+
+
+def number_variants(v):
+    """Değerin belgede geçebileceği yazımlar: 2457845, 2.457.845, 2,457,845; 7101.8, 7101,8, 7.101,8, 7,101.8."""
+    d = _dec(v)
+    if d is None:
+        return set()
+    s = format(d, "f")
+    neg = "-" if s.startswith("-") else ""
+    whole, _, frac = s.lstrip("-").partition(".")
+    out = {whole + ("." + frac if frac else ""), whole + ("," + frac if frac else "")}
+    if len(whole) > 3:
+        grouped = f"{int(whole):,}"
+        out.add(grouped.replace(",", ".") + ("," + frac if frac else ""))  # Türkçe yazım
+        out.add(grouped + ("." + frac if frac else ""))  # İngilizce yazım
+    return {neg + x for x in out}
+
+
+def number_in_text(v, text):
+    """Değer metinde ayrı bir sayı olarak geçiyor mu (7101.8 ↔ 7101,80; 12 ↛ 123)."""
+    frac = "." in format(_dec(v), "f") if _dec(v) is not None else False
+    for x in number_variants(v):
+        if re.search(r"(?<![\d.,])" + re.escape(x) + (r"0*" if frac else "") + r"(?![\d]|[.,]\d)", text):
+            return True
+    return False
+
+
+def title_in_text(title, text, share=0.8):
+    t = re.sub(r"(\.\.\.|…)\s*$", "", str(title or "")).strip()
+    words = [w for w in _lowtr(t).replace(".", " ").replace(",", " ").split() if len(w) >= 4]
+    if not words:
+        return False
+    body = " " + _lowtr(text).replace(".", " ").replace(",", " ") + " "
+    return sum((" " + w + " ") in body for w in words) / len(words) >= share
+
+
+def candidates(db):
+    """Raporda 'aday' sayılan kayıtların tam listesi: measure() ile aynı kurallar, aynı sayı."""
+    names = _tables(db)
+    out = []
+    if "knowledge_entries" in names:
+        for kind, key, payload, origin, sources in db.execute(
+                "SELECT kind, key, payload, origin, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
+                "ORDER BY recorded DESC, digest) rn FROM knowledge_entries) WHERE rn = 1 ORDER BY kind, key").fetchall():
+            p = json.loads(payload) if isinstance(payload, str) else (payload or {})
+            if _status_of_knowledge(kind, origin, p) != "aday":
+                continue
+            src = json.loads(sources) if isinstance(sources, str) else (sources or [])
+            url = next((u for u in src if str(u).startswith("http")), None)
+            engine = kind in ENGINE_KINDS or origin == "system"
+            title = p.get("title") or p.get("source")
+            rec = {"table": "knowledge_entries", "id": f"{kind}|{key}", "type": kind, "url": url, "title": title,
+                   "origin": "motor çıktısı" if engine else "dış kaynak"}
+            if kind == "research":
+                rec["numbers"] = re.findall(r"\d{3,}(?:[.,]\d+)?", str(p.get("finding") or ""))
+            rec["dedup"] = [("başlık", _lowtr(title))] if title and not engine else [
+                ("içerik", kind, hashlib.sha256(json.dumps(p, sort_keys=True, ensure_ascii=False).encode()).hexdigest())]
+            if url:
+                rec["dedup"].append(("adres", url.split("#", 1)[0]))
+            out.append(rec)
+    if "indicator_verifications" in names:
+        for metric, subject, region, period, source, value, locator in db.execute(
+                "SELECT metric, subject, region, period, min(source), min(value), min(source_record) FROM indicator_verifications "
+                "WHERE status <> 'doğrulandı' GROUP BY metric, subject, region, period, status ORDER BY ALL").fetchall():
+            out.append({"table": "indicator_verifications", "id": f"{metric}|{subject}|{region}|{period}", "type": "sayı",
+                        "url": source, "value": value, "period": period, "locator": locator, "origin": "dış kaynak",
+                        "dedup": [("sayı", metric, subject, _region(region), period, _num_key(value), None)]})
+    if "indicator_observations" in names:
+        for identity, payload in db.execute("SELECT identity, payload FROM indicator_observations ORDER BY identity").fetchall():
+            p = json.loads(payload) if isinstance(payload, str) else (payload or {})
+            out.append({"table": "indicator_observations", "id": identity, "type": "sayı", "url": p.get("source"),
+                        "value": p.get("value"), "unit": p.get("unit"), "period": p.get("period"),
+                        "locator": p.get("source_record"), "origin": "dış kaynak",
+                        "dedup": [("sayı", p.get("metric"), p.get("subject"), _region(p.get("region")), p.get("period"),
+                                   _num_key(p.get("value")), p.get("unit"))]})
+    if "cost_observations" in names:
+        for source, product, label, period, unit, region, st, item, value, locator in db.execute(
+                "SELECT source, product, label, period, unit, region, status, item, min(value), min(record) FROM cost_observations "
+                "GROUP BY source, product, label, period, unit, region, status, item ORDER BY ALL").fetchall():
+            if st == "reddedildi" or st in ("onaylı", "editör onaylı"):
+                continue
+            out.append({"table": "cost_observations", "id": f"{source}|{product}|{label}|{period}|{unit}|{region}|{item}",
+                        "type": "sayı", "url": source, "value": value, "unit": unit, "period": period, "label": label,
+                        "locator": locator, "origin": "dış kaynak",
+                        "dedup": [("maliyet", product, _lowtr(label), _lowtr(region), period, _num_key(value), unit)]})
+    if "turkey_candidates" in names:
+        for gap_id, url, title in db.execute("SELECT gap_id, url, title FROM turkey_candidates ORDER BY gap_id, url").fetchall():
+            out.append({"table": "turkey_candidates", "id": f"{gap_id}|{url}", "type": "arama sonucu", "url": url,
+                        "title": title, "origin": "dış kaynak", "dedup": [("adres", url.split("#", 1)[0])]})
+    return out
+
+
+def audit_offline(cands):
+    """Köken (ağsız): motor çıktısı bağımsız kanıt değildir, 'geçti' sayılmaz."""
+    for c in cands:
+        c["checks"] = {k: NOT_CHECKED for k in CHECKS}
+        c["checks"]["köken"] = "geçti" if c["origin"] == "dış kaynak" else "kaldı: motor çıktısı (bağımsızlık eklemez)"
+    return cands
+
+
+def audit_duplicates(cands):
+    """Mükerrerlik: aynı bilgi (aynı başlık, aynı adres ya da aynı ölçü/konu/bölge/dönem/değer/birim) bir kez sayılır.
+    Grubun temsilcisi önce dış kaynaklı, sonra erişim ve içerik denetiminden geçmiş kayıttır; ötekiler mükerrerdir.
+    Ağ denetiminden SONRA çağrılır (yoksa temsilci tablo sırasıyla seçilir)."""
+    def rank(c):
+        return (c["origin"] != "dış kaynak", not _passed(c["checks"]["erişim"]), not _passed(c["checks"]["içerik"]),
+                c["table"], c["id"])
+    seen = {}
+    for c in sorted(cands, key=rank):
+        first = next((seen[k] for k in map(tuple, c["dedup"]) if k in seen), None)
+        c["checks"]["mükerrerlik"] = "geçti" if first is None else f"kaldı: mükerrer ({first})"
+        for k in map(tuple, c["dedup"]):
+            seen.setdefault(k, f"{c['table']}:{c['id'][:80]}")
+    return cands
+
+
+def _faostat_index(raw_zip, wanted):
+    """FAOSTAT toplu dosyasından yalnız istenen (alan, ürün, öğe, yıl) değerleri."""
+    import csv
+    import io
+    import zipfile
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(raw_zip)) as z:
+        name = next(n for n in z.namelist() if n.endswith(".csv") and "All_Data" in n)
+        with z.open(name) as f:
+            for row in csv.DictReader(io.TextIOWrapper(f, encoding="latin-1")):
+                k = (row.get("Area Code"), row.get("Item Code"), row.get("Element Code"), row.get("Year"))
+                if k in wanted:
+                    out[k] = row.get("Value")
+    return out
+
+
+def _text_of(url, body, content_type=""):
+    if body[:5] == b"%PDF-" or url.lower().split("?")[0].endswith(".pdf"):
+        import shutil
+        import subprocess
+        import tempfile
+        if not shutil.which("pdftotext"):
+            return None
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+            f.write(body)
+            f.flush()
+            r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=120)
+        return r.stdout.decode("utf-8", errors="replace")
+    text = body.decode("utf-8", errors="replace")
+    if "html" in content_type.lower() or text.lstrip()[:200].lower().startswith(("<!doctype", "<html")):
+        text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
+        text = re.sub(r"(?s)<[^>]+>", " ", text)
+    return text
+
+
+def match_content(c, text, faostat=None):
+    """İçerik uyumu: kaynak gerçekten bunu söylüyor mu? Yöntem her sonuca yazılır."""
+    if c["origin"] != "dış kaynak":
+        return "uygulanmaz: motor çıktısı"
+    loc = str(c.get("locator") or "")
+    m = FAO_RE.search(loc)
+    if m and faostat is not None:
+        got = faostat.get(m.groups())
+        if got is None:
+            return "kaldı: FAOSTAT toplu dosyasında satır yok"
+        return "geçti: FAOSTAT toplu dosyasında aynı değer" if _dec(got) == _dec(c["value"]) else \
+            f"kaldı: FAOSTAT toplu dosyasında değer {got}"
+    if text is None:
+        return "denetlenemedi: metin çıkarılamadı"
+    if c["type"] == "sayı":
+        if "veriportali.tuik.gov.tr/tr/statistical-themes" in str(c.get("url")):
+            return "denetlenemedi: dinamik portal; ham tablo depoda yok (yalnız SHA ve satır atfı)"
+        if c["url"].lower().split("?")[0].endswith(".csv"):
+            import csv
+            want = _dec(c["value"])
+            rows = [r for r in csv.reader(text.splitlines()) if any(_dec(x) == want for x in r if x.strip())]
+            if not rows:
+                return "kaldı: değer kaynakta bulunamadı"
+            if c.get("period") and not any(str(c["period"]) in [x.strip() for x in r] for r in rows):
+                return "kaldı: değer var ama aynı satırda dönem yok"
+            return "geçti: CSV satırında dönem ve değer"
+        if not number_in_text(c["value"], text):
+            return "kaldı: değer kaynakta bulunamadı"
+        return "geçti: değer belgede geçiyor (etiket/satır eşleşmesi editörde)"
+    if c["type"] == "research":
+        nums = c.get("numbers") or []
+        if not nums:
+            return "denetlenemedi: bulguda sayı yok"
+        return "geçti: bulgudaki sayılar belgede" if all(number_in_text(n.replace(",", "."), text) for n in nums) else \
+            "kaldı: bulgudaki sayılar belgede bulunamadı"
+    return "geçti: başlık sayfada" if title_in_text(c.get("title"), text) else "kaldı: başlık sayfada bulunamadı"
+
+
+def _default_fetch(url, timeout=20, limit=40_000_000):
+    """(durum, gövde, içerik türü). TLS doğrulaması açık (app/tls.py)."""
+    import urllib.error
+    import urllib.request
+
+    from app import tls
+    from app.open_data import AGENT
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    try:
+        with tls.urlopen(req, timeout) as r:
+            return r.status, r.read(limit), r.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.code, b"", ""
+    except Exception as e:  # noqa: BLE001 — erişilemedi olarak sayılır
+        return None, str(e)[:200].encode(), ""
+
+
+def audit_network(cands, fetch=None, delay=1.5, cache=None, max_urls=None, workers=8, log=print):
+    """Kaynağa erişim ve içerik uyumu. robots.txt izin vermezse 'robots izin vermedi', istek başarısızsa 'erişilemedi'
+    (ikisi de geçti sayılmaz). Alan adı başına istekler arasında `delay` saniye beklenir. `cache` (JSON dosyası) adres
+    başına sonucu tutar; çalışma kesilirse kaldığı yerden sürer. `max_urls` verilirse yalnız o kadar yeni adres
+    denetlenir, kalanlar 'denetlenmedi' kalır (örneklem değil; tam liste için sınırsız çalıştırılır)."""
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from app import robots_gate
+    from app.open_data import AGENT, FAO_BULK
+    fetch = fetch or _default_fetch
+    store = json.loads(Path(cache).read_text(encoding="utf-8")) if cache and Path(cache).exists() else {}
+    lock = threading.Lock()
+
+    def robots_fetch(u):
+        code, body, _ = fetch(u)
+        if code != 200:
+            e = OSError(f"HTTP {code}")
+            e.code = code
+            raise e
+        return body
+
+    def key_url(c):
+        return FAO_BULK if FAO_RE.search(str(c.get("locator") or "")) else str(c.get("url") or "").split("#", 1)[0]
+
+    by_url = {}
+    for c in cands:
+        if c["origin"] != "dış kaynak" or not c.get("url"):
+            why = "uygulanmaz: motor çıktısı" if c["origin"] != "dış kaynak" else "kaldı: kaynak adresi yok"
+            c["checks"]["erişim"] = c["checks"]["içerik"] = why
+            continue
+        by_url.setdefault(key_url(c), []).append(c)
+    todo = [u for u in by_url if u not in store]
+    if max_urls is not None:
+        todo = todo[:max_urls]
+    hosts = {}
+    for u in todo:
+        hosts.setdefault(urllib.parse.urlsplit(u).hostname or "", []).append(u)
+    log(f"AUDIT ağ: {len(by_url)} adres, önbellekte {len(by_url) - len([u for u in by_url if u not in store])}, "
+        f"bu çalışmada {len(todo)} ({len(hosts)} alan adı)")
+
+    def one(u):
+        rules = robots_gate.rules_for(u, robots_fetch)
+        if not rules.can_fetch(AGENT, u):
+            return {"erişim": "robots izin vermedi", "reason": rules.reason}
+        code, body, ctype = fetch(u)
+        if code != 200 or not body:
+            return {"erişim": "erişilemedi", "code": code}
+        res = {"erişim": "erişildi", "code": code, "sha256": hashlib.sha256(body).hexdigest(), "content": {}}
+        group = by_url[u]
+        if u == FAO_BULK:
+            wanted = {FAO_RE.search(str(c["locator"])).groups() for c in group}
+            index = _faostat_index(body, wanted)
+            for c in group:
+                res["content"][c["id"]] = match_content(c, None, faostat=index)
+        else:
+            text = _text_of(u, body, ctype)
+            for c in group:
+                res["content"][c["id"]] = match_content(c, text)
+        return res
+
+    def host_worker(urls):
+        for i, u in enumerate(urls):
+            if i:
+                time.sleep(delay)
+            try:
+                res = one(u)
+            except Exception as e:  # noqa: BLE001 — tek adres denetimi durdurmaz
+                res = {"erişim": "erişilemedi", "code": None, "error": str(e)[:160]}
+            res["checked"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            with lock:
+                store[u] = res
+                if cache and len(store) % 50 == 0:
+                    Path(cache).write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        list(ex.map(host_worker, hosts.values()))
+    if cache:
+        Path(cache).write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
+    for u, group in by_url.items():
+        res = store.get(u)
+        for c in group:
+            if not res:
+                continue
+            c["checks"]["erişim"] = "geçti" if res["erişim"] == "erişildi" else f"kaldı: {res['erişim']}"
+            c["checks"]["içerik"] = (res.get("content", {}).get(c["id"]) or "denetlenmedi: önbellekte sonuç yok") \
+                if res["erişim"] == "erişildi" else "denetlenemedi: kaynağa erişilemedi"
+    return cands
+
+
+def _passed(v):
+    return str(v).startswith("geçti")
+
+
+def audit_summary(cands):
+    """Geçen, kalan ve kalma nedenleri. Bir kayıt dört denetimin hepsinden geçerse 'geçti' sayılır;
+    'denetlenmedi' ve 'denetlenemedi' geçti sayılmaz."""
+    by_check = {k: {} for k in CHECKS}
+    by_table, first_fail = {}, {}
+    passed = 0
+    for c in cands:
+        ok = all(_passed(c["checks"][k]) for k in CHECKS)
+        passed += ok
+        t = by_table.setdefault(c["table"], {"toplam": 0, "geçti": 0})
+        t["toplam"] += 1
+        t["geçti"] += ok
+        for k in CHECKS:
+            label = re.sub(r"\s*\(.*\)$", "", str(c["checks"][k])) if str(c["checks"][k]).startswith("kaldı: mükerrer") \
+                else str(c["checks"][k])
+            by_check[k][label] = by_check[k].get(label, 0) + 1
+        if not ok:
+            k = next(k for k in CHECKS if not _passed(c["checks"][k]))
+            reason = f"{k}: " + re.sub(r"\s*\(.*\)$", "", str(c["checks"][k]))
+            first_fail[reason] = first_fail.get(reason, 0) + 1
+    return {"toplam": len(cands), "geçti": passed, "kaldı": len(cands) - passed,
+            "ilk_kalma_nedeni": dict(sorted(first_fail.items(), key=lambda x: -x[1])),
+            "denetim_bazında": {k: dict(sorted(v.items(), key=lambda x: -x[1])) for k, v in by_check.items()},
+            "tablo_bazında": by_table}
+
+
+def strict_g3(db):
+    """Katı G3 (#204, app/cause_evidence.assess ile aynı kural): aynı ölçünün en az iki bağımsız K1'i; verinin kendi
+    kökeni (Türkiye için TÜİK), öngörü ve haber sayılmaz. Çapraz doğrulama kayıtlarına uygulanır."""
+    out = {"doğrulandı (A2, eski kural)": 0, "katı G3": 0, "K1 kökeni tek kalan": 0, "köken dağılımı": {}}
+    if "cross_verifications" not in _tables(db):
+        return out
+    for st, origins, region in db.execute("SELECT status, origins, region FROM cross_verifications").fetchall():
+        if st != "doğrulandı":
+            continue
+        o = json.loads(origins) if isinstance(origins, str) else (origins or [])
+        out["doğrulandı (A2, eski kural)"] += 1
+        own = "TÜİK" if _lowtr(region) in ("türkiye", "turkey") else None  # verinin kendi kökeni
+        k1 = {x for x in o if x != own and "öngörü" not in x.lower()}
+        out["katı G3" if len(k1) >= 2 else "K1 kökeni tek kalan"] += 1
+        key = " + ".join(sorted(o))
+        out["köken dağılımı"][key] = out["köken dağılımı"].get(key, 0) + 1
+    return out
+
+
+def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=None, log=print):
+    import duckdb
+    db = duckdb.connect(str(archive), read_only=True)
+    measured = measure(db)
+    cands = audit_offline(candidates(db))
+    expected = measured["status_counts"]["aday"]
+    if len(cands) != expected:
+        raise SystemExit(f"AUDIT aday listesi {len(cands)} ≠ rapordaki aday {expected}; kural uyuşmuyor")
+    if network:
+        audit_network(cands, fetch=fetch, cache=cache, max_urls=max_urls, delay=delay, log=log)
+    audit_duplicates(cands)
+    rep = {"archive": str(archive), "archive_sha256": hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
+           "status_counts": measured["status_counts"], "network": network, "summary": audit_summary(cands),
+           "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"]}
+    db.close()
+    return rep, cands
+
+
+def render_audit(rep):
+    s = rep["summary"]
+    lines = [f"Aday kayıt denetimi (madde 10) — arşiv SHA-256 {rep['archive_sha256'][:12]}…, ağ denetimi: "
+             f"{'evet' if rep['network'] else 'hayır'}", "",
+             f"Toplam aday {s['toplam']} | geçti {s['geçti']} | kaldı {s['kaldı']}", "", "İlk kalma nedeni:"]
+    lines += [f"- {k}: {v}" for k, v in s["ilk_kalma_nedeni"].items()]
+    for k, v in s["denetim_bazında"].items():
+        lines += ["", f"{k}:"] + [f"- {a}: {b}" for a, b in v.items()]
+    lines += ["", "Tablo bazında (toplam / geçti):"] + [f"- {t}: {v['toplam']} / {v['geçti']}" for t, v in s["tablo_bazında"].items()]
+    g = rep["strict_g3"]
+    lines += ["", f"Katı G3 (çapraz doğrulama): eski kuralla doğrulandı {g['doğrulandı (A2, eski kural)']}, katı G3 {g['katı G3']}, "
+              f"K1 kökeni tek kalan {g['K1 kökeni tek kalan']}; köken dağılımı {g['köken dağılımı']}"]
+    return "\n".join(lines) + "\n"
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -437,7 +846,27 @@ def main():
     r.add_argument("--archive", required=True)
     r.add_argument("--out")
     r.add_argument("--markdown")
+    au = sub.add_parser("audit", help="madde 10: aday kayıtların dört yönlü denetimi (hazineye yazmaz)")
+    au.add_argument("--archive", required=True, help="arşivin KOPYASI (salt okunur açılır)")
+    au.add_argument("--network", action="store_true", help="kaynağa erişim + içerik uyumu (robots.txt, yavaş istek)")
+    au.add_argument("--cache", help="adres başına ağ sonucu (JSON); kaldığı yerden sürer")
+    au.add_argument("--max-urls", type=int, help="bu çalışmada en çok bu kadar yeni adres (kalan 'denetlenmedi')")
+    au.add_argument("--delay", type=float, default=1.5, help="alan adı başına istekler arası saniye")
+    au.add_argument("--out", help="özet JSON")
+    au.add_argument("--records", help="kayıt bazında sonuç (JSON Lines)")
+    au.add_argument("--markdown")
     a = ap.parse_args()
+    if a.cmd == "audit":
+        rep, cands = audit(a.archive, network=a.network, cache=a.cache, max_urls=a.max_urls, delay=a.delay)
+        if a.out:
+            Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+        if a.records:
+            Path(a.records).write_text("".join(json.dumps({k: c[k] for k in ("table", "id", "url", "origin", "checks")},
+                                                          ensure_ascii=False) + "\n" for c in cands), encoding="utf-8")
+        if a.markdown:
+            Path(a.markdown).write_text(render_audit(rep), encoding="utf-8")
+        print("AUDIT " + json.dumps({k: rep["summary"][k] for k in ("toplam", "geçti", "kaldı")}, ensure_ascii=False))
+        return
     if not Path(a.archive).exists():
         print("TARGET_PROGRESS hazine yok; ölçüm yapılmadı")
         return
