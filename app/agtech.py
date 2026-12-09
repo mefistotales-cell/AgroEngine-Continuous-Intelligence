@@ -9,12 +9,17 @@ from pathlib import Path
 
 from app import economics, knowledge, research_network
 from app.agtech_discovery import ROOT, save
+from app.agtech_records import UNKNOWN, load_config, pilot_records
 from app.comparison.gaps import valid_source
 
 DATA = ROOT / "datasets/agtech"
-WEIGHTS = dict(
-    ekonomi=25, uyum=20, kanit=15, olgunluk=10, cevre=10, erisim=10, yerli=5, bakim=5
-)
+WEIGHTS = load_config()["weights"]
+CLAIM_CLASSES = ("üretici beyanı", "bağımsız saha sonucu", "model varsayımı")
+SCALES = ("küçük", "orta", "büyük")
+SCENARIOS = ("kötümser", "temel", "iyimser")
+PHYSICAL = ("labor_saving", "water_saving", "energy_saving", "production_cost_change")
+IRRIGATION = {1, 2, 8, 17}
+ANIMAL = {13, 14, 15}
 PRODUCT = {
     1: "lemon",
     3: "maize",
@@ -64,6 +69,11 @@ def score(criteria):
 
 def scenario(case):
     # Yıllık girdiler aynı işletmenin toplamı ve aynı fiyat yılı olmalı.
+    claim = case.get("claim_class")
+    if claim not in CLAIM_CLASSES:
+        raise ValueError(
+            "Talep sınıfı üretici beyanı, bağımsız saha sonucu veya model varsayımı olmalı"
+        )
     if (
         not case.get("price_year")
         or not case.get("scope_source")
@@ -90,7 +100,45 @@ def scenario(case):
         res.update(financing(case))
     if any(k in case["params"] for k in ("unit_contribution", "annual_fixed_cost")):
         res["break_even_size"] = break_even(case, v)
+    res["claim_class"] = claim
+    res["yatirim_tavsiyesi"] = "verilmez"
+    for name in PHYSICAL:
+        item = economics.param(case, name, False)
+        if item:
+            res[name] = item["value"]
+            res[name + "_kind"] = item["kind"]
+        else:
+            res[name] = UNKNOWN
     return res
+
+
+def matrix(cases):
+    """Üç ölçek ve üç senaryo. Sınıflar birbirine eklenmez."""
+    if len(cases) != 9:
+        raise ValueError("3 ölçek ve 3 senaryo gerekir")
+    expected = {(scale, name) for scale in SCALES for name in SCENARIOS}
+    got = {(case.get("scale"), case.get("scenario")) for case in cases}
+    if got != expected:
+        raise ValueError("Ölçek küçük, orta, büyük ve senaryo kötümser, temel, iyimser olmalı")
+    rows = [scenario(case) for case in cases]
+    classes = sorted({case["claim_class"] for case in cases})
+    return {
+        "rows": rows,
+        "claim_classes": classes,
+        "karisik_talep": len(classes) > 1,
+        "yatirim_tavsiyesi": "verilmez",
+        "not": "Üretici beyanı ile bağımsız saha sonucu aynı toplamda birleştirilmez.",
+    }
+
+
+def blend(rows):
+    """Yalnız aynı bağımsız saha sınıfının NBD listesi. Tavsiye üretilmez."""
+    classes = {row["claim_class"] for row in rows}
+    if len(classes) != 1:
+        raise ValueError("Farklı talep sınıflarının NBD'si toplanamaz")
+    if classes != {"bağımsız saha sonucu"}:
+        raise ValueError("Yalnız bağımsız saha sonuçları birlikte okunur")
+    return {"npv": [row["npv"] for row in rows], "yatirim_tavsiyesi": "verilmez"}
 
 
 def financing(case):
@@ -141,6 +189,17 @@ def province_matrix():
         key = (r["province"], r["product"])
         if r["value"] and float(r["value"]) > 0:
             crops[key] = max(int(r["year"]), crops.get(key, 0))
+    et0 = {}
+    for row in rows("iklim/agera5_et0_il_yillik.csv.gz"):
+        if (
+            row["gosterge"] != "et0_toplam_mm"
+            or row["yontem"] != "il_ortalamasi"
+            or row["ay"]
+            or not row["deger"]
+        ):
+            continue
+        if row["il"] not in et0 or row["yil"] > et0[row["il"]]["yil"]:
+            et0[row["il"]] = row
     research = pilots()
     for il in json.loads((ROOT / "config/il_merkezleri.json").read_text())["iller"]:
         name = il["ad"]
@@ -148,6 +207,12 @@ def province_matrix():
         for p in research:
             product = PRODUCT.get(p["id"])
             year = crops.get((name, product))
+            animal = p["id"] in ANIMAL
+            if animal:
+                yeter = "kısmi" if climate else "yetersiz"
+            else:
+                yeter = "kısmi" if year and climate else "yetersiz"
+            evap = et0.get(name, {}) if p["id"] in IRRIGATION else {}
             yield {
                 "pilot": p["id"],
                 "il": name,
@@ -156,6 +221,12 @@ def province_matrix():
                 "son_pozitif_uretim_yili": year,
                 "iklim_yili": climate.get("yil"),
                 "yagis_mm": climate.get("yagis_toplam_mm"),
+                "tmean_ort_c": climate.get("tmean_ort_c"),
+                "iklim_notu": "AgERA5 model türevi; uygunluk kararı değildir"
+                if climate
+                else "iklim kaydı yok",
+                "et0_yili": evap.get("yil"),
+                "et0_mm": evap.get("deger"),
                 "temmuz_THI_yili": thi.get(name, {}).get("yil")
                 if p["id"] == 15
                 else None,
@@ -163,7 +234,23 @@ def province_matrix():
                 if p["id"] == 15
                 else None,
                 "toprak_verisi": name in soil,
+                "toprak_notu": "SoilGrids model tahmini var"
+                if name in soil
+                else UNKNOWN,
                 "tarihsel_sulama_2001": name in water,
+                "su_mevcudiyeti": UNKNOWN,
+                "hayvan_varligi": UNKNOWN if animal else "bitkisel pilot",
+                "kucuk_uretici": UNKNOWN,
+                "kooperatif": "protokol önerisi" if p["id"] == 16 else UNKNOWN,
+                "yerli_uretim": UNKNOWN,
+                "ithal_bagimliligi": UNKNOWN,
+                "mevcut_ekipman": UNKNOWN,
+                "servis_egitim": UNKNOWN,
+                "mevzuat": UNKNOWN,
+                "olcek_finans": UNKNOWN,
+                "basarisizlik": p["risk"],
+                "veri_yeterliligi": yeter,
+                "uygunluk": "ön eleme" if yeter == "kısmi" else "veri yetersiz",
                 "on_eleme": "ürün ve iklim kaydı eşleşti"
                 if year and climate
                 else "yerel veri gerekli",
@@ -173,25 +260,21 @@ def province_matrix():
 
 
 def cards():
-    for p in pilots():
-        payload = dict.fromkeys(BASE_FIELDS)
-        payload.update(
-            name=p["name"],
-            problem=p["name"],
-            description=p["finding"],
-            countries=["araştırma kaynağından doğrulanmalı"],
-            stage="TRL bilinmiyor",
-            use=p["design"],
-            turkey_fit=p["region"] + " — pilot önerisi",
-            uncertainties=p["risk"],
-            research_date="2026-12-09",
-            evidence="kaynaklı ön inceleme",
-            economic_method=p["economy"],
-            kpi=p["kpi"],
-            sources=[p["source"]],
-        )
+    for rec in pilot_records():
+        stage = "TRL bilinmiyor" if rec["trl"] == UNKNOWN else f"TRL {rec['trl']}"
+        payload = {
+            "name": rec["name"],
+            "description": rec["problem"],
+            "countries": [rec["country"]],
+            "stage": stage,
+            "record": rec,
+        }
         yield knowledge.entry(
-            "technology", f"agtech-pilot-{p['id']:02}", payload, [p["source"]], "agtech"
+            "technology",
+            f"agtech-pilot-{rec['pilot_id']:02}",
+            payload,
+            rec["sources"],
+            "agtech",
         )
 
 
@@ -228,6 +311,9 @@ def report(out, day, database=None):
         out / "kesif_plani.json",
         {"router": plan, "languages": queries, "publish_enabled": False},
     )
+    from app.agtech_records import counts
+
+    save(out / "sayim.json", counts())
 
 
 if __name__ == "__main__":

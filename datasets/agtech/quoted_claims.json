@@ -1,0 +1,50 @@
+[
+  {
+    "id": "konya-pv-nbd-10da",
+    "pilot": 8,
+    "statement": "El kitabı, Konya çalışmasının şebeke bağlantılı 45 m basma yüksekliğinde 10 da için proje NBD'sini -2697 USD olarak aktarır. Binlik ayraç böyle okundu.",
+    "value": -2697,
+    "unit": "USD",
+    "scope": "10 da, 45 m, şebeke bağlantılı, çalışmanın kendi modeli",
+    "origin": "model",
+    "source": "https://www.mdpi.com/2071-1050/18/10/4786",
+    "reverified": false,
+    "counts_as_measurement": false
+  },
+  {
+    "id": "konya-pv-nbd-50da",
+    "pilot": 8,
+    "statement": "El kitabı, aynı modelde 50 da için proje NBD'sini 3551 USD olarak aktarır.",
+    "value": 3551,
+    "unit": "USD",
+    "scope": "50 da, 45 m, şebeke bağlantılı, çalışmanın kendi modeli",
+    "origin": "model",
+    "source": "https://www.mdpi.com/2071-1050/18/10/4786",
+    "reverified": false,
+    "counts_as_measurement": false
+  },
+  {
+    "id": "zeytin-budama-toplama",
+    "pilot": 11,
+    "statement": "El kitabı, İspanya proje denemesinde belirli bir makinede budama artığı toplama maliyetini 16,30 EUR/t olarak aktarır. Türkiye teslim maliyeti değildir.",
+    "value": 16.3,
+    "unit": "EUR/t",
+    "scope": "adı geçen makine ve deneme",
+    "origin": "bildirilen",
+    "source": "https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/olive-pruning-harvesting-background-and-conclusions-after-testing_en",
+    "reverified": false,
+    "counts_as_measurement": false
+  },
+  {
+    "id": "open-irr-donanim",
+    "pilot": 17,
+    "statement": "El kitabı Open_Irr donanım bedelini 2023 için yaklaşık 250 USD diye aktarır. Yaklaşık değer tam sayı olarak işlenmedi.",
+    "value": null,
+    "unit": "USD",
+    "scope": "2023 tasarım metni, Türkiye teklifi değil",
+    "origin": "bildirilen",
+    "source": "https://doi.org/10.1016/j.ohx.2023.e00458",
+    "reverified": false,
+    "counts_as_measurement": false
+  }
+]

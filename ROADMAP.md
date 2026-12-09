@@ -54,3 +54,16 @@ Sıçrama gruplarının kaynaklı açıklaması. Bağlayıcı kararlar `docs/NED
 | N5 | Aday kaynak ve alıntı | yok |
 | N6 | neden-incelemesi raporu | yok |
 | N7 | Sonraki partiler | yok |
+
+# Tarımsal teknoloji katmanı (9 Aralık 2026)
+
+Karar destek katmanı. Hedefler gerekçesiz tamamlanmış sayılmaz. Ayrıntı ve sayım `docs/agtech/BRIEF_KARSILASTIRMA.md`.
+
+| Parça | Durum |
+|---|---|
+| 35 alan listesi ve kayıt şeması | var; 20 protokol kaydı, ölçülmüş ekonomi alanı 0 |
+| TRL ve 100 puan | kural var; bilinen TRL 0, tam puanlı kayıt 0 |
+| Ekonomi matrisi | NBD, İVO, geri ödeme, başabaş ve 3x3 iskelet var; bağımsız saha sonucu yok |
+| 81 il ön eleme | 1620 satır; uygunluk hükmü yok, eksik boyutlar bilinmiyor |
+| 20 pilot ve 10 proje fişi | protokol var; bütçe ve hibe uygunluğu bilinmiyor |
+| 300 kaynak, 500 doğrulanmış konu, 1000 teknoloji kaydı | tutmadı |

@@ -7,8 +7,9 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-from app.agtech import BASE_FIELDS, DATA, csvout, pilots
+from app.agtech import DATA, csvout, pilots
 from app.agtech_discovery import save
+from app.agtech_watch import period_report
 
 # Başlık düzeyinde tutucu aday elemesi. Editörün yöntem ve bulgu incelemesi ayrıca yapılır.
 PATTERNS = [
@@ -35,33 +36,52 @@ PATTERNS = [
 ]
 
 
-def shortlist(records, asof):
+def _eligible(work, asof):
+    title = " ".join(work["title"].split())
+    norm = re.sub(r"\W+", " ", title.casefold()).strip()
+    if (
+        not 10 <= len(title) <= 280
+        or work["work_type"] not in ("article", "review")
+        or not work["publication_date"]
+        or work["publication_date"] > asof
+        or re.search(
+            r"^(review for|retraction|correction|erratum|corrigendum|retracted)",
+            norm,
+        )
+        or not work.get("venue_id")
+    ):
+        return None
+    ids = [i for i in work["pilot_ids"] if re.search(PATTERNS[i - 1], title, re.I)]
+    if not ids:
+        return None
+    return title, norm, ids
+
+
+def review_queue(records, asof):
     seen = set()
-    for w in records:
-        title = " ".join(w["title"].split())
-        norm = re.sub(r"\W+", " ", title.casefold()).strip()
-        if (
-            not 10 <= len(title) <= 280
-            or w["work_type"] not in ("article", "review")
-            or not w["publication_date"]
-            or w["publication_date"] > asof
-            or re.search(
-                r"^(review for|retraction|correction|erratum|corrigendum|retracted)",
-                norm,
-            )
-            or not w.get("venue_id")
-            or norm in seen
-        ):
+    items = []
+    dropped_title = 0
+    for work in records:
+        parsed = _eligible(work, asof)
+        if not parsed:
             continue
-        ids = [i for i in w["pilot_ids"] if re.search(PATTERNS[i - 1], title, re.I)]
-        if ids:
-            seen.add(norm)
-            yield {**w, "title": title, "pilot_ids": ids}
+        title, norm, ids = parsed
+        if norm in seen:
+            dropped_title += 1
+            continue
+        seen.add(norm)
+        items.append({**work, "title": title, "pilot_ids": ids})
+    return {"items": items, "dropped_title": dropped_title}
+
+
+def shortlist(records, asof):
+    return iter(review_queue(records, asof)["items"])
 
 
 def build(snapshot, out, day):
     data = json.loads(snapshot.read_text())
-    src = list(shortlist(data["records"], day))
+    reviewed = review_queue(data["records"], day)
+    src = reviewed["items"]
     out.mkdir(parents=True, exist_ok=True)
     cases = {p["id"]: p for p in pilots()}
     # Aynı kümede çok kayıt olsa bile küçük konu kümeleri ilk sayfalarda görünür.
@@ -104,6 +124,16 @@ def build(snapshot, out, day):
                     Counter(i for w in recent for i in w["pilot_ids"])
                 ),
                 "review_queue": recent,
+                "izleme": period_report(
+                    start,
+                    day,
+                    label,
+                    recent,
+                    [],
+                    [],
+                    [],
+                    {"calisma_basligi": reviewed["dropped_title"]},
+                ),
             },
         )
     return len(ordered)

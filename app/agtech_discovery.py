@@ -65,11 +65,14 @@ def save(path, data):
     os.replace(tmp.name, path)
 
 
-def discover(out, limit=100, since=None):
+def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
     if not 1 <= limit <= 100:
         raise ValueError("limit 1–100")
+    terms = list(QUERIES if terms is None else terms)
+    if not terms:
+        raise ValueError("sorgu yok")
     results, errors = {}, []
-    for index, term in enumerate(QUERIES, 1):
+    for index, term in enumerate(terms, 1):
         params = {
             "filter": "title.search:" + term,
             "per_page": limit,
@@ -120,7 +123,8 @@ def discover(out, limit=100, since=None):
                     pilot_ids=[],
                 )
             results[key]["pilot_ids"].append(index)
-        time.sleep(1)
+        if pause:
+            time.sleep(pause)
     save(
         out,
         {

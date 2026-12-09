@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 from app.agtech import DATA, pilots, scenario, csvout
 from app.agtech_discovery import save
+from app.agtech_records import format_questions, decision_sheet
 
 SOLAR = "https://www.mdpi.com/2071-1050/18/10/4786"
 OPEN_IRR = "https://doi.org/10.1016/j.ohx.2023.e00458"
@@ -38,6 +39,7 @@ def solar_cases():
                 unit="da",
                 price_year=2026,
                 currency="USD",
+                claim_class="model varsayımı",
                 scope_source=SOLAR,
                 assumptions="Tasarım örneği: 10 da/kWp ve %60 öz tüketim paket varsayımıdır. "
                 "Yalnız PV, mevcut pompa, satış geliri sıfır. Arazi, bağlantı ve kredi kapsam dışı. "
@@ -115,7 +117,7 @@ Saha gözleminde seçilim etkisini, modellemede varsayım duyarlılığını ve 
         lines.extend(
             [
                 f"## {pr['id']}. {pr['name']}",
-                f"**Bölge ve problem** · {pr['region']} — {pr['problem']}",
+                f"**Bölge ve problem** · {pr['region']}. {pr['problem']}",
                 pr["design"],
                 f"**Teknik ihtiyaç ve bütçe** · {pr['bom']}. {pr['budget_method']}",
                 f"**Ekonomik fayda** · {pr['economic_benefit']}",
@@ -124,6 +126,7 @@ Saha gözleminde seçilim etkisini, modellemede varsayım duyarlılığını ve 
                 f"**Başarı ölçütü** · {pr['success']}",
                 f"**İncelenecek program** · {pr['funding_review']}. Uygunluk henüz doğrulanmadı.",
                 pr["source"],
+                format_questions(decision_sheet(pr)),
             ]
         )
     (out / "10_PROJE.md").write_text("\n\n".join(lines) + "\n")
