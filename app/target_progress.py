@@ -27,6 +27,10 @@ def _tables(db):
     return {r[0] for r in db.execute("SHOW TABLES").fetchall()}
 
 
+def _columns(db, table):
+    return {r[0] for r in db.execute("DESCRIBE " + table).fetchall()}
+
+
 def _status_of_knowledge(kind, origin, payload):
     # Editör onayı yalnızca editörden gelen kayıttır. Sistem her öneri kartı için "öneri" durumunda bir
     # recommendation_outcome kaydı yazar; bu bir öneridir, onay değildir (8 Aralık ilk ölçümde 98 sanıldı).
@@ -337,7 +341,7 @@ def report(db, targets=None, today=None, previous=None, archive=None):
                                                                "active_sources", "cost_products") if isinstance(pm.get(k), (int, float))}
     return {"day": today.isoformat(), "status_counts": measured["status_counts"], "by_table": measured["by_table"],
             "metrics": measured["metrics"], "targets": rows, "growth_7d": growth,
-            "not_measured": targets["not_measured"],
+            "not_measured": targets["not_measured"], "approval_pace": editor_approval_pace(db, today),
             "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
             "publish_enabled": False}
 
@@ -427,6 +431,8 @@ def render(rep):
         lines.append(f"| {r['name']} | {r['value'] if r['value'] is not None else '—'} | {r.get('target', '—')} ({r.get('due', '—')}) | "
                      f"{r.get('expected_by_now', '—')} | {r['status']} |")
     lines += ["", "Ölçülmeyen hedefler:"] + [f"- {n['name']}: {n['reason']}" for n in rep["not_measured"]]
+    if rep.get("approval_pace"):
+        lines += [""] + render_pace(rep["approval_pace"])
     return "\n".join(lines) + "\n"
 
 
@@ -550,6 +556,8 @@ def candidates(db):
                         "locator": locator, "origin": "dış kaynak", "region": region, "subject": product, "item": item,
                         "institution": db.execute("SELECT min(institution) FROM cost_observations WHERE source = ?",
                                                   [source]).fetchone()[0],
+                        "method": (db.execute("SELECT min(method) FROM cost_observations WHERE source = ?", [source]).fetchone()[0]
+                                   if "method" in _columns(db, "cost_observations") else None),
                         "dedup": [("maliyet", product, _lowtr(label), _lowtr(region), period, _num_key(value), unit)]})
     if "turkey_candidates" in names:
         for gap_id, url, title in db.execute("SELECT gap_id, url, title FROM turkey_candidates ORDER BY gap_id, url").fetchall():
@@ -825,6 +833,15 @@ COST_WORDS = ("maliyet", "masraf", "cost")
 OFFICIAL_TABLES = ROOT / "config" / "official_tables.json"
 
 
+def primary_document(c):
+    """Maliyet kaydı birincil belgeden mi? Kaydın kendi yöntem alanı 'resmî değil' ya da 'haber aktarımı' diyorsa
+    birincil belge değildir (ör. Bloomberg HT haberinde aktarılan Adana Çiftçiler Birliği hesabı)."""
+    m = _lowtr(c.get("method"))
+    if "resmî değil" in m or "haber aktarımı" in m or "resmi değil" in m:
+        return False, "yöntem alanı: birlik/oda hesabı, resmî değil / haber aktarımı"
+    return True, ""
+
+
 def turkey_scope(c):
     """Kaydın coğrafi kapsamı: 'Türkiye', 'dünya' ya da 'belirlenmedi'. Yalnız kayıtta YAZILI alanlara bakılır."""
     region = _lowtr(c.get("region"))
@@ -835,6 +852,9 @@ def turkey_scope(c):
     if region and region not in ("belirtilmedi", "makaledeki bölge"):
         return "dünya", f"bölge alanı: {c.get('region')}"
     if c.get("table") == "cost_observations":
+        if not primary_document(c)[0]:
+            return "Türkiye" if "bloomberght" in str(c.get("url")) and "Adana" in str(c.get("region")) else "belirlenmedi", \
+                "birincil belge değil"
         if "ulusalsutkonseyi" in str(c.get("url")) or TR_PROVINCE_IN_LABEL.search(str(c.get("label") or "")):
             # USK Türkiye ulusal süt konseyidir; etiketinde bölge adı (MARMARA, TÜRKİYE ORTALAMASI...) yazıyor
             return "Türkiye", "etiket/kurum (USK ya da bölge adı)"
@@ -899,7 +919,7 @@ def counting(cands):
     - dünya karşılaştırması: Türkiye dışı sayısal kayıt (sayılmaz, ayrı);
     - kapsam belirlenmedi / sayısal değil: sayılmaz, ayrı."""
     out = {"sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)": 0, "sinyal (haber/arama sonucu)": 0,
-           "dünya karşılaştırması": 0, "kapsam belirlenmedi": 0, "sayısal değil (künye vb.)": 0,
+           "dünya karşılaştırması": 0, "kapsam belirlenmedi": 0, "birincil belge değil (haber aktarımı; sayılmaz)": 0, "sayısal değil (künye vb.)": 0,
            "dört denetimi geçmeyen": 0}
     chains, detail = {}, {}
     for c in cands:
@@ -911,7 +931,9 @@ def counting(cands):
         elif c.get("type") in SIGNAL_TYPES:
             c["sayım_sınıfı"] = "sinyal (haber/arama sonucu)"
         elif c["table"] in NUMERIC_TABLES or c.get("type") == "research":
-            if scope == "Türkiye":
+            if c["table"] == "cost_observations" and not primary_document(c)[0]:
+                c["sayım_sınıfı"] = "birincil belge değil (haber aktarımı; sayılmaz)"
+            elif scope == "Türkiye":
                 c["sayım_sınıfı"] = "sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"
                 c["turkiye_sorununa_katki"] = problem_chain(c)
                 chains[c["turkiye_sorununa_katki"]] = chains.get(c["turkiye_sorununa_katki"], 0) + 1
@@ -1007,7 +1029,8 @@ def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=No
            "counting": counting(cands), "gaps": gap_entries(cands),
            "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"],
            "frost_k2": {"editör kabulü (#205 k2-kabul)": len(k2_ok), "ret": len(k2_no), "kararlar": k2_ok,
-                        "okundu": frost_comments is not None}}
+                        "okundu": frost_comments is not None},
+           "approval_pace": editor_approval_pace(db, frost_k2=len(k2_ok) if frost_comments is not None else None)}
     db.close()
     return rep, cands
 
@@ -1033,12 +1056,93 @@ def render_audit(rep):
     lines += ["", f"300 hedefi (bağımsız doğrulama, katı G3): {g['katı G3']}",
               f"700 hedefi: bugün editör onaylı {rep['editor_approved']}; don K2 editör kabulü (#205, ayrı satır): "
               + (str(f.get('editör kabulü (#205 k2-kabul)')) if f.get("okundu") else "okunmadı")]
+    if rep.get("approval_pace"):
+        lines += [""] + render_pace(rep["approval_pace"])
     gaps = rep.get("gaps") or []
     lines += ["", f"Bilgi Eksiklikleri Atlası tohumu (robots.txt izin vermedi; aşılmaz): {sum(x['kayıt'] for x in gaps)} kayıt, "
               f"{len(gaps)} alan adı"]
     lines += [f"- {x['alan_adı']}: {x['kayıt']} kayıt, {x['adres']} adres; neden: {x['robots_nedeni']}; yol: {x['izlenecek_yol']}"
               for x in gaps]
     return "\n".join(lines) + "\n"
+
+def editor_approval_pace(db, today=None, target=700, due=date(2027, 1, 7), frost_k2=None):
+    """'Bu hafta editörün onayladığı kayıt sayısı' ve 700 hedefi için gereken haftalık hız (editör isteği, 9 Aralık 2026).
+
+    Ana sayı, hedef raporundaki 'editör onaylı' tanımıyla aynıdır (measure → status_counts['editör onaylı']):
+    - bilgi kayıtları: origin = 'editor' (editor_correction, recommendation_outcome) ya da review_status onaylı;
+    - örneklem denetimi: audit_results, source_table = 'comparisons', verdict = 'doğru'.
+    Aynı eksik için hem editor_correction hem recommendation_outcome varsa tek kayıt sayılır (anahtar aynı).
+    Ayrı satırlar (ana sayıya eklenmez):
+    - örneklem denetiminde bilgi kaydı 'doğru': künye doğruluğudur, bulgu onayı sayılmaz (mevcut kural);
+    - #170 editör kararları (decisions, 'doğru'): A1 sıçrama incelemesi.
+    Don K2 (#205) yalnız editörün k2-kabul kararıyla, ayrı satır. Geçmiş uydurulmaz: verinin kapsadığı gün yazılır."""
+    today = today or datetime.now(timezone.utc).date()
+    names = _tables(db)
+    since = today - timedelta(days=7)
+    counted, side = {}, {"örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz)": {},
+                         "#170 editör kararları (A1 incelemesi; sayılmaz)": {}}
+
+    def add(store, key, d):
+        if d is None:
+            return
+        d = d.date() if isinstance(d, datetime) else d
+        if key not in store or d < store[key]:
+            store[key] = d
+
+    if "knowledge_entries" in names:
+        rows = db.execute("SELECT kind, key, payload, origin, recorded FROM knowledge_entries ORDER BY recorded").fetchall()
+        for kind, key, payload, origin, rec in rows:
+            p = json.loads(payload) if isinstance(payload, str) else (payload or {})
+            if _status_of_knowledge(kind, origin, p) == "editör onaylı":
+                add(counted, f"k|{key.removeprefix('draft-')}", rec)
+    if "audit_results" in names:
+        for table, key, rec in db.execute("SELECT source_table, item_key, recorded_at FROM audit_results "
+                                          "WHERE verdict = 'doğru'").fetchall():
+            if table == "comparisons":
+                add(counted, f"cmp|{key.split('|')[0]}", rec)
+            else:
+                add(side["örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz)"], f"a|{table}|{key}", rec)
+    if "decisions" in names:
+        for key, rec in db.execute("SELECT key, decided_at FROM decisions WHERE verdict = 'doğru'").fetchall():
+            add(side["#170 editör kararları (A1 incelemesi; sayılmaz)"], f"d|{key}", rec)
+    week = sum(since < d <= today for d in counted.values())
+    first = min(counted.values()) if counted else None
+    days_of_data = (today - first).days + 1 if first else 0
+    approved_total = measure(db, today)["status_counts"].get("editör onaylı", 0)
+    days_left = (due - today).days
+    needed = round(max(0, target - approved_total) / (days_left / 7), 1) if days_left > 0 else None
+    measured = week if days_of_data >= 7 else None
+    out = {"bugün": today.isoformat(), "son 7 günde editör onayı (700 tanımı, tekil)": week,
+           "toplam (700 tanımı, tekil, tüm zamanlar)": len(counted),
+           "ayrı satırlar (tüm zamanlar)": {k: len(v) for k, v in side.items()},
+           "veri başlangıcı": first.isoformat() if first else None, "verinin kapsadığı gün": days_of_data,
+           "bugün editör onaylı (status_counts)": approved_total, "hedef": target, "hedef tarihi": due.isoformat(),
+           "kalan gün": days_left, "gereken haftalık hız": needed, "ölçülen haftalık hız (son 7 gün)": measured}
+    if days_of_data < 7:
+        out["uyarı"] = (f"veri yalnız {days_of_data} günü kapsıyor (ilk kayıt {out['veri başlangıcı']}); haftalık hız "
+                        f"ölçülmedi" + (f"; son 7 gün sayısı {week}, gereken {needed}" if needed is not None else ""))
+    elif needed is not None and measured < needed:
+        out["uyarı"] = f"ERKEN UYARI: ölçülen haftalık hız {measured} < gereken {needed}; 700 hedefi bu hızla tutmaz"
+    else:
+        out["uyarı"] = "ölçülen hız gereken hızın altında değil"
+    if frost_k2 is not None:
+        out["don K2 editör kabulü (#205, ayrı satır)"] = frost_k2
+    return out
+
+
+def render_pace(p):
+    lines = [f"**Onay hızı (700 hedefi, {p['hedef tarihi']}):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, "
+             f"700 tanımı, tekil): {p['son 7 günde editör onayı (700 tanımı, tekil)']}",
+             "- ayrı satırlar (tüm zamanlar, ana sayıya eklenmez): " + ", ".join(
+                 f"{k} {v}" for k, v in p["ayrı satırlar (tüm zamanlar)"].items()),
+             f"- bugün editör onaylı: {p['bugün editör onaylı (status_counts)']}; kalan: "
+             f"{max(0, p['hedef'] - p['bugün editör onaylı (status_counts)'])}; kalan gün: {p['kalan gün']}; gereken haftalık "
+             f"hız: {p['gereken haftalık hız']}; ölçülen haftalık hız: "
+             f"{p['ölçülen haftalık hız (son 7 gün)'] if p['ölçülen haftalık hız (son 7 gün)'] is not None else '—'}",
+             f"- {p['uyarı']}"]
+    if "don K2 editör kabulü (#205, ayrı satır)" in p:
+        lines.append(f"- don K2 editör kabulü (#205, ayrı satır, 700'e eklenmez): {p['don K2 editör kabulü (#205, ayrı satır)']}")
+    return lines
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

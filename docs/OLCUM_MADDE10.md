@@ -221,3 +221,46 @@ www.farmersweekly.co.nz 30, valenciafruits.com 15, www.hortgro.co.za 11, www.agr
 www.tarimorman.gov.tr 10. "robots izin vermedi" iki farklı nedenden geliyor: robots.txt yerine HTML/engel sayfası
 dönmesi ya da robots.txt'ye bağlantı kurulamaması (RFC 9309'a göre ikisi de yasak sayılır). Atlas alanları:
 alan adı, kayıt, adres, robots nedeni, aranan bilgi, durum, izlenecek yol, öncelik (TEPGE/Bakanlık 1).
+
+
+## 7. Güncelleme: birincil belge olmayan maliyet kayıtları ve onay hızı (9 Aralık 2026, 09.43 TSİ)
+
+**Birincil belge değil:** Adana (il) buğday maliyeti 2 kayıt, Bloomberg HT haberinde aktarılan Adana Çiftçiler
+Birliği hesabıdır. Kaydın kendi yöntem alanı: "birlik/oda hesabı, resmî değil (… Bloomberg HT haber aktarımı,
+birliğin resmî sitesi doğrulanamadı)". Kalite ilkesine göre 5.000 sayımından çıkarıldı; ayrı sınıf:
+**"birincil belge değil (haber aktarımı; sayılmaz)" = 2**.
+
+| Sayım sınıfı | Kayıt |
+|---|---|
+| **5.000 hedefi: sayılan (Türkiye, sayısal, kaynakla doğrulanmış, birincil belge)** | **855** |
+| sinyal (haber başlığı 2276, arama sonucu 143) | 2419 |
+| dünya karşılaştırması (USDA ABD 2405, FAOSTAT Türkiye dışı 1471) | 3876 |
+| kapsam belirlenmedi (DergiPark) | 60 |
+| birincil belge değil (haber aktarımı) | 2 |
+| dört denetimi geçmeyen | 1902 |
+| **Toplam** | **9114** |
+
+Sayılan 855: FAOSTAT Türkiye 457, TÜİK portalı 378, USK 17, araştırma künyesi 3.
+Türkiye sorununa katkı (855): iklim→verim→üretim maliyeti 816; hayvancılık→yem→bitkisel üretim→kârlılık 36;
+bilimsel kanıt→kök neden→uygulanabilir çözüm 3; teknoloji→girdi tasarrufu→ekonomik fizibilite 0.
+
+**Onay hızı (haftalık/hedef raporuna eklendi; `editor_approval_pace`):**
+- Ana sayı 700 tanımıyla aynıdır: origin = editor bilgi kayıtları + örneklem denetiminde karşılaştırma 'doğru'.
+  Aynı eksik için editor_correction ve recommendation_outcome varsa tek sayılır.
+- Ayrı satırlar (eklenmez): örneklem denetiminde bilgi kaydı 'doğru' (künye doğruluğu) 14; #170 editör kararları
+  (A1 incelemesi) 15; don K2 #205 k2-kabul 0.
+- Gerçek çıktı (arşiv `a991267`, bugün 2026-12-09):
+
+```
+**Onay hızı (700 hedefi, 2027-01-07):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, 700 tanımı, tekil): 15
+- ayrı satırlar (tüm zamanlar, ana sayıya eklenmez): örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz) 14, #170 editör kararları (A1 incelemesi; sayılmaz) 15
+- bugün editör onaylı: 23; kalan: 677; kalan gün: 29; gereken haftalık hız: 163.4; ölçülen haftalık hız: —
+- veri yalnız 4 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 163.4
+- don K2 editör kabulü (#205, ayrı satır, 700'e eklenmez): 0
+```
+
+- Not: hedef raporundaki "editör onaylı 23" ile tekil 15 arasındaki fark, aynı eksik için iki tür kaydın
+  (editor_correction + recommendation_outcome) ve bir "draft-" kopyasının ayrı sayılmasından gelir. Tekilleştirme
+  kuralı madde 6'da ayrıca yazılacak; burada stok olarak raporun 23'ü kullanıldı.
+- Veri yalnız 4 günü kapsıyor; haftalık hız için ölçüm yok. Son 7 gündeki 15 onay, gereken 163,4/hafta'nın çok
+  altında; bu bir erken uyarı işaretidir ama 7 günlük ölçüm değildir.

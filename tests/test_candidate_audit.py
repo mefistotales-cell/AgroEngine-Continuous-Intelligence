@@ -4,6 +4,7 @@ import json
 import zipfile
 
 import pytest
+from datetime import date
 
 from app import robots_gate
 from app import target_progress as tp
@@ -204,3 +205,52 @@ def test_official_tables_local_check(tmp_path):
     tp.check_official_tables([c, bad], path)
     assert c["checks"]["içerik"].startswith("geçti: depodaki TÜİK tablo gözlemiyle")
     assert bad["checks"]["içerik"].startswith("kaldı")
+
+
+def test_non_primary_cost_not_counted():
+    c = {"table": "cost_observations", "id": "adana", "type": "sayı", "url": "https://www.bloomberght.com/x",
+         "region": "Adana (il)", "label": "brüt üretim maliyeti", "origin": "dış kaynak",
+         "method": "birlik/oda hesabı, resmî değil (Adana Çiftçiler Birliği basın açıklaması; Bloomberg HT haber aktarımı)",
+         "checks": {k: "geçti" for k in tp.CHECKS}}
+    out = tp.counting([c])
+    assert out["birincil belge değil (haber aktarımı; sayılmaz)"] == 1
+    assert out["sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"] == 0
+
+
+def _pace_db(tmp_path, editor_days, cmp_days=(), ke_audit=0, decisions=0):
+    duckdb = pytest.importorskip("duckdb")
+    db = duckdb.connect(str(tmp_path / "p.duckdb"))
+    db.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, "
+               "origin VARCHAR, recorded DATE)")
+    for i, d in enumerate(editor_days):
+        db.execute("INSERT INTO knowledge_entries VALUES ('editor_correction', ?, 'x', '{}', '[]', 'editor', ?)", [f"e{i}", d])
+    db.execute("CREATE TABLE audit_results (issue INTEGER, week VARCHAR, item_key VARCHAR, source_table VARCHAR, "
+               "verdict VARCHAR, recorded_at TIMESTAMP)")
+    for i, d in enumerate(cmp_days):
+        db.execute("INSERT INTO audit_results VALUES (1, 'w', ?, 'comparisons', 'doğru', ?)", [f"c{i}|d", d])
+    for i in range(ke_audit):
+        db.execute("INSERT INTO audit_results VALUES (1, 'w', ?, 'knowledge_entries', 'doğru', TIMESTAMP '2026-12-08')", [f"k{i}"])
+    db.execute("CREATE TABLE decisions (key VARCHAR, verdict VARCHAR, decided_at TIMESTAMP)")
+    for i in range(decisions):
+        db.execute("INSERT INTO decisions VALUES (?, 'doğru', TIMESTAMP '2026-12-08')", [f"d{i}"])
+    return db
+
+
+def test_approval_pace_short_history_no_weekly_rate(tmp_path):
+    db = _pace_db(tmp_path, ["2026-12-06", "2026-12-07", "2026-12-08"], cmp_days=["2026-12-08"], ke_audit=2, decisions=3)
+    p = tp.editor_approval_pace(db, today=date(2026, 12, 9), frost_k2=0)
+    assert p["son 7 günde editör onayı (700 tanımı, tekil)"] == 4  # 3 editör + 1 karşılaştırma
+    assert p["ayrı satırlar (tüm zamanlar)"] == {"örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz)": 2,
+                                                 "#170 editör kararları (A1 incelemesi; sayılmaz)": 3}
+    assert p["verinin kapsadığı gün"] == 4 and p["ölçülen haftalık hız (son 7 gün)"] is None
+    assert "yalnız 4 günü" in p["uyarı"]
+    assert p["kalan gün"] == 29
+    assert p["don K2 editör kabulü (#205, ayrı satır)"] == 0
+
+
+def test_approval_pace_early_warning(tmp_path):
+    db = _pace_db(tmp_path, ["2026-11-20"] + ["2026-12-08"] * 4)
+    p = tp.editor_approval_pace(db, today=date(2026, 12, 9))
+    assert p["verinin kapsadığı gün"] == 20 and p["ölçülen haftalık hız (son 7 gün)"] == 4
+    assert p["uyarı"].startswith("ERKEN UYARI")
+    assert "Onay hızı" in "\n".join(tp.render_pace(p))
