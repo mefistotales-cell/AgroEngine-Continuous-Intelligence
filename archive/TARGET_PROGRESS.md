@@ -21,6 +21,15 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0 (fiyat, verim, destek ve endeks maliyet sayılmaz)
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 545563, tekil kayıt 545531, mükerrer 32 (oran %0.01; eski ölçü %0.57); çelişkili anahtar 0 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 25 / 2878 (%0.87), çelişkili anahtar 0
+- mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
+- mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
+- mükerrer, cost_observations: 7 / 2538 (%0.28), çelişkili anahtar 0
+- mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
+- mükerrer, open_data_records: 0 / 3758 (%0.0), çelişkili anahtar 0
+Eksik künye (sayılmaz): bilimsel yayın 83, teknoloji 0; nedenler {'research': {'atıf': 83}, 'technology': {}}
+Hayvancılık kaydı (tekil anahtar): 519
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
@@ -31,8 +40,9 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 556 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 116 | 150 (2027-01-07) | 10 | yolunda |
-| Bilimsel yayın kaydı (künye) | 92 | 1000 (2027-03-07) | 22 | yolunda |
+| Bilimsel yayın kaydı (künye) | 5 | 1000 (2027-03-07) | 22 | geride |
 | Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 6 | geride |
+| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 519 | 500 (2027-03-07) | 11 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 87 | 100 (2027-03-07) | 2 | yolunda |
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
@@ -40,7 +50,7 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 95.2 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
-| Mükerrer bilgi oranı | 0.57 | 2 (2027-01-07) | — | yolunda |
+| Mükerrer bilgi oranı | 0.01 | 0.99 (2027-01-07) | — | yolunda |
 | Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 0 | yolunda |
 
