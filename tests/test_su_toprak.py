@@ -168,22 +168,23 @@ def test_ice_al_converts_without_touching_values(tmp_path):
 
 def test_repository_data_passes_audit():
     """Depodaki gerçek veri (9 Aralık 2026): SoilGrids 81 il; AQUASTAT Türkiye (E ve I sayılmaz); TÜİK Su ve Atıksu
-    81 il × 48 gösterge × 2020, 2022, 2024 ve Türkiye geneli göstergeler 1994–2024."""
+    81 il × 48 gösterge × 2020/2022/2024, Türkiye geneli 1994–2024; TÜİK 2001 Genel Tarım Sayımı sulama tabloları."""
     r = st.denetle()
-    assert r["durum"] == "gecti" and r["gelen_satir"] == 22786 and r["sorunlu_satir"] == 0
-    assert r["kayit"] == 17070 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944, "tuik": 12708}
-    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81} and r["bos_deger"] == 149
+    assert r["durum"] == "gecti" and r["gelen_satir"] == 24649 and r["sorunlu_satir"] == 0
+    assert r["kayit"] == 18765 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944, "tuik": 14403}
+    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81} and r["bos_deger"] == 317
     assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
     assert r["mukerrer_satir"] == 0 and r["celiskili"] == []
 
 
-def test_irrigation_tables_wait_for_year():
-    """Sulama XLS'lerinde yıl yok: bekleyen/ altında durur, sayıma girmez; 2.8 ve 2.9 ortak sütunları uyuşur."""
+def test_irrigation_tables_are_2001_census():
+    """Sulama XLS'lerinde yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir olduğu için yıl 2001."""
     m = json.loads((st.DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
-    s = next(d for d in m["dosyalar"] if d["dosya"].startswith("bekleyen/"))
-    assert s["satir"] == 81 * 23 and s["ortak_sutun_uyusmayan"] == [] and "yıl" in s["durum"]
+    s = next(d for d in m["dosyalar"] if d["dosya"] == st.SULAMA_DOSYA)
+    assert s["satir"] == 81 * 23 and s["ortak_sutun_uyusmayan"] == [] and "FAO" in s["yil_dogrulama"]
     rows = st.read_rows(st.DATA_DIR / s["dosya"])
-    assert {r["yil"] for r in rows} == {""} and len({r["il"] for r in rows}) == 81 and "Afyonkarahisar" in {r["il"] for r in rows}
+    assert {r["yil"] for r in rows} == {"2001"} and len({r["il"] for r in rows}) == 81 and "Afyonkarahisar" in {r["il"] for r in rows}
+    assert st.SULAMA_TURKIYE_FAO == {"Toplam işletme sayısı": 3022127, "Sulama yapan işletme sayısı": 1295676}
 
 
 def test_tuik_browser_csv(tmp_path):

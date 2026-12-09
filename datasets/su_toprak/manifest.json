@@ -40,16 +40,16 @@
    "sha256": "876e90a3427d57f5b3bf7da1375bee89cc05393f3284754d2bb81e62ffb5d2e8"
   },
   {
-   "dosya": "bekleyen/tuik_sulama_il_yili_bilinmiyor.csv.gz",
+   "dosya": "tuik_sulama_il_2001.csv.gz",
    "kaynak_id": "tuik",
-   "urun": "TÜİK sulama tabloları 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS; yayın yılı dosyada yok",
+   "urun": "TÜİK 2001 Genel Tarım Sayımı, tablo 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS",
    "erisim_tarihi": "2026-12-09",
    "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
    "robots": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi (portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
    "satir": 1863,
-   "durum": "bekliyor: yıl doğrulanmadan kayıt sayılmaz",
+   "yil_dogrulama": "Dosyada yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir: FAO, TURKEY - Agricultural Census 2001 - Explanatory Notes, https://openknowledge.fao.org/server/api/core/bitstreams/4ac75318-def9-4c8b-bd61-8d40a4d6a02f/content",
    "ortak_sutun_uyusmayan": [],
-   "sha256": "0bd18bdc5de8d8e78b8358c363b1a9078e153fd6f242208a7dccabae4160a0fd"
+   "sha256": "ab82663fa52d6fa3d61dadb291b50b3d03977d8db243c2a571b5ad76ec3d4384"
   },
   {
    "dosya": "ek/il_eslestirme.csv.gz",

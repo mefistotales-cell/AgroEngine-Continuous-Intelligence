@@ -22,8 +22,8 @@
       "yontemler": [
         "resmi_tablo"
       ],
-      "duzey": "il × yıl (Su ve Atıksu: 2020, 2022, 2024; 4 tablo, 48 gösterge) ve Türkiye × yıl (belediye su ve atıksu göstergeleri, 1994–2024)",
-      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; tablolar editör tarafından tarayıcıdan CSV/XLS indirildi (9 Aralık 2026). Sulama tabloları 2.8 ve 2.9 (il düzeyi XLS) yayın yılını taşımıyor; yıl doğrulanana kadar datasets/su_toprak/bekleyen/ altında, sayılmaz."
+      "duzey": "il × yıl (Su ve Atıksu: 2020, 2022, 2024; sulama: 2001 Genel Tarım Sayımı) ve Türkiye × yıl (belediye su ve atıksu göstergeleri, 1994–2024)",
+      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; tablolar editör tarafından tarayıcıdan CSV/XLS indirildi (9 Aralık 2026). Sulama tabloları 2.8 ve 2.9 (il düzeyi XLS) yıl taşımıyor; Türkiye satırı FAO 'TURKEY - Agricultural Census 2001 - Explanatory Notes' sayılarıyla birebir (3.022.127 işletme, 1.295.676 sulama yapan, 3.505.749 ha), yıl 2001 (referans dönemi Ekim 2000 – Eylül 2001)."
     },
     {
       "id": "aquastat",

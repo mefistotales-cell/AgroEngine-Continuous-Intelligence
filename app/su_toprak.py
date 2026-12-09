@@ -236,7 +236,14 @@ EK = ("il_eslestirme.csv", "soilgrids_tek_hucre_noktalari.csv", "soilgrids_il_ic
 
 
 TUIK_DOSYA = "tuik_su_atiksu_il.csv.gz"
-SULAMA_DOSYA = "tuik_sulama_il_yili_bilinmiyor.csv.gz"
+SULAMA_DOSYA = "tuik_sulama_il_2001.csv.gz"
+# Sulama XLS'lerinde yıl yazmıyor. Türkiye satırı (3.022.127 işletme, 1.295.676 sulama yapan işletme, 35.057.488 dekar)
+# FAO'nun "TURKEY – Agricultural Census 2001 – Explanatory Notes" belgesindeki 2001 Genel Tarım Sayımı sayılarıyla birebir
+# (3 022 127; 1 295 676; 3 505 749 ha). Referans dönemi Ekim 2000 – Eylül 2001. Doğrulama: 9 Aralık 2026.
+SULAMA_YIL = "2001"
+SULAMA_YIL_KAYNAK = ("FAO, TURKEY - Agricultural Census 2001 - Explanatory Notes, "
+                     "https://openknowledge.fao.org/server/api/core/bitstreams/4ac75318-def9-4c8b-bd61-8d40a4d6a02f/content")
+SULAMA_TURKIYE_FAO = {"Toplam işletme sayısı": 3022127, "Sulama yapan işletme sayısı": 1295676}
 TUIK_LISANS = "TÜİK yeniden kullanım (kaynak gösterilerek)"
 TUIK_BOS = {"", "-", ":", "..", "...", "c", "x"}
 
@@ -310,8 +317,9 @@ SULAMA_IL_ESKI_AD = {"afyon": "Afyonkarahisar"}  # yayındaki eski kısa ad → 
 
 
 def sulama_satirlari(paket, iller=None):
-    """TÜİK sulama XLS'leri (2.8 sulama sistemi, 2.9 sulama kaynağı) → uzun biçim. Dosyada yıl yazmıyor: `yil` boş kalır,
-    bu yüzden kayıt sayılmaz (dönem eksik) ve `bekleyen/` altına yazılır. "-" boş değerdir (tahminle doldurulmaz).
+    """TÜİK sulama XLS'leri (2001 Genel Tarım Sayımı tabloları 2.8 sulama sistemi, 2.9 sulama kaynağı) → uzun biçim.
+    Dosyada yıl yazmıyor; yıl Türkiye satırının FAO 2001 sayım notuyla birebir uyuşmasından alınır (SULAMA_YIL_KAYNAK).
+    Uyuşmazsa hata verir. "-" boş değerdir (tahminle doldurulmaz).
     Ortak sütunlar (toplam, sulama yapan işletme, sulanan alan) yalnız 2.8'den alınır; 2.9'dakilerle eşitliği denetlenir."""
     import xlrd
     iller = iller if iller is not None else medas_illeri()
@@ -325,6 +333,12 @@ def sulama_satirlari(paket, iller=None):
         h, yol = sha256_file(fp), fp.relative_to(Path(paket)).as_posix()
         for r in range(sh.nrows):
             ad = str(sh.cell_value(r, 0)).strip()
+            if _ad_anahtari(ad).startswith("turkiye"):
+                for c, (g, _) in SULAMA_ORTAK.items():
+                    if g in SULAMA_TURKIYE_FAO and int(sh.cell_value(r, c)) != SULAMA_TURKIYE_FAO[g]:
+                        raise ValueError(f"{fp.name}: Türkiye {g} FAO 2001 sayımıyla uyuşmuyor; yıl doğrulanamaz")
+                if round(sh.cell_value(r, 3) / 10) != 3505749:
+                    raise ValueError(f"{fp.name}: Türkiye sulanan alan FAO 2001 sayımıyla uyuşmuyor")
             il = ad_of.get(_ad_anahtari(ad))
             if il is None:
                 continue
@@ -340,7 +354,7 @@ def sulama_satirlari(paket, iller=None):
             for c, g, birim in alanlar:
                 v = hucre.get(c, "")
                 v = "" if isinstance(v, str) else (str(int(v)) if float(v).is_integer() else str(v))
-                rows.append({"il": il, "yil": "", "ay": "", "gosterge": f"{g} [TÜİK tablo {tablo}, {konu}]", "deger": v,
+                rows.append({"il": il, "yil": SULAMA_YIL, "ay": "", "gosterge": f"{g} [TÜİK 2001 Genel Tarım Sayımı, tablo {tablo}, {konu}]", "deger": v,
                              "birim": birim, "kaynak_id": "tuik", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
                              "erisim_tarihi": "2026-12-09", "ham_dosya": yol, "sha256": h, "lisans": TUIK_LISANS})
             if tablo == "2.9":
@@ -405,7 +419,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
         _yaz(tuik, hedef / TUIK_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_gozlem_durumu", "kaynak_gizlilik"])
     sulama, sulama_uyusmayan = sulama_satirlari(paket) if (paket / "ham/tuik/sulama").is_dir() else ([], [])
     if sulama:
-        _yaz(sulama, hedef / "bekleyen" / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
+        _yaz(sulama, hedef / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
     ekler = []
     for ad in EK:
         if ad == "ham_dosyalar_sha256.csv":
@@ -432,11 +446,11 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             "urun": "TÜİK veri portalı, Su ve Atıksu İstatistikleri 2024, il düzeyi 4 tablo (tarayıcıdan CSV, varsayılan görünüm)",
             "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(tuik),
             "dusen_satir": tuik_dusen, "sha256": sha256_file(hedef / TUIK_DOSYA)}] if tuik else []) + ([{
-            "dosya": "bekleyen/" + SULAMA_DOSYA, "kaynak_id": "tuik",
-            "urun": "TÜİK sulama tabloları 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS; yayın yılı dosyada yok",
+            "dosya": SULAMA_DOSYA, "kaynak_id": "tuik",
+            "urun": "TÜİK 2001 Genel Tarım Sayımı, tablo 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS",
             "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(sulama),
-            "durum": "bekliyor: yıl doğrulanmadan kayıt sayılmaz", "ortak_sutun_uyusmayan": sulama_uyusmayan,
-            "sha256": sha256_file(hedef / "bekleyen" / SULAMA_DOSYA)}] if sulama else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
+            "yil_dogrulama": "Dosyada yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir: " + SULAMA_YIL_KAYNAK,
+            "ortak_sutun_uyusmayan": sulama_uyusmayan, "sha256": sha256_file(hedef / SULAMA_DOSYA)}] if sulama else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
           "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
           "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
          for e in ekler]
@@ -445,7 +459,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
                 "dosyalar": dosyalar}
     (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen,
-            "sulama_bekleyen_satir": len(sulama), "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
+            "sulama_satir": len(sulama), "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
 
 
 def main(argv=None):

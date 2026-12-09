@@ -10,10 +10,10 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 |---|---|---|---|
 | SoilGrids v2.0 (1000 m) | 3.888 (81 il × 8 özellik × 3 derinlik × 2 yöntem) | 1.944 | 108 boş tek hücre (Bitlis, Isparta, Karabük tüm katmanlarda; Antalya, Osmaniye bazılarında); il ortalamasında boş yok |
 | AQUASTAT (Türkiye, 1961–2023) | 6.151 (160 gösterge) | 2.418 | E 2.280 ve I 1.451 satır sayılmadı; 2 boş değer |
-| TÜİK Su ve Atıksu, il (4 tablo, 48 gösterge; 2020, 2022, 2024) | 11.664 (81 il × 48 × 3 yıl) | 12.708 (il ve ulusal birlikte) | Türkiye toplamı 144 satır düştü; tek yıllık 2024 dosyaları tüm yıllar dosyasıyla değiştirildi (2024 değerlerinin 3.888'i de aynı) |
+| TÜİK Su ve Atıksu, il (4 tablo, 48 gösterge; 2020, 2022, 2024) | 11.664 (81 il × 48 × 3 yıl) | 12.708 (il ve Türkiye geneli birlikte) | Türkiye toplamı 144 satır düştü; tek yıllık 2024 dosyaları tüm yıllar dosyasıyla değiştirildi (2024 değerlerinin 3.888'i de aynı) |
 | TÜİK belediye su ve atıksu göstergeleri, yalnız Türkiye geneli (1994–2024) | 1.083 | (yukarıda) | il kırılımı yok; il alanı `Türkiye` |
-| TÜİK sulama tabloları 2.8 ve 2.9 (il, XLS) | 1.863 (81 il × 23) | 0 | **yıl dosyada yok**: `bekleyen/` altında, sayılmaz |
-| **Toplam (sayılan tablolar)** | **22.786** | **17.070** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
+| TÜİK 2001 Genel Tarım Sayımı sulama tabloları 2.8 ve 2.9 (il, XLS) | 1.863 (81 il × 23) | 1.695 | "-" olan 168 hücre boş; yıl aşağıda |
+| **Toplam** | **24.649** | **18.765** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
 
 - Sayılan AQUASTAT kayıtları: A (resmî) 1.223, X (dış kurum) 1.195.
 - Ham SoilGrids haritaları (24 katman, 3,9 GB) ve tam il sınırı dosyası depoda değil; listeleri ve SHA-256'ları `ek/ham_dosyalar_sha256.csv.gz`. 24 katmanın SHA-256'sı ISRIC'in kendi checksum dosyalarıyla uyuştu (çekim notu).
@@ -21,6 +21,7 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 
 ### İçe almada yapılan düzeltmeler
 
+- **Sulama tablolarının yılı: 2001.** Dosyada yıl yok. Türkiye satırı FAO'nun "TURKEY – Agricultural Census 2001 – Explanatory Notes" belgesindeki sayılarla birebir: 3.022.127 işletme, 1.295.676 sulama yapan işletme, 3.505.749 ha (dosyada 35.057.488 dekar). Sayımın referans dönemi Ekim 2000 – Eylül 2001. İçe alma bu üç sayıyı her çalıştırmada denetler; uyuşmazsa durur.
 - Sulama XLS'lerinde "Afyon" adı MEDAS yazımı "Afyonkarahisar"a eşlendi (`SULAMA_IL_ESKI_AD`); "-" boş değer olarak kaldı. 2.8 ve 2.9'daki ortak üç sütun 81 ilde birebir aynı.
 - **TÜİK değerleri ham CSV'lerden birebir alındı** (yalnız ondalık virgül noktaya çevrildi). Çekim betiğinin (`ek/tuik_isle.py`) çıktısıyla karşılaştırıldı: 3.888 değerin hepsi aynı. Gösterge adında tek fark: betik "Belediye Nitelik Su" boyutunun "Toplam" etiketini atıyordu (2 gösterge); burada etiket kalır. Ham dosya listesinde TÜİK dosya adlarındaki tırnaksız virgül düzeltildi; dört dosyanın SHA-256'sı ham dosyalarla uyuşuyor.
 - **AQUASTAT değerleri ham dosyadan birebir alındı.** Çekim betiği değerleri 6 ondalığa yuvarlamıştı (1.102 değer değişmişti, en büyük göreli fark %0,02). Şimdi 6.151 değerin hepsi ham dosyayla aynı (sınandı).
@@ -70,7 +71,6 @@ python -m app.su_toprak ice-al <paket> [hedef]  # çekim paketini (ham/, cikti/)
 
 ## Açık işler
 
-- **TÜİK sulama tablolarının yılı.** 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı) dosyalarında yayın yılı yok. Toplam işletme sayısı (Türkiye 3.022.127) ve eski il adı "Afyon" daha eski bir sayım yayınına işaret ediyor; yıl **doğrulanmadı**. Yıl kaynaktan doğrulanınca `bekleyen/` dosyası ana tabloya alınır.
 - TÜİK il tablolarında varsayılan görünümün bütün boyut kırılımlarını içerdiği doğrulanmadı.
 - DSİ: robots.txt otomatik erişimi kapatıyor (`config/source_inventory.json` 'dsi'); taranmaz.
 - İl ortalaması CC BY-SA 2.0 sınırlarla hesaplandı. Ortalama değerlerin "benzer paylaşım" koşuluna girip girmediği doğrulanmadı; editör kararı.
