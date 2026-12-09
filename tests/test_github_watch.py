@@ -20,37 +20,37 @@ def gh(runs=(), memory=()):
     return opener
 
 
-OK_RUNS = (("Server sync", "schedule", "success", "2026-12-08T02:30:00Z"), ("Health check", "schedule", "success", "2026-12-08T03:47:00Z"))
+OK_RUNS = (("Server sync", "schedule", "success", "2026-12-08T03:00:00Z"), ("Health check", "schedule", "success", "2026-12-08T03:47:00Z"))
 
 
 def test_watch_limits():
-    assert gw.WATCH["Server sync"] == 2
-    assert gw.WATCH["Health check"] == 3
+    assert gw.WATCH["Server sync"] == 1.5
+    assert gw.WATCH["Health check"] == 2
     assert gw.WATCH["Source intake and category validation"] == 5
 
 
 def test_ok_when_recent():
     r = gw.check(gh(OK_RUNS, ["2026-12-08T01:20:00Z"]), NOW)
-    assert r["status"] == "ok" and r["stale"] == [] and r["workflows"]["Server sync"]["age_h"] == 1.5
+    assert r["status"] == "ok" and r["stale"] == [] and r["workflows"]["Server sync"]["age_h"] == 1.0
 
 
 def test_server_sync_stale_at_exact_limit_and_fresh_just_under():
-    """Yaş tam 2,0 sa gecikmedir; 1,9 sa tazedir. Eşitlikte bir saat daha beklemek ~3 sa hedefini kaçırır."""
-    exact = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:00:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
-    assert exact["workflows"]["Server sync"]["age_h"] == 2.0 and exact["workflows"]["Server sync"]["limit_h"] == 2
+    """Eşik 1,5 sa (9 Aralık 2026): yaş tam 1,5 sa gecikmedir; 1,4 sa tazedir."""
+    exact = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:30:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
+    assert exact["workflows"]["Server sync"]["age_h"] == 1.5 and exact["workflows"]["Server sync"]["limit_h"] == 1.5
     assert exact["stale"] == ["Server sync"]
-    under = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:06:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
-    assert under["workflows"]["Server sync"]["age_h"] == 1.9 and "Server sync" not in under["stale"] and under["status"] == "ok"
+    under = gw.check(gh((("Server sync", "schedule", "success", "2026-12-08T02:36:00Z"), OK_RUNS[1]), ["2026-12-08T03:00:00Z"]), NOW)
+    assert under["workflows"]["Server sync"]["age_h"] == 1.4 and "Server sync" not in under["stale"] and under["status"] == "ok"
 
 
-def test_health_stale_at_exact_three_hours_not_lowered():
-    """Sağlık eşiği 3 sa kalır: tam 3,0 sa gecikme, 2,9 sa taze. Saatlik turda yaş ~1 sa olduğu için bekçi karışmaz."""
-    fresh_sync = ("Server sync", "schedule", "success", "2026-12-08T02:30:00Z")
-    exact = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T01:00:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
-    assert exact["workflows"]["Health check"]["age_h"] == 3.0 and exact["workflows"]["Health check"]["limit_h"] == 3
+def test_health_stale_at_exact_two_hours():
+    """Sağlık eşiği 2 sa (9 Aralık 2026): tam 2,0 sa gecikme, 1,9 sa taze. Saatlik turda yaş ~1 sa olduğu için bekçi karışmaz."""
+    fresh_sync = ("Server sync", "schedule", "success", "2026-12-08T03:00:00Z")
+    exact = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T02:00:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
+    assert exact["workflows"]["Health check"]["age_h"] == 2.0 and exact["workflows"]["Health check"]["limit_h"] == 2
     assert exact["stale"] == ["Health check"]
-    under = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T01:06:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
-    assert under["workflows"]["Health check"]["age_h"] == 2.9 and "Health check" not in under["stale"] and under["status"] == "ok"
+    under = gw.check(gh((fresh_sync, ("Health check", "schedule", "success", "2026-12-08T02:06:00Z")), ["2026-12-08T03:00:00Z"]), NOW)
+    assert under["workflows"]["Health check"]["age_h"] == 1.9 and "Health check" not in under["stale"] and under["status"] == "ok"
 
 
 def test_intake_stale_at_exact_five_hours():
@@ -75,9 +75,9 @@ def test_manual_run_is_not_late():
 
 
 def test_server_sync_never_scheduled_but_ran_manually():
-    runs = (("Server sync", "workflow_dispatch", "success", "2026-12-08T02:10:00Z"),) + OK_RUNS[1:]
+    runs = (("Server sync", "workflow_dispatch", "success", "2026-12-08T03:10:00Z"),) + OK_RUNS[1:]
     r = gw.check(gh(runs, ["2026-12-08T02:00:00Z"]), NOW)
-    assert "Server sync" not in r["stale"] and r["workflows"]["Server sync"]["last"] == "2026-12-08T02:10:00Z"
+    assert "Server sync" not in r["stale"] and r["workflows"]["Server sync"]["last"] == "2026-12-08T03:10:00Z"
 
 
 def test_failed_pr_and_skipped_runs_do_not_count():
@@ -169,3 +169,22 @@ def test_concurrent_kick_is_skipped(tmp_path):
         fcntl.flock(held, fcntl.LOCK_EX)
         r = {"status": "gecikme", "stale": ["Server sync"]}
         assert gw.kick(r, state, token="t", now=NOW, opener=lambda u, b: 204) == [] and "başka bir bekçi" in r["kick"]
+
+
+def test_new_limits_9_december():
+    """9 Aralık 2026 editör onayı: eşitleme 1,5 sa, sağlık denetimi 2 sa."""
+    assert gw.WATCH["Server sync"] == 1.5
+    assert gw.WATCH["Health check"] == 2
+
+
+def test_9_december_1241_watchdog_check_is_stale_with_new_limits():
+    """9 Aralık 12.41 TSİ (094110Z) bekçi bakışı: son başarılı eşitleme 07:48:09Z (yaş 1,9 sa), sağlık denetimi
+    07:12:53Z (yaş 2,5 sa). Eski eşiklerle (2 / 3) 'ok' sayıldı ve tetiklenmedi; yeni eşiklerle (1,5 / 2) gecikmedir."""
+    now = datetime(2026, 12, 9, 9, 41, 10, tzinfo=timezone.utc)
+    runs = (("Server sync", "workflow_dispatch", "success", "2026-12-09T07:48:09Z"),
+            ("Health check", "workflow_run", "success", "2026-12-09T07:12:53Z"))
+    r = gw.check(gh(runs, ["2026-12-09T05:01:42Z"]), now)
+    assert r["workflows"]["Server sync"]["age_h"] == 1.9
+    assert r["workflows"]["Health check"]["age_h"] == 2.5
+    assert r["status"] == "gecikme"
+    assert {"Server sync", "Health check"} <= set(r["stale"])

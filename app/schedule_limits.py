@@ -17,4 +17,7 @@ UPTIME_TARGETS_H = (72, 168)  # ara hedef ve pilot hedefi
 # Health check saatliktir (:47); eşik 3 sa kalır. Sağlıklı turda yaş yaklaşık 1 saattir,
 # bekçi normal tura karışmaz. Zamanlayıcı durursa tetikleme yaklaşık 4. saatte olur.
 # Ayrıntı: docs/SERVER_SERVICES.md.
-GITHUB_LIMITS_H = {"Source intake and category validation": GAP_OK_H, "Server sync": 2, "Health check": 3}
+# 9 Aralık 2026 (editör onayı): 10.43–13.17 TSİ eşitleme boşluğu. Bekçi 12.41'de baktı; eşitleme yaşı 1,9 sa
+# (eşik 2) ve sağlık denetimi yaşı 2,5 sa (eşik 3) olduğundan gecikme saymadı. Eşikler daraltıldı:
+# eşitleme 1,5 sa, sağlık denetimi 2 sa. Bekçi saatte bir baktığı için en kötü boşluk yaklaşık 2,5 sa olur.
+GITHUB_LIMITS_H = {"Source intake and category validation": GAP_OK_H, "Server sync": 1.5, "Health check": 2}
