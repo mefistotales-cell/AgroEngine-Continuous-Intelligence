@@ -8,9 +8,9 @@ ETc sırası akademik, JRC, TKK, en sonda uzman beyanıdır. Aralık veya birden
 
 ## İl kapsamı
 
-Kaynaklı ekim kaydı olan il 15: Adana, Adıyaman, Aydın, Bursa, Denizli, Diyarbakır, Eskişehir, Hatay, İzmir, Konya, Manisa, Mardin, Mersin, Osmaniye, Şanlıurfa.
+Kaynaklı ekim kaydı olan il 19: Adana, Adıyaman, Aydın, Bingöl, Bursa, Çanakkale, Denizli, Diyarbakır, Eskişehir, Hatay, Isparta, Mersin, İzmir, Kayseri, Konya, Manisa, Mardin, Şanlıurfa, Osmaniye.
 
-Boş 66 il: Afyonkarahisar, Ağrı, Aksaray, Amasya, Ankara, Antalya, Ardahan, Artvin, Balıkesir, Bartın, Batman, Bayburt, Bilecik, Bingöl, Bitlis, Bolu, Burdur, Çanakkale, Çankırı, Çorum, Düzce, Edirne, Elazığ, Erzincan, Erzurum, Gaziantep, Giresun, Gümüşhane, Hakkari, Iğdır, Isparta, İstanbul, Kahramanmaraş, Karabük, Karaman, Kars, Kastamonu, Kayseri, Kırıkkale, Kırklareli, Kırşehir, Kilis, Kocaeli, Kütahya, Malatya, Muğla, Muş, Nevşehir, Niğde, Ordu, Rize, Sakarya, Samsun, Siirt, Sinop, Sivas, Şırnak, Tekirdağ, Tokat, Trabzon, Tunceli, Uşak, Van, Yalova, Yozgat, Zonguldak.
+Boş 62 il: Afyonkarahisar, Ağrı, Amasya, Ankara, Antalya, Artvin, Balıkesir, Bilecik, Bitlis, Bolu, Burdur, Çankırı, Çorum, Edirne, Elazığ, Erzincan, Erzurum, Gaziantep, Giresun, Gümüşhane, Hakkari, İstanbul, Kars, Kastamonu, Kırklareli, Kırşehir, Kocaeli, Kütahya, Malatya, Kahramanmaraş, Muğla, Muş, Nevşehir, Niğde, Ordu, Rize, Sakarya, Samsun, Siirt, Sinop, Sivas, Tekirdağ, Tokat, Trabzon, Tunceli, Uşak, Van, Yozgat, Zonguldak, Aksaray, Bayburt, Karaman, Kırıkkale, Batman, Şırnak, Bartın, Ardahan, Iğdır, Yalova, Karabük, Kilis, Düzce.
 
 ## Ekim sırası
 
@@ -120,3 +120,14 @@ TKK ile aynı olmayan pencereler silinmedi.
 - Adana ve Mersin domates: TKK Çukurova ilçesi 3-5 / 6-7. Okunan dikimler sera. Aynı sistem sayılmadı, ikisi de duruyor.
 
 Mısır, soya, yer fıstığı ve karpuz için TKK'de Adana veya Mersin satırı yok. Çelişki notu düşülmedi.
+
+## Eksik 66 il paketi (9 Aralık 2026)
+
+Editör paketi `AgroEngine_Ekim_Takvimi_66_Il.zip` (80 kanıt satırı, 9 kaynak, 13 aday; SHA256SUMS tuttu) `config/ekim_dikim_takvimi.json` içinde `kanit_66_il` altında ayrı durur. ETc'ye girmez, il kapsamında sayılmaz. Her satırda `dogrulama` var:
+
+- MGM, Kaya, Nadaroğlu ve Şimşek, "Türkiye'de toprak sıcaklığı yönünden serin iklim tahıllarının ekim zamanının belirlenmesi" (https://www.mgm.gov.tr/FILES/genel/makale/ekimzamani.pdf; robots izinli): 12 model satırı (5 cm toprak sıcaklığı, 1975–2010, 170 istasyon; ulusal pencere 3 Ekim – 30 Aralık) ve makalenin aktardığı 7 eski saha penceresi metinle tek tek tuttu. Model günü ölçüm değildir; eski pencerelerin birincil metni okunmadı. Edirne için makalede yalnız ay (Kasım) var.
+- Akademik özetler: Çanakkale, Isparta, Bingöl tuttu. Kayseri nohutta paket "öneri değil" diyordu, özet bölge için nisan başını en uygun buluyor: düzeltildi. Bu dört satır `akademik` katmanına öneri olarak alındı (aralık, tek gün yok). Kırşehir nohut özeti çelişkili (şubatı en uygun bulup denenmeyen kasımı öneriyor), Tokat özeti kesik geldi, Ağrı'da açık öneri cümlesi yok: bu üçü akademik katmana alınmadı.
+- Bakanlık istatistik bülteni (2026 Ekim; 44 faaliyet, 9 hasat, 1 negatif gözlem) bu turda açılmadı: `dogrulanmadi`. Faaliyet ayı ekim tarihi, hasat gözlemi ekim bilgisi değildir.
+- 13 kaynak adayı (beş DergiPark makalesi, sekiz il tarım müdürlüğü "Tarım Takvimi" sayfası) okunmadı; `kaynak_adaylari` içinde.
+
+Sayım: kaynakla tutuyor 23, düzeltildi 1, çelişkili 1, doğrulanmadı 55.

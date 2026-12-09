@@ -127,3 +127,17 @@ def test_jrc_tkk_den_once_gelir():
     g = ekim_girdisi("Adana", "Pamuk", veri=veri)
     assert g["katman"] == "jrc" and g["kanit_duzeyi"] == "jrc" and g["ekim_gun"] is None
     assert g["adaylar"]["tkk"]
+
+
+def test_kanit_66_il_ayri_ve_etc_disi():
+    veri = yukle()
+    k = veri["kanit_66_il"]
+    assert len(k["satirlar"]) == 80 and all(s["etc_uygun"] is False for s in k["satirlar"])
+    mgm = [s for s in k["satirlar"] if s["kaynak_id"] == "MGM"]
+    assert len(mgm) == 19 and all(s["dogrulama"] == "kaynakla_tutuyor" for s in mgm)
+    kir = next(s for s in k["satirlar"] if s["kaynak_id"] == "KIR")
+    assert kir["dogrulama"] == "celiskili"
+    # Faaliyet satırı il kapsamına girmez; Bilecik yalnız faaliyet gözlemiyle boş kalır.
+    assert "Bilecik" in il_kapsami()["bos"]
+    g = ekim_girdisi("Kayseri", "Nohut")
+    assert g["katman"] == "akademik" and g["ekim_gun"] is None
