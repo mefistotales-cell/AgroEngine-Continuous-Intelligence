@@ -150,9 +150,59 @@ def import_files(paths, today=None):
     return report
 
 
+RAW_DIR = OUT.parent.parent / "datasets/official/tuik"
+RAW_MANIFEST = RAW_DIR / "manifest.json"
+
+
+def verify_raw(manifest=None, directory=None):
+    """Ham TÜİK tabloları: manifestteki SHA-256, config/official_tables.json ile aynı mı; depoda olan dosya manifestle
+    tutuyor mu. Depoda olmayan dosya 'ham dosya depoda yok' diye ayrı raporlanır (geçti sayılmaz)."""
+    manifest = Path(manifest or RAW_MANIFEST)
+    directory = Path(directory or manifest.parent)
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    known = {f["sheet"]: f["sha256"] for f in load()["files"]}
+    rep = []
+    for f in data["files"]:
+        path = directory / f["file"]
+        if known.get(f["sheet"]) != f["sha256"]:
+            status = "hata: SHA-256 config/official_tables.json ile uyuşmuyor"
+        elif not path.exists():
+            status = "ham dosya depoda yok"
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != f["sha256"]:
+            status = "hata: depodaki dosyanın SHA-256'sı manifestle uyuşmuyor"
+        else:
+            status = "geçti"
+        rep.append({"file": f["file"], "sheet": f["sheet"], "durum": status})
+    return rep
+
+
+def add_raw(paths, manifest=None, directory=None):
+    """Editörün indirdiği ham dosyayı depoya ekler: SHA-256 manifestte yoksa reddedilir."""
+    manifest = Path(manifest or RAW_MANIFEST)
+    directory = Path(directory or manifest.parent)
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    by_sha = {f["sha256"]: f for f in data["files"]}
+    rep = []
+    for path in paths:
+        raw = Path(path).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        f = by_sha.get(digest)
+        if not f:
+            rep.append({"file": Path(path).name, "durum": "reddedildi: SHA-256 manifestte yok"})
+            continue
+        (directory / f["file"]).write_bytes(raw)
+        f["in_repo"], f["size_bytes"] = True, len(raw)
+        rep.append({"file": f["file"], "durum": "eklendi", "bayt": len(raw)})
+    manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return rep
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ar = sub.add_parser("add-raw")
+    ar.add_argument("files", nargs="+")
+    sub.add_parser("verify-raw")
     i = sub.add_parser("import")
     i.add_argument("files", nargs="+")
     m = sub.add_parser("import-medas")
@@ -170,6 +220,15 @@ def main(argv=None):
             from app.pdf_tables import GitHub
             print({"issue": medas_issue(GitHub(os.environ.get("GH_TOKEN"), os.environ["GITHUB_REPOSITORY"]), body,
                                         date.today().strftime("%Y-%m"))})
+        return
+    if a.cmd == "add-raw":
+        print("OFFICIAL_RAW " + json.dumps(add_raw(a.files), ensure_ascii=False))
+        return
+    if a.cmd == "verify-raw":
+        rep = verify_raw()
+        print("OFFICIAL_RAW " + json.dumps(rep, ensure_ascii=False))
+        if any(r["durum"].startswith("hata") for r in rep):
+            raise SystemExit(1)
         return
     if a.cmd == "import":
         import_files(a.files)

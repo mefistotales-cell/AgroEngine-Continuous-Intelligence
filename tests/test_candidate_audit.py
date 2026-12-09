@@ -254,3 +254,85 @@ def test_approval_pace_early_warning(tmp_path):
     assert p["verinin kapsadığı gün"] == 20 and p["ölçülen haftalık hız (son 7 gün)"] == 4
     assert p["uyarı"].startswith("ERKEN UYARI")
     assert "Onay hızı" in "\n".join(tp.render_pace(p))
+
+
+def test_dergipark_cost_counted_as_turkey_separate_line():
+    ok = {k: "geçti" for k in tp.CHECKS}
+    cands = [{"table": "cost_observations", "id": f"dp{i}", "type": "sayı", "url": "https://dergipark.org.tr/x",
+              "region": "belirtilmedi" if i else "makaledeki bölge", "institution": "DergiPark (hakemli makale)",
+              "label": "Toplam masraf", "origin": "dış kaynak", "checks": dict(ok)} for i in range(2)]
+    cands.append({"table": "cost_observations", "id": "usk", "type": "sayı", "url": "https://ulusalsutkonseyi.org.tr/x.pdf",
+                  "region": "belirtilmedi", "institution": "Ulusal Süt Konseyi", "item": "feed", "label": "KARMA YEM",
+                  "origin": "dış kaynak", "checks": dict(ok)})
+    out = tp.counting(cands)
+    assert out["sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"] == 3
+    assert out["kapsam belirlenmedi"] == 0
+    assert out["sayılanlar, kaynak grubuna göre"] == {"DergiPark makale maliyeti (editör kararı)": 2,
+                                                       "USK (Ulusal Süt Konseyi)": 1}
+
+
+def test_editor_approvals_deduplicated(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    db = duckdb.connect(str(tmp_path / "d.duckdb"))
+    db.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, "
+               "origin VARCHAR, recorded DATE)")
+    rows = [("editor_correction", "g1", "2026-12-07"), ("recommendation_outcome", "g1", "2026-12-08"),  # aynı eksik, iki tür
+            ("editor_correction", "draft-g1", "2026-12-08"),  # draft kopyası
+            ("editor_correction", "g2", "2026-12-07"), ("editor_correction", "g3", "2026-12-07")]
+    for kind, key, d in rows:
+        db.execute("INSERT INTO knowledge_entries VALUES (?, ?, ?, '{}', '[]', 'editor', ?)", [kind, key, kind + key, d])
+    db.execute("INSERT INTO knowledge_entries VALUES ('recommendation_outcome', 'x', 'd', "
+               "'{\"status\": \"öneri\", \"outcome\": \"öneri\"}', '[]', 'system', DATE '2026-12-08')")  # sistem önerisi onay değil
+    assert tp.measure(db, date(2026, 12, 9))["status_counts"]["editör onaylı"] == 3  # g1, g2, g3
+    assert tp.approval_key("draft-g1") == "g1"
+    p = tp.editor_approval_pace(db, today=date(2026, 12, 9))
+    assert p["toplam (700 tanımı, tekil, tüm zamanlar)"] == 3 and p["bugün editör onaylı (status_counts)"] == 3
+
+
+def test_g3_analysis_does_not_change_strict_rule_and_counts_options(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    db = duckdb.connect(str(tmp_path / "g.duckdb"))
+    db.execute("CREATE TABLE cross_verifications (key VARCHAR, status VARCHAR, publishers JSON, origins JSON, region VARCHAR, "
+               "period VARCHAR, spread_pct DOUBLE)")
+    ins = "INSERT INTO cross_verifications VALUES (?, 'doğrulandı', ?, ?, 'türkiye', ?, ?)"
+    both = '["TÜİK", "USDA FAS (ataşe tahmini)"]'
+    db.execute(ins, ["a", '["tuik.gov.tr", "usda.gov"]', both, "2020", 0.5])  # B'ye girer
+    db.execute(ins, ["b", '["fao.org", "usda.gov"]', both, "2020", 3.0])  # tolerans dışı (genel %1)
+    db.execute(ins, ["c", '["tuik.gov.tr", "usda.gov"]', both, "2099", 0.2])  # tamamlanmamış dönem
+    db.execute(ins, ["d", '["igc.org", "usda.gov"]', '["IGC", "USDA FAS (ataşe tahmini)"]', "2020", 0.1])  # TÜİK dışı iki köken
+    ga = tp.g3_analysis(db)
+    assert ga["toplam (doğrulandı, A2)"] == 4
+    assert ga["katı G3"] == 0 == tp.strict_g3(db)["katı G3"]  # kural değişmedi
+    assert ga["koşul başına takılan"]["K-a"] == 3 and ga["koşul başına takılan"]["K-b"] == 4 and ga["koşul başına takılan"]["K-c"] == 1
+    assert ga["tek koşul gevşetilirse"] == {"yalnız K-a gevşer": 0, "yalnız K-b gevşer": 1, "ikisi birden": 4}
+    assert ga["öneri A (A2, G3'ten ayrı etiket)"] == 4
+    assert ga["öneri B (A + tamamlanmış dönem + genel tolerans)"] == 2  # a ve d
+
+
+def test_tuik_raw_manifest_matches_official_tables_and_schema(tmp_path):
+    jsonschema = pytest.importorskip("jsonschema")
+    from app import official_tables as ot
+    root = ot.OUT.parent.parent
+    manifest = json.loads((root / "datasets/official/tuik/manifest.json").read_text(encoding="utf-8"))
+    schema = json.loads((root / "config/schemas/tuik_raw_manifest.schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(manifest, schema)
+    assert {f["sheet"]: f["sha256"] for f in manifest["files"]} == {f["sheet"]: f["sha256"] for f in ot.load()["files"]}
+    rep = ot.verify_raw()
+    assert not any(r["durum"].startswith("hata") for r in rep)
+
+
+def test_add_raw_rejects_unknown_sha_and_verifies_known(tmp_path):
+    from app import official_tables as ot
+    raw = b"sentetik tablo"
+    import hashlib
+    sha = hashlib.sha256(raw).hexdigest()
+    man = tmp_path / "manifest.json"
+    man.write_text(json.dumps({"files": [{"file": "t.xls", "sheet": "TD X", "sha256": sha, "in_repo": False,
+                                          "size_bytes": None}]}), encoding="utf-8")
+    good, bad = tmp_path / "in.xls", tmp_path / "bad.xls"
+    good.write_bytes(raw)
+    bad.write_bytes(b"baska")
+    rep = ot.add_raw([str(good), str(bad)], manifest=man, directory=tmp_path)
+    assert rep[0]["durum"] == "eklendi" and rep[1]["durum"].startswith("reddedildi")
+    assert (tmp_path / "t.xls").read_bytes() == raw
+    assert json.loads(man.read_text(encoding="utf-8"))["files"][0]["in_repo"] is True
