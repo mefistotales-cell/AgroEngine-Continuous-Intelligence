@@ -1,0 +1,295 @@
+{
+  "note": "FAO-56 (Allen ve ark. 1998) tek bitki katsayıları (Tablo 12) ve gelişme evresi süreleri (Tablo 11, Akdeniz/benzeri bölge satırları). Değerler kaynaktan birebir; aralıklar metin olarak korunur. ETc = Kc × ET0. Kc ini birçok tarla bitkisinde satırda değil grup başlığında verilir: o satırlarda kc_ini boş, grup değeri kc_ini_grup alanında; FAO-56 Bölüm 6'ya göre Kc ini ıslanma sıklığından ayrıca hesaplanmalı. Değerler sayfadan iki ayrı okumayla karşılaştırıldı; dipnot rakamları değerden ayrıldı. Kc mid ve Kc end alt nemli standart koşullar (RHmin ≈ %45, u2 ≈ 2 m/s) içindir; Türkiye'nin kurak yazları için FAO-56 Denklem 62 düzeltmesi uygulanmadı. Bitki su ihtiyacı hesabı bu dosyayla henüz yapılmaz. publish_enabled hiçbir yerde true olmaz.",
+  "checked": "2026-12-09",
+  "publish_enabled": false,
+  "kaynak": {
+    "ad": "Allen, R.G., Pereira, L.S., Raes, D., Smith, M. (1998). Crop evapotranspiration - Guidelines for computing crop water requirements. FAO Irrigation and drainage paper 56. FAO, Roma.",
+    "adres": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+    "tablolar": "Tablo 11 ve Tablo 12",
+    "erisim_tarihi": "2026-12-09"
+  },
+  "editor_karari": {
+    "karar": "Kc değerleri FAO-56'dan kaynaklı girilsin.",
+    "tarih": "2026-12-09",
+    "kaynak": "editör (Mustafa), sohbet 19.29 TSİ"
+  },
+  "kc": [
+    {
+      "ad_tr": "Pamuk",
+      "fao_satiri": "Cotton",
+      "kc_ini": null,
+      "kc_mid": "1.15-1.20",
+      "kc_end": "0.70-0.50",
+      "azami_boy_m": "1.2-1.5",
+      "kc_ini_grup": {
+        "grup": "Fibre crops",
+        "deger": 0.35
+      }
+    },
+    {
+      "ad_tr": "Mısır (dane)",
+      "fao_satiri": "Maize, Field (grain) (field corn)",
+      "kc_ini": null,
+      "kc_mid": "1.20",
+      "kc_end": "0.60-0.35",
+      "azami_boy_m": "2",
+      "fao_dipnot": "Kc end dipnot 11 (hasat nemine göre)",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      }
+    },
+    {
+      "ad_tr": "Buğday (kışlık, donmayan toprak)",
+      "fao_satiri": "Winter Wheat - with non-frozen soils",
+      "kc_ini": 0.7,
+      "kc_mid": "1.15",
+      "kc_end": "0.25-0.4",
+      "azami_boy_m": "1",
+      "fao_dipnot": "Kc end dipnot 10"
+    },
+    {
+      "ad_tr": "Buğday (kışlık, donan toprak)",
+      "fao_satiri": "Winter Wheat - with frozen soils",
+      "kc_ini": 0.4,
+      "kc_mid": "1.15",
+      "kc_end": "0.25-0.4",
+      "azami_boy_m": "1",
+      "fao_dipnot": "Kc end dipnot 10"
+    },
+    {
+      "ad_tr": "Arpa",
+      "fao_satiri": "Barley",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.25",
+      "azami_boy_m": "1",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      }
+    },
+    {
+      "ad_tr": "Soya",
+      "fao_satiri": "Soybeans",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.50",
+      "azami_boy_m": "0.5-1.0",
+      "kc_ini_grup": {
+        "grup": "Legumes",
+        "deger": 0.4
+      }
+    },
+    {
+      "ad_tr": "Ayçiçeği",
+      "fao_satiri": "Sunflower",
+      "kc_ini": null,
+      "kc_mid": "1.0-1.15",
+      "kc_end": "0.35",
+      "azami_boy_m": "2.0",
+      "fao_dipnot": "Kc mid dipnot 9",
+      "kc_ini_grup": {
+        "grup": "Oil crops",
+        "deger": 0.35
+      }
+    },
+    {
+      "ad_tr": "Şeker pancarı",
+      "fao_satiri": "Sugar Beet",
+      "kc_ini": 0.35,
+      "kc_mid": "1.20",
+      "kc_end": "0.70",
+      "azami_boy_m": "0.5",
+      "fao_dipnot": "Kc end dipnot 5"
+    },
+    {
+      "ad_tr": "Domates",
+      "fao_satiri": "Tomato",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.70-0.90",
+      "azami_boy_m": "0.6",
+      "fao_dipnot": "Kc mid dipnot 2",
+      "kc_ini_grup": {
+        "grup": "Vegetables - Solanum family",
+        "deger": 0.6
+      }
+    },
+    {
+      "ad_tr": "Karpuz",
+      "fao_satiri": "Watermelon",
+      "kc_ini": 0.4,
+      "kc_mid": "1.00",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.4"
+    },
+    {
+      "ad_tr": "Patates",
+      "fao_satiri": "Potato",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.6",
+      "fao_dipnot": "Kc end dipnot 4",
+      "kc_ini_grup": {
+        "grup": "Roots and tubers",
+        "deger": 0.5
+      }
+    },
+    {
+      "ad_tr": "Yer fıstığı",
+      "fao_satiri": "Groundnut (Peanut)",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.60",
+      "azami_boy_m": "0.4",
+      "kc_ini_grup": {
+        "grup": "Legumes",
+        "deger": 0.4
+      }
+    },
+    {
+      "ad_tr": "Nohut",
+      "fao_satiri": "Chick pea",
+      "kc_ini": null,
+      "kc_mid": "1.00",
+      "kc_end": "0.35",
+      "azami_boy_m": "0.4",
+      "kc_ini_grup": {
+        "grup": "Legumes",
+        "deger": 0.4
+      }
+    },
+    {
+      "ad_tr": "Mercimek",
+      "fao_satiri": "Lentil",
+      "kc_ini": null,
+      "kc_mid": "1.10",
+      "kc_end": "0.30",
+      "azami_boy_m": "0.5",
+      "kc_ini_grup": {
+        "grup": "Legumes",
+        "deger": 0.4
+      }
+    },
+    {
+      "ad_tr": "Çeltik",
+      "fao_satiri": "Rice",
+      "kc_ini": 1.05,
+      "kc_mid": "1.20",
+      "kc_end": "0.90-0.60",
+      "azami_boy_m": "1"
+    },
+    {
+      "ad_tr": "Yonca (kuru ot, biçim ortalaması)",
+      "fao_satiri": "Alfalfa Hay - averaged cutting effects",
+      "kc_ini": 0.4,
+      "kc_mid": "0.95",
+      "kc_end": "0.90",
+      "azami_boy_m": "0.7",
+      "fao_dipnot": "Kc mid dipnot 13"
+    },
+    {
+      "ad_tr": "Üzüm (sofralık/kurutmalık)",
+      "fao_satiri": "Grapes - Table or Raisin",
+      "kc_ini": 0.3,
+      "kc_mid": "0.85",
+      "kc_end": "0.45",
+      "azami_boy_m": "2"
+    },
+    {
+      "ad_tr": "Zeytin (%40–60 örtü)",
+      "fao_satiri": "Olives (40 to 60% ground coverage by canopy)",
+      "kc_ini": 0.65,
+      "kc_mid": "0.70",
+      "kc_end": "0.70",
+      "azami_boy_m": "3-5"
+    },
+    {
+      "ad_tr": "Narenciye (örtüsüz, %70 taç)",
+      "fao_satiri": "Citrus, no ground cover - 70% canopy",
+      "kc_ini": 0.7,
+      "kc_mid": "0.65",
+      "kc_end": "0.70",
+      "azami_boy_m": "4",
+      "fao_dipnot": "satır dipnot 21 (taç örtüsüne bağlı denklemle türetilmiş)"
+    },
+    {
+      "ad_tr": "Antep fıstığı (örtüsüz)",
+      "fao_satiri": "Pistachios, no ground cover",
+      "kc_ini": 0.4,
+      "kc_mid": "1.10",
+      "kc_end": "0.45",
+      "azami_boy_m": "3-5"
+    }
+  ],
+  "evre_sureleri_gun": [
+    {
+      "ad_tr": "Pamuk",
+      "fao_satiri": "Cotton",
+      "ini": 30,
+      "dev": 50,
+      "mid": 60,
+      "late": 55,
+      "toplam": 195,
+      "ekim": "Mar-May",
+      "bolge": "Egypt; Pakistan; Calif."
+    },
+    {
+      "ad_tr": "Mısır (dane)",
+      "fao_satiri": "Maize (grain)",
+      "ini": 30,
+      "dev": 40,
+      "mid": 50,
+      "late": 30,
+      "toplam": 150,
+      "ekim": "April",
+      "bolge": "Spain (spr, sum.); Calif."
+    },
+    {
+      "ad_tr": "Buğday (kışlık)",
+      "fao_satiri": "Winter Wheat",
+      "ini": 30,
+      "dev": 140,
+      "mid": 40,
+      "late": 30,
+      "toplam": 240,
+      "ekim": "November",
+      "bolge": "Mediterranean"
+    },
+    {
+      "ad_tr": "Ayçiçeği",
+      "fao_satiri": "Sunflower",
+      "ini": 25,
+      "dev": 35,
+      "mid": 45,
+      "late": 25,
+      "toplam": 130,
+      "ekim": "April/May",
+      "bolge": "Medit.; California"
+    },
+    {
+      "ad_tr": "Şeker pancarı",
+      "fao_satiri": "Sugar Beet",
+      "ini": 25,
+      "dev": 35,
+      "mid": 50,
+      "late": 50,
+      "toplam": 160,
+      "ekim": "May",
+      "bolge": "Mediterranean"
+    },
+    {
+      "ad_tr": "Şeker pancarı",
+      "fao_satiri": "Sugar Beet",
+      "ini": 45,
+      "dev": 75,
+      "mid": 80,
+      "late": 30,
+      "toplam": 230,
+      "ekim": "November",
+      "bolge": "Mediterranean"
+    }
+  ]
+}

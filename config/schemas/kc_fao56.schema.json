@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kc_fao56.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "kaynak",
+    "editor_karari",
+    "kc",
+    "evre_sureleri_gun"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "kaynak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ad",
+        "adres",
+        "tablolar",
+        "erisim_tarihi"
+      ],
+      "properties": {
+        "ad": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adres": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tablolar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "erisim_tarihi": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "editor_karari": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "karar",
+        "tarih",
+        "kaynak"
+      ],
+      "properties": {
+        "karar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tarih": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kaynak": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kc": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ad_tr",
+          "fao_satiri",
+          "kc_ini",
+          "kc_mid",
+          "kc_end",
+          "azami_boy_m"
+        ],
+        "properties": {
+          "ad_tr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fao_satiri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kc_ini": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 2
+          },
+          "kc_mid": {
+            "type": "string",
+            "pattern": "^\\d\\.\\d{1,2}(-\\d\\.\\d{1,2})?$"
+          },
+          "kc_end": {
+            "type": "string",
+            "pattern": "^\\d\\.\\d{1,2}(-\\d\\.\\d{1,2})?$"
+          },
+          "azami_boy_m": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fao_dipnot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kc_ini_grup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "grup",
+              "deger"
+            ],
+            "properties": {
+              "grup": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deger": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "evre_sureleri_gun": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ad_tr",
+          "fao_satiri",
+          "ini",
+          "dev",
+          "mid",
+          "late",
+          "toplam",
+          "ekim",
+          "bolge"
+        ],
+        "properties": {
+          "ad_tr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fao_satiri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ini": {
+            "type": "integer"
+          },
+          "dev": {
+            "type": "integer"
+          },
+          "mid": {
+            "type": "integer"
+          },
+          "late": {
+            "type": "integer"
+          },
+          "toplam": {
+            "type": "integer"
+          },
+          "ekim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bolge": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
