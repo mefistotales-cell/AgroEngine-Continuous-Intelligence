@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source_inventory.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "kaynaklar"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "kaynaklar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ad",
+          "kurum",
+          "oncelik",
+          "ana_katman",
+          "katmanlar",
+          "adres",
+          "erisim_adresi",
+          "erisim_yontemi",
+          "destek",
+          "bicimler",
+          "lisans",
+          "lisans_durumu",
+          "veri_koken",
+          "guvenilirlik",
+          "guvenilirlik_notu",
+          "guncelleme",
+          "cografi_kapsam",
+          "tarihsel_kapsam",
+          "robots",
+          "ucret",
+          "katalog_durumu",
+          "katalog_kayitlari",
+          "bosluk_atlasi",
+          "kanit",
+          "dogrulama",
+          "kontrol_tarihi",
+          "not"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "ad": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kurum": {
+            "type": "string",
+            "minLength": 2
+          },
+          "oncelik": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "ana_katman": {
+            "type": "string",
+            "enum": [
+              "iklim",
+              "su",
+              "toprak",
+              "hayvancilik",
+              "teknoloji",
+              "bilim",
+              "ekonomi",
+              "bitkisel"
+            ]
+          },
+          "katmanlar": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "iklim",
+                "su",
+                "toprak",
+                "hayvancilik",
+                "teknoloji",
+                "bilim",
+                "ekonomi",
+                "bitkisel"
+              ]
+            }
+          },
+          "adres": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "erisim_adresi": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https://"
+          },
+          "erisim_yontemi": {
+            "type": "string",
+            "minLength": 3
+          },
+          "destek": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "api",
+              "rss",
+              "html",
+              "pdf"
+            ],
+            "properties": {
+              "api": {
+                "type": "string",
+                "enum": [
+                  "evet",
+                  "hayır",
+                  "doğrulanamadı"
+                ]
+              },
+              "rss": {
+                "type": "string",
+                "enum": [
+                  "evet",
+                  "hayır",
+                  "doğrulanamadı"
+                ]
+              },
+              "html": {
+                "type": "string",
+                "enum": [
+                  "evet",
+                  "hayır",
+                  "doğrulanamadı"
+                ]
+              },
+              "pdf": {
+                "type": "string",
+                "enum": [
+                  "evet",
+                  "hayır",
+                  "doğrulanamadı"
+                ]
+              }
+            }
+          },
+          "bicimler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lisans": {
+            "type": "string",
+            "minLength": 3
+          },
+          "lisans_durumu": {
+            "type": "string",
+            "enum": [
+              "dogrulandi",
+              "kismen",
+              "dogrulanamadi"
+            ]
+          },
+          "veri_koken": {
+            "type": "string",
+            "minLength": 3
+          },
+          "guvenilirlik": {
+            "type": "string",
+            "enum": [
+              "resmi_olcum",
+              "resmi_istatistik",
+              "model",
+              "uydu_tahmini",
+              "uydu_ve_istasyon",
+              "bibliyografik",
+              "kurumsal_derleme",
+              "ticari"
+            ]
+          },
+          "guvenilirlik_notu": {
+            "type": "string",
+            "minLength": 3
+          },
+          "guncelleme": {
+            "type": "string",
+            "minLength": 3
+          },
+          "cografi_kapsam": {
+            "type": "string",
+            "minLength": 3
+          },
+          "tarihsel_kapsam": {
+            "type": "string",
+            "minLength": 3
+          },
+          "robots": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "durum",
+              "alan_adi",
+              "not"
+            ],
+            "properties": {
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "serbest",
+                  "kismen",
+                  "engelli",
+                  "yok_4xx",
+                  "erisilemedi"
+                ]
+              },
+              "alan_adi": {
+                "type": "string",
+                "minLength": 3
+              },
+              "not": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          },
+          "ucret": {
+            "type": "string",
+            "enum": [
+              "ucretsiz",
+              "ucretsiz_hesapla",
+              "kismen_ucretli"
+            ]
+          },
+          "kapsam_disi": {
+            "type": "string",
+            "minLength": 3
+          },
+          "katalog_durumu": {
+            "type": "string",
+            "enum": [
+              "mukerrer",
+              "genislet",
+              "yeni"
+            ]
+          },
+          "katalog_kayitlari": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(global_sources|source_candidates|cause_sources|cost_source_catalog|cost_sources|kod):.+"
+            }
+          },
+          "ilgili_kayitlar": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(global_sources|source_candidates|cause_sources|cost_source_catalog|cost_sources|kod):.+"
+            }
+          },
+          "bosluk_atlasi": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "var",
+              "neden"
+            ],
+            "properties": {
+              "var": {
+                "type": "boolean"
+              },
+              "neden": {
+                "type": "string"
+              }
+            }
+          },
+          "kanit": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          },
+          "dogrulama": {
+            "type": "string",
+            "enum": [
+              "dogrulandi",
+              "kismen",
+              "dogrulanamadi"
+            ]
+          },
+          "kontrol_tarihi": {
+            "type": "string",
+            "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+          },
+          "not": {
+            "type": "string"
+          },
+          "editor_karari": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "karar",
+              "tarih",
+              "kaynak"
+            ],
+            "properties": {
+              "karar": {
+                "type": "string",
+                "minLength": 10
+              },
+              "tarih": {
+                "type": "string",
+                "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+              },
+              "kaynak": {
+                "type": "string",
+                "minLength": 3
+              },
+              "durum": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
