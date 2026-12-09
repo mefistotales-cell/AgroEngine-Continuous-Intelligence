@@ -1,0 +1,34 @@
+name: Tarımsal teknoloji araştırması
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: agtech-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Son otuz günün bilimsel yayınları
+        run: python -m app.agtech_discovery report/discovery.json --since "$(date -u -d '29 days ago' +%F)"
+      - name: Editör inceleme dosyaları
+        if: "${{ !cancelled() && hashFiles('report/discovery.json') != '' }}"
+        run: |
+          python -m app.agtech_catalog report/discovery.json report
+          python -m app.agtech report
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: "${{ !cancelled() }}"
+        with:
+          name: agtech-review
+          path: report/
+          retention-days: 45
