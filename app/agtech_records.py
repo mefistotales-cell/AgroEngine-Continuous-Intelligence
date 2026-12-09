@@ -241,9 +241,28 @@ def technology_record(raw):
     return record
 
 
+def source_reviews():
+    """Yeniden okunmuş pilot kaynakları (`kaynak_dogrulama.json`). Ölçü ve TRL yalnız buradan gelir."""
+    path = DATA / "kaynak_dogrulama.json"
+    if not path.exists():
+        return {}
+    rows = json.loads(path.read_text(encoding="utf-8"))["pilotlar"]
+    out = {}
+    for row in rows:
+        if row["pilot_id"] in out:
+            raise ValueError(f"Pilot {row['pilot_id']} iki kez doğrulanmış")
+        if row["pilot_metniyle"] not in {"tutuyor", "kismen", "tutmuyor"}:
+            raise ValueError("pilot_metniyle: tutuyor, kismen ya da tutmuyor")
+        if not row.get("okunan") or any(not valid_source(u) for u in row["okunan"]):
+            raise ValueError("Okunan adres gerekli")
+        out[row["pilot_id"]] = row
+    return out
+
+
 def pilot_records():
-    """20 pilot protokolünden şemalı kayıt. Ekonomik alanlar bilinmiyor kalır."""
+    """20 pilot protokolünden şemalı kayıt. Ekonomik alanlar, kaynağı yeniden okunmadıkça bilinmiyor kalır."""
     pilots = json.loads((DATA / "pilots.json").read_text())
+    reviews = source_reviews()
     out = []
     for pilot in pilots:
         pid = pilot["id"]
@@ -251,28 +270,39 @@ def pilot_records():
         negative = UNKNOWN
         if pid == 14:
             negative = "Kaynak metninde genel kârlılık göstergelerinde sistemler arası anlamlı fark bulunmadığı yazılı."
-        out.append(
-            technology_record(
-                {
-                    "name": pilot["name"],
-                    "area_id": area_id,
-                    "extra_areas": extra,
-                    "area_note": AREA_NOTE.get(pid, ""),
-                    "pilot_id": pid,
-                    "problem": pilot["finding"],
-                    "use_area": pilot["design"],
-                    "species": SPECIES.get(pid, UNKNOWN),
-                    "evidence_level": "kaynaklı ön inceleme",
-                    "uncertainties": pilot["risk"],
-                    "negative_results": negative,
-                    "pilot_region": pilot["region"],
-                    "sources": [pilot["source"]],
-                    "layer": "teknoloji",
-                    "source_check": "yeniden_okunmadi",
-                    "claim_class": UNKNOWN,
-                }
-            )
-        )
+        raw = {
+            "name": pilot["name"],
+            "area_id": area_id,
+            "extra_areas": extra,
+            "area_note": AREA_NOTE.get(pid, ""),
+            "pilot_id": pid,
+            "problem": pilot["finding"],
+            "use_area": pilot["design"],
+            "species": SPECIES.get(pid, UNKNOWN),
+            "evidence_level": "kaynaklı ön inceleme",
+            "uncertainties": pilot["risk"],
+            "negative_results": negative,
+            "pilot_region": pilot["region"],
+            "sources": [pilot["source"]],
+            "layer": "teknoloji",
+            "source_check": "yeniden_okunmadi",
+            "claim_class": UNKNOWN,
+        }
+        review = reviews.get(pid)
+        if review:
+            if review["kaynak"] != pilot["source"]:
+                raise ValueError(f"Pilot {pid}: doğrulanan kaynak pilot kaynağı değil")
+            raw.update({
+                "source_check": "yeniden_okundu",
+                "sources": sorted({pilot["source"], *review["okunan"]}),
+                "trl": review.get("trl"),
+                "trl_basis": review.get("trl_dayanagi"),
+                "trl_source": review["okunan"][0],
+                "study_type": review.get("calisma_turu"),
+                "evidence_level": f"kaynak yeniden okundu ({review['calisma_turu']}); pilot metniyle {review['pilot_metniyle']}",
+                **review.get("olculer", {}),
+            })
+        out.append(technology_record(raw))
     return out
 
 
@@ -351,9 +381,8 @@ def counts():
     venues = json.loads((DATA / "openalex_venues.json").read_text())
     discovery = json.loads((DATA / "source_discovery.json").read_text())
     projects = json.loads((DATA / "projects.json").read_text())
-    verified_sources = {
-        s for rec in records for s in rec["sources"] if rec["source_check"] == "yeniden_okundu"
-    }
+    # Yalnız bu turda gerçekten açılıp okunan adresler sayılır; açılamayan pilot adresi sayılmaz.
+    verified_sources = {u for row in source_reviews().values() for u in row["okunan"]}
     measured = sum(1 for rec in records for field in MEASURES if rec[field] != UNKNOWN)
     known_trl = sum(1 for rec in records if rec["trl"] != UNKNOWN)
     return {

@@ -65,6 +65,8 @@ Sınıflanan konu 392. Hedef 500. Nitelikli kaynak hedefi 300. Bu dilimde işlen
 
 #238 tarımsal teknoloji katmanı ve 20 teknoloji pilotudur. Ortak olanlar akıllı yemleme (13), robotik sağım (14) ve süt sığırında sıcak stres (15). Onların kartı, TRL ve puanı orada durur. Bu katman o motoru kopyalamaz. Buradaki iki pilot süt maliyeti ve yem maliyetidir. İkisi de istatistik ve hesap sorusudur, teknoloji puanı değildir.
 
+Ortak üç pilotun kaynağı 9 Aralık gecesi yeniden okundu (`datasets/agtech/kaynak_dogrulama.json`): akıllı yemleme derlemesi ABD ağırlıklı, robotik sağımda Avustralya'da kârlılık farkı yok, sıcaklık stresinde Padova'da fan + duşlama ile süt verimi %5,0 yüksek (gözlem). Hiçbiri Türkiye ölçümü değildir. Sıcaklık stresi maruziyeti için 81 il aylık THI yaklaşımı `datasets/iklim/thi_il_aylik.csv.gz` içindedir; il süt sığırı sayısı (TÜİK) olmadan maruz kalan hayvan hesaplanmaz.
+
 ## Taksonomi ve sonraki dilimler
 
 `config/hayvancilik_taksonomi.json` 22 alanı, 19 sorunu ve 20 pilotu sınıflar. Konu sayısı 392. Proje hedefi 500 konu, 300 nitelikli kaynak, 20 pilottur. Sonraki dilimler `ROADMAP.md` içindedir. Robotik sağım ve sıcak stres pilotlarının durumu `agtech_238` olarak işaretlidir.

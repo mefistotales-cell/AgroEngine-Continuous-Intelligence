@@ -120,8 +120,14 @@ def test_records_keep_unknowns():
     assert names == areas()
     records = pilot_records()
     assert len(records) == 20
-    assert all(row["trl"] == "bilinmiyor" and row["market_product"] is False for row in records)
+    okunan = {row["pilot_id"] for row in records if row["source_check"] == "yeniden_okundu"}
+    assert okunan == {13, 14, 15}
+    assert all(row["trl"] == "bilinmiyor" for row in records if row["pilot_id"] not in okunan)
+    assert all(row["trl"] == 9 for row in records if row["pilot_id"] in okunan)
+    assert all(row["market_product"] is False for row in records)
     assert all(row["capex"] == "bilinmiyor" and row["yatirim_tavsiyesi"] == "verilmez" for row in records)
+    sicak = next(row for row in records if row["pilot_id"] == 15)
+    assert sicak["yield_gain"]["value"] == 5.0 and sicak["yield_gain"]["origin"] == "bağımsız saha"
     milking = next(row for row in records if row["pilot_id"] == 14)
     assert milking["area"] == "Robotik sağım" and "anlamlı fark" in milking["negative_results"]
     assert all(row["counts_as_measurement"] is False for row in quoted_claims())
@@ -310,3 +316,20 @@ def test_gap_doc_matches_counts():
     block = text[start : text.index("```", start)]
     assert json.loads(block) == counts()
     assert "—" not in text
+
+
+def test_kaynak_dogrulama_kurallari(tmp_path, monkeypatch):
+    import app.agtech_records as ar
+
+    rows = json.loads((ar.DATA / "kaynak_dogrulama.json").read_text(encoding="utf-8"))
+    pilots = {p["id"]: p["source"] for p in json.loads((ar.DATA / "pilots.json").read_text())}
+    for row in rows["pilotlar"]:
+        assert row["kaynak"] == pilots[row["pilot_id"]]
+        assert row["dogrulanmadi"], "doğrulanamayan ayrıntı listesi boş bırakılmaz"
+    bozuk = dict(rows)
+    bozuk["pilotlar"] = [dict(rows["pilotlar"][0], olculer={"input_saving": {"value": 1, "unit": "x", "source": "https://ornek.org/a", "origin": "tahmin"}})]
+    monkeypatch.setattr(ar, "DATA", tmp_path)
+    (tmp_path / "pilots.json").write_text((agtech.ROOT / "datasets/agtech/pilots.json").read_text())
+    (tmp_path / "kaynak_dogrulama.json").write_text(json.dumps(bozuk, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ValueError):
+        ar.pilot_records()
