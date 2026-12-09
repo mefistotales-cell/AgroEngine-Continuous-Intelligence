@@ -130,7 +130,7 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Ücret:** ücretsiz, hesap ya da anahtarla
 - **Katalogdaki durum:** yeni
 - **İlgili depo kayıtları:** `cause_sources:copernicus-era5-land`, `global_sources:Copernicus`
-- **Boşluk atlası:** evet: Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi.
+- **Boşluk atlası:** evet: CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter).
 - **Doğrulama:** doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators; https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=quality_assurance_tab; https://cds.climate.copernicus.eu/licences/cc-by; https://cds.climate.copernicus.eu/how-to-api
 - **Editör kararı:** hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1208u, 2026-12-09) Durum: hesap açık.
@@ -904,7 +904,7 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | Kaynak | robots.txt | Neden |
 |---|---|---|
 | FAO AGRIS (Uluslararası Tarım Bilimi ve Teknolojisi Bilgi Sistemi) (`agris`) | engelli | ODS indirme yolu (agris.fao.org/agris_ods/) robots.txt tarafından izinli yollar arasında değil; depodaki robots kapısı tüm siteyi yasak sayıyor. Bu çalışmada indirme yapılmadı. Çözüm yolu: AGRIS ile yazılı izin ya da başka bir toplu veri kanalı. |
-| Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri (`copernicus-agera5`) | kısmen yasak | Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi. |
+| Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri (`copernicus-agera5`) | kısmen yasak | CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter). |
 | DergiPark (TÜBİTAK ULAKBİM akademik dergi platformu) (`dergipark`) | kısmen yasak | OAI-PMH toplu toplama yolu /api/public/oai/ robots.txt tarafından yasaklı (Disallow: /api/). Bu yolda yalnızca robots dosyası okunmadan önce tek bir Identify isteği gönderildi, başka istek yapılmadı. Toplu künye toplama için DergiPark'tan yazılı izin gerekir. |
 | Devlet Su İşleri (DSİ) (`dsi`) | engelli | robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı. |
 | Tarım ve Orman Bakanlığı İstatistik Bülteni sitesi (`istatistik-tarimorman`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor. Depodaki iki cause_sources kaydı bu alan adındaki bülten sayfasına işaret ediyor. |

@@ -105,7 +105,7 @@
       ],
       "bosluk_atlasi": {
         "var": true,
-        "neden": "Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi."
+        "neden": "CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter)."
       },
       "kanit": [
         "https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators",
