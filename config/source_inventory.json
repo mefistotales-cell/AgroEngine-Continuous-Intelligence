@@ -653,7 +653,7 @@
           "envanter_kaydi": "chirps",
           "koken_turu": "uydu_ve_istasyon",
           "robots": "engelli",
-          "durum": "indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; veri alınmadı."
+          "durum": "indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; editör kararıyla (2026-12-09) 1981–2025 günlük yağış indiriliyor, 81 il serisi scripts/chirps_il.py."
         },
         {
           "gosterge": "Buharlaşma-terleme (ET) ve kuraklık (uydu ürünleri)",
@@ -1748,8 +1748,8 @@
         "BIL",
         "COG"
       ],
-      "lisans": "Tanıtım sayfasında lisans cümlesi okunmadı; arama özeti kamu malı ve CC-BY 4.0 diyor, doğrulanamadı. Atıf biçimi sayfada var.",
-      "lisans_durumu": "kismen",
+      "lisans": "CC BY 4.0 / kamu malı. Tanıtım sayfası (okundu 2026-12-09): 'CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License.' Veri DOI 10.15780/G2JQ0P.",
+      "lisans_durumu": "dogrulandi",
       "veri_koken": "Uydu termal kızılötesi yağış tahmini (CHIRP) ile yer istasyonu gözlemlerinin birleşimi; günlük ürünlerden biri ERA5, diğeri IMERG ile günlüğe bölünüyor.",
       "guvenilirlik": "uydu_ve_istasyon",
       "guvenilirlik_notu": "Karma ürün: uydu tahmini artı istasyon; günlük değerlerin tarih etiketi tek tip gözlem penceresi anlamına gelmiyor (sayfa uyarısı).",
@@ -1759,20 +1759,21 @@
       "robots": {
         "durum": "engelli",
         "alan_adi": "data.chc.ucsb.edu; www.chc.ucsb.edu",
-        "not": "www.chc.ucsb.edu robots.txt okundu: kök serbest, Crawl-delay: 10. data.chc.ucsb.edu (indirme alan adı) robots.txt: 'User-agent: *' için 'Disallow: /'."
+        "not": "www.chc.ucsb.edu robots.txt okundu: kök serbest, Crawl-delay: 10. data.chc.ucsb.edu (indirme alan adı) robots.txt: 'User-agent: *' için 'Disallow: /'. Editör kararı 2026-12-09 19.50 TSİ: yıllık günlük NetCDF dosyaları GitHub Actions ile, her yıl bir kez, istekler arası ≥10 sn indirilir (config/iklim_ham_veri.json)."
       },
       "ucret": "ucretsiz",
       "katalog_durumu": "yeni",
       "katalog_kayitlari": [],
       "bosluk_atlasi": {
         "var": true,
-        "neden": "Dosyaların bulunduğu data.chc.ucsb.edu alanının robots.txt dosyası tüm yolları yasaklıyor; Google Earth Engine kopyası için hesap şartı doğrulanamadı. İndirme yapılmadı."
+        "neden": "İndirme alan adı data.chc.ucsb.edu robots.txt tüm yolları yasaklıyor; veri yalnız editör kararıyla (2026-12-09) GitHub Actions üzerinden, her yıl bir kez alınıyor (scripts/chirps_il.py). Robots izni olmadığı için atlasta kalır."
       },
       "kanit": [
+        "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
         "https://www.chc.ucsb.edu/data/chirps3"
       ],
-      "dogrulama": "kismen",
-      "not": "Depoda CHIRPS kaydı yok.",
+      "dogrulama": "dogrulandi",
+      "not": "Depoda CHIRPS il serileri: scripts/chirps_il.py, datasets/iklim/chirps_hucre_agirlik.csv.gz; docs/IKLIM_KATMANI.md.",
       "kontrol_tarihi": "2026-12-09"
     },
     {

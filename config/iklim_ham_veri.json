@@ -1,7 +1,22 @@
 {
-  "note": "Depoya girmeyen büyük iklim ham verilerinin erişim kuralları. Ham dosya GitHub Actions çıktısı olarak kalır; depoda URL, SHA-256 ve il özeti durur. publish_enabled false. #236 dalı aynı dosyaya CHIRPS anahtarını ekler; birleştirmede kaynaklar nesnesi birleşmeli.",
+  "note": "Depoya girmeyen büyük iklim ham verilerinin erişim kuralları ve editör kararları. Ham dosyalar GitHub Actions çıktısı olarak üretilir; depoda URL, SHA-256 ve il özeti durur. publish_enabled false.",
   "publish_enabled": false,
   "kaynaklar": {
+    "chirps": {
+      "ad": "CHIRPS v3.0 günlük yağış (Climate Hazards Center, UC Santa Barbara)",
+      "indirme_koku": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "tanitim_adresi": "https://www.chc.ucsb.edu/data/chirps3",
+      "donem": [1981, 2025],
+      "bekleme_sn": 10,
+      "robots": "data.chc.ucsb.edu robots.txt: 'User-agent: *' için 'Disallow: /' (source_inventory, chirps). www.chc.ucsb.edu: kök serbest, Crawl-delay: 10. Her çalışmada yeniden okunur ve manifeste yazılır.",
+      "editor_karari": {
+        "tarih": "2026-12-09 19.50 TSİ; güncelleme 2026-12-09 20.56 TSİ",
+        "metin": "Editör kararı: data.chc.ucsb.edu veri indirmek için kurulmuş sunucudur; robots.txt yasağı tarama botlarına yöneliktir. CHIRPS günlük dosyaları GitHub Actions'tan, istekler arasında en az 10 saniye (www.chc.ucsb.edu Crawl-delay) beklenerek, yalnız 1981–2025 için bir kez indirilir. Dizin taraması yapılmaz; yalnız gereken dosyalar istenir. Güncelleme 2026-12-09 20.56 TSİ (kullanıcı onayı, bu oturumda): tam dönem indirmesi en çok 3 eşzamanlı iş ile yapılabilir; işlerin başlangıcı 20 sn arayla kaydırılır, her istekte robots.txt okunur, 429/503'te Retry-After'a uyulur."
+      },
+      "yil_dosyasi": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/netcdf/byYear/chirps-v3.0.rnl.{yil}.days_p05.nc",
+      "urun_notu": "rnl: günlüğe bölme ERA5 ile (1981'den); sat: IMERG ile (1998'den). 1981–2025 tek seri için rnl seçildi. Dizin listesi 2026-12-09 keşif iş akışında okundu.",
+      "lisans": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Tanıtım sayfası (https://www.chc.ucsb.edu/data/chirps3, okundu 2026-12-09, sha256 a0f11098…): 'CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License. To the extent possible under the law, the Climate Hazards Center has waived all copyright and related or neighboring rights to CHIRPS3.' Veri DOI: https://doi.org/10.15780/G2JQ0P; makale: https://doi.org/10.1038/s41597-026-07096-4. README-CHIRPSv3.0.txt lisans cümlesi içermiyor."
+    },
     "era5_land": {
       "ad": "Copernicus C3S ERA5-Land günlük istatistik: toprak nemi, toprak sıcaklığı, kabuk sıcaklığı",
       "cds_veri_kumesi": "derived-era5-land-daily-statistics",
@@ -23,7 +38,7 @@
         "tarih": "2026-12-09 19.50 TSİ",
         "metin": "Editör kararı: lisanslı CDS API kullanımı ERA5-Land için de onaylı; ERA5-Land lisansı CDS hesabında kabul edildi. Anahtar yalnız CDSAPI_KEY Actions gizinden okunur."
       },
-      "not": "Karar metni #236 dalındaki kayıttan alındı. İstek alanları aynı gün CDS süreç şemasından okundu: daily_statistic daily_mean, daily_maximum, daily_minimum; frequency 1_hourly. Saat dilimi UTC. Türkiye yerel günü değildir."
+      "not": "İstek alanları 2026-12-09 CDS süreç şemasından okundu: daily_statistic daily_mean, daily_maximum, daily_minimum; frequency 1_hourly. Saat dilimi UTC. Türkiye yerel günü değildir."
     },
     "mgm": {
       "ad": "Meteoroloji Genel Müdürlüğü istasyon verisi",
@@ -44,7 +59,12 @@
       "ham_yeniden_dagitim": true,
       "ham_depoya": false,
       "model_kaynak_belirtecleri": ["forecast"],
-      "neden_depoya_konmaz": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır."
+      "neden_depoya_konmaz": "Lisans yeniden dağıtıma izin verir. Yine de ham seri depoya konmaz: sıcaklık büyük ölçüde NOAA ISD-Lite (#231 ile aynı ağ), yağış sütununda metno_forecast doldurması olabiliyor. Depoda kapsam sayımı ve SHA-256 kalır.",
+      "robots": "data.meteostat.net robots.txt 2026-12-09'da okundu: Disallow satırı yok.",
+      "editor_karari": {
+        "tarih": "2026-12-09",
+        "metin": "Ham Meteostat serisi depoya konmaz. Lisans CC BY 4.0 yeniden dağıtıma izin verir; sıcaklık NOAA ISD-Lite kopyası, yağışta tahmin doldurması var."
+      }
     }
   }
 }

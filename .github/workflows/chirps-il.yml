@@ -1,0 +1,104 @@
+name: CHIRPS günlük yağış (81 il, 1981–2025)
+
+# Yeni dosya (pilot dondurması mevcut iş akışlarını kapsar). Yalnız bu görev dalında ve elle çalışır.
+# Yalnız elle (workflow_dispatch). 2020 deneme yılı 48356869756 numaralı çalışmada indirildi;
+# her yıl bir kez indirilir (editör kararı), bu yüzden tam dönemde "atla" ile geçilir.
+on:
+  workflow_dispatch:
+    inputs:
+      bas:
+        description: 'İlk yıl'
+        default: '1981'
+      son:
+        description: 'Son yıl'
+        default: '2025'
+      atla:
+        description: 'Atlanacak yıllar (virgülle; zaten indirilmiş)'
+        default: '2020'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chirps-il-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      yillar: ${{ steps.p.outputs.yillar }}
+    steps:
+      - id: p
+        env:
+          BAS: ${{ github.event.inputs.bas }}
+          SON: ${{ github.event.inputs.son }}
+          ATLA: ${{ github.event.inputs.atla }}
+        run: |
+          [[ "$BAS" =~ ^(19|20)[0-9]{2}$ && "$SON" =~ ^(19|20)[0-9]{2}$ && "$ATLA" =~ ^[0-9,\ ]*$ ]] || { echo "::error::yıl biçimi"; exit 1; }
+          echo "yillar=$(python3 -c "import json,sys;a={int(x) for x in sys.argv[3].replace(' ','').split(',') if x};print(json.dumps([y for y in range(int(sys.argv[1]),int(sys.argv[2])+1) if y not in a]))" "$BAS" "$SON" "$ATLA")" >> "$GITHUB_OUTPUT"
+
+  belge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: README (lisans ve atıf)
+        run: python -m scripts.chirps_il belge --alt README-CHIRPSv3.0.txt
+
+  yil:
+    needs: [plan, belge]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 3  # editör kararı güncellemesi 2026-12-09 20.56 TSİ
+      fail-fast: false
+      matrix:
+        yil: ${{ fromJSON(needs.plan.outputs.yillar) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check "netCDF4>=1.7,<2"
+      - name: Başlangıcı kaydır (eşzamanlı işler aynı anda istek atmasın)
+        run: sleep $(( (${{ strategy.job-index }} % 3) * 20 ))
+      - name: İndir, Türkiye kesiti, 81 il günlük
+        run: python -m scripts.chirps_il yil --year "${{ matrix.yil }}" --out output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: chirps-${{ matrix.yil }}
+          path: output/
+          retention-days: 90
+          if-no-files-found: error
+
+  birlestir:
+    needs: yil
+    if: always() && needs.yil.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: chirps-*
+          path: yillar
+      - run: python -m scripts.chirps_il birlestir --dizin yillar --out sonuc
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: chirps-il-sonuc
+          path: sonuc/
+          retention-days: 90

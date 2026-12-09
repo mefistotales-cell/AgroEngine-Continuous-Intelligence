@@ -133,6 +133,19 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 - Aylık yaklaşımdır: günlük THI ortalaması değildir, stres günü vermez. Eşik ve sınıf yazılmadı; hayvan türü ve ırka göre değişir.
 - Günlük THI için günlük AgERA5 sıcaklık ve nem gerekir; şu an depoda yok.
 
+## CHIRPS v3.0 günlük yağış, 81 il, 1981–2025
+
+`scripts/chirps_il.py`, `.github/workflows/chirps-il.yml` (yalnız elle), `config/iklim_ham_veri.json`.
+
+- Kaynak: CHIRPS v3.0 nihai günlük ürün, `rnl` (ERA5 ile günlüğe bölünmüş; 1981'den), 0,05°, yıllık NetCDF (`daily/final/rnl/netcdf/byYear/chirps-v3.0.rnl.YYYY.days_p05.nc`, ~3,9 GB). `sat` (IMERG ile) 1998'de başladığı için kullanılmadı. Köken: uydu tahmini + istasyon birleşimi; ölçüm değildir.
+- Lisans: CHIRPS3 kamu malı / CC BY 4.0 (https://www.chc.ucsb.edu/data/chirps3, okundu 2026-12-09). Veri DOI https://doi.org/10.15780/G2JQ0P. README-CHIRPSv3.0.txt lisans cümlesi içermiyor.
+- Erişim: `data.chc.ucsb.edu` robots.txt bütün yolları yasaklıyor. İndirme editör kararıyla (2026-12-09 19.50 TSİ; eşzamanlılık güncellemesi 20.56) yapılır: robots.txt her çalışmada okunup manifeste yazılır, istekler arasında en az 10 sn, HTTP 429/503'te Retry-After'a uyulur, her yıl bir kez indirilir, dizin taraması yapılmaz. Tam dönem en çok 3 eşzamanlı iş.
+- İl değeri: her il için iki seri yan yana. `alan`: ilin 0,05° hücrelerle kesişen alanıyla ağırlıklı. `tarim`: ESA WorldCover 2021 sınıf 40 ekili alanıyla ağırlıklı. Ağırlıklar `datasets/iklim/chirps_hucre_agirlik.csv.gz` (38.224 il×hücre; `scripts/izgara_agirlik.py`, WorldCover ara ızgarası 0,002°). **WorldCover 2021 geçmiş ve sonraki bütün yıllar için sabit referanstır**; ekili alan değişimi yansımaz.
+- Eksik değer: eksik hücre ortalamadan çıkarılır, `kapsama_*` kullanılan ağırlık payıdır. İlin bütün hücreleri eksikse değer boş bırakılır. Aylık toplam, ayın tek günü bile eksikse boştur. 1991–2020 normali yalnız 30 yılın tamamı varsa yıllık değer verir.
+- Ham veri: küresel yıllık dosyalar saklanmaz; URL ve SHA-256 yıl manifestinde. Türkiye kesiti (35,5–42,5 K, 25,5–45,0 D; ~27 MB/yıl, NetCDF zlib) ve il serileri Actions artifact'ı (90 gün) ve Zenodo taslağında (ana arşiv; yayımlama editör kararı). Yedek Google Drive.
+- 2020 denemesi (çalışma 48356869756): 366 gün × 81 il, eksik yok; alan ağırlıklı yıllık toplam Rize 1.899, Trabzon 1.077, Antalya 691, Adana 593, Ankara 360, Konya 346, Aksaray 285 mm. Ham dosya sha256 8ca29568…9e8bac.
+- Sınır: Rize, Artvin gibi illerde sınıf 40 yok denecek kadar az; `tarim` serisi bu illerde birkaç hücreye dayanır, yorumlanırken il ekili alanı (`worldcover_il_tarim_alani.csv`) birlikte okunmalıdır.
+
 ## ERA5-Land toprak nemi ve sıcaklığı
 
 `scripts/era5_land_toprak.py`. Veri kümesi `derived-era5-land-daily-statistics`. İstek alanları 2026-12-09'da CDS süreç şemasından okundu: `daily_mean`, `daily_minimum`, `frequency` `1_hourly`, saat dilimi `utc+00:00` (Türkiye yerel günü değil).
