@@ -334,7 +334,7 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 | Sulama oranı ve sulanan alan (resmî istatistik) | TÜİK su/sulama istatistikleri (`tuik`) | resmî istatistik | serbest | doğrulanamadı: TÜİK'in su ve sulama tablolarının varlığı ve kırılımı bu çalışmada TÜİK sayfasından okunmadı. Depodaki gösterge kataloğunda (config/indicators.json) 'Sulama oranı' için Türkiye kaynağı olarak TÜİK yazılı. |
 | Ülke düzeyi su kaynakları, su kullanımı ve tarımsal su yönetimi | FAO AQUASTAT (`aquastat`) | kurumsal derleme | serbest | katalog açıklaması 'by country' diyor; ülke bildirimlerine dayanan derleme. Lisans kaydı CC BY-NC-SA 4.0 (ticari olmayan); editör sorusu açık. |
 | Yağış ve toprak nemi (iklim girdisi; sulama ihtiyacının doğrudan ölçüsü değil) | NASA POWER (`nasa-power`) | model | serbest | yöntem sayfasında IMERG yağış (0,1°, 1998'den) ve SMAP L4 toprak nemi (~0,09°, 31 Mart 2015'ten) kaynak olarak listeleniyor. Buharlaşma-terleme (ET) parametresi okunan sayfalarda görülmedi, doğrulanamadı. Editör kararıyla şimdilik birincil iklim kaynağı. |
-| Yağış (uydu ve istasyon birleşimi) | CHIRPS v3 (`chirps`) | uydu ve istasyon karması | engelli | indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; veri alınmadı. |
+| Yağış (uydu ve istasyon birleşimi) | CHIRPS v3 (`chirps`) | uydu ve istasyon karması | engelli | indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; editör kararıyla (2026-12-09) 1981–2025 günlük yağış indiriliyor, 81 il serisi scripts/chirps_il.py. |
 | Buharlaşma-terleme (ET) ve kuraklık (uydu ürünleri) | FAO WaPOR (yalnızca robots.txt denetimi yapıldı; envanterde ayrı kayıt değil) | uydu tahmini | engelli | wapor.apps.fao.org robots.txt yerine HTML sayfası döndü; depo kuralı bunu tümü yasak sayar. İçerik okunmadı; ürün kapsamı doğrulanamadı. |
 
 #### Et ve Süt Kurumu (ESK): fiyat listeleri ve raporlar (`esk`)
@@ -579,19 +579,19 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Erişim yöntemi:** Dosya indirme (GeoTIFF, NetCDF, BIL, COG; günlük, pentad, dekad, aylık, yıllık) ve Google Earth Engine kopyası. API belgesi yok.
 - **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: evet; PDF: doğrulanamadı
 - **Biçimler:** GeoTIFF, NetCDF, BIL, COG
-- **Lisans:** Tanıtım sayfasında lisans cümlesi okunmadı; arama özeti kamu malı ve CC-BY 4.0 diyor, doğrulanamadı. Atıf biçimi sayfada var. [kısmen doğrulandı]
+- **Lisans:** CC BY 4.0 / kamu malı. Tanıtım sayfası (okundu 2026-12-09): 'CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License.' Veri DOI 10.15780/G2JQ0P. [doğrulandı]
 - **Veri kökeni:** Uydu termal kızılötesi yağış tahmini (CHIRP) ile yer istasyonu gözlemlerinin birleşimi; günlük ürünlerden biri ERA5, diğeri IMERG ile günlüğe bölünüyor.
 - **Güvenilirlik türü:** uydu ve istasyon karması. Karma ürün: uydu tahmini artı istasyon; günlük değerlerin tarih etiketi tek tip gözlem penceresi anlamına gelmiyor (sayfa uyarısı).
 - **Güncelleme sıklığı:** Ön ürün pentad sonundan 2 gün sonra; nihai ürün ayda bir, genellikle sonraki ayın üçüncü haftasında (tanıtım sayfası).
 - **Coğrafi kapsam:** 60°K–60°G, tüm boylamlar (kara); 0,05° ızgara; Türkiye bu aralıkta.
 - **Tarihsel kapsam:** 1981'den yakın zamana.
-- **robots.txt:** engelli (data.chc.ucsb.edu; www.chc.ucsb.edu). www.chc.ucsb.edu robots.txt okundu: kök serbest, Crawl-delay: 10. data.chc.ucsb.edu (indirme alan adı) robots.txt: 'User-agent: *' için 'Disallow: /'.
+- **robots.txt:** engelli (data.chc.ucsb.edu; www.chc.ucsb.edu). www.chc.ucsb.edu robots.txt okundu: kök serbest, Crawl-delay: 10. data.chc.ucsb.edu (indirme alan adı) robots.txt: 'User-agent: *' için 'Disallow: /'. Editör kararı 2026-12-09 19.50 TSİ: yıllık günlük NetCDF dosyaları GitHub Actions ile, her yıl bir kez, istekler arası ≥10 sn indirilir (config/iklim_ham_veri.json).
 - **Ücret:** ücretsiz
 - **Katalogdaki durum:** yeni
-- **Boşluk atlası:** evet: Dosyaların bulunduğu data.chc.ucsb.edu alanının robots.txt dosyası tüm yolları yasaklıyor; Google Earth Engine kopyası için hesap şartı doğrulanamadı. İndirme yapılmadı.
-- **Doğrulama:** kısmen doğrulandı (2026-12-09)
-- **Okunan sayfalar:** https://www.chc.ucsb.edu/data/chirps3
-- **Not:** Depoda CHIRPS kaydı yok.
+- **Boşluk atlası:** evet: İndirme alan adı data.chc.ucsb.edu robots.txt tüm yolları yasaklıyor; veri yalnız editör kararıyla (2026-12-09) GitHub Actions üzerinden, her yıl bir kez alınıyor (scripts/chirps_il.py). Robots izni olmadığı için atlasta kalır.
+- **Doğrulama:** doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt; https://www.chc.ucsb.edu/data/chirps3
+- **Not:** Depoda CHIRPS il serileri: scripts/chirps_il.py, datasets/iklim/chirps_hucre_agirlik.csv.gz; docs/IKLIM_KATMANI.md.
 
 #### Crossref REST API (`crossref`)
 
@@ -915,7 +915,7 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | Ulusal Süt Konseyi (USK) istatistikleri ve raporları (`usk`) | serbest | Atlas satırı 'İl bazında süt üretim maliyeti → USK ve üretici birlikleri': 'ÇİĞ SÜT ÜRETİM MALİYETİ' menüsü var ancak içeriği bu çalışmada okunmadı; il bazında maliyet doğrulanamadı. |
 | YÖK Ulusal Tez Merkezi (`yok-tez`) | erişilemedi | robots.txt ve site bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); API ve lisans doğrulanamadı. |
 | CAAS (Çin Tarım Bilimleri Akademisi) ve Ulusal Tarımsal Bilim Veri Merkezi (`caas`) | erişilemedi | www.caas.cn bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); veri merkezi erişim ve lisans koşulları doğrulanamadı; Çince kaynak. |
-| CHIRPS v3 (uydu ve yağış istasyonu birleşik yağış verisi) (`chirps`) | engelli | Dosyaların bulunduğu data.chc.ucsb.edu alanının robots.txt dosyası tüm yolları yasaklıyor; Google Earth Engine kopyası için hesap şartı doğrulanamadı. İndirme yapılmadı. |
+| CHIRPS v3 (uydu ve yağış istasyonu birleşik yağış verisi) (`chirps`) | engelli | İndirme alan adı data.chc.ucsb.edu robots.txt tüm yolları yasaklıyor; veri yalnız editör kararıyla (2026-12-09) GitHub Actions üzerinden, her yıl bir kez alınıyor (scripts/chirps_il.py). Robots izni olmadığı için atlasta kalır. |
 | Embrapa (Redape veri deposu ve Alice yayın deposu) (`embrapa`) | engelli | Redape veri deposu robots.txt ile tümüyle yasak; Alice alan adı denetlenmedi. |
 | SoilGrids (küresel gridlenmiş toprak bilgisi) (`soilgrids`) | serbest | REST API belgeye göre geçici olarak duraklatılmış; toplu erişim WebDAV/WCS ile mümkün. Bu çalışmada veri indirilmedi. |
 | USDA NASS Quick Stats (`usda-nass`) | engelli | Quick Stats alan adının robots.txt dosyası tüm yolları yasaklıyor ve API anahtar gerektiriyor; anahtar alınmadı, istek gönderilmedi. |
