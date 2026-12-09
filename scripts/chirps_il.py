@@ -49,6 +49,12 @@ def getir(url, zaman=120, deneme=3, azami_bekleme=600):
             bekle = min(int(ra) if ra.isdigit() else 60 * (i + 1), azami_bekleme)
             print(f"::warning::{url} HTTP {e.code}; Retry-After={ra or '-'}; {bekle} sn bekleniyor")
             time.sleep(bekle)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if i == deneme - 1:
+                raise
+            bekle = min(120 * (i + 1), azami_bekleme)
+            print(f"::warning::{url} bağlantı hatası ({e}); {bekle} sn bekleniyor")
+            time.sleep(bekle)
 
 
 def robots_durumu(url):
@@ -192,6 +198,11 @@ def yil(a, year, cikti):
             bekle = min(int(ra) if ra.isdigit() else 120 * (i + 1), 600)
             print(f"::warning::{url} HTTP {e.code}; {bekle} sn bekleniyor")
             time.sleep(bekle)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if isinstance(e, urllib.error.HTTPError) or i == 2:
+                raise
+            print(f"::warning::{url} bağlantı hatası ({e}); {180 * (i + 1)} sn bekleniyor")
+            time.sleep(180 * (i + 1))
     boyut = ham.stat().st_size
     enlem, boylam, gunler = netcdf_oku(ham)
     kesit = cikti / f"chirps_tr_{year}.nc"
