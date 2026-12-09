@@ -2,16 +2,16 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 9114, künye 87, doğrulandı 68, editör onaylı 23
+Durumlara göre kayıtlar: aday 9179, künye 87, doğrulandı 68, editör onaylı 23
 
 ## Doğrulama fabrikası
 
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 66 — toleranslar %: varsayılan 1, usda.gov 5
-- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %92.1, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 63, ürün 14. Kayıt sayısı (bilgi, hedef değil): 261238
+- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %92.1, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 63, ürün 14. Kayıt sayısı (bilgi, hedef değil): 305119
 - Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
-- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): sıçrama işaretli 13162, 3775 grupta
-- A1 test edilemedi (sayılmaz): 230647
+- A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): tutarlılık testinden kaldı 8, sıçrama işaretli 13162, 3775 grupta
+- A1 test edilemedi (sayılmaz): 186758 (meyve vermeyen ağaç 40021, ekilen alan 55814, sebze 11882, kapsam dışı ürün 65995, kapsam dışı yıl 6422, üçlü eksik 6624)
 **B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak 7 (haftalık kalite hedefi 10–20 sağlam taslak)
 
 Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 66
@@ -33,14 +33,14 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 116 | 150 (2027-01-07) | 10 | yolunda |
 | Bilimsel yayın kaydı (künye) | 92 | 1000 (2027-03-07) | 22 | yolunda |
 | Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 6 | geride |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 85 | 100 (2027-03-07) | 2 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 87 | 100 (2027-03-07) | 2 | yolunda |
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
 | Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 94.7 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
-| Mükerrer bilgi oranı | 0.58 | 2 (2027-01-07) | — | yolunda |
+| Mükerrer bilgi oranı | 0.57 | 2 (2027-01-07) | — | yolunda |
 | Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 0 | yolunda |
 

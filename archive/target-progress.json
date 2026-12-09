@@ -1,14 +1,14 @@
 {
   "day": "2026-12-09",
   "status_counts": {
-    "aday": 9114,
+    "aday": 9179,
     "künye": 87,
     "doğrulandı": 68,
     "editör onaylı": 23
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 3529,
+      "aday": 3594,
       "künye": 87,
       "doğrulandı": 0,
       "editör onaylı": 17
@@ -47,7 +47,7 @@
     "cost_products_candidate": 9,
     "cost_products_approved": 0,
     "cost_products_historical": 0,
-    "comparisons": 85,
+    "comparisons": 87,
     "tuik_series": {
       "auto": 169335,
       "dairy": 86,
@@ -150,11 +150,12 @@
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
-    "duplicate_rate": 0.58,
+    "duplicate_rate": 0.57,
     "verified_records": 91,
     "a2_independent_verified": 66,
-    "a1_consistent_records": 261238,
+    "a1_consistent_records": 305119,
     "a1_review": {
+      "tutarlılık testinden kaldı": 8,
       "sıçrama işaretli": 13162
     },
     "a1_cell_coverage_pct": 92.1,
@@ -168,7 +169,7 @@
       "ürün_listesi": "onaylı (editör, 8 Aralık 2026; 23 ürün)",
       "hücre": {
         "üretimi_olan": 14436,
-        "kapsanan": 13290,
+        "kapsanan": 13289,
         "yüzde": 92.1,
         "alan_ve_üretimle": 3941
       },
@@ -251,7 +252,7 @@
         "Rize": 95.7,
         "Sakarya": 94.7,
         "Samsun": 97.6,
-        "Siirt": 92.6,
+        "Siirt": 92.0,
         "Sinop": 94.7,
         "Sivas": 87.8,
         "Tekirdağ": 90.4,
@@ -287,7 +288,7 @@
         "nar": 97.3,
         "narenciye": 81.0,
         "nohut": 93.4,
-        "pamuk": 94.3,
+        "pamuk": 93.9,
         "patates": 95.8,
         "soya": 85.8,
         "yerfıstığı": 95.9,
@@ -298,7 +299,15 @@
       }
     },
     "a1_jump_groups": 3775,
-    "a1_untested": 230647,
+    "a1_untested": 186758,
+    "a1_untested_reasons": {
+      "meyve vermeyen ağaç": 40021,
+      "ekilen alan": 55814,
+      "sebze": 11882,
+      "kapsam dışı ürün": 65995,
+      "kapsam dışı yıl": 6422,
+      "üçlü eksik": 6624
+    },
     "a2_tolerances": {
       "varsayılan": 1.0,
       "usda.gov": 5.0
@@ -391,11 +400,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 85,
+      "value": 87,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 2,
-      "percent_of_target": 85.0,
+      "percent_of_target": 87.0,
       "status": "yolunda"
     },
     {
@@ -455,7 +464,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.58,
+      "value": 0.57,
       "target": 2,
       "due": "2027-01-07",
       "status": "yolunda"
