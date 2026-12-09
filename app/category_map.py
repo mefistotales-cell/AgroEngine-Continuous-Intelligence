@@ -34,22 +34,42 @@ def normalize(value):
     value=unescape(re.sub(r"<[^>]*>"," ",value or "")).casefold().replace("ı","i")
     value="".join(c for c in unicodedata.normalize("NFKD",value) if not unicodedata.combining(c))
     return " ".join(re.findall(r"[a-z0-9]+",value))
-def _hits(cat_terms,tokens,title_tokens):
+# Dar ek: bu kökler yalnız sayılan biçimlerle eşleşir (normalize edilmiş). "kararlı", "cezaevi", "yasaklanacak" eşleşmez.
+NARROW={
+ "ceza":("ceza","cezasi","cezalar","cezalari","cezaya","cezada","cezadan","cezanin","cezayi","cezalara","cezalarin"),
+ "karar":("karar","karari","kararin","karara","kararda","karardan","kararlar","kararlari","kararlarin","kararlara"),
+ "liste":("liste","listesi","listesini","listesinde","listeler","listeleri","listede","listeye","listenin"),
+ "yasak":("yasak","yasagi","yasaga","yasagin","yasaklar","yasaklari","yasaklarin"),
+}
+# Önceki sözcük bu ise terim sayılmaz: "fiyat listesi" resmî ilan değil; "Tarım Kredi" kurum adıdır, kredi desteği değil;
+# "sigorta primi" destek primi değil.
+EXCLUDE_BEFORE={"liste":("fiyat",),"kredi":("tarim",),"prim":("sigorta",)}
+# Yalnız Türkiye haberinde geçerli terimler (dünya haberinin davranışı değişmez)
+TURKEY_ONLY=("alarm",)
+def _dedupe_roots(hits):
+    """Aynı kökten gelen terimler tek isabet: 'ceza' ve 'para cezası' birlikte tutarsa bir sayılır."""
+    norm={h:normalize(h) for h in hits}
+    return [h for h in hits if not any(o!=h and norm[o]!=norm[h] and norm[o] in norm[h].split() + [w[:len(norm[o])] for w in norm[h].split()] for o in hits)]
+def _hits(cat_terms,tokens,title_tokens,region="Türkiye"):
     hits=[]
     for term in cat_terms:
+        if term in TURKEY_ONLY and region!="Türkiye":continue
         parts=normalize(term).split()
         def match(t,p):
+            if p in NARROW:return t in NARROW[p]
             return t==p or (p in ("kriz","eylem") and t.startswith(p) and t[len(p):] in ("i","in","e","de","den","ler","leri","lerin","lerde","lerden","ine","inde","inden","lerle","imiz","iniz")) or (p not in ("kriz","eylem") and ((len(p)>=4 and p not in ("prim","dolu") and t.startswith(p)) or (p in ("zam","don","sel","kdv","prim","dolu") and t.startswith(p) and t[len(p):] in ("lar","ler","da","de","dan","den","i","in","a","e","lari","leri","ina","ine","inda","inde","larini","lerini","larindan","lerinden","indan","inden"))))
         words=title_tokens if term in ("kriz","eylem") else tokens
         if term=="yükseliş" and not any(w.startswith(("maliyet","girdi","gubre","yem","mazot")) for w in tokens):continue
-        if any(all(match(t,p) for t,p in zip(words[i:i+len(parts)],parts)) and not (term=="eylem" and i+1<len(words) and words[i+1].startswith("plan")) for i in range(len(words)-len(parts)+1)):hits.append(term)
-    return hits
+        before=EXCLUDE_BEFORE.get(normalize(term),())
+        if any(all(match(t,p) for t,p in zip(words[i:i+len(parts)],parts)) and not (term=="eylem" and i+1<len(words) and words[i+1].startswith("plan"))
+               and not (before and i>0 and words[i-1] in before) for i in range(len(words)-len(parts)+1)):hits.append(term)
+    return _dedupe_roots(hits)
 def classify(title,summary,region,source_topics=()):
     """İsabet sayısı en yüksek kategori; eşitlikte RULES sırası. Türkiye haberinde kural tutmazsa kategori önerilmez
     (suggested_category=None): editör seçer. "Dünyadan" davranışı değişmez. Yayın kapalı, inceleme zorunlu."""
     tokens=normalize((title or "")+" "+(summary or "")).split()
     title_tokens=normalize(title).split()
-    scores={cat:h for cat,terms in RULES.items() if (h:=_hits(terms,tokens,title_tokens))}
+    scores={cat:h for cat,terms in RULES.items() if (h:=_hits(terms,tokens,title_tokens,region))}
     if scores:
         order=list(RULES)
         best=max(len(h) for h in scores.values())
