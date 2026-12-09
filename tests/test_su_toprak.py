@@ -117,3 +117,60 @@ def test_no_data_yet_and_cli(tmp_path, capsys):
     assert st.main(["denetle", str(tmp_path)]) == 1
     assert st.main([]) == 2
     capsys.readouterr()
+
+
+def test_source_estimates_are_kept_but_not_counted():
+    aq = dict(il="Türkiye", yil="2020", gosterge="Total renewable water resources [4188]", birim="10^9 m3/year",
+              kaynak_id="aquastat", kaynak_turu="kurumsal_derleme", yontem="resmi_tablo", lisans="CC BY-NC-SA 4.0")
+    rows = [row(**aq, deger="211.6", kaynak_sembol="A"), row(**dict(aq, yil="2021"), deger="211.6", kaynak_sembol="E"),
+            row(**dict(aq, yil="2022"), deger="211.6", kaynak_sembol="I"), row(**dict(aq, yil="2023"), deger="1", kaynak_sembol="X")]
+    r = st.say(rows, st.load_config(), ILLER)
+    assert r["kayit"] == 2 and r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 1, "aquastat:I": 1}
+
+
+def _paket(tmp_path):
+    p = tmp_path / "paket"
+    (p / "cikti").mkdir(parents=True)
+    (p / "ham/aquastat").mkdir(parents=True)
+    sg = [{k: v for k, v in row(yil="", kaynak_id="isric-soilgrids-v2.0-1000m").items()}]
+    for ad, rows in [("su_toprak_il.csv", sg), ("il_eslestirme.csv", [{"plaka": "1", "medas_il": "Adana"}]),
+                     ("soilgrids_tek_hucre_noktalari.csv", [{"il": "Adana"}]), ("soilgrids_il_ici_bos_hucreler.csv", [{"il": "Adana"}]),
+                     ("ham_dosyalar_sha256.csv", [{"ham_dosya": "x", "sha256": "a" * 64}])]:
+        with open(p / "cikti" / ad, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    hdr = ["Country", "IsAggregate", "Variable", "VariableCode", "Year", "Value", "Unit", "UnitDescription", "Symbol", "SymbolDescription"]
+    data = [["Türkiye", "false", "Ratio between rainfed and irrigated yields", "4559", "2015", "0.512345678", "", "No Measure", "E", "Estimate"],
+            ["Türkiye", "false", "Total renewable water resources", "4188", "2020", "211.6", "10^9 m3/year", "", "A", "Official"]]
+    with open(p / st.AQUASTAT_HAM, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(hdr)
+        w.writerows(data)
+    return p
+
+
+def test_ice_al_converts_without_touching_values(tmp_path):
+    hedef = tmp_path / "su_toprak"
+    out = st.ice_al(_paket(tmp_path), hedef, st.ROBOTS)
+    assert out["soilgrids_satir"] == 1 and out["aquastat_satir"] == 2
+    sg = st.read_rows(hedef / st.SOILGRIDS_DOSYA)
+    assert sg[0]["kaynak_id"] == "soilgrids" and sg[0]["yil"] == "sabit" and sg[0]["deger"] == "31.2"
+    aq = st.read_rows(hedef / st.AQUASTAT_DOSYA)
+    oran = next(x for x in aq if x["gosterge"].startswith("Ratio"))
+    assert oran["deger"] == "0.512345678" and oran["birim"] == "birimsiz" and oran["il"] == "Türkiye" and oran["kaynak_sembol"] == "E"
+    r = st.denetle(hedef, iller=ILLER)
+    assert r["durum"] == "gecti" and r["kayit"] == 2 and r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 1}
+    once = st.sha256_file(hedef / st.AQUASTAT_DOSYA)
+    st.ice_al(_paket(tmp_path / "b"), hedef, st.ROBOTS)
+    assert st.sha256_file(hedef / st.AQUASTAT_DOSYA) == once  # aynı girdi, aynı bayt
+
+
+def test_repository_data_passes_audit():
+    """Depodaki gerçek veri (9 Aralık 2026 çekimi): 81 il SoilGrids, AQUASTAT Türkiye; E ve I sayılmaz."""
+    r = st.denetle()
+    assert r["durum"] == "gecti" and r["gelen_satir"] == 10039 and r["sorunlu_satir"] == 0
+    assert r["kayit"] == 4362 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944}
+    assert r["il_kapsami"]["soilgrids"] == 81 and r["bos_deger"] == 110
+    assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
+    assert r["mukerrer_satir"] == 0 and r["celiskili"] == []

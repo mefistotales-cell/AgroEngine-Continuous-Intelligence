@@ -4,13 +4,32 @@ Devir talimatı d.5: iklim katmanının devamı. Su ve toprak göstergeleri ikli
 
 ## Durum (9 Aralık 2026)
 
-- Denetim ve sayım kodu hazır: `app/su_toprak.py`. Veri **henüz depoda yok**; çekimi Grok yapıyor (`ai/grok/su-toprak-veri`).
-- Kaynaklar: TÜİK (su ve sulama tabloları), FAO AQUASTAT (ülke düzeyi), ISRIC SoilGrids (toprak haritası). Lisans ve robots bilgisi `config/su_toprak.json` ve `config/source_inventory.json` içinde.
+Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.25 TSİ; içe alma ve denetim `app/su_toprak.py`.
+
+| Kaynak | Satır | Kayıt | Not |
+|---|---|---|---|
+| SoilGrids v2.0 (1000 m) | 3.888 (81 il × 8 özellik × 3 derinlik × 2 yöntem) | 1.944 | 108 boş tek hücre (Bitlis, Isparta, Karabük tüm katmanlarda; Antalya, Osmaniye bazılarında); il ortalamasında boş yok |
+| AQUASTAT (Türkiye, 1961–2023) | 6.151 (160 gösterge) | 2.418 | E 2.280 ve I 1.451 satır sayılmadı; 2 boş değer |
+| TÜİK | 0 | 0 | Alınamadı: veriportali API uçları HTTP 403; tabloları editör indirecek |
+| **Toplam** | **10.039** | **4.362** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
+
+- Sayılan AQUASTAT kayıtları: A (resmî) 1.223, X (dış kurum) 1.195.
+- Ham SoilGrids haritaları (24 katman, 3,9 GB) ve tam il sınırı dosyası depoda değil; listeleri ve SHA-256'ları `ek/ham_dosyalar_sha256.csv.gz`. 24 katmanın SHA-256'sı ISRIC'in kendi checksum dosyalarıyla uyuştu (çekim notu).
+- Çekim notu ve kaynak ayrıntısı: `datasets/su_toprak/KAYNAKLAR.md`; çekim betiği: `datasets/su_toprak/ek/isle.py` (ağ kullanmaz, ham dosyalar gerekir).
+
+### İçe almada yapılan düzeltmeler
+
+- **AQUASTAT değerleri ham dosyadan birebir alındı.** Çekim betiği değerleri 6 ondalığa yuvarlamıştı (1.102 değer değişmişti, en büyük göreli fark %0,02). Şimdi 6.151 değerin hepsi ham dosyayla aynı (sınandı).
+- Kaynak kimlikleri envanterdeki kimliklere çevrildi: `isric-soilgrids-v2.0-1000m` → `soilgrids` (ürün adı manifestte), `fao-aquastat` → `aquastat`; AQUASTAT türü `kurumsal_derleme`.
+- SoilGrids boş yılı `sabit`; AQUASTAT boş il alanı `Türkiye`.
+- AQUASTAT'ta birimi boş ve açıklaması "No Measure" olan 8 gösterge (226 satır; ör. HDI, yağışlı/sulu verim oranı) `birimsiz` yazıldı.
 
 ## Editör kararları
 
 - **AQUASTAT:** ticari kullanım olmayacak; CC BY-NC-SA 4.0 ile kullanılabilir. Türetilip yayımlanan her şey aynı lisansı ve FAO atfını taşır (9 Aralık 2026, 14.06).
 - **Yöntem:** tek hücre ve il ortalaması yan yana tutulur (9 Aralık 2026, 14.08).
+- **AQUASTAT işaretleri:** FAO'nun E (kendi tahmini) ve I (kendi doldurduğu) satırları tabloda kalır, kayıt sayılmaz (9 Aralık 2026, 14.27; `config/su_toprak.json` `sayilmayan_semboller`).
+- **İl sınırı lisansı:** geoBoundaries TUR ADM1, CC BY-SA 2.0 (API `boundaryLicense`), kaynak OpenStreetMap (ODbL). `config/il_merkezleri.json`'daki "CC-BY 4.0 ya da ODbL" notu bu dosya için doğru değil; o not ayrıca düzeltilecek.
 
 ## Dosya düzeni (`datasets/su_toprak/`)
 
@@ -39,13 +58,15 @@ Anahtar: (kaynak, il, `su_toprak`, dönem, gösterge).
 
 ```bash
 python -m app.su_toprak denetle                 # datasets/su_toprak/
-python -m app.su_toprak denetle <dizin>         # başka dizin (ör. Grok'un dalı)
+python -m app.su_toprak denetle <dizin>         # başka dizin
+python -m app.su_toprak ice-al <paket> [hedef]  # çekim paketini (ham/, cikti/) depo biçimine çevirir; değerlere dokunmaz
 ```
 
 Çıkış kodu: 0 geçti ya da veri yok, 1 sorun var. Rapor JSON: gelen satır, sorunlu satır, boş değer, kayıt, mükerrer oranı, çelişkili kayıtlar, yöntem ve kaynak başına sayı, il kapsamı, manifest sorunları, okunamayan dosyalar.
 
 ## Açık işler
 
-- Gerçek veri sınaması (81 il) Grok'un çekimi depoya girince.
+- TÜİK su ve sulama tabloları (editör indirecek).
+- İl ortalaması CC BY-SA 2.0 sınırlarla hesaplandı. Ortalama değerlerin "benzer paylaşım" koşuluna girip girmediği doğrulanmadı; editör kararı.
 - AgERA5 için il ortalaması (iklim katmanı) ayrı PR; il sınırı dosyası (geoBoundaries) gerekir, lisansı doğrulanmadı.
 - Kayıtların `app/kayit.py` ve hedef raporuna (`app/target_progress.py`) bağlanması, veri girdikten sonra.

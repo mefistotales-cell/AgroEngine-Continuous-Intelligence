@@ -29,6 +29,13 @@ ULKE = "Türkiye"
 KONU = "su_toprak"  # kayıt anahtarındaki ürün/tür alanı (iklimde "iklim")
 ZORUNLU = ("il", "yil", "gosterge", "deger", "birim", "kaynak_id", "kaynak_turu", "yontem", "erisim_tarihi", "ham_dosya",
            "sha256", "lisans")
+# Çekimde okunan robots.txt kuralları (paket ham/robots/, 9 Aralık 2026 14.11).
+ROBOTS = {
+    "soilgrids": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
+    "aquastat": "data.apps.fao.org robots.txt: yalnız sorgulu katalog sayfaları yasak, Crawl-delay: 10 (istekler arası 10 sn); "
+                "api.data.apps.fao.org robots.txt 404 (kural yok)",
+    "geoboundaries": "www.geoboundaries.org robots.txt: Allow: /",
+}
 TARIH = re.compile(r"^\d{4}-\d{2}-\d{2}")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 
@@ -114,19 +121,23 @@ def anahtar(r):
 
 
 def say(rows, cfg, iller):
-    """Kayıt sayımı. Sorunlu ve değeri boş satır kayıt değildir.
+    """Kayıt sayımı. Sorunlu ve değeri boş satır kayıt değildir. Kaynağın kendi tahmini olarak işaretlediği satırlar
+    (`kaynak_sembol`, config `sayilmayan_semboller`; ör. AQUASTAT E ve I) tabloda kalır, kayıt sayılmaz, ayrıca raporlanır.
 
     Aynı anahtar + aynı yöntem + aynı değer: mükerrer. Aynı anahtar + aynı yöntem + farklı değer: çelişkili (iki satır kalır,
     tek kayıt sayılır). Aynı anahtarın iki yöntemi (tek hücre ve il ortalaması) aynı ölçünün iki okumasıdır: tek kayıt sayılır,
     yöntem başına sayı ayrıca raporlanır.
     """
-    sorunlu, bos, gecerli = [], 0, []
+    disari = {k["id"]: set(k.get("sayilmayan_semboller", {})) for k in cfg["kaynaklar"]}
+    sorunlu, bos, gecerli, kaynak_tahmini = [], 0, [], Counter()
     for i, r in enumerate(rows):
         s = satir_sorunlari(r, cfg, iller)
         if s:
             sorunlu.append({"satir": i + 2, "sorunlar": s})
         elif not str(r.get("deger") or "").strip():
             bos += 1
+        elif str(r.get("kaynak_sembol") or "").strip() in disari.get(r["kaynak_id"].strip(), ()):
+            kaynak_tahmini[f"{r['kaynak_id'].strip()}:{r['kaynak_sembol'].strip()}"] += 1  # kaynağın kendi tahmini: tabloda kalır, sayılmaz
         else:
             gecerli.append(r)
     gorulen, mukerrer = {}, 0
@@ -149,6 +160,7 @@ def say(rows, cfg, iller):
         "gelen_satir": len(rows),
         "sorunlu_satir": len(sorunlu),
         "bos_deger": bos,
+        "kaynak_tahmini_sayilmadi": dict(sorted(kaynak_tahmini.items())),
         "kayit": len(kayitlar),
         "mukerrer_satir": mukerrer,
         "mukerrer_orani": round(mukerrer / len(rows), 4) if rows else 0.0,
@@ -215,9 +227,85 @@ def denetle(data_dir=DATA_DIR, cfg=None, iller=None):
     return rapor
 
 
+SOILGRIDS_DOSYA = "soilgrids_il.csv.gz"
+AQUASTAT_DOSYA = "aquastat_turkiye.csv.gz"
+AQUASTAT_HAM = "ham/aquastat/aquastat_turkiye_en.csv"
+EK = ("il_eslestirme.csv", "soilgrids_tek_hucre_noktalari.csv", "soilgrids_il_ici_bos_hucreler.csv", "ham_dosyalar_sha256.csv")
+
+
+def _yaz(rows, path, alanlar):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # mtime=0: aynı girdi aynı baytları (ve aynı SHA-256'yı) verir
+    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+        import io
+        f = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+        w = csv.DictWriter(f, fieldnames=alanlar, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+        f.flush()
+        f.detach()
+
+
+def ice_al(paket, hedef=DATA_DIR, robots=None):
+    """Çekim paketini (ham/ ve cikti/ klasörleri) depo biçimine çevirir; değerlere dokunmaz.
+
+    - SoilGrids: cikti/su_toprak_il.csv. Kaynak kimliği envanterdeki `soilgrids` olur (ürün adı manifestte), boş yıl `sabit`.
+    - AQUASTAT: ham dosyadan birebir (çekim betiği değerleri 6 ondalığa yuvarlamıştı). İl `Türkiye`, kaynak `aquastat`,
+      tür `kurumsal_derleme`; FAO işareti `kaynak_sembol` sütununda kalır.
+    - Ek dosyalar (eşleme, tek hücre noktaları, boş hücreler, ham dosya listesi) `ek/` altına gzip'li kopyalanır.
+    """
+    paket, hedef = Path(paket), Path(hedef)
+    robots = robots or {}
+    sg = []
+    for r in read_rows(paket / "cikti/su_toprak_il.csv"):
+        if r["kaynak_id"] != "isric-soilgrids-v2.0-1000m":
+            raise ValueError(f"beklenmeyen kaynak: {r['kaynak_id']}")
+        sg.append({**r, "kaynak_id": "soilgrids", "yil": r["yil"] or "sabit"})
+    _yaz(sg, hedef / SOILGRIDS_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
+    ham = paket / AQUASTAT_HAM
+    h = sha256_file(ham)
+    aq = []
+    with open(ham, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["Country"] != "Türkiye" or r["IsAggregate"] != "false":
+                raise ValueError("AQUASTAT dosyasında Türkiye dışı ya da toplu satır var")
+            aq.append({"il": ULKE, "yil": r["Year"], "ay": "", "gosterge": f"{r['Variable']} [{r['VariableCode']}]",
+                       "deger": r["Value"].strip(),
+                       # kaynakta birim boş ve açıklaması "No Measure" ise gösterge birimsizdir (endeks, oran, sayı)
+                       "birim": r["Unit"] or ("birimsiz" if r["UnitDescription"] == "No Measure" else ""), "kaynak_id": "aquastat", "kaynak_turu": "kurumsal_derleme",
+                       "yontem": "resmi_tablo", "erisim_tarihi": "2026-12-09", "ham_dosya": AQUASTAT_HAM, "sha256": h,
+                       "lisans": "CC BY-NC-SA 4.0", "kaynak_sembol": r["Symbol"], "kaynak_sembol_aciklama": r["SymbolDescription"]})
+    aq.sort(key=lambda r: (r["gosterge"], r["yil"]))
+    _yaz(aq, hedef / AQUASTAT_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]) + ["kaynak_sembol", "kaynak_sembol_aciklama"])
+    ekler = []
+    for ad in EK:
+        rows = read_rows(paket / "cikti" / ad)
+        _yaz(rows, hedef / "ek" / (ad + ".gz"), list(rows[0]))
+        ekler.append("ek/" + ad + ".gz")
+    dosyalar = [
+        {"dosya": SOILGRIDS_DOSYA, "kaynak_id": "soilgrids", "urun": "ISRIC SoilGrids v2.0, 1000 m toplulaştırılmış (isric-soilgrids-v2.0-1000m)",
+         "erisim_tarihi": "2026-12-09", "lisans": "CC BY 4.0", "robots": robots.get("soilgrids", ""), "satir": len(sg),
+         "sha256": sha256_file(hedef / SOILGRIDS_DOSYA)},
+        {"dosya": AQUASTAT_DOSYA, "kaynak_id": "aquastat", "urun": "FAO AQUASTAT Dissemination System (aquastat-ds), Türkiye",
+         "erisim_tarihi": "2026-12-09", "lisans": "CC BY-NC-SA 4.0", "robots": robots.get("aquastat", ""), "satir": len(aq),
+         "ham_sha256": h, "sha256": sha256_file(hedef / AQUASTAT_DOSYA)},
+    ] + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
+          "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
+          "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
+         for e in ekler]
+    manifest = {"not": "Ham dosyalar depoda değil (SoilGrids 24 katman, 3,9 GB; geoBoundaries tam sınır dosyası). Listeleri ve "
+                       "SHA-256'ları ek/ham_dosyalar_sha256.csv.gz içinde. Kaynak notları: KAYNAKLAR.md.",
+                "dosyalar": dosyalar}
+    (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "ek": ekler}
+
+
 def main(argv=None):
-    """python -m app.su_toprak denetle [dizin]: denetim raporu (JSON). Sorun varsa çıkış kodu 1."""
+    """python -m app.su_toprak denetle [dizin] | ice-al <paket> [hedef]: denetim raporu (JSON). Sorun varsa çıkış kodu 1."""
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["ice-al"] and len(argv) >= 2:
+        print(json.dumps(ice_al(argv[1], argv[2] if len(argv) > 2 else DATA_DIR, ROBOTS), ensure_ascii=False))
+        return 0
     if not argv or argv[0] != "denetle":
         print(main.__doc__)
         return 2
