@@ -61,7 +61,7 @@ Kod ve belge var; tam dönem verisi bu ortamda üretilmedi.
 
 - ERA5-Land toprak nemi ve sıcaklığı: indirme ve il toplama kodu, elle başlayan iş akışı. 2015–2025 indirilmedi (CDS anahtarı bu ortamda yok).
 - AgERA5 ET₀ 1981–2014: mevcut yıl betiği bu yılları kabul eder; ayrı elle iş akışı. SPEI için gerekli arşiv henüz yok.
-- ETc, SPI, SPEI ve toprak su dengesi fonksiyon olarak durur. İl dizisi, ekim tarihi ve 30 yıllık seri tamam olmadan yazılmaz.
+- ETc, SPI, SPEI ve toprak su dengesi fonksiyon olarak durur. Ekim katmanı 81 il adıyladır (`docs/EKIM_DIKIM_TAKVIMI.md`). Pencereler ay aralığı olduğu için il ETc dizisi yazılmaz. 30 yıllık seri tamam değil.
 - MGM dilekçesi taslak. Gönderilmedi. Ham dosya izinsiz depoya girmez.
 - Açık istasyon alternatifi olarak Meteostat kapsam sayımı alındı. OGIMET ve OSCAR otomatik erişime kapalı. CLIMWAT Windows kurulum paketidir (`docs/CLIMWAT.md`).
 
