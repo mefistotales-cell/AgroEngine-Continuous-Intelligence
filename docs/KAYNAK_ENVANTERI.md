@@ -133,7 +133,7 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Boşluk atlası:** evet: Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi.
 - **Doğrulama:** doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators; https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=quality_assurance_tab; https://cds.climate.copernicus.eu/licences/cc-by; https://cds.climate.copernicus.eu/how-to-api
-- **Editör kararı:** hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32), 2026-12-09) Durum: hesap bekliyor.
+- **Editör kararı:** hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1208u, 2026-12-09) Durum: hesap açık.
 - **Not:** Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.
 
 #### FAOSTAT (`faostat`)
@@ -893,7 +893,7 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 
 ## Editör kararları (bu envantere işlenen)
 
-- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz. Durum: hesap bekliyor. Kaynak: editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32), 2026-12-09.
+- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz. Durum: hesap açık. Kaynak: editör iletisi t1208u, 2026-12-09.
 - **Feedipedia: hayvan yemi kaynakları bilgi sistemi** (`feedipedia`): AgroEngine'in Feedipedia kullanımı ticari değildir (editör, Mustafa, 9 Aralık 2026 10:30). robots.txt'deki Crawl-delay: 10 saniye kuralına uyulur. Kaynak: editör iletisi t1205u, 2026-12-09.
 - **Devlet Su İşleri (DSİ)** (`dsi`): DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı. Kaynak: editör iletisi t1207u, 2026-12-09.
 

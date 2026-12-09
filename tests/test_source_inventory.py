@@ -117,11 +117,10 @@ def test_feedipedia_editor_decision_non_commercial(inventory):
     assert "Crawl-delay: 10" in karar
 
 
-def test_agera5_cds_account_in_progress(inventory):
+def test_agera5_cds_account_open_license_pending_user(inventory):
     ek = by_id(inventory, "copernicus-agera5")["editor_karari"]
-    assert ek["durum"] == "hesap bekliyor"
-    assert "kullanıcı kendi e-postasıyla açacak" in ek["karar"]
-    assert "NASA POWER" in ek["karar"]
+    assert ek["durum"] == "hesap açık"
+    assert "veri seti lisans kabulü kullanıcıda" in ek["karar"]
 
 
 def test_no_credentials_in_inventory():

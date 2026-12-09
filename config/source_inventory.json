@@ -117,10 +117,10 @@
       "not": "Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.",
       "kontrol_tarihi": "2026-12-09",
       "editor_karari": {
-        "karar": "hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz.",
+        "karar": "hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz.",
         "tarih": "2026-12-09",
-        "kaynak": "editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32)",
-        "durum": "hesap bekliyor"
+        "kaynak": "editör iletisi t1208u",
+        "durum": "hesap açık"
       }
     },
     {
