@@ -84,7 +84,10 @@ def test_api_failure_keeps_committed_data_archive(tmp_path,monkeypatch):
     items,scoring,corroboration=fixture()
     db=work/"archive/research.duckdb"
     store(db,items["candidates"],"2026-12-06")
-    env=dict(os.environ,GITHUB_RUN_ID="test")
+    # İş akışı adımları `python` çağırır. Yalnız `python3` olan makinede (ör. sunucu) bash 127 ile çıkıyordu.
+    # Sınamayı çalıştıran yorumlayıcıyı (duckdb kurulu olan) `python` adıyla PATH başına koy.
+    shim=tmp_path/"bin";shim.mkdir();(shim/"python").symlink_to(sys.executable)
+    env=dict(os.environ,GITHUB_RUN_ID="test",PATH=f"{shim}{os.pathsep}{os.environ.get('PATH','')}")
     for name in ("Commit and push archive","Verify remote archive"):
         subprocess.run(["bash","-e","-c",script(name)],cwd=work,env=env,check=True)
     import shutil
