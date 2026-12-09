@@ -80,10 +80,28 @@ def zip_name(group, year):
     return f"agera5_{group}_{year}.zip"
 
 
+def prepare_cds_env():
+    """CDSAPI_KEY ve varsa CDSAPI_URL başındaki ve sonundaki boşluğu atar.
+
+    GitHub sırrının sonundaki satır sonu HTTP başlığını bozar. Anahtar yazdırılmaz.
+    Boş anahtar, ya da tanımlı ama boş adres, açık hata verir.
+    """
+    key = os.environ.get("CDSAPI_KEY", "").strip()
+    if not key:
+        raise SystemExit("CDSAPI_KEY tanımlı değil.")
+    os.environ["CDSAPI_KEY"] = key
+    if "CDSAPI_URL" in os.environ:
+        url = os.environ["CDSAPI_URL"].strip()
+        if not url:
+            raise SystemExit("CDSAPI_URL tanımlı değil.")
+        os.environ["CDSAPI_URL"] = url
+    return key
+
+
 def make_client():
     """Resmî cdsapi istemcisi. Anahtar yalnız ortam değişkeninden gelir; hiçbir yere yazılmaz ve yazdırılmaz."""
     import cdsapi
-    return cdsapi.Client(url=CDS_URL, key=os.environ["CDSAPI_KEY"], quiet=True, progress=False, retry_max=3, sleep_max=30)
+    return cdsapi.Client(url=CDS_URL, key=prepare_cds_env(), quiet=True, progress=False, retry_max=3, sleep_max=30)
 
 
 def agera5_fetch(out_dir, years, groups=None, client=None, sleep=2.0, log=print):

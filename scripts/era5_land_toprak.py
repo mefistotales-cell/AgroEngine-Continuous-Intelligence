@@ -2,7 +2,8 @@
 
 Veri kümesi `derived-era5-land-daily-statistics`. İstek alanları 2026-12-09'da CDS süreç
 şemasından okundu (daily_mean / daily_minimum, frequency 1_hourly, time_zone utc+00:00).
-Anahtar yalnız CDSAPI_KEY ortam değişkeninden gelir (`app.iklim_katmani.make_client`).
+Anahtar yalnız CDSAPI_KEY ortam değişkeninden gelir (`app.iklim_katmani.prepare_cds_env`).
+Başındaki ve sonundaki boşluk atılır; boşsa indirme durur. Anahtar yazdırılmaz.
 
 Ham dosya depoya girmez. İl ortalaması, AgERA5 ile aynı WorldCover 2021 hücre ağırlıklarını
 kullanır. Hücre merkezi tabloda yoksa ağırlık uydurulmaz.
@@ -12,11 +13,10 @@ import csv
 import gzip
 import hashlib
 import json
-import os
 import time
 from pathlib import Path
 
-from app.iklim_katmani import AREA, make_client
+from app.iklim_katmani import AREA, make_client, prepare_cds_env
 
 KOK = Path(__file__).resolve().parents[1]
 AYAR = KOK / "config" / "iklim_ham_veri.json"
@@ -173,8 +173,7 @@ def indir(cikti, istek_govdesi, istemci=None):
     karar = a.get("editor_karari") or {}
     if not karar.get("tarih") or not karar.get("metin"):
         raise SystemExit("ERA5-Land editör kararı yok; indirilmedi.")
-    if not os.environ.get("CDSAPI_KEY", "").strip():
-        raise SystemExit("CDSAPI_KEY tanımlı değil.")
+    anahtar = prepare_cds_env()
     cikti = Path(cikti)
     cikti.parent.mkdir(parents=True, exist_ok=True)
     istemci = istemci or make_client()
@@ -184,7 +183,7 @@ def indir(cikti, istek_govdesi, istemci=None):
         gecici.replace(cikti)
     except Exception as e:  # noqa: BLE001
         gecici.unlink(missing_ok=True)
-        ileti = str(e).replace(os.environ.get("CDSAPI_KEY", ""), "***")
+        ileti = str(e).replace(anahtar, "***")
         raise SystemExit(ileti[:500]) from None
     return cikti, sha256_dosya(cikti)
 
