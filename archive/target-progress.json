@@ -1,7 +1,7 @@
 {
   "day": "2026-12-09",
   "status_counts": {
-    "aday": 9179,
+    "aday": 9184,
     "künye": 87,
     "doğrulandı": 68,
     "editör onaylı": 23
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 328
+      "aday": 333
     }
   },
   "metrics": {
@@ -144,8 +144,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 116,
-    "cycle_success_rate": 94.7,
-    "_cycles": 19,
+    "cycle_success_rate": 95.0,
+    "_cycles": 20,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -440,7 +440,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 94.7,
+      "value": 95.0,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -501,6 +501,24 @@
       "reason": "Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil."
     }
   ],
+  "approval_pace": {
+    "bugün": "2026-12-09",
+    "son 7 günde editör onayı (700 tanımı, tekil)": 15,
+    "toplam (700 tanımı, tekil, tüm zamanlar)": 15,
+    "ayrı satırlar (tüm zamanlar)": {
+      "örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz)": 14,
+      "#170 editör kararları (A1 incelemesi; sayılmaz)": 15
+    },
+    "veri başlangıcı": "2026-12-06",
+    "verinin kapsadığı gün": 4,
+    "bugün editör onaylı (status_counts)": 23,
+    "hedef": 700,
+    "hedef tarihi": "2027-01-07",
+    "kalan gün": 29,
+    "gereken haftalık hız": 163.4,
+    "ölçülen haftalık hız (son 7 gün)": null,
+    "uyarı": "veri yalnız 4 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 163.4"
+  },
   "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
   "publish_enabled": false
 }

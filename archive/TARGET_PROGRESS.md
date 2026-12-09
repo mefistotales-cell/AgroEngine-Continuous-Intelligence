@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 9179, künye 87, doğrulandı 68, editör onaylı 23
+Durumlara göre kayıtlar: aday 9184, künye 87, doğrulandı 68, editör onaylı 23
 
 ## Doğrulama fabrikası
 
@@ -37,7 +37,7 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 94.7 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 95.0 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.57 | 2 (2027-01-07) | — | yolunda |
@@ -47,3 +47,8 @@ Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel 
 Ölçülmeyen hedefler:
 - Uygulanabilir çözüm önerisi: Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek.
 - Haftalık yedekleme başarısı: Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil.
+
+**Onay hızı (700 hedefi, 2027-01-07):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, 700 tanımı, tekil): 15
+- ayrı satırlar (tüm zamanlar, ana sayıya eklenmez): örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz) 14, #170 editör kararları (A1 incelemesi; sayılmaz) 15
+- bugün editör onaylı: 23; kalan: 677; kalan gün: 29; gereken haftalık hız: 163.4; ölçülen haftalık hız: —
+- veri yalnız 4 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 163.4
