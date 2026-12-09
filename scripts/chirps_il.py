@@ -9,6 +9,8 @@ Alt komutlar:
   kesif               dizin yapısını listeler (::notice:: satırları; veri indirmez)
   yil --year Y        Y yılının günlük NetCDF dosyasını indirir, SHA-256'sını yazar ve
                       81 il için alan ağırlıklı ve tarım (WorldCover 2021) ağırlıklı günlük yağışı çıkarır
+  birlestir --dizin D yıllık çıktıları birleştirir: günlük seri, aylık toplamlar,
+                      1991–2020 aylık ve yıllık normaller, birleşik manifest
 """
 import argparse
 import csv
@@ -143,6 +145,30 @@ def netcdf_oku(yol):
         return la[ia.min():ia.max() + 1], lo[ib.min():ib.max() + 1], gunler
 
 
+def kesit_yaz(yol, enlem, boylam, gunler, url, sha):
+    """Türkiye kutusunu sıkıştırılmış NetCDF olarak yazar (eksik hücreler -9999)."""
+    import netCDF4
+    import numpy as np
+
+    with netCDF4.Dataset(yol, "w") as nc:
+        nc.kaynak_url = url
+        nc.kaynak_sha256 = sha
+        nc.not_ = "CHIRPS v3.0 rnl günlük; Türkiye kutusu kesiti (35.5–42.5 K, 25.5–45.0 D)."
+        nc.createDimension("time", len(gunler))
+        nc.createDimension("latitude", len(enlem))
+        nc.createDimension("longitude", len(boylam))
+        nc.createVariable("latitude", "f8", ("latitude",))[:] = enlem
+        nc.createVariable("longitude", "f8", ("longitude",))[:] = boylam
+        z = nc.createVariable("time", "i4", ("time",))
+        z.units = f"days since {gunler[0][0]}"
+        z[:] = np.arange(len(gunler))
+        v = nc.createVariable("precip", "f4", ("time", "latitude", "longitude"), zlib=True, complevel=6,
+                              fill_value=-9999.0)
+        v.units = "mm/day"
+        for k, (_, d, m) in enumerate(gunler):
+            v[k] = np.where(m, -9999.0, d)
+
+
 def yil(a, year, cikti):
     url = a["yil_dosyasi"].format(yil=year)
     print(f"::notice::{izin(url, a)}")
@@ -150,23 +176,144 @@ def yil(a, year, cikti):
     cikti = Path(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     ham = cikti / Path(urllib.parse.urlsplit(url).path).name
-    h = hashlib.sha256()
     istek = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(istek, timeout=600) as y, ham.open("wb") as f:
-        while parca := y.read(1 << 20):
-            h.update(parca)
-            f.write(parca)
+    for i in range(3):
+        h = hashlib.sha256()
+        try:
+            with urllib.request.urlopen(istek, timeout=600) as y, ham.open("wb") as f:
+                while parca := y.read(1 << 20):
+                    h.update(parca)
+                    f.write(parca)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or i == 2:
+                raise
+            ra = (e.headers.get("Retry-After") or "").strip()
+            bekle = min(int(ra) if ra.isdigit() else 120 * (i + 1), 600)
+            print(f"::warning::{url} HTTP {e.code}; {bekle} sn bekleniyor")
+            time.sleep(bekle)
+    boyut = ham.stat().st_size
     enlem, boylam, gunler = netcdf_oku(ham)
+    kesit = cikti / f"chirps_tr_{year}.nc"
+    kesit_yaz(kesit, enlem, boylam, gunler, url, h.hexdigest())
+    ham.unlink()  # tam küresel dosya saklanmaz; SHA-256'sı manifestte, Türkiye kesiti artifact'ta
     satirlar = il_ortalamalari(enlem, boylam, gunler, agirliklar())
     with gzip.open(cikti / f"chirps_il_gunluk_{year}.csv.gz", "wt", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(SUTUNLAR)
         w.writerows(satirlar)
-    kayit = {"yil": year, "url": url, "dosya": ham.name, "bayt": ham.stat().st_size,
+    kayit = {"yil": year, "url": url, "dosya": ham.name, "bayt": boyut,
+             "turkiye_kesiti": kesit.name, "kesit_sha256": hashlib.sha256(kesit.read_bytes()).hexdigest(),
              "sha256": h.hexdigest(), "gun_sayisi": len(gunler), "robots": robots_durumu(url)[1],
              "indirme_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (cikti / f"chirps_manifest_{year}.json").write_text(json.dumps(kayit, ensure_ascii=False, indent=1))
     print(f"::notice::{year}: {len(gunler)} gün, {kayit['bayt']} bayt, sha256 {kayit['sha256']}")
+
+
+NORMAL = (1991, 2020)  # WMO standart normal dönemi
+
+
+def aylik_toplamlar(gunluk):
+    """gunluk satırları → {(yil, ay, plaka): [alan_toplam, tarim_toplam, gun, eksik_alan, eksik_tarim]}.
+
+    Bir ayda tek gün bile eksikse o ayın toplamı boş bırakılır (eksik gün sayısı yazılır).
+    """
+    import calendar
+
+    t = {}
+    for r in gunluk:
+        y, m = int(r["tarih"][:4]), int(r["tarih"][5:7])
+        k = t.setdefault((y, m, int(r["plaka"])), [0.0, 0.0, 0, 0, 0])
+        k[2] += 1
+        for i, ad in ((0, "yagis_mm_alan"), (1, "yagis_mm_tarim")):
+            if r[ad] == "":
+                k[3 + i] += 1
+            else:
+                k[i] += float(r[ad])
+    satir = []
+    for (y, m, plaka), (a, tr, gun, ea, et) in sorted(t.items()):
+        beklenen = calendar.monthrange(y, m)[1]
+        ea += beklenen - gun
+        et += beklenen - gun
+        satir.append([y, m, plaka, round(a, 1) if ea == 0 else "", ea, round(tr, 1) if et == 0 else "", et])
+    return satir
+
+
+def normaller(aylik, donem=NORMAL):
+    """Aylık toplamlardan il×ay ve il yıllık normal (ortalama); eksik aylar atlanır ve sayılır."""
+    from statistics import mean
+
+    kume = {}
+    for y, m, plaka, a, _, tr, _ in aylik:
+        if donem[0] <= y <= donem[1]:
+            k = kume.setdefault((plaka, m), ([], []))
+            if a != "":
+                k[0].append(a)
+            if tr != "":
+                k[1].append(tr)
+    n = donem[1] - donem[0] + 1
+    satir = []
+    for (plaka, m), (a, tr) in sorted(kume.items()):
+        satir.append([plaka, m, round(mean(a), 1) if a else "", len(a), round(mean(tr), 1) if tr else "", len(tr)])
+    for plaka in sorted({k[0] for k in kume}):
+        aylar = [r for r in satir if r[0] == plaka and r[1] != 0]
+        tam_a = all(r[3] == n for r in aylar) and len(aylar) == 12
+        tam_t = all(r[5] == n for r in aylar) and len(aylar) == 12
+        satir.append([plaka, 0, round(sum(r[2] for r in aylar), 1) if tam_a else "", n if tam_a else "",
+                      round(sum(r[4] for r in aylar), 1) if tam_t else "", n if tam_t else ""])
+    return sorted(satir, key=lambda r: (r[0], r[1]))
+
+
+def birlestir(a, dizin, cikti):
+    dizin, cikti = Path(dizin), Path(cikti)
+    cikti.mkdir(parents=True, exist_ok=True)
+    yillar = sorted(dizin.rglob("chirps_il_gunluk_*.csv.gz"))
+    manifestler = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(dizin.rglob("chirps_manifest_*.json"))]
+    gunluk = []
+    with gzip.open(cikti / "chirps_il_gunluk.csv.gz", "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(SUTUNLAR)
+        for yol in yillar:
+            with gzip.open(yol, "rt", encoding="utf-8") as g:
+                for r in csv.DictReader(g):
+                    gunluk.append(r)
+                    w.writerow([r[s] for s in SUTUNLAR])
+    aylik = aylik_toplamlar(gunluk)
+    with gzip.open(cikti / "chirps_il_aylik.csv.gz", "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["yil", "ay", "plaka", "yagis_mm_alan", "eksik_gun_alan", "yagis_mm_tarim", "eksik_gun_tarim"])
+        w.writerows(aylik)
+    with gzip.open(cikti / "chirps_il_normal_1991_2020.csv.gz", "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["plaka", "ay", "normal_mm_alan", "yil_sayisi_alan", "normal_mm_tarim", "yil_sayisi_tarim"])
+        w.writerows(normaller(aylik))
+    eksik = sum(1 for r in gunluk if r["yagis_mm_alan"] == "")
+    ozet = {
+        "kaynak": a["ad"], "tanitim": a.get("tanitim_adresi"), "lisans": a.get("lisans"),
+        "erisim": {"robots": a["robots"], "editor_karari": a["editor_karari"]},
+        "agirlik": {"dosya": "datasets/iklim/chirps_hucre_agirlik.csv.gz",
+                    "sha256": hashlib.sha256(AGIRLIK.read_bytes()).hexdigest(),
+                    "not": "ESA WorldCover 2021 v200 sınıf 40 (ekili alan); 2021 haritası bütün yıllar için sabit referanstır."},
+        "normal_donemi": list(NORMAL),
+        "yillar": [m["yil"] for m in manifestler],
+        "eksik_yil": [y for y in range(a["donem"][0], a["donem"][1] + 1) if y not in {m["yil"] for m in manifestler}],
+        "gunluk_satir": len(gunluk), "eksik_alan_gunu": eksik,
+        "ham_dosyalar": manifestler,
+        "ciktilar": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                     for p in sorted(cikti.glob("chirps_il_*.csv.gz"))},
+    }
+    (cikti / "chirps_manifest.json").write_text(json.dumps(ozet, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"::notice::{len(manifestler)} yıl, {len(gunluk)} il-gün, eksik yıl: {ozet['eksik_yil']}")
+
+
+def belge(a, alt):
+    """Kök altındaki bir metin belgesini (README) okur; lisans/atıf/dosya adı satırlarını yazdırır."""
+    url = urllib.parse.urljoin(a["indirme_koku"], alt)
+    print(f"::notice::{izin(url, a)}")
+    time.sleep(a["bekleme_sn"])
+    metin = getir(url).decode("utf-8", "replace")
+    print(f"::notice title=belge {alt}::sha256 {hashlib.sha256(metin.encode()).hexdigest()} {len(metin)} karakter")
+    print(metin)
 
 
 def baglantilar(html):
@@ -205,11 +352,20 @@ def main(argv=None):
     y = alt.add_parser("yil")
     y.add_argument("--year", type=int, required=True)
     y.add_argument("--out", default="output")
+    o = alt.add_parser("belge")
+    o.add_argument("--alt", required=True)
+    b = alt.add_parser("birlestir")
+    b.add_argument("--dizin", required=True)
+    b.add_argument("--out", default="output")
     arg = p.parse_args(argv)
     if arg.komut == "kesif":
         kesif(ayar(), arg.alt, arg.derinlik)
     elif arg.komut == "yil":
         yil(ayar(), arg.year, arg.out)
+    elif arg.komut == "belge":
+        belge(ayar(), arg.alt)
+    elif arg.komut == "birlestir":
+        birlestir(ayar(), arg.dizin, arg.out)
 
 
 if __name__ == "__main__":

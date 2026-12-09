@@ -37,3 +37,21 @@ def test_il_ortalamasi_eksik_hucreyi_cikarir_ve_kapsamayi_yazar():
     assert satir[0] == ["2020-01-01", 1, 8.0, 1.0, 10.0, 1.0]
     # 2. ilin tek hücresi eksik: değer uydurulmaz
     assert satir[1] == ["2020-01-01", 2, "", "", "", ""]
+
+
+def test_aylik_toplam_eksik_gunde_bos_kalir():
+    gun = [{"tarih": f"2020-02-{d:02d}", "plaka": "6", "yagis_mm_alan": "1.0", "yagis_mm_tarim": "2.0"}
+           for d in range(1, 30)]
+    gun[3]["yagis_mm_tarim"] = ""
+    assert chirps_il.aylik_toplamlar(gun) == [[2020, 2, 6, 29.0, 0, "", 1]]
+    # 2021 şubatı 28 gün; 27 gün gelirse eksik 1
+    gun2 = [{"tarih": f"2021-02-{d:02d}", "plaka": "6", "yagis_mm_alan": "1", "yagis_mm_tarim": "1"} for d in range(1, 28)]
+    assert chirps_il.aylik_toplamlar(gun2) == [[2021, 2, 6, "", 1, "", 1]]
+
+
+def test_normal_yalniz_1991_2020_ve_yillik_tam_ise():
+    aylik = [[y, m, 1, 10.0, 0, 5.0, 0] for y in range(1985, 2026) for m in range(1, 13)]
+    aylik = [r if not (r[0] == 2000 and r[1] == 3) else [2000, 3, 1, "", 2, 5.0, 0] for r in aylik]
+    n = chirps_il.normaller(aylik)
+    assert n[0] == [1, 0, "", "", 60.0, 30]
+    assert n[3] == [1, 3, 10.0, 29, 5.0, 30]
