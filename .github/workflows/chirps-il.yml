@@ -1,13 +1,9 @@
 name: CHIRPS günlük yağış (81 il, 1981–2025)
 
 # Yeni dosya (pilot dondurması mevcut iş akışlarını kapsar). Yalnız bu görev dalında ve elle çalışır.
-# Push: yalnız README ve deneme yılı (2020). Tam dönem: workflow_dispatch (bas=1981, son=2025).
+# Yalnız elle (workflow_dispatch). 2020 deneme yılı 48356869756 numaralı çalışmada indirildi;
+# her yıl bir kez indirilir (editör kararı), bu yüzden tam dönemde "atla" ile geçilir.
 on:
-  push:
-    branches: [ai/claude/chirps-uzun-donem]
-    paths:
-      - '.github/workflows/chirps-il.yml'
-      - 'scripts/chirps_il.py'
   workflow_dispatch:
     inputs:
       bas:
@@ -16,6 +12,9 @@ on:
       son:
         description: 'Son yıl'
         default: '2025'
+      atla:
+        description: 'Atlanacak yıllar (virgülle; zaten indirilmiş)'
+        default: '2020'
 
 permissions:
   contents: read
@@ -33,11 +32,12 @@ jobs:
     steps:
       - id: p
         env:
-          BAS: ${{ github.event.inputs.bas || '2020' }}
-          SON: ${{ github.event.inputs.son || '2020' }}
+          BAS: ${{ github.event.inputs.bas }}
+          SON: ${{ github.event.inputs.son }}
+          ATLA: ${{ github.event.inputs.atla }}
         run: |
-          [[ "$BAS" =~ ^(19|20)[0-9]{2}$ && "$SON" =~ ^(19|20)[0-9]{2}$ ]] || { echo "::error::yıl biçimi"; exit 1; }
-          echo "yillar=$(python3 -c "import json,sys;print(json.dumps(list(range(int(sys.argv[1]),int(sys.argv[2])+1))))" "$BAS" "$SON")" >> "$GITHUB_OUTPUT"
+          [[ "$BAS" =~ ^(19|20)[0-9]{2}$ && "$SON" =~ ^(19|20)[0-9]{2}$ && "$ATLA" =~ ^[0-9,\ ]*$ ]] || { echo "::error::yıl biçimi"; exit 1; }
+          echo "yillar=$(python3 -c "import json,sys;a={int(x) for x in sys.argv[3].replace(' ','').split(',') if x};print(json.dumps([y for y in range(int(sys.argv[1]),int(sys.argv[2])+1) if y not in a]))" "$BAS" "$SON" "$ATLA")" >> "$GITHUB_OUTPUT"
 
   belge:
     runs-on: ubuntu-latest
