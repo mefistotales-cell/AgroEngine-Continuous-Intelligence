@@ -30,7 +30,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "source_id", "source_url", "retrieved_at", "doc_date", "publisher", "origin_id", "primary", "news", "locator", "stance", "quote"],
+        "required": ["id", "source_id", "source_url", "retrieved_at", "doc_date", "publisher", "origin_id", "primary", "news", "locator", "stance", "quote", "kanit_sinifi", "nedensellik"],
         "properties": {
           "id": {"type": "string", "pattern": "^e-[a-z0-9-]+$"},
           "source_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
@@ -39,6 +39,8 @@
           "doc_date": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^20\\d\\d(-\\d\\d(-\\d\\d)?)?$"}]},
           "publisher": {"type": "string", "minLength": 2},
           "origin_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "kanit_sinifi": {"enum": ["K1", "K2", "K3"], "description": "K1 bağımsız sayısal (aynı ölçü), K2 olay/idari, K3 yeniden yayımlayan"},
+          "nedensellik": {"type": "boolean", "description": "Alıntı neden-sonuç ilişkisini açıkça kuruyor mu"},
           "primary": {"type": "boolean"},
           "news": {"type": "boolean"},
           "ongoru": {"type": "boolean"},
