@@ -30,10 +30,10 @@ def parse_number(text):
     """Belgedeki yazılışı sayıya çevirir: '7.093,08 TL', '1,432.52', '15 bin lira', '6 bin 140 lira',
     '10 lira 87 kuruş', '800,0'. Belirsiz yazılışta ValueError (tahmin edilmez)."""
     t = " ".join(text.replace("\xa0", " ").split())
-    m = re.fullmatch(r"(\d+) bin(?: (\d+))? lira", t)
+    m = re.fullmatch(r"(\d+) bin(?: (\d+))? (?:lira|TL)", t)
     if m:
         return float(int(m.group(1)) * 1000 + (int(m.group(2)) if m.group(2) else 0))
-    m = re.fullmatch(r"(\d+) lira(?: (\d{1,2}) kuruş)?", t)
+    m = re.fullmatch(r"(\d+) (?:lira|TL)(?: (\d{1,2}) kuruş)?", t)
     if m:
         return float(int(m.group(1))) + (int(m.group(2)) / 100 if m.group(2) else 0)
     t = re.sub(r"\s*(TL|₺)$", "", t)

@@ -100,7 +100,8 @@
    "unit": "kg/da",
    "period": "2020-2021",
    "quote": "tohum ekim normu 2,5 kg/da",
-   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi)"
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi)",
+   "key": "tohum:pamuk"
   },
   {
    "id": "bolat-2023-adana-pamuk:02",
@@ -112,7 +113,8 @@
    "unit": "kg saf besin/da",
    "period": "2020-2021",
    "quote": "kullanılan gübre miktarı 10 kg/da saf fosfor",
-   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi"
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi",
+   "key": "gübre:saf_fosfor"
   },
   {
    "id": "bolat-2023-adana-pamuk:03",
@@ -124,7 +126,8 @@
    "unit": "kg saf besin/da",
    "period": "2020-2021",
    "quote": "18 kg/da saf azot olacak şekilde hesaplanmıştır",
-   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi"
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); saf besin kg'ı; ticari gübre kg'ına çevrilmedi",
+   "key": "gübre:saf_azot"
   },
   {
    "id": "bolat-2023-adana-pamuk:04",
@@ -136,7 +139,8 @@
    "unit": "defa/da",
    "period": "2020-2021",
    "quote": "Ayrıca toplamda 9 defa kimyasal mücadele işlemi yapılmıştır",
-   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); uygulama sayısı, ilaç miktarı (kg/lt) yok"
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); uygulama sayısı, ilaç miktarı (kg/lt) yok",
+   "key": "ilaç:uygulama"
   },
   {
    "id": "bolat-2023-adana-pamuk:05",
@@ -148,7 +152,8 @@
    "unit": "defa/da",
    "period": "2020-2021",
    "quote": "3 defa salma sulama işlemi yapılmıştır",
-   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); sulama sayısı, su hacmi yok"
+   "note": "Adana ili pamuk yetiştiriciliği; makale varsayımı (üretici bilgisi); sulama sayısı, su hacmi yok",
+   "key": "sulama:salma_defa"
   },
   {
    "id": "bolat-2023-adana-pamuk:06",
@@ -160,7 +165,8 @@
    "unit": "saat/da",
    "period": "belirtilmedi (Sağlam 2000)",
    "quote": "Ayrıca pamuk tarımında 61,50 saat/da işgücü, 2,78 saat/da makine çeki gücü kullanıldığını belirlemiştir",
-   "note": "İkincil atıf: Bolat 2023 literatür bölümünde Adana pamuk için Sağlam (2000) çalışmasını aktarıyor; dönem eski, yöntem Bolat'ın değil"
+   "note": "İkincil atıf: Bolat 2023 literatür bölümünde Adana pamuk için Sağlam (2000) çalışmasını aktarıyor; dönem eski, yöntem Bolat'ın değil",
+   "key": "işçilik:saat"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:07",
@@ -172,7 +178,8 @@
    "unit": "kg/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)",
+   "key": "tohum:pamuk"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:08",
@@ -184,7 +191,8 @@
    "unit": "kg/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)",
+   "key": "gübre:ticari_belirsiz"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:09",
@@ -196,7 +204,8 @@
    "unit": "lt/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha)",
+   "key": "ilaç:lt"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:10",
@@ -208,7 +217,8 @@
    "unit": "lt/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Sulama için kullanılan mazotu da içerebilir (makale yeraltı suyu pompajını anlatıyor); ayrıştırılmadı"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Sulama için kullanılan mazotu da içerebilir (makale yeraltı suyu pompajını anlatıyor); ayrıştırılmadı",
+   "key": "mazot:lt"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:11",
@@ -220,7 +230,8 @@
    "unit": "kw/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Birim makalede 'kw'; kWh olduğu varsayılmadı"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); Birim makalede 'kw'; kWh olduğu varsayılmadı",
+   "key": "sulama:elektrik_kw"
   },
   {
    "id": "semerci-celik-2019-hatay-pamuk:12",
@@ -232,7 +243,8 @@
    "unit": "EİB/ha",
    "period": "2016",
    "quote": "Araştırma kapsamında incelenen işletmelerde birim alandan (ha) ortalama 5,29 ton kütlü pamuk elde etmek için; 26,2 kg tohum, 648,8 kg gübre, 8,5 lt tarımsal mücadele ilacı 404,9 lt mazot, 6417,1 kw elektrik ve 26,7 EİB kullanılmıştır",
-   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); EİB (erkek işgücü birimi) kısaltması makalede açılmıyor; saat karşılığı verilmedi"
+   "note": "Hatay ili pamuk işletmeleri anketi, 2016 üretim sezonu; birim alan hektar (makalede ha); EİB (erkek işgücü birimi) kısaltması makalede açılmıyor; saat karşılığı verilmedi",
+   "key": "işçilik:eib"
   }
  ],
  "prices": [],
