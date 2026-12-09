@@ -93,3 +93,13 @@ Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 
 1. NASA POWER API'si için `/api/` robots engeli: lisanslı API kararı yalnız AgERA5 için verildi. NASA POWER için de benzer bir karar verilecek mi, yoksa NASA'nın belgelediği başka bir toplu erişim yolu mu aranacak?
 2. AgERA5 tek hücre (0,1°) il temsili olarak kabul edilebilir mi, yoksa il içi alan ortalaması (ilin birden çok hücresi) mi istenir?
 3. Ürüne özgü derece gün tabanları ve sıcak hava dalgası tanımı (yüzdelik temelli) için kaynaklı eşikler gerekir; şimdilik sabit eşikler açıkça "bilimsel tanım değil" diye işaretlendi.
+
+## ET₀ (referans evapotranspirasyon), 81 il, 2015–2025
+
+- Kaynak: AgERA5 v2.0 `reference_evapotranspiration` (FAO-56 Penman–Monteith), lisanslı CDS API (editör kararı AgERA5 için geçerli). Üretim: `scripts/agera5_et0.py`, GitHub Actions çalışması 48306875070 (PR #230); paket editörce indirildi (9 Aralık 2026).
+- Depoda: `datasets/iklim/agera5_et0_il_aylik.csv.gz` (81 il × 132 ay × 2 yöntem = 21.384 satır) ve `agera5_et0_il_yillik.csv.gz` (81 × 11 × 2 = 1.782 satır); manifest `agera5_et0_manifest.json`. Günlük il tablosu (325.458 satır) ve ham NetCDF ızgaraları depoda değil, SHA-256'ları manifestte. Kod: `python -m app.iklim_et0 isle <paket dizini>`.
+- **Yöntem, yan yana:** `tek_hucre` (il merkezi noktası, iklim katmanıyla aynı hücre) ve `il_ortalamasi` (il sınırıyla kesişen hücrelerin eşit alanlı alan ağırlıklı ortalaması). Geçerli alan payı her il ve günde 1,0 (Van dahil).
+- **Kayıt:** kaynak × il × dönem × gösterge; iki yöntem tek kayıt (aylık 10.692, yıllık 891). Henüz hedef raporuna bağlı değil.
+- **Denetim:** 2024 il ortalaması ham ızgaradan, tam çözünürlüklü sınırla bağımsız olarak yeniden hesaplandı (Mersin 1.251 / 1.250, Van 1.027 / 1.028, Adana 1.255 / 1.255 mm). Tarsus hücresi Open-Meteo ERA5 ET₀ ile günlük r 0,986.
+- **Tek hücre ile il ortalaması farkı (yıllık, 2015–2025 ortalaması):** 8 ilde 100 mm'den büyük; en büyük Antalya (+286 mm), Konya (+134), Karaman (+127), Malatya (+125); ters yönde Giresun (−109), Kahramanmaraş (−106).
+- **Sınırlılık:** ET₀ referans çim yüzeyi içindir; ürün su ihtiyacı için bitki katsayısı (Kc) gerekir ve bu hesap yapılmadı. Model türevidir, ölçüm değildir. İl ortalaması basitleştirilmiş sınırla hesaplandı.

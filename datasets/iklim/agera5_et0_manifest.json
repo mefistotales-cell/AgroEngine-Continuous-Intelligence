@@ -1,0 +1,193 @@
+{
+ "kaynak": "Copernicus C3S AgERA5 v2.0 (sis-agrometeorological-indicators), reference_evapotranspiration (FAO-56 Penman–Monteith)",
+ "doi": "https://doi.org/10.24381/cds.6c68c9bb",
+ "lisans": "CC BY (CDS lisansı)",
+ "editor_karari": "lisanslı CDS API kullanımı onaylı (9 Aralık 2026 11.11, AgERA5)",
+ "uretim": "GitHub Actions 'Copernicus AgERA5 erişim testi', çalışma 48306875070 (PR #230, Codex); paket editörce indirildi",
+ "il_siniri": "geoBoundaries gbOpen TUR ADM1, basitleştirilmiş (SHA-256 config/il_merkezleri.json'daki kaynak_sha256)",
+ "denetimler": {
+  "gunluk_satir": 325458,
+  "gun": 4018,
+  "il": 81,
+  "en_dusuk_gecerli_alan_payi": 1.0,
+  "aylik_satir": 21384,
+  "yillik_satir": 1782,
+  "bagimsiz_il_ortalamasi": "2024 için ham ızgaradan, tam çözünürlüklü geoBoundaries sınırında hücre merkezi yöntemiyle yeniden hesaplandı: Mersin 1251 / 1250, Van 1027 / 1028, Adana 1255 / 1255 mm (bağımsız / iş akışı).",
+  "tarsus_open_meteo": "Tarsus hücresi (36,9 K 34,9 D) 2024 günlük ET₀, Open-Meteo ERA5 serisiyle r 0,986, yanlılık −0,18 mm/gün."
+ },
+ "gunluk_dosya": "AgERA5_ET0_81_Il_Gunluk_2015-2025.csv.gz",
+ "gunluk_sha256": "baf145239b8ce9a23cd6e15e6d55ff9b6d2b7a85c0d7e285868dd1251373c1a6",
+ "ham_dosyalar": [
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2015.zip",
+   "bayt": 22994739,
+   "sha256": "bd4f3e87589971214912cc94a75f6cf123283896fdc1f1c02cf58f5d36e0a0c8"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2016.zip",
+   "bayt": 23062340,
+   "sha256": "5c4e4f5ea8d2353f3636a7245daa7065405d0c7477ac73f261b8f87a8752de3b"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2017.zip",
+   "bayt": 22977820,
+   "sha256": "be80b95b56f87ca249d7d6c64cb8433c002616ae4b4fcf6ce6a9fdfec1ef21f7"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2018.zip",
+   "bayt": 22948875,
+   "sha256": "572756e8a03f8678e97cab9d09650d155953f6367fe3bb8816d66ff53ccf5ff2"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2019.zip",
+   "bayt": 22969566,
+   "sha256": "fac01c6bee3aca386b0c5a77871ddfa6ae8f74366c7eae7a185a8fcc74d3bf12"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2020.zip",
+   "bayt": 23033736,
+   "sha256": "4b8ba6952c85bfd2dc84c69d9f37f75fa51bb6d515fa27f58f9ab17e3269f855"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2021.zip",
+   "bayt": 23008065,
+   "sha256": "666123998ac634f1dc20267d37aa438cec8eb613d4b36b5e36d6b83a9c5178dc"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2022.zip",
+   "bayt": 22981079,
+   "sha256": "b01df6d1462ea29014933ae3b5bf41187af0275b9ad60ba61f7f05aa079f6e6b"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2023.zip",
+   "bayt": 22988553,
+   "sha256": "35939ddf24cc2a0f1dd93685d66ccdca335f6bea59b237ec940bf1b149450425"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2024.zip",
+   "bayt": 23052357,
+   "sha256": "3b965bb097ba1154b107fd8d1f32e8c4f3b6cab25946b2ba12ddb00768b77f69"
+  },
+  {
+   "dosya": "Ham_NetCDF/agera5_et0_turkiye_grid_2025.zip",
+   "bayt": 22993047,
+   "sha256": "52a3f9e7dd0f6a3d24732fe78d61462fee808a37a40452fcb172ab9a2f2baf3f"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2015_metaveri.json",
+   "bayt": 317,
+   "sha256": "8ee9446e465384d995cc611e2f57e136ada937ebfb8705adb890b8d83da3a0c0"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2016_metaveri.json",
+   "bayt": 317,
+   "sha256": "5af579788efe03d8db4299d0af729730fba4a14b402ab58eaf1279abe1dd1dff"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2017_metaveri.json",
+   "bayt": 317,
+   "sha256": "1997b40554b6750ac35535d08e5d3cfdd3f1efe4b47f9a1247db77aeb92ef36a"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2018_metaveri.json",
+   "bayt": 317,
+   "sha256": "124ffb7b6539bdd0bb0fda524f16e703f096152ff2b318d19f956deb5b47a19a"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2019_metaveri.json",
+   "bayt": 317,
+   "sha256": "5095e08fb05ff115165fbee453c5516ab5078d7972cf49dd389e5b644ca21641"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2020_metaveri.json",
+   "bayt": 317,
+   "sha256": "4fa43e3987d385f7a760528e5b6d5959ccdae3b48dcad097d6c74b6f15f0a984"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2021_metaveri.json",
+   "bayt": 317,
+   "sha256": "10053c7230746fa869147e0dc6d79ace4e9d6c7c7bb9d1517ed0d5fae9c018c6"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2022_metaveri.json",
+   "bayt": 317,
+   "sha256": "948989539f70d908e392783aae96d203d71bed41fdc041da575f88c9a78b5187"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2023_metaveri.json",
+   "bayt": 317,
+   "sha256": "e8d0cec65f6bb604148cfe3464a3569a6614f099cec130dee4e6158d6bf47680"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2024_metaveri.json",
+   "bayt": 317,
+   "sha256": "50a0e9846addd38c4b9b0e735002c35daf37f86433dbdee0c29ee11ec48f74da"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_2025_metaveri.json",
+   "bayt": 317,
+   "sha256": "ccfbf257c78653ccbc2998d56136f336a0c2abd2f1a2ed2e317a870d70befed7"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2015.csv.gz",
+   "bayt": 414438,
+   "sha256": "7e0b3aabb31afd3c02809d2181d922b0bfb76dd3eb00c237b3077c100cd25982"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2016.csv.gz",
+   "bayt": 417119,
+   "sha256": "1b631caf5354d4ea7811484a9e0c5b6a3cf750d953a2d6766af62d2178813d90"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2017.csv.gz",
+   "bayt": 414565,
+   "sha256": "c665e52ccf96784cdb8193a2ac83b2b9c785051bbbe402b4b4c11097287bfa27"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2018.csv.gz",
+   "bayt": 413289,
+   "sha256": "2fbcd782c26f051b2497663c6bce33c5bc5f0052cc36cbd1ae9a3c0bbb508e18"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2019.csv.gz",
+   "bayt": 413997,
+   "sha256": "24ee4b715453af9f62b3e79557a0f2ab36601aba1c52b47b5b092fc2f25c9104"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2020.csv.gz",
+   "bayt": 415655,
+   "sha256": "5c054e7487257b7158525b5be21318e10d89eb0ba663bdd3a0cc76d876093371"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2021.csv.gz",
+   "bayt": 416061,
+   "sha256": "a83d26fadf7cfdde72325fc261288ac2adb02cca49e7044cfcc8d289e15aa462"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2022.csv.gz",
+   "bayt": 413897,
+   "sha256": "fe840873bf20eb45870ac5611964ee472317f699b73374abe13818791f9a6d9a"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2023.csv.gz",
+   "bayt": 415696,
+   "sha256": "66df909e4d5fcf3908bafaedd8485e319111fe723fbb6c44851a964904613d7d"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2024.csv.gz",
+   "bayt": 415501,
+   "sha256": "9e5f54d282dc26118dab20f214570412ef40821d158a4cc90a8be833f6f92f19"
+  },
+  {
+   "dosya": "Yillik_Tablolar/agera5_et0_81il_2025.csv.gz",
+   "bayt": 414438,
+   "sha256": "399e57ba625533a7243f1a2cc562b1b7b26b97f8336230dda33a5a06875dfa93"
+  }
+ ],
+ "aylik_sha256": "c0c4b6c3e2e716c8c62d7e278ab058b4f2f5842a352700908c21cee379f63b3c",
+ "yillik_sha256": "16b43cd4f2e31fbbe69d9bf352bc6d376df13447158a43b4c3e36a2b97696992",
+ "kayit": {
+  "aylik": 10692,
+  "yillik": 891
+ }
+}
