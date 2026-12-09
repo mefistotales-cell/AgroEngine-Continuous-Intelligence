@@ -57,6 +57,9 @@ def _supports(quote, group, stance):
 
 DATASET_ORIGIN = "tuik"  # grupların ölçüldüğü veri; aynı kökenli kaynak bağımsız teyit sayılmaz
 KANIT = {"K1": "bağımsız sayısal (aynı ölçü)", "K2": "olay/idari", "K3": "yeniden yayımlayan"}
+# Sınıf yayımcıya değil belgeye verilir: Bakanlık bülteni TÜİK sayısını aktarıyorsa K3; il müdürlüğünün
+# yerinde hasar tespiti gibi kendi ölçümünü veriyorsa o belge K1 olur ve köken (origin_id) ölçeni gösterir.
+CAUSAL_ONLY = "nedensellik kanıtı var, sayısal destek yok"
 
 
 def _row_numeric_match(row, group):
@@ -92,8 +95,9 @@ def assess(rows, group):
             k1_origins.add(row["origin_id"])
     if len(k1_origins) >= 2:
         best = "G3"
+    label = CAUSAL_ONLY if causal and LEVEL[best] < LEVEL["G2"] else ""
     return {"level": best, "destek": destek, "k1": sorted(k1_origins), "k2": k2, "nedensellik": causal,
-            "g3": "G3" if best == "G3" else "kanıt yetersiz"}
+            "g3": "G3" if best == "G3" else "kanıt yetersiz", "etiket": label}
 
 
 def _level_for(rows, group):
@@ -216,7 +220,8 @@ def evaluate(data):
                               "digest": digest})
         groups.append({"group_key": group["group_key"], "confidence": best, "durum": durum, "sentence": sentence,
                        "k1": overall["k1"], "k2": overall["k2"], "nedensellik": overall["nedensellik"],
-                       "g3": "G3" if best in {"G3", "G4"} else "kanıt yetersiz"})
+                       "g3": "G3" if best in {"G3", "G4"} else "kanıt yetersiz",
+                       "etiket": CAUSAL_ONLY if overall["nedensellik"] and LEVEL[best] < LEVEL["G2"] else ""})
     return {"groups": groups, "hypotheses": hypotheses, "evidence_rows": evidence_rows}
 
 

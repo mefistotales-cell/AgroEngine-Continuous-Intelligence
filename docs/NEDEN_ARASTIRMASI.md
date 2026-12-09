@@ -26,6 +26,8 @@ Güven tavanı, o kaydın yalnız başına çıkabileceği en yüksek düzeydir.
 - **G3:** En az iki K1, farklı kökenden. Verinin kendi kökeni (TÜİK), öngörü ve haber bağımsız teyit sayılmaz. K2 ve K3 bağımsızlık eklemez.
 - **Açıklandı:** G3 ya da G4'e ek olarak, `nedensellik` işaretli bir alıntının ürünü anması gerekir. Böyle bir alıntı yoksa cümle "Değişim kaynakta var. … Neden-sonuç kanıtı yok: kanıt yetersiz." olur; "Aday neden" yazılmaz.
 - **Grup çıktısı:** Her grup için `k1` (bağımsız kökenler), `k2`, `nedensellik` ve `g3` ("G3" ya da "kanıt yetersiz") ayrı ayrı yazılır.
+- **Eksik etiketi:** Nedensellik alıntısı var ama sayısal destek G2'ye ulaşmıyorsa grup "nedensellik kanıtı var, sayısal destek yok" etiketini alır. Bu bir hüküm değildir; editöre neyin eksik olduğunu gösterir. Bu partide 2025 kayısı bu etiketi taşıyor.
+- **Sınıf belgeye verilir, yayımcıya değil:** Bakanlık bülteni TÜİK sayısını aktarıyorsa K3 sayılır. Kendi ölçümünü veriyorsa (ör. il müdürlüğünün yerinde hasar tespiti) o belge ayrıca sınıflandırılır: K1 olur ve köken ölçen birimdir.
 - **Bu partide sonuç:** Bakanlık bültenleri TÜİK sayısını aktardığı için K3 sayıldı; TMO alıntıları da dergide yeniden yayımlandığı için K3. Katı kural sonucu 2025 arpa verimi ile 2025 mercimek G2'den G1'e indi, çünkü yıl ile ölçü ayrı alıntılardaydı. Hiçbir grupta G3 yok.
 
 Köken notları (ihtiyat, `config/source_provenance.json` ile aynı çizgi):

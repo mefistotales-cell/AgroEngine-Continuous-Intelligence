@@ -20,7 +20,9 @@ def test_batch_is_sourced_and_not_explained():
     assert len(by_key) == 10
     assert all(g["durum"] != "açıklandı" for g in done["groups"])
     assert by_key["yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş"]["sentence"] == "Neden bilinmiyor."
-    assert by_key["yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş"]["confidence"] == "G1"
+    kayisi = by_key["yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş"]
+    assert kayisi["confidence"] == "G1" and kayisi["etiket"] == ce.CAUSAL_ONLY and kayisi["durum"] != "açıklandı"
+    assert all(g["etiket"] == "" for k, g in by_key.items() if k != kayisi["group_key"])
     seftali = by_key["yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş"]
     assert seftali["durum"] == "aday" and seftali["confidence"] == "G1"
     assert "kanıt yetersiz" in seftali["sentence"] and "Aday neden" not in seftali["sentence"]
@@ -138,3 +140,12 @@ def test_no_cause_sentence_without_causality_evidence():
         assert done["durum"] == "açıklandı" and done["sentence"].startswith("Aday neden kaynaktan.")
     finally:
         ce.problems = _no_catalog
+
+
+def test_class_belongs_to_the_document_not_the_publisher():
+    # Bakanlık bülteni TÜİK sayısını aktarıyorsa K3, il müdürlüğünün kendi hasar tespitini veriyorsa K1.
+    relay = _ev("a", "tuik", "K3", publisher="Tarım ve Orman Bakanlığı")
+    own = _ev("b", "malatya-il-mudurlugu", "K1", publisher="Tarım ve Orman Bakanlığı")
+    other = _ev("c", "mgm", "K1")
+    assert ce.assess([relay, other], GROUP)["level"] == "G2"
+    assert ce.assess([own, other], GROUP)["level"] == "G3"
