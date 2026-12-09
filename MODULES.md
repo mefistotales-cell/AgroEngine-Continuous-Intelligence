@@ -3,7 +3,7 @@
 | Modül | Katkı |
 |---|---|
 | research_network / source_intake / sitemap_intake | Dünya ve Türkiye kaynaklarını bulma, tarihli aday toplama |
-| category_map | Konu ve site kategorisi eşleştirmesi |
+| category_map | Konu ve site kategorisi eşleştirmesi. Haber kategorisi isabet sayısıyla seçilir (eşitlikte kural sırası; yaptırım haberi ceza/soruşturma ile sorunlar–mevzuat eşitliğinde mevzuata gider). Türkiye haberinde kural tutmazsa kategori önerilmez (`suggested_category=None`, `category_editor_choice`; kuyrukta "Editör seçsin", piyasa/ticaret haberinde gerekçe konu adı); "araştırma" yalnız araştırma sözcükleriyle verilir (9 Aralık 2026). Dünyadan davranışı aynı; inceleme zorunlu, yayın kapalı. `site_memory.inspect` ve `seo_preview` None kategoriyi kabul eder. |
 | site_memory / research_memory | Önceki yazılar, mükerrer kontrolü ve araştırma hafızası |
 | content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil. V10 B: `<article>`/`<main>` etiketi olmayan sayfalarda Trafilatura yedeği; hangi yolun kullanıldığı kayıtta (`extractor`) |
 | research_scoring / review_queue | Editör önceliği ve günlük inceleme |

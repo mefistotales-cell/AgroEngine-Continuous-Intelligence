@@ -5,10 +5,12 @@ from urllib.parse import urlsplit
 from app.category_map import CATEGORIES
 def preview(item):
     title=" ".join(item["title"].split())
-    if not title or item["suggested_category"] not in CATEGORIES:raise ValueError("Invalid metadata")
+    category=item.get("suggested_category")
+    # None: kategoriyi editör seçecek; önizleme kategorisiz üretilir ve eksikler listesine yazılır.
+    if not title or (category is not None and category not in CATEGORIES):raise ValueError("Invalid metadata")
     u=urlsplit(item["url"])
     if u.scheme!="https" or not u.hostname:raise ValueError("Invalid source")
-    return {"source_url":item["url"],"source_title":title,"category":item["suggested_category"],"language":item.get("language"),"description":None,"canonical_url":None,"schema_type_suggestion":"Article","missing":["original Turkish editorial title","verified description","author","publication URL","editorial evidence"],"publishable":False}
+    return {"source_url":item["url"],"source_title":title,"category":category,"language":item.get("language"),"description":None,"canonical_url":None,"schema_type_suggestion":"Article","missing":(["category (editor choice)"] if category is None else [])+["original Turkish editorial title","verified description","author","publication URL","editorial evidence"],"publishable":False}
 def run(output):
     p=Path(output)
     data=json.loads((p/"source-intake.json").read_text())

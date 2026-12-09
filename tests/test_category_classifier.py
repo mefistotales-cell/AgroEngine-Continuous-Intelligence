@@ -14,13 +14,15 @@ def test_priority_and_summary():
     assert classify("Drone desteği","Üreticinin borçlarını artırdı","Türkiye")["suggested_category"]=="sorunlar"
     assert classify("Üretim","Yeni sensörler","ABD")["suggested_category"]=="teknoloji"
 def test_region_fallback():
-    assert classify("Hasat başladı","","Türkiye",["policy"])["suggested_category"]=="arastirma"
+    # 9 Aralık 2026: Türkiye haberinde kural tutmazsa "araştırma" değil, editör seçer
+    r=classify("Hasat başladı","","Türkiye",["policy"])
+    assert r["suggested_category"] is None and r["category_reason"]==["editor_choice"] and r["category_editor_choice"]
     assert classify("Harvest","","ABD",["technology"])["suggested_category"]=="dunyadan"
 
 @pytest.mark.parametrize("title,expected",[
-    ("Yeni model traktör","arastirma"),
-    ("primer gübre","arastirma"),
-    ("baraj doluluk oranı","arastirma"),
+    ("Yeni model traktör",None),
+    ("primer gübre",None),
+    ("baraj doluluk oranı",None),
     ("prim ödemeleri","destekler-ve-mevzuat"),
     ("dolu vurdu","hava-ve-iklim"),
     ("Çözüm modeli geliştirildi","yapilmasi-gerekenler"),
@@ -28,3 +30,51 @@ def test_region_fallback():
 ])
 def test_ambiguous_roots(title,expected):
     assert classify(title,"","Türkiye")["suggested_category"]==expected
+
+
+# Kabul tablosu: 9 Aralık 2026 inceleme kuyruğu (issue #194), talimat "Haber kategori ayrımı düzeltmesi"
+@pytest.mark.parametrize("title,expected",[
+    ("Sebze fidesi fiyatlarında rekabet ihlali! İşte ceza kesilen 16 firma ve üretici birliği", {"destekler-ve-mevzuat"}),
+    ("Fidecilere 81,3 milyon lira ceza", {"destekler-ve-mevzuat"}),
+    ("Gönen'de tarım arazisine dökülen atığa 105 milyon TL ceza", {"destekler-ve-mevzuat"}),
+    ("Birliğin ihmalinin faturası yetiştiriciye çıktı! Çorum'da koyun keçi üreticileri ilave destekten mahrum kaldı!",
+     {"destekler-ve-mevzuat", "sorunlar"}),
+    ('Şeker Sektöründe Alarm: "Maliyetler ve Kayıt Dışı Tatlandırıcılar Sektörü Zorluyor"', {"sorunlar"}),
+    ("2027 yılında geçerli birinci derece tarımsal örgütler listesi açıklandı", {"destekler-ve-mevzuat"}),
+])
+def test_acceptance_categories(title,expected):
+    r=classify(title,"","Türkiye")
+    assert r["suggested_category"] in expected and r["category_review_required"]
+
+@pytest.mark.parametrize("title,topic",[
+    ("Dünya piyasalarında üre fiyatları geriledi! Türkiye'de gübre fiyatları düşecek mi?", "market"),
+    ("Brezilya canlı sığır ihracatında tarihi rekor kırdı", "trade"),
+    ("Yumurta sektöründen planlı üretim ve öngörülebilir ihracat çağrısı", "trade"),
+    ("Celepler Grubu Hayvancılıkta Entegrasyonla Büyüyor", None),
+])
+def test_unmatched_turkey_news_goes_to_editor_not_research(title,topic):
+    r=classify(title,"","Türkiye")
+    assert r["suggested_category"] is None and r["category_editor_choice"] and r["category_review_required"]
+    assert r["category_reason"][0]=="editor_choice"
+    assert (r["category_reason"][1:]==[topic]) if topic else r["category_reason"]==["editor_choice"]
+
+def test_research_only_with_research_words():
+    assert classify("Üniversitede yeni buğday çeşidi denemesi","","Türkiye")["suggested_category"]=="arastirma"
+    assert classify("Bilimsel çalışma: toprak nemi","","Türkiye")["suggested_category"]=="arastirma"
+
+def test_scoring_picks_most_hits_and_ties_keep_rule_order():
+    # sorunlar 2 isabet (ihmal, mahrum) > destekler 1 (destek)
+    assert classify("Birliğin ihmali","Üreticiler destekten mahrum kaldı","Türkiye")["suggested_category"]=="sorunlar"
+    # eşitlik: bugünkü sıra (sorunlar, destekler, ..., teknoloji)
+    assert classify("Drone desteği","Üreticinin borçlarını artırdı","Türkiye")["suggested_category"]=="sorunlar"
+
+def test_world_news_unchanged():
+    assert classify("Harvest","","ABD",["technology"])["suggested_category"]=="dunyadan"
+    assert classify("New research on wheat","","Avrupa")["suggested_category"]=="dunyadan"
+    assert classify("Üretim","Yeni sensörler","ABD")["suggested_category"]=="teknoloji"
+
+def test_site_memory_accepts_editor_choice_but_not_unknown_category():
+    from app.site_memory import inspect
+    cand={"id":"x","kategori":None,"tarih":"2026-12-09","baslik":"Celepler Grubu büyüyor","kaynaklar":[]}
+    assert inspect(cand,[])["status"]=="draft_review"
+    with pytest.raises(ValueError):inspect({**cand,"kategori":"yok-boyle"},[])
