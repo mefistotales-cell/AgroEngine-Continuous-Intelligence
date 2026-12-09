@@ -1,0 +1,140 @@
+{
+ "not": "Ham dosyalar depoda değil (SoilGrids 24 katman, 3,9 GB; geoBoundaries tam sınır dosyası). Listeleri ve SHA-256'ları ek/ham_dosyalar_sha256.csv.gz içinde. Kaynak notları: KAYNAKLAR.md.",
+ "dosyalar": [
+  {
+   "dosya": "soilgrids_il.csv.gz",
+   "kaynak_id": "soilgrids",
+   "urun": "ISRIC SoilGrids v2.0, 1000 m toplulaştırılmış (isric-soilgrids-v2.0-1000m)",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY 4.0",
+   "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
+   "satir": 3888,
+   "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+  },
+  {
+   "dosya": "aquastat_turkiye.csv.gz",
+   "kaynak_id": "aquastat",
+   "urun": "FAO AQUASTAT Dissemination System (aquastat-ds), Türkiye",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY-NC-SA 4.0",
+   "robots": "data.apps.fao.org robots.txt: yalnız sorgulu katalog sayfaları yasak, Crawl-delay: 10 (istekler arası 10 sn); api.data.apps.fao.org robots.txt 404 (kural yok)",
+   "satir": 6151,
+   "ham_sha256": "ace0bb4befce38c45a2355c6d665f5d6db75f57841fb3a9666c7cbd863a50c7e",
+   "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25"
+  },
+  {
+   "dosya": "tuik_su_atiksu_il.csv.gz",
+   "kaynak_id": "tuik",
+   "urun": "TÜİK veri portalı, Su ve Atıksu İstatistikleri 2024, il düzeyi 4 tablo (tarayıcıdan CSV, varsayılan görünüm)",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
+   "robots": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi (portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
+   "satir": 12747,
+   "dusen_satir": {
+    "Türkiye toplamı (il tablosu)": 144,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_ARITMA_TESIS_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_ICME_KULLANMA_TESIS_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1": 1,
+    "tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_SEBEKE_TESIS_BELEDIYE_NITELIK_V1": 1
+   },
+   "sha256": "876e90a3427d57f5b3bf7da1375bee89cc05393f3284754d2bb81e62ffb5d2e8"
+  },
+  {
+   "dosya": "tuik_sulama_il_2001.csv.gz",
+   "kaynak_id": "tuik",
+   "urun": "TÜİK 2001 Genel Tarım Sayımı, tablo 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
+   "robots": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi (portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
+   "satir": 1863,
+   "yil_dogrulama": "Dosyada yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir: FAO, TURKEY - Agricultural Census 2001 - Explanatory Notes, https://openknowledge.fao.org/server/api/core/bitstreams/4ac75318-def9-4c8b-bd61-8d40a4d6a02f/content",
+   "ortak_sutun_uyusmayan": [],
+   "sha256": "ab82663fa52d6fa3d61dadb291b50b3d03977d8db243c2a571b5ad76ec3d4384"
+  },
+  {
+   "dosya": "dsi_su_kaynaklari_2024.csv.gz",
+   "kaynak_id": "dsi",
+   "urun": "DSİ Su Kaynakları İstatistikleri 2024 seti: 2.2, 2.3, 2.4 (Türkiye), 2.5, 2.13, 3.1, 4.8, 5.1 (il), 2.14 (DSİ bölgesi)",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "satir": 14809,
+   "dusen_satir": {
+    "2.13 'Sulama Oranı Değişimi' sütunu alınmadı (DSİ türetmesi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Mısır (01.11.20) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.245.3' → 1245.3 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Şeker Pancarı (01.13.71) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1.441.7' → 1441.7 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 Yem Bitkileri (01.19.10) | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '1,076,0' → 1076.0 (düzeltildi)": 1,
+    "kaynakta sayı olarak okunamayan hücre: 2.4 2018 H. Meyve | ÜRETİM DEĞERLERİ (TL/da) | Bugünkü Durumda (2) = '4.325.8' → 4325.8 (düzeltildi)": 1,
+    "5.1 '1961-2007' birikimli ve 'Toplam Alan' sütunları alınmadı (dönem aralığı ve toplam)": 1
+   },
+   "toplam_denetimi": {
+    "2.5": "il toplamı Türkiye satırıyla uyuşuyor (36 hücre)",
+    "3.1": "il toplamı Türkiye satırıyla uyuşuyor (24 hücre)",
+    "5.1": "il toplamı Türkiye satırıyla uyuşuyor (17 hücre)",
+    "2.4 düzeltme": "4 hücre tablo özdeşlikleriyle tutuyor"
+   },
+   "duzeltme_notu": "2.4 tablosunda 2018 yılının 4 üretim değeri hücresi kaynakta bozuk yazılmış ('1.245.3', '1.441.7', '1,076,0', '4.325.8'). Editör onayıyla (9 Aralık 2026 16.23) 1245.3, 1441.7, 1076.0 ve 4325.8 okundu; ham metin kaynak_ham_deger sütununda. İçe alma her çalıştırmada tablonun özdeşlikleriyle (birim fiyat × verim, önce + artış) denetler.",
+   "not": "3.1 DSİ tarafından revize edildi: 2024 setindeki değerler 2023 bültenindekinden farklı (ör. Türkiye 2013 korunan alan 1.567.910 ha, bültende 967.907,61 ha); güncel set kullanıldı.",
+   "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+  },
+  {
+   "dosya": "ek/il_eslestirme.csv.gz",
+   "kaynak_id": "geoboundaries",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY-SA 2.0",
+   "robots": "www.geoboundaries.org robots.txt: Allow: /",
+   "sha256": "a6221a8a720ecc9cd721f4a93b8e81b4b229c89c0f5d13e7228edc19c6439dfa"
+  },
+  {
+   "dosya": "ek/soilgrids_tek_hucre_noktalari.csv.gz",
+   "kaynak_id": "soilgrids",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY 4.0",
+   "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
+   "sha256": "87682f3ae74f0c24967c55e7320d3783669585c8499728591f56c7a60ed78e44"
+  },
+  {
+   "dosya": "ek/soilgrids_il_ici_bos_hucreler.csv.gz",
+   "kaynak_id": "soilgrids",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY 4.0",
+   "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
+   "sha256": "efee86b1303631e5aa8500ef7a627d32a95e85715e86fc94415f5050200a7484"
+  },
+  {
+   "dosya": "ek/ham_dosyalar_sha256.csv.gz",
+   "kaynak_id": "soilgrids",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "CC BY 4.0",
+   "robots": "files.isric.org robots.txt: User-agent: * / Disallow: (boş, hepsi serbest)",
+   "sha256": "122ca7b2408110172cd497b8894481c82b28bdc4f9e39bc54e467bf76d0ae4fd"
+  },
+  {
+   "dosya": "ek/dsi_214_il_bolge_eslesmesi.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "İl → DSİ bölge müdürlüğü eşlemesi (2.14 için; DSİ metaverisi 11.12.2025, 81 il, metaverideki tabloyla birebir denetlendi). Bölge değeri illere dağıtılmaz.",
+   "sha256": "4e2e0ec50e96e8129726ccb830e3284ce8f38ce464d6f4961a58a0629d88eace"
+  },
+  {
+   "dosya": "ek/dsi_idari_yetki_ornekleri.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "Bölge görev alanı istisnaları (DSİ faaliyet raporları 2024–2025): bazı ilçeler başka bölgeye bağlı; eşleme il düzeyindedir.",
+   "sha256": "2629a0626a0200d6749ada5606b69c622dc9de06ed23ca642407a39aa6b1ee5c"
+  },
+  {
+   "dosya": "ek/dsi_sulama_sistem_yontem_ulusal_ek_bulgular.csv.gz",
+   "kaynak_id": "dsi",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Dosyalar editör tarafından tarayıcıdan elle indirildi (editör beyanı, 9 Aralık 2026 15.36); SHA-256 değerleri indirme listesiyle 264/264 uyuştu.",
+   "aciklama": "2.9 ve 2.10'un yayımlanmayan 2023–2024 yılları için ikincil kaynaklardaki 6 ulusal pay (Tarım Orman Şûrası çalışma belgesi, İDUSEP). K3: DSİ tablosu değildir, kayıt sayılmaz; paydaları farklı, toplanmaz.",
+   "sha256": "36b06c8b451de9a34ada1f22a3edc1e547b17a7bb470616dd9997a0dc050df8f"
+  }
+ ]
+}

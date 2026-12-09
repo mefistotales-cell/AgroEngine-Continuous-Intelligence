@@ -18,6 +18,9 @@ INDIRME = ("https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/mai
            "geoBoundaries-TUR-ADM1_simplified.geojson")
 
 
+
+LISANS = ("geoBoundaries TUR ADM1 için API'nin bildirdiği lisans: CC BY-SA 2.0 (boundaryLicense), kaynak OpenStreetMap (ODbL); atıf zorunlu: geoBoundaries (Runfola ve ark., PLOS ONE 15(4): e0231866, 2020) ve © OpenStreetMap katkıcıları. Not: önceki kayıt 'gbOpen: CC-BY 4.0 ya da ODbL ile uyumlu' diyordu; gbOpen'ın genel ifadesidir, TUR ADM1 için geçerli lisans API'den okundu (9 Aralık 2026). Bu dosyanın kaynak anlık görüntüsü (SHA-256 yukarıda) API'den okunan sürümle aynı değil; o sürümün lisans alanı ayrıca doğrulanmadı.")
+
 def _ring_area_centroid(ring, k):
     a = cx = cy = 0.0
     for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
@@ -108,7 +111,7 @@ def build(geojson_path, sha256=None):
         "note": ("81 il merkez noktası; NASA POWER ve AgERA5 il serisi için çekim noktası. Sınır dosyasından hesaplanır "
                  "(scripts/il_merkezleri_build.py), elle düzenlenmez. Nokta ilin temsilidir; tek bir ızgara hücresi il ortalaması değildir."),
         "kaynak": KAYNAK, "indirme_adresi": INDIRME, "kaynak_sha256": digest,
-        "lisans": "gbOpen: CC-BY 4.0 ya da ODbL ile uyumlu lisanslar; atıf zorunlu (geoBoundaries, www.geoboundaries.org; kaynak: www.geoboundaries.org lisans bölümü, 9 Aralık 2026). Atıf: Runfola ve ark., PLOS ONE 15(4): e0231866, 2020.", "alma_tarihi": "2026-12-09", "publish_enabled": False, "iller": iller}
+        "lisans": LISANS, "alma_tarihi": "2026-12-09", "publish_enabled": False, "iller": iller}
 
 
 if __name__ == "__main__":

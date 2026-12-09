@@ -96,7 +96,8 @@
             "enum": [
               "tuik",
               "aquastat",
-              "soilgrids"
+              "soilgrids",
+              "dsi"
             ]
           },
           "durum": {
@@ -144,6 +145,36 @@
             "minLength": 1
           },
           "editor_karari": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "karar",
+              "tarih",
+              "kaynak"
+            ],
+            "properties": {
+              "karar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tarih": {
+                "type": "string",
+                "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+              },
+              "kaynak": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "sayilmayan_semboller": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sembol_karari": {
             "type": "object",
             "additionalProperties": false,
             "required": [

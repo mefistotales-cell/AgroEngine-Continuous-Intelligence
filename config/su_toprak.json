@@ -16,18 +16,18 @@
   "kaynaklar": [
     {
       "id": "tuik",
-      "durum": "bekliyor",
+      "durum": "cekildi",
       "kaynak_turu": "resmi_istatistik",
       "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
       "yontemler": [
         "resmi_tablo"
       ],
-      "duzey": "il × yıl (tablo kırılımı çekimde doğrulanacak)",
-      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Su ve sulama tablolarının varlığı ve il kırılımı doğrulanmadı."
+      "duzey": "il × yıl (Su ve Atıksu: 2020, 2022, 2024; sulama: 2001 Genel Tarım Sayımı) ve Türkiye × yıl (belediye su ve atıksu göstergeleri, 1994–2024)",
+      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Veri portalı API uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı; tablolar editör tarafından tarayıcıdan CSV/XLS indirildi (9 Aralık 2026). Sulama tabloları 2.8 ve 2.9 (il düzeyi XLS) yıl taşımıyor; Türkiye satırı FAO 'TURKEY - Agricultural Census 2001 - Explanatory Notes' sayılarıyla birebir (3.022.127 işletme, 1.295.676 sulama yapan, 3.505.749 ha), yıl 2001 (referans dönemi Ekim 2000 – Eylül 2001)."
     },
     {
       "id": "aquastat",
-      "durum": "bekliyor",
+      "durum": "cekildi",
       "kaynak_turu": "kurumsal_derleme",
       "lisans": "CC BY-NC-SA 4.0",
       "yontemler": [
@@ -40,11 +40,20 @@
         "tarih": "2026-12-09",
         "kaynak": "editör (Mustafa), sohbet 14.06 TSİ"
       },
-      "not": "robots.txt: /catalog/dataset/ ayrıntı sayfaları serbest, Crawl-delay: 10 (envanter, 9 Aralık 2026)."
+      "not": "robots.txt: /catalog/dataset/ ayrıntı sayfaları serbest, Crawl-delay: 10 (envanter, 9 Aralık 2026).",
+      "sayilmayan_semboller": {
+        "E": "FAO'nun kendi tahmini ya da hesabı (Estimate)",
+        "I": "FAO'nun atadığı ya da doldurduğu değer (Imputed)"
+      },
+      "sembol_karari": {
+        "karar": "FAO'nun E ve I işaretli satırları tabloda kalır, kayıt sayılmaz; A (resmî) ve X (dış kurum) sayılır.",
+        "tarih": "2026-12-09",
+        "kaynak": "editör (Mustafa) önerisi, sohbet 14.27 TSİ"
+      }
     },
     {
       "id": "soilgrids",
-      "durum": "bekliyor",
+      "durum": "cekildi",
       "kaynak_turu": "model_tahmini",
       "lisans": "CC BY 4.0",
       "yontemler": [
@@ -52,13 +61,24 @@
         "il_ortalamasi"
       ],
       "duzey": "il × sabit (zamana bağlı olmayan harita; yıl alanına 'sabit' yazılır, derinlik gösterge adına girer)",
-      "not": "Makine öğrenmesiyle üretilmiş tahmin haritasıdır, ölçüm değildir. REST arayüzü duraklatılmış; WCS ya da WebDAV. robots serbest (envanter)."
+      "not": "Makine öğrenmesiyle üretilmiş tahmin haritasıdır, ölçüm değildir. REST arayüzü duraklatılmış; WCS ya da WebDAV. robots serbest (envanter). Çekilen ürün: 1000 m toplulaştırılmış resmî ürün; 8 özellik × 3 derinlik (0–5, 5–15, 15–30 cm), mean; 24 dosyanın SHA-256'ları ISRIC checksum dosyalarıyla uyuştu (çekim, 9 Aralık 2026)."
+    },
+    {
+      "id": "dsi",
+      "durum": "cekildi",
+      "kaynak_turu": "resmi_istatistik",
+      "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+      "yontemler": [
+        "resmi_tablo"
+      ],
+      "duzey": "il × yıl (2.5 sulama alanları, 2.13 sulama oranı 2019–2024; 3.1 taşkın 2013–2024; 4.8 baraj doluluk 2010–2024; 5.1 toplulaştırma 2008–2024), Türkiye × yıl (2.2, 2.3, 2.4) ve DSİ bölgesi × yıl (2.14, 2015–2024)",
+      "not": "Resmî İstatistik Programı, Su Kaynakları İstatistikleri 2024 seti; veri kaynağı idari kayıt (DSİ metaverisi 11.12.2025). dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; dosyalar editör tarafından elle indirildi (editör beyanı, 9 Aralık 2026). Lisans/kullanım şartı okunmadı: doğrulanmadı. Eksik: sulanmama nedenleri (Değerlendirme Raporu), 2.9/2.10'un 2023–2024'ü (DSİ yayımlamadı), il düzeyi bitki deseni ve verim artışı (yalnız Türkiye geneli yayımlanıyor), 2015–2018 il sulama oranı."
     }
   ],
   "il_siniri": {
     "id": "geoboundaries",
-    "lisans": "doğrulanmadı: CC BY 4.0 ya da ODbL (sürüme göre); atıf zorunlu",
-    "not": "Yalnız il_ortalamasi yöntemi için. Lisans ve sürüm çekimde manifeste yazılır."
+    "lisans": "CC BY-SA 2.0 (geoBoundaries API boundaryLicense, TUR ADM1, buildDate 2 Kasım 2026); kaynak OpenStreetMap (ODbL); atıf zorunlu: geoBoundaries (Runfola ve ark. 2020) ve © OpenStreetMap katkıcıları",
+    "not": "Yalnız il_ortalamasi yöntemi için. config/il_merkezleri.json'daki 'CC-BY 4.0 ya da ODbL' notu bu dosya için geçerli değil; o dosyanın kaynak anlık görüntüsü farklı (SHA-256 farklı), ayrıca düzeltilecek."
   },
   "kanit_rolu": {
     "rol": "nedensellik_kaniti",
