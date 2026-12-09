@@ -1,7 +1,7 @@
 {
   "day": "2026-12-09",
   "status_counts": {
-    "aday": 9548,
+    "aday": 9553,
     "künye": 94,
     "doğrulandı": 68,
     "editör onaylı": 15
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 383
+      "aday": 388
     }
   },
   "metrics": {
@@ -152,8 +152,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 118,
-    "cycle_success_rate": 95.8,
-    "_cycles": 24,
+    "cycle_success_rate": 96.0,
+    "_cycles": 25,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -511,7 +511,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 95.8,
+      "value": 96.0,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
