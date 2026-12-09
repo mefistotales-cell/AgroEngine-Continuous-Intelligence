@@ -91,3 +91,96 @@ jobs:
           path: agera5-et0-smoke/
           if-no-files-found: error
           retention-days: 7
+
+  nationwide:
+    name: AgERA5 ET₀ ${{ matrix.year }}
+    needs: et0
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        year: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check "cdsapi>=0.7.7,<0.8" "netCDF4>=1.7,<2" "shapely>=2,<3" "pyproj>=3.6,<4"
+      - name: Türkiye ızgarasını indir ve 81 ili doğrula
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          AGERA5_YEAR: ${{ matrix.year }}
+        run: python -m scripts.agera5_et0 --year "$AGERA5_YEAR" --out output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agera5-et0-yil-${{ matrix.year }}
+          path: output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  package:
+    name: 81 il tek ZIP
+    needs: nationwide
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: agera5-et0-yil-*
+          path: annual
+          merge-multiple: true
+      - name: Tek arşiv hazırla
+        run: |
+          python - <<'PY'
+          import csv
+          import gzip
+          from pathlib import Path
+          import zipfile
+
+          directory = Path("annual")
+          paths = sorted(directory.iterdir())
+          if len(paths) != 33:
+              raise SystemExit("11 yıl için 33 kaynak dosya bekleniyordu.")
+          combined = Path("AgERA5_ET0_81_Il_Gunluk_2015-2025.csv.gz")
+          total = 0
+          with gzip.open(combined, "wt", encoding="utf-8", newline="") as target:
+              writer = None
+              for path in sorted(directory.glob("agera5_et0_81il_*.csv.gz")):
+                  with gzip.open(path, "rt", encoding="utf-8", newline="") as source:
+                      reader = csv.DictReader(source)
+                      if writer is None:
+                          writer = csv.DictWriter(target, fieldnames=reader.fieldnames)
+                          writer.writeheader()
+                      for row in reader:
+                          writer.writerow(row)
+                          total += 1
+          if total != 325458:
+              raise SystemExit(f"Beklenen 325458 il-gün yerine {total} bulundu.")
+          overview = (
+              "AgERA5 v2 FAO-56 ET₀ • Türkiye • 2015–2025\n"
+              "81 il × 4018 gün. CSV birimi mm/gün. Ham ZIP dosyaları Türkiye sınır kutusundaki özgün NetCDF ızgaralarını içerir.\n"
+              "Nokta değeri en yakın 0,1° AgERA5 hücresini; il değeri geçerli hücre alanlarıyla ağırlıklandırılan ortalamayı gösterir.\n"
+              "il_gecerli_grid_alan_payi: geçerli ET₀ içeren kesişimin il alanına oranı. Eksik nokta değerleri boş bırakılır.\n"
+              "Kaynak: Copernicus C3S Climate Data Store, AgERA5 v2. DOI: https://doi.org/10.24381/cds.6c68c9bb • CC BY.\n"
+              "Sınırlar: geoBoundaries gbOpen TUR ADM1. Alan hesabı EPSG:6933. Model tabanlı yeniden analiz türevi.\n"
+          )
+          with zipfile.ZipFile("AgERA5_ET0_Turkiye_81_Il_2015-2025.zip", "w") as archive:
+              archive.writestr("OKU.txt", overview)
+              archive.write(combined, combined.name)
+              for path in paths:
+                  folder = "Ham_NetCDF" if path.suffix == ".zip" else "Yillik_Tablolar"
+                  archive.write(path, f"{folder}/{path.name}")
+          print(f"Doğrulanan il-gün sayısı: {total}")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: AgERA5_ET0_Turkiye_81_Il_2015-2025
+          path: AgERA5_ET0_Turkiye_81_Il_2015-2025.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
