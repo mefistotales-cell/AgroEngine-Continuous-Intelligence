@@ -1,7 +1,8 @@
 {
- "note": "AgroEngine hesabı dönüşüm katmanı: her dönüşüm kaynak adresi, tarih ve birebir alıntı taşır. Resmî değil; kapsama sayılmaz; publish_enabled false. İzinli yerleşik dönüşümler (tanım): ton→kg ÷1000, kuruş→TL ÷100, hektar→dekar ÷10. Aşağıdakiler kaynaklıdır: gübre besin yüzdeleri, işçilik gün→saat, Tarım-GFE yıllık değişimleri. Sulama (kWh ↔ sulama sayısı) için kaynaklı değer yoktur, bu nedenle dönüşüm tanımlı değildir ve motor boşluk raporlar.",
+ "note": "AgroEngine hesabı dönüşüm katmanı: her dönüşüm kaynak adresi, tarih ve birebir alıntı taşır. Resmî değil; kapsama sayılmaz; publish_enabled false. İzinli yerleşik dönüşümler (tanım): ton→kg ÷1000, kuruş→TL ÷100, hektar→dekar ÷10. Aşağıdakiler kaynaklıdır: gübre besin yüzdeleri, işçilik gün→saat, Tarım-GFE yıllık değişimleri. Sulama (kWh ↔ sulama sayısı) için kaynaklı değer yoktur, bu nedenle dönüşüm tanımlı değildir ve motor boşluk raporlar. Editör kararı 2026-12-09: AgroEngine hesabı yalnız iç analizdir, sitede görünmez; Tarım-GFE endekslemesi varsayılan olarak KAPALIDIR (indexing_enabled false). Açıkça açılırsa sonuç 'tahmin (endekslenmiş)' etiketlidir ve kaynaklı değerlerden ayrıdır.",
  "checked": "2026-12-09",
  "publish_enabled": false,
+ "indexing_enabled": false,
  "sources": [
   {
    "id": "wiki-en-urea",
@@ -137,5 +138,12 @@
    "via": "gün-saat",
    "note": "Saat başına işçilik miktarı, günlük ücretten gün→saat kaynaklı dönüşümüyle fiyatlanır; erkek ve kadın ücreti iki aday olarak aralık verir."
   }
- ]
+ ],
+ "direct_dekar_bedeli": {
+  "price_keys": [
+   "tohum:pamuk_bedel_da",
+   "ilaç:bedel_da"
+  ],
+  "note": "Bu anahtarlardaki fiyatlar kaynaklı dekar bedelidir (TL/da); bileşenin maliyeti olarak alınır, kullanım miktarıyla çarpılmaz. Fiyat kaydında `crop` yazılıysa yalnız o ürüne uygulanır."
+ }
 }

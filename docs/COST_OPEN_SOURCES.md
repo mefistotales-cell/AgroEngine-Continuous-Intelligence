@@ -46,6 +46,16 @@ Motor artık kaynaklı dönüşümlerle çalışır; hepsi kaynak adresi, tarih 
 
 Çalışılmış örnek (Adana pamuk, 2020-2021 dönemi miktarları): gübre ve kira bileşenleri kapanır, diğer beş bileşen için neden yazılır; sonuç kısmi toplamdır.
 
+## Editör kararı 2026-12-09: iç analiz, endeksleme varsayılan kapalı
+
+- AgroEngine hesabı yalnız iç analizdir ve sitede hiçbir zaman görünmez. Her sonuç "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" etiketini, formülü (`dekar başına maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı)`) ve kullanılan kaynakların listesini (adres, yayıncı, tarih) taşır. `internal_only` true, `site_visible` ve `publish_enabled` false.
+- Tarım-GFE endekslemesi varsayılan olarak KAPALIDIR (`config/agroengine_donusumler.json` içinde `indexing_enabled: false`; şema true'ya izin vermez). Yalnız açıkça `indexing=True` ya da CLI'da `--index` ile tek çalıştırma için açılır. Açıldığında endeksli değerler "tahmin (endekslenmiş)" etiketiyle kaynaklı değerlerden ayrı gösterilir. Kapalıyken yıl uyuşmazlığı olan bileşen "endeksleme kapalı (varsayılan)" nedeniyle eksik sayılır.
+- Fiyat tazeleme ya da endeks güncelleme için zamanlanmış iş akışı eklenmedi ve eklenmeyecek; mevcut iş akışlarına dokunulmadı.
+- Sınama: site, yayın ya da kapsam modülleri ve iş akışları `agroengine_hesap` okumaz; fiyat tazeleme/endeks güncelleme iş akışı dosyası yoktur.
+
+- **Eksik kalem açıklaması (Mustafa, 2026-12-09 12:40):** Motor hesaplayamazsa boşluğu gizlemez. Her eksik kalem için düz Türkçe açıklama verir (`gaps[].explanation`, toplu liste `explanations`), ör. "İlaç: kaynaklı fiyat bulunamadı", "İşçilik: miktarın dönemi belgede yok", "Mazot: 2016 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)". Toplam kısmi ya da yoksa tepede bir cümle bulunur (`headline`), ör. "Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik". Kısmi toplam bu cümle olmadan verilmez; sınaması vardır.
+- **Etiket:** Endeksli fiyatlar ve hesaplanan (türetilmiş) maliyetler "türetilmiş / tahmin" etiketlidir; kaynaklı özgün fiyat ve tarihi `original_prices` alanında ve adayın `orig` alanında yanındadır.
+
 ## Bilinen sorun (ayrı PR)
 
 `app/cost_discovery.py` bu PR'da değiştirilmedi. Actions çıktısını doğrularken iki ayrıştırma hatası görüldü: "6 bin 140 lira" 140 TL/ton okunuyor (TZOB mısır 2023; doğrusu 6.140 TL/ton) ve kâr payı olan 4,28 TL toplam maliyet olarak alınıyor. Bu PR'daki değerler elle doğrulanıp düzeltilmiş hâliyle yazıldı.

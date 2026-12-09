@@ -175,6 +175,11 @@
               "string",
               "null"
             ]
+          },
+          "crop": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Yazılıysa bu fiyat yalnız o ürün için kullanılır (ürün adı ya da anahtarı)."
           }
         }
       }

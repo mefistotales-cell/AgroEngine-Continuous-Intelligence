@@ -1,6 +1,6 @@
 {
  "note": "Aşama 2 iskeleti: 'AgroEngine hesabı (resmî değil)'. Maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı) yedi bileşen için: gübre, mazot, ilaç, tohum, işçilik, sulama, kira. Her bileşenin fiyatı ve miktarı kendi kaynağını adıyla taşımak zorundadır; kaynaksız ya da eksik bileşen varsa toplam hesaplanmaz. Sonuç resmî il çizelgesinden ve ara kaynak değerlerinden (config/cost_open_sources.json) ayrı tutulur ve 'maliyet verisi olan il' kapsamına hiçbir zaman sayılmaz. Bu dosyada çalışılmış örnek (cases) yoktur: kaynaklı girdi FİYATI bulunamadığı için hiçbir bileşen çifti tamamlanamadı; yalnızca kaynaklı kullanım miktarları vardır.",
- "label": "AgroEngine hesabı (resmî değil)",
+ "label": "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)",
  "publish_enabled": false,
  "checked": "2026-12-09",
  "components": [

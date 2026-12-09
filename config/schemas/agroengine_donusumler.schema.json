@@ -326,6 +326,31 @@
           }
         }
       }
+    },
+    "indexing_enabled": {
+      "const": false,
+      "description": "Editör kararı 2026-12-09: endeksleme varsayılan kapalı. Şema true'ya izin vermez; açmak yalnız tek çalıştırma için --index ile olur."
+    },
+    "direct_dekar_bedeli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price_keys",
+        "note"
+      ],
+      "properties": {
+        "price_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

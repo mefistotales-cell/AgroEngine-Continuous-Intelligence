@@ -379,7 +379,8 @@
    "date": "2020",
    "quote": "Tarla Kirası 800,0 40,0 1000,0",
    "official": false,
-   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki kadirli-2023-pamuk#001"
+   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki kadirli-2023-pamuk#001",
+   "crop": "pamuk"
   },
   {
    "id": "kadirli-2023-pamuk:20",
@@ -395,7 +396,8 @@
    "date": "2021",
    "quote": "Tarla Kirası 800,0 40,0 1000,0",
    "official": false,
-   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki kadirli-2023-pamuk#011"
+   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki kadirli-2023-pamuk#011",
+   "crop": "pamuk"
   },
   {
    "id": "zmo-hatay-2019-pamuk:21",
@@ -412,6 +414,74 @@
    "quote": "TARLA KİRASI 300,00",
    "official": false,
    "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki zmo-hatay-2019-pamuk#001"
+  },
+  {
+   "id": "kadirli-2023-pamuk:22",
+   "document": "kadirli-2023-pamuk",
+   "component": "tohum",
+   "key": "tohum:pamuk_bedel_da",
+   "item": "tohum bedeli (pamuk maliyet tablosundaki kalem)",
+   "value": 42.5,
+   "value_text": "42,5",
+   "unit": "TL/da",
+   "region": "Adana",
+   "year": 2020,
+   "date": "2020",
+   "quote": "Tohum Bedeli 42,5 2,1 68,0 2,5",
+   "official": false,
+   "note": "Maliyet tablosunda (Tablo 1) yazan dekar başına bedel; birim fiyat (TL/kg, TL/lt) değil. Girdi fiyatları için 3 tarım bayi firmasından alınan fiyat ortalaması esas alınmış. Motor bunu kullanım miktarıyla çarpmaz, bileşenin dekar bedeli olarak alır.",
+   "crop": "pamuk"
+  },
+  {
+   "id": "kadirli-2023-pamuk:23",
+   "document": "kadirli-2023-pamuk",
+   "component": "tohum",
+   "key": "tohum:pamuk_bedel_da",
+   "item": "tohum bedeli (pamuk maliyet tablosundaki kalem)",
+   "value": 68.0,
+   "value_text": "68,0",
+   "unit": "TL/da",
+   "region": "Adana",
+   "year": 2021,
+   "date": "2021",
+   "quote": "Tohum Bedeli 42,5 2,1 68,0 2,5",
+   "official": false,
+   "note": "Maliyet tablosunda (Tablo 1) yazan dekar başına bedel; birim fiyat (TL/kg, TL/lt) değil. Girdi fiyatları için 3 tarım bayi firmasından alınan fiyat ortalaması esas alınmış. Motor bunu kullanım miktarıyla çarpmaz, bileşenin dekar bedeli olarak alır.",
+   "crop": "pamuk"
+  },
+  {
+   "id": "kadirli-2023-pamuk:24",
+   "document": "kadirli-2023-pamuk",
+   "component": "ilaç",
+   "key": "ilaç:bedel_da",
+   "item": "ilaç bedeli (pamuk maliyet tablosundaki kalem)",
+   "value": 150.0,
+   "value_text": "150,0",
+   "unit": "TL/da",
+   "region": "Adana",
+   "year": 2020,
+   "date": "2020",
+   "quote": "İlaç Bedeli 150,0 7,5 199,0 7,4",
+   "official": false,
+   "note": "Maliyet tablosunda (Tablo 1) yazan dekar başına bedel; birim fiyat (TL/kg, TL/lt) değil. Girdi fiyatları için 3 tarım bayi firmasından alınan fiyat ortalaması esas alınmış. Motor bunu kullanım miktarıyla çarpmaz, bileşenin dekar bedeli olarak alır.",
+   "crop": "pamuk"
+  },
+  {
+   "id": "kadirli-2023-pamuk:25",
+   "document": "kadirli-2023-pamuk",
+   "component": "ilaç",
+   "key": "ilaç:bedel_da",
+   "item": "ilaç bedeli (pamuk maliyet tablosundaki kalem)",
+   "value": 199.0,
+   "value_text": "199,0",
+   "unit": "TL/da",
+   "region": "Adana",
+   "year": 2021,
+   "date": "2021",
+   "quote": "İlaç Bedeli 150,0 7,5 199,0 7,4",
+   "official": false,
+   "note": "Maliyet tablosunda (Tablo 1) yazan dekar başına bedel; birim fiyat (TL/kg, TL/lt) değil. Girdi fiyatları için 3 tarım bayi firmasından alınan fiyat ortalaması esas alınmış. Motor bunu kullanım miktarıyla çarpmaz, bileşenin dekar bedeli olarak alır.",
+   "crop": "pamuk"
   }
  ],
  "missing_notes": [

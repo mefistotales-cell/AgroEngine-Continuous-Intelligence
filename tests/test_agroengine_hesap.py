@@ -19,7 +19,7 @@ def entry(i, comp, vt, unit, source="test-kaynak", period="2026"):
 
 def synthetic():
     data = json.loads(json.dumps(DATA))
-    data["sources"] = [SRC]
+    data["sources"] = [dict(SRC)]
     data["quantities"], data["prices"] = [], []
     return data
 
@@ -29,7 +29,7 @@ def synthetic():
 
 def test_prices_have_source_date_region_unit_and_quote():
     docs = {d["id"]: d for d in PRICES["documents"]}
-    assert len(PRICES["prices"]) == 21
+    assert len(PRICES["prices"]) == 25
     for p in PRICES["prices"]:
         d = docs[p["document"]]
         assert d["url"].startswith("https://") and d["publisher"] and d["published"] and d["official"] is False
@@ -105,7 +105,7 @@ def gap(r, comp):
 
 def test_repository_configs_are_clean():
     assert ah.problems(DATA) == [] and ah.price_problems(PRICES) == [] and ah.conversion_problems(CONV) == []
-    assert DATA["label"] == "AgroEngine hesabı (resmî değil)" == ah.LABEL
+    assert DATA["label"] == "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" == ah.LABEL
     assert DATA["publish_enabled"] is False and CONV["publish_enabled"] is False
     assert [c["id"] for c in DATA["components"]] == list(ah.COMPONENTS)
 
@@ -125,7 +125,7 @@ def test_complete_synthetic_case_sums_price_times_quantity():
     assert r["gaps"] == [] and r["complete"] is True
     assert r["total"] == pytest.approx(30 * 20 + 2 * 5 + 10 * 1 + 4 * 2 + 5 * 3 + 7 * 3 + 100 * 1)
     assert r["total_range"] == [r["total"], r["total"]]
-    assert r["label"] == "AgroEngine hesabı (resmî değil)" and r["counts_toward_province_coverage"] is False and r["official"] is False
+    assert r["label"] == "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" and r["counts_toward_province_coverage"] is False and r["official"] is False
 
 
 def test_missing_price_gives_gap_and_partial_total_only():
@@ -147,7 +147,7 @@ def test_wrong_unit_gives_gap_not_exception():
 
 def test_no_index_for_year_gives_gap():
     data = full(period="2016")
-    r = calc(data)  # fiyat yılı 2026, miktar 2016, endeks yok
+    r = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions={}, indexing=True)  # fiyat yılı 2026, miktar 2016, endeks yok
     assert r["complete"] is False
     assert any("dönem uyuşmuyor" in x and "Tarım-GFE değişimi yok" in x for x in gap(r, "mazot"))
     assert r["components"] == {} or "mazot" not in r["components"]
@@ -158,10 +158,10 @@ def test_index_adjusts_price_and_keeps_original():
     data = full(period="2026")
     for p in data["prices"]:
         p["year"] = 2021
-    r = calc(data, conversions=conv)
+    r = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions=conv, indexing=True)
     assert r["complete"] is True and r["total"] == pytest.approx((30 * 20 + 2 * 5 + 10 + 8 + 15 + 21) * 2 + 100)  # kira: dönemsiz, endekslenmez
     cand = r["components"]["mazot"]["lines"][0]["candidates"][0]
-    assert cand["adjusted"] is True and "endekslenmiş" in cand["labels"] and cand["orig"]["year"] == 2021 and cand["orig"]["low"] == pytest.approx(2.0)
+    assert cand["adjusted"] is True and "türetilmiş / tahmin" in cand["labels"] and cand["orig"]["year"] == 2021 and cand["orig"]["low"] == pytest.approx(2.0)
 
 
 def test_index_can_be_applied_backwards():
@@ -232,7 +232,7 @@ def test_fertilizer_nutrient_prices_from_commercial_prices():
     p_high = 11.4 / 0.46
     p_low = (11.4 - 0.18 * n_cost) / 0.46
     assert g["low"] == pytest.approx(18 * n_cost + 10 * p_low) and g["high"] == pytest.approx(18 * n_cost + 10 * p_high)
-    assert all("dönüştürülmüş" in m["labels"] for ln in g["lines"] for m in ln["candidates"])
+    assert all("türetilmiş / tahmin" in m["labels"] for ln in g["lines"] for m in ln["candidates"])
 
 
 def test_real_adana_pamuk_gubre_and_rent_range_from_repository_data():
@@ -244,8 +244,8 @@ def test_real_adana_pamuk_gubre_and_rent_range_from_repository_data():
     assert g["low"] == pytest.approx(18 * n + 10 * p_low) and g["high"] == pytest.approx(18 * n + 10 * p_high)
     k = r["components"]["kira"]
     assert (k["low"], k["high"]) == (800.0, 1000.0)
-    assert r["partial_total_range"] == [pytest.approx(g["low"] + 800), pytest.approx(g["high"] + 1000)]
-    assert {x["component"] for x in r["gaps"]} == {"mazot", "ilaç", "tohum", "işçilik", "sulama"}
+    assert r["partial_total_range"] == [pytest.approx(g["low"] + 800 + 42.5 + 150), pytest.approx(g["high"] + 1000 + 68 + 199)]  # + kaynaklı dekar bedeli: tohum ve ilaç
+    assert {x["component"] for x in r["gaps"]} == {"mazot", "işçilik", "sulama"}
     assert all(x["reasons"] for x in r["gaps"])
 
 
@@ -291,12 +291,13 @@ def test_generic_for_all_23_crops_and_any_province_from_config():
         for pv, cell in rep[k].items():
             assert cell["complete"] is False and (cell["gaps"] or cell["partial_total_range"])
     # ürün anahtarı ya da adıyla aynı hesap
-    assert ah.calculate(DATA, "Adana", "cotton")["components"].keys() == ah.calculate(DATA, "Adana", "pamuk")["components"].keys()
+    assert list(ah.calculate(DATA, "Adana", "cotton")["components"]) == list(ah.calculate(DATA, "Adana", "pamuk")["components"])
     # yapılandırmadaki herhangi bir il ve ürün (kodda sabit yok)
     data = full()
     data["sources"][0].update(province="Konya", crop="buğday", crop_key="wheat")
     for p in data["prices"]:
         p["region"] = "Konya"
+        p.pop("crop", None)  # ürün yazılı olmayan fiyat her ürüne uygulanır
     r = ah.calculate(data, "Konya", "wheat", prices=data["prices"], conversions={})
     assert r["complete"] is True
 
@@ -307,3 +308,84 @@ def test_cli_check_calculate_and_gaps(capsys):
     assert json.loads(capsys.readouterr().out.split("temiz\n", 1)[1])["label"] == ah.LABEL
     assert ah.main(["gaps", "--province", "Adana"]) == 0
     assert ah.main([]) == 2
+
+
+def test_indexing_is_off_by_default_and_only_opt_in():
+    assert ah.INDEXING_DEFAULT is False and ah.load_conversions()["indexing_enabled"] is False
+    conv = {"index_steps": [{"group": "genel", "from_year": 2021, "to_year": 2026, "change_pct": 100.0}], "component_index_group": {}}
+    data = full(period="2026")
+    for p in data["prices"]:
+        p["year"] = 2021
+    r = calc(data, conversions=conv)
+    assert r["indexing_enabled"] is False and r["contains_indexed_estimates"] is False
+    assert all("mazot" not in r["components"] for _ in [0]) and any("endeksleme kapalı" in x for x in gap(r, "mazot"))
+    # yapılandırmadaki anahtar ve açık argüman: yalnız True açar
+    assert ah.indexing_enabled({"indexing_enabled": True}) is True and ah.indexing_enabled({"indexing_enabled": "true"}) is False
+    assert ah.indexing_enabled(conv, False) is False and ah.indexing_enabled(conv, "yes") is False
+
+
+def test_enabled_indexing_is_labeled_estimate_separately():
+    conv = {"index_steps": [{"group": "genel", "from_year": 2021, "to_year": 2026, "change_pct": 100.0}], "component_index_group": {}}
+    data = full(period="2026")
+    for p in data["prices"]:
+        p["year"] = 2021
+    r = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions=conv, indexing=True)
+    assert r["indexing_enabled"] is True and r["contains_indexed_estimates"] is True
+    cand = r["components"]["mazot"]["lines"][0]["candidates"][0]
+    assert "türetilmiş / tahmin" in cand["labels"] and "endekslenmiş" not in cand["labels"]
+
+
+def test_every_result_has_internal_label_formula_sources_and_no_publish():
+    for r in (ah.calculate(DATA, "Adana", "pamuk"), ah.calculate(None, None, None), ah.calculate([], 1, {}), calc(full())):
+        assert r["label"] == "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)"
+        assert r["formula"].startswith("dekar başına maliyet = Σ")
+        assert isinstance(r["sources"], list)
+        assert r["internal_only"] is True and r["publish_enabled"] is False and r["site_visible"] is False
+        assert r["official"] is False and r["counts_toward_province_coverage"] is False
+    r = ah.calculate(DATA, "Adana", "pamuk")
+    assert r["sources"] and all(x["url"] and x["publisher"] and x["published"] for x in r["sources"])
+    rep = ah.gap_report(DATA, ["Adana"], ["cotton"])
+    assert "cotton" in rep
+
+
+def test_no_site_publish_or_coverage_module_reads_agroengine_hesap():
+    import re
+    offenders = []
+    for path in list((ROOT / "app").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
+        if path.name == "agroengine_hesap.py":
+            continue
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"agroengine_hesap", text) and re.search(r"publish|site|coverage|kapsam", text, re.I):
+            offenders.append(path.name)
+    assert offenders == []
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert "agroengine_hesap" not in wf.read_text(encoding="utf-8"), wf.name
+    # fiyat tazeleme / endeks güncelleme için zamanlanmış iş akışı yok
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert not re.search(r"price[-_]refresh|index[-_]update|fiyat[-_]tazele|endeks[-_]guncelle", wf.name, re.I), wf.name
+
+
+def test_missing_components_have_plain_turkish_explanation_and_headline():
+    r = ah.calculate(DATA, "Adana", "pamuk")
+    assert r["partial_total_range"] is not None and r["complete"] is False
+    assert r["headline"] == "Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik"
+    assert "Mazot: kullanım miktarı kaynağı bulunamadı" in r["explanations"]
+    assert "İşçilik: miktarın dönemi belgede yok" in r["explanations"]
+    assert "Sulama: kaynaklı fiyat bulunamadı" in r["explanations"]
+    assert all(g.get("explanation") for g in r["gaps"])
+    h = ah.calculate(DATA, "Hatay", "pamuk")
+    assert h["headline"] == "Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik"
+    assert any(e.startswith("Mazot: 2016 miktarı ile 2021 fiyatının yılı farklı") and "endeksleme kapalı" in e for e in h["explanations"])
+    e = ah.calculate(DATA, None, None)
+    assert e["headline"] == "Maliyet hesaplanamadı: 7 kalemden 7'si eksik"
+    # tam hesap: cümle "hesaplandı"
+    full_r = calc(full())
+    assert full_r["complete"] is True and full_r["headline"] == "Tam maliyet hesaplandı" and full_r["explanations"] == []
+
+
+def test_partial_total_never_without_headline():
+    for r in (ah.calculate(DATA, "Adana", "pamuk"), ah.calculate(DATA, "Hatay", "pamuk"), ah.calculate(None, "Adana", "pamuk"), ah.calculate({}, "X", "y")):
+        if r["partial_total_range"] is not None and not r["complete"]:
+            assert r["headline"].startswith("Tam maliyet hesaplanamadı")
+        if not r["complete"]:
+            assert r["headline"] and r["explanations"], r["headline"]
