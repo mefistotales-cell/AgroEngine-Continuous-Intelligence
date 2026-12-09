@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agroengine_donusumler.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "sources",
+    "fertilizers",
+    "unit_conversions",
+    "irrigation",
+    "index_steps",
+    "component_index_group",
+    "nutrient_keys",
+    "key_aliases"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "title",
+          "publisher",
+          "published",
+          "press_report",
+          "official",
+          "label",
+          "robots_checked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published": {
+            "type": "string",
+            "minLength": 1
+          },
+          "press_report": {
+            "type": "boolean"
+          },
+          "official": {
+            "const": false
+          },
+          "label": {
+            "const": "resmî değil"
+          },
+          "robots_checked": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "fertilizers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "n_pct",
+          "p2o5_pct",
+          "k2o_pct",
+          "source",
+          "value_text",
+          "quote",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "p2o5_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "k2o_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "unit_conversions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from_per",
+          "to_per",
+          "divide_by",
+          "source",
+          "value_text",
+          "quote",
+          "valid_for"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_per": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_per": {
+            "type": "string",
+            "minLength": 1
+          },
+          "divide_by": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valid_for": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "irrigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kwh_per_watering",
+        "kwh_per_da",
+        "note"
+      ],
+      "properties": {
+        "kwh_per_watering": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kwh_per_da": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "index_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "group",
+          "from_year",
+          "to_year",
+          "change_pct",
+          "basis",
+          "source",
+          "quote",
+          "value_text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_year": {
+            "type": "integer"
+          },
+          "to_year": {
+            "type": "integer"
+          },
+          "change_pct": {
+            "type": "number",
+            "exclusiveMinimum": -100
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "component_index_group": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "nutrient_keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "key_aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "quantity_key",
+          "price_keys",
+          "via",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price_keys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "via": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
