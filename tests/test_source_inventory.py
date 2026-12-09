@@ -143,3 +143,12 @@ def test_dsi_alternative_route_without_petition(inventory):
     assert "Başvuru taslağı hazırlanmadı" in dsi["editor_karari"]["karar"]
 
 
+
+
+def test_activation_status_consistent(inventory):
+    for s in inventory["kaynaklar"]:
+        ak = s.get("aktivasyon")
+        if not ak:
+            continue
+        assert (ak["durum"] == "aktif") == bool(ak.get("son_basarili_cekim")), s["id"]
+        assert ak["baglayici"].startswith("app."), s["id"]

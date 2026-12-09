@@ -121,6 +121,16 @@ def test_yearly_summary_definitions():
     assert a["gun_sayisi"] == 2 and a["don_gunu_tmin_lt0"] == 1 and a["yaz_gunu_tmax_gt25"] == 1 and a["tmax_ge35_gun"] == 1
     assert a["yagis_toplam_mm"] == 2.0 and a["gdd_taban10"] == 18.0  # (36+20)/2-10 = 18; ilk gün (10-2)/2-10 < 0
     assert s[(1, 2021)]["don_gunu_tmin_lt0"] == 0
+    assert a["yagisli_gun_ge1mm"] == 1 and a["en_uzun_kurak_dizi_gun"] == 1 and a["gunluk_yagis_maks_mm"] == 2.0
+
+
+def test_at_least_ten_yearly_indicators_and_consecutive_dry_days():
+    days = [((1, f"2020-01-{d:02d}"), {"tmax_c": 10.0, "tmin_c": 1.0, "tmean_c": 5.0, "yagis_mm": p, "radyasyon_mj_m2": 5.0, "nem12_yuzde": 70.0, "ruzgar_ms": 2.0})
+            for d, p in enumerate([0.0, 0.5, 3.0, 0.0, 0.0, 0.0, 2.0], start=1)]
+    row = ik.yearly_summary(days)[0]
+    indicators = [k for k in row if k not in ("plaka", "yil", "gun_sayisi")]
+    assert len(indicators) >= 10, indicators
+    assert row["en_uzun_kurak_dizi_gun"] == 3 and row["yagisli_gun_ge1mm"] == 2 and row["nem12_ort_yuzde"] == 70.0
 
 
 def test_crop_links_real_medas_data_only_candidate():
@@ -170,3 +180,55 @@ def test_no_secret_and_no_server_word_in_outputs():
         assert "server" not in text.lower(), rel
         key = os.environ.get("CDSAPI_KEY", "")
         assert not key or key not in text, rel  # anahtarın değeri hiçbir dosyada yok (değişken adı olabilir)
+
+
+# ---------------------------------------------------------------- gerçek veri kabul sınaması (depodaki özet ve örnek)
+DATASETS = ROOT / "datasets/iklim"
+
+
+def _read(name):
+    with gzip.open(DATASETS / name, "rt", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_real_summary_covers_81_provinces_by_11_years_and_is_physical():
+    rows = _read("agera5_il_yillik.csv.gz")
+    assert len(rows) == 81 * 11
+    assert {(int(r["plaka"]), int(r["yil"])) for r in rows} == {(p, y) for p in range(1, 82) for y in range(2015, 2026)}
+    for r in rows:
+        assert int(r["gun_sayisi"]) == (366 if int(r["yil"]) % 4 == 0 else 365), r
+        assert float(r["tmin_ort_c"]) < float(r["tmean_ort_c"]) < float(r["tmax_ort_c"]), r
+        assert -10 < float(r["tmean_ort_c"]) < 25 and 0 <= float(r["yagis_toplam_mm"]) < 4000, r
+        assert 0 <= float(r["nem12_ort_yuzde"]) <= 100 and 0 < float(r["radyasyon_ort_mj_m2"]) < 40, r
+        assert int(r["en_uzun_kurak_dizi_gun"]) <= int(r["gun_sayisi"])
+    indicators = [k for k in rows[0] if k not in ("plaka", "yil", "gun_sayisi")]
+    assert len(indicators) >= 10
+
+
+def test_real_summary_regional_sanity_adana_warmer_than_ardahan():
+    rows = {(int(r["plaka"]), int(r["yil"])): r for r in _read("agera5_il_yillik.csv.gz")}
+    ardahan = next(i["plaka"] for i in ik.load_centroids() if i["ad"] == "Ardahan")
+    for y in range(2015, 2026):
+        assert float(rows[(1, y)]["tmean_ort_c"]) > float(rows[(ardahan, y)]["tmean_ort_c"]) + 5
+        assert int(rows[(ardahan, y)]["don_gunu_tmin_lt0"]) > int(rows[(1, y)]["don_gunu_tmin_lt0"])
+
+
+def test_real_crop_links_candidate_only_and_cover_23_groups():
+    links = _read("iklim_urun_aday_bagi.csv.gz")
+    groups, _ = ik.crop_groups()
+    assert {l["urun_grubu"] for l in links} <= set(groups) and len({l["urun_grubu"] for l in links}) >= 20
+    assert {l["baglanti"] for l in links} == {"aday"}
+    assert {int(l["yil"]) for l in links} <= set(range(2015, 2026))
+
+
+def test_real_manifest_provenance_and_sample_matches_summary():
+    m = json.loads((DATASETS / "agera5_manifest.json").read_text(encoding="utf-8"))
+    assert m["olcum_degil"] is True and m["kok_turu"] == "model_yeniden_analiz_turevi" and m["alma_tarihi"]
+    assert m["editor_karari"] == ik.EDITOR_KARARI_AGERA5 and m["il_sayisi"] == 81 and m["surum"].startswith("AgERA5 v2.0")
+    assert len(m["il_hucreleri"]) == 81
+    sample = _read("agera5_il_gunluk_ornek.csv.gz")
+    assert {int(r["plaka"]) for r in sample} == set(ik.SAMPLE_PROVINCES)
+    # örnek günlük satırlardan yeniden hesaplanan Adana 2020 yağış toplamı özetle aynı
+    summ = next(r for r in _read("agera5_il_yillik.csv.gz") if r["plaka"] == "1" and r["yil"] == "2020")
+    total = sum(float(r["yagis_mm"]) for r in sample if r["plaka"] == "1" and r["tarih"].startswith("2020") and r["yagis_mm"] != "")
+    assert abs(total - float(summ["yagis_toplam_mm"])) < 0.2

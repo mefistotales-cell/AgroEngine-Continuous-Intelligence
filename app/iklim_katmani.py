@@ -47,6 +47,7 @@ GROUPS = {
     "nem": ({"variable": ["2m_relative_humidity"], "time": ["12_00"]}, {"Relative_Humidity_2m_12h": "nem12_yuzde"}),
     "ruzgar": ({"variable": ["10m_wind_speed"], "statistic": ["24_hour_mean"]}, {"Wind_Speed_10m_Mean": "ruzgar_ms"}),
 }
+SAMPLE_PROVINCES = (1, 6, 31, 33)  # Adana, Ankara, Hatay, Mersin: depoda günlük örnek (tam dosya depo dışında)
 COLUMNS = ("tmax_c", "tmin_c", "tmean_c", "yagis_mm", "radyasyon_mj_m2", "nem12_yuzde", "ruzgar_ms")
 
 
@@ -196,11 +197,13 @@ def sha256_file(path):
 
 def yearly_summary(daily_rows, gdd_base=10.0):
     """Günlük satırlardan il × yıl özeti. Tanımlar: don günü Tmin<0 °C ve yaz günü Tmax>25 °C (ETCCDI FD ve SU); Tmax≥35 °C sabit eşiktir,
-    bilimsel bir tanım değildir; GDD = Σ max(0, (Tmax+Tmin)/2 − taban), taban 10 °C. Eksik günler sayılmaz (gun_sayisi yazılır)."""
+    bilimsel bir tanım değildir; GDD = Σ max(0, (Tmax+Tmin)/2 − taban), taban 10 °C. Yağışlı gün: günlük yağış ≥ 1 mm (ETCCDI R1mm); en uzun kurak dizi: ardışık < 1 mm gün sayısı (ETCCDI CDD); günlük yağış maksimumu (ETCCDI Rx1day).
+    Eksik günler sayılmaz (gun_sayisi yazılır). Göstergeler model verisinden türetilir, ölçüm değildir."""
     acc = {}
     for (plaka, date), r in daily_rows:
         a = acc.setdefault((plaka, int(date[:4])), {"n": 0, "tmean": [], "tmax": [], "tmin": [], "p": 0.0, "np": 0, "rad": [], "fd": 0,
-                                                    "su25": 0, "tmax35": 0, "gdd": 0.0})
+                                                    "su25": 0, "tmax35": 0, "gdd": 0.0, "nem": [], "ruz": [], "r1": 0, "rx1": None,
+                                                    "run": 0, "cdd": 0})
         a["n"] += 1
         if r.get("tmean_c") is not None:
             a["tmean"].append(r["tmean_c"])
@@ -216,6 +219,14 @@ def yearly_summary(daily_rows, gdd_base=10.0):
         if r.get("yagis_mm") is not None:
             a["p"] += r["yagis_mm"]
             a["np"] += 1
+            a["r1"] += r["yagis_mm"] >= 1.0
+            a["rx1"] = r["yagis_mm"] if a["rx1"] is None else max(a["rx1"], r["yagis_mm"])
+            a["run"] = a["run"] + 1 if r["yagis_mm"] < 1.0 else 0
+            a["cdd"] = max(a["cdd"], a["run"])
+        if r.get("nem12_yuzde") is not None:
+            a["nem"].append(r["nem12_yuzde"])
+        if r.get("ruzgar_ms") is not None:
+            a["ruz"].append(r["ruzgar_ms"])
         if r.get("radyasyon_mj_m2") is not None:
             a["rad"].append(r["radyasyon_mj_m2"])
     mean = lambda xs: round(sum(xs) / len(xs), 2) if xs else ""  # noqa: E731
@@ -224,7 +235,8 @@ def yearly_summary(daily_rows, gdd_base=10.0):
         out.append({"plaka": plaka, "yil": year, "gun_sayisi": a["n"], "tmean_ort_c": mean(a["tmean"]), "tmax_ort_c": mean(a["tmax"]),
                     "tmin_ort_c": mean(a["tmin"]), "yagis_toplam_mm": round(a["p"], 1) if a["np"] else "", "radyasyon_ort_mj_m2": mean(a["rad"]),
                     "don_gunu_tmin_lt0": a["fd"], "yaz_gunu_tmax_gt25": a["su25"], "tmax_ge35_gun": a["tmax35"],
-                    "gdd_taban10": round(a["gdd"], 1)})
+                    "gdd_taban10": round(a["gdd"], 1), "nem12_ort_yuzde": mean(a["nem"]), "ruzgar_ort_ms": mean(a["ruz"]),
+                    "yagisli_gun_ge1mm": a["r1"], "en_uzun_kurak_dizi_gun": a["cdd"], "gunluk_yagis_maks_mm": "" if a["rx1"] is None else round(a["rx1"], 1)})
     return out
 
 
@@ -340,6 +352,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     target = out / "agera5_il_gunluk.csv.gz"
     write_daily(daily, target)
+    write_daily({k: v for k, v in daily.items() if k[0] in SAMPLE_PROVINCES}, out / "agera5_il_gunluk_ornek.csv.gz")
     summary = yearly_summary(read_daily(target))
     write_table(summary, out / "agera5_il_yillik.csv.gz")
     links = crop_links(summary)

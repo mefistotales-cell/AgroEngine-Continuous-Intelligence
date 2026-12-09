@@ -11,7 +11,8 @@
     "il_sayisi",
     "kaynaklar",
     "turetilen",
-    "urun_baglantisi"
+    "urun_baglantisi",
+    "gosterge_sayisi"
   ],
   "properties": {
     "note": {
@@ -142,6 +143,10 @@
         "kural",
         "kaynak"
       ]
+    },
+    "gosterge_sayisi": {
+      "type": "integer",
+      "minimum": 10
     }
   }
 }

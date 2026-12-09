@@ -412,6 +412,51 @@
                 }
               }
             }
+          },
+          "aktivasyon": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "durum",
+              "baglayici",
+              "ortak_anahtarlar",
+              "not"
+            ],
+            "properties": {
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "aktif",
+                  "bekliyor",
+                  "yok"
+                ]
+              },
+              "son_basarili_cekim": {
+                "type": "string",
+                "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+              },
+              "baglayici": {
+                "type": "string"
+              },
+              "ortak_anahtarlar": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "il",
+                    "urun_veya_tur",
+                    "yil",
+                    "tur"
+                  ]
+                }
+              },
+              "not": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
           }
         }
       }

@@ -114,10 +114,21 @@
     "don_gunu": "Tmin < 0 °C gün sayısı (ETCCDI FD)",
     "yaz_gunu": "Tmax > 25 °C gün sayısı (ETCCDI SU)",
     "tmax_ge35_gun": "Tmax ≥ 35 °C gün sayısı; sabit eşik, bilimsel tanım değil",
-    "gdd_taban10": "Σ max(0, (Tmax+Tmin)/2 − 10 °C); taban 10 °C sabit, ürüne özgü değil"
+    "gdd_taban10": "Σ max(0, (Tmax+Tmin)/2 − 10 °C); taban 10 °C sabit, ürüne özgü değil",
+    "tmean_ort_c": "yıllık günlük ortalama sıcaklık ortalaması",
+    "tmax_ort_c": "yıllık Tmax ortalaması",
+    "tmin_ort_c": "yıllık Tmin ortalaması",
+    "yagis_toplam_mm": "yıllık toplam yağış",
+    "radyasyon_ort_mj_m2": "yıllık ortalama güneş ışınımı",
+    "nem12_ort_yuzde": "12:00 bağıl nem ortalaması (günlük ortalama değildir)",
+    "ruzgar_ort_ms": "10 m rüzgâr hızı yıllık ortalaması",
+    "yagisli_gun_ge1mm": "günlük yağış ≥ 1 mm gün sayısı (ETCCDI R1mm)",
+    "en_uzun_kurak_dizi_gun": "ardışık yağış < 1 mm en uzun dizi (ETCCDI CDD; kuraklık göstergesi)",
+    "gunluk_yagis_maks_mm": "yılın en yüksek günlük yağışı (ETCCDI Rx1day)"
   },
   "urun_baglantisi": {
     "kural": "il × yıl × ürün grubu aday eşleşmesi; korelasyon ya da neden iddiası yok",
     "kaynak": "datasets/official/medas_il.csv.gz (TÜİK MEDAS), ürün grupları config/consistency_checks.json coverage.products"
-  }
+  },
+  "gosterge_sayisi": 14
 }
