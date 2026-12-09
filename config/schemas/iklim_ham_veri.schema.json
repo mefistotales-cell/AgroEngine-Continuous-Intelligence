@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iklim_ham_veri.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "publish_enabled",
+    "kaynaklar"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "kaynaklar": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ad",
+          "donem",
+          "bekleme_sn",
+          "robots",
+          "editor_karari"
+        ],
+        "properties": {
+          "ad": {
+            "type": "string",
+            "minLength": 5
+          },
+          "indirme_koku": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "tanitim_adresi": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "cds_veri_kumesi": {
+            "type": "string",
+            "minLength": 3
+          },
+          "donem": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1950,
+              "maximum": 2100
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "bekleme_sn": {
+            "type": "number",
+            "minimum": 1
+          },
+          "robots": {
+            "type": "string",
+            "minLength": 20
+          },
+          "editor_karari": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tarih",
+              "metin"
+            ],
+            "properties": {
+              "tarih": {
+                "type": "string",
+                "minLength": 10
+              },
+              "metin": {
+                "type": "string",
+                "minLength": 30
+              }
+            }
+          },
+          "yil_dosyasi": {
+            "type": "string",
+            "pattern": "^https://.*\\{yil\\}"
+          },
+          "urun_notu": {
+            "type": "string",
+            "minLength": 20
+          },
+          "lisans": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  }
+}
