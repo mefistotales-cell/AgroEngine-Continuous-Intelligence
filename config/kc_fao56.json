@@ -1,12 +1,13 @@
 {
-  "note": "FAO-56 (Allen ve ark. 1998) tek bitki katsayıları (Tablo 12) ve gelişme evresi süreleri (Tablo 11, Akdeniz/benzeri bölge satırları). Değerler kaynaktan birebir; aralıklar metin olarak korunur. ETc = Kc × ET0. Kc ini birçok tarla bitkisinde satırda değil grup başlığında verilir: o satırlarda kc_ini boş, grup değeri kc_ini_grup alanında; FAO-56 Bölüm 6'ya göre Kc ini ıslanma sıklığından ayrıca hesaplanmalı. Değerler sayfadan iki ayrı okumayla karşılaştırıldı; dipnot rakamları değerden ayrıldı. Kc mid ve Kc end alt nemli standart koşullar (RHmin ≈ %45, u2 ≈ 2 m/s) içindir; Türkiye'nin kurak yazları için FAO-56 Denklem 62 düzeltmesi uygulanmadı. Bitki su ihtiyacı hesabı bu dosyayla henüz yapılmaz. publish_enabled hiçbir yerde true olmaz.",
+  "note": "FAO-56 (Allen ve ark. 1998) tek bitki katsayıları (Tablo 12) ve gelişme evresi süreleri (Tablo 11, Akdeniz/benzeri bölge satırları). Değerler kaynaktan birebir; aralıklar metin olarak korunur. ETc = Kc × ET0. Kc ini birçok tarla bitkisinde satırda değil grup başlığında verilir: o satırlarda kc_ini boş, grup değeri kc_ini_grup alanında; FAO-56 Bölüm 6'ya göre Kc ini ıslanma sıklığından ayrıca hesaplanmalı. Değerler sayfadan iki ayrı okumayla karşılaştırıldı; dipnot rakamları değerden ayrıldı. Kc mid ve Kc end alt nemli standart koşullar (RHmin ≈ %45, u2 ≈ 2 m/s) içindir; Türkiye'nin kurak yazları için FAO-56 Denklem 62 düzeltmesi uygulanmadı. Bitki su ihtiyacı hesabı bu dosyayla henüz yapılmaz. publish_enabled hiçbir yerde true olmaz. İkinci parti (31 ürün) editörün 9 Aralık paketindeki Tablo 12 dökümünden alındı; her satır FAO sayfa kopyasıyla (SHA-256 cad0afe7…) karşılaştırıldı, Ceviz Kc end'deki yapışık dipnot (0.6518 → 0.65, dipnot 18) düzeltildi.",
   "checked": "2026-12-09",
   "publish_enabled": false,
   "kaynak": {
     "ad": "Allen, R.G., Pereira, L.S., Raes, D., Smith, M. (1998). Crop evapotranspiration - Guidelines for computing crop water requirements. FAO Irrigation and drainage paper 56. FAO, Roma.",
     "adres": "https://www.fao.org/4/x0490e/x0490e0b.htm",
     "tablolar": "Tablo 11 ve Tablo 12",
-    "erisim_tarihi": "2026-12-09"
+    "erisim_tarihi": "2026-12-09",
+    "sayfa_kopyasi_sha256": "cad0afe7873296b2a91c1a70b0d1fdf4cb37b5ee94a892521a478b2b1a4a2e3c"
   },
   "editor_karari": {
     "karar": "Kc değerleri FAO-56'dan kaynaklı girilsin.",
@@ -204,7 +205,8 @@
       "kc_ini": 0.65,
       "kc_mid": "0.70",
       "kc_end": "0.70",
-      "azami_boy_m": "3-5"
+      "azami_boy_m": "3-5",
+      "fao_dipnot": "satır dipnot 24"
     },
     {
       "ad_tr": "Narenciye (örtüsüz, %70 taç)",
@@ -222,6 +224,333 @@
       "kc_mid": "1.10",
       "kc_end": "0.45",
       "azami_boy_m": "3-5"
+    },
+    {
+      "ad_tr": "Lahana",
+      "fao_satiri": "Cabbage",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.95",
+      "azami_boy_m": "0.4",
+      "kc_ini_grup": {
+        "grup": "Small Vegetables",
+        "deger": 0.7
+      }
+    },
+    {
+      "ad_tr": "Havuç",
+      "fao_satiri": "Carrots",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.95",
+      "azami_boy_m": "0.3",
+      "kc_ini_grup": {
+        "grup": "Small Vegetables",
+        "deger": 0.7
+      }
+    },
+    {
+      "ad_tr": "Marul",
+      "fao_satiri": "Lettuce",
+      "kc_ini": null,
+      "kc_mid": "1.00",
+      "kc_end": "0.95",
+      "azami_boy_m": "0.3",
+      "kc_ini_grup": {
+        "grup": "Small Vegetables",
+        "deger": 0.7
+      }
+    },
+    {
+      "ad_tr": "Kuru soğan",
+      "fao_satiri": "Onions - dry",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.4",
+      "kc_ini_grup": {
+        "grup": "Small Vegetables",
+        "deger": 0.7
+      }
+    },
+    {
+      "ad_tr": "Ispanak",
+      "fao_satiri": "Spinach",
+      "kc_ini": null,
+      "kc_mid": "1.00",
+      "kc_end": "0.95",
+      "azami_boy_m": "0.3",
+      "kc_ini_grup": {
+        "grup": "Small Vegetables",
+        "deger": 0.7
+      }
+    },
+    {
+      "ad_tr": "Patlıcan",
+      "fao_satiri": "Egg Plant",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.90",
+      "azami_boy_m": "0.8",
+      "kc_ini_grup": {
+        "grup": "Vegetables - Solanum Family (Solanaceae)",
+        "deger": 0.6
+      }
+    },
+    {
+      "ad_tr": "Biber (dolmalık)",
+      "fao_satiri": "Sweet Peppers (bell)",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.90",
+      "azami_boy_m": "0.7",
+      "kc_ini_grup": {
+        "grup": "Vegetables - Solanum Family (Solanaceae)",
+        "deger": 0.6
+      },
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Hıyar (taze)",
+      "fao_satiri": "Cucumber - Fresh Market",
+      "kc_ini": 0.6,
+      "kc_mid": "1.00",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.3",
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Kavun",
+      "fao_satiri": "Sweet Melons",
+      "kc_ini": null,
+      "kc_mid": "1.05",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.4",
+      "kc_ini_grup": {
+        "grup": "Vegetables - Cucumber Family (Cucurbitaceae)",
+        "deger": 0.5
+      }
+    },
+    {
+      "ad_tr": "Kabak",
+      "fao_satiri": "Squash, Zucchini",
+      "kc_ini": null,
+      "kc_mid": "0.95",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.3",
+      "kc_ini_grup": {
+        "grup": "Vegetables - Cucumber Family (Cucurbitaceae)",
+        "deger": 0.5
+      }
+    },
+    {
+      "ad_tr": "Taze fasulye",
+      "fao_satiri": "Beans, green",
+      "kc_ini": 0.5,
+      "kc_mid": "1.05",
+      "kc_end": "0.90",
+      "azami_boy_m": "0.4",
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Kuru fasulye ve baklagiller",
+      "fao_satiri": "Beans, dry and Pulses",
+      "kc_ini": 0.4,
+      "kc_mid": "1.15",
+      "kc_end": "0.35",
+      "azami_boy_m": "0.4",
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Bakla (kuru)",
+      "fao_satiri": "Fababean (broad bean) - Dry/Seed",
+      "kc_ini": 0.5,
+      "kc_mid": "1.15",
+      "kc_end": "0.30",
+      "azami_boy_m": "0.8",
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Bezelye (taze)",
+      "fao_satiri": "Peas - Fresh",
+      "kc_ini": 0.5,
+      "kc_mid": "1.15",
+      "kc_end": "1.10",
+      "azami_boy_m": "0.5",
+      "fao_dipnot": "dipnot 2"
+    },
+    {
+      "ad_tr": "Kanola",
+      "fao_satiri": "Rapeseed, Canola",
+      "kc_ini": null,
+      "kc_mid": "1.0-1.15",
+      "kc_end": "0.35",
+      "azami_boy_m": "0.6",
+      "kc_ini_grup": {
+        "grup": "Oil Crops",
+        "deger": 0.35
+      },
+      "fao_dipnot": "dipnot 9"
+    },
+    {
+      "ad_tr": "Aspir",
+      "fao_satiri": "Safflower",
+      "kc_ini": null,
+      "kc_mid": "1.0-1.15",
+      "kc_end": "0.25",
+      "azami_boy_m": "0.8",
+      "kc_ini_grup": {
+        "grup": "Oil Crops",
+        "deger": 0.35
+      },
+      "fao_dipnot": "dipnot 9"
+    },
+    {
+      "ad_tr": "Susam",
+      "fao_satiri": "Sesame",
+      "kc_ini": null,
+      "kc_mid": "1.10",
+      "kc_end": "0.25",
+      "azami_boy_m": "1.0",
+      "kc_ini_grup": {
+        "grup": "Oil Crops",
+        "deger": 0.35
+      }
+    },
+    {
+      "ad_tr": "Yulaf",
+      "fao_satiri": "Oats",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.25",
+      "azami_boy_m": "1",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      }
+    },
+    {
+      "ad_tr": "Buğday (yazlık)",
+      "fao_satiri": "Spring Wheat",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "0.25-0.4",
+      "azami_boy_m": "1",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      },
+      "fao_dipnot": "dipnot 10"
+    },
+    {
+      "ad_tr": "Mısır (tatlı)",
+      "fao_satiri": "Maize, Sweet (sweet corn)",
+      "kc_ini": null,
+      "kc_mid": "1.15",
+      "kc_end": "1.05",
+      "azami_boy_m": "1.5",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      },
+      "fao_dipnot": "dipnot 12"
+    },
+    {
+      "ad_tr": "Sorgum (dane)",
+      "fao_satiri": "Sorghum - grain",
+      "kc_ini": null,
+      "kc_mid": "1.00-1.10",
+      "kc_end": "0.55",
+      "azami_boy_m": "1-2",
+      "kc_ini_grup": {
+        "grup": "Cereals",
+        "deger": 0.3
+      }
+    },
+    {
+      "ad_tr": "Üçgül/berseem (biçim ortalaması)",
+      "fao_satiri": "Clover hay, Berseem - averaged cutting effects",
+      "kc_ini": 0.4,
+      "kc_mid": "0.90",
+      "kc_end": "0.85",
+      "azami_boy_m": "0.6",
+      "fao_dipnot": "dipnot 13"
+    },
+    {
+      "ad_tr": "Çay (gölgesiz)",
+      "fao_satiri": "Tea - non-shaded",
+      "kc_ini": 0.95,
+      "kc_mid": "1.00",
+      "kc_end": "1.00",
+      "azami_boy_m": "1.5"
+    },
+    {
+      "ad_tr": "Üzüm (şaraplık)",
+      "fao_satiri": "Grapes - Wine",
+      "kc_ini": 0.3,
+      "kc_mid": "0.70",
+      "kc_end": "0.45",
+      "azami_boy_m": "1.5-2"
+    },
+    {
+      "ad_tr": "Çilek",
+      "fao_satiri": "Strawberries",
+      "kc_ini": 0.4,
+      "kc_mid": "0.85",
+      "kc_end": "0.75",
+      "azami_boy_m": "0.2"
+    },
+    {
+      "ad_tr": "Badem (örtüsüz)",
+      "fao_satiri": "Almonds, no ground cover",
+      "kc_ini": 0.4,
+      "kc_mid": "0.90",
+      "kc_end": "0.65",
+      "azami_boy_m": "5",
+      "fao_dipnot": "dipnot 18"
+    },
+    {
+      "ad_tr": "Elma, kiraz, armut (örtüsüz, don olan)",
+      "fao_satiri": "Apples, Cherries, Pears - no ground cover, killing frost",
+      "kc_ini": 0.45,
+      "kc_mid": "0.95",
+      "kc_end": "0.70",
+      "azami_boy_m": "4",
+      "fao_dipnot": "dipnot 18"
+    },
+    {
+      "ad_tr": "Kayısı, şeftali, sert çekirdekliler (örtüsüz, don olan)",
+      "fao_satiri": "Apricots, Peaches, Stone Fruit - no ground cover, killing frost",
+      "kc_ini": 0.45,
+      "kc_mid": "0.90",
+      "kc_end": "0.65",
+      "azami_boy_m": "3",
+      "fao_dipnot": "dipnot 18"
+    },
+    {
+      "ad_tr": "Ceviz bahçesi",
+      "fao_satiri": "Walnut Orchard",
+      "kc_ini": 0.5,
+      "kc_mid": "1.10",
+      "kc_end": "0.65",
+      "azami_boy_m": "4-5",
+      "fao_dipnot": "dipnot 18"
+    },
+    {
+      "ad_tr": "Narenciye (örtüsüz, %50 taç)",
+      "fao_satiri": "Citrus, no ground cover - 50% canopy",
+      "kc_ini": 0.65,
+      "kc_mid": "0.60",
+      "kc_end": "0.65",
+      "azami_boy_m": "3"
+    },
+    {
+      "ad_tr": "Muz (1. yıl)",
+      "fao_satiri": "Banana - 1 year",
+      "kc_ini": 0.5,
+      "kc_mid": "1.10",
+      "kc_end": "1.00",
+      "azami_boy_m": "3"
     }
   ],
   "evre_sureleri_gun": [
