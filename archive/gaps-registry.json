@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -133,7 +133,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.2135/cropsci2016.05.0343",
@@ -240,7 +240,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -346,7 +346,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1108/jadee-06-2017-0065",
@@ -452,7 +452,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -535,7 +535,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1051/ocl/2016044",
@@ -639,7 +639,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.55885/jprsp.v4i3.446",
@@ -720,7 +720,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -774,6 +774,87 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "3314704afc812a53",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/horticulturae8110984",
+        "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "freshplaza.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/",
+      "development_title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties",
+      "development_region": "Dünya",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://akselbahce.com.tr/uzum-cesitleri/",
+          "domain": "akselbahce.com.tr",
+          "title": "Üzüm Çeşitleri - Aksel Bahçe",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/bagcilik/Menu/45/Uzum-Cesitlerimiz",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ÜZÜM ÇEŞİTLERİMİZ - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        },
+        {
+          "url": "https://diolivo.com.tr/uzum-cesitleri/",
+          "domain": "diolivo.com.tr",
+          "title": "Üzüm Çeşitleri: Türkiye ve Dünya Mutfağında Kullanım - Diolivo",
+          "turkish_domain": true,
+          "last_seen": "20261208T131740Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/horticulturae8110984",
+          "url": "https://doi.org/10.3390/horticulturae8110984",
+          "title": "Phenological Study of 53 Spanish Minority Grape Varieties to Search for Adaptation of Vitiviniculture to Climate Change Conditions",
+          "year": 2022,
+          "venue": "Horticulturae",
+          "cited_by": 26,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2311-7524/8/11/984/pdf?version=1666433455",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4307270392"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "45e41d3a2d7547fb",
@@ -968,7 +1049,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.3390/insects14120929",
@@ -1000,25 +1081,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "http://sh.aa.com.tr/679171",
+          "domain": "sh.aa.com.tr",
+          "title": "BSH'den Mısır'a 50 milyon avroluk fabrika yatırımı - Anadolu Ajansı",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/isdunyasi/sirketler/turkiye-merkezli-bsh-gelisen-pazarlar-bolgesi-buyumeye-devam-ediyor/685976",
+          "domain": "aa.com.tr",
+          "title": "Türkiye merkezli BSH Gelişen Pazarlar Bölgesi büyümeye devam ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
           "url": "https://www.inbusiness.com.tr/sanayi-imalat/bshden-misira-50-milyon-euroluk-yatirim",
           "domain": "inbusiness.com.tr",
           "title": "BSH'den Mısır'a 50 milyon euroluk yatırım | INBUSINESS",
           "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://www.mfa.gov.tr/turkiye-misir_siyasi-iliskileri-.tr.mfa",
-          "domain": "mfa.gov.tr",
-          "title": "Türkiye - Mısır Siyasi İlişkileri / T.C. Dışişleri Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://www.sha.com.tr/bsh-den-misir-a-50-milyon-euroluk-fabrika-yatirimi/209390/",
-          "domain": "sha.com.tr",
-          "title": "BSH'den Mısır'a 50 milyon euroluk fabrika yatırımı - Silivri Haber Ajansı",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
+          "last_seen": "20261208T172052Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -1060,7 +1141,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.59331/njaat.v2i1.2",
@@ -1384,7 +1465,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -1845,7 +1926,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -1944,7 +2025,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1111/pbi.14349",
@@ -2051,7 +2132,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11248-023-00345-x",
@@ -2213,7 +2294,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1186/s12870-023-04058-5",
@@ -2571,7 +2652,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2023.1105079",
@@ -3018,7 +3099,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.33140/jahr.09.01.06",
@@ -3570,7 +3651,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "23ce8e109e9996bc",
@@ -3724,88 +3805,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
-    },
-    {
-      "id": "3314704afc812a53",
-      "agrovoc": [
-        "c_3359"
-      ],
-      "type": "practice_absent",
-      "title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "grape"
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/horticulturae8110984",
-        "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "freshplaza.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.freshplaza.com/article/9897743/from-800mm-in-24-hours-to-an-early-harvest-hex-grape-grower-bounces-back-with-new-varieties/",
-      "development_title": "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties",
-      "development_region": "Dünya",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "From 800mm in 24 hours to an early harvest: Hex grape grower bounces back with new varieties"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://akselbahce.com.tr/uzum-cesitleri/",
-          "domain": "akselbahce.com.tr",
-          "title": "Üzüm Çeşitleri - Aksel Bahçe",
-          "turkish_domain": true,
-          "last_seen": "20261208T131740Z"
-        },
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/bagcilik/Menu/45/Uzum-Cesitlerimiz",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "ÜZÜM ÇEŞİTLERİMİZ - Tarım ve Orman Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261208T131740Z"
-        },
-        {
-          "url": "https://diolivo.com.tr/uzum-cesitleri/",
-          "domain": "diolivo.com.tr",
-          "title": "Üzüm Çeşitleri: Türkiye ve Dünya Mutfağında Kullanım - Diolivo",
-          "turkish_domain": true,
-          "last_seen": "20261208T131740Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/horticulturae8110984",
-          "url": "https://doi.org/10.3390/horticulturae8110984",
-          "title": "Phenological Study of 53 Spanish Minority Grape Varieties to Search for Adaptation of Vitiviniculture to Climate Change Conditions",
-          "year": 2022,
-          "venue": "Horticulturae",
-          "cited_by": 26,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2311-7524/8/11/984/pdf?version=1666433455",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4307270392"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "last_seen": "2026-12-09"
     },
     {
       "id": "44a1b7988b878cc1",
@@ -3911,21 +3911,21 @@
           "domain": "abp.com.tr",
           "title": "Pamuk Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
           "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
+          "last_seen": "20261208T172052Z"
         },
         {
-          "url": "https://pakmil.com.tr/",
-          "domain": "pakmil.com.tr",
-          "title": "Pakmil Yağ ve Pamuk Sanayi İşletmeleri A.Ş",
+          "url": "https://bigpara.hurriyet.com.tr/haberler/ekonomi-haberleri/pamukta-maliyet-kiskaci_ID102278814/",
+          "domain": "bigpara.hurriyet.com.tr",
+          "title": "Pamukta maliyet kıskacı - Bigpara Ekonomi Haberleri",
           "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
+          "last_seen": "20261208T172052Z"
         },
         {
-          "url": "https://tarimfiyatlari.com.tr/urun/kutlu-pamuk",
-          "domain": "tarimfiyatlari.com.tr",
-          "title": "Kütlü pamuk fiyatı bugün kaç TL? 6 borsa, Kasım 2026 · Tarım Fiyatları",
+          "url": "https://www.aydin.edu.tr/tr-tr/arastirma/universite-yayinlari/Documents/100-yil-armagan-kitab.pdf",
+          "domain": "aydin.edu.tr",
+          "title": "cumhuriyet'in 100. yılı armağan kitabı - İstanbul Aydın Üniversitesi",
           "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
+          "last_seen": "20261208T172052Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4059,7 +4059,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirmalab.iuc.edu.tr/arlab/file/iuc_Katalog_Turkce.pdf",
@@ -4724,7 +4724,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "89130a75b336f17b",
@@ -4938,7 +4938,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "94c93ad5e968a188",
@@ -5322,7 +5322,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "beca22ef33038aa3",
@@ -5641,7 +5641,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "fd8cbce79bcf73ac",
@@ -6273,7 +6273,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1017/s0021859622000272",
@@ -6567,6 +6567,101 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "c0ed2cf4c2926dc5",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "UConn team working on microalgae-based poultry feed supplement — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.biteb.2023.101746",
+        "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
+        "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "feedstuffs.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement",
+      "development_title": "UConn team working on microalgae-based poultry feed supplement",
+      "development_region": "ABD",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "UConn team working on microalgae-based poultry feed supplement"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abaliogluyem.com.tr/urun-kategori/kanatli-yemleri",
+          "domain": "abaliogluyem.com.tr",
+          "title": "Kanatlı Yemleri - Abalıoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
+          "url": "https://agrobal.com.tr/urun-kategori/kanatli-grubu-yemler/5",
+          "domain": "agrobal.com.tr",
+          "title": "Tavuk ve Civciv Yemi – Kanatlı Grubu | Agrobal Yem",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
+          "url": "https://damizlik.hastavuk.com.tr/tr/uretim/yem-ve-yem-konsantre/",
+          "domain": "damizlik.hastavuk.com.tr",
+          "title": "Yem ve Yem Konsantre - Hastavuk Damızlık",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.biteb.2023.101746",
+          "url": "https://doi.org/10.1016/j.biteb.2023.101746",
+          "title": "Exploring strategies to enhance microalgae nutritional quality for functional poultry-sourced food products",
+          "year": 2023,
+          "venue": "Bioresource Technology Reports",
+          "cited_by": 14,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.1016/j.biteb.2023.101746",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390146624"
+        },
+        {
+          "doi": "10.17582/journal.aavs/2020/8.9.888.897",
+          "url": "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
+          "title": "Microalgae in Poultry Field: A Comprehensive Perspectives",
+          "year": 2020,
+          "venue": "Advances in Animal and Veterinary Sciences",
+          "cited_by": 23,
+          "term_overlap": 2,
+          "open_access": "http://nexusacademicpublishers.com/uploads/files/AAVS_8_9_888-897.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3047527154"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "eda95a081263c826",
       "type": "practice_absent",
       "title": "What is the value of Quality Assurance for the pig and poultry sectors? — Türkiye karşılığı bulunamadı",
@@ -6643,6 +6738,87 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "f825fc5c28ad67cc",
+      "agrovoc": [
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.29303/jipp.v10i1.2843",
+        "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "reussir.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres",
+      "development_title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://kkbs.tarim.gov.tr/",
+          "domain": "kkbs.tarim.gov.tr",
+          "title": "kkbs.tarim.gov.tr",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2386821",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Koyun Irklarının Bölgelere Göre Durumu ... - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        },
+        {
+          "url": "https://tarimokulu.com.tr/turkiyede-yetistirilen-koyun-irklari-ve-ozellikleri-hangi-irk-ne-ise-yarar/",
+          "domain": "tarimokulu.com.tr",
+          "title": "Türkiye'de yetiştirilen koyun ırkları ve özellikleri: Hangi ırk ne işe ...",
+          "turkish_domain": true,
+          "last_seen": "20261208T172052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.29303/jipp.v10i1.2843",
+          "url": "https://doi.org/10.29303/jipp.v10i1.2843",
+          "title": "Entrepreneurship Education and Community Empowerment in Islamic Boarding School: Lessons from a Sustainable Sheep Farming Initiative",
+          "year": 2025,
+          "venue": "Jurnal Ilmiah Profesi Pendidikan",
+          "cited_by": 12,
+          "term_overlap": 3,
+          "open_access": "https://jipp.unram.ac.id/index.php/jipp/article/download/2843/1674",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414947806"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fbd940ebde034098",
@@ -6895,7 +7071,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "possible_turkey_counterparts": [
         {
           "url": "https://acikerisim.uludag.edu.tr/bitstreams/cd8cd8d7-52a4-4eba-9b40-3f00ab68ee32/download",
@@ -7018,7 +7194,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "42220418ac9fa894",
@@ -7422,7 +7598,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "7562558bff0fa40c",
@@ -7779,7 +7955,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/5075395",
@@ -7804,101 +7980,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "c0ed2cf4c2926dc5",
-      "agrovoc": [
-        "c_6145"
-      ],
-      "type": "practice_absent",
-      "title": "UConn team working on microalgae-based poultry feed supplement — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "poultry"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.biteb.2023.101746",
-        "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
-        "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "feedstuffs.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.feedstuffs.com/poultry/uconn-team-working-on-microalgae-based-poultry-feed-supplement",
-      "development_title": "UConn team working on microalgae-based poultry feed supplement",
-      "development_region": "ABD",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "UConn team working on microalgae-based poultry feed supplement"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://abaliogluyem.com.tr/urun-kategori/kanatli-yemleri",
-          "domain": "abaliogluyem.com.tr",
-          "title": "Kanatlı Yemleri - Abalıoğlu Yem",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://damizlik.hastavuk.com.tr/tr/uretim/yem-ve-yem-konsantre/",
-          "domain": "damizlik.hastavuk.com.tr",
-          "title": "Yem ve Yem Konsantre - Hastavuk Damızlık",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://tavsiyem.com.tr/",
-          "domain": "tavsiyem.com.tr",
-          "title": "Tavsi Yem",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.biteb.2023.101746",
-          "url": "https://doi.org/10.1016/j.biteb.2023.101746",
-          "title": "Exploring strategies to enhance microalgae nutritional quality for functional poultry-sourced food products",
-          "year": 2023,
-          "venue": "Bioresource Technology Reports",
-          "cited_by": 14,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.1016/j.biteb.2023.101746",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4390146624"
-        },
-        {
-          "doi": "10.17582/journal.aavs/2020/8.9.888.897",
-          "url": "https://doi.org/10.17582/journal.aavs/2020/8.9.888.897",
-          "title": "Microalgae in Poultry Field: A Comprehensive Perspectives",
-          "year": 2020,
-          "venue": "Advances in Animal and Veterinary Sciences",
-          "cited_by": 23,
-          "term_overlap": 2,
-          "open_access": "http://nexusacademicpublishers.com/uploads/files/AAVS_8_9_888-897.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3047527154"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "c5c33a80aca28766",
@@ -9328,7 +9409,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": "d3606eed44019223",
@@ -9462,87 +9543,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "f825fc5c28ad67cc",
-      "agrovoc": [
-        "c_7030"
-      ],
-      "type": "practice_absent",
-      "title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "sheep"
-      ],
-      "evidence": [
-        "https://doi.org/10.29303/jipp.v10i1.2843",
-        "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "reussir.fr"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.reussir.fr/articles/ovinpiades-2026-du-puy-de-dome-lelevage-ovin-et-le-metier-deleveur-mis-en-lumiere-aupres",
-      "development_title": "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-08",
-      "world_titles": [
-        "Ovinpiades 2026 du Puy-de-Dôme : l'élevage ovin et le métier d'éleveur mis en lumière auprès des jeunes"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://kkbs.tarim.gov.tr/",
-          "domain": "kkbs.tarim.gov.tr",
-          "title": "TARIM",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://tarimokulu.com.tr/turkiyede-yetistirilen-koyun-irklari-ve-ozellikleri-hangi-irk-ne-ise-yarar/",
-          "domain": "tarimokulu.com.tr",
-          "title": "Türkiye'de yetiştirilen koyun ırkları ve özellikleri: Hangi ırk ne işe ...",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        },
-        {
-          "url": "https://www.milligazete.com.tr/turkiyede-koyun-sayisi-belli-oldu-o-siniri-asti",
-          "domain": "milligazete.com.tr",
-          "title": "Türkiye'de koyun sayısı belli oldu! O sınırı aştı",
-          "turkish_domain": true,
-          "last_seen": "20261208T162456Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.29303/jipp.v10i1.2843",
-          "url": "https://doi.org/10.29303/jipp.v10i1.2843",
-          "title": "Entrepreneurship Education and Community Empowerment in Islamic Boarding School: Lessons from a Sustainable Sheep Farming Initiative",
-          "year": 2025,
-          "venue": "Jurnal Ilmiah Profesi Pendidikan",
-          "cited_by": 12,
-          "term_overlap": 3,
-          "open_access": "https://jipp.unram.ac.id/index.php/jipp/article/download/2843/1674",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4414947806"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f845bd00d60ce3f2",
