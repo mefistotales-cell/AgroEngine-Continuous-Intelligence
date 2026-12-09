@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261209T014416Z",
-  "code_version": null,
+  "exported_at": "20261209T040205Z",
+  "code_version": "bfb6fe51d7ae3c3440a22d18f79a4977a286eb9b",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3032,
+    "mem_available_mb": 3034,
     "disk_free_gb": 71.0,
-    "load1": 0.16
+    "load1": 0.21
   },
   "latest_run": {
-    "ts": "20261209T011822Z",
+    "ts": "20261209T033545Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1146
+    "news_items": 1154
   },
   "recent_statuses": [
     "ok",
@@ -40,5 +40,5 @@
     },
     "checked_at": "20261209T034137Z"
   },
-  "synced_at": "20261209T035348Z"
+  "synced_at": "20261209T041732Z"
 }

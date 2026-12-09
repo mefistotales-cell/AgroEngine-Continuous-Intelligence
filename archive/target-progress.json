@@ -144,8 +144,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 116,
-    "cycle_success_rate": 94.4,
-    "_cycles": 18,
+    "cycle_success_rate": 94.7,
+    "_cycles": 19,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -431,7 +431,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 94.4,
+      "value": 94.7,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
