@@ -8,9 +8,9 @@ ETc sırası akademik, JRC, TKK, en sonda uzman beyanıdır. Aralık veya birden
 
 ## İl kapsamı
 
-Kaynaklı ekim kaydı olan il 19: Adana, Adıyaman, Aydın, Bingöl, Bursa, Çanakkale, Denizli, Diyarbakır, Eskişehir, Hatay, Isparta, Mersin, İzmir, Kayseri, Konya, Manisa, Mardin, Şanlıurfa, Osmaniye.
+Kaynaklı ekim kaydı olan il 20: Adana, Adıyaman, Aydın, Bingöl, Bursa, Çanakkale, Denizli, Diyarbakır, Eskişehir, Hatay, Isparta, Mersin, İzmir, Kayseri, Konya, Manisa, Mardin, Şanlıurfa, Van, Osmaniye.
 
-Boş 62 il: Afyonkarahisar, Ağrı, Amasya, Ankara, Antalya, Artvin, Balıkesir, Bilecik, Bitlis, Bolu, Burdur, Çankırı, Çorum, Edirne, Elazığ, Erzincan, Erzurum, Gaziantep, Giresun, Gümüşhane, Hakkari, İstanbul, Kars, Kastamonu, Kırklareli, Kırşehir, Kocaeli, Kütahya, Malatya, Kahramanmaraş, Muğla, Muş, Nevşehir, Niğde, Ordu, Rize, Sakarya, Samsun, Siirt, Sinop, Sivas, Tekirdağ, Tokat, Trabzon, Tunceli, Uşak, Van, Yozgat, Zonguldak, Aksaray, Bayburt, Karaman, Kırıkkale, Batman, Şırnak, Bartın, Ardahan, Iğdır, Yalova, Karabük, Kilis, Düzce.
+Boş 61 il: Afyonkarahisar, Ağrı, Amasya, Ankara, Antalya, Artvin, Balıkesir, Bilecik, Bitlis, Bolu, Burdur, Çankırı, Çorum, Edirne, Elazığ, Erzincan, Erzurum, Gaziantep, Giresun, Gümüşhane, Hakkari, İstanbul, Kars, Kastamonu, Kırklareli, Kırşehir, Kocaeli, Kütahya, Malatya, Kahramanmaraş, Muğla, Muş, Nevşehir, Niğde, Ordu, Rize, Sakarya, Samsun, Siirt, Sinop, Sivas, Tekirdağ, Tokat, Trabzon, Tunceli, Uşak, Yozgat, Zonguldak, Aksaray, Bayburt, Karaman, Kırıkkale, Batman, Şırnak, Bartın, Ardahan, Iğdır, Yalova, Karabük, Kilis, Düzce.
 
 ## Ekim sırası
 
@@ -130,4 +130,6 @@ Editör paketi `AgroEngine_Ekim_Takvimi_66_Il.zip` (80 kanıt satırı, 9 kaynak
 - Bakanlık istatistik bülteni (2026 Ekim; 44 faaliyet, 9 hasat, 1 negatif gözlem) bu turda açılmadı: `dogrulanmadi`. Faaliyet ayı ekim tarihi, hasat gözlemi ekim bilgisi değildir.
 - 13 kaynak adayı (beş DergiPark makalesi, sekiz il tarım müdürlüğü "Tarım Takvimi" sayfası) okunmadı; `kaynak_adaylari` içinde.
 
-Sayım: kaynakla tutuyor 23, düzeltildi 1, çelişkili 1, doğrulanmadı 55.
+İkinci paket (81 il araştırması, 23.30): 22 satır eklendi. Tokat Erbaa mısır (Sönmez 2000; 20 Nisan, 10 ve 30 Mayıs, açık öneri yok) ve Hakkari aspir (Gök ve Ekin 2019; 1, 15, 30 Nisan, açık öneri yok) özetle tuttu. Van nohutta paket "öneri değil" diyordu; özet 28 Mart ekimini uygun buluyor: düzeltildi ve akademik katmana alındı. Patates için 10 ikincil rehber ve 9 tohum firması satırı açılmadı, bağımsız kanıt sayılmaz. Aynı bültenin 62 satırı yeniden etiketlendiği için eklenmedi. 81 × 23 il-ürün arama matrisi veri değildir, depoya alınmadı.
+
+Sayım (102 satır): kaynakla tutuyor 25, düzeltildi 2, çelişkili 1, doğrulanmadı 74.
