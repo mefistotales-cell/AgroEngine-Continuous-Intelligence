@@ -2385,7 +2385,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.14218/jcth.2017.00019",
@@ -3654,6 +3654,71 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": "2379bd368076790d",
+      "agrovoc": [
+        "c_12332",
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Update on Relative Corn and Soybean Returns for 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize",
+        "soy"
+      ],
+      "evidence": [
+        "https://farmdocdaily.illinois.edu/2026/12/update-on-relative-corn-and-soybean-returns-for-2027.html"
+      ],
+      "evidence_publishers": [
+        "illinois.edu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://farmdocdaily.illinois.edu/2026/12/update-on-relative-corn-and-soybean-returns-for-2027.html",
+      "development_title": "Update on Relative Corn and Soybean Returns for 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Update on Relative Corn and Soybean Returns for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261209T011822Z"
+        },
+        {
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261209T011822Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261209T011822Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "23ce8e109e9996bc",
       "type": "practice_absent",
       "title": "Sindicato de Produtores Rurais de Petrolina (SPR) recebe visita de missão da Embrapa Uva e Vinho — Türkiye karşılığı bulunamadı",
@@ -3805,6 +3870,45 @@
         }
       ],
       "first_seen": "2026-12-06",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "35513fa7ed0cbf6d",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Indiana Soybean Roasting Facility Pays Off for Farmers, Cows, Consumers — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.morningagclips.com/indiana-soybean-roasting-facility-pays-off-for-farmers-cows-consumers/"
+      ],
+      "evidence_publishers": [
+        "morningagclips.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/indiana-soybean-roasting-facility-pays-off-for-farmers-cows-consumers/",
+      "development_title": "Indiana Soybean Roasting Facility Pays Off for Farmers, Cows, Consumers",
+      "development_region": "ABD",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Indiana Soybean Roasting Facility Pays Off for Farmers, Cows, Consumers"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
     },
     {
@@ -6511,7 +6615,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "scientific_evidence": [
         {
           "doi": "10.1017/age.2016.4",
@@ -9582,7 +9686,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 74,
+    "practice_absent": 76,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
