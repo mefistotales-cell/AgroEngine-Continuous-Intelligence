@@ -1,0 +1,7 @@
+{
+  "note": "MGM istasyon listesi ve günlük gözlem şablonu. Satır yok: veri gelmedi. Ham dosya, iklim_ham_veri.json içinde ham_yeniden_dagitim_izni true olmadan doldurulmaz. mgm.gov.tr taranmaz.",
+  "publish_enabled": false,
+  "ham_veri_yok": true,
+  "istasyonlar": [],
+  "gunluk": []
+}

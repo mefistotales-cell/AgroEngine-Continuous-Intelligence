@@ -55,6 +55,16 @@ Sıçrama gruplarının kaynaklı açıklaması. Bağlayıcı kararlar `docs/NED
 | N6 | neden-incelemesi raporu | yok |
 | N7 | Sonraki partiler | yok |
 
+# İklim katmanı, sonraki dilim (9 Aralık 2026)
+
+Kod ve belge var; tam dönem verisi bu ortamda üretilmedi.
+
+- ERA5-Land toprak nemi ve sıcaklığı: indirme ve il toplama kodu, elle başlayan iş akışı. 2015–2025 indirilmedi (CDS anahtarı bu ortamda yok).
+- AgERA5 ET₀ 1981–2014: mevcut yıl betiği bu yılları kabul eder; ayrı elle iş akışı. SPEI için gerekli arşiv henüz yok.
+- ETc, SPI, SPEI ve toprak su dengesi fonksiyon olarak durur. İl dizisi, ekim tarihi ve 30 yıllık seri tamam olmadan yazılmaz.
+- MGM dilekçesi taslak. Gönderilmedi. Ham dosya izinsiz depoya girmez.
+- Açık istasyon alternatifi olarak Meteostat kapsam sayımı alındı. OGIMET ve OSCAR otomatik erişime kapalı. CLIMWAT Windows kurulum paketidir (`docs/CLIMWAT.md`).
+
 # Tarımsal teknoloji katmanı (9 Aralık 2026)
 
 Karar destek katmanı. Hedefler gerekçesiz tamamlanmış sayılmaz. Ayrıntı ve sayım `docs/agtech/BRIEF_KARSILASTIRMA.md`.

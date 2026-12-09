@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mgm_istasyon.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "publish_enabled", "ham_veri_yok", "istasyonlar", "gunluk"],
+  "properties": {
+    "note": {"type": "string", "minLength": 20},
+    "publish_enabled": {"const": false},
+    "ham_veri_yok": {"type": "boolean"},
+    "istasyonlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["istasyon_no", "ad", "il", "ilce", "enlem", "boylam", "rakim_m", "acilis", "kapanis", "tur"],
+        "properties": {
+          "istasyon_no": {"type": "string", "minLength": 1},
+          "ad": {"type": "string", "minLength": 1},
+          "il": {"type": ["string", "null"]},
+          "ilce": {"type": ["string", "null"]},
+          "enlem": {"type": ["number", "null"]},
+          "boylam": {"type": ["number", "null"]},
+          "rakim_m": {"type": ["number", "null"]},
+          "acilis": {"type": ["string", "null"]},
+          "kapanis": {"type": ["string", "null"]},
+          "tur": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "gunluk": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["istasyon_no", "tarih", "tmax_c", "tmin_c", "tmean_c", "yagis_mm", "nem_yuzde", "ruzgar_ms", "gunes_saat", "radyasyon", "cim_min_c", "acik_yuzey_buharlasma_mm", "kalite", "eksik_kod"],
+        "properties": {
+          "istasyon_no": {"type": "string"},
+          "tarih": {"type": "string"},
+          "tmax_c": {"type": ["number", "null"]},
+          "tmin_c": {"type": ["number", "null"]},
+          "tmean_c": {"type": ["number", "null"]},
+          "yagis_mm": {"type": ["number", "null"]},
+          "nem_yuzde": {"type": ["number", "null"]},
+          "ruzgar_ms": {"type": ["number", "null"]},
+          "gunes_saat": {"type": ["number", "null"]},
+          "radyasyon": {"type": ["number", "null"]},
+          "cim_min_c": {"type": ["number", "null"]},
+          "acik_yuzey_buharlasma_mm": {"type": ["number", "null"]},
+          "kalite": {"type": "string", "minLength": 1},
+          "eksik_kod": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

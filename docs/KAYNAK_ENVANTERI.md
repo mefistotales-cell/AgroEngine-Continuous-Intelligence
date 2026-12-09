@@ -8,20 +8,20 @@ Kapsam: iklim, su, toprak, hayvancılık ve dünya tarım teknolojileri katmanla
 
 ## Özet
 
-Değerlendirilen kaynak sayısı: **34**.
+Değerlendirilen kaynak sayısı: **42**.
 
 ### Ana katmana göre kaynak sayısı
 
 | Katman | Kaynak sayısı | Katmanı ikincil olarak da içeren |
 |---|---|---|
-| İklim | 4 | 4 |
+| İklim | 12 | 12 |
 | Su | 2 | 3 |
-| Toprak | 1 | 2 |
+| Toprak | 1 | 3 |
 | Hayvancılık | 7 | 10 |
 | Teknoloji | 1 | 1 |
 | Bilim | 13 | 15 |
 | Ekonomi | 4 | 8 |
-| Bitkisel üretim | 2 | 7 |
+| Bitkisel üretim | 2 | 8 |
 
 (Son sütun kaynağın katman listesinde ana ya da ikincil olarak geçtiği sayıdır; bir kaynak birden çok katmanda sayılabilir.)
 
@@ -29,27 +29,27 @@ Değerlendirilen kaynak sayısı: **34**.
 
 - Öncelik 1: 8 kaynak
 - Öncelik 2: 10 kaynak
-- Öncelik 3: 16 kaynak
+- Öncelik 3: 24 kaynak
 
 ### Katalogdaki durum
 
 | Durum | Sayı | Anlamı |
 |---|---|---|
 | mükerrer | 4 | Depoda kaydı ve çalışan kullanımı var; bu envanter yalnızca erişim ve lisans gerçeklerini ekler |
-| genişlet | 22 | Depoda kayıt var (çoğu yalnızca ana sayfa ya da haber akışı düzeyinde); veri düzeyinde yeni bilgi eklendi |
-| yeni | 8 | Depoda kaydı yok |
+| genişlet | 23 | Depoda kayıt var (çoğu yalnızca ana sayfa ya da haber akışı düzeyinde); veri düzeyinde yeni bilgi eklendi |
+| yeni | 15 | Depoda kaydı yok |
 
 ### robots.txt ve erişim
 
 | Durum | Sayı |
 |---|---|
-| serbest | 16 |
-| kısmen yasak | 6 |
-| robots.txt yok (4xx) | 3 |
-| engelli | 6 |
+| serbest | 18 |
+| kısmen yasak | 8 |
+| robots.txt yok (4xx) | 4 |
+| engelli | 9 |
 | erişilemedi | 3 |
 
-Bilgi Eksiklikleri Atlası listesine giren kaynak sayısı: **16** (aşağıda). Bunlardan robots nedeniyle engelli ya da erişilemeyen: **9**.
+Bilgi Eksiklikleri Atlası listesine giren kaynak sayısı: **23** (aşağıda). Bunlardan robots nedeniyle engelli ya da erişilemeyen: **12**.
 
 ## İklim, hayvancılık ve teknoloji katmanlarında erişim dökümü
 
@@ -63,6 +63,14 @@ Yalnızca erişim yöntemi gerçekleri; sıralama ya da öneri değildir. Ücret
 | NASA POWER (Prediction Of Worldwide Energy Resources) | 1 | evet | JSON, CSV, NetCDF, ASCII | ücretsiz | kısmen yasak | evet |
 | Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS | 2 | doğrulanamadı | HTML tablo, PDF | kısmen ücretli | serbest | evet |
 | CHIRPS v3 (uydu ve yağış istasyonu birleşik yağış verisi) | 3 | doğrulanamadı | GeoTIFF, NetCDF, BIL, COG | ücretsiz | engelli | evet |
+| FAO CLIMWAT 2.0 | 3 | hayır | Windows kurulum dosyası | ücretsiz | serbest | evet |
+| ECA&D günlük istasyon verisi | 3 | doğrulanamadı | doğrulanamadı | ücretsiz | robots.txt yok (4xx) | evet |
+| ERA5-Land günlük istatistik (toprak nemi, toprak sıcaklığı, kabuk sıcaklığı) | 3 | evet | NetCDF | ücretsiz, hesap ya da anahtarla | kısmen yasak | hayır |
+| Meteostat günlük istasyon dökümü | 3 | evet | CSV, gzip | ücretsiz | serbest | evet |
+| MODIS/Terra MOD11A1 sürüm 6.1 günlük yer yüzeyi sıcaklığı | 3 | evet | HDF | ücretsiz | kısmen yasak | evet |
+| OGIMET günlük SYNOP özetleri | 3 | hayır | HTML | ücretsiz | engelli | evet |
+| TARBİL (Tarımsal İzleme ve Bilgi Sistemi) | 3 | doğrulanamadı | doğrulanamadı | ücretsiz | engelli | evet |
+| WMO OSCAR/Surface istasyon kataloğu | 3 | doğrulanamadı | HTML | ücretsiz | engelli | evet |
 ### Hayvancılık
 
 | Kaynak | Öncelik | API | Biçimler | Ücret | robots.txt | Atlas |
@@ -401,10 +409,12 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **robots.txt:** serbest (www.mgm.gov.tr). robots.txt okundu: tüm kullanıcı aracıları için Allow: /; yalnızca /index.aspx/ yasak (iki belirli bot tamamen yasak).
 - **Ücret:** kısmen ücretli. Kapsam dışı: MEVBİS ücretli ürünler ve özel sektör için ücretli veri talepleri bu envanterin dışında; yalnızca kamuya açık sayfalar sayıldı.
 - **Katalogdaki durum:** genişlet: `source_candidates:MGM`, `cause_sources:mgm-yillik-iklim-2025`, `cause_sources:mgm-kuraklik-analizi`, `cause_sources:mgm-afet-2025`, `cause_sources:mgm-aylik-iklim-2025-04`
-- **Boşluk atlası:** evet: 81 il için günlük ya da saatlik istasyon serisi kamuya açık sayfalarda yok; MEVBİS ücretli ya da kurum talebiyle sağlanıyor. Bilgi Eksiklikleri Atlası'na iklim serisi boşluğu olarak yazılır.
+- **Boşluk atlası:** evet: 81 il için günlük istasyon serisi kamuya açık sayfada yok. Başvuru yolu MEVBİS ve dilekçe; talep aşamasında, dilekçe gönderilmedi. Yazılı izin olmadan ham dosya depoya girmez.
 - **Doğrulama:** kısmen doğrulandı (2026-12-09)
-- **Okunan sayfalar:** https://mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx; https://www.mgm.gov.tr/iklim/iklim-degisikligi.aspx?s=veriTalebi; https://mgm.gov.tr/site/bilgi-edinme.aspx?r=d
-- **Not:** Depoda dört MGM PDF ve sayfa kaydı var; il istatistik sayfaları, bilgi bankası dökümü ve proje talep kuralları yeni bilgi.
+- **Okunan sayfalar:** https://mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx; https://www.mgm.gov.tr/iklim/iklim-degisikligi.aspx?s=veriTalebi; https://mgm.gov.tr/site/bilgi-edinme.aspx?r=d; https://www.turkiye.gov.tr/mevbis-meteorolojik-veri-bilgi-satis-sunum-sistemi; https://www.mgm.gov.tr/FILES/kurumsal/kamuhizmet/meteorolojikveri.pdf; https://www.mgm.gov.tr/FILES/kurumsal/mevzuat/muafiyet.pdf; https://mgm.gov.tr/site/urunler.aspx?u=tum; https://www.mgm.gov.tr/FILES/resmi-istatistikler/2026_%C4%B0klim_Metaveri.pdf
+- **Editör kararı:** Ham MGM dosyası yazılı yeniden dağıtım izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı hazırlandı, gönderilmedi. (bu çalışma; gönderim yok, 2026-12-09) Durum: talep aşamasında.
+- **Aktivasyon:** bekliyor. Bağlayıcı: app.mgm_istasyon. Ortak anahtarlar: il, yil. Talep aşamasında. Şablon boş. Ham satır izin bayrağı kapalıyken yüklenmez.
+- **Not:** Talep aşamasında. Depoda dört MGM sayfa kaydı vardı. 9 Aralık 2026'da MEVBİS e-Devlet kapısı, hizmet standardı, muafiyet usulü, 2026 iklim metaverisi ve ücretli ürün sayfası okundu. Dilekçe gönderilmedi. Ham dosya izinsiz depoya girmez.
 
 #### TAGEM (Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü) (`tagem`)
 
@@ -593,6 +603,29 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Okunan sayfalar:** https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt; https://www.chc.ucsb.edu/data/chirps3
 - **Not:** Depoda CHIRPS il serileri: scripts/chirps_il.py, datasets/iklim/chirps_hucre_agirlik.csv.gz; docs/IKLIM_KATMANI.md.
 
+#### FAO CLIMWAT 2.0 (`climwat`)
+
+- **Kurum:** FAO
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://www.fao.org/land-water/resources/tools/software/climwat/en; erişim: https://www.fao.org/fileadmin/user_upload/faowater/Applications/CLIMWAT2.zip
+- **Erişim yöntemi:** Sayfadaki zipin içinde yalnız CLIMWAT_2.0_for_CROPWAT_Setup.EXE var (9.846.237 bayt). Ayrı veri dosyası yok.
+- **Destek:** API: hayır; RSS: hayır; HTML: evet; PDF: hayır
+- **Biçimler:** Windows kurulum dosyası
+- **Lisans:** Kurulum dosyasının lisansı zip içinde ayrı metin olarak yok. [doğrulanamadı]
+- **Veri kökeni:** Sayfa, uzun dönem aylık ortalamaların FAO Agromet grubundan geldiğini yazar.
+- **Güvenilirlik türü:** kurumsal derleme. Aylık norm. 2015–2025 günlük seri değildir. Program açılmadı.
+- **Güncelleme sıklığı:** Zip Last-Modified 14 Temmuz 2018.
+- **Coğrafi kapsam:** Sayfa dünya istasyonları der. Türkiye listesi program açılmadan okunamadı.
+- **Tarihsel kapsam:** Sayfa çoğunlukla 1971–2000. Günlük 2015–2025 yok.
+- **robots.txt:** serbest (www.fao.org). robots.txt 2026-12-09'da okundu; CLIMWAT yolunu yasaklayan satır görülmedi. Eski adres HTTP 404.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: Paket veri dosyası değil, Windows kurulum programı. İçerik depoya konmadı.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://www.fao.org/land-water/resources/tools/software/climwat/en; https://www.fao.org/fileadmin/user_upload/faowater/Applications/CLIMWAT2.zip; https://www.fao.org/land-water/databases-and-software/climwat-for-cropwat/en/
+- **Not:** Ayrıntı docs/CLIMWAT.md.
+
 #### Crossref REST API (`crossref`)
 
 - **Kurum:** Crossref
@@ -616,6 +649,29 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Okunan sayfalar:** https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/
 - **Not:** Mükerrer: keşif ve örnek denetim kodunda kullanılıyor.
 
+#### ECA&D günlük istasyon verisi (`ecad`)
+
+- **Kurum:** KNMI / ECA&D
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://www.ecad.eu/; erişim: https://www.ecad.eu/dailydata/index.php
+- **Erişim yöntemi:** Web sitesinden indirme. Veri politikası ticari olmayan araştırma ve eğitim şartı koyar.
+- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: evet; PDF: evet
+- **Biçimler:** doğrulanamadı
+- **Lisans:** Gözlem ve E-OBS yalnız ticari olmayan araştırma ve eğitim için. Ham serinin kamu deposunda yeniden dağıtımı metinde yok. [kısmen doğrulandı]
+- **Veri kökeni:** Ulusal meteoroloji servisleri. İndirilemeyen istasyonlar sitede yayımlanmaz.
+- **Güvenilirlik türü:** resmî ölçüm. Türkiye istasyonlarının indirilebilirliği sayılmadı. Dosya alınmadı.
+- **Güncelleme sıklığı:** doğrulanamadı
+- **Coğrafi kapsam:** Avrupa ve Akdeniz. Ülke dökümü okunmadı.
+- **Tarihsel kapsam:** doğrulanamadı
+- **robots.txt:** robots.txt yok (4xx) (www.ecad.eu). robots.txt 2026-12-09'da HTTP 404. Depo kuralı bunu serbest sayar. Veri politikası indirmeyi sınırladığı için dosya alınmadı.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: Ham verinin kamu deposunda paylaşımı politika metninde yok. Dosya indirilmedi.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://www.ecad.eu/documents/ECAD_datapolicy.pdf; https://www.ecad.eu/FAQ/; https://www.ecad.eu/dailydata/index.php
+- **Not:** Politika PDF'si 2026-12-09'da açıldı. Sayfa metni çıkarılamadı; şartlar site metninden alındı.
+
 #### Embrapa (Redape veri deposu ve Alice yayın deposu) (`embrapa`)
 
 - **Kurum:** Embrapa (Brezilya Tarımsal Araştırma Kuruluşu)
@@ -638,6 +694,30 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Doğrulama:** doğrulanamadı (2026-12-09)
 - **Okunan sayfalar:** yok (yalnızca robots.txt ya da arama özeti)
 - **Not:** Depodaki kayıt 6 Aralık denetiminde 'robots: timeout' idi; bugün www.embrapa.br robots.txt okundu.
+
+#### ERA5-Land günlük istatistik (toprak nemi, toprak sıcaklığı, kabuk sıcaklığı) (`era5-land`)
+
+- **Kurum:** Copernicus İklim Değişikliği Servisi (C3S) / ECMWF
+- **Öncelik:** 3
+- **Katman:** İklim, Toprak (ana katman: İklim)
+- **Adres:** https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics; erişim: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/derived-era5-land-daily-statistics
+- **Erişim yöntemi:** CDS API, resmî cdsapi istemcisi. Anahtar ortam değişkeninden okunur, depoya yazılmaz. Günlük istatistik istek anında hesaplanır.
+- **Destek:** API: evet; RSS: doğrulanamadı; HTML: evet; PDF: doğrulanamadı
+- **Biçimler:** NetCDF
+- **Lisans:** Tanıtım sayfası lisansı CC-BY diye gösteriyor. Lisans sayfası https://cds.climate.copernicus.eu/licences/cc-by 2026-12-09'da HTTP 200 döndü; gövde bu istemcide metin olarak ayrılamadı. [kısmen doğrulandı]
+- **Veri kökeni:** ERA5 kara yüzeyi yeniden analizi. Toprak nemi m3/m3, toprak ve kabuk sıcaklığı kelvin. Ölçüm değil.
+- **Güvenilirlik türü:** model. Yeniden analiz. Kabuk sıcaklığı çim minimumunun yerine geçmez; don için vekil olarak ayrıca işaretlenir.
+- **Güncelleme sıklığı:** Günlük istatistik ürün sayfası gecikmeyi yaklaşık 6 gün diye yazar. Bu çalışmada tam dönem indirilmedi.
+- **Coğrafi kapsam:** Küresel, 0,1° düzenli enlem-boylam. İstek alanı Türkiye kutusu ya da duman için Tarsus çevresi.
+- **Tarihsel kapsam:** Süreç şemasında yıl listesi 1950'den başlıyor (2026-12-09). Bu çalışma 2015–2025'i hedefler; indirilen yıl yok.
+- **robots.txt:** kısmen yasak (cds.climate.copernicus.eu). AgERA5 kaydıyla aynı: kök serbest, /api/ yasak. Lisanslı API kararı ERA5-Land için de config/iklim_ham_veri.json içinde.
+- **Ücret:** ücretsiz, hesap ya da anahtarla
+- **Katalogdaki durum:** genişlet: `cause_sources:copernicus-era5-land`
+- **Boşluk atlası:** hayır
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics; https://cds.climate.copernicus.eu/api/retrieve/v1/processes/derived-era5-land-daily-statistics; https://cds.climate.copernicus.eu/licences/cc-by; https://doi.org/10.5194/essd-13-4349-2021
+- **Editör kararı:** Lisanslı CDS API kullanımı ERA5-Land için de onaylı. Karar metni #236 dalındaki kayıttan alındı (9 Aralık 2026 19.50 TSİ). (ai/claude/chirps-uzun-donem config/iklim_ham_veri.json, 2026-12-09) Durum: onaylı, veri indirilmedi.
+- **Not:** Kod scripts/era5_land_toprak.py. Tam 2015–2025 bu ortamda çalıştırılmadı; anahtar yok. İş akışı yalnız elle başlar.
 
 #### FAO GLEAM (Küresel Hayvancılık Çevresel Değerlendirme Modeli) araçları ve verisi (`fao-gleam`)
 
@@ -708,6 +788,52 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Okunan sayfalar:** yok (yalnızca robots.txt ya da arama özeti)
 - **Not:** Feedipedia'nın ortaklarından biri. Depodaki kayıt haber akışı düzeyinde; depo ve API yolu üçüncü taraf kayıttan öğrenildi.
 
+#### Meteostat günlük istasyon dökümü (`meteostat`)
+
+- **Kurum:** Meteostat
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://meteostat.net/docs/license; erişim: https://meteostat.net/docs/data/timeseries/daily
+- **Erişim yöntemi:** İstasyon ve yıl başına gzip CSV. Adres kalıbı config/iklim_ham_veri.json içinde. Anahtar yok. İstekler arasında 2 saniye beklenir.
+- **Destek:** API: evet; RSS: hayır; HTML: evet; PDF: hayır
+- **Biçimler:** CSV, gzip
+- **Lisans:** Creative Commons Attribution 4.0 International (CC BY 4.0). Sayfa, atıfla paylaşımı ve ticari kullanımı serbest bırakır. Meteostat verinin sahibi olmadığını yazar. [doğrulandı]
+- **Veri kökeni:** Birden çok kamu kaynağının birleşimi. Sütun adı_source kökeni yazar. metno_forecast model doldurmasıdır, gözlem değildir.
+- **Güvenilirlik türü:** kurumsal derleme. Sıcaklık çoğu örnekte NOAA ISD-Lite. Bu, #231'deki ISD ile aynı ağdır; bağımsız ölçüm sayılmaz.
+- **Güncelleme sıklığı:** Günlük döküm sayfası dosyaların düzenli yenilendiğini yazar. Sürüm numarası yok.
+- **Coğrafi kapsam:** Küresel istasyonlar. Depoda doğrulanan numaralar Adana 17352 ve Mersin 17340. Tarsus 17978 editör listesinde.
+- **Tarihsel kapsam:** Dosya yolu yıl parametresi alır. 2015–2025'in tamamı bu çalışmada indirilmedi.
+- **robots.txt:** serbest (data.meteostat.net). robots.txt 2026-12-09'da okundu: Disallow satırı yok. meteostat.net kökü Allow: /.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: Çim minimumu, açık yüzey buharlaşması, kalite bayrağı ve güneşlenme süresi günlük dosyada yok. Ham seri depoya konmaz.
+- **Doğrulama:** doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://meteostat.net/docs/license; https://meteostat.net/docs/data/timeseries/daily; https://meteostat.net/docs/parameters; https://data.meteostat.net/robots.txt
+- **Not:** Bağlayıcı app/istasyon_meteostat.py. Lisans yeniden dağıtıma izin verir; ISD kopyası ve tahmin doldurması yüzünden ham değer yazılmaz.
+
+#### MODIS/Terra MOD11A1 sürüm 6.1 günlük yer yüzeyi sıcaklığı (`modis-mod11a1`)
+
+- **Kurum:** NASA LP DAAC
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&version=061
+- **Erişim yöntemi:** CMR koleksiyon kaydı okundu. Karo indirilmedi. LP DAAC ürün sayfası HTTP 403 döndü.
+- **Destek:** API: evet; RSS: doğrulanamadı; HTML: doğrulanamadı; PDF: doğrulanamadı
+- **Biçimler:** HDF
+- **Lisans:** CMR kaydında lisans alanı yok. [doğrulanamadı]
+- **Veri kökeni:** Uydu. Günlük yer yüzeyi sıcaklığı, 1 km. Özet, gündüz ve gece bantları ile kalite kontrolünü anar.
+- **Güvenilirlik türü:** uydu tahmini. Hava sıcaklığı, çim minimumu veya açık yüzey buharlaşması değildir.
+- **Güncelleme sıklığı:** CMR özeti Terra gözlemlerinin 1 Aralık 2026'da durduğunu yazar.
+- **Coğrafi kapsam:** Küresel, 1 km.
+- **Tarihsel kapsam:** CMR time_start 2000-02-24. Karo indirilmedi.
+- **robots.txt:** kısmen yasak (cmr.earthdata.nasa.gov). robots.txt 2026-12-09: Disallow yalnız /ingest/ yolları. Koleksiyon araması serbest.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: Karo büyük, ürün sayfası 403, lisans CMR kaydında yok. İndirme kodu yazılmadı.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&version=061
+- **Not:** Don vekili adayı. Uygulanan vekil ERA5-Land kabuk sıcaklığıdır; o da henüz indirilmedi.
+
 #### NARO (Japonya Ulusal Tarım ve Gıda Araştırma Kuruluşu) (`naro`)
 
 - **Kurum:** NARO
@@ -730,6 +856,29 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Doğrulama:** doğrulanamadı (2026-12-09)
 - **Okunan sayfalar:** yok (yalnızca robots.txt ya da arama özeti)
 - **Not:** Depoda NARO yalnızca ana sayfa düzeyinde. Japonca kaynak; bu çalışmada yalnızca robots.txt doğrudan okundu.
+
+#### OGIMET günlük SYNOP özetleri (`ogimet`)
+
+- **Kurum:** G. Ballester Valor (OGIMET)
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://www.ogimet.com/; erişim: https://www.ogimet.com/gsynres.phtml.en
+- **Erişim yöntemi:** Web formu. Otomatik çekim yok.
+- **Destek:** API: hayır; RSS: doğrulanamadı; HTML: evet; PDF: hayır
+- **Biçimler:** HTML
+- **Lisans:** Lisans sayfası, metin tablolarının OGIMET bağlantısıyla kullanılabileceğini yazar. Açık veri lisansı bu cümleden çıkmıyor. [kısmen doğrulandı]
+- **Veri kökeni:** SYNOP özetleri. Köken ulusal meteoroloji servisleri.
+- **Güvenilirlik türü:** kurumsal derleme. Yer minimum grubu bazı SYNOP raporlarında olur. Rapor indirilmediği için Türkiye doluluğu yazılmadı.
+- **Güncelleme sıklığı:** doğrulanamadı
+- **Coğrafi kapsam:** WMO istasyonları. Türkiye dosyası alınmadı.
+- **Tarihsel kapsam:** Form 1999'dan yıl listeler. 2015–2025 istenmedi.
+- **robots.txt:** engelli (www.ogimet.com). robots.txt 2026-12-09: User-agent: * için Disallow: /. Otomatik istek gönderilmedi.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: robots.txt otomatik erişimi yasaklıyor. Lisans açık veri lisansı değil. Çekim yok.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://www.ogimet.com/robots.txt; https://www.ogimet.com/licencia.phtml; https://www.ogimet.com/gsynres.phtml.en
+- **Not:** İstasyon alternatifi olarak değerlendirildi. Bağlayıcı kod yok.
 
 #### OpenAlex (`openalex`)
 
@@ -777,6 +926,29 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Doğrulama:** doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_02.html
 - **Not:** Depoda ISRIC yalnızca ana sayfa düzeyinde; yol haritası dosyasında SoilGrids planlı adaptör olarak geçiyor.
+
+#### TARBİL (Tarımsal İzleme ve Bilgi Sistemi) (`tarbil`)
+
+- **Kurum:** Tarım ve Orman Bakanlığı
+- **Öncelik:** 3
+- **Katman:** İklim, Bitkisel üretim (ana katman: İklim)
+- **Adres:** https://www.tarimorman.gov.tr/
+- **Erişim yöntemi:** Kamuya açık indirme veya API bu çalışmada bulunamadı.
+- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: doğrulanamadı; PDF: evet
+- **Biçimler:** doğrulanamadı
+- **Lisans:** doğrulanamadı [doğrulanamadı]
+- **Veri kökeni:** Bakanlık içi kayıt ve gözlem ağı.
+- **Güvenilirlik türü:** resmî ölçüm. 2019 çalıştay raporu 440 istasyon, fenoloji, toprak nemi ve yaprak nemi der. Günlük sıcaklık dosyası raporda yok.
+- **Güncelleme sıklığı:** doğrulanamadı
+- **Coğrafi kapsam:** Çalıştay raporu 440 istasyon der. İl listesi okunmadı.
+- **Tarihsel kapsam:** doğrulanamadı
+- **robots.txt:** engelli (www.tarimorman.gov.tr). robots.txt 2026-12-09: User-agent: * için Disallow: /. Ek sayfa istenmedi.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: Açık indirme kapısı bulunamadı. robots.txt genel kullanıcı aracına siteyi yasaklıyor. Veri alınmadı.
+- **Doğrulama:** kısmen doğrulandı (2026-12-09)
+- **Okunan sayfalar:** https://www.tarimorman.gov.tr/TAGEM/Belgeler/yayin/T%C3%9CRK%C3%87E_ULUSAL%20E-TARIM%20STRATEJ%C4%B0S%C4%B0%20HAZIRLIK%20%C3%87ALI%C5%9ETAYI_RAPORU.pdf
+- **Not:** Çalıştay PDF'si robots denetiminden önce açıldı. 440 istasyon cümlesi oradan. Başka bakanlık sayfası okunmadı.
 
 #### USDA ERS veri ürünleri ve Data APIs (`usda-ers`)
 
@@ -870,6 +1042,29 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 - **Okunan sayfalar:** yok (yalnızca robots.txt ya da arama özeti)
 - **Not:** Depodaki kayıt haber akışı düzeyinde. Bu çalışmada yalnızca robots.txt doğrudan okundu.
 
+#### WMO OSCAR/Surface istasyon kataloğu (`wmo-oscar`)
+
+- **Kurum:** Dünya Meteoroloji Örgütü
+- **Öncelik:** 3
+- **Katman:** İklim (ana katman: İklim)
+- **Adres:** https://oscar.wmo.int/surface/
+- **Erişim yöntemi:** Web arayüzü. Otomatik istek yok.
+- **Destek:** API: doğrulanamadı; RSS: doğrulanamadı; HTML: evet; PDF: doğrulanamadı
+- **Biçimler:** HTML
+- **Lisans:** doğrulanamadı [doğrulanamadı]
+- **Veri kökeni:** İstasyon üstverisi. Günlük gözlem bu çalışmada görülmedi.
+- **Güvenilirlik türü:** kurumsal derleme. Gözlem serisi değildir. Çekilmedi.
+- **Güncelleme sıklığı:** doğrulanamadı
+- **Coğrafi kapsam:** Küresel yüzey istasyonları. Türkiye dökümü okunmadı.
+- **Tarihsel kapsam:** doğrulanamadı
+- **robots.txt:** engelli (oscar.wmo.int). robots.txt 2026-12-09: User-agent: * için Disallow: /. İstek gönderilmedi.
+- **Ücret:** ücretsiz
+- **Katalogdaki durum:** yeni
+- **Boşluk atlası:** evet: robots.txt tüm siteyi yasaklıyor. Koordinat ve rakım alınmadı.
+- **Doğrulama:** doğrulanamadı (2026-12-09)
+- **Okunan sayfalar:** https://oscar.wmo.int/robots.txt
+- **Not:** İstasyon listesinin boş koordinatları bu yüzden doldurulmadı.
+
 #### WOAH WAHIS (Dünya Hayvan Sağlığı Bilgi Sistemi) (`woah`)
 
 - **Kurum:** WOAH (Dünya Hayvan Sağlığı Örgütü)
@@ -897,7 +1092,9 @@ Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü a
 
 - **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap açık; veri seti lisansı kabul edilmiş (istekler 403 vermeden tamamlandı). editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı. Resmî cdsapi istemcisiyle yıllık parçalarla çekildi; hesap kimlik bilgisi depoya konmadı. Durum: aktif. Kaynak: editör iletisi t1219u, 2026-12-09.
 - **Feedipedia: hayvan yemi kaynakları bilgi sistemi** (`feedipedia`): AgroEngine'in Feedipedia kullanımı ticari değildir (editör, Mustafa, 9 Aralık 2026 10:30). robots.txt'deki Crawl-delay: 10 saniye kuralına uyulur. Kaynak: editör iletisi t1205u, 2026-12-09.
+- **Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS** (`mgm`): Ham MGM dosyası yazılı yeniden dağıtım izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı hazırlandı, gönderilmedi. Durum: talep aşamasında. Kaynak: bu çalışma; gönderim yok, 2026-12-09.
 - **Devlet Su İşleri (DSİ)** (`dsi`): DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı. Kaynak: editör iletisi t1207u, 2026-12-09.
+- **ERA5-Land günlük istatistik (toprak nemi, toprak sıcaklığı, kabuk sıcaklığı)** (`era5-land`): Lisanslı CDS API kullanımı ERA5-Land için de onaylı. Karar metni #236 dalındaki kayıttan alındı (9 Aralık 2026 19.50 TSİ). Durum: onaylı, veri indirilmedi. Kaynak: ai/claude/chirps-uzun-donem config/iklim_ham_veri.json, 2026-12-09.
 
 ## Bilgi Eksiklikleri Atlası listesi (bu envanterden)
 
@@ -910,16 +1107,23 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | DergiPark (TÜBİTAK ULAKBİM akademik dergi platformu) (`dergipark`) | kısmen yasak | OAI-PMH toplu toplama yolu /api/public/oai/ robots.txt tarafından yasaklı (Disallow: /api/). Bu yolda yalnızca robots dosyası okunmadan önce tek bir Identify isteği gönderildi, başka istek yapılmadı. Toplu künye toplama için DergiPark'tan yazılı izin gerekir. |
 | Devlet Su İşleri (DSİ) (`dsi`) | engelli | robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı. |
 | Tarım ve Orman Bakanlığı İstatistik Bülteni sitesi (`istatistik-tarimorman`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor. Depodaki iki cause_sources kaydı bu alan adındaki bülten sayfasına işaret ediyor. |
-| Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS (`mgm`) | serbest | 81 il için günlük ya da saatlik istasyon serisi kamuya açık sayfalarda yok; MEVBİS ücretli ya da kurum talebiyle sağlanıyor. Bilgi Eksiklikleri Atlası'na iklim serisi boşluğu olarak yazılır. |
+| Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS (`mgm`) | serbest | 81 il için günlük istasyon serisi kamuya açık sayfada yok. Başvuru yolu MEVBİS ve dilekçe; talep aşamasında, dilekçe gönderilmedi. Yazılı izin olmadan ham dosya depoya girmez. |
 | TAGEM'e bağlı araştırma enstitüleri (grup kaydı) (`tagem-enstituleri`) | erişilemedi | Enstitü listesi ve yayın adresleri kaynak sayfadan çıkarılamadı (JavaScript ağacı, zaman aşımı). Enstitü bazlı erişim yolu belirlenemedi. |
 | Ulusal Süt Konseyi (USK) istatistikleri ve raporları (`usk`) | serbest | Atlas satırı 'İl bazında süt üretim maliyeti → USK ve üretici birlikleri': 'ÇİĞ SÜT ÜRETİM MALİYETİ' menüsü var ancak içeriği bu çalışmada okunmadı; il bazında maliyet doğrulanamadı. |
 | YÖK Ulusal Tez Merkezi (`yok-tez`) | erişilemedi | robots.txt ve site bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); API ve lisans doğrulanamadı. |
 | CAAS (Çin Tarım Bilimleri Akademisi) ve Ulusal Tarımsal Bilim Veri Merkezi (`caas`) | erişilemedi | www.caas.cn bu çalışma ortamından TLS hatasıyla erişilemedi (sertifika doğrulaması kapatılmadı); veri merkezi erişim ve lisans koşulları doğrulanamadı; Çince kaynak. |
 | CHIRPS v3 (uydu ve yağış istasyonu birleşik yağış verisi) (`chirps`) | engelli | İndirme alan adı data.chc.ucsb.edu robots.txt tüm yolları yasaklıyor; veri yalnız editör kararıyla (2026-12-09) GitHub Actions üzerinden, her yıl bir kez alınıyor (scripts/chirps_il.py). Robots izni olmadığı için atlasta kalır. |
+| FAO CLIMWAT 2.0 (`climwat`) | serbest | Paket veri dosyası değil, Windows kurulum programı. İçerik depoya konmadı. |
+| ECA&D günlük istasyon verisi (`ecad`) | robots.txt yok (4xx) | Ham verinin kamu deposunda paylaşımı politika metninde yok. Dosya indirilmedi. |
 | Embrapa (Redape veri deposu ve Alice yayın deposu) (`embrapa`) | engelli | Redape veri deposu robots.txt ile tümüyle yasak; Alice alan adı denetlenmedi. |
+| Meteostat günlük istasyon dökümü (`meteostat`) | serbest | Çim minimumu, açık yüzey buharlaşması, kalite bayrağı ve güneşlenme süresi günlük dosyada yok. Ham seri depoya konmaz. |
+| MODIS/Terra MOD11A1 sürüm 6.1 günlük yer yüzeyi sıcaklığı (`modis-mod11a1`) | kısmen yasak | Karo büyük, ürün sayfası 403, lisans CMR kaydında yok. İndirme kodu yazılmadı. |
+| OGIMET günlük SYNOP özetleri (`ogimet`) | engelli | robots.txt otomatik erişimi yasaklıyor. Lisans açık veri lisansı değil. Çekim yok. |
 | SoilGrids (küresel gridlenmiş toprak bilgisi) (`soilgrids`) | serbest | REST API belgeye göre geçici olarak duraklatılmış; toplu erişim WebDAV/WCS ile mümkün. Bu çalışmada veri indirilmedi. |
+| TARBİL (Tarımsal İzleme ve Bilgi Sistemi) (`tarbil`) | engelli | Açık indirme kapısı bulunamadı. robots.txt genel kullanıcı aracına siteyi yasaklıyor. Veri alınmadı. |
 | USDA NASS Quick Stats (`usda-nass`) | engelli | Quick Stats alan adının robots.txt dosyası tüm yolları yasaklıyor ve API anahtar gerektiriyor; anahtar alınmadı, istek gönderilmedi. |
 | Wageningen University & Research (WUR) açık araştırma verisi (`wageningen`) | kısmen yasak | WUR verilerinin yüklendiği 4TU.ResearchData alan adı (data.4tu.nl) robots.txt ile tümüyle yasak; WUR portalı ve e-depot yolları ayrıca doğrulanmalı. |
+| WMO OSCAR/Surface istasyon kataloğu (`wmo-oscar`) | engelli | robots.txt tüm siteyi yasaklıyor. Koordinat ve rakım alınmadı. |
 | WOAH WAHIS (Dünya Hayvan Sağlığı Bilgi Sistemi) (`woah`) | serbest | Belgelenmiş resmî API bulunamadı; toplu ve otomatik erişim için WOAH'tan yazılı yol gerekir. Belgelenmemiş iç uç noktalar yoklanmadı. |
 
 ## Depoda envanterden önce var olanlar (yinelenmesin diye)

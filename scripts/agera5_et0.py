@@ -146,7 +146,8 @@ def export_year(source, output, year):
 
 def main():
     args = argparse.ArgumentParser()
-    args.add_argument("--year", type=int, required=True, choices=range(2015, 2026))
+    # AgERA5 1979'da başlar. 2015–2025 iş akışı aynı komutu kullanır; 1981–2014 SPEI için ayrı iş akışındadır.
+    args.add_argument("--year", type=int, required=True, choices=range(1979, 2026))
     args.add_argument("--out", type=Path, required=True)
     cli = args.parse_args()
     key = os.getenv("CDSAPI_KEY", "").strip()

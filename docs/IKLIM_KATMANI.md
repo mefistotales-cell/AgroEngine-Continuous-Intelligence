@@ -139,9 +139,38 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 
 - Kaynak: CHIRPS v3.0 nihai günlük ürün, `rnl` (ERA5 ile günlüğe bölünmüş; 1981'den), 0,05°, yıllık NetCDF (`daily/final/rnl/netcdf/byYear/chirps-v3.0.rnl.YYYY.days_p05.nc`, ~3,9 GB). `sat` (IMERG ile) 1998'de başladığı için kullanılmadı. Köken: uydu tahmini + istasyon birleşimi; ölçüm değildir.
 - Lisans: CHIRPS3 kamu malı / CC BY 4.0 (https://www.chc.ucsb.edu/data/chirps3, okundu 2026-12-09). Veri DOI https://doi.org/10.15780/G2JQ0P. README-CHIRPSv3.0.txt lisans cümlesi içermiyor.
-- Erişim: `data.chc.ucsb.edu` robots.txt bütün yolları yasaklıyor. İndirme editör kararıyla (2026-12-09 19.50 TSİ) yapılır: robots.txt her çalışmada okunup manifeste yazılır, istekler arasında en az 10 sn, HTTP 429/503'te Retry-After'a uyulur, her yıl bir kez indirilir, dizin taraması yapılmaz.
+- Erişim: `data.chc.ucsb.edu` robots.txt bütün yolları yasaklıyor. İndirme editör kararıyla (2026-12-09 19.50 TSİ; eşzamanlılık güncellemesi 20.56) yapılır: robots.txt her çalışmada okunup manifeste yazılır, istekler arasında en az 10 sn, HTTP 429/503'te Retry-After'a uyulur, her yıl bir kez indirilir, dizin taraması yapılmaz. Tam dönem en çok 3 eşzamanlı iş.
 - İl değeri: her il için iki seri yan yana. `alan`: ilin 0,05° hücrelerle kesişen alanıyla ağırlıklı. `tarim`: ESA WorldCover 2021 sınıf 40 ekili alanıyla ağırlıklı. Ağırlıklar `datasets/iklim/chirps_hucre_agirlik.csv.gz` (38.224 il×hücre; `scripts/izgara_agirlik.py`, WorldCover ara ızgarası 0,002°). **WorldCover 2021 geçmiş ve sonraki bütün yıllar için sabit referanstır**; ekili alan değişimi yansımaz.
 - Eksik değer: eksik hücre ortalamadan çıkarılır, `kapsama_*` kullanılan ağırlık payıdır. İlin bütün hücreleri eksikse değer boş bırakılır. Aylık toplam, ayın tek günü bile eksikse boştur. 1991–2020 normali yalnız 30 yılın tamamı varsa yıllık değer verir.
 - Ham veri: küresel yıllık dosyalar saklanmaz; URL ve SHA-256 yıl manifestinde. Türkiye kesiti (35,5–42,5 K, 25,5–45,0 D; ~27 MB/yıl, NetCDF zlib) ve il serileri Actions artifact'ı (90 gün) ve Zenodo taslağında (ana arşiv; yayımlama editör kararı). Yedek Google Drive.
 - 2020 denemesi (çalışma 48356869756): 366 gün × 81 il, eksik yok; alan ağırlıklı yıllık toplam Rize 1.899, Trabzon 1.077, Antalya 691, Adana 593, Ankara 360, Konya 346, Aksaray 285 mm. Ham dosya sha256 8ca29568…9e8bac.
 - Sınır: Rize, Artvin gibi illerde sınıf 40 yok denecek kadar az; `tarim` serisi bu illerde birkaç hücreye dayanır, yorumlanırken il ekili alanı (`worldcover_il_tarim_alani.csv`) birlikte okunmalıdır.
+
+## ERA5-Land toprak nemi ve sıcaklığı
+
+`scripts/era5_land_toprak.py`. Veri kümesi `derived-era5-land-daily-statistics`. İstek alanları 2026-12-09'da CDS süreç şemasından okundu: `daily_mean`, `daily_minimum`, `frequency` `1_hourly`, saat dilimi `utc+00:00` (Türkiye yerel günü değil).
+
+- Değişkenler: dört katman hacimsel toprak nemi (m³/m³; 0–7, 7–28, 28–100, 100–289 cm), dört katman toprak sıcaklığı (K, çıktıda °C), kabuk sıcaklığı (don için vekil; çim minimumu değildir).
+- Anahtar yalnız `CDSAPI_KEY`. Editör kararı `config/iklim_ham_veri.json` içinde (9 Aralık 2026 19.50, #236 dalındaki kayıt).
+- İl değeri: tek hücre, il alanı ve WorldCover 2021 tarım ağırlığı. Hücre merkezi ağırlık tablosunda yoksa o hücre atılır, değer uydurulmaz.
+- Ham NetCDF depoya girmez. Manifestte URL, SHA-256, lisans ve eksik hücre alanı zorunlu.
+- İş akışı `.github/workflows/era5-land-toprak.yml`, yalnız elle. Varsayılan duman: Tarsus çevresinde bir gün, katman 1 nem. Tam 2015–2025 bu ortamda indirilmedi; anahtar yok.
+
+## ET₀, 1981–2014
+
+SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo FAO-56 ET₀'ı CDS'ten alır. `scripts/agera5_et0.py` artık 1979–2025 yıllarını kabul eder. 2015–2025 iş akışı dosyasına dokunulmadı. Yeni dosya `.github/workflows/agera5-et0-1981-2014.yml` tek yıl ister, yalnız elle başlar. `python -m app.iklim_et0 ozet` eksik ayın toplamını yazmaz ve `datasets/iklim` altındaki 2015–2025 özetinin üzerine yazmaz. 1981–2014 arşivi bu PR'da üretilmedi.
+
+## ETc, SPI, SPEI, toprak suyu, GDD, don
+
+`app/iklim_gostergeler.py`. İl sayısı üretilmedi.
+
+- ETc = Kc × ET₀. Kc aralıksa veya ekim tarihi yoksa sonuç "kanıt gerekli". Denklem 62 (kurak iklim) uygulanmaz.
+- SPI: gama ve standart normal. 30 yıldan kısa veya boş değerli dizide indeks yok. Eldeki ET₀ ve yağış arşivi bu eşiğin altında.
+- SPEI: D = P − ET₀, genelleştirilmiş lojistik, Vicente-Serrano, Beguería ve López-Moreno (2010), https://doi.org/10.1175/2009JCLI2909.1 . Aynı 30 yıl eşiği. 1981–2014 ET₀ inmeden il SPEI'si yazılmaz.
+- Toprak suyu: FAO-56 Denklem 85, https://www.fao.org/4/x0490e/x0490e0e.htm . Kapiler yükseliş ve TAW verilmezse hesap yok.
+- GDD: taban çağırandan gelir. Ürüne özgü taban kaynaklı girilmedi; `gdd_taban10` eski yerinde durur, kayıt sayılmaz.
+- Don: hava sıcaklığı eşiği sayılır. Çim minimumu yoksa zirai don alanı boş kalır.
+
+Ekim takvimi `config/ekim_takvimi.json`. Çukurova satırları boş. Akhisar–Manisa tarihleri bir makalenin Tablo 4'ünden, coğrafyası yazılarak alındı. FAO-56 Tablo 11 Türkiye bakanlık tarihi değildir.
+
+CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFLERI.md`. MGM talebi: `docs/MGM_VERI_TALEBI.md`.

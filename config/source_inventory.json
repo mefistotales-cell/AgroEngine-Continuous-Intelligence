@@ -538,16 +538,38 @@
       ],
       "bosluk_atlasi": {
         "var": true,
-        "neden": "81 il için günlük ya da saatlik istasyon serisi kamuya açık sayfalarda yok; MEVBİS ücretli ya da kurum talebiyle sağlanıyor. Bilgi Eksiklikleri Atlası'na iklim serisi boşluğu olarak yazılır."
+        "neden": "81 il için günlük istasyon serisi kamuya açık sayfada yok. Başvuru yolu MEVBİS ve dilekçe; talep aşamasında, dilekçe gönderilmedi. Yazılı izin olmadan ham dosya depoya girmez."
       },
       "kanit": [
         "https://mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx",
         "https://www.mgm.gov.tr/iklim/iklim-degisikligi.aspx?s=veriTalebi",
-        "https://mgm.gov.tr/site/bilgi-edinme.aspx?r=d"
+        "https://mgm.gov.tr/site/bilgi-edinme.aspx?r=d",
+        "https://www.turkiye.gov.tr/mevbis-meteorolojik-veri-bilgi-satis-sunum-sistemi",
+        "https://www.mgm.gov.tr/FILES/kurumsal/kamuhizmet/meteorolojikveri.pdf",
+        "https://www.mgm.gov.tr/FILES/kurumsal/mevzuat/muafiyet.pdf",
+        "https://mgm.gov.tr/site/urunler.aspx?u=tum",
+        "https://www.mgm.gov.tr/FILES/resmi-istatistikler/2026_%C4%B0klim_Metaveri.pdf"
       ],
       "dogrulama": "kismen",
-      "not": "Depoda dört MGM PDF ve sayfa kaydı var; il istatistik sayfaları, bilgi bankası dökümü ve proje talep kuralları yeni bilgi.",
-      "kontrol_tarihi": "2026-12-09"
+      "not": "Talep aşamasında. Depoda dört MGM sayfa kaydı vardı. 9 Aralık 2026'da MEVBİS e-Devlet kapısı, hizmet standardı, muafiyet usulü, 2026 iklim metaverisi ve ücretli ürün sayfası okundu. Dilekçe gönderilmedi. Ham dosya izinsiz depoya girmez.",
+      "kontrol_tarihi": "2026-12-09",
+      "talep_durumu": "talep aşamasında",
+      "ham_yeniden_dagitim_izni": false,
+      "editor_karari": {
+        "karar": "Ham MGM dosyası yazılı yeniden dağıtım izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı hazırlandı, gönderilmedi.",
+        "tarih": "2026-12-09",
+        "kaynak": "bu çalışma; gönderim yok",
+        "durum": "talep aşamasında"
+      },
+      "aktivasyon": {
+        "durum": "bekliyor",
+        "baglayici": "app.mgm_istasyon",
+        "ortak_anahtarlar": [
+          "il",
+          "yil"
+        ],
+        "not": "Talep aşamasında. Şablon boş. Ham satır izin bayrağı kapalıyken yüklenmez."
+      }
     },
     {
       "id": "dsi",
@@ -1852,6 +1874,409 @@
       "dogrulama": "kismen",
       "not": "Veri indirme biçimi ve lisans okunan sayfada yok; doğrulanamadı.",
       "kontrol_tarihi": "2026-12-09"
+    },
+    {
+      "id": "era5-land",
+      "ad": "ERA5-Land günlük istatistik (toprak nemi, toprak sıcaklığı, kabuk sıcaklığı)",
+      "kurum": "Copernicus İklim Değişikliği Servisi (C3S) / ECMWF",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim",
+        "toprak"
+      ],
+      "adres": "https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics",
+      "erisim_adresi": "https://cds.climate.copernicus.eu/api/retrieve/v1/processes/derived-era5-land-daily-statistics",
+      "erisim_yontemi": "CDS API, resmî cdsapi istemcisi. Anahtar ortam değişkeninden okunur, depoya yazılmaz. Günlük istatistik istek anında hesaplanır.",
+      "destek": {
+        "api": "evet",
+        "rss": "doğrulanamadı",
+        "html": "evet",
+        "pdf": "doğrulanamadı"
+      },
+      "bicimler": [
+        "NetCDF"
+      ],
+      "lisans": "Tanıtım sayfası lisansı CC-BY diye gösteriyor. Lisans sayfası https://cds.climate.copernicus.eu/licences/cc-by 2026-12-09'da HTTP 200 döndü; gövde bu istemcide metin olarak ayrılamadı.",
+      "lisans_durumu": "kismen",
+      "veri_koken": "ERA5 kara yüzeyi yeniden analizi. Toprak nemi m3/m3, toprak ve kabuk sıcaklığı kelvin. Ölçüm değil.",
+      "guvenilirlik": "model",
+      "guvenilirlik_notu": "Yeniden analiz. Kabuk sıcaklığı çim minimumunun yerine geçmez; don için vekil olarak ayrıca işaretlenir.",
+      "guncelleme": "Günlük istatistik ürün sayfası gecikmeyi yaklaşık 6 gün diye yazar. Bu çalışmada tam dönem indirilmedi.",
+      "cografi_kapsam": "Küresel, 0,1° düzenli enlem-boylam. İstek alanı Türkiye kutusu ya da duman için Tarsus çevresi.",
+      "tarihsel_kapsam": "Süreç şemasında yıl listesi 1950'den başlıyor (2026-12-09). Bu çalışma 2015–2025'i hedefler; indirilen yıl yok.",
+      "robots": {
+        "durum": "kismen",
+        "alan_adi": "cds.climate.copernicus.eu",
+        "not": "AgERA5 kaydıyla aynı: kök serbest, /api/ yasak. Lisanslı API kararı ERA5-Land için de config/iklim_ham_veri.json içinde."
+      },
+      "ucret": "ucretsiz_hesapla",
+      "katalog_durumu": "genislet",
+      "katalog_kayitlari": [
+        "cause_sources:copernicus-era5-land"
+      ],
+      "bosluk_atlasi": {
+        "var": false,
+        "neden": ""
+      },
+      "kanit": [
+        "https://cds.climate.copernicus.eu/datasets/derived-era5-land-daily-statistics",
+        "https://cds.climate.copernicus.eu/api/retrieve/v1/processes/derived-era5-land-daily-statistics",
+        "https://cds.climate.copernicus.eu/licences/cc-by",
+        "https://doi.org/10.5194/essd-13-4349-2021"
+      ],
+      "dogrulama": "kismen",
+      "not": "Kod scripts/era5_land_toprak.py. Tam 2015–2025 bu ortamda çalıştırılmadı; anahtar yok. İş akışı yalnız elle başlar.",
+      "kontrol_tarihi": "2026-12-09",
+      "editor_karari": {
+        "karar": "Lisanslı CDS API kullanımı ERA5-Land için de onaylı. Karar metni #236 dalındaki kayıttan alındı (9 Aralık 2026 19.50 TSİ).",
+        "tarih": "2026-12-09",
+        "kaynak": "ai/claude/chirps-uzun-donem config/iklim_ham_veri.json",
+        "durum": "onaylı, veri indirilmedi"
+      }
+    },
+    {
+      "id": "meteostat",
+      "ad": "Meteostat günlük istasyon dökümü",
+      "kurum": "Meteostat",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://meteostat.net/docs/license",
+      "erisim_adresi": "https://meteostat.net/docs/data/timeseries/daily",
+      "erisim_yontemi": "İstasyon ve yıl başına gzip CSV. Adres kalıbı config/iklim_ham_veri.json içinde. Anahtar yok. İstekler arasında 2 saniye beklenir.",
+      "destek": {
+        "api": "evet",
+        "rss": "hayır",
+        "html": "evet",
+        "pdf": "hayır"
+      },
+      "bicimler": [
+        "CSV",
+        "gzip"
+      ],
+      "lisans": "Creative Commons Attribution 4.0 International (CC BY 4.0). Sayfa, atıfla paylaşımı ve ticari kullanımı serbest bırakır. Meteostat verinin sahibi olmadığını yazar.",
+      "lisans_durumu": "dogrulandi",
+      "veri_koken": "Birden çok kamu kaynağının birleşimi. Sütun adı_source kökeni yazar. metno_forecast model doldurmasıdır, gözlem değildir.",
+      "guvenilirlik": "kurumsal_derleme",
+      "guvenilirlik_notu": "Sıcaklık çoğu örnekte NOAA ISD-Lite. Bu, #231'deki ISD ile aynı ağdır; bağımsız ölçüm sayılmaz.",
+      "guncelleme": "Günlük döküm sayfası dosyaların düzenli yenilendiğini yazar. Sürüm numarası yok.",
+      "cografi_kapsam": "Küresel istasyonlar. Depoda doğrulanan numaralar Adana 17352 ve Mersin 17340. Tarsus 17978 editör listesinde.",
+      "tarihsel_kapsam": "Dosya yolu yıl parametresi alır. 2015–2025'in tamamı bu çalışmada indirilmedi.",
+      "robots": {
+        "durum": "serbest",
+        "alan_adi": "data.meteostat.net",
+        "not": "robots.txt 2026-12-09'da okundu: Disallow satırı yok. meteostat.net kökü Allow: /."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Çim minimumu, açık yüzey buharlaşması, kalite bayrağı ve güneşlenme süresi günlük dosyada yok. Ham seri depoya konmaz."
+      },
+      "kanit": [
+        "https://meteostat.net/docs/license",
+        "https://meteostat.net/docs/data/timeseries/daily",
+        "https://meteostat.net/docs/parameters",
+        "https://data.meteostat.net/robots.txt"
+      ],
+      "dogrulama": "dogrulandi",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "Bağlayıcı app/istasyon_meteostat.py. Lisans yeniden dağıtıma izin verir; ISD kopyası ve tahmin doldurması yüzünden ham değer yazılmaz."
+    },
+    {
+      "id": "ogimet",
+      "ad": "OGIMET günlük SYNOP özetleri",
+      "kurum": "G. Ballester Valor (OGIMET)",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://www.ogimet.com/",
+      "erisim_adresi": "https://www.ogimet.com/gsynres.phtml.en",
+      "erisim_yontemi": "Web formu. Otomatik çekim yok.",
+      "destek": {
+        "api": "hayır",
+        "rss": "doğrulanamadı",
+        "html": "evet",
+        "pdf": "hayır"
+      },
+      "bicimler": [
+        "HTML"
+      ],
+      "lisans": "Lisans sayfası, metin tablolarının OGIMET bağlantısıyla kullanılabileceğini yazar. Açık veri lisansı bu cümleden çıkmıyor.",
+      "lisans_durumu": "kismen",
+      "veri_koken": "SYNOP özetleri. Köken ulusal meteoroloji servisleri.",
+      "guvenilirlik": "kurumsal_derleme",
+      "guvenilirlik_notu": "Yer minimum grubu bazı SYNOP raporlarında olur. Rapor indirilmediği için Türkiye doluluğu yazılmadı.",
+      "guncelleme": "doğrulanamadı",
+      "cografi_kapsam": "WMO istasyonları. Türkiye dosyası alınmadı.",
+      "tarihsel_kapsam": "Form 1999'dan yıl listeler. 2015–2025 istenmedi.",
+      "robots": {
+        "durum": "engelli",
+        "alan_adi": "www.ogimet.com",
+        "not": "robots.txt 2026-12-09: User-agent: * için Disallow: /. Otomatik istek gönderilmedi."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "robots.txt otomatik erişimi yasaklıyor. Lisans açık veri lisansı değil. Çekim yok."
+      },
+      "kanit": [
+        "https://www.ogimet.com/robots.txt",
+        "https://www.ogimet.com/licencia.phtml",
+        "https://www.ogimet.com/gsynres.phtml.en"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "İstasyon alternatifi olarak değerlendirildi. Bağlayıcı kod yok."
+    },
+    {
+      "id": "ecad",
+      "ad": "ECA&D günlük istasyon verisi",
+      "kurum": "KNMI / ECA&D",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://www.ecad.eu/",
+      "erisim_adresi": "https://www.ecad.eu/dailydata/index.php",
+      "erisim_yontemi": "Web sitesinden indirme. Veri politikası ticari olmayan araştırma ve eğitim şartı koyar.",
+      "destek": {
+        "api": "doğrulanamadı",
+        "rss": "doğrulanamadı",
+        "html": "evet",
+        "pdf": "evet"
+      },
+      "bicimler": [],
+      "lisans": "Gözlem ve E-OBS yalnız ticari olmayan araştırma ve eğitim için. Ham serinin kamu deposunda yeniden dağıtımı metinde yok.",
+      "lisans_durumu": "kismen",
+      "veri_koken": "Ulusal meteoroloji servisleri. İndirilemeyen istasyonlar sitede yayımlanmaz.",
+      "guvenilirlik": "resmi_olcum",
+      "guvenilirlik_notu": "Türkiye istasyonlarının indirilebilirliği sayılmadı. Dosya alınmadı.",
+      "guncelleme": "doğrulanamadı",
+      "cografi_kapsam": "Avrupa ve Akdeniz. Ülke dökümü okunmadı.",
+      "tarihsel_kapsam": "doğrulanamadı",
+      "robots": {
+        "durum": "yok_4xx",
+        "alan_adi": "www.ecad.eu",
+        "not": "robots.txt 2026-12-09'da HTTP 404. Depo kuralı bunu serbest sayar. Veri politikası indirmeyi sınırladığı için dosya alınmadı."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Ham verinin kamu deposunda paylaşımı politika metninde yok. Dosya indirilmedi."
+      },
+      "kanit": [
+        "https://www.ecad.eu/documents/ECAD_datapolicy.pdf",
+        "https://www.ecad.eu/FAQ/",
+        "https://www.ecad.eu/dailydata/index.php"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "Politika PDF'si 2026-12-09'da açıldı. Sayfa metni çıkarılamadı; şartlar site metninden alındı."
+    },
+    {
+      "id": "tarbil",
+      "ad": "TARBİL (Tarımsal İzleme ve Bilgi Sistemi)",
+      "kurum": "Tarım ve Orman Bakanlığı",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim",
+        "bitkisel"
+      ],
+      "adres": "https://www.tarimorman.gov.tr/",
+      "erisim_adresi": null,
+      "erisim_yontemi": "Kamuya açık indirme veya API bu çalışmada bulunamadı.",
+      "destek": {
+        "api": "doğrulanamadı",
+        "rss": "doğrulanamadı",
+        "html": "doğrulanamadı",
+        "pdf": "evet"
+      },
+      "bicimler": [],
+      "lisans": "doğrulanamadı",
+      "lisans_durumu": "dogrulanamadi",
+      "veri_koken": "Bakanlık içi kayıt ve gözlem ağı.",
+      "guvenilirlik": "resmi_olcum",
+      "guvenilirlik_notu": "2019 çalıştay raporu 440 istasyon, fenoloji, toprak nemi ve yaprak nemi der. Günlük sıcaklık dosyası raporda yok.",
+      "guncelleme": "doğrulanamadı",
+      "cografi_kapsam": "Çalıştay raporu 440 istasyon der. İl listesi okunmadı.",
+      "tarihsel_kapsam": "doğrulanamadı",
+      "robots": {
+        "durum": "engelli",
+        "alan_adi": "www.tarimorman.gov.tr",
+        "not": "robots.txt 2026-12-09: User-agent: * için Disallow: /. Ek sayfa istenmedi."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Açık indirme kapısı bulunamadı. robots.txt genel kullanıcı aracına siteyi yasaklıyor. Veri alınmadı."
+      },
+      "kanit": [
+        "https://www.tarimorman.gov.tr/TAGEM/Belgeler/yayin/T%C3%9CRK%C3%87E_ULUSAL%20E-TARIM%20STRATEJ%C4%B0S%C4%B0%20HAZIRLIK%20%C3%87ALI%C5%9ETAYI_RAPORU.pdf"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "Çalıştay PDF'si robots denetiminden önce açıldı. 440 istasyon cümlesi oradan. Başka bakanlık sayfası okunmadı."
+    },
+    {
+      "id": "modis-mod11a1",
+      "ad": "MODIS/Terra MOD11A1 sürüm 6.1 günlük yer yüzeyi sıcaklığı",
+      "kurum": "NASA LP DAAC",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&version=061",
+      "erisim_adresi": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&version=061",
+      "erisim_yontemi": "CMR koleksiyon kaydı okundu. Karo indirilmedi. LP DAAC ürün sayfası HTTP 403 döndü.",
+      "destek": {
+        "api": "evet",
+        "rss": "doğrulanamadı",
+        "html": "doğrulanamadı",
+        "pdf": "doğrulanamadı"
+      },
+      "bicimler": [
+        "HDF"
+      ],
+      "lisans": "CMR kaydında lisans alanı yok.",
+      "lisans_durumu": "dogrulanamadi",
+      "veri_koken": "Uydu. Günlük yer yüzeyi sıcaklığı, 1 km. Özet, gündüz ve gece bantları ile kalite kontrolünü anar.",
+      "guvenilirlik": "uydu_tahmini",
+      "guvenilirlik_notu": "Hava sıcaklığı, çim minimumu veya açık yüzey buharlaşması değildir.",
+      "guncelleme": "CMR özeti Terra gözlemlerinin 1 Aralık 2026'da durduğunu yazar.",
+      "cografi_kapsam": "Küresel, 1 km.",
+      "tarihsel_kapsam": "CMR time_start 2000-02-24. Karo indirilmedi.",
+      "robots": {
+        "durum": "kismen",
+        "alan_adi": "cmr.earthdata.nasa.gov",
+        "not": "robots.txt 2026-12-09: Disallow yalnız /ingest/ yolları. Koleksiyon araması serbest."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Karo büyük, ürün sayfası 403, lisans CMR kaydında yok. İndirme kodu yazılmadı."
+      },
+      "kanit": [
+        "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&version=061"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "Don vekili adayı. Uygulanan vekil ERA5-Land kabuk sıcaklığıdır; o da henüz indirilmedi."
+    },
+    {
+      "id": "wmo-oscar",
+      "ad": "WMO OSCAR/Surface istasyon kataloğu",
+      "kurum": "Dünya Meteoroloji Örgütü",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://oscar.wmo.int/surface/",
+      "erisim_adresi": "https://oscar.wmo.int/surface/",
+      "erisim_yontemi": "Web arayüzü. Otomatik istek yok.",
+      "destek": {
+        "api": "doğrulanamadı",
+        "rss": "doğrulanamadı",
+        "html": "evet",
+        "pdf": "doğrulanamadı"
+      },
+      "bicimler": [
+        "HTML"
+      ],
+      "lisans": "doğrulanamadı",
+      "lisans_durumu": "dogrulanamadi",
+      "veri_koken": "İstasyon üstverisi. Günlük gözlem bu çalışmada görülmedi.",
+      "guvenilirlik": "kurumsal_derleme",
+      "guvenilirlik_notu": "Gözlem serisi değildir. Çekilmedi.",
+      "guncelleme": "doğrulanamadı",
+      "cografi_kapsam": "Küresel yüzey istasyonları. Türkiye dökümü okunmadı.",
+      "tarihsel_kapsam": "doğrulanamadı",
+      "robots": {
+        "durum": "engelli",
+        "alan_adi": "oscar.wmo.int",
+        "not": "robots.txt 2026-12-09: User-agent: * için Disallow: /. İstek gönderilmedi."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "robots.txt tüm siteyi yasaklıyor. Koordinat ve rakım alınmadı."
+      },
+      "kanit": [
+        "https://oscar.wmo.int/robots.txt"
+      ],
+      "dogrulama": "dogrulanamadi",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "İstasyon listesinin boş koordinatları bu yüzden doldurulmadı."
+    },
+    {
+      "id": "climwat",
+      "ad": "FAO CLIMWAT 2.0",
+      "kurum": "FAO",
+      "oncelik": 3,
+      "ana_katman": "iklim",
+      "katmanlar": [
+        "iklim"
+      ],
+      "adres": "https://www.fao.org/land-water/resources/tools/software/climwat/en",
+      "erisim_adresi": "https://www.fao.org/fileadmin/user_upload/faowater/Applications/CLIMWAT2.zip",
+      "erisim_yontemi": "Sayfadaki zipin içinde yalnız CLIMWAT_2.0_for_CROPWAT_Setup.EXE var (9.846.237 bayt). Ayrı veri dosyası yok.",
+      "destek": {
+        "api": "hayır",
+        "rss": "hayır",
+        "html": "evet",
+        "pdf": "hayır"
+      },
+      "bicimler": [
+        "Windows kurulum dosyası"
+      ],
+      "lisans": "Kurulum dosyasının lisansı zip içinde ayrı metin olarak yok.",
+      "lisans_durumu": "dogrulanamadi",
+      "veri_koken": "Sayfa, uzun dönem aylık ortalamaların FAO Agromet grubundan geldiğini yazar.",
+      "guvenilirlik": "kurumsal_derleme",
+      "guvenilirlik_notu": "Aylık norm. 2015–2025 günlük seri değildir. Program açılmadı.",
+      "guncelleme": "Zip Last-Modified 14 Temmuz 2018.",
+      "cografi_kapsam": "Sayfa dünya istasyonları der. Türkiye listesi program açılmadan okunamadı.",
+      "tarihsel_kapsam": "Sayfa çoğunlukla 1971–2000. Günlük 2015–2025 yok.",
+      "robots": {
+        "durum": "serbest",
+        "alan_adi": "www.fao.org",
+        "not": "robots.txt 2026-12-09'da okundu; CLIMWAT yolunu yasaklayan satır görülmedi. Eski adres HTTP 404."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "yeni",
+      "katalog_kayitlari": [],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Paket veri dosyası değil, Windows kurulum programı. İçerik depoya konmadı."
+      },
+      "kanit": [
+        "https://www.fao.org/land-water/resources/tools/software/climwat/en",
+        "https://www.fao.org/fileadmin/user_upload/faowater/Applications/CLIMWAT2.zip",
+        "https://www.fao.org/land-water/databases-and-software/climwat-for-cropwat/en/"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "Ayrıntı docs/CLIMWAT.md."
     }
   ]
 }

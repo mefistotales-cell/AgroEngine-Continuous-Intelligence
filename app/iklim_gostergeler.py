@@ -1,0 +1,350 @@
+"""Türetilmiş iklim göstergeleri. Kaynaksız il sayısı üretmez.
+
+ETc, FAO-56 Denklem 58: ETc = Kc × ET₀. Kc aralıksa tek sayı seçilmez.
+SPI, gama dağılımı ve standart normal (WMO SPI kullanıcı kılavuzu adresi 2026-12-09'da PDF olarak açıldı).
+SPEI, Vicente-Serrano, Beguería ve López-Moreno (2010), Journal of Climate 23: 1696-1718,
+https://doi.org/10.1175/2009JCLI2909.1 (sayfa 2026-12-09'da açıldı). Dağılım genelleştirilmiş lojistik (L-moment).
+Toprak suyu, FAO-56 Denklem 85: https://www.fao.org/4/x0490e/x0490e0e.htm (2026-12-09).
+GDD ve don: ürün tabanı ve çim minimumu kaynakta yoksa alan boş kalır.
+"""
+import math
+
+SPI_KAYNAK = "https://www.droughtmanagement.info/literature/WMO_standardized_precipitation_index_user_guide_en_2012.pdf"
+SPEI_KAYNAK = "https://doi.org/10.1175/2009JCLI2909.1"
+SU_KAYNAK = "https://www.fao.org/4/x0490e/x0490e0e.htm"
+EN_AZ_YIL = 30  # SPI/SPEI kalibrasyonu; daha kısa dizide indeks yazılmaz
+
+
+def kc_sayi(deger):
+    """Tek sayıya çevrilir. Aralık, boş veya metin ise None."""
+    if deger is None or deger == "":
+        return None
+    if isinstance(deger, bool):
+        return None
+    if isinstance(deger, (int, float)):
+        return float(deger)
+    metin = str(deger).strip()
+    if any(isaret in metin for isaret in ("-", "–", "—")):
+        return None
+    try:
+        return float(metin)
+    except ValueError:
+        return None
+
+
+def kc_egrisi(kc_ini, kc_mid, kc_end, sureler):
+    """FAO-56 tek katsayı eğrisi. sureler: (ini, gelisme, orta, son) gün.
+
+    Aralık olan katsayıda eğri üretilmez. Sürelerden biri 0'dan küçükse veya
+    gelişme/son evre 0 ise doğrusal parça tanımsızdır; None döner.
+    """
+    ini, dev, mid, late = (int(s) for s in sureler)
+    if min(ini, dev, mid, late) < 0 or dev == 0 or late == 0:
+        return None
+    a, b, c = kc_sayi(kc_ini), kc_sayi(kc_mid), kc_sayi(kc_end)
+    if a is None or b is None or c is None:
+        return None
+    gun = []
+    for d in range(1, ini + dev + mid + late + 1):
+        if d <= ini:
+            k = a
+        elif d <= ini + dev:
+            k = a + (b - a) * (d - ini) / dev
+        elif d <= ini + dev + mid:
+            k = b
+        else:
+            k = b + (c - b) * (d - ini - dev - mid) / late
+        gun.append(round(k, 4))
+    return gun
+
+
+def etc_seri(et0, kc):
+    """Günlük ETc (mm). Uzunluklar eşit değilse veya ET₀ boşsa o gün None."""
+    if kc is None or len(et0) != len(kc):
+        return None
+    out = []
+    for e, k in zip(et0, kc):
+        if e is None or e == "":
+            out.append(None)
+        else:
+            out.append(round(float(e) * k, 3))
+    return out
+
+
+def etc_urun(et0, kc_ini, kc_mid, kc_end, sureler, ekim_tarihi):
+    """Ekim tarihi veya sayısal Kc yoksa hesap yapılmaz."""
+    if not ekim_tarihi:
+        return {"durum": "kanıt gerekli", "neden": "ekim tarihi yok", "etc": None, "kaynak": SU_KAYNAK}
+    kc = kc_egrisi(kc_ini, kc_mid, kc_end, sureler)
+    if kc is None:
+        return {"durum": "kanıt gerekli", "neden": "Kc aralık ya da evre süresi yok", "etc": None, "kaynak": SU_KAYNAK}
+    seri = etc_seri(et0, kc)
+    if seri is None:
+        return {"durum": "kanıt gerekli", "neden": "ET₀ uzunluğu evre toplamına uymuyor", "etc": None, "kaynak": SU_KAYNAK}
+    return {"durum": "hesaplandi", "neden": "", "etc": seri, "kc": kc, "kaynak": SU_KAYNAK}
+
+
+def _ln_gamma(z):
+    """Lanczos ln Γ(z), z > 0."""
+    cof = (
+        76.18009172947146, -86.50532032941677, 24.01409824083091,
+        -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5,
+    )
+    x = float(z)
+    y = x
+    tmp = x + 5.5
+    tmp -= (x + 0.5) * math.log(tmp)
+    ser = 1.000000000190015
+    for c in cof:
+        y += 1
+        ser += c / y
+    return -tmp + math.log(2.5066282746310005 * ser / x)
+
+
+def _gamma_seri(a, x):
+    """Alt tamamlanmamış gama, düzenli, x < a+1."""
+    gln = _ln_gamma(a)
+    ap, toplam, delta = a, 1.0 / a, 1.0 / a
+    for _ in range(200):
+        ap += 1
+        delta *= x / ap
+        toplam += delta
+        if abs(delta) < abs(toplam) * 1e-12:
+            break
+    return toplam * math.exp(-x + a * math.log(x) - gln)
+
+
+def _gamma_surekli(a, x):
+    """Üst tamamlanmamış gama, Lentz; P = 1 - Q."""
+    gln = _ln_gamma(a)
+    b, c, d = x + 1 - a, 1e30, 1.0 / (x + 1 - a)
+    h = d
+    for i in range(1, 200):
+        an = -i * (i - a)
+        b += 2
+        d = an * d + b
+        if abs(d) < 1e-30:
+            d = 1e-30
+        c = b + an / c
+        if abs(c) < 1e-30:
+            c = 1e-30
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1) < 1e-12:
+            break
+    return 1 - math.exp(-x + a * math.log(x) - gln) * h
+
+
+def gamma_cdf(x, shape, scale):
+    """Gama CDF. shape ve scale > 0. x <= 0 ise 0."""
+    if x <= 0:
+        return 0.0
+    y = x / scale
+    if y < shape + 1:
+        return _gamma_seri(shape, y)
+    return _gamma_surekli(shape, y)
+
+
+def _norm_ters(p):
+    """Standart normal tersi, Acklam yaklaşımı. p (0,1) içinde olmalı."""
+    if not 0 < p < 1:
+        raise ValueError("olasılık (0,1) aralığında olmalı")
+    a = (-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+         1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00)
+    b = (-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+         6.680131188771972e+01, -1.328068155288572e+01)
+    c = (-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+         -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00)
+    d = (7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00)
+    plow, phigh = 0.02425, 1 - 0.02425
+    if p < plow:
+        q = math.sqrt(-2 * math.log(p))
+        return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / \
+            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+    if p > phigh:
+        q = math.sqrt(-2 * math.log(1 - p))
+        return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / \
+            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+    q = p - 0.5
+    r = q * q
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / \
+        (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
+
+
+def _yetersiz(neden, kaynak):
+    return {"durum": "yetersiz", "neden": neden, "indeks": None, "kaynak": kaynak}
+
+
+def spi(degerler, en_az=EN_AZ_YIL):
+    """Tek takvim ayının yıllar boyu yağış dizisi için SPI.
+
+    Sıfırlar ayrı olasılık. Gama, Thom kestiricisiyle yalnız pozitif değerlere oturtulur.
+    30 yıldan kısa, boş değerli veya varyansı olmayan dizide indeks üretilmez.
+    """
+    if len(degerler) < en_az:
+        return _yetersiz(f"kalibrasyon için en az {en_az} yıl gerekir", SPI_KAYNAK)
+    if any(v is None or v == "" for v in degerler):
+        return _yetersiz("boş değer var; doldurulmadı", SPI_KAYNAK)
+    xs = [float(v) for v in degerler]
+    if any(v < 0 for v in xs):
+        return _yetersiz("yağış negatif olamaz", SPI_KAYNAK)
+    n = len(xs)
+    pozitif = [v for v in xs if v > 0]
+    q = (n - len(pozitif)) / n
+    if len(pozitif) < 3:
+        return _yetersiz("gama için yeterli yağışlı yıl yok", SPI_KAYNAK)
+    ortalama = sum(pozitif) / len(pozitif)
+    log_ort = sum(math.log(v) for v in pozitif) / len(pozitif)
+    A = math.log(ortalama) - log_ort
+    if A <= 1e-12:
+        return _yetersiz("yağışlı yıllar birbirine çok yakın; gama oturmuyor", SPI_KAYNAK)
+    shape = (1 + math.sqrt(1 + 4 * A / 3)) / (4 * A)
+    scale = ortalama / shape
+    indeks = []
+    for v in xs:
+        if v == 0:
+            p = min(max(q, 1e-10), 1 - 1e-10)
+        else:
+            p = q + (1 - q) * gamma_cdf(v, shape, scale)
+            p = min(max(p, 1e-10), 1 - 1e-10)
+        indeks.append(round(_norm_ters(p), 3))
+    return {"durum": "hesaplandi", "neden": "", "indeks": indeks, "kaynak": SPI_KAYNAK,
+            "sekil": round(shape, 4), "olcek": round(scale, 4), "sifir_olasiligi": round(q, 4)}
+
+
+def _pwm(xs):
+    n = len(xs)
+    s = sorted(xs)
+    b0 = sum(s) / n
+    b1 = sum((1 - (i - 0.35) / n) * v for i, v in enumerate(s, 1)) / n
+    b2 = sum(((1 - (i - 0.35) / n) ** 2) * v for i, v in enumerate(s, 1)) / n
+    return b0, b1, b2
+
+
+def glo_param(xs):
+    """Genelleştirilmiş lojistik (ξ, α, k). α <= 0 ise None."""
+    b0, b1, b2 = _pwm(xs)
+    l1, l2, l3 = b0, b0 - 2 * b1, b0 - 6 * b1 + 6 * b2
+    if l2 <= 0:
+        return None
+    k = -l3 / l2
+    if abs(k) < 1e-6:
+        return l1, l2, 0.0
+    if abs(k) >= 1:
+        return None
+    alpha = l2 * math.sin(k * math.pi) / (k * math.pi)
+    xi = l1 - alpha * ((1 / k) - math.pi / math.sin(k * math.pi))
+    if alpha <= 0:
+        return None
+    return xi, alpha, k
+
+
+def glo_cdf(x, xi, alpha, k):
+    if abs(k) < 1e-6:
+        return 1 / (1 + math.exp(-(x - xi) / alpha))
+    y = k * (x - xi) / alpha
+    if y >= 1:
+        return 0.0 if k > 0 else 1.0
+    return 1 / (1 + (1 - y) ** (1 / k))
+
+
+def spei(yagis, et0, en_az=EN_AZ_YIL):
+    """Aynı takvim ayının P ve ET₀ dizilerinden SPEI. D = P − ET₀. Eksik değer doldurulmaz."""
+    if len(yagis) != len(et0):
+        return _yetersiz("yağış ve ET₀ uzunluğu eşit değil", SPEI_KAYNAK)
+    if len(yagis) < en_az:
+        return _yetersiz(f"kalibrasyon için en az {en_az} yıl gerekir", SPEI_KAYNAK)
+    if any(v is None or v == "" for v in list(yagis) + list(et0)):
+        return _yetersiz("boş değer var; doldurulmadı", SPEI_KAYNAK)
+    D = [float(p) - float(e) for p, e in zip(yagis, et0)]
+    param = glo_param(D)
+    if param is None:
+        return _yetersiz("lojistik dağılım oturmadı", SPEI_KAYNAK)
+    xi, alpha, k = param
+    indeks = []
+    for d in D:
+        p = min(max(glo_cdf(d, xi, alpha, k), 1e-10), 1 - 1e-10)
+        indeks.append(round(_norm_ters(p), 3))
+    return {"durum": "hesaplandi", "neden": "", "indeks": indeks, "denge": [round(d, 3) for d in D],
+            "kaynak": SPEI_KAYNAK}
+
+
+def su_dengesi(gunler, taw_mm, kapiler_mm=None):
+    """FAO-56 Denklem 85. Kapiler yükseliş çağıran vermediyse hesaplanmaz.
+
+    gunler: {yagis_mm, yuzey_akisi_mm, sulama_mm, etc_mm}. Dr, 0 ile TAW arasında.
+    Derine sızma, Denklem 88: fazlalık varsa Dr o gün 0 olur.
+    ETc, kök bölgesi stresiyle (RAW) burada kısılmaz; çağıran kısılmış ETc vermelidir.
+    """
+    if kapiler_mm is None:
+        return {"durum": "kanıt gerekli", "neden": "kapiler yükseliş verilmedi", "dr": None, "kaynak": SU_KAYNAK}
+    if taw_mm is None or float(taw_mm) <= 0:
+        return {"durum": "kanıt gerekli", "neden": "toplam kullanılabilir su (TAW) verilmedi", "dr": None, "kaynak": SU_KAYNAK}
+    taw = float(taw_mm)
+    cr = float(kapiler_mm)
+    dr_once = 0.0
+    dr, dp = [], []
+    for g in gunler:
+        if any(g.get(k) is None or g.get(k) == "" for k in ("yagis_mm", "yuzey_akisi_mm", "sulama_mm", "etc_mm")):
+            return {"durum": "kanıt gerekli", "neden": "günlük yağış, akış, sulama veya ETc boş", "dr": None, "kaynak": SU_KAYNAK}
+        p, ro, sulama, etc = (float(g["yagis_mm"]), float(g["yuzey_akisi_mm"]), float(g["sulama_mm"]), float(g["etc_mm"]))
+        fazla = (p - ro) + sulama - etc - dr_once
+        sizma = fazla if fazla > 0 else 0.0
+        bugun = dr_once - (p - ro) - sulama - cr + etc + sizma
+        bugun = min(taw, max(0.0, bugun))
+        dr.append(round(bugun, 3))
+        dp.append(round(sizma, 3))
+        dr_once = bugun
+    return {"durum": "hesaplandi", "neden": "", "dr": dr, "derine_sizma": dp, "kaynak": SU_KAYNAK}
+
+
+def gdd_gun(tmax, tmin, taban, tavan=None, yontem="ortalama"):
+    """Büyüme derece günü. Ürün tabanı bu fonksiyonun içinde yoktur; çağıran verir.
+
+    yontem ortalama: max(0, (Tmax+Tmin)/2 − taban). İklim katmanındaki gdd_taban10 ile aynı biçim.
+    yontem kirpma: uçlar [taban, tavan] aralığına çekilir, sonra ortalama.
+    """
+    if tmax is None or tmin is None or taban is None or tmax == "" or tmin == "":
+        return None
+    tx, tn, taban = float(tmax), float(tmin), float(taban)
+    if yontem == "kirpma":
+        if tavan is None:
+            return None
+        tavan = float(tavan)
+        tx = min(max(tx, taban), tavan)
+        tn = min(max(tn, taban), tavan)
+        return round(max(0.0, (tx + tn) / 2 - taban), 3)
+    if yontem != "ortalama":
+        raise ValueError("yontem ortalama veya kirpma olmalı")
+    return round(max(0.0, (tx + tn) / 2 - taban), 3)
+
+
+def gdd_toplam(sicaklik, taban, tavan=None, yontem="ortalama"):
+    """(tmax, tmin) listesi. Boş gün toplama girmez ve sayılır."""
+    if taban is None:
+        return {"durum": "kanıt gerekli", "neden": "taban sıcaklığı kaynaklı değil", "toplam": None, "eksik_gun": None}
+    toplam, eksik = 0.0, 0
+    for tmax, tmin in sicaklik:
+        g = gdd_gun(tmax, tmin, taban, tavan, yontem)
+        if g is None:
+            eksik += 1
+        else:
+            toplam += g
+    return {"durum": "hesaplandi", "neden": "", "toplam": round(toplam, 3), "eksik_gun": eksik}
+
+
+def don_gunu(sicaklik, esik=0.0):
+    """Hava sıcaklığı eşiğinin altındaki gün sayısı. None günler sayılmaz, eksik olarak yazılır.
+
+    Çim (yer) minimumu yoksa zirai don ayrı alanda üretilmez.
+    """
+    if sicaklik is None:
+        return {"durum": "kanıt gerekli", "neden": "çim veya yer minimum sıcaklığı yok", "gun": None, "eksik": None}
+    gun, eksik = 0, 0
+    for v in sicaklik:
+        if v is None or v == "":
+            eksik += 1
+        elif float(v) < esik:
+            gun += 1
+    return {"durum": "hesaplandi", "neden": "", "gun": gun, "eksik": eksik, "esik": esik}
