@@ -59,6 +59,10 @@ def _block(s):
     if s.get("editor_karari"):
         ek = s["editor_karari"]
         rows.append(("Editör kararı", f"{ek['karar']} ({ek['kaynak']}, {ek['tarih']})" + (f" Durum: {ek['durum']}." if ek.get("durum") else "")))
+    if s.get("aktivasyon"):
+        ak = s["aktivasyon"]
+        rows.append(("Aktivasyon", f"{ak['durum']}" + (f": son başarılı çekim {ak['son_basarili_cekim']}" if ak.get("son_basarili_cekim") else "")
+                     + f". Bağlayıcı: {ak['baglayici']}. Ortak anahtarlar: {', '.join(ak['ortak_anahtarlar'])}. {ak['not']}"))
     if s.get("erisim_durumu"):
         rows.append(("Erişim durumu", s["erisim_durumu"]))
     if s["not"]:

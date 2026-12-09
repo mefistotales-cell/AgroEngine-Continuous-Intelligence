@@ -1,0 +1,145 @@
+{
+  "note": "İklim katmanı (Aşama 2) yapılandırması: kaynaklar, değişkenler, birimler, tanımlar, editör kararları ve çekim durumu. Model ve yeniden analiz türevi veri ölçüm değildir; ayrı tutulur. Büyük veri depoda değil; tam günlük dosya depo dışındadır (docs/IKLIM_KATMANI.md). publish_enabled hiçbir yerde true olmaz.",
+  "checked": "2026-12-09",
+  "publish_enabled": false,
+  "yil_araligi": [
+    2015,
+    2025
+  ],
+  "il_sayisi": 81,
+  "kaynaklar": [
+    {
+      "id": "copernicus-agera5",
+      "durum": "cekildi",
+      "kok_turu": "model_yeniden_analiz_turevi",
+      "olcum_degil": true,
+      "ad": "Copernicus C3S AgERA5 (sis-agrometeorological-indicators), sürüm 2.0",
+      "erisim": "CDS API, resmî cdsapi istemcisi; anahtar CDSAPI_KEY ortam değişkeninden, hiçbir dosyaya yazılmaz",
+      "cozunurluk_derece": 0.1,
+      "lisans": "CC-BY",
+      "doi": "https://doi.org/10.24381/cds.6c68c9bb",
+      "editor_karari": "editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı",
+      "kaynak_sayfa": "https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators",
+      "istek_bicimi": "yıllık parça, tek değişken ve tek istatistik, Türkiye sınır kutusu [42.2, 25.5, 35.7, 45.0]; üç istatistik birden istenince 403 'cost limits exceeded' alındı",
+      "degiskenler": [
+        {
+          "sutun": "tmax_c",
+          "cds": "2m_temperature / 24_hour_maximum",
+          "birim": "°C (kaynak K)"
+        },
+        {
+          "sutun": "tmin_c",
+          "cds": "2m_temperature / 24_hour_minimum",
+          "birim": "°C (kaynak K)"
+        },
+        {
+          "sutun": "tmean_c",
+          "cds": "2m_temperature / 24_hour_mean",
+          "birim": "°C (kaynak K)"
+        },
+        {
+          "sutun": "yagis_mm",
+          "cds": "precipitation_flux",
+          "birim": "mm/gün"
+        },
+        {
+          "sutun": "radyasyon_mj_m2",
+          "cds": "solar_radiation_flux",
+          "birim": "MJ/m²/gün (kaynak J/m²/gün)"
+        },
+        {
+          "sutun": "nem12_yuzde",
+          "cds": "2m_relative_humidity / 12_00",
+          "birim": "% (yerel saat 12:00 değeri; günlük ortalama değildir)"
+        },
+        {
+          "sutun": "ruzgar_ms",
+          "cds": "10m_wind_speed / 24_hour_mean",
+          "birim": "m/s"
+        }
+      ]
+    },
+    {
+      "id": "nasa-power",
+      "durum": "editor_onayi_bekliyor",
+      "kok_turu": "model",
+      "olcum_degil": true,
+      "ad": "NASA POWER günlük API (AG topluluğu)",
+      "erisim": "REST API; robots.txt power.larc.nasa.gov için '/api/' yolunu yasaklıyor, yalnız '/api/pages/' serbest",
+      "cozunurluk_derece": 0.5,
+      "lisans": "doğrulanamadı: okunan sayfalarda açık lisans metni bulunmadı; atıf isteniyor",
+      "editor_karari": "yok",
+      "kaynak_sayfa": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "istek_bicimi": "il başına tek istek (0,5° ızgarada aynı hücreyi tekrar sormak engellenme nedeni olabilir, sayfa uyarısı)",
+      "degiskenler": [
+        {
+          "sutun": "T2M_MAX",
+          "cds": "",
+          "birim": "°C"
+        },
+        {
+          "sutun": "T2M_MIN",
+          "cds": "",
+          "birim": "°C"
+        },
+        {
+          "sutun": "T2M",
+          "cds": "",
+          "birim": "°C"
+        },
+        {
+          "sutun": "PRECTOTCORR",
+          "cds": "",
+          "birim": "mm/gün"
+        },
+        {
+          "sutun": "ALLSKY_SFC_SW_DWN",
+          "cds": "",
+          "birim": "kWh/m²/gün"
+        },
+        {
+          "sutun": "RH2M",
+          "cds": "",
+          "birim": "%"
+        },
+        {
+          "sutun": "WS2M",
+          "cds": "",
+          "birim": "m/s"
+        }
+      ]
+    }
+  ],
+  "turetilen": {
+    "don_gunu": "Tmin < 0 °C gün sayısı (ETCCDI FD)",
+    "yaz_gunu": "Tmax > 25 °C gün sayısı (ETCCDI SU)",
+    "tmax_ge35_gun": "Tmax ≥ 35 °C gün sayısı; sabit eşik, bilimsel tanım değil",
+    "gdd_taban10": "Σ max(0, (Tmax+Tmin)/2 − 10 °C); taban 10 °C sabit, ürüne özgü değil",
+    "tmean_ort_c": "yıllık günlük ortalama sıcaklık ortalaması",
+    "tmax_ort_c": "yıllık Tmax ortalaması",
+    "tmin_ort_c": "yıllık Tmin ortalaması",
+    "yagis_toplam_mm": "yıllık toplam yağış",
+    "radyasyon_ort_mj_m2": "yıllık ortalama güneş ışınımı",
+    "nem12_ort_yuzde": "12:00 bağıl nem ortalaması (günlük ortalama değildir)",
+    "ruzgar_ort_ms": "10 m rüzgâr hızı yıllık ortalaması",
+    "yagisli_gun_ge1mm": "günlük yağış ≥ 1 mm gün sayısı (ETCCDI R1mm)",
+    "en_uzun_kurak_dizi_gun": "ardışık yağış < 1 mm en uzun dizi (ETCCDI CDD; kuraklık göstergesi)",
+    "gunluk_yagis_maks_mm": "yılın en yüksek günlük yağışı (ETCCDI Rx1day)"
+  },
+  "urun_baglantisi": {
+    "kural": "il × yıl × ürün grubu aday eşleşmesi; korelasyon ya da neden iddiası yok",
+    "kaynak": "datasets/official/medas_il.csv.gz (TÜİK MEDAS), ürün grupları config/consistency_checks.json coverage.products"
+  },
+  "gosterge_sayisi": 14,
+  "kanit_rolu": {
+    "rol": "nedensellik_kaniti",
+    "g3_adayi": false,
+    "k1_sayilir": false,
+    "aciklama": "İklim verisi katı G3 adayı ya da ikinci kaynak (K1) değildir; G3 ile birlikte nedensellik kanıtı olarak kullanılır (ör. Malatya, nisan 2025, don günü sayısı). Editör düzeltmesi 2026-12-09 (t1244u).",
+    "kaynak_turleri": {
+      "istasyon_olcumu": "MGM istasyon ölçümü (bu dilimde yok)",
+      "model_yeniden_analiz_turevi": "NASA POWER, ERA5 ve AgERA5"
+    }
+  },
+  "kayit_kurali": "kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge); günlük satırlar ham dosyada kalır ve sayılmaz; türetilmiş sabit eşikli değerler (gdd_taban10, tmax_ge35_gun) kayıt sayılmaz"
+}
