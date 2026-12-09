@@ -55,37 +55,50 @@ def _supports(quote, group, stance):
     return stance == "destekler" and got["urun"] == "tam" and got["olcu"] == "tam"
 
 
-def _level_for(rows, group):
-    """Aynı adresteki alıntılar birlikte okunur. Bölge tam eşleşmeden G3 yazılmaz."""
-    if not rows:
-        return "G0", False
-    by_url = {}
+DATASET_ORIGIN = "tuik"  # grupların ölçüldüğü veri; aynı kökenli kaynak bağımsız teyit sayılmaz
+KANIT = {"K1": "bağımsız sayısal (aynı ölçü)", "K2": "olay/idari", "K3": "yeniden yayımlayan"}
+
+
+def _row_numeric_match(row, group):
+    """Kaynaklar birleştirilmez: yıl, ürün ve ölçü aynı alıntıda tam olmalı."""
+    got = match_quote(row["quote"], group)
+    return got["yil"] == "tam" and got["urun"] == "tam" and got["olcu"] == "tam" and row["stance"] == "destekler"
+
+
+def assess(rows, group):
+    """Katı G3 (talimat 9 Aralık 2026, madde 3, seçenek b).
+
+    G1: haber, olay/idari kanıt (K2) ya da ölçüyle tam eşleşmeyen alıntı.
+    G2: tek birincil kaynak; alıntı tek başına yıl+ürün+ölçü tam ve destekler (K1 ya da K3).
+    G3: aynı ölçünün en az iki **bağımsız** sayısal kanıtı (K1): farklı köken, verinin kendi kökeni değil,
+        öngörü değil, haber değil. K3 (yeniden yayımlayan) ve K2 bağımsızlık eklemez.
+    Neden-sonuç: yalnız `nedensellik` işaretli, ürünü anan ve çürütmeyen alıntı. Yoksa "kanıt yetersiz".
+    """
+    best, destek = ("G0" if not rows else "G1"), False
+    k1_origins, k2, causal = set(), [], []
     for row in rows:
-        by_url.setdefault(row["source_url"], []).append(row)
-    best, destek = "G0", False
-    strong_origins = set()
-    for url, bunch in by_url.items():
-        if any(row.get("news") for row in bunch):
-            candidate = "G1"
-        else:
-            year_tam = any(group["year"] in row["quote"] for row in bunch)
-            product_tam = any(match_quote(row["quote"], group)["urun"] == "tam" for row in bunch)
-            metric_tam = any(match_quote(row["quote"], group)["olcu"] == "tam" for row in bunch)
-            region_tam = any(match_quote(row["quote"], group)["bolge"] == "tam" for row in bunch)
-            destek_here = any(_supports(row["quote"], group, row["stance"]) for row in bunch)
-            primary = any(row.get("primary") and not row.get("news") for row in bunch)
-            if primary and year_tam and product_tam and metric_tam and destek_here:
-                candidate = "G2"
-                if region_tam:
-                    strong_origins.add(bunch[0]["origin_id"])
-            else:
-                candidate = "G1"
-            destek = destek or destek_here
-        if LEVEL[candidate] > LEVEL[best]:
-            best = candidate
-    if len(strong_origins) >= 2 and best == "G2":
+        cls = row.get("kanit_sinifi")
+        numeric = _row_numeric_match(row, group)
+        destek = destek or _supports(row["quote"], group, row["stance"])
+        if cls == "K2":
+            k2.append(row["id"])
+        if (row.get("nedensellik") and row["stance"] != "çürütür"
+                and match_quote(row["quote"], group)["urun"] == "tam"):
+            causal.append(row["id"])
+        if row.get("news") or cls == "K2" or not numeric or not row.get("primary"):
+            continue
+        best = "G2"
+        if cls == "K1" and not row.get("ongoru") and row["origin_id"] != DATASET_ORIGIN:
+            k1_origins.add(row["origin_id"])
+    if len(k1_origins) >= 2:
         best = "G3"
-    return best, destek
+    return {"level": best, "destek": destek, "k1": sorted(k1_origins), "k2": k2, "nedensellik": causal,
+            "g3": "G3" if best == "G3" else "kanıt yetersiz"}
+
+
+def _level_for(rows, group):
+    got = assess(rows, group)
+    return got["level"], got["destek"]
 
 
 def problems(data):
@@ -115,6 +128,10 @@ def problems(data):
             out.append(f"{ev.get('id')}: haber birincil sayılmaz")
         if ev.get("stance") not in {"destekler", "çürütür", "bağlam"}:
             out.append(f"{ev.get('id')}: duruş")
+        if ev.get("kanit_sinifi") not in KANIT:
+            out.append(f"{ev.get('id')}: kanıt sınıfı K1/K2/K3")
+        if not isinstance(ev.get("nedensellik"), bool):
+            out.append(f"{ev.get('id')}: nedensellik evet/hayır")
     batch = data.get("batch") or []
     if len(batch) != 10:
         out.append("ilk parti 10 grup")
@@ -146,8 +163,10 @@ def evaluate(data):
         hyps = []
         best = "G0"
         any_destek = False
+        all_rows = {}
         for link in links:
             rows = [by_id[eid] for eid in link.get("evidence_ids") or []]
+            all_rows.update({ev["id"]: ev for ev in rows})
             level, destek = _level_for(rows, group)
             any_destek = any_destek or (destek and level in {"G1", "G2", "G3", "G4"})
             if LEVEL[level] > LEVEL[best]:
@@ -158,7 +177,10 @@ def evaluate(data):
                          "subtype": link["subtype"], "confidence": level, "rows": rows, "destek": destek})
             for ev in rows:
                 evidence_rows.append((link["id"], ev, match_quote(ev["quote"], group)))
-        explained = best in {"G3", "G4"}
+        overall = assess(list(all_rows.values()), group)
+        if LEVEL[overall["level"]] > LEVEL[best]:
+            best = overall["level"]
+        explained = best in {"G3", "G4"} and bool(overall["nedensellik"])
         if explained:
             durum = "açıklandı"
         elif any_destek:
@@ -177,19 +199,24 @@ def evaluate(data):
             sentence = "Neden bilinmiyor."
         else:
             tail = "Açıklandı." if explained else "Açıklandı sayılmaz."
+            if not overall["nedensellik"]:
+                tail = "Neden-sonuç kanıtı yok: kanıt yetersiz."
             ongoru = ""
             for hyp in hyps:
                 for ev in hyp["rows"]:
                     if ev.get("ongoru") and _supports(ev["quote"], group, ev["stance"]):
                         ongoru = "Öngörü, gerçekleşen ölçüm değil. "
-            sentence = (f"{ongoru}Aday neden kaynaktan. Kaynak: {publisher}, {locator}: «{quote}» "
+            lead = "Aday neden kaynaktan." if overall["nedensellik"] else "Değişim kaynakta var."
+            sentence = (f"{ongoru}{lead} Kaynak: {publisher}, {locator}: «{quote}» "
                         f"(erişim {retrieved}). Güven: {best}. {tail}")
         for hyp in hyps:
             digest = "Veri/tanım değişikliği aday. Kanıt gerekli." if hyp["category"] == "veri_tanim" and not hyp["rows"] else sentence
             hypotheses.append({**{k: hyp[k] for k in ("id", "group_key", "category", "subtype", "confidence")},
                               "status": "aday" if hyp["category"] == "veri_tanim" or durum == "aday" else durum,
                               "digest": digest})
-        groups.append({"group_key": group["group_key"], "confidence": best, "durum": durum, "sentence": sentence})
+        groups.append({"group_key": group["group_key"], "confidence": best, "durum": durum, "sentence": sentence,
+                       "k1": overall["k1"], "k2": overall["k2"], "nedensellik": overall["nedensellik"],
+                       "g3": "G3" if best in {"G3", "G4"} else "kanıt yetersiz"})
     return {"groups": groups, "hypotheses": hypotheses, "evidence_rows": evidence_rows}
 
 
