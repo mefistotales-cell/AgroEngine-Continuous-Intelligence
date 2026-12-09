@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "2025 zirai don (Karar 10396) K2 aday kapsamı",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "publish_enabled", "counts_toward_numeric_target", "source", "event", "ek1", "ek2", "not_in_ek2", "cost_note"],
+  "properties": {
+    "note": {"type": "string", "minLength": 10},
+    "publish_enabled": {"const": false},
+    "counts_toward_numeric_target": {"const": false},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "bytes", "pages", "rg_date", "rg_number", "decision_number", "decision_date", "ek1_page", "ek2_page", "retrieved_at"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://www\\.resmigazete\\.gov\\.tr/"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "pages": {"type": "integer", "minimum": 1},
+        "rg_date": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "rg_number": {"type": "integer"},
+        "decision_number": {"type": "integer"},
+        "decision_date": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "ek1_page": {"type": "integer"},
+        "ek2_page": {"type": "integer"},
+        "retrieved_at": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "ek1_check": {"type": "string", "minLength": 10}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "damage_threshold_percent", "threshold_articles", "cost_period", "record_year", "level"],
+      "properties": {
+        "start": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "end": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "damage_threshold_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "threshold_articles": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "cost_period": {"type": "array", "items": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"}, "minItems": 2, "maxItems": 2},
+        "record_year": {"type": "string", "pattern": "^20\\d\\d$"},
+        "level": {"const": "il"}
+      }
+    },
+    "ek1": {"type": "array", "items": {"type": "string", "minLength": 2}, "minItems": 65, "maxItems": 65, "uniqueItems": true},
+    "ek2": {
+      "type": "array", "minItems": 16, "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["no", "product", "input_cost_tl_da", "medas_names"],
+        "properties": {
+          "no": {"type": "integer", "minimum": 1, "maximum": 16},
+          "product": {"type": "string", "minLength": 2},
+          "input_cost_tl_da": {"type": "number", "exclusiveMinimum": 0},
+          "medas_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "editor_choice_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        }
+      }
+    },
+    "not_in_ek2": {"type": "object", "additionalProperties": {"type": "string"}},
+    "cost_note": {"type": "string", "minLength": 10}
+  }
+}
