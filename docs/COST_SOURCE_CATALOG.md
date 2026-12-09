@@ -19,7 +19,7 @@ Editör kararı (8 Aralık 2026): Türkiye ekonomik veri bankasında önce resm�
 
 İl bazında ürün maliyetinin asıl resmî kaynağı, il müdürlüklerinin üreticilerle doldurduğu "Ürün Maliyet Çizelgesi"dir. Bir hakemli çalışma, Yozgat Merkez için 2023 çizelgelerini il müdürlüğünden temin ettiğini yazıyor. Bu çizelgelerin kamuya açık yayımlandığı doğrulanamadı. Bakanlık sistemi giriş istediği için ajan bu sisteme istek göndermez.
 
-Açık kaynaklarla 81 il kapsamına ulaşılamaz. Bu kaynak için editör ya da kurum yoluyla resmî bir talep gerekir: bilgi edinme başvurusu ya da Bakanlık iş birliği.
+Açık kaynaklarla 81 il kapsamına ulaşılamaz. Bu kaynak için editör ya da kurum yoluyla resmî bir talep gerekir: bilgi edinme başvurusu ya da Bakanlık iş birliği. Başvuru taslağı: `docs/BILGI_EDINME_MALIYET.md` (9 Aralık 2026; gönderme kararı editörde).
 
 ## Ara kaynaklar (resmî talep gelene kadar)
 
