@@ -47,7 +47,7 @@ Hayvancılık kaydı (tekil anahtar): 519
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 0 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 95.2 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 95.5 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.01 | 0.99 (2027-01-07) | — | yolunda |
