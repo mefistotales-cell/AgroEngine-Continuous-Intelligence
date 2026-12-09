@@ -1,0 +1,255 @@
+{
+ "kaynak": "NOAA NCEI GHCN-Daily, AWS Open Data (noaa-ghcn-pds, csv/by_station); editör paketi 9 Aralık 2026 (arşiv 9 Kasım 2026'ya kadar)",
+ "kaynak_sayfa": "https://registry.opendata.aws/noaa-ghcn/",
+ "lisans": "ABD kamu verisi; NOAA kullanım koşulları. WMO kaynaklı veriler için WMO Res. 40 koşulları: doğrulanmadı.",
+ "koken": "Türkiye istasyonlarının kökeni MGM (WMO ağı); MGM'den bağımsız kaynak değildir.",
+ "il_atamasi": "İstasyon koordinatı geoBoundaries TUR ADM1 (tam çözünürlük) sınırında; paketteki ad ve Highcharts sınırı ataması kullanılmadı (sınır dosyasının lisansı belirsiz).",
+ "donem": "2015–2025",
+ "kalite_bayragi_ayiklanan": {
+  "I": 174,
+  "O": 19
+ },
+ "istasyon": 59,
+ "tmax_verisi_olan_il": 54,
+ "gunluk_dosya": "noaa_ghcn_gunluk_2015_2025.csv.gz",
+ "gunluk_sha256": "e4108b658afa54d6a23d759db6c205c08b2e9129c52f2f48fb9eed870b804397",
+ "satir": 212101,
+ "dosyalar": [
+  {
+   "dosya": "TU000017040.csv",
+   "sha256": "edd52c354d2544fa20231a0dbcebc928c205b445b8faf847a6894fcdc68cce56"
+  },
+  {
+   "dosya": "TU000017062.csv",
+   "sha256": "2b3f78b994c9caaf470b19b722d7dfed794d7c38882b0749f473e82778b861b8"
+  },
+  {
+   "dosya": "TU000017074.csv",
+   "sha256": "470b33aa604ed01222da5dd90e585fdfd609d8fcff27cc6bd1c9ce978550ab09"
+  },
+  {
+   "dosya": "TU000017090.csv",
+   "sha256": "bd9e4de759743a2b1f57eff8775cd285acbe541162fef9ec31a55bad164ea631"
+  },
+  {
+   "dosya": "TU000017170.csv",
+   "sha256": "f44cc31fafa8b90a3efccf785331fa3aeed5e9484ee8a5f4d42051532547dde6"
+  },
+  {
+   "dosya": "TU000017240.csv",
+   "sha256": "1e874beb31786e9ed85255bf67fc20c6c8a5bff636025d4c8fb0a3b88a600baf"
+  },
+  {
+   "dosya": "TU000017375.csv",
+   "sha256": "1c8a349acf214256c16d4f1d499b429b4eda4887150b8fcd9034b060a70cf3bb"
+  },
+  {
+   "dosya": "TUM00017022.csv",
+   "sha256": "a3869ccca690e26f55b7ab809e19961881d423965ce14072e8f67b3db7074b4f"
+  },
+  {
+   "dosya": "TUM00017026.csv",
+   "sha256": "76172b83c7874a872c34fb30dbc654d19031ec03dc18e55cb5960679f7600af0"
+  },
+  {
+   "dosya": "TUM00017030.csv",
+   "sha256": "32db809351079065e20e7f4e3bef63bcbe4d952f46dd9ea97399c2c5e9a1e880"
+  },
+  {
+   "dosya": "TUM00017034.csv",
+   "sha256": "0a93f5b72edf9ce9f0fe745dceab4adbdab835d222057baefe6a79e70a96986c"
+  },
+  {
+   "dosya": "TUM00017045.csv",
+   "sha256": "d273fbf0b9d0a3d066bccce67c4b1e1398531d02af9f899953dc816dd99d26fb"
+  },
+  {
+   "dosya": "TUM00017050.csv",
+   "sha256": "7d69847710630f6c0e6c846778bb0dbfea91c322b56cd861d37430b7b8d3399a"
+  },
+  {
+   "dosya": "TUM00017056.csv",
+   "sha256": "a89a59a63015dba936c9ab652c62a6c6b66e6a65a5cee336263fe4c8bd5964c8"
+  },
+  {
+   "dosya": "TUM00017064.csv",
+   "sha256": "6b00c75762a4a594744dbef229d4050ee5108646c7083f15834eaea8a623eb99"
+  },
+  {
+   "dosya": "TUM00017069.csv",
+   "sha256": "b67efbaac6e82c78061e79ec97f7e6e65a3e30f85fd78756950208545708687a"
+  },
+  {
+   "dosya": "TUM00017070.csv",
+   "sha256": "76708f79e174906d1d72d2a13146b1bf5e33832aca37b90f4b4fea8dd28d496a"
+  },
+  {
+   "dosya": "TUM00017080.csv",
+   "sha256": "bffd247e34537cfb368fa52b63540f49f552a7a0e5d9117727a01ccf2d4d3965"
+  },
+  {
+   "dosya": "TUM00017084.csv",
+   "sha256": "27f02598c424a9d7f9815024bd951272b5146bb0933242cfe1ac6641d854c20a"
+  },
+  {
+   "dosya": "TUM00017086.csv",
+   "sha256": "8eb76564aadadc36c7084038d0f44b0b6454a3591eb1ecacecf099f885eccd78"
+  },
+  {
+   "dosya": "TUM00017088.csv",
+   "sha256": "3891ebbc61f4950c9b07b0572550caf9a441b2da2761f3cb86110dd979bf61f5"
+  },
+  {
+   "dosya": "TUM00017090.csv",
+   "sha256": "09b4fa26d73c7177e7607a0f6cf727c9d0d9d261d61ad8739efbf0edae8988d2"
+  },
+  {
+   "dosya": "TUM00017092.csv",
+   "sha256": "394b28e97e5bdde448340d02f6c0d71bbdbaba242bbb8eea1187c212f88c9813"
+  },
+  {
+   "dosya": "TUM00017096.csv",
+   "sha256": "93b08b34a2f8a1d7c0b1b23784aafb1763a1a91dd216c673933b936a8aceb249"
+  },
+  {
+   "dosya": "TUM00017098.csv",
+   "sha256": "0acf64ebd4dbc205a944afc49baa64b3fda7decea992fb859745283ffb63f782"
+  },
+  {
+   "dosya": "TUM00017099.csv",
+   "sha256": "453ad1e4e9f0357a25f2eb94ac4357e3edc268a7cb8adf0e9bab0eb4e4b5e67e"
+  },
+  {
+   "dosya": "TUM00017112.csv",
+   "sha256": "73b30577bb28af6d338fbc1210fc0686f55a33aaedd498f2666c517931649c15"
+  },
+  {
+   "dosya": "TUM00017116.csv",
+   "sha256": "03b8eb164f08eb68692fd5e7dace0c89cea373c72c7a25a6a6022832e614f729"
+  },
+  {
+   "dosya": "TUM00017130.csv",
+   "sha256": "795e6ba90eabc50e4506684e1e9ec6a97c0a87344110df0edc461f3d1f61d79b"
+  },
+  {
+   "dosya": "TUM00017140.csv",
+   "sha256": "6372f6f3e935f1932c7540e127e31e0ffffde91f0b247a5a3d5be3087ddd09d3"
+  },
+  {
+   "dosya": "TUM00017150.csv",
+   "sha256": "ea298daac1bdaf66cbe94e4414fd843a78d9555fef1568513204a9898a7daad8"
+  },
+  {
+   "dosya": "TUM00017155.csv",
+   "sha256": "d3e332192986143dab6f379d14deff786c3c700a86b2700d16ea000fc336e137"
+  },
+  {
+   "dosya": "TUM00017160.csv",
+   "sha256": "ae22243a03bb8d4a44afc1b8cf6d6f35660567dc556bc3a521e38da441afb3f2"
+  },
+  {
+   "dosya": "TUM00017188.csv",
+   "sha256": "2ceb7310b150256c86cff3a6e7d8bb6410a975e60d9c7ce60849c712a9aed6b4"
+  },
+  {
+   "dosya": "TUM00017190.csv",
+   "sha256": "9ca80ad4d61f8d9278dc7f870910e1dcab2092cd8f508a6f385e4844eaa3b240"
+  },
+  {
+   "dosya": "TUM00017193.csv",
+   "sha256": "dc05c3ddce1f8b6650d5db8f76dbddee2b98ab8ef3ec4e74b58f5604ccbbd29b"
+  },
+  {
+   "dosya": "TUM00017199.csv",
+   "sha256": "2a23ee9b931312b5530361cc69e02a9a4992ef443940e62a36c48536970b253b"
+  },
+  {
+   "dosya": "TUM00017202.csv",
+   "sha256": "5dc815a2daf514c57b396a0e4b6305c0b60028dd9c4a7426b1daa7bd95aeef03"
+  },
+  {
+   "dosya": "TUM00017203.csv",
+   "sha256": "f86f2c7c4aa7dfea6a20258fe31c595d89489f5e50966c1d9f9c4e410ee184b0"
+  },
+  {
+   "dosya": "TUM00017204.csv",
+   "sha256": "00988d7badde14ebf0b093a798e44d0a31ffb5efdd68f78ebefde432f4ddbfb3"
+  },
+  {
+   "dosya": "TUM00017210.csv",
+   "sha256": "9a2e9c569b2bfe71be37dfc0ffd89a0f28e1e3cc0f9dee26efb100722a455d16"
+  },
+  {
+   "dosya": "TUM00017220.csv",
+   "sha256": "588aad5543fab039f22f49c5b3087ab9d74b96f36a418360de2fb3873abb6cdc"
+  },
+  {
+   "dosya": "TUM00017234.csv",
+   "sha256": "6344c506754a94be5f16ee4c7a48cd72f7395bb88d25094f45e13be7811d1145"
+  },
+  {
+   "dosya": "TUM00017237.csv",
+   "sha256": "85cc9f060cedc0c4f800f6687ec8ea852e04377080f54c3c136311e1f91bb269"
+  },
+  {
+   "dosya": "TUM00017244.csv",
+   "sha256": "ab9a5acf052c78134e117698d87c02bd9258be7962e18c095250abf399cf72e0"
+  },
+  {
+   "dosya": "TUM00017250.csv",
+   "sha256": "5ca6e8d5f3da676428bee90dc9c1b4dc5108a1ec0c7641aff38f8c13b92ecca8"
+  },
+  {
+   "dosya": "TUM00017255.csv",
+   "sha256": "2309f82bfe5ddf28c919c55d3429f2b35e87683e0845cdb8ebdbc6a89f36f336"
+  },
+  {
+   "dosya": "TUM00017260.csv",
+   "sha256": "118504f4a352e78721987a36ee3775666523ed9e76e1ce864506e0048f510b47"
+  },
+  {
+   "dosya": "TUM00017265.csv",
+   "sha256": "7d5e2c47286826ae93e47695a4eecfd048dfb1060da4ad574ac624924e6532d1"
+  },
+  {
+   "dosya": "TUM00017270.csv",
+   "sha256": "39ad8cc4a77212157e0079bf958c12fcbf371883d1f153acee2388168e58cb94"
+  },
+  {
+   "dosya": "TUM00017280.csv",
+   "sha256": "7d2fbbc547613ee709ef58853d3baa9c5eb64d893c6a0b4276b1612f63f43ee5"
+  },
+  {
+   "dosya": "TUM00017282.csv",
+   "sha256": "bf224ada49afa7dc8fdc706b38391fcbd5ee1adc90bfb5d26b56aec446df677b"
+  },
+  {
+   "dosya": "TUM00017285.csv",
+   "sha256": "61e8c5c71e78fe4fc5f4c795d82d81baccc36a242734d7433b9c3a42d6dcf75f"
+  },
+  {
+   "dosya": "TUM00017292.csv",
+   "sha256": "d081183e19f322f1913e535ff8040a6241df9d98936e1c86afc40cfaa4ef8775"
+  },
+  {
+   "dosya": "TUM00017300.csv",
+   "sha256": "2d9d651a353c8fab2cb65d9fb1e8ae93951598a5be9ab3c83c57011d6e27adfb"
+  },
+  {
+   "dosya": "TUM00017340.csv",
+   "sha256": "ae657559e2e86ac76dcf76fdb004d1683a63b0bd9e48170ab4d3903860210090"
+  },
+  {
+   "dosya": "TUM00017370.csv",
+   "sha256": "e6c53635e433e5dfa8697537851adb0877b25f66b367ecfcd2be40e15dfc1e2d"
+  },
+  {
+   "dosya": "TUW00033207.csv",
+   "sha256": "6f3793590f37bbae735fec88ddd40f599c9958b686dc23455765e4fb794afe33"
+  },
+  {
+   "dosya": "TUW00033308.csv",
+   "sha256": "a9a4ad6ea69e96c88313ff4ff6a5965ef3850946cd18c31fed788725a4af646c"
+  }
+ ]
+}
