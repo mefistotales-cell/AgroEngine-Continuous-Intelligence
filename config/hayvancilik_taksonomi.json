@@ -1,0 +1,1741 @@
+{
+  "note": "Hayvancılık konu sınıflandırması. Sayı ve iddia içermez. Proje hedefi 500 konu, 300 kaynak ve 20 pilottur. Bu dosya birinci dilimin listesidir.",
+  "publish_enabled": false,
+  "hedefler": {
+    "konu": 500,
+    "nitelikli_kaynak": 300,
+    "pilot": 20
+  },
+  "sayim": {
+    "konu": 392,
+    "alan": 22,
+    "sorun": 19,
+    "pilot": 20
+  },
+  "alanlar": [
+    {
+      "id": "sut-sigirciligi",
+      "ad": "Süt sığırcılığı",
+      "alt": [
+        {
+          "id": "sut-sigirciligi-01",
+          "ad": "Irklar ve melezleme"
+        },
+        {
+          "id": "sut-sigirciligi-02",
+          "ad": "305 gün süt verimi"
+        },
+        {
+          "id": "sut-sigirciligi-03",
+          "ad": "Laktasyon eğrisi"
+        },
+        {
+          "id": "sut-sigirciligi-04",
+          "ad": "Süt yağı"
+        },
+        {
+          "id": "sut-sigirciligi-05",
+          "ad": "Süt proteini"
+        },
+        {
+          "id": "sut-sigirciligi-06",
+          "ad": "Somatik hücre"
+        },
+        {
+          "id": "sut-sigirciligi-07",
+          "ad": "Sağım aralığı"
+        },
+        {
+          "id": "sut-sigirciligi-08",
+          "ad": "Kuru dönem"
+        },
+        {
+          "id": "sut-sigirciligi-09",
+          "ad": "Geçiş dönemi"
+        },
+        {
+          "id": "sut-sigirciligi-10",
+          "ad": "Buzağılama aralığı"
+        },
+        {
+          "id": "sut-sigirciligi-11",
+          "ad": "Servis periyodu"
+        },
+        {
+          "id": "sut-sigirciligi-12",
+          "ad": "Sürü yenileme oranı"
+        },
+        {
+          "id": "sut-sigirciligi-13",
+          "ad": "Sağılan inek oranı"
+        },
+        {
+          "id": "sut-sigirciligi-14",
+          "ad": "İşletme ölçeği"
+        },
+        {
+          "id": "sut-sigirciligi-15",
+          "ad": "Çiğ süt soğutma"
+        },
+        {
+          "id": "sut-sigirciligi-16",
+          "ad": "Süt toplama"
+        },
+        {
+          "id": "sut-sigirciligi-17",
+          "ad": "Üretici örgütü"
+        },
+        {
+          "id": "sut-sigirciligi-18",
+          "ad": "Bölgesel verim farkı"
+        },
+        {
+          "id": "sut-sigirciligi-19",
+          "ad": "Laktasyon sayısı"
+        },
+        {
+          "id": "sut-sigirciligi-20",
+          "ad": "Süt yem paritesi"
+        },
+        {
+          "id": "sut-sigirciligi-21",
+          "ad": "Litre başı maliyet"
+        }
+      ]
+    },
+    {
+      "id": "buyukbas-besicilik",
+      "ad": "Büyükbaş besicilik",
+      "alt": [
+        {
+          "id": "buyukbas-besicilik-01",
+          "ad": "Besiye alış dönemi"
+        },
+        {
+          "id": "buyukbas-besicilik-02",
+          "ad": "Beside günlük canlı ağırlık artışı"
+        },
+        {
+          "id": "buyukbas-besicilik-03",
+          "ad": "Yemden yararlanma"
+        },
+        {
+          "id": "buyukbas-besicilik-04",
+          "ad": "Karkas randımanı"
+        },
+        {
+          "id": "buyukbas-besicilik-05",
+          "ad": "Karkas sınıfı"
+        },
+        {
+          "id": "buyukbas-besicilik-06",
+          "ad": "Besi süresi"
+        },
+        {
+          "id": "buyukbas-besicilik-07",
+          "ad": "Besi sonu ağırlığı"
+        },
+        {
+          "id": "buyukbas-besicilik-08",
+          "ad": "Beside ölüm"
+        },
+        {
+          "id": "buyukbas-besicilik-09",
+          "ad": "Beside hayvan sağlığı"
+        },
+        {
+          "id": "buyukbas-besicilik-10",
+          "ad": "Besi yemi"
+        },
+        {
+          "id": "buyukbas-besicilik-11",
+          "ad": "Kaba yem payı"
+        },
+        {
+          "id": "buyukbas-besicilik-12",
+          "ad": "Ahır besisi"
+        },
+        {
+          "id": "buyukbas-besicilik-13",
+          "ad": "Mera besisi"
+        },
+        {
+          "id": "buyukbas-besicilik-14",
+          "ad": "İthal besilik hayvan"
+        },
+        {
+          "id": "buyukbas-besicilik-15",
+          "ad": "Yerli besilik hayvan"
+        },
+        {
+          "id": "buyukbas-besicilik-16",
+          "ad": "Besi maliyeti"
+        },
+        {
+          "id": "buyukbas-besicilik-17",
+          "ad": "Besi kârlılığı"
+        },
+        {
+          "id": "buyukbas-besicilik-18",
+          "ad": "Kesimhane fire"
+        },
+        {
+          "id": "buyukbas-besicilik-19",
+          "ad": "Et kalite derecesi"
+        },
+        {
+          "id": "buyukbas-besicilik-20",
+          "ad": "Besi işletme ölçeği"
+        }
+      ]
+    },
+    {
+      "id": "koyun-keci",
+      "ad": "Koyun ve keçi",
+      "alt": [
+        {
+          "id": "koyun-keci-01",
+          "ad": "Koyun varlığı"
+        },
+        {
+          "id": "koyun-keci-02",
+          "ad": "Keçi varlığı"
+        },
+        {
+          "id": "koyun-keci-03",
+          "ad": "Kuzu verimi"
+        },
+        {
+          "id": "koyun-keci-04",
+          "ad": "Oğlak verimi"
+        },
+        {
+          "id": "koyun-keci-05",
+          "ad": "Sütçü koyun"
+        },
+        {
+          "id": "koyun-keci-06",
+          "ad": "Etçi koyun"
+        },
+        {
+          "id": "koyun-keci-07",
+          "ad": "Kıl keçi"
+        },
+        {
+          "id": "koyun-keci-08",
+          "ad": "Saanen ve melez"
+        },
+        {
+          "id": "koyun-keci-09",
+          "ad": "Koyun sütü"
+        },
+        {
+          "id": "koyun-keci-10",
+          "ad": "Keçi sütü"
+        },
+        {
+          "id": "koyun-keci-11",
+          "ad": "Yapağı"
+        },
+        {
+          "id": "koyun-keci-12",
+          "ad": "Tiftik"
+        },
+        {
+          "id": "koyun-keci-13",
+          "ad": "Mera koyunculuğu"
+        },
+        {
+          "id": "koyun-keci-14",
+          "ad": "Ağıl tipi"
+        },
+        {
+          "id": "koyun-keci-15",
+          "ad": "Kuzu besisi"
+        },
+        {
+          "id": "koyun-keci-16",
+          "ad": "Koç katımı"
+        },
+        {
+          "id": "koyun-keci-17",
+          "ad": "Koyun başına kuzu"
+        },
+        {
+          "id": "koyun-keci-18",
+          "ad": "Küçükbaş işletme ölçeği"
+        },
+        {
+          "id": "koyun-keci-19",
+          "ad": "Küçükbaş maliyet"
+        },
+        {
+          "id": "koyun-keci-20",
+          "ad": "Küçükbaş destek"
+        }
+      ]
+    },
+    {
+      "id": "manda",
+      "ad": "Manda",
+      "alt": [
+        {
+          "id": "manda-01",
+          "ad": "Manda varlığı"
+        },
+        {
+          "id": "manda-02",
+          "ad": "Manda sütü"
+        },
+        {
+          "id": "manda-03",
+          "ad": "Manda süt verimi"
+        },
+        {
+          "id": "manda-04",
+          "ad": "Manda eti"
+        },
+        {
+          "id": "manda-05",
+          "ad": "Manda yağı"
+        },
+        {
+          "id": "manda-06",
+          "ad": "Manda laktasyonu"
+        },
+        {
+          "id": "manda-07",
+          "ad": "Manda barınağı"
+        },
+        {
+          "id": "manda-08",
+          "ad": "Manda mera"
+        },
+        {
+          "id": "manda-09",
+          "ad": "Manda işletme sayısı"
+        },
+        {
+          "id": "manda-10",
+          "ad": "Manda buzağı kaybı"
+        },
+        {
+          "id": "manda-11",
+          "ad": "Manda ıslahı"
+        },
+        {
+          "id": "manda-12",
+          "ad": "Manda bölgesel dağılım"
+        }
+      ]
+    },
+    {
+      "id": "kanatli",
+      "ad": "Kanatlı",
+      "alt": [
+        {
+          "id": "kanatli-01",
+          "ad": "Etlik piliç"
+        },
+        {
+          "id": "kanatli-02",
+          "ad": "Yumurtacı tavuk"
+        },
+        {
+          "id": "kanatli-03",
+          "ad": "Hindi"
+        },
+        {
+          "id": "kanatli-04",
+          "ad": "Ördek ve kaz"
+        },
+        {
+          "id": "kanatli-05",
+          "ad": "Yumurta verimi"
+        },
+        {
+          "id": "kanatli-06",
+          "ad": "Yemden yararlanma"
+        },
+        {
+          "id": "kanatli-07",
+          "ad": "Kesim ağırlığı"
+        },
+        {
+          "id": "kanatli-08",
+          "ad": "Kuluçka randımanı"
+        },
+        {
+          "id": "kanatli-09",
+          "ad": "Civciv kalitesi"
+        },
+        {
+          "id": "kanatli-10",
+          "ad": "Kümes yoğunluğu"
+        },
+        {
+          "id": "kanatli-11",
+          "ad": "Aydınlatma programı"
+        },
+        {
+          "id": "kanatli-12",
+          "ad": "Altlık"
+        },
+        {
+          "id": "kanatli-13",
+          "ad": "Kanatlı işletme ölçeği"
+        },
+        {
+          "id": "kanatli-14",
+          "ad": "Kanatlı maliyet"
+        },
+        {
+          "id": "kanatli-15",
+          "ad": "Kanatlı ihracat"
+        },
+        {
+          "id": "kanatli-16",
+          "ad": "Salmonella izleme"
+        },
+        {
+          "id": "kanatli-17",
+          "ad": "Kanatlı refahı"
+        },
+        {
+          "id": "kanatli-18",
+          "ad": "Beyaz et fiyatı"
+        }
+      ]
+    },
+    {
+      "id": "aricilik",
+      "ad": "Arıcılık",
+      "alt": [
+        {
+          "id": "aricilik-01",
+          "ad": "Kovan sayısı"
+        },
+        {
+          "id": "aricilik-02",
+          "ad": "Bal verimi"
+        },
+        {
+          "id": "aricilik-03",
+          "ad": "Balmumu"
+        },
+        {
+          "id": "aricilik-04",
+          "ad": "Gezginci arıcılık"
+        },
+        {
+          "id": "aricilik-05",
+          "ad": "Sabit arıcılık"
+        },
+        {
+          "id": "aricilik-06",
+          "ad": "Arı ırkları"
+        },
+        {
+          "id": "aricilik-07",
+          "ad": "Koloni kaybı"
+        },
+        {
+          "id": "aricilik-08",
+          "ad": "Kışlama"
+        },
+        {
+          "id": "aricilik-09",
+          "ad": "Flora ve nektar"
+        },
+        {
+          "id": "aricilik-10",
+          "ad": "Bal kalıntı"
+        },
+        {
+          "id": "aricilik-11",
+          "ad": "Arı ürünleri"
+        },
+        {
+          "id": "aricilik-12",
+          "ad": "Arıcılık maliyeti"
+        },
+        {
+          "id": "aricilik-13",
+          "ad": "İl bazında bal"
+        },
+        {
+          "id": "aricilik-14",
+          "ad": "Arı sağlığı"
+        },
+        {
+          "id": "aricilik-15",
+          "ad": "Oğul"
+        },
+        {
+          "id": "aricilik-16",
+          "ad": "Ana arı"
+        }
+      ]
+    },
+    {
+      "id": "su-urunleri",
+      "ad": "Su ürünleri",
+      "alt": [
+        {
+          "id": "su-urunleri-01",
+          "ad": "Avcılık"
+        },
+        {
+          "id": "su-urunleri-02",
+          "ad": "Yetiştiricilik"
+        },
+        {
+          "id": "su-urunleri-03",
+          "ad": "Alabalık"
+        },
+        {
+          "id": "su-urunleri-04",
+          "ad": "Levrek ve çipura"
+        },
+        {
+          "id": "su-urunleri-05",
+          "ad": "İç su"
+        },
+        {
+          "id": "su-urunleri-06",
+          "ad": "Deniz"
+        },
+        {
+          "id": "su-urunleri-07",
+          "ad": "Yem ve FCR"
+        },
+        {
+          "id": "su-urunleri-08",
+          "ad": "Kafes"
+        },
+        {
+          "id": "su-urunleri-09",
+          "ad": "Kuluçkahane"
+        },
+        {
+          "id": "su-urunleri-10",
+          "ad": "Su ürünleri ihracatı"
+        },
+        {
+          "id": "su-urunleri-11",
+          "ad": "Su sıcaklığı"
+        },
+        {
+          "id": "su-urunleri-12",
+          "ad": "Hastalık"
+        },
+        {
+          "id": "su-urunleri-13",
+          "ad": "İşletme kapasitesi"
+        },
+        {
+          "id": "su-urunleri-14",
+          "ad": "Yavru balık"
+        },
+        {
+          "id": "su-urunleri-15",
+          "ad": "Su ürünleri maliyeti"
+        },
+        {
+          "id": "su-urunleri-16",
+          "ad": "İşleme ve soğuk zincir"
+        }
+      ]
+    },
+    {
+      "id": "besleme-yem",
+      "ad": "Hayvan besleme ve yem",
+      "alt": [
+        {
+          "id": "besleme-yem-01",
+          "ad": "Karma yem üretimi"
+        },
+        {
+          "id": "besleme-yem-02",
+          "ad": "Süt yemi"
+        },
+        {
+          "id": "besleme-yem-03",
+          "ad": "Besi yemi"
+        },
+        {
+          "id": "besleme-yem-04",
+          "ad": "Etlik piliç yemi"
+        },
+        {
+          "id": "besleme-yem-05",
+          "ad": "Yumurta yemi"
+        },
+        {
+          "id": "besleme-yem-06",
+          "ad": "Kaba yem"
+        },
+        {
+          "id": "besleme-yem-07",
+          "ad": "Mısır silajı"
+        },
+        {
+          "id": "besleme-yem-08",
+          "ad": "Yonca"
+        },
+        {
+          "id": "besleme-yem-09",
+          "ad": "Saman"
+        },
+        {
+          "id": "besleme-yem-10",
+          "ad": "Yem hammaddesi ithalatı"
+        },
+        {
+          "id": "besleme-yem-11",
+          "ad": "Soya"
+        },
+        {
+          "id": "besleme-yem-12",
+          "ad": "Arpa ve mısır"
+        },
+        {
+          "id": "besleme-yem-13",
+          "ad": "Yem fiyatı"
+        },
+        {
+          "id": "besleme-yem-14",
+          "ad": "Kuru madde"
+        },
+        {
+          "id": "besleme-yem-15",
+          "ad": "Enerji"
+        },
+        {
+          "id": "besleme-yem-16",
+          "ad": "Protein"
+        },
+        {
+          "id": "besleme-yem-17",
+          "ad": "Yem katkıları"
+        },
+        {
+          "id": "besleme-yem-18",
+          "ad": "Rasyon maliyeti"
+        },
+        {
+          "id": "besleme-yem-19",
+          "ad": "Yem fabrikası kapasitesi"
+        },
+        {
+          "id": "besleme-yem-20",
+          "ad": "Kalıntı ve analiz"
+        }
+      ]
+    },
+    {
+      "id": "hastalik",
+      "ad": "Hastalıklar ve koruyucu sağlık",
+      "alt": [
+        {
+          "id": "hastalik-01",
+          "ad": "Şap"
+        },
+        {
+          "id": "hastalik-02",
+          "ad": "Brusella"
+        },
+        {
+          "id": "hastalik-03",
+          "ad": "Tüberküloz"
+        },
+        {
+          "id": "hastalik-04",
+          "ad": "Lumpy skin"
+        },
+        {
+          "id": "hastalik-05",
+          "ad": "Mastitis"
+        },
+        {
+          "id": "hastalik-06",
+          "ad": "Buzağı ishali"
+        },
+        {
+          "id": "hastalik-07",
+          "ad": "Kuzu ishali"
+        },
+        {
+          "id": "hastalik-08",
+          "ad": "Arı hastalıkları"
+        },
+        {
+          "id": "hastalik-09",
+          "ad": "Kanatlı influenza"
+        },
+        {
+          "id": "hastalik-10",
+          "ad": "Aşı takvimi"
+        },
+        {
+          "id": "hastalik-11",
+          "ad": "Karantina"
+        },
+        {
+          "id": "hastalik-12",
+          "ad": "İlaç kalıntısı"
+        },
+        {
+          "id": "hastalik-13",
+          "ad": "Veteriner hizmet"
+        },
+        {
+          "id": "hastalik-14",
+          "ad": "Hastalık maliyeti"
+        },
+        {
+          "id": "hastalik-15",
+          "ad": "Sürveyans"
+        },
+        {
+          "id": "hastalik-16",
+          "ad": "Biyogüvenlik"
+        },
+        {
+          "id": "hastalik-17",
+          "ad": "Zoonoz"
+        },
+        {
+          "id": "hastalik-18",
+          "ad": "Antibiyotik kullanımı"
+        }
+      ]
+    },
+    {
+      "id": "genetik",
+      "ad": "Genetik ve ıslah",
+      "alt": [
+        {
+          "id": "genetik-01",
+          "ad": "Damızlık değer"
+        },
+        {
+          "id": "genetik-02",
+          "ad": "Suni tohumlama"
+        },
+        {
+          "id": "genetik-03",
+          "ad": "Embriyo transferi"
+        },
+        {
+          "id": "genetik-04",
+          "ad": "Soy kütüğü"
+        },
+        {
+          "id": "genetik-05",
+          "ad": "Progeny test"
+        },
+        {
+          "id": "genetik-06",
+          "ad": "Genomik seçim"
+        },
+        {
+          "id": "genetik-07",
+          "ad": "Yerli ırk koruma"
+        },
+        {
+          "id": "genetik-08",
+          "ad": "İthal sperma"
+        },
+        {
+          "id": "genetik-09",
+          "ad": "Damızlık fiyatı"
+        },
+        {
+          "id": "genetik-10",
+          "ad": "Islah programı"
+        },
+        {
+          "id": "genetik-11",
+          "ad": "Akrabalı yetiştirme"
+        },
+        {
+          "id": "genetik-12",
+          "ad": "Döl kontrolü"
+        },
+        {
+          "id": "genetik-13",
+          "ad": "Boğa kataloğu"
+        },
+        {
+          "id": "genetik-14",
+          "ad": "Damızlık işletme"
+        }
+      ]
+    },
+    {
+      "id": "ureme",
+      "ad": "Üreme ve döl verimi",
+      "alt": [
+        {
+          "id": "ureme-01",
+          "ad": "İlk buzağılama yaşı"
+        },
+        {
+          "id": "ureme-02",
+          "ad": "Gebelik oranı"
+        },
+        {
+          "id": "ureme-03",
+          "ad": "Tohumlama sayısı"
+        },
+        {
+          "id": "ureme-04",
+          "ad": "Doğum aralığı"
+        },
+        {
+          "id": "ureme-05",
+          "ad": "Kızgınlık"
+        },
+        {
+          "id": "ureme-06",
+          "ad": "Döl tutmama"
+        },
+        {
+          "id": "ureme-07",
+          "ad": "İkizlik"
+        },
+        {
+          "id": "ureme-08",
+          "ad": "Mevsimsel üreme"
+        },
+        {
+          "id": "ureme-09",
+          "ad": "Koç etkisi"
+        },
+        {
+          "id": "ureme-10",
+          "ad": "Senkronizasyon"
+        },
+        {
+          "id": "ureme-11",
+          "ad": "Abort"
+        },
+        {
+          "id": "ureme-12",
+          "ad": "Güç doğum"
+        },
+        {
+          "id": "ureme-13",
+          "ad": "Döl verim kaydı"
+        },
+        {
+          "id": "ureme-14",
+          "ad": "Üreme maliyeti"
+        }
+      ]
+    },
+    {
+      "id": "yavru",
+      "ad": "Yavru yetiştiriciliği",
+      "alt": [
+        {
+          "id": "yavru-01",
+          "ad": "Kolostrum"
+        },
+        {
+          "id": "yavru-02",
+          "ad": "Buzağı ölüm"
+        },
+        {
+          "id": "yavru-03",
+          "ad": "Kuzu ölüm"
+        },
+        {
+          "id": "yavru-04",
+          "ad": "Civciv ölüm"
+        },
+        {
+          "id": "yavru-05",
+          "ad": "Buzağı besleme"
+        },
+        {
+          "id": "yavru-06",
+          "ad": "Sütten kesim"
+        },
+        {
+          "id": "yavru-07",
+          "ad": "Yavru barınağı"
+        },
+        {
+          "id": "yavru-08",
+          "ad": "Büyüme hızı"
+        },
+        {
+          "id": "yavru-09",
+          "ad": "İshal"
+        },
+        {
+          "id": "yavru-10",
+          "ad": "Göbek bakımı"
+        },
+        {
+          "id": "yavru-11",
+          "ad": "Yavru maliyeti"
+        },
+        {
+          "id": "yavru-12",
+          "ad": "İkame düve"
+        },
+        {
+          "id": "yavru-13",
+          "ad": "Beside yavru fire"
+        },
+        {
+          "id": "yavru-14",
+          "ad": "Kuluçka çıkışı"
+        }
+      ]
+    },
+    {
+      "id": "refah",
+      "ad": "Hayvan refahı",
+      "alt": [
+        {
+          "id": "refah-01",
+          "ad": "Bağlı durak"
+        },
+        {
+          "id": "refah-02",
+          "ad": "Serbest durak"
+        },
+        {
+          "id": "refah-03",
+          "ad": "Yatma süresi"
+        },
+        {
+          "id": "refah-04",
+          "ad": "Yürüyüş"
+        },
+        {
+          "id": "refah-05",
+          "ad": "Topallık"
+        },
+        {
+          "id": "refah-06",
+          "ad": "Kuyruk kesimi"
+        },
+        {
+          "id": "refah-07",
+          "ad": "Gaga kesimi"
+        },
+        {
+          "id": "refah-08",
+          "ad": "Boynuz köreltme"
+        },
+        {
+          "id": "refah-09",
+          "ad": "Taşıma"
+        },
+        {
+          "id": "refah-10",
+          "ad": "Kesim öncesi"
+        },
+        {
+          "id": "refah-11",
+          "ad": "Sıcaklık stresi"
+        },
+        {
+          "id": "refah-12",
+          "ad": "Yoğunluk"
+        },
+        {
+          "id": "refah-13",
+          "ad": "Zenginleştirme"
+        },
+        {
+          "id": "refah-14",
+          "ad": "Refah denetimi"
+        },
+        {
+          "id": "refah-15",
+          "ad": "Refah maliyeti"
+        }
+      ]
+    },
+    {
+      "id": "barinak",
+      "ad": "Ahır ve barınak",
+      "alt": [
+        {
+          "id": "barinak-01",
+          "ad": "Ahır tipi"
+        },
+        {
+          "id": "barinak-02",
+          "ad": "Havalandırma"
+        },
+        {
+          "id": "barinak-03",
+          "ad": "Sağımhane"
+        },
+        {
+          "id": "barinak-04",
+          "ad": "Gübre sıyırıcı"
+        },
+        {
+          "id": "barinak-05",
+          "ad": "Yataklık"
+        },
+        {
+          "id": "barinak-06",
+          "ad": "Sululuk"
+        },
+        {
+          "id": "barinak-07",
+          "ad": "Yemlik"
+        },
+        {
+          "id": "barinak-08",
+          "ad": "Aydınlatma"
+        },
+        {
+          "id": "barinak-09",
+          "ad": "Isı yalıtımı"
+        },
+        {
+          "id": "barinak-10",
+          "ad": "Sağım çukuru"
+        },
+        {
+          "id": "barinak-11",
+          "ad": "Buzağı kulübesi"
+        },
+        {
+          "id": "barinak-12",
+          "ad": "Ağıl"
+        },
+        {
+          "id": "barinak-13",
+          "ad": "Kümes"
+        },
+        {
+          "id": "barinak-14",
+          "ad": "Yatırım bedeli"
+        },
+        {
+          "id": "barinak-15",
+          "ad": "Bakım gideri"
+        }
+      ]
+    },
+    {
+      "id": "mera",
+      "ad": "Mera yönetimi",
+      "alt": [
+        {
+          "id": "mera-01",
+          "ad": "Mera alanı"
+        },
+        {
+          "id": "mera-02",
+          "ad": "Ot verimi"
+        },
+        {
+          "id": "mera-03",
+          "ad": "Hayvan baskısı"
+        },
+        {
+          "id": "mera-04",
+          "ad": "Mera ıslahı"
+        },
+        {
+          "id": "mera-05",
+          "ad": "Mera kirası"
+        },
+        {
+          "id": "mera-06",
+          "ad": "Otlatma mevsimi"
+        },
+        {
+          "id": "mera-07",
+          "ad": "Su noktası"
+        },
+        {
+          "id": "mera-08",
+          "ad": "Çalılaşma"
+        },
+        {
+          "id": "mera-09",
+          "ad": "Mera vasfı"
+        },
+        {
+          "id": "mera-10",
+          "ad": "Köy merası"
+        },
+        {
+          "id": "mera-11",
+          "ad": "Mera kanunu uygulaması"
+        },
+        {
+          "id": "mera-12",
+          "ad": "Kaba yem açığı"
+        },
+        {
+          "id": "mera-13",
+          "ad": "Mera kapasitesi"
+        },
+        {
+          "id": "mera-14",
+          "ad": "Otlatma planı"
+        }
+      ]
+    },
+    {
+      "id": "ekonomi",
+      "ad": "Ekonomi",
+      "alt": [
+        {
+          "id": "ekonomi-01",
+          "ad": "Çiğ süt fiyatı"
+        },
+        {
+          "id": "ekonomi-02",
+          "ad": "Yem fiyatı"
+        },
+        {
+          "id": "ekonomi-03",
+          "ad": "Süt yem paritesi"
+        },
+        {
+          "id": "ekonomi-04",
+          "ad": "Litre maliyeti"
+        },
+        {
+          "id": "ekonomi-05",
+          "ad": "Besi maliyeti"
+        },
+        {
+          "id": "ekonomi-06",
+          "ad": "Et fiyatı"
+        },
+        {
+          "id": "ekonomi-07",
+          "ad": "Yumurta fiyatı"
+        },
+        {
+          "id": "ekonomi-08",
+          "ad": "Bal fiyatı"
+        },
+        {
+          "id": "ekonomi-09",
+          "ad": "Çiftçi satış fiyatı"
+        },
+        {
+          "id": "ekonomi-10",
+          "ad": "Tüketici fiyatı"
+        },
+        {
+          "id": "ekonomi-11",
+          "ad": "Fiyat makası"
+        },
+        {
+          "id": "ekonomi-12",
+          "ad": "İşletme geliri"
+        },
+        {
+          "id": "ekonomi-13",
+          "ad": "Borç ve faiz"
+        },
+        {
+          "id": "ekonomi-14",
+          "ad": "Nakit akışı"
+        },
+        {
+          "id": "ekonomi-15",
+          "ad": "Ölçek ekonomisi"
+        },
+        {
+          "id": "ekonomi-16",
+          "ad": "İthalat bağımlılığı"
+        }
+      ]
+    },
+    {
+      "id": "teknoloji",
+      "ad": "Teknolojiler",
+      "alt": [
+        {
+          "id": "teknoloji-01",
+          "ad": "Robotik sağım"
+        },
+        {
+          "id": "teknoloji-02",
+          "ad": "Sürü yönetim yazılımı"
+        },
+        {
+          "id": "teknoloji-03",
+          "ad": "Aktivite ölçer"
+        },
+        {
+          "id": "teknoloji-04",
+          "ad": "Süt ölçer"
+        },
+        {
+          "id": "teknoloji-05",
+          "ad": "Isı dedektörü"
+        },
+        {
+          "id": "teknoloji-06",
+          "ad": "Hassas besleme"
+        },
+        {
+          "id": "teknoloji-07",
+          "ad": "Otomatik buzağı emzirme"
+        },
+        {
+          "id": "teknoloji-08",
+          "ad": "Biyogaz"
+        },
+        {
+          "id": "teknoloji-09",
+          "ad": "Güneş enerjisi"
+        },
+        {
+          "id": "teknoloji-10",
+          "ad": "Soğuk zincir sensörü"
+        },
+        {
+          "id": "teknoloji-11",
+          "ad": "Yapay zekâ uyarı"
+        },
+        {
+          "id": "teknoloji-12",
+          "ad": "Yatırım bedeli"
+        },
+        {
+          "id": "teknoloji-13",
+          "ad": "İşletme gideri"
+        },
+        {
+          "id": "teknoloji-14",
+          "ad": "Türkiye'de uygulanabilirlik"
+        },
+        {
+          "id": "teknoloji-15",
+          "ad": "Kanıt düzeyi"
+        }
+      ]
+    },
+    {
+      "id": "isleme",
+      "ad": "Hayvansal ürün işleme",
+      "alt": [
+        {
+          "id": "isleme-01",
+          "ad": "Çiğ süt işleme"
+        },
+        {
+          "id": "isleme-02",
+          "ad": "İçme sütü"
+        },
+        {
+          "id": "isleme-03",
+          "ad": "Peynir"
+        },
+        {
+          "id": "isleme-04",
+          "ad": "Yoğurt"
+        },
+        {
+          "id": "isleme-05",
+          "ad": "Tereyağı"
+        },
+        {
+          "id": "isleme-06",
+          "ad": "Süt tozu"
+        },
+        {
+          "id": "isleme-07",
+          "ad": "Karkas parçalama"
+        },
+        {
+          "id": "isleme-08",
+          "ad": "Et ürünleri"
+        },
+        {
+          "id": "isleme-09",
+          "ad": "Yumurta tasnif"
+        },
+        {
+          "id": "isleme-10",
+          "ad": "Bal paketleme"
+        },
+        {
+          "id": "isleme-11",
+          "ad": "Su ürünü fileto"
+        },
+        {
+          "id": "isleme-12",
+          "ad": "Fire"
+        },
+        {
+          "id": "isleme-13",
+          "ad": "Kapasite kullanım"
+        },
+        {
+          "id": "isleme-14",
+          "ad": "İşleme maliyeti"
+        },
+        {
+          "id": "isleme-15",
+          "ad": "Kalite standardı"
+        }
+      ]
+    },
+    {
+      "id": "pazar",
+      "ad": "Pazarlama ve kooperatif",
+      "alt": [
+        {
+          "id": "pazar-01",
+          "ad": "Süt kooperatifi"
+        },
+        {
+          "id": "pazar-02",
+          "ad": "Et kooperatifi"
+        },
+        {
+          "id": "pazar-03",
+          "ad": "Sözleşmeli üretim"
+        },
+        {
+          "id": "pazar-04",
+          "ad": "Aracı payı"
+        },
+        {
+          "id": "pazar-05",
+          "ad": "Market zinciri"
+        },
+        {
+          "id": "pazar-06",
+          "ad": "Hal ve borsa"
+        },
+        {
+          "id": "pazar-07",
+          "ad": "İhracat"
+        },
+        {
+          "id": "pazar-08",
+          "ad": "Marka"
+        },
+        {
+          "id": "pazar-09",
+          "ad": "Katma değer"
+        },
+        {
+          "id": "pazar-10",
+          "ad": "Pazarlık gücü"
+        },
+        {
+          "id": "pazar-11",
+          "ad": "Ortak satış"
+        },
+        {
+          "id": "pazar-12",
+          "ad": "Soğuk depo"
+        },
+        {
+          "id": "pazar-13",
+          "ad": "Fiyat açıklama"
+        },
+        {
+          "id": "pazar-14",
+          "ad": "Kooperatif maliyeti"
+        },
+        {
+          "id": "pazar-15",
+          "ad": "Üretici örgütü payı"
+        }
+      ]
+    },
+    {
+      "id": "destek",
+      "ad": "Destekler",
+      "alt": [
+        {
+          "id": "destek-01",
+          "ad": "Çiğ süt desteği"
+        },
+        {
+          "id": "destek-02",
+          "ad": "Buzağı desteği"
+        },
+        {
+          "id": "destek-03",
+          "ad": "Anaç koyun keçi"
+        },
+        {
+          "id": "destek-04",
+          "ad": "Besilik hayvan"
+        },
+        {
+          "id": "destek-05",
+          "ad": "Yem bitkisi"
+        },
+        {
+          "id": "destek-06",
+          "ad": "Hastalıktan ari işletme"
+        },
+        {
+          "id": "destek-07",
+          "ad": "İyi tarım"
+        },
+        {
+          "id": "destek-08",
+          "ad": "Kırsal kalkınma hibesi"
+        },
+        {
+          "id": "destek-09",
+          "ad": "Faiz indirimli kredi"
+        },
+        {
+          "id": "destek-10",
+          "ad": "Destek birim fiyatı"
+        },
+        {
+          "id": "destek-11",
+          "ad": "Destek başvurusu"
+        },
+        {
+          "id": "destek-12",
+          "ad": "Destek etkinliği"
+        },
+        {
+          "id": "destek-13",
+          "ad": "Bütçe"
+        },
+        {
+          "id": "destek-14",
+          "ad": "Ödeme takvimi"
+        },
+        {
+          "id": "destek-15",
+          "ad": "Şartlılık"
+        }
+      ]
+    },
+    {
+      "id": "atik",
+      "ad": "Hayvansal atıklar",
+      "alt": [
+        {
+          "id": "atik-01",
+          "ad": "Gübre miktarı"
+        },
+        {
+          "id": "atik-02",
+          "ad": "Katı gübre"
+        },
+        {
+          "id": "atik-03",
+          "ad": "Sıvı gübre"
+        },
+        {
+          "id": "atik-04",
+          "ad": "Kompost"
+        },
+        {
+          "id": "atik-05",
+          "ad": "Biyogaz"
+        },
+        {
+          "id": "atik-06",
+          "ad": "Azot"
+        },
+        {
+          "id": "atik-07",
+          "ad": "Fosfor"
+        },
+        {
+          "id": "atik-08",
+          "ad": "Koku"
+        },
+        {
+          "id": "atik-09",
+          "ad": "Depolama"
+        },
+        {
+          "id": "atik-10",
+          "ad": "Araziye uygulama"
+        },
+        {
+          "id": "atik-11",
+          "ad": "Gübre değeri"
+        },
+        {
+          "id": "atik-12",
+          "ad": "Atık maliyeti"
+        },
+        {
+          "id": "atik-13",
+          "ad": "Emisyon"
+        },
+        {
+          "id": "atik-14",
+          "ad": "Su kirliliği"
+        },
+        {
+          "id": "atik-15",
+          "ad": "Yasal depolama"
+        }
+      ]
+    },
+    {
+      "id": "iklim",
+      "ad": "İklimin etkileri",
+      "alt": [
+        {
+          "id": "iklim-01",
+          "ad": "Sıcaklık nem indeksi"
+        },
+        {
+          "id": "iklim-02",
+          "ad": "Süt veriminde düşüş"
+        },
+        {
+          "id": "iklim-03",
+          "ad": "Yem tüketimi"
+        },
+        {
+          "id": "iklim-04",
+          "ad": "Su tüketimi"
+        },
+        {
+          "id": "iklim-05",
+          "ad": "Mera kuraklığı"
+        },
+        {
+          "id": "iklim-06",
+          "ad": "Yem bitkisi verimi"
+        },
+        {
+          "id": "iklim-07",
+          "ad": "Hastalık baskısı"
+        },
+        {
+          "id": "iklim-08",
+          "ad": "Soğuk stresi"
+        },
+        {
+          "id": "iklim-09",
+          "ad": "Barınak soğutma"
+        },
+        {
+          "id": "iklim-10",
+          "ad": "Enerji gideri"
+        },
+        {
+          "id": "iklim-11",
+          "ad": "İklim modeli"
+        },
+        {
+          "id": "iklim-12",
+          "ad": "Ölçüm ve model ayrımı"
+        },
+        {
+          "id": "iklim-13",
+          "ad": "Bölgesel risk"
+        },
+        {
+          "id": "iklim-14",
+          "ad": "Sigorta"
+        },
+        {
+          "id": "iklim-15",
+          "ad": "Uyum maliyeti"
+        }
+      ]
+    }
+  ],
+  "sorunlar": [
+    {
+      "id": "yem-maliyeti",
+      "ad": "Yem maliyeti"
+    },
+    {
+      "id": "sut-karlilik",
+      "ad": "Süt işletmesi kârlılığı"
+    },
+    {
+      "id": "kirmizi-et-fiyat",
+      "ad": "Kırmızı et fiyatı"
+    },
+    {
+      "id": "sigir-ithalat",
+      "ad": "Besilik ve damızlık sığır ithalatı"
+    },
+    {
+      "id": "hammadde-ithalat",
+      "ad": "Yem hammaddesi ithalatı"
+    },
+    {
+      "id": "dusuk-verim",
+      "ad": "Hayvan başına düşük verim"
+    },
+    {
+      "id": "yavru-kaybi",
+      "ad": "Buzağı, kuzu ve civciv kaybı"
+    },
+    {
+      "id": "hastalik-yuku",
+      "ad": "Hastalık yükü"
+    },
+    {
+      "id": "mera-yetersiz",
+      "ad": "Mera ve kaba yem açığı"
+    },
+    {
+      "id": "kucuk-isletme",
+      "ad": "Küçük ve dağınık işletme"
+    },
+    {
+      "id": "pazarlik",
+      "ad": "Pazarlık gücü"
+    },
+    {
+      "id": "kooperatif",
+      "ad": "Kooperatifleşme"
+    },
+    {
+      "id": "finansman",
+      "ad": "Finansman maliyeti"
+    },
+    {
+      "id": "teknoloji-erisim",
+      "ad": "Teknolojiye erişim"
+    },
+    {
+      "id": "destek-etkisi",
+      "ad": "Desteklerin etkisi"
+    },
+    {
+      "id": "refah",
+      "ad": "Hayvan refahı"
+    },
+    {
+      "id": "sicak-stres",
+      "ad": "Sıcak stresi"
+    },
+    {
+      "id": "su-enerji",
+      "ad": "Su ve enerji maliyeti"
+    },
+    {
+      "id": "fiyat-makasi",
+      "ad": "Üretici ve tüketici fiyatı arasındaki makas"
+    }
+  ],
+  "pilotlar": [
+    {
+      "id": "sut-maliyet",
+      "soru": "Türkiye'de süt üretim maliyeti neden yüksek?",
+      "durum": "bu_pr"
+    },
+    {
+      "id": "yem-maliyet",
+      "soru": "Yem maliyetleri nasıl düşürülebilir?",
+      "durum": "bu_pr"
+    },
+    {
+      "id": "sigir-ithalat",
+      "soru": "Sığır ithalatı yerli üretimi nasıl etkiliyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "brezilya-et",
+      "soru": "Brezilya sığır eti maliyeti hangi kalemlerden oluşuyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "yeni-zelanda-mera",
+      "soru": "Yeni Zelanda mera modeli Türkiye'de nerede denenemez?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "hollanda-verim",
+      "soru": "Hollanda süt verimi hangi koşullarda yüksek?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "irlanda-dusuk",
+      "soru": "İrlanda düşük maliyetli süt üretiminin sınırı nedir?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "buzagi-kayip",
+      "soru": "Türkiye'de buzağı kayıpları nerede ölçülüyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "kucuk-aile",
+      "soru": "Küçük aile işletmesi hangi ölçekte ayakta kalıyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "alternatif-yem",
+      "soru": "Alternatif yemlerin besin değeri ve maliyeti nedir?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "sicak-stres",
+      "soru": "Sıcak stresi süt verimini nerede düşürüyor?",
+      "durum": "agtech_238"
+    },
+    {
+      "id": "kucukbas-maliyet",
+      "soru": "Koyun ve keçi maliyeti sığıra göre nerededir?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "kooperatif",
+      "soru": "Süt kooperatifi üretici fiyatını değiştiriyor mu?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "robot-sagim",
+      "soru": "Robotik sağım hangi sürü büyüklüğünde karşılanıyor?",
+      "durum": "agtech_238"
+    },
+    {
+      "id": "gubre-deger",
+      "soru": "Hayvansal gübrenin ekonomik değeri nedir?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "kanatli-fcr",
+      "soru": "Etlik piliç yemden yararlanması nerede ölçülüyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "bal-il",
+      "soru": "Bal verimi iller arasında neden ayrışıyor?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "hastalik-maliyet",
+      "soru": "Başlıca hastalıkların işletme maliyeti nedir?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "destek-etki",
+      "soru": "Hayvancılık destekleri üretimi değiştiriyor mu?",
+      "durum": "sonraki"
+    },
+    {
+      "id": "surdurulebilir",
+      "soru": "Ölçülmüş verim, maliyet ve emisyonu birlikte taşıyan model var mı?",
+      "durum": "sonraki"
+    }
+  ]
+}

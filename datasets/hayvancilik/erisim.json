@@ -1,0 +1,206 @@
+[
+  {
+    "kaynak": "faostat",
+    "url": "https://fenixservices.fao.org/robots.txt",
+    "durum": "erişilemedi",
+    "neden": "robots.txt ve API zaman aşımına düştü. Kapı kuralı erişilemeyen robots için tümünü yasak sayar. Toplu dosya kullanıldı."
+  },
+  {
+    "kaynak": "faostat",
+    "url": "https://faostatservices.fao.org/faostat/api/v1/en/data/QCL",
+    "durum": "erişilemedi",
+    "neden": "API yolu HTTP 404. robots.txt de 404 olduğu için yasak değil, uç yok."
+  },
+  {
+    "kaynak": "tuik",
+    "url": "https://biruni.tuik.gov.tr/robots.txt",
+    "durum": "erişilemedi",
+    "neden": "robots.txt HTTP 503. Kapı kuralı tümünü yasak sayar. İstek atılmadı."
+  },
+  {
+    "kaynak": "tuik",
+    "url": "https://data.tuik.gov.tr/Kategori/GetKategori?p=tarim-111",
+    "durum": "erişilemedi",
+    "neden": "Sayfa JavaScript kabuğu döndürdü, tablo gelmedi. Kabuk aşılmadı."
+  },
+  {
+    "kaynak": "tuik",
+    "url": "https://veriportali.tuik.gov.tr/sitemap.xml",
+    "durum": "erişilemedi",
+    "neden": "Site haritasında bülten adresi yok. Basın ve bülten yolları yine JavaScript kabuğu verdi."
+  },
+  {
+    "kaynak": "tuik",
+    "url": "https://nsiws.tuik.gov.tr/rest/dataflow/TR/all/latest",
+    "durum": "erişilemedi",
+    "neden": "SDMX anahtarı bu ortamda yok. Anahtarsız istek HTTP 401."
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_01_20_480431-7.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_03_28_190529-9.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_03_28_257042-8.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_06_05_453270-10.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_09_02_745217-11.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_10_27_209740-12.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_10_27_345619-13.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2014_12_26_15862-14.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_01_06_580757-15.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_03_16_229744-17.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_03_16_318627-16.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_06_11_246330-19.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_06_11_784615-18.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_07_30_902168-20.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_10_20_140770-21.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2015_12_14_984566-22.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/2016_02_16_614815-23.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/MALIYET-AGUSTOS-2026.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/MALIYET-HAZIRAN-2026.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/MALIYET-MAYIS-2026.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/MALIYET-NISAN-2026.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/MALIYET-TEMMUZ-2026.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/Mart-Haziran2016Maliyet.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/NISAN-2021-MALIYET.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/Subat2016Maliyet.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "usk",
+    "url": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/haziraneylulmaliyet2016.pdf",
+    "durum": "okundu",
+    "neden": "litre maliyeti metin katmanında tek değere ayrılamadı"
+  },
+  {
+    "kaynak": "turkiyembir",
+    "url": "https://www.yem.org.tr/",
+    "durum": "erişilemedi",
+    "neden": "ana sayfa HTTP 403. robots.txt yasak koymuyor. Dosya merkezindeki PDF 200 döndü, ana sayfa zorlanmadı."
+  },
+  {
+    "kaynak": "turkiyembir",
+    "url": "https://www.yem.org.tr/DosyaMerkezi/karma%20yem%20sanayii%20raporu%202019.pdf",
+    "durum": "okundu",
+    "neden": "2019 raporunun fiyat tablosu sütunları bu çalışmada ayrılmadı. Lisans sayfası bulunamadı."
+  }
+]

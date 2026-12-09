@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hayvancilik_taksonomi.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "publish_enabled", "hedefler", "sayim", "alanlar", "sorunlar", "pilotlar"],
+  "properties": {
+    "note": {"type": "string", "minLength": 20},
+    "publish_enabled": {"const": false},
+    "hedefler": {"type": "object"},
+    "sayim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["konu", "alan", "sorun", "pilot"],
+      "properties": {
+        "konu": {"type": "integer", "minimum": 1},
+        "alan": {"type": "integer"},
+        "sorun": {"type": "integer"},
+        "pilot": {"type": "integer"}
+      }
+    },
+    "alanlar": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ad", "alt"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "ad": {"type": "string", "minLength": 3},
+          "alt": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "ad"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+                "ad": {"type": "string", "minLength": 3}
+              }
+            }
+          }
+        }
+      }
+    },
+    "sorunlar": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ad"],
+        "properties": {
+          "id": {"type": "string"},
+          "ad": {"type": "string"}
+        }
+      }
+    },
+    "pilotlar": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "soru", "durum"],
+        "properties": {
+          "id": {"type": "string"},
+          "soru": {"type": "string"},
+          "durum": {"type": "string", "enum": ["bu_pr", "sonraki", "agtech_238"]}
+        }
+      }
+    }
+  }
+}

@@ -188,7 +188,8 @@
       "katalog_kayitlari": [
         "global_sources:FAOSTAT",
         "cause_sources:faostat",
-        "kod:app/open_data.py"
+        "kod:app/open_data.py",
+        "kod:app/hayvancilik.py"
       ],
       "bosluk_atlasi": {
         "var": false,
@@ -199,7 +200,7 @@
         "https://www.fao.org/faostat/en/docs/redoc-static.html"
       ],
       "dogrulama": "kismen",
-      "not": "Mükerrer: toplu dosya adresi depoda tanımlı (app/open_data.py: FAO_BULK, Production_Crops_Livestock). Bu çalışmada eklenen yeni bilgi yalnızca lisans ve API yetkilendirme gerçekleri. Kapsam sayfası okunamadığı için güncelleme sıklığı ve tarihsel kapsam doğrulanamadı.",
+      "not": "Mükerrer: toplu dosya adresi depoda tanımlı (app/open_data.py: FAO_BULK, Production_Crops_Livestock). Bu çalışmada eklenen yeni bilgi yalnızca lisans ve API yetkilendirme gerçekleri. Kapsam sayfası okunamadığı için güncelleme sıklığı ve tarihsel kapsam doğrulanamadı. 9 Aralık 2026 hayvancılık dilimi: fenixservices.fao.org zaman aşımına düştü, API kullanılmadı. faostatservices veri yolu 404 verdi. Kayıtlar bulks-faostat toplu dosyalarından türetildi.",
       "kontrol_tarihi": "2026-12-09"
     },
     {
@@ -711,7 +712,8 @@
         "cost_sources:tuik",
         "cause_sources:tuik-fiyat",
         "kod:app/tuik_sdmx.py",
-        "kod:app/official_tables.py"
+        "kod:app/official_tables.py",
+        "kod:app/hayvancilik.py"
       ],
       "bosluk_atlasi": {
         "var": false,
@@ -723,7 +725,7 @@
         "https://veriportali.tuik.gov.tr/"
       ],
       "dogrulama": "kismen",
-      "not": "Mükerrer değil: depodaki SDMX akışları girdi fiyatı, işçi ücreti, üretici fiyatı ve süt ürünleri; bitkisel üretim SDMX'te yok (depo notu, 8 Aralık 2026). Hayvancılık il düzeyi tablolarının hangi akışta ya da portal tablosunda olduğu ayrıca taranmalı.",
+      "not": "Mükerrer değil: depodaki SDMX akışları girdi fiyatı, işçi ücreti, üretici fiyatı ve süt ürünleri; bitkisel üretim SDMX'te yok (depo notu, 8 Aralık 2026). Hayvancılık il düzeyi tablolarının hangi akışta ya da portal tablosunda olduğu ayrıca taranmalı. 9 Aralık 2026 hayvancılık dilimi: veri portalı JavaScript kabuğu verdi, bülten tablosu gelmedi. biruni.tuik.gov.tr robots.txt 503 olduğu için istek atılmadı. SDMX anahtarsız 401 döndü. İl düzeyi hayvan sayısı bu çalışmada TÜİK dosyasından alınamadı.",
       "kontrol_tarihi": "2026-12-09"
     },
     {
@@ -741,12 +743,13 @@
       "erisim_yontemi": "HTML sayfaları ve rapor dosyaları. İstatistik menüsü: dış ticaret, üretim, hayvan varlığı (il ve ilçe bazında), fiyatlar, çiğ süt üretim maliyeti, çiğ süt tavsiye fiyatları, yem fiyatları, dünya fiyatları, çiğ süt/yem paritesi; raporlar bölümünde USK, IDF ve IFCN raporları. API belgesi bulunamadı.",
       "destek": {
         "html": "evet",
-        "pdf": "doğrulanamadı",
+        "pdf": "evet",
         "api": "doğrulanamadı",
         "rss": "doğrulanamadı"
       },
       "bicimler": [
-        "HTML"
+        "HTML",
+        "PDF"
       ],
       "lisans": "doğrulanamadı",
       "lisans_durumu": "dogrulanamadi",
@@ -765,7 +768,8 @@
       "katalog_durumu": "genislet",
       "katalog_kayitlari": [
         "cost_source_catalog:usk",
-        "cost_sources:usk"
+        "cost_sources:usk",
+        "kod:app/hayvancilik.py"
       ],
       "bosluk_atlasi": {
         "var": true,
@@ -776,7 +780,7 @@
         "https://ulusalsutkonseyi.org.tr/uretimler/"
       ],
       "dogrulama": "kismen",
-      "not": "Depoda USK maliyet kaynağı olarak kayıtlı; hayvan varlığı, yem fiyatları ve parite sayfaları yeni bilgi.",
+      "not": "Depoda USK maliyet kaynağı olarak kayıtlı; hayvan varlığı, yem fiyatları ve parite sayfaları yeni bilgi. 9 Aralık 2026: tavsiye fiyat, parite ve yem fiyatı HTML tabloları ile maliyet PDF arşivi okundu. Lisans sayfası bulunamadı. Aralık hücre orta noktaya çekilmedi. Bölge sütunları karışan PDF yazılmadı.",
       "kontrol_tarihi": "2026-12-09"
     },
     {
@@ -2277,6 +2281,58 @@
       "dogrulama": "kismen",
       "kontrol_tarihi": "2026-12-09",
       "not": "Ayrıntı docs/CLIMWAT.md."
+    },
+    {
+      "id": "turkiyembir",
+      "ad": "TÜRKİYEM-BİR karma yem istatistikleri ve sektör raporları",
+      "kurum": "Türkiye Yem Sanayicileri Birliği",
+      "oncelik": 2,
+      "ana_katman": "hayvancilik",
+      "katmanlar": [
+        "hayvancilik",
+        "ekonomi"
+      ],
+      "adres": "https://www.yem.org.tr/",
+      "erisim_adresi": "https://yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20105/105.pdf",
+      "erisim_yontemi": "Dosya merkezindeki PDF. Ana sayfa bu çalışmada HTTP 403 verdi, yeniden denenmedi. robots.txt yasak koymuyor ve içerik sinyali satırı yok.",
+      "destek": {
+        "api": "doğrulanamadı",
+        "rss": "doğrulanamadı",
+        "html": "hayır",
+        "pdf": "evet"
+      },
+      "bicimler": [
+        "PDF"
+      ],
+      "lisans": "doğrulanamadı",
+      "lisans_durumu": "dogrulanamadi",
+      "veri_koken": "Yem Magazin sayı 105 il tablosunun kaynak satırı Gıda ve Kontrol Genel Müdürlüğü kayıtları diyor. Üretim cümlesi de aynı kurumu anıyor. Birliğin kendi fiyat tablosu 2019 raporunda duruyor, sütunları bu çalışmada ayrılmadı.",
+      "guvenilirlik": "kurumsal_derleme",
+      "guvenilirlik_notu": "İl üretim tablosu bakanlık kaydının aktarımıdır, bağımsız sayım değildir. Kapaktaki ilan kanıt değildir.",
+      "guncelleme": "Sayı 105 kapağı Nisan 2026 diyor. Gün yok.",
+      "cografi_kapsam": "Türkiye, il tablosu. K.MARAŞ ve Ş.URFA yazımı kaynaktaki gibi durur.",
+      "tarihsel_kapsam": "Okunan tablo 2025 üretim yılı. 2019 raporundaki fiyat serisi ayrılmadı.",
+      "robots": {
+        "durum": "serbest",
+        "alan_adi": "www.yem.org.tr",
+        "not": "robots.txt okundu, User-agent yasağı yok. Ana sayfa HTTP 403. Dosya merkezi PDF 200."
+      },
+      "ucret": "ucretsiz",
+      "katalog_durumu": "genislet",
+      "katalog_kayitlari": [
+        "source_candidates:Türkiye Yem Sanayicileri Birliği",
+        "kod:app/hayvancilik.py"
+      ],
+      "bosluk_atlasi": {
+        "var": true,
+        "neden": "Ana sayfa HTTP 403. Fiyat arşivinin tamamı listelenemedi. 2019 rapor fiyat tablosu ayrılmadı. Lisans doğrulanamadı."
+      },
+      "kanit": [
+        "https://yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20105/105.pdf"
+      ],
+      "dogrulama": "kismen",
+      "kontrol_tarihi": "2026-12-09",
+      "not": "9 Aralık 2026. Ana sayfa zorlanmadı. Dergideki ilan satıra girmedi."
     }
   ]
 }
