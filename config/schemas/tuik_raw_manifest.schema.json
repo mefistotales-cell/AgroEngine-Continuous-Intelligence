@@ -80,6 +80,21 @@
           "observations": {
             "type": "integer",
             "minimum": 0
+          },
+          "repo_file": {
+            "type": "string",
+            "description": "Depodaki dosya adı; yeni sürümde eski dosyanın üzerine yazmamak için farklı ad."
+          },
+          "version_status": {
+            "type": "string",
+            "enum": [
+              "eski sürüm",
+              "yeni sürüm"
+            ]
+          },
+          "previous_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         }
       }

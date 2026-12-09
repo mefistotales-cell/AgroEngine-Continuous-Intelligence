@@ -1,5 +1,5 @@
 {
-  "note": "TÜİK veri portalından editörün indirdiği ham istatistik tabloları (genel kamu verisi). Dosya adı, SHA-256, kaynak adresi ve indirme tarihi burada; sayılar `config/official_tables.json` içinde. Ham dosya depoya `python -m app.official_tables add-raw <dosyalar>` ile eklenir (SHA-256 uyuşmazsa reddedilir). `in_repo: false` ham dosyanın henüz depoda olmadığını gösterir. Portal etkileşimli bir uygulamadır; robots.txt genel kural olarak serbesttir (User-agent: * için Allow: /) ama doğrudan dosya bağlantısı yoktur, bu yüzden otomatik indirme yoktur: editör indirir.",
+  "note": "TÜİK veri portalındaki istatistiksel tablo listesinden (/api/tr/data/statistical-themes) bulunan indirme bağlantılarıyla 9 Aralık 2026'da indirilen ham istatistik tabloları (genel kamu verisi). Dosya adı, SHA-256, indirme adresi ve indirme tarihi burada; sayılar `config/official_tables.json` içinde. `add-raw`: SHA manifestle aynıysa dosya o kayda eklenir; SHA farklıysa yeni sürüm kaydı açılır (yeni ad, yeni SHA, tarih, adres), eski kayıt 'eski sürüm' olarak kalır. 20 MB üstü dosya depoya konmaz, manifestte listelenir. İndirme bağlantısındaki `p` parametresi TÜİK'in verdiği şifreli dosya kimliğidir; zamanla değişebilir. Portal robots.txt: User-agent * için Allow: /. Liste sayfası: https://veriportali.tuik.gov.tr/tr/statistical-themes.",
   "portal_robots": "https://veriportali.tuik.gov.tr/robots.txt (User-agent: * için Allow: /, 9 Aralık 2026; adlı bazı yapay zekâ botları için ayrı kurallar var, bu depo onlardan biri değil)",
   "files": [
     {
@@ -8,12 +8,12 @@
       "title": "Tahıllar ve diğer bitkisel ürünlerin alan ve üretim miktarları (Seçilmiş ürünlerde), 2001-2025",
       "source_note": "Kaynak: Tarım ve Orman Bakanlığı",
       "sha256": "400209e6716b0ed52cf8e02d15a6698c0c630b73141bc7565bb15e8d99018330",
-      "source_url": "https://veriportali.tuik.gov.tr/tr/statistical-themes",
+      "source_url": "https://veriportali.tuik.gov.tr/api/tr/data/downloads?t=i&p=IQCDUuPPu6AqHIt0zv8Q4GvpgzRrX6LuZASb8Rm1KjsoSdeDB32fa4NCr%2F7IZ%2FyWecj%2FW9Z6YurhWw0e%2BDY9bBBFoOEYl14h%2FPhuD%2FVNFFRoIqkWSavE1wzvtfLJoCBhLZ0TaD%2BYho82mJhElEkvQt%2FOlFNI9IsXh%2FbgLzn%2Fd0A%3D",
       "downloaded_at": "2026-12-08",
-      "downloaded_by": "editör (mefistotales-cell)",
+      "downloaded_by": "Zeynep (kutu; TÜİK veri portalı, 9 Aralık 2026)",
       "repo_path": "datasets/official/tuik/Tahıllar_ve_Diğer_Bitkisel_Ürünlerin_Alan_ve_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls",
-      "in_repo": false,
-      "size_bytes": null,
+      "in_repo": true,
+      "size_bytes": 44544,
       "observations": 300
     },
     {
@@ -22,12 +22,12 @@
       "title": "Sebzelerin üretim miktarları (Seçilmiş ürünlerde), 2001-2025",
       "source_note": "Kaynak: Tarım ve Orman Bakanlığı",
       "sha256": "8cd154b1db4e3b202d1b18fd6dd24aea8a1c4fcb2fa3a1bdea1542e789218a08",
-      "source_url": "https://veriportali.tuik.gov.tr/tr/statistical-themes",
+      "source_url": "https://veriportali.tuik.gov.tr/api/tr/data/downloads?t=i&p=ocZ5kuDF56GiNoNJAyAGDODi4X3t%2BPm48cuhm3zm444G%2FSKlpbDNWOyy7K6KmgVGoDSyUoispGgDR%2ByxZ6VsKiNEj2kB9UPIfs6nNUeloIrhoEfVThK3lFs9h04IAhkn",
       "downloaded_at": "2026-12-08",
-      "downloaded_by": "editör (mefistotales-cell)",
+      "downloaded_by": "Zeynep (kutu; TÜİK veri portalı, 9 Aralık 2026)",
       "repo_path": "datasets/official/tuik/Sebzelerin_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls",
-      "in_repo": false,
-      "size_bytes": null,
+      "in_repo": true,
+      "size_bytes": 39936,
       "observations": 125
     },
     {
@@ -36,12 +36,12 @@
       "title": "Meyveler, içecek ve baharat bitkilerin üretim miktarları (Seçilmiş ürünlerde), 2001-2025",
       "source_note": "Kaynak: Tarım ve Orman Bakanlığı",
       "sha256": "3b96034cbae2b5aca9366340d84d6bcbcc9f99096614135dd6c85a7c9f87f696",
-      "source_url": "https://veriportali.tuik.gov.tr/tr/statistical-themes",
+      "source_url": "https://veriportali.tuik.gov.tr/api/tr/data/downloads?t=i&p=yLLUffJ31E2RS9DFrNSs5pLpdnnUZMV0DdoPREnbnMbrX%2BOz6CijWbXYVSk21SNrjuhMKsHHGisRod8YwVxsUYCO67wikQJwIMl58eeIuDgPP7PZBucCWrUVb1pMbDjWuZpD2I6nuOwP4dw5pEqBdWHEReN6genfrzEo2WETpoo%3D",
       "downloaded_at": "2026-12-08",
-      "downloaded_by": "editör (mefistotales-cell)",
+      "downloaded_by": "Zeynep (kutu; TÜİK veri portalı, 9 Aralık 2026)",
       "repo_path": "datasets/official/tuik/Meyveler__İçecek_ve_Baharat_Bitkilerin_Üretim_Miktarları__seçilmiş_ürünlerde_.xls",
-      "in_repo": false,
-      "size_bytes": null,
+      "in_repo": true,
+      "size_bytes": 40448,
       "observations": 144
     }
   ]

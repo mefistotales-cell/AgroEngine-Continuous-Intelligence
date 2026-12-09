@@ -333,6 +333,54 @@ def test_add_raw_rejects_unknown_sha_and_verifies_known(tmp_path):
     good.write_bytes(raw)
     bad.write_bytes(b"baska")
     rep = ot.add_raw([str(good), str(bad)], manifest=man, directory=tmp_path)
-    assert rep[0]["durum"] == "eklendi" and rep[1]["durum"].startswith("reddedildi")
+    assert rep[0]["durum"] == "eklendi: SHA manifestle aynı" and rep[1]["durum"].startswith("reddedildi")
     assert (tmp_path / "t.xls").read_bytes() == raw
     assert json.loads(man.read_text(encoding="utf-8"))["files"][0]["in_repo"] is True
+
+
+def _raw_manifest(tmp_path, sha):
+    man = tmp_path / "manifest.json"
+    man.write_text(json.dumps({"files": [{"file": "t.xls", "sheet": "TD X", "sha256": sha, "source_url": "https://x",
+                                          "in_repo": False, "size_bytes": None}]}), encoding="utf-8")
+    return man
+
+
+def test_verify_raw_reports_verified_when_sha_matches_config(tmp_path, monkeypatch):
+    import hashlib
+    from app import official_tables as ot
+    raw = b"ayni dosya"
+    sha = hashlib.sha256(raw).hexdigest()
+    man = _raw_manifest(tmp_path, sha)
+    (tmp_path / "t.xls").write_bytes(raw)
+    monkeypatch.setattr(ot, "load", lambda: {"files": [{"sheet": "TD X", "sha256": sha}]})
+    assert [r["durum"] for r in ot.verify_raw(manifest=man, directory=tmp_path)] == ["doğrulandı"]
+
+
+def test_add_raw_new_version_keeps_old_record(tmp_path, monkeypatch):
+    import hashlib
+    from app import official_tables as ot
+    old_sha = hashlib.sha256(b"eski").hexdigest()
+    man = _raw_manifest(tmp_path, old_sha)
+    new = tmp_path / "indirilen.xls"
+    new.write_bytes(b"yeni dosya")
+    new_sha = hashlib.sha256(b"yeni dosya").hexdigest()
+    rep = ot.add_raw([str(new)], manifest=man, directory=tmp_path, sheets={"indirilen.xls": "TD X"},
+                     source_url="https://veriportali.tuik.gov.tr/api/tr/data/downloads?t=i", downloaded_by="test")
+    assert rep[0]["durum"] == "yeni sürüm olarak eklendi"
+    files = json.loads(man.read_text(encoding="utf-8"))["files"]
+    assert len(files) == 2
+    assert files[0]["sha256"] == old_sha and files[0]["version_status"] == "eski sürüm"
+    assert files[1]["sha256"] == new_sha and files[1]["version_status"] == "yeni sürüm"
+    assert files[1]["repo_file"] != "t.xls" and (tmp_path / files[1]["repo_file"]).read_bytes() == b"yeni dosya"
+    assert not (tmp_path / "t.xls").exists()  # eski dosyanın üzerine yazılmadı
+    monkeypatch.setattr(ot, "load", lambda: {"files": [{"sheet": "TD X", "sha256": old_sha}]})
+    states = [r["durum"] for r in ot.verify_raw(manifest=man, directory=tmp_path)]
+    assert states == ["eski sürüm, ham dosya yok", "yeni sürüm: config/official_tables.json farklı SHA taşıyor"]
+
+
+def test_add_raw_without_sheet_still_rejects_unknown(tmp_path):
+    from app import official_tables as ot
+    man = _raw_manifest(tmp_path, "a" * 64)
+    bad = tmp_path / "b.xls"
+    bad.write_bytes(b"baska")
+    assert ot.add_raw([str(bad)], manifest=man, directory=tmp_path)[0]["durum"].startswith("reddedildi")

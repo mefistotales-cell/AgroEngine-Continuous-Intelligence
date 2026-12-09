@@ -320,3 +320,15 @@ Etki: 700 tahmininin bugünkü payı 15; kalan 685, gereken hız haftada 165,3; 
 
 `datasets/official/tuik/manifest.json` (3 tablo: TD 6.1_2, 6.1_3, 6.1_4): dosya adı, SHA-256, kaynak adresi, indirme tarihi, depo yolu; şema `config/schemas/tuik_raw_manifest.schema.json`. SHA-256'lar `config/official_tables.json` ile aynıdır (test denetler).
 **Ham `.xls` dosyaları bu PR'da yok:** bu kutuda ve editörün bilgisayarında dosya adıyla aradığım klasörlerde (İndirilenler, Masaüstü, Belgeler) bulunamadı. Editör ekler: `python -m app.official_tables add-raw <3 xls>` (SHA-256 manifestte yoksa reddeder; uyuşuyorsa kopyalar). Denetim: `python -m app.official_tables verify-raw` (şu an: 3 dosya "ham dosya depoda yok"; geçti sayılmaz). Dosyalar küçük, kamu verisi, portalın robots.txt'sinde genel kural `Allow: /`.
+
+### 8.5 TÜİK ham tabloları eklendi (9 Aralık 2026, "İNDİR EKLE")
+
+Önce robots.txt okundu: `User-agent: *` için `Allow: /`; listelenen adlı botlar için de aynı kural. Dürüst kullanıcı aracısı (`AgroEngine-research/1.0`) kullanıldı; bağlantı bir kez koptu, bekleyip yeniden denendi. Tablo listesi `/api/tr/data/statistical-themes` üzerinden alındı (bu uç `X-Requested-With: XMLHttpRequest` başlığıyla yanıt veriyor).
+
+| Tablo | Depodaki dosya | Boyut | SHA-256 | Sonuç |
+|---|---|---|---|---|
+| TD 6.1_2 | Tahıllar_ve_Diğer_Bitkisel_Ürünlerin_Alan_ve_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls | 44.544 bayt | 400209e6716b… | config ile aynı, **doğrulandı** |
+| TD 6.1_3 | Sebzelerin_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls | 39.936 bayt | 8cd154b1db4e… | config ile aynı, **doğrulandı** |
+| TD 6.1_4 | Meyveler__İçecek_ve_Baharat_Bitkilerin_Üretim_Miktarları__seçilmiş_ürünlerde_.xls | 40.448 bayt | 3b96034cbae2… | config ile aynı, **doğrulandı** |
+
+Dosyalar depodaki ayrıştırıcıyla okundu: 300, 125 ve 144 gözlem; `config/official_tables.json` içindeki gözlemlerle birebir aynı. Yeni sürüm yok. Mustafa'nın bilgisayarına dokunulmadı.
