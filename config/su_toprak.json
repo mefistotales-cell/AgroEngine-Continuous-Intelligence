@@ -1,0 +1,70 @@
+{
+  "note": "Su ve toprak katmanı yapılandırması: kaynaklar, lisans, kaynak türü, yöntemler, kanıt rolü ve editör kararları. Bu dosya veri içermez; veri datasets/su_toprak/ altında, denetimi app/su_toprak.py. Ham dosyalar depoya girmez. publish_enabled hiçbir yerde true olmaz.",
+  "checked": "2026-12-09",
+  "publish_enabled": false,
+  "il_sayisi": 81,
+  "yontemler": {
+    "tek_hucre": "İl merkezindeki ızgara hücresinin değeri (config/il_merkezleri.json).",
+    "il_ortalamasi": "İl sınırı içindeki ızgara hücrelerinin ortalaması (il sınırı kaynağı: geoboundaries).",
+    "resmi_tablo": "Yayımlanmış tablodan birebir okunan değer (TÜİK, AQUASTAT); ızgara işlemi yok."
+  },
+  "yontem_karari": {
+    "karar": "Tek hücre ve il ortalaması yan yana tutulur.",
+    "tarih": "2026-12-09",
+    "kaynak": "editör (Mustafa), sohbet 14.08 TSİ"
+  },
+  "kaynaklar": [
+    {
+      "id": "tuik",
+      "durum": "bekliyor",
+      "kaynak_turu": "resmi_istatistik",
+      "lisans": "TÜİK yeniden kullanım (kaynak gösterilerek)",
+      "yontemler": [
+        "resmi_tablo"
+      ],
+      "duzey": "il × yıl (tablo kırılımı çekimde doğrulanacak)",
+      "not": "Envanter: lisans doğrulandı, robots serbest (config/source_inventory.json 'tuik'). Su ve sulama tablolarının varlığı ve il kırılımı doğrulanmadı."
+    },
+    {
+      "id": "aquastat",
+      "durum": "bekliyor",
+      "kaynak_turu": "kurumsal_derleme",
+      "lisans": "CC BY-NC-SA 4.0",
+      "yontemler": [
+        "resmi_tablo"
+      ],
+      "duzey": "ülke × yıl (il kırılımı yok; il alanına 'Türkiye' yazılır)",
+      "koken": "Türkiye serilerinin kökeni TÜİK'tir; TÜİK ile bağımsız kaynak sayılmaz (config/source_inventory.json 'aquastat').",
+      "editor_karari": {
+        "karar": "Ticari kullanım olmayacak; CC BY-NC-SA 4.0 ile kullanılabilir. Türetilip yayımlanan her şey aynı lisansı ve FAO atfını taşır.",
+        "tarih": "2026-12-09",
+        "kaynak": "editör (Mustafa), sohbet 14.06 TSİ"
+      },
+      "not": "robots.txt: /catalog/dataset/ ayrıntı sayfaları serbest, Crawl-delay: 10 (envanter, 9 Aralık 2026)."
+    },
+    {
+      "id": "soilgrids",
+      "durum": "bekliyor",
+      "kaynak_turu": "model_tahmini",
+      "lisans": "CC BY 4.0",
+      "yontemler": [
+        "tek_hucre",
+        "il_ortalamasi"
+      ],
+      "duzey": "il × sabit (zamana bağlı olmayan harita; yıl alanına 'sabit' yazılır, derinlik gösterge adına girer)",
+      "not": "Makine öğrenmesiyle üretilmiş tahmin haritasıdır, ölçüm değildir. REST arayüzü duraklatılmış; WCS ya da WebDAV. robots serbest (envanter)."
+    }
+  ],
+  "il_siniri": {
+    "id": "geoboundaries",
+    "lisans": "doğrulanmadı: CC BY 4.0 ya da ODbL (sürüme göre); atıf zorunlu",
+    "not": "Yalnız il_ortalamasi yöntemi için. Lisans ve sürüm çekimde manifeste yazılır."
+  },
+  "kanit_rolu": {
+    "rol": "nedensellik_kaniti",
+    "g3_adayi": false,
+    "k1_sayilir": false,
+    "aciklama": "Su ve toprak verisi üretimi ölçmez; katı G3 adayı ya da ikinci kaynak (K1) değildir. Nedensellik kanıtı olarak kullanılır (devir talimatı d.5, kural 18)."
+  },
+  "kayit_kurali": "Anahtar: kaynak + il + 'su_toprak' + dönem + gösterge (docs/KAYIT_TANIMI.md). Boş değer kayıt değildir. Aynı anahtarın tek hücre ve il ortalaması okumaları tek kayıt sayılır, yöntem başına sayı ayrı raporlanır."
+}
