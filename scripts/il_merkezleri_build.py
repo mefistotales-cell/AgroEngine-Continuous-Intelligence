@@ -81,16 +81,28 @@ def centroid(polygons):
     return best[1], best[2], "yuzey_ici_nokta"
 
 
+def medas_names(path="datasets/official/medas_il.csv.gz"):
+    """İl adı yazımı MEDAS ve zirai don kayıtlarıyla aynı olsun diye plaka koduna göre MEDAS adı alınır (ör. Hakkari, Hakkâri değil)."""
+    import csv
+    import gzip
+    names = {}
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            names[int(r["province_code"])] = r["province"]
+    return names
+
+
 def build(geojson_path, sha256=None):
     raw = open(geojson_path, "rb").read()
     digest = sha256 or hashlib.sha256(raw).hexdigest()
     data = json.loads(raw.decode("utf-8"))
     iller = []
+    names = medas_names()
     for f in data["features"]:
         pr = f["properties"]
         code = int(pr["shapeISO"].split("-")[1])
         lon, lat, how = centroid(polygons_of(f["geometry"]))
-        iller.append({"plaka": code, "ad": pr["shapeName"], "boylam": round(lon, 4), "enlem": round(lat, 4), "yontem": how})
+        iller.append({"plaka": code, "ad": names[code], "kaynak_ad": pr["shapeName"], "boylam": round(lon, 4), "enlem": round(lat, 4), "yontem": how})
     iller.sort(key=lambda x: x["plaka"])
     return {
         "note": ("81 il merkez noktası; NASA POWER ve AgERA5 il serisi için çekim noktası. Sınır dosyasından hesaplanır "

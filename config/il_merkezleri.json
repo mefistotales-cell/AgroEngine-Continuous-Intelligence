@@ -10,6 +10,7 @@
   {
    "plaka": 1,
    "ad": "Adana",
+   "kaynak_ad": "Adana",
    "boylam": 35.5907,
    "enlem": 37.3991,
    "yontem": "agirlik_merkezi"
@@ -17,6 +18,7 @@
   {
    "plaka": 2,
    "ad": "Adıyaman",
+   "kaynak_ad": "Adıyaman",
    "boylam": 38.2881,
    "enlem": 37.7952,
    "yontem": "agirlik_merkezi"
@@ -24,6 +26,7 @@
   {
    "plaka": 3,
    "ad": "Afyonkarahisar",
+   "kaynak_ad": "Afyonkarahisar",
    "boylam": 30.6477,
    "enlem": 38.6319,
    "yontem": "agirlik_merkezi"
@@ -31,6 +34,7 @@
   {
    "plaka": 4,
    "ad": "Ağrı",
+   "kaynak_ad": "Ağrı",
    "boylam": 43.2561,
    "enlem": 39.5538,
    "yontem": "agirlik_merkezi"
@@ -38,6 +42,7 @@
   {
    "plaka": 5,
    "ad": "Amasya",
+   "kaynak_ad": "Amasya",
    "boylam": 35.7122,
    "enlem": 40.7126,
    "yontem": "agirlik_merkezi"
@@ -45,6 +50,7 @@
   {
    "plaka": 6,
    "ad": "Ankara",
+   "kaynak_ad": "Ankara",
    "boylam": 32.5803,
    "enlem": 39.7983,
    "yontem": "agirlik_merkezi"
@@ -52,6 +58,7 @@
   {
    "plaka": 7,
    "ad": "Antalya",
+   "kaynak_ad": "Antalya",
    "boylam": 30.902,
    "enlem": 36.8535,
    "yontem": "yuzey_ici_nokta"
@@ -59,6 +66,7 @@
   {
    "plaka": 8,
    "ad": "Artvin",
+   "kaynak_ad": "Artvin",
    "boylam": 41.8194,
    "enlem": 41.1264,
    "yontem": "agirlik_merkezi"
@@ -66,6 +74,7 @@
   {
    "plaka": 9,
    "ad": "Aydın",
+   "kaynak_ad": "Aydın",
    "boylam": 28.0119,
    "enlem": 37.7449,
    "yontem": "agirlik_merkezi"
@@ -73,6 +82,7 @@
   {
    "plaka": 10,
    "ad": "Balıkesir",
+   "kaynak_ad": "Balıkesir",
    "boylam": 27.8724,
    "enlem": 39.6827,
    "yontem": "agirlik_merkezi"
@@ -80,6 +90,7 @@
   {
    "plaka": 11,
    "ad": "Bilecik",
+   "kaynak_ad": "Bilecik",
    "boylam": 30.1031,
    "enlem": 40.1096,
    "yontem": "agirlik_merkezi"
@@ -87,6 +98,7 @@
   {
    "plaka": 12,
    "ad": "Bingöl",
+   "kaynak_ad": "Bingöl",
    "boylam": 40.6421,
    "enlem": 39.0393,
    "yontem": "agirlik_merkezi"
@@ -94,6 +106,7 @@
   {
    "plaka": 13,
    "ad": "Bitlis",
+   "kaynak_ad": "Bitlis",
    "boylam": 42.3781,
    "enlem": 38.5281,
    "yontem": "agirlik_merkezi"
@@ -101,6 +114,7 @@
   {
    "plaka": 14,
    "ad": "Bolu",
+   "kaynak_ad": "Bolu",
    "boylam": 31.6121,
    "enlem": 40.5955,
    "yontem": "agirlik_merkezi"
@@ -108,6 +122,7 @@
   {
    "plaka": 15,
    "ad": "Burdur",
+   "kaynak_ad": "Burdur",
    "boylam": 30.0858,
    "enlem": 37.4127,
    "yontem": "agirlik_merkezi"
@@ -115,6 +130,7 @@
   {
    "plaka": 16,
    "ad": "Bursa",
+   "kaynak_ad": "Bursa",
    "boylam": 29.0408,
    "enlem": 40.1198,
    "yontem": "agirlik_merkezi"
@@ -122,6 +138,7 @@
   {
    "plaka": 17,
    "ad": "Çanakkale",
+   "kaynak_ad": "Çanakkale",
    "boylam": 26.7623,
    "enlem": 40.036,
    "yontem": "agirlik_merkezi"
@@ -129,6 +146,7 @@
   {
    "plaka": 18,
    "ad": "Çankırı",
+   "kaynak_ad": "Çankırı",
    "boylam": 33.457,
    "enlem": 40.6817,
    "yontem": "agirlik_merkezi"
@@ -136,6 +154,7 @@
   {
    "plaka": 19,
    "ad": "Çorum",
+   "kaynak_ad": "Çorum",
    "boylam": 34.675,
    "enlem": 40.5658,
    "yontem": "agirlik_merkezi"
@@ -143,6 +162,7 @@
   {
    "plaka": 20,
    "ad": "Denizli",
+   "kaynak_ad": "Denizli",
    "boylam": 29.272,
    "enlem": 37.7362,
    "yontem": "agirlik_merkezi"
@@ -150,6 +170,7 @@
   {
    "plaka": 21,
    "ad": "Diyarbakır",
+   "kaynak_ad": "Diyarbakır",
    "boylam": 40.3416,
    "enlem": 38.097,
    "yontem": "agirlik_merkezi"
@@ -157,6 +178,7 @@
   {
    "plaka": 22,
    "ad": "Edirne",
+   "kaynak_ad": "Edirne",
    "boylam": 26.6106,
    "enlem": 41.2559,
    "yontem": "agirlik_merkezi"
@@ -164,6 +186,7 @@
   {
    "plaka": 23,
    "ad": "Elazığ",
+   "kaynak_ad": "Elazığ",
    "boylam": 39.3895,
    "enlem": 38.6576,
    "yontem": "agirlik_merkezi"
@@ -171,6 +194,7 @@
   {
    "plaka": 24,
    "ad": "Erzincan",
+   "kaynak_ad": "Erzincan",
    "boylam": 39.2921,
    "enlem": 39.6635,
    "yontem": "agirlik_merkezi"
@@ -178,6 +202,7 @@
   {
    "plaka": 25,
    "ad": "Erzurum",
+   "kaynak_ad": "Erzurum",
    "boylam": 41.5477,
    "enlem": 40.0635,
    "yontem": "agirlik_merkezi"
@@ -185,6 +210,7 @@
   {
    "plaka": 26,
    "ad": "Eskişehir",
+   "kaynak_ad": "Eskişehir",
    "boylam": 31.0712,
    "enlem": 39.6016,
    "yontem": "agirlik_merkezi"
@@ -192,6 +218,7 @@
   {
    "plaka": 27,
    "ad": "Gaziantep",
+   "kaynak_ad": "Gaziantep",
    "boylam": 37.3689,
    "enlem": 37.0856,
    "yontem": "agirlik_merkezi"
@@ -199,6 +226,7 @@
   {
    "plaka": 28,
    "ad": "Giresun",
+   "kaynak_ad": "Giresun",
    "boylam": 38.5679,
    "enlem": 40.5803,
    "yontem": "agirlik_merkezi"
@@ -206,13 +234,15 @@
   {
    "plaka": 29,
    "ad": "Gümüşhane",
+   "kaynak_ad": "Gümüşhane",
    "boylam": 39.3869,
    "enlem": 40.3347,
    "yontem": "agirlik_merkezi"
   },
   {
    "plaka": 30,
-   "ad": "Hakkâri",
+   "ad": "Hakkari",
+   "kaynak_ad": "Hakkâri",
    "boylam": 44.0681,
    "enlem": 37.4585,
    "yontem": "agirlik_merkezi"
@@ -220,6 +250,7 @@
   {
    "plaka": 31,
    "ad": "Hatay",
+   "kaynak_ad": "Hatay",
    "boylam": 36.2529,
    "enlem": 36.4284,
    "yontem": "agirlik_merkezi"
@@ -227,6 +258,7 @@
   {
    "plaka": 32,
    "ad": "Isparta",
+   "kaynak_ad": "Isparta",
    "boylam": 30.9404,
    "enlem": 37.9293,
    "yontem": "agirlik_merkezi"
@@ -234,6 +266,7 @@
   {
    "plaka": 33,
    "ad": "Mersin",
+   "kaynak_ad": "Mersin",
    "boylam": 33.8309,
    "enlem": 36.696,
    "yontem": "agirlik_merkezi"
@@ -241,6 +274,7 @@
   {
    "plaka": 34,
    "ad": "İstanbul",
+   "kaynak_ad": "İstanbul",
    "boylam": 28.8078,
    "enlem": 41.157,
    "yontem": "agirlik_merkezi"
@@ -248,6 +282,7 @@
   {
    "plaka": 35,
    "ad": "İzmir",
+   "kaynak_ad": "İzmir",
    "boylam": 27.2935,
    "enlem": 38.4835,
    "yontem": "agirlik_merkezi"
@@ -255,6 +290,7 @@
   {
    "plaka": 36,
    "ad": "Kars",
+   "kaynak_ad": "Kars",
    "boylam": 43.063,
    "enlem": 40.4533,
    "yontem": "agirlik_merkezi"
@@ -262,6 +298,7 @@
   {
    "plaka": 37,
    "ad": "Kastamonu",
+   "kaynak_ad": "Kastamonu",
    "boylam": 33.7054,
    "enlem": 41.483,
    "yontem": "agirlik_merkezi"
@@ -269,6 +306,7 @@
   {
    "plaka": 38,
    "ad": "Kayseri",
+   "kaynak_ad": "Kayseri",
    "boylam": 35.8337,
    "enlem": 38.6038,
    "yontem": "agirlik_merkezi"
@@ -276,6 +314,7 @@
   {
    "plaka": 39,
    "ad": "Kırklareli",
+   "kaynak_ad": "Kırklareli",
    "boylam": 27.4424,
    "enlem": 41.6757,
    "yontem": "agirlik_merkezi"
@@ -283,6 +322,7 @@
   {
    "plaka": 40,
    "ad": "Kırşehir",
+   "kaynak_ad": "Kırşehir",
    "boylam": 34.1178,
    "enlem": 39.3134,
    "yontem": "agirlik_merkezi"
@@ -290,6 +330,7 @@
   {
    "plaka": 41,
    "ad": "Kocaeli",
+   "kaynak_ad": "Kocaeli",
    "boylam": 29.8833,
    "enlem": 40.8515,
    "yontem": "agirlik_merkezi"
@@ -297,6 +338,7 @@
   {
    "plaka": 42,
    "ad": "Konya",
+   "kaynak_ad": "Konya",
    "boylam": 32.5906,
    "enlem": 38.0404,
    "yontem": "agirlik_merkezi"
@@ -304,6 +346,7 @@
   {
    "plaka": 43,
    "ad": "Kütahya",
+   "kaynak_ad": "Kütahya",
    "boylam": 29.577,
    "enlem": 39.2954,
    "yontem": "agirlik_merkezi"
@@ -311,6 +354,7 @@
   {
    "plaka": 44,
    "ad": "Malatya",
+   "kaynak_ad": "Malatya",
    "boylam": 38.1264,
    "enlem": 38.5166,
    "yontem": "agirlik_merkezi"
@@ -318,6 +362,7 @@
   {
    "plaka": 45,
    "ad": "Manisa",
+   "kaynak_ad": "Manisa",
    "boylam": 28.1274,
    "enlem": 38.7596,
    "yontem": "agirlik_merkezi"
@@ -325,6 +370,7 @@
   {
    "plaka": 46,
    "ad": "Kahramanmaraş",
+   "kaynak_ad": "Kahramanmaraş",
    "boylam": 36.9512,
    "enlem": 37.8881,
    "yontem": "agirlik_merkezi"
@@ -332,6 +378,7 @@
   {
    "plaka": 47,
    "ad": "Mardin",
+   "kaynak_ad": "Mardin",
    "boylam": 40.8381,
    "enlem": 37.3377,
    "yontem": "agirlik_merkezi"
@@ -339,6 +386,7 @@
   {
    "plaka": 48,
    "ad": "Muğla",
+   "kaynak_ad": "Muğla",
    "boylam": 28.49,
    "enlem": 37.007,
    "yontem": "agirlik_merkezi"
@@ -346,6 +394,7 @@
   {
    "plaka": 49,
    "ad": "Muş",
+   "kaynak_ad": "Muş",
    "boylam": 41.8451,
    "enlem": 39.0017,
    "yontem": "agirlik_merkezi"
@@ -353,6 +402,7 @@
   {
    "plaka": 50,
    "ad": "Nevşehir",
+   "kaynak_ad": "Nevşehir",
    "boylam": 34.7174,
    "enlem": 38.7891,
    "yontem": "agirlik_merkezi"
@@ -360,6 +410,7 @@
   {
    "plaka": 51,
    "ad": "Niğde",
+   "kaynak_ad": "Niğde",
    "boylam": 34.6818,
    "enlem": 37.8995,
    "yontem": "agirlik_merkezi"
@@ -367,6 +418,7 @@
   {
    "plaka": 52,
    "ad": "Ordu",
+   "kaynak_ad": "Ordu",
    "boylam": 37.4928,
    "enlem": 40.7972,
    "yontem": "agirlik_merkezi"
@@ -374,6 +426,7 @@
   {
    "plaka": 53,
    "ad": "Rize",
+   "kaynak_ad": "Rize",
    "boylam": 40.8532,
    "enlem": 40.926,
    "yontem": "agirlik_merkezi"
@@ -381,6 +434,7 @@
   {
    "plaka": 54,
    "ad": "Sakarya",
+   "kaynak_ad": "Sakarya",
    "boylam": 30.5031,
    "enlem": 40.7435,
    "yontem": "agirlik_merkezi"
@@ -388,6 +442,7 @@
   {
    "plaka": 55,
    "ad": "Samsun",
+   "kaynak_ad": "Samsun",
    "boylam": 35.9891,
    "enlem": 41.2214,
    "yontem": "agirlik_merkezi"
@@ -395,6 +450,7 @@
   {
    "plaka": 56,
    "ad": "Siirt",
+   "kaynak_ad": "Siirt",
    "boylam": 42.1231,
    "enlem": 37.9121,
    "yontem": "agirlik_merkezi"
@@ -402,6 +458,7 @@
   {
    "plaka": 57,
    "ad": "Sinop",
+   "kaynak_ad": "Sinop",
    "boylam": 34.8777,
    "enlem": 41.6281,
    "yontem": "agirlik_merkezi"
@@ -409,6 +466,7 @@
   {
    "plaka": 58,
    "ad": "Sivas",
+   "kaynak_ad": "Sivas",
    "boylam": 37.2864,
    "enlem": 39.5648,
    "yontem": "agirlik_merkezi"
@@ -416,6 +474,7 @@
   {
    "plaka": 59,
    "ad": "Tekirdağ",
+   "kaynak_ad": "Tekirdağ",
    "boylam": 27.3884,
    "enlem": 41.0832,
    "yontem": "agirlik_merkezi"
@@ -423,6 +482,7 @@
   {
    "plaka": 60,
    "ad": "Tokat",
+   "kaynak_ad": "Tokat",
    "boylam": 36.5679,
    "enlem": 40.3696,
    "yontem": "agirlik_merkezi"
@@ -430,6 +490,7 @@
   {
    "plaka": 61,
    "ad": "Trabzon",
+   "kaynak_ad": "Trabzon",
    "boylam": 39.8096,
    "enlem": 40.8039,
    "yontem": "agirlik_merkezi"
@@ -437,6 +498,7 @@
   {
    "plaka": 62,
    "ad": "Tunceli",
+   "kaynak_ad": "Tunceli",
    "boylam": 39.4813,
    "enlem": 39.1914,
    "yontem": "agirlik_merkezi"
@@ -444,6 +506,7 @@
   {
    "plaka": 63,
    "ad": "Şanlıurfa",
+   "kaynak_ad": "Şanlıurfa",
    "boylam": 39.0996,
    "enlem": 37.2462,
    "yontem": "agirlik_merkezi"
@@ -451,6 +514,7 @@
   {
    "plaka": 64,
    "ad": "Uşak",
+   "kaynak_ad": "Uşak",
    "boylam": 29.3623,
    "enlem": 38.5756,
    "yontem": "agirlik_merkezi"
@@ -458,6 +522,7 @@
   {
    "plaka": 65,
    "ad": "Van",
+   "kaynak_ad": "Van",
    "boylam": 43.5882,
    "enlem": 38.4643,
    "yontem": "agirlik_merkezi"
@@ -465,6 +530,7 @@
   {
    "plaka": 66,
    "ad": "Yozgat",
+   "kaynak_ad": "Yozgat",
    "boylam": 35.232,
    "enlem": 39.6588,
    "yontem": "agirlik_merkezi"
@@ -472,6 +538,7 @@
   {
    "plaka": 67,
    "ad": "Zonguldak",
+   "kaynak_ad": "Zonguldak",
    "boylam": 31.8254,
    "enlem": 41.2691,
    "yontem": "agirlik_merkezi"
@@ -479,6 +546,7 @@
   {
    "plaka": 68,
    "ad": "Aksaray",
+   "kaynak_ad": "Aksaray",
    "boylam": 33.8414,
    "enlem": 38.4476,
    "yontem": "agirlik_merkezi"
@@ -486,6 +554,7 @@
   {
    "plaka": 69,
    "ad": "Bayburt",
+   "kaynak_ad": "Bayburt",
    "boylam": 40.1865,
    "enlem": 40.2574,
    "yontem": "agirlik_merkezi"
@@ -493,6 +562,7 @@
   {
    "plaka": 70,
    "ad": "Karaman",
+   "kaynak_ad": "Karaman",
    "boylam": 33.278,
    "enlem": 37.0903,
    "yontem": "agirlik_merkezi"
@@ -500,6 +570,7 @@
   {
    "plaka": 71,
    "ad": "Kırıkkale",
+   "kaynak_ad": "Kırıkkale",
    "boylam": 33.6996,
    "enlem": 39.8601,
    "yontem": "agirlik_merkezi"
@@ -507,6 +578,7 @@
   {
    "plaka": 72,
    "ad": "Batman",
+   "kaynak_ad": "Batman",
    "boylam": 41.3864,
    "enlem": 37.9336,
    "yontem": "yuzey_ici_nokta"
@@ -514,6 +586,7 @@
   {
    "plaka": 73,
    "ad": "Şırnak",
+   "kaynak_ad": "Şırnak",
    "boylam": 42.5201,
    "enlem": 37.46,
    "yontem": "agirlik_merkezi"
@@ -521,6 +594,7 @@
   {
    "plaka": 74,
    "ad": "Bartın",
+   "kaynak_ad": "Bartın",
    "boylam": 32.5239,
    "enlem": 41.5806,
    "yontem": "agirlik_merkezi"
@@ -528,6 +602,7 @@
   {
    "plaka": 75,
    "ad": "Ardahan",
+   "kaynak_ad": "Ardahan",
    "boylam": 42.8041,
    "enlem": 41.1205,
    "yontem": "agirlik_merkezi"
@@ -535,6 +610,7 @@
   {
    "plaka": 76,
    "ad": "Iğdır",
+   "kaynak_ad": "Iğdır",
    "boylam": 43.9851,
    "enlem": 39.8948,
    "yontem": "agirlik_merkezi"
@@ -542,6 +618,7 @@
   {
    "plaka": 77,
    "ad": "Yalova",
+   "kaynak_ad": "Yalova",
    "boylam": 29.1904,
    "enlem": 40.5949,
    "yontem": "agirlik_merkezi"
@@ -549,6 +626,7 @@
   {
    "plaka": 78,
    "ad": "Karabük",
+   "kaynak_ad": "Karabük",
    "boylam": 32.6404,
    "enlem": 41.1821,
    "yontem": "agirlik_merkezi"
@@ -556,6 +634,7 @@
   {
    "plaka": 79,
    "ad": "Kilis",
+   "kaynak_ad": "Kilis",
    "boylam": 37.1257,
    "enlem": 36.8002,
    "yontem": "agirlik_merkezi"
@@ -563,6 +642,7 @@
   {
    "plaka": 80,
    "ad": "Osmaniye",
+   "kaynak_ad": "Osmaniye",
    "boylam": 36.2603,
    "enlem": 37.2838,
    "yontem": "agirlik_merkezi"
@@ -570,6 +650,7 @@
   {
    "plaka": 81,
    "ad": "Düzce",
+   "kaynak_ad": "Düzce",
    "boylam": 31.2374,
    "enlem": 40.8733,
    "yontem": "agirlik_merkezi"

@@ -37,9 +37,9 @@
       "cografi_kapsam": "Küresel; bölgesel günlük istekler 0,5° x 0,5° ızgarada; parametreler kendi kaynak çözünürlüğünde.",
       "tarihsel_kapsam": "Günlük 1981'den; aylık güneş verisi 1984'ten (GEWEX SRB).",
       "robots": {
-        "durum": "serbest",
+        "durum": "kismen",
         "alan_adi": "power.larc.nasa.gov",
-        "not": "robots.txt okundu; kök yol serbest."
+        "not": "robots.txt okundu: kök ve /api/pages/ serbest, ancak 'Disallow: /api/'. Günlük veri API'si (/api/temporal/daily/point) bu yolda olduğu için depodaki robots kapısı çekime izin vermez. Önceki kayıttaki 'kök yol serbest' ifadesi yalnızca kök yolu kapsıyordu; düzeltildi."
       },
       "ucret": "ucretsiz",
       "katalog_durumu": "genislet",
@@ -47,8 +47,8 @@
         "cause_sources:nasa-power"
       ],
       "bosluk_atlasi": {
-        "var": false,
-        "neden": ""
+        "var": true,
+        "neden": "Günlük veri API'si robots.txt ile yasak (/api/); lisanslı API kararı yalnız AgERA5 için verildi. Editör kararı bekleniyor; bağlayıcı kodu hazır ama kapalı (app.iklim_katmani.power_fetch → RobotsBlocked). Hiçbir NASA POWER isteği gönderilmedi."
       },
       "kanit": [
         "https://power.larc.nasa.gov/docs/services/api/",
@@ -59,7 +59,18 @@
       ],
       "dogrulama": "kismen",
       "not": "Depodaki kayıt (cause_sources) kapsamı 'belgede; uç nokta bu kayıtta sabit değil' diye bırakmıştı; burada zamansal kapsam ve kaynaklar belge sayfalarından doğrulandı. Resmî bir lisans cümlesi bulunamadığı için lisans alanı kısmen doğrulandı sayıldı.",
-      "kontrol_tarihi": "2026-12-09"
+      "kontrol_tarihi": "2026-12-09",
+      "aktivasyon": {
+        "durum": "bekliyor",
+        "baglayici": "app.iklim_katmani",
+        "ortak_anahtarlar": [
+          "il",
+          "yil",
+          "ay",
+          "tur"
+        ],
+        "not": "editör onayı bekliyor (robots /api/ yasağı); AgERA5 aynı il ve yıl anahtarlarıyla birincil iklim akışı olarak çekildi."
+      }
     },
     {
       "id": "copernicus-agera5",
@@ -104,8 +115,8 @@
         "global_sources:Copernicus"
       ],
       "bosluk_atlasi": {
-        "var": true,
-        "neden": "CDS hesabı açık; veri setinin lisans koşullarının kabulü kullanıcıda. robots.txt /api/ yolunu yasaklıyor; bu PR'da veri çekilmedi ve hiçbir veri isteği gönderilmedi (yalnızca envanter)."
+        "var": false,
+        "neden": ""
       },
       "kanit": [
         "https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators",
@@ -117,10 +128,22 @@
       "not": "Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.",
       "kontrol_tarihi": "2026-12-09",
       "editor_karari": {
-        "karar": "hesap açık; veri seti lisans kabulü kullanıcıda. Copernicus CDS hesabı editörün kendi e-postasıyla açıldı. Önceki kayıt başvurusu bot kontrolünde reddedilmişti. Veri setinin lisans koşullarının kabulü hesap sahibine bağlıdır. Bu PR'da veri çekilmedi; yalnızca envanter. Hesap kimlik bilgisi depoya konmaz.",
+        "karar": "hesap açık; veri seti lisansı kabul edilmiş (istekler 403 vermeden tamamlandı). editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı. Resmî cdsapi istemcisiyle yıllık parçalarla çekildi; hesap kimlik bilgisi depoya konmadı.",
         "tarih": "2026-12-09",
-        "kaynak": "editör iletisi t1208u",
-        "durum": "hesap açık"
+        "kaynak": "editör iletisi t1219u",
+        "durum": "aktif"
+      },
+      "aktivasyon": {
+        "durum": "aktif",
+        "son_basarili_cekim": "2026-12-09",
+        "baglayici": "app.iklim_katmani",
+        "ortak_anahtarlar": [
+          "il",
+          "yil",
+          "ay",
+          "tur"
+        ],
+        "not": "81 il × 2015–2025 günlük 7 değişken ve il × yıl 14 gösterge (12 tanesi kayıt sayılır) ve il × ay aylık tablo; model/yeniden analiz türevi, ölçüm değil. Çıktı datasets/iklim/. Zamanlanmış çalışma yok (ayrı onay)."
       }
     },
     {

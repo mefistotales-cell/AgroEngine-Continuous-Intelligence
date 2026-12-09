@@ -12,7 +12,9 @@
     "kaynaklar",
     "turetilen",
     "urun_baglantisi",
-    "gosterge_sayisi"
+    "gosterge_sayisi",
+    "kanit_rolu",
+    "kayit_kurali"
   ],
   "properties": {
     "note": {
@@ -147,6 +149,46 @@
     "gosterge_sayisi": {
       "type": "integer",
       "minimum": 10
+    },
+    "kanit_rolu": {
+      "type": "object",
+      "required": [
+        "rol",
+        "g3_adayi",
+        "k1_sayilir",
+        "aciklama",
+        "kaynak_turleri"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rol": {
+          "const": "nedensellik_kaniti"
+        },
+        "g3_adayi": {
+          "const": false
+        },
+        "k1_sayilir": {
+          "const": false
+        },
+        "aciklama": {
+          "type": "string",
+          "minLength": 20
+        },
+        "kaynak_turleri": {
+          "type": "object",
+          "required": [
+            "istasyon_olcumu",
+            "model_yeniden_analiz_turevi"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kayit_kurali": {
+      "type": "string",
+      "minLength": 20
     }
   }
 }

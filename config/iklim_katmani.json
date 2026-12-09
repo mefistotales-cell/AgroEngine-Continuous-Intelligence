@@ -130,5 +130,16 @@
     "kural": "il × yıl × ürün grubu aday eşleşmesi; korelasyon ya da neden iddiası yok",
     "kaynak": "datasets/official/medas_il.csv.gz (TÜİK MEDAS), ürün grupları config/consistency_checks.json coverage.products"
   },
-  "gosterge_sayisi": 14
+  "gosterge_sayisi": 14,
+  "kanit_rolu": {
+    "rol": "nedensellik_kaniti",
+    "g3_adayi": false,
+    "k1_sayilir": false,
+    "aciklama": "İklim verisi katı G3 adayı ya da ikinci kaynak (K1) değildir; G3 ile birlikte nedensellik kanıtı olarak kullanılır (ör. Malatya, nisan 2025, don günü sayısı). Editör düzeltmesi 2026-12-09 (t1244u).",
+    "kaynak_turleri": {
+      "istasyon_olcumu": "MGM istasyon ölçümü (bu dilimde yok)",
+      "model_yeniden_analiz_turevi": "NASA POWER, ERA5 ve AgERA5"
+    }
+  },
+  "kayit_kurali": "kayıt = il × yıl × gösterge (aylık tabloda il × ay × gösterge); günlük satırlar ham dosyada kalır ve sayılmaz; türetilmiş sabit eşikli değerler (gdd_taban10, tmax_ge35_gun) kayıt sayılmaz"
 }

@@ -52,7 +52,8 @@
           "ad",
           "boylam",
           "enlem",
-          "yontem"
+          "yontem",
+          "kaynak_ad"
         ],
         "properties": {
           "plaka": {
@@ -80,6 +81,10 @@
               "agirlik_merkezi",
               "yuzey_ici_nokta"
             ]
+          },
+          "kaynak_ad": {
+            "type": "string",
+            "minLength": 2
           }
         }
       }

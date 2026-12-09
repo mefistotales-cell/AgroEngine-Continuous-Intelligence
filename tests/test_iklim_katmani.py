@@ -16,21 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 POWER_ROBOTS = b"User-agent: *\nAllow: /api/pages/\nDisallow: /api/\nDisallow: /beta/\n"
 
 
-def test_centroids_cover_81_provinces_with_medas_codes():
-    iller = ik.load_centroids()
-    assert [i["plaka"] for i in iller] == list(range(1, 82))
-    medas = {}
+def _medas_names():
+    names = {}
     with gzip.open(ik.MEDAS_CSV, "rt", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            medas[int(r["province_code"])] = r["province"]
+            names[int(r["province_code"])] = r["province"]
+    return names
+
+
+def test_centroids_cover_81_provinces_with_exact_medas_spelling():
+    iller = ik.load_centroids()
+    assert [i["plaka"] for i in iller] == list(range(1, 82))
+    medas = _medas_names()
     assert set(medas) == set(range(1, 82))
     for i in iller:
-        assert -1 <= i["boylam"] - ik.AREA[1] and i["boylam"] <= ik.AREA[3], i
-        assert ik.AREA[2] <= i["enlem"] <= ik.AREA[0], i
-    # ad eşleşmesi: büyük/küçük harf ve Türkçe karakter farkı tolere edilir, plaka kodu belirleyicidir
-    norm = lambda s: s.lower().replace("i̇", "i").replace("â", "a").replace("î", "i").replace("û", "u")  # noqa: E731
-    mismatched = [(i["plaka"], i["ad"], medas[i["plaka"]]) for i in iller if norm(i["ad"]) != norm(medas[i["plaka"]])]
-    assert len(mismatched) <= 12, mismatched  # adlandırma farkları (ör. Afyon/Afyonkarahisar) plaka koduyla eşleşir
+        assert ik.AREA[1] <= i["boylam"] <= ik.AREA[3] and ik.AREA[2] <= i["enlem"] <= ik.AREA[0], i
+        assert i["ad"] == medas[i["plaka"]], i  # Türkçe harfler dahil birebir aynı yazım (ör. Hakkari)
 
 
 def test_centroid_points_known_provinces():
@@ -232,3 +233,52 @@ def test_real_manifest_provenance_and_sample_matches_summary():
     summ = next(r for r in _read("agera5_il_yillik.csv.gz") if r["plaka"] == "1" and r["yil"] == "2020")
     total = sum(float(r["yagis_mm"]) for r in sample if r["plaka"] == "1" and r["tarih"].startswith("2020") and r["yagis_mm"] != "")
     assert abs(total - float(summ["yagis_toplam_mm"])) < 0.2
+
+
+def test_climate_keys_match_medas_and_frost_province_keys():
+    """il, yıl ve ay anahtarları MEDAS ve zirai don (Ek-1) kayıtlarıyla birebir aynı yazımda; iklim kaydı kendiliğinden birleşir."""
+    medas = set(_medas_names().values())
+    frost = json.loads((ROOT / "config/zirai_don_2025.json").read_text(encoding="utf-8"))
+    yearly = _read("agera5_il_yillik.csv.gz")
+    monthly = _read("agera5_il_aylik.csv.gz")
+    for table in (yearly, monthly):
+        assert {r["il"] for r in table} == medas
+    assert set(frost["ek1"]) <= {r["il"] for r in yearly}
+    # zirai don olayı 2025-02-01 … 2025-04-13: Ek-1 illerinin her biri için bu aylarda aylık iklim kaydı var
+    start, end = frost["event"]["start"], frost["event"]["end"]
+    months = {m for m in range(int(start[5:7]), int(end[5:7]) + 1)}
+    have = {(r["il"], int(r["yil"]), int(r["ay"])) for r in monthly}
+    for il in frost["ek1"]:
+        for m in months:
+            assert (il, int(frost["event"]["record_year"]), m) in have, (il, m)
+    # MEDAS satırlarındaki (il, yıl) ikilileri iklim yıllık tablosunda karşılığını bulur
+    keys = {(r["il"], int(r["yil"])) for r in yearly}
+    with gzip.open(ik.MEDAS_CSV, "rt", encoding="utf-8", newline="") as f:
+        medas_keys = {(r["province"], int(r["year"])) for r in csv.DictReader(f) if 2015 <= int(r["year"]) <= 2025 and r["province"] in medas}
+    assert medas_keys <= keys
+
+
+def test_every_climate_record_carries_source_type_and_counts_follow_rule():
+    for name in ("agera5_il_yillik.csv.gz", "agera5_il_aylik.csv.gz", "agera5_il_gunluk_ornek.csv.gz", "iklim_urun_aday_bagi.csv.gz"):
+        rows = _read(name)
+        col = "iklim_kaynak_turu" if name.startswith("iklim_urun") else "kaynak_turu"
+        assert rows and {r[col] for r in rows} == {"model_yeniden_analiz_turevi"}, name  # istasyon ölçümü (MGM) bu dilimde yok
+    m = json.loads((DATASETS / "agera5_manifest.json").read_text(encoding="utf-8"))
+    assert m["kayit_sayisi_yillik"] == 81 * 11 * len(ik.GOSTERGELER) and m["kayit_sayisi_aylik"] == 81 * 132 * len(ik.GOSTERGELER)
+    assert not set(ik.KAYIT_SAYILMAYAN) & set(ik.GOSTERGELER)
+    assert "günlük satırlar ham dosyadadır ve sayılmaz" in m["kayit_kurali"]
+
+
+def test_docs_state_climate_is_causal_evidence_not_g3_candidate():
+    text = (ROOT / "docs/IKLIM_KATMANI.md").read_text(encoding="utf-8")
+    assert "G3 adayı değildir" in text and "nedensellik kanıtı" in text and "K1 sayılmaz" in text
+    assert "server" not in text.lower()
+
+
+def test_no_missing_values_in_any_variable():
+    """Gerçek veri sınaması: hiçbir değişkende boş değer yok (rüzgâr değişken adı hatası bu sınamayla yakalandı)."""
+    m = json.loads((DATASETS / "agera5_manifest.json").read_text(encoding="utf-8"))
+    assert set(m["eksik_deger_sayisi"]) == set(ik.COLUMNS)
+    assert all(v == 0 for v in m["eksik_deger_sayisi"].values()), m["eksik_deger_sayisi"]
+    for r in _read("agera5_il_yillik.csv.gz"):
+        assert 0.3 <= float(r["ruzgar_ort_ms"]) <= 8.0, r
