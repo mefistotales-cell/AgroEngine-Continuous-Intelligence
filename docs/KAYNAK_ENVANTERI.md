@@ -133,7 +133,7 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Boşluk atlası:** evet: Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi.
 - **Doğrulama:** doğrulandı (2026-12-09)
 - **Okunan sayfalar:** https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators; https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=quality_assurance_tab; https://cds.climate.copernicus.eu/licences/cc-by; https://cds.climate.copernicus.eu/how-to-api
-- **Editör kararı:** Copernicus CDS hesabı editör onayıyla açılıyor; şu an 'açılıyor' durumunda. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1204u, 2026-12-09) Durum: açılıyor.
+- **Editör kararı:** hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz. (editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32), 2026-12-09) Durum: hesap bekliyor.
 - **Not:** Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.
 
 #### FAOSTAT (`faostat`)
@@ -315,13 +315,25 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 - **Güncelleme sıklığı:** doğrulanamadı
 - **Coğrafi kapsam:** doğrulanamadı
 - **Tarihsel kapsam:** doğrulanamadı
-- **robots.txt:** engelli (www.dsi.gov.tr). robots.txt okundu: yalnızca adı geçen bazı arama botlarına Allow: /, diğer tüm kullanıcı aracıları için 'Disallow: /'.
+- **robots.txt:** engelli (www.dsi.gov.tr; strateji.dsi.gov.tr). İki alan adının robots.txt dosyası düz GET ile okundu (www.dsi.gov.tr önceki turda, strateji.dsi.gov.tr 9 Aralık 2026 10:33). İkisinde de aynı yapı var: adı geçen arama botlarına (Googlebot, Applebot, Yandex, DuckDuckBot, Bingbot, Googlebot-Image, Googlebot-Video, Googlebot-News, Google-InspectionTool, WaybackMachine) 'Allow:/'; 'User-agent: *' için 'Disallow: /'. AgroEngineResearch bu adlarda geçmediği için '*' grubuna girer. Yol yol denetim (depodaki app/robots_gate.py ile): /, /sayfa/detay/759 (arama sonucunda 'Faaliyet Raporları' başlığı görülen yol), /Duyuru/Detay/17526 (strateji alt alan adı, faaliyet raporu duyurusu), /*.pdf ve /dokuman/ yollarının hepsi AgroEngineResearch için yasak; Googlebot için serbest. Bu alan adlarında robots.txt'nin izin verdiği belge yolu yok. Bu yollara robots denetiminden sonra hiçbir istek gönderilmedi.
 - **Ücret:** ücretsiz
 - **Katalogdaki durum:** genişlet: `source_candidates:DSİ`
-- **Boşluk atlası:** evet: robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor; sayfa içeriği okunmadı. Atlas satırı: 'İlçe bazında sulama maliyeti → DSİ ve sulama birlikleri'. Çözüm yolu: bilgi edinme başvurusu (taslak; gönderilmez) ya da kurumun izinli kanalı.
+- **Boşluk atlası:** evet: robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı.
 - **Doğrulama:** doğrulanamadı (2026-12-09)
 - **Okunan sayfalar:** yok (yalnızca robots.txt ya da arama özeti)
-- **Not:** Yalnızca robots.txt okundu. Arama sonuçlarında DSİ sayfalarının varlığı görüldü ancak içerikleri doğrulanmadı ve bu envantere yazılmadı.
+- **Editör kararı:** DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı. (editör iletisi t1207u, 2026-12-09)
+- **Erişim durumu:** kısmen alternatif kaynakla karşılanıyor
+- **Not:** Yalnızca robots.txt dosyaları okundu. Arama sonuçlarında DSİ sayfalarının varlığı görüldü ancak içerikleri okunmadı ve bu envantere yazılmadı.
+
+Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü ayrı tutulur):
+
+| Gösterge | Alternatif kaynak | Köken türü | robots.txt | Durum |
+|---|---|---|---|---|
+| Sulama oranı ve sulanan alan (resmî istatistik) | TÜİK su/sulama istatistikleri (`tuik`) | resmî istatistik | serbest | doğrulanamadı: TÜİK'in su ve sulama tablolarının varlığı ve kırılımı bu çalışmada TÜİK sayfasından okunmadı. Depodaki gösterge kataloğunda (config/indicators.json) 'Sulama oranı' için Türkiye kaynağı olarak TÜİK yazılı. |
+| Ülke düzeyi su kaynakları, su kullanımı ve tarımsal su yönetimi | FAO AQUASTAT (`aquastat`) | kurumsal derleme | serbest | katalog açıklaması 'by country' diyor; ülke bildirimlerine dayanan derleme. Lisans kaydı CC BY-NC-SA 4.0 (ticari olmayan); editör sorusu açık. |
+| Yağış ve toprak nemi (iklim girdisi; sulama ihtiyacının doğrudan ölçüsü değil) | NASA POWER (`nasa-power`) | model | serbest | yöntem sayfasında IMERG yağış (0,1°, 1998'den) ve SMAP L4 toprak nemi (~0,09°, 31 Mart 2015'ten) kaynak olarak listeleniyor. Buharlaşma-terleme (ET) parametresi okunan sayfalarda görülmedi, doğrulanamadı. Editör kararıyla şimdilik birincil iklim kaynağı. |
+| Yağış (uydu ve istasyon birleşimi) | CHIRPS v3 (`chirps`) | uydu ve istasyon karması | engelli | indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; veri alınmadı. |
+| Buharlaşma-terleme (ET) ve kuraklık (uydu ürünleri) | FAO WaPOR (yalnızca robots.txt denetimi yapıldı; envanterde ayrı kayıt değil) | uydu tahmini | engelli | wapor.apps.fao.org robots.txt yerine HTML sayfası döndü; depo kuralı bunu tümü yasak sayar. İçerik okunmadı; ürün kapsamı doğrulanamadı. |
 
 #### Et ve Süt Kurumu (ESK): fiyat listeleri ve raporlar (`esk`)
 
@@ -881,8 +893,9 @@ Not (boşluk): bu envanterde teknolojinin maliyetini, verim etkisini ya da başa
 
 ## Editör kararları (bu envantere işlenen)
 
-- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): Copernicus CDS hesabı editör onayıyla açılıyor; şu an 'açılıyor' durumunda. Hesap kimlik bilgisi depoya konmaz. Durum: açılıyor. Kaynak: editör iletisi t1204u, 2026-12-09.
+- **Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri** (`copernicus-agera5`): hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz. Durum: hesap bekliyor. Kaynak: editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32), 2026-12-09.
 - **Feedipedia: hayvan yemi kaynakları bilgi sistemi** (`feedipedia`): AgroEngine'in Feedipedia kullanımı ticari değildir (editör, Mustafa, 9 Aralık 2026 10:30). robots.txt'deki Crawl-delay: 10 saniye kuralına uyulur. Kaynak: editör iletisi t1205u, 2026-12-09.
+- **Devlet Su İşleri (DSİ)** (`dsi`): DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı. Kaynak: editör iletisi t1207u, 2026-12-09.
 
 ## Bilgi Eksiklikleri Atlası listesi (bu envanterden)
 
@@ -893,7 +906,7 @@ Erişilemeyen, robots tarafından engellenen, hesap ya da izin gerektiren ya da 
 | FAO AGRIS (Uluslararası Tarım Bilimi ve Teknolojisi Bilgi Sistemi) (`agris`) | engelli | ODS indirme yolu (agris.fao.org/agris_ods/) robots.txt tarafından izinli yollar arasında değil; depodaki robots kapısı tüm siteyi yasak sayıyor. Bu çalışmada indirme yapılmadı. Çözüm yolu: AGRIS ile yazılı izin ya da başka bir toplu veri kanalı. |
 | Copernicus AgERA5: yeniden analizden türetilmiş tarımsal meteoroloji göstergeleri (`copernicus-agera5`) | kısmen yasak | Erişim için CDS hesabı ve kişisel erişim anahtarı gerekiyor; depodaki kural 'Copernicus CDS hesabı yok, girişli kapı yoklanmaz' diyor ve robots.txt /api/ yolunu yasaklıyor. Bu çalışmada hiçbir veri isteği gönderilmedi. |
 | DergiPark (TÜBİTAK ULAKBİM akademik dergi platformu) (`dergipark`) | kısmen yasak | OAI-PMH toplu toplama yolu /api/public/oai/ robots.txt tarafından yasaklı (Disallow: /api/). Bu yolda yalnızca robots dosyası okunmadan önce tek bir Identify isteği gönderildi, başka istek yapılmadı. Toplu künye toplama için DergiPark'tan yazılı izin gerekir. |
-| Devlet Su İşleri (DSİ) (`dsi`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor; sayfa içeriği okunmadı. Atlas satırı: 'İlçe bazında sulama maliyeti → DSİ ve sulama birlikleri'. Çözüm yolu: bilgi edinme başvurusu (taslak; gönderilmez) ya da kurumun izinli kanalı. |
+| Devlet Su İşleri (DSİ) (`dsi`) | engelli | robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı. |
 | Tarım ve Orman Bakanlığı İstatistik Bülteni sitesi (`istatistik-tarimorman`) | engelli | robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor. Depodaki iki cause_sources kaydı bu alan adındaki bülten sayfasına işaret ediyor. |
 | Meteoroloji Genel Müdürlüğü (MGM): resmî iklim istatistikleri ve MEVBİS (`mgm`) | serbest | 81 il için günlük ya da saatlik istasyon serisi kamuya açık sayfalarda yok; MEVBİS ücretli ya da kurum talebiyle sağlanıyor. Bilgi Eksiklikleri Atlası'na iklim serisi boşluğu olarak yazılır. |
 | TAGEM'e bağlı araştırma enstitüleri (grup kaydı) (`tagem-enstituleri`) | erişilemedi | Enstitü listesi ve yayın adresleri kaynak sayfadan çıkarılamadı (JavaScript ağacı, zaman aşımı). Enstitü bazlı erişim yolu belirlenemedi. |

@@ -117,10 +117,10 @@
       "not": "Depoda aynı yayıncının ERA5-Land aylık ortalamaları (copernicus-era5-land) kayıtlı; AgERA5 ayrı bir veri kümesi olduğundan yeni sayıldı. Hesap kimlik bilgisi bu envanterde tutulmaz.",
       "kontrol_tarihi": "2026-12-09",
       "editor_karari": {
-        "karar": "Copernicus CDS hesabı editör onayıyla açılıyor; şu an 'açılıyor' durumunda. Hesap kimlik bilgisi depoya konmaz.",
+        "karar": "hesap bekliyor (kullanıcı kendi e-postasıyla açacak). ECMWF kayıt başvurusu bot kontrolünde reddedildi ve hesap oluşmadı. Bu sürede birincil iklim kaynağı NASA POWER'dır. Hesap kimlik bilgisi depoya konmaz.",
         "tarih": "2026-12-09",
-        "kaynak": "editör iletisi t1204u",
-        "durum": "açılıyor"
+        "kaynak": "editör iletisi t1204u (hesap açma onayı); sonraki durum bildirimi (10:32)",
+        "durum": "hesap bekliyor"
       }
     },
     {
@@ -555,8 +555,8 @@
       "tarihsel_kapsam": "doğrulanamadı",
       "robots": {
         "durum": "engelli",
-        "alan_adi": "www.dsi.gov.tr",
-        "not": "robots.txt okundu: yalnızca adı geçen bazı arama botlarına Allow: /, diğer tüm kullanıcı aracıları için 'Disallow: /'."
+        "alan_adi": "www.dsi.gov.tr; strateji.dsi.gov.tr",
+        "not": "İki alan adının robots.txt dosyası düz GET ile okundu (www.dsi.gov.tr önceki turda, strateji.dsi.gov.tr 9 Aralık 2026 10:33). İkisinde de aynı yapı var: adı geçen arama botlarına (Googlebot, Applebot, Yandex, DuckDuckBot, Bingbot, Googlebot-Image, Googlebot-Video, Googlebot-News, Google-InspectionTool, WaybackMachine) 'Allow:/'; 'User-agent: *' için 'Disallow: /'. AgroEngineResearch bu adlarda geçmediği için '*' grubuna girer. Yol yol denetim (depodaki app/robots_gate.py ile): /, /sayfa/detay/759 (arama sonucunda 'Faaliyet Raporları' başlığı görülen yol), /Duyuru/Detay/17526 (strateji alt alan adı, faaliyet raporu duyurusu), /*.pdf ve /dokuman/ yollarının hepsi AgroEngineResearch için yasak; Googlebot için serbest. Bu alan adlarında robots.txt'nin izin verdiği belge yolu yok. Bu yollara robots denetiminden sonra hiçbir istek gönderilmedi."
       },
       "ucret": "ucretsiz",
       "katalog_durumu": "genislet",
@@ -565,12 +565,60 @@
       ],
       "bosluk_atlasi": {
         "var": true,
-        "neden": "robots.txt genel kullanıcı aracılarına tüm siteyi yasaklıyor; sayfa içeriği okunmadı. Atlas satırı: 'İlçe bazında sulama maliyeti → DSİ ve sulama birlikleri'. Çözüm yolu: bilgi edinme başvurusu (taslak; gönderilmez) ya da kurumun izinli kanalı."
+        "neden": "robots.txt genel kullanıcı aracılarına iki DSİ alan adında da tüm siteyi yasaklıyor; izinli belge yolu bulunamadı, sayfa içeriği okunmadı. Bilgi edinme başvurusu editör kararıyla kullanılmayacak. Alternatif açık kaynak eşlemesi eklendi; bu eşlemedeki kaynakların ilgili göstergeyi gerçekten içerdiği bu çalışmada doğrulanmadı."
       },
       "kanit": [],
       "dogrulama": "dogrulanamadi",
-      "not": "Yalnızca robots.txt okundu. Arama sonuçlarında DSİ sayfalarının varlığı görüldü ancak içerikleri doğrulanmadı ve bu envantere yazılmadı.",
-      "kontrol_tarihi": "2026-12-09"
+      "not": "Yalnızca robots.txt dosyaları okundu. Arama sonuçlarında DSİ sayfalarının varlığı görüldü ancak içerikleri okunmadı ve bu envantere yazılmadı.",
+      "kontrol_tarihi": "2026-12-09",
+      "editor_karari": {
+        "karar": "DSİ için bilgi edinme başvurusu yapılmayacak; süreç yavaş ilerliyor (editör, 9 Aralık 2026). Başvuru taslağı hazırlanmadı.",
+        "tarih": "2026-12-09",
+        "kaynak": "editör iletisi t1207u"
+      },
+      "erisim_durumu": "kısmen alternatif kaynakla karşılanıyor",
+      "alternatif_kaynaklar": [
+        {
+          "gosterge": "Sulama oranı ve sulanan alan (resmî istatistik)",
+          "kaynak": "TÜİK su/sulama istatistikleri",
+          "envanter_kaydi": "tuik",
+          "koken_turu": "resmi_istatistik",
+          "robots": "serbest",
+          "durum": "doğrulanamadı: TÜİK'in su ve sulama tablolarının varlığı ve kırılımı bu çalışmada TÜİK sayfasından okunmadı. Depodaki gösterge kataloğunda (config/indicators.json) 'Sulama oranı' için Türkiye kaynağı olarak TÜİK yazılı."
+        },
+        {
+          "gosterge": "Ülke düzeyi su kaynakları, su kullanımı ve tarımsal su yönetimi",
+          "kaynak": "FAO AQUASTAT",
+          "envanter_kaydi": "aquastat",
+          "koken_turu": "kurumsal_derleme",
+          "robots": "serbest",
+          "durum": "katalog açıklaması 'by country' diyor; ülke bildirimlerine dayanan derleme. Lisans kaydı CC BY-NC-SA 4.0 (ticari olmayan); editör sorusu açık."
+        },
+        {
+          "gosterge": "Yağış ve toprak nemi (iklim girdisi; sulama ihtiyacının doğrudan ölçüsü değil)",
+          "kaynak": "NASA POWER",
+          "envanter_kaydi": "nasa-power",
+          "koken_turu": "model",
+          "robots": "serbest",
+          "durum": "yöntem sayfasında IMERG yağış (0,1°, 1998'den) ve SMAP L4 toprak nemi (~0,09°, 31 Mart 2015'ten) kaynak olarak listeleniyor. Buharlaşma-terleme (ET) parametresi okunan sayfalarda görülmedi, doğrulanamadı. Editör kararıyla şimdilik birincil iklim kaynağı."
+        },
+        {
+          "gosterge": "Yağış (uydu ve istasyon birleşimi)",
+          "kaynak": "CHIRPS v3",
+          "envanter_kaydi": "chirps",
+          "koken_turu": "uydu_ve_istasyon",
+          "robots": "engelli",
+          "durum": "indirme alan adı data.chc.ucsb.edu robots.txt 'Disallow: /'; veri alınmadı."
+        },
+        {
+          "gosterge": "Buharlaşma-terleme (ET) ve kuraklık (uydu ürünleri)",
+          "kaynak": "FAO WaPOR (yalnızca robots.txt denetimi yapıldı; envanterde ayrı kayıt değil)",
+          "envanter_kaydi": null,
+          "koken_turu": "uydu_tahmini",
+          "robots": "engelli",
+          "durum": "wapor.apps.fao.org robots.txt yerine HTML sayfası döndü; depo kuralı bunu tümü yasak sayar. İçerik okunmadı; ürün kapsamı doğrulanamadı."
+        }
+      ]
     },
     {
       "id": "tuik",

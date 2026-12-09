@@ -346,6 +346,72 @@
                 "minLength": 2
               }
             }
+          },
+          "erisim_durumu": {
+            "type": "string",
+            "enum": [
+              "kısmen alternatif kaynakla karşılanıyor"
+            ]
+          },
+          "alternatif_kaynaklar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gosterge",
+                "kaynak",
+                "envanter_kaydi",
+                "koken_turu",
+                "robots",
+                "durum"
+              ],
+              "properties": {
+                "gosterge": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "kaynak": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "envanter_kaydi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "koken_turu": {
+                  "type": "string",
+                  "enum": [
+                    "resmi_olcum",
+                    "resmi_istatistik",
+                    "model",
+                    "uydu_tahmini",
+                    "uydu_ve_istasyon",
+                    "bibliyografik",
+                    "kurumsal_derleme",
+                    "ticari"
+                  ]
+                },
+                "robots": {
+                  "type": "string",
+                  "enum": [
+                    "serbest",
+                    "kismen",
+                    "engelli",
+                    "yok_4xx",
+                    "erisilemedi"
+                  ]
+                },
+                "durum": {
+                  "type": "string",
+                  "minLength": 3
+                }
+              }
+            }
           }
         }
       }

@@ -119,10 +119,28 @@ def test_feedipedia_editor_decision_non_commercial(inventory):
 
 def test_agera5_cds_account_in_progress(inventory):
     ek = by_id(inventory, "copernicus-agera5")["editor_karari"]
-    assert ek["durum"] == "açılıyor"
+    assert ek["durum"] == "hesap bekliyor"
+    assert "kullanıcı kendi e-postasıyla açacak" in ek["karar"]
+    assert "NASA POWER" in ek["karar"]
 
 
 def test_no_credentials_in_inventory():
     text = (ROOT / "config/source_inventory.json").read_text(encoding="utf-8").lower()
     for word in ("password", "parola", "api_key", "token=", "secret"):
         assert word not in text, word
+
+
+def test_dsi_alternative_route_without_petition(inventory):
+    dsi = by_id(inventory, "dsi")
+    assert dsi["erisim_durumu"] == "kısmen alternatif kaynakla karşılanıyor"
+    assert "bilgi edinme başvurusu yapılmayacak" in dsi["editor_karari"]["karar"]
+    alts = dsi["alternatif_kaynaklar"]
+    ids = {s["id"] for s in inventory["kaynaklar"]}
+    for alt in alts:
+        assert alt["envanter_kaydi"] is None or alt["envanter_kaydi"] in ids, alt["kaynak"]
+    # köken türleri ayrı tutulur: ölçüm/istatistik ile model ve uydu karışmaz
+    kinds = {alt["koken_turu"] for alt in alts}
+    assert "resmi_istatistik" in kinds and "model" in kinds and "uydu_tahmini" in kinds
+    assert "Başvuru taslağı hazırlanmadı" in dsi["editor_karari"]["karar"]
+
+

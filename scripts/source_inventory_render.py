@@ -59,10 +59,19 @@ def _block(s):
     if s.get("editor_karari"):
         ek = s["editor_karari"]
         rows.append(("Editör kararı", f"{ek['karar']} ({ek['kaynak']}, {ek['tarih']})" + (f" Durum: {ek['durum']}." if ek.get("durum") else "")))
+    if s.get("erisim_durumu"):
+        rows.append(("Erişim durumu", s["erisim_durumu"]))
     if s["not"]:
         rows.append(("Not", s["not"]))
     out += [f"- **{k}:** {v}" for k, v in rows]
     out.append("")
+    if s.get("alternatif_kaynaklar"):
+        out += ["Alternatif açık kaynak eşlemesi (bilgi edinme başvurusu yok; köken türü ayrı tutulur):", "",
+                "| Gösterge | Alternatif kaynak | Köken türü | robots.txt | Durum |", "|---|---|---|---|---|"]
+        for alt in s["alternatif_kaynaklar"]:
+            ref = f" (`{alt['envanter_kaydi']}`)" if alt["envanter_kaydi"] else ""
+            out.append(f"| {_cell(alt['gosterge'])} | {_cell(alt['kaynak'])}{ref} | {GUVEN[alt['koken_turu']]} | {ROBOTS[alt['robots']]} | {_cell(alt['durum'])} |")
+        out.append("")
     return out
 
 
