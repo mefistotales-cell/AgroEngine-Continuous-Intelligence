@@ -40,7 +40,7 @@ Bu belge işlevsel ana modül gruplarını listeler; bütün dosyaların tam env
 
 `app/cause_evidence.py`: İlk 10 grubun hipotez ve kanıtı. Alıntı 400 karakteri geçmez ve https kaynaktadır. Güven kodla kurulur; haber en çok G1. `reverify` ulaşılmayan adresi `erişilemedi` diye işaretler, testi düşürmez. Ayrıntı: `docs/NEDEN_ARASTIRMASI.md`.
 
-`app/zirai_don.py`: Karar 10396'nın Ek-1 (65 il) ve Ek-2 (16 ürün) listeleriyle K2 adaylarını depodaki MEDAS dosyasından yeniden üretir (744 kayıt; il Ek-1 dışında 5). Zerdali Ek-2'de yok; "Limon Ve Misket Limonu" editör yorumu. Ek-2'deki girdi maliyeti (TL/da) destek hesap tabanıdır, üretim maliyeti sayılmaz. Hasar eşiği %20 (Madde 1 ve 3).
+`app/zirai_don.py`: Karar 10396'nın Ek-1 (65 il) ve Ek-2 (16 ürün) listeleriyle K2 adaylarını depodaki MEDAS dosyasından yeniden üretir (744 kayıt; il Ek-1 dışında 5). Zerdali Ek-2'de yok; "Limon Ve Misket Limonu" editör yorumu. Ek-2'deki girdi maliyeti (TL/da) destek hesap tabanıdır, üretim maliyeti sayılmaz. Hasar eşiği %20 (Madde 1 ve 3). Ek-1 editörce ayrıca görüntüden okundu, birebir aynı. Limon kaydı "ad eşlemesi editör yorumu" notu taşır. Artış ve ağaç sayısı kayıtları `event_fit` ile ayrıca işaretlenir (22). Editör sayfası: `render-issue` grup yorumlarını üretir; karar yalnız editör yorumunun ilk satırındaki `k2-kabul:`/`k2-ret:` ile okunur. `cost-report` Ek-2'yi `support` kalemiyle "destek ödemesi hesap tabanı" olarak verir; maliyet özetlerine girmez.
 
 `app/cause_groups.py`: 55 yaygın grubu sıralama dosyasından okur, üyelik ve düzeyleri hazineden (MEDAS ve tutarlılık dosyası) salt okur. Çıktı gözlemdir: kalıcı kayma veri/tanım adayı, geri dönüş olay adayı diye işaretlenir; güven düzeyi ve neden cümlesi yazılmaz. Ayrı `cause.duckdb`, 5 MB. `docs/NEDEN_ARASTIRMASI.md`.
 

@@ -23,7 +23,8 @@
         "decision_date": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
         "ek1_page": {"type": "integer"},
         "ek2_page": {"type": "integer"},
-        "retrieved_at": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"}
+        "retrieved_at": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
+        "ek1_check": {"type": "string", "minLength": 10}
       }
     },
     "event": {

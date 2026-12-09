@@ -41,6 +41,7 @@ def test_filter_steps_and_il_level():
 def test_lemon_is_an_editor_choice_not_an_automatic_match():
     kept, _ = zd.candidates([_row(province="Osmaniye", name="Limon Ve Misket Limonu")])
     assert kept[0]["ek2_product"] == "Limon" and kept[0]["editor_choice"] is True
+    assert kept[0]["note"] == "ad eşlemesi editör yorumu"
 
 
 def test_editor_groups_are_small_and_single_product():
@@ -57,3 +58,48 @@ def test_real_medas_reproduces_744():
         ("Erzurum", "Elma (Granny Smith)"), ("Hakkari", "Kurutmalık Üzüm, Çekirdekli"), ("Kars", "Erik"),
         ("Siirt", "Şeftali"), ("Şırnak", "Şaraplık Üzümler")]
     assert sum(r["editor_choice"] for r in kept) == 2  # Osmaniye limon: üretim ve verim
+    from collections import Counter
+    assert Counter(r["event_fit"] for r in kept) == {zd.FIT_OK: 722, zd.FIT_UP: 9, zd.FIT_METRIC: 13}
+
+
+def test_event_fit_marks_increases_and_tree_counts():
+    assert zd.event_fit("crop_yield", "yıldan yıla oran 0.22 (227 → 50)") == zd.FIT_OK
+    assert zd.event_fit("crop_production", "yıldan yıla oran 3.40 (10 → 34)") == zd.FIT_UP
+    assert zd.event_fit("bearing_trees", "yıldan yıla oran 0.10") == zd.FIT_METRIC
+
+
+def _comment(body, login="mefistotales-cell", stamp="2026-12-10T10:00:00Z"):
+    return {"body": body, "user": {"login": login, "type": "User"}, "author_association": "OWNER",
+            "created_at": stamp, "html_url": "https://example.org/c"}
+
+
+def test_group_comments_are_never_read_as_decisions():
+    groups = zd.numbered_groups(zd.candidates([_row(province=p) for p in zd.load()["ek1"][:12]])[0])
+    assert [g["id"] for g in groups] == ["kayisi-01", "kayisi-02"]
+    own = [_comment(zd.render_group(g)) for g in groups] + [_comment(zd.render_issue(zd.load(), groups))]
+    assert zd.decisions_from_comments(own, groups) == []
+
+
+def test_editor_first_line_decides_and_later_wins():
+    groups = zd.numbered_groups(zd.candidates([_row(province=p) for p in zd.load()["ek1"][:3]])[0])
+    key = groups[0]["rows"][0]["key"]
+    comments = [_comment("k2-kabul: grup:kayisi-01", stamp="2026-12-10T10:00:00Z"),
+                _comment(f"k2-ret: `{key}` ilçe düzeyinde kanıt yok", stamp="2026-12-10T11:00:00Z"),
+                _comment("k2-ret: grup:kayisi-01", stamp="2026-12-10T12:00:00Z"),  # nedensiz ret okunmaz
+                _comment("k2-kabul: grup:yok-99"),
+                _comment("açıklama\nk2-ret: grup:kayisi-01 neden"),  # ilk satır değil
+                _comment("k2-kabul: grup:kayisi-01", login="baskasi")]
+    got = {d["key"]: d for d in zd.decisions_from_comments(comments, groups)}
+    assert len(got) == 3 and got[key]["verdict"] == "k2-ret" and got[key]["reason"] == "ilçe düzeyinde kanıt yok"
+    assert sum(d["verdict"] == "k2-kabul" for d in got.values()) == 2
+
+
+def test_ek2_costs_are_support_basis_not_production_cost():
+    from app.cost_discovery import NOT_COST
+    report = zd.cost_report()
+    values = report["values"]
+    assert len(values) == 16 and all(v["item"] == "support" and v["unit"] == "TL/da" for v in values)
+    assert "support" in NOT_COST and all(zd.COST_LABEL in v["label"] for v in values)
+    by = {v["products"][0]: v["value"] for v in values}
+    assert by["Fındık"] == "4200" and by["Kiraz"] == "6500" and by["Şeftali/ Nektarin"] == "6500"
+    assert report["publish_enabled"] is False

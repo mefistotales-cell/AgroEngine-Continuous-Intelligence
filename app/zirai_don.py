@@ -11,11 +11,14 @@ Kayıtlar yalnız "olayla uyumlu kanıt adayı (K2)" olur:
 Ağ yok, arşive yazma yok, yayın yok.
 
   python -m app.zirai_don build --out don2025.csv
+  python -m app.zirai_don render-issue --out-dir don2025-issue
+  python -m app.zirai_don cost-report --out don2025-maliyet.json
 """
 import argparse
 import csv
 import gzip
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +26,25 @@ DEFAULT = ROOT / "config" / "zirai_don_2025.json"
 MEDAS = ROOT / "datasets" / "official" / "medas_il.csv.gz"
 STATUS = "olayla uyumlu kanıt adayı (K2)"
 GROUP_SIZE = 10
+NAME_NOTE = "ad eşlemesi editör yorumu"
+COST_LABEL = "destek ödemesi hesap tabanı"
+ISSUE_TITLE = "Zirai don 2025: K2 adayları (Karar 10396) — editör incelemesi"
+ISSUE_LABEL = "zirai-don-k2"
+_VERDICTS = ("k2-kabul", "k2-ret")
+_RATIO = re.compile(r"oran ([0-9]+(?:\.[0-9]+)?)")
+FIT_OK = "uyumlu: düşüş"
+FIT_UP = "uyumsuz: artış (don düşüş bekletir)"
+FIT_METRIC = "ölçü uygun değil: meyve veren ağaç sayısı"
+
+
+def event_fit(metric, jump):
+    """Don üretimi ya da verimi düşürür. Artış ve ağaç sayısı olayla uyumlu sayılmaz; editör karar verir."""
+    if metric not in ("crop_production", "crop_yield"):
+        return FIT_METRIC
+    m = _RATIO.search(jump or "")
+    if not m:
+        return "yön okunamadı"
+    return FIT_OK if float(m.group(1)) < 1 else FIT_UP
 
 
 def load(path=None):
@@ -79,7 +101,8 @@ def candidates(results, cfg=None):
         row = {"key": "|".join(str(r[k]) for k in ("source", "province", "product_code", "year", "metric", "unit")),
                "province": r["province"], "product_name": r["product_name"], "product_code": r["product_code"],
                "metric": r["metric"], "unit": r["unit"], "jump": r.get("reason") or "",
-               "ek2_product": hit[0], "editor_choice": hit[1], "match_level": "il",
+               "ek2_product": hit[0], "editor_choice": hit[1], "note": NAME_NOTE if hit[1] else "", "match_level": "il",
+               "event_fit": event_fit(r["metric"], r.get("reason")),
                "status": STATUS, "counts_toward_numeric_target": False}
         (kept if r["province"] in ek1 else dropped).append(row)
     kept.sort(key=lambda x: (x["ek2_product"], x["province"], x["product_name"], x["metric"]))
@@ -96,6 +119,103 @@ def editor_groups(rows, size=GROUP_SIZE):
     return out
 
 
+def numbered_groups(rows, size=GROUP_SIZE):
+    out, seen = [], {}
+    for group in editor_groups(rows, size):
+        product = group[0]["ek2_product"]
+        seen[product] = seen.get(product, 0) + 1
+        slug = (product.split("/")[0].strip().lower().replace("ı", "i").replace("ş", "s").replace("ü", "u")
+                .replace("ğ", "g").replace("ç", "c").replace("ö", "o").replace(" ", "-"))
+        out.append({"id": f"{slug}-{seen[product]:02d}", "rows": group})
+    return out
+
+
+def render_issue(cfg, groups):
+    src = cfg["source"]
+    return (f"Resmî Gazete {src['rg_date']} / {src['rg_number']}, Karar {src['decision_number']}: {src['url']}\n"
+            f"SHA-256 `{src['sha256']}`. Ek-1 s. {src['ek1_page']}, Ek-2 s. {src['ek2_page']}. "
+            f"Hasar eşiği %{cfg['event']['damage_threshold_percent']}.\n\n"
+            f"Kayıtlar **{STATUS}**. Bağımsız sayısal doğrulama sayılmaz; 300 hedefine girmez; neden-sonuç cümlesi kurulmaz.\n"
+            f"{sum(len(g['rows']) for g in groups)} kayıt, {len(groups)} grup; her yorumda en çok {GROUP_SIZE} kayıt. "
+            f"Don üretimi ya da verimi düşürür: artış ve ağaç sayısı kayıtları grupta ayrıca işaretlidir "
+            f"({sum(r['event_fit'] != FIT_OK for g in groups for r in g['rows'])} kayıt).\n\n"
+            "**Karar yazımı (yorumun ilk satırı):**\n"
+            "- `k2-kabul: grup:<kimlik>` ya da `k2-kabul: <anahtar>`\n"
+            "- `k2-ret: grup:<kimlik> <neden>` ya da ``k2-ret: `<anahtar>` <neden>``\n\n"
+            "Grup yorumları bu biçimle başlamaz; karar okunurken yalnız bu iki sözcükle başlayan ilk satır alınır. "
+            "Otomatik karar yorumu yazılmaz. Yayın yok.\n")
+
+
+def render_group(group):
+    """Anahtarda `|` olduğu için tablo değil liste: anahtar olduğu gibi kopyalanabilir."""
+    lines = [f"**Grup {group['id']}** ({len(group['rows'])} kayıt, Ek-2: {group['rows'][0]['ek2_product']})", ""]
+    for r in group["rows"]:
+        note = f" — **{r['note']}**" if r["note"] else ""
+        if r["event_fit"] != FIT_OK:
+            note += f" — **{r['event_fit']}**"
+        lines.append(f"- `{r['key']}` — {r['province']}, {r['product_name']}, {r['metric']}; {r['jump']}{note}")
+    return "\n".join(lines)
+
+
+def parse_decision(line, index):
+    """`k2-kabul:` / `k2-ret:` satırı → anahtarlar. Bilinmeyen grup anahtar üretmez."""
+    line = (line or "").strip()
+    verdict = next((v for v in _VERDICTS if line.startswith(v + ":")), None)
+    if not verdict:
+        return None
+    rest = line[len(verdict) + 1:].strip()
+    reason = ""
+    if rest.startswith("`"):
+        end = rest.find("`", 1)
+        if end < 0:
+            return None
+        token, reason = rest[1:end].strip(), rest[end + 1:].strip()
+    else:
+        token, _, reason = rest.partition(" ")
+    if not token:
+        return None
+    keys = list(index.get(token[5:], [])) if token.startswith("grup:") else [token]
+    if verdict == "k2-ret" and not reason:
+        return None
+    return {"verdict": verdict, "keys": keys, "reason": reason}
+
+
+def decisions_from_comments(comments, groups):
+    """Yalnız editör yorumlarının ilk satırı; aynı anahtarda son karar kalır. Grup yorumları karar değildir."""
+    from app.consistency import _comment_stamp, comment_authorized
+    index = {g["id"]: [r["key"] for r in g["rows"]] for g in groups}
+    known = {k for keys in index.values() for k in keys}
+    chosen = {}
+    for comment in sorted(comments or [], key=_comment_stamp):
+        if not comment_authorized(comment):
+            continue
+        body = (comment.get("body") or "").strip()
+        parsed = parse_decision(body.splitlines()[0] if body else "", index)
+        if not parsed:
+            continue
+        for key in parsed["keys"]:
+            if key in known:
+                chosen[key] = {"key": key, "verdict": parsed["verdict"], "reason": parsed["reason"],
+                               "comment_url": comment.get("html_url") or "", "decided_at": _comment_stamp(comment)}
+    return [chosen[k] for k in sorted(chosen)]
+
+
+def cost_report(cfg=None):
+    """Ek-2 girdi maliyeti: `support` kalemi, maliyet özetlerine girmez (cost_discovery.NOT_COST). Hazineye yazmaz."""
+    cfg = cfg or load()
+    src = cfg["source"]
+    values = []
+    for row in cfg["ek2"]:
+        values.append({"source": src["url"], "institution": "Cumhurbaşkanlığı (Karar 10396), Tarım ve Orman Bakanlığı",
+                       "region": "Türkiye (Ek-1'deki 65 il)", "products": [row["product"]], "item": "support",
+                       "label": f"{COST_LABEL}: girdi maliyeti, {row['product']} (Ek-2 sıra {row['no']})",
+                       "period": f"{cfg['event']['cost_period'][0]}/{cfg['event']['cost_period'][1]}",
+                       "value": str(row["input_cost_tl_da"]), "unit": "TL/da",
+                       "record": f"sayfa {src['ek2_page']}, Ek-2 sıra {row['no']}",
+                       "method": f"{COST_LABEL}; gerçek üretim maliyeti değildir", "vintage": "tarihsel", "data_year": 2025})
+    return {"values": values, "note": cfg["cost_note"], "publish_enabled": False}
+
+
 def medas_results(path=MEDAS):
     from app.consistency import evaluate
     cols = ("province", "product_code", "product_name", "product", "year", "metric", "unit", "value", "file_sha")
@@ -109,8 +229,24 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="cmd", required=True)
     build = sub.add_parser("build")
     build.add_argument("--out", required=True)
+    issue = sub.add_parser("render-issue", help="Issue gövdesi ve grup yorumları (dosyaya; GitHub'a yazmaz)")
+    issue.add_argument("--out-dir", required=True)
+    cost = sub.add_parser("cost-report", help="Ek-2 destek hesap tabanı (JSON; hazineye yazmaz)")
+    cost.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     cfg = load()
+    if args.cmd == "cost-report":
+        Path(args.out).write_text(json.dumps(cost_report(cfg), ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
+    if args.cmd == "render-issue":
+        groups = numbered_groups(candidates(medas_results(), cfg)[0])
+        out = Path(args.out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "issue.md").write_text(render_issue(cfg, groups), encoding="utf-8")
+        for n, group in enumerate(groups, 1):
+            (out / f"grup-{n:03d}-{group['id']}.md").write_text(render_group(group), encoding="utf-8")
+        print(f"{len(groups)} grup yazıldı: {out}")
+        return 0
     kept, dropped = candidates(medas_results(), cfg)
     fields = list(kept[0]) if kept else []
     with open(args.out, "w", encoding="utf-8", newline="") as fh:
@@ -118,7 +254,8 @@ def main(argv=None):
         writer.writeheader()
         writer.writerows(kept)
     print(f"K2 adayı {len(kept)} (sayısal doğrulama sayılmaz); il Ek-1 dışında {len(dropped)}; "
-          f"editör grubu {len(editor_groups(kept))}; editör yorumu gereken {sum(r['editor_choice'] for r in kept)}")
+          f"editör grubu {len(editor_groups(kept))}; editör yorumu gereken {sum(r['editor_choice'] for r in kept)}; "
+          f"olayla yönü uyumsuz {sum(r['event_fit'] != FIT_OK for r in kept)}")
     return 0
 
 
