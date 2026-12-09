@@ -150,9 +150,107 @@ def import_files(paths, today=None):
     return report
 
 
+RAW_DIR = OUT.parent.parent / "datasets/official/tuik"
+RAW_MANIFEST = RAW_DIR / "manifest.json"
+
+
+def verify_raw(manifest=None, directory=None):
+    """Ham TÜİK tabloları. Her tablo (sheet) için sürümler manifestte ayrı kayıttır:
+    - 'doğrulandı': depodaki ham dosyanın SHA-256'sı manifestle ve config/official_tables.json ile aynı;
+    - 'yeni sürüm: config/official_tables.json farklı SHA taşıyor': depodaki dosya yeni indirme; sayılar eski SHA'ya göre;
+    - 'eski sürüm, ham dosya yok': eski SHA kaydı, ham dosyası depoda değil;
+    - 'ham dosya depoda yok': depoda dosya yok (geçti sayılmaz);
+    - 'hata: ...': depodaki dosyanın SHA-256'sı kendi manifest kaydıyla tutmuyor."""
+    manifest = Path(manifest or RAW_MANIFEST)
+    directory = Path(directory or manifest.parent)
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    known = {f["sheet"]: f["sha256"] for f in load()["files"]}
+    rep = []
+    for f in data["files"]:
+        path = directory / f.get("repo_file", f["file"])
+        old = f.get("version_status") == "eski sürüm"
+        if not path.exists():
+            status = "eski sürüm, ham dosya yok" if old else "ham dosya depoda yok"
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != f["sha256"]:
+            status = "hata: depodaki dosyanın SHA-256'sı manifestle uyuşmuyor"
+        elif known.get(f["sheet"]) == f["sha256"]:
+            status = "doğrulandı"
+        else:
+            status = "yeni sürüm: config/official_tables.json farklı SHA taşıyor"
+        rep.append({"file": f.get("repo_file", f["file"]), "sheet": f["sheet"], "sha256": f["sha256"][:12], "durum": status})
+    return rep
+
+
+RAW_MAX_BYTES = 20 * 1024 * 1024  # bundan büyük ham dosya depoya konmaz; manifestte SHA ve adresle listelenir
+
+
+def add_raw(paths, manifest=None, directory=None, sheets=None, source_url=None, downloaded_at=None, downloaded_by=None):
+    """Ham TÜİK dosyasını depoya ekler.
+    - SHA-256 manifestteki bir kayıtla aynıysa o kayıt depoya alınır ('eklendi: SHA manifestle aynı').
+    - SHA-256 manifestte yoksa ve dosyanın tablosu (sheet) biliniyorsa YENİ SÜRÜM kaydı açılır: yeni SHA, indirme tarihi,
+      kaynak adresi. Aynı tablonun eski kaydı 'eski sürüm' olarak kalır (ham dosyası depoda değilse öyle yazılır).
+      Eski kayıt silinmez, üzerine yazılmaz.
+    - Tablo bilinmiyorsa reddedilir (tahmin edilmez).
+    - 20 MB'tan büyük dosya depoya kopyalanmaz; manifestte SHA ve adresle listelenir."""
+    manifest = Path(manifest or RAW_MANIFEST)
+    directory = Path(directory or manifest.parent)
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    sheets = sheets or {}
+    by_sha = {f["sha256"]: f for f in data["files"]}
+    rep = []
+    for path in paths:
+        raw = Path(path).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        name = Path(path).name
+        f = by_sha.get(digest)
+        if f:
+            target = f.get("repo_file", f["file"])
+            if len(raw) > RAW_MAX_BYTES:
+                f["in_repo"], f["size_bytes"] = False, len(raw)
+                rep.append({"file": target, "durum": "depoya konmadı: 20 MB üstü", "bayt": len(raw)})
+                continue
+            (directory / target).write_bytes(raw)
+            f["in_repo"], f["size_bytes"] = True, len(raw)
+            rep.append({"file": target, "durum": "eklendi: SHA manifestle aynı", "sha256": digest, "bayt": len(raw)})
+            continue
+        sheet = sheets.get(str(path)) or sheets.get(name)
+        old = [x for x in data["files"] if x["sheet"] == sheet] if sheet else []
+        if not old:
+            rep.append({"file": name, "durum": "reddedildi: SHA-256 manifestte yok ve tablo (sheet) belirtilmedi"})
+            continue
+        base = old[-1]
+        stem, dot, ext = base["file"].rpartition(".")
+        new_name = f"{stem}__{digest[:12]}.{ext}" if dot else f"{base['file']}__{digest[:12]}"
+        for x in old:
+            x["version_status"] = "eski sürüm"
+        entry = {k: v for k, v in base.items() if k not in ("version_status",)}
+        entry.update({"file": base["file"], "repo_file": new_name, "sha256": digest,
+                      "source_url": source_url or base.get("source_url"),
+                      "downloaded_at": downloaded_at or date.today().isoformat(),
+                      "downloaded_by": downloaded_by or "bilinmiyor",
+                      "repo_path": f"datasets/official/tuik/{new_name}",
+                      "in_repo": len(raw) <= RAW_MAX_BYTES, "size_bytes": len(raw),
+                      "version_status": "yeni sürüm",
+                      "previous_sha256": base["sha256"]})
+        if len(raw) <= RAW_MAX_BYTES:
+            (directory / new_name).write_bytes(raw)
+        data["files"].append(entry)
+        rep.append({"file": new_name, "durum": "yeni sürüm olarak eklendi" if len(raw) <= RAW_MAX_BYTES
+                    else "yeni sürüm: 20 MB üstü, depoya konmadı, manifestte listelendi", "sha256": digest, "bayt": len(raw)})
+    manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return rep
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ar = sub.add_parser("add-raw")
+    ar.add_argument("files", nargs="+")
+    ar.add_argument("--sheet", action="append", default=[], metavar="DOSYA=TD X",
+                    help="SHA manifestte yoksa yeni sürüm için dosyanın tablosu")
+    ar.add_argument("--source-url")
+    ar.add_argument("--downloaded-by")
+    sub.add_parser("verify-raw")
     i = sub.add_parser("import")
     i.add_argument("files", nargs="+")
     m = sub.add_parser("import-medas")
@@ -170,6 +268,17 @@ def main(argv=None):
             from app.pdf_tables import GitHub
             print({"issue": medas_issue(GitHub(os.environ.get("GH_TOKEN"), os.environ["GITHUB_REPOSITORY"]), body,
                                         date.today().strftime("%Y-%m"))})
+        return
+    if a.cmd == "add-raw":
+        sheets = dict(x.split("=", 1) for x in a.sheet)
+        print("OFFICIAL_RAW " + json.dumps(add_raw(a.files, sheets=sheets, source_url=a.source_url,
+                                                   downloaded_by=a.downloaded_by), ensure_ascii=False))
+        return
+    if a.cmd == "verify-raw":
+        rep = verify_raw()
+        print("OFFICIAL_RAW " + json.dumps(rep, ensure_ascii=False))
+        if any(r["durum"].startswith("hata") for r in rep):
+            raise SystemExit(1)
         return
     if a.cmd == "import":
         import_files(a.files)

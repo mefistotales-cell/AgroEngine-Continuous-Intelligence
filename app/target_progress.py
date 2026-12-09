@@ -44,6 +44,12 @@ def _status_of_knowledge(kind, origin, payload):
     return "aday"
 
 
+def approval_key(key):
+    """Editör onayının tekil kimliği: 'draft-' kopyası ve aynı eksik için farklı kayıt türleri (editor_correction,
+    recommendation_outcome) aynı onaydır."""
+    return str(key).removeprefix("draft-")
+
+
 def _region(r):
     from app.cross_verify import _region as norm
     return norm(r)
@@ -69,12 +75,20 @@ def measure(db, today=None, archive=None):
         rows = db.execute("SELECT kind, key, payload, origin FROM (SELECT *, row_number() OVER "
                           "(PARTITION BY kind, key ORDER BY recorded DESC, digest) rn FROM knowledge_entries) WHERE rn = 1").fetchall()
         seen, counts = {}, {s: 0 for s in STATUSES}
+        approved_seen = set()
         for kind, key, payload, origin in rows:
             p = json.loads(payload) if isinstance(payload, str) else (payload or {})
             st = _status_of_knowledge(kind, origin, p)
+            if st == "editör onaylı":
+                # Tekilleştirme (editör kararı, 9 Aralık 2026): aynı eksik için hem editor_correction hem
+                # recommendation_outcome varsa ve "draft-" kopyası varsa tek onaylı kayıttır.
+                ck = approval_key(key)
+                if ck in approved_seen:
+                    continue
+                approved_seen.add(ck)
             counts[st] += 1
             if st in ("doğrulandı", "editör onaylı"):
-                unique_verified.add(("k", kind, key))
+                unique_verified.add(("k", approval_key(key)) if st == "editör onaylı" else ("k", kind, key))
             body = hashlib.sha256(json.dumps({k: v for k, v in p.items() if k not in ("verification", "review_status")},
                                              sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             seen.setdefault((kind, body), []).append(key)
@@ -855,6 +869,10 @@ def turkey_scope(c):
         if not primary_document(c)[0]:
             return "Türkiye" if "bloomberght" in str(c.get("url")) and "Adana" in str(c.get("region")) else "belirlenmedi", \
                 "birincil belge değil"
+        if str(c.get("institution") or "").startswith("DergiPark"):
+            # editör kararı (9 Aralık 2026, #209): kaynağı belli olan DergiPark hakemli makale maliyet satırları
+            # Türkiye kapsamlı sayılır; dökümde ayrı satır olarak görünür kalır.
+            return "Türkiye", "editör kararı: DergiPark (hakemli makale), kaynağı belli"
         if "ulusalsutkonseyi" in str(c.get("url")) or TR_PROVINCE_IN_LABEL.search(str(c.get("label") or "")):
             # USK Türkiye ulusal süt konseyidir; etiketinde bölge adı (MARMARA, TÜRKİYE ORTALAMASI...) yazıyor
             return "Türkiye", "etiket/kurum (USK ya da bölge adı)"
@@ -912,6 +930,22 @@ def problem_chain(c):
     return "belirlenmedi"
 
 
+def source_group(c):
+    """Sayılan kaydın kaynak grubu (dökümde ayrı satır)."""
+    url = str(c.get("url") or "")
+    if c.get("table") == "knowledge_entries":
+        return "araştırma künyesi"
+    if "fao.org" in url:
+        return "FAOSTAT (Türkiye)"
+    if "veriportali.tuik.gov.tr" in url:
+        return "TÜİK portalı"
+    if "ulusalsutkonseyi" in url:
+        return "USK (Ulusal Süt Konseyi)"
+    if str(c.get("institution") or "").startswith("DergiPark"):
+        return "DergiPark makale maliyeti (editör kararı)"
+    return "diğer"
+
+
 def counting(cands):
     """İlkelerle güncellenen sayım. Dört denetimin hepsinden geçen kayıtlar sınıflanır:
     - 5.000 hedefi (sayılan): Türkiye kapsamlı + sayısal + kaynakla doğrulanmış;
@@ -921,7 +955,7 @@ def counting(cands):
     out = {"sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)": 0, "sinyal (haber/arama sonucu)": 0,
            "dünya karşılaştırması": 0, "kapsam belirlenmedi": 0, "birincil belge değil (haber aktarımı; sayılmaz)": 0, "sayısal değil (künye vb.)": 0,
            "dört denetimi geçmeyen": 0}
-    chains, detail = {}, {}
+    chains, detail, groups = {}, {}, {}
     for c in cands:
         ok = all(_passed(c["checks"][k]) for k in CHECKS)
         scope, why = turkey_scope(c)
@@ -937,6 +971,8 @@ def counting(cands):
                 c["sayım_sınıfı"] = "sayılan (5.000 hedefi: Türkiye, sayısal, kaynakla doğrulanmış)"
                 c["turkiye_sorununa_katki"] = problem_chain(c)
                 chains[c["turkiye_sorununa_katki"]] = chains.get(c["turkiye_sorununa_katki"], 0) + 1
+                g = source_group(c)
+                groups[g] = groups.get(g, 0) + 1
             elif scope == "dünya":
                 c["sayım_sınıfı"] = "dünya karşılaştırması"
             else:
@@ -948,6 +984,7 @@ def counting(cands):
         detail[key] = detail.get(key, 0) + 1
     out["_dağılım"] = {" | ".join(k): v for k, v in sorted(detail.items(), key=lambda x: -x[1])}
     out["Türkiye sorununa katkı (sayılanlar)"] = dict(sorted(chains.items(), key=lambda x: -x[1]))
+    out["sayılanlar, kaynak grubuna göre"] = dict(sorted(groups.items(), key=lambda x: -x[1]))
     return out
 
 
@@ -1011,6 +1048,53 @@ def strict_g3(db, exclude_forecast=True):
     return out
 
 
+def g3_analysis(db):
+    """Katı G3'ü DEĞİŞTİRMEZ; yalnız 'doğrulandı' (A2) kayıtların katı G3'te hangi koşulda takıldığını ve iki ara kural
+    önerisinin sayısını hesaplar (editör onayı bekliyor).
+
+    Katı G3 koşulları (#204 `cause_evidence.assess`; USDA FAS'ın öngörü sayılması 9 Aralık 2026 editör kararı):
+      K-a: verinin kendi kökeni (Türkiye için TÜİK) bağımsız K1 sayılmaz;
+      K-b: öngörü/tahmin (USDA FAS ataşe tahmini) K1 sayılmaz;
+      K-c: aynı kökenin yeniden yayımı (FAO, Eurostat: köken TÜİK) K3'tür, bağımsızlığa katkı vermez;
+      K-d: G3 için farklı kökenden en az iki K1 gerekir.
+    Ara kural önerileri (mevcut depo kurallarından; yeni eşik yok):
+      A: mevcut A2 kuralı (config/cross_verify.json: farklı köken, tolerans içinde) G3'ten AYRI etiketle sayılır:
+         'ulusal resmî istatistik + bağımsız tahminle tutarlı'. G3 sayısı 0 kalır.
+      B: A + tamamlanmış dönem (hasat yılı bu yıldan önce) + sapma, depo genel toleransı (%1) içinde: yani tahmin
+         kurumuna tanınan %5 gevşekliği kullanılmaz."""
+    out = {"toplam (doğrulandı, A2)": 0, "katı G3": 0, "koşul başına takılan": {"K-a": 0, "K-b": 0, "K-c": 0, "K-d": 0},
+           "yol bazında": {}, "tek koşul gevşetilirse": {"yalnız K-a gevşer": 0, "yalnız K-b gevşer": 0, "ikisi birden": 0},
+           "öneri A (A2, G3'ten ayrı etiket)": 0, "öneri B (A + tamamlanmış dönem + genel tolerans)": 0}
+    if "cross_verifications" not in _tables(db) or not {"publishers", "origins", "spread_pct"} <= _columns(db, "cross_verifications"):
+        return out
+    this_year = datetime.now(timezone.utc).year
+    base = float(json.loads((ROOT / "config" / "cross_verify.json").read_text(encoding="utf-8"))["tolerance_pct"]["default"])
+    for publishers, origins, region, period, spread in db.execute(
+            "SELECT publishers, origins, region, period, spread_pct FROM cross_verifications WHERE status = 'doğrulandı'").fetchall():
+        pub = json.loads(publishers) if isinstance(publishers, str) else (publishers or [])
+        o = json.loads(origins) if isinstance(origins, str) else (origins or [])
+        own = "TÜİK" if _lowtr(region) in ("türkiye", "turkey") else None
+        forecast = {x for x in o if x.startswith("USDA FAS") or "öngörü" in x.lower()}
+        k1 = {x for x in o if x != own and x not in forecast}
+        out["toplam (doğrulandı, A2)"] += 1
+        fails = {"K-a": own in o, "K-b": bool(forecast), "K-c": any(x in ("fao.org", "europa.eu") for x in pub),
+                 "K-d": len(k1) < 2}
+        for k, v in fails.items():
+            out["koşul başına takılan"][k] += v
+        g = out["yol bazında"].setdefault(" + ".join(sorted(pub)), {"kayıt": 0, **{k: 0 for k in fails}})
+        g["kayıt"] += 1
+        for k, v in fails.items():
+            g[k] += v
+        out["katı G3"] += len(k1) >= 2
+        out["tek koşul gevşetilirse"]["yalnız K-a gevşer"] += len(k1 | ({own} if own in o else set())) >= 2
+        out["tek koşul gevşetilirse"]["yalnız K-b gevşer"] += len(k1 | forecast) >= 2
+        out["tek koşul gevşetilirse"]["ikisi birden"] += len(k1 | forecast | ({own} if own in o else set())) >= 2
+        out["öneri A (A2, G3'ten ayrı etiket)"] += 1
+        completed = _year(period) is not None and _year(period) < this_year
+        out["öneri B (A + tamamlanmış dönem + genel tolerans)"] += bool(completed and spread is not None and spread <= base)
+    return out
+
+
 def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=None, log=print, frost_comments=None):
     import duckdb
     db = duckdb.connect(str(archive), read_only=True)
@@ -1026,7 +1110,7 @@ def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=No
     k2_ok, k2_no = frost_k2_accepted(frost_comments or [])
     rep = {"archive": str(archive), "archive_sha256": hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
            "status_counts": measured["status_counts"], "network": network, "summary": audit_summary(cands),
-           "counting": counting(cands), "gaps": gap_entries(cands),
+           "counting": counting(cands), "gaps": gap_entries(cands), "g3_analysis": g3_analysis(db),
            "strict_g3": strict_g3(db), "editor_approved": measured["status_counts"]["editör onaylı"],
            "frost_k2": {"editör kabulü (#205 k2-kabul)": len(k2_ok), "ret": len(k2_no), "kararlar": k2_ok,
                         "okundu": frost_comments is not None},
@@ -1052,12 +1136,23 @@ def render_audit(rep):
     lines += [f"- {k}: {v}" for k, v in c.items() if not k.startswith("_") and not isinstance(v, dict)]
     lines += [f"  - dağılım {k}: {v}" for k, v in (c.get("_dağılım") or {}).items()]
     lines += [f"  - Türkiye sorununa katkı, {k}: {v}" for k, v in (c.get("Türkiye sorununa katkı (sayılanlar)") or {}).items()]
+    lines += [f"  - sayılan, kaynak grubu {k}: {v}" for k, v in (c.get("sayılanlar, kaynak grubuna göre") or {}).items()]
     f = rep.get("frost_k2") or {}
     lines += ["", f"300 hedefi (bağımsız doğrulama, katı G3): {g['katı G3']}",
               f"700 hedefi: bugün editör onaylı {rep['editor_approved']}; don K2 editör kabulü (#205, ayrı satır): "
               + (str(f.get('editör kabulü (#205 k2-kabul)')) if f.get("okundu") else "okunmadı")]
     if rep.get("approval_pace"):
         lines += [""] + render_pace(rep["approval_pace"])
+    ga = rep.get("g3_analysis")
+    if ga:
+        lines += ["", "Katı G3 analizi (kural DEĞİŞMEDİ; ara kural önerileri editör onayı bekliyor):",
+                  f"- doğrulandı (A2) {ga['toplam (doğrulandı, A2)']}, katı G3 {ga['katı G3']}",
+                  "- takılan koşul (K-a verinin kendi kökeni, K-b öngörü, K-c aynı kökenin yeniden yayımı, K-d iki bağımsız K1 yok): "
+                  + ", ".join(f"{k} {v}" for k, v in ga["koşul başına takılan"].items()),
+                  "- tek koşul gevşerse: " + ", ".join(f"{k} {v}" for k, v in ga["tek koşul gevşetilirse"].items()),
+                  "- öneri A (A2, G3'ten ayrı etiket): " + str(ga["öneri A (A2, G3'ten ayrı etiket)"]),
+                  f"- öneri B (A + tamamlanmış dönem + genel tolerans): {ga['öneri B (A + tamamlanmış dönem + genel tolerans)']}"]
+        lines += [f"  - yol {k}: {v}" for k, v in ga["yol bazında"].items()]
     gaps = rep.get("gaps") or []
     lines += ["", f"Bilgi Eksiklikleri Atlası tohumu (robots.txt izin vermedi; aşılmaz): {sum(x['kayıt'] for x in gaps)} kayıt, "
               f"{len(gaps)} alan adı"]
@@ -1094,7 +1189,7 @@ def editor_approval_pace(db, today=None, target=700, due=date(2027, 1, 7), frost
         for kind, key, payload, origin, rec in rows:
             p = json.loads(payload) if isinstance(payload, str) else (payload or {})
             if _status_of_knowledge(kind, origin, p) == "editör onaylı":
-                add(counted, f"k|{key.removeprefix('draft-')}", rec)
+                add(counted, f"k|{approval_key(key)}", rec)
     if "audit_results" in names:
         for table, key, rec in db.execute("SELECT source_table, item_key, recorded_at FROM audit_results "
                                           "WHERE verdict = 'doğru'").fetchall():

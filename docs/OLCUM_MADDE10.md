@@ -264,3 +264,71 @@ bilimsel kanıt→kök neden→uygulanabilir çözüm 3; teknoloji→girdi tasar
   kuralı madde 6'da ayrıca yazılacak; burada stok olarak raporun 23'ü kullanıldı.
 - Veri yalnız 4 günü kapsıyor; haftalık hız için ölçüm yok. Son 7 gündeki 15 onay, gereken 163,4/hafta'nın çok
   altında; bu bir erken uyarı işaretidir ama 7 günlük ölçüm değildir.
+
+
+## 8. Editör kararlarının uygulanması (9 Aralık 2026, 5 karar; `ai/grok/olcum-madde10-takip`)
+
+Aynı arşiv (`a991267`) ve aynı ağ önbelleği; bu çalışmada ağa çıkılmadı (2973 adresin 2973'ü önbellekte). Kod, #209 sonrası `main` üzerinde.
+
+### 8.1 DergiPark maliyet satırları 5.000 hedefine sayılır
+
+Karar: kaynağı belli, hakemli makaleden gelen, sayısal, Türkiye kapsamlı. Haber başlıkları sinyaldir, sayılmaz. USDA ABD maliyet ve Türkiye dışı FAOSTAT satırları "dünya karşılaştırması"dır, sayılmaz, ayrı raporlanır. DergiPark satırları dökümde ayrı satır olarak görünür kalır.
+
+| Sayım sınıfı | Kayıt |
+|---|---|
+| **5.000 hedefi: sayılan** | **915** (855 + DergiPark 60) |
+| sinyal (haber başlığı 2276, arama sonucu 143) | 2419 |
+| dünya karşılaştırması (USDA ABD 2405, FAOSTAT Türkiye dışı 1471) | 3876 |
+| kapsam belirlenmedi | 0 |
+| birincil belge değil (haber aktarımı) | 2 |
+| dört denetimi geçmeyen | 1902 |
+| **Toplam** | **9114** |
+
+Sayılan 915, kaynak grubuna göre: FAOSTAT Türkiye 457, TÜİK portalı 378, **DergiPark 60**, USK 17, araştırma künyesi 3.
+Türkiye sorununa katkı: iklim→verim→üretim maliyeti 841, hayvancılık→yem→bitkisel üretim→kârlılık 36, bilimsel kanıt→kök neden→uygulanabilir çözüm 3, teknoloji→girdi tasarrufu→ekonomik fizibilite 0, belirlenmedi 35 (DergiPark satırlarından kalemi yazılı olmayan 35'i; etiketlerinden zincir çıkarılamadı, tahmin edilmedi).
+Sayılanlar hâlâ yalnız "kaynakta var ve eşleşiyor" demektir; hepsi bağımsız doğrulanmış sayılmaz.
+
+### 8.2 300 bağımsız doğrulama ve katı G3: analiz (editör onayı bekliyor)
+
+Katı G3 kuralı **değişmedi** (kodda `strict_g3` aynı; bunu bir test de denetler). Aşağıdakiler yalnız öneridir.
+
+66 kaydın hepsi katı G3'te aynı yerde takılıyor; koşullar:
+
+| Koşul | Takılan kayıt |
+|---|---|
+| K-a: verinin kendi kökeni (TÜİK) bağımsız K1 sayılmaz | 66 |
+| K-b: öngörü (USDA FAS ataşe tahmini) K1 sayılmaz (9 Aralık editör kararı; #204'teki `assess` USDA'yı adıyla anmaz) | 66 |
+| K-c: aynı kökenin yeniden yayımı (FAO'daki Türkiye değeri TÜİK'ten gelir) K3'tür | 36 |
+| K-d: farklı kökenden iki bağımsız K1 yok | 66 |
+
+Yol bazında: TÜİK + USDA 30 (K-a, K-b); FAO + TÜİK + USDA 23 (K-a, K-b, K-c); FAO + USDA 13 (K-a, K-b, K-c).
+K-a ve K-b'den yalnız biri gevşetilirse sonuç yine 0 (geriye tek K1 kalır); ikisi birlikte gevşetilirse 66.
+Yani sorun bir eşik ayarı değil, yapısal: Türkiye ulusal üretim istatistiği için TÜİK'ten bağımsız, ölçüm niteliğinde ikinci bir kaynak yok; ikinci kaynak her seferinde tahmin (USDA) ya da aktarım (FAO).
+
+**Öneri A: "bağımsız tahminle tutarlı" etiketi (G3'ten ayrı):** mevcut A2 kuralı (`config/cross_verify.json`: farklı köken, tolerans içinde) korunur, ama sonuç "bağımsız doğrulama" değil "ulusal resmî istatistik + bağımsız tahminle tutarlı" etiketiyle ayrı bir satırda sayılır. G3 sayısı 0 kalır. Sonuç: **66**. Korunan kanıt standardı: iki ayrı kurum, farklı kökenler, değerler tolerans içinde. Korunmayan: ikinci kaynağın ölçüm olması.
+
+**Öneri B: A + sıkılaştırma:** yalnız tamamlanmış dönem (hasat yılı bu yıldan önce; ikinci kaynak revize edebilir) ve sapma, tahmin kurumuna tanınan gevşek tolerans yerine deponun genel toleransı (%1) içinde. Sonuç: **15** (yol bazında 3 + 6 + 6). Korunan standart: A'nın hepsi, artı tahminin revize edilmemiş olması ve değerlerin neredeyse aynı olması.
+
+**Durum: editör onayı bekliyor.** Hiçbiri uygulanmadı; seçim, karar ve sentez en sona bırakıldı. Sayım komutu: `python -m app.target_progress audit` çıktısındaki "Katı G3 analizi" bölümü.
+
+### 8.3 700 editör onaylı kayıt: tekilleştirme
+
+`status_counts` "editör onaylı" artık aynı eksik için tek sayar: `editor_correction` ile `recommendation_outcome` kaydı ve `draft-` kopyası aynı onaydır (`approval_key`). **23 → 15** (gerçek ölçüm, arşiv `a991267`). Önceki iki sayı arasındaki fark (23 ve 15) bu mükerrerlikti. Hız raporu (`editor_approval_pace`) zaten tekildi; artık iki sayı aynı. #205'te editörün kendi kabulleri (`k2-kabul`) ayrı satırda: şu an **0**; toplu sayılmaz.
+Etki: 700 tahmininin bugünkü payı 15; kalan 685, gereken hız haftada 165,3; ölçülen hız ilk veri 6 Aralık olduğu için henüz yok.
+
+### 8.4 TÜİK ham tabloları
+
+`datasets/official/tuik/manifest.json` (3 tablo: TD 6.1_2, 6.1_3, 6.1_4): dosya adı, SHA-256, kaynak adresi, indirme tarihi, depo yolu; şema `config/schemas/tuik_raw_manifest.schema.json`. SHA-256'lar `config/official_tables.json` ile aynıdır (test denetler).
+**Ham `.xls` dosyaları bu PR'da yok:** bu kutuda ve editörün bilgisayarında dosya adıyla aradığım klasörlerde (İndirilenler, Masaüstü, Belgeler) bulunamadı. Editör ekler: `python -m app.official_tables add-raw <3 xls>` (SHA-256 manifestte yoksa reddeder; uyuşuyorsa kopyalar). Denetim: `python -m app.official_tables verify-raw` (şu an: 3 dosya "ham dosya depoda yok"; geçti sayılmaz). Dosyalar küçük, kamu verisi, portalın robots.txt'sinde genel kural `Allow: /`.
+
+### 8.5 TÜİK ham tabloları eklendi (9 Aralık 2026, "İNDİR EKLE")
+
+Önce robots.txt okundu: `User-agent: *` için `Allow: /`; listelenen adlı botlar için de aynı kural. Dürüst kullanıcı aracısı (`AgroEngine-research/1.0`) kullanıldı; bağlantı bir kez koptu, bekleyip yeniden denendi. Tablo listesi `/api/tr/data/statistical-themes` üzerinden alındı (bu uç `X-Requested-With: XMLHttpRequest` başlığıyla yanıt veriyor).
+
+| Tablo | Depodaki dosya | Boyut | SHA-256 | Sonuç |
+|---|---|---|---|---|
+| TD 6.1_2 | Tahıllar_ve_Diğer_Bitkisel_Ürünlerin_Alan_ve_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls | 44.544 bayt | 400209e6716b… | config ile aynı, **doğrulandı** |
+| TD 6.1_3 | Sebzelerin_Üretim_Miktarları__Seçilmiş_Ürünlerde_.xls | 39.936 bayt | 8cd154b1db4e… | config ile aynı, **doğrulandı** |
+| TD 6.1_4 | Meyveler__İçecek_ve_Baharat_Bitkilerin_Üretim_Miktarları__seçilmiş_ürünlerde_.xls | 40.448 bayt | 3b96034cbae2… | config ile aynı, **doğrulandı** |
+
+Dosyalar depodaki ayrıştırıcıyla okundu: 300, 125 ve 144 gözlem; `config/official_tables.json` içindeki gözlemlerle birebir aynı. Yeni sürüm yok. Mustafa'nın bilgisayarına dokunulmadı.
