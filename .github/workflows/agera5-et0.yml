@@ -38,8 +38,13 @@ jobs:
 
           from app.iklim_katmani import AGERA5_VERSION, CDS_DATASET, make_client, read_day
 
-          if not os.getenv("CDSAPI_KEY"):
+          token = os.getenv("CDSAPI_KEY", "").strip()
+          if not token:
               raise SystemExit("CDSAPI_KEY GitHub Actions secret bulunamadı.")
+          if any(character.isspace() for character in token):
+              raise SystemExit("CDSAPI_KEY alanında yalnızca CDS anahtarı bulunmalı.")
+          print(f"::add-mask::{token}", flush=True)
+          os.environ["CDSAPI_KEY"] = token
 
           expected_date = datetime.date(2024, 7, 15)
           request = {
