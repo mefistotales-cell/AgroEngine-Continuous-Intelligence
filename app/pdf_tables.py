@@ -168,9 +168,16 @@ def converter():
     return _CONVERTER[0]
 
 
-def docling_tables(path):
-    """Docling ile tablolar: [{"page", "index", "rows"}]. Docling kurulu değilse ImportError."""
-    doc = converter().convert(str(path)).document
+def docling_tables(path, page_range=None):
+    """Docling ile tablolar: [{"page", "index", "rows"}]. Docling kurulu değilse ImportError.
+    page_range: (ilk, son) 1 tabanlı kapsayıcı sayfa aralığı; yalnız bu sayfalar dönüştürülür (maliyet ön elemesi)."""
+    if page_range:
+        try:
+            doc = converter().convert(str(path), page_range=tuple(page_range)).document
+        except TypeError:  # sayfa aralığını desteklemeyen Docling sürümü: bütün belge
+            doc = converter().convert(str(path)).document
+    else:
+        doc = converter().convert(str(path)).document
     out = []
     for i, t in enumerate(doc.tables, start=1):
         try:

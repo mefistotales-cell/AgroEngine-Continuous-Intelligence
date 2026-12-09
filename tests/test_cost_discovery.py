@@ -468,3 +468,124 @@ def test_config_has_cukurova_and_new_sources():
     assert {"Adana", "Çukurova", "Tarsus"} <= {w for q in by["dergipark"]["queries"] for w in q.split()}
     assert by["tepge-piyasa-raporlari"]["record_table_presence"] and by["tuik-tarim-gfe"]["series"] == "index"
     assert "resmî değil" in by["adana-ciftciler-birligi"]["method"]
+
+
+# ---- Maliyet hattı talimatı (Zeynep, 9 Aralık 2026): Adım 1, 2, 4 ----
+def _slow_tables(path):
+    """Modül düzeyinde (spawn ile ayrı sürece gidebilsin). 'yavas' içeren belge uyur."""
+    import time
+    with open(path, "rb") as f:
+        if b"yavas" in f.read():
+            time.sleep(10)
+    return [TABLE]
+
+
+def _two_doc_sources(tmp_path):
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "", "sources": [SPEC]}))
+    return sources
+
+
+def test_t1_discovery_capped_and_total_budget_measured_from_start(tmp_path):
+    """Keşif en çok discovery_budget sürer; kalan kaynak sonraki çalışmaya kalır. Toplam bütçe işin başından ölçülür
+    (iş akışının 45 dk sınırı aşılmasın): keşif 500 sn sürse de çıkarım toplam 2100 sn içinde devam eder."""
+    now = [0.0]
+    second = dict(SPEC, id="ikinci")
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "", "sources": [SPEC, second]}))
+
+    def opener(url):
+        if url == SEED:
+            now[0] += 500  # ilk kaynağın keşfi 500 sn
+        return ALLOW if url.endswith("robots.txt") else (HTML if url == SEED else b"%PDF-1.4")
+    rep = cd.run(tmp_path, sources, opener=opener, tables_of=lambda p: [TABLE], budget=2100, discovery_budget=400,
+                 clock=lambda: now[0])
+    src = {s["source_id"]: s for s in rep["sources"]}
+    assert rep["totals"]["discovery_s"] == 500
+    assert "keşif süresi doldu" in src["ikinci"]["access"]["skipped"]
+    assert src["tepge"]["extraction"]["read"] == 2  # 500 < 2100: çıkarım sürdü
+
+
+def test_t2_slow_document_killed_next_one_processed(tmp_path):
+    def opener(url):
+        if url.endswith("robots.txt"):
+            return ALLOW
+        if url == SEED:
+            return HTML
+        return b"%PDF-1.4 yavas" if "Pamuk" in url else b"%PDF-1.4 hizli"
+    rep = cd.run(tmp_path, _two_doc_sources(tmp_path), opener=opener, tables_of=_slow_tables, doc_limit=1)
+    s = rep["sources"][0]
+    assert any("belge süre sınırı aşıldı" in e for e in s["errors"])
+    assert s["extraction"]["read"] == 1 and s["extraction"]["values"] > 0  # ikinci belge işlendi
+    assert {t.get("status") for t in s["document_times"]} >= {"belge süre sınırı aşıldı"}
+
+
+def test_t6_no_cost_word_or_no_text_layer_skips_docling(tmp_path, monkeypatch):
+    calls = []
+    pages = {"Pamuk": ["İl müdürlüğü bina, araç ve başvuru sayıları"], "Bugday": ["", ""]}
+
+    def fake_text(raw):
+        return pages["Pamuk" if b"Pamuk" in raw else "Bugday"]
+    monkeypatch.setattr(cd, "pdf_pages_text", fake_text)
+
+    def opener(url):
+        if url.endswith("robots.txt"):
+            return ALLOW
+        return HTML if url == SEED else b"%PDF-1.4 " + (b"Pamuk" if "Pamuk" in url else b"Bugday")
+    rep = cd.run(tmp_path, _two_doc_sources(tmp_path), opener=opener, tables_of=lambda p: calls.append(p) or [TABLE])
+    s = rep["sources"][0]
+    assert calls == [] and s["errors"] == []  # Docling hiç çağrılmadı; ön eleme hata değil
+    assert sorted(x["result"] for x in s["prefiltered"]) == ["maliyet sözcüğü yok",
+                                                           "metin katmanı yok (taranmış olabilir; OCR açılmaz)"]
+    assert rep["totals"]["prefiltered"] == 2
+
+
+def test_cost_pages_and_neighbours_go_to_docling(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(cd, "pdf_pages_text", lambda raw: ["kapak", "içindekiler", "Üretim MALİYETİ (TL/da)", "ek", "son"])
+    import app.pdf_tables as pt
+    monkeypatch.setattr(pt, "docling_tables", lambda path, page_range=None: seen.setdefault("range", page_range) and [TABLE])
+    cd.extract({"url": "https://x.gov.tr/Pamuk.pdf", "format": "pdf", "text": ""}, b"%PDF-1.4", None)
+    assert seen["range"] == (2, 4)  # 3. sayfa ve komşuları (1 tabanlı)
+
+
+def test_t5_turkey_first_in_processing_and_issue_table(tmp_path):
+    usda = {"id": "usda-ers", "institution": "USDA ERS", "region": "ABD", "seed": "https://www.ers.usda.gov/x",
+            "hosts": ["www.ers.usda.gov"], "link_pattern": "\\.csv$", "formats": ["csv"], "max_documents": 1,
+            "known_documents": ["https://www.ers.usda.gov/data/wheat.csv"]}
+    sources = tmp_path / "s.json"
+    sources.write_text(json.dumps({"note": "", "sources": [usda, SPEC]}))
+    fetched = []
+
+    def opener(url):
+        if url.endswith("robots.txt"):
+            return ALLOW
+        if url == SEED:
+            return HTML
+        if url == usda["seed"]:
+            return b"<html></html>"
+        fetched.append(url)
+        return ERS if url.endswith(".csv") else b"%PDF-1.4"
+    rep = cd.run(tmp_path, sources, opener=opener, tables_of=lambda p: [TABLE], today=__import__("datetime").date(2026, 12, 9))
+    assert not fetched[0].endswith(".csv")  # Türkiye PDF'i ABD CSV'sinden önce (ağır olsa da)
+    body = cd.render(rep)[0].splitlines()
+    head = next(i for i, ln in enumerate(body) if ln.startswith("| Ürün | Kalem"))
+    rows = [ln for ln in body[head + 2:] if ln.startswith("| ")]
+    assert rows and "Türkiye" in rows[0]  # issue değer tablosunun ilk satırı Türkiye
+    # ERS 2024 değerleri 2026'da tarihsel: tabloda yok, yalnız sayısı yazılır
+    assert not any("dollars" in ln for ln in rows)
+    assert any(ln.startswith("Yurt dışı tarihsel değer: ") for ln in body)
+
+
+def test_worker_warmup_reports_problem_without_docling():
+    """Isınma Docling'i ayrı süreçte yükler; burada Docling yoksa hata metni döner, süreç düşmez."""
+    w = cd.DocWorker()
+    try:
+        problem = w.warm(60)
+    finally:
+        w.close()
+    try:
+        import docling  # noqa: F401
+        assert problem is None
+    except ImportError:
+        assert problem and "docling" in problem.lower()
