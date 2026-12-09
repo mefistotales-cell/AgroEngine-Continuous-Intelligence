@@ -81,6 +81,7 @@ CONSISTENCY_DB_NAME = "consistency.duckdb"
 COUNTS_DDL = "CREATE TABLE IF NOT EXISTS consistency_counts (status VARCHAR PRIMARY KEY, n BIGINT)"
 CELLS_DDL = ("CREATE TABLE IF NOT EXISTS consistency_untested_cells (province VARCHAR, product VARCHAR, year VARCHAR, "
              "metric VARCHAR, n BIGINT, PRIMARY KEY (province, product, year, metric))")
+REASONS_DDL = "CREATE TABLE IF NOT EXISTS consistency_untested_reasons (reason VARCHAR PRIMARY KEY, n BIGINT)"
 _LEGACY = ("consistency_checks", "consistency_counts", "consistency_untested_cells")
 _STATUSES = (OK, FAILED, JUMP, UNTESTED)
 DECISIONS_DDL = ("CREATE TABLE IF NOT EXISTS decisions (key VARCHAR PRIMARY KEY, verdict VARCHAR, reason VARCHAR, "
@@ -218,6 +219,21 @@ def evaluate(records, cfg=None, national=None):
             if not passed:
                 x["fail"].append(note)
 
+    # 1b) alan sırası: hasat edilen alan ekilen alanı aşamaz (tanım gereği; kaynak gerekmez). Yayımlanan iki değer de
+    # aynı birime half-up yuvarlanır ve yuvarlama sırayı bozmaz, bu yüzden tolerans yoktur. Ekilen alan kaydı başka
+    # hiçbir teste girmiyordu (verim hasat alanıyla türetilir); bu test onu test edilir yapar.
+    if cfg.get("area_order", {}).get("enabled", True):
+        for r in recs:
+            if r["metric"] != "sown_area":
+                continue
+            harvested = idx.get((r["source"], r["province"], r["product_code"], r["year"], "harvested_area", r["unit"]))
+            if not harvested:
+                continue
+            for x in (r, harvested):
+                x["tests"].append("alan sırası")
+                if harvested["_v"] > r["_v"]:
+                    x["fail"].append(f"alan sırası: hasat edilen alan {harvested['_v']} > ekilen alan {r['_v']} ({r['unit']})")
+
     # 2) il toplamı ≈ Türkiye toplamı (yalnız tam il kapsamında)
     ps = cfg["province_sum"]
     groups = defaultdict(list)
@@ -353,12 +369,51 @@ def coverage(results, cfg=None):
             "ürün_başına": {g: round(100 * o / t, 1) for g, (t, o) in sorted(by_prod.items())}}
 
 
+UNTESTED_REASONS = (
+    ("meyve vermeyen ağaç", "eşleşeceği bir verim yok"),
+    ("ekilen alan", "hasat alanı yok; verim hasat alanıyla türetilir"),
+    ("sebze", "verim yayımlanmıyor; kapsamda üretim ve alanla sayılır"),
+    ("kapsam dışı ürün", "23 kapsam ürünü dışında; verim üçlüsü kurulamadı"),
+    ("kapsam dışı yıl", "kapsam ürünü, 2015–2025 dışında; üçlü kurulamadı"),
+    ("üçlü eksik", "kapsam ürünü ve yılı; üretim, alan ya da verimden biri yok"),
+)
+
+
+def untested_reason(r, cfg=None):
+    """Test edilemedi satırının sınıfı (raporda sayının doğru okunması için; yalnız sınıflama, test değil)."""
+    cov = (cfg or rules())["coverage"]
+    in_scope = {p for ps in cov["products"].values() for p in ps}
+    pair = {p for g in cov.get("area_production_groups", []) for p in cov["products"].get(g, [])}
+    lo, hi = cov["years"]
+    metric, product = r.get("metric"), r.get("product") or ""
+    if metric == "non_bearing_trees":
+        return "meyve vermeyen ağaç"
+    if metric == "sown_area":
+        return "ekilen alan"
+    if product in pair:
+        return "sebze"
+    if product not in in_scope:
+        return "kapsam dışı ürün"
+    try:
+        year = int(r.get("year"))
+    except (TypeError, ValueError):
+        return "kapsam dışı yıl"
+    return "üçlü eksik" if lo <= year <= hi else "kapsam dışı yıl"
+
+
+def untested_reasons(results, cfg=None):
+    cfg = cfg or rules()
+    c = Counter(untested_reason(r, cfg) for r in results if r.get("status") == UNTESTED)
+    return {name: int(c.get(name, 0)) for name, _ in UNTESTED_REASONS if c.get(name)}
+
+
 def summary(results, cfg=None):
     c = Counter(r["status"] for r in results)
     province_sum_applied = sum("il toplamı" in r["tests"] for r in results)
     reasons = Counter(r["reason"].split(":")[0] for r in results if r["status"] == FAILED)
     out = {"eşleşti_ve_tutarlı": c.get(OK, 0), "testten_kaldı": c.get(FAILED, 0), "sıçrama_işaretli": c.get(JUMP, 0),
-           "test_edilemedi": c.get(UNTESTED, 0), "toplam": len(results), "kalma_nedenleri": dict(reasons),
+           "test_edilemedi": c.get(UNTESTED, 0), "test_edilemedi_nedenleri": untested_reasons(results, cfg),
+           "toplam": len(results), "kalma_nedenleri": dict(reasons),
            "il_toplamı_testi": province_sum_applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
            "kapsam": coverage(results, cfg)}
     return _with_editor(out, results)
@@ -448,6 +503,7 @@ def write_store(path, results, now=None):
     detail = [r for r in results if r.get("status") != UNTESTED]
     counts = Counter(r.get("status") for r in results)
     cells = _untested_cells(results)
+    why = untested_reasons(results)
     tmp = path.with_name(path.name + ".writing")
     csv_path = path.with_name(path.name + ".writing.csv")
     if tmp.exists():
@@ -470,6 +526,9 @@ def write_store(path, results, now=None):
             db.execute(DDL)
             db.execute(COUNTS_DDL)
             db.execute(CELLS_DDL)
+            db.execute(REASONS_DDL)
+            if why:
+                db.executemany("INSERT INTO consistency_untested_reasons VALUES (?, ?)", [[k, v] for k, v in why.items()])
             if detail:
                 db.execute("INSERT INTO consistency_checks SELECT key, source, province, product_code, product_name, "
                            "product, year, metric, unit, value, status, tests::JSON, reason, NULLIF(file_sha, ''), "
@@ -526,6 +585,9 @@ def store_summary(db, cfg=None):
     reasons = Counter((r.get("reason") or "").split(":")[0] for r in detail if r.get("status") == FAILED)
     out = {"eşleşti_ve_tutarlı": int(counts.get(OK, 0)), "testten_kaldı": int(counts.get(FAILED, 0)),
            "sıçrama_işaretli": int(counts.get(JUMP, 0)), "test_edilemedi": int(counts.get(UNTESTED, 0)),
+           "test_edilemedi_nedenleri": ({k: int(v) for k, v in db.execute(
+               "SELECT reason, n FROM consistency_untested_reasons").fetchall()}
+               if "consistency_untested_reasons" in names else {}),
            "toplam": sum(int(counts.get(status, 0)) for status in (*_STATUSES, EDITOR_BAD)), "kalma_nedenleri": dict(reasons),
            "il_toplamı_testi": applied or "uygulanamadı (81 il ve Türkiye toplamı aynı tabloda yok)",
            "kapsam": coverage(coverage_inputs(db), cfg)}
@@ -1075,7 +1137,10 @@ def _issue_lines(results, s, cfg, grouped):
             f"**Özet:** eşleşti ve tutarlı {s['eşleşti_ve_tutarlı']}, testten kaldı {s['testten_kaldı']}, "
             f"sıçrama işaretli {grouped['jumps']}, {grouped['groups']} grupta "
             f"({len(grouped['widespread'])} yaygın, {len(grouped['individual'])} il×ürün), "
-            f"test edilemedi {s['test_edilemedi']}. İl toplamı testi: {s['il_toplamı_testi']}.",
+            f"test edilemedi {s['test_edilemedi']}"
+            + (" (" + ", ".join(f"{k} {v}" for k, v in s["test_edilemedi_nedenleri"].items()) + ")"
+               if s.get("test_edilemedi_nedenleri") else "")
+            + f". İl toplamı testi: {s['il_toplamı_testi']}.",
             f"**A1 kapsamı ({s['kapsam']['yıllar']}; ürün listesi {s['kapsam']['ürün_listesi']}):** hücre %{s['kapsam']['hücre']['yüzde']} "
             f"({s['kapsam']['hücre']['kapsanan']}/{s['kapsam']['hücre']['üretimi_olan']}), 81 ilin %{s['kapsam']['il']['yüzde_81']}'i tam kapsandı, "
             f"{s['kapsam']['ürün']['toplam']} ürünün %{s['kapsam']['ürün']['yüzde']}'i tam kapsandı. "

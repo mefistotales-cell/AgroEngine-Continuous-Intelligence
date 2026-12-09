@@ -636,3 +636,37 @@ def test_group_decision_survives_the_next_sync_after_run(tmp_path):
     assert c.sync_decisions(path, Api()) == first
     _results, s2 = c.run(path)
     assert s1 == s2 and s1["editör_doğru"] == len(index[gid])
+
+
+def test_area_order_makes_sown_area_testable_and_flags_harvested_above_sown():
+    """9 Aralık 2026: ekilen alan hiçbir teste girmiyordu; hasat edilen alan ekilen alanı aşamaz."""
+    rows = [rec("sown_area", "1200", "Dekar", "2020"), rec("harvested_area", "1000", "Dekar", "2020"),
+            rec("sown_area", "900", "Dekar", "2021"), rec("harvested_area", "1000", "Dekar", "2021"),
+            rec("sown_area", "800", "Dekar", "2022")]  # hasat alanı yok → test edilemedi
+    out = {(r["year"], r["metric"]): r for r in c.evaluate(rows)}
+    assert out[("2020", "sown_area")]["status"] == c.OK and "alan sırası" in out[("2020", "sown_area")]["tests"]
+    assert out[("2020", "harvested_area")]["status"] == c.OK
+    assert out[("2021", "sown_area")]["status"] == c.FAILED
+    assert out[("2021", "harvested_area")]["reason"].startswith("alan sırası: hasat edilen alan 1000 > ekilen alan 900")
+    assert out[("2022", "sown_area")]["status"] == c.UNTESTED
+    assert c.summary(list(out.values()))["kalma_nedenleri"] == {"alan sırası": 2}
+
+
+def test_untested_reasons_explain_the_untested_count_in_both_paths(tmp_path):
+    tomato = dict(code="01.13.34.00.00", name="Domates (Sofralık)", product="tomato")
+    apple = dict(code="01.24.10.00.01", name="Elma", product="apple")
+    rows = [rec("sown_area", "800", "Dekar", "2022"),
+            rec("crop_production", "5000", "Ton", "2020", **tomato),
+            rec("non_bearing_trees", "40", "Adet Sayısı", "2020", **apple),
+            rec("crop_production", "325", "Ton", "2012"),
+            rec("crop_production", "325", "Ton", "2020", code="01.11.99.00.00", name="Kapsam dışı", product="other")]
+    full = c.evaluate(rows)
+    s = c.summary(full)
+    assert s["test_edilemedi_nedenleri"] == {"meyve vermeyen ağaç": 1, "ekilen alan": 1, "sebze": 1,
+                                             "kapsam dışı ürün": 1, "kapsam dışı yıl": 1}
+    assert sum(s["test_edilemedi_nedenleri"].values()) == s["test_edilemedi"]
+    duckdb = pytest.importorskip("duckdb")
+    path = c.consistency_file(tmp_path / "research.duckdb")
+    c.write_store(path, full)
+    with duckdb.connect(str(path)) as db:
+        assert c.store_summary(db)["test_edilemedi_nedenleri"] == s["test_edilemedi_nedenleri"]

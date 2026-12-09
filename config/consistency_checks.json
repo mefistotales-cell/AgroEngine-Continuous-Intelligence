@@ -186,5 +186,9 @@
         "lentil"
       ]
     }
+  },
+  "area_order": {
+    "enabled": true,
+    "note": "Hasat edilen alan ekilen alanı aşamaz (tanım gereği). İki değer aynı birime half-up yuvarlanır; yuvarlama sırayı bozmadığı için tolerans yoktur. Ekilen alan başka teste girmediğinden bu test onu test edilir yapar. Bağımsız doğrulama değildir: aktarım ve kayıt bütünlüğünü ölçer."
   }
 }
