@@ -3,18 +3,71 @@
   "title": "ekim_dikim_takvimi.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["note", "checked", "publish_enabled", "oncelik", "kaynaklar", "ulke_secimi", "tkk", "jrc_il", "jrc_ulke", "fao", "akademik", "uzman_beyani", "bosluklar", "erisilemeyen"],
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "oncelik",
+    "kaynaklar",
+    "ulke_secimi",
+    "tkk",
+    "jrc_il",
+    "jrc_ulke",
+    "fao",
+    "akademik",
+    "uzman_beyani",
+    "bosluklar",
+    "erisilemeyen",
+    "kanit_66_il"
+  ],
   "properties": {
-    "note": {"type": "string", "minLength": 20},
-    "checked": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
-    "publish_enabled": {"const": false},
-    "oncelik": {"type": "array", "minItems": 4, "items": {"enum": ["akademik", "jrc", "tkk", "uzman_beyani"]}},
-    "ulke_secimi": {"type": "string", "minLength": 20},
-    "bosluklar": {"type": "array", "items": {"type": "string"}},
-    "kaynaklar": {"type": "array", "minItems": 1},
-    "jrc_il": {"type": "array"},
-    "jrc_ulke": {"type": "array"},
-    "erisilemeyen": {"type": "array", "minItems": 1},
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "oncelik": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "enum": [
+          "akademik",
+          "jrc",
+          "tkk",
+          "uzman_beyani"
+        ]
+      }
+    },
+    "ulke_secimi": {
+      "type": "string",
+      "minLength": 20
+    },
+    "bosluklar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kaynaklar": {
+      "type": "array",
+      "minItems": 1
+    },
+    "jrc_il": {
+      "type": "array"
+    },
+    "jrc_ulke": {
+      "type": "array"
+    },
+    "erisilemeyen": {
+      "type": "array",
+      "minItems": 1
+    },
     "tkk": {
       "type": "array",
       "minItems": 32,
@@ -22,23 +75,94 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["il", "ilce", "urun", "dikim_ay", "hasat_ay", "pdf_sayfa", "tek_yillik", "karisik", "durum", "kanit", "ekim_olarak_kullan", "dislama_nedeni", "bayraklar", "sistem", "ekim_sirasi"],
+        "required": [
+          "il",
+          "ilce",
+          "urun",
+          "dikim_ay",
+          "hasat_ay",
+          "pdf_sayfa",
+          "tek_yillik",
+          "karisik",
+          "durum",
+          "kanit",
+          "ekim_olarak_kullan",
+          "dislama_nedeni",
+          "bayraklar",
+          "sistem",
+          "ekim_sirasi"
+        ],
         "properties": {
-          "il": {"type": "string", "minLength": 2},
-          "ilce": {"type": "string", "minLength": 2},
-          "urun": {"type": "string", "minLength": 2},
-          "dikim_ay": {"type": "string", "minLength": 1},
-          "hasat_ay": {"type": "string", "minLength": 1},
-          "pdf_sayfa": {"type": "integer", "enum": [11, 12]},
-          "tek_yillik": {"type": "boolean"},
-          "karisik": {"type": "boolean"},
-          "durum": {"enum": ["inceleme_gerekli", "disarida"]},
-          "kanit": {"type": ["string", "null"]},
-          "ekim_olarak_kullan": {"type": "boolean"},
-          "dislama_nedeni": {"type": ["string", "null"]},
-          "bayraklar": {"type": "array", "items": {"type": "string"}},
-          "sistem": {"type": "null"},
-          "ekim_sirasi": {"enum": ["ana_urun", "ikinci_urun", "belirsiz"]}
+          "il": {
+            "type": "string",
+            "minLength": 2
+          },
+          "ilce": {
+            "type": "string",
+            "minLength": 2
+          },
+          "urun": {
+            "type": "string",
+            "minLength": 2
+          },
+          "dikim_ay": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hasat_ay": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdf_sayfa": {
+            "type": "integer",
+            "enum": [
+              11,
+              12
+            ]
+          },
+          "tek_yillik": {
+            "type": "boolean"
+          },
+          "karisik": {
+            "type": "boolean"
+          },
+          "durum": {
+            "enum": [
+              "inceleme_gerekli",
+              "disarida"
+            ]
+          },
+          "kanit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ekim_olarak_kullan": {
+            "type": "boolean"
+          },
+          "dislama_nedeni": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bayraklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sistem": {
+            "type": "null"
+          },
+          "ekim_sirasi": {
+            "enum": [
+              "ana_urun",
+              "ikinci_urun",
+              "belirsiz"
+            ]
+          }
         }
       }
     },
@@ -48,34 +172,158 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ulke_kod", "ulke", "ulke_tr", "urun", "urun_tr", "urun_id", "aez", "aez_id", "erken_ekim_ay", "erken_ekim_gun", "gec_ekim_ay", "gec_ekim_gun", "erken_hasat_ay", "erken_hasat_gun", "gec_hasat_ay", "gec_hasat_gun", "tum_yil", "yetisme", "ek_bilgi", "cok_yillik", "son_guncelleme", "kaynak_url", "erisim", "lisans", "lisans_url", "ekim_sirasi"],
+        "required": [
+          "ulke_kod",
+          "ulke",
+          "ulke_tr",
+          "urun",
+          "urun_tr",
+          "urun_id",
+          "aez",
+          "aez_id",
+          "erken_ekim_ay",
+          "erken_ekim_gun",
+          "gec_ekim_ay",
+          "gec_ekim_gun",
+          "erken_hasat_ay",
+          "erken_hasat_gun",
+          "gec_hasat_ay",
+          "gec_hasat_gun",
+          "tum_yil",
+          "yetisme",
+          "ek_bilgi",
+          "cok_yillik",
+          "son_guncelleme",
+          "kaynak_url",
+          "erisim",
+          "lisans",
+          "lisans_url",
+          "ekim_sirasi"
+        ],
         "properties": {
-          "ulke_kod": {"type": "string", "minLength": 2},
-          "ulke": {"type": "string"},
-          "ulke_tr": {"type": "string"},
-          "urun": {"type": "string"},
-          "urun_tr": {"type": "string"},
-          "urun_id": {"type": "string"},
-          "aez": {"type": "string"},
-          "aez_id": {"type": "string"},
-          "erken_ekim_ay": {"type": ["string", "null"]},
-          "erken_ekim_gun": {"type": ["string", "null"]},
-          "gec_ekim_ay": {"type": ["string", "null"]},
-          "gec_ekim_gun": {"type": ["string", "null"]},
-          "erken_hasat_ay": {"type": ["string", "null"]},
-          "erken_hasat_gun": {"type": ["string", "null"]},
-          "gec_hasat_ay": {"type": ["string", "null"]},
-          "gec_hasat_gun": {"type": ["string", "null"]},
-          "tum_yil": {"type": ["string", "null"]},
-          "yetisme": {"type": ["string", "null"]},
-          "ek_bilgi": {"type": ["string", "null"]},
-          "cok_yillik": {"type": "boolean"},
-          "son_guncelleme": {"type": ["string", "null"]},
-          "kaynak_url": {"type": "string", "pattern": "^https://"},
-          "erisim": {"type": "string", "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"},
-          "lisans": {"type": "string", "minLength": 3},
-          "lisans_url": {"type": "string", "pattern": "^https://"},
-          "ekim_sirasi": {"enum": ["ana_urun", "ikinci_urun", "belirsiz"]}
+          "ulke_kod": {
+            "type": "string",
+            "minLength": 2
+          },
+          "ulke": {
+            "type": "string"
+          },
+          "ulke_tr": {
+            "type": "string"
+          },
+          "urun": {
+            "type": "string"
+          },
+          "urun_tr": {
+            "type": "string"
+          },
+          "urun_id": {
+            "type": "string"
+          },
+          "aez": {
+            "type": "string"
+          },
+          "aez_id": {
+            "type": "string"
+          },
+          "erken_ekim_ay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "erken_ekim_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gec_ekim_ay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gec_ekim_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "erken_hasat_ay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "erken_hasat_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gec_hasat_ay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gec_hasat_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tum_yil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yetisme": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ek_bilgi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cok_yillik": {
+            "type": "boolean"
+          },
+          "son_guncelleme": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kaynak_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "erisim": {
+            "type": "string",
+            "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+          },
+          "lisans": {
+            "type": "string",
+            "minLength": 3
+          },
+          "lisans_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "ekim_sirasi": {
+            "enum": [
+              "ana_urun",
+              "ikinci_urun",
+              "belirsiz"
+            ]
+          }
         }
       }
     },
@@ -85,27 +333,125 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["urun", "iller", "bolge", "ilce", "sistem", "tur", "ekim_sirasi", "ekim_ay", "ekim_gun", "ekim_metin", "hasat_ay", "hasat_gun", "hasat_metin", "kaynak_ad", "kaynak_adres", "doi", "erisim", "lisans", "not"],
+        "required": [
+          "urun",
+          "iller",
+          "bolge",
+          "ilce",
+          "sistem",
+          "tur",
+          "ekim_sirasi",
+          "ekim_ay",
+          "ekim_gun",
+          "ekim_metin",
+          "hasat_ay",
+          "hasat_gun",
+          "hasat_metin",
+          "kaynak_ad",
+          "kaynak_adres",
+          "doi",
+          "erisim",
+          "lisans",
+          "not"
+        ],
         "properties": {
-          "urun": {"type": "string", "minLength": 2},
-          "iller": {"type": "array", "items": {"type": "string"}},
-          "ekim_sirasi": {"enum": ["ana_urun", "ikinci_urun", "belirsiz"]},
-          "bolge": {"type": "string"},
-          "ilce": {"type": ["string", "null"]},
-          "sistem": {"type": "string"},
-          "tur": {"type": "string"},
-          "ekim_ay": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 12}},
-          "ekim_gun": {"type": ["string", "null"]},
-          "ekim_metin": {"type": ["string", "null"]},
-          "hasat_ay": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 12}},
-          "hasat_gun": {"type": ["string", "null"]},
-          "hasat_metin": {"type": ["string", "null"]},
-          "kaynak_ad": {"type": "string", "minLength": 10},
-          "kaynak_adres": {"type": "string", "pattern": "^https://"},
-          "doi": {"type": ["string", "null"]},
-          "erisim": {"type": "string"},
-          "lisans": {"type": "string", "minLength": 3},
-          "not": {"type": "string", "minLength": 10}
+          "urun": {
+            "type": "string",
+            "minLength": 2
+          },
+          "iller": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ekim_sirasi": {
+            "enum": [
+              "ana_urun",
+              "ikinci_urun",
+              "belirsiz"
+            ]
+          },
+          "bolge": {
+            "type": "string"
+          },
+          "ilce": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sistem": {
+            "type": "string"
+          },
+          "tur": {
+            "type": "string"
+          },
+          "ekim_ay": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          "ekim_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ekim_metin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasat_ay": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          "hasat_gun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasat_metin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kaynak_ad": {
+            "type": "string",
+            "minLength": 10
+          },
+          "kaynak_adres": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "erisim": {
+            "type": "string"
+          },
+          "lisans": {
+            "type": "string",
+            "minLength": 3
+          },
+          "not": {
+            "type": "string",
+            "minLength": 10
+          }
         }
       }
     },
@@ -115,19 +461,181 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["urun", "il", "bolge", "ekim_sirasi", "ekim_ay", "ekim_metin", "kaynak_turu", "kaynak_ad", "kanit_duzeyi", "erisim", "not"],
+        "required": [
+          "urun",
+          "il",
+          "bolge",
+          "ekim_sirasi",
+          "ekim_ay",
+          "ekim_metin",
+          "kaynak_turu",
+          "kaynak_ad",
+          "kanit_duzeyi",
+          "erisim",
+          "not"
+        ],
         "properties": {
-          "urun": {"type": "string"},
-          "il": {"type": "string"},
-          "bolge": {"type": "string"},
-          "ekim_sirasi": {"enum": ["ana_urun", "ikinci_urun", "belirsiz"]},
-          "ekim_ay": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 12}},
-          "ekim_metin": {"type": "string"},
-          "kaynak_turu": {"const": "uzman_beyani"},
-          "kaynak_ad": {"type": "string"},
-          "kanit_duzeyi": {"const": "D"},
-          "erisim": {"type": "string"},
-          "not": {"type": "string", "minLength": 10}
+          "urun": {
+            "type": "string"
+          },
+          "il": {
+            "type": "string"
+          },
+          "bolge": {
+            "type": "string"
+          },
+          "ekim_sirasi": {
+            "enum": [
+              "ana_urun",
+              "ikinci_urun",
+              "belirsiz"
+            ]
+          },
+          "ekim_ay": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          "ekim_metin": {
+            "type": "string"
+          },
+          "kaynak_turu": {
+            "const": "uzman_beyani"
+          },
+          "kaynak_ad": {
+            "type": "string"
+          },
+          "kanit_duzeyi": {
+            "const": "D"
+          },
+          "erisim": {
+            "type": "string"
+          },
+          "not": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "kanit_66_il": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "not",
+        "satirlar",
+        "kaynaklar",
+        "kaynak_adaylari"
+      ],
+      "properties": {
+        "not": {
+          "type": "string",
+          "minLength": 20
+        },
+        "satirlar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "il",
+              "ilce",
+              "urun",
+              "ekim",
+              "hasat",
+              "donem",
+              "kanit_turu",
+              "kaynak_id",
+              "kaynak_adres",
+              "paket_notu",
+              "dogrulama",
+              "dogrulama_notu",
+              "etc_uygun"
+            ],
+            "properties": {
+              "il": {
+                "type": "string"
+              },
+              "ilce": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "urun": {
+                "type": "string"
+              },
+              "ekim": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hasat": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "donem": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kanit_turu": {
+                "enum": [
+                  "tarihsel_model",
+                  "ikincil_akademik",
+                  "faaliyet_gozlemi",
+                  "hasat_gozlemi",
+                  "negatif_gozlem",
+                  "akademik_oneri",
+                  "akademik_deneme"
+                ]
+              },
+              "kaynak_id": {
+                "type": "string"
+              },
+              "kaynak_adres": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "paket_notu": {
+                "type": "string"
+              },
+              "dogrulama": {
+                "enum": [
+                  "kaynakla_tutuyor",
+                  "duzeltildi",
+                  "celiskili",
+                  "dogrulanmadi"
+                ]
+              },
+              "dogrulama_notu": {
+                "type": "string",
+                "minLength": 10
+              },
+              "etc_uygun": {
+                "const": false
+              }
+            }
+          }
+        },
+        "kaynaklar": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "kaynak_adaylari": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         }
       }
     }
