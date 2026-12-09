@@ -52,6 +52,19 @@
    "sha256": "ab82663fa52d6fa3d61dadb291b50b3d03977d8db243c2a571b5ad76ec3d4384"
   },
   {
+   "dosya": "dsi_taskin_koruma_il.csv.gz",
+   "kaynak_id": "dsi",
+   "urun": "DSİ Su Kaynakları İstatistikleri 2023 haber bülteni (12.12.2024), gömülü tablo 3.1 İllere Göre İşletmedeki Taşkın Koruma Tesisleri, 2013-2023",
+   "erisim_tarihi": "2026-12-09",
+   "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+   "robots": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt okunamadı. Bülten editör tarafından tarayıcıdan elle indirildi (9 Aralık 2026); otomatik istek gönderilmedi.",
+   "satir": 1782,
+   "dusen_satir": {
+    "Türkiye toplamı": 1
+   },
+   "sha256": "12c707be870441d8e146f0ee38414f27b7c6b12c9bafa15019922707ca8bc447"
+  },
+  {
    "dosya": "ek/il_eslestirme.csv.gz",
    "kaynak_id": "geoboundaries",
    "erisim_tarihi": "2026-12-09",

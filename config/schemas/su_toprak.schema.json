@@ -96,7 +96,8 @@
             "enum": [
               "tuik",
               "aquastat",
-              "soilgrids"
+              "soilgrids",
+              "dsi"
             ]
           },
           "durum": {

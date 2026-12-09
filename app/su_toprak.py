@@ -35,6 +35,8 @@ ROBOTS = {
     "aquastat": "data.apps.fao.org robots.txt: yalnız sorgulu katalog sayfaları yasak, Crawl-delay: 10 (istekler arası 10 sn); "
                 "api.data.apps.fao.org robots.txt 404 (kural yok)",
     "geoboundaries": "www.geoboundaries.org robots.txt: Allow: /",
+    "dsi": "dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; cdniys.tarimorman.gov.tr robots.txt "
+           "okunamadı. Bülten editör tarafından tarayıcıdan elle indirildi (9 Aralık 2026); otomatik istek gönderilmedi.",
     "tuik": "veriportali.tuik.gov.tr robots.txt: User-agent: * Allow: /; tablolar editör tarafından tarayıcıdan indirildi "
             "(portal veri uçları otomatik isteklere HTTP 403 döndürdü, aşılmadı)",
 }
@@ -368,6 +370,68 @@ def sulama_satirlari(paket, iller=None):
     return rows, uyusmayan
 
 
+DSI_DOSYA = "dsi_taskin_koruma_il.csv.gz"
+DSI_LISANS = "DSİ resmî istatistik (lisans doğrulanmadı)"
+
+
+def dsi_satirlari(paket, iller=None):
+    """DSİ Su Kaynakları İstatistikleri haber bülteninin (docx) içine gömülü Excel'deki "3.1.İllere Göre İşletmedeki Taşkın
+    Koruma Tesisleri" tablosu → uzun biçim. Değerler hücreden birebir; il adı İBBS-3 kodlu satırdan MEDAS yazımına eşlenir.
+    Türkiye satırı düşer (il toplamı). Bülten Bakanlık sunucusundan editör tarafından elle indirildi."""
+    import io
+    import zipfile
+    import openpyxl
+    iller = iller if iller is not None else medas_illeri()
+    ad_of = {_ad_anahtari(i): i for i in iller}
+    rows, dusen = [], Counter()
+    for fp in sorted((Path(paket) / "ham/dsi").glob("*.docx")):
+        h, yol = sha256_file(fp), fp.relative_to(Path(paket)).as_posix()
+        with zipfile.ZipFile(fp) as z:
+            for ad in [n for n in z.namelist() if n.startswith("word/embeddings/") and n.endswith(".xlsx")]:
+                wb = openpyxl.load_workbook(io.BytesIO(z.read(ad)), data_only=True)
+                if "3.1.Tablo" not in wb.sheetnames:
+                    continue
+                t = list(wb["3.1.Tablo"].iter_rows(values_only=True))
+                baslik = str(t[1][1]).strip()
+                yillar, olcu = t[2], t[4]
+                for r in t[5:]:
+                    kod = str(r[1] or "").strip()
+                    if not kod.startswith("TR"):
+                        continue
+                    if kod == "TR":
+                        dusen["Türkiye toplamı"] += 1
+                        turkiye = r
+                        continue
+                    il = ad_of.get(_ad_anahtari(str(r[2])))
+                    if il is None:
+                        dusen[f"eşleşmeyen il: {r[2]}"] += 1
+                        continue
+                    for c in range(3, len(r)):
+                        yil = yillar[c] if isinstance(yillar[c], int) else (yillar[c - 1] if isinstance(yillar[c - 1], int) else None)
+                        if yil is None or not olcu[c]:
+                            continue
+                        o = " ".join(str(olcu[c]).split())
+                        g, birim = ("Taşkın koruma tesisi sayısı", "adet") if o.startswith("Sayı") else ("Taşkından korunan alan", "ha")
+                        v = r[c]
+                        rows.append({"il": il, "yil": str(yil), "ay": "", "gosterge": f"{g} [DSİ tablo {baslik.split('.')[0]}.{baslik.split('.')[1]}]",
+                                     "deger": "" if v in (None, "", "-") else repr(v) if isinstance(v, float) else str(v),
+                                     "birim": birim, "kaynak_id": "dsi", "kaynak_turu": "resmi_istatistik", "yontem": "resmi_tablo",
+                                     "erisim_tarihi": "2026-12-09", "ham_dosya": yol, "sha256": h, "lisans": DSI_LISANS})
+                # İç tutarlılık: her yıl ve göstergede il toplamı Türkiye satırına eşit olmalı (yuvarlama payı 0,01)
+                toplam = Counter()
+                for x in rows:
+                    if x["deger"]:
+                        toplam[(x["yil"], x["birim"])] += float(x["deger"])
+                for c in range(3, len(turkiye)):
+                    yil = yillar[c] if isinstance(yillar[c], int) else (yillar[c - 1] if isinstance(yillar[c - 1], int) else None)
+                    if yil is None or not olcu[c] or turkiye[c] in (None, ""):
+                        continue
+                    birim = "adet" if str(olcu[c]).strip().startswith("Sayı") else "ha"
+                    if abs(toplam[(str(yil), birim)] - float(turkiye[c])) > 0.01:
+                        raise ValueError(f"DSİ 3.1: {yil} {birim} il toplamı Türkiye satırıyla uyuşmuyor")
+    return rows, dict(dusen)
+
+
 def _yaz(rows, path, alanlar):
     path.parent.mkdir(parents=True, exist_ok=True)
     # mtime=0: aynı girdi aynı baytları (ve aynı SHA-256'yı) verir
@@ -420,6 +484,9 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
     sulama, sulama_uyusmayan = sulama_satirlari(paket) if (paket / "ham/tuik/sulama").is_dir() else ([], [])
     if sulama:
         _yaz(sulama, hedef / SULAMA_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
+    dsi, dsi_dusen = dsi_satirlari(paket) if (paket / "ham/dsi").is_dir() else ([], {})
+    if dsi:
+        _yaz(dsi, hedef / DSI_DOSYA, list(ZORUNLU[:2]) + ["ay"] + list(ZORUNLU[2:]))
     ekler = []
     for ad in EK:
         if ad == "ham_dosyalar_sha256.csv":
@@ -450,7 +517,11 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
             "urun": "TÜİK 2001 Genel Tarım Sayımı, tablo 2.8 (sulama sistemi) ve 2.9 (sulama kaynağı), il düzeyi XLS",
             "erisim_tarihi": "2026-12-09", "lisans": TUIK_LISANS, "robots": robots.get("tuik", ""), "satir": len(sulama),
             "yil_dogrulama": "Dosyada yıl yok; Türkiye satırı FAO 2001 sayım notuyla birebir: " + SULAMA_YIL_KAYNAK,
-            "ortak_sutun_uyusmayan": sulama_uyusmayan, "sha256": sha256_file(hedef / SULAMA_DOSYA)}] if sulama else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
+            "ortak_sutun_uyusmayan": sulama_uyusmayan, "sha256": sha256_file(hedef / SULAMA_DOSYA)}] if sulama else []) + ([{
+            "dosya": DSI_DOSYA, "kaynak_id": "dsi",
+            "urun": "DSİ Su Kaynakları İstatistikleri 2023 haber bülteni (12.12.2024), gömülü tablo 3.1 İllere Göre İşletmedeki Taşkın Koruma Tesisleri, 2013-2023",
+            "erisim_tarihi": "2026-12-09", "lisans": DSI_LISANS, "robots": robots.get("dsi", ""), "satir": len(dsi),
+            "dusen_satir": dsi_dusen, "sha256": sha256_file(hedef / DSI_DOSYA)}] if dsi else []) + [{"dosya": e, "kaynak_id": "geoboundaries" if "eslestirme" in e else "soilgrids", "erisim_tarihi": "2026-12-09",
           "lisans": "CC BY-SA 2.0" if "eslestirme" in e else "CC BY 4.0",
           "robots": robots.get("geoboundaries" if "eslestirme" in e else "soilgrids", ""), "sha256": sha256_file(hedef / e)}
          for e in ekler]
@@ -459,7 +530,7 @@ def ice_al(paket, hedef=DATA_DIR, robots=None):
                 "dosyalar": dosyalar}
     (hedef / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return {"soilgrids_satir": len(sg), "aquastat_satir": len(aq), "tuik_satir": len(tuik), "tuik_dusen": tuik_dusen,
-            "sulama_satir": len(sulama), "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
+            "sulama_satir": len(sulama), "dsi_satir": len(dsi), "dsi_dusen": dsi_dusen, "sulama_ortak_uyusmayan": len(sulama_uyusmayan), "ek": ekler}
 
 
 def main(argv=None):

@@ -13,7 +13,8 @@ Veri depoda (`datasets/su_toprak/`), çekim Grok, 9 Aralık 2026 14.10–14.31 T
 | TÜİK Su ve Atıksu, il (4 tablo, 48 gösterge; 2020, 2022, 2024) | 11.664 (81 il × 48 × 3 yıl) | 12.708 (il ve Türkiye geneli birlikte) | Türkiye toplamı 144 satır düştü; tek yıllık 2024 dosyaları tüm yıllar dosyasıyla değiştirildi (2024 değerlerinin 3.888'i de aynı) |
 | TÜİK belediye su ve atıksu göstergeleri, yalnız Türkiye geneli (1994–2024) | 1.083 | (yukarıda) | il kırılımı yok; il alanı `Türkiye` |
 | TÜİK 2001 Genel Tarım Sayımı sulama tabloları 2.8 ve 2.9 (il, XLS) | 1.863 (81 il × 23) | 1.695 | "-" olan 168 hücre boş; yıl aşağıda |
-| **Toplam** | **24.649** | **18.765** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
+| DSİ tablo 3.1 İllere göre işletmedeki taşkın koruma tesisleri (2013–2023) | 1.782 (81 il × 11 yıl × 2) | 1.781 | Su Kaynakları İstatistikleri 2023 bülteni (12.12.2024) içine gömülü Excel; il toplamı her yıl Türkiye satırına eşit (içe alma denetler) |
+| **Toplam** | **26.431** | **20.546** | mükerrer 0, çelişkili 0, sorunlu satır 0 |
 
 - Sayılan AQUASTAT kayıtları: A (resmî) 1.223, X (dış kurum) 1.195.
 - Ham SoilGrids haritaları (24 katman, 3,9 GB) ve tam il sınırı dosyası depoda değil; listeleri ve SHA-256'ları `ek/ham_dosyalar_sha256.csv.gz`. 24 katmanın SHA-256'sı ISRIC'in kendi checksum dosyalarıyla uyuştu (çekim notu).
@@ -72,7 +73,7 @@ python -m app.su_toprak ice-al <paket> [hedef]  # çekim paketini (ham/, cikti/)
 ## Açık işler
 
 - TÜİK il tablolarında varsayılan görünümün bütün boyut kırılımlarını içerdiği doğrulanmadı.
-- DSİ: robots.txt otomatik erişimi kapatıyor (`config/source_inventory.json` 'dsi'); taranmaz.
+- DSİ: `dsi.gov.tr` ve `istatistik.tarimorman.gov.tr` robots.txt otomatik erişimi kapatıyor; `cdniys.tarimorman.gov.tr` robots.txt okunamadı. Taranmaz; dosyaları editör elle indirir. Sulama il tabloları (il bazında sulama oranı, işletmeye açılan DSİ sulamaları, göletler, baraj doluluk) henüz yok. DSİ verisinin kullanım şartı (lisans) okunmadı.
 - İl ortalaması CC BY-SA 2.0 sınırlarla hesaplandı. Ortalama değerlerin "benzer paylaşım" koşuluna girip girmediği doğrulanmadı; editör kararı.
 - AgERA5 için il ortalaması (iklim katmanı) ayrı PR; il sınırı dosyası (geoBoundaries) gerekir, lisansı doğrulanmadı.
 - Kayıtların `app/kayit.py` ve hedef raporuna (`app/target_progress.py`) bağlanması, veri girdikten sonra.

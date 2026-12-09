@@ -170,9 +170,9 @@ def test_repository_data_passes_audit():
     """Depodaki gerçek veri (9 Aralık 2026): SoilGrids 81 il; AQUASTAT Türkiye (E ve I sayılmaz); TÜİK Su ve Atıksu
     81 il × 48 gösterge × 2020/2022/2024, Türkiye geneli 1994–2024; TÜİK 2001 Genel Tarım Sayımı sulama tabloları."""
     r = st.denetle()
-    assert r["durum"] == "gecti" and r["gelen_satir"] == 24649 and r["sorunlu_satir"] == 0
-    assert r["kayit"] == 18765 and r["kaynak_basina"] == {"aquastat": 2418, "soilgrids": 1944, "tuik": 14403}
-    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81} and r["bos_deger"] == 317
+    assert r["durum"] == "gecti" and r["gelen_satir"] == 26431 and r["sorunlu_satir"] == 0
+    assert r["kayit"] == 20546 and r["kaynak_basina"] == {"aquastat": 2418, "dsi": 1781, "soilgrids": 1944, "tuik": 14403}
+    assert r["il_kapsami"] == {"soilgrids": 81, "aquastat": 0, "tuik": 81, "dsi": 81} and r["bos_deger"] == 318
     assert r["kaynak_tahmini_sayilmadi"] == {"aquastat:E": 2280, "aquastat:I": 1451}
     assert r["mukerrer_satir"] == 0 and r["celiskili"] == []
 
@@ -209,3 +209,15 @@ def test_tuik_browser_csv(tmp_path):
     assert [(r["il"], r["deger"]) for r in rows] == [("Şanlıurfa", "1161020.209"), ("Türkiye", "7467879.733")]
     assert rows[0]["ham_dosya"].startswith("ham/tuik/ALLYEARS_") and rows[1]["ham_dosya"].startswith("ham/tuik/ulusal/")
     assert dusen["tek yıllık dosya atlandı (ALLYEARS var): TR,DF_SU_ATIKSU_DENEME_V1"] == 1
+
+
+def test_dsi_flood_table_sums_to_national_total():
+    """DSİ 3.1 (taşkın koruma, 2013–2023): 81 il; il toplamı Türkiye satırına eşit (içe almada denetlenir; burada iki yıl)."""
+    from collections import Counter
+    rows = st.read_rows(st.DATA_DIR / st.DSI_DOSYA)
+    assert len({r["il"] for r in rows}) == 81 and {r["yil"] for r in rows} == {str(y) for y in range(2013, 2024)}
+    toplam = Counter()
+    for r in rows:
+        if r["deger"]:
+            toplam[(r["yil"], r["birim"])] += float(r["deger"])
+    assert toplam[("2013", "adet")] == 7999 and round(toplam[("2023", "ha")], 2) == 1132799.81

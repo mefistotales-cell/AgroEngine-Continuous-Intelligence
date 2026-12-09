@@ -62,6 +62,17 @@
       ],
       "duzey": "il × sabit (zamana bağlı olmayan harita; yıl alanına 'sabit' yazılır, derinlik gösterge adına girer)",
       "not": "Makine öğrenmesiyle üretilmiş tahmin haritasıdır, ölçüm değildir. REST arayüzü duraklatılmış; WCS ya da WebDAV. robots serbest (envanter). Çekilen ürün: 1000 m toplulaştırılmış resmî ürün; 8 özellik × 3 derinlik (0–5, 5–15, 15–30 cm), mean; 24 dosyanın SHA-256'ları ISRIC checksum dosyalarıyla uyuştu (çekim, 9 Aralık 2026)."
+    },
+    {
+      "id": "dsi",
+      "durum": "cekildi",
+      "kaynak_turu": "resmi_istatistik",
+      "lisans": "DSİ resmî istatistik (lisans doğrulanmadı)",
+      "yontemler": [
+        "resmi_tablo"
+      ],
+      "duzey": "il × yıl (taşkın koruma tesisleri 2013–2023)",
+      "not": "Resmî İstatistik Programı, Su Kaynakları İstatistikleri; veri kaynağı idari kayıt (DSİ metaverisi 11.12.2025). dsi.gov.tr ve istatistik.tarimorman.gov.tr robots.txt otomatik erişimi yasaklıyor; bülten editör tarafından elle indirildi. Lisans/kullanım şartı okunmadı: doğrulanmadı. Sulama il tabloları (il bazında sulama oranı, işletmeye açılan sulamalar) henüz yok."
     }
   ],
   "il_siniri": {
