@@ -86,3 +86,14 @@ def test_donem_eksik_yil_ve_gun(tmp_path):
     _yil_dosyasi(tmp_path / "b", 1983, eksik_gun=True)
     with pytest.raises(ValueError, match="Beklenen"):
         donem_isle(tmp_path / "b", tmp_path / "g.csv.gz", 1983, 1983, tmp_path / "x", tmp_path / "y", tmp_path / "z")
+
+
+def test_depodaki_1981_2014_ozeti():
+    import json
+
+    from app.iklim_et0 import DONEM_AYLIK, DONEM_MANIFEST, DONEM_YILLIK, sha256_file
+
+    m = json.loads(DONEM_MANIFEST.read_text(encoding="utf-8"))
+    assert m["denetimler"]["gunluk_satir"] == 81 * 12418 and m["kayit"] == {"aylik": 33048, "yillik": 2754}
+    assert m["aylik_sha256"] == sha256_file(DONEM_AYLIK) and m["yillik_sha256"] == sha256_file(DONEM_YILLIK)
+    assert len(m["ham_dosyalar"]) == 102
