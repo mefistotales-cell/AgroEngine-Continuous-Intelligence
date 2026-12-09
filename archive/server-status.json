@@ -22,29 +22,30 @@
     "status": "gecikme",
     "stale": [
       "Source intake and category validation",
-      "Server sync"
+      "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-09T12:57:22Z",
-        "age_h": 7.7,
+        "age_h": 8.7,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-09T17:46:24Z",
-        "age_h": 2.9,
+        "last": "2026-12-09T20:46:51Z",
+        "age_h": 0.9,
         "limit_h": 1.5
       },
       "Health check": {
         "last": "2026-12-09T18:46:05Z",
-        "age_h": 1.9,
+        "age_h": 2.9,
         "limit_h": 2
       }
     },
-    "checked_at": "20261209T204135Z",
+    "checked_at": "20261209T214158Z",
     "kicked": [
-      "Server sync"
+      "Source intake and category validation",
+      "Health check"
     ]
   },
-  "synced_at": "20261209T204216Z"
+  "synced_at": "20261209T214950Z"
 }
