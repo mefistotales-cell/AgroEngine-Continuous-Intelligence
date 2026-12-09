@@ -376,6 +376,144 @@ def product_of(*texts):
 
 
 _LAST_TABLES = []
+_LAST_META = {}
+# Ön eleme (Docling'den önce, metin katmanından): maliyet sözcüğü geçmeyen PDF Docling'e verilmez. low() ile karşılaştırılır.
+COST_WORDS = re.compile(r"maliyet|masraf|tl\s*/\s*(da|dekar|kg|lt|litre)\b|\bcosts?\b")
+
+
+class Prefiltered(Exception):
+    """Belge ön elemede ayrıldı (hata değil): maliyet sözcüğü yok ya da metin katmanı yok."""
+
+
+class DocTimeout(Exception):
+    """Belge süre sınırını aştı; çalışan süreç sonlandırıldı."""
+
+
+def pdf_pages_text(raw):
+    """Sayfa metinleri (Docling'in bağımlılığı pypdfium2, yoksa pypdf). Okuyucu yoksa ya da dosya okunamazsa None:
+    ön eleme yapılmaz, belge eskisi gibi Docling'e gider."""
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        pdfium = None
+    try:
+        if pdfium is not None:
+            pdf = pdfium.PdfDocument(raw)
+            try:
+                out = []
+                for i in range(len(pdf)):
+                    page = pdf[i]
+                    tp = page.get_textpage()
+                    out.append(tp.get_text_range() or "")
+                    tp.close()
+                    page.close()
+                return out
+            finally:
+                pdf.close()
+        import pypdf
+        return [pg.extract_text() or "" for pg in pypdf.PdfReader(io.BytesIO(raw)).pages]
+    except ImportError:
+        return None
+    except Exception:  # noqa: BLE001 — bozuk ya da şifreli: kararı Docling versin
+        return None
+
+
+def _worker_loop(conn):
+    """Kalıcı çalışan süreç: Docling modelleri bir kez yüklenir; yalnız süre aşımında süreç yeniden başlar."""
+    while True:
+        try:
+            msg = conn.recv()
+        except EOFError:
+            return
+        if msg is None:
+            return
+        if msg == "warm":  # Docling modellerini ilk belgeden önce yükle (ilk kullanımda indirme olabilir)
+            try:
+                from app.pdf_tables import converter
+                converter()
+                conn.send(("ok", None, [], {}))
+            except Exception as e:  # noqa: BLE001
+                conn.send(("error", f"{type(e).__name__}: {str(e)[:160]}", [], {}))
+            continue
+        doc, raw, tables_of = msg
+        try:
+            values = extract(doc, raw, tables_of)
+            conn.send(("ok", values, list(_LAST_TABLES), dict(_LAST_META)))
+        except Prefiltered as e:
+            conn.send(("skip", str(e), [], dict(_LAST_META)))
+        except Exception as e:  # noqa: BLE001
+            conn.send(("error", f"{type(e).__name__}: {str(e)[:160]}", list(_LAST_TABLES), dict(_LAST_META)))
+
+
+class DocWorker:
+    """Ağır belgeyi (PDF, XLSX) ayrı süreçte, süre sınırıyla çıkarır. Sınır aşılırsa süreç öldürülür, sıradaki belge
+    yeni bir süreçte devam eder; ana süreç etkilenmez."""
+
+    def __init__(self):
+        self.proc = self.conn = None
+
+    def _start(self):
+        import multiprocessing
+        ctx = multiprocessing.get_context("spawn")
+        self.conn, child = ctx.Pipe()
+        self.proc = ctx.Process(target=_worker_loop, args=(child,), daemon=True)
+        self.proc.start()
+        child.close()
+
+    def extract(self, doc, raw, tables_of, limit):
+        if self.proc is None or not self.proc.is_alive():
+            self._start()
+        self.conn.send((doc, raw, tables_of))
+        if not self.conn.poll(max(0.0, limit)):
+            self.kill()
+            raise DocTimeout(f"belge süre sınırı aşıldı ({round(limit)} sn)")
+        kind, payload, tables, meta = self.conn.recv()
+        _LAST_TABLES[:] = tables
+        _LAST_META.clear()
+        _LAST_META.update(meta)
+        if kind == "skip":
+            raise Prefiltered(payload)
+        if kind == "error":
+            raise RuntimeError(payload)
+        return payload
+
+    def warm(self, limit):
+        """Isınma: model yükleme süresi ilk belgenin süre sınırından düşmesin. Başarısızsa belge yine denenir."""
+        if self.proc is None or not self.proc.is_alive():
+            self._start()
+        self.conn.send("warm")
+        if not self.conn.poll(max(0.0, limit)):
+            self.kill()
+            return f"ısınma süre sınırı aşıldı ({round(limit)} sn)"
+        kind, payload, _t, _m = self.conn.recv()
+        return None if kind == "ok" else payload
+
+    def kill(self):
+        if self.proc is not None:
+            self.proc.kill()
+            self.proc.join(5)
+        self.proc = self.conn = None
+
+    def close(self):
+        if self.proc is not None and self.proc.is_alive():
+            try:
+                self.conn.send(None)
+                self.proc.join(5)
+            except (OSError, EOFError):
+                pass
+        self.kill()
+
+
+def _picklable(fn):
+    """Süreç sınırı yalnız modül düzeyindeki işlevlerle çalışır (spawn); lambda verilirse çıkarım aynı süreçte kalır."""
+    if fn is None:
+        return True
+    import pickle
+    try:
+        pickle.dumps(fn)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def extract(doc, raw, tables_of=None):
@@ -386,8 +524,25 @@ def extract(doc, raw, tables_of=None):
     else:
         if doc["format"] == "pdf" and not raw.startswith(b"%PDF"):
             raise ValueError("PDF imzası yok (geçersiz dosya)")
+        page_range = None
+        _LAST_META.clear()
+        if doc["format"] == "pdf":
+            pages = pdf_pages_text(raw)
+            if pages is not None:
+                _LAST_META["pages"] = len(pages)
+                if not any(p.strip() for p in pages):
+                    raise Prefiltered("metin katmanı yok (taranmış olabilir; OCR açılmaz)")
+                hits = [i for i, p in enumerate(pages) if COST_WORDS.search(low(p))]
+                if not hits:
+                    raise Prefiltered("maliyet sözcüğü yok")
+                # Docling'e yalnız maliyet geçen sayfalar ve komşuları (1 tabanlı, kapsayıcı aralık)
+                page_range = (max(1, min(hits)), min(len(pages), max(hits) + 2))
+                _LAST_META["page_range"] = list(page_range)
         if tables_of is None:
-            from app.pdf_tables import docling_tables as tables_of
+            from app.pdf_tables import docling_tables
+
+            def tables_of(path):
+                return docling_tables(path, page_range=page_range)
         with tempfile.NamedTemporaryFile(suffix="." + doc["format"], delete=False) as f:
             f.write(raw)
             path = f.name
@@ -579,16 +734,29 @@ def vintage(period, today=None):
 
 
 TIME_BUDGET_S = int(os.environ.get("COST_TIME_BUDGET_S", "3000"))
+# Keşif en çok bu kadar sürer (toplam bütçenin içinde); belge başına çıkarım sınırı (ayrı süreç)
+DISCOVERY_BUDGET_S = int(os.environ.get("COST_DISCOVERY_BUDGET_S", "600"))
+DOC_TIME_LIMIT_S = int(os.environ.get("COST_DOC_TIME_LIMIT_S", "300"))
+WARMUP_LIMIT_S = int(os.environ.get("COST_WARMUP_LIMIT_S", "600"))
 # Maliyet sayılmayan kalemler: fiyat, verim, destek, parite, girdi fiyat endeksi (maliyet güncelleme çarpanı), net getiri
 NOT_COST = ("price", "yield", "support", "parity", "input_price_index", "net_return")
 INDEX_ITEM = "input_price_index"
 
 
-def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, today=None):
-    """1) Erişim: her kaynağın belgeleri bulunur. 2) Çıkarım: belgeler kaynaklar arasında sırayla işlenir (bütçe
-    dolduğunda kalanlar raporda). Erişim ve çıkarım başarıları ayrı ölçülür."""
+def _turkish_spec(spec):
+    return _turkish({"region": spec.get("region"), "source_id": spec.get("id")})
+
+
+def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, today=None, discovery_budget=None,
+        doc_limit=None, clock=None):
+    """1) Erişim: her kaynağın belgeleri bulunur (keşif en çok discovery_budget sn). 2) Çıkarım: Türkiye kaynakları önce,
+    kaynaklar arasında sırayla; ağır belge (PDF, XLSX) ayrı süreçte belge başına doc_limit sn. Toplam bütçe (budget) işin
+    başından ölçülür: iş akışının 45 dakikalık sınırı aşılmasın. Bütçe dolduğunda kalanlar raporda."""
     import time
-    started, budget = time.monotonic(), TIME_BUDGET_S if budget is None else budget
+    clock = clock or time.monotonic
+    started, budget = clock(), TIME_BUDGET_S if budget is None else budget
+    discovery_budget = DISCOVERY_BUDGET_S if discovery_budget is None else discovery_budget
+    # doc_limit verilmezse (kütüphane kullanımı, testler) çıkarım aynı süreçte kalır; komut satırı sınırı açar.
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     specs = expand(json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"], today)
@@ -598,6 +766,10 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
                  "access": {"attempted": 1, "ok": 0}, "extraction": {"read": 0, "with_values": 0, "values": 0}, "errors": []}
         if spec.get("access") == "giriş-gerektirir":  # bilinçli atlama: erişim hatası sayılmaz
             entry["access"] = {"attempted": 0, "ok": 0, "skipped": "giriş gerektiriyor; yetkisiz erişim yapılmaz"}
+            status[spec["id"]] = entry
+            continue
+        if clock() - started > discovery_budget:  # keşif çıkarımın süresini yemesin; kalan kaynak sonraki çalışmada
+            entry["access"] = {"attempted": 0, "ok": 0, "skipped": f"keşif süresi doldu ({discovery_budget} sn); sonraki çalışmada"}
             status[spec["id"]] = entry
             continue
         try:
@@ -611,19 +783,46 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         except Exception as e:  # erişilemeyen kaynak: raporda; tahmin yapılmaz
             entry["errors"].append(f"erişim: {type(e).__name__}: {str(e)[:160]}")
         status[spec["id"]] = entry
+    discovery_s = round(clock() - started, 1)
+    print(json.dumps({"discovery_s": discovery_s}, ensure_ascii=False), flush=True)
     order = []
     while any(queues.values()):  # kaynaklar arasında sırayla: bir kaynak bütçeyi tek başına tüketmez
         for sid in list(queues):
             if queues[sid]:
                 order.append(queues[sid].pop(0))
-    # ucuz belgeler (CSV, HTML) önce: ağır PDF'ler süre bütçesini tüketse de onlar kaybolmaz
-    order.sort(key=lambda sd: sd[1]["format"] in ("pdf", "xlsx"))
+    # Türkiye kaynakları önce (yurt dışı CSV'ler hızlı ama binlerce tarihsel satır üretiyor); her grupta ucuz belge
+    # (CSV, HTML) önce: ağır PDF'ler süre bütçesini tüketse de onlar kaybolmaz. Sıralama kararlıdır.
+    order.sort(key=lambda sd: (not _turkish_spec(sd[0]), sd[1]["format"] in ("pdf", "xlsx")))
     results = []
+    worker = DocWorker() if doc_limit and _picklable(tables_of) else None
+    warmup = None
+    if worker and tables_of is None and any(d["format"] in ("pdf", "xlsx") for _, d in order):
+        t0 = clock()
+        problem = worker.warm(min(WARMUP_LIMIT_S, max(0.0, budget - (clock() - started))))
+        warmup = {"seconds": round(clock() - t0, 1), "problem": problem}
+        print(json.dumps({"docling_warmup": warmup}, ensure_ascii=False), flush=True)
+    try:
+        _extract_all(p, order, status, results, worker, tables_of, opener, started, budget, doc_limit, clock, today)
+    finally:
+        if worker:
+            worker.close()
+    report = _build(status, results, discovery_s)
+    report["totals"]["docling_warmup"] = warmup
+    _write(p, report)
+    rows, totals, counts = report["sources"], report["totals"], report["by_item"]
+    print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
+                                           "table_presence": [(t["products"], t["cost_table"]) for t in report["table_presence"]],
+                                           "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
+                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
+    return report
+
+
+def _extract_all(p, order, status, results, worker, tables_of, opener, started, budget, doc_limit, clock, today):
     for done, (spec, doc) in enumerate(order):
         if done and done % 5 == 0:
             _write(p, _build(status, results))  # ara kayıt: iş zaman aşımına uğrarsa kısmi sonuç kalır
         entry = status[spec["id"]]
-        if time.monotonic() - started > budget:
+        if clock() - started > budget:
             entry["errors"].append(f"süre bütçesi doldu ({budget} sn): {doc['url'][-80:]} sonraki çalışmada")
             continue
         entry["access"]["attempted"] += 1
@@ -637,11 +836,27 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
             continue
         if spec.get("method") and spec["method"] != "belirtilmedi":
             doc.setdefault("method", spec["method"])  # basın açıklaması adaptörü kaynağın yöntem notunu kullanır
+        t0 = clock()
         try:
-            values = extract(doc, raw, tables_of)
+            if worker and doc["format"] in ("pdf", "xlsx"):
+                # belge sınırı kalan bütçeyi de aşmaz
+                values = worker.extract(doc, raw, tables_of, min(doc_limit, budget - (clock() - started)))
+            else:
+                values = extract(doc, raw, tables_of)
+        except Prefiltered as e:  # hata değil: ağır Docling çalışmadan ayrıldı
+            entry.setdefault("prefiltered", []).append({"document": doc["url"], "result": str(e), **_LAST_META})
+            values = []
+        except DocTimeout as e:
+            entry["errors"].append(f"çıkarım {doc['url'][-80:]}: {e}")
+            entry.setdefault("document_times", []).append({"document": doc["url"], "doc_seconds": round(clock() - t0, 1),
+                                                            "status": "belge süre sınırı aşıldı"})
+            continue
         except Exception as e:
             entry["errors"].append(f"çıkarım {doc['url'][-80:]}: {type(e).__name__}: {str(e)[:120]}")
             values = []
+        doc_seconds = round(clock() - t0, 1)
+        entry.setdefault("document_times", []).append({"document": doc["url"], "doc_seconds": doc_seconds,
+                                                        **{k: _LAST_META[k] for k in ("pages", "page_range") if k in _LAST_META}})
         if not values and doc["format"] in ("pdf", "xlsx"):  # tanı: değer çıkmayan belgenin tablo başlıkları loga
             print(json.dumps({"diagnose": doc["url"][-80:], "tables": len(_LAST_TABLES), "head": _LAST_TABLES[:6]},
                              ensure_ascii=False), flush=True)
@@ -657,22 +872,14 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         entry["extraction"]["read"] += 1
         entry["extraction"]["with_values"] += 1 if values else 0
         entry["extraction"]["values"] += len(values)
-        print(json.dumps({"document": doc["url"][-90:], "values": len(values), "elapsed_s": round(time.monotonic() - started)},
-                         ensure_ascii=False), flush=True)
+        print(json.dumps({"document": doc["url"][-90:], "values": len(values), "doc_seconds": doc_seconds,
+                          "pages": _LAST_META.get("pages"), "elapsed_s": round(clock() - started)}, ensure_ascii=False), flush=True)
         for v in values:
             kind, year = vintage(v.get("period"), today)
             results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
                             "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
                             "vintage": kind, "data_year": year, "article": doc.get("article"),
                             **{k: v[k] for k in v if k not in ("region", "method")}})
-    report = _build(status, results)
-    _write(p, report)
-    rows, totals, counts = report["sources"], report["totals"], report["by_item"]
-    print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
-                                           "table_presence": [(t["products"], t["cost_table"]) for t in report["table_presence"]],
-                                           "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
-                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
-    return report
 
 
 def _write(p, report):
@@ -681,7 +888,7 @@ def _write(p, report):
     tmp.replace(p / "cost-discovery.json")
 
 
-def _build(status, results):
+def _build(status, results, discovery_s=None):
     counts = {}
     for r in results:
         counts[r["item"]] = counts.get(r["item"], 0) + 1
@@ -689,6 +896,8 @@ def _build(status, results):
     totals = {"access_ok": sum(r["access"]["ok"] for r in rows), "access_attempted": sum(r["access"]["attempted"] for r in rows),
               "documents_read": sum(r["extraction"]["read"] for r in rows),
               "documents_with_values": sum(r["extraction"]["with_values"] for r in rows)}
+    totals["discovery_s"] = discovery_s
+    totals["prefiltered"] = sum(len(r.get("prefiltered", [])) for r in rows)
     totals["access_rate"] = round(totals["access_ok"] / totals["access_attempted"], 3) if totals["access_attempted"] else None
     totals["extraction_rate"] = round(totals["documents_with_values"] / totals["documents_read"], 3) if totals["documents_read"] else None
     presence = [dict(p, source_id=r["source_id"]) for r in rows for p in r.get("table_presence", [])]
@@ -857,13 +1066,23 @@ def render(report, limit=40):
     lines += [f"Erişim başarısı: {t.get('access_ok', 0)}/{t.get('access_attempted', 0)} · çıkarım başarısı (değer bulunan belge / okunan): "
               f"{t.get('documents_with_values', 0)}/{t.get('documents_read', 0)} · güncel/tarihsel/belirsiz: "
               f"{'/'.join(str((report.get('by_vintage') or {}).get(k, 0)) for k in ('güncel', 'tarihsel', 'belirsiz'))}", ""]
+    if t.get("discovery_s") is not None or t.get("prefiltered"):
+        lines += [f"Keşif süresi: {t.get('discovery_s')} sn · ön elemede ayrılan belge (maliyet sözcüğü ya da metin katmanı yok; "
+                  f"hata değil): {t.get('prefiltered', 0)}", ""]
     lines += ["| Kurum | Erişim | Okunan / değerli belge | Değer | Hata |", "|---|---|---|---|---|"]
     for s in report["sources"]:
         a, x = s["access"], s["extraction"]
         access = a.get("skipped") or f"{a['ok']}/{a['attempted']}"
         lines.append(f"| {s['institution']} ({s['source_id']}) | {access} | {x['read']} / {x['with_values']} | {x['values']} | "
                      f"{'; '.join(s['errors'])[:200].replace('|', '/') or '—'} |")
-    vals = [v for v in report["values"] if v["item"] not in ("support", "parity")][:limit]
+    shown_vals = [v for v in report["values"] if v["item"] not in ("support", "parity")]
+    # Türkiye güncel → Türkiye tarihsel → yurt dışı güncel. Yurt dışı tarihsel satırlar (USDA ERS binlerce) tabloda yok,
+    # yalnız sayısı yazılır; hazinede kalır.
+    foreign_old = [v for v in shown_vals if not _turkish(v) and v.get("vintage") != "güncel"]
+    shown_vals = [v for v in shown_vals if _turkish(v) or v.get("vintage") == "güncel"]
+    vals = sorted(shown_vals, key=lambda v: (not _turkish(v), v.get("vintage") != "güncel"))[:limit]
+    if foreign_old:
+        lines += ["", f"Yurt dışı tarihsel değer: {len(foreign_old)} (tabloda gösterilmez; hazinede aday olarak durur)."]
     if vals:
         lines += ["", "| Ürün | Kalem | Dönem (tür) | Değer | Birim | Bölge | Yöntem | Kaynaktaki yer |", "|---|---|---|---|---|---|---|---|"]
         for v in vals:
@@ -937,7 +1156,7 @@ def main(argv=None):
     a.add_argument("--sources", default=str(SOURCES))
     a.add_argument("--apply", action="store_true", help="Aday issue'sunu aç/güncelle (yalnızca main)")
     x = a.parse_args(argv)
-    report = run(x.output, x.sources)
+    report = run(x.output, x.sources, doc_limit=DOC_TIME_LIMIT_S)
     if x.apply:
         if os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("schedule", "workflow_dispatch", "push"):
             raise RuntimeError("Issue yazımı yalnızca main çalışmalarında")
