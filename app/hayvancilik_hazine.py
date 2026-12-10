@@ -30,6 +30,14 @@ def logical_key(record):
     return json.dumps(key, ensure_ascii=False)
 
 
+def _insert_rows(db, target, rows, *, ignore_conflicts=False):
+    if rows:
+        values = ", ".join("unnest(?::VARCHAR[])" for _ in rows[0])
+        conflict = " ON CONFLICT DO NOTHING" if ignore_conflicts else ""
+        db.execute(f"INSERT INTO {target} SELECT {values}{conflict}",
+                   [list(column) for column in zip(*rows, strict=True)])
+
+
 def persist(archive, path=KAYITLAR, now=None):
     """Insert new identities; preserve changed existing identities."""
     import duckdb
@@ -47,6 +55,7 @@ def persist(archive, path=KAYITLAR, now=None):
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, allow_nan=False)
         rows.append([str(record[a]) if record.get(a) is not None else None for a in ALANLAR]
                     + [payload, hashlib.sha256(payload.encode()).hexdigest(), now])
+    identities = [(row[0], logical_key(json.loads(row[-3]))) for row in rows]
     ids = [row[0] for row in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate kayit_id")
@@ -58,19 +67,16 @@ def persist(archive, path=KAYITLAR, now=None):
         db.execute("CREATE TABLE IF NOT EXISTS livestock_versions (kayit_id VARCHAR, sha256 VARCHAR, payload JSON, seen_at VARCHAR, PRIMARY KEY (kayit_id, sha256))")
         old = dict(db.execute("SELECT kayit_id, sha256 FROM livestock_records").fetchall())
         new = [row for row in rows if row[0] not in old]
-        changed = sorted(row[0] for row in rows if row[0] in old and old[row[0]] != row[-2])
-        if new:
-            names = ", ".join(ALANLAR + ("payload", "sha256", "first_seen"))
-            placeholders = ", ".join("?" for _ in range(len(ALANLAR) + 3))
-            db.executemany(f"INSERT INTO livestock_records ({names}) VALUES ({placeholders})", new)
-        versions = [(row[0], row[-2], row[-3], now) for row in rows if row[0] not in old or old[row[0]] != row[-2]]
-        if versions:
-            db.executemany("INSERT INTO livestock_versions VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", versions)
+        known_versions = set(db.execute("SELECT kayit_id, sha256 FROM livestock_versions").fetchall())
+        versions = [(row[0], row[-2], row[-3], now) for row in rows
+                    if old.get(row[0]) != row[-2] and (row[0], row[-2]) not in known_versions]
+        changed = sorted(kayit_id for kayit_id, _, _, _ in versions if kayit_id in old)
+        names = ", ".join(ALANLAR + ("payload", "sha256", "first_seen"))
+        _insert_rows(db, f"livestock_records ({names})", new)
+        _insert_rows(db, "livestock_versions", versions, ignore_conflicts=True)
         total = db.execute("SELECT count(*) FROM livestock_records").fetchone()[0]
         db.execute("CREATE TABLE IF NOT EXISTS livestock_identity (kayit_id VARCHAR PRIMARY KEY, logical_key VARCHAR NOT NULL)")
-        identities = [(row[0], logical_key(json.loads(row[-3]))) for row in rows]
-        if identities:
-            db.executemany("INSERT INTO livestock_identity VALUES (?, ?) ON CONFLICT DO NOTHING", identities)
+        _insert_rows(db, "livestock_identity", identities, ignore_conflicts=True)
         db.execute("COMMIT")
     return {"gelen": len(rows), "yeni": len(new), "degisen": len(changed),
             "degisen_ornek": changed[:20], "toplam": total}

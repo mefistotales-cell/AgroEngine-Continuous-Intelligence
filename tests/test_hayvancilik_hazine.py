@@ -28,6 +28,7 @@ def test_archive_import_idempotent(tmp_path):
     record["deger"] = 10
     source.write_text(json.dumps(record), encoding="utf-8")
     assert persist(archive, source)["degisen"] == 1
+    assert persist(archive, source)["degisen"] == 0
     assert ozet(archive)["toplam"] == 1
     with duckdb.connect(str(archive)) as db:
         assert db.execute("SELECT deger FROM livestock_records").fetchone()[0] == "0"
@@ -117,3 +118,27 @@ def test_shared_counter_conflicting_values(tmp_path):
         assert counts["hayvancılık_kaydı"] == 1
         assert counts["çelişkili_anahtar"] == 1
         assert db.execute("SELECT count(DISTINCT logical_key) FROM livestock_identity").fetchone()[0] == 1
+
+
+
+def test_shared_counter_deduplicates_across_tables(tmp_path):
+    from app.kayit import summarize
+
+    archive = tmp_path / "research.duckdb"
+    source = tmp_path / "records.jsonl"
+    record = valid_record("a")
+    source.write_text(json.dumps(record), encoding="utf-8")
+    with duckdb.connect(str(archive)) as db:
+        db.execute("""
+            CREATE TABLE indicator_verifications
+            (source VARCHAR, metric VARCHAR, subject VARCHAR, region VARCHAR, period VARCHAR, value VARCHAR)
+        """)
+        db.execute("INSERT INTO indicator_verifications VALUES (?, ?, ?, ?, ?, ?)",
+                   [record["kaynak_url"], record["gosterge"], record["kalem"],
+                    record["ulke"], record["donem"], str(record["deger"])])
+    persist(archive, source)
+    with duckdb.connect(str(archive), read_only=True) as db:
+        counts = summarize(db)
+    assert counts["hayvancılık_kaydı"] == 1
+    assert counts["tablo_bazında"]["livestock_records"]["tekil"] == 1
+    assert counts["tablo_bazında"]["indicator_verifications"]["tekil"] == 1
