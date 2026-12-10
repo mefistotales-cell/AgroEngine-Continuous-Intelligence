@@ -133,3 +133,53 @@ def test_agtech_cards_reach_shared_archive_once_and_never_block(tmp_path, monkey
     import app.agtech
     monkeypatch.setattr(app.agtech, "cards", lambda: (_ for _ in ()).throw(ValueError("bozuk veri")))
     assert kn.from_agtech() == []
+
+
+def _closure(gap="bil-10", status="kismi", by="", result="otomatik_kontrol_gecti", cls="bilimsel_deney", **kw):
+    return {"gap_id": gap, "status": status, "evidence_class": cls, "engine": "science_fulltext",
+            "verification": {"result": result, "method": "tam metin bölümleri", **({"by": by} if by else {})},
+            "sources": ["https://europepmc.org/article/PMC/PMC1"], **kw}
+
+
+def test_gap_closure_rules_engine_cannot_close_alone():
+    ok, rej = k.from_closures({"closures": [
+        _closure(),                                                       # motor: kısmi, kabul
+        _closure(status="kapandi"),                                       # motor kendi başına kapatamaz
+        _closure(status="kapandi", by="claude", result="dogrulandi"),     # yapay zekâ doğrulayan sayılmaz
+        _closure(gap="xx-99"),                                            # envanterde yok
+        _closure(gap="eko-01", status="kapandi", by="Editör", result="dogrulandi", cls="tahmin"),  # sınıf uymuyor
+        {**_closure(), "sources": []},                                    # kanıt bağlantısı yok
+    ]})
+    assert [e["key"] for e in ok] == ["bil-10"]
+    assert len(rej) == 5 and all(r["neden"] for r in rej)
+    ok, rej = k.from_closures({"closures": [_closure(status="kapandi", by="Editör", result="dogrulandi")]})
+    assert ok and not rej
+
+
+def test_coverage_and_queue_follow_inventory_and_versions(tmp_path):
+    inv = k.inventory()
+    db = tmp_path / "r.duckdb"
+    assert k.queue(inv)[0]["oncelik"] == "P0" and k.queue(inv)[0]["hazine"] == "ekonomi"
+    base = k.coverage(inv)
+    assert base["durum"]["kapandi"] == 0 and base["eksik"] == len(k.queue(inv))
+    k.store(db, k.from_closures({"closures": [_closure()]})[0], "2026-12-10")
+    k.store(db, k.from_closures({"closures": [_closure(status="kapandi", by="Editör", result="dogrulandi")]})[0], "2026-12-11")
+    last = k.latest(db, ["gap_closure"])
+    cov = k.coverage(inv, last)
+    assert cov["durum"]["kapandi"] == 1 and cov["hazineler"]["bilim"]["kapanislar"][0]["kanit"]
+    assert "bil-10" not in {g["id"] for g in k.queue(inv, last)}
+    import duckdb
+    with duckdb.connect(str(db)) as c:  # eski sürüm silinmedi
+        assert c.execute("SELECT count(*) FROM knowledge_entries WHERE kind='gap_closure'").fetchone()[0] == 2
+
+
+def test_run_writes_coverage_and_rejects_without_failing(tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "gap-closures.json").write_text(json.dumps({"closures": [_closure(), _closure(status="kapandi")]}))
+    monkeypatch.setattr(k, "from_agtech", lambda: [])
+    monkeypatch.setattr(k, "from_feed", lambda *a: [])
+    k.run(out, tmp_path / "r.duckdb", curated=None, reviewed=None, day="2026-12-10")
+    cov = json.loads((out / "bilgi-kapsami.json").read_text())
+    assert cov["durum"]["kismi"] >= 1 and len(cov["reddedilen_kapanislar"]) == 1
+    assert json.loads((out / "eksik-sirasi.json").read_text())[0]["oncelik"] == "P0"

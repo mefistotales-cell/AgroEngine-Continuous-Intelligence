@@ -7,7 +7,7 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 ## 1. Özet
 
 - İncelenen: 25 dal (main, data, 23 görev dalı), PR #198–#283 (açık: #260), `data` dalı `archive/TARGET_PROGRESS.md`.
-- 10 bilgi hazinesi, **88 eksik**: başlanmadı 63, kısmi 24, devam ediyor 1; ayrıca 7 saha kanıt talebi.
+- 10 bilgi hazinesi, **92 eksik**: başlanmadı 63, kısmi 28, devam ediyor 1; ayrıca 7 saha kanıt talebi. (İlk sürüm 88; denetimde eklenen 4: ikl-10, ikl-11, ikl-12, bil-10.)
 - Yeni motor, yeni veritabanı, yeni iş akışı yok. İş akışı dosyalarına dokunulmadı (dondurma 14 Aralık 2026 13.50 TSİ).
 - Bu çalışmada **yeni veri kaydı eklenmedi** (eklenen benzersiz kayıt 0, Türkiye'ye özgü kayıt 0, doğrulanan bilimsel kanıt 0). Neden: bu oturumun ağ ayarı 57 kaynaktan 51'ini engelledi (bölüm 5). Kaynaksız sayı girilmez.
 
@@ -361,7 +361,7 @@ Açık: ilçe alanı çoğu tabloda yok; ölçüm/model/tahmin sınıfının ad�
 |---|---|
 | İncelenen mevcut dallar | 25 (bölüm 2) |
 | Tekrar olduğu için atlanan | #260, #283, #281 genel tarama, Yem V3 9.519 denetimi, maliyet keşif hattı, 18 yerine geçilmiş dal |
-| Tespit edilen bilgi açıkları | 88 eksik + 7 saha talebi |
+| Tespit edilen bilgi açıkları | 92 eksik + 7 saha talebi |
 | Araştırılan kaynak sayısı | 57 (erişim sınaması) |
 | Erişilen / erişilemeyen | 6 / 51 (oturum ağ ayarı) |
 | Eklenen benzersiz kayıt | 0 |
@@ -372,7 +372,7 @@ Açık: ilçe alanı çoğu tabloda yok; ölçüm/model/tahmin sınıfının ad�
 | Otomatik test | Yerel: 1243 passed (main 1233 + 10 yeni), ruff temiz; CI: PR kontrolleri |
 | Gerçek veri pilotu | Yapılmadı (yeni veri yok) |
 | Bellek, işlemci, depolama | Çalışma zamanı ek yükü yok; depoya ~60 KB metin |
-| Kapatılan / açık eksik | 0 / 88 |
+| Kapatılan / açık eksik | 0 / 92 |
 
 ## 9. Sonraki dilimler (her biri ayrı `ai/claude/...` dalı, gerçek veri pilotu ve regresyon geçmeden birleşmez)
 
@@ -382,3 +382,28 @@ Açık: ilçe alanı çoğu tabloda yok; ölçüm/model/tahmin sınıfının ad�
 - P1-b: bil-01/bil-02 tasarım ve kontrol grubu kalıpları (68 makale regresyon kümesiyle).
 - P2: top-01 bilgi edinme taslağı, ikl-05 TARSİM, ikl-08 CMIP6 il özeti (Release eki), tek-03 patent sorguları.
 - P3: paz-01 Hal Kayıt Sistemi, paz-02 Comtrade, pol-01 Resmî Gazete destek kararları.
+
+
+## Denetim ekleri (10 Aralık 2026)
+
+| Kimlik | Konu | Durum | Kanıt sınıfı | Sonraki adım |
+|---|---|---|---|---|
+| ikl-10 | AgERA5 sıcaklık, nem, radyasyon, rüzgâr 1981–2014 (yalnız ET₀ var) *(mevcut: agera5_il_aylik 2015–2025)* | kismi | model | CDS; 14 Aralık sonrası mevcut AgERA5 iş akışı, editör onayı |
+| ikl-11 | Günlük THI (il) *(mevcut: thi_il_aylik, aylık yaklaşık)* | kismi | model | Günlük Tmax ve nemden il ortalaması |
+| ikl-12 | Kuraklık arşivinin 2026– sürdürülmesi ve ikinci ET₀ kaynağıyla duyarlılık *(mevcut: kuraklık arşivi sürüm 2, #284)* | kismi | model | CHC sunucusu kapalı; yeni editör izni ve iş akışı |
+| bil-10 | 44 teknoloji/fizibilite/maliyet kanıt talebinin Europe PMC'de çalıştırılması | kismi | bilimsel_deney | science_fulltext seed, arşiv kopyası, tek EPMC işi |
+
+Doğrulama: eko-01'deki "23 üründen 17'sinde Türkiye maliyet değeri yok" iddiası `config/cost_open_sources.json` ile karşılaştırıldı; değer bulunan 6 ürün buğday, mısır, pamuk, arpa, patates, limon.
+Şema: saha talebinde sonuç ancak yer, tarih ve kaynak içeren gerçekleşmiş deneme kaydıyla girilebilir.
+
+## Envanterin motorlarla kullanımı (kapanış kaydı)
+
+Her eksik için ayrı motor kurulmaz. Envanter (`config/bilgi_hazinesi_eksikleri.json`) editörün başlangıç listesidir; motorlar onu değiştirmez.
+
+1. **Sıra:** `app/knowledge.py` her çalışmada `eksik-sirasi.json` yazar: açık eksikler P0 → P3, hazine sırası ve kimliğe göre. Mevcut motorlar işe buradan başlar.
+2. **Kapanış:** Bir motor bir eksikte ilerleme bulduğunda çıktı klasörüne `gap-closures.json` yazar: `{"closures": [{"gap_id", "status", "evidence_class", "verification": {"result", "method", "by"}, "sources", "summary", "engine", "revision"}]}`.
+3. **Tek yazar:** Kayıt yalnız `knowledge.store` ile `gap_closure` türünde hazineye girer; sürümlüdür, eski sürüm silinmez.
+4. **Kurallar:** Kanıt bağlantısı (geçerli https kaynak) ve doğrulama yöntemi zorunlu. Motorun kendi denetimi en çok `kismi` yazar; `kapandi` yalnız editör ya da uzman doğrulamasıyla (`verification.by`, yapay zekâ ya da "sistem" kabul edilmez) ve eksiğin istediği kanıt sınıfıyla. Envanterde olmayan eksik reddedilir. Reddedilen kayıt çalışmayı durdurmaz, `bilgi-kapsami.json` içinde nedeniyle listelenir.
+5. **Kapsam ölçümü:** `bilgi-kapsami.json` hazine başına başlangıç ve güncel durum sayılarını, kapanışların kanıt bağlantısını ve doğrulama sonucunu verir. Tek toplam puan yoktur.
+
+Motorların bu sırayı okuyup `gap-closures.json` üretmesi, üretim iş akışlarına bağlanması 14 Aralık 2026 13.50 TSİ dondurmasından sonra yapılacaktır; bu sürümde hiçbir motor kapanış yazmıyor.

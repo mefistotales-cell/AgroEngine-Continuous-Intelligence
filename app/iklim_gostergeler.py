@@ -176,12 +176,15 @@ def _yetersiz(neden, kaynak):
     return {"durum": "yetersiz", "neden": neden, "indeks": None, "kaynak": kaynak}
 
 
-def spi(degerler, en_az=EN_AZ_YIL):
+def spi(degerler, en_az=EN_AZ_YIL, kal=None):
     """Tek takvim ayının yıllar boyu yağış dizisi için SPI.
 
     Sıfırlar ayrı olasılık. Gama, Thom kestiricisiyle yalnız pozitif değerlere oturtulur.
     30 yıldan kısa, boş değerli veya varyansı olmayan dizide indeks üretilmez.
+    kal: her değer için True/False; verilirse dağılım yalnız True olan (kalibrasyon) yıllarla kurulur, bütün yıllar dönüştürülür.
     """
+    if kal is not None and sum(bool(k) for k in kal) < en_az:
+        return _yetersiz(f"kalibrasyon dönemi için en az {en_az} yıl gerekir", SPI_KAYNAK)
     if len(degerler) < en_az:
         return _yetersiz(f"kalibrasyon için en az {en_az} yıl gerekir", SPI_KAYNAK)
     if any(v is None or v == "" for v in degerler):
@@ -189,8 +192,9 @@ def spi(degerler, en_az=EN_AZ_YIL):
     xs = [float(v) for v in degerler]
     if any(v < 0 for v in xs):
         return _yetersiz("yağış negatif olamaz", SPI_KAYNAK)
-    n = len(xs)
-    pozitif = [v for v in xs if v > 0]
+    ks = xs if kal is None else [v for v, k in zip(xs, kal) if k]
+    n = len(ks)
+    pozitif = [v for v in ks if v > 0]
     q = (n - len(pozitif)) / n
     if len(pozitif) < 3:
         return _yetersiz("gama için yeterli yağışlı yıl yok", SPI_KAYNAK)
@@ -203,6 +207,9 @@ def spi(degerler, en_az=EN_AZ_YIL):
     scale = ortalama / shape
     indeks = []
     for v in xs:
+        if v == 0 and q == 0:  # kalibrasyon döneminde hiç sıfır yok, bu yıl sıfır: olasılık tanımsız, uydurulmaz
+            indeks.append(None)
+            continue
         if v == 0:
             p = min(max(q, 1e-10), 1 - 1e-10)
         else:
@@ -214,18 +221,29 @@ def spi(degerler, en_az=EN_AZ_YIL):
 
 
 def _pwm(xs):
+    """Yansız olasılık ağırlıklı momentler b0, b1, b2 (Hosking 1990; Hosking ve Wallis 1997, Denk. 2.4).
+
+    Önceki sürüm (1 − (i − 0,35)/n) çizim konumlu α-PWM kullanıyordu. Bu kestirici konumdan bağımsız değildir: ağırlıkların
+    toplamı sıfır değil, n'ye bölünmüş 0,3'tür; denge (P − ET₀) sıfırdan uzak olduğunda (kurak aylarda −170 mm gibi) λ2
+    sistematik olarak sapıyor, dağılım fazla dar kuruluyor ve indeksin standart sapması 1'in üstüne çıkıyordu.
+    Yansız kestirici kaydırmadan etkilenmez; SPEI R paketinin varsayılanı da budur ('ub-pwm')."""
     n = len(xs)
     s = sorted(xs)
     b0 = sum(s) / n
-    b1 = sum((1 - (i - 0.35) / n) * v for i, v in enumerate(s, 1)) / n
-    b2 = sum(((1 - (i - 0.35) / n) ** 2) * v for i, v in enumerate(s, 1)) / n
+    b1 = sum((i - 1) / (n - 1) * v for i, v in enumerate(s, 1)) / n
+    b2 = sum((i - 1) * (i - 2) / ((n - 1) * (n - 2)) * v for i, v in enumerate(s, 1)) / n
     return b0, b1, b2
+
+
+def _lmom(xs):
+    """İlk üç L-moment (λ1, λ2, λ3) yansız PWM'lerden."""
+    b0, b1, b2 = _pwm(xs)
+    return b0, 2 * b1 - b0, 6 * b2 - 6 * b1 + b0
 
 
 def glo_param(xs):
     """Genelleştirilmiş lojistik (ξ, α, k). α <= 0 ise None."""
-    b0, b1, b2 = _pwm(xs)
-    l1, l2, l3 = b0, b0 - 2 * b1, b0 - 6 * b1 + 6 * b2
+    l1, l2, l3 = _lmom(xs)
     if l2 <= 0:
         return None
     k = -l3 / l2
@@ -249,30 +267,128 @@ def glo_cdf(x, xi, alpha, k):
     return 1 / (1 + (1 - y) ** (1 / k))
 
 
-def spei(yagis, et0, en_az=EN_AZ_YIL):
-    """Aynı takvim ayının P ve ET₀ dizilerinden SPEI. D = P − ET₀. Eksik değer doldurulmaz."""
+def pe3_param(xs):
+    """Pearson III (μ, σ, γ), L-momentlerden (Hosking ve Wallis 1997, A.8 yaklaşımı). Oturmazsa None."""
+    l1, l2, l3 = _lmom(xs)
+    if l2 <= 0:
+        return None
+    t3 = l3 / l2
+    if abs(t3) >= 1:
+        return None
+    if abs(t3) < 1 / 3:
+        z = 3 * math.pi * t3 * t3
+        a = (1 + 0.2906 * z) / (z + 0.1882 * z * z + 0.0442 * z ** 3) if z > 0 else float("inf")
+    else:
+        z = 1 - abs(t3)
+        a = (0.36067 * z - 0.59567 * z * z + 0.25361 * z ** 3) / (1 - 2.78861 * z + 2.56096 * z * z - 0.77045 * z ** 3)
+    if not a > 0:
+        return None
+    if a > 1e4:  # çarpıklık sıfıra yakın: normal dağılım
+        return l1, l2 * math.sqrt(math.pi), 0.0
+    sigma = l2 * math.sqrt(math.pi) * math.sqrt(a) * math.exp(math.lgamma(a) - math.lgamma(a + 0.5))
+    return l1, sigma, math.copysign(2 / math.sqrt(a), t3)
+
+
+def pe3_cdf(x, mu, sigma, g):
+    if g == 0:
+        return 0.5 * math.erfc(-(x - mu) / (sigma * math.sqrt(2)))
+    a = 4 / (g * g)
+    beta = 0.5 * sigma * abs(g)
+    xi = mu - 2 * sigma / g
+    if g > 0:
+        return gamma_cdf(x - xi, a, beta) if x > xi else 0.0
+    return 1 - gamma_cdf(xi - x, a, beta) if x < xi else 1.0
+
+
+def gev_param(xs):
+    """GEV (ξ, α, k), L-momentlerden (Hosking, Wallis ve Wood 1985). Oturmazsa None."""
+    l1, l2, l3 = _lmom(xs)
+    if l2 <= 0:
+        return None
+    t3 = l3 / l2
+    c = 2 / (3 + t3) - math.log(2) / math.log(3)
+    k = 7.8590 * c + 2.9554 * c * c
+    if abs(k) < 1e-6:
+        alpha = l2 / math.log(2)
+        return l1 - 0.5772156649 * alpha, alpha, 0.0
+    if k <= -1:
+        return None
+    alpha = l2 * k / ((1 - 2 ** (-k)) * math.gamma(1 + k))
+    if alpha <= 0:
+        return None
+    return l1 - alpha * (1 - math.gamma(1 + k)) / k, alpha, k
+
+
+def gev_cdf(x, xi, alpha, k):
+    if k == 0:
+        return math.exp(-math.exp(-(x - xi) / alpha))
+    y = 1 - k * (x - xi) / alpha
+    if y <= 0:
+        return 1.0 if k > 0 else 0.0
+    return math.exp(-(y ** (1 / k)))
+
+
+DAGILIMLAR = {"genelleştirilmiş lojistik": (glo_param, glo_cdf), "Pearson III": (pe3_param, pe3_cdf), "GEV": (gev_param, gev_cdf)}
+
+
+def _donustur(D, cdf, param):
+    indeks, sinir = [], 0
+    for d in D:
+        ham = cdf(d, *param)
+        if ham <= 0.0 or ham >= 1.0:  # değer, oturtulan sınırlı dağılımın dışında: ±6,4'e kırpılıp uydurulmaz
+            indeks.append(None)
+            sinir += 1
+            continue
+        indeks.append(round(_norm_ters(min(max(ham, 1e-10), 1 - 1e-10)), 3))
+    return indeks, sinir
+
+
+def _sapma(indeks, kal):
+    xs = [v for v, k in zip(indeks, kal) if k and v is not None]
+    if len(xs) < 2:
+        return float("inf")
+    m = sum(xs) / len(xs)
+    return abs(m) + abs((sum((v - m) ** 2 for v in xs) / len(xs)) ** 0.5 - 1)
+
+
+def spei(yagis, et0, en_az=EN_AZ_YIL, kal=None, yedek=False):
+    """Aynı takvim ayının P ve ET₀ dizilerinden SPEI. D = P − ET₀. Eksik değer doldurulmaz.
+
+    kal: verilirse dağılım yalnız kalibrasyon yıllarıyla kurulur, bütün yıllar dönüştürülür.
+    yedek: genelleştirilmiş lojistik zayıf oturursa (kalibrasyon indekslerinin ortalaması/ss'si 0/1'den uzak) ya da bir
+    değer dağılımın sınırı dışında kalırsa Pearson III ve GEV de denenir; bütün değerleri kapsayanlar arasından kalibrasyon
+    indeksleri 0/1'e en yakın olan seçilir ve `dagilim` alanına yazılır. Hiçbiri kapsamıyorsa sınır dışı değer boş kalır."""
     if len(yagis) != len(et0):
         return _yetersiz("yağış ve ET₀ uzunluğu eşit değil", SPEI_KAYNAK)
+    if kal is not None and sum(bool(k) for k in kal) < en_az:
+        return _yetersiz(f"kalibrasyon dönemi için en az {en_az} yıl gerekir", SPEI_KAYNAK)
     if len(yagis) < en_az:
         return _yetersiz(f"kalibrasyon için en az {en_az} yıl gerekir", SPEI_KAYNAK)
     if any(v is None or v == "" for v in list(yagis) + list(et0)):
         return _yetersiz("boş değer var; doldurulmadı", SPEI_KAYNAK)
     D = [float(p) - float(e) for p, e in zip(yagis, et0)]
-    param = glo_param(D)
-    if param is None:
-        return _yetersiz("lojistik dağılım oturmadı", SPEI_KAYNAK)
-    xi, alpha, k = param
-    indeks, sinir = [], 0
-    for d in D:
-        ham = glo_cdf(d, xi, alpha, k)
-        if ham <= 0.0 or ham >= 1.0:  # değer, oturtulan sınırlı dağılımın dışında: ±6,4'e kırpılıp uydurulmaz
-            indeks.append(None)
-            sinir += 1
+    kal = [True] * len(D) if kal is None else [bool(k) for k in kal]
+    fit = [d for d, k in zip(D, kal) if k]
+    adaylar = []
+    for ad, (par_f, cdf) in DAGILIMLAR.items():
+        if ad != "genelleştirilmiş lojistik" and not yedek:
             continue
-        p = min(max(ham, 1e-10), 1 - 1e-10)
-        indeks.append(round(_norm_ters(p), 3))
-    return {"durum": "hesaplandi", "neden": "", "indeks": indeks, "denge": [round(d, 3) for d in D],
-            "sinir_disi": sinir, "kaynak": SPEI_KAYNAK}
+        par = par_f(fit)
+        if par is None:
+            continue
+        indeks, sinir = _donustur(D, cdf, par)
+        adaylar.append({"dagilim": ad, "indeks": indeks, "sinir_disi": sinir, "sapma": _sapma(indeks, kal)})
+        if ad == "genelleştirilmiş lojistik" and sinir == 0 and adaylar[0]["sapma"] <= 0.25:
+            break  # lojistik iyi oturdu: yedek denenmez
+    if not adaylar:
+        return _yetersiz("lojistik dağılım oturmadı", SPEI_KAYNAK)
+    if yedek:
+        kapsayan = [a for a in adaylar if a["sinir_disi"] == 0] or adaylar
+        sec = min(kapsayan, key=lambda a: (a["sinir_disi"], a["sapma"]))
+    else:
+        sec = adaylar[0]
+    return {"durum": "hesaplandi", "neden": "", "indeks": sec["indeks"], "denge": [round(d, 3) for d in D],
+            "sinir_disi": sec["sinir_disi"], "dagilim": sec["dagilim"], "kaynak": SPEI_KAYNAK}
 
 
 def su_dengesi(gunler, taw_mm, kapiler_mm=None):
@@ -409,7 +525,7 @@ def uyum_durumu(sonuc, ort_esik=0.25, sd_aralik=(0.8, 1.25)):
     return "iyi" if abs(m) <= ort_esik and sd_aralik[0] <= sd <= sd_aralik[1] else f"zayıf (ort {m:.2f}, ss {sd:.2f})"
 
 
-def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL):
+def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL, kalibrasyon=None, yedek=False):
     """Bir ilin {(yil, ay): (P, ET₀)} girdisinden SPI ve SPEI satırları. Her ölçek ve takvim ayı ayrı kalibre edilir.
     Dizide boş değer varsa (o ay ve ölçek) indeks yazılmaz ve neden satıra girer; değer uydurulmaz."""
     aylar = [(y, m) for y in yillar for m in range(1, 13)]
@@ -423,8 +539,11 @@ def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL):
             # İlk yılın ilk (olcek-1) ayı pencereyi dolduramaz: o yıl dışarıda kalır, kalibrasyon kalan yıllarla yapılır.
             idx = [i for i in idx if i + 1 >= olcek]
             p, e = [Pc[i] for i in idx], [Ec[i] for i in idx]
-            s, d = spi(p, en_az), spei(p, e, en_az)
-            uyum = {"spi": uyum_durumu(s), "spei": uyum_durumu(d)}
+            kal = None if kalibrasyon is None else [kalibrasyon[0] <= aylar[i][0] <= kalibrasyon[1] for i in idx]
+            s, d = spi(p, en_az, kal), spei(p, e, en_az, kal, yedek)
+            # Uyum, dağılımın kurulduğu yıllarda ölçülür.
+            sec = (lambda r: r) if kal is None else (lambda r: {**r, "indeks": [v for v, k in zip(r["indeks"] or [], kal) if k]})
+            uyum = {"spi": uyum_durumu(sec(s)), "spei": uyum_durumu(sec(d))}
             for j, i in enumerate(idx):
                 satirlar.append({"yil": aylar[i][0], "ay": ay, "olcek_ay": olcek,
                                  "yagis_mm": None if p[j] is None else round(p[j], 1),
@@ -432,14 +551,19 @@ def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL):
                                  "denge_mm": None if p[j] is None or e[j] is None else round(p[j] - e[j], 1),
                                  "spi": s["indeks"][j] if s["durum"] == "hesaplandi" else None,
                                  "spei": d["indeks"][j] if d["durum"] == "hesaplandi" else None,
-                                 "spi_uyum": uyum["spi"], "spei_uyum": uyum["spei"],
+                                 "spi_uyum": uyum["spi"], "spei_uyum": uyum["spei"], "spei_dagilim": d.get("dagilim", ""),
                                  "neden": "; ".join([x["neden"] for x in (s, d) if x["durum"] != "hesaplandi"]
+                                                    + (["SPI: kalibrasyon döneminde sıfır yağış yok, bu yıl sıfır; indeks yazılmadı"]
+                                                       if s["durum"] == "hesaplandi" and s["indeks"][j] is None else [])
                                                     + (["SPEI: değer oturtulan lojistik dağılımın sınırı dışında; indeks yazılmadı"]
                                                        if d["durum"] == "hesaplandi" and d["indeks"][j] is None else []))})
     return satirlar
 
 
-def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None):
+KALIBRASYON = (1991, 2020)  # WMO standart normal dönemi
+
+
+def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None, kalibrasyon=KALIBRASYON, yedek=True, onceki=None):
     """81 il × ay × ölçek SPI/SPEI tablosu (gz CSV) ve manifest. Kaynak dosyaların SHA-256'sı manifestte."""
     import csv
     import gzip
@@ -451,13 +575,13 @@ def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None):
     yillar = list(yillar)
     cikti = Path(cikti)
     sayac = {"satir": 0, "spi": 0, "spei": 0, "bos": 0, "spi_zayif_uyum": 0, "spei_zayif_uyum": 0}
-    alanlar = ["il", "plaka", "yil", "ay", "olcek_ay", "yagis_mm", "et0_mm", "denge_mm", "spi", "spei", "spi_uyum", "spei_uyum", "neden",
-               "kaynak_turu"]
+    alanlar = ["il", "plaka", "yil", "ay", "olcek_ay", "yagis_mm", "et0_mm", "denge_mm", "spi", "spei", "spi_uyum", "spei_uyum",
+               "spei_dagilim", "neden", "kaynak_turu"]
     with gzip.open(cikti, "wt", encoding="utf-8", newline="", compresslevel=9) as f:
         w = csv.DictWriter(f, fieldnames=alanlar)
         w.writeheader()
         for pl in sorted(girdi):
-            for s in il_kuraklik(girdi[pl], yillar):
+            for s in il_kuraklik(girdi[pl], yillar, kalibrasyon=kalibrasyon, yedek=yedek):
                 w.writerow({"il": ad.get(pl, ""), "plaka": pl, **s, "kaynak_turu": "model_yeniden_analiz_turevi"})
                 sayac["satir"] += 1
                 sayac["spi"] += s["spi"] is not None
@@ -469,7 +593,16 @@ def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None):
     kaynaklar = ["chirps_il_aylik.csv.gz", "agera5_et0_1981_2014_il_aylik.csv.gz", "agera5_et0_il_aylik.csv.gz"]
     manifest = {"cikti": cikti.name, "sha256": sha(cikti), "donem": [yillar[0], yillar[-1]], "iller": len(girdi),
                 "olcekler_ay": list(OLCEKLER), **sayac,
-                "kalibrasyon": "her ölçek ve takvim ayı için dönemin bütün yılları; SPI gama (WMO), SPEI genelleştirilmiş lojistik",
+                "surum": 2,
+                "kalibrasyon": (f"her ölçek ve takvim ayı için {kalibrasyon[0]}–{kalibrasyon[1]} (WMO standart normali); bütün yıllar bu "
+                                "dağılımla dönüştürülür" if kalibrasyon else "her ölçek ve takvim ayı için dönemin bütün yılları"),
+                "dagilim": ("SPI gama (WMO). SPEI genelleştirilmiş lojistik, yansız PWM/L-moment; " +
+                            ("lojistik zayıf oturur ya da bir değeri kapsamazsa Pearson III ve GEV denenir, seçilen `spei_dagilim`de"
+                             if yedek else "yedek dağılım yok")),
+                "degisiklik": ("Sürüm 2 (2026-12-10): (1) L-moment kestiricisi yansız PWM'e çevrildi; çizim konumlu α-PWM konumdan "
+                               "bağımsız değildi ve kurak aylarda SPEI dağılımını dar kuruyordu (sürüm 1'de 5.040 zayıf uyum). "
+                               "(2) Kalibrasyon 1991–2020. (3) Yedek dağılımlar."),
+                "onceki_surum_sha256": onceki,
                 "yagis": "CHIRPS v2.0 il alanı ortalaması", "et0": "AgERA5 FAO-56 il ortalaması",
                 "kaynaklar": {k: sha(kok / k) for k in kaynaklar}, "spi_kaynak": SPI_KAYNAK, "spei_kaynak": SPEI_KAYNAK,
                 "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir."}
@@ -481,4 +614,6 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
     hedef = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz")
-    print(kuraklik_arsivi(hedef))
+    import json as _j
+    _m = Path(hedef.replace(".csv.gz", "_manifest.json"))
+    print(kuraklik_arsivi(hedef, onceki=_j.loads(_m.read_text()).get("sha256") if _m.exists() else None))

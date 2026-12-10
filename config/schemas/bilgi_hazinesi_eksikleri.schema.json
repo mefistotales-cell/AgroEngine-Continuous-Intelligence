@@ -86,8 +86,12 @@
           "sonuc": {"type": ["object", "null"]},
           "kural": {"type": "string"}
         },
-        "if": {"properties": {"durum": {"enum": ["kanit_gerekli", "pilot_tasarimi", "deneme_suruyor"]}}},
-        "then": {"properties": {"sonuc": {"const": null}}}
+        "allOf": [
+          {"if": {"properties": {"durum": {"enum": ["kanit_gerekli", "pilot_tasarimi", "deneme_suruyor"]}}},
+           "then": {"properties": {"sonuc": {"const": null}}}},
+          {"if": {"properties": {"sonuc": {"type": "object"}}, "required": ["sonuc"]},
+           "then": {"properties": {"gerceklesen_deneme": {"type": "object", "required": ["yer", "tarih", "kaynak"]}}}}
+        ]
       }
     }
   }

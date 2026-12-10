@@ -267,3 +267,15 @@ Rehberin ekim günü çoğu ilde son don penceresinin içinde kalıyor; yani 197
 - Bunlar Türkiye'nin bilinen kurak dönemleriyle tutarlıdır; ancak resmî kuraklık ilanı ya da uygunluk kararı değildir.
 
 **Kaynak türü:** model ve uydu türevi; istasyon ölçümü değildir.
+
+### İl kuraklık arşivi, sürüm 2 (10 Aralık 2026)
+
+Kullanıcının getirdiği dış kuraklık paketi (CHIRPS v3 + Hobbins ETos ile SPI/SPEI) incelendi. Paket depoya eklenmedi; işe yarayan yöntem fikirleri mevcut modüle (`app/iklim_gostergeler.py`) alındı. İnceleme sırasında bizim kodda bir hata da bulundu.
+
+- **Hata (L-moment kestiricisi):** SPEI'nin genelleştirilmiş lojistik dağılımı, çizim konumlu α-PWM (`(i − 0,35)/n`) ile kuruluyordu. Bu kestiricinin ağırlıkları toplamı sıfır değil; denge (P − ET₀) sıfırdan uzak olduğunda (kurak yaz aylarında −170 mm gibi) λ2 olduğundan küçük çıkıyor, dağılım dar kuruluyor, indeks uçlara kaçıyordu (örnek: Karaman, Ağustos, 1 aylık: ss 1,44, 1998'de −4,1). Sürüm 1'deki 5.040 "zayıf uyum" işaretinin nedeni buydu. Yansız PWM'e (Hosking 1990; SPEI R paketinin varsayılanı) geçildi: zayıf uyum 5.040 → 0, sınır dışı boş 46 → 0. Kaydırmaya duyarsızlık testi eklendi.
+- **Kalibrasyon 1991–2020 (WMO standart normali):** Dağılım bu yıllarla kurulur, 1981–2025'in bütünü bu dağılımla dönüştürülür. 2025 gibi uç bir yıl artık kendi ölçüsünü etkilemez.
+- **Yedek dağılımlar:** Lojistik zayıf oturur ya da bir değeri kapsamazsa Pearson III ve GEV (L-moment) denenir; seçilen `spei_dagilim` sütununda. 173.502 satırın 1.302'sinde GEV seçildi.
+- **Boş kalanlar (24):** 20 SPI değeri, kalibrasyon döneminde hiç sıfır yağış yokken o yıl sıfır olduğu için (olasılık tanımsız), 4 SPEI değeri hiçbir dağılımın kapsamadığı için boş; nedenleri satırda. Değer uydurulmadı. 90 SPI serisi hâlâ "zayıf" (kurak ayda neredeyse sabit yağış).
+- **Sonuç değişimi:** Konya 12 aylık Aralık SPEI 2025: −2,36 → −2,18; 2008: −2,00 → −1,85. İl ortalaması en kurak yıllar: 2025 (−2,22), 2008 (−1,59), 2020 (−1,36).
+- **Alınmayanlar:** Hobbins ETos ve 2026 ayları (CHC sunucusu bu ortamda kapalı; editör izni yalnız 1981–2025 CHIRPS indirmesini kapsıyor), ±3,09 kırpma ("hiçbir değer boş bırakılmaz" ilkesi bizim boş bırakma kuralıyla çelişir), uyum testine (KS) göre dağılım seçimi (aynı veriyle iyimser).
+- Sürüm 1'in SHA-256'sı manifestte `onceki_surum_sha256` alanında; eski dosya git geçmişinde.

@@ -1021,7 +1021,7 @@
     }
    ],
    "atlanan_tekrarlar": [
-    "#260 ERA5-Land saatlik ve #283 SPI/SPEI tekrar edilmedi (talimat gereği).",
+    "#260 ERA5-Land saatlik ve #283/#284 SPI/SPEI tekrar edilmedi (talimat gereği).",
     "ai/claude/chirps-seri ve ai/claude/kc-fao56 dalları sonraki PR'larla yerine geçildi."
    ],
    "eksikler": [
@@ -1130,6 +1130,42 @@
      ],
      "sonraki_adim": "THI hesabı var; eşik/kayıp ilişkisi yok.",
      "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-10",
+     "konu": "AgERA5 sıcaklık, nem, radyasyon ve rüzgâr il serisi 1981–2014 (yalnız ET₀ var; diğer değişkenler 2015–2025)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "Copernicus CDS AgERA5 (sis-agrometeorological-indicators)"
+     ],
+     "sonraki_adim": "CDS erişimi gerektirir; 14 Aralık 2026 iş akışı dondurmasından sonra mevcut AgERA5 iş akışıyla, editör onayıyla.",
+     "mevcut_kismi_kapsam": "datasets/iklim/agera5_il_aylik.csv.gz (2015–2025), datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-11",
+     "konu": "Günlük THI (il); mevcut THI aylık ve öğle saatine yaklaşık (tek hücre)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "AgERA5 günlük Tmax ve bağıl nem",
+      "ERA5-Land saatlik (#260)"
+     ],
+     "sonraki_adim": "Günlük Tmax ve nem serisinden il ortalaması; eşik araştırmasıyla (ikl-09) birlikte.",
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-12",
+     "konu": "Kuraklık arşivinin güncel aylarla sürdürülmesi (2026–) ve ikinci bir ET₀ kaynağıyla duyarlılık sınaması",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "CHIRPS v3 aylık (CHC)",
+      "Hobbins ETos (CHC, deneysel)",
+      "AgERA5 ET₀"
+     ],
+     "sonraki_adim": "CHC sunucusu bu ortamda kapalı; editör izni yalnız 1981–2025 CHIRPS indirmesini kapsıyor. Yeni izin ve iş akışı gerekir (14 Aralık sonrası).",
+     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284)"
     }
    ]
   },
@@ -1386,6 +1422,17 @@
       "OAI-PMH arşivleri"
      ],
      "sonraki_adim": "Yalnız lisansı uygun belgeler; izinli alan adı listesi PR ile."
+    },
+    {
+     "id": "bil-10",
+     "konu": "Teknoloji, fizibilite ve maliyet için üretilen 44 kanıt talebinin Europe PMC'de çalıştırılması ve tam metin incelemesi",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC (açık erişim, lisanslı)"
+     ],
+     "sonraki_adim": "science_fulltext seed ile, arşiv kopyası üzerinde; aynı anda tek Europe PMC işi (Crawl-delay 10 sn).",
+     "mevcut_kismi_kapsam": "app/agtech_turkiye.py, app/comparison/science_fulltext.py"
     }
    ]
   },

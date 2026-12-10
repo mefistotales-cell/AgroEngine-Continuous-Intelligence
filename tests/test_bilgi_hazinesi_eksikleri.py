@@ -59,3 +59,17 @@ def test_veri_standardi_alanlari_tam():
     for gerekli in ("benzersiz kayıt kimliği", "kaynak URL veya DOI", "lisans ve erişim koşulları",
                     "kanıt düzeyi", "doğrulama durumu", "sürüm ve SHA-256"):
         assert gerekli in alanlar
+
+
+def test_sonuc_gerceklesen_deneme_olmadan_girilemez():
+    """Pilot tasarımı gerçekleşmiş saha denemesi gibi kaydedilemez: sonuç ancak yer, tarih ve kaynaklı deneme kaydıyla."""
+    import copy
+    jsonschema = __import__("pytest").importorskip("jsonschema")
+    schema = json.loads((ROOT / "config" / "schemas" / "bilgi_hazinesi_eksikleri.schema.json").read_text(encoding="utf-8"))
+    x = copy.deepcopy(DATA)
+    s = x["saha_kanit_talepleri"][0]
+    s["durum"], s["sonuc"] = "deneme_tamamlandi", {"verim": "+%20"}
+    with __import__("pytest").raises(jsonschema.ValidationError):
+        jsonschema.validate(x, schema)
+    s["gerceklesen_deneme"] = {"yer": "Adana", "tarih": "2027-09", "kaynak": "https://example.org/rapor"}
+    jsonschema.validate(x, schema)
