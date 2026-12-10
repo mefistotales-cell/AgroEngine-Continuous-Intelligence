@@ -1,0 +1,87 @@
+{
+ "veri_kumesi": "reanalysis-era5-land",
+ "kaynak_turu": "model_yeniden_analiz_turevi",
+ "atif": "Muñoz Sabater, J. (2019): ERA5-Land hourly data from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). DOI: 10.24381/cds.e2161bac",
+ "lisans": "CC BY 4.0",
+ "alan_KBGD": [
+  42.2,
+  25.5,
+  35.8,
+  44.9
+ ],
+ "zaman": "saatlik 00-23 UTC",
+ "degiskenler": [
+  "2m_temperature",
+  "volumetric_soil_water_layer_1",
+  "volumetric_soil_water_layer_2",
+  "volumetric_soil_water_layer_3",
+  "volumetric_soil_water_layer_4",
+  "total_evaporation",
+  "total_precipitation"
+ ],
+ "bicim": "NetCDF, ay başına bir ZIP",
+ "uretim": "scripts/era5land_saatlik_indir.py",
+ "guncelleme": "2026-12-10",
+ "dosyalar": [
+  {
+   "dosya": "2015/era5land_tr_2015_01.zip",
+   "bayt": 86522824,
+   "sha256": "3b0f0d9599311579ce6fa52ef8c0898877cd094730ad91921fff7b608e3fa05d"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_02.zip",
+   "bayt": 85935600,
+   "sha256": "a6e8fddbaa22815ce53447439aea69611863b1ef4f92f69039280451fc64518c"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_03.zip",
+   "bayt": 97858133,
+   "sha256": "9bc95c53581289e59489f868e9d213bf4c4a85affbd8f3fe8e85edf7bd9d40d9"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_04.zip",
+   "bayt": 93277503,
+   "sha256": "1cf7bfdae2aca8d6354e5f057b2999c37b75c880733f128f7f5fde3fab0d3a9e"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_05.zip",
+   "bayt": 91419951,
+   "sha256": "27b4fad43317cd2d783017f890f94af2bbd798ce905600f201bda1982fb6241b"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_06.zip",
+   "bayt": 91125316,
+   "sha256": "87e010f1533dcf677814245735c9a8ffc856cdd206e2b4bb1324e24fd5aa76fd"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_07.zip",
+   "bayt": 85095718,
+   "sha256": "584438e2226ef70c1f951ca24258070800529cc58d04e170928b53519431a839"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_08.zip",
+   "bayt": 79022402,
+   "sha256": "e90ee11c0aba6b361f18ef0e1eaa606e969606cf13f0f20b3a2f60f48be2cd97"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_09.zip",
+   "bayt": 76105297,
+   "sha256": "8c501a5f6fc97a1478d0a4f80ce2b239309d9efa34f97ca2283879ef3c8c8f3f"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_10.zip",
+   "bayt": 87237515,
+   "sha256": "a1ed050abb13323a05e724a6a7cfd07fa7722ae11e960878e18177afcb9488b7"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_11.zip",
+   "bayt": 78789640,
+   "sha256": "c23987ee5b90c0d3ec7706e7f4f1716bf2c40c844f7adbaa289f9aebe0670cbc"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_12.zip",
+   "bayt": 80656244,
+   "sha256": "2b50137dd2095a9eed5b5df9ccdc549a21f9b827d4e230de43d336391152418c"
+  }
+ ]
+}
