@@ -1,6 +1,6 @@
 # Ortak bilgi hazinesinin depolanması: ölçüm, seçenekler, öneri
 
-Tarih: 10 Aralık 2026 · Durum: **editör kararı bekliyor** · Kod ve iş akışı değişikliği yok (pilot dondurması 14 Aralık 2026 13.50 TSİ'ye kadar).
+Tarih: 10 Aralık 2026 · Durum: **editör kararı verildi (10 Aralık 2026, §6)** · Kod ve iş akışı değişikliği yok (pilot dondurması 14 Aralık 2026 13.50 TSİ'ye kadar).
 
 Amaç: yem, TAGEM ve teknoloji hazineleri eklendiğinde dosya ve depo sınırlarına takılmamak. **Ortak hazine mantığı korunur:** tek hazine, tek yazar (yalnız GitHub iş akışları yazar), aynı tablolar, aynı kanıt sözleşmesi.
 
@@ -62,11 +62,20 @@ Amaç: yem, TAGEM ve teknoloji hazineleri eklendiğinde dosya ve depo sınırlar
   - #267: USDA önbellek kırıcı parametresi her çalışmada ~2.400 mükerrer satır üretmesin.
   - #266: yeniden ayrıştırmada eski satırlar sürümlensin.
 
-## 6. Editörden beklenen kararlar
+## 6. Editör kararı (10 Aralık 2026)
 
-1. Öneri A (Parquet, `data` dalında), B yalnız gerektiğinde: kabul mü?
-2. A'ya geçişte yeni `hazine` dalı mı, aynı `data` dalında devam mı?
-3. Dondurma bitene kadar `server-sync` sıklığına dokunulsun mu?
+| Soru | Karar |
+|---|---|
+| 1. Öneri A (Parquet, `data` dalında), B yalnız gerektiğinde | **Kabul.** Parquet depolama mimarisi uygulanacak. |
+| 2. Yeni `hazine` dalı mı, `data` dalında devam mı | **`data` dalı ve ortak hazine yapısı korunur.** Parquet `data` dalında `archive/hazine/` altına yazılır; yeni dal açılmaz; `data` geçmişi yeniden yazılmaz, dal silinmez. |
+| 3. Dondurma boyunca `server-sync` sıklığı | **Dokunulmaz.** Pilot süresince iş akışları değiştirilmez. |
+| Uygulama zamanı | **14 Aralık 2026 13.50 TSİ sonrası**, §4'teki ayrı küçük PR'larla ve §7 kabul ölçütleriyle. |
+
+Uygulama sırası (14 Aralık sonrası):
+1. `app/hazine_store.py` (`kur`, `yaz`, manifest) ve gerçek arşivle gidiş-dönüş testi; iş akışı değişmez.
+2. İş akışlarına "kur" ve "yaz" adımları; DuckDB dosyaları bir geçiş süresi boyunca Parquet'le birlikte yazılır.
+3. §7 ölçütleri gerçek çalışmalarla sağlanınca DuckDB dosyalarının `data` dalına yazılması bırakılır (dosyalar geçmişte kalır).
+4. `backup.yml`: `tuik` ve `consistency` dahil bütün hazine (bkz. #264).
 
 ## 7. Kabul ölçütleri (A uygulandığında)
 
