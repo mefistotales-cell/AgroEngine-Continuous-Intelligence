@@ -423,8 +423,8 @@ def summary(results, cfg=None):
 
 
 def load(db):
-    names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
-    if "regional_statistics" not in names:
+    from app.official_tables import medas_view
+    if not medas_view(db):  # tablo kardeş tuik.duckdb'de (10 Aralık 2026)
         return []
     cols = ("source", "province", "product_code", "product_name", "product", "year", "metric", "unit", "value", "file_sha")
     return [dict(zip(cols, row)) for row in db.execute(f"SELECT {', '.join(cols)} FROM regional_statistics").fetchall()]

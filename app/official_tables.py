@@ -501,16 +501,79 @@ def national_harvest_observations(rows):
     return out
 
 
+def medas_file(archive):
+    """MEDAS il tablosu research.duckdb'de değil, kardeş tuik.duckdb dosyasındadır (10 Aralık 2026: hazine 82 MB'a çıktı,
+    source-intake persist-memory 90 MB sınırında durdu; regional_statistics dizinleriyle ~33 MB). TÜİK SDMX ile aynı dosya."""
+    from app.tuik_sdmx import tuik_file
+    return tuik_file(archive)
+
+
+def migrate_medas(archive):
+    """regional_statistics research.duckdb içindeyse tuik.duckdb'ye kopyalar, hazineden düşürür ve hazineyi küçültür.
+    Hedefte tablo doluysa üzerine yazılmaz (yalnız hazineden düşürülür). Satır sayısı tutmazsa hiçbir şey düşürülmez.
+    Taşıma olduysa True. Yöntem tuik_sdmx.migrate_from_archive ile aynıdır."""
+    import duckdb
+    from app import consistency
+    archive = Path(archive)
+    if not archive.exists():
+        return False
+    with duckdb.connect(str(archive), read_only=True) as db:
+        if "regional_statistics" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return False
+        n_src = db.execute("SELECT count(*) FROM regional_statistics").fetchone()[0]
+    with duckdb.connect(str(medas_file(archive))) as tdb:
+        tdb.execute(MEDAS_DDL)
+        tdb.execute(f"ATTACH '{archive.as_posix()}' AS src (READ_ONLY)")
+        if tdb.execute("SELECT count(*) FROM regional_statistics").fetchone()[0] == 0:
+            tdb.execute("INSERT INTO regional_statistics SELECT * FROM src.regional_statistics")
+        n_dst = tdb.execute("SELECT count(*) FROM regional_statistics").fetchone()[0]
+        tdb.execute("DETACH src")
+        tdb.execute("CHECKPOINT")
+    if n_dst < n_src:
+        raise RuntimeError(f"MEDAS taşıma: tuik.duckdb {n_dst} satır, hazine {n_src}; hazineden düşürülmedi")
+    with duckdb.connect(str(archive)) as db:
+        db.execute("DROP TABLE IF EXISTS regional_statistics")
+        db.execute("CHECKPOINT")
+    consistency._rewrite_database(archive)  # DuckDB VACUUM dosyayı küçültmez; canlı tablolar yeni dosyaya yazılır
+    return True
+
+
+def medas_view(db):
+    """Okuyucular için: bağlantının dosyasında regional_statistics yoksa kardeş tuik.duckdb'yi salt okunur bağlar ve
+    aynı adla geçici görünüm açar (sorgular değişmez; görünüm dosyaya yazılmaz). Tablo erişilebilirse True."""
+    if "regional_statistics" in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+        return True
+    try:
+        path = next((r[2] for r in db.execute("PRAGMA database_list").fetchall() if r[2]), None)
+        target = medas_file(path) if path else None
+        if not target or not target.exists():
+            return False
+        if "medas_src" not in {r[1] for r in db.execute("PRAGMA database_list").fetchall()}:
+            db.execute(f"ATTACH '{target.as_posix()}' AS medas_src (READ_ONLY)")
+        if not db.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='medas_src' "
+                          "AND table_name='regional_statistics'").fetchone()[0]:
+            return False
+        db.execute("CREATE OR REPLACE TEMP VIEW regional_statistics AS SELECT * FROM medas_src.regional_statistics")
+        return True
+    except Exception as e:  # noqa: BLE001 — okuyucu MEDAS dosyası okunamadı diye durmaz
+        print(f"::warning::MEDAS kardeş dosyası okunamadı: {type(e).__name__}")
+        return False
+
+
 def store_medas(archive):
-    """Hazineye yazar (GitHub server-sync, tek yazar). Dosya özetleri aynıysa hiçbir satır yazılmaz.
+    """tuik.duckdb'ye yazar (GitHub server-sync, tek yazar). Dosya özetleri aynıysa hiçbir satır yazılmaz.
+    Önce research.duckdb'deki eski tablo taşınır (migrate_medas).
 
     Değişince csv tek okumayla geçici tabloya alınır. Eskimiş dosyanın satırları silinir; yeni satır tek
     INSERT ile, hazinede zaten duran anahtar atlanarak eklenir (satır satır yazılmaz).
     """
     import duckdb
+    migrated = migrate_medas(archive)
+    if migrated:
+        print("MEDAS_STORE " + json.dumps({"status": "research.duckdb → tuik.duckdb taşındı"}, ensure_ascii=False))
     manifest = json.loads(MEDAS_MANIFEST.read_text(encoding="utf-8")) if MEDAS_MANIFEST.exists() else {"files": []}
     shas = sorted(f["sha256"][:12] for f in manifest.get("files", []))
-    with duckdb.connect(str(archive)) as db:
+    with duckdb.connect(str(medas_file(archive))) as db:
         db.execute(MEDAS_DDL)
         stored = sorted(r[0] for r in db.execute(
             "SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())
