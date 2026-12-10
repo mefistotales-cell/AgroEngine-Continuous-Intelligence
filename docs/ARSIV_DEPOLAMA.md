@@ -58,6 +58,7 @@ Amaç: yem, TAGEM ve teknoloji hazineleri eklendiğinde dosya ve depo sınırlar
 
 - Yazım sıklığı değişmeden büyüme sürer. Tahmin: günde birkaç yüz MB git geçmişi.
 - İsteğe bağlı geçici önlem (editör kararı): `server-sync` zamanlamasını 14 Aralık'a kadar seyreltmek. Bu, iş akışını devre dışı bırakmak ya da dosyayı değiştirmek demek; pilot ölçümünü etkileyebilir. Bu yüzden ajan yapmaz.
+- **Köprü (10 Aralık 2026):** `server-sync` her çalışmada `app.consistency run` komutunu zaten çalıştırıyor. Bu komut artık sonunda `research.duckdb` 80 MB'ı aşarsa canlı tabloları sıkıştırarak yeniden yazıyor (`shrink_if_large`). Yeni dosya yalnızca daha küçükse ve her tablonun satır sayısıyla birincil anahtar ve tekillik kısıtları aynıysa eskisinin yerine geçiyor. Gerçek arşiv kopyasında 88,6 → 81,5 MB oldu, içerik ve kısıtlar aynı kaldı, ikinci bilgi adımı 0 yeni sürüm ekledi. İş akışı dosyası değişmedi. Bu önlem git geçmişinin büyümesini durdurmaz; kalıcı çözüm §6'daki Parquet geçişidir.
 - Önceden uygulanan önlemler:
   - #267: USDA önbellek kırıcı parametresi her çalışmada ~2.400 mükerrer satır üretmesin.
   - #266: yeniden ayrıştırmada eski satırlar sürümlensin.
