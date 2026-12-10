@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rehber_medas_eslesme.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "medas_yili",
+    "eslesme",
+    "takma_ad",
+    "notlar"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "medas_yili": {
+      "type": "integer",
+      "minimum": 2004
+    },
+    "eslesme": {
+      "type": "object",
+      "minProperties": 50,
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "takma_ad": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notlar": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "note": "TAGEM–DSİ 2017 rehberindeki ürün adlarının TÜİK MEDAS il ürün adlarına elle eşlemesi. Anahtar: rehber adının küçük harfli, '2. ürün' eki ve çeşit parantezi (kışlık, yazlık, taze, turfanda) atılmış hali (takma adlar 'takma_ad' içinde). Boş liste: MEDAS'ta karşılığı yok. Alan ölçüsü: ekilen alan, yoksa toplu meyvelik alanı (dekar). MEDAS ikinci ürünü, kışlık/yazlık ayrımını ve yer/sırık domatesi ayırmaz; bu yüzden eşleşme ürün varlığı içindir, çeşit düzeyinde alan vermez. publish_enabled false.",
+  "checked": "2026-12-10",
+  "publish_enabled": false,
+  "medas_yili": 2025,
+  "eslesme": {
+    "anason": [
+      "Anason, İşlenmemiş"
+    ],
+    "antepfıstığı": [
+      "Şam Fıstığı (Antep Fıstığı)"
+    ],
+    "armut": [
+      "Armut"
+    ],
+    "arpa": [
+      "Arpa (Biralık)",
+      "Arpa (Diğer)"
+    ],
+    "aspir": [
+      "Aspir Tohumu"
+    ],
+    "avokado": [
+      "Avokado"
+    ],
+    "ayva": [
+      "Ayva"
+    ],
+    "ayçiçeği": [
+      "Ayçiçeği Tohumu (Yağlık)",
+      "Ayçiçeği Tohumu (Çerezlik)"
+    ],
+    "badem": [
+      "Badem"
+    ],
+    "bakla": [
+      "Bakla, Taze"
+    ],
+    "balkabağı": [
+      "Bal Kabağı"
+    ],
+    "bamya": [
+      "Bamya"
+    ],
+    "bezelye": [
+      "Bezelye, Taze"
+    ],
+    "biber (dolmalık)": [
+      "Biber (Dolmalık)"
+    ],
+    "biber (salçalık)": [
+      "Biber (Salçalık, Kapya)"
+    ],
+    "biber (sivri)": [
+      "Biber (Sivri)"
+    ],
+    "brokoli": [
+      "Brokoli"
+    ],
+    "buğday": [
+      "Buğday, Durum Buğdayı Hariç",
+      "Durum Buğdayı"
+    ],
+    "börülce": [
+      "Börülce, Taze"
+    ],
+    "ceviz": [
+      "Ceviz"
+    ],
+    "darı": [
+      "Darı"
+    ],
+    "domates (salçalık)": [
+      "Domates (Salçalık)"
+    ],
+    "domates (sofralık)": [
+      "Domates (Sofralık)"
+    ],
+    "dut": [
+      "Dut"
+    ],
+    "elma": [
+      "Elma (Amasya)",
+      "Elma (Golden)",
+      "Elma (Granny Smith)",
+      "Elma (Starking)",
+      "Diğer Elmalar"
+    ],
+    "enginar": [
+      "Enginar"
+    ],
+    "erik": [
+      "Erik"
+    ],
+    "fasülye (barbunya, kuru)": [],
+    "fasülye (kuru)": [],
+    "fasülye (taze)": [
+      "Fasulye, Taze",
+      "Barbunya, Taze"
+    ],
+    "fiğ": [
+      "Fiğ (Adi) (Yeşil Ot)",
+      "Fiğ (Adi) Tohumu"
+    ],
+    "fındık": [
+      "Fındık"
+    ],
+    "gül": [
+      "Gül, Yağlık"
+    ],
+    "havuç": [
+      "Havuç"
+    ],
+    "haşhaş": [
+      "Haşhaş Kapsülü (Haşhaş Kellesi)",
+      "Haşhaş Tohumu"
+    ],
+    "hıyar": [
+      "Hıyar (Sofralık)",
+      "Hıyar (Turşuluk)"
+    ],
+    "incir": [
+      "İncir (Yaş)"
+    ],
+    "kabak": [
+      "Kabak (Sakız)"
+    ],
+    "kabak (çerezlik)": [
+      "Kabak (Çerezlik)"
+    ],
+    "kanola": [
+      "Kanola Veya Kolza Tohumu"
+    ],
+    "karnabahar": [
+      "Karnabahar"
+    ],
+    "karpuz": [
+      "Karpuz"
+    ],
+    "kavun": [
+      "Kavun"
+    ],
+    "kayısı": [
+      "Kayısı"
+    ],
+    "kekik": [
+      "Kekik, İşlenmemiş"
+    ],
+    "kenevir": [
+      "Kenevir Tohumu",
+      "Kenevir, Lif"
+    ],
+    "kestane": [
+      "Kestane"
+    ],
+    "kimyon": [
+      "Kimyon, İşlenmemiş"
+    ],
+    "kiraz": [
+      "Kiraz"
+    ],
+    "kivi": [
+      "Kivi"
+    ],
+    "korunga": [
+      "Korunga (Yeşilot)",
+      "Korunga Tohumu"
+    ],
+    "lahana (beyaz)": [
+      "Lahana (Beyaz)"
+    ],
+    "lahana (kara)": [
+      "Lahana (Kara Yaprak)"
+    ],
+    "marul (kıvırcık)": [
+      "Marul (Kıvırcık)"
+    ],
+    "marul (normal)": [
+      "Marul (Göbekli)"
+    ],
+    "maydanoz": [
+      "Maydanoz"
+    ],
+    "mercimek (kırmızı)": [
+      "Mercimek, Kuru (Kırmızı)"
+    ],
+    "mercimek (yeşil)": [
+      "Mercimek, Kuru (Yeşil)"
+    ],
+    "muz": [
+      "Muz, Plantain Ve Benzerleri"
+    ],
+    "mısır (dane)": [
+      "Mısır"
+    ],
+    "mısır (silajlık)": [
+      "Mısır (Slaj)"
+    ],
+    "nar": [
+      "Nar"
+    ],
+    "narenciye": [
+      "Portakal (Washington)",
+      "Portakal (Yafa)",
+      "Diğer Portakallar",
+      "Mandalina (Diğer)",
+      "Mandalina (King)",
+      "Mandalina (Klemantin)",
+      "Mandalina (Satsuma)",
+      "Limon Ve Misket Limonu",
+      "Greyfurt (Altıntop)"
+    ],
+    "nohut": [
+      "Nohut, Kuru"
+    ],
+    "pamuk": [
+      "Pamuk, Çırçırlanmamış (Kütlü)"
+    ],
+    "patates": [
+      "Patates (Tatlı Patates Hariç)"
+    ],
+    "patlıcan": [
+      "Patlıcan"
+    ],
+    "pırasa": [
+      "Pırasa"
+    ],
+    "rezene": [
+      "Rezene, İşlenmemiş"
+    ],
+    "sarımsak": [
+      "Sarımsak (Kuru)",
+      "Sarımsak (Taze)"
+    ],
+    "sorgum (dane)": [
+      "Sorgum"
+    ],
+    "sorgum (silajlık)": [
+      "Sorgum (Yeşilot)"
+    ],
+    "soya fasülyesi": [
+      "Soya Fasulyesi"
+    ],
+    "soğan (kuru)": [
+      "Soğan (Kuru)"
+    ],
+    "soğan (kışlık, tohumluk)": [],
+    "soğan (yeşil)": [
+      "Soğan (Taze)"
+    ],
+    "susam": [
+      "Susam Tohumu"
+    ],
+    "trabzon hurması": [
+      "Trabzon Hurması (Cennet Elması)"
+    ],
+    "tritikale": [
+      "Triticale"
+    ],
+    "turp": [
+      "Turp (Bayır)",
+      "Turp (Beyaz)",
+      "Turp (Kırmızı)"
+    ],
+    "tütün": [
+      "Tütün, İşlenmemiş"
+    ],
+    "vişne": [
+      "Vişne"
+    ],
+    "yerfıstığı": [
+      "Yerfıstığı, Kabuklu"
+    ],
+    "yonca": [
+      "Yonca (Yeşilot)",
+      "Yonca Tohumu"
+    ],
+    "yulaf": [
+      "Yulaf"
+    ],
+    "zeytin (sofralık)": [
+      "Sofralık Zeytinler"
+    ],
+    "zeytin (yağlık)": [
+      "Yağlık Zeytinler (Zeytinyağı Üretimi İçin)"
+    ],
+    "çavdar": [
+      "Çavdar"
+    ],
+    "çay": [
+      "Çay Yaprakları"
+    ],
+    "çayır, mera": [
+      "Çayır Otu (Yeşilot)"
+    ],
+    "çeltik": [
+      "Çeltik"
+    ],
+    "çilek": [
+      "Çilek"
+    ],
+    "üzüm (sofralık, kuru)": [
+      "Sofralık Üzüm, Çekirdekli",
+      "Sofralık Üzüm, Çekirdeksiz",
+      "Kurutmalık Üzüm, Çekirdekli",
+      "Kurutmalık Üzüm, Çekirdeksiz"
+    ],
+    "üzüm (şaraplık)": [
+      "Şaraplık Üzümler"
+    ],
+    "üçgül": [
+      "Üçgül (Yeşilot)"
+    ],
+    "ıspanak": [
+      "Ispanak"
+    ],
+    "şeftali": [
+      "Şeftali",
+      "Nektarin"
+    ],
+    "şekerpancarı": [
+      "Şeker Pancarı"
+    ],
+    "şerbetçiotu": [
+      "Şerbetçiotu Kozalağı"
+    ]
+  },
+  "takma_ad": {
+    "arpa (kışlık)": "arpa",
+    "arpa (yazlık)": "arpa",
+    "aspir (kışlık)": "aspir",
+    "aspir (yazlık)": "aspir",
+    "bakla (taze)": "bakla",
+    "balkabağı (çerezlik)": "kabak (çerezlik)",
+    "bezelye (taze)": "bezelye",
+    "buğday (kışlık)": "buğday",
+    "buğday (yazlık)": "buğday",
+    "börülce (taze)": "börülce",
+    "domates (sırık)": "domates (sofralık)",
+    "domates (yer)": "domates (sofralık)",
+    "fiğ (adi)": "fiğ",
+    "gül (yağlık)": "gül",
+    "haşhaş (kışlık)": "haşhaş",
+    "haşhaş (yazlık)": "haşhaş",
+    "kabak (dolmalık)": "kabak",
+    "kabak (taze)": "kabak",
+    "mercimek (kırmızı, kışlık)": "mercimek (kırmızı)",
+    "mercimek (yeşil, kışlık)": "mercimek (yeşil)",
+    "muz (2 ve üstü yaş)": "muz",
+    "nohut (kışlık)": "nohut",
+    "nohut (yazlık)": "nohut",
+    "patates (turfanda)": "patates",
+    "sarımsak (kışlık, tohumluk)": "sarımsak",
+    "yulaf (kışlık)": "yulaf",
+    "yulaf (yazlık)": "yulaf",
+    "çavdar (kışlık)": "çavdar",
+    "çayır, mera (tek yıllık)": "çayır, mera",
+    "ıspanak": "ıspanak",
+    "şekerpancarı (diğer)": "şekerpancarı"
+  },
+  "notlar": {
+    "fasülye (kuru)": "MEDAS 2025 alan tablosunda kuru fasulye ürünü bu adla yok (yalnız taze); eşleşmedi",
+    "fasülye (barbunya, kuru)": "MEDAS 2025'te kuru barbunya alanı yok; eşleşmedi",
+    "soğan (kışlık, tohumluk)": "tohumluk soğan MEDAS'ta ayrı değil; eşleşmedi",
+    "şeftali": "MEDAS şeftali ve nektarini ayırır; ikisi birlikte",
+    "domates (sofralık)": "Rehberin yer ve sırık domatesi tek anahtarda; MEDAS sofralık domatesi ayırmaz"
+  }
+}

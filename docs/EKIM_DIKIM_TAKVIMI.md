@@ -146,3 +146,15 @@ Kaynak: TAGEM–DSİ (2017), *Türkiye'de Sulanan Bitkilerin Bitki Su Tüketimle
 - Öncelik: akademik → **resmi_rehber** → JRC → TKK → uzman beyanı. Kanıt düzeyi "resmî rehber (iklim bölgesi)".
 - Kapsam: kaynaklı il sayımı değişmedi (20); rehberle birlikte 81/81 (`rehberle_dolu_sayisi`).
 - Rehberin Kc (Bölüm 9), ET₀ (Bölüm 10), yağış (Bölüm 11) ve ETc (Bölüm 12) tabloları bu PR'da işlenmedi; ETc tablolarının metin çıkarımı karışık, sayfa görüntüsüyle doğrulama gerekiyor.
+
+## 81 il ürün listesi: rehber ETc ile TÜİK MEDAS (10 Aralık 2026)
+
+Rehberin öteki tabloları da depoda (`datasets/ekim/`): Kc (12.130 satır, sayfa numaralı), istasyon ETo ve yağış dekadları (259 istasyon), ürün ETc dekadları (9.129 istasyon-ürün satırı, sayfa numaralı). Tablolar rehber PDF'inden çıkarıldı; Van patlıcan Kc (s. 136) ve Karataş pamuk ETc (s. 264, 740 mm) sayfa görüntüsüyle karşılaştırıldı. Karaisalı (17936) rehberde BLG_03 (Akdeniz Ardı) bölgesindedir.
+
+`python -m app.il_urun uret`, `datasets/ekim/il_urun_rehber_medas.csv` dosyasını üretir: her il için rehberin ETc hesapladığı ürünler ile TÜİK MEDAS 2025 ekilen alanı (yoksa meyvelik alanı) yan yana. Ürün adları elle eşlendi (`config/rehber_medas_eslesme.json`); rehberdeki 127 adın hepsi bir anahtara düşer, eşlemedeki her MEDAS adı veride vardır. Ad benzerliğiyle otomatik eşleme yapılmaz.
+
+- Rehber listesi "ekim alanı" değildir. Rehberin o ilin istasyonlarında su tüketimi hesapladığı ürünlerdir (2017). Ürün deseni MEDAS'tan okunur.
+- MEDAS ikinci ürünü, kışlık/yazlık ayrımını ve yer/sırık domatesi ayırmaz. Bu varyantlar tek anahtarda toplanır, alan çeşit düzeyinde verilmez.
+- `etc_merkez_mm`, il merkezine en yakın rehber istasyonunun değeridir. Ürün orada hesaplanmamışsa boş kalır, `etc_il_min_mm`/`etc_il_max_mm` ilin öteki istasyonlarından gelir. Değerler rehberin hesabıdır, ölçüm değildir.
+- `durum`: `ikisinde_var` 2.693, `yalniz_medas` 2.115, `yalniz_rehber` 404, `rehber_medas_karsiligi_yok` 76 (kuru fasulye, kuru barbunya, tohumluk soğan: MEDAS 2025 alan tablosunda bu adla yok). Eşlemeye girmeyen MEDAS il-ürün çifti 1.909 (ör. örtü altı ürünler, rehberde olmayan sebzeler).
+- Göze çarpan boşluklar: rehberde olup MEDAS'ta alanı olmayan en sık ürünler sorgum, darı, üçgül. MEDAS'ta büyük alanı olup ilin rehber listesinde olmayanlar: Bolu buğday (493 bin da), Mardin arpa, Mersin yağlık zeytin. Bu ürünler için il ETc'si rehberden alınamaz, komşu istasyondan da üretilmez.
