@@ -161,3 +161,25 @@ def test_render_shows_threshold_count_beside_full_coverage():
 def test_render_names_tuik_series_line():
     rep = {"day": "d", "rule": "r", "status_counts": {}, "metrics": {"tuik_series": {"labor_wage": 279}}, "targets": [], "not_measured": []}
     assert "TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): labor_wage 279" in tp.render(rep)
+
+
+def test_cost_products_exclude_forecasts_and_split_turkey(tmp_path):
+    """USDA ERS '2027F' gibi tahmin dönemi gözlenmiş maliyet değildir; Türkiye kaynaklı güncel ürün ayrı sayılır."""
+    duckdb = pytest.importorskip("duckdb")
+    from app.cost_discovery import DDL as CDDL
+    db = duckdb.connect(str(tmp_path / "c.duckdb"))
+    db.execute(CDDL)
+    ins = ("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, record, status, "
+           "first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    rows = [("https://www.ers.usda.gov/f.csv", "ABD", "oats", "2027F"),  # yalnız tahmin
+            ("https://www.ers.usda.gov/f.csv", "ABD", "maize", "2026F"),
+            ("https://www.ers.usda.gov/c.csv", "ABD", "maize", "2025"),  # ABD, güncel
+            ("https://news.example.com/a", "Adana (il)", "wheat", "2026"),  # il: Türkiye
+            ("https://dergipark.org.tr/x.pdf", "makaledeki bölge", "dairy", "2025")]  # .tr kaynak: Türkiye
+    for src, region, prod, period in rows:
+        db.execute(ins, [src, "k", region, prod, "total_cost", f"m-{period}", period, "9", "u", "r", "aday", "t", "t"])
+    m = tp.measure(db, date(2026, 12, 8))["metrics"]
+    assert m["cost_products"] == 3  # maize, wheat, dairy; oats yalnız tahmin
+    assert m["cost_products_forecast_only"] == 1 and m["cost_products_turkey"] == 2
+    assert m["cost_products_historical"] == 0
+    db.close()

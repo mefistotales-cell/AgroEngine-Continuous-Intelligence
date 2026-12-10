@@ -756,6 +756,9 @@ def test_timeout_keeps_finished_chunks_and_resumes_on_next_page(tmp_path, monkey
     assert calls2[0] == (11, 20) and (1, 10) not in calls2[:3] and second["totals"]["resumed"] == 1
     assert _progress(second)[part[0]["url"]]["status"] == "tamamlandı" and _progress(second)[part[0]["url"]]["pages_done"] == 25
     assert second["totals"]["unfinished"] == 0
+    # devam edilen belge baştan sona okunmuş sayılmaz (eski satırları sürümlemez); ilk çalışmada biten belge sayılır
+    assert not _progress(second)[part[0]["url"]].get("full_read")
+    assert [r.get("full_read") for r in prog.values() if r["status"] == "tamamlandı"] == [True]
     # üçüncü çalışma: hepsi tamamlandı ve değişmedi: hiç okunmaz
     calls3 = []
     prog3 = {**prog, **_progress(second)}
@@ -872,3 +875,111 @@ def test_label_and_unit_case_variants_are_one_record():
     # farklı dönem ya da ürün ayrı kayıttır
     assert cd.persist({"values": [dict(base, label="Toplam Üretim Masrafları (TL/da)", unit="TL/da", period="2024")]},
                       archive)["new"] == 1
+
+
+# ---------------------------------------------------------------- yeniden ayrıştırma: eski satırlar silinmez, sürümlenir
+USK = "https://ulusalsutkonseyi.org.tr/wp-content/uploads/OCAK-2026-MALIYET.pdf"
+
+
+def _val(label, value, unit, item, products=("belirlenmedi",), source=USK):
+    return {"source": source, "institution": "Ulusal Süt Konseyi", "region": "Türkiye", "products": list(products),
+            "item": item, "label": label, "period": "2026-01", "value": value, "unit": unit, "record": "r"}
+
+
+def _statuses(archive):
+    import duckdb
+    with duckdb.connect(str(archive), read_only=True) as db:
+        return {(p, lab, u): (st, it) for p, lab, u, st, it in
+                db.execute("SELECT product, label, unit, status, item FROM cost_observations").fetchall()}
+
+
+def test_full_reread_supersedes_stale_rows_without_deleting(tmp_path):
+    """Ayrıştırıcı düzeldikten sonra belge baştan sona okununca eski yanlış satırlar silinmez, 'eski ayrıştırma' olur."""
+    pytest.importorskip("duckdb")
+    archive = tmp_path / "research.duckdb"
+    old = {"retrieved": "2026-12-08T05:00", "values": [
+        _val("FARK — BİRİM FİYAT (TL/kg)", "400.79", "TL/kg", "feed"),
+        _val("TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "20.04", "TL/LT", "total_cost")]}
+    assert cd.persist(old, archive)["new"] == 2
+    new = {"retrieved": "2026-12-11T05:00",
+           "document_progress": [{"url": USK, "status": cd.DONE, "full_read": True}],
+           "values": [_val("FARK", "400.79", "TL/gün", "daily_account", ["dairy"]),
+                      _val("TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "20.04", "TL/LT", "total_cost", ["dairy"])]}
+    out = cd.persist(new, archive)
+    assert out["new"] == 2 and out["superseded"] == 2 and out["total"] == 4  # hiçbir satır silinmedi
+    st = _statuses(archive)
+    assert st[("belirlenmedi", "FARK — BİRİM FİYAT (TL/kg)", "TL/kg")][0] == cd.SUPERSEDED
+    assert st[("dairy", "TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "TL/LT")] == ("aday", "total_cost")
+    assert cd.persist(new, archive) == {"new": 0, "matched": 2, "superseded": 0, "total": 4, "progress_docs": 1}  # tekrar: değişiklik yok
+
+
+def test_partial_or_resumed_read_never_supersedes(tmp_path):
+    pytest.importorskip("duckdb")
+    archive = tmp_path / "research.duckdb"
+    cd.persist({"values": [_val("A", "1", "TL/kg", "feed"), _val("B", "2", "TL/kg", "feed")]}, archive)
+    for progress in ([{"url": USK, "status": cd.PART}], [{"url": USK, "status": cd.DONE}],  # yarım / devam (full_read yok)
+                     [{"url": "https://baska.example/x.pdf", "status": cd.DONE, "full_read": True}]):
+        out = cd.persist({"document_progress": progress, "values": [_val("A", "1", "TL/kg", "feed")]}, archive)
+        assert out["superseded"] == 0
+    assert all(s == ("aday", "feed") for s in _statuses(archive).values())
+
+
+def test_approved_and_rejected_rows_untouched_and_item_change_reopens(tmp_path):
+    """Onaylı/reddedilmiş satır sürümlenmez. Aynı anahtarda kalem türü düzelirse (fiyat → maliyet değil) satır yeniden aday olur."""
+    import duckdb
+    archive = tmp_path / "research.duckdb"
+    src = "https://www.bloomberght.com/ciftci-2026-bugday"
+    cd.persist({"values": [_val("16,50 TL buğday fiyatı", "16.5", "TL/kg", "total_cost", ["wheat"], src),
+                           _val("onaylı satır", "7", "TL/kg", "total_cost", ["wheat"], src),
+                           _val("ret satırı", "8", "TL/kg", "total_cost", ["wheat"], src)]}, archive)
+    with duckdb.connect(str(archive)) as db:
+        db.execute("UPDATE cost_observations SET status='onaylı' WHERE label='onaylı satır'")
+        db.execute("UPDATE cost_observations SET status='reddedildi' WHERE label IN ('ret satırı', '16,50 TL buğday fiyatı')")
+    out = cd.persist({"document_progress": [{"url": src, "status": cd.DONE, "full_read": True}],
+                      "values": [_val("16,50 TL buğday fiyatı", "16.5", "TL/kg", "price", ["wheat"], src)]}, archive)
+    st = _statuses(archive)
+    assert out["superseded"] == 0
+    assert st[("wheat", "16,50 TL buğday fiyatı", "TL/kg")] == ("aday", "price")  # kalem düzeldi: yeniden aday
+    assert st[("wheat", "onaylı satır", "TL/kg")][0] == "onaylı" and st[("wheat", "ret satırı", "TL/kg")][0] == "reddedildi"
+
+
+def test_superseded_rows_excluded_from_counts_and_summary(tmp_path):
+    from datetime import date
+
+    import duckdb
+
+    from app import kayit, target_progress as tp
+    archive = tmp_path / "research.duckdb"
+    cd.persist({"values": [_val("TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "20.04", "TL/LT", "total_cost", ["dairy"]),
+                           _val("eski", "9", "TL/kg", "total_cost", ["wheat"])]}, archive)
+    with duckdb.connect(str(archive)) as db:
+        db.execute("UPDATE cost_observations SET status=? WHERE label='eski'", [cd.SUPERSEDED])
+        m = tp.measure(db, date(2026, 12, 10))["metrics"]
+        assert m["cost_products"] == 1 and kayit.summarize(db)["tablo_bazında"]["cost_observations"]["satır"] == 1
+    assert {r["product"] for r in cd.summary_for(archive, ["dairy", "wheat"])} == {"dairy"}
+
+
+def test_default_products_used_only_when_document_names_none():
+    t = {"page": 1, "index": 3, "caption": "", "rows": [["BÖLGELER", "MALİYET(TL/LT)"], ["TÜRKİYE ORTALAMASI", "20,04"]]}
+    doc = {"url": USK, "text": "", "format": "pdf", "default_products": ["dairy"]}
+    vals = cd.extract(doc, b"%PDF-1.4", lambda p: [t])
+    assert vals and all(v["products"] == ["dairy"] for v in vals)
+    doc = {"url": "https://x.example/bugday-maliyet.pdf", "text": "buğday", "format": "pdf", "default_products": ["dairy"]}
+    assert all(v["products"] == ["wheat"] for v in cd.extract(doc, b"%PDF-1.4", lambda p: [t]))
+    usk = next(s for s in json.load(open(cd.SOURCES, encoding="utf-8"))["sources"] if s["id"] == "usk")
+    assert usk["default_products"] == ["dairy"]
+
+
+def test_case_variant_match_is_not_superseded_on_full_reread(tmp_path):
+    """Harf farkıyla eşleşen satır bu çalışmada üretilmiş sayılır: eski ayrıştırma olarak işaretlenmez, yeni satır açılmaz."""
+    pytest.importorskip("duckdb")
+    archive = tmp_path / "research.duckdb"
+    first = {"retrieved": "2026-12-08T05:00",
+             "values": [_val("TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "20.04", "TL/LT", "total_cost", ["dairy"])]}
+    assert cd.persist(first, archive)["new"] == 1
+    again = {"retrieved": "2026-12-11T05:00",
+             "document_progress": [{"url": USK, "status": cd.DONE, "full_read": True}],
+             "values": [_val("Türkiye Ortalaması — Maliyet(TL/lt)", "20.04", "TL/lt", "total_cost", ["dairy"])]}
+    out = cd.persist(again, archive)
+    assert out == {"new": 0, "matched": 1, "superseded": 0, "total": 1, "progress_docs": 1}
+    assert _statuses(archive)[("dairy", "TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "TL/LT")] == ("aday", "total_cost")

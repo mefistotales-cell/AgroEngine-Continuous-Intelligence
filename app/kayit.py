@@ -166,7 +166,8 @@ def _small_tables(db, names):
     if "cost_observations" in names:
         yield "cost_observations", ((anahtar(s, r, prod, per, f"{item}|{label}"), value_key(v), prod) for s, r, prod, item, label, per, v in
                                     db.execute("SELECT source, region, product, item, label, period, value FROM cost_observations "
-                                               "WHERE status <> 'reddedildi' ORDER BY ALL").fetchall() if has_value(v))
+                                               "WHERE status NOT IN ('reddedildi', 'eski ayrıştırma') ORDER BY ALL").fetchall()
+                                    if has_value(v))
 
 
 def _sql_tables(db, names):

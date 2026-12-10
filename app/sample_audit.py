@@ -148,7 +148,7 @@ def pool(db):
                                           f"{tr(prod)}, {tr(item)}, {reg}, {p}: {v} {u} (belgedeki satır: \"{lab[:80]}\"; yeri: {rec})", [src])
                                     for src, prod, item, reg, lab, p, v, u, rec in db.execute(
                                         "SELECT DISTINCT source, product, item, region, label, period, value, unit, record "
-                                        "FROM cost_observations").fetchall()]
+                                        "FROM cost_observations WHERE coalesce(status, 'aday') <> 'eski ayrıştırma'").fetchall()]
     if "knowledge_entries" in names:
         rows = []
         for k, pl, src, origin in db.execute(
