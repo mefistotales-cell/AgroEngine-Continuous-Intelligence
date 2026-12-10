@@ -142,7 +142,12 @@
  "direct_dekar_bedeli": {
   "price_keys": [
    "tohum:pamuk_bedel_da",
-   "ilaç:bedel_da"
+   "ilaç:bedel_da",
+   "tohum:bedel_da",
+   "gübre:bedel_da",
+   "mazot:bedel_da",
+   "işçilik:bedel_da",
+   "sulama:bedel_da"
   ],
   "note": "Bu anahtarlardaki fiyatlar kaynaklı dekar bedelidir (TL/da); bileşenin maliyeti olarak alınır, kullanım miktarıyla çarpılmaz. Fiyat kaydında `crop` yazılıysa yalnız o ürüne uygulanır."
  }

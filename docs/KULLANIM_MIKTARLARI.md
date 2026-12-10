@@ -72,3 +72,26 @@ Hiçbir ürün-il çiftinde tam maliyet çıkmıyor. Motor eksik bileşende topl
 | MDPI | PDF'ler mdpi-res.com hostunda; o host izinli değil. |
 
 Bu hostlar için bir erişim yolu aranmadı.
+
+## Fiyat turu: kaynaklı dekar bedelleri (10 Aralık 2026)
+
+Fiyat dönemi ve bölge uyuşmazlığını aşmak için maliyet tablolarındaki **dekar bedelleri** (TL/da) toplandı. Bu bedellerin il, yıl ve ürünü kaynak tabloyla aynıdır.
+- Kayıtlar `config/agroengine_girdi_fiyatlari.json` dosyasında: 5 makaleden 21 bedel.
+- Motor bu bedelleri kullanım miktarıyla çarpmaz; doğrudan bileşen maliyeti alır. Her kayıtta `crop` alanı var, yalnız o ürüne uygulanır.
+- Bu yol için `config/agroengine_donusumler.json` içindeki `direct_dekar_bedeli` listesine tohum, gübre, mazot, işçilik ve sulama bedel anahtarları eklendi. Motor kodu değişmedi.
+
+| İl | Ürün | Yıl | Bedeli olan kalemler | Kısmi TL/da | Eksik |
+|---|---|---|---|---|---|
+| Çanakkale | çeltik | 2018 | tohum, gübre, ilaç, mazot, sulama elektriği | 582,79 | işçilik (yalnız sulama işçiliği yazılı), kira |
+| Edirne | buğday | 2020 | tohum, gübre, ilaç, işçilik, kira | 260,35–271,43 | mazot (ekipman kira bedelinin içinde), sulama |
+| Yozgat | buğday | 2017 | tohum, gübre, ilaç, kira | 91,06 | mazot, işçilik, sulama |
+| Adana | soya | 2014 | işçilik, kira | 243,39 | gübre, ilaç, tohum, mazot ve sulama (tabloda yalnız "materyal masrafı" toplamı var) |
+| Konya | ayçiçeği | 2019 | kira | 213,70 | diğerleri (tablo işlem bazlı; materyal bedeli ayrılmıyor) |
+
+Notlar:
+- Edirne aralığı, toprak analizi yaptıran ve yaptırmayan işletme gruplarından geliyor.
+- Kuru tarımda (Edirne ve Yozgat buğdayı) sulama kalemi yoktur. Ancak motor yedi bileşenin hepsini istiyor. "Uygulanmaz" durumunun nasıl gösterileceği editör kararıdır; sıfır yazılmadı.
+- Okunup alınmayanlar:
+  - Denizli üzüm tablosu: dekar değil, işletme başına TL.
+  - Kırklareli ve Trakya ayçiçeği tabloları: USD/ha. Kur dönüşümü yapılmadı.
+- Sonraki kaynak: Türkiye geneli yıllık mazot, gübre ve işçilik fiyatları (2013–2019). Miktar kayıtlarının çoğu bu yıllara ait. ZMO listeleme sayfası yayınları bağlantı olarak vermiyor; TZOB ve EPDK hostları izinli değil.

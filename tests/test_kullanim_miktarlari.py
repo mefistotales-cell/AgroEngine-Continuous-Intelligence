@@ -34,3 +34,16 @@ def test_gercek_veri_tam_hesap_uretmez_ama_kismi_gerekceli():
     assert all(g["reasons"] for g in r["gaps"])
     r = a.calculate(DATA, "Mersin", "citrus")
     assert any("dönem uyuşmuyor" in x for g in r["gaps"] for x in g["reasons"])
+
+
+def test_dekar_bedelleri_urune_ozel_ve_tek_yil():
+    pf = a.load_prices()
+    direct = set(a._direct_dekar_keys(a.load_conversions()))
+    bedel = [p for p in pf["prices"] if p["key"] in direct]
+    # dekar bedeli ürüne özgüdür: ürün yazılmamışsa her ürüne uygulanır, bu yüzden yeni kayıtlarda zorunlu
+    assert all(p.get("crop") for p in bedel if p["key"] != "ilaç:bedel_da")
+    r = a.calculate(DATA, "Çanakkale", "rice")
+    assert {"gübre", "ilaç", "mazot", "sulama", "tohum"} <= set(r["components"]) and r["price_years"] == [2018]
+    assert not r["complete"]  # işçilik ve kira kaynağı yok: toplam yazılmaz
+    r = a.calculate(DATA, "Edirne", "wheat")
+    assert r["partial_total_range"][0] < r["partial_total_range"][1]  # iki işletme grubu aralık olarak
