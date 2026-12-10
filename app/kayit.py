@@ -146,6 +146,11 @@ def _small_tables(db, names):
     """(tablo, satır üreteci): satır = (anahtar, değer biçimi, ürün). Değeri olmayan satır kayıt değildir."""
     if "knowledge_entries" in names:
         yield "knowledge_entries", _knowledge_rows(db)
+    if "livestock_records" in names:
+        yield "livestock_records", ((anahtar(s, il or ulke, kalem, donem, gosterge), value_key(v), kalem)
+                                    for s, il, ulke, kalem, donem, gosterge, v in db.execute(
+                                        "SELECT kaynak_url, il, ulke, kalem, donem, gosterge, deger FROM livestock_records "
+                                        "WHERE olcum_turu IN (\'olcum\', \'dis_kurum\')").fetchall() if has_value(v))
     if "indicator_verifications" in names:
         yield "indicator_verifications", ((anahtar(s, r, sub, per, met), value_key(v), sub) for s, met, sub, r, per, v in db.execute(
             "SELECT source, metric, subject, region, period, value FROM indicator_verifications ORDER BY ALL").fetchall()
@@ -182,7 +187,7 @@ def summarize(db, names=None):
     mükerrer oranı = (satır − tekil kayıt) / satır; satırlar tablolara göre değerlendirilir, hepsi toplanır."""
     names = names if names is not None else {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     by_table, conflicts = {}, []
-    livestock = 0
+    livestock = set()
     for table, rows in _small_tables(db, names):
         groups = {}
         for key, val, urun in rows:
@@ -193,7 +198,10 @@ def summarize(db, names=None):
         bad = {k: g for k, g in groups.items() if len(g[1]) > 1}
         by_table[table] = {"satır": n, "tekil": len(groups), "mükerrer": n - len(groups), "çelişkili anahtar": len(bad),
                            "oran": round(100 * (n - len(groups)) / n, 2) if n else 0.0}
-        livestock += 0 if table == "knowledge_entries" else sum(1 for k in groups if k[2] in LIVESTOCK_SUBJECTS)
+        if table == "livestock_records":
+            livestock.update(groups)
+        elif table != "knowledge_entries":
+            livestock.update(key for key in groups if key[2] in LIVESTOCK_SUBJECTS)
         conflicts += [{"tablo": table, "anahtar": list(k), "değerler": sorted(g[1])[:6], "satır": g[0]} for k, g in bad.items()]
     for table, sql in _sql_tables(db, names):
         rows = db.execute(sql).fetchall()
@@ -201,14 +209,14 @@ def summarize(db, names=None):
         bad = [r for r in rows if r[6] > 1]
         by_table[table] = {"satır": n, "tekil": len(rows), "mükerrer": n - len(rows), "çelişkili anahtar": len(bad),
                            "oran": round(100 * (n - len(rows)) / n, 2) if n else 0.0}
-        livestock += sum(1 for r in rows if r[7] in LIVESTOCK_SUBJECTS)
+        livestock.update(anahtar(*row[:5]) for row in rows if row[7] in LIVESTOCK_SUBJECTS)
         conflicts += [{"tablo": table, "anahtar": [str(x) for x in r[:5]], "değerler": [], "satır": r[5]} for r in bad]
     rows_total = sum(t["satır"] for t in by_table.values())
     dup = sum(t["mükerrer"] for t in by_table.values())
     return {"satır": rows_total, "tekil": rows_total - dup, "mükerrer": dup,
             "mükerrer_oranı": round(100 * dup / rows_total, 2) if rows_total else 0.0,
             "çelişkili_anahtar": len(conflicts), "çelişkiler": conflicts[:CONFLICT_EXAMPLES],
-            "tablo_bazında": by_table, "hayvancılık_kaydı": livestock}
+            "tablo_bazında": by_table, "hayvancılık_kaydı": len(livestock)}
 
 
 def kunye_sayimi(db, names=None):
