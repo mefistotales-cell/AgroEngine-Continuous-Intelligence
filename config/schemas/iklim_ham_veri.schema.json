@@ -46,6 +46,9 @@
             "ad": {"type": "string"},
             "talep_durumu": {"const": "talep aşamasında"},
             "ham_yeniden_dagitim_izni": {"type": "boolean"},
+            "rapor_pdf_depoda": {"type": "boolean"},
+            "onceki_kararlar": {"type": "array", "items": {"type": "object", "required": ["tarih", "metin"],
+                                "properties": {"tarih": {"type": "string"}, "metin": {"type": "string", "minLength": 20}}}},
             "editor_karari": {
               "type": "object",
               "additionalProperties": false,
