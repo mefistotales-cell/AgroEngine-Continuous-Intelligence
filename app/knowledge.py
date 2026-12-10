@@ -177,6 +177,17 @@ def from_citations(doc):
     return out
 
 
+def from_agtech():
+    """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız): her çalışmada hazineye; değişmeyen kart
+    yeni sürüm üretmez (INSERT OR IGNORE). Kart üretilemezse bilgi adımı durmaz, teknoloji kaydı bu çalışmada eklenmez."""
+    try:
+        from app import agtech
+        return list(agtech.cards())
+    except Exception as e:  # veri dosyası bozuksa öteki kayıtlar yine yazılır
+        print(f"::warning::Teknoloji kartları üretilemedi: {type(e).__name__}: {str(e)[:160]}")
+        return []
+
+
 def from_feedback(doc):
     """Taslak issue'larındaki editör kararları (app.comparison.editor_feedback çıktısı)."""
     if not doc:
@@ -263,7 +274,8 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     entries = (from_intake(intake, comparison) if intake else []) \
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
-        + from_feedback(load("editor-feedback.json")) + from_citations(load("science-citations.json"))
+        + from_feedback(load("editor-feedback.json")) + from_citations(load("science-citations.json")) \
+        + from_agtech()
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))
