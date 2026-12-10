@@ -184,3 +184,19 @@ SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo 
 Ekim takvimi iki dosyada. `config/ekim_takvimi.json` Akhisar, Manisa satırlarını bir makalenin Tablo 4'ünden tutar. Yeni katman `config/ekim_dikim_takvimi.json` 81 il içindir (`docs/EKIM_DIKIM_TAKVIMI.md`). Sorgu il adı veya plaka ile yapılır. ETc sırası akademik, JRC, TKK, en sonda uzman beyanıdır. Ay aralığı tek güne çevrilmez. FAO-56 Tablo 11 Türkiye bakanlık tarihi değildir.
 
 CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFLERI.md`. MGM talebi: `docs/MGM_VERI_TALEBI.md`.
+
+
+## ET₀ bağımsız sınaması: istasyon ve kap buharlaşması (10 Aralık 2026)
+
+**1. TAGEM–DSİ 2017 rehberi, istasyon ET₀ (Bölüm 10).** Rehber 259 MGM istasyonunun son 30 yıllık günlük verisinden ASCE-EWRI (2004) Penman-Monteith ile on günlük ET₀ verir (editör yüklemesi, SHA-256 `1c3033d3…`). 257 istasyon satırı çıkarıldı. İl merkezi adını taşıyan 78 istasyonun yıllık toplamı AgERA5 tek hücre ET₀'ın 1985–2014 ortalamasıyla karşılaştırıldı (`datasets/iklim/et0_istasyon_karsilastirma_tagem_dsi.csv`):
+
+- Sapma medyanı +%2,4, ortalama +%2,9; 49 istasyonda ±%10, 72'sinde ±%20 içinde. İstasyonlar arası korelasyon 0,85.
+- AgERA5 düşük: Karadeniz kıyısı ve dağlık kuzey (Trabzon −%21, Tokat −%15, Gümüşhane, Rize, Giresun, Artvin −%12…−%13).
+- AgERA5 yüksek: iç ve güneydoğu (Gaziantep +%36, Yozgat +%27, Konya +%26, Edirne +%25, Tekirdağ +%22, Şanlıurfa +%17).
+- Rehberin dönem yılları yazılı değil ("son 30 yıl", yayın 2017); 1985–2014 yaklaşık eşleşmedir. Yöntem farkı: AgERA5 FAO-56 PM, rehber ASCE-EWRI PM.
+
+**2. MGM ET₀ normalleri (Şimşek ve ark., MGM–TAGEM; 257 istasyon, 1981–2011, AgroMetShell).** Yalnız ülke ortalaması tablosu var: yıllık 901,8 mm. Aynı MGM istasyonlarından rehberin ortalaması 1.067,8 mm, AgERA5'in 81 il merkezi ortalaması (1981–2010) 1.059,6 mm. İki resmî kaynak arasında yaklaşık %16 fark var; AgERA5 rehbere yakın. Fark çözülmedi (yöntem ve dönem farkı olabilir).
+
+**3. MGM kap buharlaşması, ülke ortalaması (2024 ve 2025 raporları, 85 istasyon, Mayıs–Ekim, 1985–2025).** Günlük ortalama Mayıs 4,8, Haziran 6,6, Temmuz 8,1, Ağustos 7,6, Eylül 5,5, Ekim 3,2 mm. AgERA5 ET₀ (81 il merkezi, 1981–2010) aynı aylarda 4,03–5,63 mm/gün; ET₀/kap oranı 0,67–0,84, mevsim için 0,72. FAO-56'nın A sınıfı kap katsayısı aralığında (Tablo 5) ve Kahramanmaraş ölçümündeki 0,60–0,65 sezonluk Kp'ye yakın. İstasyon ve dönem eşleşmediği için bu yalnız büyüklük sağlamasıdır.
+
+İstasyon düzeyinde kap verisi açık kaynakta yok: MGM 2015–2016 raporları yalnız harita, 2024–2025 raporları yalnız ülke ortalaması verir. Kahramanmaraş ham günlük kap verisi (Usta 2024, PeerJ 12:e17685, CC BY 4.0) ek dosyalardadır, henüz indirilmedi.

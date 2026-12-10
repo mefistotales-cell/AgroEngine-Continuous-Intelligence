@@ -97,3 +97,18 @@ def test_depodaki_1981_2014_ozeti():
     assert m["denetimler"]["gunluk_satir"] == 81 * 12418 and m["kayit"] == {"aylik": 33048, "yillik": 2754}
     assert m["aylik_sha256"] == sha256_file(DONEM_AYLIK) and m["yillik_sha256"] == sha256_file(DONEM_YILLIK)
     assert len(m["ham_dosyalar"]) == 102
+
+
+def test_istasyon_karsilastirmasi_tagem_dsi():
+    import statistics as st
+
+    from app.iklim_et0 import ROOT
+
+    with open(ROOT / "datasets/iklim/et0_istasyon_karsilastirma_tagem_dsi.csv", encoding="utf-8") as f:
+        satir = list(csv.DictReader(f))
+    assert len(satir) == 78 and len({r["il"] for r in satir}) == 78
+    sapma = [float(r["sapma_tek_hucre_yuzde"]) for r in satir]
+    assert abs(st.median(sapma) - 2.4) < 0.05
+    for r in satir:
+        hesap = (float(r["agera5_tek_hucre_mm_yil_1985_2014"]) - float(r["rehber_et0_mm_yil"])) / float(r["rehber_et0_mm_yil"]) * 100
+        assert abs(hesap - float(r["sapma_tek_hucre_yuzde"])) < 0.1, r["il"]
