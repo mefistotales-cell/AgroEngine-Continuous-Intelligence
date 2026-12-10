@@ -78,6 +78,14 @@ Uygulama sırası (14 Aralık sonrası):
 3. §7 ölçütleri gerçek çalışmalarla sağlanınca DuckDB dosyalarının `data` dalına yazılması bırakılır (dosyalar geçmişte kalır).
 4. `backup.yml`: `tuik` ve `consistency` dahil bütün hazine (bkz. #264).
 
+**Adım 1 hazır (10 Aralık 2026, `app/hazine_store.py`; iş akışına bağlı değil):** `data` dalı `c746fb92` kopyasıyla gerçek gidiş-dönüş denendi:
+- `research` (25 tablo, 650.499 satır), `consistency` (4 tablo, 326.353 satır) ve `tuik` (2 tablo, 178.542 satır) Parquet'e yazıldı, Parquet'ten yeniden kuruldu. Her tabloda satır sayısı ve içerik özeti eşleşti; 25 PK/UNIQUE kısıtı korundu.
+- DuckDB'de toplam 159 MB olan hazine Parquet'te **12,5 MB** tutuyor; en büyük tablo `livestock_records` 3,1 MB.
+- Yazım 5,1 sn, kurulum 9 sn, RSS 536 MB.
+- İkinci yazımda 0 tablo yazıldı. Tek tablo değişince yalnızca o tablo yazıldı (24 tablo aynı kaldı). Aynı içerik bayt bayt aynı Parquet dosyasını üretti.
+- `target_progress` asıl arşivde ve Parquet'ten kurulan arşivde aynı sayıları verdi.
+- Adım 2 (iş akışlarına "kur" ve "yaz" adımları) 14 Aralık 13.50 TSİ sonrasına kalır.
+
 ## 7. Kabul ölçütleri (A uygulandığında)
 
 - Parquet'ten kurulan DuckDB ile bugünkü arşiv aynı: bütün tablolarda satır sayısı ve sıralı içerik özeti eşleşir.
