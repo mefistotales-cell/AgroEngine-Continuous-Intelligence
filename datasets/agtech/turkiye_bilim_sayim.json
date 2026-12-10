@@ -1,0 +1,1166 @@
+{
+ "date": "2026-12-10",
+ "api": "https://api.openalex.org/works",
+ "metadata_license": "CC0",
+ "method": "başlık/özet araması (geniş keşif terimi; ek olarak odak sorgu); makale ve derleme; ortak yazarlık ülkeleri ayrı ayrı sayılır",
+ "from_year": 2016,
+ "baseline": {
+  "label": "Tarım ve biyoloji bilimleri (OpenAlex alan 11)",
+  "world": 3591730,
+  "TR": 68699,
+  "peers": {
+   "ES": 67377,
+   "IT": 70519,
+   "GR": 14513,
+   "IL": 8526,
+   "FR": 65938,
+   "NL": 27869,
+   "DE": 84011,
+   "PL": 45675,
+   "US": 284519,
+   "BR": 198508,
+   "CN": 451843,
+   "IN": 298628,
+   "IR": 76880,
+   "EG": 56678,
+   "PK": 43614,
+   "MA": 11111
+  }
+ },
+ "topics": [
+  {
+   "pilot_id": 1,
+   "query": "irrigation scheduling",
+   "world": 8622,
+   "TR": 152,
+   "peers": {
+    "ES": 295,
+    "IT": 212,
+    "GR": 67,
+    "IL": 53,
+    "FR": 84,
+    "NL": 69,
+    "DE": 123,
+    "PL": 27,
+    "US": 927,
+    "BR": 107,
+    "CN": 978,
+    "IN": 2415,
+    "IR": 216,
+    "EG": 233,
+    "PK": 194,
+    "MA": 62
+   },
+   "tr_years": {
+    "2026": 32,
+    "2025": 26,
+    "2022": 16,
+    "2020": 11,
+    "2023": 11,
+    "2024": 11,
+    "2019": 10,
+    "2016": 9,
+    "2017": 9,
+    "2021": 9,
+    "2018": 8
+   },
+   "tr_examples": [
+    {
+     "doi": "10.37908/mkutbd.1898892",
+     "title": "Effect of salicylic acid application on yield potential and quality parameters of pepper (Capsicum annuum L.) grown under drought stress conditions in Güçlükonak (Şırnak)",
+     "year": 2026
+    },
+    {
+     "doi": "10.5281/zenodo.24520590",
+     "title": "Texture-Derived Soil Hydraulic Properties and Irrigation Management Zones for Sugar Beet in the Konya Plain, Türkiye",
+     "year": 2026
+    },
+    {
+     "doi": "10.56557/jogee/2026/v22i411276",
+     "title": "Xeriscape Principles and Water-efficient Management of an Urban Park: A Descriptive Assessment of Güneş Park, Istanbul, Türkiye",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"irrigation scheduling\" AND (\"machine learning\" OR \"artificial intelligence\" OR \"deep learning\")",
+    "world": 660,
+    "TR": 14
+   }
+  },
+  {
+   "pilot_id": 2,
+   "query": "soil moisture sensor",
+   "world": 9832,
+   "TR": 95,
+   "peers": {
+    "ES": 197,
+    "IT": 262,
+    "GR": 68,
+    "IL": 16,
+    "FR": 184,
+    "NL": 99,
+    "DE": 305,
+    "PL": 50,
+    "US": 1170,
+    "BR": 212,
+    "CN": 879,
+    "IN": 1865,
+    "IR": 95,
+    "EG": 81,
+    "PK": 124,
+    "MA": 48
+   },
+   "tr_years": {
+    "2026": 19,
+    "2022": 12,
+    "2025": 12,
+    "2023": 11,
+    "2024": 11,
+    "2021": 9,
+    "2019": 8,
+    "2020": 4,
+    "2016": 3,
+    "2017": 3,
+    "2018": 3
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1007/s44572-026-00007-8",
+     "title": "Cosmic rays as an interdisciplinary tool for Earth observation from particle physics to urban science",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.energy.2026.143386",
+     "title": "Site-Specific Soil Thermal Diffusivity and the Energy Yield of Earth-to-Air Heat Exchangers: Inverse Analysis of 25 Meteorological Stations and Validated Transient Modelling",
+     "year": 2026
+    },
+    {
+     "doi": "10.53516/ajfr.2047927",
+     "title": "Hydro-atmospheric conditions during the 2007 Attica wildfire period: A multi-sensor assessment",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"soil moisture sensor\" AND (\"low-cost\" OR \"low cost\" OR \"capacitive\")",
+    "world": 516,
+    "TR": 2
+   }
+  },
+  {
+   "pilot_id": 3,
+   "query": "weed detection",
+   "world": 2579,
+   "TR": 43,
+   "peers": {
+    "ES": 73,
+    "IT": 47,
+    "GR": 31,
+    "IL": 10,
+    "FR": 47,
+    "NL": 25,
+    "DE": 86,
+    "PL": 16,
+    "US": 346,
+    "BR": 55,
+    "CN": 585,
+    "IN": 476,
+    "IR": 39,
+    "EG": 33,
+    "PK": 51,
+    "MA": 23
+   },
+   "tr_years": {
+    "2026": 10,
+    "2025": 8,
+    "2024": 7,
+    "2022": 6,
+    "2020": 4,
+    "2021": 3,
+    "2019": 2,
+    "2023": 2,
+    "2017": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.36306/konjes.1808493",
+     "title": "COMPARATIVE PERFORMANCE ANALYSIS OF YOLOV8 AND YOLOV11 VARIANTS FOR FAST AND ACCURATE WEED DETECTION",
+     "year": 2026
+    },
+    {
+     "doi": "10.33462/jotaf.1754783",
+     "title": "YOLO-Powered Detection of Commelina communis L. as an Invasive Weed in Tea Gardens of Rize, Türkiye",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s10343-026-01424-9",
+     "title": "Deep Learning-Based Weed Classification, Detection, and Segmentation in Precision Agriculture: a Bibliometric and Comprehensive Review",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"weed detection\" AND (camera OR imaging OR \"computer vision\" OR \"deep learning\")",
+    "world": 843,
+    "TR": 10
+   }
+  },
+  {
+   "pilot_id": 4,
+   "query": "variable rate nitrogen",
+   "world": 6059,
+   "TR": 89,
+   "peers": {
+    "ES": 220,
+    "IT": 209,
+    "GR": 39,
+    "IL": 25,
+    "FR": 160,
+    "NL": 111,
+    "DE": 279,
+    "PL": 77,
+    "US": 1342,
+    "BR": 391,
+    "CN": 1403,
+    "IN": 386,
+    "IR": 171,
+    "EG": 109,
+    "PK": 77,
+    "MA": 20
+   },
+   "tr_years": {
+    "2026": 18,
+    "2025": 13,
+    "2022": 11,
+    "2021": 10,
+    "2024": 10,
+    "2020": 8,
+    "2019": 7,
+    "2023": 6,
+    "2016": 3,
+    "2017": 2,
+    "2018": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1007/s42729-026-03734-3",
+     "title": "Green Manure and Fertilizer Interactions: Kinetic Controls on Nitrogen Synchrony, GHG Emissions and Microbial Regulation in Agricultural Soils",
+     "year": 2026
+    },
+    {
+     "doi": "10.17159/sajas.v56i11.01",
+     "title": "The effects of phytogenic supplementation on growth performance, blood metabolites, and diarrhoea occurrence in pre-weaned Holstein calves",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.jics.2026.103204",
+     "title": "Investigation of novel fluorophores for the development of a microreactor-based nitrite analysis method in seawater",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "nitrogen AND (satellite OR \"Sentinel-2\" OR \"remote sensing\") AND (\"variable rate\" OR \"nitrogen management\" OR \"nitrogen recommendation\" OR \"nitrogen status\")",
+    "world": 363,
+    "TR": 4
+   }
+  },
+  {
+   "pilot_id": 5,
+   "query": "citrus harvesting",
+   "world": 2276,
+   "TR": 42,
+   "peers": {
+    "ES": 127,
+    "IT": 69,
+    "GR": 15,
+    "IL": 13,
+    "FR": 27,
+    "NL": 9,
+    "DE": 13,
+    "PL": 10,
+    "US": 212,
+    "BR": 151,
+    "CN": 328,
+    "IN": 251,
+    "IR": 57,
+    "EG": 48,
+    "PK": 83,
+    "MA": 30
+   },
+   "tr_years": {
+    "2024": 7,
+    "2025": 7,
+    "2023": 6,
+    "2026": 6,
+    "2020": 4,
+    "2018": 3,
+    "2022": 3,
+    "2017": 2,
+    "2019": 2,
+    "2021": 2
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1007/s10341-026-02023-8",
+     "title": "Field Trial of Combined Biological Control Agents Against Citrus Mealybug in Pomegranate Orchards",
+     "year": 2026
+    },
+    {
+     "doi": "10.1080/0972060x.2026.2757688",
+     "title": "From waste to bioactive resource: Differences in chemical composition and antimicrobial activity of cultivated Citrus sinensis (L.) Osbeck according to harvest period and extraction method",
+     "year": 2026
+    },
+    {
+     "doi": "10.53518/mjavl.1910992",
+     "title": "Effects of Different Postharvest Treatments on Storability and Fruit Quality of ‘Angeleno’ Plum",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "citrus AND (harvesting OR harvester OR \"fruit picking\" OR \"harvest aid\")",
+    "world": 2297,
+    "TR": 43
+   }
+  },
+  {
+   "pilot_id": 6,
+   "query": "robotic weeding",
+   "world": 1083,
+   "TR": 14,
+   "peers": {
+    "ES": 31,
+    "IT": 31,
+    "GR": 26,
+    "IL": 4,
+    "FR": 26,
+    "NL": 17,
+    "DE": 70,
+    "PL": 10,
+    "US": 111,
+    "BR": 6,
+    "CN": 201,
+    "IN": 216,
+    "IR": 14,
+    "EG": 4,
+    "PK": 17,
+    "MA": 8
+   },
+   "tr_years": {
+    "2025": 4,
+    "2026": 3,
+    "2017": 2,
+    "2021": 2,
+    "2024": 2,
+    "2022": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1111/wre.70138",
+     "title": "Evaluating Human Versus Digital Sampling Methods for On‐Farm Weed Research Experiments",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s44430-026-00044-2",
+     "title": "Trustworthy agricultural autonomy integrates robot learning safe control and human robot interaction",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s10343-026-01424-9",
+     "title": "Deep Learning-Based Weed Classification, Detection, and Segmentation in Precision Agriculture: a Bibliometric and Comprehensive Review",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"robotic weeding\" OR \"weeding robot\" OR \"intra-row weeding\" OR \"autonomous weeding\"",
+    "world": 478,
+    "TR": 7
+   }
+  },
+  {
+   "pilot_id": 7,
+   "query": "greenhouse energy",
+   "world": 60277,
+   "TR": 1731,
+   "peers": {
+    "ES": 1654,
+    "IT": 2204,
+    "GR": 595,
+    "IL": 150,
+    "FR": 1289,
+    "NL": 979,
+    "DE": 2283,
+    "PL": 1184,
+    "US": 6871,
+    "BR": 1591,
+    "CN": 9641,
+    "IN": 5165,
+    "IR": 1911,
+    "EG": 857,
+    "PK": 1138,
+    "MA": 376
+   },
+   "tr_years": {
+    "2025": 319,
+    "2026": 299,
+    "2024": 241,
+    "2023": 217,
+    "2022": 165,
+    "2021": 138,
+    "2020": 105,
+    "2019": 71,
+    "2017": 70,
+    "2018": 66,
+    "2016": 40
+   },
+   "tr_examples": [
+    {
+     "doi": "10.54926/jnamt.2026.2659",
+     "title": "The 4E Analysis of an Ammonia-fueled Solid Oxide Fuel Cell and Rankine Cycle Integrated Power System for an LNG Carrier",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.biombioe.2026.110478",
+     "title": "Long-term dynamics of cattle manure-derived theoretical electricity generation potential in Türkiye: Structural changes, forecasting uncertainty, and conditional climate mitigation",
+     "year": 2026
+    },
+    {
+     "doi": "10.37908/mkutbd.1961917",
+     "title": "Greenhouse gas (GHG) emissions in fruit production-II: Stone and soft stone fruits",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "greenhouse AND (\"thermal screen\" OR \"energy screen\" OR \"thermal curtain\" OR \"energy curtain\")",
+    "world": 74,
+    "TR": 7
+   }
+  },
+  {
+   "pilot_id": 8,
+   "query": "solar irrigation",
+   "world": 4835,
+   "TR": 113,
+   "peers": {
+    "ES": 189,
+    "IT": 98,
+    "GR": 33,
+    "IL": 26,
+    "FR": 65,
+    "NL": 40,
+    "DE": 89,
+    "PL": 23,
+    "US": 396,
+    "BR": 165,
+    "CN": 547,
+    "IN": 757,
+    "IR": 112,
+    "EG": 157,
+    "PK": 117,
+    "MA": 57
+   },
+   "tr_years": {
+    "2026": 26,
+    "2024": 17,
+    "2023": 14,
+    "2025": 13,
+    "2021": 10,
+    "2022": 10,
+    "2016": 6,
+    "2018": 5,
+    "2020": 5,
+    "2017": 3,
+    "2019": 3,
+    "2027": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.32604/ee.2026.087200",
+     "title": "Energy Portfolios and Food Security in Developing Countries: A Water–Energy–Food Nexus Analysis Using Panel Smooth Transition Regression",
+     "year": 2027
+    },
+    {
+     "doi": "10.1007/s41742-026-01304-0",
+     "title": "Assessing the Effects of Climate Change on Crop Yield and Irrigation Demand of Processing Tomato Using the AquaCrop Model",
+     "year": 2026
+    },
+    {
+     "doi": "10.3390/plants15223567",
+     "title": "Data-Driven Estimation of Eggplant Leaf Chlorophyll Content Under Deficit Irrigation",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"solar irrigation\" OR \"solar-powered irrigation\" OR \"solar water pumping\" OR \"photovoltaic irrigation\" OR \"solar pumping\"",
+    "world": 1616,
+    "TR": 20
+   }
+  },
+  {
+   "pilot_id": 9,
+   "query": "agrivoltaic",
+   "world": 1489,
+   "TR": 34,
+   "peers": {
+    "ES": 85,
+    "IT": 152,
+    "GR": 17,
+    "IL": 20,
+    "FR": 41,
+    "NL": 22,
+    "DE": 111,
+    "PL": 10,
+    "US": 231,
+    "BR": 23,
+    "CN": 123,
+    "IN": 113,
+    "IR": 24,
+    "EG": 11,
+    "PK": 21,
+    "MA": 4
+   },
+   "tr_years": {
+    "2026": 15,
+    "2025": 8,
+    "2024": 5,
+    "2023": 3,
+    "2021": 2,
+    "2022": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1002/cssc.71248",
+     "title": "Sustainable Development of Perovskite Photovoltaics: Environmental, Economic, and Social Impacts Through Materials, Manufacturing, and Circularity",
+     "year": 2026
+    },
+    {
+     "doi": "10.65206/pajes.1946836",
+     "title": "A hybrid geospatial framework integrating AHP and K-means clustering for agrivoltaic site suitability assessment: The case of Konya, Türkiye",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.rineng.2026.114321",
+     "title": "Dynamic multi-facet fuzzy modelling with Manhattan distance-based representative expert selection for large-scale renewable energy projects in ecologically sensitive areas",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "agrivoltaic OR agrivoltaics OR \"agri-photovoltaic\" OR agrophotovoltaic OR \"agro-photovoltaic\"",
+    "world": 1622,
+    "TR": 35
+   }
+  },
+  {
+   "pilot_id": 10,
+   "query": "tomato postharvest",
+   "world": 2038,
+   "TR": 43,
+   "peers": {
+    "ES": 68,
+    "IT": 51,
+    "GR": 18,
+    "IL": 21,
+    "FR": 29,
+    "NL": 22,
+    "DE": 31,
+    "PL": 9,
+    "US": 151,
+    "BR": 66,
+    "CN": 623,
+    "IN": 152,
+    "IR": 32,
+    "EG": 48,
+    "PK": 56,
+    "MA": 10
+   },
+   "tr_years": {
+    "2025": 10,
+    "2021": 7,
+    "2022": 7,
+    "2026": 7,
+    "2023": 4,
+    "2020": 3,
+    "2019": 2,
+    "2016": 1,
+    "2018": 1,
+    "2024": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.3390/plants15223539",
+     "title": "Effects of Root and Foliar Application of Rainbow Trout-Derived Protein Hydrolysates on the Postharvest Quality of Tomato Fruit During Cold Storage",
+     "year": 2026
+    },
+    {
+     "doi": "10.1111/1750-3841.71558",
+     "title": "Machine Learning–Based Prediction of Beef Tomato Exocarp Firmness Using Physicochemical and Mineral Nutrient Profiles",
+     "year": 2026
+    },
+    {
+     "doi": "10.1186/s12870-026-09999-1",
+     "title": "Effects of tomato stalk waste–based growing media on postharvest quality and antioxidant capacity of tomato fruit during cold storage",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "tomato AND postharvest AND (loss OR losses OR packaging OR crate OR crates)",
+    "world": 1152,
+    "TR": 30
+   }
+  },
+  {
+   "pilot_id": 11,
+   "query": "olive pruning residues",
+   "world": 256,
+   "TR": 9,
+   "peers": {
+    "ES": 96,
+    "IT": 54,
+    "GR": 34,
+    "IL": 0,
+    "FR": 11,
+    "NL": 2,
+    "DE": 2,
+    "PL": 2,
+    "US": 2,
+    "BR": 4,
+    "CN": 3,
+    "IN": 1,
+    "IR": 0,
+    "EG": 8,
+    "PK": 0,
+    "MA": 3
+   },
+   "tr_years": {
+    "2023": 2,
+    "2026": 2,
+    "2018": 1,
+    "2020": 1,
+    "2021": 1,
+    "2024": 1,
+    "2025": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.18016/ksutarimdoga.vi.1949106",
+     "title": "Nutritive Value and Ruminal Degradation Characteristics of Olive Leaves as Pruning Residues in Antalya Province: An Assessment Using In Vitro Fermentation and In Situ Nylon Bag Techniques",
+     "year": 2026
+    },
+    {
+     "doi": "10.1080/15567036.2026.2649946",
+     "title": "Combustion performance and emission characteristics of agricultural residue pellets as alternatives to wood pellets",
+     "year": 2026
+    },
+    {
+     "doi": "10.1080/01448765.2024.2448445",
+     "title": "Plant residue-based compost can replace peat in growing media for organically grown olive tree saplings in Mediterranean climates",
+     "year": 2025
+    }
+   ],
+   "focus": {
+    "query": "olive AND pruning AND (residue OR residues OR biomass)",
+    "world": 369,
+    "TR": 17
+   }
+  },
+  {
+   "pilot_id": 12,
+   "query": "plant disease detection",
+   "world": 15254,
+   "TR": 322,
+   "peers": {
+    "ES": 276,
+    "IT": 390,
+    "GR": 89,
+    "IL": 48,
+    "FR": 246,
+    "NL": 121,
+    "DE": 261,
+    "PL": 117,
+    "US": 1387,
+    "BR": 302,
+    "CN": 1989,
+    "IN": 3942,
+    "IR": 246,
+    "EG": 264,
+    "PK": 395,
+    "MA": 76
+   },
+   "tr_years": {
+    "2025": 67,
+    "2024": 60,
+    "2026": 56,
+    "2023": 36,
+    "2022": 28,
+    "2021": 26,
+    "2020": 20,
+    "2019": 11,
+    "2016": 10,
+    "2017": 4,
+    "2018": 4
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1088/2631-8695/aecbf4",
+     "title": "Ablation-Based Classifier Head Design for Deep Learning-Driven Pumpkin Leaf Disease Detection",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s44196-026-01686-1",
+     "title": "A Lesion-confidence Driven Adaptive Global-local Deep Framework for Explainable Cotton Leaf Disease Classification",
+     "year": 2026
+    },
+    {
+     "doi": "10.46309/biodicon.2026.1977980",
+     "title": "Investigation of Fusarium spp. on Humulus lupulus L. (HOPs) and in the Soils in which it is Grown at Pazaryeri/Bilecik Region in Turkey",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "(\"plant disease\" OR \"leaf disease\") AND (detection OR classification) AND (image OR imaging OR \"deep learning\")",
+    "world": 8446,
+    "TR": 213
+   }
+  },
+  {
+   "pilot_id": 13,
+   "query": "precision feeding dairy",
+   "world": 561,
+   "TR": 3,
+   "peers": {
+    "ES": 12,
+    "IT": 50,
+    "GR": 5,
+    "IL": 6,
+    "FR": 28,
+    "NL": 17,
+    "DE": 23,
+    "PL": 6,
+    "US": 124,
+    "BR": 24,
+    "CN": 62,
+    "IN": 32,
+    "IR": 6,
+    "EG": 3,
+    "PK": 9,
+    "MA": 1
+   },
+   "tr_years": {
+    "2019": 1,
+    "2022": 1,
+    "2026": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.17221/116/2025-cjas",
+     "title": "Mitigating methane in dairy cattle: Integrated strategies and the evolving role of precision livestock farming",
+     "year": 2026
+    },
+    {
+     "doi": "10.30855/gmbd.2022.01.15",
+     "title": "Sound Analysis to Recognize Cattle Vocalization in a Semi-open Barn",
+     "year": 2022
+    },
+    {
+     "doi": "10.31590/ejosat.628749",
+     "title": "Penisilin Grubu Antibiyotiklerin Ayrımı ve Penisilin V’nin Farmasötik ve İdrar Numunelerinde Analizi İçin Miseller Sıvı Kromatografi Yönteminin Geliştirilmesi ve Validasyonu",
+     "year": 2019
+    }
+   ],
+   "focus": {
+    "query": "dairy AND (\"precision feeding\" OR \"individual feeding\" OR \"precision nutrition\" OR \"feed management system\")",
+    "world": 293,
+    "TR": 1
+   }
+  },
+  {
+   "pilot_id": 14,
+   "query": "automatic milking",
+   "world": 1741,
+   "TR": 45,
+   "peers": {
+    "ES": 33,
+    "IT": 108,
+    "GR": 11,
+    "IL": 9,
+    "FR": 34,
+    "NL": 83,
+    "DE": 79,
+    "PL": 61,
+    "US": 188,
+    "BR": 73,
+    "CN": 131,
+    "IN": 74,
+    "IR": 8,
+    "EG": 22,
+    "PK": 10,
+    "MA": 1
+   },
+   "tr_years": {
+    "2026": 9,
+    "2024": 8,
+    "2023": 6,
+    "2025": 6,
+    "2021": 4,
+    "2017": 3,
+    "2018": 3,
+    "2022": 3,
+    "2019": 2,
+    "2020": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.5194/aab-69-643-2026",
+     "title": "Effects of individual versus pair housing during the first 15 d on pre-weaning growth performance and hair cortisol concentrations in dairy calves",
+     "year": 2026
+    },
+    {
+     "doi": "10.2478/aoas-2027-0004",
+     "title": "Heritabilities, genetic and phenotypic correlations between body conformation and milking traits of Holstein-Friesian cows milked by milking robots",
+     "year": 2026
+    },
+    {
+     "doi": "10.17221/62/2026-cjas",
+     "title": "Herd management practices associated with bulk tank somatic cell count on dairy farms in Western Türkiye",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"automatic milking\" OR \"robotic milking\" OR \"milking robot\"",
+    "world": 1051,
+    "TR": 27
+   }
+  },
+  {
+   "pilot_id": 15,
+   "query": "cooling dairy cows",
+   "world": 598,
+   "TR": 20,
+   "peers": {
+    "ES": 14,
+    "IT": 33,
+    "GR": 3,
+    "IL": 14,
+    "FR": 6,
+    "NL": 5,
+    "DE": 14,
+    "PL": 5,
+    "US": 160,
+    "BR": 38,
+    "CN": 38,
+    "IN": 21,
+    "IR": 10,
+    "EG": 12,
+    "PK": 8,
+    "MA": 2
+   },
+   "tr_years": {
+    "2026": 6,
+    "2025": 5,
+    "2022": 4,
+    "2017": 2,
+    "2020": 1,
+    "2021": 1,
+    "2023": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.17221/62/2026-cjas",
+     "title": "Herd management practices associated with bulk tank somatic cell count on dairy farms in Western Türkiye",
+     "year": 2026
+    },
+    {
+     "doi": "10.30546/3135-8276.2026.002.2026.118",
+     "title": "The Effects of Heat Stress on Reproduction in Cattle",
+     "year": 2026
+    },
+    {
+     "doi": "10.36846/cjafs.2026.224",
+     "title": "Evaluation of Energy Consumption and the Greenhouse Gas Emissions on Dairy Cattle Farms in Adana Province of Türkiye",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"heat stress\" AND (\"dairy cows\" OR \"dairy cattle\" OR \"lactating cows\")",
+    "world": 1740,
+    "TR": 47
+   }
+  },
+  {
+   "pilot_id": 16,
+   "query": "machinery sharing",
+   "world": 4070,
+   "TR": 82,
+   "peers": {
+    "ES": 118,
+    "IT": 151,
+    "GR": 15,
+    "IL": 50,
+    "FR": 135,
+    "NL": 64,
+    "DE": 224,
+    "PL": 70,
+    "US": 695,
+    "BR": 56,
+    "CN": 583,
+    "IN": 270,
+    "IR": 59,
+    "EG": 13,
+    "PK": 30,
+    "MA": 2
+   },
+   "tr_years": {
+    "2026": 25,
+    "2022": 16,
+    "2023": 10,
+    "2025": 8,
+    "2024": 6,
+    "2018": 4,
+    "2016": 3,
+    "2019": 3,
+    "2020": 3,
+    "2021": 3,
+    "2017": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1093/isp/ekag019",
+     "title": "From Rhetoric to Routines: How NATO Climatized Its Security Governance, 1991–2024",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s00203-026-05358-8",
+     "title": "Postbiotics and microbiota-derived metabolites as future anti-inflammatory drugs: from plant molecules to microbial effectors",
+     "year": 2026
+    },
+    {
+     "doi": "10.1108/jbim-07-2025-0659",
+     "title": "A model proposal for value co-creation in manufacturer–supplier relationships: an application of structural equation modeling",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "agricultural AND (\"machinery sharing\" OR \"machinery cooperative\" OR \"machinery ring\" OR \"custom hiring\" OR \"shared machinery\")",
+    "world": 294,
+    "TR": 2
+   }
+  },
+  {
+   "pilot_id": 17,
+   "query": "open source irrigation",
+   "world": 1230,
+   "TR": 24,
+   "peers": {
+    "ES": 48,
+    "IT": 52,
+    "GR": 13,
+    "IL": 6,
+    "FR": 43,
+    "NL": 26,
+    "DE": 47,
+    "PL": 7,
+    "US": 190,
+    "BR": 32,
+    "CN": 66,
+    "IN": 148,
+    "IR": 27,
+    "EG": 29,
+    "PK": 18,
+    "MA": 15
+   },
+   "tr_years": {
+    "2022": 6,
+    "2023": 4,
+    "2025": 4,
+    "2019": 3,
+    "2026": 3,
+    "2024": 2,
+    "2018": 1,
+    "2027": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.32604/ee.2026.087200",
+     "title": "Energy Portfolios and Food Security in Developing Countries: A Water–Energy–Food Nexus Analysis Using Panel Smooth Transition Regression",
+     "year": 2027
+    },
+    {
+     "doi": "10.24925/turjaf.v14i11.3195-3207.9094",
+     "title": "Long-Term Evaluation of Irrigation Water Use and Agricultural Water Productivity in a Municipality-Operated Open-Canal Scheme: Evidence from Kütahya, Türkiye",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "irrigation AND (\"open source\" OR \"open-source\" OR Arduino) AND (automation OR controller OR IoT)",
+    "world": 660,
+    "TR": 5
+   }
+  },
+  {
+   "pilot_id": 18,
+   "query": "cold chain monitoring",
+   "world": 2136,
+   "TR": 44,
+   "peers": {
+    "ES": 40,
+    "IT": 49,
+    "GR": 19,
+    "IL": 4,
+    "FR": 40,
+    "NL": 30,
+    "DE": 47,
+    "PL": 18,
+    "US": 250,
+    "BR": 47,
+    "CN": 442,
+    "IN": 237,
+    "IR": 14,
+    "EG": 15,
+    "PK": 33,
+    "MA": 5
+   },
+   "tr_years": {
+    "2026": 18,
+    "2025": 7,
+    "2024": 6,
+    "2022": 5,
+    "2021": 4,
+    "2019": 2,
+    "2016": 1,
+    "2018": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.3390/vetsci13111255",
+     "title": "Food and Feed Safety in Albanian Exports: A Five-Year Analysis of RASFF Notifications (2020–2024)",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.ijcip.2026.100916",
+     "title": "Cybersecurity threats to food safety in digital food systems: A systematic review and classification framework",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s42161-026-02317-6",
+     "title": "Bacterial diseases of tea in a variable climate: genomics, diagnostics and sustainable management",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "(\"cold storage\" OR \"cold chain\") AND (monitoring OR sensor OR IoT) AND (fruit OR vegetables OR \"fresh produce\")",
+    "world": 411,
+    "TR": 12
+   }
+  },
+  {
+   "pilot_id": 19,
+   "query": "orchard frost",
+   "world": 351,
+   "TR": 19,
+   "peers": {
+    "ES": 13,
+    "IT": 14,
+    "GR": 1,
+    "IL": 6,
+    "FR": 5,
+    "NL": 6,
+    "DE": 13,
+    "PL": 17,
+    "US": 29,
+    "BR": 4,
+    "CN": 20,
+    "IN": 6,
+    "IR": 26,
+    "EG": 1,
+    "PK": 2,
+    "MA": 5
+   },
+   "tr_years": {
+    "2026": 7,
+    "2021": 4,
+    "2025": 3,
+    "2023": 2,
+    "2016": 1,
+    "2020": 1,
+    "2022": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.1007/s10341-026-02054-1",
+     "title": "Rootstock-Dependent Performance of Almond Cultivars Under Variable Climatic Conditions: Multi-Year and Multivariate Insights",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s40003-026-01035-w",
+     "title": "Spring Frost Protection in Apricot: Misting Delays Bloom and Sustains Yield more Effectively than Each of Ethephon, Gibberellin, and Kaolin",
+     "year": 2026
+    },
+    {
+     "doi": "10.1186/s12870-026-09026-3",
+     "title": "Identification of candidate loci for leafing date in Iranian walnut germplasm collection using GBS-GWAS approach and validation by SNaPshot",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "frost AND (orchard OR cherry OR apricot OR \"fruit trees\") AND (forecast OR warning OR prediction)",
+    "world": 63,
+    "TR": 3
+   }
+  },
+  {
+   "pilot_id": 20,
+   "query": "farm management information system",
+   "world": 4632,
+   "TR": 26,
+   "peers": {
+    "ES": 144,
+    "IT": 230,
+    "GR": 63,
+    "IL": 3,
+    "FR": 121,
+    "NL": 119,
+    "DE": 175,
+    "PL": 52,
+    "US": 517,
+    "BR": 140,
+    "CN": 238,
+    "IN": 465,
+    "IR": 59,
+    "EG": 31,
+    "PK": 68,
+    "MA": 16
+   },
+   "tr_years": {
+    "2023": 5,
+    "2024": 5,
+    "2026": 4,
+    "2025": 3,
+    "2016": 2,
+    "2019": 2,
+    "2020": 2,
+    "2021": 2,
+    "2017": 1
+   },
+   "tr_examples": [
+    {
+     "doi": "10.64013/bbasrjlifess.v2026i1.70",
+     "title": "ARTIFICIAL INTELLIGENCE FOR AGRICULTURE: A SYSTEMATIC REVIEW OF FARMERS' PERCEPTIONS, ACCEPTANCE, ADOPTION AND BARRIERS",
+     "year": 2026
+    },
+    {
+     "doi": "10.1007/s10661-026-15823-y",
+     "title": "Environmental monitoring of microbiological contamination in raw cow milk from dairy farms in Western Turkey",
+     "year": 2026
+    },
+    {
+     "doi": "10.1016/j.eswa.2026.131645",
+     "title": "A hybrid GIS–fuzzy MCDM and game-theoretic framework for strategic offshore wind farm siting: evidence from the İzmir continental shelf",
+     "year": 2026
+    }
+   ],
+   "focus": {
+    "query": "\"farm management information system\" OR \"farm management software\" OR \"farm accounting\" OR \"digital farm records\"",
+    "world": 438,
+    "TR": 3
+   }
+  }
+ ],
+ "errors": []
+}

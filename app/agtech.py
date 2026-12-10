@@ -314,6 +314,12 @@ def report(out, day, database=None):
     from app.agtech_records import counts
 
     save(out / "sayim.json", counts())
+    from app import agtech_turkiye as tk
+
+    snap = json.loads(tk.SNAPSHOT.read_text()) if tk.SNAPSHOT.exists() else None
+    cfg = tk.config()
+    rows = tk.gaps(pilot_records(), snap, cfg)
+    tk.write(out, rows, tk.summary(rows, snap), cfg)
 
 
 if __name__ == "__main__":

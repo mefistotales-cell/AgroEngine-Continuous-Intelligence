@@ -199,11 +199,12 @@ def merge_science(citations, fulltext):
 
 
 def from_agtech():
-    """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız): her çalışmada hazineye; değişmeyen kart
+    """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız) ve Türkiye teknoloji eksikleri
+    (app.agtech_turkiye, kayıtlı OpenAlex sayımından; 'institutional_gap'): her çalışmada hazineye; değişmeyen kart
     yeni sürüm üretmez (INSERT OR IGNORE). Kart üretilemezse bilgi adımı durmaz, teknoloji kaydı bu çalışmada eklenmez."""
     try:
-        from app import agtech
-        return list(agtech.cards())
+        from app import agtech, agtech_turkiye
+        return list(agtech.cards()) + agtech_turkiye.knowledge_entries()
     except Exception as e:  # veri dosyası bozuksa öteki kayıtlar yine yazılır
         print(f"::warning::Teknoloji kartları üretilemedi: {type(e).__name__}: {str(e)[:160]}")
         return []

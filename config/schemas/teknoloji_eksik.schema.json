@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "teknoloji_eksik.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "from_year",
+    "types",
+    "baseline_field",
+    "baseline_label",
+    "peers",
+    "examples",
+    "intensity",
+    "dimensions",
+    "focus_queries"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_year": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100
+    },
+    "types": {
+      "type": "string",
+      "pattern": "^[a-z-]+(\\|[a-z-]+)*$"
+    },
+    "baseline_field": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "baseline_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "peers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "not": {
+          "const": "TR"
+        }
+      }
+    },
+    "examples": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "intensity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weak",
+        "below"
+      ],
+      "properties": {
+        "weak": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "below": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "turkiye_arastirma",
+        "trl",
+        "turkiye_maliyet",
+        "ekonomik_etki",
+        "iklim_toprak",
+        "patent_lisans",
+        "bakim_servis",
+        "ticarilesme",
+        "isletme_olcegi",
+        "olumsuz_sonuc",
+        "turkiye_saha"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "gereken",
+          "kim"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gereken": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kim": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "focus_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "focus_queries": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "string",
+          "minLength": 3,
+          "not": {
+            "pattern": ","
+          }
+        }
+      }
+    }
+  }
+}

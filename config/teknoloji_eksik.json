@@ -1,0 +1,147 @@
+{
+  "note": "Türkiye teknoloji eksikleri araştırma modülü (app/agtech_turkiye.py). Her teknoloji için dünya ve Türkiye bilimsel üretimi (OpenAlex üstverisi, CC0) ve Türkiye uyarlaması için gereken kanıt boyutları değerlendirilir. Tek toplam puan yoktur; her boyut kendi durumu, kaynağı ve gereken bilgisiyle ayrı yazılır. Kurum önerileri yönlendiricidir; kurumun bu işi yaptığı ya da yapacağı anlamına gelmez.",
+  "from_year": 2016,
+  "types": "article|review",
+  "baseline_field": "11",
+  "baseline_label": "Tarım ve biyoloji bilimleri (OpenAlex alan 11)",
+  "peers": [
+    "ES",
+    "IT",
+    "GR",
+    "IL",
+    "FR",
+    "NL",
+    "DE",
+    "PL",
+    "US",
+    "BR",
+    "CN",
+    "IN",
+    "IR",
+    "EG",
+    "PK",
+    "MA"
+  ],
+  "examples": 3,
+  "intensity": {
+    "weak": 0.5,
+    "below": 1.0
+  },
+  "focus_note": "Ana sayım geniş keşif terimiyle yapılır (app/agtech_discovery.QUERIES; daraltılmaz). Odak sorguları yalnız ek bir sütundur: aynı konunun Boolean dar tanımıyla dünya ve Türkiye sayısı; ana sonucu değiştirmez. Anahtar pilot_id'dir.",
+  "focus_queries": {
+    "1": "\"irrigation scheduling\" AND (\"machine learning\" OR \"artificial intelligence\" OR \"deep learning\")",
+    "2": "\"soil moisture sensor\" AND (\"low-cost\" OR \"low cost\" OR \"capacitive\")",
+    "3": "\"weed detection\" AND (camera OR imaging OR \"computer vision\" OR \"deep learning\")",
+    "4": "nitrogen AND (satellite OR \"Sentinel-2\" OR \"remote sensing\") AND (\"variable rate\" OR \"nitrogen management\" OR \"nitrogen recommendation\" OR \"nitrogen status\")",
+    "5": "citrus AND (harvesting OR harvester OR \"fruit picking\" OR \"harvest aid\")",
+    "6": "\"robotic weeding\" OR \"weeding robot\" OR \"intra-row weeding\" OR \"autonomous weeding\"",
+    "7": "greenhouse AND (\"thermal screen\" OR \"energy screen\" OR \"thermal curtain\" OR \"energy curtain\")",
+    "8": "\"solar irrigation\" OR \"solar-powered irrigation\" OR \"solar water pumping\" OR \"photovoltaic irrigation\" OR \"solar pumping\"",
+    "9": "agrivoltaic OR agrivoltaics OR \"agri-photovoltaic\" OR agrophotovoltaic OR \"agro-photovoltaic\"",
+    "10": "tomato AND postharvest AND (loss OR losses OR packaging OR crate OR crates)",
+    "11": "olive AND pruning AND (residue OR residues OR biomass)",
+    "12": "(\"plant disease\" OR \"leaf disease\") AND (detection OR classification) AND (image OR imaging OR \"deep learning\")",
+    "13": "dairy AND (\"precision feeding\" OR \"individual feeding\" OR \"precision nutrition\" OR \"feed management system\")",
+    "14": "\"automatic milking\" OR \"robotic milking\" OR \"milking robot\"",
+    "15": "\"heat stress\" AND (\"dairy cows\" OR \"dairy cattle\" OR \"lactating cows\")",
+    "16": "agricultural AND (\"machinery sharing\" OR \"machinery cooperative\" OR \"machinery ring\" OR \"custom hiring\" OR \"shared machinery\")",
+    "17": "irrigation AND (\"open source\" OR \"open-source\" OR Arduino) AND (automation OR controller OR IoT)",
+    "18": "(\"cold storage\" OR \"cold chain\") AND (monitoring OR sensor OR IoT) AND (fruit OR vegetables OR \"fresh produce\")",
+    "19": "frost AND (orchard OR cherry OR apricot OR \"fruit trees\") AND (forecast OR warning OR prediction)",
+    "20": "\"farm management information system\" OR \"farm management software\" OR \"farm accounting\" OR \"digital farm records\""
+  },
+  "dimensions": {
+    "turkiye_arastirma": {
+      "label": "Türkiye bilimsel üretimi",
+      "gereken": "Konuya özgü Türkiye kaynaklı hakemli çalışma ve tez; yöntem ve sonuçlarının tam metin incelemesi",
+      "kim": [
+        "ziraat fakülteleri",
+        "TAGEM araştırma enstitüleri",
+        "TÜBİTAK destek programları"
+      ]
+    },
+    "trl": {
+      "label": "Teknoloji olgunluğu (TRL)",
+      "gereken": "Dayanağı ve kaynağı belli TRL; laboratuvar, prototip ya da işletme ortamı ayrımı",
+      "kim": [
+        "teknoloji geliştirici",
+        "bağımsız test kuruluşu"
+      ]
+    },
+    "turkiye_maliyet": {
+      "label": "Türkiye maliyeti",
+      "gereken": "Türkiye'de alınmış tedarikçi teklifi ya da kurum fiyat kaydı (yatırım ve işletme gideri, tarihli, KDV ve kur tabanı belli)",
+      "kim": [
+        "tedarikçi teklifi",
+        "il tarım ve orman müdürlükleri",
+        "üretici birlikleri"
+      ]
+    },
+    "ekonomik_etki": {
+      "label": "Kaynaklı ekonomik ya da fiziksel etki",
+      "gereken": "Bağımsız saha sonucundan girdi, su, enerji, işçilik ya da verim ölçüsü; üretici beyanından ayrı",
+      "kim": [
+        "bağımsız saha denemesi",
+        "ziraat fakülteleri"
+      ]
+    },
+    "iklim_toprak": {
+      "label": "İklim, toprak ve Türkiye uyumu",
+      "gereken": "Teknolojinin denendiği iklim ve toprak koşulu ile Türkiye pilot bölgesinin koşullarının karşılaştırması",
+      "kim": [
+        "TAGEM araştırma enstitüleri",
+        "MGM ve toprak veri katmanları"
+      ]
+    },
+    "patent_lisans": {
+      "label": "Patent ve lisans durumu",
+      "gereken": "Patent ailesi, ülke kapsamı ve yasal durum; açık kaynak lisansı; kullanım serbestisi ayrıca doğrulanır",
+      "kim": [
+        "TÜRKPATENT",
+        "üniversite teknoloji transfer ofisleri"
+      ]
+    },
+    "bakim_servis": {
+      "label": "Bakım, servis ve yedek parça",
+      "gereken": "Türkiye'de servis ağı, yedek parça erişimi ve bakım gideri",
+      "kim": [
+        "tedarikçi",
+        "üretici birlikleri",
+        "kooperatifler"
+      ]
+    },
+    "ticarilesme": {
+      "label": "Ticarileşme sınırları",
+      "gereken": "Pazar ürünü olup olmadığı, yerel bayi, mevzuat ve izin gereksinimleri",
+      "kim": [
+        "Tarım ve Orman Bakanlığı",
+        "sektör birlikleri"
+      ]
+    },
+    "isletme_olcegi": {
+      "label": "İşletme ölçeği",
+      "gereken": "Hangi işletme büyüklüğünde ekonomik olduğu; küçük işletme için ortak kullanım seçeneği",
+      "kim": [
+        "tarım ekonomisi bölümleri",
+        "TEPGE"
+      ]
+    },
+    "olumsuz_sonuc": {
+      "label": "Olumsuz ve başarısız sonuçlar",
+      "gereken": "Başarısız saha denemeleri, sınırlılıklar ve bırakma nedenleri",
+      "kim": [
+        "ziraat fakülteleri",
+        "bağımsız saha denemesi"
+      ]
+    },
+    "turkiye_saha": {
+      "label": "Türkiye saha denemesi",
+      "gereken": "Türkiye'de kontrollü, kontrol gruplu saha denemesi ve ölçüm sonucu (pilot tasarımı saha denemesi sayılmaz)",
+      "kim": [
+        "TAGEM araştırma enstitüleri",
+        "ziraat fakülteleri",
+        "kooperatif ve üretici birlikleri"
+      ]
+    }
+  }
+}
