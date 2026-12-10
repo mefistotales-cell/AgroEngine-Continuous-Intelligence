@@ -76,3 +76,35 @@ def test_yem_satirlari_ortak_hazinede_tekil_ve_aday(tmp_path):
     bad = tmp_path / "bozuk.csv"
     bad.write_text("kayit_id\nx\n", encoding="utf-8")
     assert kn.from_feed(bad) == [] and kn.from_feed(tmp_path / "yok.csv") == []
+
+
+def test_dis_tablolar_yalniz_yerel_ve_ozet_tutarsa(tmp_path, monkeypatch):
+    """Dış tablolar (AFZ lisansı): dosya yoksa ya da SHA-256 tutmazsa okunmaz; tutarsa iç senaryolar hesaplanır.
+    İç çıktı yerel yola yazılır; depodaki maliyet dosyası değişmez."""
+    import hashlib
+    monkeypatch.delenv(yem_besin.DIS_ORTAM, raising=False)
+    assert yem_besin.dis_tablolar(tmp_path / "yok.csv")[1]["durum"] == "yok"
+    alanlar = ["kayit_id", "yem_adi", "parametre", "ortalama"]
+    satirlar = [("y1", "Yonca kuru otu (Alfalfa hay)", "KM", "89.4"), ("y2", "Yonca kuru otu (Alfalfa hay)", "HP", "18.2"),
+                ("y3", "Yonca kuru otu (Alfalfa hay)", "ME", "8.4")]
+    f = tmp_path / "dis.csv"
+    f.write_text(",".join(alanlar) + "\n" + "".join(",".join(r) + "\n" for r in satirlar), encoding="utf-8")
+    rows, durum = yem_besin.dis_tablolar(f)
+    assert rows == [] and durum["durum"].startswith("özet tutmuyor")  # paketteki dosya değil: okunmaz
+    monkeypatch.setattr(yem_besin, "DIS_SHA256", hashlib.sha256(f.read_bytes()).hexdigest())
+    monkeypatch.setenv(yem_besin.DIS_ORTAM, str(f))
+    rows, durum = yem_besin.dis_tablolar()
+    assert durum["durum"] == "okundu" and len(rows) == 3
+    ic = yem_besin.ic_senaryolar(rows)
+    assert [(s["senaryo"], s["tl_kg_km"], s["tl_mj_me"], s["tl_kg_hp"]) for s in ic] == [
+        ("Yonca kuru otu (Alfalfa hay), Feedipedia", "14.44", "1.72", "79.34")]  # Yem V3 paketindeki hesapla aynı
+    assert "AFZ" in ic[0]["uyari"]
+    once = yem_besin.MALIYET.read_bytes()
+    monkeypatch.setattr(yem_besin, "IC_MALIYET", tmp_path / "ic" / "maliyet.csv")
+    assert yem_besin.main(["ic"]) == 0
+    with open(tmp_path / "ic" / "maliyet.csv", encoding="utf-8", newline="") as fh:
+        ic_rows = list(csv.DictReader(fh))
+    assert len(ic_rows) == len(yem_besin.senaryolar()) + 1 and ic_rows[-1]["me_mj_kg_km"] == "8.4"
+    assert yem_besin.MALIYET.read_bytes() == once
+    monkeypatch.setenv(yem_besin.DIS_ORTAM, str(tmp_path / "yok.csv"))
+    assert yem_besin.main(["ic"]) == 1
