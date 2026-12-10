@@ -219,3 +219,21 @@ def test_same_day_versions_pick_highest_revision(tmp_path):
     assert knowledge.latest(db)[0]["payload"].get("evidence") == {"status": "incelendi"}
     assert f.candidates(db, CFG, today="2026-12-01")[0] == []
     assert knowledge.revision({"revision": "x"}) == 1 and knowledge.revision({"revision": 2}) == 3
+
+
+def test_short_numbers_are_not_table_evidence():
+    tables = [{"index": 1, "page": 2, "rows": [["a", "5", "11", "17.25"]]}]
+    assert f.table_matches(["5%", "11", "17"], tables) == []
+    assert [m["value"] for m in f.table_matches(["17.25"], tables)] == ["17.25"]
+    assert f.significant("0.6187") == 4 and f.significant("18.4%") == 3
+
+
+def test_stats_pattern_needs_whole_word():
+    assert not f.STATS.search("Desertification Research Centre, University of Sassari, Italy")
+    assert f.STATS.search("Data were analysed with SAS 9.4.") and f.STATS.search("significant at p < 0.05.")
+
+
+def test_methods_found_without_design_reason():
+    ev = f.analyse([{"kind": "heading", "text": "Methods", "page": 2},
+                    {"kind": "text", "text": "Samples were dried and weighed before the analysis took place.", "page": 2}], [], CFG)
+    assert ev["level"] == "" and ev["level_reason"].startswith("yöntem bölümü bulundu")

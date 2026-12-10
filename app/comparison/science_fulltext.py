@@ -57,7 +57,7 @@ CONDITION = re.compile(r"\b(conducted (in|at|during|on)|located (in|at)|(19|20)\
                        r"\bpH\b|altitude|latitude|clay loam|sandy loam|silt loam)", re.I)
 STATS = re.compile(r"\b(ANOVA|analysis of variance|Tukey|Duncan|LSD|least significant difference|t-test|chi-square|"
                    r"mixed[- ]effects? model|linear mixed|regression|principal component|SAS|R software|SPSS|"
-                   r"p\s*[<≤=]\s*0?\.\d+)", re.I)
+                   r"p\s*[<≤=]\s*0?\.\d+)(?![\w])", re.I)
 EFFECT = re.compile(r"\b(increas\w*|decreas\w*|reduc\w*|improv\w*|higher|lower|greater|enhanc\w*|significant\w*|"
                     r"yield\w*|gain\w*|loss\w*)\b", re.I)
 # Başka çalışmalara atıf yapan cümle ([12], [50-53], "Smith et al., 2019") makalenin kendi yöntemi sayılmaz.
@@ -253,10 +253,18 @@ def numbers(text):
     return out
 
 
+def significant(n):
+    """Anlamlı basamak sayısı (baştaki sıfırlar, nokta, virgül ve % hariç): 0.6187 → 4, 18.4% → 3, 5% → 1."""
+    return len(re.sub(r"[^\d]", "", n.rstrip("%")).lstrip("0"))
+
+
 def table_matches(nums, tables, most=3):
-    """Sayıları tablo hücrelerinde arar (tam belirteç eşleşmesi). → [{"value", "table", "page", "row", "col"}]."""
+    """Sayıları tablo hücrelerinde arar (tam belirteç eşleşmesi). → [{"value", "table", "page", "row", "col"}].
+    Yalnız en az 3 anlamlı basamaklı sayılar aranır: "5%", "11" gibi kısa değerler tabloda rastlantıyla bulunur, kanıt sayılmaz."""
     found = []
     for n in nums:
+        if significant(n) < 3:
+            continue
         bare = n.rstrip("%")
         pat = re.compile(r"(?<![\d.])" + re.escape(bare) + r"(?![\d])")
         for t in tables:
@@ -320,6 +328,8 @@ def level(ev):
     elif ev["abstract"]:
         lvl, why = "B2", "özet okundu" + ("; yöntem bölümü bulunamadı" if not m["section_found"] else
                                           "; yöntemde tasarım ya da örneklem/kontrol açıkça bulunamadı")
+    elif m["section_found"]:
+        lvl, why = "", "yöntem bölümü bulundu ama tasarım ile örneklem/kontrol açıkça çıkarılamadı; özet ayırt edilemedi; düzey yükseltilmedi"
     else:
         lvl, why = "", "özet ve yöntem bölümü ayırt edilemedi; düzey yükseltilmedi"
     cand = lvl == "B3" and any(r["table_match"] for r in ev["results"]) and bool(m["statistics"])
