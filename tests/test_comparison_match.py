@@ -104,3 +104,26 @@ def test_cost_source_products_and_ambiguous_words():
              "Çay kenarında piknik": set(), "Fındıklı ilçesi": set(), "Taze fasulye": set(), "Soya fasulyesi": {"soy"}}
     for title, want in cases.items():
         assert products({"title": title}) == want, title
+
+
+def test_turkey_index_gives_identical_matches_and_classifies_once(monkeypatch):
+    from app.comparison import match as M
+    world = [{"title": "Wheat drought tolerance trial", "url": "https://w.example/1", "region": "Dünya", "topic": "technology",
+              "topic_reason": "keyword"},
+             {"title": "Tomato greenhouse energy", "url": "https://w.example/2", "region": "Dünya", "topic": "technology",
+              "topic_reason": "keyword"}]
+    tr = [{"title": f"Buğday kuraklık denemesi {i}", "url": f"https://t.example/{i}", "region": "Türkiye", "topic": "technology",
+           "topic_reason": "keyword"} for i in range(20)] + [{"title": "Domates sera", "url": "https://t.example/x",
+                                                             "region": "Dünya", "topic": "technology", "topic_reason": "k"}]
+    plain = [M.match(w, tr, [], tr) for w in world]
+    calls = {"n": 0}
+    real = M.products
+
+    def counting(row):
+        calls["n"] += 1
+        return real(row)
+    monkeypatch.setattr(M, "products", counting)
+    idx = M.turkey_index(tr, [], tr)
+    fast = [M.match(w, index=idx) for w in world]
+    assert fast == plain and fast[0]["matches"]  # gerçek eşleşme de sınanır
+    assert calls["n"] == 40 + len(world)  # Türkiye satırları bir kez (iki köken × 20), dünya haberleri bir kez
