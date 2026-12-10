@@ -4,6 +4,7 @@
   "publish_enabled": false,
   "oncelik": [
     "akademik",
+    "resmi_rehber",
     "jrc",
     "tkk",
     "uzman_beyani"
@@ -32,6 +33,14 @@
       "erisim": "2026-12-09",
       "lisans": "CC BY 4.0",
       "lisans_notu": "Veri kataloğu kaydı Crop Calendar (By Country - crop and activity) CC BY 4.0 diyor. Swagger metninde lisans cümlesi yok. Değerler API yanıtından."
+    },
+    {
+      "id": "tagem_dsi_2017_bitki_su_tuketimi",
+      "ad": "TAGEM–DSİ (2017). Türkiye'de Sulanan Bitkilerin Bitki Su Tüketimleri. Ankara. Bölüm 6–8: 29 iklim bölgesi (Mızrak 2012), 259 istasyon, bölgelere göre ekim-dikim dönemleri ve gelişme dönemi uzunlukları",
+      "url": "dogrulanmadi",
+      "erisim": "2026-12-10",
+      "lisans": "dogrulanmadi",
+      "lisans_notu": "600 sayfalık PDF editör tarafından 10 Aralık 2026'da yüklendi (SHA-256 1c3033d32f0b10b7c22b0da183ca9a448c5ccc72d0a7bb8053a048ffcf30048a). Kamu kurumu yayını; metinde lisans veya telif cümlesi bulunmadı. Sayılar kaynak gösterilerek kullanıldı, PDF depoya konmadı. Yayın adresi doğrulanmadı."
     }
   ],
   "ulke_secimi": "FAO API 58 ülke döndürdü, Türkiye yok. Repodaki kıyas ülkelerinden yalnız Mısır bu listede (İspanya, İtalya, Yunanistan, Fransa ve ABD yok). Akdeniz ve yakın iklim için Cezayir, Fas, Tunus ve Ürdün eklendi. Pamuk ve tatlı mısır bu beş ülkede API adıyla yok. Corn, sweet alınmadı.",

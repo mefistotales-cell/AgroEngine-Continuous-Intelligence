@@ -5,7 +5,7 @@ from app.ekim_dikim import DISLAMA, ekim_girdisi, etc_takvimden, il_kapsami, sin
 def test_tkk_aylari_aynen_ve_sinif_tutarli():
     data = yukle()
     assert data["publish_enabled"] is False
-    assert data["oncelik"] == ["akademik", "jrc", "tkk", "uzman_beyani"]
+    assert data["oncelik"] == ["akademik", "resmi_rehber", "jrc", "tkk", "uzman_beyani"]
     assert all(s["ekim_sirasi"] == "belirsiz" for s in data["tkk"])
     assert all(s["ekim_sirasi"] == "belirsiz" for s in data["fao"])
     assert len(data["tkk"]) == 32
@@ -46,7 +46,8 @@ def test_karisik_satir_tek_urune_yazilmaz():
     g = ekim_girdisi("Bursa", "Domates")
     adlar = [s["urun"] for s in g["adaylar"]["tkk"]]
     assert adlar == ["Domates", "Domates"]
-    assert ekim_girdisi("Bursa", "Soğan")["katman"] is None
+    sogan = ekim_girdisi("Bursa", "Soğan")
+    assert sogan["katman"] != "tkk" and not sogan["adaylar"]["tkk"]
 
 
 def test_jrc_bos_ve_fao_turkiye_yok():
@@ -94,15 +95,19 @@ def test_etc_takvim_tek_gun_yoksa_hesaplanmaz_varsa_kanit_yazar():
     assert dolu["kanit_duzeyi"] == "akademik" and dolu["ekim_gun"] == "2024-04-01"
 
 
-def test_uzman_beyani_sonda_ve_81_il():
+def test_uzman_beyani_sonda_ve_81_il(monkeypatch):
     pamuk = ekim_girdisi("Adana", "Pamuk")
     assert pamuk["katman"] == "akademik"
     assert len(pamuk["adaylar"]["uzman_beyani"]) == 2
     assert all(s["kanit_duzeyi"] == "D" for s in pamuk["adaylar"]["uzman_beyani"])
     assert all(s.get("kaynak_turu") != "uzman_beyani" for s in pamuk["secilen"])
     assert ekim_girdisi(1, "Pamuk")["katman"] == "akademik"
-    assert ekim_girdisi("Mersin", "Pamuk")["katman"] is None
-    assert ekim_girdisi(7, "Pamuk")["katman"] is None
+    mersin = ekim_girdisi("Mersin", "Pamuk")
+    assert mersin["katman"] == "resmi_rehber" and mersin["ekim_gun"] is None
+    assert ekim_girdisi(7, "Pamuk")["katman"] == "resmi_rehber"
+    import app.ekim_dikim as ed
+
+    monkeypatch.setattr(ed, "_rehber_uyar", lambda il, urun, sistem: [])
     yalniz = {
         "akademik": [], "jrc_il": [], "tkk": [],
         "uzman_beyani": yukle()["uzman_beyani"],
@@ -115,7 +120,10 @@ def test_uzman_beyani_sonda_ve_81_il():
     assert "Adana" in kapsam["dolu"] and "Artvin" in kapsam["bos"]
 
 
-def test_jrc_tkk_den_once_gelir():
+def test_jrc_tkk_den_once_gelir(monkeypatch):
+    import app.ekim_dikim as ed
+
+    monkeypatch.setattr(ed, "_rehber_uyar", lambda il, urun, sistem: [])
     veri = {
         "akademik": [],
         "jrc_il": [{"il": "Adana", "urun": "Pamuk", "ekim_ay": [4], "ekim_gun": None, "bayraklar": []}],
@@ -143,3 +151,27 @@ def test_kanit_66_il_ayri_ve_etc_disi():
     assert g["katman"] == "akademik" and g["ekim_gun"] is None
     van = ekim_girdisi("Van", "Nohut")
     assert van["katman"] == "akademik" and van["ekim_gun"] is None
+
+
+def test_resmi_rehber_katmani():
+    import csv
+
+    import app.ekim_dikim as ed
+
+    with open(ed.REHBER_EKIM, encoding="utf-8") as f:
+        satir = list(csv.DictReader(f))
+    assert len(satir) == 1922 and len({r["bolge_kodu"] for r in satir}) == 29
+    assert [int(r["sira"]) for r in satir] == list(range(1, 1923))
+    rb = ed.rehber()
+    assert len(rb["il_bolgeleri"]) == 81 and set(rb["merkez_bolge"]) == set(rb["il_bolgeleri"])
+    # Sayfa 56 görüntüsüyle karşılaştırılan satır: 1.293 pamuk, Nisan-II, 30/46/60/43, 179.
+    p = next(r for r in satir if r["sira"] == "1293")
+    assert (p["urun"], p["ekim_ay"], p["ekim_dilim"], p["vejetasyon_gun"]) == ("pamuk", "4", "II", "179")
+    edirne = ekim_girdisi("Edirne", "ayçiçeği")
+    assert edirne["katman"] == "resmi_rehber" and edirne["ekim_gun"] is None
+    assert edirne["secilen"][0]["rehber_ekim_gunu"] == "11-04" and edirne["secilen"][0]["merkez_bolgesi"]
+    # Çok yıllık ve biçim satırları ekim sayılmaz.
+    assert ekim_girdisi("Malatya", "kayısı")["katman"] is None
+    assert ed.rehber_tarih_turu("yonca_3") == "bicim_donemi"
+    k = il_kapsami()
+    assert k["dolu_sayisi"] == 20 and k["rehberle_dolu_sayisi"] == 81
