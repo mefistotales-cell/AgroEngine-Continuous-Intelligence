@@ -156,6 +156,8 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 - Ham NetCDF depoya girmez. Manifestte URL, SHA-256, lisans ve eksik hücre alanı zorunlu.
 - İş akışı `.github/workflows/era5-land-toprak.yml`, yalnız elle. Varsayılan duman: Tarsus çevresinde bir gün, katman 1 nem. Tam 2015–2025 bu ortamda indirilmedi; anahtar yok.
 
+
+**Parçalı indirme (10 Aralık).** 9 Aralık'taki yıllık çalışma (48382443377) 3 saatlik sürede ilk isteği bile bitiremeden iptal oldu ve inen hiçbir şey kaydedilmedi: CDS günlük istatistiği istek anında saatlik veriden hesaplıyor. Artık `kapsam: yil` dört paralel iş açar (parça 1 nem, 2 sıcaklık ortalaması, 3 sıcaklık minimumu, 4 kabuk minimumu); her parça 12 aylık istek atar ve biten her ay ayrı dosya olarak kalır. İndirme adımı 315 dakikada kesilir, kaydetme adımı her durumda çalışır (`era5-land-yil-<yıl>-p<parça>`). Aynı yıl yeniden çalıştırılınca önceki çıktıdaki aylar indirilip atlanır. Bir yılı tamamlamak birkaç çalışma gerektirebilir; süre CDS kuyruğuna bağlıdır. Yıllar aynı anda çok sayıda başlatılmamalıdır (ET₀ 1981–2014'te bir dakikada 34 başlatma 7 yılı düşürdü).
 ## ET₀, 1981–2014
 
 SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo FAO-56 ET₀'ı CDS'ten alır. `scripts/agera5_et0.py` artık 1979–2025 yıllarını kabul eder. 2015–2025 iş akışı dosyasına dokunulmadı. Yeni dosya `.github/workflows/agera5-et0-1981-2014.yml` tek yıl ister, yalnız elle başlar. `python -m app.iklim_et0 ozet` eksik ayın toplamını yazmaz ve `datasets/iklim` altındaki 2015–2025 özetinin üzerine yazmaz. 1981–2014 arşivi bu PR'da üretilmedi.

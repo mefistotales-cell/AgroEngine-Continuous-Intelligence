@@ -209,6 +209,19 @@ def yil_istekleri(yil, alan=AREA):
     ]
 
 
+def ay_istekleri(yil, parca=None, alan=AREA):
+    """Yıl istekleri aylara bölünür: (parça, ay, gövde). CDS günlük istatistiği istek anında hesapladığı için
+    yıllık istek iş akışının süresini aşabiliyor (9 Aralık çalışması 48382443377, 3 saatte bitmedi). Aylık istek
+    küçüktür; biten her ay ayrı dosya olarak kalır ve yeniden çalıştırmada atlanır."""
+    out = []
+    for n, govde in enumerate(yil_istekleri(yil, alan), 1):
+        if parca and n != parca:
+            continue
+        for ay in range(1, 13):
+            out.append((n, ay, dict(govde, month=[f"{ay:02d}"])))
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="ERA5-Land toprak nemi ve sıcaklığı")
     alt = p.add_subparsers(dest="komut", required=True)
@@ -220,6 +233,8 @@ def main(argv=None):
     y = alt.add_parser("yil", help="Bir yıl, Türkiye kutusu (ağır iş; elle başlatılır)")
     y.add_argument("--yil", type=int, required=True)
     y.add_argument("--cikti", type=Path, required=True)
+    y.add_argument("--parca", type=int, choices=[1, 2, 3, 4], help="yalnız bu istek (1 nem, 2 sıcaklık ort., "
+                   "3 sıcaklık min., 4 kabuk min.)")
     args = p.parse_args(argv)
     a = ayar()
     lisans = a.get("lisans") or ""
@@ -239,9 +254,11 @@ def main(argv=None):
         print(json.dumps({"sha256": sha, "bayt": yol.stat().st_size}, ensure_ascii=False))
         return 0
     args.cikti.mkdir(parents=True, exist_ok=True)
-    for n, govde in enumerate(yil_istekleri(args.yil), 1):
-        hedef = args.cikti / f"era5_land_{args.yil}_{n}.nc"
+    istekler = ay_istekleri(args.yil, args.parca)
+    for n, ay, govde in istekler:
+        hedef = args.cikti / f"era5_land_{args.yil}_{n}_{ay:02d}.nc"
         if hedef.exists() and hedef.stat().st_size > 0:
+            print(f"{hedef.name} var, atlandı")
             continue
         yol, sha = indir(hedef, govde)
         kayit = {
@@ -249,9 +266,10 @@ def main(argv=None):
             "istek": govde, "sha256": sha, "lisans": lisans, "eksik_hucre": "okunmadi",
             "indirme_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
-        manifest_yaz(args.cikti / f"era5_land_{args.yil}_{n}_manifest.json", kayit)
+        manifest_yaz(args.cikti / f"era5_land_{args.yil}_{n}_{ay:02d}_manifest.json", kayit)
+        print(f"{hedef.name} indi")
         time.sleep(float(a.get("bekleme_sn") or 2))
-    print(json.dumps({"yil": args.yil, "istek": len(yil_istekleri(args.yil))}, ensure_ascii=False))
+    print(json.dumps({"yil": args.yil, "parca": args.parca, "istek": len(istekler)}, ensure_ascii=False))
     return 0
 
 
