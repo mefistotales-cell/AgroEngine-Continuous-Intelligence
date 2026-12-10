@@ -28,4 +28,4 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Testler, şema doğrulaması ve kapsam kapısı
-        run: python -m pytest -q --cov=app --cov-report=term --cov-fail-under=72
+        run: python -m pytest -v -o faulthandler_timeout=90 --durations=15 --cov=app --cov-report=term --cov-fail-under=72
