@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bilgi_hazinesi_eksikleri.json",
+  "description": "Merkezi bilgi hazinesi eksik envanteri. Sayısal veri ve sonuç taşımaz; yayın kapalıdır.",
+  "type": "object",
+  "required": ["note", "tarih", "publish_enabled", "durum_tanimi", "oncelik_sirasi", "incelenen_dallar", "veri_standardi", "hazineler", "saha_kanit_talepleri"],
+  "properties": {
+    "note": {"type": "string", "minLength": 10},
+    "tarih": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "main_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "publish_enabled": {"const": false},
+    "durum_tanimi": {"type": "object", "required": ["birlesti", "devam_ediyor", "kismi", "baslanmadi"], "additionalProperties": {"type": "string"}},
+    "oncelik_sirasi": {
+      "type": "object",
+      "required": ["P0", "P1", "P2", "P3"],
+      "additionalProperties": false,
+      "patternProperties": {"^P[0-3]$": {"type": "array", "items": {"type": "string"}, "minItems": 1}}
+    },
+    "incelenen_dallar": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["dal", "durum", "not"], "additionalProperties": false,
+        "properties": {
+          "dal": {"type": "string", "minLength": 1},
+          "durum": {"enum": ["birlesti", "devam_ediyor", "yerine_gecildi", "kapsam_disi"]},
+          "not": {"type": "string"}
+        }
+      }
+    },
+    "veri_standardi": {
+      "type": "object", "required": ["not", "alanlar"],
+      "properties": {
+        "not": {"type": "string"},
+        "alanlar": {"type": "array", "minItems": 15, "items": {"type": "object", "required": ["alan", "mevcut"], "additionalProperties": false, "properties": {"alan": {"type": "string"}, "mevcut": {"type": "string", "minLength": 3}}}}
+      }
+    },
+    "hazineler": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "ad", "oncelik", "mevcut", "atlanan_tekrarlar", "eksikler"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z]+$"},
+          "ad": {"type": "string"},
+          "oncelik": {"enum": ["P0", "P1", "P2", "P3"]},
+          "mevcut": {"type": "array", "items": {"type": "object", "required": ["ne", "yer", "pr"], "additionalProperties": false, "properties": {"ne": {"type": "string"}, "yer": {"type": "string"}, "pr": {"type": "array", "items": {"type": "integer", "minimum": 1}}}}},
+          "atlanan_tekrarlar": {"type": "array", "items": {"type": "string"}},
+          "olcum": {"type": "object"},
+          "eksikler": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "konu", "durum", "gereken_kanit_sinifi", "aday_kaynaklar", "sonraki_adim"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z]{2,3}-\\d{2}$"},
+                "konu": {"type": "string", "minLength": 10},
+                "durum": {"enum": ["devam_ediyor", "kismi", "baslanmadi", "kapandi"]},
+                "gereken_kanit_sinifi": {"enum": ["olcum", "model", "tahmin", "bilimsel_deney", "resmi_istatistik", "karma"]},
+                "aday_kaynaklar": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                "sonraki_adim": {"type": "string"},
+                "mevcut_kismi_kapsam": {"type": "string"},
+                "not": {"type": "string"}
+              },
+              "if": {"properties": {"durum": {"const": "kismi"}}},
+              "then": {"required": ["mevcut_kismi_kapsam"]}
+            }
+          }
+        }
+      }
+    },
+    "saha_kanit_talepleri": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "konu", "olcum", "bagli_eksik", "durum", "gerceklesen_deneme", "sonuc", "kural"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^saha-\\d{2}$"},
+          "konu": {"type": "string"},
+          "olcum": {"type": "array", "items": {"type": "string"}},
+          "bagli_eksik": {"type": "array", "items": {"type": "string", "pattern": "^[a-z]{2,3}-\\d{2}$"}},
+          "durum": {"enum": ["kanit_gerekli", "pilot_tasarimi", "deneme_suruyor", "deneme_tamamlandi"]},
+          "gerceklesen_deneme": {"type": ["object", "null"]},
+          "sonuc": {"type": ["object", "null"]},
+          "kural": {"type": "string"}
+        },
+        "if": {"properties": {"durum": {"enum": ["kanit_gerekli", "pilot_tasarimi", "deneme_suruyor"]}}},
+        "then": {"properties": {"sonuc": {"const": null}}}
+      }
+    }
+  }
+}
