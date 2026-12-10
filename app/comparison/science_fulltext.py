@@ -1,0 +1,437 @@
+"""Bilimsel tam metin kanıt katmanı: Docling ile yöntem, koşul, sonuç ve sınırlılık çıkarımı (yapay zekâ yok, yayın yok).
+
+Çalışma sırası (her adım bir öncekinin çıktısını kullanır; yeni veritabanı ya da paralel hazine yoktur):
+  1. OpenAlex ve Crossref  `science.py` künyeyi (DOI, yazar, geri çekme) ve lisansı doğrular; burada yalnız en son sürümünde
+                           `fulltext.processable` olan (CC lisanslı), geri çekilmemiş ve henüz `evidence` alanı olmayan
+                           bilim kayıtları seçilir.
+  2. PDF erişimi           Yalnız `config/bilim_tam_metin.json` içindeki izinli alan adlarından, HTTPS ile ve robots.txt
+                           izin veriyorsa indirilir (`robots_gate`); boyut sınırı, `%PDF` imzası ve SHA-256 denetlenir
+                           (`source_files.fetch`). Ham PDF yalnız yerel önbellekte kalır; depoya ve data dalına girmez.
+                           Yayıncı PDF yerine HTML (engel/giriş sayfası) döndürürse erişim engeli olarak kaydedilir; aşılmaz.
+  3. Docling               Metin, başlık, tablo ve sayfa yapısı (`pdf_tables.converter`, OCR kapalı).
+  4. Bilimsel ayrıştırma   Kural tabanlı: bölümler (özet, yöntem, sonuç, tartışma, sonuç, sınırlılık), deney tasarımı,
+                           örneklem, kontrol grubu, deney koşulları, istatistik yöntemi, sayısal sonuç cümleleri,
+                           sınırlılıklar. Her öğe özgün dilde kısa alıntı + sayfa + bölümdür; çeviri ya da yorum eklenmez.
+  5. Kanıt doğrulama       Sonuç cümlesindeki her anlamlı sayı belgenin tablolarında aranır; bulunursa tablo, sayfa, satır
+                           ve sütun yazılır ("tabloyla eşleşti"), bulunmazsa "yalnız metinde" kalır. Eşleşme otomatik
+                           denetimdir; editör onayı değildir.
+  6. Ortak bilgi hazinesi  `science-fulltext.json` → `knowledge` aynı anahtarın yeni sürümü (eski sürüm silinmez).
+  7. Araştırma motorları   `bulgular()` hazineden incelenmiş kanıtı konu etiketiyle verir (teknoloji, ekonomi, iklim,
+                           hayvancılık katmanlarının okuma noktası).
+
+Bilimsel düzey (V3, B0-B6) yalnız inceleme gerçekten yapıldıysa yükselir:
+  B2  özet bölümü tam metinde bulundu ve okundu;
+  B3  yöntem bölümü bulundu ve tasarım ile örneklem ya da kontrol grubu alıntıyla çıkarıldı;
+  B4  otomatik verilmez: sayısal sonuç tabloyla eşleşti ve istatistik yöntemi bulunduysa `b4_candidate` (editör onaylar);
+  B5, B6 bu katmanda üretilmez (bağımsız karşılaştırma ve Türkiye saha kanıtı gerekir).
+"""
+import argparse
+import hashlib
+import json
+import re
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from app import robots_gate
+from app.knowledge import revision
+
+AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
+CONFIG = "config/bilim_tam_metin.json"
+LEVELS = ["B0", "B1", "B2", "B3", "B4", "B5", "B6"]
+METHOD = "Docling + kural tabanlı ayrıştırma (yapay zekâ yok)"
+SKIP_LABELS = {"page_header", "page_footer", "picture", "chart", "formula", "marker", "document_index"}
+NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(%?)")
+SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'])")
+WORDNUM = r"(?:\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)"
+SAMPLE = re.compile(r"\b[nN]\s*=\s*\d+|\b" + WORDNUM + r"\s+(?:independent\s+|biological\s+|field\s+)?(?:replicat\w*|blocks|plots|farms|"
+                    r"farmers|households|respondents|animals|cows|heifers|ewes|lambs|goats|broilers|hens|pigs|samples|plants|"
+                    r"genotypes|cultivars|varieties|sites|locations|growing seasons|seasons)\b", re.I)
+CONTROL = re.compile(r"\b(control (group|treatment|plots?|diet|animals)|untreated (control|plots?)|non[- ]treated|"
+                     r"unfertili[sz]ed control|check (plots?|treatment)|(served|used) as (the )?control)\b", re.I)
+CONDITION = re.compile(r"\b(conducted (in|at|during|on)|located (in|at)|(19|20)\d{2}\s*[-–/]\s*(19|20)?\d{2}\s+(growing\s+)?seasons?|"
+                       r"growing seasons? of|annual (rainfall|precipitation)|mean (annual )?temperature|°C|soil (type|texture|ph)|"
+                       r"\bpH\b|altitude|latitude|clay loam|sandy loam|silt loam)", re.I)
+STATS = re.compile(r"\b(ANOVA|analysis of variance|Tukey|Duncan|LSD|least significant difference|t-test|chi-square|"
+                   r"mixed[- ]effects? model|linear mixed|regression|principal component|SAS|R software|SPSS|"
+                   r"p\s*[<≤=]\s*0?\.\d+)", re.I)
+EFFECT = re.compile(r"\b(increas\w*|decreas\w*|reduc\w*|improv\w*|higher|lower|greater|enhanc\w*|significant\w*|"
+                    r"yield\w*|gain\w*|loss\w*)\b", re.I)
+# Başka çalışmalara atıf yapan cümle ([12], [50-53], "Smith et al., 2019") makalenin kendi yöntemi sayılmaz.
+CITED = re.compile(r"\[\d+(?:\s*[-–,]\s*\d+)*\]|\bet al\.?,?\s*\(?(19|20)\d{2}|\([^()]*[A-Z][\w-]+[^()]*,\s*(19|20)\d{2}[a-z]?[;)]")
+LIMIT = re.compile(r"\b(limitation\w*|limited (by|to)|caution|further (research|studies|investigation)|"
+                   r"did not (account|consider|measure|include)|only (one|a single|two) (site|season|year|location)|"
+                   r"should be (interpreted|validated)|beyond the scope)\b", re.I)
+
+
+def config(path=CONFIG):
+    cfg = json.loads(Path(path).read_text(encoding="utf-8"))
+    cfg["_designs"] = {k: re.compile(r"\b(" + v + r")\b", re.I) for k, v in cfg["designs"].items()}
+    return cfg
+
+
+RETRY_DAYS = 30
+
+
+def _days_since(day, today):
+    from datetime import date
+    try:
+        return (date.fromisoformat(today) - date.fromisoformat(str(day))).days
+    except ValueError:
+        return RETRY_DAYS
+
+
+# --- 1. Aday seçimi (künye ve lisans science.py'de doğrulanmıştır) -------------------------------------------------
+
+def candidates(archive, cfg, limit=None, today=None):
+    """Hazinede en son sürümü işlenebilir tam metinli, geri çekilmemiş, izinli alan adında PDF'i olan ve henüz incelenmemiş
+    bilim kayıtları → [(anahtar, yük, kaynaklar)]. Ayrıca izinli alan adı dışında kalanların sayısı döner."""
+    if not archive or not Path(archive).exists():
+        return [], 0
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return [], 0
+        rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "ORDER BY key").fetchall()
+    out, other_host = [], 0
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    for key, payload, sources in rows:
+        p = json.loads(payload) if isinstance(payload, str) else payload
+        ft = p.get("fulltext") or {}
+        ev = p.get("evidence") or {}
+        if ev and not (ev.get("status") == "erişilemedi" and _days_since(ev.get("checked"), today) >= RETRY_DAYS):
+            continue  # incelenmiş ya da yakın zamanda erişilemeyen kayıt; engel 30 gün sonra bir kez daha denenir
+        if not ft.get("processable") or ft.get("retracted") or not ft.get("pdf_url"):
+            continue
+        if (urlsplit(ft["pdf_url"]).hostname or "") not in cfg["allowed_hosts"]:
+            other_host += 1
+            continue
+        out.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
+    return (out[:limit] if limit else out), other_host
+
+
+# --- 2. PDF erişimi -------------------------------------------------------------------------------------------------
+
+def _http_get(url, timeout=60, max_bytes=None):
+    from app import tls
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    with tls.urlopen(req, timeout=timeout) as r:
+        return r.read((max_bytes + 1) if max_bytes else -1)
+
+
+def download(url, cfg, fetch=None, opener=None, cache_dir=None):
+    """→ {"ok", "reason", "data", "sha256", "bytes"}. Engel aşılmaz: robots izin vermezse, PDF yerine sayfa gelirse ya da
+    sunucu reddederse neden yazılır ve belge işlenmez."""
+    from app import source_files
+    fail = lambda reason: {"ok": False, "reason": reason, "data": None, "sha256": "", "bytes": 0}
+    if not str(url).startswith("https://"):
+        return fail("HTTPS değil")
+    if (urlsplit(url).hostname or "") not in cfg["allowed_hosts"]:
+        return fail("izinli alan adı değil")
+    fetch = fetch or (lambda u: _http_get(u, timeout=30, max_bytes=500_000))
+    if not robots_gate.allowed(url, AGENT, fetch):
+        return fail("robots.txt izin vermiyor")
+    try:
+        got = source_files.fetch(url, opener=opener, cache_dir=cache_dir, agent=AGENT, max_bytes=cfg["max_pdf_bytes"], timeout=90)
+    except urllib.error.HTTPError as e:
+        return fail(f"yayıncı reddetti (HTTP {e.code}); erişim engeli aşılmaz")
+    except ValueError as e:
+        return fail(str(e))
+    except OSError as e:
+        return fail(f"erişilemedi ({type(e).__name__})")
+    data = got["data"] or b""
+    if not data.startswith(b"%PDF"):
+        return fail("PDF yerine sayfa döndü (engel/giriş sayfası); erişim engeli aşılmaz")
+    return {"ok": True, "reason": "", "data": data, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+
+
+# --- 3. Docling yapısı ----------------------------------------------------------------------------------------------
+
+def convert(pdf_bytes, cfg):
+    """PDF → Docling belgesi (yerel geçici dosya; iş bitince silinir)."""
+    from app.pdf_tables import converter
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "makale.pdf"
+        path.write_bytes(pdf_bytes)
+        try:
+            return converter().convert(str(path), max_num_pages=cfg["max_pages"]).document
+        except TypeError:  # sayfa sınırını desteklemeyen sürüm
+            return converter().convert(str(path)).document
+
+
+def blocks_from_docling(doc):
+    """Docling belgesi → (bloklar, tablolar). Blok: {"kind": "heading"|"text", "text", "page"}.
+    Tablo: {"index", "page", "rows"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
+    blocks, tables = [], []
+    for item, _level in doc.iterate_items():
+        label = getattr(getattr(item, "label", None), "value", str(getattr(item, "label", "")))
+        prov = getattr(item, "prov", None) or []
+        page = prov[0].page_no if prov else None
+        if label == "table":
+            try:
+                df = item.export_to_dataframe(doc=doc)
+            except TypeError:
+                df = item.export_to_dataframe()
+            rows = [[str(c) for c in df.columns]] + [[str(c) for c in r] for r in df.astype(str).values.tolist()]
+            tables.append({"index": len(tables) + 1, "page": page, "rows": rows})
+            continue
+        if label in SKIP_LABELS:
+            continue
+        text = " ".join(str(getattr(item, "text", "") or "").split())
+        if text:
+            blocks.append({"kind": "heading" if label in ("section_header", "title") else "text", "text": text, "page": page})
+    return blocks, tables
+
+
+# --- 4. Bilimsel ayrıştırma -----------------------------------------------------------------------------------------
+
+def heading_section(text, cfg):
+    """Başlık → standart bölüm adı ya da None (alt başlık: önceki bölüm sürer). '2.1. Materials and Methods' → methods."""
+    t = re.sub(r"^[\dIVXivx]+(\.\d+)*\.?\s*", "", text.strip().lower()).strip(" :.")
+    for name, words in cfg["sections"].items():
+        for w in words:
+            if t == w or (t.startswith(w + " ") and len(t) <= len(w) + 25) or (name == "methods" and t.startswith(w) and len(t) < 40):
+                return name
+    return None
+
+
+def sectioned(blocks, cfg):
+    """Bloklara bölüm adı ekler. Kaynakçadan sonra bilinen yeni bir bölüm gelmedikçe metin `references` sayılır."""
+    current, out = "front", []
+    for b in blocks:
+        if b["kind"] == "heading":
+            s = heading_section(b["text"], cfg)
+            if s:
+                current = s
+            out.append({**b, "section": current})
+        else:
+            out.append({**b, "section": current})
+    return out
+
+
+def sentences(text):
+    return [s.strip() for s in SENT.split(text) if len(s.strip()) > 20]
+
+
+def quote(text, n):
+    text = " ".join(text.split())
+    return text if len(text) <= n else text[:n - 1].rstrip() + "…"
+
+
+def _hits(units, pattern, cfg, label=None, own=True):
+    """own=True: atıflı cümleler atlanır (başka çalışmanın tasarımı, örneklemi ya da kontrolü bu makaleninki değildir)."""
+    out, seen = [], set()
+    for s, b in units:
+        if own and CITED.search(s):
+            continue
+        m = pattern.search(s)
+        if m and s not in seen:
+            seen.add(s)
+            item = {"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"]}
+            if label:
+                item["label"] = label
+            out.append(item)
+            if len(out) >= cfg["per_category"]:
+                break
+    return out
+
+
+def numbers(text):
+    """Anlamlı sayılar: ondalıklı, yüzde ya da ≥2 basamaklı; yıl (1900-2100) ve kaynak numarası benzerleri hariç."""
+    out = []
+    for raw, pct in NUM.findall(text):
+        v = raw.replace(",", "")
+        if "." not in v and not pct and (len(v) < 2 or (len(v) == 4 and 1900 <= int(v) <= 2100)):
+            continue
+        out.append(raw + pct)
+    return out
+
+
+def table_matches(nums, tables, most=3):
+    """Sayıları tablo hücrelerinde arar (tam belirteç eşleşmesi). → [{"value", "table", "page", "row", "col"}]."""
+    found = []
+    for n in nums:
+        bare = n.rstrip("%")
+        pat = re.compile(r"(?<![\d.])" + re.escape(bare) + r"(?![\d])")
+        for t in tables:
+            hit = next(((r, c) for r, row in enumerate(t["rows"]) for c, cell in enumerate(row) if pat.search(str(cell))), None)
+            if hit:
+                found.append({"value": n, "table": t["index"], "page": t["page"], "row": hit[0], "col": hit[1]})
+                break
+        if len(found) >= most:
+            break
+    return found
+
+
+def analyse(blocks, tables, cfg):
+    """Bölümlenmiş bloklardan kanıt yapısı. Yalnız belgede yazanı alıntılar; bulunmayan alan boş liste kalır."""
+    sb = sectioned(blocks, cfg)
+    found = sorted({b["section"] for b in sb if b["section"] not in ("front",)})
+    body = [b for b in sb if b["kind"] == "text" and b["section"] != "references"]
+    units = lambda secs: [(s, b) for b in body if b["section"] in secs for s in sentences(b["text"])]
+    methods_units = units({"methods"})
+    has_methods = bool(methods_units)
+    # Yöntem bölümü yoksa tasarım yine aranır (özet ve giriş dahil) ama B3 verilmez.
+    m_src = methods_units or units({"front", "abstract", "introduction", "results", "discussion", "conclusion"})
+    design = []
+    for label, pat in cfg["_designs"].items():
+        design += _hits(m_src, pat, cfg, label)
+    design = design[:cfg["per_category"]]
+    abstract = [b for b in body if b["section"] == "abstract"]
+    res_units = units({"results", "conclusion", "abstract"})
+    results = []
+    for s, b in res_units:
+        nums = numbers(s)
+        if not nums or not EFFECT.search(s):
+            continue
+        tm = table_matches(nums, tables)
+        results.append({"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"], "numbers": nums[:6],
+                        "table_match": tm, "match": "tabloyla eşleşti" if tm else "yalnız metinde"})
+    results.sort(key=lambda r: (not r["table_match"], r["section"] != "results"))
+    results = results[:cfg["per_category"] * 2]
+    lim = units({"limitations"})
+    limitations = ([{"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"]} for s, b in lim]
+                   [:cfg["per_category"]] or _hits(units({"discussion", "conclusion"}), LIMIT, cfg, own=False))
+    ev = {
+        "sections_found": found,
+        "abstract": ({"text": quote(abstract[0]["text"], cfg["quote_chars"]), "page": abstract[0]["page"]} if abstract else None),
+        "methods": {"section_found": has_methods, "design": design, "sample": _hits(m_src, SAMPLE, cfg),
+                    "control": _hits(m_src, CONTROL, cfg), "conditions": _hits(m_src, CONDITION, cfg),
+                    "statistics": _hits(m_src, STATS, cfg)},
+        "results": results,
+        "limitations": limitations,
+        "tables": len(tables),
+    }
+    ev["level"], ev["level_reason"], ev["b4_candidate"] = level(ev)
+    return ev
+
+
+def level(ev):
+    """İncelemenin vardığı düzey (B2/B3) ve gerekçesi; B4 yalnız aday olarak işaretlenir."""
+    m = ev["methods"]
+    if m["section_found"] and m["design"] and (m["sample"] or m["control"]):
+        lvl, why = "B3", "yöntem bölümü okundu; tasarım ve " + ("örneklem" if m["sample"] else "kontrol grubu") + " alıntıyla çıkarıldı"
+    elif ev["abstract"]:
+        lvl, why = "B2", "özet okundu" + ("; yöntem bölümü bulunamadı" if not m["section_found"] else
+                                          "; yöntemde tasarım ya da örneklem/kontrol açıkça bulunamadı")
+    else:
+        lvl, why = "", "özet ve yöntem bölümü ayırt edilemedi; düzey yükseltilmedi"
+    cand = lvl == "B3" and any(r["table_match"] for r in ev["results"]) and bool(m["statistics"])
+    return lvl, why, cand
+
+
+def raise_level(old, new):
+    if not new:
+        return old or "B0"
+    return new if LEVELS.index(new) > LEVELS.index(old if old in LEVELS else "B0") else old
+
+
+# --- 6. Hazineye yeni sürüm -----------------------------------------------------------------------------------------
+
+def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None, opener=None, extract=None, pause=2.0,
+        today=None):
+    """Seçilen kayıtları işler ve `science-fulltext.json` yazar (knowledge aynı anahtarın yeni sürümü olarak saklar).
+    extract(pdf_bytes, cfg) → (bloklar, tablolar) testler içindir; verilmezse Docling kullanılır."""
+    cfg = config(cfg_path)
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    todo, other_host = candidates(archive, cfg, today=today)
+    limit = limit or cfg["per_run"]
+    out = {"entries": [], "selected": min(limit, len(todo)), "waiting": max(0, len(todo) - limit), "other_host": other_host,
+           "processed": 0, "blocked": 0, "failed": 0, "levels": {}, "b4_candidates": 0, "table_matched_results": 0,
+           "errors": [], "method": METHOD, "publish_enabled": False}
+    if extract is None:
+        import importlib.metadata as md
+        try:
+            out["method"] = f"Docling {md.version('docling')} + kural tabanlı ayrıştırma (yapay zekâ yok)"
+        except md.PackageNotFoundError:
+            pass
+        extract = lambda data, c: blocks_from_docling(convert(data, c))
+    for i, (key, p, sources) in enumerate(todo[:limit]):
+        if i and pause:
+            time.sleep(pause)
+        ft = p["fulltext"]
+        got = download(ft["pdf_url"], cfg, fetch=fetch, opener=opener, cache_dir=cache_dir)
+        base = {"pdf_url": ft["pdf_url"], "license": ft.get("license", ""), "reuse": ft.get("reuse", ""), "checked": today,
+                "method": out["method"], "quotes": "özgün dilde, değiştirilmeden; çeviri ve yorum ayrı tutulur"}
+        if not got["ok"]:
+            out["blocked"] += 1
+            out["errors"].append(f"{p.get('doi')}: {got['reason']}")
+            evidence = {**base, "status": "erişilemedi", "reason": got["reason"]}
+            lvl = p.get("science_level", "B0")
+        else:
+            try:
+                blocks, tables = extract(got["data"], cfg)
+                ev = analyse(blocks, tables, cfg)
+            except Exception as e:  # tek bozuk PDF ötekileri durdurmaz; kayıt sürümlenmez, sonraki çalışmada yeniden denenir
+                out["failed"] += 1
+                out["errors"].append(f"{p.get('doi')}: ayrıştırılamadı ({type(e).__name__}: {str(e)[:120]})")
+                continue
+            out["processed"] += 1
+            pages = max([b["page"] or 0 for b in blocks] + [t["page"] or 0 for t in tables] + [0])
+            evidence = {**base, "status": "incelendi", "pdf_sha256": got["sha256"], "bytes": got["bytes"], "pages": pages, **ev}
+            lvl = raise_level(p.get("science_level", "B0"), ev["level"])
+            out["levels"][ev["level"] or "yükselmedi"] = out["levels"].get(ev["level"] or "yükselmedi", 0) + 1
+            out["b4_candidates"] += ev["b4_candidate"]
+            out["table_matched_results"] += sum(bool(r["table_match"]) for r in ev["results"])
+        out["entries"].append({"kind": "research", "key": key, "sources": sources, "origin": "science",
+                               "payload": {**p, "evidence": evidence, "science_level": lvl, "revision": revision(p)}})
+    Path(output).mkdir(parents=True, exist_ok=True)
+    (Path(output) / "science-fulltext.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
+    print("SCIENCE_EVIDENCE " + json.dumps({k: v for k, v in out.items() if k != "entries"}, ensure_ascii=False))
+    return out
+
+
+# --- 7. Araştırma motorlarının okuma noktası ------------------------------------------------------------------------
+
+def bulgular(archive, subject=None, min_level="B2"):
+    """Hazinede incelenmiş bilimsel kanıt (en son sürüm). subject: konu etiketi (ör. 'soy', 'wheat'); verilmezse tümü.
+    Döner: [{"key","title","doi","year","subjects","science_level","b4_candidate","design","sample","control",
+    "results","limitations","license","sources"}]. Tabloyla eşleşen sonuçlar önce gelir. Yorum eklenmez."""
+    if not archive or not Path(archive).exists():
+        return []
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return []
+        rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "ORDER BY key").fetchall()
+    floor = LEVELS.index(min_level)
+    out = []
+    for key, payload, sources in rows:
+        p = json.loads(payload) if isinstance(payload, str) else payload
+        ev = p.get("evidence") or {}
+        lvl = p.get("science_level", "B0")
+        if ev.get("status") != "incelendi" or LEVELS.index(lvl if lvl in LEVELS else "B0") < floor:
+            continue
+        if subject and subject not in (p.get("subjects") or []):
+            continue
+        m = ev.get("methods", {})
+        out.append({"key": key, "title": p.get("title"), "doi": p.get("doi"), "year": p.get("year"),
+                    "subjects": p.get("subjects", []), "science_level": lvl, "b4_candidate": ev.get("b4_candidate", False),
+                    "design": m.get("design", []), "sample": m.get("sample", []), "control": m.get("control", []),
+                    "results": ev.get("results", []), "limitations": ev.get("limitations", []),
+                    "license": ev.get("license", ""), "sources": json.loads(sources) if isinstance(sources, str) else sources})
+    return out
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description="Bilimsel tam metin kanıt katmanı (Docling; CC lisanslı açık erişim; yayın yok)")
+    a.add_argument("output", nargs="?", default="pilot-output")
+    a.add_argument("--archive", required=True, help="research.duckdb (yalnız okunur)")
+    a.add_argument("--config", default=CONFIG)
+    a.add_argument("--limit", type=int, help="çalışma başına en çok belge (varsayılan: yapılandırmadaki per_run)")
+    a.add_argument("--cache", help="ham PDF için yerel önbellek klasörü (depoya girmez)")
+    args = a.parse_args(argv)
+    return run(args.output, args.archive, args.config, args.limit, args.cache)
+
+
+if __name__ == "__main__":
+    main()

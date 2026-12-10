@@ -19,6 +19,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from app.knowledge import revision
+
 MAX_GAPS = 15
 PER_GAP = 3
 MIN_YEAR_SPAN = 10
@@ -130,7 +132,7 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
                           "ORDER BY key").fetchall()
     todo = []
     for key, payload, sources in rows:
@@ -155,7 +157,7 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
             continue
         authors = c.get("authors") or []
         out["completed" if authors else "no_authors"] += 1
-        out["entries"].append({"kind": "research", "key": key, "payload": {**p, "authors": authors}, "sources": sources,
+        out["entries"].append({"kind": "research", "key": key, "payload": {**p, "authors": authors, "revision": revision(p)}, "sources": sources,
                                "origin": "science"})
     return out
 
@@ -218,7 +220,7 @@ def fulltext_access(archive, fetcher=None, limit=FULLTEXT_LIMIT, base=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
                           "ORDER BY key").fetchall()
     base = base or {}
     todo = []
@@ -252,7 +254,7 @@ def fulltext_access(archive, fetcher=None, limit=FULLTEXT_LIMIT, base=None):
         # Bilim motoru yalnız Crossref denetiminden (başlık eşleşmesi, geri çekme) geçen yayını yazar: künye doğrulanmıştır.
         level = "B1" if p.get("crossref_verified") or "Crossref" in str(p.get("design", "")) else "B0"
         out["entries"].append({"kind": "research", "key": key, "sources": sources, "origin": "science",
-                               "payload": {**p, "fulltext": ft, "science_level": level}})
+                               "payload": {**p, "fulltext": ft, "science_level": level, "revision": revision(p)}})
     return out
 
 

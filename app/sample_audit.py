@@ -153,7 +153,7 @@ def pool(db):
         rows = []
         for k, pl, src, origin in db.execute(
                 "SELECT key, payload, sources, origin FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
-                "ORDER BY recorded DESC, digest) rn FROM knowledge_entries WHERE kind = 'research') WHERE rn = 1").fetchall():
+                "ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research') WHERE rn = 1").fetchall():
             p = json.loads(pl)
             gap = str(k).rsplit("|", 1)[-1] if "|" in str(k) and GAP_ID.match(str(k).rsplit("|", 1)[-1]) else None
             doi = p.get("doi") or (str(k).split("|")[0][4:] if str(k).startswith("doi:") else None)

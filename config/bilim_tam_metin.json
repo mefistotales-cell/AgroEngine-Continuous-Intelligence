@@ -1,0 +1,40 @@
+{
+  "note": "Bilimsel tam metin kanıt katmanı (app/comparison/science_fulltext.py). Yalnız OpenAlex'te CC lisanslı (işlenebilir) yayınların PDF'i, izinli alan adlarından ve robots.txt izin veriyorsa indirilir. Ham PDF yalnız yerel önbellekte kalır; depoya ve data dalına girmez. Hazineye yalnız yapı, kısa kaynak alıntısı (özgün dilde) ve sayfa/tablo yeri yazılır. Çıkarım kural tabanlıdır; yapay zekâ çağrılmaz.",
+  "allowed_hosts": [
+    "www.mdpi.com",
+    "onlinelibrary.wiley.com",
+    "www.frontiersin.org",
+    "academic.oup.com",
+    "www.cambridge.org",
+    "journals.plos.org"
+  ],
+  "max_pdf_bytes": 30000000,
+  "per_run": 5,
+  "max_pages": 60,
+  "quote_chars": 300,
+  "per_category": 5,
+  "sections": {
+    "abstract": ["abstract", "summary", "özet", "resumo", "resumen"],
+    "introduction": ["introduction", "background", "giriş", "introdução", "introducción"],
+    "methods": ["method", "methods", "materials and methods", "material and methods", "methodology", "experimental design", "experimental", "study area", "data and methods", "yöntem", "materyal ve yöntem", "material e métodos", "materiales y métodos"],
+    "results": ["results", "results and discussion", "findings", "bulgular", "resultados"],
+    "discussion": ["discussion", "tartışma", "discussão", "discusión"],
+    "conclusion": ["conclusion", "conclusions", "concluding remarks", "sonuç", "sonuçlar", "conclusões", "conclusiones"],
+    "limitations": ["limitations", "limitations of the study", "study limitations", "sınırlılıklar"],
+    "references": ["references", "literature cited", "bibliography", "kaynaklar", "referências", "referencias", "acknowledgements", "acknowledgments", "funding", "conflicts of interest", "author contributions", "data availability statement"]
+  },
+  "designs": {
+    "tesadüf blokları": "randomi[sz]ed (complete )?blocks?|RCBD",
+    "bölünmüş parseller": "split[- ]plots?",
+    "faktöriyel deneme": "factorial (design|experiment|arrangement)",
+    "tam şansa bağlı": "completely randomi[sz]ed",
+    "tarla denemesi": "field (experiment|trial)s?",
+    "sera / saksı denemesi": "greenhouse|pot experiments?|glasshouse",
+    "laboratuvar denemesi": "laboratory (experiment|assay|conditions)|in vitro",
+    "hayvan denemesi": "feeding trial|animals? (were|was) (randomly )?(assigned|allocated)",
+    "anket / görüşme": "questionnaire|survey(ed)? of|semi-structured interviews?",
+    "meta-analiz": "meta-analys[ie]s",
+    "sistematik derleme": "systematic (review|literature review)",
+    "model / simülasyon": "simulation model|crop model|process-based model|(DSSAT|APSIM|AquaCrop)"
+  }
+}
