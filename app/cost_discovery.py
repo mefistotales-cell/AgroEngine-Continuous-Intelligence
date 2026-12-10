@@ -1061,13 +1061,31 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
     return touched
 
 
+# Önbellek kırıcı sorgu parametreleri: aynı belge her yayında yeni bir sayı alır (USDA ERS "…/corn.csv?v=22759").
+# Kaynak kimliğine girerse aynı satırlar her çalışmada yeni kaynakla yeniden eklenir (mükerrer). Yalnız bu alanlarda.
+VOLATILE_QUERY = {"ers.usda.gov": ("v",)}
+
+
+def canonical_source(url):
+    """Kaynak kimliği: önbellek kırıcı parametresi atılmış adres (başka hiçbir parametre ve alan adı değişmez)."""
+    parts = urllib.parse.urlsplit(str(url or ""))
+    host = (parts.hostname or "").lower()
+    drop = next((keys for dom, keys in VOLATILE_QUERY.items() if host == dom or host.endswith("." + dom)), ())
+    if not drop or not parts.query:
+        return url
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True) if k not in drop]
+    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query)))
+
+
 def _emit(results, values, spec, doc, today):
     for v in values:
         kind, year = vintage(v.get("period"), today)
-        results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
-                        "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
-                        "vintage": kind, "data_year": year, "article": doc.get("article"),
-                        **{k: v[k] for k in v if k not in ("region", "method")}})
+        row = {"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
+               "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
+               "vintage": kind, "data_year": year, "article": doc.get("article"),
+               **{k: v[k] for k in v if k not in ("region", "method")}}
+        row["source"] = canonical_source(row["source"])
+        results.append(row)
 
 
 def _write(p, report):
@@ -1149,7 +1167,16 @@ def persist(report, archive):
             db.execute(f"ALTER TABLE cost_observations ADD COLUMN IF NOT EXISTS {col} {typ}")
         db.execute("BEGIN")
         try:
+            # Eski çalışmaların önbellek kırıcı parametreli kaynak adresleri kanonik adrese taşınır (silinmez);
+            # kanonik anahtar zaten varsa satıra dokunulmaz.
+            for (src,) in db.execute("SELECT DISTINCT source FROM cost_observations").fetchall():
+                canon = canonical_source(src)
+                if canon != src:
+                    db.execute("UPDATE cost_observations AS o SET source=? WHERE source=? AND NOT EXISTS (SELECT 1 FROM "
+                               "cost_observations c WHERE c.source=? AND c.product=o.product AND c.label=o.label "
+                               "AND c.period=o.period AND c.unit=o.unit)", [canon, src, canon])
             for r in report.get("values", []):
+                r = {**r, "source": canonical_source(r["source"])}
                 for product in r["products"]:
                     key = [r["source"], product, r["label"], r["period"], r["unit"]]
                     where = "source=? AND product=? AND label=? AND period=? AND unit=?"

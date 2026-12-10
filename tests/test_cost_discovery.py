@@ -819,3 +819,30 @@ def test_progress_persists_in_archive_and_loads_back(tmp_path, monkeypatch):
     calls = []
     rep2 = cd.run(tmp_path, srcs, opener=_opener(), tables_of=_fake_tables(calls), archive=str(db))
     assert calls[0] == (11, 20) and rep2["totals"]["resumed"] == 1
+
+
+# ---------------------------------------------------------------- kaynak kimliği: önbellek kırıcı parametre mükerrer üretmez
+def test_canonical_source_drops_only_cache_buster():
+    assert cd.canonical_source("https://www.ers.usda.gov/media/4962/corn.csv?v=22759") == "https://www.ers.usda.gov/media/4962/corn.csv"
+    assert cd.canonical_source("https://www.ers.usda.gov/x.csv?v=1&year=2025") == "https://www.ers.usda.gov/x.csv?year=2025"
+    other = "https://arastirma.tarimorman.gov.tr/x.pdf?v=3"
+    assert cd.canonical_source(other) == other  # başka alan adına dokunulmaz
+
+
+def test_new_cache_buster_does_not_duplicate_and_old_rows_migrate(tmp_path):
+    pytest.importorskip("duckdb")
+    import duckdb
+    archive = tmp_path / "research.duckdb"
+    row = {"institution": "USDA ERS", "region": "ABD", "products": ["maize"], "item": "seed", "label": "Seed",
+           "period": "2025", "value": "117.49", "unit": "dollars per planted acre", "record": "r"}
+    with duckdb.connect(str(archive)) as db:  # eski kod parametreli adresi yazmıştı
+        db.execute(cd.DDL)
+        db.execute("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, "
+                   "record, status) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                   ["https://www.ers.usda.gov/media/4962/corn.csv?v=55745", "USDA ERS", "ABD", "maize", "seed", "Seed",
+                    "2025", "117.49", "dollars per planted acre", "r", "onaylı"])
+    out = cd.persist({"values": [dict(row, source="https://www.ers.usda.gov/media/4962/corn.csv?v=22759")]}, archive)
+    assert out["new"] == 0 and out["total"] == 1
+    with duckdb.connect(str(archive), read_only=True) as db:
+        assert db.execute("SELECT source, status FROM cost_observations").fetchall() == [
+            ("https://www.ers.usda.gov/media/4962/corn.csv", "onaylı")]  # taşındı, onay korundu (değer aynı)
