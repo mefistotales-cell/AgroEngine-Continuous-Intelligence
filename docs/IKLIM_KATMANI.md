@@ -199,4 +199,11 @@ CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFL
 
 **3. MGM kap buharlaşması, ülke ortalaması (2024 ve 2025 raporları, 85 istasyon, Mayıs–Ekim, 1985–2025).** Günlük ortalama Mayıs 4,8, Haziran 6,6, Temmuz 8,1, Ağustos 7,6, Eylül 5,5, Ekim 3,2 mm. AgERA5 ET₀ (81 il merkezi, 1981–2010) aynı aylarda 4,03–5,63 mm/gün; ET₀/kap oranı 0,67–0,84, mevsim için 0,72. FAO-56'nın A sınıfı kap katsayısı aralığında (Tablo 5) ve Kahramanmaraş ölçümündeki 0,60–0,65 sezonluk Kp'ye yakın. İstasyon ve dönem eşleşmediği için bu yalnız büyüklük sağlamasıdır.
 
-İstasyon düzeyinde kap verisi açık kaynakta yok: MGM 2015–2016 raporları yalnız harita, 2024–2025 raporları yalnız ülke ortalaması verir. Kahramanmaraş ham günlük kap verisi (Usta 2024, PeerJ 12:e17685, CC BY 4.0) ek dosyalardadır, henüz indirilmedi.
+İstasyon düzeyinde kap verisi açık kaynakta yok: MGM 2015–2016 raporları yalnız harita, 2024–2025 raporları yalnız ülke ortalaması verir.
+
+**4. Kahramanmaraş saha ölçümü (Usta 2024, PeerJ 12:e17685, CC BY 4.0).** KSÜ kampüsü, 37°35′36″K 36°49′20″D, 508 m; Temmuz–Ekim 2020 ve 2021, 246 gün. Yazarın kendi A sınıfı kabıyla günlük Epan ve aynı yerdeki iklim ölçümlerinden FAO-56 PM ETo (Ek 1–2, editör elle indirdi). Veri `datasets/iklim/kahramanmaras_a_kabi_usta2024.csv`, sonuç `kahramanmaras_a_kabi_karsilastirma.json`. MGM'den bağımsız tek günlük kap serisidir.
+
+- AgERA5 ET₀ (sahaya en yakın hücre 37,6 K 36,8 D) sahadaki FAO-56 ETo'dan **%14 düşük**: ortalama 5,12'ye karşı 5,97 mm/gün, sapma −0,85 mm/gün, MAE 1,00, RMSE 1,16, günlük korelasyon 0,93. 2020'de −%12, 2021'de −%16,5; her ay düşük (Temmuz −%12…−%16, Ekim −%5…−%11).
+- İl merkezi hücresi −%24, il ortalaması −%18: Kahramanmaraş'ta il tablosundaki tek hücre sahayı temsil etmiyor.
+- Kap: saha sezon Kp'si (ETo/Epan) 0,62 (2020: 0,60, 2021: 0,64); AgERA5 ET₀/Epan 0,53.
+- Neden çözülmedi. Saha ölçümleri Temmuz–Ekim ortalaması Tmax 32,5 °C, U2 2,2–2,3 m/s, Rs 22 MJ/m²/gün; AgERA5 girdileri günlük olarak bu turda karşılaştırılmadı. Tek nokta, iki sezon: genelleme yapılmaz. TAGEM–DSİ istasyon karşılaştırmasında AgERA5 Güneydoğu'da yüksekti; bu saha onun tersini gösteriyor.

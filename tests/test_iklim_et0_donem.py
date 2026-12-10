@@ -112,3 +112,20 @@ def test_istasyon_karsilastirmasi_tagem_dsi():
     for r in satir:
         hesap = (float(r["agera5_tek_hucre_mm_yil_1985_2014"]) - float(r["rehber_et0_mm_yil"])) / float(r["rehber_et0_mm_yil"]) * 100
         assert abs(hesap - float(r["sapma_tek_hucre_yuzde"])) < 0.1, r["il"]
+
+
+def test_kahramanmaras_a_kabi_saha_verisi():
+    import json
+
+    from app.iklim_et0 import ROOT
+
+    with open(ROOT / "datasets/iklim/kahramanmaras_a_kabi_usta2024.csv", encoding="utf-8") as f:
+        satir = list(csv.DictReader(f))
+    assert len(satir) == 246 and satir[0]["tarih"] == "2020-07-01" and satir[-1]["tarih"] == "2021-10-31"
+    for r in satir:
+        assert abs(float(r["eto_fao56_mm_gun"]) / float(r["epan_mm_gun"]) - float(r["kp"])) < 0.002, r["tarih"]
+    k = json.loads((ROOT / "datasets/iklim/kahramanmaras_a_kabi_karsilastirma.json").read_text(encoding="utf-8"))
+    hepsi = k["sonuc"]["hepsi"]["saha_eto_vs_agera5_hucre"]
+    assert hepsi["n"] == 246 and hepsi["bias"] < 0 and hepsi["r"] > 0.9
+    toplam = sum(float(r["eto_fao56_mm_gun"]) for r in satir) / len(satir)
+    assert abs(toplam - hepsi["ort_ref"]) < 0.01
