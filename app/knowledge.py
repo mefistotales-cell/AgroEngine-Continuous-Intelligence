@@ -27,11 +27,13 @@ KINDS = {
     "recommendation_outcome": ("gap_id", "status"),
     "source_reliability": ("source", "observed"),
     "development": ("title", "region", "themes"),
+    "feed_nutrient": ("title", "feed", "parameter", "value", "unit", "basis"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
-           "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)"}
+           "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)",
+           "feed_nutrient": "yem besin değeri"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
@@ -188,6 +190,42 @@ def from_agtech():
         return []
 
 
+FEED_FILE = Path(__file__).resolve().parents[1] / "datasets" / "hayvancilik" / "yem_besin_degerleri.csv"
+
+
+def from_feed(path=FEED_FILE):
+    """Yem besin değerleri (datasets/hayvancilik/yem_besin_degerleri.csv; makale tablolarından birebir, kaynaklı): her satır
+    ortak hazinede bir 'feed_nutrient' kaydıdır (aday; doğrulanmış sayılmaz). Değer, birim, temel (yaş/KM/OM), ölçüm ya da
+    hesap, enerji sistemi ve lisans aynen taşınır; enerji sistemleri birbirine çevrilmez. Değişmeyen satır yeni sürüm üretmez;
+    dosya okunamazsa bilgi adımı durmaz. Lisansı yeniden yayına izin vermeyen dış tablo değerleri bu dosyada yoktur."""
+    import csv
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error) as e:
+        print(f"::warning::Yem besin değerleri okunamadı: {type(e).__name__}")
+        return []
+    out = []
+    for r in rows:
+        try:
+            title = " | ".join(x for x in (r["yem_adi"], r.get("cesit_islem"), f'{r["parametre"]} ({r["birim"]}, temel {r["temel"]})',
+                                           r.get("enerji_sistemi"), r.get("yer"), r.get("donem"), r.get("sayfa_tablo")) if x)
+            payload = {"title": title, "feed": r["yem_adi"], "feed_class": r.get("yem_sinifi"), "variety": r.get("cesit_islem") or None,
+                       "parameter": r["parametre"], "value": r["ortalama"], "unit": r["birim"], "basis": r["temel"],
+                       "sd": r.get("std") or None, "se": r.get("standart_hata") or None, "min": r.get("min") or None,
+                       "max": r.get("maks") or None, "n": r.get("n") or None, "measurement": r.get("olcum_turu"),
+                       "method": r.get("yontem") or None, "energy_system": r.get("enerji_sistemi") or None,
+                       "animal": r.get("hayvan_baglami") or None, "country": r.get("ulke") or None, "region": r.get("il") or r.get("yer"),
+                       "period": r.get("donem"), "citation": r.get("kaynak_kunye"), "doi": r.get("doi") or None,
+                       "page_table": r.get("sayfa_tablo"), "license": r.get("lisans"), "basis_note": r.get("temel_notu") or None,
+                       "subjects": ["yem"], "record_id": r["kayit_id"]}
+            sources = [r["url"]] + ([f'https://doi.org/{r["doi"]}'] if r.get("doi") else [])
+            out.append(entry("feed_nutrient", r["kayit_id"], payload, sources, origin="curated"))
+        except (KeyError, ValueError, TypeError):
+            continue  # tek bozuk satır ötekileri durdurmaz
+    return out
+
+
 def from_feedback(doc):
     """Taslak issue'larındaki editör kararları (app.comparison.editor_feedback çıktısı)."""
     if not doc:
@@ -275,7 +313,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
         + from_feedback(load("editor-feedback.json")) + from_citations(load("science-citations.json")) \
-        + from_agtech()
+        + from_agtech() + from_feed()
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))

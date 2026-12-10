@@ -277,6 +277,13 @@ def measure(db, today=None, archive=None):
     m["duplicate_rate_eski_yontem"] = round(100 * dup_count / dup_total, 2) if dup_total else 0.0
     m["duplicate_detail"] = {k: ks_dup[k] for k in ("satır", "tekil", "mükerrer", "çelişkili_anahtar", "çelişkiler", "tablo_bazında")}
     m["livestock_records"] = ks_dup["hayvancılık_kaydı"]
+    # Yem besin değeri (makale tablolarından birebir; aday, doğrulanmış sayılmaz): kayıt, çeşit ve kaynak sayısı ayrı.
+    m["feed_nutrient_records"], m["feed_items"], m["feed_sources"] = 0, 0, 0
+    if "knowledge_entries" in names:
+        feed = db.execute("SELECT count(DISTINCT key), count(DISTINCT json_extract_string(payload, '$.feed')), "
+                          "count(DISTINCT json_extract_string(payload, '$.citation')) FROM knowledge_entries "
+                          "WHERE kind = 'feed_nutrient'").fetchone()
+        m["feed_nutrient_records"], m["feed_items"], m["feed_sources"] = (int(x or 0) for x in feed)
     m["verified_records"] = len(unique_verified)
     _factory(db, names, m, today, archive)
     return {"status_counts": status, "by_table": by_table, "metrics": m}
@@ -449,6 +456,8 @@ def _kayit_lines(m):
     out.append(f"Eksik künye (sayılmaz): bilimsel yayın {m.get('scientific_publications_eksik_kunye', 0)}, teknoloji "
                f"{m.get('technology_records_eksik_kunye', 0)}; nedenler {m.get('eksik_kunye_nedenleri')}")
     out.append(f"Hayvancılık kaydı (tekil anahtar): {m.get('livestock_records', 0)}")
+    out.append(f"Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): {m.get('feed_nutrient_records', 0)} "
+               f"({m.get('feed_items', 0)} yem, {m.get('feed_sources', 0)} kaynak)")
     return out
 
 
