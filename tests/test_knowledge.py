@@ -114,3 +114,22 @@ def test_crossref_authors_complete_research_citation():
     assert kunye_durumu("research", full["payload"], full["sources"]) == (True, [])
     assert bare["payload"]["authors"] == []
     assert kunye_durumu("research", bare["payload"], bare["sources"]) == (False, ["atıf"])
+
+
+def test_agtech_cards_reach_shared_archive_once_and_never_block(tmp_path, monkeypatch):
+    """Teknoloji pilot kartları bilgi adımıyla hazineye girer, tam künyedir; tekrar çalışmada yeni sürüm yok; kart hatası adımı durdurmaz."""
+    pytest.importorskip("duckdb")
+    import duckdb
+    from app import knowledge as kn
+    from app.kayit import kunye_sayimi
+    out = tmp_path / "out"
+    out.mkdir()
+    db = tmp_path / "research.duckdb"
+    first = kn.run(out, db, curated=None, reviewed=None, day="2026-12-10")
+    assert first["by_kind"]["teknoloji"]["subjects"] == 20
+    with duckdb.connect(str(db), read_only=True) as c:
+        assert kunye_sayimi(c)["technology"] == {"sayılan": 20, "eksik künye": 0, "eksik nedenleri": {}}
+    assert kn.run(out, db, curated=None, reviewed=None, day="2026-12-11")["added_versions"] == 0
+    import app.agtech
+    monkeypatch.setattr(app.agtech, "cards", lambda: (_ for _ in ()).throw(ValueError("bozuk veri")))
+    assert kn.from_agtech() == []
