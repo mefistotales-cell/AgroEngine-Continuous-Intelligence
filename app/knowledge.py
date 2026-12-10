@@ -179,6 +179,25 @@ def from_citations(doc):
     return out
 
 
+def revision(payload):
+    """Bir kaydın üzerine kurulan yeni sürümün sırası: öncekinin `revision` değeri + 1 (yoksa 1).
+
+    `recorded` gün tutar; aynı gün yazılan iki sürümden en sonuncusu bu sayaçla seçilir (ORDER BY recorded DESC,
+    revision DESC NULLS LAST, digest). Sayacı olmayan eski kayıtlarda seçim değişmez."""
+    try:
+        return int((payload or {}).get("revision") or 0) + 1
+    except (TypeError, ValueError):
+        return 1
+
+
+def merge_science(citations, fulltext):
+    """Künye/erişim (science-citations.json) ile tam metin incelemesi (science-fulltext.json) aynı çalışmada aynı anahtarı
+    taşırsa tek sürüm yazılır: inceleme sürümü künye sürümünün üzerine kurulduğu için o kalır."""
+    merged = {e["key"]: e for e in (citations or {}).get("entries", []) if isinstance(e, dict) and "key" in e}
+    merged.update({e["key"]: e for e in (fulltext or {}).get("entries", []) if isinstance(e, dict) and "key" in e})
+    return {"entries": list(merged.values())}
+
+
 def from_agtech():
     """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız): her çalışmada hazineye; değişmeyen kart
     yeni sürüm üretmez (INSERT OR IGNORE). Kart üretilemezse bilgi adımı durmaz, teknoloji kaydı bu çalışmada eklenmez."""
@@ -273,7 +292,7 @@ def latest(db_path, kinds=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         rows = db.execute("SELECT kind, key, payload, sources, origin, recorded, "
-                          "row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, digest) AS rn "
+                          "row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) AS rn "
                           "FROM knowledge_entries").fetchall()
     out = [{"kind": k, "key": key, "payload": json.loads(p), "sources": json.loads(s), "origin": o, "recorded": str(r)}
            for k, key, p, s, o, r, rn in rows if rn == 1]
@@ -312,7 +331,8 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     entries = (from_intake(intake, comparison) if intake else []) \
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
-        + from_feedback(load("editor-feedback.json")) + from_citations(load("science-citations.json")) \
+        + from_feedback(load("editor-feedback.json")) \
+        + from_citations(merge_science(load("science-citations.json"), load("science-fulltext.json"))) \
         + from_agtech() + from_feed()
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))

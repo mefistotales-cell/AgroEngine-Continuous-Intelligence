@@ -134,7 +134,7 @@ def _knowledge_key(kind, key, p, src, origin):
 def _knowledge_rows(db):
     for kind, key, payload, sources, origin in db.execute(
             "SELECT kind, key, payload, sources, origin FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
-            "ORDER BY recorded DESC, digest) rn FROM knowledge_entries) WHERE rn = 1 ORDER BY kind, key").fetchall():
+            "ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) WHERE rn = 1 ORDER BY kind, key").fetchall():
         if kind in NOT_RECORD_KINDS or origin == "system":
             continue
         k, urun = _knowledge_key(kind, key, _load(payload, {}), _load(sources, []), origin)
@@ -230,7 +230,7 @@ def kunye_sayimi(db, names=None):
         return out
     seen = set()
     for kind, key, payload, sources, origin in db.execute(
-            "SELECT kind, key, payload, sources, origin FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, "
+            "SELECT kind, key, payload, sources, origin FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, "
             "digest) rn FROM knowledge_entries) WHERE rn = 1 AND kind IN ('research', 'technology') ORDER BY kind, key").fetchall():
         p, src = _load(payload, {}), _load(sources, [])
         k = (kind, *_knowledge_key(kind, key, p, src, origin)[0])
