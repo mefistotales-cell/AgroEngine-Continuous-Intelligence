@@ -1,5 +1,10 @@
 {
-  "note": "Bilimsel tam metin kanıt katmanı (app/comparison/science_fulltext.py). Yalnız OpenAlex'te CC lisanslı (işlenebilir) yayınların PDF'i, izinli alan adlarından ve robots.txt izin veriyorsa indirilir. Ham PDF yalnız yerel önbellekte kalır; depoya ve data dalına girmez. Hazineye yalnız yapı, kısa kaynak alıntısı (özgün dilde) ve sayfa/tablo yeri yazılır. Çıkarım kural tabanlıdır; yapay zekâ çağrılmaz.",
+  "note": "Bilimsel tam metin kanıt katmanı (app/comparison/science_fulltext.py). Yalnız OpenAlex'te CC lisanslı (işlenebilir) yayınlar. Kanal sırası: (1) Europe PMC açık erişim alt kümesi, JATS XML (resmî bilimsel veri kanalı; robots.txt ve Crawl-Delay'e uyulur); (2) izinli alan adındaki yayıncı PDF'i (robots.txt izin veriyorsa; Docling). Ham PDF/XML depoya ve data dalına girmez. Hazineye yalnız yapı, kısa kaynak alıntısı (özgün dilde) ve sayfa/bölüm/tablo yeri yazılır. Çıkarım kural tabanlıdır; yapay zekâ çağrılmaz.",
+  "europe_pmc": {
+    "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+    "delay_seconds": 10,
+    "batch": 45
+  },
   "allowed_hosts": [
     "www.mdpi.com",
     "onlinelibrary.wiley.com",
@@ -9,19 +14,89 @@
     "journals.plos.org"
   ],
   "max_pdf_bytes": 30000000,
-  "per_run": 5,
+  "per_run": 10,
   "max_pages": 60,
   "quote_chars": 300,
   "per_category": 5,
   "sections": {
-    "abstract": ["abstract", "summary", "özet", "resumo", "resumen"],
-    "introduction": ["introduction", "background", "giriş", "introdução", "introducción"],
-    "methods": ["method", "methods", "materials and methods", "material and methods", "methodology", "experimental design", "experimental", "study area", "data and methods", "yöntem", "materyal ve yöntem", "material e métodos", "materiales y métodos"],
-    "results": ["results", "results and discussion", "findings", "bulgular", "resultados"],
-    "discussion": ["discussion", "tartışma", "discussão", "discusión"],
-    "conclusion": ["conclusion", "conclusions", "concluding remarks", "sonuç", "sonuçlar", "conclusões", "conclusiones"],
-    "limitations": ["limitations", "limitations of the study", "study limitations", "sınırlılıklar"],
-    "references": ["references", "literature cited", "bibliography", "kaynaklar", "referências", "referencias", "acknowledgements", "acknowledgments", "funding", "conflicts of interest", "author contributions", "data availability statement"]
+    "abstract": [
+      "abstract",
+      "summary",
+      "özet",
+      "resumo",
+      "resumen"
+    ],
+    "introduction": [
+      "introduction",
+      "background",
+      "giriş",
+      "introdução",
+      "introducción"
+    ],
+    "methods": [
+      "method",
+      "methods",
+      "materials and methods",
+      "material and methods",
+      "methodology",
+      "experimental design",
+      "experimental",
+      "study area",
+      "data and methods",
+      "yöntem",
+      "materyal ve yöntem",
+      "material e métodos",
+      "materiales y métodos"
+    ],
+    "results": [
+      "results",
+      "results and discussion",
+      "findings",
+      "bulgular",
+      "resultados"
+    ],
+    "discussion": [
+      "discussion",
+      "tartışma",
+      "discussão",
+      "discusión"
+    ],
+    "conclusion": [
+      "conclusion",
+      "conclusions",
+      "concluding remarks",
+      "sonuç",
+      "sonuçlar",
+      "conclusões",
+      "conclusiones"
+    ],
+    "limitations": [
+      "limitations",
+      "limitations of the study",
+      "study limitations",
+      "sınırlılıklar"
+    ],
+    "references": [
+      "references",
+      "literature cited",
+      "bibliography",
+      "kaynaklar",
+      "referências",
+      "referencias",
+      "acknowledgements",
+      "acknowledgments",
+      "funding",
+      "conflicts of interest",
+      "author contributions",
+      "data availability statement",
+      "availability of data and materials",
+      "declarations",
+      "declaration",
+      "declaration of competing interest",
+      "supplementary materials",
+      "authors’ contributions",
+      "author contributions statement"
+    ]
   },
   "designs": {
     "tesadüf blokları": "randomi[sz]ed (complete )?blocks?|RCBD",

@@ -12,8 +12,8 @@ Modül: `app/comparison/science_fulltext.py` · Yapılandırma: `config/bilim_ta
 | Adım | Ne yapılır | Nerede |
 |---|---|---|
 | 1. OpenAlex ve Crossref | DOI, yazar, geri çekme ve lisans doğrulaması | `science.py` (`complete_citations`, `fulltext_access`) |
-| 2. PDF erişimi | Yalnız CC lisanslı (`fulltext.processable`) ve geri çekilmemiş yayın; izinli alan adı, HTTPS, robots.txt, boyut sınırı, `%PDF` imzası, SHA-256 | `download` (`robots_gate`, `source_files.fetch`) |
-| 3. Docling | Metin, başlık, tablo, sayfa yapısı (OCR kapalı) | `convert`, `blocks_from_docling` (`pdf_tables.converter`) |
+| 2. Tam metin erişimi | Yalnız CC lisanslı (`fulltext.processable`) ve geri çekilmemiş yayın. **Önce resmî kanal:** Europe PMC açık erişim alt kümesi, JATS XML (REST API; robots.txt ve 10 sn Crawl-Delay). **Yedek:** izinli alan adındaki yayıncı PDF'i (HTTPS, robots.txt, boyut, `%PDF`, SHA-256) | `epmc_lookup`, `jats_fetch`, `Polite`; `download` (`robots_gate`, `source_files.fetch`) |
+| 3. Yapı | JATS: `sec`/`sec-type`, `abstract`, `table-wrap` etiketleri (defusedxml); konum bölüm/tablo kimliği. PDF: Docling ile metin, başlık, tablo, sayfa (OCR kapalı) | `blocks_from_jats`; `convert`, `blocks_from_docling` |
 | 4. Bilimsel ayrıştırma | Bölümler; tasarım, örneklem, kontrol grubu, deney koşulları, istatistik yöntemi; sayısal sonuç cümleleri; sınırlılıklar | `analyse` (kural tabanlı) |
 | 5. Kanıt doğrulama | Sonuç cümlesindeki sayılar belgenin tablolarında aranır: tablo, sayfa, satır, sütun | `table_matches` |
 | 6. Ortak bilgi hazinesi | `science-fulltext.json` → `knowledge` aynı anahtarın yeni sürümü | `run`, `knowledge.merge_science` |
@@ -33,8 +33,8 @@ Yalnız başlığı ya da DOI'si bulunan yayın tam metni incelenmiş sayılmaz.
 
 ## Kayıt (`evidence` alanı)
 
-`status` (`incelendi` | `erişilemedi`), `reason`, `pdf_url`, `pdf_sha256`, `bytes`, `pages`, `license`, `reuse`, `checked`,
-`method` (Docling sürümü + "kural tabanlı ayrıştırma (yapay zekâ yok)"), `sections_found`, `abstract`,
+`status` (`incelendi` | `erişilemedi`), `reason`, `channel`, `source_url`, `pmcid`, `channel_license`, `pdf_url`, `sha256`, `bytes`, `pages` (JATS: boş), `license`, `reuse`, `checked`,
+`method` (Europe PMC JATS XML ya da Docling sürümü + "kural tabanlı ayrıştırma (yapay zekâ yok)"), `sections_found`, `abstract`,
 `methods` {`section_found`, `design`, `sample`, `control`, `conditions`, `statistics`}, `results` [{`text`, `page`, `section`,
 `numbers`, `table_match`, `match`}], `limitations`, `tables`, `level`, `level_reason`, `b4_candidate`.
 
@@ -46,6 +46,9 @@ yalnız eşleşen değerin tablo, sayfa, satır ve sütun yeri yazılır.
 
 - Yalnız OpenAlex'in CC lisansı bildirdiği açık erişimli yayınlar işlenir. ND lisanslılar analiz edilir; kısa alıntı özgün
   hâliyle kalır, çeviri ve türev yayımlanmaz. Lisanssız ya da yayıncıya özgü açık metinler işlenmez.
+- Europe PMC, açık erişim tam metinlerin metin madenciliği için sunulduğu resmî kanaldır; JATS XML'de bölümler, özet ve
+  tablolar etiketlidir (PDF'ten daha güvenilir yapı, model ve GPU gerekmez). Kayıtta `channel`, `pmcid`, `source_url`,
+  `channel_license` yazılır. Europe PMC sorgulanamazsa PDF'i olmayan kayıt o çalışmada sürümlenmez (yanlış "kanal yok" yazılmaz).
 - Ham PDF yalnız yerel önbellekte (`--cache`, ör. `data/tam_metin_pdf/`, gitignore'da) kalır; depoya ve `data` dalına girmez.
 - Erişim engeli aşılmaz: robots.txt izin vermiyorsa, yayıncı reddediyorsa (ör. HTTP 403) ya da PDF yerine engel/giriş sayfası
   dönüyorsa kayıt `erişilemedi` ve nedeniyle sürümlenir; 30 gün sonra bir kez daha denenir.

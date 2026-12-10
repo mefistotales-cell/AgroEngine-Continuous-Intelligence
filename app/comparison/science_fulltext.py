@@ -4,11 +4,14 @@
   1. OpenAlex ve Crossref  `science.py` künyeyi (DOI, yazar, geri çekme) ve lisansı doğrular; burada yalnız en son sürümünde
                            `fulltext.processable` olan (CC lisanslı), geri çekilmemiş ve henüz `evidence` alanı olmayan
                            bilim kayıtları seçilir.
-  2. PDF erişimi           Yalnız `config/bilim_tam_metin.json` içindeki izinli alan adlarından, HTTPS ile ve robots.txt
-                           izin veriyorsa indirilir (`robots_gate`); boyut sınırı, `%PDF` imzası ve SHA-256 denetlenir
-                           (`source_files.fetch`). Ham PDF yalnız yerel önbellekte kalır; depoya ve data dalına girmez.
-                           Yayıncı PDF yerine HTML (engel/giriş sayfası) döndürürse erişim engeli olarak kaydedilir; aşılmaz.
-  3. Docling               Metin, başlık, tablo ve sayfa yapısı (`pdf_tables.converter`, OCR kapalı).
+  2. Tam metin erişimi     Önce resmî bilimsel veri kanalı: Europe PMC açık erişim alt kümesindeki (CC lisanslı) yayının
+                           JATS XML tam metni (REST API; robots.txt ve Crawl-Delay'e uyulur). Yoksa izinli alan adındaki
+                           yayıncı PDF'i (HTTPS, robots.txt, boyut sınırı, `%PDF` imzası, SHA-256; `source_files.fetch`).
+                           İkisi de yoksa "resmî açık tam metin kanalı yok" diye sürümlenir. Ham PDF/XML yalnız yerel
+                           önbellekte ya da bellekte kalır; depoya ve data dalına girmez. Yayıncı reddederse ya da PDF
+                           yerine HTML (engel/giriş sayfası) döndürürse erişim engeli olarak kaydedilir; aşılmaz.
+  3. Yapı                  JATS: bölüm (`sec`, `sec-type`), özet (`abstract`), tablo (`table-wrap`) etiketlerinden; konum
+                           bölüm/tablo kimliğidir. PDF: Docling ile metin, başlık, tablo ve sayfa (`pdf_tables.converter`).
   4. Bilimsel ayrıştırma   Kural tabanlı: bölümler (özet, yöntem, sonuç, tartışma, sonuç, sınırlılık), deney tasarımı,
                            örneklem, kontrol grubu, deney koşulları, istatistik yöntemi, sayısal sonuç cümleleri,
                            sınırlılıklar. Her öğe özgün dilde kısa alıntı + sayfa + bölümdür; çeviri ya da yorum eklenmez.
@@ -32,6 +35,7 @@ import re
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -87,8 +91,9 @@ def _days_since(day, today):
 # --- 1. Aday seçimi (künye ve lisans science.py'de doğrulanmıştır) -------------------------------------------------
 
 def candidates(archive, cfg, limit=None, today=None):
-    """Hazinede en son sürümü işlenebilir tam metinli, geri çekilmemiş, izinli alan adında PDF'i olan ve henüz incelenmemiş
-    bilim kayıtları → [(anahtar, yük, kaynaklar)]. Ayrıca izinli alan adı dışında kalanların sayısı döner."""
+    """Hazinede en son sürümü işlenebilir (CC lisanslı) tam metinli, geri çekilmemiş, DOI'li ve henüz incelenmemiş bilim
+    kayıtları → ([(anahtar, yük, kaynaklar)], PDF'i izinli alan adı dışında olanların sayısı). Kanal (Europe PMC ya da PDF)
+    çalışma sırasında seçilir."""
     if not archive or not Path(archive).exists():
         return [], 0
     import duckdb
@@ -107,16 +112,147 @@ def candidates(archive, cfg, limit=None, today=None):
         ev = p.get("evidence") or {}
         if ev and not (ev.get("status") == "erişilemedi" and _days_since(ev.get("checked"), today) >= RETRY_DAYS):
             continue  # incelenmiş ya da yakın zamanda erişilemeyen kayıt; engel 30 gün sonra bir kez daha denenir
-        if not ft.get("processable") or ft.get("retracted") or not ft.get("pdf_url"):
+        if not ft.get("processable") or ft.get("retracted") or not p.get("doi"):
             continue
-        if (urlsplit(ft["pdf_url"]).hostname or "") not in cfg["allowed_hosts"]:
+        if not pdf_allowed(ft.get("pdf_url"), cfg):
             other_host += 1
-            continue
         out.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
     return (out[:limit] if limit else out), other_host
 
 
-# --- 2. PDF erişimi -------------------------------------------------------------------------------------------------
+def pdf_allowed(url, cfg):
+    return bool(url) and str(url).startswith("https://") and (urlsplit(url).hostname or "") in cfg["allowed_hosts"]
+
+
+# --- 2a. Resmî kanal: Europe PMC açık erişim tam metni (JATS XML) -----------------------------------------------------
+
+class Polite:
+    """Aynı sunucuya ardışık istekler arasında en az `delay` saniye (robots.txt Crawl-Delay)."""
+
+    def __init__(self, get, delay, sleep=None, clock=time.monotonic):
+        self.get, self.delay, self.sleep, self.clock, self.last = get, delay, sleep, clock, None
+
+    def __call__(self, url):
+        if self.last is not None:
+            wait = self.delay - (self.clock() - self.last)
+            if wait > 0:
+                (self.sleep or time.sleep)(wait)
+        try:
+            return self.get(url)
+        finally:
+            self.last = self.clock()
+
+
+def epmc_lookup(dois, cfg, get):
+    """DOI → Europe PMC kaydı (core). Toplu sorgu; bulunamayan DOI dönüşte yoktur."""
+    e, out = cfg["europe_pmc"], {}
+    for i in range(0, len(dois), e["batch"]):
+        q = " OR ".join(f'DOI:"{d}"' for d in dois[i:i + e["batch"]])
+        url = e["base"] + "/search?" + urllib.parse.urlencode({"query": q, "resultType": "core", "format": "json",
+                                                               "pageSize": "100"})
+        for x in json.loads(get(url)).get("resultList", {}).get("result", []):
+            if x.get("doi"):
+                out[x["doi"].lower()] = x
+    return out
+
+
+def epmc_open(rec):
+    """Europe PMC açık erişim alt kümesinde, CC lisanslı ve PMC tam metni olan kayıt mı?"""
+    lic = str((rec or {}).get("license") or "").lower()
+    return bool(rec) and rec.get("isOpenAccess") == "Y" and rec.get("inPMC") == "Y" and bool(rec.get("pmcid")) \
+        and lic.startswith("cc")
+
+
+def jats_fetch(pmcid, cfg, get):
+    """→ (adres, XML baytı). XML yerine sayfa dönerse ValueError (geçici sayılır; kayıt sürümlenmez)."""
+    url = f"{cfg['europe_pmc']['base']}/{pmcid}/fullTextXML"
+    data = get(url)
+    head = (data or b"")[:200].lstrip()
+    if not head.startswith((b"<?xml", b"<article")):
+        raise ValueError("Europe PMC XML yerine sayfa döndürdü")
+    return url, data
+
+
+JATS_SKIP = {"ref-list", "ack", "fn-group", "glossary", "app-group", "app", "associated-data", "notes", "supplementary-material"}
+NOT_TEXT = {"table-wrap", "fig", "disp-formula", "table", "supplementary-material"}
+
+
+def _jtext(el):
+    """Öğenin metni (tablo, şekil ve formül içerikleri hariç), boşluklar sadeleştirilmiş."""
+    parts = [el.text or ""]
+
+    def walk(e):
+        if e.tag not in NOT_TEXT:
+            parts.append(e.text or "")
+            for c in e:
+                walk(c)
+        parts.append(e.tail or "")
+    for c in el:
+        walk(c)
+    return " ".join("".join(parts).split())
+
+
+def _sec_heading(stype, title):
+    t = stype.lower()
+    if "method" in t or "material" in t:
+        return "Methods"
+    for key, name in (("result", "Results"), ("discussion", "Discussion"), ("conclusion", "Conclusions"),
+                      ("intro", "Introduction")):
+        if t.startswith(key):
+            return name
+    return title
+
+
+def blocks_from_jats(xml_bytes):
+    """JATS XML → (bloklar, tablolar); bloklarla aynı yapı. Konum: sayfa yerine bölüm ya da tablo kimliği (`anchor`).
+    Güvenli ayrıştırıcı (defusedxml): dış varlık ve varlık genişletme saldırıları reddedilir."""
+    from defusedxml import ElementTree as ET
+    root = ET.fromstring(xml_bytes)
+    blocks, tables = [], []
+    for ab in root.iter("abstract"):
+        if ab.get("abstract-type") in ("graphical", "teaser", "toc"):
+            continue
+        blocks.append({"kind": "heading", "text": "Abstract", "page": None, "anchor": "abstract"})
+        for para in ab.iter("p"):
+            text = _jtext(para)
+            if text:
+                blocks.append({"kind": "text", "text": text, "page": None, "anchor": "abstract"})
+        break
+
+    def sec(e):
+        stype = e.get("sec-type") or ""
+        title = " ".join((e.findtext("title") or "").split())
+        if stype in JATS_SKIP:
+            return
+        anchor = e.get("id") or title
+        heading = _sec_heading(stype, title)
+        if heading:
+            blocks.append({"kind": "heading", "text": heading, "page": None, "anchor": anchor})
+        for c in e:
+            if c.tag == "sec":
+                sec(c)
+            elif c.tag in ("p", "list"):
+                for para in ([c] if c.tag == "p" else c.iter("p")):
+                    text = _jtext(para)
+                    if text:
+                        blocks.append({"kind": "text", "text": text, "page": None, "anchor": anchor})
+    body = root.find("body")
+    for c in (body if body is not None else []):
+        if c.tag == "sec":
+            sec(c)
+        elif c.tag == "p":
+            text = _jtext(c)
+            if text:
+                blocks.append({"kind": "text", "text": text, "page": None, "anchor": "body"})
+    for tw in root.iter("table-wrap"):
+        rows = [[" ".join("".join(cell.itertext()).split()) for cell in tr if cell.tag in ("td", "th")] for tr in tw.iter("tr")]
+        if rows:
+            tables.append({"index": len(tables) + 1, "page": None, "label": " ".join((tw.findtext("label") or "").split()),
+                           "anchor": tw.get("id") or "", "rows": rows})
+    return blocks, tables
+
+
+# --- 2b. Yedek kanal: yayıncı PDF'i ----------------------------------------------------------------------------------
 
 def _http_get(url, timeout=60, max_bytes=None):
     from app import tls
@@ -224,6 +360,14 @@ def quote(text, n):
     return text if len(text) <= n else text[:n - 1].rstrip() + "…"
 
 
+def where(b):
+    """Kaynaktaki yer: PDF'te sayfa, JATS'te bölüm kimliği."""
+    out = {"page": b.get("page"), "section": b["section"]}
+    if b.get("anchor"):
+        out["anchor"] = b["anchor"]
+    return out
+
+
 def _hits(units, pattern, cfg, label=None, own=True):
     """own=True: atıflı cümleler atlanır (başka çalışmanın tasarımı, örneklemi ya da kontrolü bu makaleninki değildir)."""
     out, seen = [], set()
@@ -233,7 +377,7 @@ def _hits(units, pattern, cfg, label=None, own=True):
         m = pattern.search(s)
         if m and s not in seen:
             seen.add(s)
-            item = {"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"]}
+            item = {"text": quote(s, cfg["quote_chars"]), **where(b)}
             if label:
                 item["label"] = label
             out.append(item)
@@ -270,7 +414,10 @@ def table_matches(nums, tables, most=3):
         for t in tables:
             hit = next(((r, c) for r, row in enumerate(t["rows"]) for c, cell in enumerate(row) if pat.search(str(cell))), None)
             if hit:
-                found.append({"value": n, "table": t["index"], "page": t["page"], "row": hit[0], "col": hit[1]})
+                loc = {"value": n, "table": t["index"], "page": t["page"], "row": hit[0], "col": hit[1]}
+                if t.get("label") or t.get("anchor"):
+                    loc.update(label=t.get("label", ""), anchor=t.get("anchor", ""))
+                found.append(loc)
                 break
         if len(found) >= most:
             break
@@ -299,16 +446,16 @@ def analyse(blocks, tables, cfg):
         if not nums or not EFFECT.search(s):
             continue
         tm = table_matches(nums, tables)
-        results.append({"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"], "numbers": nums[:6],
+        results.append({"text": quote(s, cfg["quote_chars"]), **where(b), "numbers": nums[:6],
                         "table_match": tm, "match": "tabloyla eşleşti" if tm else "yalnız metinde"})
     results.sort(key=lambda r: (not r["table_match"], r["section"] != "results"))
     results = results[:cfg["per_category"] * 2]
     lim = units({"limitations"})
-    limitations = ([{"text": quote(s, cfg["quote_chars"]), "page": b["page"], "section": b["section"]} for s, b in lim]
+    limitations = ([{"text": quote(s, cfg["quote_chars"]), **where(b)} for s, b in lim]
                    [:cfg["per_category"]] or _hits(units({"discussion", "conclusion"}), LIMIT, cfg, own=False))
     ev = {
         "sections_found": found,
-        "abstract": ({"text": quote(abstract[0]["text"], cfg["quote_chars"]), "page": abstract[0]["page"]} if abstract else None),
+        "abstract": ({"text": quote(abstract[0]["text"], cfg["quote_chars"]), **where(abstract[0])} if abstract else None),
         "methods": {"section_found": has_methods, "design": design, "sample": _hits(m_src, SAMPLE, cfg),
                     "control": _hits(m_src, CONTROL, cfg), "conditions": _hits(m_src, CONDITION, cfg),
                     "statistics": _hits(m_src, STATS, cfg)},
@@ -344,57 +491,110 @@ def raise_level(old, new):
 
 # --- 6. Hazineye yeni sürüm -----------------------------------------------------------------------------------------
 
+JATS_METHOD = "Europe PMC JATS XML + kural tabanlı ayrıştırma (yapay zekâ yok)"
+CHANNEL_JATS, CHANNEL_PDF = "Europe PMC açık erişim (JATS XML)", "yayıncı PDF'i (Docling)"
+NO_CHANNEL = ("resmî açık tam metin kanalı yok: Europe PMC açık erişim alt kümesinde değil, PDF adresi izinli yayıncılarda değil")
+
+
+def _pdf_method():
+    import importlib.metadata as md
+    try:
+        return f"Docling {md.version('docling')} + kural tabanlı ayrıştırma (yapay zekâ yok)"
+    except md.PackageNotFoundError:
+        return METHOD
+
+
 def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None, opener=None, extract=None, pause=2.0,
-        today=None):
+        today=None, epmc_get=None):
     """Seçilen kayıtları işler ve `science-fulltext.json` yazar (knowledge aynı anahtarın yeni sürümü olarak saklar).
-    extract(pdf_bytes, cfg) → (bloklar, tablolar) testler içindir; verilmezse Docling kullanılır."""
+
+    Kanal sırası: Europe PMC açık erişim JATS XML → izinli yayıncı PDF'i → yok. fetch: robots.txt okuyucu; opener: PDF
+    indirici (source_files); epmc_get(url) → bayt: Europe PMC isteği; extract(pdf_bytes, cfg) → (bloklar, tablolar):
+    PDF ayrıştırıcı. Hepsi testler içindir; verilmezse gerçek ağ ve Docling kullanılır."""
     cfg = config(cfg_path)
     today = today or time.strftime("%Y-%m-%d", time.gmtime())
     todo, other_host = candidates(archive, cfg, today=today)
     limit = limit or cfg["per_run"]
-    out = {"entries": [], "selected": min(limit, len(todo)), "waiting": max(0, len(todo) - limit), "other_host": other_host,
-           "processed": 0, "blocked": 0, "failed": 0, "levels": {}, "b4_candidates": 0, "table_matched_results": 0,
-           "errors": [], "method": METHOD, "publish_enabled": False}
-    if extract is None:
-        import importlib.metadata as md
+    chosen = todo[:limit]
+    out = {"entries": [], "selected": len(chosen), "waiting": max(0, len(todo) - limit), "pdf_other_host": other_host,
+           "channels": {}, "processed": 0, "blocked": 0, "failed": 0, "levels": {}, "b4_candidates": 0,
+           "table_matched_results": 0, "epmc_error": "", "errors": [], "publish_enabled": False}
+    robots = fetch or (lambda u: _http_get(u, timeout=30, max_bytes=500_000))
+    epmc = Polite(epmc_get or (lambda u: _http_get(u, timeout=60, max_bytes=cfg["max_pdf_bytes"])),
+                  cfg["europe_pmc"]["delay_seconds"])
+    records = {}
+    if chosen:
         try:
-            out["method"] = f"Docling {md.version('docling')} + kural tabanlı ayrıştırma (yapay zekâ yok)"
-        except md.PackageNotFoundError:
-            pass
-        extract = lambda data, c: blocks_from_docling(convert(data, c))
-    for i, (key, p, sources) in enumerate(todo[:limit]):
-        if i and pause:
-            time.sleep(pause)
+            if not robots_gate.allowed(cfg["europe_pmc"]["base"] + "/search", AGENT, robots):
+                raise PermissionError("Europe PMC robots.txt izin vermiyor")
+            records = epmc_lookup(sorted({p["doi"].lower() for _, p, _ in chosen}), cfg, epmc)
+        except Exception as e:  # kanal sorulamadı: PDF'i olmayan kayıt bu çalışmada sürümlenmez (yanlış "kanal yok" yazılmaz)
+            records = None
+            out["epmc_error"] = f"{type(e).__name__}: {str(e)[:160]}"
+    pdf_extract = extract or (lambda data, c: blocks_from_docling(convert(data, c)))
+    pdf_seen = 0
+    for key, p, sources in chosen:
         ft = p["fulltext"]
-        got = download(ft["pdf_url"], cfg, fetch=fetch, opener=opener, cache_dir=cache_dir)
-        base = {"pdf_url": ft["pdf_url"], "license": ft.get("license", ""), "reuse": ft.get("reuse", ""), "checked": today,
-                "method": out["method"], "quotes": "özgün dilde, değiştirilmeden; çeviri ve yorum ayrı tutulur"}
-        if not got["ok"]:
-            out["blocked"] += 1
-            out["errors"].append(f"{p.get('doi')}: {got['reason']}")
-            evidence = {**base, "status": "erişilemedi", "reason": got["reason"]}
-            lvl = p.get("science_level", "B0")
-        else:
+        rec = (records or {}).get(p["doi"].lower())
+        base = {"pdf_url": ft.get("pdf_url", ""), "license": ft.get("license", ""), "reuse": ft.get("reuse", ""),
+                "checked": today, "quotes": "özgün dilde, değiştirilmeden; çeviri ve yorum ayrı tutulur"}
+        got, channel, extra = None, None, {}
+        if epmc_open(rec):
             try:
-                blocks, tables = extract(got["data"], cfg)
-                ev = analyse(blocks, tables, cfg)
-            except Exception as e:  # tek bozuk PDF ötekileri durdurmaz; kayıt sürümlenmez, sonraki çalışmada yeniden denenir
-                out["failed"] += 1
-                out["errors"].append(f"{p.get('doi')}: ayrıştırılamadı ({type(e).__name__}: {str(e)[:120]})")
+                url, data = jats_fetch(rec["pmcid"], cfg, epmc)
+                got = {"data": data, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+                channel, parse = CHANNEL_JATS, (lambda data, c: blocks_from_jats(data))
+                extra = {"pmcid": rec["pmcid"], "source_url": url, "channel_license": rec.get("license", ""),
+                         "method": JATS_METHOD}
+            except Exception as e:  # geçici: PDF kanalı varsa denenir, yoksa sonraki çalışmaya kalır
+                out["errors"].append(f"{p['doi']}: Europe PMC tam metni alınamadı ({type(e).__name__})")
+        if got is None and pdf_allowed(ft.get("pdf_url"), cfg):
+            if pdf_seen and pause:
+                time.sleep(pause)
+            pdf_seen += 1
+            dl = download(ft["pdf_url"], cfg, fetch=robots, opener=opener, cache_dir=cache_dir)
+            if dl["ok"]:
+                got, channel, parse = dl, CHANNEL_PDF, pdf_extract
+                extra = {"source_url": ft["pdf_url"], "method": _pdf_method() if extract is None else METHOD}
+            else:
+                out["blocked"] += 1
+                out["errors"].append(f"{p['doi']}: {dl['reason']}")
+                evidence = {**base, "status": "erişilemedi", "reason": dl["reason"], "channel": CHANNEL_PDF}
+                out["entries"].append(_entry(key, p, sources, evidence, p.get("science_level", "B0")))
                 continue
-            out["processed"] += 1
-            pages = max([b["page"] or 0 for b in blocks] + [t["page"] or 0 for t in tables] + [0])
-            evidence = {**base, "status": "incelendi", "pdf_sha256": got["sha256"], "bytes": got["bytes"], "pages": pages, **ev}
-            lvl = raise_level(p.get("science_level", "B0"), ev["level"])
-            out["levels"][ev["level"] or "yükselmedi"] = out["levels"].get(ev["level"] or "yükselmedi", 0) + 1
-            out["b4_candidates"] += ev["b4_candidate"]
-            out["table_matched_results"] += sum(bool(r["table_match"]) for r in ev["results"])
-        out["entries"].append({"kind": "research", "key": key, "sources": sources, "origin": "science",
-                               "payload": {**p, "evidence": evidence, "science_level": lvl, "revision": revision(p)}})
+        if got is None:
+            if records is None or epmc_open(rec):
+                continue  # kanal sorulamadı ya da Europe PMC geçici hata: sürümlenmez
+            out["blocked"] += 1
+            evidence = {**base, "status": "erişilemedi", "reason": NO_CHANNEL, "channel": ""}
+            out["entries"].append(_entry(key, p, sources, evidence, p.get("science_level", "B0")))
+            continue
+        try:
+            blocks, tables = parse(got["data"], cfg)
+            ev = analyse(blocks, tables, cfg)
+        except Exception as e:  # tek bozuk belge ötekileri durdurmaz; kayıt sürümlenmez, sonraki çalışmada yeniden denenir
+            out["failed"] += 1
+            out["errors"].append(f"{p['doi']}: ayrıştırılamadı ({type(e).__name__}: {str(e)[:120]})")
+            continue
+        out["processed"] += 1
+        out["channels"][channel] = out["channels"].get(channel, 0) + 1
+        pages = max([b["page"] or 0 for b in blocks] + [t["page"] or 0 for t in tables] + [0]) or None
+        evidence = {**base, **extra, "status": "incelendi", "channel": channel, "sha256": got["sha256"], "bytes": got["bytes"],
+                    "pages": pages, **ev}
+        lvl = raise_level(p.get("science_level", "B0"), ev["level"])
+        out["levels"][ev["level"] or "yükselmedi"] = out["levels"].get(ev["level"] or "yükselmedi", 0) + 1
+        out["b4_candidates"] += ev["b4_candidate"]
+        out["table_matched_results"] += sum(bool(r["table_match"]) for r in ev["results"])
+        out["entries"].append(_entry(key, p, sources, evidence, lvl))
     Path(output).mkdir(parents=True, exist_ok=True)
     (Path(output) / "science-fulltext.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print("SCIENCE_EVIDENCE " + json.dumps({k: v for k, v in out.items() if k != "entries"}, ensure_ascii=False))
     return out
+
+
+def _entry(key, p, sources, evidence, lvl):
+    return {"kind": "research", "key": key, "sources": sources, "origin": "science",
+            "payload": {**p, "evidence": evidence, "science_level": lvl, "revision": revision(p)}}
 
 
 # --- 7. Araştırma motorlarının okuma noktası ------------------------------------------------------------------------

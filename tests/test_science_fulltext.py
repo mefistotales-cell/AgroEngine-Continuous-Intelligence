@@ -13,7 +13,8 @@ PDF_URL = "https://www.mdpi.com/2077-0472/1/1/1/pdf"
 
 
 @pytest.fixture(autouse=True)
-def _robots_cache():
+def _robots_cache(monkeypatch):
+    monkeypatch.setattr(f.time, "sleep", lambda s: None)  # Crawl-Delay beklemesi testte atlanır (Polite ayrıca sınanır)
     robots_gate.clear()
     yield
     robots_gate.clear()
@@ -57,6 +58,10 @@ BLOCKS = [
 TABLES = [{"index": 1, "page": 4, "rows": [["Treatment", "Yield (t/ha)"], ["Control", "4.25"], ["N160", "5.03 a"]]}]
 
 
+def epmc_none(url):
+    return json.dumps({"resultList": {"result": []}}).encode()
+
+
 def ok_robots(url):
     return b"User-agent: *\nAllow: /\n"
 
@@ -73,7 +78,8 @@ def test_candidates_select_processable_allowed_unreviewed(tmp_path):
     db = archive(tmp_path, [payload("10.1/a"), payload("10.1/b", processable=False), payload("10.1/c", retracted=True),
                             payload("10.1/d", url="https://example.org/x.pdf"), payload("10.1/e", evidence={"status": "incelendi"})])
     todo, other = f.candidates(db, CFG, today="2026-12-10")
-    assert [p["doi"] for _, p, _ in todo] == ["10.1/a"] and other == 1
+    # Kanal çalışma sırasında seçilir: PDF'i izinli alan adı dışında olan kayıt da Europe PMC için adaydır.
+    assert [p["doi"] for _, p, _ in todo] == ["10.1/a", "10.1/d"] and other == 1
 
 
 def test_blocked_record_retried_after_30_days(tmp_path):
@@ -167,12 +173,13 @@ def test_run_versions_into_knowledge(tmp_path):
         return 200, {}, b"%PDF-1.7 x"
 
     out = tmp_path / "out"
-    r = f.run(out, db, fetch=ok_robots, opener=opener, extract=lambda data, cfg: (BLOCKS, TABLES), pause=0, today="2026-12-10")
+    r = f.run(out, db, fetch=ok_robots, opener=opener, extract=lambda data, cfg: (BLOCKS, TABLES), pause=0, today="2026-12-10",
+              epmc_get=epmc_none)
     assert r["processed"] == 1 and r["blocked"] == 1 and r["levels"] == {"B3": 1} and r["publish_enabled"] is False
     doc = json.loads((out / "science-fulltext.json").read_text())
     by = {e["payload"]["doi"]: e["payload"] for e in doc["entries"]}
     assert by["10.1/a"]["science_level"] == "B3" and by["10.1/a"]["evidence"]["status"] == "incelendi"
-    assert by["10.1/a"]["evidence"]["pdf_sha256"] and "rows" not in json.dumps(by["10.1/a"]["evidence"])  # tablo içeriği yazılmaz
+    assert by["10.1/a"]["evidence"]["sha256"] and "rows" not in json.dumps(by["10.1/a"]["evidence"])  # tablo içeriği yazılmaz
     assert by["10.1/b"]["science_level"] == "B1" and by["10.1/b"]["evidence"]["status"] == "erişilemedi"
     # knowledge: aynı anahtarın yeni sürümü; eski sürüm silinmez.
     added = knowledge.store(db, knowledge.from_citations(knowledge.merge_science(None, doc)), "2026-12-10")
@@ -190,7 +197,7 @@ def test_parse_failure_does_not_version(tmp_path):
 
     def boom(data, cfg):
         raise RuntimeError("bozuk pdf")
-    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=pdf_opener(), extract=boom, pause=0)
+    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=pdf_opener(), extract=boom, pause=0, epmc_get=epmc_none)
     assert r["failed"] == 1 and r["entries"] == []
 
 
@@ -237,3 +244,106 @@ def test_methods_found_without_design_reason():
     ev = f.analyse([{"kind": "heading", "text": "Methods", "page": 2},
                     {"kind": "text", "text": "Samples were dried and weighed before the analysis took place.", "page": 2}], [], CFG)
     assert ev["level"] == "" and ev["level_reason"].startswith("yöntem bölümü bulundu")
+
+
+JATS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<article><front><article-meta><abstract><p>Nitrogen fertilisation increased grain yield by 18.4% compared with the control.</p>
+</abstract><abstract abstract-type="graphical"><p>Graphical abstract text that must be ignored here.</p></abstract></article-meta></front>
+<body><sec id="s1"><title>Introduction</title><p>Wheat is the main cereal crop and earlier work used split-plot designs [3].</p></sec>
+<sec id="s2" sec-type="materials|methods"><title>Materials and Methods</title>
+<sec id="s2.1"><title>Study site</title><p>A randomized complete block design with four replicates was used in Adana.
+<table-wrap id="T9"><table><tr><td>ignored 9.999</td></tr></table></table-wrap></p>
+<p>Unfertilized plots served as the control treatment in every block.</p></sec>
+<sec id="s2.2"><title>Statistics</title><p>Data were subjected to analysis of variance and Tukey test at p &lt; 0.05.</p></sec></sec>
+<sec id="s3"><title>Results</title><p>Grain yield increased from 4.25 t/ha in the control to 5.03 t/ha at 160 kg N/ha.</p>
+<table-wrap id="T1"><label>Table 1</label><table><tr><th>Treatment</th><th>Yield</th></tr><tr><td>Control</td><td>4.25</td></tr>
+<tr><td>N160</td><td>5.03<sup>a</sup></td></tr></table></table-wrap></sec>
+<sec sec-type="ref-list"><title>References</title><p>Smith (2019) yield increased by 45.2% in Kansas.</p></sec></body></article>"""
+
+
+def test_blocks_from_jats_structure():
+    blocks, tables = f.blocks_from_jats(JATS)
+    heads = [b["text"] for b in blocks if b["kind"] == "heading"]
+    assert heads[:3] == ["Abstract", "Introduction", "Methods"] and "Graphical" not in json.dumps(blocks)
+    assert not any("45.2" in b["text"] for b in blocks)  # kaynakça atlanır
+    assert not any("9.999" in b["text"] for b in blocks)  # paragraf içindeki tablo metne karışmaz
+    t1 = next(t for t in tables if t["anchor"] == "T1")
+    assert t1["label"] == "Table 1" and t1["rows"][2] == ["N160", "5.03a"] and t1["page"] is None
+
+
+def test_jats_analysis_reaches_b3_with_table_anchor():
+    ev = f.analyse(*f.blocks_from_jats(JATS), CFG)
+    assert ev["level"] == "B3" and ev["abstract"]["anchor"] == "abstract"
+    assert ev["methods"]["design"][0]["anchor"] == "s2.1"
+    top = ev["results"][0]
+    assert top["match"] == "tabloyla eşleşti" and top["table_match"][0]["label"] == "Table 1"
+
+
+def test_jats_rejects_entities():
+    bomb = b'<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x "xx">]><article><body><p>&x;</p></body></article>'
+    with pytest.raises(Exception):
+        f.blocks_from_jats(bomb)
+
+
+def epmc_with(records, xml=JATS):
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        if "/search?" in url:
+            return json.dumps({"resultList": {"result": records}}).encode()
+        return xml
+    get.calls = calls
+    return get
+
+
+def test_run_prefers_europe_pmc_then_pdf_then_no_channel(tmp_path):
+    db = archive(tmp_path, [payload("10.1/a", url="https://onlinelibrary.wiley.com/a.pdf"), payload("10.1/b"),
+                            payload("10.1/c", url="https://example.org/c.pdf")])
+    rec = {"doi": "10.1/A", "pmcid": "PMC1", "isOpenAccess": "Y", "inPMC": "Y", "license": "cc by"}
+    get = epmc_with([rec])
+    pdf_calls = []
+
+    def opener(url, headers):
+        pdf_calls.append(url)
+        return 200, {}, b"%PDF-1.7 x"
+    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=opener, extract=lambda d, c: (BLOCKS, TABLES), pause=0,
+              epmc_get=get, today="2026-12-10")
+    by = {e["payload"]["doi"]: e["payload"]["evidence"] for e in r["entries"]}
+    assert by["10.1/a"]["channel"] == f.CHANNEL_JATS and by["10.1/a"]["pmcid"] == "PMC1" and by["10.1/a"]["pages"] is None
+    assert by["10.1/b"]["channel"] == f.CHANNEL_PDF and pdf_calls == [PDF_URL]  # Wiley PDF'i hiç istenmedi
+    assert by["10.1/c"]["status"] == "erişilemedi" and by["10.1/c"]["reason"] == f.NO_CHANNEL
+    assert r["channels"] == {f.CHANNEL_JATS: 1, f.CHANNEL_PDF: 1} and len(get.calls) == 2  # 1 toplu arama + 1 tam metin
+
+
+def test_europe_pmc_lookup_error_does_not_write_no_channel(tmp_path):
+    db = archive(tmp_path, [payload("10.1/c", url="https://example.org/c.pdf")])
+
+    def down(url):
+        raise OSError("bağlantı yok")
+    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=pdf_opener(), extract=lambda d, c: (BLOCKS, TABLES), pause=0,
+              epmc_get=down)
+    assert r["entries"] == [] and "OSError" in r["epmc_error"]
+
+
+def test_europe_pmc_html_falls_back_to_pdf(tmp_path):
+    db = archive(tmp_path, [payload("10.1/a")])
+    rec = {"doi": "10.1/a", "pmcid": "PMC1", "isOpenAccess": "Y", "inPMC": "Y", "license": "cc by"}
+    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=pdf_opener(), extract=lambda d, c: (BLOCKS, TABLES), pause=0,
+              epmc_get=epmc_with([rec], xml=b"<!doctype html><html></html>"))
+    assert r["entries"][0]["payload"]["evidence"]["channel"] == f.CHANNEL_PDF
+
+
+def test_epmc_open_requires_cc_and_pmc():
+    good = {"pmcid": "PMC1", "isOpenAccess": "Y", "inPMC": "Y", "license": "cc by-nc-nd"}
+    assert f.epmc_open(good)
+    assert not f.epmc_open({**good, "license": "other"}) and not f.epmc_open({**good, "inPMC": "N"}) and not f.epmc_open(None)
+
+
+def test_polite_waits_crawl_delay():
+    slept, now = [], [100.0]
+    get = f.Polite(lambda u: u, 10, sleep=lambda s: slept.append(s), clock=lambda: now[0])
+    get("a")
+    now[0] += 3
+    get("b")
+    assert slept == [7.0]
