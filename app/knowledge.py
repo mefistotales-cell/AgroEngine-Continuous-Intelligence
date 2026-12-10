@@ -199,11 +199,12 @@ def merge_science(citations, fulltext):
 
 
 def from_agtech():
-    """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız): her çalışmada hazineye; değişmeyen kart
+    """Tarımsal teknoloji pilot kartları (app.agtech, datasets/agtech; kaynaklı, ağsız) ve Türkiye teknoloji eksikleri
+    (app.agtech_turkiye, kayıtlı OpenAlex sayımından; 'institutional_gap'): her çalışmada hazineye; değişmeyen kart
     yeni sürüm üretmez (INSERT OR IGNORE). Kart üretilemezse bilgi adımı durmaz, teknoloji kaydı bu çalışmada eklenmez."""
     try:
-        from app import agtech
-        return list(agtech.cards())
+        from app import agtech, agtech_turkiye
+        return list(agtech.cards()) + agtech_turkiye.knowledge_entries()
     except Exception as e:  # veri dosyası bozuksa öteki kayıtlar yine yazılır
         print(f"::warning::Teknoloji kartları üretilemedi: {type(e).__name__}: {str(e)[:160]}")
         return []
@@ -332,7 +333,8 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
         + from_feedback(load("editor-feedback.json")) \
-        + from_citations(merge_science(load("science-citations.json"), load("science-fulltext.json"))) \
+        + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
+                                       load("science-fulltext.json"))) \
         + from_agtech() + from_feed()
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))

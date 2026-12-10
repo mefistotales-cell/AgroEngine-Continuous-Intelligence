@@ -648,7 +648,94 @@ def bulgular(archive, subject=None, min_level="B2"):
     return out
 
 
+# --- 8. Hazineyi büyütme: kanıt talepleri → Europe PMC açık erişim künyeleri ------------------------------------------
+
+EPMC_LICENSES = ('LICENSE:"cc by" OR LICENSE:"cc0" OR LICENSE:"cc by-sa" OR LICENSE:"cc by-nc" OR LICENSE:"cc by-nc-sa" '
+                 'OR LICENSE:"cc by-nd" OR LICENSE:"cc by-nc-nd"')
+
+
+def epmc_search(query, cfg, get, n, from_year=2016):
+    """Europe PMC açık erişim alt kümesinde (CC lisanslı, PMC tam metinli) başlık/özet araması → en çok n kayıt."""
+    q = f'(TITLE_ABS:({query})) AND OPEN_ACCESS:y AND IN_PMC:y AND PUB_YEAR:[{from_year} TO 2100] AND ({EPMC_LICENSES})'
+    url = cfg["europe_pmc"]["base"] + "/search?" + urllib.parse.urlencode(
+        {"query": q, "resultType": "core", "format": "json", "pageSize": str(max(n * 2, 10))})
+    return [r for r in json.loads(get(url)).get("resultList", {}).get("result", []) if epmc_open(r) and r.get("doi")][:n]
+
+
+def seed(requests, cfg_path=CONFIG, get=None, robots=None, per_request=5, today=None, known=()):
+    """Kanıt talepleri ([{"gap_id","query","subjects","why"}]) → hazine için 'research' künye kayıtları (B1; bulgu okunmadı).
+    Anahtar biçimi künye kayıtlarıyla aynıdır (`doi:<doi>|<gap_id>`); `fulltext.processable` Europe PMC CC lisansından gelir,
+    böylece tam metin katmanı (`run`) sonraki çalışmada kaydı JATS kanalından inceler. Hazinede bulunan anahtar (known)
+    yeniden yazılmaz. Ücretli ya da kapalı içerik alınmaz; robots.txt ve Crawl-Delay uyulur."""
+    cfg = config(cfg_path)
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    robots = robots or (lambda u: _http_get(u, timeout=30, max_bytes=500_000))
+    get = Polite(get or (lambda u: _http_get(u, timeout=150, max_bytes=5_000_000)), cfg["europe_pmc"]["delay_seconds"])
+    out = {"entries": [], "requests": len(requests), "found": {}, "errors": [], "publish_enabled": False}
+    if not robots_gate.allowed(cfg["europe_pmc"]["base"] + "/search", AGENT, robots):
+        out["errors"].append("Europe PMC robots.txt izin vermiyor")
+        return out
+    known, seen = set(known), set()
+    for r in requests:
+        try:
+            recs = epmc_search(r["query"], cfg, get, per_request)
+        except Exception as e:  # bir talep düşerse öteki talepler sürer; hata raporda görünür
+            out["errors"].append(f"{r['gap_id']}: {type(e).__name__}")
+            continue
+        out["found"][r["gap_id"]] = len(recs)
+        for x in recs:
+            doi = x["doi"].lower()
+            key = f"doi:{doi}|{r['gap_id']}"
+            if key in known or key in seen:
+                continue
+            seen.add(key)
+            journal = ((x.get("journalInfo") or {}).get("journal") or {}).get("title")
+            payload = {"title": x.get("title"), "subjects": list(r.get("subjects") or ["genel"]),
+                       "finding": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+                       "location": "belirtilmedi", "design": "hakemli makale (Europe PMC açık erişim alt kümesi)",
+                       "doi": doi, "venue": journal, "year": int(x["pubYear"]) if str(x.get("pubYear", "")).isdigit() else None,
+                       "gap_id": r["gap_id"], "authors": [a.strip() for a in str(x.get("authorString") or "").split(",") if a.strip()][:20],
+                       "agrovoc": [], "verification": "künye (Europe PMC)", "science_level": "B1",
+                       "request": {"query": r["query"], "why": r.get("why", "")},
+                       "fulltext": {"is_oa": True, "oa_status": "Europe PMC açık erişim", "license": str(x.get("license") or ""),
+                                    "version": "", "pdf_url": "", "landing_url": f"https://europepmc.org/article/PMC/{x['pmcid']}",
+                                    "pmcid": x["pmcid"], "language": x.get("language") or "",
+                                    "reuse": "işlenebilir; atıfla (CC lisansı, Europe PMC)", "processable": True,
+                                    "retracted": False, "source": "Europe PMC", "checked": today},
+                       "revision": 1}
+            out["entries"].append({"kind": "research", "key": key, "payload": payload,
+                                   "sources": [f"https://doi.org/{doi}"], "origin": "science"})
+    print("SCIENCE_SEED " + json.dumps({k: v for k, v in out.items() if k != "entries"} | {"entries": len(out["entries"])},
+                                       ensure_ascii=False))
+    return out
+
+
+def known_keys(archive):
+    if not archive or not Path(archive).exists():
+        return set()
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return set()
+        return {k for (k,) in db.execute("SELECT DISTINCT key FROM knowledge_entries WHERE kind = 'research'").fetchall()}
+
+
 def main(argv=None):
+    import sys
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["seed"]:
+        s = argparse.ArgumentParser(description="Kanıt taleplerinden Europe PMC açık erişim künyeleri (science-seed.json)")
+        s.add_argument("output")
+        s.add_argument("--requests", required=True, help="kanit-talepleri.json")
+        s.add_argument("--archive", help="research.duckdb (salt okur): hazinede olan anahtar yeniden yazılmaz")
+        s.add_argument("--per-request", type=int, default=5)
+        args = s.parse_args(argv[1:])
+        res = seed(json.loads(Path(args.requests).read_text(encoding="utf-8"))["requests"], per_request=args.per_request,
+                   known=known_keys(args.archive))
+        Path(args.output).mkdir(parents=True, exist_ok=True)
+        (Path(args.output) / "science-seed.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        return res
     a = argparse.ArgumentParser(description="Bilimsel tam metin kanıt katmanı (Docling; CC lisanslı açık erişim; yayın yok)")
     a.add_argument("output", nargs="?", default="pilot-output")
     a.add_argument("--archive", required=True, help="research.duckdb (yalnız okunur)")
