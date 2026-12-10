@@ -190,3 +190,70 @@ def test_from_citations_skips_broken_entry():
         "title": "t", "subjects": ["wheat"], "finding": "künye", "location": "belirtilmedi", "design": "hakemli makale", "authors": ["A"]}}
     assert [e["key"] for e in from_citations({"entries": [good, {"kind": "research", "key": "b", "payload": {}}, {}]})] == ["k"]
     assert from_citations(None) == []
+
+
+def _ft_archive(tmp_path, dois):
+    from app import knowledge as kn
+    db = tmp_path / "research.duckdb"
+    base = {"subjects": ["wheat"], "finding": "künye", "location": "belirtilmedi", "design": "hakemli makale (Crossref doğrulandı)",
+            "venue": "Crop Protection", "year": 2023, "gap_id": "g1", "agrovoc": [], "verification": "künye", "authors": ["A"]}
+    kn.store(db, [kn.entry("research", f"doi:{d}|g1", {**base, "doi": d, "title": f"Wheat trial {d}"}, [f"https://doi.org/{d}"],
+                           origin="science") for d in dois], "2026-12-07")
+    return db
+
+
+FT_PAGE = {"https://api.openalex.org/works?": {"results": [
+    {"doi": "https://doi.org/10.1/cc", "is_retracted": False, "language": "en",
+     "open_access": {"is_oa": True, "oa_status": "gold"},
+     "best_oa_location": {"license": "cc-by", "version": "publishedVersion", "pdf_url": "https://x.org/cc.pdf",
+                          "landing_page_url": "https://doi.org/10.1/cc"}},
+    {"doi": "https://doi.org/10.1/nd", "open_access": {"is_oa": True, "oa_status": "hybrid"},
+     "best_oa_location": {"license": "cc-by-nc-nd"}},
+    {"doi": "https://doi.org/10.1/bronze", "open_access": {"is_oa": True, "oa_status": "bronze"},
+     "best_oa_location": {"license": None, "pdf_url": "https://x.org/b.pdf"}},
+    {"doi": "https://doi.org/10.1/closed", "open_access": {"is_oa": False, "oa_status": "closed"}, "best_oa_location": None}]}}
+
+
+def test_fulltext_access_license_classes_level_and_versioning(tmp_path):
+    """Tam metin erişimi OpenAlex'ten tek toplu istekle; lisansa göre işlenebilirlik; düzey B1 (künye), tam metin B3 sayılmaz;
+    bulunamayan DOI sürümlenmez; ikinci çalışmada denetlenen kayıt yeniden sorulmaz."""
+    pytest.importorskip("duckdb")
+    from app import knowledge as kn
+    db = _ft_archive(tmp_path, ["10.1/cc", "10.1/nd", "10.1/bronze", "10.1/closed", "10.1/missing"])
+    istek = []
+    sayfa = fetcher(FT_PAGE)
+    got = sc.fulltext_access(db, lambda u: (istek.append(u), sayfa(u))[1])
+    assert len(istek) == 1 and "doi:10.1/bronze|10.1/cc|10.1/closed|10.1/missing|10.1/nd" in istek[0]
+    assert (got["checked"], got["open"], got["closed"], got["processable"], got["not_found"]) == (5, 3, 1, 2, 1)
+    ft = {e["payload"]["doi"]: e["payload"]["fulltext"] for e in got["entries"]}
+    assert ft["10.1/cc"]["processable"] and ft["10.1/cc"]["pdf_url"] == "https://x.org/cc.pdf"
+    assert ft["10.1/nd"]["reuse"].startswith("analiz edilebilir") and ft["10.1/nd"]["processable"]
+    assert not ft["10.1/bronze"]["processable"] and "lisans belirsiz" in ft["10.1/bronze"]["reuse"]
+    assert not ft["10.1/closed"]["processable"] and "kapalı" in ft["10.1/closed"]["reuse"]
+    assert {e["payload"]["science_level"] for e in got["entries"]} == {"B1"}
+    assert all(e["payload"]["authors"] == ["A"] for e in got["entries"])  # önceki alanlar korunur
+    kn.store(db, kn.from_citations(got), "2026-12-11")
+    again = sc.fulltext_access(db, fetcher(FT_PAGE))
+    assert again["checked"] == 1 and not again["entries"]  # yalnız OpenAlex'te bulunamayan yeniden sorulur
+
+
+def test_fulltext_access_error_limit_and_base(tmp_path):
+    assert sc.fulltext_access(tmp_path / "yok.duckdb")["entries"] == []
+    pytest.importorskip("duckdb")
+    db = _ft_archive(tmp_path, ["10.1/cc", "10.1/nd", "10.1/closed"])
+    def down(url):
+        raise OSError("ağ")
+    err = sc.fulltext_access(db, down)
+    assert err["error"].startswith("OSError") and not err["entries"]
+    lim = sc.fulltext_access(db, fetcher(FT_PAGE), limit=2)
+    assert lim["checked"] == 2 and lim["remaining"] == 1
+    base = {"doi:10.1/cc|g1": {"title": "Wheat trial 10.1/cc", "subjects": ["wheat"], "finding": "künye", "location": "belirtilmedi",
+                               "design": "hakemli makale (Crossref doğrulandı)", "doi": "10.1/cc", "authors": ["Yeni, Yazar"]}}
+    got = sc.fulltext_access(db, fetcher(FT_PAGE), base=base)
+    cc = next(e for e in got["entries"] if e["key"] == "doi:10.1/cc|g1")
+    assert cc["payload"]["authors"] == ["Yeni, Yazar"] and cc["payload"]["fulltext"]["license"] == "cc-by"
+
+
+def test_only_allowed_hosts_for_fulltext():
+    with pytest.raises(ValueError):
+        sc.get_json("https://example.org/works?filter=doi:1")

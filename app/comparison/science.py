@@ -160,6 +160,102 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
     return out
 
 
+FULLTEXT_LIMIT = 200  # çalışma başına en çok bu kadar DOI; OpenAlex'e 50'lik toplu istekler (ücretsiz kota korunur)
+# OpenAlex lisansı → tam metnin bu hazinede ne ölçüde işlenebileceği (ticari olmayan araştırma; atıf her zaman yazılır).
+REUSE = {
+    "cc-by": "işlenebilir; atıfla alıntı ve türev serbest", "cc-by-sa": "işlenebilir; atıfla, aynı lisansla",
+    "cc0": "işlenebilir; kamu malı", "public-domain": "işlenebilir; kamu malı",
+    "cc-by-nc": "işlenebilir; ticari olmayan kullanım", "cc-by-nc-sa": "işlenebilir; ticari olmayan kullanım",
+    "cc-by-nd": "analiz edilebilir; türev ve çeviri yayımlanmaz", "cc-by-nc-nd": "analiz edilebilir; türev ve çeviri yayımlanmaz",
+}
+
+
+def fulltext_status(work, today=None):
+    """OpenAlex kaydından tam metin erişimi. Lisans yoksa ya da CC değilse metin okunabilir ama işlenmez, yeniden dağıtılmaz."""
+    oa = (work or {}).get("open_access") or {}
+    best = (work or {}).get("best_oa_location") or {}
+    lic = best.get("license")
+    if not oa.get("is_oa"):
+        reuse, processable = "tam metin erişimi yok (kapalı)", False
+    elif lic in REUSE:
+        reuse, processable = REUSE[lic], True
+    else:
+        reuse, processable = "okunabilir; lisans belirsiz ya da yayıncıya özgü: işlenmez, yeniden dağıtılmaz", False
+    return {"is_oa": bool(oa.get("is_oa")), "oa_status": oa.get("oa_status") or "bilinmiyor", "license": lic or "",
+            "version": best.get("version") or "", "pdf_url": best.get("pdf_url") or "",
+            "landing_url": best.get("landing_page_url") or "", "language": (work or {}).get("language") or "",
+            "reuse": reuse, "processable": processable, "retracted": bool((work or {}).get("is_retracted")),
+            "source": "OpenAlex", "checked": (today or time.strftime("%Y-%m-%d", time.gmtime()))}
+
+
+def openalex_by_doi(dois, fetcher=None):
+    """DOI → OpenAlex kaydı; 50'lik toplu sorgu. Bulunamayan DOI dönüşte yoktur."""
+    out = {}
+    for i in range(0, len(dois), 50):
+        part = dois[i:i + 50]
+        params = {"filter": "doi:" + "|".join(part), "per_page": "50",
+                  "select": "doi,open_access,best_oa_location,language,is_retracted"}
+        data = get_json("https://api.openalex.org/works?" + urllib.parse.urlencode(params, safe=":|/"), fetcher)
+        for w in data.get("results", []):
+            out[(w.get("doi") or "").removeprefix("https://doi.org/").lower()] = w
+    return out
+
+
+def fulltext_access(archive, fetcher=None, limit=FULLTEXT_LIMIT, base=None):
+    """Hazinedeki bilim kayıtlarından tam metin erişimi hiç denetlenmemiş olanlara (en son sürümde `fulltext` yok) OpenAlex'ten
+    açık erişim durumu, lisans ve tam metin adresi eklenir; yeni sürüm olarak döner (eski sürüm silinmez).
+
+    Bilimsel düzey ayrı alandır (`science_level`): Crossref'ten doğrulanmış künye B1'dir. Tam metnin varlığı B3 sayılmaz;
+    B2-B6 yalnızca özet, yöntem ve sonuç gerçekten incelendiğinde yazılır. `base` (anahtar → yük) bu çalışmada künyesi
+    tamamlanan kayıtların güncel yüküdür; aynı anahtarın iki ayrı sürümü üretilmez."""
+    out = {"entries": [], "checked": 0, "open": 0, "processable": 0, "closed": 0, "not_found": 0, "remaining": 0,
+           "licenses": {}, "error": "", "publish_enabled": False}
+    if not archive or not Path(archive).exists():
+        return out
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return out
+        rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
+                          "DESC, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "ORDER BY key").fetchall()
+    base = base or {}
+    todo = []
+    for key, payload, sources in rows:
+        p = base.get(key) or (json.loads(payload) if isinstance(payload, str) else payload)
+        if "fulltext" not in p and p.get("doi"):
+            todo.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
+    dois = sorted({p["doi"].lower() for _, p, _ in todo})
+    out["remaining"] = max(0, len(dois) - limit)
+    dois = dois[:limit]
+    try:
+        works = openalex_by_doi(dois, fetcher) if dois else {}
+    except Exception as e:  # erişim hatası: kayıtlara dokunulmaz, sonraki çalışmada yeniden sorulur
+        out["error"] = f"{type(e).__name__}: {str(e)[:160]}"
+        return out
+    wanted = set(dois)
+    for key, p, sources in todo:
+        doi = p["doi"].lower()
+        if doi not in wanted:
+            continue
+        out["checked"] += 1
+        w = works.get(doi)
+        if w is None:
+            out["not_found"] += 1  # OpenAlex'te yok: sürümlenmez, sonraki çalışmada yeniden sorulur
+            continue
+        ft = fulltext_status(w)
+        out["open" if ft["is_oa"] else "closed"] += 1
+        out["processable"] += ft["processable"]
+        if ft["license"]:
+            out["licenses"][ft["license"]] = out["licenses"].get(ft["license"], 0) + 1
+        # Bilim motoru yalnız Crossref denetiminden (başlık eşleşmesi, geri çekme) geçen yayını yazar: künye doğrulanmıştır.
+        level = "B1" if p.get("crossref_verified") or "Crossref" in str(p.get("design", "")) else "B0"
+        out["entries"].append({"kind": "research", "key": key, "sources": sources, "origin": "science",
+                               "payload": {**p, "fulltext": ft, "science_level": level}})
+    return out
+
+
 def papers_for(gap, query, year_from, fetcher=None):
     target = words(query) | words(gap.get("development_title") or gap["title"])
     found = []
@@ -317,8 +413,17 @@ def run(output, router=None, fetcher=None, year_from=None, queue=None, archive=N
     evidence_lines(report, p)
     # Yazar alanı eklenmeden önce yazılmış künyeler Crossref'ten tamamlanır; knowledge yeni sürüm olarak saklar.
     citations = complete_citations(archive, fetcher)
+    # Tam metin erişimi (OpenAlex açık erişim ve lisans) aynı dosyada yeni sürüm olur; künyesi bu çalışmada tamamlanan kayıt
+    # tek sürümle (yazar + tam metin) yazılır.
+    fulltext = fulltext_access(archive, fetcher, base={e["key"]: e["payload"] for e in citations["entries"]})
+    merged = {e["key"]: e for e in citations["entries"]}
+    merged.update({e["key"]: e for e in fulltext["entries"]})
+    citations["entries"] = list(merged.values())
+    citations["fulltext"] = {k: v for k, v in fulltext.items() if k != "entries"}
     (p / "science-citations.json").write_text(json.dumps(citations, ensure_ascii=False, indent=2))
-    print("SCIENCE_CITATIONS " + json.dumps({k: v for k, v in citations.items() if k != "entries"}, ensure_ascii=False))
+    print("SCIENCE_CITATIONS " + json.dumps({k: v for k, v in citations.items() if k not in ("entries", "fulltext")},
+                                            ensure_ascii=False))
+    print("SCIENCE_FULLTEXT " + json.dumps(citations["fulltext"], ensure_ascii=False))
     for gid, papers in results.items():
         for paper in papers:
             print("SCIENCE " + json.dumps({"gap_id": gid, "query": qs[gid], "doi": paper["doi"], "title": paper["title"][:160],
