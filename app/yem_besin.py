@@ -9,6 +9,7 @@ Maliyet: USK 2026-09 yem fiyatı (`kayitlar.jsonl`) ile `besin_maliyeti`. Fiyat 
 işletme ya da tek deneme; sonuç örnek hesaptır, Türkiye temsili değildir. Reçete ya da rasyon önerisi yok.
 
     python -m app.yem_besin uret   ->  datasets/hayvancilik/yem_besin_basina_maliyet.csv
+    python -m app.yem_besin ic [yol] ->  data/yem_besin_basina_maliyet_ic.csv (yalnız yerel; dış tablolar, yayımlanmaz)
 """
 import csv
 import io
@@ -52,27 +53,35 @@ def _bul(rows, doi, yem, parametre):
     return next(r for r in rows if r["doi"] == doi and r["yem_adi"].startswith(yem) and r["parametre"] == parametre)
 
 
+def _senaryo(fiyat, kalem, ad, km=None, hp_km=None, me_kcal_km=None, kaynak=(), uyari="", me_mj_km=None):
+    """Bir maliyet senaryosu: fiyat yaş yem içindir; KM, HP (%KM) ve ME (KM başına) kaynaktan aynen alınır."""
+    f = fiyat.get(kalem)
+    km_o = Decimal(km) / 100 if km else None
+    prot = Decimal(hp_km) / 100 * km_o if (hp_km and km_o) else None
+    en = Decimal(me_kcal_km) * KCAL_MJ if me_kcal_km else (Decimal(me_mj_km) if me_mj_km else None)
+    k = besin_maliyeti(f["deger"] if f else None, km_orani=km_o, enerji_mj_kg=en,
+                       enerji_temeli="km" if en else None, protein_orani=prot)["kalemler"]
+    row = {
+        "senaryo": ad, "fiyat_kalemi": kalem, "fiyat_tl_kg_yas": f["deger"] if f else "",
+        "fiyat_donemi": f["donem"] if f else "", "fiyat_kaynagi": f["kaynak_url"] if f else "",
+        "fiyat_kayit_id": f["kayit_id"] if f else "", "km_yuzde": km or "", "hp_yuzde_km": hp_km or "",
+        "me_kcal_kg_km": me_kcal_km or "",
+        "tl_kg_km": k.get("km", {}).get("deger") or k.get("km", {}).get("durum") or k.get("fiyat", {}).get("durum"),
+        "tl_mj_me": k.get("enerji", {}).get("deger") or k.get("enerji", {}).get("durum", ""),
+        "tl_kg_hp": k.get("protein", {}).get("deger") or k.get("protein", {}).get("durum", ""),
+        "neden_bos": "; ".join(f"{a}: {b['neden']}" for a, b in k.items() if b.get("neden")),
+        "besin_kayit_idleri": " ".join(r["kayit_id"] for r in kaynak), "uyari": uyari}
+    if me_mj_km:
+        row["me_mj_kg_km"] = me_mj_km
+    return row
+
+
 def senaryolar():
     rows, fiyat = besin_degerleri(), usk_fiyatlari()
     out = []
 
-    def ekle(kalem, ad, km=None, hp_km=None, me_kcal_km=None, kaynak=(), uyari=""):
-        f = fiyat.get(kalem)
-        km_o = Decimal(km) / 100 if km else None
-        prot = Decimal(hp_km) / 100 * km_o if (hp_km and km_o) else None
-        en = Decimal(me_kcal_km) * KCAL_MJ if me_kcal_km else None
-        k = besin_maliyeti(f["deger"] if f else None, km_orani=km_o, enerji_mj_kg=en,
-                           enerji_temeli="km" if en else None, protein_orani=prot)["kalemler"]
-        out.append({
-            "senaryo": ad, "fiyat_kalemi": kalem, "fiyat_tl_kg_yas": f["deger"] if f else "",
-            "fiyat_donemi": f["donem"] if f else "", "fiyat_kaynagi": f["kaynak_url"] if f else "",
-            "fiyat_kayit_id": f["kayit_id"] if f else "", "km_yuzde": km or "", "hp_yuzde_km": hp_km or "",
-            "me_kcal_kg_km": me_kcal_km or "",
-            "tl_kg_km": k.get("km", {}).get("deger") or k.get("km", {}).get("durum") or k.get("fiyat", {}).get("durum"),
-            "tl_mj_me": k.get("enerji", {}).get("deger") or k.get("enerji", {}).get("durum", ""),
-            "tl_kg_hp": k.get("protein", {}).get("deger") or k.get("protein", {}).get("durum", ""),
-            "neden_bos": "; ".join(f"{a}: {b['neden']}" for a, b in k.items() if b.get("neden")),
-            "besin_kayit_idleri": " ".join(r["kayit_id"] for r in kaynak), "uyari": uyari})
+    def ekle(*a, **k):
+        out.append(_senaryo(fiyat, *a, **k))
 
     uy1 = ("Fiyat Türkiye ortalaması 2026-09; besin değeri tek işletme, Kayseri 2014-15. Zaman ve yer farklı; "
            "temsil iddiası yok.")
@@ -101,11 +110,55 @@ def senaryolar():
     return out
 
 
+# --- Dış tablolar: yalnız yerel araştırma kullanımı -------------------------------------------------------------------
+# INRAE-CIRAD-AFZ (feedtables.com) ve Feedipedia değerleri: lisans araştırma ve ticari olmayan sınırlı kullanıma izin verir,
+# yeniden yayın AFZ iznine bağlıdır. Bu yüzden değerler depoda ve ortak hazinede (herkese açık `data` dalı) yoktur;
+# dosya git dışındaki `data/` klasöründe (ya da AGROENGINE_YEM_DIS_TABLOLAR yolunda) durur ve yalnız bütünlüğü
+# (SHA-256) Yem V3 paketindeki değerle tutarsa okunur. İç hesap çıktısı da `data/` altına yazılır, yayımlanmaz.
+DIS_ORTAM = "AGROENGINE_YEM_DIS_TABLOLAR"
+DIS_YEREL = ROOT / "data" / "yem_dis_tablolar.csv"
+DIS_SHA256 = "a83898ab21aa9e1158a1eb96c20d73a420d68ff4d4de7c4f9bfa168b435cb5b1"  # Yem V3 yem_dis_tablolar.csv (8.916 değer)
+IC_MALIYET = ROOT / "data" / "yem_besin_basina_maliyet_ic.csv"
+UYF = ("Fiyat Türkiye ortalaması 2026-09; besin değeri Feedipedia uluslararası derleme ortalaması (çoğu Fransa), Türkiye "
+       "ölçümü değil. ME ruminant, MJ/kg KM (Feedipedia/INRA). Protein TL'si kg yaş yemdeki HP'ye göre (HP%KM × KM). "
+       "Yalnız iç araştırma kullanımı; yeniden yayın AFZ iznine bağlı.")
+
+
+def dis_tablolar(yol=None):
+    """(satırlar, durum). Dosya yoksa ya da özeti tutmazsa satır dönmez; durum nedenini yazar."""
+    import hashlib
+    import os
+    yol = Path(yol or os.environ.get(DIS_ORTAM) or DIS_YEREL)
+    if not yol.is_file():
+        return [], {"durum": "yok", "yol": str(yol)}
+    data = yol.read_bytes()
+    ozet = hashlib.sha256(data).hexdigest()
+    if ozet != DIS_SHA256:
+        return [], {"durum": "özet tutmuyor (değiştirilmiş ya da başka sürüm)", "yol": str(yol), "sha256": ozet}
+    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+    return rows, {"durum": "okundu", "yol": str(yol), "satir": len(rows), "sha256": ozet}
+
+
+def ic_senaryolar(dis_rows):
+    """Feedipedia değerleriyle iç maliyet senaryoları (yonca kuru otu, buğday samanı, iki mısır silajı KM bandı)."""
+    fiyat, out = usk_fiyatlari(), []
+    for kalem, yem in (("Yonca Kuru Otu", "Yonca kuru otu (Alfalfa hay)"), ("Saman", "Buğday samanı (Wheat straw)"),
+                       ("Mısır Silajı", "Mısır silajı, KM %30-35"), ("Mısır Silajı", "Mısır silajı, KM %25-30")):
+        k3 = [next((r for r in dis_rows if r["yem_adi"] == yem and r["parametre"] == p), None) for p in ("KM", "HP", "ME")]
+        if None in k3:
+            continue
+        out.append(_senaryo(fiyat, kalem, f"{yem}, Feedipedia", k3[0]["ortalama"], k3[1]["ortalama"], None, kaynak=k3,
+                            uyari=UYF, me_mj_km=k3[2]["ortalama"]))
+    return out
+
+
 def yaz(rows, yol=MALIYET):
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=ALANLAR, lineterminator="\r\n")
+    alanlar = list(ALANLAR) + (["me_mj_kg_km"] if any("me_mj_kg_km" in r for r in rows) else [])
+    w = csv.DictWriter(buf, fieldnames=alanlar, lineterminator="\r\n", restval="")
     w.writeheader()
     w.writerows(rows)
+    Path(yol).parent.mkdir(parents=True, exist_ok=True)
     Path(yol).write_bytes(buf.getvalue().encode("utf-8"))
 
 
@@ -115,6 +168,15 @@ def main(argv=None):
         s = senaryolar()
         yaz(s)
         print(json.dumps({"senaryo": len(s)}, ensure_ascii=False))
+        return 0
+    if argv[:1] == ["ic"]:
+        dis, durum = dis_tablolar(argv[1] if len(argv) > 1 else None)
+        if not dis:
+            print(json.dumps({"durum": durum, "not": "iç hesap yapılmadı"}, ensure_ascii=False))
+            return 1
+        s = senaryolar() + ic_senaryolar(dis)
+        yaz(s, IC_MALIYET)
+        print(json.dumps({"durum": durum, "senaryo": len(s), "cikti": str(IC_MALIYET), "yayin": False}, ensure_ascii=False))
         return 0
     print(__doc__)
     return 2
