@@ -829,20 +829,46 @@ def test_canonical_source_drops_only_cache_buster():
     assert cd.canonical_source(other) == other  # başka alan adına dokunulmaz
 
 
-def test_new_cache_buster_does_not_duplicate_and_old_rows_migrate(tmp_path):
+def test_new_cache_buster_does_not_duplicate_and_old_rows_untouched(tmp_path):
+    """Geriye dönük işlem yok: eski parametreli satırın kimliği değişmez; aynı bilgi yeni ?v= ile gelince eklenmez, güncellenir."""
     pytest.importorskip("duckdb")
     import duckdb
     archive = tmp_path / "research.duckdb"
     row = {"institution": "USDA ERS", "region": "ABD", "products": ["maize"], "item": "seed", "label": "Seed",
            "period": "2025", "value": "117.49", "unit": "dollars per planted acre", "record": "r"}
+    old_src = "https://www.ers.usda.gov/media/4962/corn.csv?v=55745"
     with duckdb.connect(str(archive)) as db:  # eski kod parametreli adresi yazmıştı
         db.execute(cd.DDL)
         db.execute("INSERT INTO cost_observations (source, institution, region, product, item, label, period, value, unit, "
-                   "record, status) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                   ["https://www.ers.usda.gov/media/4962/corn.csv?v=55745", "USDA ERS", "ABD", "maize", "seed", "Seed",
-                    "2025", "117.49", "dollars per planted acre", "r", "onaylı"])
-    out = cd.persist({"values": [dict(row, source="https://www.ers.usda.gov/media/4962/corn.csv?v=22759")]}, archive)
-    assert out["new"] == 0 and out["total"] == 1
+                   "record, status, first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   [old_src, "USDA ERS", "ABD", "maize", "seed", "Seed", "2025", "117.49", "dollars per planted acre", "r",
+                    "onaylı", "2026-12-08", "2026-12-08"])
+    out = cd.persist({"retrieved": "2026-12-11", "values": [dict(row, source="https://www.ers.usda.gov/media/4962/corn.csv?v=22759")]},
+                     archive)
+    assert out["new"] == 0 and out["matched"] == 1 and out["total"] == 1
     with duckdb.connect(str(archive), read_only=True) as db:
-        assert db.execute("SELECT source, status FROM cost_observations").fetchall() == [
-            ("https://www.ers.usda.gov/media/4962/corn.csv", "onaylı")]  # taşındı, onay korundu (değer aynı)
+        assert db.execute("SELECT source, status, last_seen FROM cost_observations").fetchall() == [
+            (old_src, "onaylı", "2026-12-11")]  # kimlik aynı, onay korundu (değer aynı), görülme güncellendi
+    # yeni bir değer (yeni yıl) kanonik adresle eklenir
+    out = cd.persist({"values": [dict(row, period="2026", source="https://www.ers.usda.gov/media/4962/corn.csv?v=1")]}, archive)
+    assert out["new"] == 1
+    with duckdb.connect(str(archive), read_only=True) as db:
+        assert db.execute("SELECT source FROM cost_observations WHERE period='2026'").fetchone()[0] == \
+            "https://www.ers.usda.gov/media/4962/corn.csv"
+
+
+def test_label_and_unit_case_variants_are_one_record():
+    """Yeni bilgide yalnız harf/boşluk farkı olan etiket ve birim (TL/LT, TL/lt) yeni kayıt açmaz; aynı rapor içinde de."""
+    pytest.importorskip("duckdb")
+    import tempfile
+    from pathlib import Path
+    archive = Path(tempfile.mkdtemp()) / "research.duckdb"
+    base = {"source": "https://dergipark.org.tr/x.pdf", "institution": "DergiPark", "region": "Türkiye", "products": ["wheat"],
+            "item": "total_cost", "period": "2025", "value": "1814.58", "record": "r"}
+    out = cd.persist({"values": [dict(base, label="Toplam Üretim Masrafları (TL/da)", unit="TL/da"),
+                                 dict(base, label="Toplam  üretim masrafları (TL/da)", unit="tl/da")]}, archive)
+    assert out["new"] == 1 and out["matched"] == 1 and out["total"] == 1
+    assert cd.persist({"values": [dict(base, label="TOPLAM ÜRETİM MASRAFLARI (TL/DA)", unit="TL / DA")]}, archive)["new"] == 0
+    # farklı dönem ya da ürün ayrı kayıttır
+    assert cd.persist({"values": [dict(base, label="Toplam Üretim Masrafları (TL/da)", unit="TL/da", period="2024")]},
+                      archive)["new"] == 1
