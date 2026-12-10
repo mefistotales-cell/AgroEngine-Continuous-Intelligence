@@ -1,0 +1,256 @@
+{
+ "veri_kumesi": "reanalysis-era5-land",
+ "kaynak_turu": "model_yeniden_analiz_turevi",
+ "atif": "Muñoz Sabater, J. (2019): ERA5-Land hourly data from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). DOI: 10.24381/cds.e2161bac",
+ "lisans": "CC BY 4.0",
+ "alan_KBGD": [
+  42.2,
+  25.5,
+  35.8,
+  44.9
+ ],
+ "zaman": "saatlik 00-23 UTC",
+ "degiskenler": [
+  "2m_temperature",
+  "volumetric_soil_water_layer_1",
+  "volumetric_soil_water_layer_2",
+  "volumetric_soil_water_layer_3",
+  "volumetric_soil_water_layer_4",
+  "total_evaporation",
+  "total_precipitation"
+ ],
+ "bicim": "NetCDF, ay başına bir ZIP",
+ "uretim": "scripts/era5land_saatlik_indir.py",
+ "guncelleme": "2026-12-10",
+ "dosyalar": [
+  {
+   "dosya": "2015/era5land_tr_2015_01.zip",
+   "bayt": 86522824,
+   "sha256": "3b0f0d9599311579ce6fa52ef8c0898877cd094730ad91921fff7b608e3fa05d",
+   "ek": "era5land_tr_2015_01.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_02.zip",
+   "bayt": 85935600,
+   "sha256": "a6e8fddbaa22815ce53447439aea69611863b1ef4f92f69039280451fc64518c",
+   "ek": "era5land_tr_2015_02.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_03.zip",
+   "bayt": 97858133,
+   "sha256": "9bc95c53581289e59489f868e9d213bf4c4a85affbd8f3fe8e85edf7bd9d40d9",
+   "ek": "era5land_tr_2015_03.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_04.zip",
+   "bayt": 93277503,
+   "sha256": "1cf7bfdae2aca8d6354e5f057b2999c37b75c880733f128f7f5fde3fab0d3a9e",
+   "ek": "era5land_tr_2015_04.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_05.zip",
+   "bayt": 91419951,
+   "sha256": "27b4fad43317cd2d783017f890f94af2bbd798ce905600f201bda1982fb6241b",
+   "ek": "era5land_tr_2015_05.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_06.zip",
+   "bayt": 91125316,
+   "sha256": "87e010f1533dcf677814245735c9a8ffc856cdd206e2b4bb1324e24fd5aa76fd",
+   "ek": "era5land_tr_2015_06.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_07.zip",
+   "bayt": 85095718,
+   "sha256": "584438e2226ef70c1f951ca24258070800529cc58d04e170928b53519431a839",
+   "ek": "era5land_tr_2015_07.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_08.zip",
+   "bayt": 79022402,
+   "sha256": "e90ee11c0aba6b361f18ef0e1eaa606e969606cf13f0f20b3a2f60f48be2cd97",
+   "ek": "era5land_tr_2015_08.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_09.zip",
+   "bayt": 76105297,
+   "sha256": "8c501a5f6fc97a1478d0a4f80ce2b239309d9efa34f97ca2283879ef3c8c8f3f",
+   "ek": "era5land_tr_2015_09.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_10.zip",
+   "bayt": 87237515,
+   "sha256": "a1ed050abb13323a05e724a6a7cfd07fa7722ae11e960878e18177afcb9488b7",
+   "ek": "era5land_tr_2015_10.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_11.zip",
+   "bayt": 78789640,
+   "sha256": "c23987ee5b90c0d3ec7706e7f4f1716bf2c40c844f7adbaa289f9aebe0670cbc",
+   "ek": "era5land_tr_2015_11.zip"
+  },
+  {
+   "dosya": "2015/era5land_tr_2015_12.zip",
+   "bayt": 80656244,
+   "sha256": "2b50137dd2095a9eed5b5df9ccdc549a21f9b827d4e230de43d336391152418c",
+   "ek": "era5land_tr_2015_12.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_01.zip",
+   "bayt": 89983322,
+   "sha256": "1439ff99b89cd374f45f05eb8aa1a98d91d0d51e5304d06b721a8fff8c2a3f64",
+   "ek": "era5land_tr_2016_01.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_02.zip",
+   "bayt": 82674306,
+   "sha256": "06c136acc49a8b830ba6ecd78315fba60a09fb53c00ef5dac012f7baf1f6d363",
+   "ek": "era5land_tr_2016_02.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_03.zip",
+   "bayt": 95705925,
+   "sha256": "f6c8cbdb63f2c673acf9957c40662f8d955a4f9e0094f95033ca2435f4d4f3cc",
+   "ek": "era5land_tr_2016_03.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_04.zip",
+   "bayt": 87197930,
+   "sha256": "192991cb62172646163784349c97b76a3358832dad5d709214aa7d357aca8482",
+   "ek": "era5land_tr_2016_04.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_05.zip",
+   "bayt": 90175718,
+   "sha256": "06d68bda3e665a225db4739f98abe463c140f5e3a890e07394601e9798218e93",
+   "ek": "era5land_tr_2016_05.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_06.zip",
+   "bayt": 85456409,
+   "sha256": "da6974d21f71d144440d7cc96708ad672dabdb7872d23cbd1ce04396ba14c0c2",
+   "ek": "era5land_tr_2016_06.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_07.zip",
+   "bayt": 80187065,
+   "sha256": "4c688c3744e0ee7f5e9bc55f35bdf6d07d57eca1397d29d1620849d338ea1a00",
+   "ek": "era5land_tr_2016_07.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_08.zip",
+   "bayt": 79116940,
+   "sha256": "6acce14095d460cbfaf535d878c77062f97ea3b601ee7f91867c35c7ce1ad72a",
+   "ek": "era5land_tr_2016_08.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_09.zip",
+   "bayt": 79322473,
+   "sha256": "1897e5f422ea0794411625cda8737e52379c83bfb18d82a6fc37a1ad60c17a98",
+   "ek": "era5land_tr_2016_09.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_10.zip",
+   "bayt": 76853262,
+   "sha256": "411ba7f8a6c6fa361c096cfb772ab53bbf76bae24c6f6ff871c0d23d33e33af4",
+   "ek": "era5land_tr_2016_10.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_11.zip",
+   "bayt": 78123241,
+   "sha256": "4f8b1f2f6dbb6d04f64b7b6ea42c83af083da743b1732dc1fdf22c0ca89f7ac4",
+   "ek": "era5land_tr_2016_11.zip"
+  },
+  {
+   "dosya": "2016/era5land_tr_2016_12.zip",
+   "bayt": 91955261,
+   "sha256": "d307b021d7606e6888f7df4466e205fc1cc2e858919a5697ac0fd74a01fe4ef4",
+   "ek": "era5land_tr_2016_12.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_01.zip",
+   "bayt": 90049900,
+   "sha256": "de1b2bd45cde191949d0b62e90ab469b69ef921f1db3b6b230a78c86ed3e9ffd",
+   "ek": "era5land_tr_2017_01.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_02.zip",
+   "bayt": 77787650,
+   "sha256": "9022a7648011af7f749445e04faf01a1db2a2e69a67b75f47ae608c3bb1eda92",
+   "ek": "era5land_tr_2017_02.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_03.zip",
+   "bayt": 90558847,
+   "sha256": "947bd7e6e835cbf36fc6b6c98a620078bc137b21ac44b7eca7563fde8e1d3c84",
+   "ek": "era5land_tr_2017_03.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_04.zip",
+   "bayt": 90501986,
+   "sha256": "299bd179743f88c0725d4d56f8d6ef3bc2b9fe0a2a5f9aa47276822ff57a2ea9",
+   "ek": "era5land_tr_2017_04.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_05.zip",
+   "bayt": 90655995,
+   "sha256": "09fe1761fd8690fd5ab3ebcda3d2f4cfd5bcfb4807a27327e426d619ded6b328",
+   "ek": "era5land_tr_2017_05.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_06.zip",
+   "bayt": 81679784,
+   "sha256": "60d714704df0e3c2c1ebe89d538919b620c8c7f9d186d24cbd8fdf81ffc603e2",
+   "ek": "era5land_tr_2017_06.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_07.zip",
+   "bayt": 79757348,
+   "sha256": "cf38e3664abbc2a09a7ae438030567d75dfadc829b4d0b20ff7626161a412a32",
+   "ek": "era5land_tr_2017_07.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_08.zip",
+   "bayt": 83948591,
+   "sha256": "ba406a85bf3b5ed877f9e0457b39819d08cdabf8e86ff04cfb16d3e959d6a3ef",
+   "ek": "era5land_tr_2017_08.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_09.zip",
+   "bayt": 76529895,
+   "sha256": "ec552986e8378520519fc6c59e9122f919644465fed3f4e24279b9b325ca96eb",
+   "ek": "era5land_tr_2017_09.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_10.zip",
+   "bayt": 76570250,
+   "sha256": "b7e485dc7c7fd761100ce62e20f36940934366aa7126357ecb2b74ff3192eeca",
+   "ek": "era5land_tr_2017_10.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_11.zip",
+   "bayt": 80351577,
+   "sha256": "69d3f52e36775aec7a9869ffc96f09f83acf10dadbf40b1af05601b4addd6cf4",
+   "ek": "era5land_tr_2017_11.zip"
+  },
+  {
+   "dosya": "2017/era5land_tr_2017_12.zip",
+   "bayt": 86795878,
+   "sha256": "e359fc9e56a774e599a83e07b3f8e18afc626c2d3221e27d329cb561ad72aa8e",
+   "ek": "era5land_tr_2017_12.zip"
+  }
+ ],
+ "depolama": {
+  "yer": "GitHub Release",
+  "etiket": "veri-era5-land-saatlik",
+  "url_sablonu": "https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-era5-land-saatlik/{ek}",
+  "not": "Ham dosyalar main dalına girmez. Release ekini GitHub Actions 'ERA5-Land saatlik Release' iş akışı yükler; indirme ve SHA-256 denetimi scripts/era5land_saatlik_getir.py ile."
+ },
+ "olcum_turu": "model/yeniden analiz; ölçüm değildir",
+ "kapsam": {
+  "ilk": "2015-01",
+  "son": "2017-12",
+  "dosya": 36,
+  "bayt": 3054985696
+ }
+}

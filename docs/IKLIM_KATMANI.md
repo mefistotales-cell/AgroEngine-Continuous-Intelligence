@@ -154,6 +154,7 @@ ET₀ tablolarında üçüncü yöntem `tarim_agirlikli`: AgERA5 hücreleri, ild
 - Anahtar yalnız `CDSAPI_KEY`. Başındaki ve sonundaki boşluk atılır; boşsa indirme durur. Varsa `CDSAPI_URL` aynı şekilde temizlenir. Anahtar yazdırılmaz. Editör kararı `config/iklim_ham_veri.json` içinde (9 Aralık 2026 19.50, #236 dalındaki kayıt).
 - İl değeri: tek hücre, il alanı ve WorldCover 2021 tarım ağırlığı. Hücre merkezi ağırlık tablosunda yoksa o hücre atılır, değer uydurulmaz.
 - Ham NetCDF depoya girmez. Manifestte URL, SHA-256, lisans ve eksik hücre alanı zorunlu.
+- ERA5-Land saatlik ham ZIP'leri (`datasets/iklim/era5land_saatlik/manifest.json`) `veri-era5-land-saatlik` GitHub Release ekidir; main dalına girmez. İndirme ve SHA-256 denetimi: `python scripts/era5land_saatlik_getir.py getir ÇIKTI`.
 - İş akışı `.github/workflows/era5-land-toprak.yml`, yalnız elle. Varsayılan duman: Tarsus çevresinde bir gün, katman 1 nem. Tam 2015–2025 bu ortamda indirilmedi; anahtar yok.
 
 
