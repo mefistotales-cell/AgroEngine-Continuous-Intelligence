@@ -113,17 +113,29 @@ def safe_url(url):
     except (ValueError,TypeError):
         return False
 
-def match(world, turkey_sources=(), site_rows=(), previous_articles=()):
-    """Inputs are evidence candidates, not verified claims; all site rows need explicit region."""
-    topic=verified_topic(world)
-    subjects=products(world)
-    matches={}
+def turkey_index(turkey_sources=(), site_rows=(), previous_articles=()):
+    """Türkiye satırlarının ürün ve konu sınıflaması bir kez hesaplanır: [(köken, satır, ürünler, konu)].
+    match() her dünya haberi için bunu yeniden hesaplamaz (hazine büyüdükçe süre karesel artıyordu)."""
+    out=[]
     for origin,rows in (("turkey_source",turkey_sources),("site_archive",site_rows),("previous_article",previous_articles)):
         for row in rows:
             if row.get("region",row.get("bolge"))!="Türkiye":
                 continue
-            shared=subjects & products(row)
-            if not topic or topic!=verified_topic(row) or not shared:
+            subj=products(row)
+            out.append((origin,row,subj,verified_topic(row) if subj else None))
+    return out
+
+def match(world, turkey_sources=(), site_rows=(), previous_articles=(), index=None):
+    """Inputs are evidence candidates, not verified claims; all site rows need explicit region.
+    index: turkey_index() çıktısı (verilmezse burada kurulur; sonuç aynıdır)."""
+    topic=verified_topic(world)
+    subjects=products(world)
+    matches={}
+    if index is None:
+        index=turkey_index(turkey_sources,site_rows,previous_articles)
+    for origin,row,row_products,row_topic in index:
+            shared=subjects & row_products
+            if not topic or topic!=row_topic or not shared:
                 continue
             url=row.get("url")
             if not url and origin=="site_archive" and re.fullmatch(r"[a-z0-9-]+",row.get("id","")):
@@ -152,7 +164,8 @@ def run(output, archive_path=None):
     intake=json.loads((p/"source-intake.json").read_text())
     inventory=read_inventory(p/"inventory.json") if (p/"inventory.json").exists() else []
     previous=archive_rows(archive_path) if archive_path else []
-    rows=[match(w,intake["candidates"],inventory,previous) for w in intake["candidates"] if w["region"]!="Türkiye"]
+    index=turkey_index(intake["candidates"],inventory,previous)
+    rows=[match(w,index=index) for w in intake["candidates"] if w["region"]!="Türkiye"]
     report={"matches":rows,"coverage":{"site_inventory":(p/"inventory.json").exists(),"previous_archive":archive_path is not None},"publish_enabled":False}
     world=[w for w in intake["candidates"] if w["region"]!="Türkiye"]
     report["funnel"]={"world_items":len(world),"with_topic":sum(1 for r in rows if r["topic"]),
