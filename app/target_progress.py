@@ -60,6 +60,17 @@ def _year(period):
     return int(m.group(0)) if m else None
 
 
+# Tahmin dönemi (ör. USDA ERS "2027F"): gözlenmiş maliyet değildir; güncel de tarihsel de sayılmaz.
+FORECAST_PERIOD = re.compile(r"^\s*(19|20)\d\d\s*(f\b|forecast|tahmin)", re.I)
+
+
+def _turkey_cost(region, source):
+    """Türkiye maliyeti: bölge Türkiye ya da il, veya kaynak .tr alan adında (ör. DergiPark makalesi)."""
+    region = str(region or "")
+    host = (urllib.parse.urlsplit(str(source or "")).hostname or "").lower()
+    return region == "Türkiye" or "(il)" in region or host.endswith(".tr")
+
+
 def measure(db, today=None, archive=None):
     """Ham ölçümler: durum sayımları ve hedef metrikleri. Yalnızca hazinede olanı sayar."""
     today = today or datetime.now(timezone.utc).date()
@@ -137,7 +148,7 @@ def measure(db, today=None, archive=None):
         counts = {s: 0 for s in STATUSES}
         products, provinces = set(), set()
         by_state = {"aday": set(), "editör onaylı": set()}
-        historical = set()
+        historical, forecast, turkey = set(), set(), set()
         for source, product, label, period, unit, region, st, item in rows:
             if st == "reddedildi":
                 continue  # denetimde yanlış bulunan maliyet adayı sayılmaz
@@ -150,9 +161,13 @@ def measure(db, today=None, archive=None):
             y = _year(period)
             if item in NOT_COST or not product or product == "belirlenmedi":
                 pass  # fiyat, verim, destek, endeks maliyet sayılmaz
+            elif FORECAST_PERIOD.match(str(period or "")):
+                forecast.add(product)  # tahmin: gözlenmiş maliyet değil
             elif y and y >= today.year - 1:  # yalnız güncel dönem (mevcut kural)
                 products.add(product)
                 by_state[st].add(product)
+                if _turkey_cost(region, source):
+                    turkey.add(product)
             elif y:
                 historical.add(product)
             if region and "(il)" in str(region):
@@ -163,9 +178,12 @@ def measure(db, today=None, archive=None):
         m["cost_products_candidate"] = len(by_state["aday"] - by_state["editör onaylı"])
         m["cost_products_approved"] = len(by_state["editör onaylı"])
         m["cost_products_historical"] = len(historical - products)
+        m["cost_products_turkey"] = len(turkey)
+        m["cost_products_forecast_only"] = len(forecast - products - historical)
     else:
         m["cost_products"] = m["cost_provinces"] = 0
         m["cost_products_candidate"] = m["cost_products_approved"] = m["cost_products_historical"] = 0
+        m["cost_products_turkey"] = m["cost_products_forecast_only"] = 0
 
     # Türkiye–dünya karşılaştırmaları (app/comparison/store.py): en son sürümü aşılmamış olan benzersiz karşılaştırma
     m["comparisons"] = 0
@@ -465,7 +483,9 @@ def render(rep):
              f"{rep['metrics'].get('cross_incomparable', 0)}",
              f"Güncel maliyet verisi olan ürün: aday {rep['metrics'].get('cost_products_candidate', 0)}, editör onaylı "
              f"{rep['metrics'].get('cost_products_approved', 0)}; yalnız tarihsel verisi olan ürün: "
-             f"{rep['metrics'].get('cost_products_historical', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)",
+             f"{rep['metrics'].get('cost_products_historical', 0)}; güncel maliyeti Türkiye kaynaklı ürün: "
+             f"{rep['metrics'].get('cost_products_turkey', 0)}; yalnız tahmin dönemi olan ürün (sayılmaz): "
+             f"{rep['metrics'].get('cost_products_forecast_only', 0)} (fiyat, verim, destek ve endeks maliyet sayılmaz)",
              *_kayit_lines(rep["metrics"]), "",
              "| Hedef | Değer | Hedef (tarih) | Beklenen | Durum |", "|---|---|---|---|---|"]
     for r in rep["targets"]:
