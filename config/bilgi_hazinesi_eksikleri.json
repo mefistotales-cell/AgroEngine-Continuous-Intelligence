@@ -1,0 +1,1825 @@
+{
+ "note": "Merkezi bilgi hazinesi eksik envanteri. Kaynak: mevcut dallar, PR #198–#283, data dalı hedef raporu (10 Aralık 2026). Bu dosya veri değil, eksik listesidir; sayı içermez, kayıt sayımına girmez.",
+ "tarih": "2026-12-10",
+ "main_commit": "47f0164",
+ "publish_enabled": false,
+ "durum_tanimi": {
+  "birlesti": "main'de birleşmiş ve kapsıyor",
+  "devam_ediyor": "açık PR ya da birleşmemiş dal sürüyor",
+  "kismi": "mevcut veri var ama eksik alan kalıyor; yalnız eksik kısım araştırılır",
+  "baslanmadi": "depoda ve dallarda hiç çalışma yok"
+ },
+ "oncelik_sirasi": {
+  "P0": [
+   "ekonomi"
+  ],
+  "P1": [
+   "hayvancilik",
+   "yem",
+   "bilim"
+  ],
+  "P2": [
+   "teknoloji",
+   "toprak",
+   "su",
+   "iklim"
+  ],
+  "P3": [
+   "pazar",
+   "politika"
+  ]
+ },
+ "incelenen_dallar": [
+  {
+   "dal": "main",
+   "durum": "birlesti",
+   "not": "Ana dal, 47f0164 (10 Aralık 2026)"
+  },
+  {
+   "dal": "data",
+   "durum": "birlesti",
+   "not": "Yalnız source-intake yazar; archive/research.duckdb 81 MB, tuik.duckdb 35 MB, consistency.duckdb 37 MB"
+  },
+  {
+   "dal": "ai/claude/era5-land-saatlik",
+   "durum": "devam_ediyor",
+   "not": "Açık PR #260; tekrar edilmedi"
+  },
+  {
+   "dal": "ai/chatgpt/feed-date-utc",
+   "durum": "yerine_gecildi",
+   "not": "3 ileri, 200 geri; source_discovery değişikliği sonraki sürümle"
+  },
+  {
+   "dal": "ai/claude/agrovoc",
+   "durum": "yerine_gecildi",
+   "not": "3 ileri, 157 geri; AGROVOC config main'de"
+  },
+  {
+   "dal": "ai/claude/bilgi-edinme-metinleri",
+   "durum": "yerine_gecildi",
+   "not": "#202 kapandı, #208 ile birleşti"
+  },
+  {
+   "dal": "ai/claude/capraz-dogrulama-2",
+   "durum": "yerine_gecildi",
+   "not": "1 ileri, 120 geri"
+  },
+  {
+   "dal": "ai/claude/chirps-seri",
+   "durum": "yerine_gecildi",
+   "not": "Yalnız iş akışı dosyası; dondurma nedeniyle birleşmez"
+  },
+  {
+   "dal": "ai/claude/development-gaps",
+   "durum": "yerine_gecildi",
+   "not": "gaps.py main'de"
+  },
+  {
+   "dal": "ai/claude/ekim-takvimi-66-il",
+   "durum": "yerine_gecildi",
+   "not": "#248/#249 birleşti"
+  },
+  {
+   "dal": "ai/claude/ekim-takvimi-tagem-dsi",
+   "durum": "yerine_gecildi",
+   "not": "#254 kapandı; #256 ile kapsandı"
+  },
+  {
+   "dal": "ai/claude/groq-limit",
+   "durum": "yerine_gecildi",
+   "not": "model_draft; bilgi hazinesi dışı"
+  },
+  {
+   "dal": "ai/claude/kategori-ince-ayar",
+   "durum": "yerine_gecildi",
+   "not": "#201 → #208"
+  },
+  {
+   "dal": "ai/claude/kc-fao56",
+   "durum": "yerine_gecildi",
+   "not": "#234 birleşti"
+  },
+  {
+   "dal": "ai/claude/maliyet-hatti-kaynaklar",
+   "durum": "yerine_gecildi",
+   "not": "#200 → #211"
+  },
+  {
+   "dal": "ai/claude/maliyet-hatti-sure",
+   "durum": "yerine_gecildi",
+   "not": "#199 → #210"
+  },
+  {
+   "dal": "ai/claude/ollama-local",
+   "durum": "kapsam_disi",
+   "not": "Sunucu/model katmanı; bilgi hazinesi dışı"
+  },
+  {
+   "dal": "ai/claude/resmi-veri-arsivi",
+   "durum": "yerine_gecildi",
+   "not": "TÜİK/FAOSTAT arşivi main'de"
+  },
+  {
+   "dal": "ai/claude/tuik-sdmx",
+   "durum": "yerine_gecildi",
+   "not": "tuik_sdmx main'de"
+  },
+  {
+   "dal": "ai/claude/tuik-sunucu",
+   "durum": "kapsam_disi",
+   "not": "Sunucu kurulumu"
+  },
+  {
+   "dal": "ai/claude/tuik-tablolar",
+   "durum": "yerine_gecildi",
+   "not": "official_tables main'de"
+  },
+  {
+   "dal": "ai/claude/zirai-don-k2",
+   "durum": "yerine_gecildi",
+   "not": "#203 → #207"
+  },
+  {
+   "dal": "ai/codex/mza-arastirma-gundemi",
+   "durum": "yerine_gecildi",
+   "not": "0 ileri"
+  },
+  {
+   "dal": "ai/codex/yapay-zeka-katmani",
+   "durum": "kapsam_disi",
+   "not": "Yol haritası belgesi"
+  },
+  {
+   "dal": "ai/grok/neden-plani",
+   "durum": "devam_ediyor",
+   "not": "1 ileri, 98 geri; neden araştırması (docs/NEDEN_PLANI.md main'de var, ek CSV birleşmedi)"
+  }
+ ],
+ "veri_standardi": {
+  "not": "Talimat madde 13 alanlarının mevcut şemalarla eşlemesi. Yeni kayıt şeması açılmaz; yeni alan gerekiyorsa mevcut tabloya isteğe bağlı (geriye uyumlu) eklenir.",
+  "alanlar": [
+   {
+    "alan": "benzersiz kayıt kimliği",
+    "mevcut": "KAYIT_TANIMI anahtarı: kaynak + il + ürün/tür + dönem + gösterge; knowledge_entries (kind, key)"
+   },
+   {
+    "alan": "bilgi hazinesi ve konu",
+    "mevcut": "knowledge_entries.kind; bu dosyada hazine.id"
+   },
+   {
+    "alan": "ülke, il, ilçe",
+    "mevcut": "il (MEDAS yazımı), cost_open_sources.district; ilçe çoğu tabloda yok → isteğe bağlı 'ilce'"
+   },
+   {
+    "alan": "ürün veya hayvan türü",
+    "mevcut": "AGROVOC c_ kimliği (EVIDENCE_CONTRACT)"
+   },
+   {
+    "alan": "veri dönemi",
+    "mevcut": "yil/ay, period"
+   },
+   {
+    "alan": "sayısal değer ve birim",
+    "mevcut": "deger, birim (dönüştürülmez)"
+   },
+   {
+    "alan": "kaynak URL veya DOI",
+    "mevcut": "kaynak (https), doi"
+   },
+   {
+    "alan": "belge, tablo ve sayfa referansı",
+    "mevcut": "source_record, quote, value_text; bilim: results[].page/table_match"
+   },
+   {
+    "alan": "lisans ve erişim koşulları",
+    "mevcut": "lisans, robots (su_toprak manifest)"
+   },
+   {
+    "alan": "veri edinme tarihi",
+    "mevcut": "erisim_tarihi, checked"
+   },
+   {
+    "alan": "ölçüm/model/tahmin/bilimsel deney sınıfı",
+    "mevcut": "kaynak_turu (iklim, su-toprak), olcum_turu (hayvancılık: olcum, tahmin, model, hesap, dis_kurum)"
+   },
+   {
+    "alan": "kanıt düzeyi",
+    "mevcut": "K1–K4 (hayvancılık), B0–B6 (bilim), G3 (neden)"
+   },
+   {
+    "alan": "doğrulama durumu",
+    "mevcut": "varsayım · aday · künye · doğrulandı · editör onaylı (EVIDENCE_CONTRACT)"
+   },
+   {
+    "alan": "belirsizlik ve eksiklik",
+    "mevcut": "belirsizlik (hayvancılık), gaps[].explanation (maliyet), not"
+   },
+   {
+    "alan": "sürüm ve SHA-256",
+    "mevcut": "knowledge_entries sürümleri; manifest sha256"
+   }
+  ]
+ },
+ "hazineler": [
+  {
+   "id": "ekonomi",
+   "ad": "Tarımsal ekonomi ve Türkiye üretim maliyetleri",
+   "oncelik": "P0",
+   "mevcut": [
+    {
+     "ne": "Açık ara kaynaklardan literal maliyet değerleri: 152 değer, 10 ürün (pamuk 44, mısır 17, limon 16, buğday 15, arpa/nohut/mercimek/soğan/şeker pancarı/patates 10'ar), 4 il + Türkiye (Yozgat 70, Adana 41, Hatay 23, Mersin 16)",
+     "yer": "config/cost_open_sources.json",
+     "pr": [
+      214,
+      218,
+      222
+     ]
+    },
+    {
+     "ne": "AgroEngine hesabı iskeleti, dönüşüm katmanı, 21 kaynaklı girdi fiyatı (2021 ağırlıklı)",
+     "yer": "app/agroengine_hesap.py, config/agroengine_girdi_fiyatlari.json, config/agroengine_donusumler.json",
+     "pr": [
+      214,
+      215,
+      216,
+      217
+     ]
+    },
+    {
+     "ne": "Maliyet keşif hattı, sürüm/mükerrer önleme, tahmin dönemi ayrımı",
+     "yer": "app/cost_discovery.py",
+     "pr": [
+      210,
+      211,
+      265,
+      266,
+      267
+     ]
+    },
+    {
+     "ne": "23 ürün için Türkiye bağlantılı yayın talepleri (kullanım miktarı eksikleri)",
+     "yer": "app/agtech_turkiye.py --economic-gaps",
+     "pr": [
+      283
+     ]
+    },
+    {
+     "ne": "İl müdürlüğü maliyet çizelgeleri için bilgi edinme başvuru taslakları",
+     "yer": "docs/BILGI_EDINME_MALIYET.md",
+     "pr": [
+      198,
+      208
+     ]
+    },
+    {
+     "ne": "Ekonomik analiz motoru (NBD, İVO, Monte Carlo); 1 fizibilite (mısırda damla sulama)",
+     "yer": "app/economics.py, config/scenario_assumptions.json",
+     "pr": []
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "Maliyet keşif hattı ve ayrıştırıcı yeniden yazılmadı (#210, #211, #222 birleşti).",
+    "ai/claude/maliyet-hatti-kaynaklar ve ai/claude/maliyet-hatti-sure dalları #210/#211 ile yerine geçildi; yeniden başlatılmadı.",
+    "#283 kanıt talepleri yeniden üretilmedi; bu envanter onları referans alır."
+   ],
+   "olcum": {
+    "kaynak": "python -m app.agroengine_hesap gaps (10 Aralık 2026, main 47f0164)",
+    "urun_il_hucresi": 46,
+    "tam_hesaplanan": 0,
+    "bilesen_eksigi": {
+     "mazot": 46,
+     "işçilik": 46,
+     "sulama": 46,
+     "gübre": 45,
+     "ilaç": 45,
+     "tohum": 45,
+     "kira": 22
+    },
+    "neden": {
+     "kullanım miktarı kaynağı yok": 265,
+     "bölge uyumsuz": 28,
+     "kaynaklı fiyat yok": 6,
+     "miktarın dönemi belirsiz": 4,
+     "dönem uyuşmuyor": 2
+    },
+    "hedef_raporu": "Güncel maliyet verisi olan ürün 6/25, maliyet verisi olan il 1/81, editör onaylı maliyet ürünü 0 (data dalı archive/TARGET_PROGRESS.md, 2026-12-10)"
+   },
+   "eksikler": [
+    {
+     "id": "eko-01",
+     "konu": "23 ürün için bölgesel (il/bölge) dekar başına üretim maliyeti; motordaki 23 üründen 17'sinde hiç Türkiye maliyet değeri yok (avokado, muz, narenciye dışı meyveler, zeytin, üzüm, yer fıstığı, biber, domates, karpuz, çeltik, soya, ayçiçeği ile hayvansal ürünler)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TEPGE ürün raporları",
+      "il tarım ve orman müdürlüğü maliyet çizelgeleri (bilgi edinme)",
+      "ziraat odaları",
+      "ticaret borsaları",
+      "DergiPark",
+      "YÖK Tez"
+     ],
+     "sonraki_adim": "Bilgi edinme başvurularının (docs/bilgi_edinme) editör tarafından gönderilmesi; DergiPark'ta ürün başına hedefli sorgu (robots kurallı).",
+     "mevcut_kismi_kapsam": "config/cost_open_sources.json"
+    },
+    {
+     "id": "eko-02",
+     "konu": "Dekar başına girdi kullanım miktarları (gübre saf besin ve ticari, tohum, ilaç, mazot, su) — maliyet motorundaki 265 eksiğin ana nedeni",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark işletme anketleri",
+      "YÖK Tez Merkezi",
+      "TAGEM enstitü raporları"
+     ],
+     "sonraki_adim": "#283 kanıt taleplerindeki yayınlardan tablo-sayfa referanslı miktar çıkarımı (Adana, Hatay önce; sonra Konya, Şanlıurfa, İzmir).",
+     "mevcut_kismi_kapsam": "config/agroengine_hesap.json (Adana Bolat 2023, Hatay Semerci ve Çelik 2019)"
+    },
+    {
+     "id": "eko-03",
+     "konu": "İşçilik ücreti (saat/gün, kadın/erkek), arazi kirası, tarımsal sulama elektriği tarifesi — güncel yıl ve il bazında",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK tarım işçisi ücret istatistiği (SDMX labor_wage 844 seri hazinede)",
+      "EPDK tarifeleri",
+      "ziraat odası kira rayiçleri"
+     ],
+     "sonraki_adim": "Hazinedeki TÜİK SDMX labor_wage serilerini maliyet motorunun işçilik anahtarına bağlamak (yeni motor değil, eşleme).",
+     "mevcut_kismi_kapsam": "archive/tuik.duckdb (data dalı)"
+    },
+    {
+     "id": "eko-04",
+     "konu": "Makine amortismanı, bakım-onarım, makine kira (hizmet) bedelleri",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TEPGE",
+      "ziraat odaları makine kira tarifeleri",
+      "üniversite işletme analizleri"
+     ],
+     "sonraki_adim": "Kaynak taraması; ürün değil işlem (sürüm, hasat) bazında birim maliyet."
+    },
+    {
+     "id": "eko-05",
+     "konu": "Hasat, nakliye ve depolama maliyetleri (TL/ton, TL/ton-km)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "ticaret borsaları",
+      "TMO",
+      "lisanslı depo tarifeleri",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pazar-lojistik hazinesi (pazar-07) ile ortak kaynak listesi; tek kayıt, iki hazineden referans."
+    },
+    {
+     "id": "eko-06",
+     "konu": "Üretici kâr marjı ve başabaş fiyatı (maliyet ile aynı dönem/il üretici fiyatı)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TÜİK üretici fiyatları (SDMX producer_price 2.746 seri)",
+      "ticaret borsaları"
+     ],
+     "sonraki_adim": "Yalnız aynı yıl-il-ürün maliyet ve fiyat birlikte varsa hesap; aksi hâlde 'kanıt gerekli'."
+    },
+    {
+     "id": "eko-07",
+     "konu": "İşletme büyüklüğüne göre maliyet farkları (küçük/orta/büyük)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "YÖK Tez",
+      "FADN benzeri Türkiye çiftlik muhasebe veri ağı (ÇMVA)"
+     ],
+     "sonraki_adim": "Ölçek kaynakta yazmıyorsa 'belirlenmedi' kalır (docs/GAPS.md kuralı)."
+    },
+    {
+     "id": "eko-08",
+     "konu": "Tarımsal desteklerin dekar maliyetine etkisi (destek/maliyet oranı)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Resmî Gazete destek kararları",
+      "Tarım ve Orman Bakanlığı",
+      "OECD PSE"
+     ],
+     "sonraki_adim": "Politika hazinesi (pol-02/pol-03) ile ortak; destek tutarı maliyet sayılmaz (COST_OPEN_SOURCES kuralı)."
+    },
+    {
+     "id": "eko-09",
+     "konu": "Mazot, gübre, ilaç ve tohum için güncel (2024–2026) kaynaklı Türkiye girdi fiyatları — mevcut 21 fiyat 2021 ağırlıklı",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TZOB",
+      "TÜİK Tarım-GFE",
+      "TİGEM tohumluk fiyatları",
+      "EPDK"
+     ],
+     "sonraki_adim": "Fiyat yılı ile miktar dönemini eşleyerek ekleme; endeksleme varsayılan kapalı kalır.",
+     "mevcut_kismi_kapsam": "config/agroengine_girdi_fiyatlari.json"
+    }
+   ]
+  },
+  {
+   "id": "hayvancilik",
+   "ad": "Hayvancılık",
+   "oncelik": "P1",
+   "mevcut": [
+    {
+     "ne": "Dört arşiv (FAOSTAT, TÜİK aktarımı, USK, TÜRKİYEM-BİR), 30.460 türetilmiş kayıt; hazinede 19.311 tekil hayvancılık kaydı",
+     "yer": "datasets/hayvancilik/, app/hayvancilik*.py",
+     "pr": [
+      240,
+      259,
+      262,
+      263
+     ]
+    },
+    {
+     "ne": "Taksonomi: 22 alan, 19 sorun, 20 pilot (2 pilot kısmi, 2 agtech #238'de, 16 sonraki)",
+     "yer": "config/hayvancilik_taksonomi.json",
+     "pr": [
+      240
+     ]
+    },
+    {
+     "ne": "81 il aylık THI",
+     "yer": "datasets/iklim/thi_il_aylik.csv.gz",
+     "pr": [
+      235
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "Süt maliyeti ve yem maliyeti pilotları (#240) yeniden yapılmadı.",
+    "Robotik sağım, akıllı yemleme ve sıcak stres teknoloji kartları #238/#247'de; kopyalanmadı."
+   ],
+   "eksikler": [
+    {
+     "id": "hay-01",
+     "konu": "Irk bazında süt ve et verimi (Holstein, Simental, Montofon, yerli ırklar; koyun-keçi ırkları) — Türkiye ölçümü",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "TİGEM",
+      "Damızlık Sığır Yetiştiricileri Merkez Birliği (soy kütüğü)",
+      "ICAR",
+      "Interbull",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pilot 'hollanda-verim' kapsamında ırk-verim tablosu; Interbull/ICAR yabancı referans olarak ayrı tutulur."
+    },
+    {
+     "id": "hay-02",
+     "konu": "Canlı ağırlık artışı ve yem dönüşüm oranı (besi sığırı, kuzu, broyler)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark besi denemeleri",
+      "TAGEM",
+      "USDA"
+     ],
+     "sonraki_adim": "Pilot 'kanatli-fcr' ve besi; deneme koşulu, örneklem, ırk zorunlu alan."
+    },
+    {
+     "id": "hay-03",
+     "konu": "Buzağı kayıpları, döl verimi, laktasyon süresi",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "TİGEM işletme raporları",
+      "DergiPark",
+      "ICAR"
+     ],
+     "sonraki_adim": "Pilot 'buzagi-kayip'."
+    },
+    {
+     "id": "hay-04",
+     "konu": "Büyükbaş ve küçükbaş işletme ölçek dağılımı (il bazında)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK",
+      "TÜRKVET/HAYBİS istatistik sayfaları",
+      "2001 GTS"
+     ],
+     "sonraki_adim": "Pilot 'kucuk-aile'; TÜİK tablo erişimi (SDMX anahtarı) editör işi.",
+     "mevcut_kismi_kapsam": "datasets/hayvancilik (FAOSTAT ülke düzeyi; il ölçeği yok)"
+    },
+    {
+     "id": "hay-05",
+     "konu": "Bölgesel hayvan hastalıkları ve ekonomik yükü (şap, brusella, LSD, PPR)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "WOAH WAHIS",
+      "GKGM",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pilot 'hastalik-maliyet'; WAHIS ülke düzeyi, il düzeyi için bakanlık."
+    },
+    {
+     "id": "hay-06",
+     "konu": "Isı stresinin süt verimi kaybı ve ekonomik etkisi (Türkiye ölçümü)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "Europe PMC",
+      "THI arşivi"
+     ],
+     "sonraki_adim": "THI × il süt sığırı sayısı × kaynaklı verim kayıp fonksiyonu; yabancı fonksiyon Türkiye etkisi sayılmaz.",
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+    },
+    {
+     "id": "hay-07",
+     "konu": "Ahır enerji ve su tüketimi (kWh/baş, L/baş/gün)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "TAGEM",
+      "üniversite tezleri"
+     ],
+     "sonraki_adim": "Sorun 'su-enerji'."
+    },
+    {
+     "id": "hay-08",
+     "konu": "Süt ve besi işletmesi yatırım maliyetleri (TL/baş kapasite)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TKDK/IPARD hibe proje bedelleri",
+      "kalkınma ajansı fizibiliteleri",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Ekonomi motoruna CAPEX girdisi olarak kaynaklı."
+    },
+    {
+     "id": "hay-09",
+     "konu": "Mera kapasitesi ve ot verimi (kg KM/da, il)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "Mera Daire Başkanlığı",
+      "TAGEM çayır-mera enstitüleri",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pilot 'yeni-zelanda-mera'."
+    },
+    {
+     "id": "hay-10",
+     "konu": "Kanatlı (yumurta, broyler) ve arıcılık ekonomisi (maliyet, il bal verimi)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK",
+      "BESD-BİR",
+      "YUM-BİR",
+      "Türkiye Arı Yetiştiricileri Merkez Birliği"
+     ],
+     "sonraki_adim": "Pilot 'bal-il' ve 'kanatli-fcr'.",
+     "mevcut_kismi_kapsam": "FAOSTAT ülke düzeyi kayıtlar"
+    }
+   ]
+  },
+  {
+   "id": "yem",
+   "ad": "Yem",
+   "oncelik": "P1",
+   "mevcut": [
+    {
+     "ne": "Yem V3 denetimi 9.519 kayıt; 603 satır ortak hazineye",
+     "yer": "app/yem_besin.py",
+     "pr": [
+      272
+     ]
+    },
+    {
+     "ne": "Dış tablolar (INRAE/CVB/Feedipedia, 8.916 değer) yalnız yerel, yayımlanmaz; künye dizini depoda",
+     "yer": "datasets/hayvancilik/yem_dis_kaynak_dizini.csv, docs/YEM_KAYNAK_ERISIM.md",
+     "pr": [
+      273,
+      274
+     ]
+    },
+    {
+     "ne": "3 DergiPark makalesinden 381 besin değeri satırı; besin başına maliyet örneği",
+     "yer": "datasets/hayvancilik/yem_besin_degerleri.csv",
+     "pr": [
+      257
+     ]
+    },
+    {
+     "ne": "Türkiye yem eksikleri iç değerlendirmesi",
+     "yer": "app/yem_eksik.py",
+     "pr": [
+      274
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "9.519 kayıtlık denetim ve dış referans tabloları yeniden oluşturulmadı (talimat gereği)."
+   ],
+   "eksikler": [
+    {
+     "id": "yem-01",
+     "konu": "Türkiye menşeli yem hammaddelerinin laboratuvar analizleri (kaynak: yalnız 3 makale, 1 işletme)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "YÖK Tez",
+      "TAGEM",
+      "il kontrol laboratuvarları"
+     ],
+     "sonraki_adim": "Hedefli DergiPark sorguları (arpa, mısır silajı, yonca, ayçiçeği küspesi, pamuk tohumu küspesi, turunçgil posası).",
+     "mevcut_kismi_kapsam": "datasets/hayvancilik/yem_besin_degerleri.csv"
+    },
+    {
+     "id": "yem-02",
+     "konu": "Bölgesel kaba yem kalitesi (HP, NDF, ADF; il/bölge)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "TAGEM tarla bitkileri enstitüleri"
+     ],
+     "sonraki_adim": "Bölge × kaba yem matrisi."
+    },
+    {
+     "id": "yem-03",
+     "konu": "Yerel yemlerin sindirilebilirliği (in vivo/in vitro)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "Europe PMC"
+     ],
+     "sonraki_adim": "Yöntem (in vitro gaz, naylon kese) zorunlu alan."
+    },
+    {
+     "id": "yem-04",
+     "konu": "Alternatif yem hammaddeleri (yan ürünler, böcek proteini, narenciye posası)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Feedipedia (künye)",
+      "EFSA",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pilot 'alternatif-yem'."
+    },
+    {
+     "id": "yem-05",
+     "konu": "Yem işleme teknolojilerinin besin değerine etkisi (peletleme, flake, silaj katkısı)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Bilim motoru (science_fulltext) üzerinden; yeni motor yok."
+    },
+    {
+     "id": "yem-06",
+     "konu": "Mikotoksin (aflatoksin, DON, zearalenon) araştırmaları ve Türkiye örnek sonuçları",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "EFSA",
+      "DergiPark",
+      "RASFF"
+     ],
+     "sonraki_adim": "Depoda hiç kayıt yok (grep: 0)."
+    },
+    {
+     "id": "yem-07",
+     "konu": "Yem fiyatlarının tarihsel değişimi (karma yem, arpa, mısır, saman, yonca)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "USK yem fiyat grafikleri",
+      "TÜRKİYEM-BİR",
+      "ticaret borsaları",
+      "TÜİK Tarım-GFE"
+     ],
+     "sonraki_adim": "USK serisine borsa fiyatları eklenmesi.",
+     "mevcut_kismi_kapsam": "USK yem fiyatları (hayvancılık arşivi)"
+    },
+    {
+     "id": "yem-08",
+     "konu": "Yem maliyeti ile süt/et verimi ilişkisi (süt-yem paritesi ötesi)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "USK parite",
+      "DergiPark"
+     ],
+     "sonraki_adim": "USK 138 parite kaydı var; verim tarafı hay-01'e bağlı.",
+     "mevcut_kismi_kapsam": "USK 138 parite"
+    },
+    {
+     "id": "yem-09",
+     "konu": "Türkiye'de karşılaştırmalı besleme deneyleri",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "YÖK Tez",
+      "Europe PMC"
+     ],
+     "sonraki_adim": "Bilim hazinesinde 'deneme' etiketi + kontrol grubu çıkarımı (bil-02)."
+    }
+   ]
+  },
+  {
+   "id": "toprak",
+   "ad": "Toprak",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "SoilGrids v2.0 1000 m, 81 il × 8 özellik × 3 derinlik × 2 yöntem (1.944 kayıt) — MODEL TAHMİNİ",
+     "yer": "datasets/su_toprak/, app/su_toprak.py",
+     "pr": [
+      228,
+      229
+     ]
+    },
+    {
+     "ne": "ERA5-Land toprak nemi ve sıcaklığı (model)",
+     "yer": "docs/IKLIM_KATMANI.md",
+     "pr": [
+      237
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "SoilGrids il ortalaması yeniden çekilmedi."
+   ],
+   "eksikler": [
+    {
+     "id": "top-01",
+     "konu": "İl ve ilçe bazında gerçek laboratuvar toprak analizleri (pH, EC, organik madde, P, K, mikro elementler) — depoda ölçüm türünde hiç kayıt yok",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "TAGEM Toprak Gübre ve Su Kaynakları Merkez Araştırma Enstitüsü",
+      "il müdürlüğü toprak laboratuvarları",
+      "DergiPark",
+      "ÇEM"
+     ],
+     "sonraki_adim": "Ölçüm ve model kayıtları 'kaynak_turu' ile ayrı; bilgi edinme başvurusu taslağı."
+    },
+    {
+     "id": "top-02",
+     "konu": "Organik madde, pH ve tuzluluk (EC) haritaları — SoilGrids'te tuzluluk yok",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "FAO HWSD v2",
+      "ESDAC",
+      "FAO GSSmap (tuzluluk)"
+     ],
+     "sonraki_adim": "HWSD v2 ve GSSmap il özeti; model sınıfında.",
+     "mevcut_kismi_kapsam": "SoilGrids pH, SOC"
+    },
+    {
+     "id": "top-03",
+     "konu": "Toprak derinliği, su tutma kapasitesi, tarla kapasitesi, solma noktası",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "SoilGrids WRB/hidrolik türevleri",
+      "HWSD v2",
+      "TAGEM-DSİ 2017 rehber"
+     ],
+     "sonraki_adim": "FAO56 su bütçesi için TAW girdisi."
+    },
+    {
+     "id": "top-04",
+     "konu": "Erozyon ve toprak sıkışması",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "ÇEM erozyon haritası",
+      "ESDAC RUSLE",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Lisans denetimi önce."
+    },
+    {
+     "id": "top-05",
+     "konu": "Ürünlere göre toprak uygunluk koşulları (pH, EC, bünye eşikleri; 23 ürün)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "FAO ECOCROP",
+      "TAGEM",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Eşikler kaynakla; ölçüm/model ayrımıyla il uygunluk tablosu."
+    },
+    {
+     "id": "top-06",
+     "konu": "LUCAS benzeri nokta ölçümleri (Türkiye LUCAS kapsamında değil)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "LUCAS (AB, referans)",
+      "üniversite nokta örneklemeleri"
+     ],
+     "sonraki_adim": "LUCAS yalnız yabancı referans; Türkiye ölçümü yerine geçmez."
+    }
+   ]
+  },
+  {
+   "id": "su",
+   "ad": "Su ve sulama",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "DSİ 2024 seti 9 tablo (sulama alanı, sulama oranı, baraj doluluk 2010–2024, toplulaştırma), AQUASTAT, TÜİK su-atıksu, 2001 GTS sulama; 30.446 kayıt",
+     "yer": "datasets/su_toprak/",
+     "pr": [
+      229
+     ]
+    },
+    {
+     "ne": "FAO-56 Kc, ET0 (AgERA5 1981–2025), TAGEM–DSİ 2017 ETc dekadlık",
+     "yer": "config/kc_fao56.json, datasets/ekim/",
+     "pr": [
+      233,
+      234,
+      246,
+      256
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "DSİ 2.5/2.13/4.8 tabloları, Kc ve ET0 yeniden işlenmedi."
+   ],
+   "eksikler": [
+    {
+     "id": "su-01",
+     "konu": "Havza bazında sulama kapasitesi ve su potansiyeli",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "DSİ",
+      "SYGM havza planları"
+     ],
+     "sonraki_adim": "SYGM havza yönetim planları; robots denetimi.",
+     "mevcut_kismi_kapsam": "DSİ il tabloları"
+    },
+    {
+     "id": "su-02",
+     "konu": "Sulanmayan alanlar ve nedenleri",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TÜİK",
+      "DSİ",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Sulanabilir − sulanan farkı; neden kaynaklı."
+    },
+    {
+     "id": "su-03",
+     "konu": "Sulama yöntemlerinin dağılımı (salma, yağmurlama, damla; il)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK",
+      "DSİ 2.9/2.10",
+      "TKDK hibe istatistikleri"
+     ],
+     "sonraki_adim": "2001 GTS sonrası güncel il dağılımı yok.",
+     "mevcut_kismi_kapsam": "2001 GTS 2.8–2.9"
+    },
+    {
+     "id": "su-04",
+     "konu": "Yeraltı suyu seviye geçmişi (kuyu)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DSİ yeraltı suyu gözlem",
+      "SYGM"
+     ],
+     "sonraki_adim": "Editör elle indirme (DSİ robots kapalı)."
+    },
+    {
+     "id": "su-05",
+     "konu": "Gölet doluluk geçmişi (baraj var, gölet yok)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DSİ"
+     ],
+     "sonraki_adim": "4.8 tablosu yalnız ≥3 hm³ barajlar.",
+     "mevcut_kismi_kapsam": "DSİ 4.8"
+    },
+    {
+     "id": "su-06",
+     "konu": "Sulama suyu fiyatları (DSİ ücret tarifeleri, sulama birlikleri, kooperatif)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "DSİ su kullanım hizmet bedelleri (Resmî Gazete)",
+      "sulama birlikleri"
+     ],
+     "sonraki_adim": "Maliyet motorundaki 'sulama' eksiğini (46/46) kapatacak ana kaynak."
+    },
+    {
+     "id": "su-07",
+     "konu": "Sulama suyu kalitesi ve tuzluluk",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DSİ su kalitesi",
+      "SYGM"
+     ],
+     "sonraki_adim": "Toprak top-02 ile birlikte."
+    },
+    {
+     "id": "su-08",
+     "konu": "Sulama randımanı (şebeke, tarla)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "DSİ",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Proje/şebeke bazında ölçüm."
+    },
+    {
+     "id": "su-09",
+     "konu": "Ürünlerin gerçek (ölçülmüş) su tüketimi — mevcut ETc model/rehber",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "FAO WaPOR (uydu, model)",
+      "TAGEM lizimetre çalışmaları",
+      "DergiPark"
+     ],
+     "sonraki_adim": "WaPOR model sınıfında; lizimetre ölçüm sınıfında ayrı.",
+     "mevcut_kismi_kapsam": "TAGEM–DSİ 2017 ETc"
+    },
+    {
+     "id": "su-10",
+     "konu": "Su kısıtı altında üretim ekonomisi (kısıntılı sulama verim-su fonksiyonları)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "Europe PMC",
+      "FAO 66"
+     ],
+     "sonraki_adim": "Ekonomi motoruna kaynaklı girdi."
+    }
+   ]
+  },
+  {
+   "id": "iklim",
+   "ad": "İklim",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "AgERA5 2015–2025 + ET0 1981–2025, CHIRPS 1981–2025, NOAA ISD/GHCN 59 istasyon, ERA5-Land toprak, THI, SPI/SPEI il aylık, Karaoğlu 2014 don takvimi, 12 kap buharlaşması yayını",
+     "yer": "datasets/iklim/",
+     "pr": [
+      219,
+      231,
+      233,
+      235,
+      237,
+      246,
+      252,
+      255,
+      258,
+      283
+     ]
+    },
+    {
+     "ne": "ERA5-Land saatlik 2015 (AÇIK PR, birleşmedi)",
+     "yer": "ai/claude/era5-land-saatlik",
+     "pr": [
+      260,
+      275
+     ]
+    },
+    {
+     "ne": "MGM veri talebi ve istasyon alternatifleri",
+     "yer": "docs/MGM_VERI_TALEBI.md, docs/ISTASYON_ALTERNATIFLERI.md",
+     "pr": [
+      237
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "#260 ERA5-Land saatlik ve #283/#284 SPI/SPEI tekrar edilmedi (talimat gereği).",
+    "ai/claude/chirps-seri ve ai/claude/kc-fao56 dalları sonraki PR'larla yerine geçildi."
+   ],
+   "eksikler": [
+    {
+     "id": "ikl-01",
+     "konu": "MGM gerçek istasyon ölçümleri (81 il, günlük)",
+     "durum": "devam_ediyor",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "MGM (veri talebi)",
+      "NOAA GHCN (59 istasyon mevcut)"
+     ],
+     "sonraki_adim": "MGM talebinin sonucu bekleniyor (editör).",
+     "mevcut_kismi_kapsam": "datasets/iklim/noaa_*"
+    },
+    {
+     "id": "ikl-02",
+     "konu": "Toprak üstü minimum sıcaklık",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "MGM"
+     ],
+     "sonraki_adim": "Yalnız MGM ölçer; talebe eklenmeli."
+    },
+    {
+     "id": "ikl-03",
+     "konu": "A sınıfı tava buharlaşması (il serisi)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "MGM",
+      "DergiPark kap çalışmaları"
+     ],
+     "sonraki_adim": "12 yayın + Kahramanmaraş serisi var; 81 il yok.",
+     "mevcut_kismi_kapsam": "datasets/iklim/kahramanmaras_a_kabi_usta2024.csv"
+    },
+    {
+     "id": "ikl-04",
+     "konu": "Güneşlenme süresi ve ölçülmüş radyasyon",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "MGM",
+      "NASA POWER (model)",
+      "ECA&D"
+     ],
+     "sonraki_adim": "NASA POWER model sınıfında ayrı."
+    },
+    {
+     "id": "ikl-05",
+     "konu": "Dolu ve aşırı hava olayları (olay kaydı)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "TARSİM hasar istatistikleri",
+      "ESWD",
+      "MGM"
+     ],
+     "sonraki_adim": "TARSİM il/ürün hasar tabloları; ayrıca G3 ikinci kaynak adayı."
+    },
+    {
+     "id": "ikl-06",
+     "konu": "İlçe bazında zirai don geçmişi",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TARSİM",
+      "Karar 10396 (722 K2)",
+      "MGM"
+     ],
+     "sonraki_adim": "İl düzeyi var; ilçe yok.",
+     "mevcut_kismi_kapsam": "config/zirai_don_2025.json, don_takvimi_karaoglu2014.csv"
+    },
+    {
+     "id": "ikl-07",
+     "konu": "Ürünlere göre sıcaklık ve iklim risk eşikleri (23 ürün; çiçeklenme donu, sıcak stres)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "FAO ECOCROP",
+      "DergiPark",
+      "Europe PMC"
+     ],
+     "sonraki_adim": "Eşik tablosu kaynaklı; iklim arşivine eşik uygulaması mevcut kodla."
+    },
+    {
+     "id": "ikl-08",
+     "konu": "Gelecek iklim senaryoları (CMIP6, SSP2-4.5/5-8.5; il özetleri)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "Copernicus CDS CMIP6",
+      "MGM iklim projeksiyonları"
+     ],
+     "sonraki_adim": "Depoda CMIP6 kaydı yok (grep: 0); ham veri main'e girmez, Release eki."
+    },
+    {
+     "id": "ikl-09",
+     "konu": "Hayvancılık için THI eşik araştırmaları (Türkiye ırk ve sistemleri)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "Europe PMC"
+     ],
+     "sonraki_adim": "THI hesabı var; eşik/kayıp ilişkisi yok.",
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-10",
+     "konu": "AgERA5 sıcaklık, nem, radyasyon ve rüzgâr il serisi 1981–2014 (yalnız ET₀ var; diğer değişkenler 2015–2025)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "Copernicus CDS AgERA5 (sis-agrometeorological-indicators)"
+     ],
+     "sonraki_adim": "CDS erişimi gerektirir; 14 Aralık 2026 iş akışı dondurmasından sonra mevcut AgERA5 iş akışıyla, editör onayıyla.",
+     "mevcut_kismi_kapsam": "datasets/iklim/agera5_il_aylik.csv.gz (2015–2025), datasets/iklim/agera5_et0_1981_2014_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-11",
+     "konu": "Günlük THI (il); mevcut THI aylık ve öğle saatine yaklaşık (tek hücre)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "AgERA5 günlük Tmax ve bağıl nem",
+      "ERA5-Land saatlik (#260)"
+     ],
+     "sonraki_adim": "Günlük Tmax ve nem serisinden il ortalaması; eşik araştırmasıyla (ikl-09) birlikte.",
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+    },
+    {
+     "id": "ikl-12",
+     "konu": "Kuraklık arşivinin güncel aylarla sürdürülmesi (2026–) ve ikinci bir ET₀ kaynağıyla duyarlılık sınaması",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "model",
+     "aday_kaynaklar": [
+      "CHIRPS v3 aylık (CHC)",
+      "Hobbins ETos (CHC, deneysel)",
+      "AgERA5 ET₀"
+     ],
+     "sonraki_adim": "CHC sunucusu bu ortamda kapalı; editör izni yalnız 1981–2025 CHIRPS indirmesini kapsıyor. Yeni izin ve iş akışı gerekir (14 Aralık sonrası).",
+     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284)"
+    }
+   ]
+  },
+  {
+   "id": "teknoloji",
+   "ad": "Tarımsal teknoloji",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "20 teknoloji pilotu, ortak hazinede 20 teknoloji kaydı; Türkiye eksikleri, uyarlanabilirlik, OpenAlex sayımı, 20 institutional_gap",
+     "yer": "app/agtech*.py, config/teknoloji_eksik.json, docs/agtech/",
+     "pr": [
+      238,
+      247,
+      271,
+      281
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "#281 kapsamındaki 20 teknoloji için genel tarama ve OpenAlex sayımı yeniden yapılmadı."
+   ],
+   "olcum": {
+    "kaynak": "docs/agtech/TURKIYE_TEKNOLOJI_EKSIKLERI.md (#281)",
+    "eksik_boyut_teknoloji_sayisi": {
+     "Türkiye maliyeti": 20,
+     "iklim-toprak uyumu": 20,
+     "patent-lisans": 20,
+     "bakım-servis": 20,
+     "ticarileşme": 20,
+     "işletme ölçeği": 20,
+     "Türkiye saha denemesi": 20,
+     "olumsuz sonuçlar": 19,
+     "ekonomik etki": 18,
+     "TRL": 17
+    }
+   },
+   "eksikler": [
+    {
+     "id": "tek-01",
+     "konu": "Türkiye yatırım maliyetleri (20/20 eksik)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TKDK/IPARD",
+      "kalkınma ajansları",
+      "bayi teklifleri (editör)"
+     ],
+     "sonraki_adim": "Kaynak adresi .tr olmayan maliyet Türkiye maliyeti sayılmaz (#281 kuralı)."
+    },
+    {
+     "id": "tek-02",
+     "konu": "İklim ve toprak uyumu (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "iklim ve toprak hazinesi",
+      "CGIAR",
+      "Wageningen"
+     ],
+     "sonraki_adim": "İklim/toprak hazinesindeki il değerleriyle teknoloji eşiklerinin eşlenmesi."
+    },
+    {
+     "id": "tek-03",
+     "konu": "Patent ve fikrî mülkiyet durumu (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜRKPATENT",
+      "Espacenet",
+      "WIPO PATENTSCOPE"
+     ],
+     "sonraki_adim": "app/agtech_ip.py mevcut; yeni motor yok, yalnız sorgu kayıtları."
+    },
+    {
+     "id": "tek-04",
+     "konu": "Teknik servis altyapısı (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TOBB sanayi kapasite",
+      "üretici/distribütör listeleri"
+     ],
+     "sonraki_adim": "Reklam ile bağımsız kanıt ayrı."
+    },
+    {
+     "id": "tek-05",
+     "konu": "Ticarileşme durumu (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TÜBİTAK proje çıktıları",
+      "CORDIS",
+      "EIP-AGRI"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "tek-06",
+     "konu": "İşletme ölçeğine uygunluk (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark",
+      "Wageningen",
+      "USDA ARS"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "tek-07",
+     "konu": "Türkiye'deki gerçek saha denemeleri (20/20)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "TAGEM",
+      "TÜBİTAK",
+      "DergiPark"
+     ],
+     "sonraki_adim": "Pilot tasarımı saha denemesi sayılmaz; bkz. saha_kanit_talepleri."
+    }
+   ]
+  },
+  {
+   "id": "bilim",
+   "ad": "Bilimsel kanıt",
+   "oncelik": "P1",
+   "mevcut": [
+    {
+     "ne": "OpenAlex açık erişim, lisans, B0–B6 düzeyi; Europe PMC JATS + Docling tam metin; 68 makale sınaması",
+     "yer": "app/comparison/science_fulltext.py, config/bilim_tam_metin.json, docs/BILIM_TAM_METIN.md",
+     "pr": [
+      270,
+      278,
+      279,
+      283
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "Yeni paralel bilim motoru kurulmadı; mevcut science_fulltext genişletilecek."
+   ],
+   "olcum": {
+    "kaynak": "docs/BILIM_TAM_METIN.md (#283)",
+    "yontem_bolumu": 86.8,
+    "deney_tasarimi": 25.0,
+    "orneklem": 51.5,
+    "kontrol_grubu": 5.9,
+    "kosullar": 69.1,
+    "istatistik": 45.6,
+    "tablodan_sonuc": 44.1,
+    "sinirlilik": 47.1,
+    "birim": "% (68 makale)",
+    "hedef_raporu": "Bilimsel yayın kaydı (künye) 5/1000; eksik künye 90 (atıf)"
+   },
+   "eksikler": [
+    {
+     "id": "bil-01",
+     "konu": "Araştırma tasarımı tespiti (%25): tarla dışı (mühendislik/ML, hayvan denemesi) kalıpları",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "mevcut 68 makale örneklemi"
+     ],
+     "sonraki_adim": "Elle etiketlenmiş örnekle kalıp genişletme + regresyon testi.",
+     "mevcut_kismi_kapsam": "config/bilim_tam_metin.json"
+    },
+    {
+     "id": "bil-02",
+     "konu": "Deney ve kontrol grubu belirleme (%5,9)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC JATS"
+     ],
+     "sonraki_adim": "Kontrol/muamele kalıpları; yanlış pozitif ölçümü.",
+     "mevcut_kismi_kapsam": "app/comparison/science_fulltext.py methods.control"
+    },
+    {
+     "id": "bil-03",
+     "konu": "Örneklem büyüklüğü (%51,5) ve deney koşulları (%69,1)",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC JATS"
+     ],
+     "sonraki_adim": "Kalıp genişletme; 68 makale örneği regresyon kümesi.",
+     "mevcut_kismi_kapsam": "app/comparison/science_fulltext.py methods.sample/conditions"
+    },
+    {
+     "id": "bil-04",
+     "konu": "İstatistiksel sonuç ve belirsizlik sınıflandırma (p, GA, SE) ve etki büyüklüğü karşılaştırma",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC JATS tabloları"
+     ],
+     "sonraki_adim": "results[].numbers alanından etki büyüklüğü; yeni alan geriye uyumlu ek."
+    },
+    {
+     "id": "bil-05",
+     "konu": "Çelişen bilimsel sonuçların tespiti",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "bilim hazinesi"
+     ],
+     "sonraki_adim": "Aynı konu-ürün-gösterge için yön farkı listesi."
+    },
+    {
+     "id": "bil-06",
+     "konu": "Türkiye saha çalışmalarının önceliklendirilmesi; DergiPark/TR Dizin tam metin kanalı",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "DergiPark (robots kurallı tekil okuma)",
+      "YÖK Tez",
+      "Aperta"
+     ],
+     "sonraki_adim": "Toplu tarama yasak; ULAKBİM veri paylaşımı editör kararı."
+    },
+    {
+     "id": "bil-07",
+     "konu": "Sistematik derleme ve meta-analizler",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC",
+      "OpenAlex type:review",
+      "Cochrane/Campbell"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "bil-08",
+     "konu": "Bilimsel sonuçların ekonomik fizibilite ile ilişkisi",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "#281 bilim→ekonomi bağı"
+     ],
+     "sonraki_adim": "economics.py girdisine yalnız B3+ kanıt.",
+     "mevcut_kismi_kapsam": "app/agtech_turkiye.py bilim→ekonomi bağı (#281)"
+    },
+    {
+     "id": "bil-09",
+     "konu": "Kaynak genişletme: AGRIS, Crossref, DOAJ, CORE, kurumsal OAI-PMH",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "AGRIS",
+      "DOAJ",
+      "CORE (API anahtarı: editör kararı)",
+      "OAI-PMH arşivleri"
+     ],
+     "sonraki_adim": "Yalnız lisansı uygun belgeler; izinli alan adı listesi PR ile."
+    },
+    {
+     "id": "bil-10",
+     "konu": "Teknoloji, fizibilite ve maliyet için üretilen 44 kanıt talebinin Europe PMC'de çalıştırılması ve tam metin incelemesi",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "Europe PMC (açık erişim, lisanslı)"
+     ],
+     "sonraki_adim": "science_fulltext seed ile, arşiv kopyası üzerinde; aynı anda tek Europe PMC işi (Crawl-delay 10 sn).",
+     "mevcut_kismi_kapsam": "app/agtech_turkiye.py, app/comparison/science_fulltext.py"
+    }
+   ]
+  },
+  {
+   "id": "pazar",
+   "ad": "Pazar, ticaret ve lojistik",
+   "oncelik": "P3",
+   "mevcut": [
+    {
+     "ne": "TÜİK SDMX üretici fiyatı (2.746 seri), girdi fiyat endeksi (5.427)",
+     "yer": "archive/tuik.duckdb (data dalı), app/tuik_sdmx.py",
+     "pr": []
+    },
+    {
+     "ne": "FAOSTAT ticaret (hayvancılık arşivi, 8 ülke)",
+     "yer": "datasets/hayvancilik/",
+     "pr": [
+      240
+     ]
+    },
+    {
+     "ne": "Göstergeler: producer_price, export_volume, export_value tanımlı",
+     "yer": "config/indicators.json",
+     "pr": []
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "ai/claude/tuik-sdmx, ai/claude/tuik-tablolar dalları birleşmiş sürümle yerine geçildi; yeniden başlatılmadı."
+   ],
+   "eksikler": [
+    {
+     "id": "paz-01",
+     "konu": "Üretici, toptancı (hal) ve perakende fiyatları aynı ürün-tarih-il için",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Hal Kayıt Sistemi",
+      "belediye hal bültenleri",
+      "TÜİK TÜFE madde fiyatları"
+     ],
+     "sonraki_adim": "Hal Kayıt Sistemi depoda hiç yok (grep: 0); tarimdapusula-brecete Mersin/Adana hal listeleri ayrı depoda (yayın deposu, yazılmaz).",
+     "mevcut_kismi_kapsam": "TÜİK producer_price"
+    },
+    {
+     "id": "paz-02",
+     "konu": "Ürün bazında ihracat ve ithalat (HS6)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "UN Comtrade",
+      "TÜİK dış ticaret",
+      "ITC Trade Map"
+     ],
+     "sonraki_adim": "Comtrade ücretsiz API kotası; ücretli servis yok."
+    },
+    {
+     "id": "paz-03",
+     "konu": "Ülke bazında ihracat pazarları",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "UN Comtrade",
+      "ITC"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "paz-04",
+     "konu": "Arz fazlası/açığı (arz-kullanım dengesi)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK bitkisel ürün denge tabloları",
+      "USDA PSD (A2'de kullanılıyor)"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "paz-05",
+     "konu": "Soğuk hava deposu kapasitesi (il)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Ticaret Bakanlığı",
+      "TOBB sanayi kapasite raporları"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "paz-06",
+     "konu": "Lisanslı depo ve silo kapasitesi",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Ticaret Bakanlığı lisanslı depo listesi",
+      "TMO",
+      "TÜRİB"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "paz-07",
+     "konu": "Nakliye ve lojistik maliyetleri",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "UND",
+      "ticaret borsaları",
+      "Dünya Bankası LPI"
+     ],
+     "sonraki_adim": "eko-05 ile ortak kayıt."
+    },
+    {
+     "id": "paz-08",
+     "konu": "Hasat sonrası ürün kayıpları",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "bilimsel_deney",
+     "aday_kaynaklar": [
+      "FAO Food Loss Index",
+      "DergiPark"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "paz-09",
+     "konu": "Üretici–tüketici fiyat makası",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TÜİK",
+      "Hal Kayıt Sistemi",
+      "TZOB fiyat farkı açıklamaları"
+     ],
+     "sonraki_adim": "Aynı ürün-dönem eşleşmesi olmadan hesap yok."
+    },
+    {
+     "id": "paz-10",
+     "konu": "Mevsimsel fiyat değişimi",
+     "durum": "kismi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK producer_price aylık",
+      "hal fiyatları"
+     ],
+     "sonraki_adim": "Mevcut seriden mevsimsellik çıkarımı (hesap, ayrı etiket).",
+     "mevcut_kismi_kapsam": "TÜİK SDMX"
+    }
+   ]
+  },
+  {
+   "id": "politika",
+   "ad": "Tarımsal destek ve politika",
+   "oncelik": "P3",
+   "mevcut": [
+    {
+     "ne": "Politika analiz iskeleti (policy.py) ve support_per_farmer göstergesi; knowledge_entries içinde 'policy' türünde kayıt 0",
+     "yer": "app/policy.py, config/indicators.json, config/knowledge_entries.json",
+     "pr": []
+    },
+    {
+     "ne": "Zirai don 2025 Karar 10396 (destek/afet kararı, 722 K2)",
+     "yer": "config/zirai_don_2025.json",
+     "pr": [
+      207
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [],
+   "eksikler": [
+    {
+     "id": "pol-01",
+     "konu": "Türkiye tarımsal desteklerinin tarihsel gelişimi (tür ve tutar, 2000–2026)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Resmî Gazete",
+      "Tarım ve Orman Bakanlığı",
+      "OECD PSE Türkiye"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "pol-02",
+     "konu": "Ürün ve bölge bazında destekler (fark ödemesi, mazot-gübre, havza)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Resmî Gazete destek kararları"
+     ],
+     "sonraki_adim": "eko-08 ile ortak."
+    },
+    {
+     "id": "pol-03",
+     "konu": "Desteklerin üretim maliyetine etkisi",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "TEPGE",
+      "DergiPark"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "pol-04",
+     "konu": "Tarım sigortası uygulamaları (TARSİM poliçe, prim, hasar)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TARSİM",
+      "Resmî Gazete"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "pol-05",
+     "konu": "Tarımsal kredi ve finansman modelleri (Ziraat Bankası, TKK faiz indirimleri)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Resmî Gazete",
+      "BDDK",
+      "TKK"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "pol-06",
+     "konu": "Kooperatif destekleri",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Ticaret Bakanlığı KOOP-DES",
+      "Tarım ve Orman Bakanlığı"
+     ],
+     "sonraki_adim": "Hayvancılık sorunu 'kooperatif' ile ortak."
+    },
+    {
+     "id": "pol-07",
+     "konu": "AB Ortak Tarım Politikası (CAP 2023–2027) araçları",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "Avrupa Komisyonu",
+      "Eurostat"
+     ],
+     "sonraki_adim": "Yabancı model; Türkiye etkisi sayılmaz."
+    },
+    {
+     "id": "pol-08",
+     "konu": "ABD, Kanada, Brezilya ve diğer ülkelerin destek modelleri (PSE karşılaştırması)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "OECD Agricultural Policy Monitoring",
+      "USDA ERS"
+     ],
+     "sonraki_adim": ""
+    },
+    {
+     "id": "pol-09",
+     "konu": "Türkiye'ye uyarlanabilir politika örnekleri (kanıtlı)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "OECD",
+      "FAO",
+      "Dünya Bankası"
+     ],
+     "sonraki_adim": "Altı karar sorusu kuralı; kanıt yoksa 'kanıt gerekli'."
+    }
+   ]
+  }
+ ],
+ "saha_kanit_talepleri": [
+  {
+   "id": "saha-01",
+   "konu": "Sulama tasarrufu (damla/kısıntılı sulama, Çukurova mısır ve pamuk)",
+   "olcum": [
+    "m³/da su",
+    "kg/da verim",
+    "kWh/da"
+   ],
+   "bagli_eksik": [
+    "su-09",
+    "su-10",
+    "eko-02"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-02",
+   "konu": "Gübre kullanım etkinliği (toprak analizine dayalı gübreleme)",
+   "olcum": [
+    "kg saf N/da",
+    "kg/da verim",
+    "TL/da"
+   ],
+   "bagli_eksik": [
+    "top-01",
+    "eko-02"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-03",
+   "konu": "Yem maliyetlerinin azaltılması (yerel/alternatif yem rasyonu)",
+   "olcum": [
+    "TL/kg süt",
+    "kg süt/baş/gün",
+    "YDO"
+   ],
+   "bagli_eksik": [
+    "yem-04",
+    "yem-09",
+    "hay-02"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-04",
+   "konu": "Zirai don önleme uygulamaları (rüzgâr makinesi, yağmurlama)",
+   "olcum": [
+    "°C fark",
+    "% hasar",
+    "TL/da"
+   ],
+   "bagli_eksik": [
+    "ikl-06",
+    "ikl-07"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-05",
+   "konu": "Hastalıkların ekonomik etkileri (şap, LSD; süt ve et kaybı)",
+   "olcum": [
+    "TL/baş",
+    "% verim kaybı"
+   ],
+   "bagli_eksik": [
+    "hay-05"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-06",
+   "konu": "Yeni üretim teknolojilerinin performansı (#281 20 teknoloji)",
+   "olcum": [
+    "teknolojiye özgü"
+   ],
+   "bagli_eksik": [
+    "tek-07"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  },
+  {
+   "id": "saha-07",
+   "konu": "Hasat sonrası kayıpların azaltılması (narenciye, domates)",
+   "olcum": [
+    "% kayıp",
+    "TL/ton"
+   ],
+   "bagli_eksik": [
+    "paz-08"
+   ],
+   "durum": "kanit_gerekli",
+   "gerceklesen_deneme": null,
+   "sonuc": null,
+   "kural": "Pilot tasarımı saha denemesi değildir; gerçekleşmemiş deney için sonuç yazılmaz."
+  }
+ ]
+}

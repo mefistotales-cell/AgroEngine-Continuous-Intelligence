@@ -1,6 +1,6 @@
 """Kalıcı bilgi birikimi: araştırma her çalışmada sıfırdan başlamasın.
 
-Dokuz bilgi türü tek tabloda, sürümlü ve silinmeyen biçimde saklanır (aynı kayıt değişirse yeni sürüm
+Bilgi türleri tek tabloda, sürümlü ve silinmeyen biçimde saklanır (aynı kayıt değişirse yeni sürüm
 eklenir, eski sürüm korunur). Otomatik beslenenler: Türkiye eksikleri, öneri geçmişi, editör onayları,
 kaynak güvenilirliği. Araştırmayla/elle girilenler (config/knowledge_entries.json): teknoloji, politika ve
 destek, araştırma ve saha denemesi, üretim maliyeti, yatırım, editör düzeltmesi, öneri sonucu.
@@ -28,12 +28,13 @@ KINDS = {
     "source_reliability": ("source", "observed"),
     "development": ("title", "region", "themes"),
     "feed_nutrient": ("title", "feed", "parameter", "value", "unit", "basis"),
+    "gap_closure": ("gap_id", "status", "evidence_class", "verification"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
            "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)",
-           "feed_nutrient": "yem besin değeri"}
+           "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
@@ -61,6 +62,8 @@ def entry(kind, key, payload, sources=(), origin="system"):
         raise ValueError("Öneri sonucu: " + ", ".join(sorted(OUTCOMES)))
     if kind == "production_cost":
         float(str(payload["value"]).replace(",", "."))
+    if kind == "gap_closure":
+        _check_closure(payload)
     body = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     digest = hashlib.sha256((body + json.dumps(sources)).encode()).hexdigest()[:20]
     return {"kind": kind, "key": str(key), "digest": digest, "payload": payload, "sources": sources, "origin": origin}
@@ -323,6 +326,100 @@ def context(entries, subjects, publishers=(), limit=12):
             "rule": "Arka plan bilgisidir; buradaki sayıları yalnızca kaynağıyla ve brief.facts ile çelişmiyorsa kullan."}
 
 
+# --- Merkezi eksik envanteri (config/bilgi_hazinesi_eksikleri.json) ve kapanış kayıtları ---------------------------
+# Envanter editörün başlangıç listesidir; motorlar onu değiştirmez. Bir eksik ilerlediğinde motor çıktı klasörüne
+# `gap-closures.json` yazar; kayıt yalnız bu modülün `store` adımıyla (tek yazar) `gap_closure` türünde, sürümlü ve
+# silinmeden hazineye girer. Güncel durum = envanter + her eksiğin en son kapanış kaydı.
+INVENTORY_FILE = Path(__file__).resolve().parents[1] / "config" / "bilgi_hazinesi_eksikleri.json"
+CLOSURE_STATUS = ("devam_ediyor", "kismi", "kapandi")
+VERIFY_RESULTS = ("dogrulandi", "otomatik_kontrol_gecti", "dogrulanamadi")
+PRIORITY = ("P0", "P1", "P2", "P3")
+
+
+def _check_closure(p):
+    """Kapanış kuralları. 'kapandi' ancak bir insanın (editör/uzman) doğrulamasıyla; motorun kendi denetimi en çok 'kismi'.
+    Pilot tasarımı ya da yalnız başlık/DOI kapanış sayılmaz: kanıt bağlantısı ve doğrulama yöntemi zorunludur."""
+    if p["status"] not in CLOSURE_STATUS:
+        raise ValueError("Kapanış durumu: " + ", ".join(CLOSURE_STATUS))
+    v = p["verification"]
+    if not isinstance(v, dict) or v.get("result") not in VERIFY_RESULTS or not v.get("method"):
+        raise ValueError("Doğrulama: {result: " + "/".join(VERIFY_RESULTS) + ", method: ...} gerekir")
+    if p["status"] == "kapandi":
+        who = str(v.get("by", "")).strip().lower()
+        if v["result"] != "dogrulandi" or not who or who.startswith(("ai", "claude", "sistem", "system", "otomatik")):
+            raise ValueError("'kapandi' yalnız editör ya da uzman doğrulamasıyla (verification.by) yazılır")
+
+
+def inventory(path=INVENTORY_FILE):
+    p = Path(path)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def _gaps(inv):
+    order = {h: (PRIORITY.index(pr), i) for pr, hs in inv["oncelik_sirasi"].items() for i, h in enumerate(hs)}
+    out = [{**e, "hazine": h["id"], "oncelik": h["oncelik"]} for h in inv["hazineler"] for e in h["eksikler"]]
+    return sorted(out, key=lambda e: (order[e["hazine"]], e["id"]))
+
+
+def from_closures(doc, inv=None):
+    """Motorların `gap-closures.json` çıktısı → (geçerli kayıtlar, reddedilenler). Reddedilen kayıt çalışmayı durdurmaz."""
+    inv = inv or inventory()
+    if not doc or not inv:
+        return [], []
+    gaps = {g["id"]: g for g in _gaps(inv)}
+    ok, rejected = [], []
+    for c in doc.get("closures", []):
+        g = gaps.get(c.get("gap_id"))
+        try:
+            if not g:
+                raise ValueError("envanterde böyle bir eksik yok")
+            if c.get("evidence_class") not in (g["gereken_kanit_sinifi"], "karma") and g["gereken_kanit_sinifi"] != "karma" \
+                    and c.get("status") == "kapandi":
+                raise ValueError(f"kanıt sınıfı {c.get('evidence_class')}; eksik {g['gereken_kanit_sinifi']} istiyor")
+            payload = {k: c[k] for k in ("gap_id", "status", "evidence_class", "verification") if k in c}
+            payload.update({k: c[k] for k in ("summary", "evidence_level", "engine", "revision") if k in c})
+            ok.append(entry("gap_closure", c["gap_id"], payload, c.get("sources", []), c.get("engine", "engine")))
+        except (ValueError, KeyError, TypeError) as err:
+            rejected.append({"gap_id": c.get("gap_id"), "neden": str(err)})
+    return ok, rejected
+
+
+def queue(inv=None, closures=None):
+    """Açık eksikler, öncelik sırasıyla (P0 → P3, hazine sırası, kimlik). Motorlar işe buradan başlar."""
+    inv = inv or inventory()
+    last = {c["key"]: c["payload"] for c in closures or []}
+    out = []
+    for g in _gaps(inv):
+        status = last.get(g["id"], {}).get("status", g["durum"])
+        if status != "kapandi":
+            out.append({k: g[k] for k in ("id", "hazine", "oncelik", "konu", "gereken_kanit_sinifi", "aday_kaynaklar",
+                                          "sonraki_adim")} | {"durum": status})
+    return out
+
+
+def coverage(inv=None, closures=None, rejected=()):
+    """Gerçek bilgi kapsamı: hazine başına başlangıç ve güncel durum sayıları. Tek toplam puan yok; açık kalan görünür."""
+    inv = inv or inventory()
+    last = {c["key"]: c for c in closures or []}
+    rows = {}
+    for g in _gaps(inv):
+        r = rows.setdefault(g["hazine"], {"oncelik": g["oncelik"], "eksik": 0, "baslangic": {}, "guncel": {},
+                                          "kanitli_kapanis": 0, "kapanislar": []})
+        c = last.get(g["id"])
+        now = c["payload"]["status"] if c else g["durum"]
+        r["eksik"] += 1
+        r["baslangic"][g["durum"]] = r["baslangic"].get(g["durum"], 0) + 1
+        r["guncel"][now] = r["guncel"].get(now, 0) + 1
+        if c:
+            r["kanitli_kapanis"] += now == "kapandi"
+            r["kapanislar"].append({"id": g["id"], "durum": now, "kanit": c["sources"],
+                                    "dogrulama": c["payload"]["verification"], "kayit_tarihi": c.get("recorded")})
+    total = {s: sum(r["guncel"].get(s, 0) for r in rows.values()) for s in ("baslanmadi", "kismi", "devam_ediyor", "kapandi")}
+    return {"envanter_tarihi": inv["tarih"], "eksik": sum(r["eksik"] for r in rows.values()), "durum": total,
+            "hazineler": rows, "reddedilen_kapanislar": list(rejected), "publish_enabled": False,
+            "not": "Kapanmış sayılan eksik yalnız insan doğrulamalıdır; motor denetimi en çok 'kismi' yazar."}
+
+
 def run(output, db_path=None, curated=None, reviewed=None, day=None):
     p = Path(output)
     day = day or date.today().isoformat()
@@ -336,7 +433,14 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
         + from_agtech() + from_feed()
-    result = store(db_path or p / "research.duckdb", entries, day)
+    closures, rejected = from_closures(load("gap-closures.json"))
+    result = store(db_path or p / "research.duckdb", entries + closures, day)
+    inv = inventory()
+    if inv:
+        cov = coverage(inv, latest(db_path or p / "research.duckdb", ["gap_closure"]), rejected)
+        (p / "bilgi-kapsami.json").write_text(json.dumps(cov, ensure_ascii=False, indent=2))
+        (p / "eksik-sirasi.json").write_text(json.dumps(queue(inv, latest(db_path or p / "research.duckdb", ["gap_closure"])),
+                                                        ensure_ascii=False, indent=2))
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))
     return result
