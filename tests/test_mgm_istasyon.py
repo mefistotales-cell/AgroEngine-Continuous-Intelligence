@@ -42,6 +42,6 @@ def test_kalite_kodu_bos_olamaz():
 
 
 def test_sablon_sema():
-    import jsonschema
+    jsonschema = pytest.importorskip("jsonschema")  # üretim intake işinde kurulu değil; şema testi PR testlerinde koşar
     sema = json.loads((KOK / "config/schemas/mgm_istasyon.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(sablon(), sema)
