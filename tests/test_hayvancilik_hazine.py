@@ -64,3 +64,31 @@ def test_invalid_record_no_write(tmp_path):
     with pytest.raises(ValueError, match="Non-finite"):
         persist(archive, source)
     assert ozet(archive)["toplam"] == 0
+
+
+def test_real_archive_roundtrip(tmp_path):
+    from app.hayvancilik import yukle, raporlar
+    from app.hayvancilik_hazine import KAYITLAR
+    import shutil
+
+    records = yukle(KAYITLAR)
+    assert len(records) >= 30000
+    archive = tmp_path / "research.duckdb"
+    with duckdb.connect(str(archive)) as db:
+        db.execute("CREATE TABLE existing_data AS SELECT 42 AS value")
+    backup = tmp_path / "backup.duckdb"
+    shutil.copy2(archive, backup)
+    first = persist(archive)
+    second = persist(archive)
+    assert first["yeni"] == len(records)
+    assert second["yeni"] == second["degisen"] == 0
+    with duckdb.connect(str(archive), read_only=True) as db:
+        restored = [json.loads(row[0]) for row in db.execute(
+            "SELECT payload FROM livestock_records ORDER BY kayit_id").fetchall()]
+        assert db.execute("SELECT value FROM existing_data").fetchone()[0] == 42
+    expected = sorted(records, key=lambda row: row["kayit_id"])
+    assert restored == expected
+    assert raporlar(restored) == raporlar(expected)
+    with duckdb.connect(str(backup), read_only=True) as db:
+        assert db.execute("SELECT value FROM existing_data").fetchone()[0] == 42
+        assert "livestock_records" not in {row[0] for row in db.execute("SHOW TABLES").fetchall()}
