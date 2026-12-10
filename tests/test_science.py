@@ -29,7 +29,8 @@ PAGES = {
     "https://api.openalex.org/works?": OA,
     "https://api.crossref.org/works?filter=updates%3A10.1%2Fretracted": {"message": {"items": [{"update-to": [{"type": "retraction"}]}]}},
     "https://api.crossref.org/works?": {"message": {"items": []}},
-    "https://api.crossref.org/works/10.1/good": {"message": {"title": ["Unmanned aerial vehicle spraying reduces pesticide use in wheat fields"], "container-title": ["Crop Protection"]}},
+    "https://api.crossref.org/works/10.1/good": {"message": {"title": ["Unmanned aerial vehicle spraying reduces pesticide use in wheat fields"], "container-title": ["Crop Protection"],
+                                                     "author": [{"family": "Yılmaz", "given": "Ayşe"}, {"name": "FAO"}, {"given": ""}]}},
     "https://api.crossref.org/works/10.1/retracted": {"message": {"title": ["Drone spraying pesticide wheat yield"]}},
 }
 
@@ -38,6 +39,7 @@ def test_papers_verified_and_retracted_or_offtopic_excluded():
     papers = sc.papers_for(GAP, "drone spraying pesticide wheat", 2016, fetcher(PAGES))
     assert [p["doi"] for p in papers] == ["10.1/good"]
     assert papers[0]["crossref_verified"] and papers[0]["venue"] == "Crop Protection" and papers[0]["url"] == "https://doi.org/10.1/good"
+    assert papers[0]["authors"] == ["Yılmaz, Ayşe", "FAO"]
 
 
 def test_attach_adds_independent_scientific_source_capped_confidence():

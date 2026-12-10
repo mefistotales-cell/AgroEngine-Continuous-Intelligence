@@ -120,6 +120,7 @@ def from_science(report):
                        "finding": "künye: bulgu metni okunmadı; editör ya da tam metin incelemesi gerekir",
                        "location": "belirtilmedi", "design": "hakemli makale (Crossref doğrulandı)",
                        "doi": paper.get("doi"), "venue": paper.get("venue"), "year": paper.get("year"), "gap_id": g["id"],
+                       "authors": list(paper.get("authors") or []),
                        "agrovoc": g.get("agrovoc") or [], "verification": "künye"}
             if payload["title"] and paper.get("url"):
                 out.append(entry("research", f"doi:{paper.get('doi')}|{g['id']}", payload, [paper["url"]], origin="science"))

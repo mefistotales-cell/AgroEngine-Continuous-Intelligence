@@ -80,6 +80,17 @@ def openalex(query, year_from, fetcher=None):
     return data.get("results", [])
 
 
+def crossref_authors(work):
+    """Crossref yazar listesi: "Soyad, Ad" (kurum yazarı adıyla); sıra korunur, boşlar atılır."""
+    out = []
+    for a in work.get("author") or []:
+        family, given = str(a.get("family") or "").strip(), str(a.get("given") or "").strip()
+        name = f"{family}, {given}" if family and given else family or str(a.get("name") or "").strip()
+        if name:
+            out.append(name)
+    return out
+
+
 def crossref_check(doi, title, fetcher=None):
     """DOI Crossref'te var mı, başlık tutuyor mu, geri çekme bildirimi var mı."""
     try:
@@ -98,6 +109,7 @@ def crossref_check(doi, title, fetcher=None):
     if {"retraction", "removal", "withdrawal"} & types:
         return {"ok": False, "reason": "geri çekilmiş"}
     return {"ok": True, "venue": (work.get("container-title") or [None])[0], "publisher": work.get("publisher"),
+            "authors": crossref_authors(work),
             "corrected": "correction" in types or "erratum" in types}
 
 
@@ -114,7 +126,7 @@ def papers_for(gap, query, year_from, fetcher=None):
         if not check["ok"]:
             continue
         found.append({"doi": doi, "url": "https://doi.org/" + doi, "title": title, "year": w.get("publication_year"),
-                      "venue": check.get("venue"), "cited_by": w.get("cited_by_count"), "term_overlap": overlap,
+                      "venue": check.get("venue"), "authors": check.get("authors") or [], "cited_by": w.get("cited_by_count"), "term_overlap": overlap,
                       "open_access": (w.get("open_access") or {}).get("oa_url"), "crossref_verified": True,
                       "correction_notice": check.get("corrected", False), "openalex": w.get("id")})
         if len(found) >= PER_GAP:
