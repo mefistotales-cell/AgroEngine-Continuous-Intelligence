@@ -150,8 +150,8 @@ def measure(db, today=None, archive=None):
         by_state = {"aday": set(), "editör onaylı": set()}
         historical, forecast, turkey = set(), set(), set()
         for source, product, label, period, unit, region, st, item in rows:
-            if st == "reddedildi":
-                continue  # denetimde yanlış bulunan maliyet adayı sayılmaz
+            if st in ("reddedildi", "eski ayrıştırma"):
+                continue  # denetimde yanlış bulunan ya da yeniden ayrıştırmada yerine yenisi gelen maliyet adayı sayılmaz
             st = "editör onaylı" if st in ("onaylı", "editör onaylı") else "aday"
             counts[st] += 1
             if st == "editör onaylı":
@@ -610,7 +610,7 @@ def candidates(db):
         for source, product, label, period, unit, region, st, item, value, locator in db.execute(
                 "SELECT source, product, label, period, unit, region, status, item, min(value), min(record) FROM cost_observations "
                 "GROUP BY source, product, label, period, unit, region, status, item ORDER BY ALL").fetchall():
-            if st == "reddedildi" or st in ("onaylı", "editör onaylı"):
+            if st in ("reddedildi", "eski ayrıştırma") or st in ("onaylı", "editör onaylı"):
                 continue
             out.append({"table": "cost_observations", "id": f"{source}|{product}|{label}|{period}|{unit}|{region}|{item}",
                         "type": "sayı", "url": source, "value": value, "unit": unit, "period": period, "label": label,
