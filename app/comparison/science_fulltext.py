@@ -343,7 +343,8 @@ def blocks_from_docling(doc):
 
 def heading_section(text, cfg):
     """Başlık → standart bölüm adı ya da None (alt başlık: önceki bölüm sürer). '2.1. Materials and Methods' → methods."""
-    t = re.sub(r"^[\dIVXivx]+(\.\d+)*\.?\s*", "", text.strip().lower()).strip(" :.")
+    # Numara ancak ardından nokta ya da boşluk gelirse silinir: "2.1. Methods", "IV Results"; "Introduction"un "I"sı kalır.
+    t = re.sub(r"^(?:\d+(?:\.\d+)*|[ivx]+)(?:\.\s*|\s+)", "", text.strip().lower()).strip(" :.")
     for name, words in cfg["sections"].items():
         for w in words:
             if t == w or (t.startswith(w + " ") and len(t) <= len(w) + 25) or (name == "methods" and t.startswith(w) and len(t) < 40):
