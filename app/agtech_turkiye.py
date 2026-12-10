@@ -344,10 +344,9 @@ PRODUCT_TERMS = {"maize": ("maize", "corn"), "soy": ("soybean", "soya"), "citrus
                  "olive": ("olive",), "honey": ("honey", "beekeeping"), "poultry": ("poultry", "broiler", "laying hen")}
 
 
-def economic_gaps():
-    """Maliyet motoru (app.agroengine_hesap) → {ürün: [kullanım miktarı kaynağı olmayan bileşenler]}. Ağsız."""
-    from app import agroengine_hesap as h
-    rep = h.gap_report(h.load())
+def economic_gaps(rep):
+    """Maliyet motorunun eksik raporu (maliyet motorunun `gaps` alt komutunun JSON çıktısı) → {ürün: [kullanım miktarı
+    kaynağı olmayan bileşenler]}. Bu modül maliyet motorunu içe aktarmaz; yalnız eksik listesini okur, değer okumaz."""
     return {p: sorted({c for v in ils.values() for c, g in v["gaps"].items() if any("kullanım miktarı" in x for x in g)})
             for p, ils in rep.items()}
 
@@ -468,14 +467,14 @@ def report_md(rows, summ, cfg, adapt=None):
     return "\n".join(lines) + "\n"
 
 
-def write(out, rows, summ, cfg, adapt=None, feasibility=None):
+def write(out, rows, summ, cfg, adapt=None, feasibility=None, economic=None):
     p = Path(out)
     p.mkdir(parents=True, exist_ok=True)
     (p / "teknoloji-turkiye-eksikleri.json").write_text(json.dumps({"summary": summ, "technologies": rows, "adaptability": adapt or []},
                                                                    ensure_ascii=False, indent=2))
     (p / "teknoloji-turkiye-eksikleri.md").write_text(report_md(rows, summ, cfg, adapt))
     if adapt:
-        (p / "kanit-talepleri.json").write_text(json.dumps(evidence_requests(adapt, feasibility, economic_gaps()),
+        (p / "kanit-talepleri.json").write_text(json.dumps(evidence_requests(adapt, feasibility, economic),
                                                            ensure_ascii=False, indent=2))
     with (p / "teknoloji-turkiye-eksikleri.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -493,6 +492,7 @@ def main(argv=None):
     a.add_argument("--refresh", action="store_true", help="OpenAlex sayımını yenile ve anlık görüntüyü kaydet")
     a.add_argument("--snapshot", default=str(SNAPSHOT))
     a.add_argument("--archive", help="research.duckdb (salt okur): incelenmiş bilimsel kanıt için")
+    a.add_argument("--economic-gaps", help="Maliyet motorunun `gaps` çıktısı (JSON): Türkiye maliyet kanıt talepleri için")
     args = a.parse_args(argv)
     cfg = config()
     snap_path = Path(args.snapshot)
@@ -503,7 +503,8 @@ def main(argv=None):
         snap = json.loads(snap_path.read_text()) if snap_path.exists() else None
     rows = gaps(pilot_records(), snap, cfg)
     summ = summary(rows, snap)
-    write(args.output, rows, summ, cfg, adapt_for(rows, args.archive), feasibility_for(args.archive))
+    econ = economic_gaps(json.loads(Path(args.economic_gaps).read_text())) if args.economic_gaps else None
+    write(args.output, rows, summ, cfg, adapt_for(rows, args.archive), feasibility_for(args.archive), econ)
     print("TEKNOLOJI_EKSIK " + json.dumps({k: v for k, v in summ.items() if k != "baseline"}, ensure_ascii=False))
     return summ
 

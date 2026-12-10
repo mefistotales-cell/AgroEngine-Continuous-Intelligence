@@ -234,7 +234,8 @@ def test_evidence_requests_from_gaps_and_feasibility(cfg):
 
 
 def test_economic_requests_turkey_affiliation():
-    e = t.economic_gaps()
+    from app import agroengine_hesap as h
+    e = t.economic_gaps(h.gap_report(h.load()))
     assert len(e) == 23 and "gübre" in e["wheat"]
     r = t.evidence_requests([], None, {"maize": ["gübre"], "wheat": []})
     assert [x["gap_id"] for x in r["requests"]] == ["maliyet-maize"]
