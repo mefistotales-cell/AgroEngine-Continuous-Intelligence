@@ -144,3 +144,41 @@ def test_kuraklik_arsivi_committed_matches_manifest():
         rows = [r for r in csv.DictReader(fh) if r["il"] == "Konya" and r["olcek_ay"] == "12" and r["ay"] == "12"]
     spei = {int(r["yil"]): float(r["spei"]) for r in rows}
     assert spei[2025] < -1.5 and spei[2008] < -1.5  # bilinen kurak yıllar
+
+
+def test_lmoment_location_invariant_spei_dry_month():
+    """Regresyon: çizim konumlu α-PWM kaydırmaya duyarlıydı; kurak ayda (D ≈ −170 mm) SPEI'nin ss'si 1,4'e çıkıyordu."""
+    import random
+    from app import iklim_gostergeler as g
+    random.seed(3)
+    base = [random.gauss(0, 7) for _ in range(45)]
+    a = g.spei([0.0] * 45, [-v for v in base])["indeks"]
+    b = g.spei([0.0] * 45, [175 - v for v in base])["indeks"]
+    assert a == b
+    m = sum(b) / len(b)
+    assert abs(m) < 0.1 and 0.85 < (sum((v - m) ** 2 for v in b) / len(b)) ** 0.5 < 1.15
+
+
+def test_spei_fallback_distributions_and_calibration_subset():
+    import random
+    from app import iklim_gostergeler as g
+    random.seed(5)
+    xs = [random.gammavariate(2, 30) - 80 for _ in range(3000)]
+    for ad, (pf, cdf) in g.DAGILIMLAR.items():
+        idx, _ = g._donustur(xs, cdf, pf(xs))
+        v = [x for x in idx if x is not None]
+        assert abs(sum(v) / len(v)) < 0.05, ad
+    P = [50 + i for i in range(45)]
+    kal = [1991 <= y <= 2020 for y in range(1981, 2026)]
+    r = g.spei(P, [0] * 45, kal=kal, yedek=True)
+    assert r["durum"] == "hesaplandi" and r["dagilim"] in g.DAGILIMLAR
+    assert g.spei(P[:35], [0] * 35, kal=kal[:35])["durum"] == "yetersiz"  # kalibrasyonda 30 yıldan az
+
+
+def test_spi_zero_outside_calibration_not_invented():
+    from app import iklim_gostergeler as g
+    P = [10.0 + (i % 7) for i in range(45)]
+    P[0] = 0.0  # 1981: kalibrasyon (1991–2020) dışında, kalibrasyonda hiç sıfır yok
+    kal = [1991 <= y <= 2020 for y in range(1981, 2026)]
+    r = g.spi(P, kal=kal)
+    assert r["indeks"][0] is None and r["indeks"][1] is not None

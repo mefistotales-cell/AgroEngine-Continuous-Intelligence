@@ -1,6 +1,6 @@
 {
  "cikti": "kuraklik_spi_spei_il_aylik.csv.gz",
- "sha256": "475160a08f9eb8a1d6bad46d5fb74586c08fdb4705c7b167d7d581440c3f3a6a",
+ "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
  "donem": [
   1981,
   2025
@@ -13,12 +13,16 @@
   12
  ],
  "satir": 173502,
- "spi": 173502,
- "spei": 173456,
- "bos": 46,
+ "spi": 173482,
+ "spei": 173498,
+ "bos": 24,
  "spi_zayif_uyum": 90,
- "spei_zayif_uyum": 5040,
- "kalibrasyon": "her ölçek ve takvim ayı için dönemin bütün yılları; SPI gama (WMO), SPEI genelleştirilmiş lojistik",
+ "spei_zayif_uyum": 0,
+ "surum": 2,
+ "kalibrasyon": "her ölçek ve takvim ayı için 1991–2020 (WMO standart normali); bütün yıllar bu dağılımla dönüştürülür",
+ "dagilim": "SPI gama (WMO). SPEI genelleştirilmiş lojistik, yansız PWM/L-moment; lojistik zayıf oturur ya da bir değeri kapsamazsa Pearson III ve GEV denenir, seçilen `spei_dagilim`de",
+ "degisiklik": "Sürüm 2 (2026-12-10): (1) L-moment kestiricisi yansız PWM'e çevrildi; çizim konumlu α-PWM konumdan bağımsız değildi ve kurak aylarda SPEI dağılımını dar kuruyordu (sürüm 1'de 5.040 zayıf uyum). (2) Kalibrasyon 1991–2020. (3) Yedek dağılımlar.",
+ "onceki_surum_sha256": "475160a08f9eb8a1d6bad46d5fb74586c08fdb4705c7b167d7d581440c3f3a6a",
  "yagis": "CHIRPS v2.0 il alanı ortalaması",
  "et0": "AgERA5 FAO-56 il ortalaması",
  "kaynaklar": {
