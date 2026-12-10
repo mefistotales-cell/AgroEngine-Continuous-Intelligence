@@ -195,9 +195,12 @@ def test_tables_move_to_sibling_file_and_archive_shrinks(tmp_path, monkeypatch):
         db.execute("CREATE TABLE intake_versions (x INTEGER)")
         db.execute(ts.DDL)
         db.execute(ts.FLOWS_DDL)
-        db.executemany("INSERT INTO tuik_observations VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                       [["DF_X", "labor_wage", f"s{i}", "{}", "2025", str(i), "TRY", "https://nsiws.tuik.gov.tr/x", "c", "t", "t"]
-                        for i in range(20000)])
+        db.execute("""
+            INSERT INTO tuik_observations
+            SELECT 'DF_X', 'labor_wage', 's' || i::VARCHAR, '{}', '2025',
+                   i::VARCHAR, 'TRY', 'https://nsiws.tuik.gov.tr/x', 'c', 't', 't'
+            FROM range(20000) AS rows(i)
+        """)
         db.execute("INSERT INTO tuik_flows VALUES ('DF_X','Ücret','labor_wage','h',20000,'yeni','t','t')")
     before = archive.stat().st_size
     out = ts.merge_file(archive, {"observations": [{"flow": "DF_X", "kind": "labor_wage", "series": "s1", "period": "2025",
