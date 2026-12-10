@@ -27,24 +27,24 @@
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-09T12:57:22Z",
-        "age_h": 17.8,
+        "age_h": 20.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-10T03:47:14Z",
+        "last": "2026-12-10T06:49:47Z",
         "age_h": 2.9,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-10T04:48:15Z",
+        "last": "2026-12-10T07:50:49Z",
         "age_h": 1.9,
         "limit_h": 2
       }
     },
-    "checked_at": "20261210T064305Z",
+    "checked_at": "20261210T094256Z",
     "kicked": [
       "Server sync"
     ]
   },
-  "synced_at": "20261210T064344Z"
+  "synced_at": "20261210T094330Z"
 }
