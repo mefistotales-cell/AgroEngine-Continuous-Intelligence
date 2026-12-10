@@ -1069,13 +1069,38 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
     return touched
 
 
+# Önbellek kırıcı sorgu parametreleri: aynı belge her yayında yeni bir sayı alır (USDA ERS "…/corn.csv?v=22759").
+# Kaynak kimliğine girerse aynı satırlar her çalışmada yeni kaynakla yeniden eklenir (mükerrer). Yalnız bu alanlarda.
+VOLATILE_QUERY = {"ers.usda.gov": ("v",)}
+
+
+def canonical_source(url):
+    """Kaynak kimliği: önbellek kırıcı parametresi atılmış adres (başka hiçbir parametre ve alan adı değişmez)."""
+    parts = urllib.parse.urlsplit(str(url or ""))
+    host = (parts.hostname or "").lower()
+    drop = next((keys for dom, keys in VOLATILE_QUERY.items() if host == dom or host.endswith("." + dom)), ())
+    if not drop or not parts.query:
+        return url
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True) if k not in drop]
+    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query)))
+
+
+def _dedup_key(source, product, label, period, unit):
+    """Mükerrer eşleme anahtarı: kanonik kaynak; etiket ve birim harf/boşluk farkından bağımsız (değer ve kalem dahil değil)."""
+    def norm(x):
+        return " ".join(low(str(x or "")).split())
+    return (canonical_source(source), product, norm(label), str(period or ""), norm(unit).replace(" ", ""))
+
+
 def _emit(results, values, spec, doc, today):
     for v in values:
         kind, year = vintage(v.get("period"), today)
-        results.append({"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
-                        "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
-                        "vintage": kind, "data_year": year, "article": doc.get("article"),
-                        **{k: v[k] for k in v if k not in ("region", "method")}})
+        row = {"source": doc["url"], "institution": spec["institution"], "source_id": spec["id"], "status": "aday",
+               "region": v.get("region") or spec["region"], "method": v.get("method") or spec.get("method", "belirtilmedi"),
+               "vintage": kind, "data_year": year, "article": doc.get("article"),
+               **{k: v[k] for k in v if k not in ("region", "method")}}
+        row["source"] = canonical_source(row["source"])
+        results.append(row)
 
 
 def _write(p, report):
@@ -1149,7 +1174,7 @@ def persist(report, archive):
     import duckdb
     from contextlib import closing
     stamp = report.get("retrieved") or datetime.now(timezone.utc).isoformat(timespec="minutes")
-    new = superseded = 0
+    new = matched = superseded = 0
     produced = {}  # kaynak belge -> bu çalışmada üretilen (ürün, etiket, dönem, birim) anahtarları
     with closing(duckdb.connect(str(archive))) as db:
         db.execute(DDL)
@@ -1158,26 +1183,38 @@ def persist(report, archive):
             db.execute(f"ALTER TABLE cost_observations ADD COLUMN IF NOT EXISTS {col} {typ}")
         db.execute("BEGIN")
         try:
+            # Mükerrer önleme (yalnız yeni gelen değerler; mevcut satırların kimliği değiştirilmez):
+            # gelen değer, kaynak adresi önbellek kırıcı parametresiz, etiket ve birim büyük/küçük harf ve boşluktan
+            # bağımsız aynı olan mevcut satırla eşleşir; eşleşen satır güncellenir, yeni satır eklenmez.
+            index = {}
+            for raw in db.execute("SELECT source, product, label, period, unit FROM cost_observations "
+                                  "ORDER BY first_seen NULLS LAST, source, label").fetchall():
+                index.setdefault(_dedup_key(*raw), list(raw))
+            where = "source=? AND product=? AND label=? AND period=? AND unit=?"
             for r in report.get("values", []):
+                r = {**r, "source": canonical_source(r["source"])}
                 for product in r["products"]:
-                    key = [r["source"], product, r["label"], r["period"], r["unit"]]
-                    where = "source=? AND product=? AND label=? AND period=? AND unit=?"
-                    produced.setdefault(r["source"], set()).add(tuple(key[1:]))
-                    if db.execute(f"SELECT count(*) FROM cost_observations WHERE {where}", key).fetchone()[0]:
+                    nk = _dedup_key(r["source"], product, r["label"], r["period"], r["unit"])
+                    key = index.get(nk)
+                    if key:
                         # Değer ya da kalem türü değiştiyse editör onayı eski hâl içindir: kayıt yeniden aday olur.
                         # Eski ayrıştırma sayılmış satır yeniden üretildiyse yeniden adaydır.
                         db.execute(f"UPDATE cost_observations SET status = CASE WHEN value <> ? OR item <> ? OR status = ? "
                                    f"THEN 'aday' ELSE status END, value=?, item=?, last_seen=? WHERE {where}",
                                    [r["value"], r["item"], SUPERSEDED, r["value"], r["item"], stamp, *key])
+                        produced.setdefault(key[0], set()).add(tuple(key[1:]))
+                        matched += 1
                     else:
                         db.execute(f"INSERT INTO cost_observations ({', '.join(COLS)}) VALUES ({', '.join('?' * len(COLS))})",
                                    [r["source"], r["institution"], r.get("region"), product, r["item"], r["label"], r["period"],
                                     r["value"], r["unit"], r.get("record"), "aday", r.get("method"), r.get("vintage"),
                                     r.get("data_year"), stamp, stamp])
+                        index[nk] = [r["source"], product, r["label"], r["period"], r["unit"]]
+                        produced.setdefault(r["source"], set()).add(tuple(index[nk][1:]))
                         new += 1
             # Baştan sona yeniden okunup değer veren belgede artık üretilmeyen eski aday satırlar silinmez, sürümlenir.
             # Yarım/devam edilen ya da değer vermeyen belgeye dokunulmaz; onaylı ve reddedilmiş satırlar değişmez.
-            full = {d["url"] for d in report.get("document_progress", []) if d.get("status") == DONE and d.get("full_read")}
+            full = {canonical_source(d["url"]) for d in report.get("document_progress", []) if d.get("status") == DONE and d.get("full_read")}
             for src in sorted(full & produced.keys()):
                 for key in db.execute("SELECT product, label, period, unit FROM cost_observations "
                                       "WHERE source=? AND coalesce(status, 'aday')='aday'", [src]).fetchall():
@@ -1197,7 +1234,7 @@ def persist(report, archive):
             raise
         total = db.execute("SELECT count(*) FROM cost_observations").fetchone()[0]
         docs = db.execute("SELECT count(*) FROM cost_doc_progress").fetchone()[0]
-    out = {"new": new, "superseded": superseded, "total": total, "progress_docs": docs}
+    out = {"new": new, "matched": matched, "superseded": superseded, "total": total, "progress_docs": docs}
     print("COST_PERSIST " + json.dumps(out))
     return out
 
