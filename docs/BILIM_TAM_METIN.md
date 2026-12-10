@@ -67,20 +67,22 @@ python -m app.knowledge pilot-output   # science-fulltext.json varsa aynı anaht
 Docling ağır olduğu için (torch, model dosyaları) pilot iş akışına (`source-intake`) eklenmedi. İş akışı bağlantısı
 14 Aralık 2026 13.50 TSİ dondurmasından sonra ayrı bir adım olarak yapılacak; `data` dalına yazan tek yazar kuralı korunur.
 
-## İlk gerçek deneme (10 Aralık 2026, arşiv kopyası)
+## Gerçek deneme (10 Aralık 2026, arşiv kopyası, 72 CC lisanslı yayın)
 
-| | Sayı |
-|---|---|
-| CC lisanslı, işlenebilir yayın | 72 |
-| İzinli 6 yayıncıda PDF'i olan | 40 (29'u izinli alan adı dışında, 3'ünde PDF adresi yok) |
-| İncelendi | 8 (Frontiers 6, PLOS 2) |
-| Erişim engeli (aşılmadı, sürümlendi) | 32: MDPI 13, Wiley 10, OUP 5 (HTTP 403); Cambridge 4 (robots.txt) — sayılar alan adı bazında |
-| B3 / B2 / yükselmedi | 2 / 2 / 4 |
-| B4 adayı | 0 |
-| Tabloyla eşleşen sonuç cümlesi | 10 |
-| Süre, bellek | 8 PDF 296 sn, RSS 2,9 GB (4 CPU) |
-| İkinci çalışma | 0 belge, 0 sürüm |
+| | Yalnız yayıncı PDF'i | Önce Europe PMC (JATS), sonra PDF |
+|---|---|---|
+| İncelendi | 8 | 17 (Europe PMC 15, PDF 2) |
+| B3 / B2 / yükselmedi | 2 / 2 / 4 | 8 / 7 / 2 |
+| B4 adayı (editör onayı bekler) | 0 | 1 |
+| Tabloyla eşleşen sonuç cümlesi | 10 | 18 |
+| Erişilemedi (engel aşılmadı) | 32 | 55: 28 resmî açık kanal yok, 27 yayıncı reddetti / robots |
 
-Sonuç: izinli yayıncıların çoğu otomatik PDF indirmeyi reddediyor; engel aşılmadı. Açık erişim tam metinlerin
-metin madenciliği için sunulduğu resmî kanal (ör. Europe PMC açık erişim alt kümesi, JATS XML) ayrı bir karar olarak
-değerlendirilmelidir; bu sürümde eklenmedi.
+- Europe PMC, tarım ve gıda dergilerinde biyomedikal dergiler kadar geniş değil: 72 yayından 15'inin açık erişim tam metni orada.
+  Agronomi ve tarım ekonomisi dergilerinin (MDPI Agriculture, Cambridge, Wiley tarım ekonomisi) çoğu yok.
+- Europe PMC sunucusu yavaş (tam metin yanıtı 36-66 sn) ve zaman zaman HTTP 500 hata sayfası döndürüyor; bir kez yeniden denenir,
+  olmazsa kayıt sürümlenmez ve sonraki çalışmada yeniden denenir.
+- Süre: ilk çalışma 868 sn (72 kayıt), RSS 2,4 GB (Docling yalnız PDF'te yüklenir). Çalışma başına 10 kayıt (`per_run`).
+- Hazineye 72 sürüm (188 KB yük); sıkıştırmadan sonra arşiv 81,80 MB.
+
+Sıradaki resmî kanal adayları (ayrı karar): DOAJ ve OpenAlex'in açık erişim konumları üzerinden yayıncının kendi JATS/XML
+uç noktaları; CORE (API anahtarı gerektirir, bu yüzden editör kararı); kurumsal arşivler (OAI-PMH).
