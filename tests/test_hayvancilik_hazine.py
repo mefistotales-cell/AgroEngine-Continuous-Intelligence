@@ -89,6 +89,31 @@ def test_real_archive_roundtrip(tmp_path):
     expected = sorted(records, key=lambda row: row["kayit_id"])
     assert restored == expected
     assert raporlar(restored) == raporlar(expected)
-    with duckdb.connect(str(backup), read_only=True) as db:
+    from app.kayit import summarize
+    with duckdb.connect(str(archive), read_only=True) as db:
+        counts = summarize(db)
+        assert counts["hayvancılık_kaydı"] > 0
+        assert counts["hayvancılık_kaydı"] <= len(records)
+    recovered = tmp_path / "recovered.duckdb"
+    shutil.copy2(backup, recovered)
+    with duckdb.connect(str(recovered), read_only=True) as db:
         assert db.execute("SELECT value FROM existing_data").fetchone()[0] == 42
         assert "livestock_records" not in {row[0] for row in db.execute("SHOW TABLES").fetchall()}
+
+
+def test_shared_counter_conflicting_values(tmp_path):
+    from app.kayit import summarize
+    archive = tmp_path / "research.duckdb"
+    with duckdb.connect(str(archive)):
+        pass
+    source = tmp_path / "records.jsonl"
+    a = valid_record("a")
+    b = dict(a, kayit_id="b", deger=10)
+    c = dict(a, kayit_id="c", olcum_turu="model")
+    source.write_text("\n".join(map(json.dumps, [a, b, c])), encoding="utf-8")
+    persist(archive, source)
+    with duckdb.connect(str(archive), read_only=True) as db:
+        counts = summarize(db)
+        assert counts["hayvancılık_kaydı"] == 1
+        assert counts["çelişkili_anahtar"] == 1
+        assert db.execute("SELECT count(DISTINCT logical_key) FROM livestock_identity").fetchone()[0] == 1
