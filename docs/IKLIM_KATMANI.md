@@ -207,3 +207,28 @@ CLIMWAT: `docs/CLIMWAT.md`. İstasyon alternatifleri: `docs/ISTASYON_ALTERNATIFL
 - İl merkezi hücresi −%24, il ortalaması −%18: Kahramanmaraş'ta il tablosundaki tek hücre sahayı temsil etmiyor.
 - Kap: saha sezon Kp'si (ETo/Epan) 0,62 (2020: 0,60, 2021: 0,64); AgERA5 ET₀/Epan 0,53.
 - Neden çözülmedi. Saha ölçümleri Temmuz–Ekim ortalaması Tmax 32,5 °C, U2 2,2–2,3 m/s, Rs 22 MJ/m²/gün; AgERA5 girdileri günlük olarak bu turda karşılaştırılmadı. Tek nokta, iki sezon: genelleme yapılmaz. TAGEM–DSİ istasyon karşılaştırmasında AgERA5 Güneydoğu'da yüksekti; bu saha onun tersini gösteriyor.
+
+## Don takvimi: Karaoğlu 2014 (10 Aralık 2026)
+
+Kaynak: Karaoğlu, M. (2014). Frost Calendar of Turkey. Italian Journal of Agrometeorology 2/2014: 61–67, Tab. 1. Veri MGM'nin, 81 il istasyonu, 1978–2012. Tablo `datasets/iklim/don_takvimi_karaoglu2014.csv` dosyasında, kaynakta yazıldığı gibi (GG/AA). PDF depoda yok, lisans doğrulanmadı; depoda yalnız tablo tarihleri var.
+
+- **Eşikler.** Hava minimumu −4, −2, 0 °C (2 m, siper içinde); çim minimumu 0 °C (10 cm, açık hava; hava 0 °C'nin üstündeyken yüzeyde "gizli don"); günlük ortalama 5 °C (gelişme dönemi başı ve sonu). Her eşik için ilkbaharda ve sonbaharda dönemin en erken ve en geç tarihi var.
+- **Okuma.** Bunlar 35 yılın uç tarihleridir. Olasılık ya da ortalama değildir; yıllık seri yok.
+- **Kontrol.** Tablo sayfa görüntüsüyle karşılaştırıldı (Adana, İçel, Osmaniye, Van, Zonguldak satırları). İl adlarında Ğ, İ ve Ş metinden düşmüştü; eşleme plakalı il tablosuyla yapıldı.
+- **Kaynakta çelişkili iki değer.** İkisi de `kaynak_notu` sütununda işaretli ve hesaba katılmıyor:
+  - Elazığ'ın sonbahar 5 °C en erken tarihi 29/01 basılı.
+  - Şırnak'ın ilkbahar çim minimumu son tarihi (14/04), hava minimumu son tarihinden (19/04) erken.
+- `app/don_takvimi.py`:
+  - `takvim(il)`: eşik tarihleri, son ilkbahar ve ilk sonbahar donu aralıkları, en güvenli dönem (gün).
+  - `ekim_don_kontrolu(il, "GG-AA")`: ekim gününün son don tarihlerine göre yerini verir: `hic_bir_yil_sonrasinda_don_yok`, `bazi_yillarda_sonrasinda_don` ya da `her_yil_sonrasinda_don`.
+
+**Rehber ekim günü ile karşılaştırma.** `datasets/iklim/don_rehber_ekim_karsilastirma.csv`, `python -m app.don_takvimi uret` ile üretilir. Dört dona duyarlı yazlık ürünün TAGEM–DSİ 2017 ekim günü (il merkezinin bölgesi, on günlük dilimin ilk günü) karşılaştırıldı:
+
+| Ürün | İl | Hava 0 °C: hiçbir yıl sonrasında yok | Çim 0 °C: hiçbir yıl sonrasında yok |
+|---|---:|---:|---:|
+| Mısır (dane) | 81 | 36 | 15 |
+| Pamuk | 39 | 15 | 5 |
+| Domates (yer) | 81 | 44 | 22 |
+| Karpuz | 77 | 17 | 3 |
+
+Rehberin ekim günü çoğu ilde son don penceresinin içinde kalıyor; yani 1978–2012'de en az bir yıl o günden sonra 0 °C görülmüş. Örnek: Adana'da pamuk ekim günü 11 Nisan, son don en geç 11/04. Bu bir hata değil, rehber ekimi ortalama koşula göre veriyor. Ama uç yılda don riskini gösteriyor. Çim minimumunda pencere daha geç kapanıyor: karpuzda 6 ilde ekim günü, çim donunun görüldüğü en erken son tarihten de önce.

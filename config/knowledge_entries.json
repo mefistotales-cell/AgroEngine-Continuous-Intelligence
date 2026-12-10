@@ -730,6 +730,32 @@
         }
       },
       "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "karaoglu-2014-turkiye-don-takvimi",
+      "sources": [
+        "https://agrometeorologia.it/wp-content/uploads/2024/06/2014_02_Nota-tecnica-2_FrostCalendarofTurkey.pdf"
+      ],
+      "payload": {
+        "title": "Frost Calendar of Turkey",
+        "subjects": [
+          "frost",
+          "grass minimum temperature",
+          "growing season"
+        ],
+        "finding": "81 il istasyonu, 1978–2012: ilkbahar son 0 °C hava donu en geç tarihi Antalya'da 15/03, Erzurum'da 22/06, Ardahan'da 25/06; çim minimumu 0 °C (gizli don) ilkbaharda 81 ilin 76'sında hava donundan daha geç biter (Erzurum 30/06). Tarihler uç değerdir, olasılık değil.",
+        "location": "Türkiye, 81 il",
+        "design": "istasyon iklim analizi",
+        "year": 2014,
+        "citation": "Karaoğlu, M. (2014). Frost Calendar of Turkey. Italian Journal of Agrometeorology 2/2014: 61–67.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://agrometeorologia.it/wp-content/uploads/2024/06/2014_02_Nota-tecnica-2_FrostCalendarofTurkey.pdf",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
     }
   ]
 }
