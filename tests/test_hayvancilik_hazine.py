@@ -142,3 +142,26 @@ def test_shared_counter_deduplicates_across_tables(tmp_path):
     assert counts["hayvancılık_kaydı"] == 1
     assert counts["tablo_bazında"]["livestock_records"]["tekil"] == 1
     assert counts["tablo_bazında"]["indicator_verifications"]["tekil"] == 1
+
+
+def test_shared_counter_matches_regional_statistics_by_product_name(tmp_path):
+    """regional_statistics groups by product code; the shared livestock key uses the product name like other tables."""
+    from app.kayit import summarize
+
+    archive = tmp_path / "research.duckdb"
+    source = tmp_path / "records.jsonl"
+    record = valid_record("a") | {"kalem": "milk", "gosterge": "fiyat|tl"}
+    source.write_text(json.dumps(record), encoding="utf-8")
+    with duckdb.connect(str(archive)) as db:
+        db.execute("""
+            CREATE TABLE regional_statistics
+            (source VARCHAR, province VARCHAR, product_code VARCHAR, product VARCHAR,
+             year VARCHAR, metric VARCHAR, measure VARCHAR, value VARCHAR)
+        """)
+        db.execute("INSERT INTO regional_statistics VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                   [record["kaynak_url"], record["ulke"], "0882", "milk", record["donem"], "fiyat", "tl", "0"])
+    persist(archive, source)
+    with duckdb.connect(str(archive), read_only=True) as db:
+        counts = summarize(db)
+    assert counts["tablo_bazında"]["regional_statistics"]["tekil"] == 1
+    assert counts["hayvancılık_kaydı"] == 1

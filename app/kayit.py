@@ -209,7 +209,8 @@ def summarize(db, names=None):
         bad = [r for r in rows if r[6] > 1]
         by_table[table] = {"satır": n, "tekil": len(rows), "mükerrer": n - len(rows), "çelişkili anahtar": len(bad),
                            "oran": round(100 * (n - len(rows)) / n, 2) if n else 0.0}
-        livestock.update(anahtar(*row[:5]) for row in rows if row[7] in LIVESTOCK_SUBJECTS)
+        # ürün sütunu bazı tablolarda ürün kodudur; ortak sayaçta diğer tablolar gibi ürün adı kullanılır
+        livestock.update(anahtar(r[0], r[1], r[7], r[3], r[4]) for r in rows if r[7] in LIVESTOCK_SUBJECTS)
         conflicts += [{"tablo": table, "anahtar": [str(x) for x in r[:5]], "değerler": [], "satır": r[5]} for r in bad]
     rows_total = sum(t["satır"] for t in by_table.values())
     dup = sum(t["mükerrer"] for t in by_table.values())
