@@ -9,12 +9,13 @@ def _f(s):
 
 def test_besin_degerleri_kaynakli_ve_tutarli():
     rows = yem_besin.besin_degerleri()
-    assert len(rows) == 381
-    assert len({r["kayit_id"] for r in rows}) == 381
+    assert len(rows) == 603
+    assert len({r["kayit_id"] for r in rows}) == 603
     for r in rows:
         assert r["temel"] in yem_besin.TEMELLER
         assert r["olcum_turu"] in ("olcum", "hesap")
-        assert r["doi"].startswith("10.") and r["url"].startswith("https://") and r["sayfa_tablo"]
+        assert (r["doi"].startswith("10.") or r["url"] in (yem_besin.U4, yem_besin.U5)) and r["url"].startswith("https://")
+        assert r["sayfa_tablo"] and r["lisans"] and r["kaynak_kunye"]
         o, lo, hi = _f(r["ortalama"]), _f(r["min"]), _f(r["maks"])
         assert o is not None
         if lo is not None:
@@ -32,7 +33,46 @@ def test_maliyet_tablosu_guncel_ve_temel_kurali():
     for s in dosya:
         if s["senaryo"].startswith("Mısır silajı") or s["senaryo"].endswith("kaynak 1 KM"):
             assert s["tl_kg_hp"] == "kanit_gerekli" and s["tl_mj_me"] == "kanit_gerekli"
-    sut = next(s for s in dosya if s["senaryo"] == "Süt yemi")
-    assert sut["tl_kg_km"] == "kanit_gerekli" and sut["besin_kayit_idleri"] == ""
+    sut = {s["senaryo"]: s for s in dosya if s["senaryo"].startswith("Süt yemi")}
+    assert [s["tl_kg_km"] for s in sut.values()] == ["22.91", "22.84"]
+    assert all(s["tl_kg_hp"] == "kanit_gerekli" and s["tl_mj_me"] == "kanit_gerekli" for s in sut.values())  # temel yazılı değil
+    assert next(s for s in dosya if s["senaryo"].startswith("Buğday samanı"))["tl_kg_km"] == "4.71"
     y2 = next(s for s in dosya if "kaynak 2" in s["senaryo"])
     assert (y2["tl_mj_me"], y2["tl_kg_hp"]) == ("1.51", "75.62")
+
+
+def test_v3_paketi_eski_kimlikleri_korur_ve_dis_tablo_degeri_yayimlamaz():
+    """Yem V3 (10 Aralık 2026): önceki 381 satır kimliğiyle ve değeriyle durur; 222 yeni satır; enerji sistemleri ayrı;
+    lisansı yeniden yayına izin vermeyen INRAE-CIRAD-AFZ ve Feedipedia değerleri depoda yok, yalnız künye ve bağlantı dizini var."""
+    rows = {r["kayit_id"]: r for r in yem_besin.besin_degerleri()}
+    arpa, ms = rows["yem-86e6361e7523"], rows["yem-ceb22ce366b6"]
+    assert (arpa["yem_adi"], arpa["parametre"], arpa["ortalama"]) == ("Arpa", "KM", "90.33")
+    assert (ms["yem_adi"], ms["parametre"]) == ("Mısır silajı", "KM")
+    assert all(r["enerji_sistemi"] for r in rows.values() if r["parametre"] == "TDN1x")
+    assert {r["temel"] for r in rows.values() if r["birim"] == "kcal/kg OM"} == {"om"}
+    with open(yem_besin.HV / "yem_dis_kaynak_dizini.csv", encoding="utf-8", newline="") as f:
+        dizin = list(csv.DictReader(f))
+    assert sum(int(r["parametre_sayisi"]) for r in dizin) == 8916
+    assert not {"ortalama", "std", "min", "maks", "deger"} & set(dizin[0])
+    assert all("AFZ izni" in r["lisans"] and r["url"].startswith("https://") for r in dizin)
+
+
+def test_yem_satirlari_ortak_hazinede_tekil_ve_aday(tmp_path):
+    import pytest
+    pytest.importorskip("duckdb")
+    import duckdb
+    from app import knowledge as kn
+    from app.kayit import summarize
+    from app.target_progress import measure
+    entries = kn.from_feed()
+    assert len(entries) == 603 and len({e["key"] for e in entries}) == 603
+    db = tmp_path / "research.duckdb"
+    kn.store(db, entries, "2026-12-10")
+    assert kn.store(db, kn.from_feed(), "2026-12-11")["added_versions"] == 0
+    with duckdb.connect(str(db), read_only=True) as c:
+        assert summarize(c)["mükerrer"] == 0
+        m = measure(c)["metrics"]
+    assert (m["feed_nutrient_records"], m["feed_items"], m["feed_sources"]) == (603, 28, 5)
+    bad = tmp_path / "bozuk.csv"
+    bad.write_text("kayit_id\nx\n", encoding="utf-8")
+    assert kn.from_feed(bad) == [] and kn.from_feed(tmp_path / "yok.csv") == []

@@ -26,7 +26,9 @@ MALIYET = HV / "yem_besin_basina_maliyet.csv"
 KAYITLAR = HV / "kayitlar.jsonl"
 KCAL_MJ = Decimal("0.004184")  # termokimyasal kalori: 1 kcal = 4,184 kJ
 S1, S2 = "10.34108/eujhs.460877", "10.30910/turkjans.1583364"
-TEMELLER = {"yas", "km", "belirtilmemis"}
+TEMELLER = {"yas", "km", "om", "belirtilmemis"}  # om: organik madde başına (Çelik ve ark. 2003 ME)
+U4 = "https://dergipark.org.tr/tr/download/article-file/18266"  # Çelik, Ertürk, Ersoy 2003 (DOI yok)
+U5 = "https://dergipark.org.tr/tr/download/article-file/874081"  # Özkan ve ark. 2020 (DOI yok)
 ALANLAR = ("senaryo", "fiyat_kalemi", "fiyat_tl_kg_yas", "fiyat_donemi", "fiyat_kaynagi", "fiyat_kayit_id", "km_yuzde",
            "hp_yuzde_km", "me_kcal_kg_km", "tl_kg_km", "tl_mj_me", "tl_kg_hp", "neden_bos", "besin_kayit_idleri", "uyari")
 
@@ -86,9 +88,16 @@ def senaryolar():
          y2[2]["ortalama"], kaynak=y2,
          uyari="Fiyat Türkiye ortalaması 2026-09; besin değeri tek örnek, Bursa 2023 kuzu denemesi. ME hesaplanmış "
                "(TSE 1991), ölçüm değil; kcal→MJ 4,184 ile. Protein TL'si kg yaş yemdeki HP'ye göre (HP%KM × KM).")
-    ekle("Süt Yemi", "Süt yemi", None,
-         uyari="Bu kaynaklarda süt yemi besin değeri yok; kaynak 2'deki yoğun yem kuzu besi karmasıdır, süt yemi "
-               "yerine konmadı.")
+    for bolge in ("Marmara", "Trakya"):
+        km = next(r for r in rows if r["url"] == U4 and r["yem_adi"].startswith("Süt sığırı yemi") and r["parametre"] == "KM"
+                  and r["yer"].startswith(bolge))
+        ekle("Süt Yemi", f"Süt yemi, Çelik ve ark. 2003, {bolge} fabrikaları KM", km["ortalama"], kaynak=[km],
+             uyari="Fiyat Türkiye ortalaması 2026-09; besin değeri 2003 yayını, Marmara'daki 5 fabrika. 20 yılı aşkın fark var; "
+                   "temsil iddiası yok. HP temeli yazılı değil, ME kg organik madde başına: protein ve enerji maliyeti hesaplanmadı.")
+    sm = next(r for r in rows if r["url"] == U5 and r["yem_adi"] == "Buğday samanı" and r["parametre"] == "KM")
+    ekle("Saman", "Buğday samanı, Özkan ve ark. 2020 KM", sm["ortalama"], kaynak=[sm],
+         uyari="USK 'Saman' kalemi türünü yazmıyor; kaynak buğday samanı. Tek laboratuvar ölçümü, Kahramanmaraş 2020. "
+               "Protein temeli yazılı değil, hesaplanmadı.")
     return out
 
 
