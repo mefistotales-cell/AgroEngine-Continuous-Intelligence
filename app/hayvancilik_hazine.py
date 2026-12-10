@@ -4,6 +4,9 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from decimal import Decimal
+
+from app.hayvancilik import gecerli
 
 ROOT = Path(__file__).resolve().parents[1]
 KAYITLAR = ROOT / "datasets/hayvancilik/kayitlar.jsonl"
@@ -30,8 +33,11 @@ def persist(archive, path=KAYITLAR, now=None):
     for record in oku(path):
         if not isinstance(record.get("kayit_id"), str) or not record["kayit_id"].strip():
             raise ValueError("Missing kayit_id")
-        payload = json.dumps(record, ensure_ascii=False, sort_keys=True)
-        rows.append([str(record[a]) if record.get(a) is not None else "" for a in ALANLAR]
+        gecerli(record)
+        if not Decimal(str(record['deger'])).is_finite():
+            raise ValueError('Non-finite value')
+        payload = json.dumps(record, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        rows.append([str(record[a]) if record.get(a) is not None else None for a in ALANLAR]
                     + [payload, hashlib.sha256(payload.encode()).hexdigest(), now])
     ids = [row[0] for row in rows]
     if len(ids) != len(set(ids)):
@@ -41,6 +47,7 @@ def persist(archive, path=KAYITLAR, now=None):
         db.execute("BEGIN TRANSACTION")
         db.execute("CREATE TABLE IF NOT EXISTS livestock_records (" + columns
                    + ", payload JSON, sha256 VARCHAR, first_seen VARCHAR)")
+        db.execute("CREATE TABLE IF NOT EXISTS livestock_versions (kayit_id VARCHAR, sha256 VARCHAR, payload JSON, seen_at VARCHAR, PRIMARY KEY (kayit_id, sha256))")
         old = dict(db.execute("SELECT kayit_id, sha256 FROM livestock_records").fetchall())
         new = [row for row in rows if row[0] not in old]
         changed = sorted(row[0] for row in rows if row[0] in old and old[row[0]] != row[-2])
@@ -48,6 +55,9 @@ def persist(archive, path=KAYITLAR, now=None):
             names = ", ".join(ALANLAR + ("payload", "sha256", "first_seen"))
             placeholders = ", ".join("?" for _ in range(len(ALANLAR) + 3))
             db.executemany(f"INSERT INTO livestock_records ({names}) VALUES ({placeholders})", new)
+        versions = [(row[0], row[-2], row[-3], now) for row in rows if row[0] not in old or old[row[0]] != row[-2]]
+        if versions:
+            db.executemany("INSERT INTO livestock_versions VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", versions)
         total = db.execute("SELECT count(*) FROM livestock_records").fetchone()[0]
         db.execute("COMMIT")
     return {"gelen": len(rows), "yeni": len(new), "degisen": len(changed),
