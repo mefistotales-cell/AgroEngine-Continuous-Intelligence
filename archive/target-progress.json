@@ -50,11 +50,13 @@
       "technology": {}
     },
     "indicator_countries": 8,
-    "cost_products": 9,
+    "cost_products": 6,
     "cost_provinces": 1,
-    "cost_products_candidate": 9,
+    "cost_products_candidate": 6,
     "cost_products_approved": 0,
     "cost_products_historical": 0,
+    "cost_products_turkey": 1,
+    "cost_products_forecast_only": 3,
     "comparisons": 92,
     "tuik_series": {
       "auto": 169396,
@@ -219,6 +221,9 @@
       }
     },
     "livestock_records": 19311,
+    "feed_nutrient_records": 0,
+    "feed_items": 0,
+    "feed_sources": 0,
     "verified_records": 83,
     "a2_independent_verified": 66,
     "a1_consistent_records": 305119,
@@ -488,11 +493,11 @@
     {
       "id": "cost_products",
       "name": "Güncel maliyet verisi olan ürün",
-      "value": 9,
+      "value": 6,
       "target": 25,
       "due": "2027-03-07",
       "expected_by_now": 1,
-      "percent_of_target": 36.0,
+      "percent_of_target": 24.0,
       "status": "yolunda"
     },
     {

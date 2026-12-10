@@ -20,7 +20,7 @@ Editör onaylı: 15
 TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 169396, dairy 86, input_price_index 5427, labor_wage 844, producer_price 2746
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
-Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0 (fiyat, verim, destek ve endeks maliyet sayılmaz)
+Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 1; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
 Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 564666, tekil kayıt 564633, mükerrer 33 (oran %0.01; eski ölçü %0.52); çelişkili anahtar 0 (iki satır da saklanır, tek kayıt sayılır)
 - mükerrer, knowledge_entries: 26 / 3189 (%0.82), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
@@ -31,6 +31,7 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, open_data_records: 0 / 3758 (%0.0), çelişkili anahtar 0
 Eksik künye (sayılmaz): bilimsel yayın 90, teknoloji 0; nedenler {'research': {'atıf': 90}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19311
+Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 0 (0 yem, 0 kaynak)
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
@@ -45,7 +46,7 @@ Hayvancılık kaydı (tekil anahtar): 19311
 | Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 8 | geride |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19311 | 500 (2027-03-07) | 17 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 92 | 100 (2027-03-07) | 3 | yolunda |
-| Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
+| Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
 | Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 96.6 | 98 (2027-01-07) | — | geride |
