@@ -1,0 +1,83 @@
+name: ERA5-Land saatlik Release
+
+# Ham ERA5-Land saatlik ZIP'lerini main dalına almadan `veri-era5-land-saatlik` GitHub Release ekine yükler.
+# Yalnız elle başlatılır. Kaynak daldaki her dosya main'deki manifestin bayt ve SHA-256 değerleriyle denetlenir;
+# tek bir dosya bile tutmazsa hiçbir şey yüklenmez. Var olan ek aynı adla yeniden yüklenir (aynı içerik).
+on:
+  workflow_dispatch:
+    inputs:
+      kaynak_dal:
+        description: Ham ZIP'lerin bulunduğu dal (datasets/iklim/era5land_saatlik/<yıl>/...)
+        required: true
+        default: ai/claude/era5-land-saatlik
+
+permissions:
+  contents: read
+
+concurrency:
+  group: era5-land-saatlik-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      ETIKET: veri-era5-land-saatlik
+      KAYNAK_DAL: ${{ inputs.kaynak_dal }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Kaynak dalı al (yalnız ham veri klasörü)
+        run: |
+          case "$KAYNAK_DAL" in
+            *[!A-Za-z0-9._/-]*|"") echo "::error::Geçersiz dal adı"; exit 1 ;;
+          esac
+          git clone --quiet --depth 1 --branch "$KAYNAK_DAL" --filter=blob:none --sparse \
+            "https://github.com/${GITHUB_REPOSITORY}.git" kaynak
+          git -C kaynak sparse-checkout set datasets/iklim/era5land_saatlik
+          du -sh kaynak/datasets/iklim/era5land_saatlik
+      - name: Manifestle doğrula
+        run: python scripts/era5land_saatlik_getir.py dogrula kaynak/datasets/iklim/era5land_saatlik
+      - name: Release oluştur ve ekleri yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$ETIKET" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            cat > notlar.md <<'NOT'
+          ERA5-Land saatlik ham verisi, Türkiye kutusu (K 42,2 B 25,5 G 35,8 D 44,9): 2 m sıcaklık, dört katman toprak nemi,
+          toplam buharlaşma, toplam yağış; 24 saat, NetCDF, ay başına bir ZIP. Dosya listesi, bayt ve SHA-256:
+          `datasets/iklim/era5land_saatlik/manifest.json`; indirme ve doğrulama: `python scripts/era5land_saatlik_getir.py getir ÇIKTI`.
+          Model/yeniden analiz verisidir, ölçüm değildir. Ham dosyalar main dalına girmez.
+
+          Kaynak: Muñoz Sabater, J. (2019): ERA5-Land hourly data from 1950 to present. Copernicus Climate Change Service (C3S)
+          Climate Data Store (CDS). DOI: 10.24381/cds.e2161bac. Lisans: CC BY 4.0.
+          Contains modified Copernicus Climate Change Service information 2026.
+          NOT
+            gh release create "$ETIKET" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "ERA5-Land saatlik ham veri (Türkiye)" --notes-file notlar.md --latest=false
+          fi
+          find kaynak/datasets/iklim/era5land_saatlik -name 'era5land_tr_*.zip' | sort > liste.txt
+          echo "::notice::$(wc -l < liste.txt) dosya yüklenecek"
+          while read -r f; do
+            gh release upload "$ETIKET" "$f" --repo "$GITHUB_REPOSITORY" --clobber
+          done < liste.txt
+      - name: Yüklenen ekleri manifestle karşılaştır
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$ETIKET" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort > ekler.txt
+          python - <<'PY'
+          import json
+          m = json.load(open("datasets/iklim/era5land_saatlik/manifest.json", encoding="utf-8"))
+          ekler = dict(line.split() for line in open("ekler.txt") if line.strip())
+          eksik = [k["ek"] for k in m["dosyalar"] if int(ekler.get(k["ek"], -1)) != k["bayt"]]
+          print(f"manifest {len(m['dosyalar'])}, ek {len(ekler)}, eksik/uyumsuz {len(eksik)}")
+          raise SystemExit(1 if eksik else 0)
+          PY
