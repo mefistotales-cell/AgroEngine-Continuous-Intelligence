@@ -3,6 +3,11 @@ name: Server sync
 # hazinesine (data dalı) birleştirir. Sunucu GitHub'a yazmaz (tek yazar kuralı). Yayın yok.
 on:
   workflow_dispatch:
+    inputs:
+      livestock_archive:
+        description: Hayvancılık kayıtlarını ortak arşive aktar
+        type: boolean
+        default: false
   schedule:
     - cron: '53 */2 * * *'
   pull_request:
@@ -29,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.livestock_archive
     runs-on: ubuntu-latest
     timeout-minutes: 25  # TÜİK SDMX ile paket büyüdü (8 Aralık 2026); birleştirme toplu, sınır payı
     permissions:
@@ -168,3 +173,59 @@ jobs:
             git show FETCH_HEAD:archive/tuik.duckdb > ../remote-tuik.duckdb
             cmp archive/tuik.duckdb ../remote-tuik.duckdb
           fi
+
+  livestock-archive:
+    if: github.event_name == 'workflow_dispatch' && inputs.livestock_archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: data
+          path: memory-data
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Yedeği kaydet ve aktarımı doğrula
+        run: |
+          archive=memory-data/archive/research.duckdb
+          echo "Geri dönüş commit'i: $(git -C memory-data rev-parse HEAD)"
+          cp "$archive" "$RUNNER_TEMP/research-before-livestock.duckdb"
+          python - "$archive" <<'PY'
+          import sys
+          import duckdb
+          from app.hayvancilik_hazine import KAYITLAR, oku, ozet, persist
+
+          archive = sys.argv[1]
+          with duckdb.connect(archive, read_only=True) as db:
+              before = set(db.execute("SHOW TABLES").fetchall())
+          expected = sum(1 for _ in oku(KAYITLAR))
+          first = persist(archive)
+          summary = ozet(archive)
+          assert expected > 0 and first["gelen"] == expected and summary["toplam"] >= expected
+          second = persist(archive)
+          assert second["yeni"] == second["degisen"] == 0
+          with duckdb.connect(archive, read_only=True) as db:
+              assert before <= set(db.execute("SHOW TABLES").fetchall())
+          print({"aktarim": first, "tekrar": second, "arsiv": summary})
+          PY
+          test "$(stat -c%s "$archive")" -le 90000000
+      - name: data dalına yaz ve doğrula
+        working-directory: memory-data
+        run: |
+          git config user.name 'agroengine-memory[bot]'
+          git config user.email 'agroengine-memory@users.noreply.github.com'
+          git add archive/research.duckdb
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "Livestock archive import ${GITHUB_RUN_ID}"
+          timeout 90s git push origin HEAD:refs/heads/data
+          timeout 60s git fetch --depth=1 origin refs/heads/data
+          git show FETCH_HEAD:archive/research.duckdb > "$RUNNER_TEMP/research-remote.duckdb"
+          cmp archive/research.duckdb "$RUNNER_TEMP/research-remote.duckdb"
+          git rev-parse HEAD
