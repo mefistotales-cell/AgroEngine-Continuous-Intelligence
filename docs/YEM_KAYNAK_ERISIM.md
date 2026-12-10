@@ -34,3 +34,7 @@ Toplu veri gerekiyorsa yol, TÜBİTAK ULAKBİM ile veri paylaşım anlaşmasıd�
 > Yanıtınıza göre değerleri yayımlayacak ya da yalnız künye ve bağlantıyla sınırlı kalacağız.
 
 Gönderim ve muhatap editör kararıdır.
+
+## Türkiye eksiklerinin değerlendirilmesi (iç kullanım)
+
+Dış tablolar, Türkiye'deki eksikleri görmek için kıyas ölçütü olarak da kullanılır (`python -m app.yem_eksik`). Bu kullanım ticari değildir, araştırma ve proje önerisi hazırlığı içindir. Referans değer, Türkiye değerinin yerine geçmez. Raporda referans sayılar yer aldığı için çıktı `data/` klasöründe kalır, yayımlanmaz; rapor ya da öneri taslağına alıntılanan değerde INRAE, CIRAD, AFZ ve FAO kaynak olarak yazılır.
