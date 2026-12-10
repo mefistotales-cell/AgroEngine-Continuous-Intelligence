@@ -163,14 +163,28 @@ def epmc_open(rec):
         and lic.startswith("cc")
 
 
-def jats_fetch(pmcid, cfg, get):
-    """→ (adres, XML baytı). XML yerine sayfa dönerse ValueError (geçici sayılır; kayıt sürümlenmez)."""
+def is_jats(data):
+    """JATS makale XML'i mi? (`<?xml`, `<!DOCTYPE article` ya da doğrudan `<article` ile başlar; HTML hata sayfası değil.)"""
+    head = (data or b"")[:2048].lstrip().lower()
+    return not head.startswith((b"<!doctype html", b"<html")) and b"<article" in head
+
+
+def jats_fetch(pmcid, cfg, get, tries=2):
+    """→ (adres, XML baytı). Sunucu hatası (5xx, zaman aşımı) ya da XML yerine sayfa dönerse bir kez daha denenir
+    (istekler arası bekleme `Polite` ile); yine olmazsa hata yükselir: geçici sayılır, kayıt sürümlenmez."""
     url = f"{cfg['europe_pmc']['base']}/{pmcid}/fullTextXML"
-    data = get(url)
-    head = (data or b"")[:200].lstrip()
-    if not head.startswith((b"<?xml", b"<article")):
-        raise ValueError("Europe PMC XML yerine sayfa döndürdü")
-    return url, data
+    for attempt in range(tries):
+        try:
+            data = get(url)
+        except (OSError, urllib.error.HTTPError):
+            if attempt + 1 == tries:
+                raise
+            continue
+        if is_jats(data):
+            return url, data
+        if attempt + 1 == tries:
+            raise ValueError("Europe PMC XML yerine sayfa döndürdü")
+    raise ValueError("Europe PMC yanıt vermedi")
 
 
 JATS_SKIP = {"ref-list", "ack", "fn-group", "glossary", "app-group", "app", "associated-data", "notes", "supplementary-material"}
@@ -520,7 +534,7 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
            "channels": {}, "processed": 0, "blocked": 0, "failed": 0, "levels": {}, "b4_candidates": 0,
            "table_matched_results": 0, "epmc_error": "", "errors": [], "publish_enabled": False}
     robots = fetch or (lambda u: _http_get(u, timeout=30, max_bytes=500_000))
-    epmc = Polite(epmc_get or (lambda u: _http_get(u, timeout=60, max_bytes=cfg["max_pdf_bytes"])),
+    epmc = Polite(epmc_get or (lambda u: _http_get(u, timeout=150, max_bytes=cfg["max_pdf_bytes"])),
                   cfg["europe_pmc"]["delay_seconds"])
     records = {}
     if chosen:
@@ -556,6 +570,8 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
             if dl["ok"]:
                 got, channel, parse = dl, CHANNEL_PDF, pdf_extract
                 extra = {"source_url": ft["pdf_url"], "method": _pdf_method() if extract is None else METHOD}
+            elif epmc_open(rec):
+                continue  # resmî kanal var ama bu çalışmada geçici hata verdi: PDF engeli kaydı kilitlemez, yeniden denenir
             else:
                 out["blocked"] += 1
                 out["errors"].append(f"{p['doi']}: {dl['reason']}")

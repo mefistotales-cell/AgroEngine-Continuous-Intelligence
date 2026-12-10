@@ -347,3 +347,32 @@ def test_polite_waits_crawl_delay():
     now[0] += 3
     get("b")
     assert slept == [7.0]
+
+
+def test_is_jats_accepts_doctype_and_rejects_html():
+    assert f.is_jats(b'<!DOCTYPE article PUBLIC "-//NLM//DTD JATS" "x.dtd"><article><body/></article>')
+    assert f.is_jats(b'<?xml version="1.0"?><article/>') and not f.is_jats(b"<!doctype html><html><article></article></html>")
+
+
+def test_jats_fetch_retries_once_after_server_error():
+    calls = []
+
+    def flaky(url):
+        calls.append(url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(url, 500, "Server Error", {}, None)
+        return JATS
+    assert f.jats_fetch("PMC1", CFG, flaky)[1] == JATS and len(calls) == 2
+    with pytest.raises(ValueError):
+        f.jats_fetch("PMC1", CFG, lambda u: b"<!doctype html><html></html>")
+
+
+def test_open_channel_failure_with_blocked_pdf_is_not_locked(tmp_path):
+    db = archive(tmp_path, [payload("10.1/a")])
+    rec = {"doi": "10.1/a", "pmcid": "PMC1", "isOpenAccess": "Y", "inPMC": "Y", "license": "cc by"}
+
+    def refuse(url, headers):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+    r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=refuse, extract=lambda d, c: (BLOCKS, TABLES), pause=0,
+              epmc_get=epmc_with([rec], xml=b"<!doctype html><html></html>"))
+    assert r["entries"] == [] and r["blocked"] == 0  # 30 gün kilitlenmez; sonraki çalışmada Europe PMC yeniden denenir
