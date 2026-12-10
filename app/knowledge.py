@@ -333,7 +333,8 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
         + from_feedback(load("editor-feedback.json")) \
-        + from_citations(merge_science(load("science-citations.json"), load("science-fulltext.json"))) \
+        + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
+                                       load("science-fulltext.json"))) \
         + from_agtech() + from_feed()
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))

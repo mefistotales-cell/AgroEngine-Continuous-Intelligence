@@ -40,3 +40,68 @@ def test_unsourced_case_is_reported_not_computed(tmp_path):
                                                "params": {"capex": {"value": 1, "kind": "varsayım", "source": "kaynaksız"}}}}}}
     rep = fz.run(bad, path, runs=10)
     assert rep["new_versions"] == 0 and "g" in rep["errors"]
+
+
+# --- Bilimsel kanıt bağlantısı (science_evidence) ---
+
+def _finding(title, text, subjects=("maize",), level="B3", location="Adana, Türkiye", table=True):
+    return {"key": "k-" + title[:5], "doi": "10.1/" + title[:5], "title": title, "subjects": list(subjects), "science_level": level,
+            "b4_candidate": False, "location": location,
+            "results": [{"text": text, "section": "results", "anchor": "s3", "numbers": [{"value": "12", "unit": "%"}],
+                         "table_match": [{"value": "12", "label": "Table 2"}] if table else []}]}
+
+
+_CASE = {"name": "Mısırda karık yerine yüzey damla sulama", "params": {
+    "yield_gain": {"value": 1, "kind": "varsayım", "source": "https://x.org"},
+    "price": {"value": 1, "kind": "ölçülmüş", "source": "https://x.org"},
+    "capex": {"value": 1, "kind": "ölçülmüş", "source": "https://x.org"}}}
+
+
+def test_science_evidence_requires_product_and_intervention():
+    from app.feasibility import science_evidence
+    breeding = _finding("Maize hybrid breeding gains", "Grain yield increased by 12% in new hybrids.")
+    drip = _finding("Drip irrigation of maize in Cukurova", "Grain yield increased by 12% under drip compared with furrow.")
+    wheat = _finding("Drip irrigation of wheat", "Grain yield increased by 12%.", subjects=("wheat",))
+    ev = science_evidence(_CASE, [breeding, drip, wheat], ["maize"])
+    m = ev.pop("_match")
+    assert m["papers_same_product"] == 2 and m["papers_same_product_and_intervention"] == 1
+    assert list(ev) == ["yield_gain"]  # fiyat cümlesi yok; capex bilimsel sonuçtan okunmaz
+    e = ev["yield_gain"]
+    assert e["use"] == "editör onayı bekleyen bilimsel kanıt adayı" and e["current_kind"] == "varsayım"
+    assert e["evidence"][0]["doi"] == drip["doi"] and e["evidence"][0]["turkey"] == "Türkiye çalışması"
+
+
+def test_science_evidence_foreign_study_not_turkey():
+    from app.feasibility import science_evidence
+    f = _finding("Drip irrigation maize", "Yield increased by 12% with drip.", location="Nebraska, USA")
+    ev = science_evidence(_CASE, [f], ["maize"])
+    assert "Türkiye etkisi sayılmaz" in ev["yield_gain"]["evidence"][0]["turkey"]
+
+
+def test_science_evidence_never_changes_inputs():
+    import copy
+    from app.feasibility import science_evidence
+    case = copy.deepcopy(_CASE)
+    science_evidence(case, [_finding("Drip maize", "Yield increased by 12% with drip.")], ["maize"])
+    assert case == _CASE
+
+
+def test_science_report_on_archive(tmp_path):
+    import json
+    import duckdb
+    from app import feasibility, knowledge
+    db = tmp_path / "r.duckdb"
+    p = {"title": "Drip irrigation of maize", "subjects": ["maize"], "finding": "x", "location": "Adana, Türkiye", "design": "y",
+         "doi": "10.1/d", "science_level": "B3", "revision": 2,
+         "evidence": {"status": "incelendi", "methods": {}, "results": [
+             {"text": "Grain yield increased by 12% under drip irrigation.", "section": "results", "numbers": [], "table_match": []}],
+             "limitations": []}}
+    e = knowledge.entry("research", "sci-1", p, ["https://doi.org/10.1/d"], "science")
+    knowledge.store(db, [e], "2026-12-10")
+    rep = feasibility.science_report({"assumptions": {"g1": {"economics": _CASE}}}, db)
+    c = rep["cases"][0]
+    assert c["match"]["papers_same_product_and_intervention"] == 1 and "yield_gain" in c["science_evidence"]
+    assert c["without_evidence"] == ["price"] and rep["publish_enabled"] is False
+    json.dumps(rep)
+    with duckdb.connect(str(db), read_only=True) as con:  # salt okur: yeni tablo yok
+        assert "feasibility_studies" not in {r[0] for r in con.execute("SHOW TABLES").fetchall()}

@@ -192,3 +192,42 @@ def test_agtech_report_writes_gap_files(tmp_path):
     from app import agtech
     agtech.report(tmp_path, "2026-12-10")
     assert (tmp_path / "teknoloji-turkiye-eksikleri.md").exists()
+
+
+def test_adaptability_conditions_separate_and_no_verdict(cfg):
+    snap = json.loads(t.SNAPSHOT.read_text())
+    rows = t.gaps(pilot_records(), snap, cfg)
+    province = {1: {"iller": 81, "eslesen": 20, "veri_yetersiz": 61, "ornek": ["Adana"]}}
+    findings = [{"key": "a", "title": "Irrigation scheduling of cotton with sensors", "doi": "10.1/a", "location": "Adana, Türkiye"},
+                {"key": "b", "title": "Irrigation scheduling in Spain", "doi": "10.1/b", "location": "Spain"}]
+    ad = {a["pilot_id"]: a for a in t.adaptability(rows, province, findings)}
+    a1 = ad[1]
+    assert set(a1["conditions"]) == {"il_on_eleme", "bilimsel_birikim", "incelenmis_kanit", "turkiye_maliyet", "turkiye_saha"}
+    assert a1["conditions"]["incelenmis_kanit"]["papers"] == 2 and a1["conditions"]["incelenmis_kanit"]["turkey_papers"] == 1
+    assert "il_on_eleme" in a1["met"] and "turkiye_saha" not in a1["met"]
+    assert a1["sonraki_adim"] == t.NEXT_STEP["turkiye_maliyet"]
+    for a in ad.values():
+        assert a["sonuc"].startswith("ön değerlendirme") and a["uygunluk"] == "kesin uygunluk sonucu üretilmez"
+        assert not {"score", "puan"} & set(a)
+    assert ad[2]["conditions"]["il_on_eleme"]["status"] == t.GAP
+
+
+def test_province_screen_counts():
+    rows = [{"pilot": 1, "il": "Adana", "on_eleme": "ürün ve iklim kaydı eşleşti", "uygunluk": "ön eleme"},
+            {"pilot": 1, "il": "Bayburt", "on_eleme": "yerel veri gerekli", "uygunluk": "veri yetersiz"}]
+    assert t.province_screen(rows) == {1: {"iller": 2, "eslesen": 1, "veri_yetersiz": 1, "ornek": ["Adana"]}}
+
+
+def test_evidence_requests_from_gaps_and_feasibility(cfg):
+    snap = json.loads(t.SNAPSHOT.read_text())
+    rows = t.gaps(pilot_records(), snap, cfg)
+    ad = t.adaptability(rows, {}, [{"key": "a", "title": "Irrigation scheduling trial", "doi": "d", "location": ""}])
+    feas = {"cases": [{"gap_id": "c1", "name": "Mısır damla", "without_evidence": ["yield_gain"],
+                       "match": {"products": ["maize"], "intervention_terms": ["drip", "irrigat", "micro-irrigation"]}},
+                      {"gap_id": "c2", "name": "tam", "without_evidence": [], "match": {"products": ["wheat"]}}]}
+    r = t.evidence_requests(ad, feas)
+    ids = [x["gap_id"] for x in r["requests"]]
+    assert "tech-gap-01" not in ids and "tech-gap-02" in ids and "c1" in ids and "c2" not in ids
+    c1 = next(x for x in r["requests"] if x["gap_id"] == "c1")
+    assert c1["query"] == "(maize) AND (drip* OR irrigat* OR micro-irrigation)"
+    assert all(x["subjects"] == ["teknoloji"] for x in r["requests"] if x["gap_id"].startswith("tech-gap"))

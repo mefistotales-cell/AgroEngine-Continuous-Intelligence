@@ -319,7 +319,7 @@ def report(out, day, database=None):
     snap = json.loads(tk.SNAPSHOT.read_text()) if tk.SNAPSHOT.exists() else None
     cfg = tk.config()
     rows = tk.gaps(pilot_records(), snap, cfg)
-    tk.write(out, rows, tk.summary(rows, snap), cfg)
+    tk.write(out, rows, tk.summary(rows, snap), cfg, tk.adapt_for(rows, database), tk.feasibility_for(database))
 
 
 if __name__ == "__main__":

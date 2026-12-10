@@ -98,6 +98,94 @@ def run(assumptions, archive, subjects=None, runs=2000):
     return report
 
 
+# Vaka girdisi → bilimsel sonuç cümlesinde aranacak ölçü (İngilizce makale metni). capex bilimsel sonuçtan okunmaz.
+SCIENCE_PARAMS = {
+    "yield_gain": r"\b(yield|grain|production|productivity|biomass|milk (yield|production)|weight gain)\b",
+    "cost_saving": r"\b(cost|costs|water (use|saving|productivity)|irrigation water|fuel|energy|labou?r|fertili[sz]er|nitrogen input)\b",
+    "opex_change": r"\b(cost|costs|operating|fuel|energy|labou?r|maintenance)\b",
+    "price": r"\b(price|premium|market value)\b",
+}
+# Vaka adındaki müdahale sözcüğü (Türkçe) → makale başlığı ya da sonuç cümlesinde aranacak İngilizce kök.
+INTERVENTIONS = {"damla": ("drip", "trickle", "micro-irrigation"), "yağmurlama": ("sprinkler",), "sulama": ("irrigat",),
+                 "güneş": ("solar", "photovoltaic"), "agrivoltaik": ("agrivoltaic",), "sensör": ("sensor",),
+                 "robot": ("robot",), "sağım": ("milking",), "yemleme": ("feeding",), "sera": ("greenhouse",),
+                 "perde": ("screen", "curtain"), "gübre": ("fertili",), "azot": ("nitrogen",), "ilaç": ("pesticide", "spray"),
+                 "budama": ("pruning",), "hasat": ("harvest",), "soğuk": ("cold storage", "cold chain"), "don": ("frost",),
+                 "malç": ("mulch",), "toprak işleme": ("tillage",), "doğrudan ekim": ("no-till", "direct seeding")}
+TR_WORDS = ("türkiye", "turkey", "türkiyė", "adana", "çukurova", "cukurova")
+
+
+def science_evidence(case, findings, products):
+    """Vaka girdileri için hazinedeki incelenmiş bilimsel sonuçlar (science_fulltext.bulgular, B3 ve üstü). Girdi
+    değiştirilmez: her eşleşme "editör onayı bekleyen bilimsel kanıt adayı"dır. Türkiye'de yapılmamış çalışma Türkiye
+    etkisi sayılmaz; sonuç cümlesi ve konumu aynen alıntılanır, yorum ya da birim dönüşümü yapılmaz."""
+    import re
+    out = {}
+    name_l = str(case.get("name") or "").lower()
+    stems = sorted({s for tr, en in INTERVENTIONS.items() if tr in name_l for s in en})
+    by_product = [f for f in findings if set(f.get("subjects") or []) & set(products)]
+    hit = lambda text: not stems or any(s in text.lower() for s in stems)
+    rel = [f for f in by_product if hit(f.get("title") or "") or any(hit(r.get("text", "")) for r in f.get("results", []))]
+    out["_match"] = {"products": products, "intervention_terms": stems, "papers_same_product": len(by_product),
+                     "papers_same_product_and_intervention": len(rel),
+                     "rule": "ürün ve müdahale birlikte eşleşmeli; yalnız ürün eşleşmesi kanıt adayı sayılmaz"}
+    for name, pattern in SCIENCE_PARAMS.items():
+        if name not in case.get("params", {}):
+            continue
+        rx, items = re.compile(pattern, re.I), []
+        for f in rel:
+            title_hit = hit(f.get("title") or "")
+            loc = str(f.get("location") or "").lower()
+            turkey = any(w in loc for w in TR_WORDS)
+            for r in f.get("results", []):
+                if rx.search(r.get("text", "")) and (title_hit or hit(r.get("text", ""))):
+                    items.append({"doi": f.get("doi"), "title": (f.get("title") or "")[:160], "science_level": f["science_level"],
+                                  "b4_candidate": f.get("b4_candidate", False), "quote": r["text"],
+                                  "where": {k: r.get(k) for k in ("section", "anchor", "page") if r.get(k)},
+                                  "numbers": r.get("numbers", []), "table_match": r.get("table_match", []),
+                                  "turkey": "Türkiye çalışması" if turkey else "Türkiye dışı ya da konum bilinmiyor: Türkiye etkisi sayılmaz"})
+        if items:
+            items.sort(key=lambda x: (not x["b4_candidate"], not x["table_match"], x["turkey"] != "Türkiye çalışması"))
+            out[name] = {"use": "editör onayı bekleyen bilimsel kanıt adayı", "current_kind": case["params"][name].get("kind"),
+                         "papers": len({i["doi"] for i in items}), "evidence": items[:5],
+                         "note": "Makale sonucu ekonomik girdiye kendiliğinden aktarılmaz; birim, ölçek ve koşul editörce eşlenir."}
+    return out
+
+
+def science_report(assumptions, archive, subjects=None, min_level="B3"):
+    """Salt okur: her ekonomik vaka için bilimsel kanıt adayları. Hazineye yazmaz (üretim akışı değişmez)."""
+    from app.comparison.science_fulltext import bulgular
+    findings = bulgular(archive, min_level=min_level)
+    locations = _locations(archive, [f["key"] for f in findings])
+    for f in findings:
+        f["location"] = locations.get(f["key"])
+    cases = {k: v["economics"] for k, v in assumptions.get("assumptions", {}).items() if isinstance(v, dict) and v.get("economics")}
+    rows = []
+    for gap_id, case in sorted(cases.items()):
+        products = products_of(case, (subjects or {}).get(gap_id))
+        ev = science_evidence(case, findings, products)
+        rows.append({"gap_id": gap_id, "name": case.get("name"), "products": products,
+                     "inputs": {k: p.get("kind") for k, p in case.get("params", {}).items()},
+                     "match": ev.pop("_match"), "science_evidence": ev,
+                     "without_evidence": sorted(set(SCIENCE_PARAMS) & set(case.get("params", {})) - set(ev))})
+    report = {"findings_considered": len(findings), "min_level": min_level, "cases": rows, "publish_enabled": False,
+              "note": "Bilimsel sonuçlar ekonomik girdiyi değiştirmez; editör onayı ve Türkiye koşullarına uyarlama gerekir."}
+    print("FEASIBILITY_SCIENCE " + json.dumps({"findings": len(findings), "cases": len(rows),
+                                                "with_evidence": sum(1 for r in rows if r["science_evidence"])}, ensure_ascii=False))
+    return report
+
+
+def _locations(archive, keys):
+    if not keys:
+        return {}
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        rows = db.execute("SELECT key, payload->>'location' FROM knowledge_entries WHERE kind = 'research' AND origin = 'science' "
+                          f"AND key IN ({','.join('?' * len(keys))})", keys).fetchall()
+    return {k: v for k, v in rows}
+
+
 def gap_subjects(registry_path):
     p = Path(registry_path or "")
     if not p.exists():
@@ -110,9 +198,14 @@ def main():
     ap.add_argument("--assumptions", required=True)
     ap.add_argument("--archive", required=True)
     ap.add_argument("--registry", help="gaps-registry.json (ürün eşlemesi için)")
+    ap.add_argument("--science", help="yalnız bilimsel kanıt raporu yaz (salt okur; hazineye yazmaz): çıktı JSON yolu")
     a = ap.parse_args()
     if not Path(a.archive).exists():
         print("FEASIBILITY hazine yok; atlandı")
+        return
+    if a.science:
+        rep = science_report(json.loads(Path(a.assumptions).read_text(encoding="utf-8")), a.archive, gap_subjects(a.registry))
+        Path(a.science).write_text(json.dumps(rep, ensure_ascii=False, indent=2))
         return
     run(json.loads(Path(a.assumptions).read_text(encoding="utf-8")), a.archive, gap_subjects(a.registry))
 

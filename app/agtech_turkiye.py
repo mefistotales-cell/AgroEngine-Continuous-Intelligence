@@ -260,6 +260,112 @@ def summary(rows, snapshot):
             "errors": (snapshot or {}).get("errors", []), "publish_enabled": False}
 
 
+def province_screen(province_rows):
+    """81 il ön elemesi (app.agtech.province_matrix) → pilot başına: ürün ve iklim kaydı eşleşen il sayısı ve örnek iller.
+    Ön elemedir; uygunluk kararı değildir (su, toprak, ölçek ve servis ayrıca gerekir)."""
+    out = {}
+    for r in province_rows:
+        o = out.setdefault(r["pilot"], {"iller": 0, "eslesen": 0, "veri_yetersiz": 0, "ornek": []})
+        o["iller"] += 1
+        if r["on_eleme"] == "ürün ve iklim kaydı eşleşti":
+            o["eslesen"] += 1
+            if len(o["ornek"]) < 8:
+                o["ornek"].append(r["il"])
+        if r["uygunluk"] == "veri yetersiz":
+            o["veri_yetersiz"] += 1
+    return out
+
+
+def science_hits(query, findings):
+    """Hazinedeki incelenmiş bilimsel bulgulardan (B3+) konu teriminin bütün sözcükleri başlıkta geçenler."""
+    words = [w for w in query.lower().replace('"', " ").split() if w not in ("and", "or")]
+    hits = [f for f in findings if all(w[:6] in (f.get("title") or "").lower() for w in words)]
+    tr = [f for f in hits if any(w in str(f.get("location") or "").lower() for w in ("türkiye", "turkey", "adana", "çukurova"))]
+    return {"papers": len(hits), "turkey_papers": len(tr), "dois": [f.get("doi") for f in hits][:5]}
+
+
+NEXT_STEP = {"incelenmis_kanit": "tam metni açık çalışmaları hazineye alıp incelemek (B3)",
+             "il_on_eleme": "il düzeyinde ürün, hayvan varlığı ya da su verisini eklemek",
+             "bilimsel_birikim": "Türkiye'deki tez ve proje çıktılarını taramak",
+             "turkiye_maliyet": "Türkiye'de tarihli tedarikçi teklifi ya da kurum fiyat kaydı almak",
+             "turkiye_saha": "kontrol gruplu Türkiye saha denemesi"}
+
+
+def adaptability(rows, province=None, findings=None):
+    """Türkiye'ye uyarlanabilirlik ön değerlendirmesi: beş koşul ayrı ayrı yazılır, birleştirilmez. Sonuç her zaman ön
+    değerlendirmedir; saha denemesi ve Türkiye maliyeti olmadan "uyarlanabilir" denmez."""
+    province, findings = province or {}, findings or []
+    from app.agtech_discovery import QUERIES
+    out = []
+    for r in rows:
+        d, pid = r["dimensions"], r["pilot_id"]
+        ps = province.get(pid)
+        sci = science_hits(QUERIES[pid - 1], findings) if pid <= len(QUERIES) else {"papers": 0, "turkey_papers": 0, "dois": []}
+        ri = d["turkiye_arastirma"].get("relative_intensity")
+        cond = {
+            "il_on_eleme": ({"status": f"{ps['eslesen']}/{ps['iller']} ilde ürün ve iklim kaydı eşleşti", "ornek": ps["ornek"]}
+                            if ps and ps["eslesen"] else {"status": GAP, "detail": "ürün ya da iklim kaydı eşleşmedi; yerel veri gerekli"}),
+            "bilimsel_birikim": {"status": d["turkiye_arastirma"]["status"], "relative_intensity": ri},
+            "incelenmis_kanit": ({"status": f"{sci['papers']} incelenmiş makale (Türkiye: {sci['turkey_papers']})", **sci}
+                                 if sci["papers"] else {"status": GAP, "detail": "hazinede tam metni incelenmiş (B3+) çalışma yok"}),
+            "turkiye_maliyet": {"status": d["turkiye_maliyet"]["status"]},
+            "turkiye_saha": {"status": d["turkiye_saha"]["status"]},
+        }
+        met = [k for k, v in cond.items() if v["status"] != GAP and not str(v["status"]).startswith(("eksik", "zayıf"))]
+        # Sıradaki adım: masa başında elde edilebilecek kanıttan sahaya (tam metin → yerel veri → Türkiye teklifi → saha).
+        first = next((k for k in NEXT_STEP if k not in met), None)
+        out.append({"pilot_id": pid, "name": r["name"], "conditions": cond, "met": met,
+                    "sonuc": "ön değerlendirme: kanıt gerekli" if "turkiye_saha" not in met or "turkiye_maliyet" not in met
+                    else "ön değerlendirme: saha ve maliyet kanıtı var; editör doğrulaması gerekli",
+                    "sonraki_adim": NEXT_STEP.get(first), "uygunluk": "kesin uygunluk sonucu üretilmez"})
+    return out
+
+
+def adapt_for(rows, archive=None):
+    """Yerel il katmanları + (varsa) hazinedeki incelenmiş bulgular → uyarlanabilirlik. Ağsız."""
+    from app.agtech import province_matrix
+    findings = []
+    if archive:
+        from app.comparison.science_fulltext import bulgular
+        from app.feasibility import _locations
+        findings = bulgular(archive, min_level="B3")
+        loc = _locations(archive, [f["key"] for f in findings])
+        for f in findings:
+            f["location"] = loc.get(f["key"])
+    return adaptability(rows, province_screen(province_matrix()), findings)
+
+
+def evidence_requests(adapt, feasibility=None):
+    """Kanıt talepleri: hazinede incelenmiş çalışması olmayan teknolojiler ve bilimsel kanıtı olmayan fizibilite girdileri
+    → Europe PMC sorgusu (science_fulltext.seed). Talep bir arama önerisidir; bulunan makale yine tam metinle incelenir."""
+    from app.agtech_discovery import QUERIES
+    out = []
+    for a in adapt:
+        if "incelenmis_kanit" in a["met"] or a["pilot_id"] > len(QUERIES):
+            continue
+        out.append({"gap_id": f"tech-gap-{a['pilot_id']:02}", "query": f'"{QUERIES[a["pilot_id"] - 1]}"',
+                    "subjects": ["teknoloji"], "why": f"{a['name']}: hazinede tam metni incelenmiş çalışma yok"})
+    for c in (feasibility or {}).get("cases", []):
+        m = c.get("match") or {}
+        if not c.get("without_evidence") or not m.get("products"):
+            continue
+        q = "(" + " OR ".join(m["products"]) + ")"
+        if m.get("intervention_terms"):
+            q += " AND (" + " OR ".join(s if " " in s or s.endswith(("-", "ion")) else s + "*" for s in m["intervention_terms"]) + ")"
+        out.append({"gap_id": c["gap_id"], "query": q, "subjects": m["products"],
+                    "why": f"{c['name']}: {', '.join(c['without_evidence'])} için bilimsel kanıt yok"})
+    return {"requests": out, "note": "Arama önerisidir; bulunan künye B1'dir, bulgu tam metin incelemesiyle okunur.",
+            "publish_enabled": False}
+
+
+def feasibility_for(archive=None, assumptions=ROOT / "config/scenario_assumptions.json"):
+    """Fizibilite vakalarının bilimsel kanıt durumu (salt okur); hazine yoksa None."""
+    if not archive or not Path(archive).exists():
+        return None
+    from app import feasibility
+    return feasibility.science_report(json.loads(Path(assumptions).read_text(encoding="utf-8")), archive)
+
+
 def entries(rows, snapshot):
     """Ortak bilgi hazinesi için 'institutional_gap' (Türkiye eksiği) kayıtları; mevcut tür, yeni tablo yok. Değişmeyen satır
     yeni sürüm üretmez (INSERT OR IGNORE); anlık görüntü ya da kayıt değişince yeni sürüm yazılır, eskisi silinmez."""
@@ -286,7 +392,7 @@ def knowledge_entries(snapshot_path=SNAPSHOT):
 
 # --- 3. Çıktı ---------------------------------------------------------------------------------------------------------
 
-def report_md(rows, summ, cfg):
+def report_md(rows, summ, cfg, adapt=None):
     b = summ["baseline"] or {}
     lines = ["# Türkiye teknoloji eksikleri", "",
              f"Sayım tarihi: {summ['snapshot_date'] or 'yok'} · OpenAlex üstverisi (CC0) · {cfg['from_year']}'den bu yana makale ve derleme.",
@@ -318,6 +424,16 @@ def report_md(rows, summ, cfg):
         n = summ["gaps_by_dimension"].get(k, 0)
         if n:
             lines.append(f"- **{dim['label']}** ({n} teknoloji): {dim['gereken']}. Kim: {', '.join(dim['kim'])}.")
+    if adapt:
+        lines += ["", "## Türkiye'ye uyarlanabilirlik (ön değerlendirme; koşullar birleştirilmez)", "",
+                  "| # | Teknoloji | İl ön eleme | Bilimsel birikim | İncelenmiş kanıt | Türkiye maliyeti | Saha | Sıradaki kanıt adımı |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for a in adapt:
+            c = a["conditions"]
+            cell = lambda k: "✓ " + str(c[k]["status"]) if k in a["met"] else "✗"
+            lines.append(f"| {a['pilot_id']} | {a['name']} | {cell('il_on_eleme')} | {cell('bilimsel_birikim')} | "
+                         f"{cell('incelenmis_kanit')} | {cell('turkiye_maliyet')} | {cell('turkiye_saha')} | {a['sonraki_adim'] or ''} |")
+        lines += ["", "Sonuç her teknoloji için ön değerlendirmedir; saha denemesi ve Türkiye maliyeti olmadan uyarlanabilir denmez."]
     lines += ["", "## Sınırlar", "",
               "- Yayın sayısı başlık/özet arama terimine dayanır; konu sınırı kesin değildir. Ortak yazarlıkta her ülke ayrı sayılır.",
               "- Sayı bibliyografik düzeydir (B0); yayınların bulguları incelenmemiştir.",
@@ -328,12 +444,14 @@ def report_md(rows, summ, cfg):
     return "\n".join(lines) + "\n"
 
 
-def write(out, rows, summ, cfg):
+def write(out, rows, summ, cfg, adapt=None, feasibility=None):
     p = Path(out)
     p.mkdir(parents=True, exist_ok=True)
-    (p / "teknoloji-turkiye-eksikleri.json").write_text(json.dumps({"summary": summ, "technologies": rows}, ensure_ascii=False,
-                                                                   indent=2))
-    (p / "teknoloji-turkiye-eksikleri.md").write_text(report_md(rows, summ, cfg))
+    (p / "teknoloji-turkiye-eksikleri.json").write_text(json.dumps({"summary": summ, "technologies": rows, "adaptability": adapt or []},
+                                                                   ensure_ascii=False, indent=2))
+    (p / "teknoloji-turkiye-eksikleri.md").write_text(report_md(rows, summ, cfg, adapt))
+    if adapt:
+        (p / "kanit-talepleri.json").write_text(json.dumps(evidence_requests(adapt, feasibility), ensure_ascii=False, indent=2))
     with (p / "teknoloji-turkiye-eksikleri.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["pilot_id", "teknoloji", "boyut", "durum", "gereken", "kim"])
@@ -349,6 +467,7 @@ def main(argv=None):
     a.add_argument("output", nargs="?", default="cikti")
     a.add_argument("--refresh", action="store_true", help="OpenAlex sayımını yenile ve anlık görüntüyü kaydet")
     a.add_argument("--snapshot", default=str(SNAPSHOT))
+    a.add_argument("--archive", help="research.duckdb (salt okur): incelenmiş bilimsel kanıt için")
     args = a.parse_args(argv)
     cfg = config()
     snap_path = Path(args.snapshot)
@@ -359,7 +478,7 @@ def main(argv=None):
         snap = json.loads(snap_path.read_text()) if snap_path.exists() else None
     rows = gaps(pilot_records(), snap, cfg)
     summ = summary(rows, snap)
-    write(args.output, rows, summ, cfg)
+    write(args.output, rows, summ, cfg, adapt_for(rows, args.archive), feasibility_for(args.archive))
     print("TEKNOLOJI_EKSIK " + json.dumps({k: v for k, v in summ.items() if k != "baseline"}, ensure_ascii=False))
     return summ
 

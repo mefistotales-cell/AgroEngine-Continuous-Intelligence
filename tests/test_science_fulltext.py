@@ -376,3 +376,47 @@ def test_open_channel_failure_with_blocked_pdf_is_not_locked(tmp_path):
     r = f.run(tmp_path / "o", db, fetch=ok_robots, opener=refuse, extract=lambda d, c: (BLOCKS, TABLES), pause=0,
               epmc_get=epmc_with([rec], xml=b"<!doctype html><html></html>"))
     assert r["entries"] == [] and r["blocked"] == 0  # 30 gün kilitlenmez; sonraki çalışmada Europe PMC yeniden denenir
+
+
+# --- Hazineyi büyütme: kanıt talepleri → Europe PMC künyeleri ---
+
+def _epmc_search_response(n=2, lic="cc by"):
+    return json.dumps({"resultList": {"result": [
+        {"pmcid": f"PMC{i}", "doi": f"10.1/S{i}", "title": f"Drip irrigation of maize {i}", "isOpenAccess": "Y", "inPMC": "Y",
+         "license": lic, "pubYear": "2024", "authorString": "A B, C D", "journalInfo": {"journal": {"title": "J"}}}
+        for i in range(n)] + [{"pmcid": "PMC9", "doi": "10.1/closed", "title": "x", "isOpenAccess": "N", "inPMC": "Y",
+                              "license": ""}]}}).encode()
+
+
+def test_seed_builds_citation_entries_that_fulltext_picks_up(tmp_path):
+    from app import knowledge
+    urls = []
+    get = lambda u: (urls.append(u), _epmc_search_response())[1]
+    req = [{"gap_id": "g1", "query": "(maize) AND (drip*)", "subjects": ["maize"], "why": "test"}]
+    res = f.seed(req, get=get, robots=lambda u: b"", per_request=5, today="2026-12-10", known={"doi:10.1/s1|g1"})
+    assert [e["key"] for e in res["entries"]] == ["doi:10.1/s0|g1"]  # kapalı kayıt alınmaz; hazinedeki anahtar yazılmaz
+    assert "OPEN_ACCESS%3Ay" in urls[0] and "LICENSE" in urls[0]
+    e = res["entries"][0]
+    assert e["payload"]["fulltext"]["processable"] is True and e["payload"]["science_level"] == "B1"
+    assert e["payload"]["finding"].startswith("künye")
+    db = tmp_path / "r.duckdb"
+    knowledge.store(db, knowledge.from_citations(res), "2026-12-10")
+    todo, _ = f.candidates(db, f.config(), today="2026-12-10")
+    assert [k for k, _, _ in todo] == ["doi:10.1/s0|g1"]
+
+
+def test_seed_respects_robots_and_errors():
+    res = f.seed([{"gap_id": "g", "query": "x"}], get=lambda u: b"{}", robots=lambda u: b"User-agent: *\nDisallow: /\n")
+    assert res["errors"] == ["Europe PMC robots.txt izin vermiyor"] and res["entries"] == []
+
+    def boom(u):
+        raise OSError("down")
+    res = f.seed([{"gap_id": "g", "query": "x"}, {"gap_id": "h", "query": "y"}], get=boom, robots=lambda u: b"")
+    assert res["errors"] == ["g: OSError", "h: OSError"]
+
+
+def test_knowledge_merges_seed_before_citations(tmp_path):
+    from app import knowledge
+    seed = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "seed"}}]}
+    cit = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "cit"}}]}
+    assert knowledge.merge_science(seed, cit)["entries"][0]["payload"]["v"] == "cit"
