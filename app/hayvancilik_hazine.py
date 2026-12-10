@@ -7,6 +7,7 @@ from pathlib import Path
 from decimal import Decimal
 
 from app.hayvancilik import gecerli
+from app.kayit import anahtar
 
 ROOT = Path(__file__).resolve().parents[1]
 KAYITLAR = ROOT / "datasets/hayvancilik/kayitlar.jsonl"
@@ -20,6 +21,13 @@ def oku(path=KAYITLAR):
         for line in fh:
             if line.strip():
                 yield json.loads(line)
+
+
+def logical_key(record):
+    """Shared counting identity; preserve original source IDs and conflicting values."""
+    key = anahtar(record["kaynak_url"], record.get("il") or record["ulke"],
+                  record["kalem"], record["donem"], record["gosterge"])
+    return json.dumps(key, ensure_ascii=False)
 
 
 def persist(archive, path=KAYITLAR, now=None):
@@ -59,6 +67,10 @@ def persist(archive, path=KAYITLAR, now=None):
         if versions:
             db.executemany("INSERT INTO livestock_versions VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", versions)
         total = db.execute("SELECT count(*) FROM livestock_records").fetchone()[0]
+        db.execute("CREATE TABLE IF NOT EXISTS livestock_identity (kayit_id VARCHAR PRIMARY KEY, logical_key VARCHAR NOT NULL)")
+        identities = [(row[0], logical_key(json.loads(row[-3]))) for row in rows]
+        if identities:
+            db.executemany("INSERT INTO livestock_identity VALUES (?, ?) ON CONFLICT DO NOTHING", identities)
         db.execute("COMMIT")
     return {"gelen": len(rows), "yeni": len(new), "degisen": len(changed),
             "degisen_ornek": changed[:20], "toplam": total}
