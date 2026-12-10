@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kapsam:
-        description: duman bir gündür; yil Türkiye kutusu için bir yıldır ve ağırdır
+        description: duman bir gündür; yil Türkiye kutusu için bir yıldır (4 paralel parça, aylık istekler)
         required: true
         default: duman
         type: choice
@@ -30,7 +30,17 @@ permissions:
 jobs:
   era5-land:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # Yıl dört isteğe (parça) bölünür, her parça ayrı işte ve aylık isteklerle; biten ay dosyası süre dolsa da kaydedilir.
+    timeout-minutes: 340
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: ${{ fromJSON(inputs.kapsam == 'yil' && '[1, 2, 3, 4]' || '[0]') }}
+    env:
+      ADI: era5-land-${{ inputs.kapsam }}-${{ inputs.yil }}${{ inputs.kapsam == 'yil' && format('-p{0}', matrix.parca) || '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -40,18 +50,42 @@ jobs:
           python-version: "3.11"
       - name: CDS istemcisini kur
         run: python -m pip install --disable-pip-version-check "cdsapi>=0.7.7,<0.8" "netCDF4>=1.7,<2"
+      - name: Önceki çalışmadan inmiş ayları al
+        if: inputs.kapsam == 'yil'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p output
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${ADI}&per_page=20" \
+            --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id // empty')
+          if [ -n "$id" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}/zip" > onceki.zip
+            unzip -o -q onceki.zip -d output && rm onceki.zip
+            echo "::notice::Önceki çıktı ${id}: $(ls output | grep -c '\.nc$') ay dosyası"
+          else
+            echo "::notice::Önceki çıktı yok"
+          fi
       - name: İndir
+        # Adım süresi iş süresinden kısa: süre dolarsa adım düşer, kaydetme adımı yine çalışır.
+        timeout-minutes: 315
         env:
           CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          KAPSAM: ${{ inputs.kapsam }}
+          YIL: ${{ inputs.yil }}
+          AY: ${{ inputs.ay }}
+          GUN: ${{ inputs.gun }}
+          PARCA: ${{ matrix.parca }}
         run: |
-          if [ "${{ inputs.kapsam }}" = "duman" ]; then
-            python -m scripts.era5_land_toprak duman --yil "${{ inputs.yil }}" --ay "${{ inputs.ay }}" --gun "${{ inputs.gun }}" --cikti output
+          if [ "$KAPSAM" = "duman" ]; then
+            python -m scripts.era5_land_toprak duman --yil "$YIL" --ay "$AY" --gun "$GUN" --cikti output
           else
-            python -m scripts.era5_land_toprak yil --yil "${{ inputs.yil }}" --cikti output
+            python -m scripts.era5_land_toprak yil --yil "$YIL" --parca "$PARCA" --cikti output
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
         with:
-          name: era5-land-${{ inputs.kapsam }}-${{ inputs.yil }}
+          name: ${{ env.ADI }}
           path: output/
-          if-no-files-found: error
+          if-no-files-found: warn
+          overwrite: true
           retention-days: 14

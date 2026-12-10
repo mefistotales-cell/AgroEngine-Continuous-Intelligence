@@ -111,3 +111,28 @@ def test_anahtar_bos_ise_acik_hata(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="CDSAPI_URL tanımlı değil") as exc:
         era.indir(tmp_path / "x.nc", era.duman_istegi(), istemci=object())
     assert "sahte-anahtar" not in str(exc.value)
+
+
+def test_ay_istekleri_parca_ve_ay():
+    hepsi = era.ay_istekleri(2024)
+    assert len(hepsi) == 48 and {n for n, _, _ in hepsi} == {1, 2, 3, 4}
+    bir = era.ay_istekleri(2024, parca=3)
+    assert len(bir) == 12 and all(n == 3 for n, _, _ in bir)
+    assert [g["month"] for _, _, g in bir] == [[f"{m:02d}"] for m in range(1, 13)]
+    assert bir[0][2]["daily_statistic"] == "daily_minimum" and bir[0][2]["day"][-1] == "31"
+
+
+def test_yil_var_olan_ay_atlanir(monkeypatch, tmp_path):
+    cagri = []
+
+    def sahte_indir(hedef, govde):
+        cagri.append(hedef.name)
+        hedef.write_bytes(b"x")
+        return hedef, "0" * 64
+
+    monkeypatch.setattr(era, "indir", sahte_indir)
+    monkeypatch.setattr(era, "manifest_yaz", lambda yol, kayit: None)
+    monkeypatch.setattr(era.time, "sleep", lambda s: None)
+    (tmp_path / "era5_land_2024_2_01.nc").write_bytes(b"var")
+    assert era.main(["yil", "--yil", "2024", "--parca", "2", "--cikti", str(tmp_path)]) == 0
+    assert len(cagri) == 11 and "era5_land_2024_2_01.nc" not in cagri
