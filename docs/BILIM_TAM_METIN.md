@@ -63,3 +63,21 @@ python -m app.knowledge pilot-output   # science-fulltext.json varsa aynı anaht
 
 Docling ağır olduğu için (torch, model dosyaları) pilot iş akışına (`source-intake`) eklenmedi. İş akışı bağlantısı
 14 Aralık 2026 13.50 TSİ dondurmasından sonra ayrı bir adım olarak yapılacak; `data` dalına yazan tek yazar kuralı korunur.
+
+## İlk gerçek deneme (10 Aralık 2026, arşiv kopyası)
+
+| | Sayı |
+|---|---|
+| CC lisanslı, işlenebilir yayın | 72 |
+| İzinli 6 yayıncıda PDF'i olan | 40 (29'u izinli alan adı dışında, 3'ünde PDF adresi yok) |
+| İncelendi | 8 (Frontiers 6, PLOS 2) |
+| Erişim engeli (aşılmadı, sürümlendi) | 32: MDPI 13, Wiley 10, OUP 5 (HTTP 403); Cambridge 4 (robots.txt) — sayılar alan adı bazında |
+| B3 / B2 / yükselmedi | 2 / 2 / 4 |
+| B4 adayı | 0 |
+| Tabloyla eşleşen sonuç cümlesi | 10 |
+| Süre, bellek | 8 PDF 296 sn, RSS 2,9 GB (4 CPU) |
+| İkinci çalışma | 0 belge, 0 sürüm |
+
+Sonuç: izinli yayıncıların çoğu otomatik PDF indirmeyi reddediyor; engel aşılmadı. Açık erişim tam metinlerin
+metin madenciliği için sunulduğu resmî kanal (ör. Europe PMC açık erişim alt kümesi, JATS XML) ayrı bir karar olarak
+değerlendirilmelidir; bu sürümde eklenmedi.
