@@ -420,3 +420,25 @@ def test_knowledge_merges_seed_before_citations(tmp_path):
     seed = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "seed"}}]}
     cit = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "cit"}}]}
     assert knowledge.merge_science(seed, cit)["entries"][0]["payload"]["v"] == "cit"
+
+
+def test_seed_passes_affiliation_and_year():
+    urls = []
+    get = lambda u: (urls.append(u), _epmc_search_response(1))[1]
+    f.seed([{"gap_id": "maliyet-maize", "query": "(maize)", "affiliation": ["Turkey", "Türkiye"], "from_year": 2005}],
+           get=get, robots=lambda u: b"")
+    import urllib.parse
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[0]).query)["query"][0]
+    assert 'AFF:"Turkey" OR AFF:"Türkiye"' in q and "PUB_YEAR:[2005 TO" in q
+
+
+def test_heading_numbering_keeps_roman_initial_of_word():
+    """Regresyon: eski desen 'Introduction'un baştaki 'I'sını numara sanıp siliyordu."""
+    cfg = f.config()
+    assert f.heading_section("Introduction", cfg) == "introduction"
+    assert f.heading_section("1.Introduction", cfg) == "introduction"
+    assert f.heading_section("2.1. Materials and Methods", cfg) == "methods"
+    assert f.heading_section("IV. Results", cfg) == "results"
+    assert f.heading_section("Related work", cfg) == "introduction"
+    assert f.heading_section("Data availability", cfg) == "references"
+    assert f.heading_section("Vineyard description", cfg) is None

@@ -343,7 +343,8 @@ def blocks_from_docling(doc):
 
 def heading_section(text, cfg):
     """Başlık → standart bölüm adı ya da None (alt başlık: önceki bölüm sürer). '2.1. Materials and Methods' → methods."""
-    t = re.sub(r"^[\dIVXivx]+(\.\d+)*\.?\s*", "", text.strip().lower()).strip(" :.")
+    # Numara ancak ardından nokta ya da boşluk gelirse silinir: "2.1. Methods", "IV Results"; "Introduction"un "I"sı kalır.
+    t = re.sub(r"^(?:\d+(?:\.\d+)*|[ivx]+)(?:\.\s*|\s+)", "", text.strip().lower()).strip(" :.")
     for name, words in cfg["sections"].items():
         for w in words:
             if t == w or (t.startswith(w + " ") and len(t) <= len(w) + 25) or (name == "methods" and t.startswith(w) and len(t) < 40):
@@ -654,9 +655,11 @@ EPMC_LICENSES = ('LICENSE:"cc by" OR LICENSE:"cc0" OR LICENSE:"cc by-sa" OR LICE
                  'OR LICENSE:"cc by-nd" OR LICENSE:"cc by-nc-nd"')
 
 
-def epmc_search(query, cfg, get, n, from_year=2016):
-    """Europe PMC açık erişim alt kümesinde (CC lisanslı, PMC tam metinli) başlık/özet araması → en çok n kayıt."""
-    q = f'(TITLE_ABS:({query})) AND OPEN_ACCESS:y AND IN_PMC:y AND PUB_YEAR:[{from_year} TO 2100] AND ({EPMC_LICENSES})'
+def epmc_search(query, cfg, get, n, from_year=2016, affiliation=None):
+    """Europe PMC açık erişim alt kümesinde (CC lisanslı, PMC tam metinli) başlık/özet araması → en çok n kayıt.
+    affiliation: yazar kurumu ülke adları (ör. ["Turkey", "Türkiye"]); verilirse en az biri aranır."""
+    aff = (" AND (" + " OR ".join(f'AFF:"{a}"' for a in affiliation) + ")") if affiliation else ""
+    q = f'(TITLE_ABS:({query})){aff} AND OPEN_ACCESS:y AND IN_PMC:y AND PUB_YEAR:[{from_year} TO 2100] AND ({EPMC_LICENSES})'
     url = cfg["europe_pmc"]["base"] + "/search?" + urllib.parse.urlencode(
         {"query": q, "resultType": "core", "format": "json", "pageSize": str(max(n * 2, 10))})
     return [r for r in json.loads(get(url)).get("resultList", {}).get("result", []) if epmc_open(r) and r.get("doi")][:n]
@@ -678,7 +681,8 @@ def seed(requests, cfg_path=CONFIG, get=None, robots=None, per_request=5, today=
     known, seen = set(known), set()
     for r in requests:
         try:
-            recs = epmc_search(r["query"], cfg, get, per_request)
+            recs = epmc_search(r["query"], cfg, get, per_request, from_year=r.get("from_year", 2016),
+                               affiliation=r.get("affiliation"))
         except Exception as e:  # bir talep düşerse öteki talepler sürer; hata raporda görünür
             out["errors"].append(f"{r['gap_id']}: {type(e).__name__}")
             continue

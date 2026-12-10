@@ -86,3 +86,27 @@ Docling ağır olduğu için (torch, model dosyaları) pilot iş akışına (`so
 
 Sıradaki resmî kanal adayları (ayrı karar): DOAJ ve OpenAlex'in açık erişim konumları üzerinden yayıncının kendi JATS/XML
 uç noktaları; CORE (API anahtarı gerektirir, bu yüzden editör kararı); kurumsal arşivler (OAI-PMH).
+
+## Geniş gerçek makale sınaması (10 Aralık 2026)
+
+`scripts/bilim_sinama.py` ile Europe PMC'den 20 konu için açık erişimli (lisansı uygun) 70 makale seçildi; 68'inin JATS tam metni işlendi, 2'si Europe PMC HTTP 500 verdi (sayılmadı). Ham metinler depoya konmadı; yalnız ölçümler kullanıldı.
+
+| Ölçüt | İlk çalıştırma | Başlık düzeltmesinden sonra |
+|---|---|---|
+| Yöntem bölümü bulundu | %79,4 | %86,8 |
+| Deney tasarımı | %25,0 | %25,0 |
+| Örneklem / tekrar | %52,9 | %51,5 |
+| Kontrol grubu | %5,9 | %5,9 |
+| Deneme koşulları | %73,5 | %69,1 |
+| İstatistik | %45,6 | %45,6 |
+| Sonuç bölümü | %86,8 | %85,3 |
+| Tablodan sonuç | %47,1 | %44,1 |
+| Sınırlılık | %47,1 | %47,1 |
+
+Düzey dağılımı: B3 9, B2 58, yükseltilmeyen 1; B4 adayı 6 → 5.
+
+Bulunan hatalar ve düzeltmeler:
+- Başlık numarası silinirken `Introduction`un baştaki "I" harfi Roma rakamı sanılıyordu; giriş bölümü hiç tanınmıyor, giriş metni özete ekleniyordu. Bu yüzden girişte aktarılan başka çalışmaların sonuçları makalenin kendi sonucu gibi sayılabiliyordu (B4 adaylarındaki düşüş bundan). Desen düzeltildi, regresyon testi eklendi.
+- Beyan başlıkları (veri erişimi, etik kurul, onam, çıkar çatışması, kısaltmalar, ek bilgiler, yayıncı notu, üretken YZ beyanı) kaynakça/ek sayılır; yöntem ve giriş için mühendislik makalelerindeki başlık çeşitleri eklendi.
+
+Açık kalan: deney tasarımı oranının düşüklüğü (%25) büyük ölçüde tarla denemesi kalıplarının (tesadüf blokları, faktöriyel vb.) mühendislik ve makine öğrenmesi makalelerinde bulunmamasından kaynaklanıyor; bu makaleler B2'de kalıyor. Bu, kanıt düzeyini düşük tutan güvenli taraftaki bir hatadır; kalıplar elle örnek denetimi yapılmadan genişletilmedi.

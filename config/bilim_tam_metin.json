@@ -31,7 +31,10 @@
       "background",
       "giriş",
       "introdução",
-      "introducción"
+      "introducción",
+      "related work",
+      "literature review",
+      "related works"
     ],
     "methods": [
       "method",
@@ -46,7 +49,20 @@
       "yöntem",
       "materyal ve yöntem",
       "material e métodos",
-      "materiales y métodos"
+      "materiales y métodos",
+      "experiments",
+      "experimental setup",
+      "experimental design, materials and methods",
+      "materials",
+      "data collection",
+      "data and experimental setup",
+      "experimental procedure",
+      "experimental procedures",
+      "field experiment",
+      "field experiments",
+      "data description",
+      "specifications table",
+      "instrument and simulation setup"
     ],
     "results": [
       "results",
@@ -95,7 +111,31 @@
       "declaration of competing interest",
       "supplementary materials",
       "authors’ contributions",
-      "author contributions statement"
+      "author contributions statement",
+      "associated data",
+      "footnotes",
+      "institutional review board statement",
+      "informed consent statement",
+      "data availability",
+      "abbreviations",
+      "supporting information",
+      "supplementary information",
+      "generative ai statement",
+      "publisher’s note",
+      "publisher's note",
+      "contributor information",
+      "ethics statements",
+      "ethics statement",
+      "competing interests",
+      "conflict of interest",
+      "credit authorship contribution statement",
+      "credit author statement",
+      "ethical approval",
+      "consent for publication",
+      "appendix",
+      "appendix a",
+      "glossary",
+      "nomenclature"
     ]
   },
   "designs": {

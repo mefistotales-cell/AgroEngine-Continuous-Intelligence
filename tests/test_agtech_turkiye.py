@@ -231,3 +231,13 @@ def test_evidence_requests_from_gaps_and_feasibility(cfg):
     c1 = next(x for x in r["requests"] if x["gap_id"] == "c1")
     assert c1["query"] == "(maize) AND (drip* OR irrigat* OR micro-irrigation)"
     assert all(x["subjects"] == ["teknoloji"] for x in r["requests"] if x["gap_id"].startswith("tech-gap"))
+
+
+def test_economic_requests_turkey_affiliation():
+    from app import agroengine_hesap as h
+    e = t.economic_gaps(h.gap_report(h.load()))
+    assert len(e) == 23 and "gübre" in e["wheat"]
+    r = t.evidence_requests([], None, {"maize": ["gübre"], "wheat": []})
+    assert [x["gap_id"] for x in r["requests"]] == ["maliyet-maize"]
+    x = r["requests"][0]
+    assert x["affiliation"] == ["Turkey", "Türkiye"] and "(maize OR corn) AND (" in x["query"] and x["subjects"] == ["maize"]

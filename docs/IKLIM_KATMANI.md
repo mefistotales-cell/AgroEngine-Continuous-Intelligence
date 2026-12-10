@@ -173,11 +173,11 @@ SPEI için 2015 öncesi ET₀ gerekir. AgERA5'in kendi değişkeni yoktur; depo 
 
 ## ETc, SPI, SPEI, toprak suyu, GDD, don
 
-`app/iklim_gostergeler.py`. İl sayısı üretilmedi.
+`app/iklim_gostergeler.py`.
 
 - ETc = Kc × ET₀. Kc aralıksa veya ekim tarihi yoksa sonuç "kanıt gerekli". Denklem 62 (kurak iklim) uygulanmaz.
-- SPI: gama ve standart normal. 30 yıldan kısa veya boş değerli dizide indeks yok. Eldeki ET₀ ve yağış arşivi bu eşiğin altında.
-- SPEI: D = P − ET₀, genelleştirilmiş lojistik, Vicente-Serrano, Beguería ve López-Moreno (2010), https://doi.org/10.1175/2009JCLI2909.1 . Aynı 30 yıl eşiği. 1981–2014 ET₀ inmeden il SPEI'si yazılmaz.
+- SPI: gama ve standart normal. 30 yıldan kısa veya boş değerli dizide indeks yok. ET₀ (AgERA5) ve yağış (CHIRPS) 1981–2025 arşivi artık tam (45 yıl): il arşivi aşağıda.
+- SPEI: D = P − ET₀, genelleştirilmiş lojistik, Vicente-Serrano, Beguería ve López-Moreno (2010), https://doi.org/10.1175/2009JCLI2909.1 . Aynı 30 yıl eşiği. Oturtulan sınırlı dağılımın dışındaki değer ±6,4'e kırpılmaz, boş bırakılır.
 - Toprak suyu: FAO-56 Denklem 85, https://www.fao.org/4/x0490e/x0490e0e.htm . Kapiler yükseliş ve TAW verilmezse hesap yok.
 - GDD: taban çağırandan gelir. Ürüne özgü taban kaynaklı girilmedi; `gdd_taban10` eski yerinde durur, kayıt sayılmaz.
 - Don: hava sıcaklığı eşiği sayılır. Çim minimumu yoksa zirai don alanı boş kalır.
@@ -233,3 +233,37 @@ Kaynak: Karaoğlu, M. (2014). Frost Calendar of Turkey. Italian Journal of Agrom
 | Karpuz | 77 | 17 | 3 |
 
 Rehberin ekim günü çoğu ilde son don penceresinin içinde kalıyor; yani 1978–2012'de en az bir yıl o günden sonra 0 °C görülmüş. Örnek: Adana'da pamuk ekim günü 11 Nisan, son don en geç 11/04. Bu bir hata değil, rehber ekimi ortalama koşula göre veriyor. Ama uç yılda don riskini gösteriyor. Çim minimumunda pencere daha geç kapanıyor: karpuzda 6 ilde ekim günü, çim donunun görüldüğü en erken son tarihten de önce.
+
+
+## İl kuraklık arşivi: SPI ve SPEI, 1981–2025 (10 Aralık 2026)
+
+`python -m app.iklim_gostergeler` komutu iki dosya yazar: `datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz` (2,9 MB) ve manifest.
+
+**Girdiler**
+- Yağış: CHIRPS il alanı ortalaması.
+- ET₀: AgERA5 FAO-56 il ortalaması.
+- İki kaynak bağımsızdır (uydu+istasyon ile yeniden analiz) ve aynı il sınırına dayanır.
+- Manifest üç girdi dosyasının SHA-256'sını tutar; test, dosya ile manifesti karşılaştırır.
+
+**Kapsam**
+- 81 il, 1981–2025, 1/3/6/12 aylık ölçek: 173.502 satır.
+- SPI 173.502 değer, SPEI 173.456 değer.
+
+**Kalibrasyon**
+- Her il, ölçek ve takvim ayı için 45 yılın tamamı kullanılır (WMO eşiği en az 30 yıl).
+- Boş ay doldurulmaz: o ay ve ölçek için indeks yazılmaz, neden satıra girer. Gerçek arşivde boş ay yok.
+
+**Sınırlar**
+- SPEI'nin 46 değeri, oturtulan genelleştirilmiş lojistik dağılımın sınırı dışında kalıyor. Bu değerler boş bırakıldı, satıra neden yazıldı.
+- Her seri için uyum işareti var (`spi_uyum`, `spei_uyum`). Kalibrasyon dizisinde indeks ortalaması 0±0,25 ve standart sapması 0,8–1,25 ise seri "iyi", değilse "zayıf" olarak işaretlenir. Değer silinmez.
+  - SPEI'de 112 seri (5.040 satır, %2,9) zayıf. Bunlar ağırlıkla Güneydoğu ve Doğu illerinin Temmuz–Ekim, 1 ve 3 aylık serileri: yağış neredeyse sıfır, denge ≈ −ET₀, dağılım dar ve çok tepeli.
+  - SPI'de zayıf seri 90 satır.
+  - Bu illerde yaz kuraklığı için 6 ve 12 aylık ölçek ya da SPI kullanılmalı.
+
+**Makullük denetimi**
+- Ülke ortalaması SPEI-12 (Aralık) en kurak yıllar: 2025 (−2,17), 2008 (−1,55), 2020 (−1,32), 1989, 1990.
+- En nemli yıllar: 2009, 1988, 1981, 2018.
+- Konya SPEI-12 değerleri: 2008 −2,00; 2025 −2,36. Adana 2025: −3,16.
+- Bunlar Türkiye'nin bilinen kurak dönemleriyle tutarlıdır; ancak resmî kuraklık ilanı ya da uygunluk kararı değildir.
+
+**Kaynak türü:** model ve uydu türevi; istasyon ölçümü değildir.
