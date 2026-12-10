@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 9558, künye 94, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 9587, künye 94, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -17,19 +17,20 @@ Durumlara göre kayıtlar: aday 9558, künye 94, doğrulandı 68, editör onayl�
 Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 66
 Editör onaylı: 15
 Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): Adana 9222, Adıyaman 6534, Afyonkarahisar 8681, Aksaray 6153, Amasya 7212, Ankara 8991, Antalya 10899, Ardahan 1891, Artvin 6086, Aydın 9799, Ağrı 2718, Balıkesir 10468, Bartın 6116, Batman 4259, Bayburt 2889, Bilecik 7025, Bingöl 3933, Bitlis 4521, Bolu 4707, Burdur 9220, Bursa 9824, Denizli 9738, Diyarbakır 6642, Düzce 5301, Edirne 6795, Elazığ 6352, Erzincan 5486, Erzurum 5709, Eskişehir 8448, Gaziantep 6017, Giresun 6177, Gümüşhane 4264, Hakkari 4850, Hatay 9276, Isparta 8439, Iğdır 3475, Kahramanmaraş 8238, Karabük 5951, Karaman 7050, Kars 2303, Kastamonu 7375, Kayseri 6162, Kilis 4721, Kocaeli 6748, Konya 8728, Kütahya 9434, Kırklareli 6742, Kırıkkale 5075, Kırşehir 6144, Malatya 6140, Manisa 9589, Mardin 5627, Mersin 8850, Muğla 11380, Muş 3592, Nevşehir 6285, Niğde 5538, Ordu 6013, Osmaniye 7019, Rize 4527, Sakarya 6773, Samsun 8240, Siirt 3813, Sinop 6824, Sivas 5595, Tekirdağ 7769, Tokat 7807, Trabzon 5484, Tunceli 3828, Uşak 8920, Van 3795, Yalova 5462, Yozgat 5844, Zonguldak 5322, Çanakkale 8713, Çankırı 5502, Çorum 8127, İstanbul 7150, İzmir 9924, Şanlıurfa 6379, Şırnak 5049
-TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 169335, dairy 86, input_price_index 5427, labor_wage 844, producer_price 2746
+TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 169396, dairy 86, input_price_index 5427, labor_wage 844, producer_price 2746
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 9, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 545874, tekil kayıt 545841, mükerrer 33 (oran %0.01; eski ölçü %0.52); çelişkili anahtar 0 (iki satır da saklanır, tek kayıt sayılır)
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 564666, tekil kayıt 564633, mükerrer 33 (oran %0.01; eski ölçü %0.52); çelişkili anahtar 0 (iki satır da saklanır, tek kayıt sayılır)
 - mükerrer, knowledge_entries: 26 / 3189 (%0.82), çelişkili anahtar 0
+- mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2538 (%0.28), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 0 / 3758 (%0.0), çelişkili anahtar 0
 Eksik künye (sayılmaz): bilimsel yayın 90, teknoloji 0; nedenler {'research': {'atıf': 90}, 'technology': {}}
-Hayvancılık kaydı (tekil anahtar): 519
+Hayvancılık kaydı (tekil anahtar): 19311
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
@@ -42,12 +43,12 @@ Hayvancılık kaydı (tekil anahtar): 519
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 118 | 150 (2027-01-07) | 15 | yolunda |
 | Bilimsel yayın kaydı (künye) | 5 | 1000 (2027-03-07) | 33 | geride |
 | Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 8 | geride |
-| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 519 | 500 (2027-03-07) | 17 | yolunda |
+| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19311 | 500 (2027-03-07) | 17 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 92 | 100 (2027-03-07) | 3 | yolunda |
 | Güncel maliyet verisi olan ürün | 9 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 96.3 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 96.6 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.01 | 0.99 (2027-01-07) | — | yolunda |

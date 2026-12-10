@@ -1,7 +1,7 @@
 {
   "day": "2026-12-10",
   "status_counts": {
-    "aday": 9558,
+    "aday": 9587,
     "künye": 94,
     "doğrulandı": 68,
     "editör onaylı": 15
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 393
+      "aday": 422
     }
   },
   "metrics": {
@@ -57,7 +57,7 @@
     "cost_products_historical": 0,
     "comparisons": 92,
     "tuik_series": {
-      "auto": 169335,
+      "auto": 169396,
       "dairy": 86,
       "input_price_index": 5427,
       "labor_wage": 844,
@@ -152,8 +152,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 118,
-    "cycle_success_rate": 96.3,
-    "_cycles": 27,
+    "cycle_success_rate": 96.6,
+    "_cycles": 29,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -161,8 +161,8 @@
     "duplicate_rate": 0.01,
     "duplicate_rate_eski_yontem": 0.52,
     "duplicate_detail": {
-      "satır": 545874,
-      "tekil": 545841,
+      "satır": 564666,
+      "tekil": 564633,
       "mükerrer": 33,
       "çelişkili_anahtar": 0,
       "çelişkiler": [],
@@ -173,6 +173,13 @@
           "mükerrer": 26,
           "çelişkili anahtar": 0,
           "oran": 0.82
+        },
+        "livestock_records": {
+          "satır": 18792,
+          "tekil": 18792,
+          "mükerrer": 0,
+          "çelişkili anahtar": 0,
+          "oran": 0.0
         },
         "indicator_verifications": {
           "satır": 5,
@@ -211,7 +218,7 @@
         }
       }
     },
-    "livestock_records": 519,
+    "livestock_records": 19311,
     "verified_records": 83,
     "a2_independent_verified": 66,
     "a1_consistent_records": 305119,
@@ -461,11 +468,11 @@
     {
       "id": "livestock_records",
       "name": "Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında)",
-      "value": 519,
+      "value": 19311,
       "target": 500,
       "due": "2027-03-07",
       "expected_by_now": 17,
-      "percent_of_target": 103.8,
+      "percent_of_target": 3862.2,
       "status": "yolunda"
     },
     {
@@ -511,7 +518,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 96.3,
+      "value": 96.6,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
