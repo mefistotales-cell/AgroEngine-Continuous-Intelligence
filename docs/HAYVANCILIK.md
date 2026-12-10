@@ -72,3 +72,23 @@ Ortak üç pilotun kaynağı 9 Aralık gecesi yeniden okundu (`datasets/agtech/k
 `config/hayvancilik_taksonomi.json` 22 alanı, 19 sorunu ve 20 pilotu sınıflar. Konu sayısı 392. Proje hedefi 500 konu, 300 nitelikli kaynak, 20 pilottur. Sonraki dilimler `ROADMAP.md` içindedir. Robotik sağım ve sıcak stres pilotlarının durumu `agtech_238` olarak işaretlidir.
 
 Hazine sayacı (`app/kayit.py`) bu dosyayı okumaz. Bu satırlar `research.duckdb` içine yazılmadı. İş akışı dosyasına dokunulmadı.
+
+## Yem besin değerleri (10 Aralık 2026)
+
+`datasets/hayvancilik/yem_besin_degerleri.csv`: 381 yem × parametre satırı, üç DergiPark makalesinden birebir.
+
+| Kaynak | Ne var | Lisans |
+|---|---|---|
+| Sırakaya ve Küçük 2019, doi:10.34108/eujhs.460877, Tablo 1 | Kayseri Develi, tek süt işletmesi, Kasım 2014–Nisan 2015; 14 hammadde, 302 örnek. KM, HP, HY, HK, ADF, NDF, ADL, ADICP, NDICP ölçüm; NFC, DDM, DMI, TDN, ME, NEL, NEM, NEG, NEL3x NRC 2001 hesabı. 251 satır. | PDF'te yazılı değil |
+| Şengül ve Ak 2025, doi:10.30910/turkjans.1583364, Tablo 1 | Bursa 2023 kuzu denemesi: yoğun yem karması ve yonca kuru otu, % KM; ME TSE 1991 hesabı. 22 satır. | PDF'te yazılı değil |
+| Meşe ve Gülümser 2021, doi:10.17097/ataunizfd.849226, Çizelge 3–4 | Bilecik, 18 silajlık mısır çeşidi, 2019–2020: HP, ADF, NDF. 108 satır. | CC BY-NC 4.0 |
+
+- Paket kullanıcıdan geldi. Örnek satırlar kaynak tablolarla karşılaştırıldı: Kaynak 1'den arpa, ATK, mısır silajı ve yonca için KM ve HP; Kaynak 2'den HP ve ME; Kaynak 3'ten ADA-523 ve Dragma için ADF, ADA-523 için HP. Hepsi aynı çıktı.
+- Kaynak 3'te iki çeşidin "ortalama" sütunu yıl değerleriyle tutmuyor (ADA-523 ADF 36,21; yıllar 31,33 ve 35,92). Bu yüzden dosyaya yalnız yıl değerleri alındı.
+- PDF'ler depoya konmadı. Lisansı yazmayan makaleler için yeniden yayın editör kararıdır.
+- `temel` sütunu: yas, km ya da belirtilmemis. Kaynak 1 ve 3 temel yazmıyor; bu satırlarla protein ve enerji maliyeti hesaplanmaz.
+- Enerji sistemleri birbirine çevrilmez (NRC 2001 Mcal/kg, TSE 1991 kcal/kg KM).
+
+`python -m app.yem_besin uret`, `yem_besin_basina_maliyet.csv` dosyasını USK 2026-09 yem fiyatı ve `besin_maliyeti` ile üretir. Bu bir örnek hesaptır: fiyat Türkiye ortalaması, besin değeri ise tek işletme ya da tek denemeden. Yonca kuru otu (kaynak 2) için sonuç 1,51 TL/MJ ME ve 75,62 TL/kg HP. Süt yemi için kaynaklı besin değeri yok, satırı `kanit_gerekli`. Reçete ya da rasyon önerisi yok.
+
+Sırada: Feedipedia, INRAE ve CVB tabloları (bu oturumun ağ ayarı engelliyor), mineral, nişasta ve sindirilebilirlik ölçümleri, süt yemi analizleri.

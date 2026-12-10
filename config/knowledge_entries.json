@@ -651,6 +651,85 @@
         }
       },
       "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "sirakaya-2019-tmr-yem-degiskenligi",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/908951",
+        "https://doi.org/10.34108/eujhs.460877"
+      ],
+      "payload": {
+        "title": "Teoride hazırlanan rasyonların pratik uygulamadaki varyasyonlarının altı sigma metodolojisi ile araştırılması; 2-TMR rasyonlarında kullanılan yem hammaddelerindeki besin madde değişkenliklerinin bir süt sığırı çiftliği örneğinde incelenmesi",
+        "subjects": [
+          "feed composition",
+          "dairy cattle",
+          "TMR"
+        ],
+        "finding": "Tek süt işletmesinde (Kasım 2014–Nisan 2015, 14 hammadde, 302 örnek) mısır silajı KM ortalaması %30,32, CV %16,19 (n=49; 23,13–41,59); arpa KM CV %1,98. Silajın KM değişkenliği tahıldan çok yüksek; rasyon hesabında sabit tablo değeri yanıltır.",
+        "location": "Türkiye, Kayseri (Develi)",
+        "design": "işletme örneklemesi",
+        "year": 2019,
+        "citation": "Sırakaya, S., Küçük, O. (2019). Sağlık Bilimleri Dergisi 28(3): 142–147.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.34108/eujhs.460877",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "sengul-2025-kivircik-kuzu-besi",
+      "sources": [
+        "https://dergipark.org.tr/en/download/article-file/4357760",
+        "https://doi.org/10.30910/turkjans.1583364"
+      ],
+      "payload": {
+        "title": "Entansif ve Yarı Entansif Şartlarda Besiye Alınan Erkek Kıvırcık Kuzuların Canlı Ağırlık, Canlı Ağırlık Artışı, Karkas Özellikleri ve İç Organ Ağırlıkları Bakımından Karşılaştırılması",
+        "subjects": [
+          "lamb fattening",
+          "feed composition"
+        ],
+        "finding": "Deneme yemleri (% KM): yonca kuru otu HP %18,75, ME 2.249 kcal/kg KM; yoğun yem karması HP %21,65, ME 2.558 kcal/kg KM. ME TSE 1991 formülüyle hesaplanmış, ölçüm değil.",
+        "location": "Türkiye, Bursa",
+        "design": "besi denemesi",
+        "year": 2025,
+        "citation": "Şengül, Ö., Ak, İ. (2025). Türk Tarım ve Doğa Bilimleri Dergisi 12(1): 129–135.",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.30910/turkjans.1583364",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "mese-2021-silajlik-misir-kalite",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/1475497",
+        "https://doi.org/10.17097/ataunizfd.849226"
+      ],
+      "payload": {
+        "title": "Silajlık Mısır Çeşitlerinin Ham Protein Verimi ile Bazı Kalite Özelliklerinin Belirlenmesi",
+        "subjects": [
+          "silage maize",
+          "forage quality"
+        ],
+        "finding": "18 silajlık mısır çeşidi, 2019–2020: ADA-523 HP %7,27 ve %6,67; ADF ADA-523 %31,33–35,92, Dragma %39,39–41,09. Çeşit ve yıl farkı kalite değerlerini belirgin değiştiriyor.",
+        "location": "Türkiye, Bilecik",
+        "design": "tarla denemesi",
+        "year": 2021,
+        "citation": "Meşe, A., Gülümser, E. (2021). Atatürk Üniversitesi Ziraat Fakültesi Dergisi 52(3).",
+        "title_verified": {
+          "method": "crossref",
+          "source": "https://api.crossref.org/works/10.17097/ataunizfd.849226",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
     }
   ]
 }
