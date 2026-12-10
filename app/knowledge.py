@@ -376,6 +376,9 @@ def from_closures(doc, inv=None):
             if c.get("evidence_class") not in (g["gereken_kanit_sinifi"], "karma") and g["gereken_kanit_sinifi"] != "karma" \
                     and c.get("status") == "kapandi":
                 raise ValueError(f"kanıt sınıfı {c.get('evidence_class')}; eksik {g['gereken_kanit_sinifi']} istiyor")
+            human = (c.get("verification") or {}).get("result") == "dogrulandi"
+            if c.get("status") == "kismi" and not human and g["durum"] != "kismi":
+                raise ValueError("'kismi'ye yükseltme konu uygunluğu için insan denetimi ister")
             payload = {k: c[k] for k in ("gap_id", "status", "evidence_class", "verification") if k in c}
             payload.update({k: c[k] for k in ("summary", "evidence_level", "engine", "revision") if k in c})
             ok.append(entry("gap_closure", c["gap_id"], payload, c.get("sources", []), c.get("engine", "engine")))
@@ -395,6 +398,57 @@ def queue(inv=None, closures=None):
             out.append({k: g[k] for k in ("id", "hazine", "oncelik", "konu", "gereken_kanit_sinifi", "aday_kaynaklar",
                                           "sonraki_adim")} | {"durum": status})
     return out
+
+
+def research_requests(inv=None, closures=None):
+    """Açık eksiklerden, envanterde `arama` tanımı olanlar için mevcut bilim motorunun (science_fulltext seed) talep
+    listesi; öncelik sırasıyla. Sorgusu olmayan eksik talep üretmez, listede `sorgusuz` olarak görünür."""
+    inv = inv or inventory()
+    arama = {e["id"]: e.get("arama") for h in inv["hazineler"] for e in h["eksikler"]}
+    req, none = [], []
+    for g in queue(inv, closures):
+        a = arama.get(g["id"])
+        if not a:
+            none.append(g["id"])
+            continue
+        req.append({"gap_id": g["id"], "query": a["sorgu"], "subjects": a["konu"], "affiliation": a["adres"] or None,
+                    "from_year": a["baslangic_yili"], "why": f"{g['oncelik']} {g['hazine']}: {g['konu'][:120]}"})
+    return {"requests": req, "sorgusuz": none}
+
+
+ENGINE_CHECK = "Europe PMC açık erişim tam metin (CC lisansı); bölüm, tasarım, örneklem ve sonuç denetimi (science_fulltext)"
+
+
+def closures_from_research(entries, inv=None, min_level="B2"):
+    """İncelenmiş bilim kayıtları (`doi:…|<eksik>` anahtarlı) → motorun ilerleme kayıtları. Ölçüt: tam metni incelenmiş,
+    en az B2 düzeyinde, Türkiye adresli çalışma. Yalnız künyesi olan (B1) kayıt sayılmaz.
+    Motor konu uygunluğunu yargılamaz (10 Aralık denemesi: mikotoksin sorgusu ölçüm yöntemi makaleleri getirdi). Bu yüzden
+    durumu yükseltmez: 'baslanmadi' eksik 'devam_ediyor' olur, diğerleri envanterdeki durumunda kalır. 'kismi' ve
+    'kapandi' editör ya da uzmanın konu uygunluğu ve kanıt denetiminden sonra yazılır."""
+    inv = inv or inventory()
+    base = {e["id"]: e["durum"] for h in inv["hazineler"] for e in h["eksikler"]}
+    ids = set(base)
+    rank = {"B0": 0, "B1": 1, "B2": 2, "B3": 3, "B4": 4, "B5": 5, "B6": 6}
+    by_gap = {}
+    for e in entries:
+        gid = str(e.get("key", "")).rsplit("|", 1)[-1]
+        p = e.get("payload") or {}
+        if gid in ids and rank.get(p.get("science_level"), 0) >= rank[min_level]:
+            by_gap.setdefault(gid, []).append(e)
+    out = []
+    for gid, es in sorted(by_gap.items()):
+        levels = {}
+        for e in es:
+            levels[e["payload"]["science_level"]] = levels.get(e["payload"]["science_level"], 0) + 1
+        status = "devam_ediyor" if base[gid] == "baslanmadi" else base[gid]
+        out.append({"gap_id": gid, "status": status, "evidence_class": "bilimsel_deney", "engine": "science_fulltext",
+                    "evidence_level": levels, "revision": len(es),
+                    "summary": f"{len(es)} Türkiye adresli açık erişim çalışmanın tam metni incelendi (" +
+                               ", ".join(f"{k}: {v}" for k, v in sorted(levels.items())) + "). Konu uygunluğu editör incelemesi "
+                               "bekliyor; eksik açık kalır.",
+                    "verification": {"result": "otomatik_kontrol_gecti", "method": ENGINE_CHECK, "by": "science_fulltext"},
+                    "sources": sorted({s for e in es for s in e.get("sources", [])})})
+    return {"closures": out}
 
 
 def coverage(inv=None, closures=None, rejected=()):
