@@ -146,6 +146,11 @@ def _small_tables(db, names):
     """(tablo, satır üreteci): satır = (anahtar, değer biçimi, ürün). Değeri olmayan satır kayıt değildir."""
     if "knowledge_entries" in names:
         yield "knowledge_entries", _knowledge_rows(db)
+    if "livestock_records" in names:
+        yield "livestock_records", ((anahtar(s, il or ulke, kalem, donem, gosterge), value_key(v), kalem)
+                                    for s, il, ulke, kalem, donem, gosterge, v in db.execute(
+                                        "SELECT kaynak_url, il, ulke, kalem, donem, gosterge, deger FROM livestock_records "
+                                        "WHERE olcum_turu IN (\'olcum\', \'dis_kurum\')").fetchall() if has_value(v))
     if "indicator_verifications" in names:
         yield "indicator_verifications", ((anahtar(s, r, sub, per, met), value_key(v), sub) for s, met, sub, r, per, v in db.execute(
             "SELECT source, metric, subject, region, period, value FROM indicator_verifications ORDER BY ALL").fetchall()
@@ -193,7 +198,8 @@ def summarize(db, names=None):
         bad = {k: g for k, g in groups.items() if len(g[1]) > 1}
         by_table[table] = {"satır": n, "tekil": len(groups), "mükerrer": n - len(groups), "çelişkili anahtar": len(bad),
                            "oran": round(100 * (n - len(groups)) / n, 2) if n else 0.0}
-        livestock += 0 if table == "knowledge_entries" else sum(1 for k in groups if k[2] in LIVESTOCK_SUBJECTS)
+        livestock += (len(groups) if table == "livestock_records" else
+                      0 if table == "knowledge_entries" else sum(1 for k in groups if k[2] in LIVESTOCK_SUBJECTS))
         conflicts += [{"tablo": table, "anahtar": list(k), "değerler": sorted(g[1])[:6], "satır": g[0]} for k, g in bad.items()]
     for table, sql in _sql_tables(db, names):
         rows = db.execute(sql).fetchall()
