@@ -100,3 +100,17 @@ def test_scientific_papers_become_research_citations():
     e = entries[0]
     assert e["kind"] == "research" and e["sources"] == ["https://doi.org/10.1/x"] and e["origin"] == "science"
     assert e["payload"]["verification"] == "künye" and e["payload"]["agrovoc"] == ["c_8373"] and "okunmadı" in e["payload"]["finding"]
+
+
+def test_crossref_authors_complete_research_citation():
+    """Crossref'te doğrulanan yazarlar kayda girer: yazar + dergi tam atıftır; yazarsız kayıt eksik künye kalır (kural gevşemez)."""
+    from app.knowledge import from_science
+    from app.kayit import kunye_durumu
+    paper = {"doi": "10.1/x", "url": "https://doi.org/10.1/x", "title": "Zinc wheat trial", "venue": "Field Crops Research",
+             "year": 2023}
+    full, bare = (from_science({"gaps": [{"id": "g1", "subjects": ["wheat"], "scientific_evidence": [p]}]})[0]
+                  for p in ({**paper, "authors": ["Yılmaz, Ayşe"]}, paper))
+    assert full["payload"]["authors"] == ["Yılmaz, Ayşe"]
+    assert kunye_durumu("research", full["payload"], full["sources"]) == (True, [])
+    assert bare["payload"]["authors"] == []
+    assert kunye_durumu("research", bare["payload"], bare["sources"]) == (False, ["atıf"])

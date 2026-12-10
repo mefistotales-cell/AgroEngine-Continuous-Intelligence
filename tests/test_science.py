@@ -29,7 +29,8 @@ PAGES = {
     "https://api.openalex.org/works?": OA,
     "https://api.crossref.org/works?filter=updates%3A10.1%2Fretracted": {"message": {"items": [{"update-to": [{"type": "retraction"}]}]}},
     "https://api.crossref.org/works?": {"message": {"items": []}},
-    "https://api.crossref.org/works/10.1/good": {"message": {"title": ["Unmanned aerial vehicle spraying reduces pesticide use in wheat fields"], "container-title": ["Crop Protection"]}},
+    "https://api.crossref.org/works/10.1/good": {"message": {"title": ["Unmanned aerial vehicle spraying reduces pesticide use in wheat fields"], "container-title": ["Crop Protection"],
+                                                     "author": [{"family": "Yılmaz", "given": "Ayşe"}, {"name": "FAO"}, {"given": ""}]}},
     "https://api.crossref.org/works/10.1/retracted": {"message": {"title": ["Drone spraying pesticide wheat yield"]}},
 }
 
@@ -38,6 +39,7 @@ def test_papers_verified_and_retracted_or_offtopic_excluded():
     papers = sc.papers_for(GAP, "drone spraying pesticide wheat", 2016, fetcher(PAGES))
     assert [p["doi"] for p in papers] == ["10.1/good"]
     assert papers[0]["crossref_verified"] and papers[0]["venue"] == "Crop Protection" and papers[0]["url"] == "https://doi.org/10.1/good"
+    assert papers[0]["authors"] == ["Yılmaz, Ayşe", "FAO"]
 
 
 def test_attach_adds_independent_scientific_source_capped_confidence():
@@ -137,3 +139,54 @@ def test_queue_pending_gaps_selected_first_and_obsolete_when_closed(tmp_path):
     (tmp_path / "source-intake.json").write_text(json.dumps({"candidates": []}))
     sc.run(tmp_path, router=lambda *a, **k: json.dumps({"queries": {}, "relevant": []}), fetcher=fetcher({}), year_from=2016, queue=q)
     assert q.get("science", last)["status"] == "obsolete"
+
+
+def test_complete_citations_versions_old_entries_without_losing_any(tmp_path):
+    """Yazar alanı olmadan yazılmış künyeler Crossref'ten tamamlanır, yeni sürüm olur; eski sürüm kalır; geri çekilen ve
+    erişilemeyen kayda dokunulmaz; ikinci çalışmada tamamlanmış kayıt yeniden sorulmaz."""
+    pytest.importorskip("duckdb")
+    from app import knowledge as kn
+    from app.kayit import kunye_sayimi
+    import duckdb
+    db = tmp_path / "research.duckdb"
+    base = {"subjects": ["wheat"], "finding": "künye", "location": "belirtilmedi", "design": "hakemli makale (Crossref doğrulandı)",
+            "venue": "Crop Protection", "year": 2023, "gap_id": "g1", "agrovoc": [], "verification": "künye"}
+    old = [kn.entry("research", f"doi:{d}|g1", {**base, "doi": d, "title": t}, [f"https://doi.org/{d}"], origin="science")
+           for d, t in (("10.1/good", "Unmanned aerial vehicle spraying reduces pesticide use in wheat fields"),
+                        ("10.1/retracted", "Drone spraying pesticide wheat yield"),
+                        ("10.1/noauth", "Wheat zinc trial"), ("10.1/missing", "Lost paper"))]
+    kn.store(db, old, "2026-12-07")
+    pages = {**PAGES, "https://api.crossref.org/works/10.1/noauth": {"message": {"title": ["Wheat zinc trial"]}}}
+    got = sc.complete_citations(db, fetcher(pages))
+    assert (got["checked"], got["completed"], got["no_authors"]) == (4, 1, 1)
+    assert got["failed"] == {"geri çekilmiş": 1, "Crossref'te bulunamadı": 1}
+    by_key = {e["key"]: e["payload"]["authors"] for e in got["entries"]}
+    assert by_key == {"doi:10.1/good|g1": ["Yılmaz, Ayşe", "FAO"], "doi:10.1/noauth|g1": []}
+    kn.store(db, kn.from_citations(got), "2026-12-11")
+    with duckdb.connect(str(db), read_only=True) as c:
+        assert c.execute("SELECT count(*) FROM knowledge_entries").fetchone()[0] == 6  # 4 eski sürüm kaldı + 2 yeni sürüm
+        assert kunye_sayimi(c)["research"]["sayılan"] == 1
+    again = sc.complete_citations(db, fetcher(pages))
+    assert again["checked"] == 2 and not again["entries"]  # yalnız denetimden geçmeyenler yeniden denenir
+
+
+def test_complete_citations_limit_and_missing_archive(tmp_path):
+    assert sc.complete_citations(tmp_path / "yok.duckdb")["entries"] == []
+    pytest.importorskip("duckdb")
+    from app import knowledge as kn
+    db = tmp_path / "research.duckdb"
+    kn.store(db, [kn.entry("research", f"doi:10.1/n{i}|g", {"doi": f"10.1/n{i}", "title": "Wheat zinc trial", "subjects": ["wheat"], "finding": "künye",
+                                                      "location": "belirtilmedi", "design": "hakemli makale"}, [f"https://doi.org/10.1/n{i}"], origin="science")
+                  for i in range(3)], "2026-12-07")
+    pages = {f"https://api.crossref.org/works/10.1/n{i}": {"message": {"title": ["Wheat zinc trial"], "author": [{"name": "X"}]}}
+             for i in range(3)}
+    got = sc.complete_citations(db, fetcher({**pages, "https://api.crossref.org/works?": {"message": {"items": []}}}), limit=2)
+    assert got["completed"] == 2 and got["remaining"] == 1
+
+
+def test_from_citations_skips_broken_entry():
+    from app.knowledge import from_citations
+    good = {"kind": "research", "key": "k", "sources": ["https://doi.org/10.1/x"], "payload": {
+        "title": "t", "subjects": ["wheat"], "finding": "künye", "location": "belirtilmedi", "design": "hakemli makale", "authors": ["A"]}}
+    assert [e["key"] for e in from_citations({"entries": [good, {"kind": "research", "key": "b", "payload": {}}, {}]})] == ["k"]
+    assert from_citations(None) == []

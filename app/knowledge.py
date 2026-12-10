@@ -120,6 +120,7 @@ def from_science(report):
                        "finding": "künye: bulgu metni okunmadı; editör ya da tam metin incelemesi gerekir",
                        "location": "belirtilmedi", "design": "hakemli makale (Crossref doğrulandı)",
                        "doi": paper.get("doi"), "venue": paper.get("venue"), "year": paper.get("year"), "gap_id": g["id"],
+                       "authors": list(paper.get("authors") or []),
                        "agrovoc": g.get("agrovoc") or [], "verification": "künye"}
             if payload["title"] and paper.get("url"):
                 out.append(entry("research", f"doi:{paper.get('doi')}|{g['id']}", payload, [paper["url"]], origin="science"))
@@ -162,6 +163,17 @@ def from_reviewed(folder):
             payload = {"target": f"reviewed-evidence/{f.name}", "change": "kaynak alıntıları editörce onaylandı",
                        "sources_checked": len(d.get("sources", []))}
             out.append(entry("editor_correction", f.stem, payload, [s["url"] for s in d.get("sources", [])], origin="editor"))
+    return out
+
+
+def from_citations(doc):
+    """Bilim motorunun Crossref'ten tamamladığı künyeler (science-citations.json): aynı anahtarın yeni sürümü."""
+    out = []
+    for e in (doc or {}).get("entries", []):
+        try:
+            out.append(entry(e["kind"], e["key"], e["payload"], e.get("sources", []), e.get("origin", "science")))
+        except (KeyError, ValueError, TypeError):
+            continue  # tek bozuk tamamlama ötekileri ve bilgi adımını durdurmaz; eski sürüm olduğu gibi kalır
     return out
 
 
@@ -251,7 +263,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     entries = (from_intake(intake, comparison) if intake else []) \
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
         + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
-        + from_feedback(load("editor-feedback.json"))
+        + from_feedback(load("editor-feedback.json")) + from_citations(load("science-citations.json"))
     result = store(db_path or p / "research.duckdb", entries, day)
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))

@@ -80,6 +80,17 @@ def openalex(query, year_from, fetcher=None):
     return data.get("results", [])
 
 
+def crossref_authors(work):
+    """Crossref yazar listesi: "Soyad, Ad" (kurum yazarı adıyla); sıra korunur, boşlar atılır."""
+    out = []
+    for a in work.get("author") or []:
+        family, given = str(a.get("family") or "").strip(), str(a.get("given") or "").strip()
+        name = f"{family}, {given}" if family and given else family or str(a.get("name") or "").strip()
+        if name:
+            out.append(name)
+    return out
+
+
 def crossref_check(doi, title, fetcher=None):
     """DOI Crossref'te var mı, başlık tutuyor mu, geri çekme bildirimi var mı."""
     try:
@@ -98,7 +109,55 @@ def crossref_check(doi, title, fetcher=None):
     if {"retraction", "removal", "withdrawal"} & types:
         return {"ok": False, "reason": "geri çekilmiş"}
     return {"ok": True, "venue": (work.get("container-title") or [None])[0], "publisher": work.get("publisher"),
+            "authors": crossref_authors(work),
             "corrected": "correction" in types or "erratum" in types}
+
+
+CITATION_LIMIT = 120  # çalışma başına en çok bu kadar DOI (Crossref'e saygı; kalanı sonraki çalışmada)
+
+
+def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
+    """Hazinedeki bilim kayıtlarından en son sürümünde yazar alanı hiç olmayanlar (yazar eklenmeden önce yazılmış künyeler)
+    aynı Crossref denetiminden (başlık eşleşmesi, geri çekme) geçirilip yazarlarıyla yeni sürüm olarak döner. Eski sürüm silinmez
+    (knowledge.store yalnız ekler). Crossref yazar vermezse kayıt boş yazar listesiyle sürümlenir: yeniden sorulmaz, eksik künye
+    kalır. Denetimden geçmeyen (geri çekilmiş, başlık tutmayan, erişilemeyen) kayda dokunulmaz, nedeni raporlanır."""
+    out = {"entries": [], "checked": 0, "completed": 0, "no_authors": 0, "failed": {}, "remaining": 0, "publish_enabled": False}
+    if not archive or not Path(archive).exists():
+        return out
+    import duckdb
+    from contextlib import closing
+    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return out
+        rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
+                          "DESC, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "ORDER BY key").fetchall()
+    todo = []
+    for key, payload, sources in rows:
+        p = json.loads(payload) if isinstance(payload, str) else payload
+        if "authors" not in p and p.get("doi") and p.get("title"):
+            todo.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
+    checks = {}
+    for key, p, sources in todo:
+        doi = p["doi"]
+        if doi not in checks:
+            if len(checks) >= limit:
+                out["remaining"] += 1
+                continue
+            if checks and (pause if pause is not None else (0 if fetcher else 0.3)):
+                time.sleep(pause if pause is not None else 0.3)  # Crossref'e nazik hız: geçici ret azalır
+            checks[doi] = crossref_check(doi, p["title"], fetcher)
+        c = checks[doi]
+        out["checked"] += 1
+        if not c["ok"]:
+            reason = c["reason"].split(":")[0]
+            out["failed"][reason] = out["failed"].get(reason, 0) + 1
+            continue
+        authors = c.get("authors") or []
+        out["completed" if authors else "no_authors"] += 1
+        out["entries"].append({"kind": "research", "key": key, "payload": {**p, "authors": authors}, "sources": sources,
+                               "origin": "science"})
+    return out
 
 
 def papers_for(gap, query, year_from, fetcher=None):
@@ -114,7 +173,7 @@ def papers_for(gap, query, year_from, fetcher=None):
         if not check["ok"]:
             continue
         found.append({"doi": doi, "url": "https://doi.org/" + doi, "title": title, "year": w.get("publication_year"),
-                      "venue": check.get("venue"), "cited_by": w.get("cited_by_count"), "term_overlap": overlap,
+                      "venue": check.get("venue"), "authors": check.get("authors") or [], "cited_by": w.get("cited_by_count"), "term_overlap": overlap,
                       "open_access": (w.get("open_access") or {}).get("oa_url"), "crossref_verified": True,
                       "correction_notice": check.get("corrected", False), "openalex": w.get("id")})
         if len(found) >= PER_GAP:
@@ -201,7 +260,7 @@ def evidence_lines(report, p):
         print("EVIDENCE " + json.dumps({"gap_id": g["id"], "title": g.get("development_title") or g["title"], "sources": sources}, ensure_ascii=False))
 
 
-def run(output, router=None, fetcher=None, year_from=None, queue=None):
+def run(output, router=None, fetcher=None, year_from=None, queue=None, archive=None):
     from app.analysis_queue import Queue
     queue = queue if queue is not None else Queue()
     p = Path(output)
@@ -256,6 +315,10 @@ def run(output, router=None, fetcher=None, year_from=None, queue=None):
     (p / "science-report.json").write_text(json.dumps({**summary, "queries": qs, "results": results}, ensure_ascii=False, indent=2))
     print(json.dumps(summary, ensure_ascii=False))
     evidence_lines(report, p)
+    # Yazar alanı eklenmeden önce yazılmış künyeler Crossref'ten tamamlanır; knowledge yeni sürüm olarak saklar.
+    citations = complete_citations(archive, fetcher)
+    (p / "science-citations.json").write_text(json.dumps(citations, ensure_ascii=False, indent=2))
+    print("SCIENCE_CITATIONS " + json.dumps({k: v for k, v in citations.items() if k != "entries"}, ensure_ascii=False))
     for gid, papers in results.items():
         for paper in papers:
             print("SCIENCE " + json.dumps({"gap_id": gid, "query": qs[gid], "doi": paper["doi"], "title": paper["title"][:160],
@@ -270,7 +333,7 @@ def main(argv=None):
     args = a.parse_args(argv)
     from app.analysis_queue import Queue
     queue = Queue.load(args.queue)
-    summary = run(args.output, queue=queue)
+    summary = run(args.output, queue=queue, archive=args.queue)
     queue.save()
     queue.write_report(args.output)
     return summary
