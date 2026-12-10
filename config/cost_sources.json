@@ -68,6 +68,7 @@
       "id": "usk",
       "institution": "Ulusal Süt Konseyi",
       "region": "Türkiye",
+      "default_products": ["dairy"],
       "seed": "https://ulusalsutkonseyi.org.tr/",
       "hosts": [
         "ulusalsutkonseyi.org.tr",

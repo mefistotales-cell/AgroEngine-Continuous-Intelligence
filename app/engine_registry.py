@@ -98,7 +98,7 @@ def contract(db, sample=3):
         run("turkey_candidates", rows, lambda r: str(r[1]).startswith(("https://", "http://")), lambda r: f"{r[0]}|{r[1][:60]}")
     if "cost_observations" in names:
         rows = db.execute("SELECT source, product, label, unit, status FROM cost_observations").fetchall()
-        run("cost_observations", rows, lambda r: _https(r[0]) and bool(r[3]) and r[4] in ("aday", "onaylı", "reddedildi"),
+        run("cost_observations", rows, lambda r: _https(r[0]) and bool(r[3]) and r[4] in ("aday", "onaylı", "reddedildi", "eski ayrıştırma"),
             lambda r: f"{r[1]}|{r[2][:40]}")
     if "analysis_queue" in names:
         rows = db.execute("SELECT task_id, status, result FROM analysis_queue WHERE status='done'").fetchall()

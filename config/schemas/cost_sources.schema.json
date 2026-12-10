@@ -54,6 +54,16 @@
             "type": "string",
             "minLength": 1
           },
+          "default_products": {
+            "description": "Belge adı ve metni ürün söylemediğinde kullanılacak, kaynağın tek konusu olan ürün kodları (ör. USK: dairy)",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z_]+$"
+            }
+          },
           "formats": {
             "type": "array",
             "minItems": 1,

@@ -640,7 +640,8 @@ def extract(doc, raw, tables_of=None):
             values = from_tables(tables, doc)
         finally:
             os.unlink(path)
-    products = product_of(doc["url"], doc.get("text"), doc.get("article"))
+    # Belge adı ve metni ürün söylemiyorsa kaynağın yapılandırmadaki tek konusu (default_products) kullanılır
+    products = product_of(doc["url"], doc.get("text"), doc.get("article")) or list(doc.get("default_products") or [])
     for v in values:
         hint = product_of(v.pop("product_hint", None)) if v.get("product_hint") else []
         hint = hint or (product_of(v.pop("product_hint_text")) if v.get("product_hint_text") else [])
@@ -943,6 +944,9 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
 # Belge ilerleme kaydı: durum "tamamlandı" (aynı sha256 ise yeniden okunmaz), "yarım" (süre sınırı; kaldığı sayfadan devam),
 # "atlandı" (süre bütçesi ya da erişim; sonraki çalışmada önce), "engelli" (robots.txt; baypas edilmez), "hata".
 DONE, PART, SKIPPED, BLOCKED, FAILED = "tamamlandı", "yarım", "atlandı", "engelli", "hata"
+# Aynı belge baştan sona yeniden okunduğunda artık üretilmeyen eski aday satır silinmez; bu durumla sürümlenir ve
+# hiçbir sayıma, özete ve denetim örneklemine girmez (ayrıştırıcı düzeltmesinden önce yazılmış satırlar).
+SUPERSEDED = "eski ayrıştırma"
 UNFINISHED = (PART, SKIPPED)
 CHUNK_PAGES = int(os.environ.get("COST_CHUNK_PAGES", "10"))
 
@@ -953,13 +957,15 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
     progress = {} if progress is None else progress
     touched = {}
 
-    def mark(spec, doc, state, reason=None, sha=None, pages_done=0, page_range=None):
+    def mark(spec, doc, state, reason=None, sha=None, pages_done=0, page_range=None, full_read=False):
         prior = progress.get(doc["url"]) or {}
         if prior.get("status") == PART and state in (SKIPPED, BLOCKED):
             return  # yarım kalan belge, erişilemediği için ilerlemesini kaybetmez
         rec = {"url": doc["url"], "source_id": spec["id"], "sha256": sha or prior.get("sha256"), "status": state,
                "reason": reason, "pages_done": pages_done, "page_range": page_range, "format": doc["format"],
                "updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
+        if full_read:
+            rec["full_read"] = True  # bu çalışmada baştan sona okundu (devam değil): eski satırları sürümlemek için
         progress[doc["url"]] = touched[doc["url"]] = rec
 
     for done, (spec, doc) in enumerate(order):
@@ -996,6 +1002,8 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
             entry["resumed"] = entry.get("resumed", 0) + 1
         if spec.get("method") and spec["method"] != "belirtilmedi":
             doc.setdefault("method", spec["method"])  # basın açıklaması adaptörü kaynağın yöntem notunu kullanır
+        if spec.get("default_products"):
+            doc.setdefault("default_products", spec["default_products"])  # kaynağın tek konusu (ör. USK: çiğ süt)
         chunkable = doc["format"] == "pdf" and (tables_of is None or _takes_page_range(tables_of))
         t0 = clock()
         values, state, reason, pages_done, rng, nxt = [], DONE, None, (resume_from - 1 if resume_from else 0), None, resume_from
@@ -1033,7 +1041,7 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
                     break
                 continue
             break
-        mark(spec, doc, state, reason, sha, pages_done, rng)
+        mark(spec, doc, state, reason, sha, pages_done, rng, full_read=state == DONE and not resume_from)
         if state == PART:
             _emit(results, values, spec, doc, today)  # biten parçaların değerleri kaybolmaz
             continue
@@ -1141,7 +1149,8 @@ def persist(report, archive):
     import duckdb
     from contextlib import closing
     stamp = report.get("retrieved") or datetime.now(timezone.utc).isoformat(timespec="minutes")
-    new = 0
+    new = superseded = 0
+    produced = {}  # kaynak belge -> bu çalışmada üretilen (ürün, etiket, dönem, birim) anahtarları
     with closing(duckdb.connect(str(archive))) as db:
         db.execute(DDL)
         db.execute(PROGRESS_DDL)
@@ -1153,16 +1162,29 @@ def persist(report, archive):
                 for product in r["products"]:
                     key = [r["source"], product, r["label"], r["period"], r["unit"]]
                     where = "source=? AND product=? AND label=? AND period=? AND unit=?"
+                    produced.setdefault(r["source"], set()).add(tuple(key[1:]))
                     if db.execute(f"SELECT count(*) FROM cost_observations WHERE {where}", key).fetchone()[0]:
-                        # Değer değiştiyse editör onayı eski değer içindir: kayıt yeniden aday olur
-                        db.execute(f"UPDATE cost_observations SET status = CASE WHEN value <> ? THEN 'aday' ELSE status END, "
-                                   f"value=?, last_seen=? WHERE {where}", [r["value"], r["value"], stamp, *key])
+                        # Değer ya da kalem türü değiştiyse editör onayı eski hâl içindir: kayıt yeniden aday olur.
+                        # Eski ayrıştırma sayılmış satır yeniden üretildiyse yeniden adaydır.
+                        db.execute(f"UPDATE cost_observations SET status = CASE WHEN value <> ? OR item <> ? OR status = ? "
+                                   f"THEN 'aday' ELSE status END, value=?, item=?, last_seen=? WHERE {where}",
+                                   [r["value"], r["item"], SUPERSEDED, r["value"], r["item"], stamp, *key])
                     else:
                         db.execute(f"INSERT INTO cost_observations ({', '.join(COLS)}) VALUES ({', '.join('?' * len(COLS))})",
                                    [r["source"], r["institution"], r.get("region"), product, r["item"], r["label"], r["period"],
                                     r["value"], r["unit"], r.get("record"), "aday", r.get("method"), r.get("vintage"),
                                     r.get("data_year"), stamp, stamp])
                         new += 1
+            # Baştan sona yeniden okunup değer veren belgede artık üretilmeyen eski aday satırlar silinmez, sürümlenir.
+            # Yarım/devam edilen ya da değer vermeyen belgeye dokunulmaz; onaylı ve reddedilmiş satırlar değişmez.
+            full = {d["url"] for d in report.get("document_progress", []) if d.get("status") == DONE and d.get("full_read")}
+            for src in sorted(full & produced.keys()):
+                for key in db.execute("SELECT product, label, period, unit FROM cost_observations "
+                                      "WHERE source=? AND coalesce(status, 'aday')='aday'", [src]).fetchall():
+                    if tuple(key) not in produced[src]:
+                        db.execute("UPDATE cost_observations SET status=? WHERE source=? AND product=? AND label=? "
+                                   "AND period=? AND unit=?", [SUPERSEDED, src, *key])
+                        superseded += 1
             for r in report.get("document_progress", []):
                 rg = r.get("page_range") or [None, None]
                 db.execute("DELETE FROM cost_doc_progress WHERE url=?", [r["url"]])
@@ -1175,8 +1197,9 @@ def persist(report, archive):
             raise
         total = db.execute("SELECT count(*) FROM cost_observations").fetchone()[0]
         docs = db.execute("SELECT count(*) FROM cost_doc_progress").fetchone()[0]
-    print("COST_PERSIST " + json.dumps({"new": new, "total": total, "progress_docs": docs}))
-    return {"new": new, "total": total, "progress_docs": docs}
+    out = {"new": new, "superseded": superseded, "total": total, "progress_docs": docs}
+    print("COST_PERSIST " + json.dumps(out))
+    return out
 
 
 def summary_for(archive, subjects):
@@ -1192,7 +1215,7 @@ def summary_for(archive, subjects):
         method = "method" if "method" in cols_now else "NULL"
         q = (f"SELECT institution, region, product, item, label, period, value, unit, source, {method}, status FROM cost_observations "
              "WHERE product IN (SELECT unnest(?)) AND item NOT IN ('support','parity','input_price_index') "
-             "AND coalesce(status, 'aday') <> 'reddedildi' "
+             "AND coalesce(status, 'aday') NOT IN ('reddedildi', 'eski ayrıştırma') "
              "ORDER BY product, item, period DESC")
         rows = db.execute(q, [list(subjects)]).fetchall()
     cols = ("institution", "region", "product", "item", "label", "period", "value", "unit", "source", "method", "status")
