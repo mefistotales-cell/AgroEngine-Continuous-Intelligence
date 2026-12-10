@@ -3,8 +3,9 @@ import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from app.hayvancilik import gecerli
 from app.kayit import anahtar
@@ -30,12 +31,21 @@ def logical_key(record):
     return json.dumps(key, ensure_ascii=False)
 
 
-def _insert_rows(db, target, rows, *, ignore_conflicts=False):
-    if rows:
-        values = ", ".join("unnest(?::VARCHAR[])" for _ in rows[0])
-        conflict = " ON CONFLICT DO NOTHING" if ignore_conflicts else ""
-        db.execute(f"INSERT INTO {target} SELECT {values}{conflict}",
-                   [list(column) for column in zip(*rows, strict=True)])
+def _insert_rows(db, table, columns, rows, *, ignore_conflicts=False):
+    if not rows:
+        return
+    names = ", ".join(columns)
+    schema = ", ".join(f"'{column}': 'VARCHAR'" for column in columns)
+    conflict = " ON CONFLICT DO NOTHING" if ignore_conflicts else ""
+    with TemporaryDirectory() as folder:
+        batch = Path(folder) / "records.jsonl"
+        with batch.open("w", encoding="utf-8") as output:
+            for row in rows:
+                record = dict(zip(columns, row, strict=True))
+                output.write(json.dumps(record, ensure_ascii=False) + "\n")
+        db.execute(f"INSERT INTO {table} ({names}) SELECT {names} "
+                   f"FROM read_json(?, format='newline_delimited', columns={{{schema}}}){conflict}",
+                   [str(batch)])
 
 
 def persist(archive, path=KAYITLAR, now=None):
@@ -71,12 +81,14 @@ def persist(archive, path=KAYITLAR, now=None):
         versions = [(row[0], row[-2], row[-3], now) for row in rows
                     if old.get(row[0]) != row[-2] and (row[0], row[-2]) not in known_versions]
         changed = sorted(kayit_id for kayit_id, _, _, _ in versions if kayit_id in old)
-        names = ", ".join(ALANLAR + ("payload", "sha256", "first_seen"))
-        _insert_rows(db, f"livestock_records ({names})", new)
-        _insert_rows(db, "livestock_versions", versions, ignore_conflicts=True)
+        _insert_rows(db, "livestock_records", ALANLAR + ("payload", "sha256", "first_seen"), new)
+        _insert_rows(db, "livestock_versions", ("kayit_id", "sha256", "payload", "seen_at"),
+                     versions, ignore_conflicts=True)
         total = db.execute("SELECT count(*) FROM livestock_records").fetchone()[0]
         db.execute("CREATE TABLE IF NOT EXISTS livestock_identity (kayit_id VARCHAR PRIMARY KEY, logical_key VARCHAR NOT NULL)")
-        _insert_rows(db, "livestock_identity", identities, ignore_conflicts=True)
+        known_identities = {key for (key,) in db.execute("SELECT kayit_id FROM livestock_identity").fetchall()}
+        new_identities = [identity for identity in identities if identity[0] not in known_identities]
+        _insert_rows(db, "livestock_identity", ("kayit_id", "logical_key"), new_identities)
         db.execute("COMMIT")
     return {"gelen": len(rows), "yeni": len(new), "degisen": len(changed),
             "degisen_ornek": changed[:20], "toplam": total}
