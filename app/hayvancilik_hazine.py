@@ -1,0 +1,79 @@
+"""Offline livestock archive import. Existing archive only; no publishing."""
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KAYITLAR = ROOT / "datasets/hayvancilik/kayitlar.jsonl"
+SAYILAN_TURLER = ("olcum", "dis_kurum")
+ALANLAR = ("kayit_id", "kaynak_url", "yayin_tarihi", "erisim_tarihi", "ulke", "il", "tur", "kalem",
+           "gosterge", "donem", "deger", "birim", "kanit_duzeyi", "olcum_turu", "lisans", "koken_id", "bayrak")
+
+
+def oku(path=KAYITLAR):
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                yield json.loads(line)
+
+
+def persist(archive, path=KAYITLAR, now=None):
+    """Insert new identities; preserve changed existing identities."""
+    import duckdb
+
+    if not Path(archive).is_file():
+        raise FileNotFoundError(archive)
+    now = now or datetime.now(timezone.utc).isoformat()
+    rows = []
+    for record in oku(path):
+        if not isinstance(record.get("kayit_id"), str) or not record["kayit_id"].strip():
+            raise ValueError("Missing kayit_id")
+        payload = json.dumps(record, ensure_ascii=False, sort_keys=True)
+        rows.append([str(record[a]) if record.get(a) is not None else "" for a in ALANLAR]
+                    + [payload, hashlib.sha256(payload.encode()).hexdigest(), now])
+    ids = [row[0] for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate kayit_id")
+    columns = ", ".join(a + " VARCHAR" + (" PRIMARY KEY" if a == "kayit_id" else "") for a in ALANLAR)
+    with duckdb.connect(str(archive)) as db:
+        db.execute("BEGIN TRANSACTION")
+        db.execute("CREATE TABLE IF NOT EXISTS livestock_records (" + columns
+                   + ", payload JSON, sha256 VARCHAR, first_seen VARCHAR)")
+        old = dict(db.execute("SELECT kayit_id, sha256 FROM livestock_records").fetchall())
+        new = [row for row in rows if row[0] not in old]
+        changed = sorted(row[0] for row in rows if row[0] in old and old[row[0]] != row[-2])
+        if new:
+            names = ", ".join(ALANLAR + ("payload", "sha256", "first_seen"))
+            placeholders = ", ".join("?" for _ in range(len(ALANLAR) + 3))
+            db.executemany(f"INSERT INTO livestock_records ({names}) VALUES ({placeholders})", new)
+        total = db.execute("SELECT count(*) FROM livestock_records").fetchone()[0]
+        db.execute("COMMIT")
+    return {"gelen": len(rows), "yeni": len(new), "degisen": len(changed),
+            "degisen_ornek": changed[:20], "toplam": total}
+
+
+def ozet(archive):
+    import duckdb
+
+    with duckdb.connect(str(archive), read_only=True) as db:
+        if "livestock_records" not in {row[0] for row in db.execute("SHOW TABLES").fetchall()}:
+            return {"toplam": 0, "olcum_turu": {}, "sayilan": 0}
+        types = dict(db.execute("SELECT olcum_turu, count(*) FROM livestock_records GROUP BY 1").fetchall())
+    return {"toplam": sum(types.values()), "olcum_turu": types,
+            "sayilan": sum(value for key, value in types.items() if key in SAYILAN_TURLER)}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("komut", choices=["persist", "ozet"])
+    parser.add_argument("--archive", required=True)
+    parser.add_argument("--kayitlar", default=str(KAYITLAR))
+    args = parser.parse_args(argv)
+    result = persist(args.archive, args.kayitlar) if args.komut == "persist" else ozet(args.archive)
+    print("HAYVANCILIK_HAZINE " + json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
