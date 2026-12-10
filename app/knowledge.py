@@ -419,7 +419,39 @@ def research_requests(inv=None, closures=None):
 ENGINE_CHECK = "Europe PMC açık erişim tam metin (CC lisansı); bölüm, tasarım, örneklem ve sonuç denetimi (science_fulltext)"
 
 
-def closures_from_research(entries, inv=None, min_level="B2"):
+GAP_RESEARCH_FILE = Path(__file__).resolve().parents[1] / "datasets" / "bilim" / "eksik_arastirma.json"
+GAP_SCREEN_FILE = Path(__file__).resolve().parents[1] / "datasets" / "bilim" / "eksik_arastirma_on_eleme.csv"
+SCREEN_DECISIONS = {"uygun", "kismen", "uygun_degil"}
+
+
+def research_screen(path=GAP_SCREEN_FILE):
+    """Konu uygunluğu ön elemesi: {(eksik, doi): karar}. Editör kararı (editor_karari) varsa ön elemenin önüne geçer.
+    Ön eleme yapay zekâ başlık/dergi okumasıdır, kanıt değildir; yalnız konu dışı çalışmanın eksiği ilerletmesini engeller."""
+    import csv
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error):
+        return {}
+    out = {}
+    for r in rows:
+        karar = (r.get("editor_karari") or "").strip() or (r.get("on_eleme") or "").strip()
+        if karar in SCREEN_DECISIONS:
+            out[(r["gap_id"], r["doi"].lower())] = karar
+    return out
+
+
+def from_gap_research(path=GAP_RESEARCH_FILE):
+    """Eksik envanteri araştırma turlarının kalıcı kayıtları (datasets/bilim/eksik_arastirma.json; science_fulltext çıktısı,
+    NC/ND lisanslı çalışmalarda alıntılar çıkarılmış). Değişmeyen kayıt yeni sürüm üretmez."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return from_citations(doc)
+
+
+def closures_from_research(entries, inv=None, min_level="B2", screen=None):
     """İncelenmiş bilim kayıtları (`doi:…|<eksik>` anahtarlı) → motorun ilerleme kayıtları. Ölçüt: tam metni incelenmiş,
     en az B2 düzeyinde, Türkiye adresli çalışma. Yalnız künyesi olan (B1) kayıt sayılmaz.
     Motor konu uygunluğunu yargılamaz (10 Aralık denemesi: mikotoksin sorgusu ölçüm yöntemi makaleleri getirdi). Bu yüzden
@@ -433,6 +465,8 @@ def closures_from_research(entries, inv=None, min_level="B2"):
     for e in entries:
         gid = str(e.get("key", "")).rsplit("|", 1)[-1]
         p = e.get("payload") or {}
+        if screen is not None and screen.get((gid, str(p.get("doi") or "").lower())) == "uygun_degil":
+            continue  # konu dışı (ön eleme ya da editör): eksiği ilerletmez
         if gid in ids and rank.get(p.get("science_level"), 0) >= rank[min_level]:
             by_gap.setdefault(gid, []).append(e)
     out = []
@@ -441,11 +475,16 @@ def closures_from_research(entries, inv=None, min_level="B2"):
         for e in es:
             levels[e["payload"]["science_level"]] = levels.get(e["payload"]["science_level"], 0) + 1
         status = "devam_ediyor" if base[gid] == "baslanmadi" else base[gid]
+        if screen is not None:
+            kararlar = [screen.get((gid, str(e["payload"].get("doi") or "").lower()), "elenmedi") for e in es]
+            note = " Konu ön elemesi: " + ", ".join(f"{k} {kararlar.count(k)}" for k in sorted(set(kararlar))) + "."
+        else:
+            note = ""
         out.append({"gap_id": gid, "status": status, "evidence_class": "bilimsel_deney", "engine": "science_fulltext",
                     "evidence_level": levels, "revision": len(es),
                     "summary": f"{len(es)} Türkiye adresli açık erişim çalışmanın tam metni incelendi (" +
                                ", ".join(f"{k}: {v}" for k, v in sorted(levels.items())) + "). Konu uygunluğu editör incelemesi "
-                               "bekliyor; eksik açık kalır.",
+                               "bekliyor; eksik açık kalır." + note,
                     "verification": {"result": "otomatik_kontrol_gecti", "method": ENGINE_CHECK, "by": "science_fulltext"},
                     "sources": sorted({s for e in es for s in e.get("sources", [])})})
     return {"closures": out}
@@ -486,8 +525,12 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
-        + from_agtech() + from_feed()
+        + from_agtech() + from_feed() + from_gap_research()
     closures, rejected = from_closures(load("gap-closures.json"))
+    gap_research = from_gap_research()
+    if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)
+        more, more_rejected = from_closures(closures_from_research(gap_research, screen=research_screen()))
+        closures, rejected = closures + more, list(rejected) + list(more_rejected)
     result = store(db_path or p / "research.duckdb", entries + closures, day)
     inv = inventory()
     if inv:
