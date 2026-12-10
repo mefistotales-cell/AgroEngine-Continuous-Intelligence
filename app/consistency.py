@@ -31,6 +31,9 @@ Eşleşen, kalan ve sıçrama satırları `consistency_checks` tablosundadır. E
 dosyasındaysa çalıştırma onu taşır, düşürür ve dosyayı küçültür (CHECKPOINT, VACUUM; DuckDB
 VACUUM dosyayı küçültmezse veritabanı yeniden yazılır).
 
+Hazine köprüsü (Parquet geçişine kadar): `run` sonunda `research.duckdb` 80 MB'ı aşarsa canlı tablolar
+sıkıştırılarak yeniden yazılır (`shrink_if_large`); satır sayıları ve kısıtlar aynı, dosya daha küçükse yer değiştirir.
+
 Editör, inceleme issue'sunda (#170) `doğru` ya da `hatalı` yazarsa karar hazine `decisions` tablosuna
 işlenir. `doğru` kayıt eşleşti sayılır; `hatalı` eşleşti, kaldı ve sıçrama sayılarına girmez, ayrıca
 işaretlenir. Karar yoksa sayılar ve kapsam değişmez. Yetkili yazar, taslak geri bildirimindeki gibi
@@ -629,6 +632,57 @@ def _rewrite_database(path):
     _drop_wal(path)
     _drop_wal(dest)
     os.replace(dest, path)
+
+
+SHRINK_AT = 80_000_000  # bayt; iş akışlarının sınırı 90 MB. Bu eşiği geçen hazine sıkıştırılarak yeniden yazılır.
+
+
+def _fingerprint(path):
+    """Tablo başına satır sayısı ve kısıt listesi: yeniden yazımın içeriği bozmadığını denetlemek için."""
+    import duckdb
+    with duckdb.connect(str(path), read_only=True) as db:
+        tables = sorted(r[0] for r in db.execute("SELECT table_name FROM duckdb_tables()").fetchall())
+        rows = {t: db.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables}
+        cons = sorted(db.execute("SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() "
+                                 "WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE')").fetchall())
+    return rows, cons
+
+
+def shrink_if_large(archive, limit=SHRINK_AT):
+    """Hazine `limit`i aşınca canlı tabloları sıkıştırarak yeni dosyaya yazar (geçici köprü; kalıcı çözüm Parquet).
+
+    Yeni dosya yalnız daha küçükse ve her tablonun satır sayısı ile birincil anahtar/tekillik kısıtları aynıysa
+    eskisinin yerine geçer; aksi hâlde eski dosya olduğu gibi kalır. Hiçbir satır silinmez.
+    """
+    import duckdb
+    path = Path(archive)
+    if not path.exists() or path.stat().st_size <= limit:
+        return None
+    before = path.stat().st_size
+    dest = path.with_name(path.name + ".shrink")
+    for p in (dest, Path(str(dest) + ".wal")):
+        if p.exists():
+            p.unlink()
+    with duckdb.connect(str(path)) as src:
+        src.execute("CHECKPOINT")
+        name = src.execute("SELECT current_database()").fetchone()[0]
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
+            raise RuntimeError("beklenmeyen veritabanı adı")
+        src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
+        src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
+        src.execute("DETACH rebuilt")
+    _drop_wal(path)
+    _drop_wal(dest)
+    after = dest.stat().st_size
+    same = _fingerprint(path) == _fingerprint(dest)
+    if same and after < before:
+        os.replace(dest, path)
+        result = {"before": before, "after": after, "replaced": True}
+    else:
+        dest.unlink()
+        result = {"before": before, "after": after, "replaced": False, "same_content": same}
+    print("ARCHIVE_SHRINK", json.dumps(result))
+    return result
 
 
 def drop_legacy_and_shrink(archive):
@@ -1281,6 +1335,10 @@ def main(argv=None):
         results, s = run(a.archive)
         if a.review:
             Path(a.review).write_text(render_report(results, s), encoding="utf-8")
+        try:  # Parquet geçişine (14 Aralık sonrası) kadar köprü: hazine 90 MB sınırına yaklaşmasın.
+            shrink_if_large(a.archive)
+        except Exception as e:  # sıkıştırma hatası çalışmayı durdurmaz; eski dosya yerinde kalır
+            print(f"::warning::Hazine sıkıştırılamadı: {e}")
         return
     rows, saved = load_saved(a.archive)
     from app.pdf_tables import GitHub
