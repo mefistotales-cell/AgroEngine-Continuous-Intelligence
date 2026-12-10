@@ -1,0 +1,126 @@
+{
+ "hucre": [
+  37.60000000000298,
+  36.799999999987676
+ ],
+ "saha": [
+  37.593333333333334,
+  36.82222222222222
+ ],
+ "sonuc": {
+  "2020": {
+   "saha_eto_vs_agera5_hucre": {
+    "n": 123,
+    "ort_ref": 5.91,
+    "ort_ag": 5.21,
+    "bias": -0.71,
+    "mae": 0.91,
+    "rmse": 1.06,
+    "r": 0.919,
+    "oran_toplam": 0.88
+   },
+   "agera5_hucre_bolu_epan_kp": 0.528,
+   "saha_kp_sezon": 0.6
+  },
+  "2021": {
+   "saha_eto_vs_agera5_hucre": {
+    "n": 123,
+    "ort_ref": 6.03,
+    "ort_ag": 5.03,
+    "bias": -1.0,
+    "mae": 1.08,
+    "rmse": 1.25,
+    "r": 0.947,
+    "oran_toplam": 0.835
+   },
+   "agera5_hucre_bolu_epan_kp": 0.534,
+   "saha_kp_sezon": 0.64
+  },
+  "hepsi": {
+   "saha_eto_vs_agera5_hucre": {
+    "n": 246,
+    "ort_ref": 5.97,
+    "ort_ag": 5.12,
+    "bias": -0.85,
+    "mae": 1.0,
+    "rmse": 1.16,
+    "r": 0.931,
+    "oran_toplam": 0.857
+   },
+   "agera5_hucre_bolu_epan_kp": 0.531,
+   "saha_kp_sezon": 0.619
+  },
+  "il_merkez_hucresi_vs_saha": {
+   "n": 246,
+   "ort_ref": 5.97,
+   "ort_ag": 4.55,
+   "bias": -1.42,
+   "mae": 1.45,
+   "rmse": 1.66,
+   "r": 0.925,
+   "oran_toplam": 0.763
+  },
+  "il_ortalamasi_vs_saha": {
+   "n": 246,
+   "ort_ref": 5.97,
+   "ort_ag": 4.89,
+   "bias": -1.08,
+   "mae": 1.17,
+   "rmse": 1.35,
+   "r": 0.933,
+   "oran_toplam": 0.819
+  },
+  "aylik": {
+   "2020-07": {
+    "gun": 31,
+    "saha_eto": 236.3,
+    "agera5": 208.5,
+    "epan": 384.0
+   },
+   "2020-08": {
+    "gun": 31,
+    "saha_eto": 227.9,
+    "agera5": 194.0,
+    "epan": 380.0
+   },
+   "2020-09": {
+    "gun": 30,
+    "saha_eto": 162.0,
+    "agera5": 141.4,
+    "epan": 272.0
+   },
+   "2020-10": {
+    "gun": 31,
+    "saha_eto": 101.2,
+    "agera5": 96.5,
+    "epan": 177.0
+   },
+   "2021-07": {
+    "gun": 31,
+    "saha_eto": 256.4,
+    "agera5": 214.2,
+    "epan": 386.0
+   },
+   "2021-08": {
+    "gun": 31,
+    "saha_eto": 219.4,
+    "agera5": 184.3,
+    "epan": 345.0
+   },
+   "2021-09": {
+    "gun": 30,
+    "saha_eto": 166.6,
+    "agera5": 132.1,
+    "epan": 263.0
+   },
+   "2021-10": {
+    "gun": 31,
+    "saha_eto": 99.1,
+    "agera5": 88.4,
+    "epan": 165.0
+   }
+  }
+ },
+ "kaynak": "Usta, S. (2024). PeerJ 12:e17685, https://doi.org/10.7717/peerj.17685, Ek 1 ve Ek 2 (CC BY 4.0)",
+ "agera5": "AgERA5 v2 FAO-56 ET₀, sahaya en yakın 0,1° hücre (37,6 K, 36,8 D); il merkezi hücresi ve il ortalaması 2015–2025 il tablosundan"
+}

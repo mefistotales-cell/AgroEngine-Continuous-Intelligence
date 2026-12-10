@@ -344,6 +344,313 @@
         "doi": "10.7717/peerj.11571"
       },
       "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "usta-2024-kahramanmaras-kap-kp",
+      "sources": [
+        "https://doi.org/10.7717/peerj.17685"
+      ],
+      "payload": {
+        "title": "Estimation of reference evapotranspiration using some class-A pan evaporimeter pan coefficient estimation models in Mediterranean–Southeastern Anatolian transitional zone conditions of Turkey",
+        "subjects": [
+          "evapotranspiration",
+          "class A pan"
+        ],
+        "finding": "Kahramanmaraş, Temmuz–Ekim 2020 ve 2021: yazarın kendi A sınıfı kabıyla günlük Epan; altı Kp modeli FAO-56 PM'e karşı sınandı, günlük ETo tahmininde en iyisi Wahed & Snyder (MAE 0,78 mm/gün, MAPE %14,4). Ham veri ek dosyalarda; lisans CC BY 4.0.",
+        "location": "Türkiye, Kahramanmaraş",
+        "design": "saha ölçümü + model karşılaştırması",
+        "year": 2024,
+        "citation": "Usta, S. (2024). PeerJ 12: e17685.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://doi.org/10.7717/peerj.17685",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.7717/peerj.17685"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "tas-2020-et-gauge-a-kabi",
+      "sources": [
+        "https://doi.org/10.30910/turkjans.725846"
+      ],
+      "payload": {
+        "title": "ET Gauge ve A Sınıfı Buharlaşma Kap Ölçümlerinin Karşılaştırılması",
+        "subjects": [
+          "evapotranspiration",
+          "class A pan"
+        ],
+        "finding": "Çanakkale MGM ölçüm alanında 5 ay: ET Gauge ortalaması 4,7 mm/gün, A sınıfı kap 7,2 mm/gün, düzeltilmiş kap 5,0 mm/gün.",
+        "location": "Türkiye, Çanakkale",
+        "design": "saha ölçümü",
+        "year": 2020,
+        "citation": "Taş, İ., Kuzucu, F.C., Becan, S.A. (2020). Türk Tarım ve Doğa Bilimleri Dergisi 7(2): 453–460.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/1067849",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.30910/turkjans.725846"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "cemek-2004-sera-buharlasma-kaplari",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/154014"
+      ],
+      "payload": {
+        "title": "Sera Koşullarında A-Sınıfı Buharlaşma Kabı ve Küçük Buharlaşma Kaplarından Buharlaşan Su Miktarı Arasındaki İlişkiler",
+        "subjects": [
+          "greenhouse",
+          "class A pan"
+        ],
+        "finding": "Sera içinde A sınıfı kap ile küçük kaplar günlük ölçüldü; en yüksek ilişki toprak yüzeyindeki plastik kap ve 100 ml cam kapla; sıcaklık ve nemden kap buharlaşması için r² 0,97 regresyon.",
+        "location": "Türkiye, Samsun (OMÜ)",
+        "design": "sera denemesi",
+        "year": 2004,
+        "citation": "Cemek, B., Apan, M., Kara, T., Taşan, M. (2004). Uludağ Üniversitesi Ziraat Fakültesi Dergisi 18(2): 13-24.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/154014",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "koc-2022-cukurova-buharlasma-modelleri",
+      "sources": [
+        "https://doi.org/10.33462/jotaf.938894"
+      ],
+      "payload": {
+        "title": "Çukurova Yöresi Koşullarında Bazı Buharlaşma Modellerinin Performanslarının Değerlendirilmesi",
+        "subjects": [
+          "class A pan",
+          "evaporation models"
+        ],
+        "finding": "Adana, 30 yıllık iklim verisi ve günlük A sınıfı kap ölçümleri: 10 modelden günlük Epan tahmininde en başarılısı KNF (en düşük mevsimsel RMSE, RE, MBE).",
+        "location": "Türkiye, Adana",
+        "design": "model karşılaştırması",
+        "year": 2022,
+        "citation": "Koç, D.L. (2022). Tekirdağ Ziraat Fakültesi Dergisi 19(1).",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/1774601",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.33462/jotaf.938894"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "koc-2023-adana-kap-eto",
+      "sources": [
+        "https://doi.org/10.36846/CJAFS.2023.98"
+      ],
+      "payload": {
+        "title": "Akdeniz İklimi Koşullarında Buharlaşma Kabına Dayalı Eşitliklerin Kıyas Bitki Su Tüketimini (ETo) Tahmin Etme Performanslarının Karşılaştırılması",
+        "subjects": [
+          "evapotranspiration",
+          "class A pan"
+        ],
+        "finding": "Adana: FAO-56 PM referansına karşı yalnız kap buharlaşması kullanan Snyder eşitliği aylık ve mevsimsel ETo tahmininde en başarılı, FAO-24 Pan ve Ghare'den iyi.",
+        "location": "Türkiye, Adana",
+        "design": "model karşılaştırması",
+        "year": 2023,
+        "citation": "Koç, D.L. (2023). Çukurova Tarım ve Gıda Bilimleri Dergisi 38(1): 57-65.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/3084234",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.36846/CJAFS.2023.98"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "citakoglu-2017-ayb-bolgesellestirme",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/347133"
+      ],
+      "payload": {
+        "title": "L−MOMENTLER YÖNTEMİYLE TÜRKİYE’YE AİT AÇIK YÜZEY BUHARLAŞMA DEĞERLERİNİN BÖLGESELLEŞTİRİLMESİ",
+        "subjects": [
+          "evaporation"
+        ],
+        "finding": "65 MGM istasyonunun 2015'e kadarki açık yüzey buharlaşması; Türkiye homojen değil (H1 = 7,05), 8 homojen bölgeye ayrıldı; Wakeby dağılımıyla 2–1000 yıl tekerrür haritaları.",
+        "location": "Türkiye, 65 istasyon",
+        "design": "istatistiksel analiz",
+        "year": 2017,
+        "citation": "Çıtakoğlu, H., Güney, M. (2017). Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi 6(2): 546-559.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/347133",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "usta-2024-van-epan-modelleri",
+      "sources": [
+        "https://doi.org/10.53433/yyufbed.1445512"
+      ],
+      "payload": {
+        "title": "Yarı Kurak-Kurak İklim Koşullarında Bazı Ampirik Modeller Kullanılarak A Sınıfı Buharlaşma Kabından Gerçekleşen Günlük Buharlaşmanın Tahmin Edilmesi",
+        "subjects": [
+          "class A pan",
+          "evaporation models"
+        ],
+        "finding": "Van, 2012–2020 günlük iklim ve Epan verisi: Linacre, Priestley-Taylor, Kohler-Nordenson modelleri yerel olarak kalibre edildi; en iyi Linacre.",
+        "location": "Türkiye, Van",
+        "design": "model kalibrasyonu",
+        "year": 2024,
+        "citation": "Usta, S. (2024). Yüzüncü Yıl Üniversitesi Fen Bilimleri Enstitüsü Dergisi 29(2): 632-647.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/3765256",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.53433/yyufbed.1445512"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "sezer-2017-samsun-knf-christiansen",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/393184"
+      ],
+      "payload": {
+        "title": "A Sınıfı Buharlaşma Kabından Olan Günlük Buharlaşmanın Kohler-Nordenson-Fox (KNF) ve Christiansen Modelleri ile Tahmini",
+        "subjects": [
+          "class A pan",
+          "evaporation models"
+        ],
+        "finding": "Samsun, 2012 ve 2013 (çok yağışlı yıllar): KNF en iyi; günlük R² 0,48 ve 0,69, aylık 0,93 ve 0,98.",
+        "location": "Türkiye, Samsun",
+        "design": "model karşılaştırması",
+        "year": 2017,
+        "citation": "Sezer, Ç.Ö., Öztekin, T., Kutlu Sezer, E. (2017). Gaziosmanpaşa Bilimsel Araştırma Dergisi 6 (Özel Sayı BSM-2017): 184-196.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/393184",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "sezer-2018-samsun-penman-pt",
+      "sources": [
+        "https://doi.org/10.20289/zfdergi.414100"
+      ],
+      "payload": {
+        "title": "A-Sınıfı Buharlaşma Kabından Olan Buharlaşma Miktarının Penman ve Priestley-Taylor (PT) Modelleri ile Tahmini",
+        "subjects": [
+          "class A pan",
+          "evaporation models"
+        ],
+        "finding": "Samsun, 2012 ve 2013: Penman ve Priestley-Taylor modelleri günlük Epan tahmininde sınandı.",
+        "location": "Türkiye, Samsun",
+        "design": "model karşılaştırması",
+        "year": 2018,
+        "citation": "Sezer, Ç.Ö., Öztekin, T., Kutlu Sezer, E. (2018). Ege Üniversitesi Ziraat Fakültesi Dergisi 55(4): 379-388.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/604799",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.20289/zfdergi.414100"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "aydin-2019-siirt-penman-knf",
+      "sources": [
+        "https://doi.org/10.19159/tutad.617167"
+      ],
+      "payload": {
+        "title": "Yarı Kurak İklim Koşullarında A Sınıfı Kap’tan olan Buharlaşmanın Penman ve Kohler-Nordenson-Fox (KNF) Modelleri ile Tahmini",
+        "subjects": [
+          "class A pan",
+          "evaporation models"
+        ],
+        "finding": "Siirt MGM istasyonu verisiyle Penman ve KNF eşitlikleri ölçülen kap buharlaşmasıyla karşılaştırıldı.",
+        "location": "Türkiye, Siirt",
+        "design": "model karşılaştırması",
+        "year": 2019,
+        "citation": "Aydın, Y. (2019). Türkiye Tarımsal Araştırmalar Dergisi 6(3): 319-327.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/847199",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.19159/tutad.617167"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "hacisalihoglu-2018-uluabat-su-butcesi",
+      "sources": [
+        "https://doi.org/10.21657/topraksu.460717"
+      ],
+      "payload": {
+        "title": "Göllerde Su Bütçesi Hesaplaması: Uluabat Gölü Örneği",
+        "subjects": [
+          "water budget",
+          "lake evaporation"
+        ],
+        "finding": "Uluabat Gölü, Ağustos 2013–Temmuz 2014: beslenim ile boşalım arasındaki mutlak fark 53,2 hm³; kaçak su çekimi ya da yeraltı suyuna besleme işareti.",
+        "location": "Türkiye, Bursa",
+        "design": "su bütçesi",
+        "year": 2018,
+        "citation": "Hacısalihoğlu, S., Karaer, F. (2018). Toprak Su Dergisi 7(2): 21-27.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/536884",
+          "checked": "2026-12-10"
+        },
+        "doi": "10.21657/topraksu.460717"
+      },
+      "origin": "curated"
+    },
+    {
+      "kind": "research",
+      "key": "batur-2009-van-golu-su-butcesi",
+      "sources": [
+        "https://dergipark.org.tr/tr/download/article-file/518393"
+      ],
+      "payload": {
+        "title": "Van Gölü’nün Su Bütçesi ve Göl Su Seviyesinin Alansal Yağış ve Akımlarla İlişkisi",
+        "subjects": [
+          "water budget",
+          "lake evaporation"
+        ],
+        "finding": "Van Gölü seviyesi 1987–1996'da ortalama 2 m yükseldi; su dengesi yöntemine göre neden göle giren su ile göl buharlaşması arasındaki etkileşim.",
+        "location": "Türkiye, Van",
+        "design": "su bütçesi",
+        "year": 2009,
+        "citation": "Batur, E., Kadıoğlu, M., Akın, İ., Özkaya, M., Saban, M., Elkatmış, M.N., İlikçi, A. (2009). Su Kaynakları.",
+        "title_verified": {
+          "method": "pdf",
+          "source": "https://dergipark.org.tr/tr/download/article-file/518393",
+          "checked": "2026-12-10"
+        }
+      },
+      "origin": "curated"
     }
   ]
 }
