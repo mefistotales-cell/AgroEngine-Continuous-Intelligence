@@ -2,7 +2,7 @@
   "note": "AGROVOC (FAO) kavramları ve çok dilli adları. scripts/agrovoc_build.py ile üretilir; elle değiştirilmez. Eşleştirici bu adları elle yazılmış ürün adlarına ekler. Lisans: CC BY 4.0 (FAO).",
   "source": "https://agrovoc.fao.org/browse/rest/v1",
   "license": "CC BY 4.0, FAO AGROVOC",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-10",
   "languages": [
     "tr",
     "en",
@@ -976,6 +976,347 @@
         },
         "it": {
           "pref": "Miele",
+          "alt": []
+        }
+      }
+    },
+    "chickpea": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_9785",
+      "id": "c_9785",
+      "labels": {
+        "tr": {
+          "pref": "nohut",
+          "alt": []
+        },
+        "en": {
+          "pref": "chickpeas",
+          "alt": [
+            "chick peas",
+            "bengal gram"
+          ]
+        },
+        "es": {
+          "pref": "Garbanzo",
+          "alt": []
+        },
+        "pt": {
+          "pref": "grão de bico",
+          "alt": [
+            "gravanço"
+          ]
+        },
+        "fr": {
+          "pref": "pois chiche",
+          "alt": [
+            "pois cornu"
+          ]
+        },
+        "de": {
+          "pref": "Kichererbse",
+          "alt": []
+        },
+        "it": {
+          "pref": "Ceci",
+          "alt": [
+            "Cece Desi (Bengal gram)"
+          ]
+        }
+      }
+    },
+    "lentil": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_12140",
+      "id": "c_12140",
+      "labels": {
+        "tr": {
+          "pref": "mercimek",
+          "alt": []
+        },
+        "en": {
+          "pref": "lentils",
+          "alt": []
+        },
+        "es": {
+          "pref": "Lenteja",
+          "alt": []
+        },
+        "pt": {
+          "pref": "lentilha",
+          "alt": []
+        },
+        "fr": {
+          "pref": "lentille",
+          "alt": []
+        },
+        "de": {
+          "pref": "Linse",
+          "alt": []
+        },
+        "it": {
+          "pref": "Lenticchie",
+          "alt": []
+        }
+      }
+    },
+    "dry_bean": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_04e08adc",
+      "id": "c_04e08adc",
+      "labels": {
+        "tr": {
+          "pref": "kuru fasulye",
+          "alt": []
+        },
+        "en": {
+          "pref": "dry beans",
+          "alt": []
+        },
+        "es": {
+          "pref": "Fríjol seco",
+          "alt": []
+        },
+        "pt": {
+          "pref": null,
+          "alt": []
+        },
+        "fr": {
+          "pref": "haricot sec",
+          "alt": []
+        },
+        "de": {
+          "pref": "Trockenbohnen",
+          "alt": [
+            "Pintobohne"
+          ]
+        },
+        "it": {
+          "pref": "Fagioli secchi",
+          "alt": []
+        }
+      }
+    },
+    "onion": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_12934",
+      "id": "c_12934",
+      "labels": {
+        "tr": {
+          "pref": "soğan (sebze)",
+          "alt": [
+            "kuru soğan",
+            "yazlık soğan"
+          ]
+        },
+        "en": {
+          "pref": "onions",
+          "alt": []
+        },
+        "es": {
+          "pref": "Cebolla",
+          "alt": []
+        },
+        "pt": {
+          "pref": "cebola",
+          "alt": []
+        },
+        "fr": {
+          "pref": "oignon",
+          "alt": []
+        },
+        "de": {
+          "pref": "Speisezwiebel",
+          "alt": [
+            "Silberzwiebel",
+            "Zwiebel"
+          ]
+        },
+        "it": {
+          "pref": "Cipolle",
+          "alt": [
+            "Cipolle bianche"
+          ]
+        }
+      }
+    },
+    "tea": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_7634",
+      "id": "c_7634",
+      "labels": {
+        "tr": {
+          "pref": "çay (içecek)",
+          "alt": []
+        },
+        "en": {
+          "pref": "tea",
+          "alt": []
+        },
+        "es": {
+          "pref": "Té",
+          "alt": []
+        },
+        "pt": {
+          "pref": "chá",
+          "alt": []
+        },
+        "fr": {
+          "pref": "thé",
+          "alt": []
+        },
+        "de": {
+          "pref": "Tee",
+          "alt": []
+        },
+        "it": {
+          "pref": "Tè",
+          "alt": []
+        }
+      }
+    },
+    "hazelnut": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_18248",
+      "id": "c_18248",
+      "labels": {
+        "tr": {
+          "pref": "fındık",
+          "alt": []
+        },
+        "en": {
+          "pref": "hazelnuts",
+          "alt": [
+            "filberts"
+          ]
+        },
+        "es": {
+          "pref": "Avellana",
+          "alt": []
+        },
+        "pt": {
+          "pref": "avelã",
+          "alt": []
+        },
+        "fr": {
+          "pref": "noisette",
+          "alt": []
+        },
+        "de": {
+          "pref": "Haselnuss",
+          "alt": []
+        },
+        "it": {
+          "pref": "Nocciole",
+          "alt": [
+            "Noccioli"
+          ]
+        }
+      }
+    },
+    "apricot": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_545",
+      "id": "c_545",
+      "labels": {
+        "tr": {
+          "pref": "kayısı",
+          "alt": [
+            "zerdali"
+          ]
+        },
+        "en": {
+          "pref": "apricots",
+          "alt": []
+        },
+        "es": {
+          "pref": "Albaricoque",
+          "alt": [
+            "Damasco",
+            "Chabacano",
+            "Albérchigo"
+          ]
+        },
+        "pt": {
+          "pref": "damasco",
+          "alt": []
+        },
+        "fr": {
+          "pref": "abricot",
+          "alt": []
+        },
+        "de": {
+          "pref": "Aprikose",
+          "alt": []
+        },
+        "it": {
+          "pref": "Albicocche",
+          "alt": []
+        }
+      }
+    },
+    "sugar_beet": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_7499",
+      "id": "c_7499",
+      "labels": {
+        "tr": {
+          "pref": "şeker pancarı",
+          "alt": []
+        },
+        "en": {
+          "pref": "sugar beet",
+          "alt": [
+            "sugarbeet"
+          ]
+        },
+        "es": {
+          "pref": "Remolacha azucarera",
+          "alt": []
+        },
+        "pt": {
+          "pref": "beterraba açucareira",
+          "alt": [
+            "beterraba sacarina"
+          ]
+        },
+        "fr": {
+          "pref": "betterave sucrière",
+          "alt": [
+            "betterave industrielle"
+          ]
+        },
+        "de": {
+          "pref": "Zuckerrübe",
+          "alt": []
+        },
+        "it": {
+          "pref": "Barbabietola da zucchero",
+          "alt": []
+        }
+      }
+    },
+    "oats": {
+      "uri": "http://aims.fao.org/aos/agrovoc/c_5287",
+      "id": "c_5287",
+      "labels": {
+        "tr": {
+          "pref": "yulaf",
+          "alt": []
+        },
+        "en": {
+          "pref": "oats",
+          "alt": []
+        },
+        "es": {
+          "pref": "Avena",
+          "alt": []
+        },
+        "pt": {
+          "pref": "aveia",
+          "alt": []
+        },
+        "fr": {
+          "pref": "avoine",
+          "alt": []
+        },
+        "de": {
+          "pref": "Hafer",
+          "alt": []
+        },
+        "it": {
+          "pref": "Avena (prodotto)",
           "alt": []
         }
       }
