@@ -262,12 +262,17 @@ def spei(yagis, et0, en_az=EN_AZ_YIL):
     if param is None:
         return _yetersiz("lojistik dağılım oturmadı", SPEI_KAYNAK)
     xi, alpha, k = param
-    indeks = []
+    indeks, sinir = [], 0
     for d in D:
-        p = min(max(glo_cdf(d, xi, alpha, k), 1e-10), 1 - 1e-10)
+        ham = glo_cdf(d, xi, alpha, k)
+        if ham <= 0.0 or ham >= 1.0:  # değer, oturtulan sınırlı dağılımın dışında: ±6,4'e kırpılıp uydurulmaz
+            indeks.append(None)
+            sinir += 1
+            continue
+        p = min(max(ham, 1e-10), 1 - 1e-10)
         indeks.append(round(_norm_ters(p), 3))
     return {"durum": "hesaplandi", "neden": "", "indeks": indeks, "denge": [round(d, 3) for d in D],
-            "kaynak": SPEI_KAYNAK}
+            "sinir_disi": sinir, "kaynak": SPEI_KAYNAK}
 
 
 def su_dengesi(gunler, taw_mm, kapiler_mm=None):
@@ -348,3 +353,132 @@ def don_gunu(sicaklik, esik=0.0):
         elif float(v) < esik:
             gun += 1
     return {"durum": "hesaplandi", "neden": "", "gun": gun, "eksik": eksik, "esik": esik}
+
+
+# --- İl kuraklık arşivi: SPI ve SPEI (1981–2025) -------------------------------------------------------------------
+# Yağış: CHIRPS il alanı ortalaması (datasets/iklim/chirps_il_aylik.csv.gz, yagis_mm_alan).
+# ET₀: AgERA5 FAO-56 il ortalaması (1981–2014 ve 2015–2025 dosyaları, yontem=il_ortalamasi).
+# İki kaynak farklıdır (CHIRPS uydu+istasyon, AgERA5 yeniden analiz); il alanı ortalamaları aynı il sınırına dayanır.
+# Kalibrasyon: her takvim ayı için seçilen dönemin bütün yılları (eksiksizse); dönem dışı değer üretilmez.
+OLCEKLER = (1, 3, 6, 12)
+
+
+def _oku_gz(yol):
+    import csv
+    import gzip
+    with gzip.open(yol, "rt", encoding="utf-8") as f:
+        yield from csv.DictReader(f)
+
+
+def il_aylik_girdi(kok=None):
+    """→ {plaka: {(yil, ay): (yagis_mm, et0_mm)}} ve {plaka: il adı}. Eksik ay boş (None) kalır."""
+    from pathlib import Path
+    kok = Path(kok or Path(__file__).resolve().parents[1] / "datasets/iklim")
+    p, e, ad = {}, {}, {}
+    for r in _oku_gz(kok / "chirps_il_aylik.csv.gz"):
+        if r["yagis_mm_alan"] != "" and r["eksik_gun_alan"] in ("", "0"):
+            p[(int(r["plaka"]), int(r["yil"]), int(r["ay"]))] = float(r["yagis_mm_alan"])
+    for dosya in ("agera5_et0_1981_2014_il_aylik.csv.gz", "agera5_et0_il_aylik.csv.gz"):
+        for r in _oku_gz(kok / dosya):
+            if r["gosterge"] == "et0_toplam_mm" and r["yontem"] == "il_ortalamasi" and r["deger"] != "":
+                e[(int(r["plaka"]), int(r["yil"]), int(r["ay"]))] = float(r["deger"])
+                ad[int(r["plaka"])] = r["il"]
+    out = {}
+    for (pl, y, m) in set(p) | set(e):
+        out.setdefault(pl, {})[(y, m)] = (p.get((pl, y, m)), e.get((pl, y, m)))
+    return out, ad
+
+
+def _birikimli(seri, olcek):
+    """Aylık dizi → olcek aylık hareketli toplam; pencerede boş varsa boş."""
+    out = []
+    for i in range(len(seri)):
+        pencere = seri[i - olcek + 1:i + 1] if i + 1 >= olcek else None
+        out.append(None if pencere is None or any(v is None for v in pencere) else sum(pencere))
+    return out
+
+
+def uyum_durumu(sonuc, ort_esik=0.25, sd_aralik=(0.8, 1.25)):
+    """Kalibrasyon dizisindeki indekslerin ortalaması ~0 ve standart sapması ~1 olmalı. Değilse dağılım veriye oturmamıştır
+    (ör. kurak mevsimde neredeyse sabit yağış/denge): seri "zayıf" işaretlenir, değer silinmez ya da düzeltilmez."""
+    xs = [v for v in (sonuc.get("indeks") or []) if v is not None]
+    if sonuc.get("durum") != "hesaplandi" or len(xs) < 2:
+        return ""
+    m = sum(xs) / len(xs)
+    sd = (sum((v - m) ** 2 for v in xs) / len(xs)) ** 0.5
+    return "iyi" if abs(m) <= ort_esik and sd_aralik[0] <= sd <= sd_aralik[1] else f"zayıf (ort {m:.2f}, ss {sd:.2f})"
+
+
+def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL):
+    """Bir ilin {(yil, ay): (P, ET₀)} girdisinden SPI ve SPEI satırları. Her ölçek ve takvim ayı ayrı kalibre edilir.
+    Dizide boş değer varsa (o ay ve ölçek) indeks yazılmaz ve neden satıra girer; değer uydurulmaz."""
+    aylar = [(y, m) for y in yillar for m in range(1, 13)]
+    P = [girdi.get(k, (None, None))[0] for k in aylar]
+    E = [girdi.get(k, (None, None))[1] for k in aylar]
+    satirlar = []
+    for olcek in olcekler:
+        Pc, Ec = _birikimli(P, olcek), _birikimli(E, olcek)
+        for ay in range(1, 13):
+            idx = [i for i, (y, m) in enumerate(aylar) if m == ay]
+            # İlk yılın ilk (olcek-1) ayı pencereyi dolduramaz: o yıl dışarıda kalır, kalibrasyon kalan yıllarla yapılır.
+            idx = [i for i in idx if i + 1 >= olcek]
+            p, e = [Pc[i] for i in idx], [Ec[i] for i in idx]
+            s, d = spi(p, en_az), spei(p, e, en_az)
+            uyum = {"spi": uyum_durumu(s), "spei": uyum_durumu(d)}
+            for j, i in enumerate(idx):
+                satirlar.append({"yil": aylar[i][0], "ay": ay, "olcek_ay": olcek,
+                                 "yagis_mm": None if p[j] is None else round(p[j], 1),
+                                 "et0_mm": None if e[j] is None else round(e[j], 1),
+                                 "denge_mm": None if p[j] is None or e[j] is None else round(p[j] - e[j], 1),
+                                 "spi": s["indeks"][j] if s["durum"] == "hesaplandi" else None,
+                                 "spei": d["indeks"][j] if d["durum"] == "hesaplandi" else None,
+                                 "spi_uyum": uyum["spi"], "spei_uyum": uyum["spei"],
+                                 "neden": "; ".join([x["neden"] for x in (s, d) if x["durum"] != "hesaplandi"]
+                                                    + (["SPEI: değer oturtulan lojistik dağılımın sınırı dışında; indeks yazılmadı"]
+                                                       if d["durum"] == "hesaplandi" and d["indeks"][j] is None else []))})
+    return satirlar
+
+
+def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None):
+    """81 il × ay × ölçek SPI/SPEI tablosu (gz CSV) ve manifest. Kaynak dosyaların SHA-256'sı manifestte."""
+    import csv
+    import gzip
+    import hashlib
+    import json
+    from pathlib import Path
+    kok = Path(kok or Path(__file__).resolve().parents[1] / "datasets/iklim")
+    girdi, ad = il_aylik_girdi(kok)
+    yillar = list(yillar)
+    cikti = Path(cikti)
+    sayac = {"satir": 0, "spi": 0, "spei": 0, "bos": 0, "spi_zayif_uyum": 0, "spei_zayif_uyum": 0}
+    alanlar = ["il", "plaka", "yil", "ay", "olcek_ay", "yagis_mm", "et0_mm", "denge_mm", "spi", "spei", "spi_uyum", "spei_uyum", "neden",
+               "kaynak_turu"]
+    with gzip.open(cikti, "wt", encoding="utf-8", newline="", compresslevel=9) as f:
+        w = csv.DictWriter(f, fieldnames=alanlar)
+        w.writeheader()
+        for pl in sorted(girdi):
+            for s in il_kuraklik(girdi[pl], yillar):
+                w.writerow({"il": ad.get(pl, ""), "plaka": pl, **s, "kaynak_turu": "model_yeniden_analiz_turevi"})
+                sayac["satir"] += 1
+                sayac["spi"] += s["spi"] is not None
+                sayac["spei"] += s["spei"] is not None
+                sayac["bos"] += s["spi"] is None or s["spei"] is None
+                sayac["spi_zayif_uyum"] += s["spi_uyum"].startswith("zayıf")
+                sayac["spei_zayif_uyum"] += s["spei_uyum"].startswith("zayıf")
+    sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    kaynaklar = ["chirps_il_aylik.csv.gz", "agera5_et0_1981_2014_il_aylik.csv.gz", "agera5_et0_il_aylik.csv.gz"]
+    manifest = {"cikti": cikti.name, "sha256": sha(cikti), "donem": [yillar[0], yillar[-1]], "iller": len(girdi),
+                "olcekler_ay": list(OLCEKLER), **sayac,
+                "kalibrasyon": "her ölçek ve takvim ayı için dönemin bütün yılları; SPI gama (WMO), SPEI genelleştirilmiş lojistik",
+                "yagis": "CHIRPS v2.0 il alanı ortalaması", "et0": "AgERA5 FAO-56 il ortalaması",
+                "kaynaklar": {k: sha(kok / k) for k in kaynaklar}, "spi_kaynak": SPI_KAYNAK, "spei_kaynak": SPEI_KAYNAK,
+                "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir."}
+    Path(str(cikti).replace(".csv.gz", "_manifest.json")).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    return manifest
+
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    hedef = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz")
+    print(kuraklik_arsivi(hedef))

@@ -335,7 +335,24 @@ def adapt_for(rows, archive=None):
     return adaptability(rows, province_screen(province_matrix()), findings)
 
 
-def evidence_requests(adapt, feasibility=None):
+# Maliyet motorunun kullanım miktarı boşlukları → Türkiye adresli üretim maliyeti ya da girdi-enerji çalışmaları.
+# Bu çalışmaların tabloları dekar/hektar başına gübre, mazot, ilaç, tohum, işçilik ve sulama miktarını verir.
+COST_TERMS = ('"production cost" OR "cost analysis" OR "input use" OR "energy use efficiency" OR "input-output energy" '
+              'OR "energy balance" OR profitability')
+PRODUCT_TERMS = {"maize": ("maize", "corn"), "soy": ("soybean", "soya"), "citrus": ("citrus", "orange", "lemon", "mandarin"),
+                 "dairy": ("dairy", "milk production"), "pepper": ("pepper", "capsicum"), "grape": ("grape", "vineyard"),
+                 "olive": ("olive",), "honey": ("honey", "beekeeping"), "poultry": ("poultry", "broiler", "laying hen")}
+
+
+def economic_gaps():
+    """Maliyet motoru (app.agroengine_hesap) → {ürün: [kullanım miktarı kaynağı olmayan bileşenler]}. Ağsız."""
+    from app import agroengine_hesap as h
+    rep = h.gap_report(h.load())
+    return {p: sorted({c for v in ils.values() for c, g in v["gaps"].items() if any("kullanım miktarı" in x for x in g)})
+            for p, ils in rep.items()}
+
+
+def evidence_requests(adapt, feasibility=None, economic=None):
     """Kanıt talepleri: hazinede incelenmiş çalışması olmayan teknolojiler ve bilimsel kanıtı olmayan fizibilite girdileri
     → Europe PMC sorgusu (science_fulltext.seed). Talep bir arama önerisidir; bulunan makale yine tam metinle incelenir."""
     from app.agtech_discovery import QUERIES
@@ -354,6 +371,13 @@ def evidence_requests(adapt, feasibility=None):
             q += " AND (" + " OR ".join(s if " " in s or s.endswith(("-", "ion")) else s + "*" for s in m["intervention_terms"]) + ")"
         out.append({"gap_id": c["gap_id"], "query": q, "subjects": m["products"],
                     "why": f"{c['name']}: {', '.join(c['without_evidence'])} için bilimsel kanıt yok"})
+    for product, comps in sorted((economic or {}).items()):
+        if not comps:
+            continue
+        term = " OR ".join(PRODUCT_TERMS.get(product, (product,)))
+        out.append({"gap_id": f"maliyet-{product}", "query": f"({term}) AND ({COST_TERMS})", "subjects": [product],
+                    "affiliation": ["Turkey", "Türkiye"], "from_year": 2005,
+                    "why": f"maliyet motoru: {product} için kaynaklı kullanım miktarı yok ({', '.join(comps)})"})
     return {"requests": out, "note": "Arama önerisidir; bulunan künye B1'dir, bulgu tam metin incelemesiyle okunur.",
             "publish_enabled": False}
 
@@ -451,7 +475,8 @@ def write(out, rows, summ, cfg, adapt=None, feasibility=None):
                                                                    ensure_ascii=False, indent=2))
     (p / "teknoloji-turkiye-eksikleri.md").write_text(report_md(rows, summ, cfg, adapt))
     if adapt:
-        (p / "kanit-talepleri.json").write_text(json.dumps(evidence_requests(adapt, feasibility), ensure_ascii=False, indent=2))
+        (p / "kanit-talepleri.json").write_text(json.dumps(evidence_requests(adapt, feasibility, economic_gaps()),
+                                                           ensure_ascii=False, indent=2))
     with (p / "teknoloji-turkiye-eksikleri.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["pilot_id", "teknoloji", "boyut", "durum", "gereken", "kim"])

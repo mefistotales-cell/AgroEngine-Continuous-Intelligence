@@ -84,3 +84,63 @@ def test_don_hava_ve_cim_boslugu():
     assert hava["gun"] == 1 and hava["eksik"] == 1
     cim = don_gunu(None)
     assert cim["durum"] == "kanıt gerekli" and cim["gun"] is None
+
+
+def test_spei_out_of_support_left_empty():
+    from app import iklim_gostergeler as g
+    p = [10.0 + (i % 7) for i in range(30)] + [500.0]  # tek uç değer sınırlı dağılımın dışına düşebilir
+    e = [50.0] * 31
+    r = g.spei(p, e)
+    assert r["durum"] == "hesaplandi"
+    assert all(v is None or -6 < v < 6 for v in r["indeks"])
+    assert r["sinir_disi"] == sum(v is None for v in r["indeks"])
+
+
+def test_birikimli_and_il_kuraklik_counts():
+    from app import iklim_gostergeler as g
+    assert g._birikimli([1, 2, None, 4, 5], 2) == [None, 3, None, None, 9]
+    import random
+    rnd = random.Random(1)
+    girdi = {(y, m): (rnd.gammavariate(2, 20), 60 + rnd.random() * 10) for y in range(1981, 2016) for m in range(1, 13)}
+    rows = g.il_kuraklik(girdi, range(1981, 2016), olcekler=(1, 3))
+    assert len(rows) == 35 * 12 + (35 * 12 - 2)  # 3 aylık ölçekte ilk iki ay pencereyi dolduramaz
+    assert all(r["spi"] is not None for r in rows)
+    assert {r["spi_uyum"] for r in rows} <= {"iyi"} | {r["spi_uyum"] for r in rows if r["spi_uyum"].startswith("zayıf")}
+
+
+def test_il_kuraklik_short_or_gappy_series_not_filled():
+    from app import iklim_gostergeler as g
+    girdi = {(y, m): (30.0 + y % 5 + m, 50.0) for y in range(1981, 2001) for m in range(1, 13)}
+    rows = g.il_kuraklik(girdi, range(1981, 2001), olcekler=(1,))
+    assert all(r["spi"] is None and "en az 30 yıl" in r["neden"] for r in rows)
+    girdi = {(y, m): (30.0 + (y * m) % 17, 50.0 + y % 3) for y in range(1981, 2016) for m in range(1, 13)}
+    girdi[(1990, 5)] = (None, 50.0)
+    rows = g.il_kuraklik(girdi, range(1981, 2016), olcekler=(1,))
+    may = [r for r in rows if r["ay"] == 5]
+    assert all(r["spi"] is None and "boş değer" in r["neden"] for r in may)
+
+
+def test_uyum_durumu():
+    from app import iklim_gostergeler as g
+    assert g.uyum_durumu({"durum": "hesaplandi", "indeks": [-1.0, 1.0, -1.0, 1.0]}) == "iyi"
+    assert g.uyum_durumu({"durum": "hesaplandi", "indeks": [-3.0, 3.0, -3.0, 3.0]}).startswith("zayıf")
+    assert g.uyum_durumu({"durum": "kanıt gerekli"}) == ""
+
+
+def test_kuraklik_arsivi_committed_matches_manifest():
+    import csv
+    import gzip
+    import hashlib
+    import json
+    from pathlib import Path
+    kok = Path(__file__).resolve().parents[1] / "datasets/iklim"
+    m = json.loads((kok / "kuraklik_spi_spei_il_aylik_manifest.json").read_text())
+    f = kok / "kuraklik_spi_spei_il_aylik.csv.gz"
+    assert hashlib.sha256(f.read_bytes()).hexdigest() == m["sha256"]
+    for k, sha in m["kaynaklar"].items():
+        assert hashlib.sha256((kok / k).read_bytes()).hexdigest() == sha
+    assert m["iller"] == 81 and m["donem"] == [1981, 2025] and m["satir"] == 81 * (45 * 12 * 4 - (0 + 2 + 5 + 11))
+    with gzip.open(f, "rt", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["il"] == "Konya" and r["olcek_ay"] == "12" and r["ay"] == "12"]
+    spei = {int(r["yil"]): float(r["spei"]) for r in rows}
+    assert spei[2025] < -1.5 and spei[2008] < -1.5  # bilinen kurak yıllar

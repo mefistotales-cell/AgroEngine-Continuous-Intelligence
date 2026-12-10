@@ -1,0 +1,32 @@
+{
+ "cikti": "kuraklik_spi_spei_il_aylik.csv.gz",
+ "sha256": "475160a08f9eb8a1d6bad46d5fb74586c08fdb4705c7b167d7d581440c3f3a6a",
+ "donem": [
+  1981,
+  2025
+ ],
+ "iller": 81,
+ "olcekler_ay": [
+  1,
+  3,
+  6,
+  12
+ ],
+ "satir": 173502,
+ "spi": 173502,
+ "spei": 173456,
+ "bos": 46,
+ "spi_zayif_uyum": 90,
+ "spei_zayif_uyum": 5040,
+ "kalibrasyon": "her ölçek ve takvim ayı için dönemin bütün yılları; SPI gama (WMO), SPEI genelleştirilmiş lojistik",
+ "yagis": "CHIRPS v2.0 il alanı ortalaması",
+ "et0": "AgERA5 FAO-56 il ortalaması",
+ "kaynaklar": {
+  "chirps_il_aylik.csv.gz": "a6f0eaed802e249a945c58eaafa56cf49db316127ae260c781ddb32180e823ea",
+  "agera5_et0_1981_2014_il_aylik.csv.gz": "5ec00523744c9e45dd926090ffa02a227a3d99ac3642a5aec9e36d6b81412c58",
+  "agera5_et0_il_aylik.csv.gz": "9aed00f1c0e12e0ce57f1f9caadab99ad4f2ac5b5b093b343427a9efa8298c3e"
+ },
+ "spi_kaynak": "https://www.droughtmanagement.info/literature/WMO_standardized_precipitation_index_user_guide_en_2012.pdf",
+ "spei_kaynak": "https://doi.org/10.1175/2009JCLI2909.1",
+ "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir."
+}

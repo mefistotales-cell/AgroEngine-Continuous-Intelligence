@@ -420,3 +420,13 @@ def test_knowledge_merges_seed_before_citations(tmp_path):
     seed = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "seed"}}]}
     cit = {"entries": [{"kind": "research", "key": "k", "payload": {"v": "cit"}}]}
     assert knowledge.merge_science(seed, cit)["entries"][0]["payload"]["v"] == "cit"
+
+
+def test_seed_passes_affiliation_and_year():
+    urls = []
+    get = lambda u: (urls.append(u), _epmc_search_response(1))[1]
+    f.seed([{"gap_id": "maliyet-maize", "query": "(maize)", "affiliation": ["Turkey", "Türkiye"], "from_year": 2005}],
+           get=get, robots=lambda u: b"")
+    import urllib.parse
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[0]).query)["query"][0]
+    assert 'AFF:"Turkey" OR AFF:"Türkiye"' in q and "PUB_YEAR:[2005 TO" in q
