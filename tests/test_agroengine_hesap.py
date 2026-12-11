@@ -462,3 +462,20 @@ def test_rent_from_a_crop_cost_table_applies_only_to_that_crop():
     assert rents and all(p.get("crop") for p in rents)
     assert "kira" not in ah.calculate(DATA, "Hatay", "avocado")["components"]
     assert "kira" in ah.calculate(DATA, "Hatay", "pamuk")["components"]
+
+
+def test_gfe_steps_from_tuik_sdmx_chain_to_index_ratio():
+    """2021→2025 Tarım-GFE adımları TÜİK SDMX (2020=100) gözlemleridir (11 Aralık 2026).
+    Aralık→Aralık zinciri, aynı serinin endeks oranını verir (genel: 854,25/182,51; gübre: 1095,25/338,31;
+    tohum: 817,21/102,73). Endeksleme yine varsayılan olarak kapalıdır."""
+    assert CONV["indexing_enabled"] is False
+    for group, ratio in (("genel", 854.25 / 182.51), ("gübre", 1095.25 / 338.31)):
+        r, why = ah._index_ratio(group, 2021, 2025, CONV)
+        assert abs(r - ratio) / ratio < 1e-3 and group in why
+    r, why = ah._index_ratio("tohum", 2020, 2025, CONV)
+    assert abs(r - 817.21 / 102.73) / (817.21 / 102.73) < 1e-3 and "tohum" in why
+    assert CONV["component_index_group"]["tohum"] == "tohum"
+    # 2026 Aralık yayımlanmadı: adım uydurulmaz
+    assert ah._index_ratio("genel", 2025, 2026, CONV)[0] is None
+    new = [s for s in CONV["index_steps"] if s["source"] == "tuik-sdmx-tarim-gfe-2020"]
+    assert len(new) == 13 and all(s["value_text"] in s["quote"] and "DEGISIM=4" in s["quote"] for s in new)
