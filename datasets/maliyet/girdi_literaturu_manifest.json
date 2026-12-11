@@ -1,0 +1,52 @@
+{
+ "kaynak": {
+  "tur": "ara_dosya",
+  "dosya": "turkiye_tarim_ekonomisi_girdi_literaturu.csv",
+  "bayt": 392954,
+  "sha256": "ff6375d45ab0de5917f0d2bd150c5f34a6c66f53a77251a9dba16c6db1d751d7",
+  "satir": 1167,
+  "kategori": {
+   "enerji_etkinlik": 390,
+   "girdi_kullanimi": 400,
+   "uretim_maliyeti": 377
+  },
+  "koken": "Editörün 11 Aralık 2026'da verdiği dosya; başka bir araçla OpenAlex'ten üç konu sorgusuyla (girdi_kullanimi, uretim_maliyeti, enerji_etkinlik) derlenmiş. Sorgu metinleri ve tarih bilinmiyor."
+ },
+ "uretim": "2026-12-11",
+ "lisans": "OpenAlex üstverisi CC0; tam metinlerin lisansı her yayının kendisine aittir.",
+ "yontem": {
+  "kural": "yalnız başlık, Türkçe küçültme, kelime başına bağlı terim",
+  "terimler": "(?<![\\wçğıöşü])(?:tar[ıi]m|tarla|çiftçi|çiftlik|zirai|ziraat|üretici|mekanizasyon|traktör|hasat|tohum|fide|gübre|pestisit|zirai ilaç|sulama|yem\\b|yemler|yem bitki|organik tarım|kooperatif|tarımsal|hayvanc|sığır|buzağı|inek|manda|koyun|keçi|kuzu|kanatlı|tavuk|broiler|yumurta|arıcılık|bal\\b|bal üretim|süt\\b|süt sığır|sütçü|besi\\b|besicilik|su ürünleri|alabalık|çipura|levrek|sera\\b|seralar|seracılık|örtüaltı|bahçe|meyve|sebze|bağ\\b|bağlar|bağcılık|üzüm|zeytin|fındık|fıstık|ceviz|badem|narenciye|turunçgil|portakal|limon|mandalina|elma\\b|elma üretim|kayısı|kiraz|şeftali|çilek|muz\\b|domates|biber|patates|soğan|hıyar|karpuz|kavun|pamuk|buğday|arpa\\b|arpa üretim|mısır (?:bitki|çeşit|üret|tarım|piyasa|sap|ekim|hasat|yetiş|silaj|tarla)|zea mays|dane mısır|şekerpancar|keten|safran|kahve üretim|piliç|ruminant|küspe|büyükbaş|küçükbaş|kırsal|tkdk|üretimden bağımsız destek|organik (?:üret|ürün|süt|vadi)|arazi kullan|hayvan besle|silajlık|silaj|çeltik|ayçiçeği|soya|kanola|şeker pancar|tütün|çay\\b|çay üretim|nohut|mercimek|fasulye|baklagil|hububat|tahıl|yonca|anason|kimyon|haşhaş|lavanta|gül\\b|yağ gülü|mantar üretim|kekik|aspir|ayva|armut|susam|kivi|nar\\b|nar üretim|incir|erik|vişne|kestane|dut\\b|kabak|patlıcan|ıspanak|marul|havuç|sarımsak|lahana|brokoli|karnabahar|enginar|yulaf|çavdar|tritikale|kenevir|yetiştiricil|agricultur|agro|agri|farm|crop|livestock|dairy|cattle|poultry|broiler|irrigat|fertili[sz]|pesticide|wheat|maize|cotton|hazelnut|olive|greenhouse|orchard|harvest|pepper|saffron|rural|tomato|sugar beet|tobacco|sheep|goat|beekeep|honey)",
+  "dislanan": "(?<![\\wçğıöşü])(?:rüzg[aâ]r çiftli\\w*|seramik|elmas|bahçeşehir|limon\\w*\\s+asid|muz\\w*ik|farmas\\w*|farmakol\\w*)",
+  "tekrar": "küçültülmüş başlık aynıysa atıfı yüksek olan kalır"
+ },
+ "sinirlar": [
+  "Ön elemedir, kanıt değildir: kayıtlar okunmadı, bulgu çıkarılmadı.",
+  "Başlığında tarım terimi olmayan tarım çalışmaları (ör. yalnız ilçe adı ve 'etkinlik' geçen) elenmiş olabilir.",
+  "Türkçe başlıkta 'Mısır' ülke adı da olabilir; yalnız 'mısır üretim' ve 'dane mısır' alınır.",
+  "Kategori ara dosyanınkidir; yeniden sınıflandırılmadı."
+ ],
+ "ozet": {
+  "kayit": 740,
+  "elenen_konu_disi": 413,
+  "elenen_tekrar": 14,
+  "kategori": {
+   "enerji_etkinlik": 47,
+   "girdi_kullanimi": 379,
+   "uretim_maliyeti": 314
+  },
+  "tur": {
+   "article": 296,
+   "book": 17,
+   "book-chapter": 32,
+   "book-review": 1,
+   "conference-paper": 50,
+   "dissertation": 341,
+   "other": 1,
+   "preprint": 1,
+   "review": 1
+  },
+  "acik_erisim": 583,
+  "doi_var": 200
+ }
+}
