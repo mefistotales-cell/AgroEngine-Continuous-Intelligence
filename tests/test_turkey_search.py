@@ -137,7 +137,10 @@ def test_world_query_uses_agrovoc_label_and_english_terms_only():
     assert ts.world_query(GAP, "es", labels) == "tomate robotic harvesting"
     assert ts.world_query(GAP, "en", labels) == "tomato robotic harvesting"
     assert ts.world_query(GAP, "de", labels) is None  # AGROVOC adı yoksa aranmaz
-    assert ts.world_query(dict(GAP, development_title="Farm news of the week"), "en", labels) is None  # terim yok
+    sade = dict(GAP, development_title="Farm news of the week")
+    assert ts.world_query(sade, "en", labels) == "tomato farm"  # İngilizce başlığın kendi kelimeleri (çeviri yok)
+    assert ts.world_query(sade, "es", labels) is None  # İngilizce dışında terim yoksa aranmaz
+    assert ts.world_query(dict(GAP, development_title="GROWING TOGETHER: POTATOES"), "es", labels) is None  # büyük harf kısaltma değil
     gercek = ts._labels()
     assert gercek[("wheat", "de")] == "weizen" and ("wheat", "it") not in gercek  # parantezli ad alınmaz
 
