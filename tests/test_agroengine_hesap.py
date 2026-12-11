@@ -29,7 +29,7 @@ def synthetic():
 
 def test_prices_have_source_date_region_unit_and_quote():
     docs = {d["id"]: d for d in PRICES["documents"]}
-    assert len(PRICES["prices"]) == 60  # 25 + 21 dekar bedeli (10 Aralık) + 14 EPDK motorin (11 Aralık)
+    assert len(PRICES["prices"]) == 470  # 25 + 21 dekar bedeli (10 Aralık) + 14 EPDK motorin + 410 TÜİK il ücreti (11 Aralık)
     for p in PRICES["prices"]:
         d = docs[p["document"]]
         assert d["url"].startswith("https://") and d["publisher"] and d["published"] and d["official"] is False
@@ -45,7 +45,7 @@ def test_known_price_values():
     assert byid["tzob-2021-11:02"]["value"] == 12450
     assert (byid["tzob-2022-01:03"]["value"], byid["tzob-2022-01:04"]["value"]) == (6.68, 11.56)
     assert byid["tzob-2022-01:05"]["value"] == 86 and byid["tzob-2022-01:05"]["unit"] == "kuruş/kWh"
-    wages = {(p["region"], p["year"], p["key"]): p["value"] for p in PRICES["prices"] if p["component"] == "işçilik"}
+    wages = {(p["region"], p["year"], p["key"]): p["value"] for p in PRICES["prices"] if p["document"] == "tuik-ucret-2021-gazette"}
     assert wages[("Adana", 2021, "işçilik:gün_erkek")] == 113 and wages[("Mersin", 2021, "işçilik:gün_kadın")] == 96
     assert wages[("Hatay", 2021, "işçilik:gün_kadın")] == 75
 
@@ -350,14 +350,31 @@ def test_every_result_has_internal_label_formula_sources_and_no_publish():
 
 def test_no_site_publish_or_coverage_module_reads_agroengine_hesap():
     import re
+    # iç analiz modülleri (editör onayı bekler): aşağıda ayrıca denetlenir; sayıma, yayına ve siteye bağlanmaz
+    ic_analiz = ("agroengine_hesap.py", "maliyet_kapsam.py", "arastirma_yurutucu.py")
     offenders = []
     for path in list((ROOT / "app").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
-        if path.name == "agroengine_hesap.py":
+        if path.name in ic_analiz:
             continue
         text = path.read_text(encoding="utf-8")
         if re.search(r"agroengine_hesap", text) and re.search(r"publish|site|coverage|kapsam", text, re.I):
             offenders.append(path.name)
     assert offenders == []
+    kapsam = ROOT / "scripts" / "maliyet_kapsam.py"
+    if kapsam.exists():
+        # kapsam matrisi: çıktısı hiçbir uygulama modülünde ya da iş akışında okunmaz, sayıma girmediğini kendisi yazar
+        for path in list((ROOT / "app").glob("*.py")) + list((ROOT / ".github" / "workflows").glob("*.yml")):
+            t = path.read_text(encoding="utf-8")
+            assert "datasets/maliyet" not in t and "il_urun_maliyet" not in t and "maliyet_kapsam" not in t, path.name
+        src = kapsam.read_text(encoding="utf-8")
+        assert '"counts_toward_province_coverage": ah.COUNTS_TOWARD_PROVINCE_COVERAGE' in src and "publish" not in src
+    yurutucu = ROOT / "app" / "arastirma_yurutucu.py"
+    if yurutucu.exists():
+        # araştırma yürütücüsü: çıktısı iç analizdir; hiçbir iş akışı onu çağırmaz, bayraklar sabit kapalıdır
+        src = yurutucu.read_text(encoding="utf-8")
+        assert '"yayin": False, "site_gorunur": False, "ic_analiz": True' in src and "publish" not in src.lower()
+        for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+            assert "arastirma_yurutucu" not in wf.read_text(encoding="utf-8"), wf.name
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "agroengine_hesap" not in wf.read_text(encoding="utf-8"), wf.name
     # fiyat tazeleme / endeks güncelleme için zamanlanmış iş akışı yok
@@ -375,7 +392,7 @@ def test_missing_components_have_plain_turkish_explanation_and_headline():
     assert all(g.get("explanation") for g in r["gaps"])
     h = ah.calculate(DATA, "Hatay", "pamuk")
     assert h["headline"] == "Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik"
-    assert any(e.startswith("Mazot: 2016 miktarı ile 2021 fiyatının yılı farklı") and "endeksleme kapalı" in e for e in h["explanations"])
+    assert any(e.startswith("Mazot: 2016 miktarı ile 2015, 2017-2021 fiyatının yılı farklı") and "endeksleme kapalı" in e for e in h["explanations"])
     e = ah.calculate(DATA, None, None)
     assert e["headline"] == "Maliyet hesaplanamadı: 7 kalemden 7'si eksik"
     # tam hesap: cümle "hesaplandı"
@@ -389,3 +406,51 @@ def test_partial_total_never_without_headline():
             assert r["headline"].startswith("Tam maliyet hesaplanamadı")
         if not r["complete"]:
             assert r["headline"] and r["explanations"], r["headline"]
+
+
+def _wage_data(regions=("Adana",), period="2021"):
+    data = synthetic()
+    q = entry("q", "işçilik", "40", "saat/da", period=period)
+    q["key"] = "işçilik:saat"
+    data["quantities"].append(q)
+    for n, reg in enumerate(regions):
+        pr = entry(f"w{n}", "işçilik", "160", "TL/gün", period="2021")
+        pr["key"], pr["year"], pr["region"] = "işçilik:gün_erkek", 2021, reg
+        data["prices"].append(pr)
+    return data
+
+
+def test_superseded_price_is_kept_but_not_a_candidate():
+    data = _wage_data(("Adana", "Adana"))
+    data["prices"][1]["value"], data["prices"][1]["value_text"], data["prices"][1]["quote"] = 161.0, "161", "işçilik 161 TL/gün"
+    data["prices"][0]["superseded_by"] = "w1"
+    r = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions=CONV)
+    cands = r["components"]["işçilik"]["lines"][0]["candidates"]
+    assert [c["price_id"] for c in cands] == ["w1"] and r["superseded"] == [{"price_id": "w0", "superseded_by": "w1"}]
+    # hedef geçersizse eski kayıt aday kalır (sessizce kaybolmaz)
+    data["prices"][0]["superseded_by"] = "yok"
+    r2 = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions=CONV)
+    assert len(r2["components"]["işçilik"]["lines"][0]["candidates"]) == 2 and r2["superseded"] == []
+
+
+def test_price_problems_checks_superseded_target():
+    pf = json.loads(json.dumps(PRICES))
+    pf["prices"][0]["superseded_by"] = "yok"
+    assert any("superseded_by" in e for e in ah.price_problems(pf))
+    press = {p["id"]: p for p in PRICES["prices"] if p.get("superseded_by")}
+    assert len(press) == 10 and all(p["document"] == "tuik-ucret-2021-gazette" for p in press.values())
+
+
+def test_other_region_prices_collapse_to_one_reason_and_same_reasons_group():
+    r = ah.calculate(_wage_data(("Mersin", "Hatay", "İzmir")), "Adana", "pamuk", prices=_wage_data(("Mersin", "Hatay", "İzmir"))["prices"], conversions=CONV)
+    reasons = gap(r, "işçilik")
+    assert len(reasons) == 1 and "bölge uyumsuz" in reasons[0] and "3 fiyat başka 3 bölgeye" in reasons[0]
+    data = _wage_data(("Adana", "Adana"), period="belirtilmedi")
+    r2 = ah.calculate(data, "Adana", "pamuk", prices=data["prices"], conversions=CONV)
+    reasons2 = gap(r2, "işçilik")
+    assert len(reasons2) == 1 and reasons2[0].startswith("w0 ve 1 fiyat daha: ") and "dönemi belirsiz" in reasons2[0]
+
+
+def test_year_runs_do_not_hide_gaps():
+    assert ah._year_runs([2015, 2017, 2018, 2019]) == "2015, 2017-2019" and ah._year_runs([2021]) == "2021"
+    assert ah._year_runs([2019, 2020, 2021]) == "2019-2021"

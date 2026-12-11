@@ -370,3 +370,25 @@ def test_groq_shrinks_payload_when_context_too_long(monkeypatch):
     assert len(sizes) == 2 and sizes[1] < sizes[0]
     shrunk = md.shrink(payload, 700)
     assert shrunk["brief"] == payload["brief"] and len(shrunk["evidence"]["sources"][0]["excerpt"]) <= 702
+
+
+def test_groq_rotates_to_next_model_when_request_never_fits(monkeypatch):
+    """11 Aralık: allam-2-7b kısaltmadan sonra da 'reduce the length' verdi; hata model atlatmadığı için Groq bütünüyle
+    düşmüş sayıldı ve 5 taslak 84 saat kuyrukta kaldı. Sığmayan model bu çalışmada atlanır, sıradaki Groq modeli denenir."""
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    monkeypatch.setattr(md, "_groq_list", lambda key: [{"id": "kucuk", "context_window": 4096}, {"id": "buyuk", "context_window": 131072}])
+    monkeypatch.setattr(md, "choose_groq_models", lambda models, preferred=None: ["kucuk", "buyuk"])
+    calls = []
+
+    def fake_post(url, body, headers, timeout=60):
+        calls.append(body["model"])
+        if body["model"] == "kucuk":
+            raise RuntimeError("Model çağrısı başarısız: HTTP 400 Please reduce the length of the messages or completion.")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+    monkeypatch.setattr(md, "_post", fake_post)
+    assert _json.loads(md.groq({"brief": {"facts": ["x"]}}))["draft"] == "D"
+    assert calls[-1] == "buyuk" and "kucuk" in md.EXHAUSTED["groq"]

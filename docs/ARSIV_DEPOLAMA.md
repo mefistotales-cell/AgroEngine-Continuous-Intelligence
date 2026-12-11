@@ -93,6 +93,114 @@ Uygulama sırası (14 Aralık sonrası):
 - Yedekleme ve geri yükleme testi (`backup.yml`) Parquet hazineyle geçer.
 - Pilot ölçümleri (`target_progress`) geçişten önce ve sonra aynı sayıları verir.
 
+## 8. Taşıma doğrulaması ve kayıt üst verisi (V2 §13, 11 Aralık 2026)
+
+İş akışı değişmedi; `hazine_store` hâlâ hiçbir iş akışına bağlı değil (bağlama dondurma sonrasına, ayrı PR).
+
+**Taşıma artık iki aşamalı (`yaz`).**
+1. Değişen tablolar geçici dosyaya yazılır. Her dosya geri okunur ve denetlenir:
+   - satır sayısı ve içerik özeti arşivle aynı mı (veri kaybı);
+   - sütun adları aynı mı;
+   - birincil anahtar ve tekillik kısıtlarında mükerrer satır var mı.
+2. Yeni durumdan geçici bir DuckDB kurulur ve arşivle sorgu sonuçları karşılaştırılır (`sorgu_karsilastir`). Tablo başına karşılaştırılanlar:
+   - satır sayısı;
+   - sütun adları ve veri tipleri;
+   - her anahtarın farklı değer sayısı ve mükerrer satır sayısı;
+   - sütun başına boş değer sayısı;
+   - sayısal sütunlarda toplam, en küçük ve en büyük değer;
+   - içerik özeti.
+3. Bir fark bile varsa işlem durur: geçici dosyalar silinir, hazine ve manifest bayt bayt önceki hâlinde kalır. Fark yoksa dosyalar yerine konur. Yerine koyma sırasında hata olursa eski dosyalar ve manifest geri yüklenir.
+
+Testler dört bozulmayı ayrı ayrı dener: veri kaybı, mükerrer kayıt, sorgu farkı, yerine koyma sırasında disk hatası. Dördünde de hazine bayt bayt eski hâlinde kalıyor. Geri yükleme satırları kaldırılınca test kırılıyor (mutasyonla denendi).
+
+**Gerçek arşivle deneme** (`data` dalı `ad448a7`, 10 Aralık 17:48 UTC; bu makinede ölçüldü):
+
+| Arşiv | Tablo | Satır | İlk yazım (tam doğrulamayla) | Tepe bellek | Değişiklik yokken | `kur` + sorgu karşılaştırması | Fark |
+|---|---|---|---|---|---|---|---|
+| `research.duckdb` 81,0 MB | 25 | 650.510 | 7,5 sn | 554 MB | 0,9 sn | 5,1 sn | 0 |
+| `consistency.duckdb` 37,5 MB | 4 | 326.353 | 3,4 sn | 442 MB | 0,4 sn | 2,2 sn | 0 |
+| `tuik.duckdb` 35,1 MB | 2 | 178.542 | 3,9 sn | 524 MB | 0,5 sn | 2,6 sn | 0 |
+
+Üç arşiv birlikte 153,6 MB → Parquet 12 MB. Tepe bellek 4 GB sunucu sınırının altında.
+
+Bu kopyada `regional_statistics` (533.668 satır) hâlâ `research.duckdb` içinde. MEDAS'ın `tuik.duckdb`'ye taşınması (yukarıdaki bölüm) bu kopyadan sonraki ilk source-intake çalışmasında gerçekleşir.
+
+**Kayıt üst verisi: ölçülen kapsam.** Komut: `python -m app.hazine_store meta research.duckdb consistency.duckdb tuik.duckdb`. Aynı kopya üzerinde ölçüldü.
+
+Okuma kuralları:
+- Eşleme sütun adına göredir. JSON `payload` içindeki alanlar sayılmaz: ayrı sütunda olmayan bilgi sorguda süzülemez.
+- "Kimlik" bir sütun adı aramaz; birincil anahtar ya da tekillik kısıtı ister.
+- "—" o tabloda sütun yok demektir. Yüzde, dolu satır oranıdır.
+- `status` sütunu sekiz tabloda iş durumudur (kuyruk, çalışma, dosya değişimi, sayım), doğrulama sayılmadı.
+- `regional_statistics` ve `consistency_checks` tablolarındaki SHA-256 kaynak **dosyanın** özetidir, kaydın değil.
+- `regional_statistics`'te kaynak adı (`source`) var, kaynak adresi yok; kaynak sütunu bu yüzden "—".
+
+
+| Tablo | Satır | Kimlik | Kaynak | Yayın t. | Dönem | Coğrafya | Ürün/konu | Birim | Lisans | Kanıt | Doğrulama | Belirsizlik | Sürüm | SHA-256 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `research.analysis_queue` | 91 | %100 | — | — | — | — | %100 | — | — | — | — | — | — | — |
+| `research.audit_results` | 20 | %100 | — | — | %100 | — | — | — | — | — | %100 | — | — | — |
+| `research.comparisons` | 118 | %100 | %100 | — | %14 | %14 | %15 | %14 | — | %100 | — | — | — | — |
+| `research.cost_observations` | 2.538 | %100 | — | — | %100 | %100 | %100 | %100 | — | — | %100 | — | %100 | — |
+| `research.cross_verifications` | 703 | %100 | %100 | — | %100 | %100 | %100 | %100 | — | %53 | %100 | %92 | — | — |
+| `research.decisions` | 15 | %100 | %100 | — | — | — | — | — | — | — | %100 | — | — | — |
+| `research.feasibility_studies` | 1 | %100 | %100 | — | %100 | — | — | %100 | — | — | — | — | — | — |
+| `research.indicator_observations` | 2.716 | %100 | — | — | %100 | %100 | %100 | — | — | — | — | — | — | — |
+| `research.indicator_verifications` | 5 | %100 | %100 | — | %100 | %100 | %100 | — | — | — | %100 | — | — | — |
+| `research.intake_sightings` | 5.940 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.intake_versions` | 3.364 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.knowledge_entries` | 4.500 | %100 | %82 | — | — | — | — | — | — | — | — | — | — | — |
+| `research.livestock_identity` | 30.460 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.livestock_records` | 30.460 | %100 | %100 | %96 | %100 | %100 | %100 | %100 | %100 | %100 | %100 | — | — | %100 |
+| `research.livestock_versions` | 30.460 | %100 | — | — | — | — | — | — | — | — | — | — | — | %100 |
+| `research.model_usage` | 920 | %100 | — | — | %100 | — | — | — | — | — | — | — | — | — |
+| `research.open_data_records` | 3.758 | %100 | %100 | — | %100 | %100 | %100 | %100 | — | — | — | — | — | — |
+| `research.regional_statistics` | 533.668 | %100 | — | — | %100 | %100 | %100 | %100 | — | — | — | — | — | %100 |
+| `research.review_queue_listings` | 262 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.run_ledger` | 43 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.server_runs` | 30 | %100 | — | — | — | — | — | — | — | — | — | — | %40 | — |
+| `research.source_files` | 1 | %100 | %100 | — | — | — | — | — | — | — | — | — | — | %100 |
+| `research.source_yield` | 2 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `research.target_progress` | 3 | %100 | — | — | %100 | — | — | — | — | — | — | — | — | — |
+| `research.turkey_candidates` | 432 | %100 | %100 | — | — | — | — | — | — | — | — | — | — | — |
+| `consistency.consistency_checks` | 318.289 | %100 | — | — | %100 | %100 | %100 | %100 | — | — | %100 | — | — | %100 |
+| `consistency.consistency_counts` | 4 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `consistency.consistency_untested_cells` | 8.054 | %100 | — | — | %100 | %100 | %100 | — | — | — | — | — | — | — |
+| `consistency.consistency_untested_reasons` | 6 | %100 | — | — | — | — | — | — | — | — | — | — | — | — |
+| `tuik.tuik_flows` | 43 | %100 | — | — | — | — | — | — | — | — | — | — | — | %100 |
+| `tuik.tuik_observations` | 178.499 | %100 | %100 | — | %100 | — | %100 | %64 | — | — | — | — | — | — |
+
+Satır ağırlıklı (toplam 1.155.405 satır):
+
+| Alan | Dolu satır oranı |
+|---|---|
+| Kimlik | %100,0 |
+| Kaynak | %18,8 |
+| Yayın t, | %2,5 |
+| Dönem | %93,4 |
+| Coğrafya | %77,9 |
+| Ürün/konu | %93,4 |
+| Birim | %86,9 |
+| Lisans | %2,6 |
+| Kanıt | %2,7 |
+| Doğrulama | %30,5 |
+| Belirsizlik | %0,1 |
+| Sürüm | %0,2 |
+| SHA-256 | %79,0 |
+
+**Okuma.**
+- Kimlik her tabloda var.
+- Dönem, ürün/konu, birim, coğrafya ve SHA-256 büyük tablolarda var.
+- Zayıf alanlar:
+  - kaynak adresi %18,8;
+  - doğrulama durumu %30,5;
+  - yayın tarihi, lisans ve kanıt seviyesi %2,5–2,7 (yalnız `livestock_records` taşıyor);
+  - belirsizlik %0,1;
+  - sürüm %0,2.
+- Bu alanlar bilinmeden doldurulmadı; eksik olarak raporlandı.
+
+Kapatma yolu: alanları yeni sütunlar olarak toplayıcılara eklemek gerekiyor. `livestock_records` örnek yapıdır. Bu, şema değişikliği ve iş akışına bağlı yazımdır; tablo başına ayrı PR ile ve dondurma sonrasına bırakıldı. `MEDAS` ve `TÜİK` için kaynak adresi ve lisans akış düzeyinde (`tuik_flows`, `source_files`) bir kez tutulup kayda bağlanabilir. Kayıt başına kopyalamak gerekmez.
+
 ## MEDAS il tablosu `tuik.duckdb`'ye taşındı (10 Aralık 2026)
 
 **Belirti.** 19:42 UTC'deki source-intake çalıştırmasında `persist-memory` adımı "Archive exceeds Git data branch limit" hatasıyla durdu. data dalındaki `research.duckdb` 82,6 MB'tı; birleştirme 90 MB sınırını aştı. Veri kaybı yok: hedef dosya yazılmadı, data dalındaki eski arşiv aynen duruyor.
@@ -129,3 +237,47 @@ Tablolar tek tek kopyalanınca dizinler oluşmadığı için bu yer ölçümde g
 **Bilinen sınır.** Bağımsız yedek (`backup.yml`) yalnız `research.duckdb`'yi paketliyor; MEDAS tablosu artık yedeğe girmiyor. Asıl kaynak depodaki `datasets/official/medas_il.csv.gz`'dir (SHA-256 manifestli) ve her an yeniden kurulabilir. Önceki 8 yedek tabloyu içeriyor. `tuik.duckdb`'nin yedeğe eklenmesi dondurma (14 Aralık 2026 13.50 TSİ) sonrasına bekleyen `backup.yml` değişikliğidir.
 
 **Sıradaki büyüme.** `livestock_*` (~28 MB) hâlâ hazinede. `tuik.duckdb` 63,7 MB olduğu için oraya sığmaz. Kalıcı çözüm Parquet geçişidir (yukarıda).
+
+## Yedek bütünlük profili ve gerçek geri yükleme sınaması (11 Aralık 2026)
+
+`scripts/backup_verify.py` artık yalnız satır saymıyor. Manifestin `profiles` alanında her veritabanının her tablosu için şunlar tutulur:
+- sütun adı ve veri tipi;
+- birincil ve benzersiz anahtarlar ile her birindeki mükerrer sayısı;
+- satır sayısı;
+- içerik parmak izi: satır özetlerinin XOR'u (`bit_xor(hash(satır))`). Satır sırasından bağımsızdır.
+
+Geri yüklenen kopya bunlarla birebir karşılaştırılır. Tip, anahtar ya da parmak izi farkı hatadır. Kaynakta mükerrer anahtar varsa manifest adımı durur; yedek "doğrulanmış" sayılmaz. Eski manifestlerde bu alan yok; onlarda yalnız sayım denetlenir.
+
+**Gerçek arşivle sınama.** data dalı `e60dbeb` (11 Aralık 03.46 UTC, #288 sonrası ilk server-sync). İş akışının adımları bu ortamda aynen uygulandı; iş akışı değişmedi.
+
+| Adım | Sonuç |
+|---|---|
+| Dosyalar | research 50,6 MB, tuik 63,5 MB, consistency 37,5 MB, gaps-registry |
+| Manifest | 32 tablo, 1.155.516 satır, 32 anahtar, mükerrer 0 |
+| Paket | tar.gz → AES-256 (gpg, geçici parola), 28,3 MB; gzip şifreli paketi okuyamıyor |
+| Geri yükleme | sha256 tuttu, çözüldü, açıldı, `verify`: sorun yok |
+| Ters sınama | geri yüklenen `regional_statistics` içinde tek hücre değiştirildi → "içerik parmak izi farklı" |
+| Kaynak tüketimi | manifest 0,8 s, tepe bellek 205 MB; verify 0,8 s, 209 MB |
+
+Veritabanı başına: research 25 tablo, 116.953 satır; tuik 3 tablo, 712.210 satır (`regional_statistics` 533.668); consistency 4 tablo, 326.353 satır.
+
+**Sınır.** Bu sınama bu çalışma ortamında yapıldı; Release'e yükleme yapılmadı. Üretimdeki haftalık yedek hâlâ yalnız `research.duckdb` ve `gaps-registry.json` dosyalarını paketliyor. `tuik.duckdb` ve `consistency.duckdb` için gereken `backup.yml` satırları `docs/PILOT_SUREKLILIK_DOGRULAMA.md` içinde yazılı. Dondurma sonrasında (14 Aralık 2026 13.50 TSİ) uygulanacak. O zamana kadar üç dosyalı yedek **üretimde yok**.
+
+## #288 üretim doğrulaması (11 Aralık 2026)
+
+Taşımanın üretim sonucu deneme değerleriyle karşılaştırıldı. Öncesi: data dalı `766b27e`, 00.47 UTC, taşınmamış. Sonrası: `e60dbeb`, 03.46 UTC, ilk server-sync.
+
+| Ölçüm | Deneme (#288) | Üretim | Kaynak |
+|---|---|---|---|
+| research.duckdb | 82,6 → 47,5 MB | 82,1 → 50,6 MB | data dalı `archive/` |
+| tuik.duckdb | 35,1 → 63,7 MB | 35,1 → 63,5 MB | data dalı `archive/` |
+| `regional_statistics` | 533.668 | 533.668 (tuik), research'te yok | sayım |
+| `consistency.load` | 533.668 | 533.668; önce/sonra özeti aynı | okuyucu çıktısı |
+| `cross_verify.collect` | — | 6.743; önce/sonra aynı (yalnız sıra farklı) | okuyucu çıktısı |
+| `kayit.summarize` | aynı | aynı (yalnız liste sırası farklı) | okuyucu çıktısı |
+| `cause_groups` serisi | aynı | 533.668; aynı | okuyucu çıktısı |
+| `target_progress` il sayısı | aynı | 81; aynı | okuyucu çıktısı |
+| `consistency run` eşleşme | 305.119 | 305.119 (kopya üzerinde; 22 s, tepe 1,36 GB) | `CONSISTENCY` satırı |
+| Mükerrer anahtar | — | 0 (32 tablo) | `backup_verify` profili |
+
+Okuyucu sırası farkının nedeni şu: tablo artık kardeş dosyadan geçici görünümle okunuyor. İçerik aynı. Research'teki 3 MB'lık fark (47,5'e karşı 50,6 MB), denemeden sonra gelen kayıtlardır.
