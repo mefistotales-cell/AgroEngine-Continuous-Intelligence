@@ -160,6 +160,20 @@
    "maliyet_tablosu": false
   },
   {
+   "id": "dsi-faaliyet-2024",
+   "dosya": "dsi_2024_yili_faaliyet_raporu.pdf",
+   "yayinci": "DSİ Genel Müdürlüğü",
+   "tur": "idare faaliyet raporu",
+   "url": "https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/425/DosyaGaleri/594/dsi_2024_yili_faaliyet_raporu.pdf",
+   "url_dogrulandi": true,
+   "bayt": 8745074,
+   "sayfa": 155,
+   "sha256": "fe73b019eecae08bc4f02b6c1fcb724a62acb42c7f30a1670c36101484d2826b",
+   "teslim": "editör elle indirdi (11 Aralık 2026); DSİ robots.txt otomatik erişime kapalı. 2023 raporunun gönderilen kopyası eksikti (1.982.464 bayt, PDF sonu yok, sayfa okunamadı), kaydedilmedi.",
+   "maliyet_tablosu": false,
+   "not": "Dekar başına sulama ücreti yok. Sayfa 6: 2024'te 103.116 ha alan sulamaya açıldı, 14.345 ha sulama yenilendi. Performans göstergesi tablosu: sulamaya açılan alan (DSİ, brüt, kümülatif) yıl sonu 4.913.822 ha (hedef 4.940.706)."
+  },
+  {
    "id": "dsi-faaliyet-2025",
    "dosya": "dsi_2025_yili_idare_faaliyet_raporu.pdf",
    "yayinci": "DSİ Genel Müdürlüğü",
