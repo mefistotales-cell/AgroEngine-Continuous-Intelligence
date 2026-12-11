@@ -1,0 +1,112 @@
+{
+  "note": "TÜİK SDMX aylık çekiminde kimliğiyle istenen veri setleri. 'tablo': editörün 9 tablolu listesindeki sıra (0: listede yok, maliyet motoru için). Kimlikler 11 Aralık 2026 koşusunun kaydından; hayvan sayıları (1), tarım alanları (6), yem bitkileri ve bitkisel üretim (8) ile il bazında üretici fiyatı (9) kimlikleri henüz bulunmadı: bunlar kimlik_sozcukleri ile aranır ve tam liste (dataflows.csv) koşu kaydına yazılır, bulununca buraya eklenir. publish_enabled false.",
+  "checked": "2026-12-11",
+  "publish_enabled": false,
+  "setler": [
+    {
+      "id": "DF_KUMES_HAYVANCILIK_URUN_V1",
+      "tablo": 3,
+      "konu": "kanatlı ürünleri (et, yumurta)",
+      "not": "11 Aralık koşusunda indi (295 KB)"
+    },
+    {
+      "id": "DF_KUMES_HAYVANCILIK_KULUCKAHANE",
+      "tablo": 3,
+      "konu": "kuluçkahane",
+      "not": "11 Aralık koşusunda indi"
+    },
+    {
+      "id": "DF_SUT_URUNLERI_AYLIK_V2",
+      "tablo": 2,
+      "konu": "süt ürünleri, aylık",
+      "not": "11 Aralık koşusunda belirteç süresi dolduğu için inmedi (401)"
+    },
+    {
+      "id": "DF_SUT_URUNLERI_YILLIK_V2",
+      "tablo": 2,
+      "konu": "süt ürünleri, yıllık",
+      "not": "401"
+    },
+    {
+      "id": "DF_ORGANIK_SUT",
+      "tablo": 2,
+      "konu": "organik süt",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2",
+      "tablo": 4,
+      "konu": "tarım ürünleri üretici fiyatları, madde fiyatı",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARIM_URUNLERI_UFE_DEGISIM_V1",
+      "tablo": 4,
+      "konu": "tarım ürünleri ÜFE değişimi",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARIM_URUNLERI_GRUP_MADDE_ENDEKS_TAORBA_V2",
+      "tablo": 4,
+      "konu": "tarım ürünleri ÜFE grup ve madde endeksi",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2",
+      "tablo": 5,
+      "konu": "tarımsal girdi fiyat endeksi",
+      "not": "401; TÜİK bu seride endeks yayımlar, TL/birim fiyat yok"
+    },
+    {
+      "id": "DF_TARIM_MAK_TRAKTOR",
+      "tablo": 7,
+      "konu": "traktör sayıları",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARIM_BICERDOVER_YAS_GRUP",
+      "tablo": 7,
+      "konu": "biçerdöver yaş grupları",
+      "not": "401"
+    },
+    {
+      "id": "DF_TARMSAL_ALET",
+      "tablo": 7,
+      "konu": "tarımsal alet ve makine",
+      "not": "11 Aralık'ta 1.214 baytlık yanıt; içerik doğrulanacak"
+    },
+    {
+      "id": "DF_TARIMSAL_ISLETME_ISGUCU_ORTALAMA_UCRET_V2",
+      "tablo": 0,
+      "konu": "tarımsal işgücü ortalama ücreti (maliyet motoru)",
+      "not": "401"
+    }
+  ],
+  "kimlik_sozcukleri": [
+    "HAYVAN",
+    "BITKISEL",
+    "BITKI",
+    "TARIM",
+    "TARMSAL",
+    "SUT",
+    "KUMES",
+    "YEM",
+    "ARICILIK",
+    "SU_URUN",
+    "ORGANIK",
+    "SULAMA",
+    "TOHUM",
+    "GUBRE"
+  ],
+  "dislanan_sozcukler": [
+    "MOTORLU",
+    "TRAFIK",
+    "TASIT",
+    "HUFE",
+    "KONUT",
+    "UFE_SANAYI",
+    "YIUFE",
+    "YDUFE"
+  ],
+  "kesif_en_cok": 60
+}
