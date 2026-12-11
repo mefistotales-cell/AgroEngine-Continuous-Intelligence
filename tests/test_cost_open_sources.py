@@ -45,7 +45,8 @@ def test_every_value_is_interim_and_unofficial():
 
 def test_press_reports_are_tagged():
     press = [d for d in DATA["documents"] if d["press_report"]]
-    assert {d["id"] for d in press} == {"adana-bht-2026-bugday", "adana-dunya-2025-bugday", "adana-agrotv-2025-misir", "odatv-2025-amik", "gazetevatan-2025-pamuk"}
+    assert {d["id"] for d in press} == {"adana-bht-2026-bugday", "adana-dunya-2025-bugday", "adana-agrotv-2025-misir", "odatv-2025-amik", "gazetevatan-2025-pamuk",
+                                    "agronews-2026-gemlik-zeytin", "tarimtr-2026-akcakoca-findik", "agronews-2026-karacabey-domates", "bigpara-2026-haliliye-pamuk"}
     assert all(d["label"] == "resmî değil" for d in press)
 
 
@@ -97,9 +98,9 @@ def test_bad_value_text_is_caught():
 
 def test_known_counts():
     s = cos.summary(DATA)
-    assert s["total"] == 157 and s["documents"] == 12
-    assert s["by_province"] == {"Adana": 41, "Hatay": 23, "Mersin": 16, "Yozgat": 70, "Türkiye": 2, "Artvin": 5}
-    assert s["by_crop"]["pamuk"] == 44 and s["by_crop"]["limon"] == 16 and s["by_crop"]["mısır"] == 17 and s["by_crop"]["buğday"] == 15
+    assert s["total"] == 173 and s["documents"] == 17
+    assert s["by_province"] == {"Adana": 41, "Hatay": 23, "Mersin": 16, "Yozgat": 70, "Türkiye": 2, "Artvin": 5, "Bursa": 11, "Düzce": 2, "Konya": 1, "Şanlıurfa": 2}
+    assert s["by_crop"]["pamuk"] == 46 and s["by_crop"]["limon"] == 16 and s["by_crop"]["mısır"] == 17 and s["by_crop"]["buğday"] == 15
     assert s["documents_without_cost_values"] == 21
 
 
@@ -134,3 +135,17 @@ def test_multi_year_amortization_kept_separate_and_paper_contradiction_recorded(
     assert vals["dergipark-5431391-butko#004"]["value"] == 28.64
     assert any("18,62" in q and "28,64" in q for q in DATA["open_questions"])
     assert any("36.77" in q and "39.23" in q for q in DATA["open_questions"])
+
+
+def test_gemlik_items_sum_and_press_values_are_labelled():
+    """Gemlik çizelgesinin 7 kalemi ara toplamı verir; basın aktarımları 'resmî değil' (11 Aralık 2026)."""
+    m = cos._by(DATA["values"], "agronews-2026-gemlik-zeytin")
+    assert len(m) == 10 and abs(sum(v["value"] for k, v in m.items() if k not in ("subtotal", "total_cost", "unit_cost")) - m["subtotal"]["value"]) < 0.01
+    bad = json.loads(json.dumps(DATA))
+    for v in bad["values"]:
+        if v["id"] == "agronews-2026-gemlik-zeytin#001":
+            v["value"], v["value_text"], v["quote"] = 5600.0, "5 bin 600 TL", "Toprak işleme için 5 bin 600 TL"
+    assert "agronews-2026-gemlik-zeytin#008" in {x[0] for x in cos.sum_mismatches(bad)}
+    docs = {d["id"]: d for d in DATA["documents"]}
+    for i in ("agronews-2026-gemlik-zeytin", "tarimtr-2026-akcakoca-findik", "agronews-2026-karacabey-domates", "bigpara-2026-haliliye-pamuk"):
+        assert docs[i]["press_report"] and docs[i]["label"] == "resmî değil"

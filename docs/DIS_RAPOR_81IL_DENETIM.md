@@ -29,10 +29,31 @@ Raporun cümleleri ve rakamları hiçbir yere kopyalanmadı.
 
 - "17 / 81" göstergesi ürün sayısını il sayısıyla karşılaştırıyor. Tabloda 20 satır var.
 - Ürün tablosundaki "Doğrulandı" etiketleri belgeye bakılarak verilmemiş: asma yaprağı belgesi kendi içinde çelişiyor.
-- Basın aktarımı değerlerin çoğu (Gemlik, Akçakoca, Karacabey, Lalapaşa, UKON, USK/TÜSEDAD, TAB vb.) bu oturumda okunamadı.
-  Bu yüzden **doğrulanmadı**; dosyaya girmedi. Bu sitelere erişim izni verilirse aynı yöntemle okunabilir.
+- Basın kaynakları ilk turda okunamadı. Editörün izniyle 20 site ağ ortamına eklendi ve ikinci tur yapıldı (aşağıda).
 - 367 TL/da (2026) ve 442 TL/da (2027) destek katsayısı Resmî Gazete'den zaten `config/tarimsal_destekler.json` içinde. Bu değer gelirdir, maliyet değildir.
-- %32,36 Tarım-GFE değeri TÜİK portalı engelli olduğu için doğrulanamadı.
+- %32,36 Tarım-GFE yıllık değişimi (Eylül 2026) **doğru**: üretimdeki TÜİK akışı `DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2` (genel, yıllık) 2026-09 için 32,36 veriyor.
+
+## İkinci tur: basın ve kurum kaynakları (editör izniyle, 11 Aralık 2026)
+
+20 siteden 16 belge okundu. Okunamayanlar:
+- 3 il tarım müdürlüğü PDF'i (Bilecik, Tekirdağ, Ardahan): TLS el sıkışması zaman aşımı. Bakanlık sitelerinde bilinen sorun.
+- TBMM KİT tutanağı: izin verilmeyen başka bir siteye yönlendiriyor; izlenmedi.
+- Ekonomim ve Mersin Hakimiyet: site 403 ile reddetti; aşılmaya çalışılmadı.
+- BirGün (etiket sayfası, tek haber değil) ve Lexpera (ücretli hukuk veri tabanı) bilerek eklenmedi.
+
+| Kalem | Raporun dediği | Belgenin dediği | Ne yapıldı |
+|---|---|---|---|
+| Gemlik yağlık zeytin (AgroNews, 2026-10-29) | 44.132 TL/da; 31.600 doğrudan; 58,14 TL/kg | Aynı. 7 kalemin toplamı 31.600 ediyor | 10 değer eklendi; ara toplam testle denetleniyor |
+| Akçakoca fındık (TarımTR, 2026-08-28) | 36.410 TL/da; **242,35–242,73** TL/kg | 36 bin 410 TL/da; **yalnız 242,73**. 242,35 belgede yok | 2 değer eklendi. Raporun aralığı kaynaksız |
+| Karacabey salçalık domates (AgroNews, 2026-08-19) | ~50.000 TL/da; "~5 TL/kg + 1,35 hasat" | "yaklaşık 50 bin TL", yılın ilk aylarında. Hasat ~1 TL/kg, nakliye 30–40 kuruş. 5 TL üretim maliyeti değil, fiyat | 1 değer eklendi. Raporun kg ifadesi yanlış |
+| Konya şeker pancarı (TBMM soru önergesi, 2026-10-14) | 23.000 TL/da; sulama %28, gübre %20, kira %15 | Aynı; ayrıca akaryakıt %12. "Örnek maliyet çalışması" | 1 değer eklendi (tek örnek işletme) |
+| Orta Anadolu pancar (GıdaTarım) | 18–19 bin TL/da | Bir **varsayım** olarak yazılmış ("varsayımı ile yapılan hesaplama") | Alınmadı |
+| Şanlıurfa pamuk (Bigpara, 2026-10-30) | ~40 TL/kg; 2025'te 30 | Aynı (oda başkanının sözlü beyanı) | 2 değer eklendi |
+| Mersin limon (Milliyet) | 21 TL/kg ara maliyet | Bahçe sonrası toplama, nakliye ve işlem toplamı | Alınmadı: üretim maliyeti değil |
+| Çiğ süt (Gıda Bülteni, 2026-12-06) | USK 23,18, TÜSEDAD 29,34 (Eylül), 29,92 (Ekim) | Aynı. Haber ayrıca 5,62 TL/L fark da yazıyor (TÜSEDAD Ekim ile USK tavsiye fiyatı) | 23 ürün dışı; açık soruya yazıldı |
+| UKON dana karkas (PDF) | 601,30–641,40 TL/kg, **6 ölçek**, "Doğrulandı" | Aralık aynı, ama **5 ölçek**. Şubat 2026 fiyatlarıyla Ekim 2026 için **öngörü** ("gerçekleşmesi beklenmektedir") | 23 ürün dışı; açık soru. Raporun "Doğrulandı" etiketi yanıltıcı |
+| Anamur muz, Buharkent incir, TAB bal | ~42, ~130 (2025: 103), 325 TL/kg | Aynı (beyanlar) | 23 ürün dışı; açık soru |
+| Mersin TAMSİS toplantısı, Güney Gazetesi | TAMSİS sonucu açıklanmadı | Toplantı ve açıklama çağrısı var; maliyet değeri yok | Değer yok |
 
 # Dış belge denetimi: "Türkiye Bitkisel Üretim Envanteri ve Yetişme Koşulları" PDF (11 Aralık 2026)
 
@@ -62,3 +83,16 @@ karşılaştırıldı (`regional_statistics`, data dalı `c29ae13`). İklim ve t
 2. tahmin kullanılmış. Şeker pancarı değişim oranı da yanlış. Kapaktaki "Kurum: TÜİK & T.C. Tarım ve Orman
 Bakanlığı" ifadesi yanıltıcı. Bu belge yayına ya da bilgi hazinesine kaynak olarak girmemelidir; motor zaten
 TÜİK'in kendi il verisini kullanıyor.
+
+# Editörün yüklediği CSV: "tuik_tarim_gfe_gubre_2020_2026.csv" (11 Aralık 2026)
+
+12 sütun ve 73 ay (Ocak 2020 – Ocak 2026) içeren CSV, üretimdeki TÜİK akışıyla
+(`DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2`) karşılaştırıldı. Eşleşen seriler:
+- genel: kod `2`
+- gübre ve toprak geliştiriciler: `20_3`
+- düz gübreler: `20_3_1`
+- bileşik gübreler: `20_3_2`
+- endeks: DEGISIM `1`; aylık değişim: `2`; yıllık değişim: `4`
+
+**873 değerin hepsi aynı; fark 0.** CSV yeni bilgi getirmiyor: motor bu akışı zaten çekiyor ve veri Eylül 2026'ya kadar
+gidiyor. Bu yüzden CSV depoya eklenmedi. Gübre endeksinin yıllık değişimi Eylül 2026'da %31,90.
