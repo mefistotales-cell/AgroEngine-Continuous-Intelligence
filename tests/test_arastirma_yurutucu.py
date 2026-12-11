@@ -1,0 +1,106 @@
+"""Araştırma yürütücüsü (V2 §15): 13 adım, motor ve adım yalıtımı, görev günlüğü, eksik veriyle tam hesap yok."""
+import json
+from datetime import datetime, timezone
+
+import pytest
+
+pytest.importorskip("duckdb")
+from app import arastirma_yurutucu as ay  # noqa: E402
+
+SORU = {"id": "deneme-misir", "soru": "Adana ve Mersin'de mısır maliyeti nasıl azaltılır?", "urunler": ["maize"],
+        "iller": ["Adana", "Mersin"], "motorlar": ["iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim",
+                                                    "teknoloji"],
+        "alternatifler": [{"ad": "damla sulama", "anahtar_kelimeler": ["drip"]}]}
+SIMDI = datetime(2026, 12, 11, 6, 0, tzinfo=timezone.utc)
+
+
+def test_real_data_run_has_13_logged_steps_and_no_full_calculation_without_data(tmp_path):
+    k = ay.arastir(SORU, simdi=SIMDI)
+    assert [a["no"] for a in k["adimlar"]] == list(range(1, 14))
+    assert {a["adim"]: a["durum"] for a in k["adimlar"] if a["adim"] != "hazine"} == \
+        {a: "tamam" for a in ay.ADIMLAR if a != "hazine"}
+    assert k["gorev_id"].startswith("deneme-misir-20261211T060000Z-") and k["sure_ms"] >= 0
+    assert all("sure_ms" in a and "motorlar" in a and "kaynaklar" in a for a in k["adimlar"])
+    assert set(k["motor_gunlugu"]) == set(SORU["motorlar"])
+    assert k["yayin"] is False and k["site_gorunur"] is False and k["ic_analiz"] is True
+    ek = k["sonuc"]["ekonomi"]["sonuclar"]
+    assert not ek["Adana/maize"]["hesaplandi"] and ek["Adana/maize"]["neden"]  # maliyet tam değil → marj yok
+    ik = k["sonuc"]["motorlar"]["iklim"]["bulgu"]
+    assert ik["Adana"]["yontem"] == "tek_hucre_il_agirlik_merkezi" and ik["Adana"]["chirps_tarim_yagis_normali_mm"]
+    assert "temsil_uyarisi" in ik["Adana"]  # tek hücre yağışı tarım alanından %30'dan fazla sapıyor
+    assert all("okunmadı" in (x["bulgu"] or "") for x in k["sonuc"]["motorlar"]["bilim"]["bulgu"]["kayitlar"])
+    assert k["sonuc"]["bilim"]["sonuc"].startswith("kanıt değerlendirmesi yapılamaz")
+    assert k["sonuc"]["alternatif"]["alternatifler"][0]["karsilastirma"].startswith("yapılmadı")
+    assert k["sonuc"]["hafiza"]["yazildi"] is False
+    assert k["sonuc"]["hazine"]["taranmadi"]
+    out = ay.yaz(k, tmp_path / "o")
+    assert {p.name for p in out.iterdir()} == {"kayit.json", "rapor.md", "yagis.svg", "hafiza_adaylari.json"}
+    md = (out / "rapor.md").read_text(encoding="utf-8")
+    assert "| 11 | Rapor ve grafik | bu belge |" in md and "tek hücredir" in md and "sha256" in md
+
+
+def test_failing_engine_does_not_stop_others_or_dependent_steps():
+    def bozuk(es, data):
+        raise RuntimeError("bağlantı koptu")
+    motor = dict(ay.MOTOR, toprak=bozuk)
+    k = ay.arastir(SORU, motor=motor, simdi=SIMDI)
+    g = {a["adim"]: a for a in k["adimlar"]}
+    assert g["motorlar"]["durum"] == "kismi" and "toprak" in g["motorlar"]["hata"]
+    assert k["motor_gunlugu"]["toprak"]["durum"] == "basarisiz" and k["motor_gunlugu"]["iklim"]["durum"] == "tamam"
+    assert all(g[a]["durum"] == "tamam" for a in ("eksikler", "kaynaklar", "ekonomi", "belirsizlik", "hafiza"))
+    assert any(e["neden"].startswith("motor çalışmadı: RuntimeError") for e in k["sonuc"]["eksikler"]["eksikler"])
+    assert k["sonuc"]["belirsizlik"]["calismayan_motorlar"] == ["toprak"]
+
+
+def test_invalid_question_fails_first_step_and_skips_dependents_with_log():
+    k = ay.arastir(dict(SORU, urunler=["ejderha meyvesi"]), simdi=SIMDI)
+    g = {a["adim"]: a for a in k["adimlar"]}
+    assert g["cerceve"]["durum"] == "basarisiz" and "katalogda olmayan ürün" in g["cerceve"]["hata"]
+    assert g["eslestir"]["durum"] == "atlandi" and g["motorlar"]["durum"] == "atlandi"
+    assert g["belirsizlik"]["durum"] == "tamam"  # ön koşulsuz adım yine çalışır
+
+
+def test_economics_computed_only_with_full_cost_yield_and_kg_price():
+    def ekonomi(es, data):
+        return {"bulgu": {"Adana": {"maize": {"tam": True, "toplam_aralik": [9000.0, 10000.0], "baslik": "tam"}}},
+                "eksik": [], "kaynaklar": [], "uyari": []}
+
+    def uretim(es, data):
+        return {"bulgu": {"Adana": {"maize": {"son_yil": 2025, "uretim_ton": 1, "verim": [("Mısır", "1200", "Kg/Dekar")]}}},
+                "eksik": [], "kaynaklar": [], "uyari": []}
+
+    def pazar(es, data):
+        f = {"islem": "islem_var", "para": "TL", "birim": "TL/kg", "en_az": 10.0, "en_cok": 11.0, "url": "https://x",
+             "tarih": "2026-12-09"}
+        return {"bulgu": {"Adana": {"maize": {"fiyatlar": [f]}}}, "eksik": [], "kaynaklar": [], "uyari": []}
+    soru = dict(SORU, iller=["Adana"], motorlar=["ekonomi", "uretim", "pazar"])
+    k = ay.arastir(soru, motor=dict(ay.MOTOR, ekonomi=ekonomi, uretim=uretim, pazar=pazar), simdi=SIMDI)
+    r = k["sonuc"]["ekonomi"]["sonuclar"]["Adana/maize"]
+    assert r["hesaplandi"] and r["gelir_tl_da"] == [12000.0, 13200.0]
+    assert r["brut_marj_tl_da"] == [2000.0, 4200.0] and r["basabas_fiyat_tl_kg"] == [7.5, 8.3333]
+    assert r["duyarlilik_verim_eksi10_brut_marj"] == [800.0, 2880.0]
+    # fiyat birimi kanıtlanmamışsa hesap yok
+    def pazar2(es, data):
+        d = pazar(es, data)
+        d["bulgu"]["Adana"]["maize"]["fiyatlar"][0]["birim"] = "kanit_gerekli"
+        return d
+    k2 = ay.arastir(soru, motor=dict(ay.MOTOR, ekonomi=ekonomi, uretim=uretim, pazar=pazar2), simdi=SIMDI)
+    assert k2["sonuc"]["ekonomi"]["sonuclar"]["Adana/maize"]["hesaplandi"] is False
+
+
+def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
+    import duckdb
+    db = tmp_path / "research.duckdb"
+    with duckdb.connect(str(db)) as c:
+        c.execute("CREATE TABLE regional_statistics (product VARCHAR, province VARCHAR)")
+        c.execute("INSERT INTO regional_statistics VALUES ('maize','Adana'), ('maize','Konya'), ('wheat','Adana')")
+    k = ay.arastir(dict(SORU, motorlar=["bilim"]), hazine=[db], simdi=SIMDI)
+    assert k["sonuc"]["hazine"]["sayimlar"] == {"research.regional_statistics": {"urun": 2, "urun_ve_il": 1}}
+    g = ay.grafa_isle(str(tmp_path / "orch.sqlite"), "r1", k)
+    # bulgu metni okunmamış kayıtlar kanıt değerlendirmesi sayılmaz: evidence "blocked", sonrası işlenmez
+    assert g["islenen"] == [("coverage", "done"), ("source_discovery", "done"), ("research", "done"), ("evidence", "blocked")]
+    from app import master_orchestrator as master
+    st = master.report(str(tmp_path / "orch.sqlite"), "r1")["states"]
+    assert st["evidence"] == "blocked" and st["publication"] == "pending"
+    g2 = ay.grafa_isle(str(tmp_path / "orch2.sqlite"), "r2", ay.arastir(dict(SORU, motorlar=["bilim"]), simdi=SIMDI))
+    assert g2["islenen"][1] == ("source_discovery", "blocked") and g2["islenmeyen"] == ["research", "evidence"]
