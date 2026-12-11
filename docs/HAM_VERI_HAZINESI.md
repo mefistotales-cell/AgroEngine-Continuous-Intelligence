@@ -20,7 +20,7 @@ Bildirilen listeye göre eksik sürümler (resmî sayfayla karşılaştırma):
 
 ### Resmî dosya envanteri (USDA sunucusundan indirildi, 11 Aralık 2026)
 156 ZIP indirildi, SHA-256 hesaplandı, `unzip -t` ile bütünlük sınandı (içerik açılmadı, dönüştürülmedi), bayt sayısı sunucunun Content-Length değeriyle karşılaştırıldı, sonra yerel kopya silindi. Sonuç: 156/156 doğrulandı, 14 062 236 943 bayt, aynı SHA-256'ya sahip mükerrer dosya yok.
-Depolama: Release `veri-usda-fdc` editör tarafından oluşturulacak (bu oturum Release oluşturamıyor, HTTP 403). Yüklenen her ek bu tablodaki SHA-256 ile karşılaştırılır; eşleşmeyen ek kabul edilmez.
+Depolama: editörün açtığı Release "USDA FoodData Central" (11 Aralık 2026 taslak, id 478404625; yayımlanırken etiket `veri-usda-fdc` verilecek). Bu oturum Release oluşturamıyor (HTTP 403); ekler editör tarafından yüklenir. Yüklenen her ek bu tablodaki SHA-256 ile karşılaştırılır; eşleşmeyen ek kabul edilmez.
 Kaynak URL: https://fdc.nal.usda.gov/fdc-datasets/<dosya adı> (2019-04-02 adlarındaki boşluk `%20`). Sürüm/tarih: dosya adındaki tarih; Last-Modified sunucu başlığı.
 
 | Dosya | Bayt | Last-Modified | SHA-256 | Lisans | Depolama | Durum |
@@ -83,7 +83,7 @@ Kaynak URL: https://fdc.nal.usda.gov/fdc-datasets/<dosya adı> (2019-04-02 adlar
 | FoodData_Central_csv_2025-04-24.zip | 474868261 | Wed, 14 May 2025 21:07:23 GMT | `6c7e2515216d3d3619d3e2c80347bcc8e0f2824b37b250f9176714b1f624e07e` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
 | FoodData_Central_csv_2025-12-18.zip | 479696889 | Wed, 21 Jan 2026 22:37:16 GMT | `f74205131d09d23a12856f5dd3cf8e163ca429114725e6d3df17c893206da7c4` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
 | FoodData_Central_csv_2026-04-30.zip | 481517495 | Wed, 19 Aug 2026 20:12:46 GMT | `c33d91e5c44ddbcd71ed6038714fb648b26089b3f91fabfa3be63d96d5763a01` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
-| FoodData_Central_csv_2026-10-29.zip | 484700676 | Wed, 28 Oct 2026 18:48:19 GMT | `23747de62bb5ad1bce2365c96397a152419accbb3044b1db02954e96eea316c1` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
+| FoodData_Central_csv_2026-10-29.zip | 484700676 | Wed, 28 Oct 2026 18:48:19 GMT | `23747de62bb5ad1bce2365c96397a152419accbb3044b1db02954e96eea316c1` | CC0 1.0 | Release taslağı "USDA FoodData Central" (id 478404625, etiket bekliyor) | yüklendi, SHA-256 eşleşti |
 | FoodData_Central_foundation_food_csv_ 2019-04-02.zip | 1477173 | Thu, 04 Nov 2021 14:29:00 GMT | `8cdd1ba36d756efcacd57863aa27ab88757ad701e9d1f067e7d137e876cb6955` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
 | FoodData_Central_foundation_food_csv_2019-12-17.zip | 1858767 | Thu, 04 Nov 2021 14:29:00 GMT | `3fd5bc83f75092c8debad6525a489df4d4f4bfd70708ddd89c4e7c253a22b980` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
 | FoodData_Central_foundation_food_csv_2020-04-29.zip | 2382644 | Thu, 04 Nov 2021 14:29:00 GMT | `c4791bc4e3e693b8228f8f223a54a38a4060f159f2ccfb66ce885127f1de234b` | CC0 1.0 | veri-usda-fdc (bekliyor) | doğrulandı |
