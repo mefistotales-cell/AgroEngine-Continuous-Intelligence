@@ -6,6 +6,7 @@ satırı reddeder, düzeltmez. DuckDB yalnız `olustur` ve `yukle` için gerekir
 import json
 from pathlib import Path
 
+V2_KATMAN = "Veri temizleme ve doğrulama"  # motor envanteri (V2 §12) katmanı
 AYAR = Path(__file__).resolve().parents[1] / "config" / "staging_tablolari.json"
 TOLERANS = 0.01  # %1: kaynak tablolardaki yuvarlama
 
