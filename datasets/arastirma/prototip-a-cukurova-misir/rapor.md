@@ -1,19 +1,19 @@
 # Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?
 
-Görev: `prototip-a-cukurova-misir-20261211T054824Z-b9b53044` · iç analiz, yayın yok · 2026-12-11T05:48:24Z
+Görev: `prototip-a-cukurova-misir-20261211T083804Z-b9b53044` · iç analiz, yayın yok · 2026-12-11T08:38:04Z
 
 ## Adımlar
 
 | # | Adım | Durum | Süre | Not |
 |---|---|---|---|---|
-| 1 | Sorunun çerçevesi | tamam | 1 ms |  |
-| 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 1354 ms |  |
+| 1 | Sorunun çerçevesi | tamam | 2 ms |  |
+| 2 | Ürün ve coğrafya eşleştirme | tamam | 4 ms |  |
+| 3 | Ortak hazine taraması | tamam | 1775 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 1589 ms |  |
+| 5 | Uzman motorlar | tamam | 2131 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
-| 8 | Türkiye uyarlaması | tamam | 0 ms |  |
+| 8 | Türkiye uyarlaması | tamam | 1 ms |  |
 | 9 | Ekonomik hesap | tamam | 0 ms |  |
 | 10 | Alternatif çözümler | tamam | 0 ms |  |
 | 11 | Rapor ve grafik | bu belge | — |  |
@@ -24,14 +24,14 @@ Görev: `prototip-a-cukurova-misir-20261211T054824Z-b9b53044` · iç analiz, yay
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| iklim | tamam | 390 ms | 2 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru). |
+| iklim | tamam | 421 ms | 2 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru). |
 | don | tamam | 1 ms | 0 |  |
-| toprak | tamam | 11 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
-| su | tamam | 63 ms | 2 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir. |
-| uretim | tamam | 1079 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
-| ekonomi | tamam | 37 ms | 14 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir. |
-| pazar | tamam | 3 ms | 1 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz. |
-| bilim | tamam | 5 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| toprak | tamam | 10 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 76 ms | 2 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir. |
+| uretim | tamam | 1542 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 61 ms | 14 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir. |
+| pazar | tamam | 11 ms | 1 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| bilim | tamam | 8 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
 | teknoloji | tamam | 1 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir. |
 
 ## İklim
@@ -63,6 +63,14 @@ AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tar
 | Adana | 1350.0 | 2015-2025 | — | 0.98 (2024) |
 | Mersin | 1316.0 | 2015-2025 | — | 0.76 (2024) |
 
+## Ulusal üretici fiyatı (TÜİK, Türkiye geneli aylık; il ya da borsa fiyatı değil)
+
+| Ürün | Madde | Son dönem | Son değer | Son 12 kayıt aralığı | Bir yıl önce aynı ay | Birim |
+|---|---|---|---|---|---|---|
+| maize | Maize | 2026-10 | 14.45 | 11.06–14.45 (2025-11–2026-10) | 11.04 | TL/kg |
+
+Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 takvim ayından uzun bir döneme yayılabilir.
+
 ## Pazar (borsa bültenleri)
 
 - Adana / maize: işlem görmüş fiyat 2; hal bülteninde yok; Mısır (1.Sınıf Serbest Piyasa Fiyatı) 14.8–15.1 TL (birim: kanit_gerekli, 2026-12-09); Mısır (1.Sınıf TÜRİB Ort. Fiyatı) 14.8–15.1 TL (birim: kanit_gerekli, 2026-12-09)
@@ -93,10 +101,12 @@ AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tar
 
 ## Ekonomi
 
-Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok).
+Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir.
 
-- **Adana/maize**: hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Mersin/maize**: hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/maize**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+  - Brüt gelir (maliyet düşülmemiş, marj değil): 12774.3–16689.75 TL/da; fiyat Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt); Türkiye geneli aylık üretici fiyatı (il fiyatı değil).
+- **Mersin/maize**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+  - Brüt gelir (maliyet düşülmemiş, marj değil): 13614.86–17787.95 TL/da; fiyat Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt); Türkiye geneli aylık üretici fiyatı (il fiyatı değil).
 
 ## Bilimsel kanıt
 
@@ -115,6 +125,7 @@ Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_h
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
 - Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
 - SoilGrids model tahminidir; tarla analizinin yerini tutmaz.
+- TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
 - İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.
 - İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
 - **Saha:** Adana/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
@@ -141,6 +152,7 @@ Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_h
 - AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 81eed1ba2cfa · izlenebilir
 - İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
 - Adana Ticaret Borsası (borsa_bulteni, 2026-12-09) — https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf · sha256 d820a61c4bb8 · izlenebilir
+- TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
 

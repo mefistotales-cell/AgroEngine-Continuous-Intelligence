@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-c-cukurova-narenciye-20261211T054828Z-0a4c9878",
- "baslangic": "2026-12-11T05:48:28Z",
+ "gorev_id": "prototip-c-cukurova-narenciye-20261211T083810Z-0a4c9878",
+ "baslangic": "2026-12-11T08:38:10Z",
  "soru": {
   "id": "prototip-c-cukurova-narenciye",
   "soru": "Çukurova'da narenciye üreticisinin maliyet, verim, depolama ve pazarlama sorunları nasıl azaltılabilir?",
@@ -51,14 +51,14 @@
    "çok yıllık kuruluş maliyeti"
   ]
  },
- "sure_ms": 2927,
+ "sure_ms": 3383,
  "adimlar": [
   {
    "no": 1,
    "adim": "cerceve",
    "ad": "Sorunun çerçevesi",
    "durum": "tamam",
-   "sure_ms": 0,
+   "sure_ms": 1,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -76,7 +76,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 1327,
+   "sure_ms": 1499,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -94,7 +94,7 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 1597,
+   "sure_ms": 1879,
    "motorlar": [
     "iklim",
     "don",
@@ -137,6 +137,7 @@
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -210,6 +211,7 @@
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -236,7 +238,7 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 386,
+   "sure_ms": 378,
    "hata": null,
    "kaynak_sayisi": 3,
    "eksik_sayisi": 2
@@ -250,42 +252,42 @@
   },
   "toprak": {
    "durum": "tamam",
-   "sure_ms": 10,
+   "sure_ms": 14,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "su": {
    "durum": "tamam",
-   "sure_ms": 60,
+   "sure_ms": 65,
    "hata": null,
    "kaynak_sayisi": 3,
    "eksik_sayisi": 0
   },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1092,
+   "sure_ms": 1371,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 38,
+   "sure_ms": 37,
    "hata": null,
    "kaynak_sayisi": 11,
    "eksik_sayisi": 11
   },
   "pazar": {
    "durum": "tamam",
-   "sure_ms": 3,
+   "sure_ms": 7,
    "hata": null,
-   "kaynak_sayisi": 1,
+   "kaynak_sayisi": 2,
    "eksik_sayisi": 2
   },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 6,
+   "sure_ms": 5,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
@@ -520,7 +522,7 @@
      "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru)."
     ],
     "durum": "tamam",
-    "sure_ms": 386
+    "sure_ms": 378
    },
    "don": {
     "bulgu": {},
@@ -582,7 +584,7 @@
      "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
     ],
     "durum": "tamam",
-    "sure_ms": 10
+    "sure_ms": 14
    },
    "su": {
     "bulgu": {
@@ -636,7 +638,7 @@
      "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir."
     ],
     "durum": "tamam",
-    "sure_ms": 60
+    "sure_ms": 65
    },
    "uretim": {
     "bulgu": {
@@ -768,7 +770,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1092
+    "sure_ms": 1371
    },
    "ekonomi": {
     "bulgu": {
@@ -944,7 +946,7 @@
      "Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı."
     ],
     "durum": "tamam",
-    "sure_ms": 38
+    "sure_ms": 37
    },
    "pazar": {
     "bulgu": {
@@ -985,13 +987,83 @@
       "lisans": "",
       "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
       "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
      }
     ],
+    "ulusal": {
+     "citrus": {
+      "grapefruit": {
+       "madde": "Grapefruits",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 10.18,
+       "son12_kayit_donem": [
+        "2024-11",
+        "2026-10"
+       ],
+       "son12_min": 9.78,
+       "son12_max": 30.11,
+       "kayit": 16,
+       "bir_yil_once": 30.11
+      },
+      "lemon": {
+       "madde": "Lemons and limes",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 9.57,
+       "son12_kayit_donem": [
+        "2025-01",
+        "2026-10"
+       ],
+       "son12_min": 8.43,
+       "son12_max": 51.91,
+       "kayit": 19,
+       "bir_yil_once": 30.76
+      },
+      "mandarin": {
+       "madde": "Mandarins",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 8.05,
+       "son12_kayit_donem": [
+        "2024-02",
+        "2026-10"
+       ],
+       "son12_min": 6.51,
+       "son12_max": 19.53,
+       "kayit": 13,
+       "bir_yil_once": 13.1
+      },
+      "orange": {
+       "madde": "Oranges",
+       "birim": "TL/kg",
+       "son_donem": "2026-04",
+       "son_deger": 17.94,
+       "son12_kayit_donem": [
+        "2024-11",
+        "2026-04"
+       ],
+       "son12_min": 13.25,
+       "son12_max": 20.66,
+       "kayit": 16,
+       "bir_yil_once": 19.12
+      }
+     }
+    },
     "uyari": [
-     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 3
+    "sure_ms": 7
    },
    "bilim": {
     "bulgu": {
@@ -1022,7 +1094,7 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 6
+    "sure_ms": 5
    },
    "teknoloji": {
     "bulgu": {
@@ -1379,6 +1451,17 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
      "tur": "bilimsel_kunye",
      "donem": "",
@@ -1400,7 +1483,7 @@
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 13,
+    "izlenebilir": 14,
     "adres_var_ozet_yok": 10,
     "izlenemez": 0
    },
@@ -1450,7 +1533,8 @@
      "kismi_maliyet_aralik": [
       227.243365,
       283.03864500000003
-     ]
+     ],
+     "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; dekardaki ağaç sayısı kaynağı yok, kg/da'ya çevrilmedi"
     },
     "Mersin/citrus": {
      "hesaplandi": false,
@@ -1459,10 +1543,12 @@
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; dekardaki ağaç sayısı kaynağı yok, kg/da'ya çevrilmedi"
     }
    },
-   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok)."
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
   },
   "alternatif": {
    "alternatifler": [
@@ -1489,6 +1575,7 @@
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
     "Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.",
     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."

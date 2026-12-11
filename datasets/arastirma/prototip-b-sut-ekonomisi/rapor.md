@@ -1,16 +1,16 @@
 # Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?
 
-Görev: `prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d` · iç analiz, yayın yok · 2026-12-11T05:48:27Z
+Görev: `prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3` · iç analiz, yayın yok · 2026-12-11T08:38:08Z
 
 ## Adımlar
 
 | # | Adım | Durum | Süre | Not |
 |---|---|---|---|---|
-| 1 | Sorunun çerçevesi | tamam | 0 ms |  |
-| 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 931 ms |  |
+| 1 | Sorunun çerçevesi | tamam | 1 ms |  |
+| 2 | Ürün ve coğrafya eşleştirme | tamam | 4 ms |  |
+| 3 | Ortak hazine taraması | tamam | 1362 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 195 ms |  |
+| 5 | Uzman motorlar | tamam | 480 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 0 ms |  |
@@ -25,9 +25,10 @@ Görev: `prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d` · iç analiz, yay�
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
 | yem | tamam | 1 ms | 7 | Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister. |
-| hayvancilik | tamam | 155 ms | 0 | Türkiye düzeyindedir; il düzeyi değildir. |
-| thi | tamam | 34 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez. |
-| bilim | tamam | 5 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| hayvancilik | tamam | 168 ms | 0 | Türkiye düzeyindedir; il düzeyi değildir. |
+| thi | tamam | 296 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
+| pazar | tamam | 8 ms | 0 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| bilim | tamam | 7 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
 | teknoloji | tamam | 1 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir. |
 
 ## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
@@ -41,6 +42,16 @@ Görev: `prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d` · iç analiz, yay�
 | Antalya | 84.3 | 8 |
 | Şanlıurfa | 82.9 | 7 |
 | Aydın | 82.6 | 7 |
+
+**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 17 ayrı hücre (119 yüksek hücreli nokta elendi): en düşük 75.52, medyan 79.63, en yüksek 83.39.
+
+| Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |
+|---|---|---|---|---|
+| INCIRLIK | Adana | 80.9 | 83.39 | 8 |
+| IZMIR/GUZELYALI | İzmir | 127.14 | 80.58 | 7 |
+| İzmir | İzmir | 249.06 | 80.34 | 7 |
+| EDIRNE | Edirne | 118.81 | 80.24 | 7 |
+| Trabzon | Trabzon | 155.92 | 80.02 | 7 |
 
 ## Hayvancılık (Türkiye düzeyi; her göstergenin en son kaydı)
 
@@ -84,6 +95,14 @@ Görev: `prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d` · iç analiz, yay�
 | Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM | 22.84 | kanit_gerekli | kanit_gerekli | enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok |
 | Buğday samanı, Özkan ve ark. 2020 KM | 4.71 | kanit_gerekli | kanit_gerekli | enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok |
 
+## Ulusal üretici fiyatı (TÜİK, Türkiye geneli aylık; il ya da borsa fiyatı değil)
+
+| Ürün | Madde | Son dönem | Son değer | Son 12 kayıt aralığı | Bir yıl önce aynı ay | Birim |
+|---|---|---|---|---|---|---|
+| dairy | Raw milk from dairy cattle (exclude buffalo) | 2026-10 | 25.83 | 18.58–25.83 (2025-11–2026-10) | 17.77 | TL/kg |
+
+Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 takvim ayından uzun bir döneme yayılabilir.
+
 ## Eksik bilgiler (12)
 
 - yem / Türkiye: Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
@@ -93,11 +112,17 @@ Görev: `prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d` · iç analiz, yay�
 - yem / Türkiye: Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
 - yem / Türkiye: Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
 - yem / Türkiye: Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
-- thi / Türkiye: günlük THI ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)
+- thi / Türkiye: öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)
 - teknoloji / Türkiye: eşleşen pilot/proje tasarımı yok
 - il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor): bu konu için uzman motor ya da veri yok
 - veteriner ve hayvan sağlığı maliyeti: bu konu için uzman motor ya da veri yok
-- çiğ süt fiyatı serisi: bu konu için uzman motor ya da veri yok
+- il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli): bu konu için uzman motor ya da veri yok
+
+## Ekonomi
+
+Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir.
+
+- **dairy** (Raw milk from dairy cattle (exclude buffalo)): 2026-10 25.83 TL/kg; bir yıl önce aynı ay 17.77. Maliyet kalemi kataloğu olmadığı için marj ve süt/yem paritesi hesaplanmadı (yem fiyatı kuru madde başına; aynı tabana çevrilmedi).
 
 ## Bilimsel kanıt
 
@@ -111,9 +136,12 @@ Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulatio
 
 - Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.
 - DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
+- NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
 - THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.
+- TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
 - Türkiye düzeyindedir; il düzeyi değildir.
+- İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
 - **Saha:** Bilimsel kayıtların tam metin incelemesi ve uzman etiketi
 - **Saha:** İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)
 
@@ -127,6 +155,9 @@ Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulatio
 - Yem besin başına maliyet (turetilmis) — datasets/hayvancilik/yem_besin_basina_maliyet.csv · sha256 eaa0453071eb · izlenebilir
 - Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
 - THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
+- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
+- İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
+- TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
 

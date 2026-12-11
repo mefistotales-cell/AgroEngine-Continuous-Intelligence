@@ -76,3 +76,33 @@ Yürütücü bu eksikleri ve gereken saha kanıtını raporda sıralıyor.
 4. Tarım alanı ağırlıklı günlük sıcaklık ve nem: don günü, sıcak gün, günlük THI (§9).
 5. İl düzeyi hayvan sayısı ve süt üretimi (TÜİK; kullanıcı indiriyor).
 6. Editör kararları: çok yıllık kuruluş/işletme ayrımı; kuru tarımda sulama "uygulanmaz".
+
+## Güncelleme: TÜİK üretici fiyatı ve NASA POWER (11 Aralık 2026, öğleden önce)
+
+Yeni veriyle üç prototip aynı hazine kopyasıyla (`ad448a7`) yeniden çalıştırıldı. Hepsi 13/13 adım tamam. Veriler #306 (TÜİK aylık üretici fiyatı) ve #307'den (NASA POWER nokta × ay özeti) geliyor. Değerler ölçülmüştür.
+
+**A — mısır.** TÜİK Türkiye geneli üretici fiyatı:
+- 2026-10'da 14,45 TL/kg; son 12 kayıt 11,06–14,45; bir yıl önce 11,04.
+- MEDAS kg/da verimiyle brüt gelir (maliyet düşülmemiş, marj değil):
+  - Adana 12.774–16.690 TL/da;
+  - Mersin 13.615–17.788 TL/da.
+- Marj ve başabaş hâlâ hesaplanmadı: 7 maliyet kaleminin 7'si eksik.
+- Bu fiyat il ya da borsa fiyatı değildir.
+
+**B — süt.**
+- Çiğ inek sütü üretici fiyatı 2026-10'da 25,83 TL/kg; son 12 kayıt 18,58–25,83; bir yıl önce 17,77. Rapordaki tavsiye fiyatı 22,22 TL/L ayrı bir göstergedir; ikisi birleştirilmedi.
+- Süt/yem paritesi hesaplanmadı: yem fiyatları kuru madde başına, süt fiyatı kg başına; aynı tabana çevrilmedi.
+- NASA POWER günlük ortalama THI (öğle THI'si değil), 2025, rakımı ≤ 300 m olan 17 ayrı hücre:
+  - en düşük 75,5, medyan 79,6, en yüksek 83,4 (İncirlik, Adana, Ağustos);
+  - 119 yüksek hücreli nokta elendi.
+- "Çiğ süt fiyat serisi" eksiği kapandı. Yerine "il düzeyi çiğ süt fiyatı" eksiği yazıldı.
+
+**C — narenciye.** TÜİK fiyatları (2026-10, TL/kg):
+- mandalina 8,05 (son 12 kayıt 6,51–19,53);
+- limon 9,57 (8,43–51,91);
+- greyfurt 10,18;
+- portakal 17,94 (2026-04; sezon dışı aylar boş).
+
+Sezonluk ürünlerde son 12 kayıt iki sezona yayılıyor. Brüt gelir hesaplanmadı: verim kg/ağaç, dekardaki ağaç sayısının kaynağı yok.
+
+**NASA POWER ve don.** Mersin kıyı istasyonunun hücresi 1.332 m rakımlı. Bu yüzden NASA POWER donu narenciye için kullanılmadı (#307). Tarım alanı ağırlıklı sıcaklık ve don eksiği sürüyor.
