@@ -593,7 +593,7 @@
       "veri": "V4 pilot sınavı V4P-S6/S7; 202 araştırma kaydının dergi taraması: 3 diş hekimliği + 1 insan hepatolojisi",
       "beklenen": "Hazinede yalnız tarımla ilgili bilimsel kanıt bulunur",
       "gerceklesen": "BMC Oral Health (2), Japanese Dental Science Review, J. Clin. Transl. Hepatology kayıtları",
-      "tekrar_uretme": "scripts/v4_sinav.py --nihai (V4P-S6) ya da knowledge_entries research dergi taraması",
+      "tekrar_uretme": "knowledge_entries içindeki 'research' kayıtlarının dergi adı (venue) taraması; Crossref container-title ile karşılaştır",
       "kok_neden": "bil-07 Europe PMC sorgusunda 'irrigation' kök kanalı yıkamasını da buluyordu; ilgi denetimi yok",
       "etkilenen_motorlar": [
         "science_fulltext",
@@ -626,7 +626,7 @@
       "veri": "V4P-S2: doi:10.1016/j.fcr.2021.108368 sistem 2021; Crossref issued/published-print 2022-02, created 2021-11-25",
       "beklenen": "Yıl tek ve belgelenmiş tanımla yazılır (ör. Crossref issued)",
       "gerceklesen": "Sistem 2021, Crossref 2022",
-      "tekrar_uretme": "scripts/v4_sinav.py --nihai (V4P-S2)",
+      "tekrar_uretme": "Crossref /works/10.1016/j.fcr.2021.108368 tarih alanlarını hazinedeki künye yılıyla karşılaştır",
       "kok_neden": "bilinmiyor (yılın hangi kaynaktan alındığı incelenmedi)",
       "etkilenen_motorlar": [
         "science"
