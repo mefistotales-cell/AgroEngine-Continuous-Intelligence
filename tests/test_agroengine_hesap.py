@@ -352,12 +352,18 @@ def test_no_site_publish_or_coverage_module_reads_agroengine_hesap():
     import re
     offenders = []
     for path in list((ROOT / "app").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
-        if path.name == "agroengine_hesap.py":
-            continue
+        if path.name in ("agroengine_hesap.py", "maliyet_kapsam.py"):
+            continue  # maliyet_kapsam: iç analiz matrisi; aşağıda ayrıca denetlenir (sayıma ve siteye bağlanmaz)
         text = path.read_text(encoding="utf-8")
         if re.search(r"agroengine_hesap", text) and re.search(r"publish|site|coverage|kapsam", text, re.I):
             offenders.append(path.name)
     assert offenders == []
+    # iç analiz kapsam matrisi: çıktısı hiçbir uygulama modülünde ya da iş akışında okunmaz, sayıma girmediğini kendisi yazar
+    for path in list((ROOT / "app").glob("*.py")) + list((ROOT / ".github" / "workflows").glob("*.yml")):
+        t = path.read_text(encoding="utf-8")
+        assert "datasets/maliyet" not in t and "il_urun_maliyet" not in t and "maliyet_kapsam" not in t, path.name
+    src = (ROOT / "scripts" / "maliyet_kapsam.py").read_text(encoding="utf-8")
+    assert '"counts_toward_province_coverage": ah.COUNTS_TOWARD_PROVINCE_COVERAGE' in src and "publish" not in src
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "agroengine_hesap" not in wf.read_text(encoding="utf-8"), wf.name
     # fiyat tazeleme / endeks güncelleme için zamanlanmış iş akışı yok
@@ -437,3 +443,11 @@ def test_other_region_prices_collapse_to_one_reason_and_same_reasons_group():
 def test_year_runs_do_not_hide_gaps():
     assert ah._year_runs([2015, 2017, 2018, 2019]) == "2015, 2017-2019" and ah._year_runs([2021]) == "2021"
     assert ah._year_runs([2019, 2020, 2021]) == "2019-2021"
+
+
+def test_rent_from_a_crop_cost_table_applies_only_to_that_crop():
+    """Bir ürünün maliyet tablosundaki kira başka ürüne (ör. pamuktan avokadoya) taşınmaz."""
+    rents = [p for p in PRICES["prices"] if p["component"] == "kira"]
+    assert rents and all(p.get("crop") for p in rents)
+    assert "kira" not in ah.calculate(DATA, "Hatay", "avocado")["components"]
+    assert "kira" in ah.calculate(DATA, "Hatay", "pamuk")["components"]
