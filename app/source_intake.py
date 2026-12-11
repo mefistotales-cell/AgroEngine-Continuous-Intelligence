@@ -64,12 +64,28 @@ def html_entities_to_numeric(raw):
         code=None if name in XML_ENTITIES else name2codepoint.get(name)
         return b"&#%d;"%code if code is not None else m.group(0)
     return re.sub(rb"&([A-Za-z][A-Za-z0-9]{1,31});",num,raw)
+GZIP_LIMIT=10_000_000
+def body_kind(raw):
+    """Ayrıştırılamayan gövdenin türü (yalnız kayıt için): gerçek nedeni bir sonraki çalışma gösterir (K-001)."""
+    b=(raw if isinstance(raw,bytes) else str(raw).encode("utf-8"))[:512].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if not b:return "boş gövde"
+    if b.startswith(b"\x1f\x8b"):return "gzip gövde"
+    if b.startswith((b"<!doctype html",b"<html",b"<head",b"<body")) or b"<html" in b:return "akış yerine HTML sayfası"
+    if b[:1] in (b"{",b"["):return "akış yerine JSON"
+    if b.startswith((b"<?xml",b"<rss",b"<feed",b"<rdf")):return "bozuk XML akışı"
+    return "tanınmayan gövde"
 def feed_root(raw):
     # Bazı sunucular (ör. AHDB /rss, 11 Aralık 2026) belgenin sonuna NUL baytı dolgusu ekler; yalnız sondaki dolgu atılır.
-    if isinstance(raw,bytes):raw=raw.rstrip(b"\x00")
+    if isinstance(raw,bytes):
+        # İstemeden gzip gönderen sunucu ve baştaki BOM/boşluk (XML bildirimi belgenin ilk baytında olmalı)
+        if raw[:2]==b"\x1f\x8b":
+            import zlib
+            d=zlib.decompressobj(16+zlib.MAX_WBITS);raw=d.decompress(raw,GZIP_LIMIT)
+            if d.unconsumed_tail:raise ValueError("Response too large (gzip açılınca)")
+        raw=raw.rstrip(b"\x00").lstrip(b"\xef\xbb\xbf \t\r\n")
     try:return ET.fromstring(raw)
     except ET.ParseError as e:
-        if "undefined entity" not in str(e):raise
+        if "undefined entity" not in str(e):raise ET.ParseError(f"{body_kind(raw)}: {e}") from e
         return ET.fromstring(html_entities_to_numeric(raw if isinstance(raw,bytes) else str(raw).encode("utf-8")))
 def parse_feed(raw,source,day):
     root=feed_root(raw);out=[]
