@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-a-cukurova-misir-20261211T054824Z-b9b53044",
- "baslangic": "2026-12-11T05:48:24Z",
+ "gorev_id": "prototip-a-cukurova-misir-20261211T083804Z-b9b53044",
+ "baslangic": "2026-12-11T08:38:04Z",
  "soru": {
   "id": "prototip-a-cukurova-misir",
   "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
@@ -41,14 +41,14 @@
    }
   ]
  },
- "sure_ms": 2947,
+ "sure_ms": 3912,
  "adimlar": [
   {
    "no": 1,
    "adim": "cerceve",
    "ad": "Sorunun çerçevesi",
    "durum": "tamam",
-   "sure_ms": 1,
+   "sure_ms": 2,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -57,7 +57,7 @@
    "adim": "eslestir",
    "ad": "Ürün ve coğrafya eşleştirme",
    "durum": "tamam",
-   "sure_ms": 3,
+   "sure_ms": 4,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -66,7 +66,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 1354,
+   "sure_ms": 1775,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -84,7 +84,7 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 1589,
+   "sure_ms": 2131,
    "motorlar": [
     "iklim",
     "don",
@@ -118,6 +118,7 @@
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -138,7 +139,7 @@
    "adim": "turkiye",
    "ad": "Türkiye uyarlaması",
    "durum": "tamam",
-   "sure_ms": 0,
+   "sure_ms": 1,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -182,6 +183,7 @@
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -208,7 +210,7 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 390,
+   "sure_ms": 421,
    "hata": null,
    "kaynak_sayisi": 3,
    "eksik_sayisi": 2
@@ -222,42 +224,42 @@
   },
   "toprak": {
    "durum": "tamam",
-   "sure_ms": 11,
+   "sure_ms": 10,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "su": {
    "durum": "tamam",
-   "sure_ms": 63,
+   "sure_ms": 76,
    "hata": null,
    "kaynak_sayisi": 3,
    "eksik_sayisi": 2
   },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1079,
+   "sure_ms": 1542,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 37,
+   "sure_ms": 61,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 14
   },
   "pazar": {
    "durum": "tamam",
-   "sure_ms": 3,
+   "sure_ms": 11,
    "hata": null,
-   "kaynak_sayisi": 3,
+   "kaynak_sayisi": 4,
    "eksik_sayisi": 1
   },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 5,
+   "sure_ms": 8,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
@@ -504,7 +506,7 @@
      "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru)."
     ],
     "durum": "tamam",
-    "sure_ms": 390
+    "sure_ms": 421
    },
    "don": {
     "bulgu": {
@@ -568,7 +570,7 @@
      "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
     ],
     "durum": "tamam",
-    "sure_ms": 11
+    "sure_ms": 10
    },
    "su": {
     "bulgu": {
@@ -629,7 +631,7 @@
      "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir."
     ],
     "durum": "tamam",
-    "sure_ms": 63
+    "sure_ms": 76
    },
    "uretim": {
     "bulgu": {
@@ -686,7 +688,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1079
+    "sure_ms": 1542
    },
    "ekonomi": {
     "bulgu": {
@@ -811,7 +813,7 @@
      "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 37
+    "sure_ms": 61
    },
    "pazar": {
     "bulgu": {
@@ -881,13 +883,41 @@
       "tur": "borsa_bulteni",
       "donem": "2026-12-09",
       "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
      }
     ],
+    "ulusal": {
+     "maize": {
+      "maize": {
+       "madde": "Maize",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 14.45,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 11.06,
+       "son12_max": 14.45,
+       "kayit": 34,
+       "bir_yil_once": 11.04
+      }
+     }
+    },
     "uyari": [
-     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 3
+    "sure_ms": 11
    },
    "bilim": {
     "bulgu": {
@@ -954,7 +984,7 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 5
+    "sure_ms": 8
    },
    "teknoloji": {
     "bulgu": {
@@ -1244,6 +1274,17 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
      "tur": "bilimsel_kunye",
      "donem": "",
@@ -1265,7 +1306,7 @@
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 14,
+    "izlenebilir": 15,
     "adres_var_ozet_yok": 0,
     "izlenemez": 0
    },
@@ -1311,7 +1352,15 @@
       "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12774.3,
+       16689.75
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Mersin/maize": {
      "hesaplandi": false,
@@ -1319,10 +1368,19 @@
       "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       13614.86,
+       17787.95
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     }
    },
-   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok)."
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
   },
   "alternatif": {
    "alternatifler": [
@@ -1349,6 +1407,7 @@
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],

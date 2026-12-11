@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-b-sut-ekonomisi-20261211T054827Z-06be9c5d",
- "baslangic": "2026-12-11T05:48:27Z",
+ "gorev_id": "prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3",
+ "baslangic": "2026-12-11T08:38:08Z",
  "soru": {
   "id": "prototip-b-sut-ekonomisi",
   "soru": "Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?",
@@ -12,6 +12,7 @@
    "yem",
    "hayvancilik",
    "thi",
+   "pazar",
    "bilim",
    "teknoloji"
   ],
@@ -40,17 +41,17 @@
   "motoru_olmayan_konular": [
    "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
    "veteriner ve hayvan sağlığı maliyeti",
-   "çiğ süt fiyatı serisi"
+   "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
   ]
  },
- "sure_ms": 1130,
+ "sure_ms": 1848,
  "adimlar": [
   {
    "no": 1,
    "adim": "cerceve",
    "ad": "Sorunun çerçevesi",
    "durum": "tamam",
-   "sure_ms": 0,
+   "sure_ms": 1,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -59,7 +60,7 @@
    "adim": "eslestir",
    "ad": "Ürün ve coğrafya eşleştirme",
    "durum": "tamam",
-   "sure_ms": 3,
+   "sure_ms": 4,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -68,7 +69,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 931,
+   "sure_ms": 1362,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -86,11 +87,12 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 195,
+   "sure_ms": 480,
    "motorlar": [
     "yem",
     "hayvancilik",
     "thi",
+    "pazar",
     "bilim",
     "teknoloji"
    ],
@@ -107,6 +109,9 @@
     "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
     "datasets/hayvancilik/kayitlar.jsonl",
     "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -160,6 +165,9 @@
     "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
     "datasets/hayvancilik/kayitlar.jsonl",
     "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json"
    ]
@@ -193,21 +201,28 @@
   },
   "hayvancilik": {
    "durum": "tamam",
-   "sure_ms": 155,
+   "sure_ms": 168,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "thi": {
    "durum": "tamam",
-   "sure_ms": 34,
+   "sure_ms": 296,
    "hata": null,
-   "kaynak_sayisi": 1,
+   "kaynak_sayisi": 2,
    "eksik_sayisi": 1
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
   },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 5,
+   "sure_ms": 7,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
@@ -233,6 +248,7 @@
     "yem",
     "hayvancilik",
     "thi",
+    "pazar",
     "bilim",
     "teknoloji"
    ],
@@ -253,7 +269,7 @@
    "motoru_olmayan_konular": [
     "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
     "veteriner ve hayvan sağlığı maliyeti",
-    "çiğ süt fiyatı serisi"
+    "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
    ]
   },
   "eslestir": {
@@ -634,7 +650,7 @@
      "Türkiye düzeyindedir; il düzeyi değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 155
+    "sure_ms": 168
    },
    "thi": {
     "bulgu": {
@@ -670,14 +686,62 @@
        "thi": 82.6,
        "ay": 7
       }
-     ]
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 17,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 119,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 75.52,
+      "tepe_medyan": 79.63,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       },
+       {
+        "nokta": "IZMIR/GUZELYALI",
+        "il": "İzmir",
+        "hucre_rakim_m": "127.14",
+        "thi": 80.58,
+        "ay": 7
+       },
+       {
+        "nokta": "İzmir",
+        "il": "İzmir",
+        "hucre_rakim_m": "249.06",
+        "thi": 80.34,
+        "ay": 7
+       },
+       {
+        "nokta": "EDIRNE",
+        "il": "Edirne",
+        "hucre_rakim_m": "118.81",
+        "thi": 80.24,
+        "ay": 7
+       },
+       {
+        "nokta": "Trabzon",
+        "il": "Trabzon",
+        "hucre_rakim_m": "155.92",
+        "thi": 80.02,
+        "ay": 7
+       }
+      ]
+     }
     },
     "eksik": [
      [
       "thi",
       null,
       "Türkiye",
-      "günlük THI ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
      ]
     ],
     "kaynaklar": [
@@ -688,13 +752,69 @@
       "lisans": "",
       "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
       "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
      }
     ],
     "uyari": [
-     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez."
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 34
+    "sure_ms": 296
+   },
+   "pazar": {
+    "bulgu": {},
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "dairy": {
+      "raw_cow_milk": {
+       "madde": "Raw milk from dairy cattle (exclude buffalo)",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 25.83,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 18.58,
+       "son12_max": 25.83,
+       "kayit": 34,
+       "bir_yil_once": 17.77
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
    },
    "bilim": {
     "bulgu": {
@@ -869,7 +989,7 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 5
+    "sure_ms": 7
    },
    "teknoloji": {
     "bulgu": {
@@ -948,7 +1068,7 @@
      "konu": "thi",
      "urun": null,
      "il": "Türkiye",
-     "neden": "günlük THI ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
     },
     {
      "konu": "teknoloji",
@@ -969,7 +1089,7 @@
      "neden": "bu konu için uzman motor ya da veri yok"
     },
     {
-     "konu": "çiğ süt fiyatı serisi",
+     "konu": "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)",
      "urun": null,
      "il": null,
      "neden": "bu konu için uzman motor ya da veri yok"
@@ -979,6 +1099,7 @@
     "yem": 7,
     "hayvancilik": 0,
     "thi": 1,
+    "pazar": 0,
     "bilim": 0,
     "teknoloji": 1
    }
@@ -1016,6 +1137,37 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
      "tur": "bilimsel_kunye",
      "donem": "",
@@ -1037,7 +1189,7 @@
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 5,
+    "izlenebilir": 8,
     "adres_var_ozet_yok": 0,
     "izlenemez": 0
    },
@@ -1081,7 +1233,25 @@
   },
   "ekonomi": {
    "sonuclar": {},
-   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok)."
+   "ulusal_fiyat": {
+    "dairy": {
+     "raw_cow_milk": {
+      "madde": "Raw milk from dairy cattle (exclude buffalo)",
+      "birim": "TL/kg",
+      "son_donem": "2026-10",
+      "son_deger": 25.83,
+      "son12_kayit_donem": [
+       "2025-11",
+       "2026-10"
+      ],
+      "son12_min": 18.58,
+      "son12_max": 25.83,
+      "kayit": 34,
+      "bir_yil_once": 17.77
+     }
+    }
+   },
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
   },
   "alternatif": {
    "alternatifler": [
@@ -1103,9 +1273,12 @@
    "uyarilar": [
     "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.",
     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
-    "Türkiye düzeyindedir; il düzeyi değildir."
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],
    "saha_ihtiyaci": [
     "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
