@@ -66,10 +66,26 @@ def looks_like_html(body, content_type=""):
     return "html" in str(content_type).lower() or head.startswith((b"<!doctype", b"<html", b"<head", b"<body", b"<?xml"))
 
 
-def evaluate(status, body=b"", content_type=""):
-    """Durum kodu + gövde → kurallar (RFC 9309)."""
+def cause(exc):
+    """İstisnanın gerçek nedeni, kısa ve tek satır (ör. "TimeoutError: timed out").
+
+    Karar değişmez (erişilemez → tümü yasak); yalnız kayıt doğru olur: zaman aşımı, sertifika, DNS ya da onaylı
+    yayıncı dışına yönlendirme ayrı ayrı görülür (V4 §18 kök neden).
+    """
+    inner = getattr(exc, "reason", None)  # urllib.error.URLError asıl hatayı .reason içinde taşır
+    e = inner if isinstance(inner, BaseException) else exc
+    text = " ".join(str(e).split())[:CAUSE_CHARS]
+    return f"{type(e).__name__}: {text}" if text else type(e).__name__
+
+
+CAUSE_CHARS = 100
+
+
+def evaluate(status, body=b"", content_type="", detail=""):
+    """Durum kodu + gövde → kurallar (RFC 9309). detail: erişilemezlikte gerçek neden (yalnız kayıt için)."""
     if status is None or status >= 500:
-        return Rules(DENY_ALL, reason=f"erişilemez ({status or 'bağlantı yok'})")
+        why = f"HTTP Error {status}" if status else "bağlantı yok" + (f": {detail}" if detail else "")
+        return Rules(DENY_ALL, reason=f"erişilemez ({why})")
     if 400 <= status < 500:
         return Rules(ALLOW_ALL, reason=f"robots.txt yok ({status})")
     if looks_like_html(body, content_type):
@@ -86,7 +102,7 @@ def fetch_rules(host, fetch):
         got = fetch(url)
     except Exception as e:  # noqa: BLE001 — RFC 9309: durum koduna göre karar
         code = getattr(e, "code", None)
-        return evaluate(code if isinstance(code, int) else None)
+        return evaluate(code, detail=cause(e)) if isinstance(code, int) else evaluate(None, detail=cause(e))
     body = got[0] if isinstance(got, tuple) else got
     return evaluate(200, body or b"")
 
