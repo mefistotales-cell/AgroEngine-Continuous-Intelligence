@@ -2366,6 +2366,98 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "7a5022b3044d0a3e",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fmicb.2025.1703194",
+        "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "freshplaza.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/",
+      "development_title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials",
+      "development_region": "Dünya",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Virus reduces citrus canker lesions by up to 60% in Brazilian trials"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://akademik.atauni.edu.tr/yayinlar/279527-turkiyede-portakal-piyasasinin-ekonomik-analizi-ve-pazarlama-marjlari",
+          "domain": "akademik.atauni.edu.tr",
+          "title": "Türkiye'de Portakal Piyasasının Ekonomik Analizi ve Pazarlama Marjları",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/batem/BelgelerArsiv/Belgeler/Kutuphane/Teknik%20Bilgiler/Portakal%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "DÜNYADA VE TÜRKİYE'DE PORTAKAL YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
+        },
+        {
+          "url": "https://avesis.comu.edu.tr/yayin/9a43029a-5422-46f1-b6ff-2cd6d4d7afc4/dunyada-ve-turkiyede-portakal-uretimi-ticareti-ve-turkiye-icin-gelecek-donem-ongoruleri",
+          "domain": "avesis.comu.edu.tr",
+          "title": "Dünyada ve Türkiye'de Portakal Üretimi, Ticareti ve ... - AVESİS",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fmicb.2025.1703194",
+          "url": "https://doi.org/10.3389/fmicb.2025.1703194",
+          "title": "Isolation, identification, and genomic analysis of bacteriophage GJKY-A for the prevention and treatment of citrus canker",
+          "year": 2025,
+          "venue": "Frontiers in Microbiology",
+          "authors": [
+            "Wu, Yang",
+            "Li, Zexia",
+            "Li, Kexin",
+            "Li, Weiwei",
+            "Chang, Mingxue",
+            "Liu, Dingkun",
+            "Hu, Songjia",
+            "He, Li",
+            "Sun, Huimin"
+          ],
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "https://public-pages-files-2025.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2025.1703194/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4417280877"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "8483270292f559ac",
       "type": "practice_absent",
       "title": "Aged Kano Farmer Hails TELA Maize as Turning Point for Nigeria’s Food Security Push — Türkiye karşılığı bulunamadı",
@@ -2449,25 +2541,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://tekspa.com.tr/",
-          "domain": "tekspa.com.tr",
-          "title": "Tekspa",
+          "url": "https://kahire-be.mfa.gov.tr/",
+          "domain": "kahire-be.mfa.gov.tr",
+          "title": "T.C. Dışişleri Bakanlığı - Türkiye Cumhuriyeti Kahire Büyükelçiliği",
           "turkish_domain": true,
-          "last_seen": "20261207T201116Z"
+          "last_seen": "20261211T011724Z"
         },
         {
-          "url": "https://www.hurriyet.com.tr/ekonomi/menderes-tekstil-in-iplik-ve-dokumasi-misir-a-gidiyor-9592654",
-          "domain": "hurriyet.com.tr",
-          "title": "Menderes Tekstil'in iplik ve dokuması Mısır'a gidiyor - Hürriyet",
+          "url": "https://sanayigazetesi.com.tr/dis-ticaret/turk-tekstilcilerinden-misirdan-dev-ihracat-iste-9-ayda-ortaya-cikan-rakam-272737",
+          "domain": "sanayigazetesi.com.tr",
+          "title": "Mısır'da Türk tekstil rüzgarı: 200 fabrikayla ihracat pastasından yüze ...",
           "turkish_domain": true,
-          "last_seen": "20261207T201116Z"
+          "last_seen": "20261211T011724Z"
         },
         {
-          "url": "https://www.pastela.com.tr/hobi-alanlari/",
-          "domain": "pastela.com.tr",
-          "title": "Hobi Alanları - Pastela Kumaş",
+          "url": "https://www.europages.com.tr/%C5%9Firketler/m%C4%B1s%C4%B1r-tekstil-firmalar%C4%B1.html",
+          "domain": "europages.com.tr",
+          "title": "mısır-tekstil-firmaları | B2B şirketleri ve tedarikçileri - europages",
           "turkish_domain": true,
-          "last_seen": "20261207T201116Z"
+          "last_seen": "20261211T011724Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -3456,28 +3548,116 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://bigpara.hurriyet.com.tr/haberleri/tarim-sigortasi",
-          "domain": "bigpara.hurriyet.com.tr",
-          "title": "Tarım Sigortası Haberleri - Son Dakika Tarım Sigortası ... - Bigpara",
-          "turkish_domain": true,
-          "last_seen": "20261208T012024Z"
-        },
-        {
           "url": "https://www.aa.com.tr/tr/ekonomi/tarsim-ureticilere-bu-yil-27-milyar-lira-hasar-odemesi-yapti/3726939",
           "domain": "aa.com.tr",
           "title": "TARSİM üreticilere bu yıl 27 milyar lira hasar ödemesi yaptı",
           "turkish_domain": true,
-          "last_seen": "20261208T012024Z"
+          "last_seen": "20261211T011724Z"
         },
         {
-          "url": "https://www.milliyet.com.tr/haberleri/tarim-sigortasi",
-          "domain": "milliyet.com.tr",
-          "title": "Tarım Sigortası Haberleri - Son Dakika Tarım Sigortası ... - Milliyet",
+          "url": "https://www.capital.com.tr/haberler/tum-haberler/tarim-sigortalarinda-2027de-teminat-altina-alinacak-urun-ve-riskler-genisletildi",
+          "domain": "capital.com.tr",
+          "title": "Tarım sigortalarında 2027'de teminat altına alınacak ürün ve riskler ...",
           "turkish_domain": true,
-          "last_seen": "20261208T012024Z"
+          "last_seen": "20261211T011724Z"
+        },
+        {
+          "url": "https://www.sigortadunyasi.com.tr/2026/12/10/2027-yili-tarsim-kapsami-ve-prim-destekleri-belirlendi/",
+          "domain": "sigortadunyasi.com.tr",
+          "title": "2027 yılı TARSİM kapsamı ve prim destekleri belirlendi",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d93b680560d77f14",
+      "agrovoc": [
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "The cost of lost yield in wheat milling — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/ppj2.70099",
+        "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/",
+      "development_title": "The cost of lost yield in wheat milling",
+      "development_region": "Afrika",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "The cost of lost yield in wheat milling"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=46",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Buğday Tarımı (Yazar: Dr. Sami Süzer) - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/2145543",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'deki Buğday Üretimine Kantitatif Bir Yaklaşım",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://itb.org.tr/makale/13-bugday-sektor-raporu",
+          "domain": "itb.org.tr",
+          "title": "Buğday Sektör Raporu | İzmir Ticaret Borsası",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/ppj2.70099",
+          "url": "https://doi.org/10.1002/ppj2.70099",
+          "title": "Phenomic prediction of club wheat milling yields",
+          "year": 2026,
+          "venue": "The Plant Phenome Journal",
+          "authors": [
+            "Schmuker, Peter",
+            "Kiszonas, Alecia",
+            "Rynearson, Sheri",
+            "Garland‐Campbell, Kim",
+            "Pumphrey, Michael"
+          ],
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ppj2.70099",
+          "crossref_verified": true,
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W7203771008"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "e83c635ae1173694",
@@ -3791,7 +3971,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        },
+        {
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "fb998a44afad7f0e",
@@ -4010,6 +4214,71 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "16303d01343d3492",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Getreidemärkte: Mais wird zum Wasde-Verlierer — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.32854/agrop.v16i3.2392",
+        "https://www.agrarzeitung.de/markt/markt-news/getreidemaerkte-mais-wird-zum-wasde-verlierer-160638?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term="
+      ],
+      "evidence_publishers": [
+        "agrarzeitung.de",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrarzeitung.de/markt/markt-news/getreidemaerkte-mais-wird-zum-wasde-verlierer-160638?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+      "development_title": "Getreidemärkte: Mais wird zum Wasde-Verlierer",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Getreidemärkte: Mais wird zum Wasde-Verlierer"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.32854/agrop.v16i3.2392",
+          "url": "https://doi.org/10.32854/agrop.v16i3.2392",
+          "title": "Corn price volatility and producer income protection",
+          "year": 2023,
+          "venue": "Agro Productividad",
+          "authors": [
+            "GARCÍA HERNÁNDEZ, MARIO IVAN",
+            "Valdivia-Alcalá, Ramón",
+            "Osorio-Caballero, Maria I.",
+            "Hernández-Ortiz, Juan",
+            "Santiago-Zárate, Miguel I.",
+            "Barragán-Avilés, Cristian A."
+          ],
+          "cited_by": 3,
+          "term_overlap": 3,
+          "open_access": "https://www.revista-agroproductividad.org/index.php/agroproductividad/article/download/2392/2053",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4381465753"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -5422,98 +5691,6 @@
       "last_seen": "2026-12-11"
     },
     {
-      "id": "7a5022b3044d0a3e",
-      "agrovoc": [
-        "c_1641"
-      ],
-      "type": "practice_absent",
-      "title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "citrus"
-      ],
-      "evidence": [
-        "https://doi.org/10.3389/fmicb.2025.1703194",
-        "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "freshplaza.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/",
-      "development_title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials",
-      "development_region": "Dünya",
-      "development_published": "2026-12-10",
-      "world_titles": [
-        "Virus reduces citrus canker lesions by up to 60% in Brazilian trials"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://akademik.atauni.edu.tr/yayinlar/279527-turkiyede-portakal-piyasasinin-ekonomik-analizi-ve-pazarlama-marjlari",
-          "domain": "akademik.atauni.edu.tr",
-          "title": "Türkiye'de Portakal Piyasasının Ekonomik Analizi ve Pazarlama Marjları",
-          "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
-        },
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/batem/BelgelerArsiv/Belgeler/Kutuphane/Teknik%20Bilgiler/Portakal%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "DÜNYADA VE TÜRKİYE'DE PORTAKAL YETİŞTİRİCİLİĞİ",
-          "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
-        },
-        {
-          "url": "https://avesis.comu.edu.tr/yayin/9a43029a-5422-46f1-b6ff-2cd6d4d7afc4/dunyada-ve-turkiyede-portakal-uretimi-ticareti-ve-turkiye-icin-gelecek-donem-ongoruleri",
-          "domain": "avesis.comu.edu.tr",
-          "title": "Dünyada ve Türkiye'de Portakal Üretimi, Ticareti ve ... - AVESİS",
-          "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3389/fmicb.2025.1703194",
-          "url": "https://doi.org/10.3389/fmicb.2025.1703194",
-          "title": "Isolation, identification, and genomic analysis of bacteriophage GJKY-A for the prevention and treatment of citrus canker",
-          "year": 2025,
-          "venue": "Frontiers in Microbiology",
-          "authors": [
-            "Wu, Yang",
-            "Li, Zexia",
-            "Li, Kexin",
-            "Li, Weiwei",
-            "Chang, Mingxue",
-            "Liu, Dingkun",
-            "Hu, Songjia",
-            "He, Li",
-            "Sun, Huimin"
-          ],
-          "cited_by": 1,
-          "term_overlap": 2,
-          "open_access": "https://public-pages-files-2025.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2025.1703194/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4417280877"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "89130a75b336f17b",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -6256,94 +6433,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "d93b680560d77f14",
-      "agrovoc": [
-        "c_8373"
-      ],
-      "type": "practice_absent",
-      "title": "The cost of lost yield in wheat milling — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "wheat"
-      ],
-      "evidence": [
-        "https://doi.org/10.1002/ppj2.70099",
-        "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmersweekly.co.za"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/",
-      "development_title": "The cost of lost yield in wheat milling",
-      "development_region": "Afrika",
-      "development_published": "2026-12-10",
-      "world_titles": [
-        "The cost of lost yield in wheat milling"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=46",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Buğday Tarımı (Yazar: Dr. Sami Süzer) - Tarım ve Orman Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
-        },
-        {
-          "url": "https://dergipark.org.tr/tr/download/article-file/2145543",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiye'deki Buğday Üretimine Kantitatif Bir Yaklaşım",
-          "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
-        },
-        {
-          "url": "https://itb.org.tr/makale/13-bugday-sektor-raporu",
-          "domain": "itb.org.tr",
-          "title": "Buğday Sektör Raporu | İzmir Ticaret Borsası",
-          "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1002/ppj2.70099",
-          "url": "https://doi.org/10.1002/ppj2.70099",
-          "title": "Phenomic prediction of club wheat milling yields",
-          "year": 2026,
-          "venue": "The Plant Phenome Journal",
-          "authors": [
-            "Schmuker, Peter",
-            "Kiszonas, Alecia",
-            "Rynearson, Sheri",
-            "Garland‐Campbell, Kim",
-            "Pumphrey, Michael"
-          ],
-          "cited_by": 1,
-          "term_overlap": 2,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ppj2.70099",
-          "crossref_verified": true,
-          "correction_notice": true,
-          "openalex": "https://openalex.org/W7203771008"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
@@ -7499,25 +7588,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "http://www.istib.org.tr/resim/siteici/files/b%C3%BCy%C3%BCkba%C5%9F%20hayvanc%C4%B1l%C4%B1k%20ve%20s%C3%BCt%20sekt%C3%B6rleri%20raporu%20Aral%C4%B1k.pdf",
-          "domain": "istib.org.tr",
-          "title": "Büyükbaş Hayvancılık ve Süt Sektörleri Raporu",
+          "url": "https://biratolye.com.tr/sigir-kuyrugu-turkiyede-nerede-yetisir/",
+          "domain": "biratolye.com.tr",
+          "title": "Sığır kuyruğu Türkiye'de nerede yetişir ? - Bira Atölye Rehberi",
           "turkish_domain": true,
-          "last_seen": "20261208T051744Z"
+          "last_seen": "20261211T051754Z"
         },
         {
-          "url": "http://www.tgdd.org.tr/de/muss-es-eine-meisterprufung-fur-grafikerinnen-geben/",
-          "domain": "tgdd.org.tr",
-          "title": "Muss es eine Meisterprüfung für GrafikerInnen geben? | TGDD",
+          "url": "https://istatistik.tarimorman.gov.tr/sayfa/detay/1934",
+          "domain": "istatistik.tarimorman.gov.tr",
+          "title": "İstatistik Bülteni",
           "turkish_domain": true,
-          "last_seen": "20261208T051744Z"
+          "last_seen": "20261211T051754Z"
         },
         {
           "url": "https://rothy.com.tr/turkiyede-en-cok-sigir-nerede/",
           "domain": "rothy.com.tr",
           "title": "Türkiye'de en çok sığır nerede ? - Şıklık ve İlham",
           "turkish_domain": true,
-          "last_seen": "20261208T051744Z"
+          "last_seen": "20261211T051754Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10538,7 +10627,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 87,
+    "practice_absent": 88,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
