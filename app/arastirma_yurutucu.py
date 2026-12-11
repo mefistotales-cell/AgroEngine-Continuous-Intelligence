@@ -37,6 +37,8 @@ import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
+V2_KATMAN = "Ortak orchestrator"  # motor envanteri (V2 §12) katmanı
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "datasets"
 
