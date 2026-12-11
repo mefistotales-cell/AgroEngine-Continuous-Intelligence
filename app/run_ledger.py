@@ -45,6 +45,12 @@ DETAIL_CHARS = 120
 def failure_kind(source):
     """Başarısız kaynak kaydının neden sınıfı; eşleşme yoksa 'diger', hata metni yoksa 'bilinmiyor'."""
     if str(source.get("status", "")).startswith("robots"):
+        # robots.txt'ye ulaşılamadıysa (RFC 9309: tümü yasak) gerçek neden ayrıca sınıflanır: robots_zaman_asimi,
+        # robots_ssl, robots_yonlendirme … Gerçek bir "Disallow" ya da HTML engel sayfası "robots" kalır.
+        error = str(source.get("error") or "")
+        if "erişilemez (" in error:
+            inner = error.split("erişilemez (", 1)[1]
+            return "robots_" + next((k for k, p in KINDS if k != "robots" and p.search(inner)), "erisilemez")
         return "robots"
     # Hata metni yoksa durum kodu nedendir (ör. sitemap_intake: no_feed_discovered, sitemap_no_dated_news).
     error = str(source.get("error") or ("" if source.get("status") in (None, "", "failed") else source["status"]))
