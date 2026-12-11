@@ -97,8 +97,8 @@ def test_bad_value_text_is_caught():
 
 def test_known_counts():
     s = cos.summary(DATA)
-    assert s["total"] == 152 and s["documents"] == 11
-    assert s["by_province"] == {"Adana": 41, "Hatay": 23, "Mersin": 16, "Yozgat": 70, "Türkiye": 2}
+    assert s["total"] == 157 and s["documents"] == 12
+    assert s["by_province"] == {"Adana": 41, "Hatay": 23, "Mersin": 16, "Yozgat": 70, "Türkiye": 2, "Artvin": 5}
     assert s["by_crop"]["pamuk"] == 44 and s["by_crop"]["limon"] == 16 and s["by_crop"]["mısır"] == 17 and s["by_crop"]["buğday"] == 15
     assert s["documents_without_cost_values"] == 21
 
@@ -124,3 +124,13 @@ def test_tepge_without_cost_values_listed():
 def test_no_login_sources():
     for d in DATA["documents"]:
         assert "tamsis" not in d["url"].lower() and "tumsis" not in d["url"].lower()
+
+
+def test_multi_year_amortization_kept_separate_and_paper_contradiction_recorded():
+    """Çok yıllık üründe bahçe amortismanı ayrı kalem; özet sayfası ile PDF çelişkisi açık soruda (11 Aralık 2026)."""
+    vals = {v["id"]: v for v in DATA["values"]}
+    items = {v["item"] for v in DATA["values"] if v["document"] == "dergipark-5431391-butko"}
+    assert {"orchard_amortization", "total_cost", "unit_cost"} <= items
+    assert vals["dergipark-5431391-butko#004"]["value"] == 28.64
+    assert any("18,62" in q and "28,64" in q for q in DATA["open_questions"])
+    assert any("36.77" in q and "39.23" in q for q in DATA["open_questions"])
