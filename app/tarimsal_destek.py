@@ -62,6 +62,51 @@ def tutar(urun, yil, destek="temel", veri=None):
             "katsayi_degeri": float(kd[0]), "kategori": k[1], "kaynaklar": sorted({kd[1], k[2]}), "tablo": k[3]}
 
 
+# AgroEngine ürün adlarından kararın ürün adına: parantez atılarak birebir eşleşmeyenler (kararın kendi adları).
+ESANLAM = {"soya fasulyesi": "Soya", "soybeans": "Soya", "pirinç": "Çeltik", "rice": "Çeltik"}
+# Bitkisel üretim desteği hayvansal ürünlere uygulanmaz; bunlarda "Diğer ürünler" satırına düşülmez.
+HAYVANSAL = {"sığır", "cattle", "süt", "milk", "dairy", "keçi", "goat", "goats", "bal", "honey", "kümes hayvanı", "poultry", "koyun", "sheep"}
+
+
+def _sade(ad):
+    return ad.split(" (")[0].strip().casefold()
+
+
+def urun_bul(adlar, veri=None):
+    """AgroEngine ürün adları (küme) için kararın tablolarındaki ürün adı; yoksa None."""
+    veri = veri or yukle()
+    kumeler = {_sade(u): u for t in veri["tablolar"] for s in t["satirlar"] for u in s["urunler"] if u != DIGER}
+    for ad in adlar:
+        a = str(ad).casefold()
+        if a in ESANLAM:
+            return ESANLAM[a]
+        if _sade(a) in kumeler:
+            return kumeler[_sade(a)]
+    return None
+
+
+def agroengine_destek(adlar, yillar=(2025, 2026, 2027), veri=None):
+    """AgroEngine hesabına eklenen destek bilgisi: gelir kalemidir, maliyetten düşülmez. Hata fırlatmaz."""
+    try:
+        veri = veri or yukle()
+        adlar = {str(a) for a in adlar}
+        if adlar & HAYVANSAL:
+            return {"uygulanir": False, "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz", "satirlar": []}
+        urun = urun_bul(adlar, veri)
+        destekler = ["temel"] + ([d for d in ("planli_uretim", "yeralti_su_kisiti", "sertifikali_tohum", "yerli_sertifikali_tohum")] if urun else [])
+        satirlar = []
+        for y in yillar:
+            for d in destekler:
+                t = tutar(urun or DIGER, y, d, veri)
+                if t["tl_da"] is not None:
+                    satirlar.append({k: t[k] for k in ("yil", "destek", "tl_da", "katsayi", "katsayi_degeri", "kategori", "kaynaklar", "tablo")})
+        return {"uygulanir": True, "urun": urun or DIGER, "diger_urunler": urun is None, "satirlar": satirlar,
+                "not": ("gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, "
+                        "sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json")}
+    except Exception as e:  # noqa: BLE001 - hesap çökmemeli
+        return {"uygulanir": None, "satirlar": [], "not": f"destek okunamadı: {type(e).__name__}"}
+
+
 def capraz_kontrol(tepge_yol=TEPGE, veri=None):
     """TEPGE aktarımlarının birincil kaynakla karşılaştırması. Durum: uyumlu / eski değer / farklı / hesaplanamadı."""
     veri = veri or yukle()

@@ -37,3 +37,21 @@ def test_farkli_aktarim_yakalanir(tmp_path):
     p = tmp_path / "t.json"
     p.write_text(json.dumps(veri), encoding="utf-8")
     assert td.capraz_kontrol(p)[0]["durum"] == "farklı"
+
+
+def test_agroengine_hesabina_destek_eklenir_maliyetten_dusulmez():
+    from app import agroengine_hesap as a
+    r = a.calculate(a.load(), "Adana", "cotton")
+    temel = {s["yil"]: s["tl_da"] for s in r["destek"]["satirlar"] if s["destek"] == "temel"}
+    assert r["destek"]["urun"] == "Pamuk (kütlü)" and temel == {2025: 549.0, 2026: 825.75, 2027: 994.5}
+    assert "maliyetten düşülmez" in r["destek"]["not"]
+    assert a.calculate(a.load(), "Adana", "maize")["destek"]["satirlar"][0]["katsayi"] == 1.0  # 2025 K1, 2026'da K2
+    assert a.calculate(a.load(), "Adana", "soy")["destek"]["urun"] == "Soya"
+
+
+def test_hayvansal_urune_destek_yok_bilinmeyen_bitki_diger_urunler():
+    from app import agroengine_hesap as a
+    assert a.calculate(a.load(), "Adana", "cattle")["destek"]["uygulanir"] is False
+    d = td.agroengine_destek({"domates"})
+    assert d["diger_urunler"] and d["urun"] == td.DIGER
+    assert {s["destek"] for s in d["satirlar"]} == {"temel"}

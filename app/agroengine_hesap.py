@@ -437,7 +437,7 @@ def _empty(province, crop, error=None):
     return {"label": LABEL, "value_kind": DERIVED_LABEL, "formula": FORMULA, "sources": [], "original_prices": [], "internal_only": True, "publish_enabled": False, "site_visible": False,
             "indexing_enabled": False, "contains_indexed_estimates": False, "province": province, "crop": crop, "unit": "TL/da", "total": None, "total_range": None, "partial_total_range": None,
             "complete": False, "components": {}, "gaps": [], "missing": [], "issues": [], "superseded": [], "price_years": [], "mixed_price_years": False,
-            "counts_toward_province_coverage": COUNTS_TOWARD_PROVINCE_COVERAGE, "official": False, "error": error}
+            "counts_toward_province_coverage": COUNTS_TOWARD_PROVINCE_COVERAGE, "official": False, "error": error, "destek": None}
 
 
 def calculate(data, province, crop, prices=None, quantities=None, conversions=None, indexing=None):
@@ -460,6 +460,7 @@ def indexing_enabled(conversions=None, indexing=None):
 
 def _calculate(data, province, crop, prices, quantities, conversions, indexing=None):
     r = _empty(province, crop)
+    r["destek"] = _destek(crop)
     r["indexing_enabled"] = indexing_enabled(conversions, indexing)
     data = data if isinstance(data, dict) else {}
     issues = r["issues"]
@@ -591,6 +592,15 @@ def _calculate(data, province, crop, prices, quantities, conversions, indexing=N
             r["total"] = pl if abs(pl - ph) < 1e-9 else None
     _explain(r)
     return r
+
+
+def _destek(crop):
+    """Bitkisel üretim desteği (gelir kalemi, maliyetten düşülmez; app.tarimsal_destek). Hata fırlatmaz."""
+    try:
+        from app import tarimsal_destek
+        return tarimsal_destek.agroengine_destek(_crop_names(crop) | {str(crop)})
+    except Exception as e:  # noqa: BLE001
+        return {"uygulanir": None, "satirlar": [], "not": f"destek okunamadı: {type(e).__name__}"}
 
 
 def _explain(r):
