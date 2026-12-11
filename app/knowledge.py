@@ -330,8 +330,41 @@ def store(db_path, entries, day):
             "by_kind": {KIND_TR[k]: {"versions": n, "subjects": keys} for k, n, keys in rows}, "publish_enabled": False}
 
 
-def latest(db_path, kinds=None):
-    """Her kaydın en son sürümü (geçmiş sürümler tabloda kalır)."""
+GERI_CEKME_FILE = Path(__file__).resolve().parents[1] / "config" / "hazine_geri_cekme.json"
+
+
+def geri_cekilenler(path=GERI_CEKME_FILE):
+    """Editör kararıyla geri çekilen kayıtlar: {(kind, key): karar}. Kayıt silinmez; geri çekme bir sürümdür."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    return {(r["kind"], r["key"]): r for r in json.loads(path.read_text())["kayitlar"]}
+
+
+def from_withdrawals(db_path, path=GERI_CEKME_FILE):
+    """Geri çekilen her kayıt için yeni sürüm: önceki içerik korunur, `geri_cekildi` işaretlenir, konu boşaltılır.
+
+    Kaynak (origin) değişmez; böylece yalnız kendi kaynağının son sürümüne bakan okuyucular da geri çekmeyi görür.
+    Hazinede olmayan ya da zaten geri çekilmiş kayıt için sürüm yazılmaz. Eski sürümler tabloda kalır.
+    """
+    kararlar = geri_cekilenler(path)
+    if not kararlar:
+        return []
+    mevcut = {(e["kind"], e["key"]): e for e in latest(db_path, include_withdrawn=True)}
+    out = []
+    for (kind, key), karar in sorted(kararlar.items()):
+        e = mevcut.get((kind, key))
+        if not e or e["payload"].get("geri_cekildi"):
+            continue
+        payload = {**e["payload"], "geri_cekildi": True, "subjects": ["geri_cekildi"],
+                   "verification": "geri_cekildi", "revision": int(e["payload"].get("revision") or 0) + 1,
+                   "geri_cekme": {"neden": karar["neden"], "kanit": karar["kanit"], "karar": karar["karar"]}}
+        out.append(entry(kind, key, payload, e["sources"], origin=e["origin"]))
+    return out
+
+
+def latest(db_path, kinds=None, include_withdrawn=False):
+    """Her kaydın en son sürümü (geçmiş sürümler tabloda kalır). Geri çekilen kayıt varsayılan olarak dönmez."""
     import duckdb
     if not Path(db_path).exists():
         return []
@@ -343,7 +376,7 @@ def latest(db_path, kinds=None):
                           "FROM knowledge_entries").fetchall()
     out = [{"kind": k, "key": key, "payload": json.loads(p), "sources": json.loads(s), "origin": o, "recorded": str(r)}
            for k, key, p, s, o, r, rn in rows if rn == 1]
-    return [e for e in out if not kinds or e["kind"] in kinds]
+    return [e for e in out if (not kinds or e["kind"] in kinds) and (include_withdrawn or not e["payload"].get("geri_cekildi"))]
 
 
 def context(entries, subjects, publishers=(), limit=12):
@@ -574,7 +607,10 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
     if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)
         more, more_rejected = from_closures(closures_from_research(gap_research, screen=research_screen()))
         closures, rejected = closures + more, list(rejected) + list(more_rejected)
-    result = store(db_path or p / "research.duckdb", entries + closures, day)
+    hazine = db_path or p / "research.duckdb"
+    cekilen = geri_cekilenler()
+    entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen] + from_withdrawals(hazine)
+    result = store(hazine, entries + closures, day)
     inv = inventory()
     if inv:
         cov = coverage(inv, latest(db_path or p / "research.duckdb", ["gap_closure"]), rejected)

@@ -102,7 +102,7 @@ def candidates(archive, cfg, limit=None, today=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return [], 0
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true' "
                           "ORDER BY key").fetchall()
     out, other_host = [], 0
     today = today or time.strftime("%Y-%m-%d", time.gmtime())
@@ -628,7 +628,7 @@ def bulgular(archive, subject=None, min_level="B2"):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true' "
                           "ORDER BY key").fetchall()
     floor = LEVELS.index(min_level)
     out = []
