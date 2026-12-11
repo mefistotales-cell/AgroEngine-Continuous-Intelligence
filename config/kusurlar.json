@@ -447,11 +447,17 @@
         "ekonomik": "Gereksiz ağ trafiği ve süre"
       },
       "oncelik": "P2",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        356
+      ],
+      "regresyon_testi": [
+        "tests/test_comparison_faostat.py::test_release_copy_is_read_before_fao_bulk"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "Canlı: veri-faostat Release ekindeki Production_Crops_Livestock ZIP'i ~10 sn'de okundu; 2022-2023 için 141 gözlem, 7 ülkenin tamamı (ABD ve Fransa dahil). Üretim çalışmasında yöntem 'release' görünmeli."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
