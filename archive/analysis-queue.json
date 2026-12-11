@@ -15,7 +15,7 @@
   "pending": 11,
   "needs_editor": 0,
   "stale_pending": 5,
-  "oldest_pending_hours": 94.6,
+  "oldest_pending_hours": 94.9,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
@@ -23,7 +23,7 @@
       "attempts": 24,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: openrouter: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi",
-      "hours": 94.6
+      "hours": 94.9
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -31,7 +31,7 @@
       "attempts": 23,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — ministral-14b-latest: Model çağrısı başarısız: HTTP 402 | ministral-3b-latest: Model çağrısı başarısız: HTTP 402 | ministral-8b-latest: Model çağrısı ",
-      "hours": 94.1
+      "hours": 94.3
     },
     {
       "task": "draft|67b967853778f7f6",
@@ -39,7 +39,7 @@
       "attempts": 23,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — mistral-code-latest: Model çağrısı başarısız: HTTP 402 | mistral-vibe-cli-latest: Model çağrısı başarısız: HTTP 402 | openrouter: openrouter: kullanıl",
-      "hours": 94.1
+      "hours": 94.3
     },
     {
       "task": "draft|6500564cb7308b64",
@@ -47,7 +47,7 @@
       "attempts": 9,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — openai/gpt-oss-120b: Model çağrısı başarısız: HTTP 413 Request too large for model `openai/gpt-oss-120b` in organization `org_01m96g2hbke76rfzxntz67z76p` service | openai/gpt-oss-20b: Model çağrısı başarısız: HTTP 413 Request to",
-      "hours": 75.3
+      "hours": 75.5
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -55,55 +55,55 @@
       "attempts": 8,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: openrouter: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi",
-      "hours": 74.8
+      "hours": 75.1
     },
     {
       "task": "science|2aadad2b9390ff24",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     },
     {
       "task": "science|cc3bd899f93d3238",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     },
     {
       "task": "science|d37b282d56989bf3",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     },
     {
       "task": "science|8b38db3a51aa1999",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     },
     {
       "task": "science|773d96f2dbaf9f67",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     },
     {
       "task": "science|86c1ca2e016ad8a0",
       "status": "pending",
-      "attempts": 2,
+      "attempts": 3,
       "error_kind": "network",
       "last_error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "hours": 0.7
+      "hours": 1.0
     }
   ],
   "this_run": {
