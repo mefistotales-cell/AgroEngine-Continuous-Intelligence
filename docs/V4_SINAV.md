@@ -39,5 +39,6 @@ Bulgular:
 - Soruların çoğu belirlenimci motorları ölçüyor. Yürütücü yalnız bir soruda (E5) ölçülüyor; açık uçlu araştırma kalitesi ölçülmüyor.
 - Nihai sorular aynı depoda duruyor ve soruları yazan aynı kişi (Claude) ilk ölçümü yaptı. Gerçek 300'lük nihai set,
   bağımsız bir yazar ve depo dışında bir saklama yeri gerektirir; bu editör kararıdır.
+- V4P-S2 ve V4P-S6'nın bulguları kusur kaydında (K-019, K-020) ve PR'larda açık. Bu iki nihai soru ifşa olmuş sayılır; 300'lük nihai sete taşınmaz.
 - Teknoloji TRL soruları (T4, T5) kaynak belge okunmadan "çekimser beklenir" diye yazıldı. TRL kaynaklanırsa yeniden doğrulanmalı.
 - Ölçüm bu bulut ortamında, hazine kopyasıyla yapıldı; sunucuda tekrarlanmadı.
