@@ -160,6 +160,20 @@
    "maliyet_tablosu": false
   },
   {
+   "id": "dsi-faaliyet-2021",
+   "dosya": "2021_yili_faaliyet_raporu.pdf",
+   "yayinci": "DSİ Genel Müdürlüğü",
+   "tur": "idare faaliyet raporu",
+   "url": "https://cdniys.tarimorman.gov.tr/api/File/GetFile/425/Sayfa/759/1107/DosyaGaleri/2021_yili_faaliyet_raporu.pdf",
+   "url_dogrulandi": true,
+   "bayt": 14407871,
+   "sayfa": 162,
+   "sha256": "5e7ec5295a08ca78c51de9eac794dc4428e60486432053272e21687017457393",
+   "teslim": "editör elle indirdi (11 Aralık 2026); DSİ robots.txt otomatik erişime kapalı. Kapak: DSİ Genel Müdürlüğü 2021 Yılı Faaliyet Raporu, Ankara 2022.",
+   "maliyet_tablosu": false,
+   "not": "Dekar başına sulama ücreti yok. Sayfa 122 ve 124 performans göstergesi: sulamaya açılan alan (DSİ, brüt, kümülatif) 2020 sonu 4.402.430 ha, 2021 yıl sonu 4.563.414 ha, hedef 4.560.157; rapor durumu 'Aşıldı'. 2021 yıl sonu değeri DSİ 2022 raporunun başlangıç değeriyle aynı. Raporda 2021'de sulamaya açılan alan ayrıca yazılmamış (iki kümülatif değerin farkı 160.984 ha; hesaplanmış, rapor değeri değil)."
+  },
+  {
    "id": "dsi-faaliyet-2022",
    "dosya": "dsi2022faaliyetraporu.pdf",
    "yayinci": "DSİ Genel Müdürlüğü",
