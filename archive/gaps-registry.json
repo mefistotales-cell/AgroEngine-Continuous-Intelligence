@@ -626,25 +626,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.basakekolojik.com.tr/misir-yetistiriciligi-nasil-yapilir/",
-          "domain": "basakekolojik.com.tr",
-          "title": "Mısır Yetiştiriciliği Nasıl Yapılır? | Başak Ekolojik",
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261211T101834Z"
+          "last_seen": "20261211T132105Z"
         },
         {
-          "url": "https://www.cine-tarim.com.tr/dergi/arsiv29/04(58).htm",
-          "domain": "cine-tarim.com.tr",
-          "title": "Ülkemizde mısır",
+          "url": "https://lgseeds.com.tr/",
+          "domain": "lgseeds.com.tr",
+          "title": "LG Seeds - Limagrain Türkiye",
           "turkish_domain": true,
-          "last_seen": "20261211T101834Z"
+          "last_seen": "20261211T132105Z"
         },
         {
-          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
-          "domain": "dekalb.com.tr",
-          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
           "turkish_domain": true,
-          "last_seen": "20261211T101834Z"
+          "last_seen": "20261211T132105Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -2783,21 +2783,21 @@
           "domain": "abp.com.tr",
           "title": "Soya Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
           "turkish_domain": true,
-          "last_seen": "20261208T111456Z"
+          "last_seen": "20261211T132105Z"
         },
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261208T111456Z"
+          "last_seen": "20261211T132105Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/207270",
           "domain": "dergipark.org.tr",
           "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261208T111456Z"
+          "last_seen": "20261211T132105Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -3656,6 +3656,92 @@
           "title": "2027 yılı TARSİM kapsamı ve prim destekleri belirlendi",
           "turkish_domain": true,
           "last_seen": "20261211T011724Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d37b282d56989bf3",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Malawi's tomato growers brace for El Nino after a season of losses — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fclim.2020.584245",
+        "https://www.hortidaily.com/article/9901874/malawi-s-tomato-growers-brace-for-el-nino-after-a-season-of-losses/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "hortidaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9901874/malawi-s-tomato-growers-brace-for-el-nino-after-a-season-of-losses/",
+      "development_title": "Malawi's tomato growers brace for El Nino after a season of losses",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Malawi's tomato growers brace for El Nino after a season of losses"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fclim.2020.584245",
+          "url": "https://doi.org/10.3389/fclim.2020.584245",
+          "title": "Farmer Preparedness for Building Resilient Agri-Food Systems: Lessons From the 2015/2016 El Niño Drought in Malawi",
+          "year": 2021,
+          "venue": "Frontiers in Climate",
+          "authors": [
+            "Mkwambisi, David D.",
+            "Jew, Eleanor K. K.",
+            "Dougill, Andrew J."
+          ],
+          "cited_by": 24,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fclim.2020.584245/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3124209308"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/432316",
+          "domain": "dogadergi.ksu.edu.tr",
+          "title": "Türkiye'de Domates Üretimi, Dış Ticareti ve Rekabet Gücü",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://agronet.com.tr/",
+          "domain": "agronet.com.tr",
+          "title": "Agronet Seracılık A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2022%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/Domates%20%C3%9Cr%C3%BCn%20Raporu%202022-364%20TEPGE.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Ürün Raporu DOMATES 2022 - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4639,18 +4725,22 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.agwat.2022.108087",
+        "https://doi.org/10.2134/cftm2017.04.0025",
+        "https://doi.org/10.2134/cftm2017.04.0026",
         "https://www.morningagclips.com/multi-state-research-project-will-improve-soybean-irrigation-management/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "morningagclips.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -4663,7 +4753,83 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.2134/cftm2017.04.0025",
+          "url": "https://doi.org/10.2134/cftm2017.04.0025",
+          "title": "Irrigation Water Management Practices that Reduce Water Requirements for Mid‐South Furrow‐Irrigated Soybean",
+          "year": 2017,
+          "venue": "Crop, Forage &amp; Turfgrass Management",
+          "authors": [
+            "Bryant, C.J.",
+            "Krutz, L.J.",
+            "Falconer, L.",
+            "Irby, J.T.",
+            "Henry, C.G.",
+            "Pringle, H.C.",
+            "Henry, M.E.",
+            "Roach, D.P.",
+            "Pickelmann, D.M.",
+            "Atwill, R.L.",
+            "Wood, C.W."
+          ],
+          "cited_by": 69,
+          "term_overlap": 3,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0025",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2742507441"
+        },
+        {
+          "doi": "10.1016/j.agwat.2022.108087",
+          "url": "https://doi.org/10.1016/j.agwat.2022.108087",
+          "title": "Row spacing and irrigation management affect soybean yield, water use efficiency and economics",
+          "year": 2022,
+          "venue": "Agricultural Water Management",
+          "authors": [
+            "Singh, Bhupinder",
+            "Kaur, Gurpreet",
+            "Quintana-Ashwell, Nicolas E.",
+            "Singh, Gurbir",
+            "Lo, Tsz Him",
+            "Nelson, Kelly A."
+          ],
+          "cited_by": 26,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1016/j.agwat.2022.108087",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4313420954"
+        },
+        {
+          "doi": "10.2134/cftm2017.04.0026",
+          "url": "https://doi.org/10.2134/cftm2017.04.0026",
+          "title": "Surge Irrigation Reduces Irrigation Requirements for Soybean on Smectitic Clay‐Textured Soils",
+          "year": 2017,
+          "venue": "Crop, Forage &amp; Turfgrass Management",
+          "authors": [
+            "Wood, C.W.",
+            "Krutz, L.J.",
+            "Falconer, L.",
+            "Pringle, H.C.",
+            "Henry, B.",
+            "Irby, T.",
+            "Orlowski, J.M.",
+            "Bryant, C. J.",
+            "Boykin, D.L.",
+            "Atwill, R.L.",
+            "Pickelmann, D.M."
+          ],
+          "cited_by": 26,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0026",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2747069896"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3495524ad33dfce7",
@@ -5793,25 +5959,25 @@
       "last_seen": "2026-12-11",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2024%20Durum-Tahmin%20Raporlar%C4%B1/Pamuk%20Durum%20Tahmin%20Raporu%202024-411%20TEPGE.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "PAMUK DURUM TAHMİN RAPORU 2024 - Tarım ve Orman Bakanlığı",
+          "url": "https://abp.com.tr/pamuk-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Pamuk Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         },
         {
           "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         },
         {
-          "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
-          "domain": "itb.org.tr",
-          "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5860,21 +6026,21 @@
           "domain": "abp.com.tr",
           "title": "Soya Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         },
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/207270",
           "domain": "dergipark.org.tr",
           "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261211T092124Z"
+          "last_seen": "20261211T132105Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5950,7 +6116,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://bilgilikadin.com.tr/avakado-hangi-ayda-hasat-edilir",
+          "domain": "bilgilikadin.com.tr",
+          "title": "Avakado hangi ayda hasat edilir? - bilgilikadin.com.tr",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/derim/article/339252",
+          "domain": "dergipark.org.tr",
+          "title": "Edranol, Ettinger ve Wurtz avokado çeşitlerinin hasat dönemleri ...",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://www.akdenizhazinesi.com.tr/turkiyede-avokado-hasat-takvimi-7-cesit-12-ay-gazipasadan-dogru-bilgi/",
+          "domain": "akdenizhazinesi.com.tr",
+          "title": "Türkiye'de Avokado Hasat Takvimi: 7 Çeşit, 12 Ay, Gazipaşa'dan Doğru ...",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "942831a7903d03a4",
@@ -6204,6 +6394,90 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "a1a2b106d840a54e",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27 — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.17533/udea.redin.20200583",
+        "https://doi.org/10.3390/su17031067",
+        "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/",
+      "development_title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.17533/udea.redin.20200583",
+          "url": "https://doi.org/10.17533/udea.redin.20200583",
+          "title": "Strategic planning of freight transportation to support smart cities design: The Brazilian soybean case",
+          "year": 2020,
+          "venue": "Revista Facultad de Ingeniería Universidad de Antioquia",
+          "authors": [
+            "Guimarães, Vanessa de Almeida",
+            "Skroder, Gustav Carl",
+            "Ribeiro, Glaydston Mattos",
+            "González-Silva, Pedro Henrique"
+          ],
+          "cited_by": 15,
+          "term_overlap": 2,
+          "open_access": "https://revistas.udea.edu.co/index.php/ingenieria/article/download/340696/20802661",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3034173899"
+        },
+        {
+          "doi": "10.3390/su17031067",
+          "url": "https://doi.org/10.3390/su17031067",
+          "title": "The Impact of Exogenous Variables on Soybean Freight: A Machine Learning Analysis",
+          "year": 2025,
+          "venue": "Sustainability",
+          "authors": [
+            "Marsola, Karina Braga",
+            "Oliveira, Andréa Leda Ramos de",
+            "Utino, Matheus Yasuo Ribeiro",
+            "Mann, Paulo",
+            "Conceição, Thayane Caroline Oliveira da"
+          ],
+          "cited_by": 6,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/17/3/1067/pdf?version=1738141178",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406914851"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b79c39f020e0ff61",
@@ -6700,68 +6974,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "d37b282d56989bf3",
-      "agrovoc": [
-        "c_7805"
-      ],
-      "type": "practice_absent",
-      "title": "Malawi's tomato growers brace for El Nino after a season of losses — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "tomato"
-      ],
-      "evidence": [
-        "https://doi.org/10.3389/fclim.2020.584245",
-        "https://www.hortidaily.com/article/9901874/malawi-s-tomato-growers-brace-for-el-nino-after-a-season-of-losses/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "hortidaily.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.hortidaily.com/article/9901874/malawi-s-tomato-growers-brace-for-el-nino-after-a-season-of-losses/",
-      "development_title": "Malawi's tomato growers brace for El Nino after a season of losses",
-      "development_region": "Dünya",
-      "development_published": "2026-12-11",
-      "world_titles": [
-        "Malawi's tomato growers brace for El Nino after a season of losses"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "scientific_evidence": [
-        {
-          "doi": "10.3389/fclim.2020.584245",
-          "url": "https://doi.org/10.3389/fclim.2020.584245",
-          "title": "Farmer Preparedness for Building Resilient Agri-Food Systems: Lessons From the 2015/2016 El Niño Drought in Malawi",
-          "year": 2021,
-          "venue": "Frontiers in Climate",
-          "authors": [
-            "Mkwambisi, David D.",
-            "Jew, Eleanor K. K.",
-            "Dougill, Andrew J."
-          ],
-          "cited_by": 24,
-          "term_overlap": 2,
-          "open_access": "https://www.frontiersin.org/articles/10.3389/fclim.2020.584245/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3124209308"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
@@ -10956,7 +11168,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 94,
+    "practice_absent": 95,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
