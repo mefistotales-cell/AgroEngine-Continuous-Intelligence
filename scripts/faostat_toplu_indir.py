@@ -1,4 +1,4 @@
-"""FAOSTAT toplu dosyalarını indirir; Türkiye ve karşılaştırma ülkelerinin satırlarını ayıklar (elle ya da aylık).
+"""FAOSTAT toplu dosyalarını indirir; Türkiye ve karşılaştırma ülkelerinin satırlarını ayıklar (elle ya da haftalık).
 
 Kaynak: FAOSTAT toplu indirme (bulks-faostat.fao.org), anahtar gerekmez. Dosya adları sabit yazılmaz;
 FAOSTAT'ın kendi listesinden (`datasets_E.json`) okunur, FAO adı değiştirse de iş bozulmaz.
