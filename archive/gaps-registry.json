@@ -931,6 +931,125 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "2aadad2b9390ff24",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Multi-State Research Project Will Improve Soybean Irrigation Management — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agwat.2022.108087",
+        "https://doi.org/10.2134/cftm2017.04.0025",
+        "https://doi.org/10.2134/cftm2017.04.0026",
+        "https://www.morningagclips.com/multi-state-research-project-will-improve-soybean-irrigation-management/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "morningagclips.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/multi-state-research-project-will-improve-soybean-irrigation-management/",
+      "development_title": "Multi-State Research Project Will Improve Soybean Irrigation Management",
+      "development_region": "ABD",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Multi-State Research Project Will Improve Soybean Irrigation Management"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.2134/cftm2017.04.0025",
+          "url": "https://doi.org/10.2134/cftm2017.04.0025",
+          "title": "Irrigation Water Management Practices that Reduce Water Requirements for Mid‐South Furrow‐Irrigated Soybean",
+          "year": 2017,
+          "venue": "Crop, Forage &amp; Turfgrass Management",
+          "authors": [
+            "Bryant, C.J.",
+            "Krutz, L.J.",
+            "Falconer, L.",
+            "Irby, J.T.",
+            "Henry, C.G.",
+            "Pringle, H.C.",
+            "Henry, M.E.",
+            "Roach, D.P.",
+            "Pickelmann, D.M.",
+            "Atwill, R.L.",
+            "Wood, C.W."
+          ],
+          "cited_by": 69,
+          "term_overlap": 3,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0025",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2742507441"
+        },
+        {
+          "doi": "10.1016/j.agwat.2022.108087",
+          "url": "https://doi.org/10.1016/j.agwat.2022.108087",
+          "title": "Row spacing and irrigation management affect soybean yield, water use efficiency and economics",
+          "year": 2022,
+          "venue": "Agricultural Water Management",
+          "authors": [
+            "Singh, Bhupinder",
+            "Kaur, Gurpreet",
+            "Quintana-Ashwell, Nicolas E.",
+            "Singh, Gurbir",
+            "Lo, Tsz Him",
+            "Nelson, Kelly A."
+          ],
+          "cited_by": 26,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1016/j.agwat.2022.108087",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4313420954"
+        },
+        {
+          "doi": "10.2134/cftm2017.04.0026",
+          "url": "https://doi.org/10.2134/cftm2017.04.0026",
+          "title": "Surge Irrigation Reduces Irrigation Requirements for Soybean on Smectitic Clay‐Textured Soils",
+          "year": 2017,
+          "venue": "Crop, Forage &amp; Turfgrass Management",
+          "authors": [
+            "Wood, C.W.",
+            "Krutz, L.J.",
+            "Falconer, L.",
+            "Pringle, H.C.",
+            "Henry, B.",
+            "Irby, T.",
+            "Orlowski, J.M.",
+            "Bryant, C. J.",
+            "Boykin, D.L.",
+            "Atwill, R.L.",
+            "Pickelmann, D.M."
+          ],
+          "cited_by": 26,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0026",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2747069896"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "3314704afc812a53",
       "agrovoc": [
         "c_3359"
@@ -2881,6 +3000,90 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "a1a2b106d840a54e",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27 — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.17533/udea.redin.20200583",
+        "https://doi.org/10.3390/su17031067",
+        "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/",
+      "development_title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.17533/udea.redin.20200583",
+          "url": "https://doi.org/10.17533/udea.redin.20200583",
+          "title": "Strategic planning of freight transportation to support smart cities design: The Brazilian soybean case",
+          "year": 2020,
+          "venue": "Revista Facultad de Ingeniería Universidad de Antioquia",
+          "authors": [
+            "Guimarães, Vanessa de Almeida",
+            "Skroder, Gustav Carl",
+            "Ribeiro, Glaydston Mattos",
+            "González-Silva, Pedro Henrique"
+          ],
+          "cited_by": 15,
+          "term_overlap": 2,
+          "open_access": "https://revistas.udea.edu.co/index.php/ingenieria/article/download/340696/20802661",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3034173899"
+        },
+        {
+          "doi": "10.3390/su17031067",
+          "url": "https://doi.org/10.3390/su17031067",
+          "title": "The Impact of Exogenous Variables on Soybean Freight: A Machine Learning Analysis",
+          "year": 2025,
+          "venue": "Sustainability",
+          "authors": [
+            "Marsola, Karina Braga",
+            "Oliveira, Andréa Leda Ramos de",
+            "Utino, Matheus Yasuo Ribeiro",
+            "Mann, Paulo",
+            "Conceição, Thayane Caroline Oliveira da"
+          ],
+          "cited_by": 6,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/17/3/1067/pdf?version=1738141178",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406914851"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "a5001bf7e0ab6851",
       "type": "practice_absent",
       "title": "Japanese farms start robotic cherry tomato harvesting — Türkiye karşılığı bulunamadı",
@@ -4713,125 +4916,6 @@
       "last_seen": "2026-12-11"
     },
     {
-      "id": "2aadad2b9390ff24",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Multi-State Research Project Will Improve Soybean Irrigation Management — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.agwat.2022.108087",
-        "https://doi.org/10.2134/cftm2017.04.0025",
-        "https://doi.org/10.2134/cftm2017.04.0026",
-        "https://www.morningagclips.com/multi-state-research-project-will-improve-soybean-irrigation-management/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "morningagclips.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.morningagclips.com/multi-state-research-project-will-improve-soybean-irrigation-management/",
-      "development_title": "Multi-State Research Project Will Improve Soybean Irrigation Management",
-      "development_region": "ABD",
-      "development_published": "2026-12-11",
-      "world_titles": [
-        "Multi-State Research Project Will Improve Soybean Irrigation Management"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "scientific_evidence": [
-        {
-          "doi": "10.2134/cftm2017.04.0025",
-          "url": "https://doi.org/10.2134/cftm2017.04.0025",
-          "title": "Irrigation Water Management Practices that Reduce Water Requirements for Mid‐South Furrow‐Irrigated Soybean",
-          "year": 2017,
-          "venue": "Crop, Forage &amp; Turfgrass Management",
-          "authors": [
-            "Bryant, C.J.",
-            "Krutz, L.J.",
-            "Falconer, L.",
-            "Irby, J.T.",
-            "Henry, C.G.",
-            "Pringle, H.C.",
-            "Henry, M.E.",
-            "Roach, D.P.",
-            "Pickelmann, D.M.",
-            "Atwill, R.L.",
-            "Wood, C.W."
-          ],
-          "cited_by": 69,
-          "term_overlap": 3,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0025",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2742507441"
-        },
-        {
-          "doi": "10.1016/j.agwat.2022.108087",
-          "url": "https://doi.org/10.1016/j.agwat.2022.108087",
-          "title": "Row spacing and irrigation management affect soybean yield, water use efficiency and economics",
-          "year": 2022,
-          "venue": "Agricultural Water Management",
-          "authors": [
-            "Singh, Bhupinder",
-            "Kaur, Gurpreet",
-            "Quintana-Ashwell, Nicolas E.",
-            "Singh, Gurbir",
-            "Lo, Tsz Him",
-            "Nelson, Kelly A."
-          ],
-          "cited_by": 26,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.1016/j.agwat.2022.108087",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4313420954"
-        },
-        {
-          "doi": "10.2134/cftm2017.04.0026",
-          "url": "https://doi.org/10.2134/cftm2017.04.0026",
-          "title": "Surge Irrigation Reduces Irrigation Requirements for Soybean on Smectitic Clay‐Textured Soils",
-          "year": 2017,
-          "venue": "Crop, Forage &amp; Turfgrass Management",
-          "authors": [
-            "Wood, C.W.",
-            "Krutz, L.J.",
-            "Falconer, L.",
-            "Pringle, H.C.",
-            "Henry, B.",
-            "Irby, T.",
-            "Orlowski, J.M.",
-            "Bryant, C. J.",
-            "Boykin, D.L.",
-            "Atwill, R.L.",
-            "Pickelmann, D.M."
-          ],
-          "cited_by": 26,
-          "term_overlap": 2,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2134/cftm2017.04.0026",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2747069896"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "3495524ad33dfce7",
       "agrovoc": [
         "c_12332",
@@ -5314,6 +5398,67 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "6037cf66d03ffb81",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Milho mantém preços estáveis no Brasil e exportações avançam — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.mlwa.2021.100140",
+        "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html",
+      "development_title": "Milho mantém preços estáveis no Brasil e exportações avançam",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Milho mantém preços estáveis no Brasil e exportações avançam"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.mlwa.2021.100140",
+          "url": "https://doi.org/10.1016/j.mlwa.2021.100140",
+          "title": "Network analysis of corn cash price comovements",
+          "year": 2021,
+          "venue": "Machine Learning with Applications",
+          "authors": [
+            "Xu, Xiaojie",
+            "Zhang, Yun"
+          ],
+          "cited_by": 110,
+          "term_overlap": 2,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666827021000700/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3198504201"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "67085faaa72f7309",
@@ -5932,18 +6077,20 @@
         "cotton"
       ],
       "evidence": [
+        "https://doi.org/10.25308/aduziraat.1906803",
         "https://globorural.globo.com/agricultura/algodao/noticia/2026/12/estimativa-de-producao-e-estoque-mundial-de-algodao-em-202627-do-usda-e-reduzida.ghtml"
       ],
       "evidence_publishers": [
+        "doi.org",
         "globo.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -5980,7 +6127,29 @@
           "last_seen": "20261211T132105Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.25308/aduziraat.1906803",
+          "url": "https://doi.org/10.25308/aduziraat.1906803",
+          "title": "The Economics of White Gold: Dynamics in Global Cotton Production and Türkiye’s Position",
+          "year": 2026,
+          "venue": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+          "authors": [
+            "Ken, Enver",
+            "Çobanoğlu, Ferit",
+            "Semerci, Arif",
+            "Yılmaz, Halil İbrahim"
+          ],
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://dergipark.org.tr/tr/download/article-file/5801039",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7167041702"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "86c1ca2e016ad8a0",
@@ -6396,90 +6565,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "a1a2b106d840a54e",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27 — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.17533/udea.redin.20200583",
-        "https://doi.org/10.3390/su17031067",
-        "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/"
-      ],
-      "evidence_publishers": [
-        "canalrural.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/frete-pode-tirar-ate-r-8-por-saca-da-soja-em-mato-grosso-e-apertar-margem-do-produtor-na-safra-2026-27/",
-      "development_title": "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-11",
-      "world_titles": [
-        "Frete pode tirar até R$ 8 por saca da soja em Mato Grosso e apertar margem do produtor na safra 2026/27"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "scientific_evidence": [
-        {
-          "doi": "10.17533/udea.redin.20200583",
-          "url": "https://doi.org/10.17533/udea.redin.20200583",
-          "title": "Strategic planning of freight transportation to support smart cities design: The Brazilian soybean case",
-          "year": 2020,
-          "venue": "Revista Facultad de Ingeniería Universidad de Antioquia",
-          "authors": [
-            "Guimarães, Vanessa de Almeida",
-            "Skroder, Gustav Carl",
-            "Ribeiro, Glaydston Mattos",
-            "González-Silva, Pedro Henrique"
-          ],
-          "cited_by": 15,
-          "term_overlap": 2,
-          "open_access": "https://revistas.udea.edu.co/index.php/ingenieria/article/download/340696/20802661",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3034173899"
-        },
-        {
-          "doi": "10.3390/su17031067",
-          "url": "https://doi.org/10.3390/su17031067",
-          "title": "The Impact of Exogenous Variables on Soybean Freight: A Machine Learning Analysis",
-          "year": 2025,
-          "venue": "Sustainability",
-          "authors": [
-            "Marsola, Karina Braga",
-            "Oliveira, Andréa Leda Ramos de",
-            "Utino, Matheus Yasuo Ribeiro",
-            "Mann, Paulo",
-            "Conceição, Thayane Caroline Oliveira da"
-          ],
-          "cited_by": 6,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2071-1050/17/3/1067/pdf?version=1738141178",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4406914851"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "b79c39f020e0ff61",
       "agrovoc": [
         "c_11368"
@@ -6860,6 +6945,45 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "c5a9cfdc6a728d9e",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "2026 Winners Announced in Kansas Soybean Yield & Value Contests — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.morningagclips.com/2026-winners-announced-in-kansas-soybean-yield-value-contests/"
+      ],
+      "evidence_publishers": [
+        "morningagclips.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.morningagclips.com/2026-winners-announced-in-kansas-soybean-yield-value-contests/",
+      "development_title": "2026 Winners Announced in Kansas Soybean Yield & Value Contests",
+      "development_region": "ABD",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "2026 Winners Announced in Kansas Soybean Yield & Value Contests"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11"
     },
     {
       "id": "c649dc94b6f3afa2",
@@ -11097,6 +11221,45 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "d7ad107d3d3e2e1c",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Syngenta presentó una tecnología biológica basada en microARN que, según afirma, podría mejorar los rindes de los cultivos — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://bichosdecampo.com/syngenta-presento-una-tecnologia-biologica-basada-en-microarn-que-segun-afirma-podria-mejorar-los-rindes-de-los-cultivos/"
+      ],
+      "evidence_publishers": [
+        "bichosdecampo.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://bichosdecampo.com/syngenta-presento-una-tecnologia-biologica-basada-en-microarn-que-segun-afirma-podria-mejorar-los-rindes-de-los-cultivos/",
+      "development_title": "Syngenta presentó una tecnología biológica basada en microARN que, según afirma, podría mejorar los rindes de los cultivos",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Syngenta presentó una tecnología biológica basada en microARN que, según afirma, podría mejorar los rindes de los cultivos"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11"
+    },
+    {
       "id": "dfa7098f7a27a149",
       "type": "practice_absent",
       "title": "Dünyada livestock konusunda sheep gelişmesi; Türkiye karşılığı bulunamadı",
@@ -11168,7 +11331,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 95,
+    "practice_absent": 98,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
