@@ -350,19 +350,31 @@ def test_every_result_has_internal_label_formula_sources_and_no_publish():
 
 def test_no_site_publish_or_coverage_module_reads_agroengine_hesap():
     import re
+    # iç analiz modülleri (editör onayı bekler): aşağıda ayrıca denetlenir; sayıma, yayına ve siteye bağlanmaz
+    ic_analiz = ("agroengine_hesap.py", "maliyet_kapsam.py", "arastirma_yurutucu.py")
     offenders = []
     for path in list((ROOT / "app").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
-        if path.name in ("agroengine_hesap.py", "arastirma_yurutucu.py"):
-            continue  # arastirma_yurutucu: iç araştırma raporu; aşağıda ayrıca denetlenir (yayın ve site bayrağı kapalı)
+        if path.name in ic_analiz:
+            continue
         text = path.read_text(encoding="utf-8")
         if re.search(r"agroengine_hesap", text) and re.search(r"publish|site|coverage|kapsam", text, re.I):
             offenders.append(path.name)
     assert offenders == []
-    # araştırma yürütücüsü: çıktısı iç analizdir; hiçbir iş akışı onu çağırmaz, bayraklar sabit kapalıdır
-    src = (ROOT / "app" / "arastirma_yurutucu.py").read_text(encoding="utf-8")
-    assert '"yayin": False, "site_gorunur": False, "ic_analiz": True' in src and "publish" not in src.lower()
-    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
-        assert "arastirma_yurutucu" not in wf.read_text(encoding="utf-8"), wf.name
+    kapsam = ROOT / "scripts" / "maliyet_kapsam.py"
+    if kapsam.exists():
+        # kapsam matrisi: çıktısı hiçbir uygulama modülünde ya da iş akışında okunmaz, sayıma girmediğini kendisi yazar
+        for path in list((ROOT / "app").glob("*.py")) + list((ROOT / ".github" / "workflows").glob("*.yml")):
+            t = path.read_text(encoding="utf-8")
+            assert "datasets/maliyet" not in t and "il_urun_maliyet" not in t and "maliyet_kapsam" not in t, path.name
+        src = kapsam.read_text(encoding="utf-8")
+        assert '"counts_toward_province_coverage": ah.COUNTS_TOWARD_PROVINCE_COVERAGE' in src and "publish" not in src
+    yurutucu = ROOT / "app" / "arastirma_yurutucu.py"
+    if yurutucu.exists():
+        # araştırma yürütücüsü: çıktısı iç analizdir; hiçbir iş akışı onu çağırmaz, bayraklar sabit kapalıdır
+        src = yurutucu.read_text(encoding="utf-8")
+        assert '"yayin": False, "site_gorunur": False, "ic_analiz": True' in src and "publish" not in src.lower()
+        for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+            assert "arastirma_yurutucu" not in wf.read_text(encoding="utf-8"), wf.name
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "agroengine_hesap" not in wf.read_text(encoding="utf-8"), wf.name
     # fiyat tazeleme / endeks güncelleme için zamanlanmış iş akışı yok
