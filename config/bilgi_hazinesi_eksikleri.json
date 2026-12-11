@@ -1784,7 +1784,7 @@
      "sonraki_adim": "",
      "arama": {
       "kanal": "europepmc",
-      "sorgu": "(\"systematic review\" OR \"meta-analysis\") AND (agriculture OR crop OR livestock OR irrigation)",
+      "sorgu": "(\"systematic review\" OR \"meta-analysis\") AND (agriculture OR crop OR livestock OR irrigation) NOT (dental OR dentistry OR \"root canal\" OR endodontic OR periodontal OR \"oral health\" OR orthodontic OR \"dental implant\" OR osseointegration OR surgery OR surgical OR postoperative OR pancreatectomy OR ureteral OR hepatitis OR patients)",
       "konu": [
        "genel"
       ],
