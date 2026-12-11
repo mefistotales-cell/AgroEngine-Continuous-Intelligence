@@ -241,3 +241,24 @@ def test_validate_rejects_bad_engine_stats(tmp_path):
     bundle["runs"][0]["turkey_search"]["engines"] = {"bing": {"sorgu": -1, "sorgu_yaniti": 0, "sonuc": 0, "cevapsiz": 0}}
     with pytest.raises(ValueError):
         ss.validate(bundle)
+
+
+def test_world_candidates_stored_separately_without_duplicates(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    state = make_state(tmp_path, statuses=("ok",))
+    f = next(state.glob("runs/*/pilot-output/turkey-search.json"))
+    d = json.loads(f.read_text())
+    d["world"] = [{"gap_id": GAP, "lang": "es", "query": "tomate robotic", "path": "ilk",
+                   "results": [{"url": "https://hortoinfo.es/a", "domain": "hortoinfo.es", "title": "t", "country_tld": "es",
+                                "snippet": "kırpılır", "engines": ["brave"]}]}]
+    f.write_text(json.dumps(d))
+    bundle = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    db = tmp_path / "research.duckdb"
+    ss.ingest(bundle, db)
+    s = ss.ingest(bundle, db)
+    assert s["new_world_candidates"] == 0 and s["world_candidates"] == 1 and s["turkey_candidates"] == 1
+    with duckdb.connect(str(db), read_only=True) as c:
+        assert c.execute("SELECT lang, country_tld, query FROM world_candidates").fetchall() == [("es", "es", "tomate robotic")]
+    bundle["runs"][0]["turkey_search"]["world"][0]["lang"] = "xx"
+    with pytest.raises(ValueError):
+        ss.validate(bundle)

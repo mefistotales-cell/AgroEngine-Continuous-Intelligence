@@ -18,6 +18,16 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
   - `server_sync` bunu hazinede `search_engine_runs` tablosuna taşır: çalışma × motor başına bir satır; aynı paket iki kez gelirse çoğalmaz. Son döngünün ölçümü `server-status.json` dosyasında `search_engines` alanına da yazılır.
   - Sistem paneli 4. göstergede motor başına "sonuç getirdiği sorgu / sorgu"yu gösterir. Hiç sonuç getirmeyen motor için uyarı yazar. Ölçüm gelmemişse "ölçülmedi" yazar.
   - Sınır: SearXNG'de kapalı olan motor yedek listede olsa da kullanılmaz. Ölçüm yalnız gerçekten cevap veren ya da cevapsız bildirilen motorları gösterir; tahmin yapılmaz.
+- **Çok dilli dünya araması (11 Aralık 2026).** Aynı adım, her eksik için Türkçe sorgudan sonra dünya dillerinde de arar.
+  - **Diller:** her döngüde İngilizce ve sırayla bir dil daha (es, pt, fr, de, it); dört saatlik döngüyle döner. Sunucu yükü böyle sınırlı kalır.
+  - **Sorgu:** ürün adı AGROVOC'tan (FAO, CC BY 4.0), o dilin tercih edilen adıdır. Teknik terim, başlıktaki İngilizce terimler ve kısaltmalardır. Çeviri yapılmaz.
+    - İngilizcede sözlük terimi yoksa başlığın anlamlı kelimeleri kullanılır.
+    - Diğer dillerde terim yoksa aranmaz.
+    - Başlığın çoğu büyük harfse kısaltma sayılmaz. Bu düzeltme Türkçe sorgu için de geçerlidir.
+  - **Kapsam** (gerçek eksik kaydı, data dalı 11 Aralık, 87 açık eksik): sorgu kurulabilen eksik İngilizce 86, es/pt/fr/de 32, it 30.
+  - **Sonuçlar:** `.tr` alan adları alınmaz. Alan adı başına tek sonuç tutulur; ülke alan adı uzantısından okunur (`country_tld`; `.com` gibi genel uzantıda boş). Sonuçlar `world_candidates` tablosuna yazılır. Türkiye karşılığı adaylarına karışmaz, eksiklere iliştirilmez; bağımsız kanıt değildir.
+  - **Hata:** dünya araması düşerse Türkiye araması etkilenmez; hata `world_error` alanına yazılır. Motor ölçümü dünya sorgularını da sayar.
+  - **Sınır:** başlığı İngilizce olmayan haberde İngilizce sorgu o dilin kelimeleriyle kurulur.
 - SearXNG erişilemezse durum `unavailable` olur ve adım başarısız sayılır (kalp atışında `degraded`); boş sonuç "karşılık yok" diye raporlanmaz. SearXNG kurulmadıysa adım atlanır ve `steps.txt`'ye yazılır.
 
 ## Scrapy
