@@ -19,11 +19,11 @@ Her iklim kaydı kaynak türünü taşır (`kaynak_turu`): `istasyon_olcumu` (MG
 | Kaynak | Köken türü | Durum | Erişim |
 |---|---|---|---|
 | Copernicus AgERA5 v2.0 (`copernicus-agera5`) | model (yeniden analiz türevi), 0,1° | **çekildi** | Lisanslı CDS API, resmî `cdsapi` istemcisi |
-| NASA POWER (`nasa-power`) | model, 0,5° | **editör onayı bekliyor** | REST API; robots.txt `/api/` yolunu yasaklıyor |
+| NASA POWER (`nasa-power`) | model, 0,5° | **kullanılıyor** (editör #303'ü birleştirdi, iş akışını 11 Aralık 2026'da çalıştırdı) | REST API; robots.txt `/api/` yolunu yasaklıyor; indirme GitHub iş akışıyla, manifestte istek adresleriyle |
 
-Editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı (yalnız AgERA5 için; NASA POWER için karar yok).
+Editör kararı 2026-12-09 11:11: robots /api/ tarayıcılar içindir, lisanslı API kullanımı onaylandı (yalnız AgERA5 için; NASA POWER için karar yok). NASA POWER: editör 11 Aralık 2026'da indiriciyi (#303) birleştirip iş akışını elle çalıştırdı; bu, NASA POWER API kullanım kararı olarak kaydedildi.
 
-NASA POWER: `power.larc.nasa.gov` robots.txt dosyasında `User-agent: *` için `Disallow: /api/` var, yalnızca `/api/pages/` serbest. Kod bu yüzden robots kapısından geçmeden ve editör kararı verilmeden çalışmaz (`RobotsBlocked`); hiçbir NASA POWER isteği gönderilmedi. Not: Aşama 1 envanterinde NASA POWER "robots serbest" yazıyordu; o kayıt yalnızca kök yolu kapsıyordu ve bu PR'da düzeltildi.
+NASA POWER (9 Aralık durumu, kayıt için korunur): `power.larc.nasa.gov` robots.txt dosyasında `User-agent: *` için `Disallow: /api/` var, yalnızca `/api/pages/` serbest. Kod bu yüzden robots kapısından geçmeden ve editör kararı verilmeden çalışmaz (`RobotsBlocked`); hiçbir NASA POWER isteği gönderilmedi. Not: Aşama 1 envanterinde NASA POWER "robots serbest" yazıyordu; o kayıt yalnızca kök yolu kapsıyordu ve bu PR'da düzeltildi.
 
 AgERA5 isteği: yıllık parça, tek değişken ve tek istatistik, Türkiye sınır kutusu (K 42,2, B 25,5, G 35,7, D 45,0), sürüm 2_0. Üç istatistiği tek istekte istemek 403 `cost limits exceeded` döndürdü; bu yüzden istekler bölündü. Yıl aralıkları ayrık en çok altı eşzamanlı süreç; her süreçte istekler sırayla, yaklaşık bir dakikada bir parça. API anahtarı yalnızca `CDSAPI_KEY` ortam değişkeninden okunur; yazdırılmaz, dosyaya ya da komut satırına yazılmaz; hata iletilerinde değeri maskelenir.
 
@@ -81,7 +81,7 @@ Her kaynak için lisans ve robots.txt, çekimden önce yeniden okunur; aşağıd
 
 - **Su, AQUASTAT** (`data.apps.fao.org`): robots.txt serbest, `Crawl-delay: 10`; lisans CC BY-NC-SA 4.0 (ticari olmayan, aynı lisansla paylaşım): sitenin ticari kullanımıyla çakışabilir, editör kararı gerekir.
 - **Su, TÜİK** sulama ve su istatistikleri: resmî tablo (Excel/CSV öncelikli), mevcut `official_tables` motoruyla; il × yıl anahtarı.
-- **Su dengesi:** AgERA5 bu veri kümesinde ET₀ vermiyor; NASA POWER su dengesi değişkenleri robots kararına bağlı.
+- **Su dengesi:** AgERA5 bu veri kümesinde ET₀ vermiyor; NASA POWER nem, rüzgâr ve ışınımı 11 Aralık'tan beri var (nokta × ay özeti, aşağıda).
 - **Toprak, SoilGrids/ISRIC:** CC BY 4.0; WebDAV/WCS ile alınır, REST arayüzü duraklatılmış; il merkez noktası için hücre değeri.
 - **Toprak, HWSD** (`gaez.fao.org`): robots.txt `Crawl-delay: 60`; dosya barındırma yeri doğrulanmadı.
 - **Toprak, LUCAS/ESDAC:** düz GET 403 döndü; erişim yolu belirsiz, izinsiz denenmez.
@@ -90,7 +90,7 @@ Bu kaynaklar da iklim gibi nedensellik kanıtı rolündedir; G3 adayı ya da K1 
 
 ## Açık editör soruları
 
-1. NASA POWER API'si için `/api/` robots engeli: lisanslı API kararı yalnız AgERA5 için verildi. NASA POWER için de benzer bir karar verilecek mi, yoksa NASA'nın belgelediği başka bir toplu erişim yolu mu aranacak?
+1. NASA POWER API'si için `/api/` robots engeli: lisanslı API kararı yalnız AgERA5 için verildi. NASA POWER için de benzer bir karar verilecek mi, yoksa NASA'nın belgelediği başka bir toplu erişim yolu mu aranacak? **Yanıt (11 Aralık 2026):** editör #303'ü birleştirip iş akışını çalıştırdı; API iş akışından kullanılıyor.
 2. AgERA5 tek hücre (0,1°) il temsili olarak kabul edilebilir mi, yoksa il içi alan ortalaması (ilin birden çok hücresi) mi istenir?
 3. Ürüne özgü derece gün tabanları ve sıcak hava dalgası tanımı (yüzdelik temelli) için kaynaklı eşikler gerekir; şimdilik sabit eşikler açıkça "bilimsel tanım değil" diye işaretlendi.
 
@@ -322,4 +322,4 @@ Bu oturumun ağı `power.larc.nasa.gov` adresine izin vermediği için indirme G
 
 Mersin kıyısını bu hücre temsil etmez. Bu yüzden NASA POWER narenciye donu için kullanılmaz. Ovada da don sayısı istasyon ölçümüyle karşılaştırılmadan yorumlanmaz; MGM istasyon kaydı hâlâ eksiktir. Kullanım alanı: rakımı ovaya yakın hücrelerde nem, rüzgâr, ışınım ve THI.
 
-**Belge tutarsızlığı (editöre).** Yukarıdaki kaynak tablosu NASA POWER için hâlâ "robots `/api/`, editör onayı bekliyor" diyor. İndirme #303 birleştirildikten sonra GitHub iş akışıyla yapıldı. Kararın bu belgeye işlenmesi editöre bırakıldı.
+**Karar kaydı.** Yukarıdaki kaynak tablosu ve açık soru 1, editörün 11 Aralık 2026 kararıyla (#303 birleştirildi, iş akışı çalıştırıldı) güncellendi.

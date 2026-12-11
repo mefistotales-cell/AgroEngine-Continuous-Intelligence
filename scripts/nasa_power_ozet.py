@@ -103,8 +103,8 @@ def kunye_olustur(satirlar, gunluk_yolu, manifest):
             "kaynak_turu": "model_yeniden_analiz_turevi",
             "not": "Model ve uydu türevi, ölçüm değil. Eksik günü olan değişkenin o ay özeti boş. don_gunu: T2M_MIN < 0 °C "
                    "(ürün zarar eşiği değil). THI günlük ortalama T ve RH ile (öğle THI'si değil); eşik yazılmaz.",
-            "editor_karari": "docs/IKLIM_KATMANI.md NASA POWER robots /api/ satırı hâlâ 'editör onayı bekliyor' diyor; "
-                             "indirme #303 birleştirildikten sonra iş akışıyla yapıldı. Belge güncellemesi editörde.",
+            "editor_karari": "NASA POWER API kullanımı: editör #303'ü birleştirip iş akışını 11 Aralık 2026'da çalıştırdı "
+                             "(docs/IKLIM_KATMANI.md karar kaydı).",
             "publish_enabled": False}
 
 
