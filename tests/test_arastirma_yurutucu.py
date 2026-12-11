@@ -160,3 +160,14 @@ def test_technology_engine_reads_cordis_title_matches_and_turkish_partners():
     assert all(p["id"] and p["baslik"] for p in c["turkiye_ortakli_projeler"])
     assert any("CORDIS" in k["ad"] and k["lisans"] == "CC BY 4.0" for k in r["kaynaklar"])
     assert any("kanıt değildir" in u for u in r["uyari"])
+
+
+def test_water_engine_gives_dsi_tariff_only_as_national_range_not_cost(tmp_path):
+    k = ay.arastir(SORU, simdi=SIMDI)
+    su = k["sonuc"]["motorlar"]["su"]
+    t = su["bulgu"]["Adana"]["dsi_sulama_ucreti_turkiye_araligi"]
+    assert t["yil"] == 2026 and t["alan_tl_da"] == [149, 3428] and "ikincil" in t["dogrulama"]
+    assert any("ürün ve sulama birliği bazında DSİ sulama ücreti yok" in e[3] for e in su["eksik"])
+    assert k["sonuc"]["motorlar"]["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "DSİ sulama ücreti 2026 (Türkiye geneli" in md

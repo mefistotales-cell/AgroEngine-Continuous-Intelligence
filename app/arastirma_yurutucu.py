@@ -247,17 +247,43 @@ def motor_su(es, data=DATA):
             b = bulgu.setdefault(r["il"], {})
             if r["yil"] >= b.get("dsi_sulama_orani_yil", ""):
                 b["dsi_sulama_orani"], b["dsi_sulama_orani_yil"] = _sayi(r["deger"]), r["yil"]
+    tarife = _dsi_tarife()
     for il in es["iller"]:
         if il not in bulgu:
             eksik.append(("su", None, il, "ET₀ ve DSİ kaydı yok"))
+        elif tarife:
+            bulgu[il]["dsi_sulama_ucreti_turkiye_araligi"] = tarife
+            eksik.append(("su", None, il, "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli "
+                                          "en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"))
         for u in es["urunler"]:
             if u not in bulgu.get(il, {}).get("urun_etc_mm", {}) and u not in HAYVANSAL:
                 eksik.append(("su", u, il, "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"))
     return {"bulgu": bulgu, "eksik": eksik,
             "kaynaklar": [_kaynak("AgERA5 FAO-56 ET₀ (tarım ağırlıklı)", et0, tur="model_yeniden_analiz_turevi"),
                           _kaynak("TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS", rehber, tur="resmi_yayin", donem="2017"),
-                          _kaynak("DSİ 2024 istatistikleri, sulama oranı", dsi, tur="resmi_istatistik")],
-            "uyari": ["Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir."]}
+                          _kaynak("DSİ 2024 istatistikleri, sulama oranı", dsi, tur="resmi_istatistik"),
+                          *([_kaynak("DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+                                     ROOT / "config" / "tepge_raporlari.json", tur="ikincil_derleme",
+                                     donem=str(tarife["yil"]))] if tarife else [])],
+            "uyari": ["Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+                      *(["DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); "
+                         "maliyete konmadı."] if tarife else [])]}
+
+
+def _dsi_tarife(path=None):
+    """DSİ sulama ücret tarifesi, en son yıl: alan (TL/da) ve hacim (TL/1000 m³) en düşük–en yüksek aralığı. İkincil
+    derleme (editör onayı 11 Aralık 2026; Resmî Gazete metniyle karşılaştırılmadı). Ürün ayrımı yoktur."""
+    path = path or ROOT / "config" / "tepge_raporlari.json"
+    try:
+        tt = [t for t in json.loads(Path(path).read_text(encoding="utf-8")).get("dsi_tarife_aktarimlari") or []
+              if t.get("alan_tl_da")]
+    except (OSError, ValueError):
+        return None
+    if not tt:
+        return None
+    t = max(tt, key=lambda x: x["yil"])
+    return {"yil": t["yil"], "alan_tl_da": t["alan_tl_da"], "hacim_tl_1000m3": t["hacim_tl_1000m3"],
+            "karar": t.get("karar"), "resmi_gazete_tarihi": t.get("resmi_gazete_tarihi"), "dogrulama": t.get("dogrulama")}
 
 
 def _medas_urunleri(u):
@@ -851,6 +877,11 @@ def adim_rapor(ctx):
         L += [f"| {il} | {b.get('et0_yillik_ort_mm', '—')} | {b.get('et0_donem', '—')} | "
               f"{', '.join(f'{u}: {v:g}' for u, v in (b.get('urun_etc_mm') or {}).items()) or '—'} | "
               f"{b.get('dsi_sulama_orani', '—')} ({b.get('dsi_sulama_orani_yil', '—')}) |" for il, b in su.items()]
+        tf = next((b["dsi_sulama_ucreti_turkiye_araligi"] for b in su.values() if b.get("dsi_sulama_ucreti_turkiye_araligi")), None)
+        if tf:
+            L.append(f"\nDSİ sulama ücreti {tf['yil']} (Türkiye geneli, ürün ayrımı yok, ikincil derleme): alan "
+                     f"{tf['alan_tl_da'][0]}–{tf['alan_tl_da'][1]} TL/da, hacim {tf['hacim_tl_1000m3'][0]}–"
+                     f"{tf['hacim_tl_1000m3'][1]} TL/1000 m³. Maliyete konmadı.")
     tp = (mo.get("toprak") or {}).get("bulgu", {})
     if tp:
         L += ["", "## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)", ""]
