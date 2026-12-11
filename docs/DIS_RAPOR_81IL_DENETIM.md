@@ -33,3 +33,32 @@ Raporun cümleleri ve rakamları hiçbir yere kopyalanmadı.
   Bu yüzden **doğrulanmadı**; dosyaya girmedi. Bu sitelere erişim izni verilirse aynı yöntemle okunabilir.
 - 367 TL/da (2026) ve 442 TL/da (2027) destek katsayısı Resmî Gazete'den zaten `config/tarimsal_destekler.json` içinde. Bu değer gelirdir, maliyet değildir.
 - %32,36 Tarım-GFE değeri TÜİK portalı engelli olduğu için doğrulanamadı.
+
+# Dış belge denetimi: "Türkiye Bitkisel Üretim Envanteri ve Yetişme Koşulları" PDF (11 Aralık 2026)
+
+Editörün yüklediği 7 sayfalık PDF'in kapağında "Kurum: TÜİK & T.C. Tarım ve Orman Bakanlığı" yazıyor.
+Ancak belge **resmî yayın değildir**: 11 Aralık 2026'da başsız bir tarayıcıda (HeadlessChrome, Skia/PDF)
+üretilmiş bir derlemedir. Kaynak olarak kaydedilmedi. Rakamları, üretim TÜİK il verisinin 2025 toplamlarıyla
+karşılaştırıldı (`regional_statistics`, data dalı `c29ae13`). İklim ve toprak istekleri denetlenmedi; bunlar
+`config/` içindeki eşik dosyalarının işidir.
+
+| Kalem | PDF | TÜİK il toplamı (2025) | Sonuç |
+|---|---|---|---|
+| Buğday (durum dahil) | 17.950.000 t; 79 il; Konya %8,5, Şanlıurfa %8,0, Ankara %4,7 | 14.187.000 + 3.763.000 = 17.950.000; 79 il; payları aynı | Tutuyor |
+| Arpa | 6.000.000 t (−%25,9) | 5.840.000 + 160.000; −%25,9 | Tutuyor |
+| Dane mısır, silajlık mısır, nohut, pamuk (kütlü), yağlık ayçiçeği, çay, muz, fındık, armut, incir, Antep fıstığı, kivi, avokado, domates (sofralık + salçalık), patates, karpuz, kuru soğan, kapya ve dolmalık biber | Ton değerleri | Aynı | Tutuyor |
+| Fındık il payları | Samsun %20,8, Sakarya %15,2, Giresun %15,0 | Aynı | Tutuyor |
+| **Şeker pancarı değişimi** | −%2,0 | 22.413.967 → 20.801.254 = **−%7,2** | **Yanlış** |
+| **Kırmızı mercimek** | ~230.000 t "(tahmin)" | **249.905 t** (kesin) | Eski tahmin; kesin değer var |
+| Soya | ~149.000 t "(tahmin)" | 148.750 t (kesin) | Yaklaşık doğru; kesin değer var |
+| **Üzüm değişimi** | −%24,5 (tahmin) | Sofralık + kurutmalık + şaraplık: **−%27,5** | Eski tahmin |
+| **Portakal / mandalina / limon** | −%15,0 / +%7,1 / −%34,8 | **−%18,6 / +%5,8 / −%34,4** | Eski tahmin (2. tahmin, Ekim 2025) |
+| Elma, kiraz, şeftali, ceviz, çilek değişimi | −%48,3, −%70,6, −%46,1, −%38,2, −%1,9 | Aynı (elmada Starking satırı) | Tutuyor |
+| Muz illeri | Önce Mersin, sonra Antalya | Antalya %46,7, Mersin %45,4 | Sıra ters (küçük) |
+| Kuru fasulye | ~247.000 t (tahmin) | Bu veri setinde kuru fasulye satırı yok | Denetlenemedi |
+| Grup toplamları (121,03 Mt vb.), yeterlilik dereceleri | — | Denge tabloları veritabanında yok; TÜİK portalı engelli | Denetlenemedi |
+
+**Sonuç:** Üretim rakamlarının çoğu TÜİK 2025 kesin verisiyle aynı. Bazı kalemlerde ise kesin veri varken Ekim 2025'teki
+2. tahmin kullanılmış. Şeker pancarı değişim oranı da yanlış. Kapaktaki "Kurum: TÜİK & T.C. Tarım ve Orman
+Bakanlığı" ifadesi yanıltıcı. Bu belge yayına ya da bilgi hazinesine kaynak olarak girmemelidir; motor zaten
+TÜİK'in kendi il verisini kullanıyor.
