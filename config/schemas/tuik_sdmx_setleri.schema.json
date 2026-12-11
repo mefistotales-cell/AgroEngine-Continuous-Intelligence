@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tuik_sdmx_setleri.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "checked",
+    "publish_enabled",
+    "setler",
+    "kimlik_sozcukleri",
+    "dislanan_sozcukler",
+    "kesif_en_cok"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "setler": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tablo",
+          "konu",
+          "not"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DF_[A-Z0-9_]+$"
+          },
+          "tablo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "konu": {
+            "type": "string",
+            "minLength": 3
+          },
+          "not": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kimlik_sozcukleri": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_]+$"
+      },
+      "minItems": 1
+    },
+    "dislanan_sozcukler": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_]+$"
+      }
+    },
+    "kesif_en_cok": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300
+    }
+  }
+}
