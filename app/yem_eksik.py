@@ -19,6 +19,12 @@ Kurallar:
 Çıktılar git dışındaki `data/` klasöründe kalır ve yayımlanmaz, çünkü referans değerleri içerir:
 
     python -m app.yem_eksik [yol]  ->  data/yem_turkiye_eksikleri_ic.csv, data/yem_turkiye_eksikleri_ic.md
+
+Açık referans (USDA FoodData Central SR Legacy, CC0 1.0): `datasets/hayvancilik/yem_usda_referans.csv`
+(`scripts/usda_fdc_yem_referans.py`). Lisans yeniden yayına izin verdiği için bu kıyas depoya yazılır. Aynı kurallar
+geçerlidir; eşleşme `ESLESME_USDA` tablosundan gelir. Referans insan gıdası analizidir; ABD örnekleridir.
+
+    python -m app.yem_eksik usda  ->  datasets/hayvancilik/yem_usda_kiyas.csv, datasets/hayvancilik/yem_usda_kiyas.md
 """
 import csv
 import io
@@ -30,6 +36,9 @@ from app.yem_besin import ROOT, besin_degerleri, dis_tablolar, usk_fiyatlari
 
 CIKTI_CSV = ROOT / "data" / "yem_turkiye_eksikleri_ic.csv"
 CIKTI_MD = ROOT / "data" / "yem_turkiye_eksikleri_ic.md"
+USDA_REF = ROOT / "datasets" / "hayvancilik" / "yem_usda_referans.csv"
+USDA_CSV = ROOT / "datasets" / "hayvancilik" / "yem_usda_kiyas.csv"
+USDA_MD = ROOT / "datasets" / "hayvancilik" / "yem_usda_kiyas.md"
 
 # Türkiye yem adı -> referans yem adları (birden çok varyant varsa aralık olarak kullanılır). Emin olunmayan eşleşme
 # yazılmaz: Malt posası (yaş) ≠ kurutulmuş bira posası; silajlık mısır (taze bitki) ≠ mısır silajı; karma yemler,
@@ -58,6 +67,25 @@ ESLESME = {
     "Yulaf (dane)": ["Oats"],
     "Çiğit (pamuk tohumu)": ["Cottonseed, whole"],
 }
+# Türkiye yem adı -> USDA SR Legacy ürün adları. Yalnız aynı ürün olanlar: tüm dane buğday (altı ABD sınıfı, aralık),
+# sarı mısır danesi, buğday kepeği, yağı alınmış soya küspesi (ısıl işlemsiz; kimyasal bileşim kıyaslanır). Yazılmayanlar:
+# "Barley, hulled" ve "Oats" kavuzu alınmış insan gıdasıdır, yem arpası/yulafı kavuzludur; pamuk küspesi (glandless, %1 su)
+# ve ayçiçeği unu yem küspesiyle aynı ürün değildir.
+ESLESME_USDA = {
+    "Buğday": ["Wheat, hard red spring", "Wheat, hard red winter", "Wheat, soft red winter", "Wheat, hard white",
+               "Wheat, soft white", "Wheat, durum"],
+    "Buğday (dane)": ["Wheat, hard red spring", "Wheat, hard red winter", "Wheat, soft red winter", "Wheat, hard white",
+                      "Wheat, soft white", "Wheat, durum"],
+    "Buğday kepeği": ["Wheat bran, crude"],
+    "Dane mısır": ["Corn grain, yellow"],
+    "Mısır": ["Corn grain, yellow"],
+    "Soya fasulyesi küspesi (SFK)": ["Soy meal, defatted, raw"],
+}
+REF_DIS = ("Referans: INRAE-CIRAD-AFZ yem tabloları ve Feedipedia (© INRAE, CIRAD, AFZ, FAO). Araştırma amaçlı alıntı; "
+           "referans değerler Türkiye değeri yerine kullanılmaz.")
+REF_USDA = ("Referans: USDA ARS FoodData Central, SR Legacy (April 2018), CC0 1.0 (kamu malı). ABD örnekleri, insan gıdası "
+            "analizi; HP N × 6,25'e, mineraller KM temeline tanımsal olarak çevrildi (`scripts/usda_fdc_yem_referans.py`). "
+            "Referans değerler Türkiye değeri yerine kullanılmaz.")
 # Türkiye satırındaki enerji sistemi -> referans tablodaki aynı sistem. Burada olmayan sistem kıyaslanmaz.
 SISTEM = {"NRC 2001 (süt sığırı)": "NRC"}
 # USK fiyat kalemi -> Türkiye yem adı (fiyatı izlenen yem; eksik varsa öncelik yüksek)
@@ -106,6 +134,8 @@ def _birim_carpani(tr_birim, ref_birim):
         return 1.0
     if tr == "%" and ref == "g/kg KM":
         return 0.1
+    if tr == "g/kg KM" and ref == "g/kg KM" or tr == "mg/kg KM" and ref == "mg/kg KM":
+        return 1.0
     return None
 
 
@@ -122,7 +152,7 @@ def _degerlendir(fark, lo, hi, tr):
     return "büyük sapma (>%25): kontrol edilmeli"
 
 
-def eksikler(dis_rows, tr_rows=None, fiyat=None):
+def eksikler(dis_rows, tr_rows=None, fiyat=None, eslesme=None):
     tr_rows = besin_degerleri() if tr_rows is None else tr_rows
     fiyat = usk_fiyatlari() if fiyat is None else fiyat
     fiyatli = {USK_YEM[k] for k in fiyat if k in USK_YEM}
@@ -133,7 +163,7 @@ def eksikler(dis_rows, tr_rows=None, fiyat=None):
     for r in tr_rows:
         tr.setdefault(r["yem_adi"], []).append(r)
     out = []
-    for ad, refler in sorted(ESLESME.items()):
+    for ad, refler in sorted((ESLESME if eslesme is None else eslesme).items()):
         trs = tr.get(ad)
         if not trs:
             continue
@@ -196,8 +226,8 @@ def eksikler(dis_rows, tr_rows=None, fiyat=None):
     return out
 
 
-def ozet(rows, dis_rows):
-    eslesen = {n for v in ESLESME.values() for n in v}
+def ozet(rows, dis_rows, eslesme=None):
+    eslesen = {n for v in (ESLESME if eslesme is None else eslesme).values() for n in v}
     ref_yem = {r["yem_adi"]: r.get("yem_sinifi", "") for r in dis_rows}
     siniflar = {}
     for ad, s in ref_yem.items():
@@ -243,12 +273,12 @@ def ihtiyaclar(rows):
     return out
 
 
-def rapor(rows, dis_rows, durum):
-    o = ozet(rows, dis_rows)
-    eslesen = {n for v in ESLESME.values() for n in v}
-    L = ["# Türkiye yem besin değeri eksikleri (iç değerlendirme, yayımlanmaz)", "",
-         "Referans: INRAE-CIRAD-AFZ yem tabloları ve Feedipedia (© INRAE, CIRAD, AFZ, FAO). Araştırma amaçlı alıntı; "
-         "referans değerler Türkiye değeri yerine kullanılmaz. Sapma, hata kanıtı değildir; çeşit, iklim ve yöntem farkını "
+def rapor(rows, dis_rows, durum, eslesme=None, baslik=None, referans=REF_DIS):
+    eslesme = ESLESME if eslesme is None else eslesme
+    o = ozet(rows, dis_rows, eslesme)
+    eslesen = {n for v in eslesme.values() for n in v}
+    L = [baslik or "# Türkiye yem besin değeri eksikleri (iç değerlendirme, yayımlanmaz)", "",
+         referans + " Sapma, hata kanıtı değildir; çeşit, iklim ve yöntem farkını "
          "da gösterebilir. Eşikler ön taramadır (≤%10 yakın, %10-25 orta, >%25 kontrol).", "",
          f"Dosya: {durum.get('durum')} ({durum.get('satir', 0)} referans değer).", "",
          "## Özet", "",
@@ -313,8 +343,28 @@ def yaz(rows, md, csv_yol=CIKTI_CSV, md_yol=CIKTI_MD):
     Path(md_yol).write_text(md, encoding="utf-8")
 
 
+def usda_referans(yol=USDA_REF):
+    with open(yol, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def usda_kiyas(ref_yol=USDA_REF, csv_yol=USDA_CSV, md_yol=USDA_MD):
+    ref = usda_referans(ref_yol)
+    rows = eksikler(ref, eslesme=ESLESME_USDA)
+    md = rapor(rows, ref, {"durum": "okundu", "satir": len(ref)}, eslesme=ESLESME_USDA, referans=REF_USDA,
+               baslik="# Türkiye yem besin değerleri: USDA FoodData Central ile kıyas (açık referans, CC0 1.0)")
+    yaz(rows, md, csv_yol, md_yol)
+    return rows, ref
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv == ["usda"]:
+        rows, ref = usda_kiyas()
+        print(json.dumps({**{k: v for k, v in ozet(rows, ref, ESLESME_USDA).items() if k != "sinif"},
+                          "cikti": [str(USDA_CSV.relative_to(ROOT)), str(USDA_MD.relative_to(ROOT))],
+                          "lisans": "CC0 1.0"}, ensure_ascii=False))
+        return 0
     dis, durum = dis_tablolar(argv[0] if argv else None)
     if not dis:
         print(json.dumps({"durum": durum, "not": "değerlendirme yapılmadı"}, ensure_ascii=False))
