@@ -92,3 +92,40 @@ Uygulama sırası (14 Aralık sonrası):
 - Bir çalışma yalnız değişen tabloları yazar; değişmeyen tablo yeni git nesnesi üretmez.
 - Yedekleme ve geri yükleme testi (`backup.yml`) Parquet hazineyle geçer.
 - Pilot ölçümleri (`target_progress`) geçişten önce ve sonra aynı sayıları verir.
+
+## MEDAS il tablosu `tuik.duckdb`'ye taşındı (10 Aralık 2026)
+
+**Belirti.** 19:42 UTC'deki source-intake çalıştırmasında `persist-memory` adımı "Archive exceeds Git data branch limit" hatasıyla durdu. data dalındaki `research.duckdb` 82,6 MB'tı; birleştirme 90 MB sınırını aştı. Veri kaybı yok: hedef dosya yazılmadı, data dalındaki eski arşiv aynen duruyor.
+
+**Neden.** Dosyada şişme yok: kopyalama dosyayı yalnız 82,6 → 81,8 MB küçültüyor. Yer, birincil anahtar dizinleriyle birlikte iki tablo grubunda:
+- `regional_statistics` (TÜİK MEDAS, 533.668 satır): yaklaşık 33 MB;
+- `livestock_*` (üç tablo): yaklaşık 28 MB.
+
+Tablolar tek tek kopyalanınca dizinler oluşmadığı için bu yer ölçümde görünmüyordu.
+
+**Onarım (iş akışı değişmedi).**
+- `official_tables.store_medas` artık önce `migrate_medas` çalıştırıyor. Bu, `tuik_sdmx.migrate_from_archive` ile aynı yöntemdir:
+  - tablo kardeş `tuik.duckdb`'ye kopyalanır;
+  - satır sayısı tutmazsa hiçbir şey düşürülmez;
+  - tutarsa tablo hazineden düşürülür ve dosya yeniden yazılır.
+- Yeni MEDAS yazımları doğrudan `tuik.duckdb`'ye gider.
+- `server-sync.yml` bu dosyayı data dalına zaten yazıyor ve 90 MB sınırını onda da denetliyor.
+- Okuyucular (`consistency.load`, `cross_verify`, `kayit.summarize`, `target_progress`, `cause_groups`) `official_tables.medas_view` kullanıyor: tablo bağlantının dosyasında yoksa kardeş dosya salt okunur bağlanır ve aynı adla geçici bir görünüm açılır. Görünüm dosyaya yazılmaz.
+
+**Gerçek arşivle doğrulama** (data dalı, 10 Aralık 20:31 UTC kopyası):
+
+| Ölçüm | Önce | Sonra |
+|---|---|---|
+| `research.duckdb` | 82,6 MB | 47,5 MB |
+| `tuik.duckdb` | 35,1 MB | 63,7 MB |
+| `consistency.load` | 533.668 satır, özet aynı | aynı |
+| `cause_groups` | özet aynı | aynı |
+| `kayit.summarize` | aynı | aynı |
+| `target_progress` il sayıları | aynı | aynı |
+| `cross_verify` | 703 karşılaştırma | aynı |
+| `consistency run` | 305.119 eşleşme | aynı |
+| source-intake birleştirme betiği (iş akışındaki betik, üretim arşivi gelen olarak) | 90 MB'ı aşıp duruyor | geçiyor, 48,5 MB |
+
+**Bilinen sınır.** Bağımsız yedek (`backup.yml`) yalnız `research.duckdb`'yi paketliyor; MEDAS tablosu artık yedeğe girmiyor. Asıl kaynak depodaki `datasets/official/medas_il.csv.gz`'dir (SHA-256 manifestli) ve her an yeniden kurulabilir. Önceki 8 yedek tabloyu içeriyor. `tuik.duckdb`'nin yedeğe eklenmesi dondurma (14 Aralık 2026 13.50 TSİ) sonrasına bekleyen `backup.yml` değişikliğidir.
+
+**Sıradaki büyüme.** `livestock_*` (~28 MB) hâlâ hazinede. `tuik.duckdb` 63,7 MB olduğu için oraya sığmaz. Kalıcı çözüm Parquet geçişidir (yukarıda).

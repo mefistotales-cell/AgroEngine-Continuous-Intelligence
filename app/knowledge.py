@@ -29,12 +29,14 @@ KINDS = {
     "development": ("title", "region", "themes"),
     "feed_nutrient": ("title", "feed", "parameter", "value", "unit", "basis"),
     "gap_closure": ("gap_id", "status", "evidence_class", "verification"),
+    "market_price": ("product", "market", "date", "unit", "price_class", "trade_status"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
            "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)",
-           "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı"}
+           "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı",
+           "market_price": "borsa ve kurum fiyatı"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
@@ -246,6 +248,47 @@ def from_feed(path=FEED_FILE):
             out.append(entry("feed_nutrient", r["kayit_id"], payload, sources, origin="curated"))
         except (KeyError, ValueError, TypeError):
             continue  # tek bozuk satır ötekileri durdurmaz
+    return out
+
+
+MARKET_FILE = Path(__file__).resolve().parents[1] / "datasets" / "pazar" / "borsa_fiyatlari.csv"
+TRADE_STATUS = {"islem_var", "islem_yok", "liste_fiyati"}
+
+
+def from_market(path=MARKET_FILE):
+    """Borsa ve kamu kurumu fiyatları (datasets/pazar/borsa_fiyatlari.csv; scripts/il_urun_kapsami.py, birincil kaynakta
+    okunan değerler): her satır bir 'market_price' kaydıdır. Para ve miktar birimi kaynakta ne yazıyorsa odur, yazmıyorsa
+    'kanit_gerekli'; birimler (kg, adet, bağ, litre) birbirine çevrilmez. İşlem olmayan satır fiyatsız taşınır, sıfır yazılmaz.
+    Fiyat sınıfları (salon satış, serbest piyasa, TÜRİB, TMO alım, sözleşmeli geri alım) ayrı tutulur. Okunamazsa adım durmaz."""
+    import csv
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error) as e:
+        print(f"::warning::Borsa fiyatları okunamadı: {type(e).__name__}")
+        return []
+    out = []
+    for r in rows:
+        try:
+            if r["islem_durumu"] not in TRADE_STATUS:
+                continue
+            if r["islem_durumu"] == "islem_yok" and (r["en_az"] or r["en_cok"] or r["ortalama"]):
+                continue  # işlem yokken fiyat taşıyan satır bozuktur
+            if r["islem_durumu"] != "islem_yok" and not (float(r["en_az"]) > 0 and float(r["en_cok"]) >= float(r["en_az"])):
+                continue
+            payload = {"product": r["urun_anahtari"] or r["urun_bultendeki"], "product_label": r["urun_bultendeki"],
+                       "product_class": r["urun_sinifi"], "market": r["kurum"], "region": r["il"], "market_type": r["pazar_turu"],
+                       "date": r["bulten_tarihi"], "price_class": r["fiyat_sinifi"], "trade_status": r["islem_durumu"],
+                       "min": r["en_az"] or None, "max": r["en_cok"] or None, "mean": r["ortalama"] or None,
+                       "value_text": r["deger_metni"], "currency": r["para_birimi"], "quantity_unit": r["miktar_birimi"],
+                       "unit": r["birim"], "volume": r["islem_miktari"] or None, "volume_unit": r["islem_miktari_birimi"] or None,
+                       "transactions": r["islem_sayisi"] or None, "measurement": r["olcum_turu"], "evidence": r["kanit_duzeyi"],
+                       "verification": r["dogrulama"], "source_sha256": r["kaynak_sha256"], "accessed": r["erisim_tarihi"],
+                       "note": r["aciklama"] or None, "subjects": [r["urun_anahtari"]] if r["urun_anahtari"] else [],
+                       "record_id": r["kayit_id"]}
+            out.append(entry("market_price", r["kayit_id"], payload, [r["kaynak_url"]], origin="curated"))
+        except (KeyError, ValueError, TypeError):
+            continue
     return out
 
 
@@ -525,7 +568,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
-        + from_agtech() + from_feed() + from_gap_research()
+        + from_agtech() + from_feed() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
     if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)

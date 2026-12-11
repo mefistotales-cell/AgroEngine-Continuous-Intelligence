@@ -228,7 +228,8 @@ def collect(db):
             if measure in OPEN_MEASURES:
                 basis = HARVEST if measure in ("Area Harvested", "Yield") else ""
                 add("indicator", OPEN_MEASURES[measure], subject, region, period, unit, value, url, basis=basis)
-    if "regional_statistics" in names:
+    from app.official_tables import medas_view
+    if medas_view(db):  # tablo kardeş tuik.duckdb'de (10 Aralık 2026)
         # TÜİK MEDAS 81 il tahıl hasat alanı ve hasat alanı verimi. Ekilen alan bu işleve girmez.
         from app.official_tables import national_harvest_observations
         medas_rows = [{"product": a, "product_code": b, "metric": c, "unit": d, "province": e, "year": f, "value": g}
