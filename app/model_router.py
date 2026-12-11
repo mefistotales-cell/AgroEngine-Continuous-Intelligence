@@ -14,7 +14,8 @@ import json
 import os
 from contextlib import closing
 import time
-from datetime import datetime, timezone
+import re
+from datetime import datetime, timedelta, timezone
 
 from app import model_draft as md
 
@@ -128,6 +129,54 @@ def used_today(provider, day):
         return db.execute("SELECT count(*) FROM model_usage WHERE provider=? AND day=?", [provider, day]).fetchone()[0]
 
 
+# Devre kesici (V3 §13 "aynı başarısız isteği kontrolsüz tekrarlama"): hesap düzeyinde engel kaydedilen sağlayıcı,
+# arada başarılı çağrı yoksa bekleme süresince hiç çağrılmaz. 11 Aralık 2026 kaydı: Mistral her çalışmada bütün
+# modellerde HTTP 402 aldı (3 günde 177 boş çağrı). OpenRouter günlük ücretsiz kotası UTC gece yarısı yenilenir.
+BREAKER_H = int(os.environ.get("MODEL_BREAKER_H", "24"))
+HTTP_CODE = re.compile(r"HTTP (\d{3})")
+
+
+def block_until(error, ts):
+    """Hata hesap düzeyinde bir engelse bitiş zamanını (UTC, saat diliminsiz), değilse None döndürür."""
+    error = error or ""
+    if "free-models-per-day" in error.lower():
+        return datetime(ts.year, ts.month, ts.day) + timedelta(days=1)
+    codes = set(HTTP_CODE.findall(error))
+    if codes == {"402"}:
+        return ts + timedelta(hours=BREAKER_H)
+    return None
+
+
+def _naive(ts):
+    if isinstance(ts, str):
+        ts = datetime.fromisoformat(ts)
+    return ts.astimezone(timezone.utc).replace(tzinfo=None) if ts.tzinfo else ts
+
+
+def _history(provider, since):
+    db = _db()
+    if db is None:
+        rows = [(_naive(u["ts"]), u["ok"], u["error"]) for u in USAGE if u["provider"] == provider]
+        return sorted((r for r in rows if r[0] >= since), reverse=True)
+    with closing(db):
+        db.execute(DDL)
+        return db.execute("SELECT ts, ok, error FROM model_usage WHERE provider=? AND ts>=? ORDER BY ts DESC",
+                          [provider, since]).fetchall()
+
+
+def cooling(provider, now=None):
+    """Sağlayıcı beklemedeyse (bitiş zamanı, neden) döndürür; son hesap düzeyi engelden sonra başarı varsa None."""
+    now = _naive(now or datetime.now(timezone.utc))
+    for ts, ok, error in _history(provider, now - timedelta(hours=max(BREAKER_H, 24))):
+        if ok:
+            return None
+        until = block_until(error, _naive(ts))
+        if until:
+            return (until, "HTTP 402 ödeme" if "free-models-per-day" not in (error or "").lower()
+                    else "günlük ücretsiz kota") if until > now else None
+    return None
+
+
 def record(provider, ok, error=None):
     now = datetime.now(timezone.utc)
     row = {"ts": now.isoformat(), "day": now.date().isoformat(), "provider": provider,
@@ -165,6 +214,10 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
         if name in caps and used_today(name, day) >= caps[name]:
             errors.append(f"{name}: günlük kota doldu ({caps[name]})")
             continue
+        wait = cooling(name)
+        if wait:
+            errors.append(f"{name}: beklemede ({wait[1]}; {wait[0]:%Y-%m-%d %H:%M} UTC'ye kadar)")
+            continue
         try:
             text = table[name](payload, system) if system else table[name](payload)
         except RuntimeError as e:
@@ -193,7 +246,8 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
 def rate_limited(error):
     """HTTP 429 ama günlük/aylık kota değil (ör. dakikalık token sınırı)."""
     e = error.lower()
-    return "http 429" in e and "quota" not in e and ("per minute" in e or "rate limit" in e)
+    return ("http 429" in e and "quota" not in e and "per-day" not in e and "per day" not in e
+            and ("per minute" in e or "rate limit" in e))
 
 
 def report():

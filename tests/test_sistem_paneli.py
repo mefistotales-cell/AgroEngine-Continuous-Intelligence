@@ -63,6 +63,7 @@ def test_panel_has_all_15_indicators_and_threshold_warnings(tmp_path):
     assert g["yeni_benzersiz_kayit_24s"]["deger"] == {"intake_versions": 1, "knowledge_entries": 0}
     assert g["yz_basari_7g"]["deger"] == {"groq": "1/1", "mistral": "0/12"}
     assert g["son_geri_yukleme_testi"]["deger"] == "success"
+    assert g["kaynak_erisimi"]["deger"]["neden"] == "kayıtlı değil (bu sürümden önceki çalışma)"
     assert g["kaynak_erisimi"]["deger"]["arama_motorlari"] == {"duckduckgo": "3/4 sorgu, 1 cevapsız",
                                                               "google": "0/4 sorgu, 4 cevapsız"}
     u = g["uyarilar"]["deger"]

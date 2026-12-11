@@ -393,3 +393,64 @@ def test_groq_rotates_to_next_model_when_request_never_fits(monkeypatch):
     monkeypatch.setattr(md, "_post", fake_post)
     assert _json.loads(md.groq({"brief": {"facts": ["x"]}}))["draft"] == "D"
     assert calls[-1] == "buyuk" and "kucuk" in md.EXHAUSTED["groq"]
+
+
+def test_payment_error_twice_stops_rotation(monkeypatch):
+    import pytest
+    """11 Aralık: Mistral her çalışmada bütün modellerde HTTP 402 aldı; iki ardışık 402'den sonra kalan modeller denenmez."""
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    calls = []
+
+    def attempt(model):
+        calls.append(model)
+        raise RuntimeError("Model çağrısı başarısız: HTTP 402")
+    with pytest.raises(RuntimeError, match="hesap düzeyinde engel"):
+        md._rotate("mistral", ["a", "b", "c", "d"], attempt)
+    assert calls == ["a", "b"] and md.EXHAUSTED["mistral"] == {"a", "b", "c", "d"}
+
+
+def test_single_payment_error_still_rotates(monkeypatch):
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+
+    def attempt(model):
+        if model == "ucretli":
+            raise RuntimeError("Model çağrısı başarısız: HTTP 402")
+        return "{}"
+    assert md._rotate("openrouter", ["ucretli", "bedava"], attempt) == "{}"
+
+
+def test_daily_account_quota_stops_rotation_at_once(monkeypatch):
+    import pytest
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    calls = []
+
+    def attempt(model):
+        calls.append(model)
+        raise RuntimeError("Model çağrısı başarısız: HTTP 429 Rate limit exceeded: free-models-per-day.")
+    with pytest.raises(RuntimeError, match="kullanılabilir model kalmadı"):
+        md._rotate("openrouter", ["x:free", "y:free", "z:free"], attempt)
+    assert calls == ["x:free"]
+
+
+def test_groq_request_too_large_shrinks_input_before_rotating(monkeypatch):
+    """11 Aralık: gpt-oss-120b 'HTTP 413 Request too large' ile allam-2-7b'ye kaydı; önce girdi kısaltılır."""
+    import json as _json
+    from app import model_draft as md
+    monkeypatch.setattr(md, "EXHAUSTED", {})
+    monkeypatch.setenv("GROQ_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_MODEL", "buyuk")
+    sizes = []
+
+    def fake_post(url, body, headers, timeout=60):
+        sizes.append(len(body["messages"][1]["content"]))
+        if len(sizes) == 1:
+            raise RuntimeError("Model çağrısı başarısız: HTTP 413 Request too large for model `buyuk` in organization `o` "
+                               "service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 20000")
+        return {"choices": [{"message": {"content": _json.dumps({"seo_title": "T", "draft": "D"})}}]}
+    monkeypatch.setattr(md, "_post", fake_post)
+    payload = {"evidence": {"sources": [{"excerpt": "kelime " * 2000}]}}
+    assert _json.loads(md.groq(payload))["draft"] == "D"
+    assert len(sizes) == 2 and sizes[1] < sizes[0]
