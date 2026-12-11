@@ -414,7 +414,8 @@ def neden_sinifla(results, facts, prov=None, tol=None):
     Tahmin kurumu, toleransı yapılandırmada ayrı yazılan yayıncıdır (USDA). Dönem kayması: tahmin kurumunun P yılı
     değeri diğer kökenin P-1 ya da P+1 değeriyle tolerans içinde uyuşuyor, P ile uyuşmuyor. Türetilmiş: verim
     çelişkisi, aynı ürün ve yılda alan ya da üretim çelişkisi varken. Sistematik: aynı ölçü ve üründe tahmin kurumunun
-    değeri yılların en az %80'inde aynı yönde (en az 5 yıl). Değerler değişmez; sınıf açıklamadır, düzeltme değildir."""
+    değeri yılların en az %80'inde aynı yönde (en az 5 yıl) ya da kayıt en az 5 ardışık yıllık aynı yönlü bir dizinin
+    içinde (seri kırılması: ör. TÜİK çeltik alanı 2012'de sıçrar, USDA düz kalır). Değerler değişmez; sınıf açıklamadır, düzeltme değildir."""
     prov = prov or provenance()
     tol = tol or tolerances()
     estimators = set(tol.get("publishers") or {})
@@ -445,7 +446,7 @@ def neden_sinifla(results, facts, prov=None, tol=None):
         est, ref = ayir(base, k[4])
         if est and ref:
             r["_oran"] = float(statistics.median(est)) / float(statistics.median(ref))
-            yon.setdefault((k[1], k[2], k[3]), []).append(r["_oran"] > 1)
+            yon.setdefault((k[1], k[2], k[3]), []).append((k[4], r["_oran"] > 1))
     for r in cel:
         k = r["_k"]
         base = (k[0], k[1], k[2], k[3], k[5], k[6])
@@ -466,8 +467,10 @@ def neden_sinifla(results, facts, prov=None, tol=None):
         except ValueError:
             pass
         diger = parca.get((r["subject"], r["region"], r["period"]), set()) & {"crop_area", "crop_production"}
-        yonler = yon.get((k[1], k[2], k[3]), [])
+        yillar = yon.get((k[1], k[2], k[3]), [])
+        yonler = [s for _, s in yillar]
         cogun = max(yonler.count(True), yonler.count(False)) / len(yonler) if yonler else 0
+        dizi = _kesintisiz_dizi(yillar, k[4])
         if komsu:
             r["neden"], r["neden_kanit"] = NEDEN_DONEM, f"tahmin kurumu değeri diğer kökenin {', '.join(komsu)} değeriyle tolerans içinde"
         elif r["metric"] == "crop_yield" and diger:
@@ -475,9 +478,30 @@ def neden_sinifla(results, facts, prov=None, tol=None):
         elif len(yonler) >= SISTEMATIK_EN_AZ and cogun >= SISTEMATIK_ORAN:
             r["neden"] = NEDEN_YONTEM
             r["neden_kanit"] = (f"tahmin/diğer oranı {oran:.3f}; {len(yonler)} çelişkili yılın %{cogun * 100:.0f}'i aynı yönde")
+        elif dizi and len(dizi) >= SISTEMATIK_EN_AZ:
+            r["neden"] = NEDEN_YONTEM
+            r["neden_kanit"] = (f"tahmin/diğer oranı {oran:.3f}; {dizi[0]}–{dizi[-1]} arası {len(dizi)} kesintisiz yıl aynı yönde "
+                                "(dönem içi sistematik; dizi dışındaki yıllar ayrı değerlendirilir)")
         else:
             r["neden"], r["neden_kanit"] = NEDEN_ACIKLANAMADI, f"tahmin/diğer oranı {oran:.3f}; sistematik yön yok"
     return results
+
+
+def _kesintisiz_dizi(yillar, period):
+    """period'u içeren, ardışık yıllardan ve aynı yönden oluşan çelişki dizisi (yıl listesi); yoksa []."""
+    try:
+        yon = {int(y): s for y, s in yillar}
+        p = int(period)
+    except ValueError:
+        return []
+    if p not in yon:
+        return []
+    bas = son = p
+    while bas - 1 in yon and yon[bas - 1] == yon[p]:
+        bas -= 1
+    while son + 1 in yon and yon[son + 1] == yon[p]:
+        son += 1
+    return [str(y) for y in range(bas, son + 1)]
 
 
 def incomparable_areas(facts, prov=None):

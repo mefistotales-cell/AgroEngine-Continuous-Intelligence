@@ -342,3 +342,18 @@ def test_neden_ayni_koken_derleyici_farki_ve_degerler_degismez():
     out = cv.neden_sinifla(cv.verify(facts), facts)
     assert out[0]["neden"] == cv.NEDEN_DERLEYICI and out[0]["status"] == "çelişkili" and out[0]["value"] is None
     assert [{k: v for k, v in r.items() if not k.startswith("neden")} for r in out] == once
+
+
+def test_neden_seri_kirilmasi_kesintisiz_dizi_sistematik_disindaki_yil_aciklanamadi():
+    facts = [fact("100000", TUIK, unit="ha", period="2010", metric="crop_area"),
+             fact("107000", USDA, unit="ha", period="2010", metric="crop_area"),
+             fact("100000", TUIK, unit="ha", period="2008", metric="crop_area"),
+             fact("108000", USDA, unit="ha", period="2008", metric="crop_area")]  # dizi dışı, ters yön (2 yıl)
+    for y in range(2012, 2018):  # 2012'den sonra USDA %15 düşük: 6 kesintisiz yıl; genel oran 6/8 = %75 < %80
+        facts += [fact("120000", TUIK, unit="ha", period=str(y), metric="crop_area"),
+                  fact("102000", USDA, unit="ha", period=str(y), metric="crop_area")]
+    out = _neden(facts)
+    assert out[("crop_area", "2014")]["neden"] == cv.NEDEN_YONTEM and "kesintisiz" in out[("crop_area", "2014")]["neden_kanit"]
+    assert out[("crop_area", "2010")]["neden"] == cv.NEDEN_ACIKLANAMADI
+    assert cv._kesintisiz_dizi([(str(y), False) for y in range(2012, 2018)] + [("2010", True)], "2014") == [str(y) for y in range(2012, 2018)]
+    assert cv._kesintisiz_dizi([("2010", True)], "2011") == [] and cv._kesintisiz_dizi([("x", True)], "2011") == []

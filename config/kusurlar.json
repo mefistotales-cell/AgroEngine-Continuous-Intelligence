@@ -338,7 +338,7 @@
       "beklenen": "Her çelişkinin nedeni sınıflanmış (tanım, dönem, birim, kapsam)",
       "gerceklesen": "268 çelişkili; örnek Türkiye mısır verimi 2022 FAO–TÜİK–USDA %27,3 fark",
       "tekrar_uretme": "SELECT status, count(*) FROM cross_verifications GROUP BY 1",
-      "kok_neden": "bilinmiyor (neden sınıflaması yok)",
+      "kok_neden": "268 çelişkinin 266'sı USDA FAS bağımsız tahmini ile TÜİK kökenli seriler arasında; kural tabanlı sınıf (#342, üretim hazinesi kopyası 11 Aralık): 125 yöntem farkı (sistematik yön ya da seri kırılması), 76 türetilmiş verim, 60 dönem kayması olası, 2 derleyici farkı (FAO–TÜİK), 5 açıklanamadı",
       "etkilenen_motorlar": [
         "indicators",
         "comparison",
@@ -349,11 +349,19 @@
         "ekonomik": "Verim farkı maliyet/gelir hesabına taşınabilir"
       },
       "oncelik": "P1",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        342
+      ],
+      "regresyon_testi": [
+        "tests/test_cross_verify.py::test_neden_sistematik_yontem_farki_ve_turetilmis_verim",
+        "tests/test_cross_verify.py::test_neden_donem_kaymasi_ve_aciklanamadi",
+        "tests/test_cross_verify.py::test_neden_ayni_koken_derleyici_farki_ve_degerler_degismez",
+        "tests/test_cross_verify.py::test_neden_seri_kirilmasi_kesintisiz_dizi_sistematik_disindaki_yil_aciklanamadi"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "bekliyor",
+        "kanit": "Kopya üzerinde 263/268 sınıflandı, 5 açıklanamadı; üretimde server-sync çalışması ve editör onayı bekleniyor"
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
