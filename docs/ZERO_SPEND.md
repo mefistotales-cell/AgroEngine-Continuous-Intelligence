@@ -9,6 +9,7 @@
 | Gemini | Geçici olarak devre dışı (ücretsiz kota dolu, HTTP 429). `MODEL_ORDER` ile yeniden eklenebilir. |
 | SambaNova | Geçici olarak devre dışı (ödeme yöntemi istiyor, HTTP 402); ücretlendirilebilir sayılır. |
 | Ollama | Sunucu kapasitesi ve erişim doğrulanana kadar kapalı. |
+| DeepSeek | **Ücretli, ön ödemeli** (editör 11 Aralık 2026: 12 USD yüklendi, pilot dönemi için). Ücretsizlerden sonra, Claude'dan önce. Yalnız `PAID_PROVIDERS=deepseek` ile açılır; bakiye tabanı ve günlük sınırla. |
 
 ## Görev başarısı testi (7 Aralık 2026, `scripts/provider_eval.py`)
 4/4 (Türkçe yazım, uzun metin, bilimsel seçim, sayı koruma; JSON %100): Groq `openai/gpt-oss-120b` (~0,9 sn), Groq `openai/gpt-oss-20b` (~0,6 sn), OpenRouter `nvidia/nemotron-3.5-super-vl:free` (~19 sn), Gemini `gemini-3.6-flash` (~46 sn; yeni Gemini modellerinde kota dolu). Bu modeller sıralamada öne alınır (`GROQ_PREFERRED`, `OPENROUTER_PREFERRED`).
@@ -30,3 +31,31 @@
 - **SambaNova:** ücretsiz katman; ödeme yöntemi yok.
 - **OpenRouter:** kredi satın alınmamış olmalı (bakiye 0 ise ücretli model zaten çalışmaz).
 - **Anthropic (Claude):** yalnızca son denetimde, günlük bütçeyle; harcama bu bütçeyle sınırlıdır. Tamamen sıfır için `CLAUDE_REVIEW=0` ya da `ANTHROPIC_API_KEY` sırrı silinir.
+
+## DeepSeek (11 Aralık 2026, pilot dönemi)
+
+Editör, pilot döneminde kullanılmak üzere DeepSeek hesabına 12 USD yükledi. Kullanım biçimi:
+
+**Sıra (piramit).**
+1. Groq
+2. Mistral
+3. OpenRouter (ücretsiz modeller)
+4. **DeepSeek** (`deepseek-chat`, JSON kipi)
+5. Claude: yalnız son denetim
+
+DeepSeek, ücretsizler kota ya da hata verince devreye girer. Amaç, #251'deki gibi kuyrukta bekleyen işlerin sağlayıcı yokluğundan takılmamasıdır. Yazma, olay eşleştirme ve bilimsel ilgi denetimi aynı sırayı kullanır. Son bağımsız denetim sırasında da yazandan farklı sağlayıcı olarak yer alabilir.
+
+**İzin.** Sıfır harcama kipi açık kalır. DeepSeek yalnız şu iki koşulla çağrılır:
+- depo değişkeni `PAID_PROVIDERS=deepseek` tanımlı;
+- `DEEPSEEK_API_KEY` sırrı iş akışına verilmiş.
+
+Claude bu listeyle yazmaya alınmaz.
+
+**Harcama sınırları (kodda).**
+- Bakiye tabanı: her çalışmada ilk çağrıdan önce hesap bakiyesi okunur (`/user/balance`). Bakiye `DEEPSEEK_MIN_BALANCE_USD`'nin (varsayılan 2 USD) altındaysa ya da okunamıyorsa hiç istek gönderilmez. 12 USD'nin en çok ~10 USD'si harcanır. Fiyat tablosu koda yazılmadı: harcama bakiyeden izlenir.
+- Günlük sınır: 60 çağrı (`MODEL_DAILY_LIMITS=deepseek=N` ile değişir).
+- Denetim: `scripts/spend_audit.py` DeepSeek çağrısını günlük sınır içinde "bütçeli ücretli çağrı" sayar. Sınırı aşan her çağrı ihlaldir (health-check kırmızı). Ollama ve SambaNova çağrısı yine ihlaldir.
+
+**Doğrulanmamış.** Bu oturumun ağı `api.deepseek.com`'a erişemiyor; bakiye ve sohbet uç noktaları canlı denenmedi. Bakiye okunamazsa sistem kapalı kalır (istek gitmez). İlk gerçek çalışmanın `model_usage` kaydı ve iş akışı günlüğü ile doğrulanacak.
+
+**İş akışı bağlantısı.** `source-intake.yml` ve `provider-check.yml` env bloklarına `DEEPSEEK_API_KEY` ve `PAID_PROVIDERS` eklenmesi gerekir. İş akışları 14 Aralık 2026 13.50 TSİ'ye kadar dondurulmuş olduğu için bu ayrı bir PR'dadır ve dondurma sonrasında birleştirilir.
