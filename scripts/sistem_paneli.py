@@ -165,6 +165,15 @@ def panel(arsiv, gh, simdi):
                                "kaynak": f"run_ledger {led[0]['run_id']}"}
     else:
         p["kaynak_erisimi"] = yok("run_ledger okunamadı")
+    # Arama motoru başına bağımsız başarı (SearXNG; sunucunun son döngüsü). Ölçüm yoksa yazılmaz, tahmin yok.
+    se = d.get("search_engines")
+    if "kaynak_erisimi" in p and p["kaynak_erisimi"].get("deger") != "ölçülmedi":
+        p["kaynak_erisimi"]["deger"]["arama_motorlari"] = (
+            {e: f"{s.get('sorgu_yaniti')}/{s.get('sorgu')} sorgu, {s.get('cevapsiz')} cevapsız" for e, s in sorted(se.items())}
+            if se else "ölçülmedi (sunucu henüz motor ölçümü göndermedi)")
+        for e, s in (se or {}).items():
+            if s.get("sorgu") and not s.get("sorgu_yaniti"):
+                uyari.append(f"Arama motoru {e}: son döngüde {s['sorgu']} sorgunun hiçbirinde sonuç yok")
     kq = db.get("kuyruk")
     if kq is not None:
         bekleyen = next((x for x in kq if x["status"] == "pending"), None)

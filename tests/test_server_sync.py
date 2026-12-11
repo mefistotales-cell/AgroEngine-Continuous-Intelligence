@@ -208,3 +208,36 @@ def test_ingest_idempotent_and_attach(tmp_path):
     gaps = json.loads((out / "gaps-report.json").read_text())["gaps"]
     assert len(gaps[0]["possible_turkey_counterparts"]) == 2 and "kanıtı değildir" in gaps[0]["possible_turkey_counterparts_note"]
     assert "possible_turkey_counterparts" not in gaps[1] and "evidence" not in gaps[0]  # kanıta eklenmez
+
+
+def test_engine_stats_travel_to_archive_and_status(tmp_path):
+    """Motor başına arama ölçümü paketle hazineye (search_engine_runs) ve server-status.json'a geçer; tekrar gelirse çoğalmaz."""
+    duckdb = pytest.importorskip("duckdb")
+    state = make_state(tmp_path, statuses=("ok",))
+    f = next(state.glob("runs/*/pilot-output/turkey-search.json"))
+    d = json.loads(f.read_text())
+    d["engines"] = {"duckduckgo": {"sorgu": 4, "sorgu_yaniti": 3, "sonuc": 11, "cevapsiz": 1, "nedenler": {"timeout": 1},
+                                   "basari_orani": 0.75},
+                    "google": {"sorgu": 4, "sorgu_yaniti": 0, "sonuc": 0, "cevapsiz": 4, "nedenler": {"CAPTCHA": 4}}}
+    d["fallback_used"] = 2
+    f.write_text(json.dumps(d))
+    bundle = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    status, db = tmp_path / "server-status.json", tmp_path / "research.duckdb"
+    ss.ingest(bundle, db, status)
+    ss.ingest(bundle, db, status)
+    with duckdb.connect(str(db), read_only=True) as c:
+        rows = c.execute("SELECT engine, queries, answered, results, unresponsive, reasons FROM search_engine_runs ORDER BY 1").fetchall()
+    assert [r[:5] for r in rows] == [("duckduckgo", 4, 3, 11, 1), ("google", 4, 0, 0, 4)]
+    assert json.loads(rows[1][5]) == {"CAPTCHA": 4}
+    assert json.loads(status.read_text())["search_engines"]["google"]["cevapsiz"] == 4
+
+
+def test_validate_rejects_bad_engine_stats(tmp_path):
+    state = make_state(tmp_path, statuses=("ok",))
+    bundle = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    bundle["runs"][0]["turkey_search"]["engines"] = {"Kötü; DROP": {"sorgu": 1, "sorgu_yaniti": 0, "sonuc": 0, "cevapsiz": 0}}
+    with pytest.raises(ValueError):
+        ss.validate(bundle)
+    bundle["runs"][0]["turkey_search"]["engines"] = {"bing": {"sorgu": -1, "sorgu_yaniti": 0, "sonuc": 0, "cevapsiz": 0}}
+    with pytest.raises(ValueError):
+        ss.validate(bundle)
