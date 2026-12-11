@@ -37,7 +37,10 @@ KINDS = (
     ("baglanti", re.compile(r"Connection (refused|reset|aborted)|Remote end closed|RemoteDisconnected|unreachable", re.I)),
     ("yonlendirme", re.compile(r"redirect", re.I)),
     ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items", re.I)),
-    ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error", re.I)),
+    ("akis_html", re.compile(r"akış yerine HTML", re.I)),
+    ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error|mismatched tag|invalid token|unclosed token"
+                              r"|junk after|akış yerine JSON|boş gövde|tanınmayan gövde", re.I)),
+    ("yanit_cok_buyuk", re.compile(r"Response too large", re.I)),
 )
 DETAIL_CHARS = 120
 
@@ -71,6 +74,16 @@ def failures(sources):
     return dict(sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))), dict(sorted(detail.items()))
 
 
+def _enabled_split(sources, failed):
+    try:
+        from app.research_network import registry
+        enabled = {r["name"] for r in registry() if r.get("enabled")}
+    except (OSError, ValueError, KeyError):
+        return {}
+    names = {s["name"] for s in sources}
+    return {"sources_enabled": len(names & enabled), "sources_failed_enabled": sorted(set(failed) & enabled)}
+
+
 def summarize(output):
     p = Path(output)
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else {}
@@ -86,6 +99,8 @@ def summarize(output):
         "sources_registered": intake.get("registered_sources", len(sources)),
         "sources_ok": sum(s.get("status") == "ok" for s in sources),
         "sources_failed": len(failed),
+        # Kayıtta devre dışı (enabled: false, elle inceleme) kaynaklar da her çalışmada denenir; ayrı sayılır (K-001).
+        **_enabled_split(sources, failed),
         # Neden sınıfları ve kaynak başına kısa hata (V3 §3: başarısız kaynakların kök nedeni).
         **dict(zip(("failure_kinds", "failed_detail"), failures(sources))),
         "news_items": len(intake.get("candidates", [])),

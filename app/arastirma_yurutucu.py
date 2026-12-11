@@ -112,6 +112,24 @@ def _sayi(x):
 # ---------------------------------------------------------------- uzman motor bağdaştırıcıları (salt okur)
 # Her biri: {"bulgu": {il: {...}}, "kaynaklar": [...], "eksik": [(konu, ürün|None, il, neden)], "uyari": [...]}
 
+# ERA5-Land / CHIRPS yıllık yağış oranı bu aralığın dışındaysa uyarı (81 il × 2015–2025 ölçümünde p10 0,82, p90 1,40)
+YAGIS_ORAN_ARALIGI = (0.75, 1.35)
+
+
+def _chirps_tarim_yillik(data, plaka, yillar):
+    """CHIRPS il aylık tarım ağırlıklı yağıştan, 12 ayı tam olan yılların yıllık toplamı."""
+    yol = data / "iklim" / "chirps_il_aylik.csv.gz"
+    if not yol.exists():
+        return {}
+    top, ay = {}, {}
+    for r in _csv(yol):
+        y = int(r["yil"])
+        if int(r["plaka"]) == plaka and y in yillar and r["yagis_mm_tarim"]:
+            top[y] = top.get(y, 0.0) + float(r["yagis_mm_tarim"])
+            ay[y] = ay.get(y, 0) + 1
+    return {y: v for y, v in top.items() if ay[y] == 12 and v > 0}
+
+
 def motor_iklim(es, data=DATA):
     """AgERA5 il yıllık tablosu il ağırlık merkezindeki TEK 0,1° hücredir; tarım alanını temsil etmeyebilir
     (ör. Mersin'in merkezi Toroslardadır). Bu yüzden tarım alanı ağırlıklı CHIRPS yağış normali yanına konur ve
@@ -150,6 +168,15 @@ def motor_iklim(es, data=DATA):
             "ort_sicaklik_c": ort("t2m_ort_c"), "yillik_yagis_mm": ort("yagis_toplam_mm"),
             "don_gunu": ort("don_gunu_tmin_lt0"), "tmax_35_ustu_gun": ort("sicak_gun_tmax_ge35"),
             "kapsama": _sayi(rr[0]["kapsama"]), "gun_tanimi": "UTC"}
+        ch = _chirps_tarim_yillik(data, int(rr[0]["plaka"]), {int(r["yil"]) for r in rr})
+        if ch:
+            e5y = {int(r["yil"]): _sayi(r["yagis_toplam_mm"]) for r in rr}
+            oran = round(sum(e5y[y] for y in ch) / sum(ch.values()), 2)
+            bulgu[il]["era5land_tarim_agirlikli"]["chirps_yagis_orani"] = {"oran": oran, "yil_sayisi": len(ch)}
+            if not YAGIS_ORAN_ARALIGI[0] <= oran <= YAGIS_ORAN_ARALIGI[1]:
+                bulgu[il]["era5land_tarim_agirlikli"]["yagis_uyarisi"] = (
+                    f"ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in {oran:g} katı; bu ilde ERA5-Land yağışı "
+                    "tek başına kullanılmamalı")
     if e5_rows:
         uyari.append("ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı "
                      "temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).")
@@ -858,6 +885,7 @@ def adim_rapor(ctx):
                   "| İl | Dönem | Sıcaklık °C | Yağış mm | Tmax≥35 gün | Don günü | Tarım kapsaması |", "|---|---|---|---|---|---|---|"]
             L += [f"| {il} | {b['donem']} | {b['ort_sicaklik_c']} | {b['yillik_yagis_mm']} | {b['tmax_35_ustu_gun']} | "
                   f"{b['don_gunu']} | {b['kapsama']} |" for il, b in e5.items()]
+            L += [f"- **{il}**: {b['yagis_uyarisi']}." for il, b in e5.items() if b.get("yagis_uyarisi")]
     ur = (mo.get("uretim") or {}).get("bulgu", {})
     if ur:
         L += ["", "## Üretim (TÜİK MEDAS)", "", "| İl | Ürün | Yıl | Üretim (ton) | Verim |", "|---|---|---|---|---|"]
