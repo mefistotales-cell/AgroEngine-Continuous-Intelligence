@@ -98,7 +98,7 @@ Yapay zekâ ajanlarının çalışma kuralları: `AGENTS.md` (ajan adları, dör
 
 `tests/test_review_queue.py::test_api_failure_keeps_committed_data_archive`: `source-intake.yml` adımlarını yerel Git uzak deposuyla çalıştırır. Adımlar `python` çağırdığı için sınama, kendi yorumlayıcısını `python` adıyla PATH başına koyar; yalnız `python3` olan makinede `python: command not found` (çıkış 127) ile düşüyordu (9 Aralık 2026).
 
-`app/model_router.py`: Model yönlendirici; sağlayıcı sırası, hata/kota durumunda otomatik geçiş, günlük kota ve kullanım kaydı (`model_usage`).
+`app/model_router.py`: Model yönlendirici; sağlayıcı sırası, hata/kota durumunda otomatik geçiş, günlük kota ve kullanım kaydı (`model_usage`); hesap düzeyinde engelde (HTTP 402, günlük ücretsiz kota) `model_usage` geçmişine dayalı devre kesici (`cooling`, `MODEL_BREAKER_H`, varsayılan 24 sa; ayrıntı `docs/ZERO_SPEND.md`).
 `app/knowledge.py`: Kalıcı bilgi birikimi (9 tür, sürümlü, kaynak zorunlu); eksik, öneri, editör onayı ve kaynak güvenilirliği otomatik, teknoloji/politika/araştırma/maliyet/yatırım `config/knowledge_entries.json` ile. Taslak brifine `prior_knowledge` verir. Ayrıntı: `docs/KNOWLEDGE.md`.
 
 `docs/ARCHITECTURE_V10.md`: V10 hedef mimarisi; motorlar, bugünkü modül karşılıkları, teknoloji yerleşimi ve aşama kapıları.

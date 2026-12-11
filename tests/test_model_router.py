@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -134,3 +135,46 @@ def test_ollama_not_in_default_order_but_selectable(monkeypatch):
     assert mr.order(env) == ["groq"]
     assert mr.order(env | {"MODEL_PROVIDER": "ollama"})[0] == "ollama"
     assert mr.order(env | {"MODEL_ORDER": "ollama,groq"}) == ["ollama", "groq"]
+
+
+def test_breaker_skips_provider_after_payment_error_until_success(monkeypatch):
+    """11 Aralık: Mistral 3 günde 177 kez HTTP 402 aldı; kayıtlı hesap düzeyi engel bekleme süresince çağrıyı keser."""
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
+    monkeypatch.setenv("MODEL_ORDER", "openrouter,groq")
+    calls = []
+
+    def paid(p):
+        calls.append("openrouter")
+        raise RuntimeError("openrouter: kullanılabilir model kalmadı — a: Model çağrısı başarısız: HTTP 402 | b: Model çağrısı başarısız: HTTP 402")
+    table = {"openrouter": paid, "groq": lambda p: GOOD}
+    assert r.route({}, table) == GOOD and r.route({}, table) == GOOD
+    assert calls == ["openrouter"]  # ikinci çalışmada beklemede, çağrılmadı
+    until, reason = r.cooling("openrouter")
+    assert "402" in reason and until > datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=23)
+    r.record("openrouter", True)  # başarı (ör. kredi eklendi, MODEL_ORDER ile denendi) beklemeyi kaldırır
+    assert r.cooling("openrouter") is None
+
+
+def test_breaker_rules():
+    ts = datetime(2026, 12, 11, 9, 50)
+    assert r.block_until("HTTP 429 Rate limit exceeded: free-models-per-day", ts) == datetime(2026, 12, 12)
+    assert r.block_until("a: HTTP 402 | b: HTTP 402", ts) == ts + timedelta(hours=r.BREAKER_H)
+    assert r.block_until("a: HTTP 402 | b: HTTP 429 Rate limit reached", ts) is None  # karışık: geçici olabilir
+    assert r.block_until("HTTP 413 Request too large", ts) is None
+    assert r.block_until("", ts) is None
+
+
+def test_breaker_reads_persisted_history(monkeypatch, tmp_path):
+    pytest.importorskip("duckdb")
+    monkeypatch.setenv("MODEL_USAGE_DB", str(tmp_path / "u.duckdb"))
+    r.record("mistral", False, "mistral: kullanılabilir model kalmadı — m: Model çağrısı başarısız: HTTP 402")
+    r.USAGE.clear()  # yeni çalışma: bekleme veritabanından okunur
+    assert r.cooling("mistral")[1] == "HTTP 402 ödeme"
+    later = datetime.now(timezone.utc) + timedelta(hours=r.BREAKER_H + 1)
+    assert r.cooling("mistral", later) is None
+
+
+def test_daily_free_quota_is_not_retried_as_rate_limit():
+    assert not r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit exceeded: free-models-per-day. Add 10 credits")
+    assert r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit reached ... tokens per minute")

@@ -59,3 +59,17 @@ Claude bu listeyle yazmaya alınmaz.
 **Doğrulanmamış.** Bu oturumun ağı `api.deepseek.com`'a erişemiyor; bakiye ve sohbet uç noktaları canlı denenmedi. Bakiye okunamazsa sistem kapalı kalır (istek gitmez). İlk gerçek çalışmanın `model_usage` kaydı ve iş akışı günlüğü ile doğrulanacak.
 
 **İş akışı bağlantısı.** `source-intake.yml` ve `provider-check.yml` env bloklarına `DEEPSEEK_API_KEY` ve `PAID_PROVIDERS` eklenmesi gerekir. İş akışları 14 Aralık 2026 13.50 TSİ'ye kadar dondurulmuş olduğu için bu ayrı bir PR'dadır ve dondurma sonrasında birleştirilir.
+
+## Sağlayıcı devre kesici (11 Aralık 2026, V3 §13)
+
+"Aynı başarısız isteği kontrolsüz tekrarlama" kuralı için `app/model_router.py` `cooling()`:
+
+- **Hesap düzeyi engel:** Kayıttaki son hata yalnız HTTP 402 içeriyorsa (ödeme/kredi), sağlayıcı arada başarılı çağrı olmadıkça `MODEL_BREAKER_H` (varsayılan 24) saat hiç çağrılmaz. Bekleme bitince tek deneme yapılır; yine 402 gelirse bekleme yenilenir.
+- **Günlük ücretsiz kota:** OpenRouter `free-models-per-day` hatasında sağlayıcı UTC gece yarısına kadar atlanır. Bu hata artık dakikalık hız sınırı sayılmaz, 65 sn bekleyip yeniden deneme yapılmaz.
+- **Kalıcılık:** Bekleme `model_usage` geçmişinden okunur (data dalında kalıcı); yeni tablo yoktur. Başarılı bir çağrı beklemeyi hemen kaldırır.
+- **Model döndürme (`app/model_draft._rotate`):** Bir çalışmada iki ardışık HTTP 402 ya da bir günlük hesap kotası görülürse sağlayıcının kalan modelleri denenmez.
+- **Groq 413:** "HTTP 413 Request too large" (dakikalık token sınırı) alındığında, çıktı payı düşürülemiyorsa model atlanmadan önce girdi metni kısaltılır (`SHRINK_STEPS`). 11 Aralık'ta gpt-oss-120b bu hatayla düşüp küçük bağlamlı allam-2-7b'ye kaymıştı.
+- **Gerçek kayıt sınaması (data dalı d5c1b3e, 11 Aralık 09:52 UTC):**
+  - Mistral 12 Aralık 09:51 UTC'ye kadar beklemede.
+  - OpenRouter 12 Aralık 00:00 UTC'ye kadar beklemede.
+  - Groq beklemede değil (son çağrılar başarılı).
