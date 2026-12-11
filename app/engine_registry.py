@@ -79,8 +79,10 @@ def contract(db, sample=3):
                 return False
             if any(not _https(s) for s in sources):
                 return False
-            # Bilimsel motorun kaydı yalnızca künyedir; kesin bulgu sayılmaz.
-            return not (origin == "science" and payload.get("verification") != "künye")
+            # Bilimsel motorun kaydı yalnızca künyedir; kesin bulgu sayılmaz. "künye (Europe PMC)" gibi kaynak notlu
+            # yazılış da künyedir (K-013); geri çekme kaydı bulgu iddia etmez (K-019). Başka her doğrulama düzeyi ihlaldir.
+            v = str(payload.get("verification") or "")
+            return not (origin == "science" and not (v == "künye" or v.startswith("künye (") or v == "geri_cekildi"))
         run("knowledge_entries", rows, ok, lambda r: f"{r[0]}:{r[1]}")
     if "intake_versions" in names:
         rows = db.execute("SELECT identity, json_extract_string(payload, '$.url') FROM intake_versions").fetchall()

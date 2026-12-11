@@ -406,7 +406,7 @@
       "beklenen": "Hazinedeki her kayıt ortak kanıt sözleşmesine uyar",
       "gerceklesen": "6.564 kayıttan 6.494'ü uyumlu (%98,9); örnek research:doi:10.1002/gch2.70120|eko-02",
       "tekrar_uretme": "engine_registry.contract(db)",
-      "kok_neden": "bilinmiyor (uyumsuz alanlar ayrı ayrı incelenmedi)",
+      "kok_neden": "app/comparison/science_fulltext.py Europe PMC künyelerinde doğrulama alanına kaynak adını da yazıyordu ('künye (Europe PMC)'); engine_registry.contract yalnız tam 'künye' kabul ediyordu (70 kayıt). Ayrıca K-019 geri çekme kayıtları ('geri_cekildi', 4 kayıt) ihlal sayılıyordu.",
       "etkilenen_motorlar": [
         "arastirma_yurutucu",
         "science"
@@ -416,11 +416,18 @@
         "ekonomik": "Yok"
       },
       "oncelik": "P2",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        355
+      ],
+      "regresyon_testi": [
+        "tests/test_engine_registry.py::test_contract_treats_annotated_kunye_and_withdrawal_as_kunye_but_not_findings",
+        "tests/test_engine_registry.py::test_europe_pmc_seed_writes_plain_kunye"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "Üretim verisi (data c29ae13, r2.duckdb): knowledge_entries 7110/7110 uyumlu (önce 74 ihlal). Bir sonraki üretim çalışmasının run_ledger kaydıyla doğrulanmalı."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,

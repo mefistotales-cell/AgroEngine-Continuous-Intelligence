@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-c-cukurova-narenciye-20261211T083810Z-0a4c9878",
- "baslangic": "2026-12-11T08:38:10Z",
+ "gorev_id": "prototip-c-cukurova-narenciye-20261211T192354Z-0a4c9878",
+ "baslangic": "2026-12-11T19:23:54Z",
  "soru": {
   "id": "prototip-c-cukurova-narenciye",
   "soru": "Çukurova'da narenciye üreticisinin maliyet, verim, depolama ve pazarlama sorunları nasıl azaltılabilir?",
@@ -51,7 +51,7 @@
    "çok yıllık kuruluş maliyeti"
   ]
  },
- "sure_ms": 3383,
+ "sure_ms": 3463,
  "adimlar": [
   {
    "no": 1,
@@ -76,7 +76,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 1499,
+   "sure_ms": 1786,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -94,7 +94,7 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 1879,
+   "sure_ms": 1672,
    "motorlar": [
     "iklim",
     "don",
@@ -117,21 +117,26 @@
    "motorlar": [],
    "kaynaklar": [
     "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
     "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
     "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
     "datasets/iklim/agera5_et0_il_yillik.csv.gz",
     "datasets/ekim/il_urun_rehber_medas.csv",
     "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
     "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
-    "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
-    "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
@@ -139,7 +144,8 @@
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
-    "datasets/agtech/projects.json"
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
    ]
   },
   {
@@ -191,21 +197,26 @@
    "motorlar": [],
    "kaynaklar": [
     "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
     "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
     "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
     "datasets/iklim/agera5_et0_il_yillik.csv.gz",
     "datasets/ekim/il_urun_rehber_medas.csv",
     "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
     "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
-    "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
-    "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
     "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
     "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
@@ -213,7 +224,8 @@
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
-    "datasets/agtech/projects.json"
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
    ]
   },
   {
@@ -238,10 +250,10 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 378,
+   "sure_ms": 384,
    "hata": null,
-   "kaynak_sayisi": 3,
-   "eksik_sayisi": 2
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 0
   },
   "don": {
    "durum": "tamam",
@@ -254,28 +266,28 @@
    "durum": "tamam",
    "sure_ms": 14,
    "hata": null,
-   "kaynak_sayisi": 1,
+   "kaynak_sayisi": 2,
    "eksik_sayisi": 0
   },
   "su": {
    "durum": "tamam",
-   "sure_ms": 65,
+   "sure_ms": 64,
    "hata": null,
-   "kaynak_sayisi": 3,
-   "eksik_sayisi": 0
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 2
   },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1371,
+   "sure_ms": 1133,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 37,
+   "sure_ms": 54,
    "hata": null,
-   "kaynak_sayisi": 11,
+   "kaynak_sayisi": 13,
    "eksik_sayisi": 11
   },
   "pazar": {
@@ -294,9 +306,9 @@
   },
   "teknoloji": {
    "durum": "tamam",
-   "sure_ms": 1,
+   "sure_ms": 9,
    "hata": null,
-   "kaynak_sayisi": 1,
+   "kaynak_sayisi": 2,
    "eksik_sayisi": 1
   }
  },
@@ -390,41 +402,45 @@
     "Mersin"
    ],
    "sayimlar": {
-    "research.comparisons": {
-     "urun": 2,
-     "urun_ve_il": 0
-    },
-    "research.cross_verifications": {
-     "urun": 24,
-     "urun_ve_il": 0
-    },
-    "research.indicator_observations": {
-     "urun": 216,
-     "urun_ve_il": 0
-    },
-    "research.intake_sightings": {
-     "urun": 21,
-     "urun_ve_il": 0
-    },
-    "research.intake_versions": {
-     "urun": 13,
-     "urun_ve_il": 0
-    },
-    "research.knowledge_entries": {
-     "urun": 18,
-     "urun_ve_il": 0
-    },
-    "research.regional_statistics": {
-     "urun": 12274,
-     "urun_ve_il": 1870
-    },
-    "research.review_queue_listings": {
+    "r2.analysis_queue": {
      "urun": 1,
      "urun_ve_il": 0
     },
-    "research.target_progress": {
+    "r2.comparisons": {
      "urun": 3,
+     "urun_ve_il": 0
+    },
+    "r2.cross_verifications": {
+     "urun": 24,
+     "urun_ve_il": 0
+    },
+    "r2.indicator_observations": {
+     "urun": 216,
+     "urun_ve_il": 0
+    },
+    "r2.intake_sightings": {
+     "urun": 27,
+     "urun_ve_il": 0
+    },
+    "r2.intake_versions": {
+     "urun": 17,
+     "urun_ve_il": 0
+    },
+    "r2.knowledge_entries": {
+     "urun": 40,
      "urun_ve_il": 3
+    },
+    "r2.review_queue_listings": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "r2.target_progress": {
+     "urun": 4,
+     "urun_ve_il": 4
+    },
+    "t2.regional_statistics": {
+     "urun": 12274,
+     "urun_ve_il": 1870
     }
    },
    "not": "Metin eşleşmesidir; kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
@@ -447,6 +463,16 @@
       "tmax_35_ustu_gun": 67.6,
       "gdd_taban10": 3632.2,
       "en_uzun_kurak_dizi_gun": 23.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.2,
+       "yillik_yagis_mm": 885.8,
+       "don_gunu": 8.5,
+       "tmax_35_ustu_gun": 19.7,
+       "kapsama": 0.9525,
+       "gun_tanimi": "UTC"
+      },
       "chirps_tarim_yagis_normali_mm": 751.2,
       "temsil_uyarisi": "tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor",
       "spei12_aralik_son10": {
@@ -469,6 +495,16 @@
       "tmax_35_ustu_gun": 0.0,
       "gdd_taban10": 1450.3,
       "en_uzun_kurak_dizi_gun": 34.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.2,
+       "yillik_yagis_mm": 621.3,
+       "don_gunu": 15.7,
+       "tmax_35_ustu_gun": 1.6,
+       "kapsama": 0.9699,
+       "gun_tanimi": "UTC"
+      },
       "chirps_tarim_yagis_normali_mm": 731.1,
       "spei12_aralik_son10": {
        "donem": "2016-2025",
@@ -476,20 +512,7 @@
       }
      }
     },
-    "eksik": [
-     [
-      "iklim",
-      null,
-      "Adana",
-      "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
-     ],
-     [
-      "iklim",
-      null,
-      "Mersin",
-      "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
-     ]
-    ],
+    "eksik": [],
     "kaynaklar": [
      {
       "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
@@ -499,6 +522,15 @@
       "url": "https://doi.org/10.24381/cds.6c68c9bb",
       "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
       "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816"
+     },
+     {
+      "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC BY 4.0",
+      "url": "https://doi.org/10.24381/cds.e2161bac",
+      "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+      "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c"
      },
      {
       "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
@@ -519,10 +551,11 @@
     ],
     "uyari": [
      "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
-     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru)."
+     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
     ],
     "durum": "tamam",
-    "sure_ms": 378
+    "sure_ms": 384
    },
    "don": {
     "bulgu": {},
@@ -560,13 +593,23 @@
       "clay_0-5cm_mean": "31.0687 %",
       "phh2o_0-5cm_mean": "6.8930 pH",
       "sand_0-5cm_mean": "31.2191 %",
-      "soc_0-5cm_mean": "45.1802 g/kg"
+      "soc_0-5cm_mean": "45.1802 g/kg",
+      "ocd_0-5cm_250m": "39.6479 kg/m3",
+      "ocs_0-30cm_250m": "47.6709 t/ha",
+      "cfvo_0-5cm_250m": "16.6275 vol%",
+      "wv0033_0-5cm_250m": "30.7326 vol%",
+      "wv1500_0-5cm_250m": "20.547 vol%"
      },
      "Mersin": {
       "clay_0-5cm_mean": "25.9723 %",
       "phh2o_0-5cm_mean": "7.0898 pH",
       "sand_0-5cm_mean": "36.2646 %",
-      "soc_0-5cm_mean": "44.9070 g/kg"
+      "soc_0-5cm_mean": "44.9070 g/kg",
+      "ocd_0-5cm_250m": "38.9118 kg/m3",
+      "ocs_0-30cm_250m": "45.9255 t/ha",
+      "cfvo_0-5cm_250m": "20.0835 vol%",
+      "wv0033_0-5cm_250m": "29.7991 vol%",
+      "wv1500_0-5cm_250m": "19.4424 vol%"
      }
     },
     "eksik": [],
@@ -578,6 +621,14 @@
       "lisans": "CC BY 4.0",
       "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
       "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     },
+     {
+      "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+      "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d"
      }
     ],
     "uyari": [
@@ -595,7 +646,21 @@
        "citrus": 741.0
       },
       "dsi_sulama_orani": 0.98,
-      "dsi_sulama_orani_yil": "2024"
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
      },
      "Mersin": {
       "et0_yillik_ort_mm": 1316.0,
@@ -604,10 +669,37 @@
        "citrus": 897.0
       },
       "dsi_sulama_orani": 0.76,
-      "dsi_sulama_orani_yil": "2024"
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
      }
     },
-    "eksik": [],
+    "eksik": [
+     [
+      "su",
+      null,
+      "Adana",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Mersin",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ]
+    ],
     "kaynaklar": [
      {
       "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
@@ -632,13 +724,22 @@
       "lisans": "",
       "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
       "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+     },
+     {
+      "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+      "tur": "ikincil_derleme",
+      "donem": "2026",
+      "lisans": "",
+      "dosya": "config/tepge_raporlari.json",
+      "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c"
      }
     ],
     "uyari": [
-     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir."
+     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+     "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
     ],
     "durum": "tamam",
-    "sure_ms": 65
+    "sure_ms": 64
    },
    "uretim": {
     "bulgu": {
@@ -770,7 +871,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1371
+    "sure_ms": 1133
    },
    "ekonomi": {
     "bulgu": {
@@ -779,8 +880,8 @@
        "tam": false,
        "toplam_aralik": null,
        "kismi_toplam_aralik": [
-        227.243365,
-        283.03864500000003
+        226.94603395850285,
+        461.4751724993653
        ],
        "bilesenler": {
         "mazot": {
@@ -798,8 +899,29 @@
        },
        "baslik": "Tam maliyet hesaplanamadı: 7 kalemden 4'ü eksik",
        "fiyat_yillari": [
-        2021
-       ]
+        2021,
+        2022
+       ],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
       }
      },
      "Mersin": {
@@ -809,7 +931,27 @@
        "kismi_toplam_aralik": null,
        "bilesenler": {},
        "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
-       "fiyat_yillari": []
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
       }
      }
     },
@@ -836,7 +978,7 @@
       "ekonomi",
       "citrus",
       "Adana",
-      "Kira: fiyat başka bir ile ait"
+      "Kira: kaynaklı fiyat bulunamadı"
      ],
      [
       "ekonomi",
@@ -848,7 +990,7 @@
       "ekonomi",
       "citrus",
       "Mersin",
-      "Mazot: 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan); fiyat başka bir ile ait; 2013 miktarı ile 2015 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2017 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2018 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2019 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2020 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+      "Mazot: 2013 miktarı ile 2015, 2017-2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
      ],
      [
       "ekonomi",
@@ -866,7 +1008,7 @@
       "ekonomi",
       "citrus",
       "Mersin",
-      "İşçilik: fiyat başka bir ile ait; 2013 miktarı ile 2020 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+      "İşçilik: 2013 miktarı ile 2019-2025 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
      ],
      [
       "ekonomi",
@@ -878,7 +1020,7 @@
       "ekonomi",
       "citrus",
       "Mersin",
-      "Kira: fiyat başka bir ile ait"
+      "Kira: kaynaklı fiyat bulunamadı"
      ]
     ],
     "kaynaklar": [
@@ -908,13 +1050,23 @@
       "tur": "maliyet_kaynagi"
      },
      {
-      "ad": "tuik-ucret-2021-gazette:13",
-      "url": "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:e",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
       "tur": "maliyet_kaynagi"
      },
      {
-      "ad": "tuik-ucret-2021-gazette:14",
-      "url": "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:e",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:k",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:k",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
       "tur": "maliyet_kaynagi"
      },
      {
@@ -938,15 +1090,16 @@
       "donem": "",
       "lisans": "",
       "dosya": "config/agroengine_girdi_fiyatlari.json",
-      "sha256": "81eed1ba2cfa9dc9c9e159c6a0cfa43c3a54fabc173925315b84706ad223f4ad"
+      "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d"
      }
     ],
     "uyari": [
      "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
      "Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı."
     ],
     "durum": "tamam",
-    "sure_ms": 37
+    "sure_ms": 54
    },
    "pazar": {
     "bulgu": {
@@ -1098,7 +1251,21 @@
    },
    "teknoloji": {
     "bulgu": {
-     "projeler": []
+     "projeler": [],
+     "cordis": {
+      "baslikta_eslesen": 9,
+      "turkiye_ortakli": 1,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "734921",
+        "kisaltma": "IPM-4-Citrus",
+        "baslik": "IPM-4-Citrus, Citrus desease Integrated Pest Management: from Research to Market",
+        "program": "H2020",
+        "baslangic": "2017-04-01",
+        "bitis": "2023-01-31"
+       }
+      ]
+     }
     },
     "eksik": [
      [
@@ -1116,30 +1283,28 @@
       "lisans": "",
       "dosya": "datasets/agtech/projects.json",
       "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
      }
     ],
     "uyari": [
-     "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1
+    "sure_ms": 9
    }
   },
   "eksikler": {
    "eksikler": [
     {
-     "konu": "iklim",
-     "urun": null,
-     "il": "Adana",
-     "neden": "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
-    },
-    {
-     "konu": "iklim",
-     "urun": null,
-     "il": "Mersin",
-     "neden": "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
-    },
-    {
      "konu": "don",
      "urun": "citrus",
      "il": "Adana",
@@ -1150,6 +1315,18 @@
      "urun": "citrus",
      "il": "Mersin",
      "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Adana",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Mersin",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
     },
     {
      "konu": "ekonomi",
@@ -1173,7 +1350,7 @@
      "konu": "ekonomi",
      "urun": "citrus",
      "il": "Adana",
-     "neden": "Kira: fiyat başka bir ile ait"
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
     },
     {
      "konu": "ekonomi",
@@ -1185,7 +1362,7 @@
      "konu": "ekonomi",
      "urun": "citrus",
      "il": "Mersin",
-     "neden": "Mazot: 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan); fiyat başka bir ile ait; 2013 miktarı ile 2015 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2017 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2018 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2019 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2020 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+     "neden": "Mazot: 2013 miktarı ile 2015, 2017-2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
     },
     {
      "konu": "ekonomi",
@@ -1203,7 +1380,7 @@
      "konu": "ekonomi",
      "urun": "citrus",
      "il": "Mersin",
-     "neden": "İşçilik: fiyat başka bir ile ait; 2013 miktarı ile 2020 fiyatının yılı farklı; endeksleme kapalı (varsayılan); 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+     "neden": "İşçilik: 2013 miktarı ile 2019-2025 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
     },
     {
      "konu": "ekonomi",
@@ -1215,7 +1392,7 @@
      "konu": "ekonomi",
      "urun": "citrus",
      "il": "Mersin",
-     "neden": "Kira: fiyat başka bir ile ait"
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
     },
     {
      "konu": "pazar",
@@ -1255,10 +1432,10 @@
     }
    ],
    "konu_basina": {
-    "iklim": 2,
+    "iklim": 0,
     "don": 2,
     "toprak": 0,
-    "su": 0,
+    "su": 2,
     "uretim": 0,
     "ekonomi": 11,
     "pazar": 2,
@@ -1276,6 +1453,17 @@
      "url": "https://doi.org/10.24381/cds.6c68c9bb",
      "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
      "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC BY 4.0",
+     "url": "https://doi.org/10.24381/cds.e2161bac",
+     "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+     "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c",
      "motor": "iklim",
      "durum": "izlenebilir"
     },
@@ -1320,6 +1508,16 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+     "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
      "tur": "model_yeniden_analiz_turevi",
      "donem": "",
@@ -1346,6 +1544,16 @@
      "lisans": "",
      "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
      "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+     "tur": "ikincil_derleme",
+     "donem": "2026",
+     "lisans": "",
+     "dosya": "config/tepge_raporlari.json",
+     "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c",
      "motor": "su",
      "durum": "izlenebilir"
     },
@@ -1396,15 +1604,29 @@
      "durum": "adres_var_ozet_yok"
     },
     {
-     "ad": "tuik-ucret-2021-gazette:13",
-     "url": "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:e",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
      "tur": "maliyet_kaynagi",
      "motor": "ekonomi",
      "durum": "adres_var_ozet_yok"
     },
     {
-     "ad": "tuik-ucret-2021-gazette:14",
-     "url": "https://gazette.com.tr/Haber/astroloji/mevsimlik-gecici-tarim-iscilerinin-gunlugu-artti-79371",
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:e",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:k",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:k",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
      "tur": "maliyet_kaynagi",
      "motor": "ekonomi",
      "durum": "adres_var_ozet_yok"
@@ -1436,7 +1658,7 @@
      "donem": "",
      "lisans": "",
      "dosya": "config/agroengine_girdi_fiyatlari.json",
-     "sha256": "81eed1ba2cfa9dc9c9e159c6a0cfa43c3a54fabc173925315b84706ad223f4ad",
+     "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d",
      "motor": "ekonomi",
      "durum": "izlenebilir"
     },
@@ -1480,11 +1702,22 @@
      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 14,
-    "adres_var_ozet_yok": 10,
+    "izlenebilir": 18,
+    "adres_var_ozet_yok": 12,
     "izlenemez": 0
    },
    "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
@@ -1531,8 +1764,8 @@
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": [
-      227.243365,
-      283.03864500000003
+      226.94603395850285,
+      461.4751724993653
      ],
      "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; dekardaki ağaç sayısı kaynağı yok, kg/da'ya çevrilmedi"
     },
@@ -1570,7 +1803,11 @@
    "uyarilar": [
     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.",
+    "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
+    "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",

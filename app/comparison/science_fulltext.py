@@ -699,7 +699,7 @@ def seed(requests, cfg_path=CONFIG, get=None, robots=None, per_request=5, today=
                        "location": "belirtilmedi", "design": "hakemli makale (Europe PMC açık erişim alt kümesi)",
                        "doi": doi, "venue": journal, "year": int(x["pubYear"]) if str(x.get("pubYear", "")).isdigit() else None,
                        "gap_id": r["gap_id"], "authors": [a.strip() for a in str(x.get("authorString") or "").split(",") if a.strip()][:20],
-                       "agrovoc": [], "verification": "künye (Europe PMC)", "science_level": "B1",
+                       "agrovoc": [], "verification": "künye", "science_level": "B1",  # kaynak fulltext.source içinde (K-013)
                        "request": {"query": r["query"], "why": r.get("why", "")},
                        "fulltext": {"is_oa": True, "oa_status": "Europe PMC açık erişim", "license": str(x.get("license") or ""),
                                     "version": "", "pdf_url": "", "landing_url": f"https://europepmc.org/article/PMC/{x['pmcid']}",
