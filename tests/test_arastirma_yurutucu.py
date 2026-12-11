@@ -128,3 +128,46 @@ def test_three_prototype_questions_run_all_steps_on_repo_data():
 def test_national_question_rejects_province_engines():
     k = ay.arastir(dict(SORU, iller=[], motorlar=["iklim", "bilim"]), simdi=SIMDI)
     assert k["adimlar"][0]["durum"] == "basarisiz" and "il verilmeden çalışmayan motor: ['iklim']" in k["adimlar"][0]["hata"]
+
+
+def test_new_datasets_feed_existing_engines_era5land_soilgrids_250m_and_support(tmp_path):
+    """Gece §3: ERA5-Land tarım ağırlıklı iklim, SoilGrids 250 m ek değişkenleri ve destek mevcut motorlara bağlı;
+    destek maliyetten ayrı, koşullu destek toplanmaz."""
+    k = ay.arastir(SORU, simdi=SIMDI)
+    mo = k["sonuc"]["motorlar"]
+    e5 = mo["iklim"]["bulgu"]["Mersin"]["era5land_tarim_agirlikli"]
+    assert e5["donem"] == "2015-2025" and e5["yil_sayisi"] == 11 and e5["gun_tanimi"] == "UTC"
+    # Mersin merkezi hücresi Toroslarda: tarım ağırlıklı seri daha sıcak ve daha az donlu
+    assert e5["ort_sicaklik_c"] > mo["iklim"]["bulgu"]["Mersin"]["ort_sicaklik_c"]
+    assert e5["don_gunu"] < mo["iklim"]["bulgu"]["Mersin"]["don_gunu"]
+    assert not any("tarım alanı ağırlıklı sıcaklık" in e[3] for e in mo["iklim"]["eksik"])
+    assert any("ERA5-Land" in s["ad"] for s in mo["iklim"]["kaynaklar"])
+    tp = mo["toprak"]["bulgu"]["Adana"]
+    assert {"ocs_0-30cm_250m", "wv0033_0-5cm_250m", "cfvo_0-5cm_250m"} <= set(tp)
+    d = mo["ekonomi"]["bulgu"]["Adana"]["maize"]["destek"]
+    assert d["uygulanir"] and d["yillar"][2025]["temel_tl_da"] > 0
+    assert "planli_uretim" in d["yillar"][2025]["kosullu"]  # koşullu ayrı, temel desteğe eklenmez
+    assert d["yillar"][2025]["temel_tl_da"] == 244.0  # mısır dane katsayı 1 × 244 TL (2025)
+    assert mo["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None  # destek maliyet toplamına girmez
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "## Destek (ayrı gelir kalemi" in md and "ERA5-Land, tarım alanı ağırlıklı" in md and "## Toprak" in md
+
+
+def test_technology_engine_reads_cordis_title_matches_and_turkish_partners():
+    r = ay.motor_teknoloji({"urunler": ["citrus"], "iller": []})
+    c = r["bulgu"]["cordis"]
+    assert c["baslikta_eslesen"] >= c["turkiye_ortakli"] >= 1
+    assert all(p["id"] and p["baslik"] for p in c["turkiye_ortakli_projeler"])
+    assert any("CORDIS" in k["ad"] and k["lisans"] == "CC BY 4.0" for k in r["kaynaklar"])
+    assert any("kanıt değildir" in u for u in r["uyari"])
+
+
+def test_water_engine_gives_dsi_tariff_only_as_national_range_not_cost(tmp_path):
+    k = ay.arastir(SORU, simdi=SIMDI)
+    su = k["sonuc"]["motorlar"]["su"]
+    t = su["bulgu"]["Adana"]["dsi_sulama_ucreti_turkiye_araligi"]
+    assert t["yil"] == 2026 and t["alan_tl_da"] == [149, 3428] and "ikincil" in t["dogrulama"]
+    assert any("ürün ve sulama birliği bazında DSİ sulama ücreti yok" in e[3] for e in su["eksik"])
+    assert k["sonuc"]["motorlar"]["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "DSİ sulama ücreti 2026 (Türkiye geneli" in md
