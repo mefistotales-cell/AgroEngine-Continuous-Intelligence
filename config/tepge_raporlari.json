@@ -160,6 +160,20 @@
    "maliyet_tablosu": false
   },
   {
+   "id": "dsi-faaliyet-2018",
+   "dosya": "dsi-2018-faaliyet-raporu.pdf",
+   "yayinci": "DSİ Genel Müdürlüğü",
+   "tur": "idare faaliyet raporu",
+   "url": "https://cdniys.tarimorman.gov.tr/api/File/GetFile/425/KonuIcerik/759/1107/DosyaGaleri/dsi-2018-faaliyet-raporu.pdf",
+   "url_dogrulandi": true,
+   "bayt": 9314424,
+   "sayfa": 241,
+   "sha256": "568be4b49a0fcafd13e5da0546d38c497887e0ab4ab3807a74339ea58fd1d42e",
+   "teslim": "editör elle indirdi (11 Aralık 2026); DSİ robots.txt otomatik erişime kapalı.",
+   "maliyet_tablosu": false,
+   "not": "Dekar başına sulama ücreti yok. Sayfa 108: 2018'de toplam 97.404 ha alan sulamaya açıldı (Büyük Su İşleri 76.188 ha; Küçük Su İşleri 21.216 ha: yerüstü 2.414, gölet 11.563, gölet ve sulama 3.603, yeraltı suyu 3.636). Aynı sayfanın ilk paragrafı 97.404 ha'yı yalnız büyük su işleri projelerine bağlar; rapor içinde tutarsız, ikinci paragrafın dökümü esas alındı. Sayfa 52: DSİ'nin sulamaya açtığı alan yaklaşık 4,31 milyon ha (8,5 milyon ha'nın yaklaşık %50,70'i); diğer kurumlarla birlikte 2018 sonu toplam 6,6 milyon ha."
+  },
+  {
    "id": "dsi-faaliyet-2019",
    "dosya": "DSİ 2019-yili-faaliyet-raporu.pdf",
    "yayinci": "DSİ Genel Müdürlüğü",
