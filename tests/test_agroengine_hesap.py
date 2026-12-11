@@ -352,12 +352,17 @@ def test_no_site_publish_or_coverage_module_reads_agroengine_hesap():
     import re
     offenders = []
     for path in list((ROOT / "app").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
-        if path.name == "agroengine_hesap.py":
-            continue
+        if path.name in ("agroengine_hesap.py", "arastirma_yurutucu.py"):
+            continue  # arastirma_yurutucu: iç araştırma raporu; aşağıda ayrıca denetlenir (yayın ve site bayrağı kapalı)
         text = path.read_text(encoding="utf-8")
         if re.search(r"agroengine_hesap", text) and re.search(r"publish|site|coverage|kapsam", text, re.I):
             offenders.append(path.name)
     assert offenders == []
+    # araştırma yürütücüsü: çıktısı iç analizdir; hiçbir iş akışı onu çağırmaz, bayraklar sabit kapalıdır
+    src = (ROOT / "app" / "arastirma_yurutucu.py").read_text(encoding="utf-8")
+    assert '"yayin": False, "site_gorunur": False, "ic_analiz": True' in src and "publish" not in src.lower()
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert "arastirma_yurutucu" not in wf.read_text(encoding="utf-8"), wf.name
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "agroengine_hesap" not in wf.read_text(encoding="utf-8"), wf.name
     # fiyat tazeleme / endeks güncelleme için zamanlanmış iş akışı yok
