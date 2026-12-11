@@ -579,9 +579,9 @@
       "economics"
     ],
     "status": "manual_review",
-    "feed_url": null,
+    "feed_url": "https://ahdb.org.uk/rss",
     "enabled": false,
-    "last_error": "no_feed_discovered"
+    "last_error": "11 Aralık 2026 doğrulama: ana sayfada akış bağlantısı yok; https://ahdb.org.uk/rss 20 tarihli öğe veriyor (robots: Allow /). Gövde sonunda NUL dolgusu var, #325 gerekli"
   },
   {
     "name": "Farmers Weekly",
@@ -899,16 +899,16 @@
     "region": "Türkiye",
     "language": "tr",
     "kind": "industry",
-    "homepage": "https://tusedad.org/",
+    "homepage": "https://www.tusedad.org/",
     "topics": [
       "livestock",
       "feed",
       "economics"
     ],
     "status": "manual_review",
-    "feed_url": null,
+    "feed_url": "https://www.tusedad.org/feed/",
     "enabled": false,
-    "last_error": "failed: invalid XML"
+    "last_error": "11 Aralık 2026 doğrulama: akış ana sayfada ilan ediliyor; HTML adlı varlıkları içeriyor (#325 gerekli); son yazı 26 Şubat 2024, tarih penceresinde öğe yok"
   },
   {
     "name": "TÜRİB",
@@ -1499,16 +1499,18 @@
     "region": "Dünya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.copernicus.eu/",
+    "homepage": "https://eu-space.europa.eu/",
     "topics": [
       "policy",
       "production",
       "science"
     ],
     "status": "ok",
-    "feed_url": "https://www.copernicus.eu/en/rss.xml",
+    "feed_url": "https://eu-space.europa.eu/rss.xml",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only",
+    "last_error": "11 Aralık 2026 doğrulama: www.copernicus.eu ve eski /en/rss.xml eu-space.europa.eu'ya kalıcı yönleniyor (308/302); yeni akış AB Uzay Politikası genel akışı, yalnız tarım başlıkları alınır"
   },
   {
     "name": "IFPRI",
