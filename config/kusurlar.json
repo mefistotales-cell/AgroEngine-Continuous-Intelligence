@@ -1,0 +1,422 @@
+{
+ "note": "V4 §18 kusur kaydı. Kanonik liste; değişiklik yalnız PR ile. Geçmiş research.duckdb defect_log içinde ekleme-yalnız tutulur (app/kusur_kaydi.py). Kök neden bilinmiyorsa 'bilinmiyor' yazılır.",
+ "publish_enabled": false,
+ "kusurlar": [
+  {
+   "kimlik": "K-001",
+   "baslik": "168 kaynaktan 50'si başarısız; neden kaydı yoktu",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "source_intake",
+   "arastirma": null,
+   "veri": "run_ledger 48756574612 (data d5c1b3e)",
+   "beklenen": "Kaynak erişimi en az %95 ve her başarısızlığın nedeni kayıtlı",
+   "gerceklesen": "118/168 (%70,2); run_ledger yalnız ad tutuyordu",
+   "tekrar_uretme": "Son run_ledger satırının failed_sources alanı",
+   "kok_neden": "bilinmiyor (neden kaydı #320 ile eklendi; gerçek nedenler ilk main çalışmasında)",
+   "etkilenen_motorlar": [
+    "content_intake",
+    "research_memory",
+    "match",
+    "gaps"
+   ],
+   "etki": {
+    "bilimsel": "Dünya kapsamı eksik: gelişmeler kaçabilir",
+    "ekonomik": "Yok (doğrudan hesap etkisi yok)"
+   },
+   "oncelik": "P1",
+   "durum": "açık",
+   "duzeltme_pr": [
+    320
+   ],
+   "regresyon_testi": [
+    "tests/test_run_ledger.py::test_failure_reasons_are_classified_and_kept"
+   ],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-002",
+   "baslik": "Mistral her çalışmada bütün modellerde HTTP 402 alıp yeniden çağrılıyordu",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "model_router",
+   "arastirma": null,
+   "veri": "model_usage (3 gün)",
+   "beklenen": "Ödeme hatası alan sağlayıcı bekleme süresince çağrılmaz",
+   "gerceklesen": "177 boş çağrı; son 11 Aralık 09.51 UTC",
+   "tekrar_uretme": "model_usage içinde provider='mistral' AND ok=false",
+   "kok_neden": "Sağlayıcı düzeyinde devre kesici yoktu; model döndürme her modeli ayrı denedi",
+   "etkilenen_motorlar": [
+    "draft",
+    "events"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Ücretsiz plan; para harcanmadı, süre ve kota israfı"
+   },
+   "oncelik": "P2",
+   "durum": "doğrulama bekliyor",
+   "duzeltme_pr": [
+    318,
+    319
+   ],
+   "regresyon_testi": [
+    "tests/test_model_router.py::test_breaker_skips_provider_after_payment_error_until_success",
+    "tests/test_model_draft.py::test_payment_error_twice_stops_rotation"
+   ],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-003",
+   "baslik": "OpenRouter günlük ücretsiz kotası dolunca modeller tek tek denenip 65 sn bekleniyordu",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "model_router",
+   "arastirma": null,
+   "veri": "model_usage 11 Aralık 09.49–09.51 UTC",
+   "beklenen": "Günlük hesap kotasında sağlayıcı UTC gece yarısına kadar atlanır",
+   "gerceklesen": "free-models-per-day hatasında her model denendi; hız sınırı sanılıp yeniden denendi",
+   "tekrar_uretme": "model_usage error LIKE '%free-models-per-day%'",
+   "kok_neden": "Hata sınıflaması günlük kotayı dakikalık sınırdan ayırmıyordu",
+   "etkilenen_motorlar": [
+    "draft",
+    "events"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Yok (ücretsiz)"
+   },
+   "oncelik": "P2",
+   "durum": "doğrulama bekliyor",
+   "duzeltme_pr": [
+    318
+   ],
+   "regresyon_testi": [
+    "tests/test_model_router.py::test_daily_free_quota_is_not_retried_as_rate_limit",
+    "tests/test_model_draft.py::test_daily_account_quota_stops_rotation_at_once"
+   ],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-004",
+   "baslik": "Taslak motoru günlerdir taslak üretmiyor",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "draft",
+   "arastirma": null,
+   "veri": "run_ledger 48756574612, model_usage",
+   "beklenen": "Kuyruktaki taslaklar ücretsiz ya da izinli sağlayıcıyla tamamlanır",
+   "gerceklesen": "Son çalışmada 19 çağrı, 0 başarılı; drafts.editor_review yalnız yeniden kullanılan 4",
+   "tekrar_uretme": "Son run_ledger.model_usage ve analysis_queue draft:pending",
+   "kok_neden": "Groq gpt-oss 413 ile küçük modele kaydı; Mistral 402; OpenRouter günlük kota (kısmi; tamamı doğrulanmadı)",
+   "etkilenen_motorlar": [
+    "analysis_queue",
+    "review_queue"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Yok"
+   },
+   "oncelik": "P1",
+   "durum": "düzeltiliyor",
+   "duzeltme_pr": [
+    315,
+    318
+   ],
+   "regresyon_testi": [
+    "tests/test_model_draft.py::test_groq_request_too_large_shrinks_input_before_rotating"
+   ],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-005",
+   "baslik": "Analiz kuyruğunda 48 saati aşan bekleme",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "analysis_queue",
+   "arastirma": null,
+   "veri": "Sistem paneli 11 Aralık 11.02 UTC",
+   "beklenen": "Bekleyen görev 48 saati aşmaz ya da editöre düşer",
+   "gerceklesen": "5 görev; en eskisi 91,4 saat",
+   "tekrar_uretme": "analysis_queue status='pending' ve en eski created_at",
+   "kok_neden": "Sağlayıcı zinciri başarısız (K-004); tekrar denemeler sınırsızdı (#315 ile bekleme eklendi)",
+   "etkilenen_motorlar": [
+    "draft"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Yok"
+   },
+   "oncelik": "P2",
+   "durum": "düzeltiliyor",
+   "duzeltme_pr": [
+    315
+   ],
+   "regresyon_testi": [
+    "tests/test_analysis_queue.py::test_ai_failures_back_off_and_do_not_repeat_every_run"
+   ],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-006",
+   "baslik": "Yedek iş akışı parola sırrı yoksa herkese açık depoya şifresiz yedek yükler",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "backup",
+   "arastirma": null,
+   "veri": "`.github/workflows/backup.yml` (main 4c39ffd)",
+   "beklenen": "Parola yoksa yedek yüklenmez, iş kırmızı olur",
+   "gerceklesen": "Uyarı verip şifresiz yükler; yorum depoyu 'özel' sanıyor",
+   "tekrar_uretme": "backup.yml 'Yedek paketini hazırla' adımı; BACKUP_PASSPHRASE boşken workflow_dispatch",
+   "kok_neden": "Depo gizli varsayılarak yazılmış; depo herkese açık. Gizli risk: 10 Aralık yedeği şifreli (ENCRYPTED=1)",
+   "etkilenen_motorlar": [],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Veri sızıntısı riski (hazine tamamı)"
+   },
+   "oncelik": "P2",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-007",
+   "baslik": "tuik ve consistency veritabanları yedekte yok",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "backup",
+   "arastirma": null,
+   "veri": "backup.yml yalnız research.duckdb ve gaps-registry.json kopyalıyor",
+   "beklenen": "Kritik üç veritabanı şifreli yedekte ve geri yükleme testinde",
+   "gerceklesen": "Yalnız research yedekleniyor",
+   "tekrar_uretme": "backup.yml 'cp data-branch/archive/research.duckdb' satırı",
+   "kok_neden": "Veritabanları sonradan ayrıldı (MEDAS göçü); yedek iş akışı dondurma nedeniyle güncellenmedi",
+   "etkilenen_motorlar": [
+    "consistency",
+    "indicators"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Veri kaybında tuik (533 bin + 178 bin satır) ve tutarlılık kayıtları kurtarılamaz"
+   },
+   "oncelik": "P1",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-008",
+   "baslik": "model_usage token ve maliyet tutmuyor",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "model_router",
+   "arastirma": null,
+   "veri": "model_usage şeması",
+   "beklenen": "Her çağrının girdi/çıktı token sayısı ve tahmini maliyeti kayıtlı",
+   "gerceklesen": "Yalnız ts, provider, model, ok, error",
+   "tekrar_uretme": "DESCRIBE model_usage",
+   "kok_neden": "Tablo sıfır harcama döneminde tasarlandı; ücretli sağlayıcı (DeepSeek) sonradan eklendi",
+   "etkilenen_motorlar": [
+    "spend_audit"
+   ],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "V4 §13 harcama tahmini ile gerçek harcama karşılaştırılamaz"
+   },
+   "oncelik": "P2",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-009",
+   "baslik": "6 motor son çalışmada hazineye katkı vermedi",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "engine_registry",
+   "arastirma": null,
+   "veri": "run_ledger 48756574612 engine_contributions",
+   "beklenen": "Katkı 0 olan motorun nedeni (girdi yok / hata) ayrı kayıtlı",
+   "gerceklesen": "events, indicators, pdf_tables, cost_discovery, draft, editor_feedback = 0",
+   "tekrar_uretme": "Son run_ledger engine_contributions",
+   "kok_neden": "bilinmiyor (girdi olmaması ile başarısızlık ayrılmıyor)",
+   "etkilenen_motorlar": [],
+   "etki": {
+    "bilimsel": "Kapsam izlenemiyor",
+    "ekonomik": "Maliyet keşfi durgun olabilir"
+   },
+   "oncelik": "P2",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-010",
+   "baslik": "24 modül hiçbir otomatik çalıştırıcıya ulaşmıyor",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "engine_registry",
+   "arastirma": null,
+   "veri": "docs/MOTOR_ENVANTERI.md (code_audit)",
+   "beklenen": "Her modülün görevi ve çalıştırıcısı belli; kullanılmayan modülün nedeni kayıtlı",
+   "gerceklesen": "24 modül sunucu ya da iş akışından çağrılmıyor",
+   "tekrar_uretme": "python scripts/motor_envanteri.py",
+   "kok_neden": "bilinmiyor (betik, pilot arşivi ya da ölü kod olabilir; tek tek incelenmedi)",
+   "etkilenen_motorlar": [],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Yok"
+   },
+   "oncelik": "P2",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-011",
+   "baslik": "Gösterge çapraz doğrulamasında 268 çelişkili kayıt",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "cross_verify",
+   "arastirma": null,
+   "veri": "research.cross_verifications (703 kayıt)",
+   "beklenen": "Her çelişkinin nedeni sınıflanmış (tanım, dönem, birim, kapsam)",
+   "gerceklesen": "268 çelişkili; örnek Türkiye mısır verimi 2022 FAO–TÜİK–USDA %27,3 fark",
+   "tekrar_uretme": "SELECT status, count(*) FROM cross_verifications GROUP BY 1",
+   "kok_neden": "bilinmiyor (neden sınıflaması yok)",
+   "etkilenen_motorlar": [
+    "indicators",
+    "comparison",
+    "arastirma_yurutucu"
+   ],
+   "etki": {
+    "bilimsel": "Yanlış veri seçilirse araştırma sonucu yanlış olur",
+    "ekonomik": "Verim farkı maliyet/gelir hesabına taşınabilir"
+   },
+   "oncelik": "P1",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-012",
+   "baslik": "Sunucu kod sürümü dışa aktarımı dağıtımdan sonra eski görünüyor",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "server_sync",
+   "arastirma": null,
+   "veri": "data dalı server-status.json (exported_at 05.34 UTC, fb400c5)",
+   "beklenen": "Panelde dağıtılmış güncel sürüm",
+   "gerceklesen": "fb400c5; o sırada 3841889 dağıtılmıştı",
+   "tekrar_uretme": "archive/server-status.json code_version",
+   "kok_neden": "Dışa aktarım döngü sonunda yapılıyor; dağıtım ile ilk döngü arasında eski kalıyor (doğrulanmadı)",
+   "etkilenen_motorlar": [],
+   "etki": {
+    "bilimsel": "Yok",
+    "ekonomik": "Yok"
+   },
+   "oncelik": "P3",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  },
+  {
+   "kimlik": "K-013",
+   "baslik": "knowledge_entries içinde 70 kayıt kanıt sözleşmesine uymuyor",
+   "tespit_tarihi": "2026-12-11",
+   "surum": "4c39ffd",
+   "motor": "knowledge",
+   "arastirma": null,
+   "veri": "run_ledger 48756574612 evidence_contract",
+   "beklenen": "Hazinedeki her kayıt ortak kanıt sözleşmesine uyar",
+   "gerceklesen": "6.564 kayıttan 6.494'ü uyumlu (%98,9); örnek research:doi:10.1002/gch2.70120|eko-02",
+   "tekrar_uretme": "engine_registry.contract(db)",
+   "kok_neden": "bilinmiyor (uyumsuz alanlar ayrı ayrı incelenmedi)",
+   "etkilenen_motorlar": [
+    "arastirma_yurutucu",
+    "science"
+   ],
+   "etki": {
+    "bilimsel": "Kaynak izlenebilirliği %100 hedefinin altında",
+    "ekonomik": "Yok"
+   },
+   "oncelik": "P2",
+   "durum": "açık",
+   "duzeltme_pr": [],
+   "regresyon_testi": [],
+   "yeniden_dogrulama": {
+    "sonuc": "bekliyor"
+   },
+   "editor_onayi": null,
+   "kapanis_tarihi": null,
+   "tekrar_durumu": "izleniyor"
+  }
+ ]
+}
