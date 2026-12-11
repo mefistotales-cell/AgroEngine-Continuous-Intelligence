@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kusurlar.json",
+  "description": "V4 §18 kusur kaydı. Kanıtı olmayan alan uydurulmaz: bilinmeyen kök neden 'bilinmiyor' yazılır. Kapanış yalnız düzeltme PR'ı, regresyon testi, geçen yeniden doğrulama, editör onayı ve kapanış tarihiyle.",
+  "type": "object",
+  "required": ["note", "publish_enabled", "kusurlar"],
+  "additionalProperties": false,
+  "properties": {
+    "note": {"type": "string", "minLength": 10},
+    "publish_enabled": {"const": false},
+    "kusurlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kimlik", "baslik", "tespit_tarihi", "surum", "motor", "arastirma", "veri", "beklenen", "gerceklesen",
+                     "tekrar_uretme", "kok_neden", "etkilenen_motorlar", "etki", "oncelik", "durum", "duzeltme_pr",
+                     "regresyon_testi", "yeniden_dogrulama", "editor_onayi", "kapanis_tarihi", "tekrar_durumu"],
+        "properties": {
+          "kimlik": {"type": "string", "pattern": "^K-\\d{3}$"},
+          "baslik": {"type": "string", "minLength": 5},
+          "tespit_tarihi": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "surum": {"type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "Tespit anındaki main commit"},
+          "motor": {"type": "string", "minLength": 2},
+          "arastirma": {"type": ["string", "null"]},
+          "veri": {"type": "string", "minLength": 3},
+          "beklenen": {"type": "string", "minLength": 3},
+          "gerceklesen": {"type": "string", "minLength": 3},
+          "tekrar_uretme": {"type": "string", "minLength": 3},
+          "kok_neden": {"type": "string", "minLength": 3},
+          "etkilenen_motorlar": {"type": "array", "items": {"type": "string"}},
+          "etki": {"type": "object", "required": ["bilimsel", "ekonomik"], "additionalProperties": false,
+                   "properties": {"bilimsel": {"type": "string"}, "ekonomik": {"type": "string"}}},
+          "oncelik": {"enum": ["P0", "P1", "P2", "P3"]},
+          "durum": {"enum": ["açık", "düzeltiliyor", "doğrulama bekliyor", "kapandı", "tekrarladı"]},
+          "duzeltme_pr": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+          "regresyon_testi": {"type": "array", "items": {"type": "string", "pattern": "^tests/.+::.+"}},
+          "yeniden_dogrulama": {"type": "object", "required": ["sonuc"], "additionalProperties": false,
+                                "properties": {"sonuc": {"enum": ["bekliyor", "geçti", "kaldı"]},
+                                               "tarih": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                                               "kanit": {"type": "string"}}},
+          "editor_onayi": {"type": ["object", "null"], "required": ["kim", "tarih", "baglanti"], "additionalProperties": false,
+                           "properties": {"kim": {"type": "string"}, "tarih": {"type": "string"}, "baglanti": {"type": "string", "pattern": "^https://"}}},
+          "kapanis_tarihi": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "tekrar_durumu": {"enum": ["izleniyor", "tekrarlamadı", "tekrarladı"]}
+        },
+        "allOf": [
+          {"if": {"properties": {"durum": {"const": "kapandı"}}},
+           "then": {"properties": {"duzeltme_pr": {"minItems": 1}, "regresyon_testi": {"minItems": 1},
+                                   "yeniden_dogrulama": {"properties": {"sonuc": {"const": "geçti"}}, "required": ["sonuc", "tarih", "kanit"]},
+                                   "editor_onayi": {"type": "object"}, "kapanis_tarihi": {"type": "string"}}}},
+          {"if": {"properties": {"durum": {"const": "doğrulama bekliyor"}}},
+           "then": {"properties": {"duzeltme_pr": {"minItems": 1}}}}
+        ]
+      }
+    }
+  }
+}
