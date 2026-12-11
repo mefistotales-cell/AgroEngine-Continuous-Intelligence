@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261211T103509Z",
+  "exported_at": "20261211T133756Z",
   "code_version": "38418895af6fe052d5a098f1eb31ee7b2b65d306",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3100,
+    "mem_available_mb": 3027,
     "disk_free_gb": 70.1,
-    "load1": 0.08
+    "load1": 0.21
   },
   "latest_run": {
-    "ts": "20261211T101834Z",
+    "ts": "20261211T132105Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1122
+    "news_items": 1147
   },
   "recent_statuses": [
     "ok",
@@ -19,48 +19,44 @@
     "ok"
   ],
   "github_schedule": {
-    "status": "gecikme",
-    "stale": [
-      "Server sync",
-      "Health check"
-    ],
+    "status": "ok",
+    "stale": [],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-11T09:53:11Z",
-        "age_h": 2.8,
+        "last": "2026-12-11T13:32:39Z",
+        "age_h": 0.2,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-11T08:49:41Z",
-        "age_h": 3.9,
+        "last": "2026-12-11T13:28:48Z",
+        "age_h": 0.2,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-11T09:54:11Z",
-        "age_h": 2.8,
+        "last": "2026-12-11T13:33:41Z",
+        "age_h": 0.2,
         "limit_h": 2
       }
     },
-    "checked_at": "20261211T124205Z",
-    "kicked": [
-      "Health check"
-    ]
+    "checked_at": "20261211T134245Z"
   },
   "search_engines": {
     "duckduckgo": {
-      "sorgu": 2,
-      "sorgu_yaniti": 2,
-      "sonuc": 20,
-      "cevapsiz": 0,
-      "nedenler": {}
+      "sorgu": 13,
+      "sorgu_yaniti": 10,
+      "sonuc": 95,
+      "cevapsiz": 3,
+      "nedenler": {
+        "CAPTCHA": 3
+      }
     },
     "google cse": {
-      "sorgu": 2,
-      "sorgu_yaniti": 2,
-      "sonuc": 40,
+      "sorgu": 13,
+      "sorgu_yaniti": 13,
+      "sonuc": 260,
       "cevapsiz": 0,
       "nedenler": {}
     }
   },
-  "synced_at": "20261211T132505Z"
+  "synced_at": "20261211T144209Z"
 }
