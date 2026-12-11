@@ -79,3 +79,54 @@ def test_verify_accepts_old_manifest_without_databases(tmp_path):
     data.pop("databases")
     (tmp_path / "manifest.json").write_text(json.dumps(data))
     assert bv.verify(tmp_path) == {"intake_versions": 2}
+
+
+def _keyed(path):
+    duckdb = pytest.importorskip("duckdb")
+    con = duckdb.connect(str(path))
+    con.execute("CREATE TABLE intake_versions (id INT PRIMARY KEY, ad VARCHAR, deger DOUBLE)")
+    con.execute("INSERT INTO intake_versions VALUES (1, 'a', 1.5), (2, 'b', NULL), (3, 'c', 2.0)")
+    con.close()
+
+
+def test_profile_types_keys_fingerprint_roundtrip(tmp_path):
+    _keyed(tmp_path / "research.duckdb")
+    m = bv.manifest(tmp_path)
+    p = m["profiles"]["research.duckdb"]["intake_versions"]
+    assert p["rows"] == 3 and p["columns"] == [["id", "INTEGER"], ["ad", "VARCHAR"], ["deger", "DOUBLE"]]
+    assert p["keys"] == [{"type": "PRIMARY KEY", "columns": ["id"], "duplicates": 0}]
+    # geri yükleme: dosya kopyası birebir aynı profili verir
+    restore = tmp_path / "restore"
+    restore.mkdir()
+    for f in ("research.duckdb", "manifest.json"):
+        (restore / f).write_bytes((tmp_path / f).read_bytes())
+    assert bv.verify(restore) == {"intake_versions": 3}
+
+
+def test_same_count_different_content_or_type_fails(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    _keyed(tmp_path / "research.duckdb")
+    bv.manifest(tmp_path)
+    data = json.loads((tmp_path / "manifest.json").read_text())
+    data["files"].pop("research.duckdb")  # dosya özeti değil, sorgu karşılaştırması sınanıyor
+    (tmp_path / "manifest.json").write_text(json.dumps(data))
+    con = duckdb.connect(str(tmp_path / "research.duckdb"))
+    con.execute("UPDATE intake_versions SET deger = 9.0 WHERE id = 2")  # satır sayısı aynı, içerik farklı
+    con.close()
+    with pytest.raises(SystemExit, match="içerik parmak izi farklı"):
+        bv.verify(tmp_path)
+    con = duckdb.connect(str(tmp_path / "research.duckdb"))
+    con.execute("UPDATE intake_versions SET deger = NULL WHERE id = 2")
+    con.execute("ALTER TABLE intake_versions ALTER deger TYPE VARCHAR")
+    con.close()
+    with pytest.raises(SystemExit, match="sütun ya da veri tipi farklı"):
+        bv.verify(tmp_path)
+
+
+def test_compare_profiles_reports_duplicates_and_missing_table():
+    e = {"t": {"rows": 2, "columns": [["k", "INTEGER"]], "fingerprint": "1",
+               "keys": [{"type": "UNIQUE", "columns": ["k"], "duplicates": 0}]}}
+    g = {"t": dict(e["t"], keys=[{"type": "UNIQUE", "columns": ["k"], "duplicates": 1}])}
+    out = bv.compare_profiles("x.duckdb", e, g)
+    assert "x.duckdb/t: anahtar farklı" in out and any("1 mükerrer" in p for p in out)
+    assert bv.compare_profiles("x.duckdb", e, {}) == ["x.duckdb/t: tablo yok"]
