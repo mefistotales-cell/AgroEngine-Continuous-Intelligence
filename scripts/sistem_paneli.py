@@ -161,7 +161,9 @@ def panel(arsiv, gh, simdi):
     if led:
         s = led[0]["summary"]
         p["kaynak_erisimi"] = {"deger": {"kayitli": s.get("sources_registered"), "calisan": s.get("sources_ok"),
-                                         "basarisiz": s.get("sources_failed"), "bozuk_ornek": (s.get("degraded_sources") or [])[:10]},
+                                         "basarisiz": s.get("sources_failed"), "bozuk_ornek": (s.get("degraded_sources") or [])[:10],
+                                         # Neden sınıfları: eski kayıtlarda yoktur, o durumda "kayıtlı değil" yazılır.
+                                         "neden": s.get("failure_kinds") or "kayıtlı değil (bu sürümden önceki çalışma)"},
                                "kaynak": f"run_ledger {led[0]['run_id']}"}
     else:
         p["kaynak_erisimi"] = yok("run_ledger okunamadı")
