@@ -17,6 +17,10 @@ from pathlib import Path
 API = "https://fenixservices.fao.org/faostat/api/v1/en/data/QCL"
 # API erişilemezse FAOSTAT toplu indirme dosyası (aynı veri, CSV).
 BULK = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+# K-014: aynı ham QCL ZIP'i aylık "FAOSTAT toplu" iş akışı `veri-faostat` Release ekine koyar. API düşünce önce o okunur;
+# FAO toplu sunucusuna ancak o da okunamazsa gidilir (aynı dosya iki yoldan indirilmesin).
+RELEASE_BULK = ("https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/"
+                "Production_Crops_Livestock_E_All_Data_.Normalized.zip")
 BULK_LIMIT = 400_000_000
 # Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri + büyük üreticiler.
 AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
@@ -158,8 +162,8 @@ def bulk_rows(path, years):
                 yield row
 
 
-def fetch_bulk(years, opener=urllib.request.urlopen):
-    req = urllib.request.Request(BULK, headers={"User-Agent": "AgroEngineResearch"})
+def fetch_bulk(years, opener=urllib.request.urlopen, source=BULK):
+    req = urllib.request.Request(source, headers={"User-Agent": "AgroEngineResearch"})
     with tempfile.NamedTemporaryFile(suffix=".zip") as tmp:
         with opener(req, timeout=300) as r:
             size = 0
@@ -172,13 +176,17 @@ def fetch_bulk(years, opener=urllib.request.urlopen):
         return {"data": list(bulk_rows(tmp.name, years))}
 
 
+def fetch_release(years, opener=urllib.request.urlopen):
+    return fetch_bulk(years, opener, source=RELEASE_BULK)
+
+
 def run(output, years, opener=urllib.request.urlopen):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     attempts = []
     observations, status, method = [], "unavailable", None
     production = []
-    for name, getter in (("api", fetch), ("bulk", fetch_bulk)):
+    for name, getter in (("api", fetch), ("release", fetch_release), ("bulk", fetch_bulk)):
         try:
             payload = getter(years, opener)
             observations = parse(payload, years)
