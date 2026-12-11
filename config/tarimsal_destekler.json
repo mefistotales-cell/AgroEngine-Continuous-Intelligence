@@ -1,0 +1,631 @@
+{
+ "note": "Bitkisel üretim destekleri: 8859 sayılı Cumhurbaşkanı Kararı (2025-2027) ve değişiklikleri. Değerler Resmî Gazete PDF'lerinden (taranmış sayfa görüntüleri) okundu; tutar = destek katsayısı × o yılın destek katsayı değeri (TL/da). Havza, kayıt ve sertifika koşulları kararın kendisindedir; bu dosya yalnız katsayı ve değerleri taşır. Gelir kalemidir, maliyet değildir.",
+ "checked": "2026-12-11",
+ "publish_enabled": false,
+ "kaynaklar": [
+  {
+   "id": "rg-8859",
+   "karar_sayisi": 8859,
+   "baslik": "2025-2027 Yıllarında Yapılacak Bitkisel Üretime Yönelik Desteklemeler ile Diğer Bazı Tarımsal Desteklemelere İlişkin Karar",
+   "resmi_gazete": "2024-08-29",
+   "sayi": 32647,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2024/08/20240829-1.pdf",
+   "bayt": 1436150,
+   "sha256": "89df0b6222edb4eddf3d5f588a4007061458adec8d518e3fbdb86b46ae5ba85f",
+   "okuma": "Karar metni taranmış görüntü; sayfa 2-4 (Tablo 1-7) görsel olarak okundu."
+  },
+  {
+   "id": "rg-10394",
+   "karar_sayisi": 10394,
+   "baslik": "8859 sayılı Kararda Değişiklik Yapılmasına Dair Karar",
+   "resmi_gazete": "2025-09-14",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/09/20250914-6.pdf",
+   "bayt": 2457388,
+   "sha256": "cc2598be4128db1d84cef20232b107f19fcd86ae430fda07933ab47b711940d9",
+   "okuma": "Taranmış; sayfa 2-3 (2026 Tablo 1, 2, 5; Tablo 4 1. sıra 0,5→0,56) görsel olarak okundu."
+  },
+  {
+   "id": "rg-11781",
+   "karar_sayisi": 11781,
+   "baslik": "8859 sayılı Kararda Değişiklik Yapılmasına Dair Karar",
+   "resmi_gazete": "2026-09-08",
+   "sayi": 33364,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/09/20260908-7.pdf",
+   "bayt": 1271907,
+   "sha256": "732048cbed664faabc15ad20a6a86427af7881acde24a88adf81007b79479e80",
+   "okuma": "Taranmış; sayfa 2 (2026 değeri 310→367, 2027 değeri 442, 2027 Tablo 4 ve 5) görsel olarak okundu. Madde 1 (a) ve (ç) 1/1/2026'dan geçerli (OCR, sayfa 3)."
+  }
+ ],
+ "katsayi_degeri": [
+  {
+   "yil": 2025,
+   "tl_da": 244,
+   "kaynak": "rg-8859",
+   "alinti": "2025 üretim yılı için destek katsayı değeri dekara 244 TL'dir."
+  },
+  {
+   "yil": 2026,
+   "tl_da": 310,
+   "kaynak": "rg-10394",
+   "alinti": "2026 üretim yılı için destek katsayı değeri dekara 310 TL olarak belirlenmiştir.",
+   "yerine_gecen": "rg-11781"
+  },
+  {
+   "yil": 2026,
+   "tl_da": 367,
+   "kaynak": "rg-11781",
+   "alinti": "“310 TL olarak” ibaresi “367 TL olarak, 2027 üretim yılı için destek katsayı değeri dekara 442 TL olarak” şeklinde değiştirilmiştir."
+  },
+  {
+   "yil": 2027,
+   "tl_da": 442,
+   "kaynak": "rg-11781",
+   "alinti": "2027 üretim yılı için destek katsayı değeri dekara 442 TL olarak"
+  }
+ ],
+ "tablolar": [
+  {
+   "destek": "temel",
+   "yillar": [
+    2025
+   ],
+   "kaynak": "rg-8859",
+   "tablo": "Tablo 1",
+   "satirlar": [
+    {
+     "kategori": "1. Kategori",
+     "katsayi": 1.0,
+     "urunler": [
+      "Aspir",
+      "Mercimek",
+      "Mısır (dane)",
+      "Nohut",
+      "Patates",
+      "Soğan (kuru)",
+      "Birinci grup yem bitkileri",
+      "Diğer ürünler"
+     ]
+    },
+    {
+     "kategori": "2. Kategori",
+     "katsayi": 1.3,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Çavdar",
+      "Tritikale",
+      "Yulaf",
+      "İkinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "3. Kategori",
+     "katsayi": 1.5,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Fındık",
+      "Kolza (kanola)",
+      "Fasulye (kuru)",
+      "Soya",
+      "Çay"
+     ]
+    },
+    {
+     "kategori": "4. Kategori",
+     "katsayi": 2.25,
+     "urunler": [
+      "Çeltik",
+      "Pamuk (kütlü)"
+     ]
+    },
+    {
+     "kategori": "Nadas",
+     "katsayi": 0.3,
+     "urunler": [
+      "Nadas"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "temel",
+   "yillar": [
+    2026,
+    2027
+   ],
+   "kaynak": "rg-10394",
+   "tablo": "Tablo 1",
+   "satirlar": [
+    {
+     "kategori": "1. Kategori",
+     "katsayi": 1.0,
+     "urunler": [
+      "Aspir",
+      "Mercimek",
+      "Nohut",
+      "Patates",
+      "Soğan (kuru)",
+      "Birinci grup yem bitkileri",
+      "Diğer ürünler"
+     ]
+    },
+    {
+     "kategori": "2. Kategori",
+     "katsayi": 1.3,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Mısır (dane)",
+      "İkinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "3. Kategori",
+     "katsayi": 1.5,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Fındık",
+      "Kolza (kanola)",
+      "Fasulye (kuru)",
+      "Soya",
+      "Çay"
+     ]
+    },
+    {
+     "kategori": "4. Kategori",
+     "katsayi": 2.25,
+     "urunler": [
+      "Çeltik",
+      "Pamuk (kütlü)"
+     ]
+    },
+    {
+     "kategori": "Nadas",
+     "katsayi": 0.3,
+     "urunler": [
+      "Nadas"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "planli_uretim",
+   "yillar": [
+    2025
+   ],
+   "kaynak": "rg-8859",
+   "tablo": "Tablo 2",
+   "satirlar": [
+    {
+     "kategori": "1. Kategori",
+     "katsayi": 1.0,
+     "urunler": [
+      "Aspir",
+      "Mercimek",
+      "Mısır (dane)",
+      "Nohut",
+      "Patates",
+      "Soğan (kuru)",
+      "Birinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "2. Kategori",
+     "katsayi": 1.3,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "İkinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "3. Kategori",
+     "katsayi": 1.5,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Kolza (kanola)",
+      "Fasulye (kuru)",
+      "Soya"
+     ]
+    },
+    {
+     "kategori": "4. Kategori",
+     "katsayi": 2.25,
+     "urunler": [
+      "Pamuk (kütlü)"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "planli_uretim",
+   "yillar": [
+    2026,
+    2027
+   ],
+   "kaynak": "rg-10394",
+   "tablo": "Tablo 2",
+   "satirlar": [
+    {
+     "kategori": "1. Kategori",
+     "katsayi": 1.0,
+     "urunler": [
+      "Aspir",
+      "Mercimek",
+      "Nohut",
+      "Patates",
+      "Soğan (kuru)",
+      "Birinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "2. Kategori",
+     "katsayi": 1.3,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Mısır (dane)",
+      "İkinci grup yem bitkileri"
+     ]
+    },
+    {
+     "kategori": "3. Kategori",
+     "katsayi": 1.5,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Kolza (kanola)",
+      "Fasulye (kuru)",
+      "Soya"
+     ]
+    },
+    {
+     "kategori": "4. Kategori",
+     "katsayi": 2.25,
+     "urunler": [
+      "Pamuk (kütlü)"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "yeralti_su_kisiti",
+   "yillar": [
+    2025,
+    2026,
+    2027
+   ],
+   "kaynak": "rg-8859",
+   "tablo": "Tablo 3",
+   "satirlar": [
+    {
+     "kategori": "1. Kategori",
+     "katsayi": 0.8,
+     "urunler": [
+      "Aspir",
+      "Fiğ",
+      "Mercimek",
+      "Nohut",
+      "Yem bezelyesi"
+     ]
+    },
+    {
+     "kategori": "2. Kategori",
+     "katsayi": 1.4,
+     "urunler": [
+      "Arpa",
+      "Buğday"
+     ]
+    },
+    {
+     "kategori": "3. Kategori",
+     "katsayi": 1.2,
+     "urunler": [
+      "Ayçiçeği (yağlık)"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "sertifikali_tohum",
+   "yillar": [
+    2025
+   ],
+   "kaynak": "rg-8859",
+   "tablo": "Tablo 4",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.5,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Çavdar",
+      "Çeltik",
+      "Fasulye (kuru)",
+      "Tritikale",
+      "Yulaf"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 0.2,
+     "urunler": [
+      "Aspir",
+      "Kolza (kanola)",
+      "Susam"
+     ]
+    },
+    {
+     "kategori": "3",
+     "katsayi": 0.6,
+     "urunler": [
+      "Korunga",
+      "Soya",
+      "Yer fıstığı",
+      "Yonca"
+     ]
+    },
+    {
+     "kategori": "4",
+     "katsayi": 0.4,
+     "urunler": [
+      "Fiğ",
+      "Mercimek",
+      "Nohut",
+      "Yem bezelyesi"
+     ]
+    },
+    {
+     "kategori": "5",
+     "katsayi": 2.2,
+     "urunler": [
+      "Patates"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "sertifikali_tohum",
+   "yillar": [
+    2026
+   ],
+   "kaynak": "rg-10394",
+   "tablo": "Tablo 4 (8859; 1. sıra 0,5 → 0,56)",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.56,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Çavdar",
+      "Çeltik",
+      "Fasulye (kuru)",
+      "Tritikale",
+      "Yulaf"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 0.2,
+     "urunler": [
+      "Aspir",
+      "Kolza (kanola)",
+      "Susam"
+     ]
+    },
+    {
+     "kategori": "3",
+     "katsayi": 0.6,
+     "urunler": [
+      "Korunga",
+      "Soya",
+      "Yer fıstığı",
+      "Yonca"
+     ]
+    },
+    {
+     "kategori": "4",
+     "katsayi": 0.4,
+     "urunler": [
+      "Fiğ",
+      "Mercimek",
+      "Nohut",
+      "Yem bezelyesi"
+     ]
+    },
+    {
+     "kategori": "5",
+     "katsayi": 2.2,
+     "urunler": [
+      "Patates"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "sertifikali_tohum",
+   "yillar": [
+    2027
+   ],
+   "kaynak": "rg-11781",
+   "tablo": "Tablo 4",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.2,
+     "urunler": [
+      "Aspir",
+      "Kolza (kanola)",
+      "Susam"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 0.5,
+     "urunler": [
+      "Fiğ"
+     ]
+    },
+    {
+     "kategori": "3",
+     "katsayi": 0.56,
+     "urunler": [
+      "Arpa",
+      "Buğday",
+      "Çavdar",
+      "Tritikale",
+      "Yulaf"
+     ]
+    },
+    {
+     "kategori": "4",
+     "katsayi": 0.6,
+     "urunler": [
+      "Korunga"
+     ]
+    },
+    {
+     "kategori": "5",
+     "katsayi": 0.8,
+     "urunler": [
+      "Mercimek"
+     ]
+    },
+    {
+     "kategori": "6",
+     "katsayi": 1.0,
+     "urunler": [
+      "Nohut",
+      "Soya",
+      "Yer fıstığı",
+      "Yem bezelyesi",
+      "Yonca"
+     ]
+    },
+    {
+     "kategori": "7",
+     "katsayi": 1.5,
+     "urunler": [
+      "Çeltik",
+      "Fasulye (kuru)"
+     ]
+    },
+    {
+     "kategori": "8",
+     "katsayi": 2.2,
+     "urunler": [
+      "Patates"
+     ]
+    }
+   ]
+  },
+  {
+   "destek": "yerli_sertifikali_tohum",
+   "yillar": [
+    2025
+   ],
+   "kaynak": "rg-8859",
+   "tablo": "Tablo 5",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.6,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Mısır (dane)",
+      "Pamuk (kütlü)"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 1.0,
+     "urunler": [
+      "Patates"
+     ],
+     "not": "Tablo 4'teki katsayıya ilave"
+    }
+   ]
+  },
+  {
+   "destek": "yerli_sertifikali_tohum",
+   "yillar": [
+    2026
+   ],
+   "kaynak": "rg-10394",
+   "tablo": "Tablo 5",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.6,
+     "urunler": [
+      "Ayçiçeği (yağlık)",
+      "Mısır (dane)"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 1.0,
+     "urunler": [
+      "Patates"
+     ],
+     "not": "Tablo 4'teki katsayıya ilave"
+    },
+    {
+     "kategori": "3",
+     "katsayi": 0.6,
+     "urunler": [
+      "Soya"
+     ],
+     "not": "Tablo 4'teki katsayıya ilave"
+    }
+   ]
+  },
+  {
+   "destek": "yerli_sertifikali_tohum",
+   "yillar": [
+    2027
+   ],
+   "kaynak": "rg-11781",
+   "tablo": "Tablo 5",
+   "satirlar": [
+    {
+     "kategori": "1",
+     "katsayi": 0.6,
+     "urunler": [
+      "Ayçiçeği (yağlık)"
+     ]
+    },
+    {
+     "kategori": "2",
+     "katsayi": 1.0,
+     "urunler": [
+      "Mısır (dane)"
+     ]
+    },
+    {
+     "kategori": "3",
+     "katsayi": 2.0,
+     "urunler": [
+      "Patates"
+     ],
+     "not": "Tablo 4'teki katsayıya ilave"
+    },
+    {
+     "kategori": "4",
+     "katsayi": 1.0,
+     "urunler": [
+      "Soya"
+     ],
+     "not": "Tablo 4'teki katsayıya ilave"
+    }
+   ]
+  }
+ ],
+ "notlar": [
+  "Planlı üretim: süt havzası illerinde (Amasya, Bingöl, Bitlis, Çorum, Elazığ, Erzincan, Erzurum, Muş, Tokat, Tunceli) yem bitkilerine katsayının %50'si kadar ilave (rg-8859 m.2/6-c).",
+  "Planlı üretim: mercimek ve nohuta Tablo 2 katsayısının %100'ü kadar ilave (rg-11781 m.1-b); yürürlük tarihi bu dosyada okunmadı, hesaba katılmadı.",
+  "2026 Tablo 1 (rg-10394): çavdar, tritikale ve yulaf 2. kategoriden çıkarıldı; c bendinde birinci grup yem bitkilerine 'yulaf, çavdar ve tritikale' yazıldı.",
+  "Fidan, organik tarım, iyi tarım ve biyolojik mücadele destekleri (Tablo 6-9) bu dosyaya alınmadı."
+ ]
+}
