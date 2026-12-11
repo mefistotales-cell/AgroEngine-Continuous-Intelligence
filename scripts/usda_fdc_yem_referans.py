@@ -1,7 +1,7 @@
 """USDA FoodData Central SR Legacy'den yem hammaddesi referans değerleri (CC0 1.0, yeniden yayına açık).
 
-Girdi: resmî `FoodData_Central_sr_legacy_food_csv_2018-04.zip` (SHA-256 sabit, `docs/HAM_VERI_HAZINESI.md`
-envanteriyle aynı). Özet tutmazsa hiçbir şey yazılmaz. Yalnız aşağıdaki `YEMLER` listesindeki ürünler ve `BESINLER`
+Girdi: resmî `FoodData_Central_sr_legacy_food_csv_2018-04.zip` (6 074 592 bayt; SHA-256 aşağıda sabit, 11 Aralık 2026'da
+https://fdc.nal.usda.gov/fdc-datasets/ adresinden indirilip ölçüldü, `unzip -t` geçti). Özet tutmazsa hiçbir şey yazılmaz. Yalnız aşağıdaki `YEMLER` listesindeki ürünler ve `BESINLER`
 listesindeki parametreler okunur; başka hiçbir satır depoya girmez.
 
 Dönüşümler yalnız tanımsaldır:
