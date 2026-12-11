@@ -396,6 +396,90 @@ def verify(facts, prov=None, tol=None):
     return out
 
 
+# Çelişki neden sınıfları (K-011, 11 Aralık 2026). Kural tabanlıdır; değer değiştirmez, hiçbir değeri doğru saymaz.
+NEDEN_DONEM = "dönem kayması olası"
+NEDEN_TURETILMIS = "türetilmiş (alan ya da üretim farkından)"
+NEDEN_YONTEM = "yöntem farkı: bağımsız tahmin, sistematik yön"
+NEDEN_DERLEYICI = "derleyici farkı (aynı köken)"
+NEDEN_ACIKLANAMADI = "açıklanamadı"
+NEDENLER = (NEDEN_DONEM, NEDEN_TURETILMIS, NEDEN_YONTEM, NEDEN_DERLEYICI, NEDEN_ACIKLANAMADI)
+SISTEMATIK_ORAN = 0.8  # aynı ölçü-ürün-tahmin kurumunda çelişkili yılların en az bu kadarı aynı yönde
+SISTEMATIK_EN_AZ = 5   # ve en az bu kadar yıl
+
+
+def neden_sinifla(results, facts, prov=None, tol=None):
+    """Çelişkili kayıtlara neden sınıfı yazar (`neden`, `neden_kanit`). Sıra: dönem kayması, türetilmiş verim,
+    sistematik yöntem farkı, açıklanamadı. Aynı kökenli yayıncılar (ör. FAO–TÜİK) arasındaki çelişki derleyici farkıdır.
+
+    Tahmin kurumu, toleransı yapılandırmada ayrı yazılan yayıncıdır (USDA). Dönem kayması: tahmin kurumunun P yılı
+    değeri diğer kökenin P-1 ya da P+1 değeriyle tolerans içinde uyuşuyor, P ile uyuşmuyor. Türetilmiş: verim
+    çelişkisi, aynı ürün ve yılda alan ya da üretim çelişkisi varken. Sistematik: aynı ölçü ve üründe tahmin kurumunun
+    değeri yılların en az %80'inde aynı yönde (en az 5 yıl). Değerler değişmez; sınıf açıklamadır, düzeltme değildir."""
+    prov = prov or provenance()
+    tol = tol or tolerances()
+    estimators = set(tol.get("publishers") or {})
+    seri = {}
+    for fact in facts:
+        key, v, pub = fact[:3]
+        primary = fact[4] if len(fact) > 4 else None
+        base = (key[0], key[1], key[2], key[3], key[5], key[6] if len(key) > 6 else "")
+        seri.setdefault(base, {}).setdefault(key[4], []).append((v, pub, origin(pub, key[3], primary, prov)))
+    cel = [r for r in results if r["status"] == "çelişkili"]
+    parca = {}
+    for r in cel:
+        k = r["key"].split("|")
+        r["_k"] = (k[0], k[1], k[2], k[3], k[4], k[5], k[6] if len(k) > 6 else "")
+        parca.setdefault((r["subject"], r["region"], r["period"]), set()).add(r["metric"])
+
+    def ayir(base, period):
+        rows = seri.get(base, {}).get(period, [])
+        est = [v for v, p, _ in rows if p in estimators]
+        est_o = {o for v, p, o in rows if p in estimators}
+        ref = [v for v, p, o in rows if p not in estimators and o not in est_o]
+        return est, ref
+
+    yon = {}
+    for r in cel:
+        k = r["_k"]
+        base = (k[0], k[1], k[2], k[3], k[5], k[6])
+        est, ref = ayir(base, k[4])
+        if est and ref:
+            r["_oran"] = float(statistics.median(est)) / float(statistics.median(ref))
+            yon.setdefault((k[1], k[2], k[3]), []).append(r["_oran"] > 1)
+    for r in cel:
+        k = r["_k"]
+        base = (k[0], k[1], k[2], k[3], k[5], k[6])
+        oran = r.pop("_oran", None)
+        r.pop("_k")
+        if oran is None:
+            r["neden"] = NEDEN_DERLEYICI if len(set(r.get("origins") or [])) < 2 else NEDEN_ACIKLANAMADI
+            r["neden_kanit"] = "tahmin kurumu yok; yayıncılar: " + ", ".join(r.get("publishers") or [])
+            continue
+        est, _ = ayir(base, k[4])
+        pair_tol = max((tolerance_for({p}, k[2], tol) for p in estimators), default=Decimal(str(tol["default"])))
+        komsu = []
+        try:
+            for d in (-1, 1):
+                _, ref2 = ayir(base, str(int(k[4]) + d))
+                if ref2 and _agree(statistics.median(est), statistics.median(ref2), pair_tol):
+                    komsu.append(str(int(k[4]) + d))
+        except ValueError:
+            pass
+        diger = parca.get((r["subject"], r["region"], r["period"]), set()) & {"crop_area", "crop_production"}
+        yonler = yon.get((k[1], k[2], k[3]), [])
+        cogun = max(yonler.count(True), yonler.count(False)) / len(yonler) if yonler else 0
+        if komsu:
+            r["neden"], r["neden_kanit"] = NEDEN_DONEM, f"tahmin kurumu değeri diğer kökenin {', '.join(komsu)} değeriyle tolerans içinde"
+        elif r["metric"] == "crop_yield" and diger:
+            r["neden"], r["neden_kanit"] = NEDEN_TURETILMIS, "aynı yılda çelişkili: " + ", ".join(sorted(diger))
+        elif len(yonler) >= SISTEMATIK_EN_AZ and cogun >= SISTEMATIK_ORAN:
+            r["neden"] = NEDEN_YONTEM
+            r["neden_kanit"] = (f"tahmin/diğer oranı {oran:.3f}; {len(yonler)} çelişkili yılın %{cogun * 100:.0f}'i aynı yönde")
+        else:
+            r["neden"], r["neden_kanit"] = NEDEN_ACIKLANAMADI, f"tahmin/diğer oranı {oran:.3f}; sistematik yön yok"
+    return results
+
+
 def incomparable_areas(facts, prov=None):
     """USDA hasat alanı var, aynı ürün/yıl/bölgede yalnız ekilen alan var, hasat alanı serisi yok.
 
@@ -434,11 +518,11 @@ def run(archive):
     import duckdb
     with duckdb.connect(str(archive)) as db:
         db.execute(DDL)
-        for col in ("evidence_kind VARCHAR", "origins JSON", "tolerance_pct DOUBLE", "notes JSON"):
+        for col in ("evidence_kind VARCHAR", "origins JSON", "tolerance_pct DOUBLE", "notes JSON", "neden VARCHAR", "neden_kanit VARCHAR"):
             db.execute("ALTER TABLE cross_verifications ADD COLUMN IF NOT EXISTS " + col)
         before = dict(db.execute("SELECT status, count(*) FROM cross_verifications GROUP BY status").fetchall())
         facts = collect(db)
-        results = verify(facts) + incomparable_areas(facts)
+        results = neden_sinifla(verify(facts), facts) + incomparable_areas(facts)
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         db.execute("BEGIN")
         try:
@@ -452,19 +536,21 @@ def run(archive):
                 if r.get("notes"):
                     detail += " " + " ".join(r["notes"])
                 db.execute("INSERT OR REPLACE INTO cross_verifications (key, domain, metric, subject, region, period, unit, value, "
-                           "status, publishers, sources, spread_pct, method, checked_at, evidence_kind, origins, tolerance_pct, notes) "
-                           "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                           "status, publishers, sources, spread_pct, method, checked_at, evidence_kind, origins, tolerance_pct, notes, neden, neden_kanit) "
+                           "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                            [r["key"], r["domain"], r["metric"], r["subject"], r["region"], r["period"], r["unit"], r["value"],
                             r["status"], json.dumps(r["publishers"]), json.dumps(r["sources"]), r["spread_pct"],
                             METHOD + detail, now, r.get("evidence_kind"), json.dumps(r["origins"], ensure_ascii=False),
-                            r["tolerance_pct"], json.dumps(r["notes"], ensure_ascii=False)])
+                            r["tolerance_pct"], json.dumps(r["notes"], ensure_ascii=False), r.get("neden"), r.get("neden_kanit")])
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
             raise
         summary = {s: db.execute("SELECT count(*) FROM cross_verifications WHERE status = ?", [s]).fetchone()[0]
                    for s in ("doğrulandı", TRANSFER, "çelişkili", INCOMPARABLE)}
-    print("CROSS_VERIFY " + json.dumps({"this_run": len(results), **summary, "önceki": before}, ensure_ascii=False))
+        nedenler = dict(db.execute("SELECT neden, count(*) FROM cross_verifications WHERE status = 'çelişkili' GROUP BY 1").fetchall())
+    print("CROSS_VERIFY " + json.dumps({"this_run": len(results), **summary, "çelişki_nedenleri": nedenler, "önceki": before},
+                                       ensure_ascii=False))
     return summary
 
 

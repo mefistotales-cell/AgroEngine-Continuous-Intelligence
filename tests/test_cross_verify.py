@@ -305,3 +305,40 @@ def test_usda_yield_groups_only_with_harvested_area_yield():
     assert len(out) == 1 and out[0]["status"] == "doğrulandı" and set(out[0]["publishers"]) == {"fao.org", "usda.gov"}
     assert cv.yield_basis("FAOSTAT QCL verim (üretim / hasat alanı); element=5412") == cv.HARVEST
     assert cv.yield_basis("TEPGE buğday piyasa raporu: üretim / alan (pazarlama yılı)") == ""
+
+
+USDA = "https://apps.fas.usda.gov/psdonline/x"
+TUIK = "https://data.tuik.gov.tr/x"
+
+
+def _neden(facts):
+    return {(r["metric"], r["period"]): r for r in cv.neden_sinifla(cv.verify(facts), facts) if r["status"] == "çelişkili"}
+
+
+def test_neden_sistematik_yontem_farki_ve_turetilmis_verim():
+    facts = []
+    for y in range(2010, 2016):  # USDA alanı her yıl %20 düşük: sistematik; verim çelişkisi alan farkından türetilmiş
+        facts += [fact(str(1000 + 50 * y), TUIK, unit="ha", period=str(y), metric="crop_area"),
+                  fact(str((1000 + 50 * y) * 0.8), USDA, unit="ha", period=str(y), metric="crop_area"),
+                  fact("3000", TUIK, period=str(y)), fact("3600", USDA, period=str(y))]
+    out = _neden(facts)
+    assert {r["neden"] for (m, _), r in out.items() if m == "crop_area"} == {cv.NEDEN_YONTEM}
+    assert {r["neden"] for (m, _), r in out.items() if m == "crop_yield"} == {cv.NEDEN_TURETILMIS}
+    assert "aynı yönde" in out[("crop_area", "2012")]["neden_kanit"]
+
+
+def test_neden_donem_kaymasi_ve_aciklanamadi():
+    facts = [fact("3000", TUIK, period="2020"), fact("3400", TUIK, period="2021"), fact("3410", USDA, period="2020"),
+             fact("3000", TUIK, period="2022"), fact("2500", USDA, period="2022")]
+    out = _neden(facts)
+    assert out[("crop_yield", "2020")]["neden"] == cv.NEDEN_DONEM and "2021" in out[("crop_yield", "2020")]["neden_kanit"]
+    assert out[("crop_yield", "2022")]["neden"] == cv.NEDEN_ACIKLANAMADI  # tek yıl: sistematik sayılmaz
+
+
+def test_neden_ayni_koken_derleyici_farki_ve_degerler_degismez():
+    facts = [fact("1414000", "https://www.fao.org/a", unit="t", metric="crop_production", subject="tea", period="2024"),
+             fact("1450034", TUIK, unit="t", metric="crop_production", subject="tea", period="2024")]
+    once = cv.verify(facts)
+    out = cv.neden_sinifla(cv.verify(facts), facts)
+    assert out[0]["neden"] == cv.NEDEN_DERLEYICI and out[0]["status"] == "çelişkili" and out[0]["value"] is None
+    assert [{k: v for k, v in r.items() if not k.startswith("neden")} for r in out] == once
