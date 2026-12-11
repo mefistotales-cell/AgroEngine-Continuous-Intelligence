@@ -297,6 +297,20 @@
    "sha256": "a3def2f5a637ac0c7c93831eba4654edcb15d15ff4cedf7fda82cecb0a910989",
    "teslim": "editör elle indirdi (11 Aralık 2026); DSİ robots.txt otomatik erişime kapalı. İlk gönderilen kopya eksikti (3.555.328 bayt, PDF sonu yok), kullanılmadı.",
    "maliyet_tablosu": false
+  },
+  {
+   "id": "dsi-tarife-derleme-2017-2026",
+   "dosya": "DSI_Su_Kullanim_Hizmet_Bedeli_Tarifeleri_2017_2026_Rapor.pdf",
+   "yayinci": "belirtilmemiş (kurum yok; tarayıcıdan PDF, 11 Aralık 2026 16:30 UTC)",
+   "tur": "ikincil derleme (haber ve özet sitelerinden)",
+   "url": null,
+   "url_dogrulandi": false,
+   "bayt": 533671,
+   "sayfa": 9,
+   "sha256": "811152cee787d56546260c9b8ef0428119415d1cdced43faf7ddee23336dcf74",
+   "teslim": "editör yükledi (11 Aralık 2026); editör değerlerin doğru olduğunu belirtti. Kaynak listesi: Lexpera, AA, Milliyet, Sabah, Tarım Pusulası, resmigazeteozeti.com. Resmî Gazete karar metinleri bu oturumdan okunamadı (resmigazete.gov.tr zaman aşımı).",
+   "maliyet_tablosu": false,
+   "not": "Raporun TÜFE'den arındırılmış reel seri ve yorumları aktarılmadı; yalnız karar künyesi ve alt-üst sınırlar. Bu sınırlar tesis ve ürüne göre değişen tarifenin uçlarıdır, bir ürünün dekar maliyeti değildir."
   }
  ],
  "fiyatlar": [
@@ -529,6 +543,172 @@
    "destek": "sertifikali_tohum",
    "yil": 2027,
    "tl_da": 663.0
+  }
+ ],
+ "dsi_tarife_aktarimlari": [
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 2,
+   "yil": 2017,
+   "karar": "2017/10437 (Bakanlar Kurulu)",
+   "resmi_gazete_tarihi": "2017-07-30",
+   "resmi_gazete_sayi": "30139",
+   "alan_tl_da": null,
+   "hacim_tl_1000m3": null,
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 2,
+   "yil": 2018,
+   "karar": null,
+   "resmi_gazete_tarihi": "2018-10-24",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    16,
+    246
+   ],
+   "hacim_tl_1000m3": [
+    26,
+    89
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 2,
+   "yil": 2019,
+   "karar": "1411",
+   "resmi_gazete_tarihi": "2019-08-10",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    17,
+    328
+   ],
+   "hacim_tl_1000m3": [
+    26,
+    136
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2020,
+   "karar": null,
+   "resmi_gazete_tarihi": "2020-05-13",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    19,
+    428
+   ],
+   "hacim_tl_1000m3": [
+    26,
+    136
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2021,
+   "karar": "3781",
+   "resmi_gazete_tarihi": "2021-04-06",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    17,
+    495
+   ],
+   "hacim_tl_1000m3": [
+    20,
+    150
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2022,
+   "karar": null,
+   "resmi_gazete_tarihi": "2022-05-13",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    17,
+    495
+   ],
+   "hacim_tl_1000m3": [
+    25,
+    184
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2023,
+   "karar": null,
+   "resmi_gazete_tarihi": "2023-03-16",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    25,
+    743
+   ],
+   "hacim_tl_1000m3": [
+    25,
+    276
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2024,
+   "karar": "8698",
+   "resmi_gazete_tarihi": "2024-07-02",
+   "resmi_gazete_sayi": null,
+   "alan_tl_da": [
+    43,
+    1858
+   ],
+   "hacim_tl_1000m3": [
+    43,
+    690
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2025,
+   "karar": "10055",
+   "resmi_gazete_tarihi": "2025-07-10",
+   "resmi_gazete_sayi": "32952",
+   "alan_tl_da": [
+    81,
+    2732
+   ],
+   "hacim_tl_1000m3": [
+    129,
+    1015
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+  },
+  {
+   "belge": "dsi-tarife-derleme-2017-2026",
+   "pdf_sayfa": 3,
+   "yil": 2026,
+   "karar": "11673",
+   "resmi_gazete_tarihi": "2026-08-28",
+   "resmi_gazete_sayi": "33354",
+   "alan_tl_da": [
+    149,
+    3428
+   ],
+   "hacim_tl_1000m3": [
+    200,
+    1104
+   ],
+   "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
   }
  ]
 }
