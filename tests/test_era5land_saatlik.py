@@ -17,7 +17,7 @@ def test_manifest_release_eki_ve_ozetleri():
     assert m["lisans"] == "CC BY 4.0" and "10.24381/cds.e2161bac" in m["atif"]
     assert m["depolama"]["etiket"] == "veri-era5-land-saatlik" and "{ek}" in m["depolama"]["url_sablonu"]
     ekler = [k["ek"] for k in m["dosyalar"]]
-    assert len(ekler) == len(set(ekler)) == m["kapsam"]["dosya"] == 36
+    assert len(ekler) == len(set(ekler)) == m["kapsam"]["dosya"] == 132
     assert sum(k["bayt"] for k in m["dosyalar"]) == m["kapsam"]["bayt"]
     for k in m["dosyalar"]:
         assert len(k["sha256"]) == 64 and int(k["sha256"], 16) >= 0
