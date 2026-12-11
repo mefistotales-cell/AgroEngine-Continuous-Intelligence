@@ -88,3 +88,17 @@ def test_missing_inputs_say_not_measured_and_network_errors_are_isolated(tmp_pat
     for k in ("motorlar", "son_hafiza_yazma", "kaynak_erisimi", "kaynak_kullanimi", "son_yedek", "github_actions"):
         assert g[k]["deger"] == "ölçülmedi" and g[k]["neden"], k
     assert pn["yayin"] is False
+
+
+def test_panel_warns_open_p0_p1_defects(tmp_path):
+    """V4 §19: açık P0/P1 kusur varken panel uyarır; kapalı ve P2 kayıtlar sayılmaz."""
+    from app import kusur_kaydi as kk
+    k = _arsiv(tmp_path / "a")
+    kayitlar = kk.load()["kusurlar"]
+    with duckdb.connect(str(k / "research.duckdb")) as db:
+        kk.esitle(db, {"sources_registered": 3, "sources_ok": 3}, kayitlar, datetime(2026, 12, 11))
+    a = sp.arsiv_oku(k, SIMDI)
+    p1 = sum(x["oncelik"] == "P1" and x["durum"] != "kapandı" for x in kayitlar)
+    assert a["db"]["kusur_acik"] == {"editör:P1": p1}
+    u = sp.panel(a, None, SIMDI)["gostergeler"]["uyarilar"]["deger"]
+    assert any(x.startswith("Açık P0/P1 kusur") and f"editör:P1 {p1}" in x for x in u)

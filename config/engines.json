@@ -438,6 +438,27 @@
       "fallback": "—"
     },
     {
+      "name": "kusur_kaydi",
+      "role": "Kusur ve doğrulama hazinesi (V4 §18): editör kaydı + otomatik adaylar, ekleme-yalnız geçmiş",
+      "kind": "klasik",
+      "runs_on": [
+        "github",
+        "server"
+      ],
+      "status": "aktif",
+      "inputs": [
+        "config/kusurlar.json",
+        "run_ledger özeti"
+      ],
+      "outputs": [
+        "defect_log"
+      ],
+      "depends_on": [
+        "run_ledger"
+      ],
+      "fallback": "Hata özete yazılır; çalışma özeti düşmez"
+    },
+    {
       "name": "server_sync",
       "role": "Sunucu paketini hazineye birleştirme",
       "kind": "klasik",

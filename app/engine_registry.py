@@ -11,7 +11,7 @@ from pathlib import Path
 
 REGISTRY = Path(__file__).resolve().parents[1] / "config/engines.json"
 TABLES = ("intake_versions", "intake_sightings", "knowledge_entries", "indicator_observations", "indicator_verifications",
-          "analysis_queue", "model_usage", "review_queue_listings", "run_ledger", "server_runs", "turkey_candidates", "cost_observations")
+          "analysis_queue", "model_usage", "review_queue_listings", "run_ledger", "server_runs", "turkey_candidates", "cost_observations", "defect_log")
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 
 
