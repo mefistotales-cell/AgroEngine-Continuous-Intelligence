@@ -2,7 +2,7 @@
 
 | Modül | Katkı |
 |---|---|
-| research_network / source_intake / sitemap_intake | Dünya ve Türkiye kaynaklarını bulma, tarihli aday toplama |
+| research_network / source_intake / sitemap_intake | Dünya ve Türkiye kaynaklarını bulma, tarihli aday toplama. `source_intake` onaylı alan adlarına robots eş adını da ekler (`robots_gate.hosts_with_aliases`; data.tuik → veriportali.tuik). Önceden TÜİK robots.txt isteği gönderilmeden 'Unapproved publisher URL' ile reddediliyordu (K-001, 11 Aralık 2026 gece) |
 | category_map | Konu ve site kategorisi eşleştirmesi. Haber kategorisi isabet sayısıyla seçilir (eşitlikte kural sırası; yaptırım haberi ceza/soruşturma ile sorunlar–mevzuat eşitliğinde mevzuata gider). Türkiye haberinde kural tutmazsa kategori önerilmez (`suggested_category=None`, `category_editor_choice`; kuyrukta "Editör seçsin", piyasa/ticaret haberinde gerekçe konu adı); "araştırma" yalnız araştırma sözcükleriyle verilir (9 Aralık 2026). Dünyadan davranışı aynı; inceleme zorunlu, yayın kapalı. `site_memory.inspect` ve `seo_preview` None kategoriyi kabul eder. İnce ayar (9 Aralık 2026): ceza, karar, liste, yasak yalnız dar eklerle (`NARROW`; kararlı, cezaevi, yasaklanacak eşleşmez); önceki sözcük dışlaması (`EXCLUDE_BEFORE`: fiyat listesi, Tarım Kredi kurum adı, sigorta primi); 'alarm' yalnız Türkiye haberinde (`TURKEY_ONLY`); aynı kökten terimler tek isabet (ceza + para cezası). |
 | site_memory / research_memory | Önceki yazılar, mükerrer kontrolü ve araştırma hafızası |
 | content_intake / corroboration | İçerik erişimi ve olası bağımsız kanıt arama; doğrulama iddiası değil. V10 B: `<article>`/`<main>` etiketi olmayan sayfalarda Trafilatura yedeği; hangi yolun kullanıldığı kayıtta (`extractor`) |

@@ -98,6 +98,8 @@ def parse_feed(raw,source,day):
 def read_source(source,day):
     home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
     hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
+    from app import robots_gate
+    hosts=set(robots_gate.hosts_with_aliases(hosts))  # robots_gate eş ada gider (data.tuik → veriportali.tuik); K-001
     feed=source.get("feed_url") or KNOWN.get(source["name"])
     if feed:hosts.add(urllib.parse.urlsplit(feed).hostname)
     try:
