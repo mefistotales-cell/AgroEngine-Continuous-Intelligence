@@ -129,3 +129,47 @@ Tablolar tek tek kopyalanınca dizinler oluşmadığı için bu yer ölçümde g
 **Bilinen sınır.** Bağımsız yedek (`backup.yml`) yalnız `research.duckdb`'yi paketliyor; MEDAS tablosu artık yedeğe girmiyor. Asıl kaynak depodaki `datasets/official/medas_il.csv.gz`'dir (SHA-256 manifestli) ve her an yeniden kurulabilir. Önceki 8 yedek tabloyu içeriyor. `tuik.duckdb`'nin yedeğe eklenmesi dondurma (14 Aralık 2026 13.50 TSİ) sonrasına bekleyen `backup.yml` değişikliğidir.
 
 **Sıradaki büyüme.** `livestock_*` (~28 MB) hâlâ hazinede. `tuik.duckdb` 63,7 MB olduğu için oraya sığmaz. Kalıcı çözüm Parquet geçişidir (yukarıda).
+
+## Yedek bütünlük profili ve gerçek geri yükleme sınaması (11 Aralık 2026)
+
+`scripts/backup_verify.py` artık yalnız satır saymıyor. Manifestin `profiles` alanında her veritabanının her tablosu için şunlar tutulur:
+- sütun adı ve veri tipi;
+- birincil ve benzersiz anahtarlar ile her birindeki mükerrer sayısı;
+- satır sayısı;
+- içerik parmak izi: satır özetlerinin XOR'u (`bit_xor(hash(satır))`). Satır sırasından bağımsızdır.
+
+Geri yüklenen kopya bunlarla birebir karşılaştırılır. Tip, anahtar ya da parmak izi farkı hatadır. Kaynakta mükerrer anahtar varsa manifest adımı durur; yedek "doğrulanmış" sayılmaz. Eski manifestlerde bu alan yok; onlarda yalnız sayım denetlenir.
+
+**Gerçek arşivle sınama.** data dalı `e60dbeb` (11 Aralık 03.46 UTC, #288 sonrası ilk server-sync). İş akışının adımları bu ortamda aynen uygulandı; iş akışı değişmedi.
+
+| Adım | Sonuç |
+|---|---|
+| Dosyalar | research 50,6 MB, tuik 63,5 MB, consistency 37,5 MB, gaps-registry |
+| Manifest | 32 tablo, 1.155.516 satır, 32 anahtar, mükerrer 0 |
+| Paket | tar.gz → AES-256 (gpg, geçici parola), 28,3 MB; gzip şifreli paketi okuyamıyor |
+| Geri yükleme | sha256 tuttu, çözüldü, açıldı, `verify`: sorun yok |
+| Ters sınama | geri yüklenen `regional_statistics` içinde tek hücre değiştirildi → "içerik parmak izi farklı" |
+| Kaynak tüketimi | manifest 0,8 s, tepe bellek 205 MB; verify 0,8 s, 209 MB |
+
+Veritabanı başına: research 25 tablo, 116.953 satır; tuik 3 tablo, 712.210 satır (`regional_statistics` 533.668); consistency 4 tablo, 326.353 satır.
+
+**Sınır.** Bu sınama bu çalışma ortamında yapıldı; Release'e yükleme yapılmadı. Üretimdeki haftalık yedek hâlâ yalnız `research.duckdb` ve `gaps-registry.json` dosyalarını paketliyor. `tuik.duckdb` ve `consistency.duckdb` için gereken `backup.yml` satırları `docs/PILOT_SUREKLILIK_DOGRULAMA.md` içinde yazılı. Dondurma sonrasında (14 Aralık 2026 13.50 TSİ) uygulanacak. O zamana kadar üç dosyalı yedek **üretimde yok**.
+
+## #288 üretim doğrulaması (11 Aralık 2026)
+
+Taşımanın üretim sonucu deneme değerleriyle karşılaştırıldı. Öncesi: data dalı `766b27e`, 00.47 UTC, taşınmamış. Sonrası: `e60dbeb`, 03.46 UTC, ilk server-sync.
+
+| Ölçüm | Deneme (#288) | Üretim | Kaynak |
+|---|---|---|---|
+| research.duckdb | 82,6 → 47,5 MB | 82,1 → 50,6 MB | data dalı `archive/` |
+| tuik.duckdb | 35,1 → 63,7 MB | 35,1 → 63,5 MB | data dalı `archive/` |
+| `regional_statistics` | 533.668 | 533.668 (tuik), research'te yok | sayım |
+| `consistency.load` | 533.668 | 533.668; önce/sonra özeti aynı | okuyucu çıktısı |
+| `cross_verify.collect` | — | 6.743; önce/sonra aynı (yalnız sıra farklı) | okuyucu çıktısı |
+| `kayit.summarize` | aynı | aynı (yalnız liste sırası farklı) | okuyucu çıktısı |
+| `cause_groups` serisi | aynı | 533.668; aynı | okuyucu çıktısı |
+| `target_progress` il sayısı | aynı | 81; aynı | okuyucu çıktısı |
+| `consistency run` eşleşme | 305.119 | 305.119 (kopya üzerinde; 22 s, tepe 1,36 GB) | `CONSISTENCY` satırı |
+| Mükerrer anahtar | — | 0 (32 tablo) | `backup_verify` profili |
+
+Okuyucu sırası farkının nedeni şu: tablo artık kardeş dosyadan geçici görünümle okunuyor. İçerik aynı. Research'teki 3 MB'lık fark (47,5'e karşı 50,6 MB), denemeden sonra gelen kayıtlardır.
