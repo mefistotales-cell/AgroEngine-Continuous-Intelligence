@@ -452,11 +452,24 @@ def motor_teknoloji(es, data=DATA):
     kel = _anahtar_kelimeler(es)
     proj = [p for p in json.loads(yol.read_text(encoding="utf-8"))
             if any(k in json.dumps(p, ensure_ascii=False).lower() for k in kel)]
-    return {"bulgu": {"projeler": [{"ad": p.get("name"), "bolge": p.get("region"), "basari_olcutu": p.get("success")}
-                                   for p in proj]},
-            "eksik": [] if proj else [("teknoloji", None, "Türkiye", "eşleşen pilot/proje tasarımı yok")],
-            "kaynaklar": [_kaynak("AgTech pilot tasarımları", yol, tur="tasarim_gerceklesmemis")],
-            "uyari": ["Pilot tasarımları gerçekleşmiş saha denemesi değildir."]}
+    bulgu = {"projeler": [{"ad": p.get("name"), "bolge": p.get("region"), "basari_olcutu": p.get("success")} for p in proj]}
+    kaynaklar = [_kaynak("AgTech pilot tasarımları", yol, tur="tasarim_gerceklesmemis")]
+    uyari = ["Pilot tasarımları gerçekleşmiş saha denemesi değildir."]
+    cordis = data / "agtech" / "cordis" / "cordis_tarim_projeleri.csv.gz"
+    if cordis.exists():
+        desen = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in sorted(kel, key=len, reverse=True)) + r")\b", re.I)
+        eslesen = [r for r in _csv(cordis) if desen.search(r["title"] or "")]
+        tr = [r for r in eslesen if r["turkiye_ortakli"] == "1"]
+        bulgu["cordis"] = {"baslikta_eslesen": len(eslesen), "turkiye_ortakli": len(tr),
+                           "turkiye_ortakli_projeler": [{"id": r["id"], "kisaltma": r["acronym"], "baslik": r["title"],
+                                                         "program": r["frameworkProgramme"], "baslangic": r["startDate"],
+                                                         "bitis": r["endDate"]} for r in tr[:10]]}
+        kaynaklar.append(_kaynak("CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)", cordis,
+                                 url="https://cordis.europa.eu/", tur="proje_kaydi", donem="2014-2027", lisans="CC BY 4.0"))
+        uyari.append("CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz "
+                     "başlıklar (ör. arkeoloji) eşleşebilir.")
+    return {"bulgu": bulgu, "eksik": [] if proj else [("teknoloji", None, "Türkiye", "eşleşen pilot/proje tasarımı yok")],
+            "kaynaklar": kaynaklar, "uyari": uyari}
 
 
 def motor_hayvancilik(es, data=DATA):

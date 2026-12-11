@@ -151,3 +151,12 @@ def test_new_datasets_feed_existing_engines_era5land_soilgrids_250m_and_support(
     assert mo["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None  # destek maliyet toplamına girmez
     md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
     assert "## Destek (ayrı gelir kalemi" in md and "ERA5-Land, tarım alanı ağırlıklı" in md and "## Toprak" in md
+
+
+def test_technology_engine_reads_cordis_title_matches_and_turkish_partners():
+    r = ay.motor_teknoloji({"urunler": ["citrus"], "iller": []})
+    c = r["bulgu"]["cordis"]
+    assert c["baslikta_eslesen"] >= c["turkiye_ortakli"] >= 1
+    assert all(p["id"] and p["baslik"] for p in c["turkiye_ortakli_projeler"])
+    assert any("CORDIS" in k["ad"] and k["lisans"] == "CC BY 4.0" for k in r["kaynaklar"])
+    assert any("kanıt değildir" in u for u in r["uyari"])
