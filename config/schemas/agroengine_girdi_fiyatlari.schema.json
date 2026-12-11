@@ -180,6 +180,11 @@
             "type": "string",
             "minLength": 1,
             "description": "Yazılıysa bu fiyat yalnız o ürün için kullanılır (ürün adı ya da anahtarı)."
+          },
+          "superseded_by": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Aynı istatistiğin daha ayrıntılı kaynaktaki kaydının kimliği. Kayıt silinmez; hesapta aday olmaz, sonuçta 'superseded' altında görünür."
           }
         }
       }
