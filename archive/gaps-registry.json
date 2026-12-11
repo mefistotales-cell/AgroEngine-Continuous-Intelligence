@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -133,7 +133,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.2135/cropsci2016.05.0343",
@@ -178,25 +178,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://ajanda.ibu.edu.tr/uluslararasi-misir-ve-bugday-gelistirme-merkezi-cimmyt-hindistan-heyeti-universitemizi-ziyaret-etti/",
-          "domain": "ajanda.ibu.edu.tr",
-          "title": "Uluslararası Mısır ve Buğday Geliştirme Merkezi (CIMMYT) - Hindistan ...",
+          "url": "https://acikerisim.comu.edu.tr/bitstreams/85aae8ad-d77f-4394-a3a8-39388b92d5bf/download",
+          "domain": "acikerisim.comu.edu.tr",
+          "title": "çanakkale onsekġz mart ünġversġtesġ",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://arastirma.tarimorman.gov.tr/tarlabitkileri/Sayfalar/Detay.aspx?TermId=44b2ed5a-917d-46dd-a1c1-5fea50069eb3&UrlSuffix=552%2FCimmyt-Ortaklik-Belirleme-Ve-Guclendirme-Bolgesel-Calistayi",
+          "url": "https://arastirma.tarimorman.gov.tr/tarlabitkileri/BelgelerArsiv/Belgeler/dergi/2016_cilt25_ozelsayi1.pdf",
           "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Cimmyt Ortaklik Beli̇rleme Ve Güçlendi̇rme Bölgesel Çaliştayi",
+          "title": "tarla bitkileri merkez araştırma enstitüsü dergisi",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://casseed.com.tr/urunler/pajdas/",
-          "domain": "casseed.com.tr",
-          "title": "PAJDAŞ — Hibrit mısır tohumu | CasSeed",
+          "url": "https://dergipark.org.tr/tr/pub/turkjans/article/556598",
+          "domain": "dergipark.org.tr",
+          "title": "Kendilenmiş Mısır Hatlarının Kuraklık Stresine Tolerans Düzeylerinin ...",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -240,7 +240,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -285,25 +285,91 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "https://tekspa.com.tr/",
+          "domain": "tekspa.com.tr",
+          "title": "Tekspa",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
+        },
+        {
+          "url": "https://www.europages.com.tr/%C5%9Firketler/m%C4%B1s%C4%B1r-tekstil-firmalar%C4%B1.html",
+          "domain": "europages.com.tr",
+          "title": "mısır-tekstil-firmaları | B2B şirketleri ve tedarikçileri - europages",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
+        },
+        {
           "url": "https://www.mfa.gov.tr/turkiye-misir_siyasi-iliskileri-.tr.mfa",
           "domain": "mfa.gov.tr",
           "title": "Türkiye - Mısır Siyasi İlişkileri / T.C. Dışişleri Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "11a7ab1aa02f9d87",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soybean bulls run on firm demand — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap",
+        "https://www.feedstuffs.com/grain-market-news/afternoon-market-recap"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com",
+        "feedstuffs.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap",
+      "development_title": "Soybean bulls run on firm demand",
+      "development_region": "ABD",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Soybean bulls run on firm demand",
+        "Soybean bulls run on firm demand"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://www.pastela.com.tr/hobi-alanlari/",
-          "domain": "pastela.com.tr",
-          "title": "Hobi Alanları - Pastela Kumaş",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://www.sozcu.com.tr/turk-tekstil-devi-uretimini-misir-a-kaydirdi-4-bin-olan-calisan-sayisi-bine-dustu-p386018",
-          "domain": "sozcu.com.tr",
-          "title": "Türk tekstil devi üretimini Mısır'a kaydırdı: 4 bin olan çalışan sayısı ...",
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -346,7 +412,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.1108/jadee-06-2017-0065",
@@ -395,21 +461,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "PATATES ÜRÜN RAPORU 2025 - Tarım ve Orman Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://dergipark.org.tr/en/pub/mjss/article/506626",
+          "url": "https://dergipark.org.tr/tr/pub/jeh/article/1686408",
           "domain": "dergipark.org.tr",
-          "title": "Patates Üreticiliği Yapan Çiftçilerin Üretim Maliyetlerine İlişkin ...",
+          "title": "Farklı Olgunlaşma Sürelerine Sahip Patates Çeşitlerinin Büyüme ...",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
           "url": "https://www.atakey.com.tr/",
           "domain": "atakey.com.tr",
           "title": "Atakey - Kendi Çiftçimiz Kendi Tohumumuz",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -452,7 +518,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -471,25 +537,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://lgseeds.com.tr/urunler",
-          "domain": "lgseeds.com.tr",
-          "title": "Ürünler | Limagrain Türkiye",
+          "url": "https://dortmevsimtarim.tr/kws-5581-misir/",
+          "domain": "dortmevsimtarim.tr",
+          "title": "KWS 5581 Initio F1 Mısır Tohumu 50.000 Adet - Dört Mevsim Tarım",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
           "url": "https://siyezevi.com.tr/blog/hibrit-tohum-yerli-tohum-ve-gdolu-tohum-nedir",
           "domain": "siyezevi.com.tr",
           "title": "Hibrit Tohum, Yerli Tohum ve GDO'lu Tohum Nedir? - Siyez Evi",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
           "url": "https://www.masseeds.com.tr/birimler/tohum-uretimi/",
           "domain": "masseeds.com.tr",
           "title": "Tohum Üretimi - MAS Seeds Türkiye",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -535,7 +601,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.1051/ocl/2016044",
@@ -580,25 +646,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2024%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/Soya%20%C3%9Cr%C3%BCn%20Raporu%202024-407%20TEPGE.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "SOYA ÜRÜN RAPORU 2024",
+          "url": "https://ihracat.com.tr/misira-ihracat-yaparken-dikkat-edilecek-kurallar/",
+          "domain": "ihracat.com.tr",
+          "title": "Mısır'a İhracat Yaparken Dikkat Edilecek Kurallar",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/207270",
-          "domain": "dergipark.org.tr",
-          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "url": "https://ticaret.gov.tr/data/5f0d69cc13b8769ff05749b4/MISIR%20%C3%BClke%20profili%202026.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "Mısır ülke profili - Ticaret Bakanlığı",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://soy.com.tr/",
-          "domain": "soy.com.tr",
-          "title": "Professional Handmade Kitchen Utensils | Soy Türkiye",
+          "url": "https://www.aa.com.tr/tr/dunya/misir-turkiye-ile-ticaret-hacmi-2025te-6-8-milyar-dolara-yukseldi/4129655",
+          "domain": "aa.com.tr",
+          "title": "Mısır: Türkiye ile ticaret hacmi 2025'te 6,8 milyar dolara yükseldi",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -639,7 +705,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.55885/jprsp.v4i3.446",
@@ -658,25 +724,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "https://dergipark.org.tr/tr/download/article-file/568053",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Tarımsal Desteklerin Mısır Tarımına Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
+        },
+        {
+          "url": "https://mopas.com.tr/turkiye-tarim-kredi-koop-misir-1000-gr/p/822535",
+          "domain": "mopas.com.tr",
+          "title": "Türkiye Tarım Kredi Koop. Mısır 1000 gr - Bakliyat, Makarna - Mopaş",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
+        },
+        {
           "url": "https://tarimkredi.org.tr/",
           "domain": "tarimkredi.org.tr",
           "title": "Tarım Kredi",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://www.garantibbva.com.tr/isim-icin/esnaf-ve-kobilere-ozel/tarima-destek",
-          "domain": "garantibbva.com.tr",
-          "title": "Tarım Sektörüne Destek | Çiftçi ve Hayvancılık Kredisi - Garanti BBVA",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://www.tarkimbk.com.tr/tr/program/misir",
-          "domain": "tarkimbk.com.tr",
-          "title": "Mısır - Tarkim Bitki Koruma Sanayi ve Ticaret A.Ş.",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -720,7 +786,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -752,25 +818,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2025%20%C3%9Cr%C3%BCn%20Raporu/Patates%20%C3%9Cr%C3%BCn%20Raporu%202025-415%20TEPGE.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "PATATES ÜRÜN RAPORU 2025 - Tarım ve Orman Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
           "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
           "domain": "hektas.com.tr",
           "title": "Türkiye'de Patates Hangi Bölgede Yetişir? - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
+        },
+        {
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-patates-uretim-haritasi-patates-nerelerde-yetisir-il-il-en-cok-patates-yetistirilen-bolgeler-6309230",
+          "domain": "milliyet.com.tr",
+          "title": "Patates Nerelerde Yetişir? İl İl En Çok Patates Yetiştirilen Bölgeler",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -855,6 +921,115 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "3c3c4d37321fce87",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Finding the right approach for robotic tomato harvesting — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.compag.2025.109895",
+        "https://doi.org/10.25165/j.ijabe.20171004.3204",
+        "https://doi.org/10.7210/jrsj.36.693",
+        "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "hortidaily.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/",
+      "development_title": "Finding the right approach for robotic tomato harvesting",
+      "development_region": "Dünya",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Finding the right approach for robotic tomato harvesting"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "scientific_evidence": [
+        {
+          "doi": "10.7210/jrsj.36.693",
+          "url": "https://doi.org/10.7210/jrsj.36.693",
+          "title": "A Research of Construction Method for Autonomous Tomato Harvesting Robot focusing on Harvesting Device and Visual Recognition",
+          "year": 2018,
+          "venue": "Journal of the Robotics Society of Japan",
+          "cited_by": 16,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jrsj/36/10/36_36_693/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2910612977"
+        },
+        {
+          "doi": "10.1016/j.compag.2025.109895",
+          "url": "https://doi.org/10.1016/j.compag.2025.109895",
+          "title": "Semantic segmentation-based observation pose estimation method for tomato harvesting robots",
+          "year": 2025,
+          "venue": "Computers and Electronics in Agriculture",
+          "cited_by": 32,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.2139/ssrn.4979083",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406545117"
+        },
+        {
+          "doi": "10.25165/j.ijabe.20171004.3204",
+          "url": "https://doi.org/10.25165/j.ijabe.20171004.3204",
+          "title": "Development of a tomato harvesting robot used in greenhouse",
+          "year": 2017,
+          "venue": "International Journal of Agricultural and Biological Engineering",
+          "cited_by": 145,
+          "term_overlap": 2,
+          "open_access": "https://ijabe.org/index.php/ijabe/article/download/3204/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4250439049"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/2327320",
+          "domain": "dergipark.org.tr",
+          "title": "Tarım Makinaları Bilimi Dergisi - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://digitalreport.com.tr/dogtooth-technologies-turkiyeye-ticari-cilek-hasat-robotunu-getirdi-187133/",
+          "domain": "digitalreport.com.tr",
+          "title": "Dogtooth Technologies, Türkiye'ye ticari çilek hasat robotunu getirdi ...",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://fertima.com.tr/urunler/hasat-toplama-sistemi/",
+          "domain": "fertima.com.tr",
+          "title": "Hasat Toplama Sistemi | Fertima",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "45e41d3a2d7547fb",
@@ -1141,7 +1316,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.59331/njaat.v2i1.2",
@@ -1173,25 +1348,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "url": "https://arastirma.tarimorman.gov.tr/misir",
           "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "title": "Sakarya",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
-          "url": "https://www.cine-tarim.com.tr/dergi/arsiv29/04(58).htm",
-          "domain": "cine-tarim.com.tr",
-          "title": "Ülkemizde mısır",
+          "url": "https://topraktarim.com.tr/urunler/misir",
+          "domain": "topraktarim.com.tr",
+          "title": "Mısır | Toprak Tarım",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
           "url": "https://www.konyaseker.com.tr/tr/icerik/detay/2252/misir-yetistiriciligi",
           "domain": "konyaseker.com.tr",
           "title": "Mısır Yetiştiriciliği - Konya Şeker",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -1465,7 +1640,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -1926,7 +2101,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -1980,6 +2155,103 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4388452776"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "75d5e6889db49bc1",
+      "agrovoc": [
+        "c_12332",
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soja e milho editados por CRISPR avançam em testes de campo — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize",
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/pbi.12603",
+        "https://doi.org/10.3389/fpls.2023.1111680",
+        "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html",
+      "development_title": "Soja e milho editados por CRISPR avançam em testes de campo",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Soja e milho editados por CRISPR avançam em testes de campo"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://nanogen.com.tr/Urun_77_M%C4%B1s%C4%B1rda-Gen-Duzenleme-Mahsulleri-%C4%B0yilestirmek-icin-CRISPR-Kullan%C4%B1m%C4%B1----",
+          "domain": "nanogen.com.tr",
+          "title": "Mısırda Gen Düzenleme: Mahsulleri İyileştirmek için CRISPR Kullanımı",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        },
+        {
+          "url": "https://uskudar.edu.tr/haber/uskudar-universitesinin-crispr-destekli-pamuk-projesi-dikkat-cekiyor/91048",
+          "domain": "uskudar.edu.tr",
+          "title": "Üsküdar Üniversitesinin CRISPR destekli pamuk projesi dikkat çekiyor…",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/tedaviler/crispr-tedavisi/",
+          "domain": "acibadem.com.tr",
+          "title": "CRISPR Tedavisi Nedir? Nasıl Uygulanır? - Acıbadem",
+          "turkish_domain": true,
+          "last_seen": "20261209T051744Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/pbi.12603",
+          "url": "https://doi.org/10.1111/pbi.12603",
+          "title": "ARGOS 8 variants generated by CRISPR ‐Cas9 improve maize grain yield under field drought stress conditions",
+          "year": 2016,
+          "venue": "Plant Biotechnology Journal",
+          "cited_by": 1230,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.12603",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2488393959"
+        },
+        {
+          "doi": "10.3389/fpls.2023.1111680",
+          "url": "https://doi.org/10.3389/fpls.2023.1111680",
+          "title": "Development of new mutant alleles and markers for KTI1 and KTI3 via CRISPR/Cas9-mediated mutagenesis to reduce trypsin inhibitor content and activity in soybean seeds",
+          "year": 2023,
+          "venue": "Frontiers in Plant Science",
+          "cited_by": 38,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1111680/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4377940505"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -2132,7 +2404,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11248-023-00345-x",
@@ -2294,7 +2566,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.1186/s12870-023-04058-5",
@@ -2385,7 +2657,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.14218/jcth.2017.00019",
@@ -2408,21 +2680,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261207T164241Z"
+          "last_seen": "20261210T171944Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
-          "domain": "aa.com.tr",
-          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
+          "url": "https://www.bantb.org.tr/dosyalar/soyatarimibandirma.pdf",
+          "domain": "bantb.org.tr",
+          "title": "marmara bölgesinde soya tarımı",
           "turkish_domain": true,
-          "last_seen": "20261207T164241Z"
+          "last_seen": "20261210T171944Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261207T164241Z"
+          "last_seen": "20261210T171944Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -2529,6 +2801,72 @@
           "title": "Domates tarımında devrim - | Doğruhaber",
           "turkish_domain": true,
           "last_seen": "20261208T012024Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "a9611375304eaaec",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "La production de pommes de terre chute de 20 % en 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
+        "https://www.terre-net.fr/pommes-de-terre/article/907230/la-production-de-pommes-de-terre-chute-de-20-en-2026"
+      ],
+      "evidence_publishers": [
+        "agri-mutuel.com",
+        "terre-net.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
+      "development_title": "La production de pommes de terre chute de 20 % en 2026",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "La production de pommes de terre chute de 20 % en 2026",
+        "La production de pommes de terre chute de 20 % en 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
+        },
+        {
+          "url": "https://avesis.atauni.edu.tr/advisingtheses/showdocument/1de4ee72-d2b7-493b-9497-9459398a2d14",
+          "domain": "avesis.atauni.edu.tr",
+          "title": "Türki̇ye'De Patates Üreti̇mi̇,",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
+          "turkish_domain": true,
+          "last_seen": "20261210T132005Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -2652,7 +2990,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2023.1105079",
@@ -3099,7 +3437,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.33140/jahr.09.01.06",
@@ -3207,6 +3545,87 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W2623859649"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "ebee19ea0314e320",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Why you need to double-check 2027 soybean seed germination — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/csc2.20821",
+        "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination",
+      "development_title": "Why you need to double-check 2027 soybean seed germination",
+      "development_region": "ABD",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Why you need to double-check 2027 soybean seed germination"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/gaptaem/Menu/32/Soya-Cesidimiz",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya Çeşidimiz",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        },
+        {
+          "url": "https://www.agrodaltarim.com.tr/yerli-dogal-soya-fasulyesi-tohumu-50-adet-tohum",
+          "domain": "agrodaltarim.com.tr",
+          "title": "Yerli Doğal Soya Fasulyesi Tohumu 50 Adet Tohum",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        },
+        {
+          "url": "https://www.koctas.com.tr/karahasanoglu-tarim-yerli-soya-fasulyesi-tohumu-100-gr/p/5000548867",
+          "domain": "koctas.com.tr",
+          "title": "Karahasanoğlu Tarım Yerli Soya Fasulyesi Tohumu 100 Gr - Koçtaş",
+          "turkish_domain": true,
+          "last_seen": "20261209T091742Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/csc2.20821",
+          "url": "https://doi.org/10.1002/csc2.20821",
+          "title": "A power analysis for detecting aging of dry‐stored soybean seeds: Germination versus RNA integrity assessments",
+          "year": 2023,
+          "venue": "Crop Science",
+          "cited_by": 16,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.20821",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4286586253"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -3331,6 +3750,48 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "f1638ea756c0c562",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Wasde-Report: USDA setzt Rotstift bei Mais an — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+        "https://www.farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports"
+      ],
+      "evidence_publishers": [
+        "agrarzeitung.de",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+      "development_title": "Wasde-Report: USDA setzt Rotstift bei Mais an",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Wasde-Report: USDA setzt Rotstift bei Mais an",
+        "Corn sinks near 6-month low after USDA slashes exports"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11"
     },
     {
       "id": "fb998a44afad7f0e",
@@ -3651,7 +4112,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "2379bd368076790d",
@@ -3692,7 +4153,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
@@ -3870,7 +4331,72 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
+    },
+    {
+      "id": "3495524ad33dfce7",
+      "agrovoc": [
+        "c_12332",
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "New corn and soybean herbicide on tap for 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize",
+        "soy"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/crop-protection/new-corn-and-soybean-herbicide-on-tap-for-2027"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/crop-protection/new-corn-and-soybean-herbicide-on-tap-for-2027",
+      "development_title": "New corn and soybean herbicide on tap for 2027",
+      "development_region": "ABD",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "New corn and soybean herbicide on tap for 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "35513fa7ed0cbf6d",
@@ -3910,91 +4436,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
-    },
-    {
-      "id": "3c3c4d37321fce87",
-      "agrovoc": [
-        "c_7805"
-      ],
-      "type": "practice_absent",
-      "title": "Finding the right approach for robotic tomato harvesting — Türkiye karşılığı bulunamadı",
-      "topic": "technology",
-      "metric": null,
-      "subjects": [
-        "tomato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.compag.2025.109895",
-        "https://doi.org/10.25165/j.ijabe.20171004.3204",
-        "https://doi.org/10.7210/jrsj.36.693",
-        "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "hortidaily.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.hortidaily.com/article/9899090/finding-the-right-approach-for-robotic-tomato-harvesting/",
-      "development_title": "Finding the right approach for robotic tomato harvesting",
-      "development_region": "Dünya",
-      "development_published": "2026-12-09",
-      "world_titles": [
-        "Finding the right approach for robotic tomato harvesting"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "scientific_evidence": [
-        {
-          "doi": "10.7210/jrsj.36.693",
-          "url": "https://doi.org/10.7210/jrsj.36.693",
-          "title": "A Research of Construction Method for Autonomous Tomato Harvesting Robot focusing on Harvesting Device and Visual Recognition",
-          "year": 2018,
-          "venue": "Journal of the Robotics Society of Japan",
-          "cited_by": 16,
-          "term_overlap": 2,
-          "open_access": "https://www.jstage.jst.go.jp/article/jrsj/36/10/36_36_693/_pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2910612977"
-        },
-        {
-          "doi": "10.1016/j.compag.2025.109895",
-          "url": "https://doi.org/10.1016/j.compag.2025.109895",
-          "title": "Semantic segmentation-based observation pose estimation method for tomato harvesting robots",
-          "year": 2025,
-          "venue": "Computers and Electronics in Agriculture",
-          "cited_by": 32,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.2139/ssrn.4979083",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4406545117"
-        },
-        {
-          "doi": "10.25165/j.ijabe.20171004.3204",
-          "url": "https://doi.org/10.25165/j.ijabe.20171004.3204",
-          "title": "Development of a tomato harvesting robot used in greenhouse",
-          "year": 2017,
-          "venue": "International Journal of Agricultural and Biological Engineering",
-          "cited_by": 145,
-          "term_overlap": 2,
-          "open_access": "https://ijabe.org/index.php/ijabe/article/download/3204/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4250439049"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "44a1b7988b878cc1",
@@ -4248,28 +4689,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirmalab.iuc.edu.tr/arlab/file/iuc_Katalog_Turkce.pdf",
           "domain": "arastirmalab.iuc.edu.tr",
           "title": "ARAŞTIRMA LABORATUVARLARI KATALOĞU",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
-        },
-        {
-          "url": "https://projeofisi.nku.edu.tr/tubitakprojeleri/0/s/3907/24162",
-          "domain": "projeofisi.nku.edu.tr",
-          "title": "Kurum Dışı Projeler Veritabanı | Proje Ofisi Koordinatörlüğü",
-          "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
         },
         {
           "url": "https://sts.yildiz.edu.tr/sites/sts.yildiz.edu.tr/files/2026-11/sempozyum_bidiri_kitapcigi.pdf",
           "domain": "sts.yildiz.edu.tr",
           "title": "sentetik görsellik yapay zekâ sonrası sanat ve tasarım sempozyumu ...",
           "turkish_domain": true,
-          "last_seen": "20261207T212124Z"
+          "last_seen": "20261210T212045Z"
+        },
+        {
+          "url": "https://tim.org.tr/files/downloads/Timreport/TIMReport219.pdf",
+          "domain": "tim.org.tr",
+          "title": "İhracatçı Sektörler - Sürdürülebilirlikte Yarışıyor - TİM",
+          "turkish_domain": true,
+          "last_seen": "20261210T212045Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4350,7 +4791,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-09",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://hektas.com.tr/blog/biber-gubreleme-nasil-olmali",
+          "domain": "hektas.com.tr",
+          "title": "Biber Gübreleme Nasıl Yapılır? Gübreleme Zamanı ve İpuçları | Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://www.gubretas.com.tr/tr/urun/k-smart",
+          "domain": "gubretas.com.tr",
+          "title": "k-smart - Ürünler - GÜBRETAŞ (Gübre Fabrikaları Türk A. Ş.)",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Dokumanlar/domates_hastalik_ve_zararlilari_ile_mucadele.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "PDF GID A VE KONT ROL GENEL MÜDÜR L¥ý¥ DOM - tarimorman.gov.tr",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "67085faaa72f7309",
@@ -4954,30 +5419,27 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
-      "id": "75d5e6889db49bc1",
+      "id": "7a5022b3044d0a3e",
       "agrovoc": [
-        "c_12332",
-        "c_14477"
+        "c_1641"
       ],
       "type": "practice_absent",
-      "title": "Soja e milho editados por CRISPR avançam em testes de campo — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
+      "title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials — Türkiye karşılığı bulunamadı",
+      "topic": "science",
       "metric": null,
       "subjects": [
-        "maize",
-        "soy"
+        "citrus"
       ],
       "evidence": [
-        "https://doi.org/10.1111/pbi.12603",
-        "https://doi.org/10.3389/fpls.2023.1111680",
-        "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html"
+        "https://doi.org/10.3389/fmicb.2025.1703194",
+        "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/"
       ],
       "evidence_publishers": [
-        "agrolink.com.br",
-        "doi.org"
+        "doi.org",
+        "freshplaza.com"
       ],
       "evidence_domains": 2,
       "confidence": "orta",
@@ -4989,66 +5451,64 @@
       "status": "open",
       "requires_editor": true,
       "publishable": false,
-      "development_url": "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html",
-      "development_title": "Soja e milho editados por CRISPR avançam em testes de campo",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-09",
+      "development_url": "https://www.freshplaza.com/article/9901249/virus-reduces-citrus-canker-lesions-by-up-to-60-in-brazilian-trials/",
+      "development_title": "Virus reduces citrus canker lesions by up to 60% in Brazilian trials",
+      "development_region": "Dünya",
+      "development_published": "2026-12-10",
       "world_titles": [
-        "Soja e milho editados por CRISPR avançam em testes de campo"
+        "Virus reduces citrus canker lesions by up to 60% in Brazilian trials"
       ],
       "absence_signal_only": true,
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
       "possible_turkey_counterparts": [
         {
-          "url": "https://nanogen.com.tr/Urun_77_M%C4%B1s%C4%B1rda-Gen-Duzenleme-Mahsulleri-%C4%B0yilestirmek-icin-CRISPR-Kullan%C4%B1m%C4%B1----",
-          "domain": "nanogen.com.tr",
-          "title": "Mısırda Gen Düzenleme: Mahsulleri İyileştirmek için CRISPR Kullanımı",
+          "url": "https://akademik.atauni.edu.tr/yayinlar/279527-turkiyede-portakal-piyasasinin-ekonomik-analizi-ve-pazarlama-marjlari",
+          "domain": "akademik.atauni.edu.tr",
+          "title": "Türkiye'de Portakal Piyasasının Ekonomik Analizi ve Pazarlama Marjları",
           "turkish_domain": true,
-          "last_seen": "20261209T051744Z"
+          "last_seen": "20261210T132005Z"
         },
         {
-          "url": "https://uskudar.edu.tr/haber/uskudar-universitesinin-crispr-destekli-pamuk-projesi-dikkat-cekiyor/91048",
-          "domain": "uskudar.edu.tr",
-          "title": "Üsküdar Üniversitesinin CRISPR destekli pamuk projesi dikkat çekiyor…",
+          "url": "https://arastirma.tarimorman.gov.tr/batem/BelgelerArsiv/Belgeler/Kutuphane/Teknik%20Bilgiler/Portakal%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "DÜNYADA VE TÜRKİYE'DE PORTAKAL YETİŞTİRİCİLİĞİ",
           "turkish_domain": true,
-          "last_seen": "20261209T051744Z"
+          "last_seen": "20261210T132005Z"
         },
         {
-          "url": "https://www.acibadem.com.tr/tedaviler/crispr-tedavisi/",
-          "domain": "acibadem.com.tr",
-          "title": "CRISPR Tedavisi Nedir? Nasıl Uygulanır? - Acıbadem",
+          "url": "https://avesis.comu.edu.tr/yayin/9a43029a-5422-46f1-b6ff-2cd6d4d7afc4/dunyada-ve-turkiyede-portakal-uretimi-ticareti-ve-turkiye-icin-gelecek-donem-ongoruleri",
+          "domain": "avesis.comu.edu.tr",
+          "title": "Dünyada ve Türkiye'de Portakal Üretimi, Ticareti ve ... - AVESİS",
           "turkish_domain": true,
-          "last_seen": "20261209T051744Z"
+          "last_seen": "20261210T132005Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
       "scientific_evidence": [
         {
-          "doi": "10.1111/pbi.12603",
-          "url": "https://doi.org/10.1111/pbi.12603",
-          "title": "ARGOS 8 variants generated by CRISPR ‐Cas9 improve maize grain yield under field drought stress conditions",
-          "year": 2016,
-          "venue": "Plant Biotechnology Journal",
-          "cited_by": 1230,
+          "doi": "10.3389/fmicb.2025.1703194",
+          "url": "https://doi.org/10.3389/fmicb.2025.1703194",
+          "title": "Isolation, identification, and genomic analysis of bacteriophage GJKY-A for the prevention and treatment of citrus canker",
+          "year": 2025,
+          "venue": "Frontiers in Microbiology",
+          "authors": [
+            "Wu, Yang",
+            "Li, Zexia",
+            "Li, Kexin",
+            "Li, Weiwei",
+            "Chang, Mingxue",
+            "Liu, Dingkun",
+            "Hu, Songjia",
+            "He, Li",
+            "Sun, Huimin"
+          ],
+          "cited_by": 1,
           "term_overlap": 2,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.12603",
+          "open_access": "https://public-pages-files-2025.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2025.1703194/pdf",
           "crossref_verified": true,
           "correction_notice": false,
-          "openalex": "https://openalex.org/W2488393959"
-        },
-        {
-          "doi": "10.3389/fpls.2023.1111680",
-          "url": "https://doi.org/10.3389/fpls.2023.1111680",
-          "title": "Development of new mutant alleles and markers for KTI1 and KTI3 via CRISPR/Cas9-mediated mutagenesis to reduce trypsin inhibitor content and activity in soybean seeds",
-          "year": 2023,
-          "venue": "Frontiers in Plant Science",
-          "cited_by": 38,
-          "term_overlap": 2,
-          "open_access": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1111680/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4377940505"
+          "openalex": "https://openalex.org/W4417280877"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -5265,7 +5725,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "94c93ad5e968a188",
@@ -5649,7 +6109,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "beca22ef33038aa3",
@@ -5798,6 +6258,94 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "d93b680560d77f14",
+      "agrovoc": [
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "The cost of lost yield in wheat milling — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/ppj2.70099",
+        "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-news/south-africa/the-cost-of-lost-yield-in-wheat-milling/",
+      "development_title": "The cost of lost yield in wheat milling",
+      "development_region": "Afrika",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "The cost of lost yield in wheat milling"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=46",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Buğday Tarımı (Yazar: Dr. Sami Süzer) - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/2145543",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'deki Buğday Üretimine Kantitatif Bir Yaklaşım",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        },
+        {
+          "url": "https://itb.org.tr/makale/13-bugday-sektor-raporu",
+          "domain": "itb.org.tr",
+          "title": "Buğday Sektör Raporu | İzmir Ticaret Borsası",
+          "turkish_domain": true,
+          "last_seen": "20261210T101428Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/ppj2.70099",
+          "url": "https://doi.org/10.1002/ppj2.70099",
+          "title": "Phenomic prediction of club wheat milling yields",
+          "year": 2026,
+          "venue": "The Plant Phenome Journal",
+          "authors": [
+            "Schmuker, Peter",
+            "Kiszonas, Alecia",
+            "Rynearson, Sheri",
+            "Garland‐Campbell, Kim",
+            "Pumphrey, Michael"
+          ],
+          "cited_by": 1,
+          "term_overlap": 2,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ppj2.70099",
+          "crossref_verified": true,
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W7203771008"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "dccc18e6297b2a41",
       "type": "practice_absent",
       "title": "Getreidemärkte: Taiwan kauft noch mehr US-Weizen — Türkiye karşılığı bulunamadı",
@@ -5894,87 +6442,6 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
-      "id": "ebee19ea0314e320",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Why you need to double-check 2027 soybean seed germination — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1002/csc2.20821",
-        "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/soybean/why-you-need-to-double-check-2027-soybean-seed-germination",
-      "development_title": "Why you need to double-check 2027 soybean seed germination",
-      "development_region": "ABD",
-      "development_published": "2026-12-09",
-      "world_titles": [
-        "Why you need to double-check 2027 soybean seed germination"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/gaptaem/Menu/32/Soya-Cesidimiz",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Soya Çeşidimiz",
-          "turkish_domain": true,
-          "last_seen": "20261209T091742Z"
-        },
-        {
-          "url": "https://www.agrodaltarim.com.tr/yerli-dogal-soya-fasulyesi-tohumu-50-adet-tohum",
-          "domain": "agrodaltarim.com.tr",
-          "title": "Yerli Doğal Soya Fasulyesi Tohumu 50 Adet Tohum",
-          "turkish_domain": true,
-          "last_seen": "20261209T091742Z"
-        },
-        {
-          "url": "https://www.koctas.com.tr/karahasanoglu-tarim-yerli-soya-fasulyesi-tohumu-100-gr/p/5000548867",
-          "domain": "koctas.com.tr",
-          "title": "Karahasanoğlu Tarım Yerli Soya Fasulyesi Tohumu 100 Gr - Koçtaş",
-          "turkish_domain": true,
-          "last_seen": "20261209T091742Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1002/csc2.20821",
-          "url": "https://doi.org/10.1002/csc2.20821",
-          "title": "A power analysis for detecting aging of dry‐stored soybean seeds: Germination versus RNA integrity assessments",
-          "year": 2023,
-          "venue": "Crop Science",
-          "cited_by": 16,
-          "term_overlap": 2,
-          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.20821",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4286586253"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "f12b68b5b314e51c",
       "agrovoc": [
         "c_14477"
@@ -6049,7 +6516,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "fd8cbce79bcf73ac",
@@ -6724,6 +7191,87 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "87d0076a9eee2240",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "L’Europe s’attaque à l’élevage en cage des volailles — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fvets.2024.1442580",
+        "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/"
+      ],
+      "evidence_publishers": [
+        "agri-mutuel.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/",
+      "development_title": "L’Europe s’attaque à l’élevage en cage des volailles",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "L’Europe s’attaque à l’élevage en cage des volailles"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fvets.2024.1442580",
+          "url": "https://doi.org/10.3389/fvets.2024.1442580",
+          "title": "The cage-free egg sector: perspectives of Indian poultry producers",
+          "year": 2024,
+          "venue": "Frontiers in Veterinary Science",
+          "cited_by": 10,
+          "term_overlap": 3,
+          "open_access": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1442580/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4401403849"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/tavukculuk",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Tavukçuluk Araştırma Enstitüsü Müdürlüğü - Tarım ve Orman Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/5507025",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Kaz, Hindi, Ördek ve Beç Tavuğu ... - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        },
+        {
+          "url": "https://www.esk.gov.tr/tr/11077/Tavuk-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Tavuk Irkları - Tavuk - Tavuk - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261209T132052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "97500cc7aeac6992",
       "type": "practice_absent",
       "title": "Tight cattle supplies reshape beef industry outlook — Türkiye karşılığı bulunamadı",
@@ -6919,7 +7467,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "scientific_evidence": [
         {
           "doi": "10.1017/age.2016.4",
@@ -7602,7 +8150,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "42220418ac9fa894",
@@ -8006,7 +8554,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "7562558bff0fa40c",
@@ -8041,63 +8589,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "87d0076a9eee2240",
-      "agrovoc": [
-        "c_6145"
-      ],
-      "type": "practice_absent",
-      "title": "L’Europe s’attaque à l’élevage en cage des volailles — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "poultry"
-      ],
-      "evidence": [
-        "https://doi.org/10.3389/fvets.2024.1442580",
-        "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/"
-      ],
-      "evidence_publishers": [
-        "agri-mutuel.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agri-mutuel.com/elevage-peche/leurope-sattaque-a-lelevage-en-cage-des-volailles/",
-      "development_title": "L’Europe s’attaque à l’élevage en cage des volailles",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-09",
-      "world_titles": [
-        "L’Europe s’attaque à l’élevage en cage des volailles"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "scientific_evidence": [
-        {
-          "doi": "10.3389/fvets.2024.1442580",
-          "url": "https://doi.org/10.3389/fvets.2024.1442580",
-          "title": "The cage-free egg sector: perspectives of Indian poultry producers",
-          "year": 2024,
-          "venue": "Frontiers in Veterinary Science",
-          "cited_by": 10,
-          "term_overlap": 3,
-          "open_access": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1442580/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4401403849"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8e1aeaf9e19eeeb2",
@@ -8420,7 +8911,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/5075395",
@@ -9874,7 +10365,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "id": "d3606eed44019223",
@@ -10047,7 +10538,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 81,
+    "practice_absent": 87,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
