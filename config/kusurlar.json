@@ -658,6 +658,36 @@
       "editor_onayi": null,
       "kapanis_tarihi": null,
       "tekrar_durumu": "izleniyor"
+    },
+    {
+      "kimlik": "K-021",
+      "baslik": "CI testlerinde ara sıra 90 sn takılma ve segfault (coverage altında)",
+      "tespit_tarihi": "2026-12-11",
+      "surum": "2a25fb4",
+      "motor": "ci",
+      "arastirma": null,
+      "veri": "Core tests işi 150270045150 (PR #353, 2026-12-11, test_consistency::test_legacy_table_moves_out_and_research_file_shrinks sonrası) ve 149059807548 (2026-12-10, test_tuik_sdmx::test_bundle_carries_only_recently_changed_flows sonrası): 'Timeout (0:01:30)!' ardından 'Segmentation fault (core dumped)', çıkış 139. Ana iş parçacığı fnmatch / importlib içinde. duckdb 1.5.6, Python 3.11.",
+      "beklenen": "Test takımı her çalışmada aynı sonucu verir",
+      "gerceklesen": "Aynı commit için ikinci test işi geçti; yerelde test 3/3 geçti (~8 sn). 2026-12-05 sonrası 31 başarısız Core çalışmasının 2'si bu türden, diğerleri gerçek test hatası",
+      "tekrar_uretme": "Yerelde üretilemedi. CI'da 'pytest -o faulthandler_timeout=90 --cov=app' ile tam takım; seyrek",
+      "kok_neden": "bilinmiyor (DuckDB yerel iş parçacıkları ile coverage izleyicisi arasında kilitlenme olasılığı incelenmedi)",
+      "etkilenen_motorlar": [
+        "ci"
+      ],
+      "etki": {
+        "bilimsel": "Yok",
+        "ekonomik": "Yok; birleştirme kapısı yanlış kırmızı verebilir, yeniden çalıştırma gerekir"
+      },
+      "oncelik": "P3",
+      "durum": "açık",
+      "duzeltme_pr": [],
+      "regresyon_testi": [],
+      "yeniden_dogrulama": {
+        "sonuc": "bekliyor"
+      },
+      "editor_onayi": null,
+      "kapanis_tarihi": null,
+      "tekrar_durumu": "izleniyor"
     }
   ]
 }
