@@ -89,3 +89,22 @@ def test_failure_kinds_for_parse_html_and_size():
     assert failure_kind({"status": "failed", "error": "mismatched tag: line 93, column 2"}) == "ayristirma"
     assert failure_kind({"status": "failed", "error": "akış yerine HTML sayfası: mismatched tag: line 93"}) == "akis_html"
     assert failure_kind({"status": "failed", "error": "Response too large"}) == "yanit_cok_buyuk"
+
+
+def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
+    """K-001: robots_gate data.tuik.gov.tr için veriportali.tuik.gov.tr/robots.txt ister; eş ad onaylı sayılmazsa
+    istek gönderilmeden 'Unapproved publisher URL' ile reddediliyordu (50 çalışmanın 50'sinde)."""
+    from app import robots_gate
+    from app import source_intake as s
+    robots_gate.clear()
+    calls=[]
+    def fetch(u,hosts):
+        calls.append(u)
+        assert s.allowed(u,hosts)  # gerçek fetch'in ilk denetimi
+        if u.endswith("/robots.txt"):return b"User-agent: *\nDisallow: /gizli/\n",u
+        return b"<html><head></head><body></body></html>",u
+    monkeypatch.setattr(s,"fetch",fetch)
+    r=s.read_source({"name":"TÜİK","homepage":"https://data.tuik.gov.tr/","topics":["production"],"language":"tr","region":"Türkiye"},"2026-12-11")
+    assert calls[0]=="https://veriportali.tuik.gov.tr/robots.txt"
+    assert r["status"]!="robots_unavailable_or_disallowed" and "Unapproved" not in str(r.get("error",""))
+    robots_gate.clear()

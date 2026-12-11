@@ -171,3 +171,15 @@ def test_water_engine_gives_dsi_tariff_only_as_national_range_not_cost(tmp_path)
     assert k["sonuc"]["motorlar"]["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None
     md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
     assert "DSİ sulama ücreti 2026 (Türkiye geneli" in md
+
+
+def test_climate_engine_flags_provinces_where_era5land_rain_departs_from_chirps(tmp_path):
+    soru = {**SORU, "id": "deneme-yagis", "iller": ["Iğdır", "Adana"], "motorlar": ["iklim"]}
+    k = ay.arastir(soru, simdi=SIMDI)
+    b = k["sonuc"]["motorlar"]["iklim"]["bulgu"]
+    assert b["Iğdır"]["era5land_tarim_agirlikli"]["chirps_yagis_orani"]["oran"] > ay.YAGIS_ORAN_ARALIGI[1]
+    assert "tek başına kullanılmamalı" in b["Iğdır"]["era5land_tarim_agirlikli"]["yagis_uyarisi"]
+    assert "yagis_uyarisi" not in b["Adana"]["era5land_tarim_agirlikli"]
+    assert b["Adana"]["era5land_tarim_agirlikli"]["chirps_yagis_orani"]["yil_sayisi"] == 11
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "**Iğdır**: ERA5-Land tarım ağırlıklı yağışı" in md

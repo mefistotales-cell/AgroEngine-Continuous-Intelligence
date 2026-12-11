@@ -106,3 +106,24 @@ Yeni veriyle üç prototip aynı hazine kopyasıyla (`ad448a7`) yeniden çalış
 Sezonluk ürünlerde son 12 kayıt iki sezona yayılıyor. Brüt gelir hesaplanmadı: verim kg/ağaç, dekardaki ağaç sayısının kaynağı yok.
 
 **NASA POWER ve don.** Mersin kıyı istasyonunun hücresi 1.332 m rakımlı. Bu yüzden NASA POWER donu narenciye için kullanılmadı (#307). Tarım alanı ağırlıklı sıcaklık ve don eksiği sürüyor.
+
+## Güncelleme: yeni veriler motorlara bağlandı (11 Aralık 2026, gece)
+
+Üç prototip #344'ten sonra yeniden çalıştırıldı. Kod ana dal `15825ad`, hazine data dalı `c29ae13` kopyası. Hepsi 13/13 adım tamam. Süreler: A 3,2 sn, B 1,9 sn, C 3,5 sn. Eksik sayıları değişmedi: A 20, B 12, C 21. Tarım ağırlıklı iklim eksiği kapandı; yerine ürün bazında DSİ sulama ücreti eksiği yazıldı.
+
+- **İklim (A, C).** ERA5-Land tarım alanı ağırlıklı seri (2015–2025 ortalaması, gün UTC):
+  - Adana: 18,2 °C, 885,8 mm, don günü 8,5, Tmax≥35 günü 19,7.
+  - Mersin: 16,2 °C, 621,3 mm, don günü 15,7, Tmax≥35 günü 1,6.
+  - AgERA5 tek hücre değerleri Mersin'de 10,4 °C ve 113,5 don günüydü. Fark temsil farkıdır; iki seri de yeniden analizdir, ölçüm değildir.
+- **Toprak (A, C).** SoilGrids 250 m il ortalamaları eklendi. Örnek Adana: 0–30 cm karbon stoku 47,7 t/ha, tarla kapasitesinde su 30,7 %hac, solma noktasında su 20,5 %hac, kaba parça 16,6 %hac. Model tahminidir, tarla analizi değildir.
+- **Destek (A, C).** Ayrı gelir kalemi; maliyetten düşülmez. Temel destek, TL/da:
+  - Mısır: 244 / 477,1 / 574,6 (2025 / 2026 / 2027). Koşullu: planlı üretim ve yerli sertifikalı tohum (toplanmaz).
+  - Narenciye ("Diğer ürünler"): 244 / 367 / 442. Koşullu destek yok.
+- **Su (A, C).** DSİ sulama ücreti 2026 yalnız Türkiye geneli aralık olarak verildi: alan 149–3.428 TL/da (ikincil derleme). Maliyete konmadı.
+- **Teknoloji.** CORDIS başlık eşleşmesi:
+  - mısır 9 proje (Türkiye ortaklı 0);
+  - süt 44 (1: NMR-IMPROV);
+  - narenciye 9 (1: IPM-4-Citrus).
+  - Proje kaydıdır, kanıt değildir.
+
+Ortak sonuç değişmedi: marj, başabaş ve maliyet azaltma önerisi **üretilmedi**. Ana eksik hâlâ kaynaklı girdi kullanım miktarlarıdır.
