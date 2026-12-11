@@ -59,3 +59,12 @@ Claude bu listeyle yazmaya alınmaz.
 **Doğrulanmamış.** Bu oturumun ağı `api.deepseek.com`'a erişemiyor; bakiye ve sohbet uç noktaları canlı denenmedi. Bakiye okunamazsa sistem kapalı kalır (istek gitmez). İlk gerçek çalışmanın `model_usage` kaydı ve iş akışı günlüğü ile doğrulanacak.
 
 **İş akışı bağlantısı.** `source-intake.yml` ve `provider-check.yml` env bloklarına `DEEPSEEK_API_KEY` ve `PAID_PROVIDERS` eklenmesi gerekir. İş akışları 14 Aralık 2026 13.50 TSİ'ye kadar dondurulmuş olduğu için bu ayrı bir PR'dadır ve dondurma sonrasında birleştirilir.
+
+## DeepSeek ilk sırada (editör kararı, 11 Aralık 2026)
+
+- **Varsayılan sıra:** `deepseek → groq → openrouter → claude`. Mistral, hesap bütün modellerde HTTP 402 verdiği için varsayılan sıradan çıkarıldı; `MODEL_ORDER` ile eklenebilir.
+- **Çağrı koşulları:** DeepSeek yalnız `PAID_PROVIDERS=deepseek` ve anahtar birlikte varsa çağrılır. Biri yoksa sıra Groq ile başlar.
+- **Harcama sınırları:**
+  - Bakiye 2 USD tabanının altındaysa ya da okunamıyorsa istek gönderilmez.
+  - Günde en çok 60 çağrı yapılır; sınır dolunca ücretsizlere geçilir.
+- **Ne zaman devreye girer:** Anahtarın iş akışlarına geçmesi #310 ile, dondurma bittikten sonra (14 Aralık 13.50 TSİ) yapılır. O zamana kadar davranış değişmez.

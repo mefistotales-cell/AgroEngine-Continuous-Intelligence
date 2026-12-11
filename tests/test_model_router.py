@@ -10,7 +10,8 @@ GOOD = json.dumps({"seo_title": "T", "draft": "D"})
 @pytest.fixture(autouse=True)
 def clean(monkeypatch):
     for k in ("MODEL_ORDER", "MODEL_PROVIDER", "MODEL_DAILY_LIMITS", "MODEL_USAGE_DB", "ANTHROPIC_API_KEY",
-              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "ZERO_SPEND", "CLAUDE_REVIEW"):
+              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_API_KEY", "OLLAMA_HOST", "ZERO_SPEND", "CLAUDE_REVIEW",
+              "PAID_PROVIDERS", "DEEPSEEK_API_KEY", "MISTRAL_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     r.USAGE.clear()
 
@@ -129,8 +130,25 @@ def test_claude_is_manager_only_final_review():
 def test_ollama_not_in_default_order_but_selectable(monkeypatch):
     from app import model_router as mr
     assert "ollama" not in mr.DEFAULT_ORDER
-    assert mr.DEFAULT_ORDER[0] == "groq" and mr.DEFAULT_ORDER[-1] == "claude"
+    assert mr.DEFAULT_ORDER[0] == "deepseek" and mr.DEFAULT_ORDER[-1] == "claude"
     env = {"OLLAMA_API_KEY": "x", "GROQ_API_KEY": "y", "ZERO_SPEND": "0"}  # Ollama yalnızca sıfır harcama kapalıyken
     assert mr.order(env) == ["groq"]
     assert mr.order(env | {"MODEL_PROVIDER": "ollama"})[0] == "ollama"
     assert mr.order(env | {"MODEL_ORDER": "ollama,groq"}) == ["ollama", "groq"]
+
+
+def test_deepseek_first_only_with_explicit_permission_and_key():
+    """Editör kararı (11 Aralık 2026): DeepSeek ilk sırada; izin ya da anahtar yoksa sıra eskisi gibi ücretsizlerle başlar."""
+    env = {"GROQ_API_KEY": "q", "OPENROUTER_API_KEY": "o", "DEEPSEEK_API_KEY": "d"}
+    assert r.order(env) == ["groq", "openrouter"]  # PAID_PROVIDERS yok: sıfır harcama
+    assert r.order(env | {"PAID_PROVIDERS": "deepseek"}) == ["deepseek", "groq", "openrouter"]
+    assert r.order({k: v for k, v in env.items() if k != "DEEPSEEK_API_KEY"} | {"PAID_PROVIDERS": "deepseek"}) == ["groq", "openrouter"]
+    assert "mistral" not in r.DEFAULT_ORDER
+
+
+def test_deepseek_daily_cap_falls_back_to_free(monkeypatch):
+    for k, v in {"GROQ_API_KEY": "q", "DEEPSEEK_API_KEY": "d", "PAID_PROVIDERS": "deepseek", "MODEL_DAILY_LIMITS": "deepseek=1"}.items():
+        monkeypatch.setenv(k, v)
+    table = {"deepseek": lambda p: GOOD, "groq": lambda p: GOOD}
+    assert r.route({}, table) == GOOD and r.USAGE[-1]["provider"] == "deepseek"
+    assert r.route({}, table) == GOOD and r.USAGE[-1]["provider"] == "groq"  # günlük sınır doldu

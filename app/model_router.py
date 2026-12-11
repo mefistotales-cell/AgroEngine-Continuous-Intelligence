@@ -1,6 +1,6 @@
 """Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
 
-- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan groq, gemini, openrouter, sambanova, claude.
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, groq, openrouter, claude).
   Ollama varsayılan sırada değildir (bulut kredisi gerekir, 4 GB sunucuda yerel model çalışmaz);
   MODEL_ORDER ya da MODEL_PROVIDER ile açıkça seçilebilir.
   MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
@@ -22,10 +22,12 @@ from app import model_draft as md
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
-# Mistral (ücretsiz Experiment planı) Groq'tan sonra; anahtar yoksa atlanır.
-# DeepSeek (ücretli, ön ödemeli 12 USD; editör 11 Aralık 2026, pilot dönemi): ücretsizlerden sonra, Claude'dan önce.
-# Yalnız PAID_PROVIDERS=deepseek ile açıkça izin verilirse çağrılır; bakiye tabanı ve günlük sınır ayrıca uygulanır.
-DEFAULT_ORDER = ("groq", "mistral", "openrouter", "deepseek", "claude")
+# DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
+# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ve günlük 60 çağrı sınırı ayrıca uygulanır,
+# sınır dolunca ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
+# Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
+# MODEL_ORDER ile yeniden eklenebilir.
+DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
 PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.

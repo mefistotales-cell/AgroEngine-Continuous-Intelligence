@@ -288,7 +288,8 @@ def test_mistral_request_and_model_choice(monkeypatch):
     monkeypatch.setattr(md, "_post", fake_post)
     assert _json.loads(md.mistral({"x": 1}))["draft"] == "D"
     assert seen == ["mistral-large-latest", "mistral-small-latest"]
-    assert r.order({"MISTRAL_API_KEY": "k", "GROQ_API_KEY": "g"}) == ["groq", "mistral"]
+    assert r.order({"MISTRAL_API_KEY": "k", "GROQ_API_KEY": "g"}) == ["groq"]  # 402: varsayılan sıradan çıkarıldı
+    assert r.order({"MISTRAL_API_KEY": "k", "GROQ_API_KEY": "g", "MODEL_ORDER": "groq,mistral"}) == ["groq", "mistral"]
 
 
 def test_openrouter_skips_tool_only_and_rotates_on_model_400(monkeypatch):
