@@ -160,6 +160,20 @@
    "maliyet_tablosu": false
   },
   {
+   "id": "dsi-faaliyet-2019",
+   "dosya": "DSİ 2019-yili-faaliyet-raporu.pdf",
+   "yayinci": "DSİ Genel Müdürlüğü",
+   "tur": "idare faaliyet raporu",
+   "url": "https://cdniys.tarimorman.gov.tr/api/File/GetFile/425/KonuIcerik/759/1107/DosyaGaleri/DS%C4%B0%202019-yili-faaliyet-raporu.pdf",
+   "url_dogrulandi": true,
+   "bayt": 9969637,
+   "sayfa": 181,
+   "sha256": "a15e5923add08cb2353020d16a17d3470fc2bca486d14aaa8d0d65a6960460e0",
+   "teslim": "editör elle indirdi (11 Aralık 2026); DSİ robots.txt otomatik erişime kapalı.",
+   "maliyet_tablosu": false,
+   "not": "Dekar başına sulama ücreti yok. Sayfa 116: 2019'da 51.833 ha alan sulu tarıma açıldı (Büyük Su İşleri 41.978 ha; Küçük Su İşleri yerüstü 891, gölet 6.473, gölet ve sulama 2.491 ha); 694 ha sulama yenilendi. Sayfa 43: DSİ'nin sulamaya açtığı alan yaklaşık 4,36 milyon ha (8,5 milyon ha ekonomik sulanabilir alanın yaklaşık %51,3'ü); diğer kurumlarla birlikte 2019 sonu toplam 6,65 milyon ha. Rapor performans tablosunda 'Sulamaya açılan alan (DSİ, brüt)' göstergesi yok; DSİ 2020 raporu 2019 sonunu 4.351.833 ha verir."
+  },
+  {
    "id": "dsi-faaliyet-2020",
    "dosya": "DSİ 2020-yili-faaliyet-raporu.pdf",
    "yayinci": "DSİ Genel Müdürlüğü",
