@@ -19,26 +19,31 @@
     "ok"
   ],
   "github_schedule": {
-    "status": "ok",
-    "stale": [],
+    "status": "gecikme",
+    "stale": [
+      "Server sync"
+    ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-11T13:32:39Z",
-        "age_h": 0.2,
+        "last": "2026-12-11T14:45:03Z",
+        "age_h": 2.0,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-11T13:28:48Z",
-        "age_h": 0.2,
+        "last": "2026-12-11T14:43:31Z",
+        "age_h": 2.0,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-11T13:33:41Z",
-        "age_h": 0.2,
+        "last": "2026-12-11T15:51:35Z",
+        "age_h": 0.8,
         "limit_h": 2
       }
     },
-    "checked_at": "20261211T134245Z"
+    "checked_at": "20261211T164225Z",
+    "kicked": [
+      "Server sync"
+    ]
   },
   "search_engines": {
     "duckduckgo": {
@@ -58,5 +63,5 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261211T144209Z"
+  "synced_at": "20261211T164257Z"
 }
