@@ -1,6 +1,8 @@
 """Kesin sıfır API harcaması denetimi: arşivdeki model_usage tablosundan ücretlendirilebilir çağrıları bulur.
 
 - Claude yalnızca son denetçidir (yönetici rolü): --since sonrasında günde --review-limit çağrıyı aşarsa ihlaldir.
+- DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi): günlük sınırı (DEFAULT_DAILY_LIMIT)
+  aşan çağrı ihlaldir. Harcamanın üst sınırı ayrıca bakiye tabanıyla koddadır (app.model_draft.deepseek).
 - Diğer ücretlendirilebilir sağlayıcılara (Ollama bulut) --since sonrasında yapılan HER çağrı ihlaldir (çıkış 1).
 - OpenRouter'da ":free" ile bitmeyen model adı uyarıdır (otomatik seçim fiyatı 0 olan modeli seçer; adı yine de kontrol edilir).
 - Groq, Gemini ve SambaNova ücretsiz katmanda çağrılır; hesapta ödeme yöntemi tanımlı değilse harcama oluşamaz.
@@ -15,13 +17,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.model_router import BILLABLE, DEFAULT_PAID_DAILY_LIMIT, REVIEWER  # noqa: E402
+from app.model_router import BILLABLE, DEFAULT_DAILY_LIMIT, DEFAULT_PAID_DAILY_LIMIT, REVIEWER  # noqa: E402
+
+BUTCELI = dict(DEFAULT_DAILY_LIMIT)  # editör izinli, ön ödemeli ücretli sağlayıcılar → günlük çağrı sınırı
 
 
 def audit(rows, since, review_limit=DEFAULT_PAID_DAILY_LIMIT):
     """rows: (day, provider, model, ok) demetleri. Saf işlev."""
     after = [r for r in rows if str(r[0]) >= since]
-    violations = [r for r in after if r[1] in BILLABLE and r[1] != REVIEWER]
+    violations = [r for r in after if r[1] in BILLABLE and r[1] != REVIEWER and r[1] not in BUTCELI]
+    butceli = {}
+    for r in after:
+        if r[1] in BUTCELI:
+            butceli.setdefault((r[1], str(r[0])), []).append(r)
+    for (p, _), v in butceli.items():
+        violations += v[BUTCELI[p]:]
     per_day = {}
     for r in after:
         if r[1] == REVIEWER:
@@ -40,7 +50,9 @@ def audit(rows, since, review_limit=DEFAULT_PAID_DAILY_LIMIT):
             "openrouter_check": sorted({str(r[2]) for r in warnings}),
             "billable_before_since": [{"day": d, "provider": p} for d, p in history],
             "review_calls_by_day": {d: len(v) for d, v in sorted(per_day.items())}, "review_limit": review_limit,
-            "status": "ihlal" if violations else ("yalnızca bütçeli son denetim" if per_day else "sıfır harcama")}
+            "budgeted_calls_by_day": {f"{p} {d}": len(v) for (p, d), v in sorted(butceli.items())},
+            "status": "ihlal" if violations else ("bütçeli ücretli çağrı" if butceli else
+                                                  "yalnızca bütçeli son denetim" if per_day else "sıfır harcama")}
 
 
 def load(db):

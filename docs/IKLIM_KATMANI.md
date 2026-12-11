@@ -323,3 +323,11 @@ Bu oturumun ağı `power.larc.nasa.gov` adresine izin vermediği için indirme G
 Mersin kıyısını bu hücre temsil etmez. Bu yüzden NASA POWER narenciye donu için kullanılmaz. Ovada da don sayısı istasyon ölçümüyle karşılaştırılmadan yorumlanmaz; MGM istasyon kaydı hâlâ eksiktir. Kullanım alanı: rakımı ovaya yakın hücrelerde nem, rüzgâr, ışınım ve THI.
 
 **Karar kaydı.** Yukarıdaki kaynak tablosu ve açık soru 1, editörün 11 Aralık 2026 kararıyla (#303 birleştirildi, iş akışı çalıştırıldı) güncellendi.
+## ERA5-Land saatlik: karşı uçtan indirme (11 Aralık 2026)
+
+#260 ham veriyi 2015-01'den ileri doğru indiriyor (11 Aralık 11.50'de 2022-08'deydi; Release'te 2015-01 – 2022-04). Kalan ayları hızlandırmak için `.github/workflows/era5-land-saatlik-geri.yml` 2025-12'den geriye doğru indirir.
+- İstek #260 ile aynı. Dosyalar doğrudan `veri-era5-land-saatlik` Release ekine konur, yanında `.sha256` ile.
+- Her aydan önce Release ve #260 dalı okunur. Ay zaten varsa ya da #260'ın vardığı son aya iki ay kalınca durulur; böylece iki taraf aynı ayı indirmez.
+- Bir çalıştırma en çok yaklaşık 5,5 saat sürer; kalan aylar için başlangıç ayı girdisiyle yeniden çalıştırılır.
+- ECMWF kullanıcı başına aynı anda 10 isteğe izin verir ve ERA5-Land için ayda bir istek önerir. #260 ile birlikte aynı anda iki istek olur.
+- Bu yolla gelen aylar main'deki manifestte yok; manifest, iki taraf buluşunca Release eklerinden tek seferde güncellenecek.
