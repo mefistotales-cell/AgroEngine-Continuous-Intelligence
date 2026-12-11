@@ -1,15 +1,15 @@
 {
   "day": "2026-12-11",
   "status_counts": {
-    "aday": 11252,
-    "künye": 96,
+    "aday": 11457,
+    "künye": 167,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 5501,
-      "künye": 96,
+      "aday": 5688,
+      "künye": 167,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,11 +35,11 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 484
+      "aday": 502
     }
   },
   "metrics": {
-    "scientific_publications": 121,
+    "scientific_publications": 191,
     "technology_records": 20,
     "scientific_publications_eksik_kunye": 1,
     "technology_records_eksik_kunye": 0,
@@ -57,7 +57,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 98,
+    "comparisons": 99,
     "tuik_series": {
       "auto": 169396,
       "dairy": 86,
@@ -154,18 +154,18 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 122,
-    "cycle_success_rate": 97.1,
-    "_cycles": 35,
-    "contract_compliance": 100.0,
+    "cycle_success_rate": 97.3,
+    "_cycles": 37,
+    "contract_compliance": 99.6,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.01,
     "duplicate_rate_eski_yontem": 0.39,
     "duplicate_detail": {
-      "satır": 566085,
-      "tekil": 566036,
-      "mükerrer": 49,
+      "satır": 566341,
+      "tekil": 566290,
+      "mükerrer": 51,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
         {
@@ -188,6 +188,54 @@
             "maize",
             "2026/27",
             "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "exports"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "wheat",
+            "2026/27",
+            "ending stocks"
           ],
           "değerler": [],
           "satır": 2
@@ -269,54 +317,6 @@
           "anahtar": [
             "usda psd",
             "türkiye",
-            "barley",
-            "2026/27",
-            "exports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "production"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "wheat",
-            "2026/27",
-            "ending stocks"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
             "maize",
             "2026/27",
             "domestic consumption"
@@ -351,11 +351,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 4583,
-          "tekil": 4556,
-          "mükerrer": 27,
+          "satır": 4839,
+          "tekil": 4810,
+          "mükerrer": 29,
           "çelişkili anahtar": 0,
-          "oran": 0.59
+          "oran": 0.6
         },
         "livestock_records": {
           "satır": 18792,
@@ -634,11 +634,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 121,
+      "value": 191,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 44,
-      "percent_of_target": 12.1,
+      "percent_of_target": 19.1,
       "status": "yolunda"
     },
     {
@@ -664,11 +664,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 98,
+      "value": 99,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 4,
-      "percent_of_target": 98.0,
+      "percent_of_target": 99.0,
       "status": "yolunda"
     },
     {
@@ -704,7 +704,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 97.1,
+      "value": 97.3,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -712,10 +712,10 @@
     {
       "id": "contract_compliance",
       "name": "Kaynak gösterme (kanıt sözleşmesi uyumu)",
-      "value": 100.0,
+      "value": 99.6,
       "target": 100,
       "due": "2027-01-07",
-      "status": "yolunda"
+      "status": "geride"
     },
     {
       "id": "numeric_period_unit",

@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261211T053428Z",
-  "code_version": "fb400c537b8f21bbc8d74a63f453438e6dc7f11a",
+  "exported_at": "20261211T103509Z",
+  "code_version": "38418895af6fe052d5a098f1eb31ee7b2b65d306",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3011,
-    "disk_free_gb": 70.3,
-    "load1": 0.11
+    "mem_available_mb": 3100,
+    "disk_free_gb": 70.1,
+    "load1": 0.08
   },
   "latest_run": {
-    "ts": "20261211T051754Z",
+    "ts": "20261211T101834Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1108
+    "news_items": 1122
   },
   "recent_statuses": [
     "ok",
@@ -26,26 +26,41 @@
     ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-11T03:56:20Z",
-        "age_h": 4.8,
+        "last": "2026-12-11T09:53:11Z",
+        "age_h": 2.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-11T06:47:10Z",
-        "age_h": 1.9,
+        "last": "2026-12-11T08:49:41Z",
+        "age_h": 3.9,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-11T06:42:24Z",
-        "age_h": 2.0,
+        "last": "2026-12-11T09:54:11Z",
+        "age_h": 2.8,
         "limit_h": 2
       }
     },
-    "checked_at": "20261211T084305Z",
+    "checked_at": "20261211T124205Z",
     "kicked": [
-      "Server sync",
       "Health check"
     ]
   },
-  "synced_at": "20261211T084339Z"
+  "search_engines": {
+    "duckduckgo": {
+      "sorgu": 2,
+      "sorgu_yaniti": 2,
+      "sonuc": 20,
+      "cevapsiz": 0,
+      "nedenler": {}
+    },
+    "google cse": {
+      "sorgu": 2,
+      "sorgu_yaniti": 2,
+      "sonuc": 40,
+      "cevapsiz": 0,
+      "nedenler": {}
+    }
+  },
+  "synced_at": "20261211T132505Z"
 }
