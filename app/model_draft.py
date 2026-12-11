@@ -51,7 +51,7 @@ def _post(url,body,headers,timeout=60):
 # Model döndürme: bir sağlayıcıda günlük kotası dolan, isteği büyük bulan ya da geçersiz yanıt veren model bu
 # çalışma boyunca atlanır ve aynı sağlayıcının sıradaki modeli denenir (her modelin ücretsiz kotası ayrıdır).
 EXHAUSTED={}
-ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|"
+ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current quota|limit: 0|Request too large|reduce the length|"
                   r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 TPM=re.compile(r"tokens per minute \(TPM\): Limit (\d+), Requested (\d+)")

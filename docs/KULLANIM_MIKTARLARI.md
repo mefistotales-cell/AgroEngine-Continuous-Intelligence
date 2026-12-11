@@ -149,3 +149,53 @@ Sonuç (yeni eşleşmeler):
 - Hiçbir ürün-il çiftinde 7 kalemin tamamı hâlâ yok.
 - Türetilmiş fiyat Türkiye ortalamasıdır, il fiyatı değildir. İstasyon farkı ve tarımsal ÖTV iadesi hesaba katılmadı. Mazot desteği (alan bazlı) ayrı bir kalemdir ve düşülmedi.
 - Motor koduna `_derive_taxed` eklendi. Saf besin türetmesiyle aynı yoldan çalışır; başka bileşene dokunmaz.
+
+## İl bazında işçilik ücreti: TÜİK SDMX (11 Aralık 2026)
+
+Kaynak TÜİK'in `DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2` akışı. Editör TÜİK veri portalından etiketli CSV indirdi (sha256 `7c6bf1c3…eeeb54b`). Bu dosyada REF_AREA kodu ile il adı yan yana duruyor, yani İBBS Düzey 3 → il eşlemesi TÜİK'in kendi etiketi; eşleme uydurulmadı.
+
+**Doğrulama**
+
+- CSV'nin 600 satırının 555'i yayımlanmış ("Yayıma serbest"), 45'i "Gizli veri" ('-'). Gizli satırların hepsi gösterge 4'te.
+- Yayımlanmış 555 gözlem hazinedeki (`tuik.duckdb`, `tuik_observations`) SDMX kayıtlarıyla karşılaştırıldı: anahtarlar aynı, değer farkı 0. Gösterge 1 için betik aynı karşılaştırmayı her çalışmada yapıyor (`--db`); tek fark çıkarsa yazmıyor.
+- TÜİK bülteninin basın aktarımındaki 10 yuvarlanmış değer (Adana/Mersin 2020–2021, Hatay kadın 2020–2021) SDMX değerlerinin yuvarlamasına eşit. Bu eşitlik testle sabitlendi.
+- Gösterge etiketleri: 1 = "Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)", 4 = "Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)". SEX 1 erkek, 2 kadın.
+
+**Motora bağlama (yeni motor yok)**
+
+- `scripts/tuik_il_ucret.py` yalnız gösterge 1'i alır. 35 il × 2019–2025 × erkek/kadın için 410 fiyat kaydı üretir. Kayıtlar mevcut `işçilik:gün_erkek` ve `işçilik:gün_kadın` anahtarlarına yazılır.
+- Her kaydın alıntısı CSV satırının kendisidir. Değer yazılışı TÜİK'teki gibi bırakıldı, yuvarlanmadı.
+- Saat ücretine çevrim yalnız mevcut kaynaklı gün→saat dönüşümüyle (÷8, `akdeniz-yevmiye-2026`) yapılır.
+- Gösterge 4 (aylık ücret) alınmadı: miktar tarafında aylık işgücü kaydı yok.
+- Gizli hücreler boş kaldı; sıfır yazılmadı.
+- Betik idempotenttir: aynı CSV ile ikinci çalışma dosyayı değiştirmez.
+
+**Çift sayım önlemi**
+
+- Basın aktarımındaki 10 eski kayıt silinmedi. Her birine `superseded_by` alanıyla karşılığı olan SDMX kaydı yazıldı.
+- Motor bu kayıtları aday yapmaz ve hesaplanan ile ait olanları sonuçtaki `superseded` listesinde gösterir.
+- `price_problems` iki şeyi denetler: hedef kayıt var olmalı, anahtarı, bölgesi ve yılı aynı olmalı.
+
+**Gerekçe sadeleştirmesi**
+
+- Önceden başka illere ait her fiyat ayrı satır gerekçe yazılıyordu; 410 kayıt eklenince bu, asıl nedeni gömüyordu.
+- Artık ilin kendi fiyatı yoksa tek satır yazılıyor: "bölge uyumsuz (X için fiyat yok; N fiyat başka M bölgeye ait …)". İlin kendi fiyatı varsa başka il fiyatları gerekçeye girmiyor.
+- Aynı neden tek satırda toplanıyor ("… ve 13 fiyat daha").
+- Yalnız fiyat yılı farklı olanlar "fiyat 2019-2025" gibi tek satır oluyor. Kesintili yıllar aralık gibi yazılmıyor ("2015, 2017-2021").
+
+**Ölçüm (17 ürün-il çifti, motorun kendisiyle; önce `main` fb400c5, sonra bu dal)**
+
+| İl | Ürün | İşçilik önce (TL/da) | İşçilik sonra (TL/da) | Not |
+|---|---|---|---|---|
+| Aydın | zeytin | yok (bölge uyumsuz) | 367,90–656,80 | yeni; miktar dönemi 2020-2021, fiyat yılları 2020 ve 2021 |
+| İzmir | patates | yok (bölge uyumsuz) | 661,24–892,27 | yeni; 2019 |
+| Adana | turunçgil | 159,09–185,33 | 158,79–363,77 | miktar dönemi 2021-2022; 2022 TÜİK ücreti eklendi (2022 ücreti 2021'in yaklaşık iki katı), aralık genişledi; `mixed_price_years` işaretli |
+| Adana | biber | 1.794,04–2.082,73 | 1.801,08–2.077,77 | yuvarlanmış basın değerleri yerine SDMX değeri |
+| Mersin | turunçgil | yok | yok | gerekçe değişti: miktar 2013, fiyat 2019-2025 (endeksleme kapalı) |
+| Kahramanmaraş | buğday | yok | yok | gerekçe değişti: miktarın dönemi belgede yok (Kahramanmaraş fiyatı artık var) |
+| Adana | yer fıstığı | yok | yok | miktar 2017, fiyat 2019-2025 |
+| Diyarbakır, Karaman, Kırklareli | — | yok | yok | TÜİK bu illerin ücretini yayımlamıyor |
+| Hatay | pamuk | yok | yok | miktar birimi EİB/ha; EİB→gün için kaynaklı dönüşüm yok (editör kararı gerekir) |
+
+- 17 çiftte hesaplanan bileşen sayısı 29'dan 31'e çıktı. Tam hesap yine yok (0).
+- İşçilik kaleminde "bölge uyumsuz" engeli Aydın, İzmir, Kahramanmaraş ve Mersin için kalktı. Kalan engeller dönem farkı, dönemsiz miktar ve TÜİK'in yayımlamadığı iller.
