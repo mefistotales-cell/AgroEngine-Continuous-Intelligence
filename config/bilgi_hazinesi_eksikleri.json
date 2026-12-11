@@ -1035,7 +1035,8 @@
       "NOAA GHCN (59 istasyon mevcut)"
      ],
      "sonraki_adim": "MGM talebinin sonucu bekleniyor (editör).",
-     "mevcut_kismi_kapsam": "datasets/iklim/noaa_*"
+     "mevcut_kismi_kapsam": "datasets/iklim/mgm_resmi_yagis.csv, datasets/iklim/mgm_chirps_karsilastirma.csv",
+     "not": "2026-12-10: MGM yıllık raporlarından Türkiye alansal yağışı 2015–2019, 2023–2025, su yılı 2021–2023 ve 2025–2026, 2025 bölge ve il uç değerleri sayfa referanslı arşivlendi (datasets/iklim/mgm_resmi_yagis.csv). Günlük istasyon ölçümü ve il bazında aylık alansal yağış hâlâ yok; 2020–2022 takvim yılı raporları verilmedi. Eksik açık kalır."
     },
     {
      "id": "ikl-02",
@@ -1165,7 +1166,8 @@
       "AgERA5 ET₀"
      ],
      "sonraki_adim": "CHC sunucusu bu ortamda kapalı; editör izni yalnız 1981–2025 CHIRPS indirmesini kapsıyor. Yeni izin ve iş akışı gerekir (14 Aralık sonrası).",
-     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284)"
+     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284); ikinci ET₀ (Hobbins) duyarlılığı: datasets/iklim/kuraklik_dis_paket_karsilastirma.json",
+     "not": "2026-12-10: Editörün dış paketiyle (CHIRPS v3 aylık + Hobbins ETos, 2026-07'ye kadar) anahtar bazında karşılaştırma yapıldı: SPI r 0,997, SPEI r 0,973; fark ET₀ kaynağından. 2026 ayları AgroEngine arşivine girmedi (CHC erişimi yok). Eksik açık kalır."
     }
    ]
   },
