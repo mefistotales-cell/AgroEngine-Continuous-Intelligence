@@ -65,6 +65,8 @@ def html_entities_to_numeric(raw):
         return b"&#%d;"%code if code is not None else m.group(0)
     return re.sub(rb"&([A-Za-z][A-Za-z0-9]{1,31});",num,raw)
 def feed_root(raw):
+    # Bazı sunucular (ör. AHDB /rss, 11 Aralık 2026) belgenin sonuna NUL baytı dolgusu ekler; yalnız sondaki dolgu atılır.
+    if isinstance(raw,bytes):raw=raw.rstrip(b"\x00")
     try:return ET.fromstring(raw)
     except ET.ParseError as e:
         if "undefined entity" not in str(e):raise

@@ -138,7 +138,7 @@ DeepSeek (11 Aralık 2026, editör: 12 USD ön ödeme, pilot dönemi): `app/mode
 
 `docs/PUBLISH_BRIDGE.md`: Cloudflare yayın köprüsünün sözleşmesi (yalnızca tasarım, kod yok). Açılma şartları: 7 günlük pilot, en az 5 editör onaylı taslak, yeşil harcama ve altın set denetimi, editörün açık kararı. AgroEngine yalnızca site deposuna draft PR açar; Cloudflare anahtarı tutmaz.
 
-Akış ayrıştırma (`app/source_intake.feed_root`): XML'de tanımsız HTML adlı varlıkları (`&nbsp;`, `&uuml;` …; TÜSEDAD) yalnız "undefined entity" hatasında ve yalnız `html.entities`'te bilinen adlar için sayısal karşılığa çevrilip yeniden ayrıştırılır; bilinmeyen ad yine hata verir, DTD/varlık tanımı defusedxml ile yasak kalır.
+Akış ayrıştırma (`app/source_intake.feed_root`): XML'de tanımsız HTML adlı varlıkları (`&nbsp;`, `&uuml;` …; TÜSEDAD) yalnız "undefined entity" hatasında ve yalnız `html.entities`'te bilinen adlar için sayısal karşılığa çevrilip yeniden ayrıştırılır; bilinmeyen ad yine hata verir, DTD/varlık tanımı defusedxml ile yasak kalır. Belge sonundaki NUL baytı dolgusu atılır (AHDB `/rss`).
 
 Tarih güveni (`app/source_intake.date_info`): saat dilimli yayın tarihi UTC gününe çevrilir ve `date_confidence: yüksek` alır; saat dilimsiz ya da yalnızca gün olan tarih `orta`. Türkiye'de gece 00–03 arası yayınlanan haberler artık 'gelecek tarihli' sayılıp atılmaz. Tarih güveni içerik sürümü sayılmaz (`research_memory.DERIVED`).
 

@@ -12,6 +12,11 @@ def test_feed_with_html_named_entities():
     raw=b'<rss><channel><title>S&uuml;t&nbsp;haberleri</title><item><title>&Ccedil;ift&ccedil;iye s&uuml;t deste&#287;i &amp; yem</title><link>https://example.org/a</link><pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
     r=parse_feed(raw,s,"2026-12-06")
     assert len(r)==1 and r[0]["title"]=="Çiftçiye süt desteği & yem"
+def test_feed_with_trailing_nul_padding():
+    """AHDB /rss gövdesinin sonunda 4784 NUL baytı vardı; XML ayrıştırıcı reddediyordu."""
+    s={"name":"Fixture","region":"Avrupa","language":"en","topics":["livestock"]}
+    raw=b'<rss><channel><item><title>Fertility events</title><link>https://example.org/a</link><pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
+    assert len(parse_feed(raw+b"\x00"*64,s,"2026-12-06"))==1
 def test_unknown_entity_still_fails_and_dtd_stays_forbidden():
     import pytest
     from defusedxml import ElementTree as ET
