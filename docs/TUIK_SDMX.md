@@ -28,3 +28,47 @@ Bunlar ilk aylık koşunun listesinden bulunup ayara eklenecek. O zamana kadar k
 - 9: il bazında üretici fiyatı
 
 5. tablo (girdi fiyatları) için TÜİK endeks yayımlar; TL/birim fiyat bu servisten gelmez.
+
+## Aylık üretici fiyatları (11 Aralık 2026)
+
+`scripts/tuik_uretici_fiyat.py`, `tuik-sdmx-aylik` çalışmasının ZIP'indeki `DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2` dosyasını `datasets/pazar/tuik_uretici_fiyat_aylik.csv` biçimine çevirir.
+- Girdi: `veri-tuik-sdmx` Release ekindeki `tuik_sdmx_2026-12.zip`.
+- Dosyanın SHA-256'sı manifestle karşılaştırılır; uyuşmazsa çalışma durur.
+- Künye `tuik_uretici_fiyat_manifest.json` dosyasındadır.
+
+```
+python scripts/tuik_uretici_fiyat.py --zip tuik_sdmx_2026-12.zip --manifest tuik_sdmx_2026-12_manifest.json
+```
+
+**Ne olduğu.** Türkiye geneli aylık ortalama üretici fiyatıdır. Tarım-ÜFE'nin madde fiyatıdır; il fiyatı ya da borsa işlem fiyatı değildir.
+- 101 madde, 2.746 satır, dönem 2024-01 – 2026-10.
+- İstek 2019'dan başlıyor, ancak akışın (V2) ilk gözlemi 2024-01.
+- Endeks ve değişim satırları alınmaz.
+
+**Kurallar.**
+- Birim tablodaki gibi korunur: TL/kg, TL/baş (canlı hayvan), TL/adet (yumurta), TL/m³ ve TL/ster ayrı kalır.
+- Boş gözlem ve sezon dışı ay yazılmaz; sıfır fiyat üretilmez.
+- Aynı madde ve dönem iki kez gelirse çalışma durur.
+- Ürün anahtarı yalnız MEDAS ürün anahtarıyla bire bir örtüşen 29 maddeye verilir. Boş kalanlar ve nedenleri:
+  - buğday: TÜİK maddesi durum buğdayını içerir, MEDAS `wheat` içermez;
+  - ayçiçeği: yağlık ve çerezlik ayrımı yok;
+  - mercimek (iki çeşit) ve biber (üç çeşit): ağırlık olmadan birleştirilmez.
+
+**Lisans ve birim çarpanı.**
+- Bu akışta gizlilik (`GIZLILIK`) alanı boş. Kullanım koşulu ayrıca doğrulanmadı: `kanit_gerekli`.
+- Siteye yayın kapalıdır.
+- Birim çarpanı alanı da boştur.
+
+**Seçilmiş son değerler** (ölçülmüş; aynı ayın bir yıl önceki değeriyle):
+
+| Ürün | Son dönem | TL/kg | Bir yıl önce | Ay sayısı |
+|---|---|---|---|---|
+| Mısır | 2026-10 | 14,45 | 11,04 | 34 |
+| Pamuk (kütlü) | 2026-10 | 36,92 | 28,28 | 34 |
+| Çiğ inek sütü | 2026-10 | 25,83 | 17,77 | 34 |
+| Domates | 2026-10 | 19,85 | 17,36 | 34 |
+| Portakal | 2026-04 | 17,94 | 19,12 | 16 |
+| Mandalina | 2026-10 | 8,05 | 13,10 | 13 |
+| Limon | 2026-10 | 9,57 | 30,76 | 19 |
+
+Narenciyede ekim ayı sezon başıdır; bu ay sayısı az ve oynaktır. Yıllık karşılaştırma için sezon ortalaması kullanılmalıdır. Portakalın son kaydı 2026-04'tür: sezon dışı aylar boştur, sıfır değildir.
