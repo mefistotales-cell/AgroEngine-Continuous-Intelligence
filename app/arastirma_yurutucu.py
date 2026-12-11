@@ -67,6 +67,8 @@ HAYVANSAL = {"dairy", "cattle", "sheep", "goat", "poultry", "honey"}
 # Çok yıllık bitkiler: kuruluş (fidan, dikim) ile yıllık işletme maliyeti ayrılmalı (V2 §5); motor henüz ayırmıyor
 COK_YILLIK = {"citrus", "olive", "grape", "avocado", "banana"}
 TOPRAK_GOSTERGE = ("soc_0-5cm_mean", "phh2o_0-5cm_mean", "clay_0-5cm_mean", "sand_0-5cm_mean")
+# 1 km il tablosunda olmayan, 250 m GEE özetinden okunan değişkenler (kaba parça, karbon yoğunluğu ve stoku, su tutma)
+TOPRAK_GEE_EK = ("cfvo", "ocd", "ocs", "wv0033", "wv1500")
 
 
 class AdimHatasi(Exception):
@@ -134,8 +136,23 @@ def motor_iklim(es, data=DATA):
                      "ort_sicaklik_c": ort("tmean_ort_c"), "yillik_yagis_mm": ort("yagis_toplam_mm"),
                      "don_gunu": ort("don_gunu_tmin_lt0"), "tmax_35_ustu_gun": ort("tmax_ge35_gun"),
                      "gdd_taban10": ort("gdd_taban10"), "en_uzun_kurak_dizi_gun": ort("en_uzun_kurak_dizi_gun")}
-        eksik.append(("iklim", None, il, "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok "
-                                         "(yalnız il ağırlık merkezindeki tek hücre var)"))
+    e5 = data / "iklim" / "era5land_il_yillik.csv.gz"
+    e5_rows = [r for r in _csv(e5) if r["il"] in iller and r["agirlik"] == "tarim"] if e5.exists() else []
+    for il in list(bulgu):
+        rr = [r for r in e5_rows if r["il"] == il]
+        if not rr:
+            eksik.append(("iklim", None, il, "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok "
+                                             "(ERA5-Land il tablosunda bu il yok)"))
+            continue
+        ort = lambda k: round(sum(_sayi(r[k]) for r in rr) / len(rr), 1)  # noqa: E731
+        bulgu[il]["era5land_tarim_agirlikli"] = {
+            "donem": f"{min(r['yil'] for r in rr)}-{max(r['yil'] for r in rr)}", "yil_sayisi": len(rr),
+            "ort_sicaklik_c": ort("t2m_ort_c"), "yillik_yagis_mm": ort("yagis_toplam_mm"),
+            "don_gunu": ort("don_gunu_tmin_lt0"), "tmax_35_ustu_gun": ort("sicak_gun_tmax_ge35"),
+            "kapsama": _sayi(rr[0]["kapsama"]), "gun_tanimi": "UTC"}
+    if e5_rows:
+        uyari.append("ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı "
+                     "temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).")
     chirps = data / "iklim" / "chirps_il_normal_1991_2020.csv.gz"
     plakalar = {b["plaka"]: il for il, b in bulgu.items()}
     for r in _csv(chirps):
@@ -160,6 +177,9 @@ def motor_iklim(es, data=DATA):
     return {"bulgu": bulgu, "eksik": eksik,
             "kaynaklar": [_kaynak("Copernicus AgERA5 il yıllık özeti (tek hücre)", yol, url="https://doi.org/10.24381/cds.6c68c9bb",
                                   tur="model_yeniden_analiz_turevi", donem="2015-2025", lisans="CC-BY"),
+                          *([_kaynak("Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)", e5,
+                                     url="https://doi.org/10.24381/cds.e2161bac", tur="model_yeniden_analiz_turevi",
+                                     donem="2015-2025", lisans="CC BY 4.0")] if e5_rows else []),
                           _kaynak("CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)", chirps,
                                   tur="uydu_istasyon_birlesik", donem="1991-2020"),
                           _kaynak("SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
@@ -193,8 +213,15 @@ def motor_toprak(es, data=DATA):
         if r["il"] in iller and r["yontem"] == "il_ortalamasi" and r["gosterge"] in TOPRAK_GOSTERGE:
             bulgu.setdefault(r["il"], {})[r["gosterge"]] = f"{r['deger']} {r['birim']}"
     eksik = [("toprak", None, il, "SoilGrids il ortalaması yok") for il in es["iller"] if il not in bulgu]
-    return {"bulgu": bulgu, "eksik": eksik,
-            "kaynaklar": [_kaynak("ISRIC SoilGrids 2.0 il ortalaması", yol, tur="model_tahmini", lisans="CC BY 4.0")],
+    gee = data / "su_toprak" / "ek" / "soilgrids_gee_250m_il_ozet.csv.gz"
+    kaynaklar = [_kaynak("ISRIC SoilGrids 2.0 il ortalaması", yol, tur="model_tahmini", lisans="CC BY 4.0")]
+    if gee.exists():
+        for r in _csv(gee):
+            if r["il_adi"] in bulgu and r["kod"] in TOPRAK_GEE_EK:
+                bulgu[r["il_adi"]][f"{r['kod']}_{r['derinlik']}_250m"] = f"{r['ortalama']} {r['birim']}"
+        kaynaklar.append(_kaynak("ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)", gee,
+                                 tur="model_tahmini", lisans="CC BY 4.0"))
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar,
             "uyari": ["SoilGrids model tahminidir; tarla analizinin yerini tutmaz."]}
 
 
@@ -279,6 +306,24 @@ def _maliyet_hesapla(il, u):
     return ah.calculate(ah.load(), il, u)
 
 
+def _destek_ozet(d):
+    """AgroEngine sonucundaki destek (tarimsal_destek.agroengine_destek): yıl başına koşulsuz temel destek ve koşullu
+    destekler ayrı; koşullular toplanmaz (aynı alanda hepsi birden alınamayabilir)."""
+    if not d:
+        return None
+    if not d.get("uygulanir"):
+        return {"uygulanir": d.get("uygulanir"), "not": d.get("not")}
+    yillar = {}
+    for s in d.get("satirlar") or []:
+        y = yillar.setdefault(s["yil"], {"temel_tl_da": None, "kosullu": {}})
+        if s["destek"] == "temel":
+            y["temel_tl_da"] = s["tl_da"]
+        else:
+            y["kosullu"][s["destek"]] = s["tl_da"]
+    return {"uygulanir": True, "urun": d.get("urun"), "diger_urunler": d.get("diger_urunler"), "yillar": yillar,
+            "not": d.get("not")}
+
+
 def motor_ekonomi(es, data=DATA, hesap=None):
     hesap = hesap or _maliyet_hesapla
     bulgu, eksik, kaynaklar = {}, [], []
@@ -288,7 +333,8 @@ def motor_ekonomi(es, data=DATA, hesap=None):
             bil = {k: {"aralik": v.get("range"), "birim": v.get("unit")} for k, v in (r.get("components") or {}).items()}
             bulgu.setdefault(il, {})[u] = {"tam": bool(r.get("complete")), "toplam_aralik": r.get("total_range"),
                                            "kismi_toplam_aralik": r.get("partial_total_range"), "bilesenler": bil,
-                                           "baslik": r.get("headline"), "fiyat_yillari": r.get("price_years", [])}
+                                           "baslik": r.get("headline"), "fiyat_yillari": r.get("price_years", []),
+                                           "destek": _destek_ozet(r.get("destek"))}
             for g in r.get("gaps") or []:
                 eksik.append(("ekonomi", u, il, g.get("explanation") or g["component"]))
             for s in r.get("sources") or []:
@@ -296,7 +342,9 @@ def motor_ekonomi(es, data=DATA, hesap=None):
                     kaynaklar.append({"ad": s.get("title") or s.get("id"), "url": s.get("url"), "tur": "maliyet_kaynagi"})
     kaynaklar.append(_kaynak("AgroEngine girdi fiyatları", ROOT / "config" / "agroengine_girdi_fiyatlari.json",
                              tur="kaynakli_fiyat"))
-    uyari = ["AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir."]
+    uyari = ["AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+             "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur "
+             "(planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz."]
     cy = sorted(set(es["urunler"]) & COK_YILLIK)
     if cy:
         uyari.append(f"Çok yıllık ürün ({', '.join(cy)}): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa "
@@ -765,6 +813,12 @@ def adim_rapor(ctx):
                      f"{b.get('chirps_tarim_yagis_normali_mm', '—')} | {b['tmax_35_ustu_gun']} | {b['don_gunu']} | "
                      f"{sp.get('kurak_yil_spei_lt_-1', '—')}/{sp.get('donem', '—')} |")
         L += [f"- **{il}**: {b['temsil_uyarisi']}." for il, b in ik.items() if b.get("temsil_uyarisi")]
+        e5 = {il: b["era5land_tarim_agirlikli"] for il, b in ik.items() if b.get("era5land_tarim_agirlikli")}
+        if e5:
+            L += ["", "ERA5-Land, tarım alanı ağırlıklı (0,1°, yeniden analiz; gün UTC). Tek hücreden farkı temsil farkıdır.", "",
+                  "| İl | Dönem | Sıcaklık °C | Yağış mm | Tmax≥35 gün | Don günü | Tarım kapsaması |", "|---|---|---|---|---|---|---|"]
+            L += [f"| {il} | {b['donem']} | {b['ort_sicaklik_c']} | {b['yillik_yagis_mm']} | {b['tmax_35_ustu_gun']} | "
+                  f"{b['don_gunu']} | {b['kapsama']} |" for il, b in e5.items()]
     ur = (mo.get("uretim") or {}).get("bulgu", {})
     if ur:
         L += ["", "## Üretim (TÜİK MEDAS)", "", "| İl | Ürün | Yıl | Üretim (ton) | Verim |", "|---|---|---|---|---|"]
@@ -784,6 +838,10 @@ def adim_rapor(ctx):
         L += [f"| {il} | {b.get('et0_yillik_ort_mm', '—')} | {b.get('et0_donem', '—')} | "
               f"{', '.join(f'{u}: {v:g}' for u, v in (b.get('urun_etc_mm') or {}).items()) or '—'} | "
               f"{b.get('dsi_sulama_orani', '—')} ({b.get('dsi_sulama_orani_yil', '—')}) |" for il, b in su.items()]
+    tp = (mo.get("toprak") or {}).get("bulgu", {})
+    if tp:
+        L += ["", "## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)", ""]
+        L += [f"- {il}: " + "; ".join(f"{k} {v}" for k, v in b.items()) for il, b in tp.items()]
     th = (mo.get("thi") or {}).get("bulgu", {})
     if th:
         L += ["", f"## Sıcaklık-nem indeksi (THI, {th['yil']}, {th['yontem']})", "",
@@ -858,6 +916,19 @@ def adim_rapor(ctx):
                          f"TL/da; fiyat {bg['fiyat']}; {bg['fiyat_turu']}.")
             if v.get("brut_gelir_yok"):
                 L.append(f"  - Brüt gelir hesaplanmadı: {v['brut_gelir_yok']}.")
+    ds = [(il, u, b["destek"]) for il, us in ((mo.get("ekonomi") or {}).get("bulgu") or {}).items()
+          for u, b in us.items() if b.get("destek")]
+    if ds:
+        L += ["", "## Destek (ayrı gelir kalemi; maliyetten düşülmez)", "",
+              "Temel destek koşulsuzdur; koşullu destekler (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) kesin gelir "
+              "sayılmaz ve toplanmaz.", "", "| İl | Ürün | Yıl | Temel TL/da | Koşullu TL/da |", "|---|---|---|---|---|"]
+        for il, u, d in ds:
+            if not d.get("uygulanir"):
+                L.append(f"| {il} | {u} | — | — | {d.get('not') or 'uygulanmaz'} |")
+                continue
+            for y, x in d["yillar"].items():
+                L.append(f"| {il} | {u} ({d['urun']}) | {y} | {x['temel_tl_da'] if x['temel_tl_da'] is not None else '—'} | "
+                         f"{', '.join(f'{k}: {v:g}' for k, v in x['kosullu'].items()) or '—'} |")
     bl = r.get("bilim") or {}
     if "kayit" in bl:
         L += ["", "## Bilimsel kanıt", "", f"Eşleşen kayıt {bl['kayit']}; düzey {bl['duzey']}; bulgu metni okunmamış "
