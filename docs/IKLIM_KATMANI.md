@@ -295,3 +295,31 @@ Editörün yüklediği MGM raporları (14 PDF, 78 MB) `datasets/iklim/mgm_raporl
 FAO-56 ET₀ için istasyonlarda eksik olan nem, rüzgâr ve ışınım, ücretsiz ve anahtarsız NASA POWER'dan alınacak. `.github/workflows/nasa-power-indir.yml` yalnız elle çalışır. 81 il ağırlık merkezi, NOAA GHCN istasyonları ve Kahramanmaraş A kabı sahası için günlük T2M, T2M_MAX, T2M_MIN, T2MDEW, RH2M, WS2M, ALLSKY_SFC_SW_DWN (MJ/m²/gün), PRECTOTCORR ve PS indirir (varsayılan 1981–2025). Sonuç `veri-nasa-power` Release ekine konur; main ve data dallarına yazmaz.
 
 Bu oturumun ağı `power.larc.nasa.gov` adresine izin vermediği için indirme GitHub makinesinde yapılır. Veri model ve uydu türevidir (MERRA-2, CERES), ölçüm değildir. İlk iş: Kahramanmaraş sahasında saha sıcaklığını NASA POWER nem, rüzgâr ve ışınımıyla birleştirip saha FAO-56 ET₀'ıyla karşılaştırmak. AgERA5 aylık karması sahaya göre %13 düşük kalmıştı.
+
+### NASA POWER nokta × ay özeti (11 Aralık 2026)
+
+`scripts/nasa_power_ozet.py` ham günlük dosyayı nokta × ay özetine çevirir.
+- Girdi: `veri-nasa-power` Release eki, `nasa_power_gunluk_1981_2025.csv.gz` (53 MB, SHA-256 manifestle tuttu).
+- Çıktı: `datasets/iklim/nasa_power_nokta_aylik.csv.gz` ve künye manifesti. 141 nokta × 540 ay = 76.140 satır, 2,5 MB.
+- Ham günlük dosya depoya konmaz.
+
+Özetin kuralları:
+- Ayın bir gününde değeri olmayan değişkenin o ay özeti boştur. Örneğin ışınım 1981–1983'te büyük ölçüde boştur.
+- `don_gunu`: T2M_MIN < 0 °C olan günlerin sayısı. Bu suyun donma noktasıdır, ürüne özgü zarar eşiği değildir.
+- `thi_gunluk_ort_*`: günlük ortalama sıcaklık ve nemle hesaplanan NRC (1971) THI (`app.iklim_thi.thi`). Öğle THI'si değildir; stres eşiği yazılmaz.
+
+**Çapraz kontrol** (ölçülmüş, depodaki veriyle):
+- Aylık ortalama en yüksek sıcaklık, NASA − AgERA5 il tek hücresi, 81 il, 2015–2025, n = 10.692: ortalama +0,99 °C, medyan +0,94 °C. Mutlak farkın 90. yüzdeliği 4,03 °C.
+- 1991–2020 yağış toplamı, NASA nokta / CHIRPS il alanı ortalaması: medyan 0,81, aralık 0,43–1,22. Nokta ile alan ortalaması aynı şey değildir.
+
+**Temsil sınırı (Çukurova).** NASA POWER değeri 0,5°'lik hücrenin değeridir; istasyon noktası yalnız konumu belirler. Aralık–Mart don günü, 1992–2025 kış medyanı:
+
+| Nokta | Hücre rakımı | Don günü (medyan / en çok) |
+|---|---|---|
+| Mersin istasyonu (kıyı) | 1.332 m | 62 / 108 |
+| İncirlik (Adana ovası) | 81 m | 11 / 50 |
+| Adana il ağırlık merkezi | 654 m | 29,5 / 82 |
+
+Mersin kıyısını bu hücre temsil etmez. Bu yüzden NASA POWER narenciye donu için kullanılmaz. Ovada da don sayısı istasyon ölçümüyle karşılaştırılmadan yorumlanmaz; MGM istasyon kaydı hâlâ eksiktir. Kullanım alanı: rakımı ovaya yakın hücrelerde nem, rüzgâr, ışınım ve THI.
+
+**Belge tutarsızlığı (editöre).** Yukarıdaki kaynak tablosu NASA POWER için hâlâ "robots `/api/`, editör onayı bekliyor" diyor. İndirme #303 birleştirildikten sonra GitHub iş akışıyla yapıldı. Kararın bu belgeye işlenmesi editöre bırakıldı.
