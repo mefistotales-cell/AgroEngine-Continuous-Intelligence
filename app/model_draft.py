@@ -387,6 +387,51 @@ def mistral(payload,system=None):
         return _json_object(text,"mistral",model)
     return _rotate("mistral",models,attempt)
 
+DEEPSEEK_URL="https://api.deepseek.com"
+DEEPSEEK_BALANCE={}  # çalışma başına bir kez okunan bakiye (anahtar içermez)
+
+def deepseek_balance(key,get=None):
+    """DeepSeek hesap bakiyesi (USD). /user/balance yanıtında is_available ve USD total_balance okunur."""
+    if "usd" in DEEPSEEK_BALANCE:
+        return DEEPSEEK_BALANCE["usd"]
+    if get is None:
+        def get(url,headers):
+            req=urllib.request.Request(url,headers=headers)
+            with urllib.request.urlopen(req,timeout=30) as r:
+                return json.loads(r.read(200_000))
+    try:
+        data=get(DEEPSEEK_URL+"/user/balance",{"Authorization":"Bearer "+key,"Accept":"application/json","User-Agent":"AgroEngine"})
+    except (OSError,ValueError) as e:
+        raise RuntimeError(f"DeepSeek bakiyesi okunamadı: {type(e).__name__}") from None
+    usd=None
+    if data.get("is_available"):
+        for b in data.get("balance_infos") or []:
+            if b.get("currency")=="USD":
+                usd=float(b.get("total_balance") or 0)
+    DEEPSEEK_BALANCE["usd"]=usd
+    return usd
+
+def deepseek(payload,system=None,get=None,post=None):
+    """DeepSeek (OpenAI uyumlu, ücretli; editör 11 Aralık 2026'da pilot dönemi için 12 USD yükledi).
+    Ücretsiz sağlayıcılardan sonra, Claude'dan önce denenir. Harcama sınırı: her çalışmada önce bakiye okunur;
+    bakiye DEEPSEEK_MIN_BALANCE_USD (varsayılan 2) altındaysa ya da okunamıyorsa istek gönderilmez."""
+    key=os.environ.get("DEEPSEEK_API_KEY")
+    if not key:raise RuntimeError("DeepSeek API key not configured")
+    taban=float(os.environ.get("DEEPSEEK_MIN_BALANCE_USD") or 2)
+    bakiye=deepseek_balance(key,get)
+    if bakiye is None or bakiye<taban:
+        raise RuntimeError(f"DeepSeek bütçe sınırı: bakiye {bakiye} USD, taban {taban} USD; istek gönderilmedi")
+    model=os.environ.get("DEEPSEEK_MODEL") or "deepseek-chat"
+    _announce("deepseek",model)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    data=(post or _post)(DEEPSEEK_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+    try:
+        text=data["choices"][0]["message"]["content"] or ""
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("DeepSeek yanıtında metin yok") from None
+    return _json_object(text,"deepseek",model)
+
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
     GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""

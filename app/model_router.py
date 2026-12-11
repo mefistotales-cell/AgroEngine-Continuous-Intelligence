@@ -23,11 +23,15 @@ from app import model_draft as md
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # Mistral (ücretsiz Experiment planı) Groq'tan sonra; anahtar yoksa atlanır.
-DEFAULT_ORDER = ("groq", "mistral", "openrouter", "claude")
-PAID = {"claude"}
-# Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde hiç çağrılmaz.
+# DeepSeek (ücretli, ön ödemeli 12 USD; editör 11 Aralık 2026, pilot dönemi): ücretsizlerden sonra, Claude'dan önce.
+# Yalnız PAID_PROVIDERS=deepseek ile açıkça izin verilirse çağrılır; bakiye tabanı ve günlük sınır ayrıca uygulanır.
+DEFAULT_ORDER = ("groq", "mistral", "openrouter", "deepseek", "claude")
+PAID = {"claude", "deepseek"}
+# Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
+# verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
 DEFAULT_PAID_DAILY_LIMIT = 10
+DEFAULT_DAILY_LIMIT = {"deepseek": 60}
 
 
 # Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
@@ -51,7 +55,8 @@ def zero_spend(env=None):
     env = os.environ if env is None else env
     return (env.get("ZERO_SPEND") or "1").strip().lower() not in ("0", "false", "hayır", "no", "off")
 KEYS = {"claude": ("ANTHROPIC_API_KEY",), "gemini": ("GEMINI_API_KEY",), "groq": ("GROQ_API_KEY",), "sambanova": ("SAMBANOVA_API_KEY",),
-        "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",)}
+        "openrouter": ("OPENROUTER_API_KEY",), "ollama": ("OLLAMA_API_KEY", "OLLAMA_HOST"), "mistral": ("MISTRAL_API_KEY",),
+        "deepseek": ("DEEPSEEK_API_KEY",)}
 DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, "
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
@@ -60,7 +65,8 @@ RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
 def providers():
-    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral}
+    return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
+            "deepseek": md.deepseek}
 
 
 def order(env=None):
@@ -77,14 +83,22 @@ def order(env=None):
             raise RuntimeError("MODEL_PROVIDER yalnızca " + ", ".join(KEYS) + " olabilir")
         names = [first] + [n for n in names if n != first]
     if zero_spend(env):
-        names = [n for n in names if n not in BILLABLE]
+        izinli = paid_allowed(env)
+        names = [n for n in names if n not in BILLABLE or n in izinli]
     return [n for n in names if any(env.get(k) for k in KEYS[n])]
+
+
+def paid_allowed(env=None):
+    """Sıfır harcama kipinde tek tek izin verilen ücretli sağlayıcılar (PAID_PROVIDERS="deepseek"; editör kararı).
+    Claude bu listeyle yazmaya alınmaz: Claude yalnız son denetimde (review_order) ve CLAUDE_REVIEW=1 ile çalışır."""
+    env = os.environ if env is None else env
+    return {n.strip().lower() for n in (env.get("PAID_PROVIDERS") or "").split(",") if n.strip()} - {"claude"}
 
 
 def limits(env=None):
     """Günlük çağrı sınırları. Ücretli sağlayıcıya, açıkça başka değer verilmedikçe varsayılan bütçe uygulanır."""
     env = os.environ if env is None else env
-    out = {name: DEFAULT_PAID_DAILY_LIMIT for name in PAID}
+    out = {name: DEFAULT_DAILY_LIMIT.get(name, DEFAULT_PAID_DAILY_LIMIT) for name in PAID}
     for part in (env.get("MODEL_DAILY_LIMITS") or "").split(","):
         if "=" in part:
             name, value = part.split("=", 1)
