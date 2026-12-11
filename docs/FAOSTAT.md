@@ -1,6 +1,6 @@
 # FAOSTAT toplu veri (11 Aralık 2026)
 
-`.github/workflows/faostat-toplu.yml` her ayın 12'sinde 07.23 TSİ'de ve elle çalışır. FAOSTAT'ın herkese açık toplu dosyalarını (`bulks-faostat.fao.org`, anahtarsız) indirir. Dosya adları FAOSTAT'ın kendi listesinden (`datasets_E.json`) okunur.
+`.github/workflows/faostat-toplu.yml` her pazartesi 07.23 TSİ'de ve elle çalışır (editör kararı 11 Aralık 2026; önce ayın 12'si). FAOSTAT'ın herkese açık toplu dosyalarını (`bulks-faostat.fao.org`, anahtarsız) indirir. Dosya adları FAOSTAT'ın kendi listesinden (`datasets_E.json`) okunur.
 
 | Kod | İçerik | Bizde ne işe yarar |
 |---|---|---|

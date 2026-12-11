@@ -67,3 +67,10 @@ def test_is_akisi():
     assert all(len(s["uses"].split("@")[1]) == 40 for s in wf["jobs"]["faostat"]["steps"] if "uses" in s)
     metin = yol.read_text(encoding="utf-8")
     assert "git push" not in metin and "secrets." not in metin
+
+
+def test_is_akisi_haftalik():
+    """Editör kararı (11 Aralık 2026): FAOSTAT toplu dosyaları haftalık yenilenir (pazartesi 04.23 UTC)."""
+    wf = yaml.safe_load(Path(".github/workflows/faostat-toplu.yml").read_text(encoding="utf-8"))
+    tetik = wf.get("on") or wf.get(True)
+    assert [s["cron"] for s in tetik["schedule"]] == ["23 4 * * 1"]
