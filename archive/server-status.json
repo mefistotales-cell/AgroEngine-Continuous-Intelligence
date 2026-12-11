@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261211T015039Z",
-  "code_version": "53b8c653fb968b844572311880f1108c8f6b2922",
+  "exported_at": "20261211T041951Z",
+  "code_version": "fb400c537b8f21bbc8d74a63f453438e6dc7f11a",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3042,
-    "disk_free_gb": 70.5,
+    "mem_available_mb": 3037,
+    "disk_free_gb": 70.3,
     "load1": 0.09
   },
   "latest_run": {
-    "ts": "20261211T011724Z",
+    "ts": "20261211T040341Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1108
+    "news_items": 1079
   },
   "recent_statuses": [
     "ok",
@@ -19,33 +19,26 @@
     "ok"
   ],
   "github_schedule": {
-    "status": "gecikme",
-    "stale": [
-      "Source intake and category validation",
-      "Server sync"
-    ],
+    "status": "ok",
+    "stale": [],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-09T12:57:22Z",
-        "age_h": 38.8,
+        "last": "2026-12-11T03:56:20Z",
+        "age_h": 0.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-11T00:47:22Z",
-        "age_h": 2.9,
+        "last": "2026-12-11T04:04:30Z",
+        "age_h": 0.6,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-11T01:58:11Z",
-        "age_h": 1.7,
+        "last": "2026-12-11T03:57:22Z",
+        "age_h": 0.7,
         "limit_h": 2
       }
     },
-    "checked_at": "20261211T034305Z",
-    "kicked": [
-      "Source intake and category validation",
-      "Server sync"
-    ]
+    "checked_at": "20261211T044125Z"
   },
-  "synced_at": "20261211T035832Z"
+  "synced_at": "20261211T050239Z"
 }
