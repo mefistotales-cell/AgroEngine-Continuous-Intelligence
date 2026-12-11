@@ -584,6 +584,19 @@
      ],
      "sonraki_adim": "Pilot 'bal-il' ve 'kanatli-fcr'.",
      "mevcut_kismi_kapsam": "FAOSTAT ülke düzeyi kayıtlar"
+    },
+    {
+     "id": "hay-11",
+     "konu": "İl bazında hayvan sayıları (sığır kültür/melez/yerli, manda, koyun, keçi, kanatlı, arı kovanı) ve hayvansal üretim (süt, et, bal, yapağı/tiftik)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "TÜİK MEDAS Hayvancılık İstatistikleri (İBBS 3. düzey)",
+      "TÜİK MEDAS Kümes Hayvancılığı",
+      "TÜİK MEDAS Süt Ürünleri İstatistikleri"
+     ],
+     "sonraki_adim": "MEDAS bu ortamdan kapalı (biruni.tuik.gov.tr proxy 403). Editör Excel'i elle indirir (il-urun-kapsami/tuik/medas-yapisi.md adımları; gösterge × il × yıl ≤ 50.000) ve app.official_tables MEDAS içe aktarma yoluyla SHA-256 manifestle alınır; hayvancılık ölçüleri için ayrıştırıcıya etiket eklenmesi gerekir.",
+     "mevcut_kismi_kapsam": "datasets/hayvancilik: il bazında yalnız karma yem üretimi (2025, K3); il hayvan sayısı yok"
     }
    ]
   },
@@ -1035,7 +1048,8 @@
       "NOAA GHCN (59 istasyon mevcut)"
      ],
      "sonraki_adim": "MGM talebinin sonucu bekleniyor (editör).",
-     "mevcut_kismi_kapsam": "datasets/iklim/noaa_*"
+     "mevcut_kismi_kapsam": "datasets/iklim/mgm_resmi_yagis.csv, datasets/iklim/mgm_chirps_karsilastirma.csv",
+     "not": "2026-12-10: MGM yıllık raporlarından Türkiye alansal yağışı 2015–2019, 2023–2025, su yılı 2021–2023 ve 2025–2026, 2025 bölge ve il uç değerleri sayfa referanslı arşivlendi (datasets/iklim/mgm_resmi_yagis.csv). Günlük istasyon ölçümü ve il bazında aylık alansal yağış hâlâ yok; 2020–2022 takvim yılı raporları verilmedi. Eksik açık kalır."
     },
     {
      "id": "ikl-02",
@@ -1165,7 +1179,8 @@
       "AgERA5 ET₀"
      ],
      "sonraki_adim": "CHC sunucusu bu ortamda kapalı; editör izni yalnız 1981–2025 CHIRPS indirmesini kapsıyor. Yeni izin ve iş akışı gerekir (14 Aralık sonrası).",
-     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284)"
+     "mevcut_kismi_kapsam": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz (sürüm 2, 1981–2025, #284); ikinci ET₀ (Hobbins) duyarlılığı: datasets/iklim/kuraklik_dis_paket_karsilastirma.json",
+     "not": "2026-12-10: Editörün dış paketiyle (CHIRPS v3 aylık + Hobbins ETos, 2026-07'ye kadar) anahtar bazında karşılaştırma yapıldı: SPI r 0,997, SPEI r 0,973; fark ET₀ kaynağından. 2026 ayları AgroEngine arşivine girmedi (CHC erişimi yok). Eksik açık kalır."
     }
    ]
   },
@@ -1457,6 +1472,11 @@
      "ne": "Göstergeler: producer_price, export_volume, export_value tanımlı",
      "yer": "config/indicators.json",
      "pr": []
+    },
+    {
+     "ne": "Birincil kaynakta okunan borsa ve kurum fiyatları: 46 kayıt (Adana TB, Gaziantep TB, Polatlı TB, ESK karkas geri alım), 9-10 Aralık 2026; birim kaynakta yazılan kadar, eksik kısım kanit_gerekli. 81 il × ürün × pazar matrisi (TÜİK MEDAS 2025 üretim/alan + borsa + hal)",
+     "yer": "datasets/pazar/, scripts/il_urun_kapsami.py, knowledge market_price",
+     "pr": []
     }
    ],
    "atlanan_tekrarlar": [
@@ -1473,8 +1493,9 @@
       "belediye hal bültenleri",
       "TÜİK TÜFE madde fiyatları"
      ],
-     "sonraki_adim": "Hal Kayıt Sistemi depoda hiç yok (grep: 0); tarimdapusula-brecete Mersin/Adana hal listeleri ayrı depoda (yayın deposu, yazılmaz).",
-     "mevcut_kismi_kapsam": "TÜİK producer_price"
+     "sonraki_adim": "Hal fiyatı için tarihli ve kaynak adresli bülten gerekli: Hal Kayıt Sistemi ya da belediye hal sayfaları (Adana, Antalya, Mersin) ortam izniyle. Çukurova Defteri hal listesinde tarih ve adres yok, adet/bağ satırları TL/kg sütununda; fiyat alınmadı. Perakende (TÜFE madde) için TÜİK erişimi kapalı. Mersin TB bu ortamdan yanıt vermedi.",
+     "mevcut_kismi_kapsam": "TÜİK producer_price; datasets/pazar/borsa_fiyatlari.csv (borsa salon/serbest piyasa, 4 kurum, 2 il günü); hal ürün listesi yalnız kapsam (fiyat yok)",
+     "not": "10 Aralık 2026: il-urun-kapsami paketinin 54 borsa satırından 13'ü birincil kaynakla aynı, 1'i hazinede zaten var (USK), 40'ı doğrulanamadı (sayfa başka tarihi gösteriyor, adres yanıt vermiyor ya da kalem adreste yok). Durum kismi kalır: aynı ürün-tarih-il için üretici + hal + perakende üçlüsü yok."
     },
     {
      "id": "paz-02",

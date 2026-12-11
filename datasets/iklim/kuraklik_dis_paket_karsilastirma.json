@@ -1,0 +1,75 @@
+{
+ "amac": "Editörün getirdiği dış kuraklık paketi (CHIRPS v3 aylık + Hobbins ETos) ile AgroEngine il kuraklık arşivinin anahtar bazında karşılaştırması. Paketin verisi depoya konmadı; yalnız karşılaştırma sonucu.",
+ "tarih": "2026-12-10",
+ "anahtar": [
+  "il",
+  "yil",
+  "ay",
+  "olcek_ay"
+ ],
+ "dis_paket": {
+  "dosya": "kuraklik-gostergeleri.csv",
+  "satir": 177940,
+  "sha256": "060c134c127e0f598714d3c8dccd5a261045a226989500400c4c45adc3f74398",
+  "girdi_dosyasi": "il-aylik-yagis-pet.csv",
+  "girdi_sha256": "2a5b5f8ce8d52fc441d4ecbde5f213155a7f1f5232104901c510b3846dfadc9a",
+  "kalibrasyon": "1991-2020",
+  "son_ay": "2026-07",
+  "not": "Afyonkarahisar pakette 'Afyon' adıyla; eşleştirmede düzeltildi."
+ },
+ "fark_satirlari": {
+  "yalniz_dis_pakette": 4438,
+  "turkiye_geneli": 2170,
+  "ay_2026": 2268,
+  "yalniz_agroengine": 0,
+  "aciklama": "Pakette Türkiye geneli serisi ve 2026 Ocak–Temmuz var; AgroEngine arşivi 81 il, 1981–2025. AgroEngine'de olup pakette olmayan anahtar yok."
+ },
+ "karsilastirma": {
+  "surum_1 (#283)": {
+   "ortak": 173502,
+   "SPI": {
+    "r": 0.991,
+    "ort_mutlak_fark": 0.116,
+    "fark_gt_0_5": 1167,
+    "kurak_sinif_farki": 6129
+   },
+   "SPEI": {
+    "r": 0.962,
+    "ort_mutlak_fark": 0.202,
+    "fark_gt_0_5": 12649,
+    "kurak_sinif_farki": 9106,
+    "yalniz_birinde_bos": 46
+   }
+  },
+  "surum_2 (#284)": {
+   "ortak": 173502,
+   "SPI": {
+    "r": 0.997,
+    "ort_mutlak_fark": 0.026,
+    "fark_gt_0_5": 441,
+    "kurak_sinif_farki": 1207,
+    "yalniz_birinde_bos": 20
+   },
+   "SPEI": {
+    "r": 0.973,
+    "ort_mutlak_fark": 0.153,
+    "fark_gt_0_5": 8285,
+    "kurak_sinif_farki": 7703,
+    "yalniz_birinde_bos": 4
+   }
+  }
+ },
+ "kurak_sinif_farki_tanimi": "bir kaynakta ≤ −1, ötekinde > −1 olan değer sayısı",
+ "nedenler": {
+  "yagis": "Girdi yağış aynı ürün (CHIRPS v3): AgroEngine günlükten toplanmış, paket aylık dosya; aylık oran 0,996–1,002.",
+  "et0": "SPEI farkının ana nedeni ET₀ kaynağı: AgERA5/Hobbins oranı Ocak 1,24, Temmuz–Ağustos 0,89, Aralık 1,23 (il-ay ortalaması).",
+  "kalibrasyon": "Sürüm 1 dönemin bütün yıllarıyla kalibre ediyordu; sürüm 2 ve paket 1991–2020. SPI uyumu r 0,991 → 0,997.",
+  "kirpma": "Paket ±3,09'da kırpıyor (1.411 değer); AgroEngine kırpmıyor, dağılım dışını boş bırakıyor."
+ },
+ "ulusal_yagis": {
+  "462_ve_706_mm": "81 ilin ağırlıksız ortalaması (küçük ve yağışlı iller büyük illerle eş ağırlıkta).",
+  "424_ve_653_mm": "İl alanıyla ağırlıklı ortalama; MGM'nin alansal ortalamasıyla karşılaştırılabilir olan budur. Paketin girdisi aynı ağırlıkla 425,5 / 655,1 mm veriyor.",
+  "ilk_karsilastirma_notu": "Paketin ilk KARSILASTIRMA.md sürümü ağırlıksız değeri kullanmıştı; ikinci sürüm ağırlıklı değere düzeltildi."
+ },
+ "publish_enabled": false
+}

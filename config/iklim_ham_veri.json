@@ -44,10 +44,9 @@
       "ad": "Meteoroloji Genel Müdürlüğü istasyon verisi",
       "talep_durumu": "talep aşamasında",
       "ham_yeniden_dagitim_izni": false,
-      "editor_karari": {
-        "tarih": "2026-12-09",
-        "metin": "Ham MGM dosyası, MGM yazılı izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı docs/MGM_VERI_TALEBI.md içindedir; gönderilmedi."
-      }
+      "rapor_pdf_depoda": true,
+      "onceki_kararlar": [{"tarih": "2026-12-09", "metin": "Ham MGM dosyası, MGM yazılı izni olmadan depoya girmez. İzin yoksa yalnız türetilmiş özetler girebilir. Dilekçe taslağı docs/MGM_VERI_TALEBI.md içindedir; gönderilmedi."}],
+      "editor_karari": {"tarih": "2026-12-10", "metin": "Editör kararı: MGM yıllık iklim, yağış ve su yılı raporları (PDF) bilgi amaçlı, atıfla açık depoda tutulur (datasets/iklim/mgm_raporlar, SHA-256 manifestli). Karar, açık depoya koymanın yeniden yayım anlamına geldiği ve MGM'nin yeniden dağıtım izninin belgelenmediği hatırlatıldıktan sonra verildi. İstasyon ham verisi (günlük ölçüm) için önceki karar geçerli: yazılı izin olmadan depoya girmez."}
     },
     "meteostat": {
       "ad": "Meteostat günlük istasyon dökümü",

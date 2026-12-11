@@ -45,3 +45,19 @@ def test_sablon_sema():
     jsonschema = pytest.importorskip("jsonschema")  # üretim intake işinde kurulu değil; şema testi PR testlerinde koşar
     sema = json.loads((KOK / "config/schemas/mgm_istasyon.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(sablon(), sema)
+
+
+def test_manifest_disi_mgm_dosyasi_yine_ham_sayilir(tmp_path):
+    import shutil
+    iklim = tmp_path / "datasets" / "iklim"
+    (iklim / "mgm_raporlar").mkdir(parents=True)
+    kaynak = KOK / "datasets" / "iklim" / "mgm_raporlar"
+    shutil.copy(kaynak / "manifest.json", iklim / "mgm_raporlar" / "manifest.json")
+    ilk = json.loads((kaynak / "manifest.json").read_text(encoding="utf-8"))["raporlar"][0]["dosya"]
+    shutil.copy(kaynak / ilk, iklim / "mgm_raporlar" / ilk)
+    (iklim / "mgm_raporlar" / "istasyon_17978.csv").write_text("x", encoding="utf-8")
+    (iklim / "mgm_gunluk.csv").write_text("x", encoding="utf-8")
+    bulunan = depoda_ham_var(tmp_path)
+    assert sorted(bulunan) == ["datasets/iklim/mgm_gunluk.csv", "datasets/iklim/mgm_raporlar/istasyon_17978.csv"]
+    (iklim / "mgm_raporlar" / ilk).write_bytes(b"degisti")
+    assert f"datasets/iklim/mgm_raporlar/{ilk}" in depoda_ham_var(tmp_path)

@@ -32,5 +32,14 @@
  },
  "spi_kaynak": "https://www.droughtmanagement.info/literature/WMO_standardized_precipitation_index_user_guide_en_2012.pdf",
  "spei_kaynak": "https://doi.org/10.1175/2009JCLI2909.1",
- "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir."
+ "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir.",
+ "resmi_dogrulama": {
+  "kaynak": "datasets/iklim/mgm_resmi_yagis.csv (MGM yıllık raporları, sayfa referanslı)",
+  "yil": 8,
+  "chirps_mgm_fark_yuzde_aralik": [
+   2.2,
+   31.7
+  ],
+  "not": "CHIRPS Türkiye yağışını MGM'den genelde yüksek verir; 2025'te fark küçük, normal yüksek olduğu için 2025 açığı CHIRPS türevi indekslerde MGM'den büyük görünür. Mutlak mm için MGM kullanılır."
+ }
 }
