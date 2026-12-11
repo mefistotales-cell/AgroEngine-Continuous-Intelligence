@@ -170,6 +170,8 @@ def error_kind(msg):
         return "istek büyük"
     if "json" in m:
         return "geçersiz JSON"
+    if "tükendi" in m:
+        return "model atlandı (önceki hata)"
     if "402" in m or "payment" in m:
         return "ödeme istiyor"
     if "timeout" in m or "urlerror" in m:
@@ -230,10 +232,18 @@ def evaluate(providers, limit, pause=2.0, budget=None, clock=time.monotonic):
             old = os.environ.get(env_name)
             if model:
                 os.environ[env_name] = model
-            md.EXHAUSTED.clear()
             row = {"provider": p, "model": model or "varsayılan", "tasks": {}}
+            durdur = None
             for name, (payload, check) in TASKS.items():
+                if durdur:  # günlük kota / ödeme: aynı modele yeniden istek atılmaz (kota zorlanmaz)
+                    row["tasks"][name] = {"ok": False, "json": False, "seconds": 0.0, "error": durdur,
+                                          "skipped": True, "detail": "önceki görevde alındı; istek atılmadı"}
+                    continue
+                # model_draft bir hatada modeli bu çalışma için "tükendi" sayar; her görev bağımsız ölçülsün
+                md.EXHAUSTED.clear()
                 row["tasks"][name] = run_task(table[p], payload, check)
+                if row["tasks"][name].get("error") in ("günlük kota", "ödeme istiyor"):
+                    durdur = row["tasks"][name]["error"]
                 time.sleep(pause)
             if model:
                 if old is None:
@@ -268,6 +278,12 @@ def fallback_check(providers):
         return {"ok": False, "note": str(e)[:200]}
 
 
+def _maskele(text):
+    """Hata metninde anahtar biçimli dize varsa gizler (anahtar günlüğe yazılmaz)."""
+    return re.sub(r"(sk-[A-Za-z0-9_-]{8,}|AIza[0-9A-Za-z_-]{10,}|gsk_[A-Za-z0-9]{10,}|[A-Za-z0-9_-]{32,})", "[gizli]",
+                  str(text or "")).replace("`", "'")
+
+
 LABELS = {"turkce": "Türkçe", "uzun": "Uzun metin", "bilim": "Bilim", "sayi": "Sayı koruma", "kaynak": "Kaynak",
           "iddia": "Desteksiz iddia yok", "hesap": "Hesap"}
 
@@ -286,13 +302,19 @@ def render(results, fallback, skipped=(), budget=None):
     lines += ["", f"**Otomatik geçiş:** {'çalışıyor' if fallback.get('ok') else 'ÇALIŞMIYOR'} — "
                   f"{fallback.get('used') or ''} {fallback.get('note', '')}",
               "", "✅ başarılı · ⚠️ geçerli JSON ama görev hatalı · ❌ hata ya da geçersiz JSON · · denenmedi"]
-    calls = [x for r in results for x in r["tasks"].values()]
+    calls = [x for r in results for x in r["tasks"].values() if not x.get("skipped")]
+    atlanan = sum(1 for r in results for x in r["tasks"].values() if x.get("skipped"))
+    if atlanan:
+        lines += ["", f"**Kota/ödeme sonrası istek atılmayan görev:** {atlanan} (başarısız sayıldı, çağrı oranına girmedi)"]
     if calls:
         ok_calls = sum(1 for x in calls if not x.get("error"))
         lines += ["", f"**Başarılı çağrı oranı:** {ok_calls}/{len(calls)} (%{100 * ok_calls / len(calls):.0f}); "
                       "hata türleri: " + (", ".join(f"{k} {v}" for k, v in sorted(
                           {e: sum(1 for x in calls if x.get('error') == e) for e in {x.get('error') for x in calls
                                                                                        if x.get('error')}}.items())) or "yok")]
+    diger = sorted({_maskele(x.get("detail", ""))[:120] for x in calls if x.get("error") == "diğer"})
+    if diger:
+        lines += ["", "**'Diğer' hata örnekleri:**", ""] + [f"- `{d}`" for d in diger[:8]]
     claims = [x for r in results for x in [r["tasks"].get("iddia")] if x and "claims" in x]
     n = sum(x["claims"] for x in claims)
     if n:

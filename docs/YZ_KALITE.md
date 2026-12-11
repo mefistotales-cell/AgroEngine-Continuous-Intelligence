@@ -45,3 +45,38 @@ Mistral'in ücretsiz katmanı ödeme yöntemi istiyor. Bu bir erişim engelidir;
 ## Görev türüne göre seçim
 
 Rapor her görev için başarılı modelleri hızlıdan yavaşa sıralar ("Görev türüne göre en iyi"). `model_draft`'taki tercih listeleri (`GROQ_PREFERRED`, `OPENROUTER_PREFERRED`) bu ölçüme göre güncellenir. Bu ayrı bir değişikliktir ve editör onayı ister; bu PR yönlendirme sırasını değiştirmez.
+
+## Yeni ölçüm: 7 görev (PR #298, ilk çalışma)
+
+Kaynak: `provider-check` `eval` işi 149769261164, 11 Aralık 2026. Değerler iş günlüğünden alındı.
+
+| Sağlayıcı | Model | Puan | Ort. süre | Not |
+|---|---|---|---|---|
+| openrouter | nvidia/nemotron-3.5-super-vl:free | 7/7 | 3,4 sn | — |
+| openrouter | meta/muse-ember-1.1:free | 7/7 | 5,6 sn | — |
+| openrouter | nvidia/nemotron-3.5-lightning:free | 7/7 | 15,4 sn | — |
+| gemini | gemini-3.6-flash | 7/7 | 8,6 sn | — |
+| groq | openai/gpt-oss-120b | 6/7 | 0,8 sn | hesap: dakikalık sınır |
+| groq | openai/gpt-oss-20b | 5/7 | 0,5 sn | kaynak ve iddia görevleri hatalı |
+| gemini | gemini-3.8-flash | 2/7 | 11,4 sn | günlük kota |
+| gemini | gemini-3.7-flash | 1/7 | 5,8 sn | günlük kota |
+| groq | qwen/qwen3.8-27b | 1/7 | 0,1 sn | istek büyük |
+| mistral | 3 model | 0/7 | — | ödeme istiyor (HTTP 402) |
+
+Diğer göstergeler:
+- Desteksiz iddia oranı: 0/10 iddia (%0). Alıntı veren modellerin alıntılarının hepsi kanıtta birebir bulundu.
+- Otomatik geçiş çalışıyor.
+
+**Ölçümde bulunan ve düzeltilen hata.** 84 çağrının 32'si "diğer" hata sayıldı.
+
+Sebep:
+- `model_draft`, bir görevde hata alan modeli (geçersiz JSON, istek büyük, kota) o çalışma için "tükendi" işaretliyor.
+- Değerlendirmede aynı modelin kalan görevleri bu yüzden hiç denenmeden başarısız sayılıyordu.
+- Örnek: qwen tek bir "istek büyük" hatasından sonra 6 görevi kaybetti.
+
+Düzeltme:
+- İşaret artık her görevden önce sıfırlanıyor; her görev bağımsız ölçülüyor.
+- Günlük kota ya da ödeme hatasından sonra aynı modele yeni istek atılmıyor (kota zorlanmaz). Bu görevler "istek atılmadı" diye ayrıca sayılıyor ve çağrı oranına girmiyor.
+- "Diğer" hataların örnekleri artık rapora yazılıyor; anahtar biçimli dizeler gizleniyor.
+
+Yukarıdaki tablo düzeltmeden önceki ölçümdür. Düzeltilmiş ölçüm bu PR'ın bir sonraki CI çalışmasında alınacak.

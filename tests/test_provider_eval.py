@@ -76,7 +76,7 @@ def test_budget_stops_new_models_and_report_shows_metrics(monkeypatch):
             return json.dumps({"a": "K1", "b": "K2", "c": "K3"})
         if "kanıtı kullanarak" in t:
             return json.dumps({"claims": [{"text": "x", "quote": "Dekara 25 kg azot verildi"}], "unanswerable": []})
-        raise RuntimeError("HTTP 429 tokens per day (TPD)")
+        raise RuntimeError("HTTP 500 sunucu hatası")
     monkeypatch.setattr(pe.router, "providers", lambda: {"groq": fake})
     monkeypatch.setattr(pe, "models_for", lambda p, n: ["m1", "m2"])
     ticks = iter([0, 0, 1000])
@@ -85,5 +85,29 @@ def test_budget_stops_new_models_and_report_shows_metrics(monkeypatch):
     r = results[0]
     assert r["tasks"]["kaynak"]["ok"] and not r["tasks"]["iddia"]["ok"] and r["tasks"]["iddia"]["unsupported"] == 1
     text = pe.render(results, {"ok": False, "note": "x"}, skipped, 500)
-    assert "| 1/7 |" in text and "Başarılı çağrı oranı:** 2/7" in text and "günlük kota 5" in text
+    assert "| 1/7 |" in text and "Başarılı çağrı oranı:** 2/7" in text and "diğer 5" in text
+    assert "- `HTTP 500 sunucu hatası`" in text
     assert "Desteksiz iddia oranı:** 1/1" in text and "- Kaynak: groq m1" in text and "denenmedi:** groq m2" in text
+
+
+def test_each_task_measured_independently_and_quota_not_retried(monkeypatch):
+    calls = []
+
+    def flaky(payload, system=None):
+        calls.append(payload["task"][:12])
+        if len(calls) == 1:
+            pe.md.EXHAUSTED.setdefault("groq", set()).add("m1")  # model_draft modeli "tükendi" sayar
+            raise RuntimeError("groq m1: geçersiz JSON")
+        assert not pe.md.EXHAUSTED.get("groq"), "önceki görevin hatası sonraki görevi etkilememeli"
+        raise RuntimeError("HTTP 429 tokens per day (TPD) sk-abcdefghijklmnop")
+    monkeypatch.setattr(pe.router, "providers", lambda: {"groq": flaky})
+    monkeypatch.setattr(pe, "models_for", lambda p, n: ["m1"])
+    results, _ = pe.evaluate(["groq"], 1, pause=0)
+    t = results[0]["tasks"]
+    assert len(calls) == 2  # kota hatasından sonra istek yok
+    assert t["turkce"]["error"] == "geçersiz JSON" and t["uzun"]["error"] == "günlük kota"
+    assert all(x["skipped"] and x["error"] == "günlük kota" for n, x in t.items() if n not in ("turkce", "uzun"))
+    text = pe.render(results, {"ok": True, "used": "groq", "note": ""})
+    assert "istek atılmayan görev:** 5" in text and "Başarılı çağrı oranı:** 0/2" in text
+    assert pe.error_kind("groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi") == "model atlandı (önceki hata)"
+    assert pe._maskele("key sk-abcdefghijklmnop failed") == "key [gizli] failed"
