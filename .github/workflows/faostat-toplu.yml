@@ -1,0 +1,60 @@
+name: FAOSTAT toplu
+
+# Her ayın 12'sinde 04.23 UTC (07.23 TSİ) ve elle. FAOSTAT QCL, PP, RL, RFN, RP toplu dosyalarını indirir; Türkiye ve
+# 10 karşılaştırma ülkesinin satırlarını ayıklar; hepsini `veri-faostat` Release ekine koyar (aynı adlı ek yenilenir).
+# main ve data dallarına yazmaz; anahtar gerekmez.
+on:
+  schedule:
+    - cron: "23 4 12 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: faostat-toplu
+  cancel-in-progress: false
+
+jobs:
+  faostat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      ETIKET: veri-faostat
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: FAOSTAT indir ve ayıkla
+        run: python -m scripts.faostat_toplu_indir --out faostat
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: faostat-${{ github.run_id }}
+          path: faostat/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Release ekine koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$ETIKET" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            cat > notlar.md <<'NOT'
+          FAOSTAT toplu dosyaları (normalleştirilmiş): QCL üretim ve hayvan, PP üretici fiyatı, RL arazi kullanımı,
+          RFN gübre (besin maddesi), RP tarım ilacı. Her biri için ham ZIP ve Türkiye ile 10 karşılaştırma ülkesinin
+          (M49: 792, 300, 724, 380, 818, 364, 100, 504, 860, 804, 643) ayıklanmış satırları. Manifest kaynak adresi,
+          FAOSTAT güncelleme tarihi ve SHA-256 verir. İndirici: scripts/faostat_toplu_indir.py.
+
+          Kaynak: FAO. FAOSTAT. https://www.fao.org/faostat/ (CC BY-NC-SA 3.0 IGO). FAOSTAT'ın Türkiye verisi büyük
+          ölçüde TÜİK kökenlidir; bağımsız ikinci kaynak sayılmaz.
+          NOT
+            gh release create "$ETIKET" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "FAOSTAT toplu veri" --notes-file notlar.md --latest=false
+          fi
+          gh release upload "$ETIKET" faostat/*.zip faostat/*.csv.gz faostat/faostat_manifest.json \
+            --repo "$GITHUB_REPOSITORY" --clobber
