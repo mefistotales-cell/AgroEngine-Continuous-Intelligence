@@ -75,6 +75,13 @@ def arsiv_oku(klasor, simdi):
             "knowledge_entries": q("SELECT count(*) FROM knowledge_entries WHERE recorded >= ?", sinir)[0][0]}
         out["db"]["tablo_satir"] = {t: q(f'SELECT count(*) FROM "{t}"')[0][0] for (t,) in q(
             "SELECT table_name FROM duckdb_tables() WHERE schema_name='main' ORDER BY 1")}
+        # Kusur hazinesi (V4 §18): her kaydın son sürümünden açık P0/P1 sayısı. Tablo yoksa alan yazılmaz.
+        if out["db"]["tablo_satir"].get("defect_log") is not None:
+            out["db"]["kusur_acik"] = {f"{r[0]}:{r[1]}": r[2] for r in q(
+                "SELECT kaynak, json_extract_string(kayit, '$.oncelik') o, count(*) FROM defect_log d "
+                "WHERE surum = (SELECT max(surum) FROM defect_log e WHERE e.kimlik = d.kimlik) "
+                "AND json_extract_string(kayit, '$.durum') IN ('açık','düzeltiliyor','doğrulama bekliyor','tekrarladı','gözleniyor') "
+                "AND o IN ('P0','P1') GROUP BY 1, 2 ORDER BY 1, 2")}
     return out
 
 
@@ -161,10 +168,21 @@ def panel(arsiv, gh, simdi):
     if led:
         s = led[0]["summary"]
         p["kaynak_erisimi"] = {"deger": {"kayitli": s.get("sources_registered"), "calisan": s.get("sources_ok"),
-                                         "basarisiz": s.get("sources_failed"), "bozuk_ornek": (s.get("degraded_sources") or [])[:10]},
+                                         "basarisiz": s.get("sources_failed"), "bozuk_ornek": (s.get("degraded_sources") or [])[:10],
+                                         # Neden sınıfları: eski kayıtlarda yoktur, o durumda "kayıtlı değil" yazılır.
+                                         "neden": s.get("failure_kinds") or "kayıtlı değil (bu sürümden önceki çalışma)"},
                                "kaynak": f"run_ledger {led[0]['run_id']}"}
     else:
         p["kaynak_erisimi"] = yok("run_ledger okunamadı")
+    # Arama motoru başına bağımsız başarı (SearXNG; sunucunun son döngüsü). Ölçüm yoksa yazılmaz, tahmin yok.
+    se = d.get("search_engines")
+    if "kaynak_erisimi" in p and p["kaynak_erisimi"].get("deger") != "ölçülmedi":
+        p["kaynak_erisimi"]["deger"]["arama_motorlari"] = (
+            {e: f"{s.get('sorgu_yaniti')}/{s.get('sorgu')} sorgu, {s.get('cevapsiz')} cevapsız" for e, s in sorted(se.items())}
+            if se else "ölçülmedi (sunucu henüz motor ölçümü göndermedi)")
+        for e, s in (se or {}).items():
+            if s.get("sorgu") and not s.get("sorgu_yaniti"):
+                uyari.append(f"Arama motoru {e}: son döngüde {s['sorgu']} sorgunun hiçbirinde sonuç yok")
     kq = db.get("kuyruk")
     if kq is not None:
         bekleyen = next((x for x in kq if x["status"] == "pending"), None)
@@ -221,6 +239,10 @@ def panel(arsiv, gh, simdi):
     iss = (gh or {}).get("saglik_issue")
     if iss and iss["durum"] == "open":
         uyari.append(f"Sistem sağlığı issue'su #{iss['numara']} açık")
+    acik = db.get("kusur_acik") or {}
+    if acik:
+        uyari.append("Açık P0/P1 kusur (V4 §19; açıkken üretime hazır denmez): "
+                     + ", ".join(f"{k} {v}" for k, v in sorted(acik.items())))
     p["uyarilar"] = {"deger": uyari, "zamanlama": gs.get("status"), "saglik_issue": iss,
                      "kaynak": "server-status.github_schedule, health-check issue, yukarıdaki eşikler"}
     return {"olusturma": simdi.strftime("%Y-%m-%dT%H:%M:%SZ"), "kod_surumu": d.get("code_version"),

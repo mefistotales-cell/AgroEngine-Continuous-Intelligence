@@ -17,6 +17,18 @@ isteyen analizler `app/analysis_queue.py` ile `research.duckdb` içindeki `analy
 - `needs_editor`: Model çıktısı üst üste 6 kez denetimden geçmedi. Kota ve kesinti bu sayıya girmez. Aynı girdiyle model yeniden çağrılmaz; editör kanıtı ya da brifi düzeltince (yeni girdi anahtarı) görev sıfırdan başlar.
 - `obsolete`: Konu artık yok (eksik kapandı, haber akıştan düştü). Satır silinmez.
 
+## Yeniden deneme beklemesi (11 Aralık 2026, V3 §13)
+Kota, sağlayıcı (`ai`) ya da ağ (`network`) hatası alan bekleyen görev, bekleme süresi dolmadan yeniden denenmez.
+- **Kural:** ilk hatadan sonraki çalışma yeniden dener. Sonraki her hatada bekleme 2^(deneme−1) saattir: 2, 4, 8, 16 saat, en çok 24 saat (`BACKOFF_MAX_H`).
+- **Bekleme sırasında:** görev değişmez (deneme sayısı artmaz). Kuyruğun önüne geçmez, böylece sıradaki görevlerin süresini tüketmez. Taslak "kuyrukta (bekleme)" notuyla editöre görünür.
+- **Kapsam dışı:**
+  - kalite (`quality`) hataları: `needs_editor` sınırıyla yönetilir;
+  - süre bütçesi (`time`): model çağrısı değildir.
+- **Girdi değişince:** editör düzeltmesi gibi bir değişiklikte bekleme yoktur.
+- **Neden:** 11 Aralık'ta beş taslak 7–23 kez denenmişti. Her çalışmada aynı başarısız sağlayıcı zinciri yeniden harcanıyordu.
+- **Gerçek veri sınaması** (data dalı, 11 Aralık 10.00 UTC): yapay zekâ hatasındaki görev (7 deneme) 17,9 saat bekler. Süre bütçesi yüzünden hiç denenemeyen dört görev sıranın önüne geçer.
+- **Bilinen sınır:** `attempts` süre bütçesi işaretlerini de sayar. Bu yüzden çok kez "süre" almış bir görev ilk yapay zekâ hatasında doğrudan 24 saat bekler. Şema değişmesin diye ayrı sayaç eklenmedi. Bilim ve olay eşleştirme toplu çağrı yapar; bu kural şimdilik yalnız taslaklarda uygulanır.
+
 Taslak yazılıp yalnızca bağımsız denetim kesinti yüzünden yapılamadıysa yazılan taslak saklanır; sonraki çalışmada yalnızca denetim denenir. Tek sağlayıcı tanımlıysa (denetçi yok) bu kesinti sayılmaz.
 
 ## Kesinti sayılmayan durum

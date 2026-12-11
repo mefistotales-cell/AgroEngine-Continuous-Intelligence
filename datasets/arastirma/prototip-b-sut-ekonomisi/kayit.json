@@ -1,0 +1,1299 @@
+{
+ "gorev_id": "prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3",
+ "baslangic": "2026-12-11T08:38:08Z",
+ "soru": {
+  "id": "prototip-b-sut-ekonomisi",
+  "soru": "Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?",
+  "urunler": [
+   "dairy"
+  ],
+  "iller": [],
+  "motorlar": [
+   "yem",
+   "hayvancilik",
+   "thi",
+   "pazar",
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "dairy",
+   "milk",
+   "cow",
+   "cattle",
+   "silage",
+   "feed"
+  ],
+  "alternatifler": [
+   {
+    "ad": "silaj ağırlıklı rasyon",
+    "anahtar_kelimeler": [
+     "silage"
+    ]
+   },
+   {
+    "ad": "sıcak stresi azaltma",
+    "anahtar_kelimeler": [
+     "heat stress"
+    ]
+   }
+  ],
+  "motoru_olmayan_konular": [
+   "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
+   "veteriner ve hayvan sağlığı maliyeti",
+   "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
+  ]
+ },
+ "sure_ms": 1848,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 4,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 1362,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 480,
+   "motorlar": [
+    "yem",
+    "hayvancilik",
+    "thi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 7
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 168,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 296,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 7,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?",
+   "urunler": [
+    "dairy"
+   ],
+   "iller": [
+    "Türkiye düzeyi"
+   ],
+   "motorlar": [
+    "yem",
+    "hayvancilik",
+    "thi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [
+    {
+     "ad": "silaj ağırlıklı rasyon",
+     "anahtar_kelimeler": [
+      "silage"
+     ]
+    },
+    {
+     "ad": "sıcak stresi azaltma",
+     "anahtar_kelimeler": [
+      "heat stress"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": [
+    "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
+    "veteriner ve hayvan sağlığı maliyeti",
+    "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
+   ]
+  },
+  "eslestir": {
+   "iller": [],
+   "plaka": {},
+   "urunler": [
+    "dairy"
+   ],
+   "urun_anahtarlari": {
+    "dairy": {
+     "medas_pazar": [
+      "dairy"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true
+    }
+   },
+   "anahtar_kelimeler": [
+    "dairy",
+    "milk",
+    "cow",
+    "cattle",
+    "silage",
+    "feed"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "dairy"
+   ],
+   "iller": [],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 4,
+     "urun_ve_il": 0
+    },
+    "research.comparisons": {
+     "urun": 9,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 350,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 169,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 70,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 64,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 96,
+     "urun_ve_il": 0
+    },
+    "research.review_queue_listings": {
+     "urun": 3,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 43,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 3,
+     "urun_ve_il": 0
+    },
+    "tuik.tuik_flows": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "tuik.tuik_observations": {
+     "urun": 86,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Metin eşleşmesidir; kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "yem": {
+    "bulgu": {
+     "senaryolar": [
+      {
+       "senaryo": "Mısır silajı, KM ortalaması",
+       "tl_kg_km": "16.16",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en düşük örnek",
+       "tl_kg_km": "21.18",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en yüksek örnek",
+       "tl_kg_km": "11.78",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 1 KM",
+       "tl_kg_km": "14.37",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 2 (KM, HP %KM, ME TSE 1991)",
+       "tl_kg_km": "14.18",
+       "tl_mj_me": "1.51",
+       "tl_kg_hp": "75.62",
+       "neden_bos": ""
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM",
+       "tl_kg_km": "22.91",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM",
+       "tl_kg_km": "22.84",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Buğday samanı, Özkan ve ark. 2020 KM",
+       "tl_kg_km": "4.71",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      }
+     ]
+    },
+    "eksik": [
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Yem besin başına maliyet",
+      "tur": "turetilmis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+      "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392"
+     }
+    ],
+    "uyari": [
+     "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1
+   },
+   "hayvancilik": {
+    "bulgu": {
+     "sigir": {
+      "fao_stok": {
+       "donem": "2024",
+       "deger": "16824208.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_verim": {
+       "donem": "2024",
+       "deger": "3380.000000",
+       "birim": "kg/An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretim": {
+       "donem": "2024",
+       "deger": "21040442.210000",
+       "birim": "t",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_sagilan": {
+       "donem": "2024",
+       "deger": "6225000.000000",
+       "birim": "An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretici_fiyat_lcu": {
+       "donem": "2024",
+       "deger": "14707.400000",
+       "birim": "LCU",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_usd": {
+       "donem": "2024",
+       "deger": "448.300000",
+       "birim": "USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_endeksi": {
+       "donem": "2025",
+       "deger": "1626.620000",
+       "birim": "Producer Price Index (2014-2016 = 100)",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_emisyon_yogunluk": {
+       "donem": "2024",
+       "deger": "0.590100",
+       "birim": "kg CO2eq/kg",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_emisyon_co2eq": {
+       "donem": "2024",
+       "deger": "12415.812000",
+       "birim": "kt",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_ithalat_miktar": {
+       "donem": "2024",
+       "deger": "2.000000",
+       "birim": "t",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ithalat_deger": {
+       "donem": "2024",
+       "deger": "2.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_miktar": {
+       "donem": "2024",
+       "deger": "7149.480000",
+       "birim": "t",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_deger": {
+       "donem": "2024",
+       "deger": "5824.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "cig_sut_tavsiye_fiyati": {
+       "donem": "2026: 22 Ocak - 30 Nisan",
+       "deger": "22.22",
+       "birim": "TL/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yillara-gore-cig-sut-fiyatlari-2194/"
+      },
+      "sut_yem_paritesi": {
+       "donem": "Şubat-Mart 2014",
+       "deger": "1.18",
+       "birim": "kg/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/cig-sut-yem-paritesi-627/"
+      },
+      "yem_fiyati": {
+       "donem": "2026-09",
+       "deger": "4.38",
+       "birim": "TL/kg",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yemlerin-ortalama-fiyatlari/"
+      },
+      "sut_yemi_fiyati": {
+       "donem": "2026-09",
+       "deger": "20.07",
+       "birim": "TL/kg",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yemlerin-ortalama-fiyatlari/"
+      },
+      "litre_maliyeti": {
+       "donem": "kasim2020-maliyet",
+       "deger": "2.53",
+       "birim": "TL/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "yem_gideri_tl_gun": {
+       "donem": "ekimaralik2017maliyet",
+       "deger": "17.866",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/ekimaralik2017maliyet.pdf"
+      },
+      "diger_gider_tl_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "18.86",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "gelir_tl_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "4.80",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "sut_verimi_lt_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "20",
+       "birim": "L/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 168
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 81,
+     "tepe_min": 63.5,
+     "tepe_medyan": 77.1,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Osmaniye",
+       "thi": 85.3,
+       "ay": 7
+      },
+      {
+       "il": "Antalya",
+       "thi": 84.3,
+       "ay": 8
+      },
+      {
+       "il": "Şanlıurfa",
+       "thi": 82.9,
+       "ay": 7
+      },
+      {
+       "il": "Aydın",
+       "thi": 82.6,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 17,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 119,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 75.52,
+      "tepe_medyan": 79.63,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       },
+       {
+        "nokta": "IZMIR/GUZELYALI",
+        "il": "İzmir",
+        "hucre_rakim_m": "127.14",
+        "thi": 80.58,
+        "ay": 7
+       },
+       {
+        "nokta": "İzmir",
+        "il": "İzmir",
+        "hucre_rakim_m": "249.06",
+        "thi": 80.34,
+        "ay": 7
+       },
+       {
+        "nokta": "EDIRNE",
+        "il": "Edirne",
+        "hucre_rakim_m": "118.81",
+        "thi": 80.24,
+        "ay": 7
+       },
+       {
+        "nokta": "Trabzon",
+        "il": "Trabzon",
+        "hucre_rakim_m": "155.92",
+        "thi": 80.02,
+        "ay": 7
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 296
+   },
+   "pazar": {
+    "bulgu": {},
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "dairy": {
+      "raw_cow_milk": {
+       "madde": "Raw milk from dairy cattle (exclude buffalo)",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 25.83,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 18.58,
+       "son12_max": 25.83,
+       "kayit": 34,
+       "bir_yil_once": 17.77
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Rumen fermentation profile and methane mitigation potential of mango and avocado byproducts as feed ingredients and supplements.",
+       "doi": "10.1038/s41598-025-00675-2",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Nitrogen fertilization effects on biomass yield and silage quality of rainfed winter forage cereals in Pakistan.",
+       "doi": "10.1186/s12870-026-09239-6",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Interactive effects of nitrogen rates and deficit irrigation on yield, forage quality, and water productivity of silage sorghum under subsurface drip irrigation.",
+       "doi": "10.3389/fpls.2026.1832758",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effects of Myrtus (&lt;i&gt;Myrtus communis&lt;/i&gt; L.) Extract Supplementation in the Diet on Metabolic, Immune, and Performance Parameters of Dairy Cows During the Transition Period.",
+       "doi": "10.3390/ani16040632",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "MycoTWIN Working Group Discussion: A Multi-Actor Perspective on Future Research Directions for Mycotoxins and Toxigenic Fungi Along the Food and Feed Chain.",
+       "doi": "10.3390/foods13223582",
+       "yil": 2024,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity.",
+       "doi": "10.3390/plants15172734",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Wet-Bulb Temperature as a Superior Predictor of Milk Yield and Reproductive Performance in Holstein Cows in a Continental Climate.",
+       "doi": "10.3390/vetsci13020149",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Wet-Bulb Temperature as a Superior Predictor of Milk Yield and Reproductive Performance in Holstein Cows in a Continental Climate.",
+       "doi": "10.3390/vetsci13020149",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Food and Feed Safety in Albanian Exports: A Five-Year Analysis of RASFF Notifications (2020-2024).",
+       "doi": "10.3390/vetsci13111255",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Genetic analysis of &lt;i&gt;DDR1&lt;/i&gt; polymorphisms as robust markers for milk yield in Simmental cattle.",
+       "doi": "10.5194/aab-68-663-2025",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Assessment of reproductive performance in dairy cows using explainable machine learning.",
+       "doi": "10.5194/aab-69-469-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effect of cumin essential oil usage on fermentation quality, aerobic stability and in vitro digetibility of alfalfa silage.",
+       "doi": "10.5713/ajas.17.0834",
+       "yil": 2018,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Accelerating silage maize breeding: forage yield and nutritive quality of doubled haploid-derived hybrids.",
+       "doi": "10.7717/peerj.20197",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effects of glucose spraying and lactic acid bacteria inoculation applied to high-moisture alfalfa during pre- and post-harvest periods on silage fermentation and feed quality.",
+       "doi": "10.7717/peerj.20276",
+       "yil": 2025,
+       "duzey": "B1",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 7
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": []
+    },
+    "eksik": [
+     [
+      "teknoloji",
+      null,
+      "Türkiye",
+      "eşleşen pilot/proje tasarımı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+    },
+    {
+     "konu": "teknoloji",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "eşleşen pilot/proje tasarımı yok"
+    },
+    {
+     "konu": "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "veteriner ve hayvan sağlığı maliyeti",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    }
+   ],
+   "konu_basina": {
+    "yem": 7,
+    "hayvancilik": 0,
+    "thi": 1,
+    "pazar": 0,
+    "bilim": 0,
+    "teknoloji": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Yem besin başına maliyet",
+     "tur": "turetilmis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+     "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392",
+     "motor": "yem",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 8,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 17,
+   "duzey": {
+    "B3": 8,
+    "B2": 8,
+    "B1": 1
+   },
+   "bulgu_metni_okunmamis": 17,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "supported",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "soil",
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {},
+   "ulusal_fiyat": {
+    "dairy": {
+     "raw_cow_milk": {
+      "madde": "Raw milk from dairy cattle (exclude buffalo)",
+      "birim": "TL/kg",
+      "son_donem": "2026-10",
+      "son_deger": 25.83,
+      "son12_kayit_donem": [
+       "2025-11",
+       "2026-10"
+      ],
+      "son12_min": 18.58,
+      "son12_max": 25.83,
+      "kayit": 34,
+      "bir_yil_once": 17.77
+     }
+    }
+   },
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "silaj ağırlıklı rasyon",
+     "eslesen_kayit": 6,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "sıcak stresi azaltma",
+     "eslesen_kayit": 2,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+   ],
+   "saha_ihtiyaci": [
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 12
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

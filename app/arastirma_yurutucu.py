@@ -49,7 +49,14 @@ ADIM_ADI = {"cerceve": "Sorunun çerçevesi", "eslestir": "Ürün ve coğrafya e
             "bilim": "Bilimsel kanıt", "turkiye": "Türkiye uyarlaması", "ekonomi": "Ekonomik hesap",
             "alternatif": "Alternatif çözümler", "rapor": "Rapor ve grafik", "belirsizlik": "Belirsizlik ve saha ihtiyacı",
             "hafiza": "Kalıcı hafıza adayları"}
-MOTORLAR = ("iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji", "hayvancilik", "yem")
+MOTORLAR = ("iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji", "hayvancilik", "yem",
+            "thi")
+# İl listesi boş bırakılabilen (Türkiye düzeyinde çalışan) motorlar
+ULUSAL_MOTORLAR = {"bilim", "teknoloji", "hayvancilik", "yem", "thi", "pazar"}
+# Katalog anahtarı → TÜİK aylık üretici fiyatı anahtarı (bitkilerde MEDAS alt ürünleriyle aynı)
+FIYAT_ANAHTARI = {"dairy": ["raw_cow_milk"], "sheep": ["raw_sheep_milk"], "goat": ["raw_goat_milk"]}
+# NASA POWER günlük THI yalnız rakımı ovaya yakın hücrelerde okunur (0,5° hücre; kıyı istasyonu dağ hücresine düşebilir)
+NASA_OVA_RAKIM_M = 300
 # Katalog anahtarı (agroengine_hesap) → MEDAS/pazar alt ürünleri, iklim-ürün bağı ve don rehberindeki Türkçe ad
 ALT_URUN = {"citrus": ["orange", "mandarin", "lemon", "grapefruit"]}
 TR_AD = {"maize": "mısır", "wheat": "buğday", "barley": "arpa", "cotton": "pamuk", "citrus": "narenciye",
@@ -57,6 +64,8 @@ TR_AD = {"maize": "mısır", "wheat": "buğday", "barley": "arpa", "cotton": "pa
          "olive": "zeytin", "grape": "üzüm", "peanut": "yerfıstığı", "soy": "soya", "rice": "çeltik"}
 DON_AD = {"maize": "mısır (dane)", "cotton": "pamuk", "tomato": "domates (yer)", "watermelon": "karpuz"}
 HAYVANSAL = {"dairy", "cattle", "sheep", "goat", "poultry", "honey"}
+# Çok yıllık bitkiler: kuruluş (fidan, dikim) ile yıllık işletme maliyeti ayrılmalı (V2 §5); motor henüz ayırmıyor
+COK_YILLIK = {"citrus", "olive", "grape", "avocado", "banana"}
 TOPRAK_GOSTERGE = ("soc_0-5cm_mean", "phh2o_0-5cm_mean", "clay_0-5cm_mean", "sand_0-5cm_mean")
 
 
@@ -287,8 +296,44 @@ def motor_ekonomi(es, data=DATA, hesap=None):
                     kaynaklar.append({"ad": s.get("title") or s.get("id"), "url": s.get("url"), "tur": "maliyet_kaynagi"})
     kaynaklar.append(_kaynak("AgroEngine girdi fiyatları", ROOT / "config" / "agroengine_girdi_fiyatlari.json",
                              tur="kaynakli_fiyat"))
-    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar,
-            "uyari": ["AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir."]}
+    uyari = ["AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir."]
+    cy = sorted(set(es["urunler"]) & COK_YILLIK)
+    if cy:
+        uyari.append(f"Çok yıllık ürün ({', '.join(cy)}): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa "
+                     "aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.")
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar, "uyari": uyari}
+
+
+def _ulusal_fiyat(es, data=DATA):
+    """TÜİK Türkiye geneli aylık üretici fiyatı (il ya da borsa fiyatı değil): ürün başına son kayıt, son 12 kayıt aralığı
+    ve bir yıl önceki aynı ay. Kayıt olmayan ay yoktur (sıfır sayılmaz); birim tablodaki gibidir."""
+    yol = data / "pazar" / "tuik_uretici_fiyat_aylik.csv"
+    if not yol.exists():
+        return {}, None
+    hedef = {u: FIYAT_ANAHTARI.get(u) or sorted(_medas_urunleri(u)) for u in es["urunler"]}
+    tum = {}
+    for r in _csv(yol):
+        if r["urun_anahtari"]:
+            tum.setdefault(r["urun_anahtari"], []).append(r)
+    out = {}
+    for u, anahtarlar in hedef.items():
+        for k in anahtarlar:
+            rr = sorted(tum.get(k, []), key=lambda r: r["donem"])
+            if not rr:
+                continue
+            son12 = rr[-12:]
+            v = [float(r["deger"]) for r in son12]
+            once = f"{int(rr[-1]['donem'][:4]) - 1}{rr[-1]['donem'][4:]}"
+            out.setdefault(u, {})[k] = {
+                "madde": rr[-1]["madde_adi"], "birim": rr[-1]["birim"], "son_donem": rr[-1]["donem"],
+                "son_deger": float(rr[-1]["deger"]), "son12_kayit_donem": [son12[0]["donem"], son12[-1]["donem"]],
+                "son12_min": min(v), "son12_max": max(v), "kayit": len(rr),
+                "bir_yil_once": next((float(r["deger"]) for r in rr if r["donem"] == once), None)}
+    kunye = json.loads((yol.with_name("tuik_uretici_fiyat_manifest.json")).read_text(encoding="utf-8"))
+    kaynak = _kaynak("TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX " + kunye["kaynak_akis"] + ")", yol,
+                     url=kunye["kaynak_url"], tur="resmi_istatistik",
+                     donem=f"{kunye['donem'][0]}–{kunye['donem'][1]}", lisans=kunye["lisans"])
+    return out, kaynak
 
 
 def motor_pazar(es, data=DATA):
@@ -318,8 +363,15 @@ def motor_pazar(es, data=DATA):
             f = bulgu.get(il, {}).get(u, {}).get("fiyatlar", [])
             if not [x for x in f if x["islem"] == "islem_var"]:
                 eksik.append(("pazar", u, il, "işlem görmüş borsa fiyatı yok"))
-    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar,
-            "uyari": ["İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."]}
+    ulusal, uk = _ulusal_fiyat(es, data)
+    if uk:
+        kaynaklar.append(uk)
+    for u in es["urunler"]:
+        if u not in ulusal:
+            eksik.append(("pazar", u, None, "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"))
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar, "ulusal": ulusal,
+            "uyari": ["İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+                      "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."]}
 
 
 def _anahtar_kelimeler(es):
@@ -389,7 +441,64 @@ def motor_yem(es, data=DATA):
             "uyari": ["Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister."]}
 
 
-MOTOR = {"iklim": motor_iklim, "don": motor_don, "toprak": motor_toprak, "su": motor_su, "uretim": motor_uretim,
+def motor_thi(es, data=DATA):
+    """Aylık öğle THI yaklaşımı (NRC 1971; iklim_thi). Eşik ve stres sınıfı yazılmaz (türe/ırka göre değişir,
+    kaynaksız eşik yok). İl verilmezse 81 ilin son tam yıldaki en yüksek aylık değerinin dağılımı verilir."""
+    yol = data / "iklim" / "thi_il_aylik.csv.gz"
+    rows = list(_csv(yol))
+    ay_sayisi = {}
+    for r in rows:
+        ay_sayisi[(r["il"], r["yil"])] = ay_sayisi.get((r["il"], r["yil"]), 0) + 1
+    tam = [int(y) for (_, y), n in ay_sayisi.items() if n == 12]
+    son = max(tam) if tam else None
+    tepe = {}
+    for r in rows:
+        if int(r["yil"]) == son:
+            v = _sayi(r["deger"])
+            if r["il"] not in tepe or v > tepe[r["il"]][0]:
+                tepe[r["il"]] = (v, int(r["ay"]))
+    iller = [i for i in es["iller"] if i in tepe] or sorted(tepe)
+    degerler = sorted(tepe[i][0] for i in iller)
+    bulgu = {"yil": son, "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+             "il_sayisi": len(iller), "tepe_min": degerler[0] if degerler else None,
+             "tepe_medyan": degerler[len(degerler) // 2] if degerler else None, "tepe_max": degerler[-1] if degerler else None,
+             "en_yuksek_5": [{"il": i, "thi": tepe[i][0], "ay": tepe[i][1]}
+                             for i in sorted(iller, key=lambda i: -tepe[i][0])[:5]]}
+    kaynaklar = [_kaynak("THI il aylık (AgERA5 türevi, NRC 1971 formülü)", yol, tur="model_yeniden_analiz_turevi")]
+    eksik = [("thi", None, "Türkiye", "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)")]
+    nasa = data / "iklim" / "nasa_power_nokta_aylik.csv.gz"
+    if nasa.exists():
+        istenen = set(es["iller"])
+        tepe, ova_disi = {}, set()
+        for r in _csv(nasa):
+            if istenen and r["il"] not in istenen:
+                continue
+            if float(r["power_rakim_m"]) > NASA_OVA_RAKIM_M:
+                ova_disi.add(r["nokta_id"])
+                continue
+            if int(r["yil"]) == son and r["thi_gunluk_ort_max"]:
+                v = float(r["thi_gunluk_ort_max"])
+                # aynı MERRA-2 hücresine (0,5° × 0,625°) düşen noktalar tek hücre sayılır; ilk noktanın adı kullanılır
+                hucre = (round(float(r["enlem"]) / 0.5), round(float(r["boylam"]) / 0.625))
+                if hucre in tepe and tepe[hucre][2][0] != r["nokta_id"]:
+                    continue
+                if hucre not in tepe or v > tepe[hucre][0]:
+                    tepe[hucre] = (v, int(r["ay"]), (r["nokta_id"], r["ad"], r["il"], r["power_rakim_m"]))
+        d = sorted(v for v, _, _ in tepe.values())
+        bulgu["nasa_gunluk"] = {
+            "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+            "yil": son, "nokta": len(tepe), "rakim_siniri_m": NASA_OVA_RAKIM_M, "elenen_yuksek_hucre": len(ova_disi),
+            "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+            "tepe_min": d[0] if d else None, "tepe_medyan": d[len(d) // 2] if d else None, "tepe_max": d[-1] if d else None,
+            "en_yuksek_5": [{"nokta": k[1], "il": k[2], "hucre_rakim_m": k[3], "thi": v, "ay": a}
+                            for v, a, k in sorted(tepe.values(), key=lambda x: -x[0])[:5]]}
+        kaynaklar.append(_kaynak("NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)", nasa, tur="model_yeniden_analiz_turevi"))
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar,
+            "uyari": ["THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+                      "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."]}
+
+
+MOTOR = {"thi": motor_thi, "iklim": motor_iklim, "don": motor_don, "toprak": motor_toprak, "su": motor_su, "uretim": motor_uretim,
          "ekonomi": motor_ekonomi, "pazar": motor_pazar, "bilim": motor_bilim, "teknoloji": motor_teknoloji,
          "hayvancilik": motor_hayvancilik, "yem": motor_yem}
 
@@ -398,9 +507,13 @@ MOTOR = {"iklim": motor_iklim, "don": motor_don, "toprak": motor_toprak, "su": m
 
 def adim_cerceve(ctx):
     s = ctx["soru"]
-    for k in ("id", "soru", "urunler", "iller", "motorlar"):
+    for k in ("id", "soru", "urunler", "motorlar"):
         if not s.get(k):
             raise AdimHatasi(f"soruda '{k}' yok")
+    if not isinstance(s.get("iller"), list):
+        raise AdimHatasi("soruda 'iller' listesi yok (Türkiye düzeyi için boş liste)")
+    if not s["iller"] and set(s["motorlar"]) - ULUSAL_MOTORLAR:
+        raise AdimHatasi(f"il verilmeden çalışmayan motor: {sorted(set(s['motorlar']) - ULUSAL_MOTORLAR)}")
     if not re.fullmatch(r"[a-z0-9_-]+", s["id"]):
         raise AdimHatasi("id yalnız küçük harf, rakam, - ve _ içerebilir")
     bilinmeyen = sorted(set(s["motorlar"]) - set(MOTORLAR))
@@ -411,8 +524,8 @@ def adim_cerceve(ctx):
     yok = sorted(set(s["urunler"]) - katalog)
     if yok:
         raise AdimHatasi(f"katalogda olmayan ürün: {yok}")
-    return {"soru": s["soru"], "urunler": s["urunler"], "iller": s["iller"], "motorlar": s["motorlar"],
-            "alternatifler": s.get("alternatifler", [])}
+    return {"soru": s["soru"], "urunler": s["urunler"], "iller": s["iller"] or ["Türkiye düzeyi"], "motorlar": s["motorlar"],
+            "alternatifler": s.get("alternatifler", []), "motoru_olmayan_konular": s.get("motoru_olmayan_konular", [])}
 
 
 def adim_eslestir(ctx):
@@ -441,7 +554,8 @@ def adim_hazine(ctx):
         with duckdb.connect(str(yol), read_only=True) as db:
             for (tablo,) in db.execute("SELECT table_name FROM duckdb_tables() WHERE schema_name='main' ORDER BY 1").fetchall():
                 u_kosul = "(" + " OR ".join("lower(CAST(t AS VARCHAR)) LIKE ?" for _ in urun) + ")"
-                i_kosul = "(" + " OR ".join("lower(CAST(t AS VARCHAR)) LIKE ?" for _ in iller) + ")"
+                # il verilmezse (Türkiye düzeyi) ürün ∧ il sayımı yapılmaz
+                i_kosul = "(" + " OR ".join("lower(CAST(t AS VARCHAR)) LIKE ?" for _ in iller) + ")" if iller else "FALSE"
                 n_u, n_ui = db.execute(
                     f'SELECT count(*) FILTER (WHERE {u_kosul}), count(*) FILTER (WHERE {u_kosul} AND {i_kosul}) '
                     f'FROM "{tablo}" AS t',
@@ -472,6 +586,8 @@ def adim_motorlar(ctx):
 def adim_eksikler(ctx):
     mo = ctx["sonuc"].get("motorlar") or {}
     satir = [{"konu": k, "urun": u, "il": il, "neden": n} for r in mo.values() for (k, u, il, n) in r.get("eksik", [])]
+    for konu in ctx["soru"].get("motoru_olmayan_konular", []):
+        satir.append({"konu": konu, "urun": None, "il": None, "neden": "bu konu için uzman motor ya da veri yok"})
     for m, r in mo.items():
         if r.get("durum") == "basarisiz":
             satir.append({"konu": m, "urun": None, "il": None, "neden": f"motor çalışmadı: {r['hata']}"})
@@ -516,7 +632,7 @@ def adim_turkiye(ctx):
     tamam = lambda m: (mo.get(m) or {}).get("durum") == "tamam" and bool((mo.get(m) or {}).get("bulgu"))  # noqa: E731
     fiyat = any(f["islem"] == "islem_var" for il in (mo.get("pazar") or {}).get("bulgu", {}).values()
                 for u in il.values() for f in u.get("fiyatlar", []))
-    baglam = {"climate": "supported" if tamam("iklim") else "unknown", "soil": "supported" if tamam("toprak") else "unknown",
+    baglam = {"climate": "supported" if tamam("iklim") or tamam("thi") else "unknown", "soil": "supported" if tamam("toprak") else "unknown",
               "water": "supported" if tamam("su") else "unknown", "farm_scale": "unknown",
               "local_prices": "supported" if fiyat else "unknown", "infrastructure": "unknown", "regulation": "unknown",
               "animal_welfare_or_crop_health": "unknown"}
@@ -534,9 +650,20 @@ def _bas_basa(maliyet, verim, fiyat):
             "duyarlilik_verim_eksi10_brut_marj": [round(0.9 * gelir[0] - maliyet[1], 2), round(0.9 * gelir[1] - maliyet[0], 2)]}
 
 
+def _brut_gelir(verim, ulusal):
+    """kg/da verim × TÜİK ulusal TL/kg üretici fiyatının son 12 kayıt aralığı. Maliyet içermez; marj değildir."""
+    if not ulusal or ulusal["birim"] != "TL/kg":
+        return None
+    return {"brut_gelir_tl_da": [round(verim * ulusal["son12_min"], 2), round(verim * ulusal["son12_max"], 2)],
+            "fiyat": f"{ulusal['madde']} {ulusal['son12_min']}–{ulusal['son12_max']} TL/kg "
+                     f"({ulusal['son12_kayit_donem'][0]}–{ulusal['son12_kayit_donem'][1]}, son 12 kayıt)",
+            "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"}
+
+
 def adim_ekonomi(ctx):
     mo = ctx["sonuc"].get("motorlar") or {}
     ek, ur, pz = ((mo.get(m) or {}).get("bulgu", {}) for m in ("ekonomi", "uretim", "pazar"))
+    ulusal = (mo.get("pazar") or {}).get("ulusal") or {}
     out = {}
     for il in ctx["soru"]["iller"]:
         for u in ctx["soru"]["urunler"]:
@@ -554,15 +681,28 @@ def adim_ekonomi(ctx):
             if not fiyatlar:
                 neden.append("TL/kg birimi doğrulanmış işlem fiyatı yok")
             if neden:
-                out[f"{il}/{u}"] = {"hesaplandi": False, "neden": neden,
-                                    "kismi_maliyet_aralik": e and e.get("kismi_toplam_aralik")}
+                kayit = {"hesaplandi": False, "neden": neden, "kismi_maliyet_aralik": e and e.get("kismi_toplam_aralik")}
+                fu = ulusal.get(u) or {}
+                if len(verimler) == 1 and len(fu) == 1:
+                    bg = _brut_gelir(_sayi(verimler[0][1]), next(iter(fu.values())))
+                    if bg:
+                        kayit["brut_gelir"] = bg
+                elif fu and not verimler:
+                    birimler = sorted({v[2] for v in (ur.get(il, {}).get(u, {}).get("verim") or [])})
+                    if birimler:
+                        kayit["brut_gelir_yok"] = (f"verim birimi {', '.join(birimler)}; dekardaki ağaç sayısı kaynağı yok, "
+                                                   "kg/da'ya çevrilmedi")
+                out[f"{il}/{u}"] = kayit
                 continue
             f = fiyatlar[-1]
             out[f"{il}/{u}"] = {"hesaplandi": True, **_bas_basa(e["toplam_aralik"], _sayi(verimler[0][1]),
                                                                   [f["en_az"], f["en_cok"]]),
                                 "fiyat_kaynagi": f["url"], "fiyat_tarihi": f["tarih"]}
-    return {"sonuclar": out, "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş "
-                                     "ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok)."}
+    ulusal_ozet = {u: v for u, v in ulusal.items() if u in HAYVANSAL}
+    return {"sonuclar": out, "ulusal_fiyat": ulusal_ozet,
+            "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık "
+                     "üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg "
+                     "üretici fiyatıyla verilir; maliyet içermez, marj değildir."}
 
 
 def adim_alternatif(ctx):
@@ -632,13 +772,92 @@ def adim_rapor(ctx):
             for u, b in us.items():
                 v = "; ".join(f"{n}: {d} {bi}" for n, d, bi in b["verim"][:4])
                 L.append(f"| {il} | {u} | {b['son_yil']} | {b['uretim_ton']:,} | {v} |".replace(",", "."))
+    dn = (mo.get("don") or {}).get("bulgu", {})
+    if dn:
+        L += ["", "## Don riski (Karaoğlu 2014 × TAGEM-DSİ 2017 ekim günü)", ""]
+        L += [f"- {il} / {u}: ekim {b['rehber_ekim_gunu']}, son don en geç {b['son_don_en_gec']} → {b['durum']}"
+              for il, us in dn.items() for u, b in us.items()]
+    su = (mo.get("su") or {}).get("bulgu", {})
+    if su:
+        L += ["", "## Su", "", "| İl | ET₀ tarım ağırlıklı (mm/yıl) | Dönem | Ürün ETc (rehber, mm) | DSİ sulama oranı |",
+              "|---|---|---|---|---|"]
+        L += [f"| {il} | {b.get('et0_yillik_ort_mm', '—')} | {b.get('et0_donem', '—')} | "
+              f"{', '.join(f'{u}: {v:g}' for u, v in (b.get('urun_etc_mm') or {}).items()) or '—'} | "
+              f"{b.get('dsi_sulama_orani', '—')} ({b.get('dsi_sulama_orani_yil', '—')}) |" for il, b in su.items()]
+    th = (mo.get("thi") or {}).get("bulgu", {})
+    if th:
+        L += ["", f"## Sıcaklık-nem indeksi (THI, {th['yil']}, {th['yontem']})", "",
+              f"{th['il_sayisi']} ilde yılın en yüksek aylık öğle THI'si: en düşük {th['tepe_min']}, medyan {th['tepe_medyan']}, "
+              f"en yüksek {th['tepe_max']}. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).", "",
+              "| İl | En yüksek aylık THI | Ay |", "|---|---|---|"]
+        L += [f"| {x['il']} | {x['thi']} | {x['ay']} |" for x in th["en_yuksek_5"]]
+        ng = th.get("nasa_gunluk")
+        if ng and ng["nokta"]:
+            L += ["", f"**NASA POWER günlük ({ng['yil']}).** {ng['yontem']}. Rakımı ≤ {ng['rakim_siniri_m']} m olan "
+                      f"{ng['nokta']} ayrı hücre ({ng['elenen_yuksek_hucre']} yüksek hücreli nokta elendi): en düşük {ng['tepe_min']}, "
+                      f"medyan {ng['tepe_medyan']}, en yüksek {ng['tepe_max']}.", "",
+                  "| Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |", "|---|---|---|---|---|"]
+            L += [f"| {x['nokta']} | {x['il']} | {x['hucre_rakim_m']} | {x['thi']} | {x['ay']} |" for x in ng["en_yuksek_5"]]
+    hv = (mo.get("hayvancilik") or {}).get("bulgu", {})
+    if hv:
+        yil = int(ctx["baslangic"][:4])
+        L += ["", "## Hayvancılık (Türkiye düzeyi; her göstergenin en son kaydı)", "",
+              f"*Tarihsel*: dönemi {yil - 1} yılından eski. Tarihsel fiyat ve maliyetler güncel değer olarak kullanılmaz.", "",
+              "| Tür | Gösterge | Dönem | Güncellik | Değer | Birim | Kanıt |", "|---|---|---|---|---|---|---|"]
+        for t, gs in hv.items():
+            for g, b in sorted(gs.items()):
+                yy = [int(x) for x in re.findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", str(b["donem"]))]
+                guncel = "belirsiz" if not yy else ("güncel" if max(yy) >= yil - 1 else "tarihsel")
+                L.append(f"| {t} | {g} | {b['donem']} | {guncel} | {b['deger']} | {b['birim']} | {b['kanit']} |")
+    ym = (mo.get("yem") or {}).get("bulgu", {})
+    if ym.get("senaryolar"):
+        L += ["", "## Yem: besin başına maliyet", "", "| Senaryo | TL/kg KM | TL/MJ ME | TL/kg HP | Boş bırakılma nedeni |",
+              "|---|---|---|---|---|"]
+        L += [f"| {x['senaryo']} | {x['tl_kg_km'] or '—'} | {x['tl_mj_me'] or '—'} | {x['tl_kg_hp'] or '—'} | {x['neden_bos'] or ''} |"
+              for x in ym["senaryolar"]]
+    pu = (mo.get("pazar") or {}).get("ulusal") or {}
+    if pu:
+        L += ["", "## Ulusal üretici fiyatı (TÜİK, Türkiye geneli aylık; il ya da borsa fiyatı değil)", "",
+              "| Ürün | Madde | Son dönem | Son değer | Son 12 kayıt aralığı | Bir yıl önce aynı ay | Birim |",
+              "|---|---|---|---|---|---|---|"]
+        for u, ks in pu.items():
+            for k, b in ks.items():
+                L.append(f"| {u} | {b['madde']} | {b['son_donem']} | {b['son_deger']} | {b['son12_min']}–{b['son12_max']} "
+                         f"({b['son12_kayit_donem'][0]}–{b['son12_kayit_donem'][1]}) | {b['bir_yil_once'] or '—'} | {b['birim']} |")
+        L += ["", "Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 takvim ayından uzun bir döneme yayılabilir."]
+    pz = (mo.get("pazar") or {}).get("bulgu", {})
+    if pz:
+        L += ["", "## Pazar (borsa bültenleri)", ""]
+        for il, us in pz.items():
+            for u, b in us.items():
+                f = [x for x in b.get("fiyatlar", []) if x["islem"] == "islem_var"]
+                L.append(f"- {il} / {u}: işlem görmüş fiyat {len(f)}; hal bülteninde {'var' if b.get('hal_bulteninde') else 'yok'}"
+                         + ("; " + "; ".join(f"{x['urun']} {x['en_az']}–{x['en_cok']} {x['para']} (birim: {x['birim']}, {x['tarih']})"
+                                             for x in f[:3]) if f else ""))
+    eks = (r.get("eksikler") or {}).get("eksikler") or []
+    if eks:
+        L += ["", f"## Eksik bilgiler ({len(eks)})", ""]
+        L += [f"- {e['konu']}{' / ' + e['urun'] if e['urun'] else ''}{' / ' + e['il'] if e['il'] else ''}: {e['neden']}" for e in eks]
     ek = r.get("ekonomi") or {}
+    if ek.get("ulusal_fiyat") and not ek.get("sonuclar"):
+        L += ["", "## Ekonomi", "", ek["kural"], ""]
+        for u, ks in ek["ulusal_fiyat"].items():
+            for k, b in ks.items():
+                L.append(f"- **{u}** ({b['madde']}): {b['son_donem']} {b['son_deger']} {b['birim']}; bir yıl önce aynı ay "
+                         f"{b['bir_yil_once'] or '—'}. Maliyet kalemi kataloğu olmadığı için marj ve süt/yem paritesi "
+                         "hesaplanmadı (yem fiyatı kuru madde başına; aynı tabana çevrilmedi).")
     if ek.get("sonuclar"):
         L += ["", "## Ekonomi", "", ek["kural"], ""]
         for k, v in ek["sonuclar"].items():
             L.append(f"- **{k}**: " + ("brüt marj " + str(v["brut_marj_tl_da"]) + " TL/da; başabaş " +
                                        str(v["basabas_fiyat_tl_kg"]) + " TL/kg" if v["hesaplandi"] else
-                                       "hesaplanmadı — " + "; ".join(v["neden"])))
+                                       "marj hesaplanmadı — " + "; ".join(v["neden"])))
+            if v.get("brut_gelir"):
+                bg = v["brut_gelir"]
+                L.append(f"  - Brüt gelir (maliyet düşülmemiş, marj değil): {bg['brut_gelir_tl_da'][0]}–{bg['brut_gelir_tl_da'][1]} "
+                         f"TL/da; fiyat {bg['fiyat']}; {bg['fiyat_turu']}.")
+            if v.get("brut_gelir_yok"):
+                L.append(f"  - Brüt gelir hesaplanmadı: {v['brut_gelir_yok']}.")
     bl = r.get("bilim") or {}
     if "kayit" in bl:
         L += ["", "## Bilimsel kanıt", "", f"Eşleşen kayıt {bl['kayit']}; düzey {bl['duzey']}; bulgu metni okunmamış "
@@ -646,6 +865,10 @@ def adim_rapor(ctx):
     tr = r.get("turkiye") or {}
     if tr:
         L += ["", "## Türkiye uyarlaması", "", f"Eksik etkenler: {', '.join(tr.get('missing', [])) or 'yok'}. {tr.get('not', '')}"]
+    be = r.get("belirsizlik") or {}
+    if be:
+        L += ["", "## Belirsizlikler ve saha kanıtı ihtiyacı", ""] + [f"- {u}" for u in be.get("uyarilar", [])]
+        L += [f"- **Saha:** {x}" for x in be.get("saha_ihtiyaci", [])]
     al = (r.get("alternatif") or {}).get("alternatifler") or []
     if al:
         L += ["", "## Alternatifler", ""] + [f"- {a['alternatif']}: {a['eslesen_kayit']} kayıt; {a['karsilastirma']}" for a in al]

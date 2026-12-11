@@ -1,0 +1,1451 @@
+{
+ "gorev_id": "prototip-a-cukurova-misir-20261211T083804Z-b9b53044",
+ "baslangic": "2026-12-11T08:38:04Z",
+ "soru": {
+  "id": "prototip-a-cukurova-misir",
+  "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
+  "urunler": [
+   "maize"
+  ],
+  "iller": [
+   "Adana",
+   "Mersin"
+  ],
+  "motorlar": [
+   "iklim",
+   "don",
+   "toprak",
+   "su",
+   "uretim",
+   "ekonomi",
+   "pazar",
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "corn"
+  ],
+  "alternatifler": [
+   {
+    "ad": "damla sulama",
+    "anahtar_kelimeler": [
+     "drip"
+    ]
+   },
+   {
+    "ad": "azaltılmış toprak işleme",
+    "anahtar_kelimeler": [
+     "tillage",
+     "no-till"
+    ]
+   }
+  ]
+ },
+ "sure_ms": 3912,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 2,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 4,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 1775,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 2131,
+   "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "https://biruni.tuik.gov.tr/medas/",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "ekonomi"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "https://biruni.tuik.gov.tr/medas/",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "iklim": {
+   "durum": "tamam",
+   "sure_ms": 421,
+   "hata": null,
+   "kaynak_sayisi": 3,
+   "eksik_sayisi": 2
+  },
+  "don": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "toprak": {
+   "durum": "tamam",
+   "sure_ms": 10,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "su": {
+   "durum": "tamam",
+   "sure_ms": 76,
+   "hata": null,
+   "kaynak_sayisi": 3,
+   "eksik_sayisi": 2
+  },
+  "uretim": {
+   "durum": "tamam",
+   "sure_ms": 1542,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "ekonomi": {
+   "durum": "tamam",
+   "sure_ms": 61,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 14
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 11,
+   "hata": null,
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 1
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
+   "urunler": [
+    "maize"
+   ],
+   "iller": [
+    "Adana",
+    "Mersin"
+   ],
+   "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [
+    {
+     "ad": "damla sulama",
+     "anahtar_kelimeler": [
+      "drip"
+     ]
+    },
+    {
+     "ad": "azaltılmış toprak işleme",
+     "anahtar_kelimeler": [
+      "tillage",
+      "no-till"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": []
+  },
+  "eslestir": {
+   "iller": [
+    "Adana",
+    "Mersin"
+   ],
+   "plaka": {
+    "Adana": "1",
+    "Mersin": "33"
+   },
+   "urunler": [
+    "maize"
+   ],
+   "urun_anahtarlari": {
+    "maize": {
+     "medas_pazar": [
+      "maize"
+     ],
+     "turkce": "mısır",
+     "don": "mısır (dane)",
+     "hayvansal": false
+    }
+   },
+   "anahtar_kelimeler": [
+    "corn"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "maize",
+    "mısır"
+   ],
+   "iller": [
+    "Adana",
+    "Mersin"
+   ],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 13,
+     "urun_ve_il": 3
+    },
+    "research.comparisons": {
+     "urun": 30,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 410,
+     "urun_ve_il": 0
+    },
+    "research.cross_verifications": {
+     "urun": 75,
+     "urun_ve_il": 0
+    },
+    "research.feasibility_studies": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 483,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 30,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 21,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 209,
+     "urun_ve_il": 2
+    },
+    "research.livestock_identity": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 603,
+     "urun_ve_il": 0
+    },
+    "research.regional_statistics": {
+     "urun": 16230,
+     "urun_ve_il": 445
+    },
+    "research.target_progress": {
+     "urun": 3,
+     "urun_ve_il": 3
+    },
+    "research.turkey_candidates": {
+     "urun": 155,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Metin eşleşmesidir; kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "iklim": {
+    "bulgu": {
+     "Adana": {
+      "plaka": 1,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.4,
+       35.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.2,
+      "yillik_yagis_mm": 1119.9,
+      "don_gunu": 5.0,
+      "tmax_35_ustu_gun": 67.6,
+      "gdd_taban10": 3632.2,
+      "en_uzun_kurak_dizi_gun": 23.8,
+      "chirps_tarim_yagis_normali_mm": 751.2,
+      "temsil_uyarisi": "tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Mersin": {
+      "plaka": 33,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       36.7,
+       33.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.4,
+      "yillik_yagis_mm": 520.3,
+      "don_gunu": 113.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1450.3,
+      "en_uzun_kurak_dizi_gun": 34.4,
+      "chirps_tarim_yagis_normali_mm": 731.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     }
+    },
+    "eksik": [
+     [
+      "iklim",
+      null,
+      "Adana",
+      "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
+     ],
+     [
+      "iklim",
+      null,
+      "Mersin",
+      "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC-BY",
+      "url": "https://doi.org/10.24381/cds.6c68c9bb",
+      "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+      "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816"
+     },
+     {
+      "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+      "tur": "uydu_istasyon_birlesik",
+      "donem": "1991-2020",
+      "lisans": "",
+      "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+      "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e"
+     },
+     {
+      "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+      "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8"
+     }
+    ],
+    "uyari": [
+     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru)."
+    ],
+    "durum": "tamam",
+    "sure_ms": 421
+   },
+   "don": {
+    "bulgu": {
+     "Adana": {
+      "maize": {
+       "rehber_ekim_gunu": "11-03",
+       "son_don_en_gec": "11/04",
+       "durum": "bazi_yillarda_sonrasinda_don"
+      }
+     },
+     "Mersin": {
+      "maize": {
+       "rehber_ekim_gunu": "01-04",
+       "son_don_en_gec": "03/03",
+       "durum": "hic_bir_yil_sonrasinda_don_yok"
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+      "tur": "yayin_tablosu",
+      "donem": "1978-2012",
+      "lisans": "",
+      "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+      "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94"
+     }
+    ],
+    "uyari": [],
+    "durum": "tamam",
+    "sure_ms": 1
+   },
+   "toprak": {
+    "bulgu": {
+     "Adana": {
+      "clay_0-5cm_mean": "31.0687 %",
+      "phh2o_0-5cm_mean": "6.8930 pH",
+      "sand_0-5cm_mean": "31.2191 %",
+      "soc_0-5cm_mean": "45.1802 g/kg"
+     },
+     "Mersin": {
+      "clay_0-5cm_mean": "25.9723 %",
+      "phh2o_0-5cm_mean": "7.0898 pH",
+      "sand_0-5cm_mean": "36.2646 %",
+      "soc_0-5cm_mean": "44.9070 g/kg"
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+      "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     }
+    ],
+    "uyari": [
+     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 10
+   },
+   "su": {
+    "bulgu": {
+     "Adana": {
+      "et0_yillik_ort_mm": 1350.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.98,
+      "dsi_sulama_orani_yil": "2024"
+     },
+     "Mersin": {
+      "et0_yillik_ort_mm": 1316.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.76,
+      "dsi_sulama_orani_yil": "2024"
+     }
+    },
+    "eksik": [
+     [
+      "su",
+      "maize",
+      "Adana",
+      "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+     ],
+     [
+      "su",
+      "maize",
+      "Mersin",
+      "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+      "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f"
+     },
+     {
+      "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+      "tur": "resmi_yayin",
+      "donem": "2017",
+      "lisans": "",
+      "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+      "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8"
+     },
+     {
+      "ad": "DSİ 2024 istatistikleri, sulama oranı",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+      "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+     }
+    ],
+    "uyari": [
+     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 76
+   },
+   "uretim": {
+    "bulgu": {
+     "Adana": {
+      "maize": {
+       "son_yil": 2025,
+       "uretim_ton": 1031473,
+       "verim": [
+        [
+         "Mısır",
+         "1155",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        717802,
+        1086606
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     },
+     "Mersin": {
+      "maize": {
+       "son_yil": 2025,
+       "uretim_ton": 144216,
+       "verim": [
+        [
+         "Mısır",
+         "1231",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        89705,
+        220547
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "url": "https://biruni.tuik.gov.tr/medas/",
+      "dosya": "datasets/official/medas_il.csv.gz",
+      "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0"
+     }
+    ],
+    "uyari": [
+     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1542
+   },
+   "ekonomi": {
+    "bulgu": {
+     "Adana": {
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": []
+      }
+     },
+     "Mersin": {
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": []
+      }
+     }
+    },
+    "eksik": [
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Kira: fiyat başka bir ile ait"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgroEngine girdi fiyatları",
+      "tur": "kaynakli_fiyat",
+      "donem": "",
+      "lisans": "",
+      "dosya": "config/agroengine_girdi_fiyatlari.json",
+      "sha256": "81eed1ba2cfa9dc9c9e159c6a0cfa43c3a54fabc173925315b84706ad223f4ad"
+     }
+    ],
+    "uyari": [
+     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 61
+   },
+   "pazar": {
+    "bulgu": {
+     "Adana": {
+      "maize": {
+       "borsa_fiyat_kaydi": 2,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Mısır (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Mısır (1.Sınıf TÜRİB Ort. Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      }
+     },
+     "Mersin": {
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     }
+    },
+    "eksik": [
+     [
+      "pazar",
+      "maize",
+      "Mersin",
+      "işlem görmüş borsa fiyatı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "maize": {
+      "maize": {
+       "madde": "Maize",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 14.45,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 11.06,
+       "son12_max": 14.45,
+       "kayit": 34,
+       "bir_yil_once": 11.04
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 11
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Effect of dietary β-mannanase supplementation on growth performance and nutrient retention in broiler chickens fed corn-soybean meal-based diets with low energy and amino acid density.",
+       "doi": "10.1016/j.psj.2024.104475",
+       "yil": 2024,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Enhancing water use efficiency and nutritional quality of maize fodder under deficit irrigation with microbial and potassium amendments.",
+       "doi": "10.1186/s12870-026-08335-x",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity.",
+       "doi": "10.3390/plants15172734",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Accelerating silage maize breeding: forage yield and nutritive quality of doubled haploid-derived hybrids.",
+       "doi": "10.7717/peerj.20197",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": []
+    },
+    "eksik": [
+     [
+      "teknoloji",
+      null,
+      "Türkiye",
+      "eşleşen pilot/proje tasarımı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "iklim",
+     "urun": null,
+     "il": "Adana",
+     "neden": "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
+    },
+    {
+     "konu": "iklim",
+     "urun": null,
+     "il": "Mersin",
+     "neden": "tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)"
+    },
+    {
+     "konu": "su",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+    },
+    {
+     "konu": "su",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "teknoloji",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "eşleşen pilot/proje tasarımı yok"
+    }
+   ],
+   "konu_basina": {
+    "iklim": 2,
+    "don": 0,
+    "toprak": 0,
+    "su": 2,
+    "uretim": 0,
+    "ekonomi": 14,
+    "pazar": 1,
+    "bilim": 0,
+    "teknoloji": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC-BY",
+     "url": "https://doi.org/10.24381/cds.6c68c9bb",
+     "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+     "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+     "tur": "uydu_istasyon_birlesik",
+     "donem": "1991-2020",
+     "lisans": "",
+     "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+     "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+     "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+     "tur": "yayin_tablosu",
+     "donem": "1978-2012",
+     "lisans": "",
+     "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+     "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94",
+     "motor": "don",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+     "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+     "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+     "tur": "resmi_yayin",
+     "donem": "2017",
+     "lisans": "",
+     "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+     "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ 2024 istatistikleri, sulama oranı",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+     "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "url": "https://biruni.tuik.gov.tr/medas/",
+     "dosya": "datasets/official/medas_il.csv.gz",
+     "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0",
+     "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgroEngine girdi fiyatları",
+     "tur": "kaynakli_fiyat",
+     "donem": "",
+     "lisans": "",
+     "dosya": "config/agroengine_girdi_fiyatlari.json",
+     "sha256": "81eed1ba2cfa9dc9c9e159c6a0cfa43c3a54fabc173925315b84706ad223f4ad",
+     "motor": "ekonomi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Adana Ticaret Borsası",
+     "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+     "tur": "borsa_bulteni",
+     "donem": "2026-12-09",
+     "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 15,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 5,
+   "duzey": {
+    "B3": 4,
+    "B2": 1
+   },
+   "bulgu_metni_okunmamis": 5,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "supported",
+    "soil": "supported",
+    "water": "supported",
+    "farm_scale": "unknown",
+    "local_prices": "supported",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "farm_scale",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {
+    "Adana/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12774.3,
+       16689.75
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
+    },
+    "Mersin/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       13614.86,
+       17787.95
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
+    }
+   },
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "damla sulama",
+     "eslesen_kayit": 1,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "azaltılmış toprak işleme",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+    "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+   ],
+   "saha_ihtiyaci": [
+    "Adana/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Mersin/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 20
+  },
+  "hafiza": {
+   "adaylar": [
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "maize",
+     "yil": 2025,
+     "uretim_ton": 1031473,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Mersin",
+     "urun": "maize",
+     "yil": 2025,
+     "uretim_ton": 144216,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    }
+   ],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

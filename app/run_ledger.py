@@ -6,7 +6,11 @@ research.duckdb içindeki run_ledger tablosunda birikir ve data dalında kalıc�
 
 Devre kesici: son 3 çalışmada üst üste başarısız olan kaynak "degraded" sayılır ve rapora yazılır.
 Kaynak kendiliğinden kapatılmaz; kapatma ya da düzeltme PR ile yapılır.
+
+Hata nedeni (V3 §3, §19): başarısız her kaynağın nedeni sınıflandırılır (failure_kind) ve kısaltılmış hata metniyle
+özete yazılır (failure_kinds sayımı, failed_detail). Neden bilinmiyorsa "bilinmiyor" yazılır; tahmin edilmez.
 """
+import re
 import argparse
 import json
 import os
@@ -17,6 +21,54 @@ from pathlib import Path
 DEGRADED_AFTER = 3
 DDL = ("CREATE TABLE IF NOT EXISTS run_ledger (run_id VARCHAR, ts TIMESTAMP, summary JSON, failed_sources JSON, "
        "PRIMARY KEY(run_id))")
+
+
+# Sıra önemli: ilk eşleşen sınıf kullanılır. Metinler urllib/ssl/socket ve source_intake hata iletileridir.
+KINDS = (
+    ("robots", re.compile(r"robots", re.I)),
+    ("http_403", re.compile(r"HTTP Error 403|\b403\b.*forbidden", re.I)),
+    ("http_404", re.compile(r"HTTP Error 404|HTTP Error 410", re.I)),
+    ("http_429", re.compile(r"HTTP Error 429", re.I)),
+    ("http_5xx", re.compile(r"HTTP Error 5\d\d", re.I)),
+    ("http_diger", re.compile(r"HTTP Error \d{3}", re.I)),
+    ("ssl", re.compile(r"SSL|CERTIFICATE", re.I)),
+    ("dns", re.compile(r"Name or service not known|nodename nor servname|getaddrinfo|Temporary failure in name resolution", re.I)),
+    ("zaman_asimi", re.compile(r"timed? ?out|TimeoutError", re.I)),
+    ("baglanti", re.compile(r"Connection (refused|reset|aborted)|Remote end closed|RemoteDisconnected|unreachable", re.I)),
+    ("yonlendirme", re.compile(r"redirect", re.I)),
+    ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items", re.I)),
+    ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error", re.I)),
+)
+DETAIL_CHARS = 120
+
+
+def failure_kind(source):
+    """Başarısız kaynak kaydının neden sınıfı; eşleşme yoksa 'diger', hata metni yoksa 'bilinmiyor'."""
+    if str(source.get("status", "")).startswith("robots"):
+        # robots.txt'ye ulaşılamadıysa (RFC 9309: tümü yasak) gerçek neden ayrıca sınıflanır: robots_zaman_asimi,
+        # robots_ssl, robots_yonlendirme … Gerçek bir "Disallow" ya da HTML engel sayfası "robots" kalır.
+        error = str(source.get("error") or "")
+        if "erişilemez (" in error:
+            inner = error.split("erişilemez (", 1)[1]
+            return "robots_" + next((k for k, p in KINDS if k != "robots" and p.search(inner)), "erisilemez")
+        return "robots"
+    # Hata metni yoksa durum kodu nedendir (ör. sitemap_intake: no_feed_discovered, sitemap_no_dated_news).
+    error = str(source.get("error") or ("" if source.get("status") in (None, "", "failed") else source["status"]))
+    if not error:
+        return "bilinmiyor"
+    return next((kind for kind, pattern in KINDS if pattern.search(error)), "diger")
+
+
+def failures(sources):
+    """Başarısız kaynaklar için (sınıf sayımı, {ad: "sınıf: kısa hata"})."""
+    detail, kinds = {}, {}
+    for s in sources:
+        if s.get("status") == "ok":
+            continue
+        kind = failure_kind(s)
+        kinds[kind] = kinds.get(kind, 0) + 1
+        detail[s["name"]] = f"{kind}: {str(s.get('error') or s.get('status') or '')[:DETAIL_CHARS]}"
+    return dict(sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))), dict(sorted(detail.items()))
 
 
 def summarize(output):
@@ -34,6 +86,8 @@ def summarize(output):
         "sources_registered": intake.get("registered_sources", len(sources)),
         "sources_ok": sum(s.get("status") == "ok" for s in sources),
         "sources_failed": len(failed),
+        # Neden sınıfları ve kaynak başına kısa hata (V3 §3: başarısız kaynakların kök nedeni).
+        **dict(zip(("failure_kinds", "failed_detail"), failures(sources))),
         "news_items": len(intake.get("candidates", [])),
         "world_funnel": comparison.get("funnel"),
         "memory_versions_added": knowledge.get("added_versions"),
@@ -75,6 +129,12 @@ def record(output, db_path, run_id=None):
         summary["store_counts"] = engine_registry.store_counts(db)
         summary["engine_contributions"] = engine_registry.contributions(summary["store_counts"], prev_counts)
         summary["evidence_contract"] = engine_registry.contract(db)
+        # Kusur hazinesi (V4 §18): editör kaydı ve bu çalışmanın otomatik adayları; yalnız değişen kayıt yeni sürüm alır.
+        try:
+            from app import kusur_kaydi
+            summary["kusurlar"] = kusur_kaydi.esitle(db, summary)
+        except Exception as e:  # kusur kaydı çalışma özetini düşürmez; hata özete yazılır, gizlenmez
+            summary["kusurlar"] = {"hata": f"{type(e).__name__}: {str(e)[:200]}"}
         db.execute("INSERT OR REPLACE INTO run_ledger VALUES (?, ?, ?, ?)",
                    [run_id, datetime.now(timezone.utc).replace(tzinfo=None), json.dumps(summary, ensure_ascii=False), json.dumps(failed)])
     (Path(output) / "run-ledger.json").write_text(json.dumps({"run_id": run_id, **summary}, ensure_ascii=False, indent=2))

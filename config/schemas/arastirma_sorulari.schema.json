@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["note", "sorular"],
+  "additionalProperties": false,
+  "properties": {
+    "note": {"type": "string", "minLength": 1},
+    "sorular": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "soru", "urunler", "iller", "motorlar"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_-]+$"},
+          "soru": {"type": "string", "minLength": 10},
+          "urunler": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "iller": {"type": "array", "items": {"type": "string"}},
+          "motorlar": {"type": "array", "minItems": 1, "items": {"enum": ["iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji", "hayvancilik", "yem", "thi"]}},
+          "anahtar_kelimeler": {"type": "array", "items": {"type": "string"}},
+          "alternatifler": {"type": "array", "items": {"type": "object", "required": ["ad"], "additionalProperties": false,
+            "properties": {"ad": {"type": "string"}, "anahtar_kelimeler": {"type": "array", "items": {"type": "string"}}}}},
+          "motoru_olmayan_konular": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

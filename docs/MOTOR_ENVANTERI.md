@@ -8,12 +8,12 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 115 |
-| Motor kaydında olan | 29 (kayıtta 32 motor) |
+| app modülü | 117 |
+| Motor kaydında olan | 30 (kayıtta 33 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 18 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 54 |
-| GitHub iş akışında yüklü | 70 |
-| Hiçbir otomatik çalıştırıcıya ulaşmayan | 26 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 55 |
+| GitHub iş akışında yüklü | 71 |
+| Hiçbir otomatik çalıştırıcıya ulaşmayan | 24 |
 | Birebir aynı gövdeli işlev grubu | 2 |
 | Kayıt ile kod çelişkisi | 0 |
 
@@ -23,10 +23,10 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 |---|---|
 | Kaynak keşfi | 8 |
 | Veri toplama | 18 |
-| Veri temizleme ve doğrulama | 12 |
+| Veri temizleme ve doğrulama | 13 |
 | Ortak bilgi hazinesi | 15 |
 | Uzman araştırma motorları | 22 |
-| Ortak orchestrator | 12 |
+| Ortak orchestrator | 13 |
 | Yapay zekâ analiz katmanı | 5 |
 | Türkiye uyarlama katmanı | 6 |
 | Ekonomik hesaplama | 4 |
@@ -56,7 +56,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `comparison.faostat` | aktif | sunucu GitHub | faostat | — | — | bulks-faostat.fao.org, fenixservices.fao.org, www.fao.org | — | 2 | API → toplu dosya → 'unavailable' (boş veri 'eksik yok' sayılmaz) | ölçülmedi | FAOSTAT'tan karşılaştırılabilir gösterge gözlemleri (salt okunur). |
 | `content_intake` | aktif | sunucu GitHub | content_intake | — | research_network, robots_gate, source_intake | — | — | 1 | HTML yolu yetersizse Trafilatura; ikisi de olmazsa kayıt 'failed' | ölçülmedi | Read-only bounded article screening. No paywall bypass or automatic evidence approval. |
-| `cost_open_sources` | yok | otomatik çalıştırıcı yok | — | cost_open_sources.json, schemas/cost_open_sources.schema.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Açık ara kaynaklardan üretim maliyeti değerleri (Aşama 1): yalnız belgede literal yazan değerler. |
+| `cost_open_sources` | yok | betik | — | cost_open_sources.json, schemas/cost_open_sources.schema.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Açık ara kaynaklardan üretim maliyeti değerleri (Aşama 1): yalnız belgede literal yazan değerler. |
 | `fulltext_pilot` | yok | otomatik çalıştırıcı yok | — | — | extended_discovery | www.ebi.ac.uk | — | 2 | kayıtta yok | ölçülmedi | Open access JATS structure screening; no claim verification or publication. |
 | `hayvancilik_hazine` | yok | GitHub | — | — | hayvancilik, kayit | — | — | 0 | kayıtta yok | ölçülmedi | Offline livestock archive import. Existing archive only; no publishing. |
 | `istasyon_meteostat` | yok | otomatik çalıştırıcı yok | — | — | robots_gate | meteostat.net | — | 0 | kayıtta yok | ölçülmedi | Meteostat günlük istasyon dosyası. Lisans sayfası CC BY 4.0 (2026-12-09). |
@@ -88,6 +88,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `cross_verify` | yok | GitHub | — | cross_verify.json, source_provenance.json, research.duckdb, tuik.duckdb | official_tables | — | — | 1 | kayıtta yok | ölçülmedi | Çapraz doğrulama: aynı değeri birbirinden farklı yayıncılarda bulan kayıt 'doğrulandı' olur. |
 | `image_check` | aktif | GitHub | — | — | — | api.openverse.org, creativecommons.org | — | 1 | Uyarıyla atlanır | ölçülmedi | Openverse görsel adayları: lisans ve bağlam doğrulaması. İndirme ve yayın yok. |
 | `kayit` | yok | GitHub | — | tuik.duckdb | comparison.gaps, cross_verify, official_tables | — | — | 0 | kayıtta yok | ölçülmedi | Kayıt tanımı (docs/KAYIT_TANIMI.md; editör kararı 9 Aralık 2026). Yapay zekâ kullanmaz, yayın yok, hazineye ya |
+| `kusur_kaydi` | aktif | sunucu GitHub | — | kusurlar.json, research.duckdb | — | — | — | 0 | Hata özete yazılır; çalışma özeti düşmez | ölçülmedi | Kusur ve doğrulama hazinesi (V4 §18): yeni veritabanı yok, research.duckdb içinde ekleme-yalnız `defect_log`. |
 | `quality_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Fail-closed audit of pilot artifacts. No claim verification or publication. |
 
 ### Ortak bilgi hazinesi
@@ -101,12 +102,12 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.store` | yok | GitHub | — | research.duckdb | — | — | — | 1 | kayıtta yok | ölçülmedi | Türkiye–dünya karşılaştırmalarının kalıcı tablosu (ortak bilgi hazinesi). |
 | `engine_registry` | yok | sunucu GitHub betik | — | engines.json | — | — | — | 2 | kayıtta yok | ölçülmedi | Motor kaydı, motor başına hazine katkısı ve ortak kanıt sözleşmesi uyumu (run_ledger bunu çağırır). |
 | `hayvancilik` | aktif | GitHub | — | — | hayvancilik_akil, hayvancilik_hesap | www.fao.org | — | 0 | Kayıt yoksa pilot veri_yok döner, sayı üretilmez | ölçülmedi | Hayvancılık kayıtları. Dört arşivin türetilmiş satırları ve erişim notu. |
-| `hazine_store` | yok | otomatik çalıştırıcı yok | — | ARŞİV.duckdb, HEDEF.duckdb | — | — | — | 1 | kayıtta yok | ölçülmedi | Ortak hazine için tablo başına Parquet deposu (ARSIV_DEPOLAMA §4 A, editör kararı §6). |
+| `hazine_store` | yok | otomatik çalıştırıcı yok | — | ARŞİV.duckdb, HEDEF.duckdb | — | — | — | 3 | kayıtta yok | ölçülmedi | Ortak hazine için tablo başına Parquet deposu (ARSIV_DEPOLAMA §4 A, editör kararı §6). |
 | `knowledge` | aktif | sunucu GitHub betik | knowledge | bilgi_hazinesi_eksikleri.json, knowledge_entries.json, research.duckdb | agtech, agtech_turkiye, category_map, comparison.editor_feedback, comparison.gaps … | doi.org | — | 2 | Kaynaksız kayıt reddedilir | ölçülmedi | Kalıcı bilgi birikimi: araştırma her çalışmada sıfırdan başlamasın. |
 | `memory_restore` | yok | GitHub | — | research.duckdb | — | api.github.com | GH_TOKEN, GITHUB_REF_NAME, GITHUB_REPOSITORY | 0 | kayıtta yok | ölçülmedi | Restore a bounded DuckDB archive from successful same-branch CI runs. |
 | `pilot_health` | yok | otomatik çalıştırıcı yok | — | research.duckdb | — | — | — | 0 | kayıtta yok | ölçülmedi | Consolidated readiness report and persistent versioned discovery metadata. |
 | `research_memory` | aktif | sunucu GitHub | research_memory | research.duckdb | site_memory | — | — | 1 | Arşiv geri yüklenemezse sürüm geçmişinden (memory_restore) | ölçülmedi | Versioned research intake archive; no automatic publication. |
-| `run_ledger` | aktif | sunucu GitHub | run_ledger | research.duckdb | engine_registry | — | GITHUB_RUN_ID | 0 | — | ölçülmedi | Her çalışma için tek özet kayıt (run ledger) ve kaynak devre kesici. |
+| `run_ledger` | aktif | sunucu GitHub | run_ledger | research.duckdb | engine_registry, kusur_kaydi | — | GITHUB_RUN_ID | 1 | — | ölçülmedi | Her çalışma için tek özet kayıt (run ledger) ve kaynak devre kesici. |
 | `server_sync` | aktif | sunucu GitHub | (adım dışı çağrı) | research.duckdb, tuik.duckdb | tuik_sdmx | nsiws.tuik.gov.tr | — | 1 | Paket yoksa bildirim; sağlık denetimi sessizliği bildirir | ölçülmedi | Sunucu ↔ ortak bilgi hazinesi (tek yazar kuralı). Yapay zekâ kullanmaz, yayın yok. |
 | `store` | yok | otomatik çalıştırıcı yok | — | research.duckdb | — | — | — | 0 | kayıtta yok | ölçülmedi | — |
 
@@ -129,7 +130,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `iklim_et0` | yok | GitHub | — | il_merkezleri.json | — | doi.org | — | 0 | kayıtta yok | ölçülmedi | AgERA5 v2 FAO-56 referans evapotranspirasyon (ET₀): 81 il, 2015–2025, aylık ve yıllık toplamlar. |
 | `iklim_gostergeler` | yok | betik | — | — | — | doi.org, www.droughtmanagement.info, www.fao.org | — | 0 | kayıtta yok | ölçülmedi | Türetilmiş iklim göstergeleri. Kaynaksız il sayısı üretmez. |
 | `iklim_katmani` | yok | GitHub betik | — | consistency_checks.json, il_merkezleri.json, source_inventory.json | robots_gate | cds.climate.copernicus.eu, doi.org | CDSAPI_KEY, CDSAPI_URL | 1 | kayıtta yok | ölçülmedi | İklim katmanı (Aşama 2): 81 il × 2015–2025 günlük tarımsal iklim serisi; model/yeniden analiz türevi veridir,  |
-| `iklim_thi` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Sıcaklık-nem indeksi (THI), 81 il, aylık yaklaşım, 2015–2025. |
+| `iklim_thi` | yok | betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Sıcaklık-nem indeksi (THI), 81 il, aylık yaklaşım, 2015–2025. |
 | `research_network` | yok | sunucu GitHub betik | — | global_sources.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Deterministic, read-only planning and evidence intake; no implicit web or publish calls. |
 | `research_synthesis` | yok | otomatik çalıştırıcı yok | — | — | visual_intelligence | — | — | 0 | kayıtta yok | ölçülmedi | Conservative comparison of structured, human-reviewed research observations. |
 | `su_toprak` | yok | otomatik çalıştırıcı yok | — | su_toprak.json | — | openknowledge.fao.org | — | 0 | kayıtta yok | ölçülmedi | Su ve toprak katmanı (Aşama 1'in devamı): il × yıl (ya da ülke × yıl) su ve toprak göstergeleri. |
@@ -142,6 +143,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | Modül | Kayıt | Yer | Sunucu adımı | Girdi | Bağımlı olduğu | Ağ | Ortam değişkeni | Hata | Yedek yol (kayıt) | Kaynak | Görev |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `api` | yok | otomatik çalıştırıcı yok | — | — | core, policy, workflow | — | — | 0 | kayıtta yok | ölçülmedi | — |
+| `arastirma_yurutucu` | yok | otomatik çalıştırıcı yok | — | research.duckdb | agroengine_hesap, master_orchestrator, research_synthesis | biruni.tuik.gov.tr, doi.org, www.w3.org | — | 2 | kayıtta yok | ölçülmedi | Ortak orchestrator'ın araştırma yürütücüsü (V2 §15): tek bir araştırma sorusundan 13 adım. |
 | `cli` | yok | otomatik çalıştırıcı yok | — | — | core, store | — | — | 0 | kayıtta yok | ölçülmedi | — |
 | `continuous` | pilot-arşivi | otomatik çalıştırıcı yok | — | — | research_network, site_memory | www.cukurovadefteri.com | — | 3 | — | ölçülmedi | Persistent, review-gated learning loop. Never deploys or executes generated code. |
 | `core` | yok | otomatik çalıştırıcı yok | — | research.json | — | — | — | 0 | kayıtta yok | ölçülmedi | — |
@@ -160,8 +162,8 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `article_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Deterministic research dossier draft; not an autonomous editorial writer. |
 | `comparison.draft` | aktif | sunucu GitHub betik | — | research.duckdb | analysis_queue, comparison.decision, comparison.draft_issues, comparison.evidence_kinds, comparison.gaps … | — | DRAFT_TIME_BUDGET_S | 1 | Model yoksa kuyrukta bekler | ölçülmedi | V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı. |
-| `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.groq.com, api.mistral.ai … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, GEMINI_API_KEY | 1 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
-| `model_router` | aktif | sunucu GitHub betik | — | — | model_draft | — | MODEL_RETRY_WAIT_S, MODEL_USAGE_DB | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
+| `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 1 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
+| `model_router` | aktif | sunucu GitHub betik | — | — | model_draft | — | MODEL_BREAKER_H, MODEL_RETRY_WAIT_S, MODEL_USAGE_DB | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
 | `policy` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Evidence-first analysis scaffold; no external AI calls or publication. |
 
 ### Türkiye uyarlama katmanı
@@ -173,13 +175,13 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.queue_context` | yok | sunucu GitHub betik | — | — | comparison.gaps, comparison.match | — | — | 0 | kayıtta yok | ölçülmedi | V9 PR F — İnceleme kuyruğuna karar destek bağlamı: Türkiye karşılığı, ilgili eksik, öneri potansiyeli. |
 | `il_urun` | yok | otomatik çalıştırıcı yok | — | rehber_medas_eslesme.json | ekim_dikim | — | — | 0 | kayıtta yok | ölçülmedi | 81 il ürün listesi: TAGEM–DSİ 2017 rehberi (ürün, ETc, Kc) + TÜİK MEDAS il ekim alanı. |
 | `target_progress` | yok | GitHub | — | cross_verify.json, official_tables.json, targets.json, research.duckdb, tuik.duckdb | consistency, cost_discovery, cross_verify, engine_registry, kayit … | — | — | 3 | kayıtta yok | ölçülmedi | Vizyon hedeflerinin günlük ölçümü (VISION_AND_TARGETS.md, config/targets.json). |
-| `turkey_search` | aktif | sunucu | turkey_search | research.duckdb | comparison.draft, comparison.gaps | — | SEARXNG_URL | 1 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded) | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
+| `turkey_search` | aktif | sunucu | turkey_search | research.duckdb | comparison.draft, comparison.gaps | — | SEARXNG_URL | 2 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded) | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
 
 ### Ekonomik hesaplama
 
 | Modül | Kayıt | Yer | Sunucu adımı | Girdi | Bağımlı olduğu | Ağ | Ortam değişkeni | Hata | Yedek yol (kayıt) | Kaynak | Görev |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `agroengine_hesap` | yok | otomatik çalıştırıcı yok | — | agroengine_donusumler.json, agrovoc_concepts.json | cost_open_sources, official_tables | — | — | 3 | kayıtta yok | çağrı başına 17 ms (`calculate`, 20 çağrı ortalaması); 81 il × 36 ürün matrisi 28,5 sn | AgroEngine hesabı: dekar başına maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı). |
+| `agroengine_hesap` | yok | betik | — | agroengine_donusumler.json, agrovoc_concepts.json | cost_open_sources, official_tables | — | — | 3 | kayıtta yok | çağrı başına 17 ms (`calculate`, 20 çağrı ortalaması); 81 il × 36 ürün matrisi 28,5 sn | AgroEngine hesabı: dekar başına maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı). |
 | `economics` | yok | sunucu GitHub betik | — | — | comparison.gaps | — | — | 0 | kayıtta yok | ölçülmedi | Ekonomik analiz motoru: yatırım maliyeti, NBD (NPV), İVO (IRR), geri ödeme ve Monte Carlo belirsizlik analizi. |
 | `feasibility` | yok | sunucu GitHub betik | — | scenario_assumptions.json, research.duckdb | comparison.science_fulltext, cost_discovery, economics | — | — | 0 | kayıtta yok | ölçülmedi | Ekonomik fizibilite çalışmaları: hesaplama, kalıcı kayıt ve maliyet verisiyle bağlantı. |
 | `hayvancilik_hesap` | yok | GitHub | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Hayvancılık hesapları. Kaynaksız katsayı koymaz. |
@@ -224,7 +226,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 
 Birebir aynı gövdeli işlevler (AST karşılaştırması):
 
-- `iklim_et0.sha256_file`, `istasyon_noaa.sha256_file`
+- `arastirma_yurutucu._sha`, `iklim_et0.sha256_file`, `istasyon_noaa.sha256_file`
 - `iklim_katmani.sha256_file`, `su_toprak.sha256_file`
 
 Öneri: dört modüldeki `sha256_file` tek yardımcıya taşınabilir; çalışan kod gerekçesiz yeniden yazılmadı.
@@ -235,9 +237,9 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 | Modül | Kayıt | Komut satırı | Görev |
 |---|---|---|---|
-| `agroengine_hesap` | yok | var | AgroEngine hesabı: dekar başına maliyet = Σ(kaynaklı girdi fiyatı × kaynaklı kullanım miktarı). |
 | `agtech_ip` | yok | yok | Patent ve açık kaynak takibi. Anahtar isteyen servis çağrılmaz. Yayın yok. |
 | `api` | yok | yok | — |
+| `arastirma_yurutucu` | yok | var | Ortak orchestrator'ın araştırma yürütücüsü (V2 §15): tek bir araştırma sorusundan 13 adım. |
 | `article_pilot` | yok | var | Deterministic research dossier draft; not an autonomous editorial writer. |
 | `cause_evidence` | yok | var | İlk parti (10 grup) kanıt kayıtları. |
 | `cli` | yok | var | — |
@@ -246,7 +248,6 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 | `evidence_pilot` | yok | var | Bounded scholarly evidence dossiers. Abstracts are not full text or verified claims. |
 | `fulltext_pilot` | yok | var | Open access JATS structure screening; no claim verification or publication. |
 | `hazine_store` | yok | var | Ortak hazine için tablo başına Parquet deposu (ARSIV_DEPOLAMA §4 A, editör kararı §6). |
-| `iklim_thi` | yok | var | Sıcaklık-nem indeksi (THI), 81 il, aylık yaklaşım, 2015–2025. |
 | `il_urun` | yok | var | 81 il ürün listesi: TAGEM–DSİ 2017 rehberi (ürün, ETc, Kc) + TÜİK MEDAS il ekim alanı. |
 | `istasyon_meteostat` | yok | var | Meteostat günlük istasyon dosyası. Lisans sayfası CC BY 4.0 (2026-12-09). |
 | `istasyon_noaa` | yok | var | İstasyon ölçümü: NOAA Global Hourly (ISD) saatlik kayıtlarından günlük sıcaklık ve yağış, AgERA5 ile karşılaşt |
@@ -257,7 +258,6 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 | `pilot_health` | yok | var | Consolidated readiness report and persistent versioned discovery metadata. |
 | `pilot_outputs` | yok | var | Render and archive pilot evidence without marking editorial checks complete. |
 | `quality_pilot` | yok | var | Fail-closed audit of pilot artifacts. No claim verification or publication. |
-| `research_synthesis` | yok | yok | Conservative comparison of structured, human-reviewed research observations. |
 | `su_toprak` | yok | var | Su ve toprak katmanı (Aşama 1'in devamı): il × yıl (ya da ülke × yıl) su ve toprak göstergeleri. |
 | `yem_eksik` | yok | var | Türkiye yem besin değeri eksikleri: Türkiye ölçümleri uluslararası referans tablolarla değerlendirilir. |
 | `zirai_don` | yok | var | 2025 zirai don (Karar 10396) için olayla uyumlu kanıt adayları (K2). |

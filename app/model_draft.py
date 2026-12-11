@@ -57,20 +57,31 @@ OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 TPM=re.compile(r"tokens per minute \(TPM\): Limit (\d+), Requested (\d+)")
 MAX_OUT_CAP=re.compile(r"max_tokens.{0,20}less than or equal to .?(\d+)")
 MAX_MODELS=4
+# Hesap düzeyindeki engeller modele özgü değildir; diğer modeller aynı yanıtı verir (11 Aralık 2026 kaydı: Mistral'de
+# her modelde HTTP 402, OpenRouter'da "free-models-per-day"). Bunlarda döndürme durur, boşa istek gönderilmez.
+ACCOUNT_DAILY=re.compile(r"free-models-per-day",re.I)
+PAYMENT=re.compile(r"HTTP 402\b")
 
 def _rotate(provider,models,attempt):
     """models sırasıyla denenir; dönen hata ROTATE ile eşleşirse model bu çalışmada atlanır. Dakikalık hız sınırı
-    gibi geçici hatalar yukarı iletilir (yönlendirici bekleyip yeniden dener)."""
+    gibi geçici hatalar yukarı iletilir (yönlendirici bekleyip yeniden dener). Günlük hesap kotası bir kez, ödeme
+    hatası (HTTP 402) üst üste iki kez görülürse sağlayıcının kalan modelleri bu çalışmada denenmez."""
     tried=EXHAUSTED.setdefault(provider,set())
     errors=[]
+    payment=0
     for model in [m for m in models if m not in tried][:MAX_MODELS]:
         try:
             return attempt(model)
         except RuntimeError as e:
-            if not ROTATE.search(str(e)):
+            if not ROTATE.search(str(e)) and not ACCOUNT_DAILY.search(str(e)):
                 raise
             tried.add(model)
             errors.append(f"{model}: {str(e)[:140]}")
+            payment=payment+1 if PAYMENT.search(str(e)) else 0
+            if ACCOUNT_DAILY.search(str(e)) or payment>=2:
+                tried.update(models)
+                errors.append("hesap düzeyinde engel: kalan modeller denenmedi")
+                break
     raise RuntimeError(f"{provider}: kullanılabilir model kalmadı — "+(" | ".join(errors) or "hepsi bu çalışmada tükendi"))
 
 def _json_object(text,provider,model):
@@ -241,6 +252,11 @@ def groq(payload,system=None):
                     if MIN_OUT<=reduced<body["max_tokens"]:
                         body["max_tokens"]=reduced  # dakikalık toplam token sınırına sığacak kadar kısalt
                         continue
+                if (t or "Request too large" in str(e)) and steps:
+                    # 11 Aralık: gpt-oss-120b ve 20b "HTTP 413 Request too large" ile düştü, istek küçük bağlamlı
+                    # allam-2-7b'ye kaydı; çıktı payı yetmezse girdi metni kısaltılır.
+                    body["messages"][1]["content"]=json.dumps(shrink(payload,steps.pop(0)),ensure_ascii=False)
+                    continue
                 if "response_format" in body and "400" in str(e) and not ROTATE.search(str(e)):
                     body.pop("response_format")  # JSON kipini desteklemeyen model
                     continue

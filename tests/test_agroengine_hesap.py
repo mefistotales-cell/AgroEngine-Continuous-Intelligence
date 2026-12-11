@@ -454,3 +454,11 @@ def test_other_region_prices_collapse_to_one_reason_and_same_reasons_group():
 def test_year_runs_do_not_hide_gaps():
     assert ah._year_runs([2015, 2017, 2018, 2019]) == "2015, 2017-2019" and ah._year_runs([2021]) == "2021"
     assert ah._year_runs([2019, 2020, 2021]) == "2019-2021"
+
+
+def test_rent_from_a_crop_cost_table_applies_only_to_that_crop():
+    """Bir ürünün maliyet tablosundaki kira başka ürüne (ör. pamuktan avokadoya) taşınmaz."""
+    rents = [p for p in PRICES["prices"] if p["component"] == "kira"]
+    assert rents and all(p.get("crop") for p in rents)
+    assert "kira" not in ah.calculate(DATA, "Hatay", "avocado")["components"]
+    assert "kira" in ah.calculate(DATA, "Hatay", "pamuk")["components"]

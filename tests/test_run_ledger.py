@@ -43,3 +43,45 @@ def test_ledger_persists_and_flags_degraded(tmp_path):
         s = rl.record(tmp_path, db, run_id=f"run-{i}")
     assert s["degraded_sources"] == ["B"]
     assert json.loads((tmp_path / "run-ledger.json").read_text())["run_id"] == "run-2"
+
+
+def test_failure_reasons_are_classified_and_kept(tmp_path):
+    """V3 §3: 11 Aralık kaydında 50 başarısız kaynağın yalnız adı vardı; neden sınıfı ve kısa hata özete yazılır."""
+    sources = [{"name": "A", "status": "ok"},
+               {"name": "B", "status": "failed", "error": "HTTP Error 403: Forbidden"},
+               {"name": "C", "status": "failed", "error": "<urlopen error [Errno -2] Name or service not known>"},
+               {"name": "D", "status": "robots_unavailable_or_disallowed", "error": "robots disallows homepage: 5xx"},
+               {"name": "E", "status": "no_feed_discovered"},
+               {"name": "F", "status": "failed", "error": "The read operation timed out"},
+               {"name": "G", "status": "failed", "error": "HTTP Error 503: Service Unavailable"},
+               {"name": "H", "status": "failed"},
+               {"name": "I", "status": "failed", "error": "beklenmeyen " + "x" * 500}]
+    write(tmp_path, "source-intake.json", {"registered_sources": 9, "sources": sources})
+    s, failed = rl.summarize(tmp_path)
+    assert failed == ["B", "C", "D", "E", "F", "G", "H", "I"]
+    assert s["failure_kinds"] == {"akis_yok": 1, "bilinmiyor": 1, "diger": 1, "dns": 1, "http_403": 1,
+                                  "http_5xx": 1, "robots": 1, "zaman_asimi": 1}
+    assert s["failed_detail"]["B"] == "http_403: HTTP Error 403: Forbidden"
+    assert s["failed_detail"]["H"] == "bilinmiyor: failed"  # neden uydurulmaz
+    assert len(s["failed_detail"]["I"]) <= len("diger: ") + rl.DETAIL_CHARS
+
+
+def test_robots_unreachable_is_split_by_real_cause(tmp_path):
+    """V4 §18: robots.txt'ye ulaşılamaması gerçek bir "Disallow" ile aynı sınıfa yazılmaz."""
+    pre = "robots disallows homepage: "
+    st = "robots_unavailable_or_disallowed"
+    sources = [{"name": "A", "status": st, "error": pre + "erişilemez (bağlantı yok: TimeoutError: timed out)"},
+               {"name": "B", "status": st, "error": pre + "erişilemez (bağlantı yok: ValueError: Redirect outside approved publisher)"},
+               {"name": "C", "status": st, "error": pre + "erişilemez (bağlantı yok: SSLCertVerificationError: zincir)"},
+               {"name": "D", "status": st, "error": pre + "erişilemez (HTTP Error 503)"},
+               {"name": "E", "status": st, "error": pre + "erişilemez (bağlantı yok)"},
+               {"name": "F", "status": st, "error": pre + "robots.txt okundu"},
+               {"name": "G", "status": st, "error": pre + "robots.txt yerine HTML sayfası (engel/giriş sayfası)"}]
+    assert [rl.failure_kind(s) for s in sources] == ["robots_zaman_asimi", "robots_yonlendirme", "robots_ssl",
+                                                      "robots_http_5xx", "robots_erisilemez", "robots", "robots"]
+
+
+def test_no_failures_gives_empty_reasons(tmp_path):
+    write(tmp_path, "source-intake.json", {"sources": [{"name": "A", "status": "ok"}]})
+    s, _ = rl.summarize(tmp_path)
+    assert s["failure_kinds"] == {} and s["failed_detail"] == {}

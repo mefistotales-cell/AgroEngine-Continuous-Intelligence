@@ -1,0 +1,28 @@
+{
+ "note": "V2 §16 prototip araştırma soruları. app/arastirma_yurutucu ile çalıştırılır; çıktı datasets/arastirma/<id>/. Ürünler agroengine_hesap katalog anahtarıdır. Boş il listesi Türkiye düzeyi demektir (yalnız ulusal motorlar). Çukurova = TR62 (Adana, Mersin).",
+ "sorular": [
+  {"id": "prototip-a-cukurova-misir",
+   "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
+   "urunler": ["maize"], "iller": ["Adana", "Mersin"],
+   "motorlar": ["iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji"],
+   "anahtar_kelimeler": ["corn"],
+   "alternatifler": [{"ad": "damla sulama", "anahtar_kelimeler": ["drip"]},
+                     {"ad": "azaltılmış toprak işleme", "anahtar_kelimeler": ["tillage", "no-till"]}]},
+  {"id": "prototip-b-sut-ekonomisi",
+   "soru": "Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?",
+   "urunler": ["dairy"], "iller": [],
+   "motorlar": ["yem", "hayvancilik", "thi", "pazar", "bilim", "teknoloji"],
+   "anahtar_kelimeler": ["dairy", "milk", "cow", "cattle", "silage", "feed"],
+   "alternatifler": [{"ad": "silaj ağırlıklı rasyon", "anahtar_kelimeler": ["silage"]},
+                     {"ad": "sıcak stresi azaltma", "anahtar_kelimeler": ["heat stress"]}],
+   "motoru_olmayan_konular": ["il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)", "veteriner ve hayvan sağlığı maliyeti", "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"]},
+  {"id": "prototip-c-cukurova-narenciye",
+   "soru": "Çukurova'da narenciye üreticisinin maliyet, verim, depolama ve pazarlama sorunları nasıl azaltılabilir?",
+   "urunler": ["citrus"], "iller": ["Adana", "Mersin"],
+   "motorlar": ["iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji"],
+   "anahtar_kelimeler": ["orange", "mandarin", "lemon", "grapefruit", "citrus"],
+   "alternatifler": [{"ad": "soğuk zincir / depolama", "anahtar_kelimeler": ["storage", "postharvest", "cold"]},
+                     {"ad": "damla sulama", "anahtar_kelimeler": ["drip"]}],
+   "motoru_olmayan_konular": ["depolama kapasitesi ve maliyeti", "ihracat ve pazarlama kanalı", "çok yıllık kuruluş maliyeti"]}
+ ]
+}
