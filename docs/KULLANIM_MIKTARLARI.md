@@ -94,4 +94,28 @@ Notlar:
 - Okunup alınmayanlar:
   - Denizli üzüm tablosu: dekar değil, işletme başına TL.
   - Kırklareli ve Trakya ayçiçeği tabloları: USD/ha. Kur dönüşümü yapılmadı.
-- Sonraki kaynak: Türkiye geneli yıllık mazot, gübre ve işçilik fiyatları (2013–2019). Miktar kayıtlarının çoğu bu yıllara ait. ZMO listeleme sayfası yayınları bağlantı olarak vermiyor; TZOB ve EPDK hostları izinli değil.
+
+## Mazot turu: EPDK yıllık raporları (11 Aralık 2026)
+
+EPDK'nın 2015–2021 Petrol Piyasası Sektör Raporlarından her yıl için iki motorin fiyatı kaydedildi; toplam 14 kayıt.
+
+| Yıl | Türkiye geneli, vergisiz bayi ortalaması (TL/lt) | İstanbul Avrupa Yakası, vergili nihai fiyat (TL/lt) |
+|---|---|---|
+| 2015 | 1,63 | 3,80 |
+| 2016 | 1,56 | 3,80 |
+| 2017 | 2,12 | 4,62 |
+| 2018 | 3,25 | 5,701 |
+| 2019 | 3,59 | 6,293 |
+| 2020 | 3,02 | 5,935 |
+| 2021 | 5,37 | 7,399 |
+
+- Çiftçinin ödediği fiyat vergilidir. Raporlarda vergili fiyat yalnız İstanbul Avrupa Yakası için var. Bu kayıt başka ilde bölge uyumsuz sayılır; Türkiye geneli yerine kullanılmaz.
+- Türkiye geneli değer vergisizdir. Ayrı anahtarla (`mazot:lt_vergisiz`) kayıtlı, mazot miktarlarıyla çarpılmaz.
+- Bu yüzden mazot turu hiçbir ürün-il çiftine yeni bileşen eklemedi. İki yol var, ikisi de editör kararıdır:
+  - İstanbul fiyatını Türkiye geneli yerine kabul etmek;
+  - vergisiz fiyata ÖTV ve KDV'yi kaynaklı oranlarla eklemek.
+- Yayın tarihi indirme sayfasında yazmıyor. Kayıtlarda dosya üst verisindeki tarih kullanıldı.
+- 2017 raporunun tablosunda yıl hücresi "2016" yazılı. Bu bir dizgi hatası; raporun metni 2017 diyor.
+- 2013–2014 raporları sayfada yok.
+- TZOB (www.tzob.org.tr) ve TEPGE sunucuları TLS el sıkışmasında yanıt vermiyor. Erişim engeli aşılmadı.
+- Türkiye geneli yıllık gübre ve işçilik fiyatları için kaynak bulunamadı. TÜİK hostları izinli değil, TZOB'a erişilemiyor.

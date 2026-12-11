@@ -47,3 +47,17 @@ def test_dekar_bedelleri_urune_ozel_ve_tek_yil():
     assert not r["complete"]  # işçilik ve kira kaynağı yok: toplam yazılmaz
     r = a.calculate(DATA, "Edirne", "wheat")
     assert r["partial_total_range"][0] < r["partial_total_range"][1]  # iki işletme grubu aralık olarak
+
+
+def test_epdk_motorin_vergisiz_ve_istanbul_ayri():
+    ps = [p for p in a.load_prices()["prices"] if p["document"].startswith("epdk-petrol-")]
+    assert len(ps) == 14 and {p["year"] for p in ps} == set(range(2015, 2022))
+    for p in ps:
+        assert abs(p["value"] - float(p["value_text"].replace(",", "."))) < 1e-9  # virgül ondalık
+        if p["key"] == "mazot:lt":
+            assert p["region"].startswith("İstanbul")  # vergili fiyat Türkiye geneli sayılmaz
+        else:
+            assert p["key"] == "mazot:lt_vergisiz" and p["region"].startswith("Türkiye")
+    # vergisiz Türkiye fiyatı vergili mazot miktarıyla çarpılmaz: Diyarbakır pamuk (2018) mazotu hâlâ eksik
+    r = a.calculate(DATA, "Diyarbakır", "cotton")
+    assert "mazot" not in r["components"]
