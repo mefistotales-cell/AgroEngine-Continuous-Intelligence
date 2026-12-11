@@ -1,15 +1,15 @@
 {
   "day": "2026-12-11",
   "status_counts": {
-    "aday": 9656,
-    "künye": 94,
+    "aday": 11249,
+    "künye": 96,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 3908,
-      "künye": 94,
+      "aday": 5501,
+      "künye": 96,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -39,13 +39,13 @@
     }
   },
   "metrics": {
-    "scientific_publications": 5,
-    "technology_records": 0,
-    "scientific_publications_eksik_kunye": 90,
+    "scientific_publications": 121,
+    "technology_records": 20,
+    "scientific_publications_eksik_kunye": 1,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 90
+        "atıf": 1
       },
       "technology": {}
     },
@@ -57,7 +57,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 92,
+    "comparisons": 98,
     "tuik_series": {
       "auto": 169396,
       "dairy": 86,
@@ -153,7 +153,7 @@
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 118,
+    "active_sources": 122,
     "cycle_success_rate": 97.0,
     "_cycles": 33,
     "contract_compliance": 100.0,
@@ -161,13 +161,37 @@
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.01,
-    "duplicate_rate_eski_yontem": 0.52,
+    "duplicate_rate_eski_yontem": 0.39,
     "duplicate_detail": {
-      "satır": 564691,
-      "tekil": 564643,
-      "mükerrer": 48,
+      "satır": 566085,
+      "tekil": 566036,
+      "mükerrer": 49,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -236,30 +260,6 @@
             "wheat",
             "2026/27",
             "imports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
           ],
           "değerler": [],
           "satır": 2
@@ -351,11 +351,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 3189,
-          "tekil": 3163,
-          "mükerrer": 26,
+          "satır": 4583,
+          "tekil": 4556,
+          "mükerrer": 27,
           "çelişkili anahtar": 0,
-          "oran": 0.82
+          "oran": 0.59
         },
         "livestock_records": {
           "satır": 18792,
@@ -402,9 +402,9 @@
       }
     },
     "livestock_records": 19335,
-    "feed_nutrient_records": 0,
-    "feed_items": 0,
-    "feed_sources": 0,
+    "feed_nutrient_records": 603,
+    "feed_items": 28,
+    "feed_sources": 5,
     "verified_records": 83,
     "a2_independent_verified": 66,
     "a1_consistent_records": 305119,
@@ -624,32 +624,32 @@
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 118,
+      "value": 122,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 19,
-      "percent_of_target": 78.7,
+      "percent_of_target": 81.3,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 5,
+      "value": 121,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 44,
-      "percent_of_target": 0.5,
-      "status": "geride"
+      "percent_of_target": 12.1,
+      "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 0,
+      "value": 20,
       "target": 250,
       "due": "2027-03-07",
       "expected_by_now": 11,
-      "percent_of_target": 0.0,
-      "status": "geride"
+      "percent_of_target": 8.0,
+      "status": "yolunda"
     },
     {
       "id": "livestock_records",
@@ -664,11 +664,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 92,
+      "value": 98,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 4,
-      "percent_of_target": 92.0,
+      "percent_of_target": 98.0,
       "status": "yolunda"
     },
     {
