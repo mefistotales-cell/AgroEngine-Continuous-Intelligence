@@ -49,3 +49,41 @@ def test_fallback_uses_next_provider(monkeypatch):
     monkeypatch.setattr(router, "record", lambda *a, **k: None)
     r = pe.fallback_check(["groq"])
     assert r["ok"] and r["used"] == "groq" and r["task_ok"]
+
+
+def test_source_claim_and_calculation_checks():
+    assert pe.check_kaynak({"a": "K1", "b": "k2", "c": "K3"})[0]
+    assert not pe.check_kaynak({"a": "K3", "b": "K2", "c": "K1"})[0]  # yakın sayılı çeldirici karıştı
+    good = {"claims": [{"text": "Haziran ekimi daha verimli", "quote": "Haziran ekimi, Temmuz ekimine göre ortalama %12 daha yüksek verim verdi"},
+                       {"text": "Damla daha az su", "quote": "damla sulama, karık sulamaya göre %31 daha az su kullandı"}],
+            "unanswerable": ["Azotlu gübre dozu kanıtta yok"]}
+    assert pe.check_iddia(good)[0] and pe.unsupported(good) == (2, 0)
+    made_up = {"claims": good["claims"] + [{"text": "Dekara 25 kg azotlu gübre önerilir", "quote": "25 kg azot"}],
+               "unanswerable": []}
+    assert not pe.check_iddia(made_up)[0] and pe.unsupported(made_up) == (3, 1)
+    paraphrase = {"claims": [{"text": "x", "quote": "Haziran ekimi %12 daha iyi"}, good["claims"][1]],
+                  "unanswerable": ["gübre"]}
+    assert not pe.check_iddia(paraphrase)[0]  # alıntı birebir değil
+    assert pe.check_hesap({"gelir_tl_da": 11750, "brut_kar_tl_da": "3320,0", "basabas_fiyat_tl_kg": 6.744})[0]
+    assert not pe.check_hesap({"gelir_tl_da": 11750, "brut_kar_tl_da": 3320, "basabas_fiyat_tl_kg": 6.74})[0]
+    assert pe.COST["verim_kg_da"] * pe.COST["fiyat_tl_kg"] == pe.COST_ANSWERS["gelir_tl_da"]
+
+
+def test_budget_stops_new_models_and_report_shows_metrics(monkeypatch):
+    def fake(payload, system=None):
+        t = payload["task"]
+        if "kaynak id" in t:
+            return json.dumps({"a": "K1", "b": "K2", "c": "K3"})
+        if "kanıtı kullanarak" in t:
+            return json.dumps({"claims": [{"text": "x", "quote": "Dekara 25 kg azot verildi"}], "unanswerable": []})
+        raise RuntimeError("HTTP 429 tokens per day (TPD)")
+    monkeypatch.setattr(pe.router, "providers", lambda: {"groq": fake})
+    monkeypatch.setattr(pe, "models_for", lambda p, n: ["m1", "m2"])
+    ticks = iter([0, 0, 1000])
+    results, skipped = pe.evaluate(["groq"], 2, pause=0, budget=500, clock=lambda: next(ticks))
+    assert [r["model"] for r in results] == ["m1"] and skipped == ["groq m2"]
+    r = results[0]
+    assert r["tasks"]["kaynak"]["ok"] and not r["tasks"]["iddia"]["ok"] and r["tasks"]["iddia"]["unsupported"] == 1
+    text = pe.render(results, {"ok": False, "note": "x"}, skipped, 500)
+    assert "| 1/7 |" in text and "Başarılı çağrı oranı:** 2/7" in text and "günlük kota 5" in text
+    assert "Desteksiz iddia oranı:** 1/1" in text and "- Kaynak: groq m1" in text and "denenmedi:** groq m2" in text
