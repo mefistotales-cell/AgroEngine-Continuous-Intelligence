@@ -75,6 +75,13 @@ def arsiv_oku(klasor, simdi):
             "knowledge_entries": q("SELECT count(*) FROM knowledge_entries WHERE recorded >= ?", sinir)[0][0]}
         out["db"]["tablo_satir"] = {t: q(f'SELECT count(*) FROM "{t}"')[0][0] for (t,) in q(
             "SELECT table_name FROM duckdb_tables() WHERE schema_name='main' ORDER BY 1")}
+        # Kusur hazinesi (V4 §18): her kaydın son sürümünden açık P0/P1 sayısı. Tablo yoksa alan yazılmaz.
+        if out["db"]["tablo_satir"].get("defect_log") is not None:
+            out["db"]["kusur_acik"] = {f"{r[0]}:{r[1]}": r[2] for r in q(
+                "SELECT kaynak, json_extract_string(kayit, '$.oncelik') o, count(*) FROM defect_log d "
+                "WHERE surum = (SELECT max(surum) FROM defect_log e WHERE e.kimlik = d.kimlik) "
+                "AND json_extract_string(kayit, '$.durum') IN ('açık','düzeltiliyor','doğrulama bekliyor','tekrarladı','gözleniyor') "
+                "AND o IN ('P0','P1') GROUP BY 1, 2 ORDER BY 1, 2")}
     return out
 
 
@@ -232,6 +239,10 @@ def panel(arsiv, gh, simdi):
     iss = (gh or {}).get("saglik_issue")
     if iss and iss["durum"] == "open":
         uyari.append(f"Sistem sağlığı issue'su #{iss['numara']} açık")
+    acik = db.get("kusur_acik") or {}
+    if acik:
+        uyari.append("Açık P0/P1 kusur (V4 §19; açıkken üretime hazır denmez): "
+                     + ", ".join(f"{k} {v}" for k, v in sorted(acik.items())))
     p["uyarilar"] = {"deger": uyari, "zamanlama": gs.get("status"), "saglik_issue": iss,
                      "kaynak": "server-status.github_schedule, health-check issue, yukarıdaki eşikler"}
     return {"olusturma": simdi.strftime("%Y-%m-%dT%H:%M:%SZ"), "kod_surumu": d.get("code_version"),
