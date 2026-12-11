@@ -40,6 +40,25 @@ def test_5xx_and_unreachable_deny_all():
     assert not gate(ssl.SSLCertVerificationError("zincir")).can_fetch(AGENT, "https://a.gov.tr/x")
 
 
+def test_unreachable_keeps_real_cause_in_reason():
+    """V4 §18: 11 Aralık'ta 18 kaynağın tamamı "erişilemez (bağlantı yok)" yazıyordu; gerçek neden kayboluyordu.
+    Karar aynı kalır (tümü yasak), yalnız neden kaydedilir."""
+    cases = {
+        TimeoutError("The read operation timed out"): "TimeoutError: The read operation timed out",
+        ValueError("Redirect outside approved publisher"): "ValueError: Redirect outside approved publisher",
+        urllib.error.URLError(ssl.SSLCertVerificationError("zincir")): "SSLCertVerificationError",
+        urllib.error.URLError("Tunnel connection failed"): "URLError",
+    }
+    for exc, expected in cases.items():
+        rg.clear()
+        r = gate(exc)
+        assert r.kind == rg.DENY_ALL and not r.can_fetch(AGENT, "https://a.gov.tr/x")
+        assert r.reason.startswith("erişilemez (bağlantı yok: ") and expected in r.reason
+        assert "\n" not in r.reason and len(r.reason) < 160
+    rg.clear()
+    assert gate(err(503)).reason == "erişilemez (HTTP Error 503)"
+
+
 def test_html_block_page_denies_all():
     r = gate(b"<!DOCTYPE html><html><body>Erisim engellendi</body></html>")
     assert not r.can_fetch(AGENT, "https://a.gov.tr/x") and "HTML" in r.reason

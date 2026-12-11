@@ -1,6 +1,7 @@
 """Bounded RSS/Atom discovery for registered public publishers."""
 import json, re, urllib.request, urllib.parse
 from html.parser import HTMLParser
+from html.entities import name2codepoint
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -50,8 +51,26 @@ def date_info(s):
     return stamp.astimezone(timezone.utc).date().isoformat(),"yüksek"
 def date_value(s):
     return date_info(s)[0]
+XML_ENTITIES={"amp","lt","gt","quot","apos"}
+def html_entities_to_numeric(raw):
+    """XML'de tanımsız HTML adlı varlıklarını (&nbsp; &ccedil; …) sayısal karşılığına çevirir.
+
+    Bazı yayıncılar (ör. TÜSEDAD) RSS içine HTML varlığı koyar; XML ayrıştırıcı "undefined entity" ile reddeder.
+    Yalnız html.entities'te bilinen adlar çevrilir; bilinmeyen ad olduğu gibi kalır (ayrıştırma yine dürüstçe başarısız).
+    DTD/dış varlık açılmaz: defusedxml korunur.
+    """
+    def num(m):
+        name=m.group(1).decode("ascii")
+        code=None if name in XML_ENTITIES else name2codepoint.get(name)
+        return b"&#%d;"%code if code is not None else m.group(0)
+    return re.sub(rb"&([A-Za-z][A-Za-z0-9]{1,31});",num,raw)
+def feed_root(raw):
+    try:return ET.fromstring(raw)
+    except ET.ParseError as e:
+        if "undefined entity" not in str(e):raise
+        return ET.fromstring(html_entities_to_numeric(raw if isinstance(raw,bytes) else str(raw).encode("utf-8")))
 def parse_feed(raw,source,day):
-    root=ET.fromstring(raw);out=[]
+    root=feed_root(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
     for e in list(root.iter()):
         if e.tag.split("}")[-1] not in ("item","entry"):continue
