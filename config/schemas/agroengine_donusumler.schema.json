@@ -351,6 +351,95 @@
           "minLength": 1
         }
       }
+    },
+    "fuel_taxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "year",
+          "from_key",
+          "to_key",
+          "region",
+          "otv_tl_per_lt",
+          "otv_value_text",
+          "kdv_pct",
+          "kdv_value_text",
+          "value_text",
+          "source",
+          "quote",
+          "check_price_id",
+          "tolerance_pct",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100
+          },
+          "from_key": {
+            "type": "string",
+            "pattern": "^[^:\\s]+:[^\\s]+$"
+          },
+          "to_key": {
+            "type": "string",
+            "pattern": "^[^:\\s]+:[^\\s]+$"
+          },
+          "region": {
+            "type": "string",
+            "pattern": "^Türkiye"
+          },
+          "otv_tl_per_lt": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "otv_value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kdv_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "kdv_value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check_price_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tolerance_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

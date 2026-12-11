@@ -29,7 +29,7 @@ def synthetic():
 
 def test_prices_have_source_date_region_unit_and_quote():
     docs = {d["id"]: d for d in PRICES["documents"]}
-    assert len(PRICES["prices"]) == 25
+    assert len(PRICES["prices"]) == 60  # 25 + 21 dekar bedeli (10 Aralık) + 14 EPDK motorin (11 Aralık)
     for p in PRICES["prices"]:
         d = docs[p["document"]]
         assert d["url"].startswith("https://") and d["publisher"] and d["published"] and d["official"] is False
