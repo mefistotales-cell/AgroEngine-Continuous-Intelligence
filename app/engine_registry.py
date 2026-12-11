@@ -106,3 +106,144 @@ def contract(db, sample=3):
     total = sum(c["total"] for c in checks.values())
     compliant = sum(c["compliant"] for c in checks.values())
     return {"percent": round(100 * compliant / total, 1) if total else 100.0, "records": total, "tables": checks}
+
+
+# --- Kod ile kayıt karşılaştırması (V2 §12: motor envanteri). Salt okunur, statik; run_ledger çağırmaz. ---
+
+LAYERS = ("Kaynak keşfi", "Veri toplama", "Veri temizleme ve doğrulama", "Ortak bilgi hazinesi", "Uzman araştırma motorları",
+          "Ortak orchestrator", "Yapay zekâ analiz katmanı", "Türkiye uyarlama katmanı", "Ekonomik hesaplama",
+          "Raporlama ve görselleştirme", "Saha doğrulaması ve geri bildirim")
+
+
+def _modules(root):
+    root = Path(root)
+    for p in sorted((root / "app").rglob("*.py")):
+        if p.name == "__init__.py" or "__pycache__" in p.parts:
+            continue
+        rel = p.relative_to(root / "app").with_suffix("")
+        yield ".".join(rel.parts), p
+
+
+def _body_hashes(tree):
+    """Fonksiyon adı → gövde özeti (adı ve belge dizesi hariç AST; birebir aynı gövdeler aynı özeti verir)."""
+    import ast
+    import hashlib
+    out = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = node.body[1:] if (node.body and isinstance(node.body[0], ast.Expr)
+                                     and isinstance(getattr(node.body[0], "value", None), ast.Constant)
+                                     and isinstance(node.body[0].value.value, str)) else node.body
+            if len(body) < 2:  # tek satırlık sarmalayıcılar tekrar sayılmaz
+                continue
+            dump = ast.dump(ast.Module(body=body, type_ignores=[]), annotate_fields=False)
+            out.setdefault(hashlib.sha256((ast.dump(node.args) + dump).encode()).hexdigest()[:16], []).append(node.name)
+    return out
+
+
+def code_audit(root=None, reg=None):
+    """Her app modülü için statik gerçekler ve kayıtla farklar. Değer üretmez, yalnız kodda yazanı sayar."""
+    import ast
+    import re
+    root = Path(root or Path(__file__).resolve().parents[1])
+    reg = reg or registry(root / "config" / "engines.json")
+    names = {e["name"]: e for e in reg["engines"]}
+    cycle = (root / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8") if (root / "scripts" / "server" / "cycle.sh").exists() else ""
+    wfs = {p.name: p.read_text(encoding="utf-8") for p in sorted((root / ".github" / "workflows").glob("*.yml"))}
+    mods, hashes = {}, {}
+    for mod, path in _modules(root):
+        text = path.read_text(encoding="utf-8")
+        tree = ast.parse(text)
+        doc = (ast.get_docstring(tree) or "").strip().splitlines()
+        raw = set()
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom) and n.module and (n.module == "app" or n.module.startswith("app.")):
+                base = n.module[4:]
+                raw |= {f"{base}.{a.name}" if base else a.name for a in n.names} | ({base} if base else set())
+            elif isinstance(n, ast.ImportFrom) and n.level and n.module is None:  # from . import x (paket içi)
+                pkg = ".".join(mod.split(".")[:-1])
+                raw |= {f"{pkg}.{a.name}" if pkg else a.name for a in n.names}
+            elif isinstance(n, ast.ImportFrom) and n.level and n.module:
+                pkg = ".".join(mod.split(".")[:-1])
+                raw.add(f"{pkg}.{n.module}" if pkg else n.module)
+            elif isinstance(n, ast.Import):
+                raw |= {a.name[4:] for a in n.names if a.name.startswith("app.")}
+        imports = raw - {mod}
+        short = mod.split(".")[-1]
+        dotted = "app." + mod
+        steps = sorted(set(re.findall(r"step (\w+) [^\n]*-m " + re.escape(dotted) + r"\b", cycle))
+                       | ({"(adım dışı çağrı)"} if re.search(r"^(?!\s*step )[^\n#]*-m " + re.escape(dotted) + r"\b", cycle, re.M) else set()))
+        runners = sorted(w for w, t in wfs.items() if re.search(r"(-m |\bfrom |import )" + re.escape(dotted) + r"\b|app/" + re.escape(mod.replace(".", "/")) + r"\.py", t))
+        for h, fns in _body_hashes(tree).items():
+            hashes.setdefault(h, []).extend(f"{mod}.{f}" for f in fns)
+        mods[mod] = {
+            "path": str(path.relative_to(root)), "lines": text.count("\n") + 1, "purpose": doc[0] if doc else "",
+            "registered": short in names or mod in names, "imports": sorted(imports),
+            "server_steps": steps, "workflows": runners, "cli": "__main__" in text,
+            "configs": sorted(set(re.findall(r"config/([\w./-]+\.json)", text))),
+            "datasets": sorted(set(re.findall(r"datasets/([\w./-]+)", text))),
+            "duckdb": sorted(set(re.findall(r"([\w-]+\.duckdb)", text))),
+            "hosts": sorted(set(re.findall(r"https?://([\w.-]+\.[a-z]{2,})", text)) - {"github.com", "example.org", "example.com"}),
+            "env": sorted(set(re.findall(r"environ(?:\.get)?\(\s*[\"']([A-Z0-9_]+)", text) + re.findall(r"environ\[[\"']([A-Z0-9_]+)", text))),
+            "broad_except": len(re.findall(r"except Exception|except BaseException|except:\s", text)),
+            "writes": bool(re.search(r"write_text|write_bytes|open\([^)]*[\"'][wa]b?[\"']|INSERT|COPY .* TO|to_csv|to_parquet", text)),
+        }
+    for m in mods.values():
+        m["imports"] = sorted(i for i in m["imports"] if i in mods)  # yalnız gerçek modüller (fonksiyon/sabit adları düşer)
+    for mod, m in mods.items():
+        m["imported_by"] = sorted(o for o, x in mods.items() if o != mod and mod in x["imports"])
+    # betikler ve konteyner giriş noktaları da çalıştırıcıdır (scripts/*.py, Dockerfile, compose.yaml)
+    extra = {p.name: p.read_text(encoding="utf-8") for p in sorted((root / "scripts").glob("*.py"))}
+    for n in ("Dockerfile", "compose.yaml"):
+        if (root / n).exists():
+            extra[n] = (root / n).read_text(encoding="utf-8")
+    for mod, m in mods.items():
+        dotted = "app." + mod
+        m["scripts"] = sorted(n for n, t in extra.items() if re.search(r"(from |import |-m )" + re.escape(dotted) + r"\b|from app(?:\.comparison)? import [^\n]*\b"
+                                                                      + re.escape(mod.split(".")[-1]) + r"\b", t))
+
+    def closure(direct):
+        """Doğrudan çalışan modüllerin içe aktardığı modüller de aynı yerde çalışır (geçişli)."""
+        seen, stack = set(), [m for m in mods if direct(mods[m])]
+        while stack:
+            x = stack.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            stack += mods[x]["imports"]
+        return seen
+    on_server = closure(lambda m: m["server_steps"])
+    on_github = closure(lambda m: m["workflows"])
+    via_script = closure(lambda m: m["scripts"])
+    for mod, m in mods.items():
+        m["runs_on_server"] = mod in on_server
+        m["runs_on_github"] = mod in on_github
+        m["runs_via_script"] = mod in via_script
+    dups = [sorted(v) for v in hashes.values() if len({x.rsplit(".", 1)[0] for x in v}) > 1]
+    reg_issues, reg_notes = [], []
+    for e in reg["engines"]:
+        mod = next((m for m in mods if m.split(".")[-1] == e["name"] or m == e["name"]), None)
+        if e["status"] == "aktif" and mod is None and e["name"] not in ("searxng", "agrovoc", "scrapy"):
+            reg_issues.append(f"{e['name']}: kayıtta aktif ama app altında modülü yok")
+        if "server" in e["runs_on"] and mod and not mods[mod]["runs_on_server"] and e["status"] == "aktif":
+            reg_issues.append(f"{e['name']}: kayıtta sunucuda çalışır yazıyor, cycle.sh adımlarından erişilmiyor")
+        if mod and mods[mod]["server_steps"] and "server" not in e["runs_on"] and e["status"] == "aktif":
+            reg_issues.append(f"{e['name']}: cycle.sh adımı var, kayıtta sunucu yazmıyor")
+        if mod and mods[mod]["runs_on_server"] and not mods[mod]["server_steps"] and "server" not in e["runs_on"] and e["status"] == "aktif":
+            reg_notes.append(f"{e['name']}: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)")
+    layers = reg.get("module_layers") or {}
+    reg_issues += [f"{m}: katman yazılmamış" for m in mods if m not in layers]
+    reg_issues += [f"{m}: katman kaydında var, modülü yok" for m in layers if m not in mods]
+    reg_issues += [f"{m}: bilinmeyen katman {v!r}" for m, v in layers.items() if v not in LAYERS]
+    for m, x in mods.items():
+        x["layer"] = layers.get(m)
+    running_unregistered = sorted(m for m, x in mods.items() if not x["registered"] and (x["server_steps"] or x["workflows"]))
+    unused = sorted(m for m, x in mods.items() if not (x["runs_on_server"] or x["runs_on_github"] or x["runs_via_script"] or x["imported_by"]))
+    return {"modules": mods, "duplicate_bodies": sorted(dups), "registry_issues": reg_issues, "registry_notes": reg_notes,
+            "running_unregistered": running_unregistered,
+            "counts": {"modules": len(mods), "registered": sum(m["registered"] for m in mods.values()),
+                       "server_step_modules": sum(bool(m["server_steps"]) for m in mods.values()),
+                       "workflow_modules": sum(bool(m["workflows"]) for m in mods.values()),
+                       "runs_on_server": sum(m["runs_on_server"] for m in mods.values()),
+                       "runs_on_github": sum(m["runs_on_github"] for m in mods.values()),
+                       "unreached": unused}}
