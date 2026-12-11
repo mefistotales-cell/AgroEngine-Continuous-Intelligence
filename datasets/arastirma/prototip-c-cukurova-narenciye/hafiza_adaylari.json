@@ -1,0 +1,24 @@
+{
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "citrus",
+   "yil": 2025,
+   "uretim_ton": 1931403,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mersin",
+   "urun": "citrus",
+   "yil": 2025,
+   "uretim_ton": 1023122,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
+ "yazildi": false,
+ "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+}
