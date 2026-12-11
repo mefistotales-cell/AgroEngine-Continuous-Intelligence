@@ -79,4 +79,37 @@ Düzeltme:
 - Günlük kota ya da ödeme hatasından sonra aynı modele yeni istek atılmıyor (kota zorlanmaz). Bu görevler "istek atılmadı" diye ayrıca sayılıyor ve çağrı oranına girmiyor.
 - "Diğer" hataların örnekleri artık rapora yazılıyor; anahtar biçimli dizeler gizleniyor.
 
-Yukarıdaki tablo düzeltmeden önceki ölçümdür. Düzeltilmiş ölçüm bu PR'ın bir sonraki CI çalışmasında alınacak.
+Yukarıdaki tablo düzeltmeden önceki ölçümdür. Düzeltilmiş ölçüm aşağıda.
+
+## Düzeltilmiş ölçüm: 7 görev (PR #298, ikinci çalışma, 11 Aralık 2026 05.51 UTC)
+
+GitHub Actions `eval` işi 149774163619. Değerler ölçülmüştür; yalnız ücretsiz katmanlar denendi.
+
+| Sağlayıcı | Model | Puan | JSON | Ort. süre | Hata |
+|---|---|---|---|---|---|
+| openrouter | nvidia/nemotron-3.5-super-vl:free | 7/7 | %100 | 3,0 sn | — |
+| openrouter | meta/muse-ember-1.1:free | 7/7 | %100 | 3,3 sn | — |
+| groq | openai/gpt-oss-120b | 6/7 | %86 | 0,9 sn | dakikalık sınır (hesap) |
+| groq | openai/gpt-oss-20b | 6/7 | %100 | 0,5 sn | desteksiz iddia görevi ⚠️ (geçerli JSON, görev hatalı) |
+| groq | qwen/qwen3.8-27b | 6/7 | %86 | 0,5 sn | istek büyük (uzun metin) |
+| openrouter | nvidia/nemotron-3.5-lightning:free | 6/7 | %86 | 6,7 sn | günlük kota (hesap) |
+| gemini | gemini-3.8-flash / 3.6-flash / 3.7-flash | 3/7, 3/7, 2/7 | %28–43 | 1,2–10,8 sn | günlük kota |
+| mistral | medium / small / magistral | 0/7 | — | — | ödeme istiyor (HTTP 402); kalan görevlere istek atılmadı |
+
+**Önceki ölçümle karşılaştırma.**
+- Başarılı çağrı: önceki 43/84 (%51), şimdi 47/56 (%84).
+  - Düzelmenin nedeni "tükendi" işaretinin her görevden önce sıfırlanmasıdır.
+  - Çağrı sayısı düştü, çünkü ödeme ya da günlük kota hatasından sonra aynı modele yeni istek atılmıyor.
+- Hata türleri: günlük kota 4, ödeme istiyor 3, dakikalık sınır 1, istek büyük 1. "Diğer" hata kalmadı (önceki ölçümde 32'ydi).
+- Desteksiz iddia: 0/12 (%0); önceki ölçümde 0/10.
+- 7/7 alan modeller: OpenRouter `nemotron-3.5-super-vl:free` ve `muse-ember-1.1:free`. Groq modellerinin üçü 6/7 aldı.
+
+**Görev türüne göre en hızlı başarılı modeller.**
+- Türkçe, bilim ve sayı koruma: Groq `gpt-oss-20b`.
+- Kaynak, desteksiz iddia ve hesap: Groq `qwen3.8-27b`. Ancak bu model uzun metinde "istek büyük" hatası veriyor.
+
+**Öneri (editör kararı).** Tercih listelerinin değiştirilmesi henüz yapılmadı. Önerilen sıra:
+- Yazma ve uzun metin: Groq `gpt-oss-20b`, `gpt-oss-120b`, sonra OpenRouter `nemotron-3.5-super-vl:free`.
+- Hesap ve kaynak denetimi: Groq `qwen3.8-27b`, sonra OpenRouter `muse-ember-1.1:free`.
+
+Mistral hesabı ödeme istiyor. Ücretsiz plan durumu hesapta doğrulanmalı. DeepSeek bu ölçüme girmedi: ücretli, `EVAL_INCLUDE_BILLABLE=1` olmadan çağrılmaz.
