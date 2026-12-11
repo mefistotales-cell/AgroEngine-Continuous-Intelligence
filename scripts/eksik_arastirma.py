@@ -27,9 +27,9 @@ def research_count(db):
     import duckdb
     from contextlib import closing
     with closing(duckdb.connect(str(db), read_only=True)) as c:
-        return dict(c.execute("SELECT science_level, count(*) FROM (SELECT payload->>'science_level' AS science_level, row_number() "
+        return dict(c.execute("SELECT science_level, count(*) FROM (SELECT payload->>'science_level' AS science_level, payload->>'geri_cekildi' AS geri_cekildi, row_number() "
                               "OVER (PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) "
-                              "DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind='research') WHERE rn=1 "
+                              "DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind='research') WHERE rn=1 AND COALESCE(geri_cekildi, '') <> 'true' "
                               "GROUP BY 1").fetchall())
 
 

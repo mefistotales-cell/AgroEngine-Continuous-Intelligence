@@ -132,7 +132,7 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true' "
                           "ORDER BY key").fetchall()
     todo = []
     for key, payload, sources in rows:
@@ -220,7 +220,7 @@ def fulltext_access(archive, fetcher=None, limit=FULLTEXT_LIMIT, base=None):
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
-                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 "
+                          "DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries WHERE kind = 'research' AND origin = 'science') WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true' "
                           "ORDER BY key").fetchall()
     base = base or {}
     todo = []

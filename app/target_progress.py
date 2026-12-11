@@ -84,7 +84,8 @@ def measure(db, today=None, archive=None):
     dup_total = dup_count = 0
     if "knowledge_entries" in names:
         rows = db.execute("SELECT kind, key, payload, origin FROM (SELECT *, row_number() OVER "
-                          "(PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) WHERE rn = 1").fetchall()
+                          "(PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) WHERE rn = 1 AND "
+                          "COALESCE(payload->>'geri_cekildi', '') <> 'true'").fetchall()
         seen, counts = {}, {s: 0 for s in STATUSES}
         approved_seen = set()
         for kind, key, payload, origin in rows:
@@ -581,7 +582,7 @@ def candidates(db):
     if "knowledge_entries" in names:
         for kind, key, payload, origin, sources in db.execute(
                 "SELECT kind, key, payload, origin, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key "
-                "ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) WHERE rn = 1 ORDER BY kind, key").fetchall():
+                "ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true' ORDER BY kind, key").fetchall():
             p = json.loads(payload) if isinstance(payload, str) else (payload or {})
             if _status_of_knowledge(kind, origin, p) != "aday":
                 continue

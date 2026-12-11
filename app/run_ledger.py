@@ -45,6 +45,12 @@ DETAIL_CHARS = 120
 def failure_kind(source):
     """Başarısız kaynak kaydının neden sınıfı; eşleşme yoksa 'diger', hata metni yoksa 'bilinmiyor'."""
     if str(source.get("status", "")).startswith("robots"):
+        # robots.txt'ye ulaşılamadıysa (RFC 9309: tümü yasak) gerçek neden ayrıca sınıflanır: robots_zaman_asimi,
+        # robots_ssl, robots_yonlendirme … Gerçek bir "Disallow" ya da HTML engel sayfası "robots" kalır.
+        error = str(source.get("error") or "")
+        if "erişilemez (" in error:
+            inner = error.split("erişilemez (", 1)[1]
+            return "robots_" + next((k for k, p in KINDS if k != "robots" and p.search(inner)), "erisilemez")
         return "robots"
     # Hata metni yoksa durum kodu nedendir (ör. sitemap_intake: no_feed_discovered, sitemap_no_dated_news).
     error = str(source.get("error") or ("" if source.get("status") in (None, "", "failed") else source["status"]))
@@ -123,6 +129,12 @@ def record(output, db_path, run_id=None):
         summary["store_counts"] = engine_registry.store_counts(db)
         summary["engine_contributions"] = engine_registry.contributions(summary["store_counts"], prev_counts)
         summary["evidence_contract"] = engine_registry.contract(db)
+        # Kusur hazinesi (V4 §18): editör kaydı ve bu çalışmanın otomatik adayları; yalnız değişen kayıt yeni sürüm alır.
+        try:
+            from app import kusur_kaydi
+            summary["kusurlar"] = kusur_kaydi.esitle(db, summary)
+        except Exception as e:  # kusur kaydı çalışma özetini düşürmez; hata özete yazılır, gizlenmez
+            summary["kusurlar"] = {"hata": f"{type(e).__name__}: {str(e)[:200]}"}
         db.execute("INSERT OR REPLACE INTO run_ledger VALUES (?, ?, ?, ?)",
                    [run_id, datetime.now(timezone.utc).replace(tzinfo=None), json.dumps(summary, ensure_ascii=False), json.dumps(failed)])
     (Path(output) / "run-ledger.json").write_text(json.dumps({"run_id": run_id, **summary}, ensure_ascii=False, indent=2))
