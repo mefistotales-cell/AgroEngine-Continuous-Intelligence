@@ -135,7 +135,7 @@ def test_agtech_cards_reach_shared_archive_once_and_never_block(tmp_path, monkey
     assert kn.from_agtech() == []
 
 
-def _closure(gap="bil-10", status="kismi", by="", result="otomatik_kontrol_gecti", cls="bilimsel_deney", **kw):
+def _closure(gap="bil-10", status="devam_ediyor", by="", result="otomatik_kontrol_gecti", cls="bilimsel_deney", **kw):
     return {"gap_id": gap, "status": status, "evidence_class": cls, "engine": "science_fulltext",
             "verification": {"result": result, "method": "tam metin bölümleri", **({"by": by} if by else {})},
             "sources": ["https://europepmc.org/article/PMC/PMC1"], **kw}
@@ -181,5 +181,34 @@ def test_run_writes_coverage_and_rejects_without_failing(tmp_path, monkeypatch):
     monkeypatch.setattr(k, "from_feed", lambda *a: [])
     k.run(out, tmp_path / "r.duckdb", curated=None, reviewed=None, day="2026-12-10")
     cov = json.loads((out / "bilgi-kapsami.json").read_text())
-    assert cov["durum"]["kismi"] >= 1 and len(cov["reddedilen_kapanislar"]) == 1
+    assert cov["hazineler"]["bilim"]["kapanislar"] and len(cov["reddedilen_kapanislar"]) == 1
     assert json.loads((out / "eksik-sirasi.json").read_text())[0]["oncelik"] == "P0"
+
+
+def test_engine_closures_never_raise_status_and_need_reviewed_fulltext():
+    inv = k.inventory()
+    ents = [{"key": "doi:10.1/a|yem-06", "payload": {"science_level": "B2"}, "sources": ["https://doi.org/10.1/a"]},
+            {"key": "doi:10.1/b|yem-06", "payload": {"science_level": "B1"}, "sources": ["https://doi.org/10.1/b"]},
+            {"key": "doi:10.1/c|eko-01", "payload": {"science_level": "B1"}, "sources": ["https://doi.org/10.1/c"]},
+            {"key": "doi:10.1/d|bil-10", "payload": {"science_level": "B3"}, "sources": ["https://doi.org/10.1/d"]}]
+    c = {x["gap_id"]: x for x in k.closures_from_research(ents, inv)["closures"]}
+    assert set(c) == {"yem-06", "bil-10"}            # yalnız künyesi olan (B1) sayılmaz
+    assert c["yem-06"]["status"] == "devam_ediyor"     # başlanmadı → devam ediyor, kısmi değil
+    assert c["bil-10"]["status"] == "kismi"            # envanterde zaten kısmi: düşürülmez, yükseltilmez
+    assert c["yem-06"]["sources"] == ["https://doi.org/10.1/a"]
+    ok, rej = k.from_closures({"closures": list(c.values())}, inv)
+    assert {e["key"] for e in ok} == {"yem-06", "bil-10"} and not rej
+    ok, rej = k.from_closures({"closures": [{**c["yem-06"], "status": "kismi"}]}, inv)
+    assert not ok and rej  # motor başlanmamış eksiği 'kismi'ye çıkaramaz
+
+
+def test_research_requests_follow_priority_and_skip_closed():
+    inv = k.inventory()
+    r = k.research_requests(inv)
+    ids = [x["gap_id"] for x in r["requests"]]
+    order = {g["id"]: i for i, g in enumerate(k.queue(inv))}
+    assert ids == sorted(ids, key=order.get) and ids[0].startswith("eko-")
+    assert all(x["affiliation"] == ["Turkey", "Türkiye"] and x["query"] for x in r["requests"])
+    assert set(ids).isdisjoint(r["sorgusuz"])
+    closed = [{"key": ids[0], "payload": {"status": "kapandi"}}]
+    assert ids[0] not in [x["gap_id"] for x in k.research_requests(inv, closed)["requests"]]

@@ -60,7 +60,7 @@
                 "gereken_kanit_sinifi": {"enum": ["olcum", "model", "tahmin", "bilimsel_deney", "resmi_istatistik", "karma"]},
                 "aday_kaynaklar": {"type": "array", "minItems": 1, "items": {"type": "string"}},
                 "sonraki_adim": {"type": "string"},
-                "mevcut_kismi_kapsam": {"type": "string"},
+                "mevcut_kismi_kapsam": {"type": "string"}, "arama": {"type": "object", "required": ["kanal", "sorgu", "konu", "adres", "baslangic_yili"], "additionalProperties": false, "properties": {"kanal": {"enum": ["europepmc"]}, "sorgu": {"type": "string", "minLength": 10}, "konu": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "adres": {"type": "array", "items": {"type": "string"}}, "baslangic_yili": {"type": "integer", "minimum": 1990}}},
                 "not": {"type": "string"}
               },
               "if": {"properties": {"durum": {"const": "kismi"}}},

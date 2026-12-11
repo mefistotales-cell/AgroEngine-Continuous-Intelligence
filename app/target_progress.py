@@ -207,7 +207,8 @@ def measure(db, today=None, archive=None):
             m["tuik_series"] = {}
     # Çukurova il istatistikleri (TÜİK MEDAS; editörün indirdiği tablolar): il başına değer sayısı, bilgi amaçlı
     m["regional_statistics"] = {}
-    if "regional_statistics" in names:
+    from app.official_tables import medas_view
+    if medas_view(db):  # tablo kardeş tuik.duckdb'de (10 Aralık 2026)
         m["regional_statistics"] = dict(db.execute("SELECT province, count(*) FROM regional_statistics GROUP BY province "
                                                    "ORDER BY province").fetchall())
     m["conflicts"] = m["cross_verified"] = m["cross_transfer"] = m["cross_incomparable"] = 0

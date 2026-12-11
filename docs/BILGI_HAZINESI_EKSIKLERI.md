@@ -407,3 +407,24 @@ Her eksik için ayrı motor kurulmaz. Envanter (`config/bilgi_hazinesi_eksikleri
 5. **Kapsam ölçümü:** `bilgi-kapsami.json` hazine başına başlangıç ve güncel durum sayılarını, kapanışların kanıt bağlantısını ve doğrulama sonucunu verir. Tek toplam puan yoktur.
 
 Motorların bu sırayı okuyup `gap-closures.json` üretmesi, üretim iş akışlarına bağlanması 14 Aralık 2026 13.50 TSİ dondurmasından sonra yapılacaktır; bu sürümde hiçbir motor kapanış yazmıyor.
+
+## Eksik araştırma turları (10 Aralık 2026, tur 1)
+
+Ayrı motor yok. Mevcut bilim motoru (`science_seed` → `science_fulltext`) merkezî envanteri okur ve öncelik sırasıyla çalışır
+(`scripts/eksik_arastirma.py`).
+
+- Kalıcı kayıt: `datasets/bilim/eksik_arastirma.json`, 70 çalışma. Tam metni Europe PMC açık erişiminden okundu.
+  - Yalnız CC BY / CC0 lisanslı çalışmalarda alıntı durur: özet, yöntem, sonuç, sınırlılık, tablo.
+  - NC/ND lisanslı 26 çalışmada alıntı çıkarıldı. Künye, kanıt düzeyi, gerekçe, SHA-256 ve kaynak bağlantısı kalır.
+  - `knowledge.run` her çalışmada bu dosyayı yükler. Değişmeyen kayıt yeni sürüm üretmez.
+- Konu ön elemesi: `datasets/bilim/eksik_arastirma_on_eleme.csv`.
+  - Sonuç: uygun 23, kısmen 18, uygun değil 29.
+  - Yapay zekânın başlık ve dergi okumasıdır. Kanıt değildir.
+  - `editor_karari` sütunu doluysa ön elemenin yerine geçer.
+  - Uygun değil işaretli çalışma eksiği ilerletmez.
+- Envanter etkisi, motorun ilerleme kaydı:
+  - 13 eksik `baslanmadi` → `devam_ediyor`.
+  - 4 eksik `kismi` kalır.
+  - Kapanan eksik 0. `kapandi` ve `kismi` yalnız editör ya da uzman doğrulamasıyla yazılır.
+- B2 ve üstü "tam metni incelendi" demektir. Sonucun doğrulandığı anlamına gelmez. Raporda üç sayı ayrı tutulur:
+  `yeni_tam_metin_incelenen_kayit`, `on_elemede_uygun`, `editor_onayli_kayit`.

@@ -29,12 +29,14 @@ KINDS = {
     "development": ("title", "region", "themes"),
     "feed_nutrient": ("title", "feed", "parameter", "value", "unit", "basis"),
     "gap_closure": ("gap_id", "status", "evidence_class", "verification"),
+    "market_price": ("product", "market", "date", "unit", "price_class", "trade_status"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
            "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)",
-           "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı"}
+           "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı",
+           "market_price": "borsa ve kurum fiyatı"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
@@ -249,6 +251,47 @@ def from_feed(path=FEED_FILE):
     return out
 
 
+MARKET_FILE = Path(__file__).resolve().parents[1] / "datasets" / "pazar" / "borsa_fiyatlari.csv"
+TRADE_STATUS = {"islem_var", "islem_yok", "liste_fiyati"}
+
+
+def from_market(path=MARKET_FILE):
+    """Borsa ve kamu kurumu fiyatları (datasets/pazar/borsa_fiyatlari.csv; scripts/il_urun_kapsami.py, birincil kaynakta
+    okunan değerler): her satır bir 'market_price' kaydıdır. Para ve miktar birimi kaynakta ne yazıyorsa odur, yazmıyorsa
+    'kanit_gerekli'; birimler (kg, adet, bağ, litre) birbirine çevrilmez. İşlem olmayan satır fiyatsız taşınır, sıfır yazılmaz.
+    Fiyat sınıfları (salon satış, serbest piyasa, TÜRİB, TMO alım, sözleşmeli geri alım) ayrı tutulur. Okunamazsa adım durmaz."""
+    import csv
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error) as e:
+        print(f"::warning::Borsa fiyatları okunamadı: {type(e).__name__}")
+        return []
+    out = []
+    for r in rows:
+        try:
+            if r["islem_durumu"] not in TRADE_STATUS:
+                continue
+            if r["islem_durumu"] == "islem_yok" and (r["en_az"] or r["en_cok"] or r["ortalama"]):
+                continue  # işlem yokken fiyat taşıyan satır bozuktur
+            if r["islem_durumu"] != "islem_yok" and not (float(r["en_az"]) > 0 and float(r["en_cok"]) >= float(r["en_az"])):
+                continue
+            payload = {"product": r["urun_anahtari"] or r["urun_bultendeki"], "product_label": r["urun_bultendeki"],
+                       "product_class": r["urun_sinifi"], "market": r["kurum"], "region": r["il"], "market_type": r["pazar_turu"],
+                       "date": r["bulten_tarihi"], "price_class": r["fiyat_sinifi"], "trade_status": r["islem_durumu"],
+                       "min": r["en_az"] or None, "max": r["en_cok"] or None, "mean": r["ortalama"] or None,
+                       "value_text": r["deger_metni"], "currency": r["para_birimi"], "quantity_unit": r["miktar_birimi"],
+                       "unit": r["birim"], "volume": r["islem_miktari"] or None, "volume_unit": r["islem_miktari_birimi"] or None,
+                       "transactions": r["islem_sayisi"] or None, "measurement": r["olcum_turu"], "evidence": r["kanit_duzeyi"],
+                       "verification": r["dogrulama"], "source_sha256": r["kaynak_sha256"], "accessed": r["erisim_tarihi"],
+                       "note": r["aciklama"] or None, "subjects": [r["urun_anahtari"]] if r["urun_anahtari"] else [],
+                       "record_id": r["kayit_id"]}
+            out.append(entry("market_price", r["kayit_id"], payload, [r["kaynak_url"]], origin="curated"))
+        except (KeyError, ValueError, TypeError):
+            continue
+    return out
+
+
 def from_feedback(doc):
     """Taslak issue'larındaki editör kararları (app.comparison.editor_feedback çıktısı)."""
     if not doc:
@@ -376,6 +419,9 @@ def from_closures(doc, inv=None):
             if c.get("evidence_class") not in (g["gereken_kanit_sinifi"], "karma") and g["gereken_kanit_sinifi"] != "karma" \
                     and c.get("status") == "kapandi":
                 raise ValueError(f"kanıt sınıfı {c.get('evidence_class')}; eksik {g['gereken_kanit_sinifi']} istiyor")
+            human = (c.get("verification") or {}).get("result") == "dogrulandi"
+            if c.get("status") == "kismi" and not human and g["durum"] != "kismi":
+                raise ValueError("'kismi'ye yükseltme konu uygunluğu için insan denetimi ister")
             payload = {k: c[k] for k in ("gap_id", "status", "evidence_class", "verification") if k in c}
             payload.update({k: c[k] for k in ("summary", "evidence_level", "engine", "revision") if k in c})
             ok.append(entry("gap_closure", c["gap_id"], payload, c.get("sources", []), c.get("engine", "engine")))
@@ -395,6 +441,96 @@ def queue(inv=None, closures=None):
             out.append({k: g[k] for k in ("id", "hazine", "oncelik", "konu", "gereken_kanit_sinifi", "aday_kaynaklar",
                                           "sonraki_adim")} | {"durum": status})
     return out
+
+
+def research_requests(inv=None, closures=None):
+    """Açık eksiklerden, envanterde `arama` tanımı olanlar için mevcut bilim motorunun (science_fulltext seed) talep
+    listesi; öncelik sırasıyla. Sorgusu olmayan eksik talep üretmez, listede `sorgusuz` olarak görünür."""
+    inv = inv or inventory()
+    arama = {e["id"]: e.get("arama") for h in inv["hazineler"] for e in h["eksikler"]}
+    req, none = [], []
+    for g in queue(inv, closures):
+        a = arama.get(g["id"])
+        if not a:
+            none.append(g["id"])
+            continue
+        req.append({"gap_id": g["id"], "query": a["sorgu"], "subjects": a["konu"], "affiliation": a["adres"] or None,
+                    "from_year": a["baslangic_yili"], "why": f"{g['oncelik']} {g['hazine']}: {g['konu'][:120]}"})
+    return {"requests": req, "sorgusuz": none}
+
+
+ENGINE_CHECK = "Europe PMC açık erişim tam metin (CC lisansı); bölüm, tasarım, örneklem ve sonuç denetimi (science_fulltext)"
+
+
+GAP_RESEARCH_FILE = Path(__file__).resolve().parents[1] / "datasets" / "bilim" / "eksik_arastirma.json"
+GAP_SCREEN_FILE = Path(__file__).resolve().parents[1] / "datasets" / "bilim" / "eksik_arastirma_on_eleme.csv"
+SCREEN_DECISIONS = {"uygun", "kismen", "uygun_degil"}
+
+
+def research_screen(path=GAP_SCREEN_FILE):
+    """Konu uygunluğu ön elemesi: {(eksik, doi): karar}. Editör kararı (editor_karari) varsa ön elemenin önüne geçer.
+    Ön eleme yapay zekâ başlık/dergi okumasıdır, kanıt değildir; yalnız konu dışı çalışmanın eksiği ilerletmesini engeller."""
+    import csv
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error):
+        return {}
+    out = {}
+    for r in rows:
+        karar = (r.get("editor_karari") or "").strip() or (r.get("on_eleme") or "").strip()
+        if karar in SCREEN_DECISIONS:
+            out[(r["gap_id"], r["doi"].lower())] = karar
+    return out
+
+
+def from_gap_research(path=GAP_RESEARCH_FILE):
+    """Eksik envanteri araştırma turlarının kalıcı kayıtları (datasets/bilim/eksik_arastirma.json; science_fulltext çıktısı,
+    NC/ND lisanslı çalışmalarda alıntılar çıkarılmış). Değişmeyen kayıt yeni sürüm üretmez."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return from_citations(doc)
+
+
+def closures_from_research(entries, inv=None, min_level="B2", screen=None):
+    """İncelenmiş bilim kayıtları (`doi:…|<eksik>` anahtarlı) → motorun ilerleme kayıtları. Ölçüt: tam metni incelenmiş,
+    en az B2 düzeyinde, Türkiye adresli çalışma. Yalnız künyesi olan (B1) kayıt sayılmaz.
+    Motor konu uygunluğunu yargılamaz (10 Aralık denemesi: mikotoksin sorgusu ölçüm yöntemi makaleleri getirdi). Bu yüzden
+    durumu yükseltmez: 'baslanmadi' eksik 'devam_ediyor' olur, diğerleri envanterdeki durumunda kalır. 'kismi' ve
+    'kapandi' editör ya da uzmanın konu uygunluğu ve kanıt denetiminden sonra yazılır."""
+    inv = inv or inventory()
+    base = {e["id"]: e["durum"] for h in inv["hazineler"] for e in h["eksikler"]}
+    ids = set(base)
+    rank = {"B0": 0, "B1": 1, "B2": 2, "B3": 3, "B4": 4, "B5": 5, "B6": 6}
+    by_gap = {}
+    for e in entries:
+        gid = str(e.get("key", "")).rsplit("|", 1)[-1]
+        p = e.get("payload") or {}
+        if screen is not None and screen.get((gid, str(p.get("doi") or "").lower())) == "uygun_degil":
+            continue  # konu dışı (ön eleme ya da editör): eksiği ilerletmez
+        if gid in ids and rank.get(p.get("science_level"), 0) >= rank[min_level]:
+            by_gap.setdefault(gid, []).append(e)
+    out = []
+    for gid, es in sorted(by_gap.items()):
+        levels = {}
+        for e in es:
+            levels[e["payload"]["science_level"]] = levels.get(e["payload"]["science_level"], 0) + 1
+        status = "devam_ediyor" if base[gid] == "baslanmadi" else base[gid]
+        if screen is not None:
+            kararlar = [screen.get((gid, str(e["payload"].get("doi") or "").lower()), "elenmedi") for e in es]
+            note = " Konu ön elemesi: " + ", ".join(f"{k} {kararlar.count(k)}" for k in sorted(set(kararlar))) + "."
+        else:
+            note = ""
+        out.append({"gap_id": gid, "status": status, "evidence_class": "bilimsel_deney", "engine": "science_fulltext",
+                    "evidence_level": levels, "revision": len(es),
+                    "summary": f"{len(es)} Türkiye adresli açık erişim çalışmanın tam metni incelendi (" +
+                               ", ".join(f"{k}: {v}" for k, v in sorted(levels.items())) + "). Konu uygunluğu editör incelemesi "
+                               "bekliyor; eksik açık kalır." + note,
+                    "verification": {"result": "otomatik_kontrol_gecti", "method": ENGINE_CHECK, "by": "science_fulltext"},
+                    "sources": sorted({s for e in es for s in e.get("sources", [])})})
+    return {"closures": out}
 
 
 def coverage(inv=None, closures=None, rejected=()):
@@ -432,8 +568,12 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
-        + from_agtech() + from_feed()
+        + from_agtech() + from_feed() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
+    gap_research = from_gap_research()
+    if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)
+        more, more_rejected = from_closures(closures_from_research(gap_research, screen=research_screen()))
+        closures, rejected = closures + more, list(rejected) + list(more_rejected)
     result = store(db_path or p / "research.duckdb", entries + closures, day)
     inv = inventory()
     if inv:
