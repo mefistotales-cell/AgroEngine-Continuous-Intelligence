@@ -55,8 +55,10 @@ def modules_md(mods, root=ROOT):
                 if t:
                     adlar.add(t)
     kisa = {m.split(".")[-1] for m in mods}
-    var = lambda t: (t in mods or t in kisa or (root / "scripts" / f"{t}.py").exists()  # noqa: E731
-                     or (root / "config" / f"{t}.json").exists())
+    # app modülü değilse belge, betik, test, yapılandırma ya da veri dosyası adında geçiyor mu (büyük/küçük harf duyarsız)
+    dosyalar = [p.relative_to(root).as_posix().lower() for d in ("scripts", "config", "docs", "tests", "datasets")
+                if (root / d).is_dir() for p in (root / d).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+    var = lambda t: t in mods or t in kisa or any(t.lower() in f for f in dosyalar)  # noqa: E731
     return anilmayan, sorted(t for t in adlar if not var(t))
 
 
@@ -126,7 +128,7 @@ def render(audit, reg):
     out += ["", "## MODULES.md ile kod", "",
             "Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.", "",
             f"MODULES.md'de adı hiç geçmeyen {len(anilmayan)} app modülü: " + (", ".join(f"`{x}`" for x in anilmayan) or "yok") + ".", "",
-            f"Tablo satır adı app, scripts ya da config altında aynı adla bulunmayan {len(kodsuz)} kayıt (belge başlığı, "
+            f"Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen {len(kodsuz)} kayıt (belge başlığı, "
             "eski ad ya da başka yerdeki dosya olabilir; silinmedi): " + (", ".join(f"`{x}`" for x in kodsuz) or "yok") + "."]
     out += ["", "## Ölçülmüş kaynak tüketimi", "", "| Bileşen | Ölçüm |", "|---|---|"]
     out += [f"| `{k}` | {v} |" for k, v in OLCUMLER.items()] + [f"| {k} | {v} |" for k, v in OLCUM_DISI]
