@@ -320,7 +320,19 @@
       "YÖK Tez"
      ],
      "sonraki_adim": "Bilgi edinme başvurularının (docs/bilgi_edinme) editör tarafından gönderilmesi; DergiPark'ta ürün başına hedefli sorgu (robots kurallı).",
-     "mevcut_kismi_kapsam": "config/cost_open_sources.json"
+     "mevcut_kismi_kapsam": "config/cost_open_sources.json",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"production cost\" OR \"cost analysis\" OR \"gross margin\" OR profitability OR \"economic analysis\") AND (wheat OR maize OR cotton OR barley OR sunflower OR citrus OR olive OR grape OR tomato OR pepper OR watermelon OR rice OR soybean OR peanut OR hazelnut OR apple OR potato)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "eko-02",
@@ -333,7 +345,19 @@
       "TAGEM enstitü raporları"
      ],
      "sonraki_adim": "#283 kanıt taleplerindeki yayınlardan tablo-sayfa referanslı miktar çıkarımı (Adana, Hatay önce; sonra Konya, Şanlıurfa, İzmir).",
-     "mevcut_kismi_kapsam": "config/agroengine_hesap.json (Adana Bolat 2023, Hatay Semerci ve Çelik 2019)"
+     "mevcut_kismi_kapsam": "config/agroengine_hesap.json (Adana Bolat 2023, Hatay Semerci ve Çelik 2019)",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"input use\" OR \"fertilizer use\" OR \"energy use efficiency\" OR \"input-output energy\") AND (wheat OR cotton OR maize OR barley OR sunflower OR tomato OR citrus OR farm)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "eko-03",
@@ -358,7 +382,19 @@
       "ziraat odaları makine kira tarifeleri",
       "üniversite işletme analizleri"
      ],
-     "sonraki_adim": "Kaynak taraması; ürün değil işlem (sürüm, hasat) bazında birim maliyet."
+     "sonraki_adim": "Kaynak taraması; ürün değil işlem (sürüm, hasat) bazında birim maliyet.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"machinery cost\" OR \"machinery costs\" OR \"farm machinery\" OR \"tractor\") AND (cost OR \"operating cost\" OR depreciation)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "eko-05",
@@ -371,7 +407,19 @@
       "lisanslı depo tarifeleri",
       "DergiPark"
      ],
-     "sonraki_adim": "Pazar-lojistik hazinesi (pazar-07) ile ortak kaynak listesi; tek kayıt, iki hazineden referans."
+     "sonraki_adim": "Pazar-lojistik hazinesi (pazar-07) ile ortak kaynak listesi; tek kayıt, iki hazineden referans.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"harvest cost\" OR \"transportation cost\" OR \"storage cost\" OR logistics) AND (grain OR wheat OR fruit OR vegetable OR agricultural)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "eko-06",
@@ -394,7 +442,19 @@
       "YÖK Tez",
       "FADN benzeri Türkiye çiftlik muhasebe veri ağı (ÇMVA)"
      ],
-     "sonraki_adim": "Ölçek kaynakta yazmıyorsa 'belirlenmedi' kalır (docs/GAPS.md kuralı)."
+     "sonraki_adim": "Ölçek kaynakta yazmıyorsa 'belirlenmedi' kalır (docs/GAPS.md kuralı).",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"farm size\" OR \"farm scale\" OR \"farm structure\") AND (\"production cost\" OR \"technical efficiency\" OR profitability)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "eko-08",
@@ -471,7 +531,20 @@
       "Interbull",
       "DergiPark"
      ],
-     "sonraki_adim": "Pilot 'hollanda-verim' kapsamında ırk-verim tablosu; Interbull/ICAR yabancı referans olarak ayrı tutulur."
+     "sonraki_adim": "Pilot 'hollanda-verim' kapsamında ırk-verim tablosu; Interbull/ICAR yabancı referans olarak ayrı tutulur.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(Holstein OR Simmental OR \"Brown Swiss\" OR \"native cattle\" OR Awassi OR Saanen OR \"hair goat\") AND (\"milk yield\" OR \"lactation milk\" OR \"carcass\")",
+      "konu": [
+       "dairy",
+       "cattle"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-02",
@@ -483,7 +556,21 @@
       "TAGEM",
       "USDA"
      ],
-     "sonraki_adim": "Pilot 'kanatli-fcr' ve besi; deneme koşulu, örneklem, ırk zorunlu alan."
+     "sonraki_adim": "Pilot 'kanatli-fcr' ve besi; deneme koşulu, örneklem, ırk zorunlu alan.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"feed conversion\" OR \"daily weight gain\" OR \"average daily gain\") AND (fattening OR lamb OR bull OR broiler)",
+      "konu": [
+       "cattle",
+       "sheep",
+       "poultry"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-03",
@@ -495,7 +582,20 @@
       "DergiPark",
       "ICAR"
      ],
-     "sonraki_adim": "Pilot 'buzagi-kayip'."
+     "sonraki_adim": "Pilot 'buzagi-kayip'.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"calf mortality\" OR \"calving interval\" OR \"lactation length\" OR \"reproductive performance\") AND (dairy OR cattle)",
+      "konu": [
+       "dairy",
+       "cattle"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-04",
@@ -533,7 +633,19 @@
       "THI arşivi"
      ],
      "sonraki_adim": "THI × il süt sığırı sayısı × kaynaklı verim kayıp fonksiyonu; yabancı fonksiyon Türkiye etkisi sayılmaz.",
-     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"heat stress\" OR \"temperature-humidity index\") AND (milk OR dairy)",
+      "konu": [
+       "dairy"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-07",
@@ -545,7 +657,19 @@
       "TAGEM",
       "üniversite tezleri"
      ],
-     "sonraki_adim": "Sorun 'su-enerji'."
+     "sonraki_adim": "Sorun 'su-enerji'.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"energy consumption\" OR \"water consumption\" OR \"water footprint\") AND (dairy OR barn OR \"livestock farm\")",
+      "konu": [
+       "dairy"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-08",
@@ -557,7 +681,20 @@
       "kalkınma ajansı fizibiliteleri",
       "DergiPark"
      ],
-     "sonraki_adim": "Ekonomi motoruna CAPEX girdisi olarak kaynaklı."
+     "sonraki_adim": "Ekonomi motoruna CAPEX girdisi olarak kaynaklı.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"investment cost\" OR \"feasibility\" OR \"economic analysis\") AND (dairy OR \"beef cattle\" OR fattening OR \"sheep farm\")",
+      "konu": [
+       "dairy",
+       "cattle"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-09",
@@ -569,7 +706,19 @@
       "TAGEM çayır-mera enstitüleri",
       "DergiPark"
      ],
-     "sonraki_adim": "Pilot 'yeni-zelanda-mera'."
+     "sonraki_adim": "Pilot 'yeni-zelanda-mera'.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(rangeland OR pasture OR meadow) AND (\"forage yield\" OR \"dry matter yield\" OR \"carrying capacity\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "hay-10",
@@ -651,7 +800,19 @@
       "il kontrol laboratuvarları"
      ],
      "sonraki_adim": "Hedefli DergiPark sorguları (arpa, mısır silajı, yonca, ayçiçeği küspesi, pamuk tohumu küspesi, turunçgil posası).",
-     "mevcut_kismi_kapsam": "datasets/hayvancilik/yem_besin_degerleri.csv"
+     "mevcut_kismi_kapsam": "datasets/hayvancilik/yem_besin_degerleri.csv",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"chemical composition\" OR \"nutritive value\" OR \"nutrient composition\") AND (feedstuff OR \"feed ingredient\" OR forage OR \"by-product\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-02",
@@ -662,7 +823,19 @@
       "DergiPark",
       "TAGEM tarla bitkileri enstitüleri"
      ],
-     "sonraki_adim": "Bölge × kaba yem matrisi."
+     "sonraki_adim": "Bölge × kaba yem matrisi.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(alfalfa OR vetch OR silage OR hay OR forage) AND (\"neutral detergent fiber\" OR \"acid detergent fiber\" OR \"forage quality\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-03",
@@ -673,7 +846,19 @@
       "DergiPark",
       "Europe PMC"
      ],
-     "sonraki_adim": "Yöntem (in vitro gaz, naylon kese) zorunlu alan."
+     "sonraki_adim": "Yöntem (in vitro gaz, naylon kese) zorunlu alan.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"in vitro digestibility\" OR \"in vivo digestibility\" OR \"gas production technique\") AND (feed OR forage)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-04",
@@ -685,7 +870,19 @@
       "EFSA",
       "DergiPark"
      ],
-     "sonraki_adim": "Pilot 'alternatif-yem'."
+     "sonraki_adim": "Pilot 'alternatif-yem'.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"by-product\" OR \"insect meal\" OR \"citrus pulp\" OR \"olive cake\" OR \"grape pomace\") AND (feed OR ruminant OR broiler OR diet)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-05",
@@ -696,7 +893,19 @@
       "Europe PMC",
       "DergiPark"
      ],
-     "sonraki_adim": "Bilim motoru (science_fulltext) üzerinden; yeni motor yok."
+     "sonraki_adim": "Bilim motoru (science_fulltext) üzerinden; yeni motor yok.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(pelleting OR \"steam flaking\" OR \"silage additive\" OR inoculant) AND (\"nutritive value\" OR digestibility OR \"silage quality\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-06",
@@ -708,7 +917,20 @@
       "DergiPark",
       "RASFF"
      ],
-     "sonraki_adim": "Depoda hiç kayıt yok (grep: 0)."
+     "sonraki_adim": "Depoda hiç kayıt yok (grep: 0).",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(aflatoxin OR deoxynivalenol OR zearalenone OR ochratoxin OR mycotoxin) AND (feed OR feedstuff OR silage OR \"compound feed\") AND (occurrence OR contamination OR prevalence OR survey)",
+      "konu": [
+       "maize",
+       "wheat"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "yem-07",
@@ -746,7 +968,19 @@
       "YÖK Tez",
       "Europe PMC"
      ],
-     "sonraki_adim": "Bilim hazinesinde 'deneme' etiketi + kontrol grubu çıkarımı (bil-02)."
+     "sonraki_adim": "Bilim hazinesinde 'deneme' etiketi + kontrol grubu çıkarımı (bil-02).",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"feeding trial\" OR \"dietary supplementation\") AND (lamb OR \"dairy cow\" OR broiler OR \"laying hen\") AND performance",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     }
    ]
   },
@@ -786,7 +1020,19 @@
       "DergiPark",
       "ÇEM"
      ],
-     "sonraki_adim": "Ölçüm ve model kayıtları 'kaynak_turu' ile ayrı; bilgi edinme başvurusu taslağı."
+     "sonraki_adim": "Ölçüm ve model kayıtları 'kaynak_turu' ile ayrı; bilgi edinme başvurusu taslağı.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"soil properties\" OR \"soil fertility\" OR \"soil analysis\") AND (survey OR mapping OR province)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "top-02",
@@ -835,7 +1081,19 @@
       "TAGEM",
       "DergiPark"
      ],
-     "sonraki_adim": "Eşikler kaynakla; ölçüm/model ayrımıyla il uygunluk tablosu."
+     "sonraki_adim": "Eşikler kaynakla; ölçüm/model ayrımıyla il uygunluk tablosu.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(salinity OR \"soil pH\" OR \"electrical conductivity\") AND (\"salt tolerance\" OR \"yield threshold\" OR \"yield reduction\") AND (crop OR wheat OR maize OR cotton OR tomato)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "top-06",
@@ -956,7 +1214,19 @@
       "DSİ su kalitesi",
       "SYGM"
      ],
-     "sonraki_adim": "Toprak top-02 ile birlikte."
+     "sonraki_adim": "Toprak top-02 ile birlikte.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"irrigation water quality\" OR \"groundwater quality\") AND (irrigation OR salinity)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "su-08",
@@ -967,7 +1237,19 @@
       "DSİ",
       "DergiPark"
      ],
-     "sonraki_adim": "Proje/şebeke bazında ölçüm."
+     "sonraki_adim": "Proje/şebeke bazında ölçüm.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"irrigation efficiency\" OR \"application efficiency\" OR \"conveyance efficiency\" OR \"irrigation performance\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "su-09",
@@ -980,7 +1262,19 @@
       "DergiPark"
      ],
      "sonraki_adim": "WaPOR model sınıfında; lizimetre ölçüm sınıfında ayrı.",
-     "mevcut_kismi_kapsam": "TAGEM–DSİ 2017 ETc"
+     "mevcut_kismi_kapsam": "TAGEM–DSİ 2017 ETc",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"crop water use\" OR \"actual evapotranspiration\" OR \"crop coefficient\") AND (lysimeter OR \"soil water balance\" OR \"eddy covariance\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "su-10",
@@ -992,7 +1286,22 @@
       "Europe PMC",
       "FAO 66"
      ],
-     "sonraki_adim": "Ekonomi motoruna kaynaklı girdi."
+     "sonraki_adim": "Ekonomi motoruna kaynaklı girdi.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"deficit irrigation\" OR \"yield response factor\" OR \"water-yield\") AND (cotton OR maize OR wheat OR tomato OR sunflower OR \"sugar beet\")",
+      "konu": [
+       "cotton",
+       "maize",
+       "wheat",
+       "tomato"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     }
    ]
   },
@@ -1120,7 +1429,19 @@
       "DergiPark",
       "Europe PMC"
      ],
-     "sonraki_adim": "Eşik tablosu kaynaklı; iklim arşivine eşik uygulaması mevcut kodla."
+     "sonraki_adim": "Eşik tablosu kaynaklı; iklim arşivine eşik uygulaması mevcut kodla.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"spring frost\" OR \"frost damage\" OR \"heat stress\" OR \"high temperature\") AND (flowering OR \"yield loss\" OR \"critical temperature\") AND (wheat OR apricot OR citrus OR maize OR cotton OR tomato OR hazelnut OR olive)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "ikl-08",
@@ -1143,7 +1464,19 @@
       "Europe PMC"
      ],
      "sonraki_adim": "THI hesabı var; eşik/kayıp ilişkisi yok.",
-     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz"
+     "mevcut_kismi_kapsam": "datasets/iklim/thi_il_aylik.csv.gz",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"temperature-humidity index\" OR \"heat stress\") AND (threshold OR \"milk loss\") AND (cattle OR dairy OR sheep)",
+      "konu": [
+       "dairy"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "ikl-10",
@@ -1229,7 +1562,19 @@
       "kalkınma ajansları",
       "bayi teklifleri (editör)"
      ],
-     "sonraki_adim": "Kaynak adresi .tr olmayan maliyet Türkiye maliyeti sayılmaz (#281 kuralı)."
+     "sonraki_adim": "Kaynak adresi .tr olmayan maliyet Türkiye maliyeti sayılmaz (#281 kuralı).",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"investment cost\" OR \"economic feasibility\" OR \"cost-benefit\") AND (\"precision agriculture\" OR \"drip irrigation\" OR greenhouse OR \"solar-powered\" OR \"smart farming\")",
+      "konu": [
+       "teknoloji"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "tek-02",
@@ -1288,7 +1633,19 @@
       "Wageningen",
       "USDA ARS"
      ],
-     "sonraki_adim": ""
+     "sonraki_adim": "",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"technology adoption\" OR \"precision agriculture adoption\") AND (\"farm size\" OR smallholder OR farmer)",
+      "konu": [
+       "teknoloji"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "tek-07",
@@ -1300,7 +1657,19 @@
       "TÜBİTAK",
       "DergiPark"
      ],
-     "sonraki_adim": "Pilot tasarımı saha denemesi sayılmaz; bkz. saha_kanit_talepleri."
+     "sonraki_adim": "Pilot tasarımı saha denemesi sayılmaz; bkz. saha_kanit_talepleri.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"precision agriculture\" OR \"variable rate\" OR \"smart irrigation\" OR \"soil moisture sensor\") AND (\"field experiment\" OR \"field trial\")",
+      "konu": [
+       "teknoloji"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     }
    ]
   },
@@ -1412,7 +1781,19 @@
       "OpenAlex type:review",
       "Cochrane/Campbell"
      ],
-     "sonraki_adim": ""
+     "sonraki_adim": "",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"systematic review\" OR \"meta-analysis\") AND (agriculture OR crop OR livestock OR irrigation)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "bil-08",
@@ -1564,7 +1945,19 @@
       "ticaret borsaları",
       "Dünya Bankası LPI"
      ],
-     "sonraki_adim": "eko-05 ile ortak kayıt."
+     "sonraki_adim": "eko-05 ile ortak kayıt.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"transport cost\" OR \"supply chain\" OR \"logistics cost\") AND (agricultural OR \"fresh produce\" OR fruit OR vegetable)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "paz-08",
@@ -1575,7 +1968,19 @@
       "FAO Food Loss Index",
       "DergiPark"
      ],
-     "sonraki_adim": ""
+     "sonraki_adim": "",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"postharvest loss\" OR \"post-harvest loss\" OR \"food loss\") AND (fruit OR vegetable OR citrus OR tomato OR cereal)",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     },
     {
      "id": "paz-09",
@@ -1722,7 +2127,19 @@
       "FAO",
       "Dünya Bankası"
      ],
-     "sonraki_adim": "Altı karar sorusu kuralı; kanıt yoksa 'kanıt gerekli'."
+     "sonraki_adim": "Altı karar sorusu kuralı; kanıt yoksa 'kanıt gerekli'.",
+     "arama": {
+      "kanal": "europepmc",
+      "sorgu": "(\"agricultural policy\" OR \"agricultural support\" OR subsidy) AND (impact OR evaluation OR \"policy analysis\")",
+      "konu": [
+       "genel"
+      ],
+      "adres": [
+       "Turkey",
+       "Türkiye"
+      ],
+      "baslangic_yili": 2005
+     }
     }
    ]
   }
