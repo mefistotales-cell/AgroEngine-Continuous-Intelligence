@@ -1,0 +1,74 @@
+name: NASA POWER indir
+
+# Yalnız elle. 81 il ağırlık merkezi, NOAA istasyonları ve Kahramanmaraş sahası için NASA POWER günlük nem, rüzgâr,
+# ışınım, sıcaklık ve yağışını indirir; `veri-nasa-power` GitHub Release ekine koyar. main ve data dallarına yazmaz.
+# NASA POWER ücretsizdir, anahtar istemez.
+on:
+  workflow_dispatch:
+    inputs:
+      baslangic:
+        description: Başlangıç yılı (1981 ve sonrası)
+        required: true
+        default: "1981"
+      bitis:
+        description: Bitiş yılı
+        required: true
+        default: "2025"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nasa-power-indir
+  cancel-in-progress: false
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      ETIKET: veri-nasa-power
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: NASA POWER indir
+        env:
+          BASLANGIC: ${{ inputs.baslangic }}
+          BITIS: ${{ inputs.bitis }}
+        run: |
+          for y in "$BASLANGIC" "$BITIS"; do
+            case "$y" in [12][0-9][0-9][0-9]) ;; *) echo "::error::Yıl dört haneli olmalı"; exit 1 ;; esac
+          done
+          python -m scripts.nasa_power_indir --out nasa_power --baslangic "$BASLANGIC" --bitis "$BITIS"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: nasa-power-${{ github.run_id }}
+          path: nasa_power/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Release ekine koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$ETIKET" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            cat > notlar.md <<'NOT'
+          NASA POWER günlük nokta verisi (AG topluluğu): T2M, T2M_MAX, T2M_MIN, T2MDEW, RH2M, WS2M,
+          ALLSKY_SFC_SW_DWN (MJ/m²/gün), PRECTOTCORR, PS. Noktalar: 81 il ağırlık merkezi, NOAA GHCN istasyonları,
+          Kahramanmaraş A kabı sahası. Model ve uydu türevi (MERRA-2, CERES), ölçüm değildir.
+          İndirici: scripts/nasa_power_indir.py; manifest istek adreslerini ve SHA-256'yı verir.
+
+          These data were obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the
+          NASA Earth Science/Applied Science Program.
+          NOT
+            gh release create "$ETIKET" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "NASA POWER günlük nokta verisi" --notes-file notlar.md --latest=false
+          fi
+          gh release upload "$ETIKET" nasa_power/*.csv.gz nasa_power/nasa_power_manifest.json \
+            --repo "$GITHUB_REPOSITORY" --clobber
