@@ -83,3 +83,76 @@ def test_bozuk_parquet_kurulmaz_yarim_dosya_kalmaz(tmp_path):
 def test_gecersiz_ad_reddedilir(tmp_path):
     with pytest.raises(ValueError):
         hs.yaz(tmp_path / "research.duckdb", tmp_path / "h", ad="x; DROP")
+
+
+def _durum(h):
+    return {p.relative_to(h).as_posix(): p.read_bytes() for p in sorted(h.rglob("*")) if p.is_file()}
+
+
+def _degistir(a):
+    with duckdb.connect(str(a)) as db:
+        db.execute("INSERT INTO knowledge_entries (kind, key, digest) VALUES ('research', 'yeni', 'd9')")
+        db.execute("UPDATE intake_sightings SET ok = NOT ok WHERE id < 3")
+
+
+@pytest.mark.parametrize("bozulma", ["kayip", "mukerrer", "sorgu", "yerine_koyma"])
+def test_tasima_tutmazsa_durur_ve_hazine_eski_haline_doner(tmp_path, monkeypatch, bozulma):
+    """V2 §13: veri kaybı ya da mükerrer kayıtta işlem durur; hazine ve manifest bayt bayt önceki hâlinde kalır."""
+    a, h = tmp_path / "research.duckdb", tmp_path / "hazine"
+    _arsiv(a)
+    hs.yaz(a, h)
+    once = _durum(h)
+    _degistir(a)
+    if bozulma == "kayip":
+        gercek = hs.ozet
+        monkeypatch.setattr(hs, "ozet", lambda db, t, k=None: (0, "x") if k else gercek(db, t))
+    elif bozulma == "mukerrer":
+        monkeypatch.setattr(hs, "mukerrer", lambda db, ifade, s: 1 if "read_parquet" in ifade else 0)
+    elif bozulma == "sorgu":
+        monkeypatch.setattr(hs, "sorgu_karsilastir", lambda x, y: ["intake_sightings: bos farklı"])
+    else:
+        def bozuk(*_):
+            raise OSError("disk dolu")
+        monkeypatch.setattr(hs, "_manifest_yaz", bozuk)
+    with pytest.raises((ValueError, OSError)):
+        hs.yaz(a, h)
+    assert _durum(h) == once
+    monkeypatch.undo()
+    assert sorted(hs.yaz(a, h)["yazilan"]) == ["intake_sightings", "knowledge_entries"]
+    assert hs.dogrula(a, h) == [] and not [p for p in h.rglob("*") if p.suffix in (".yaziliyor", ".onceki")]
+
+
+def test_sorgu_karsilastirma_deger_tip_ve_satir_farkini_bulur(tmp_path):
+    a, b = tmp_path / "a.duckdb", tmp_path / "b.duckdb"
+    _arsiv(a)
+    _arsiv(b)
+    assert hs.sorgu_karsilastir(a, b) == []
+    with duckdb.connect(str(b)) as db:
+        db.execute("UPDATE knowledge_entries SET score = 2.5 WHERE key = 'a'")
+        db.execute("DELETE FROM intake_sightings WHERE id = 7")
+    fark = hs.sorgu_karsilastir(a, b)
+    assert "knowledge_entries.score: toplam/en küçük/en büyük farklı" in fark
+    assert "intake_sightings: satir farklı" in fark and "intake_sightings: anahtar farklı" in fark
+    with duckdb.connect(str(b)) as db:
+        db.execute("CREATE TABLE fazla (x INTEGER)")
+    assert "fazla: yalnız ikincisinde" in hs.sorgu_karsilastir(a, b)
+    assert hs.main(["karsilastir", str(a), str(b)]) == 1
+
+
+def test_meta_kapsam_sutun_ve_doluluk_olcer(tmp_path):
+    a = tmp_path / "m.duckdb"
+    with duckdb.connect(str(a)) as db:
+        db.execute("CREATE TABLE gozlem (id VARCHAR PRIMARY KEY, source_url VARCHAR, period VARCHAR, province VARCHAR, "
+                   "product VARCHAR, unit VARCHAR, status VARCHAR, sha256 VARCHAR)")
+        db.execute("INSERT INTO gozlem VALUES ('1', 'https://x', '2025', 'Adana', 'mısır', 'TL/da', 'doğrulandı', 'h'), "
+                   "('2', '', '2025', NULL, 'mısır', 'TL/da', 'aday', NULL)")
+        db.execute("CREATE TABLE server_runs (ts VARCHAR, status VARCHAR)")
+        db.execute("INSERT INTO server_runs VALUES ('t', 'ok')")
+    with hs._baglan(a, read_only=True) as db:
+        m = hs.meta_kapsam(db)
+    g = m["gozlem"]["alanlar"]
+    assert g["kimlik"] == {"sutun": "id", "dolu": 1.0} and g["kaynak"] == {"sutun": "source_url", "dolu": 0.5}
+    assert g["cografi_kapsam"]["dolu"] == 0.5 and g["sha256"]["dolu"] == 0.5 and g["dogrulama"]["sutun"] == "status"
+    assert g["lisans"] == {"sutun": None, "dolu": 0.0} and set(g) == set(hs.META_ALANLARI)
+    s = m["server_runs"]["alanlar"]
+    assert s["kimlik"] == {"sutun": None, "dolu": 0.0} and s["dogrulama"]["sutun"] is None

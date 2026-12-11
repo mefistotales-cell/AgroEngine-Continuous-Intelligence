@@ -1,0 +1,24 @@
+{
+ "kaynak": "TÜİK, Tarım Ürünleri Üretici Fiyat Endeksi madde fiyatları (SDMX Web Servisi)",
+ "kaynak_akis": "DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2",
+ "kaynak_url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+ "portal": "https://veriportali.tuik.gov.tr/tr",
+ "kapsam": "Türkiye",
+ "fiyat_turu": "aylık ortalama üretici fiyatı; il fiyatı ve borsa işlem fiyatı değildir",
+ "kaynak_csv": "veri/DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2.csv",
+ "kaynak_csv_sha256": "2516908a8a53178b71b33647f7583ef9ebd62cacf2d979f13a37964c5c7561bd",
+ "kaynak_paket": "tuik_sdmx_2026-12.zip",
+ "kaynak_paket_sha256": "7f7a50c220cfbcf7b79eb19d42929724eca08b79a3da6aa4c3f293006cd0b940",
+ "indirme_zamani": "2026-12-11T07:38:20+00:00",
+ "donem": [
+  "2024-01",
+  "2026-10"
+ ],
+ "satir": 2746,
+ "madde": 101,
+ "urun_anahtarli_madde": 29,
+ "donem_notu": "istek 2019'dan başlar; akış (V2, 2020=100 tabanı) ilk gözlemi 2024-01",
+ "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+ "birim_carpani": "akışta boş; değerler birim başına TL olarak okunur",
+ "publish_enabled": false
+}

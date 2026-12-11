@@ -1,0 +1,44 @@
+name: ERA5-Land saatlik geriye
+
+# Yalnız elle. ERA5-Land saatlik ham veriyi 2025-12'den geriye ay ay indirir; her ayı hemen
+# `veri-era5-land-saatlik` Release ekine koyar. #260 (baştan sona indiren oturum) ile buluşunca ya da onun son ayına
+# iki ay kalınca durur. Ham dosya depoya ve dallara yazılmaz. Bir çalıştırma en çok ~5,5 saat; kalan aylar için
+# yeniden çalıştırılır (zaten Release'te olan ay atlanmaz, durma noktası olarak görülür; başlangıç ayı girdiyle seçilir).
+on:
+  workflow_dispatch:
+    inputs:
+      bas:
+        description: Başlangıç ayı (YYYY-AA), geriye doğru
+        required: true
+        default: "2025-12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: era5-land-saatlik-geri
+  cancel-in-progress: false
+
+jobs:
+  geri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check "cdsapi>=0.7.7,<0.8"
+      - name: Geriye indir ve Release ekine koy
+        env:
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          BAS: ${{ inputs.bas }}
+        run: |
+          case "$BAS" in 20[12][0-9]-[01][0-9]) ;; *) echo "::error::Ay YYYY-AA olmalı"; exit 1 ;; esac
+          python -m scripts.era5land_saatlik_geri --bas "$BAS" --son 2015-01 --sure-dk 320

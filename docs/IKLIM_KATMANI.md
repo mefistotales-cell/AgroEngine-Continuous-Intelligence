@@ -295,3 +295,12 @@ Editörün yüklediği MGM raporları (14 PDF, 78 MB) `datasets/iklim/mgm_raporl
 FAO-56 ET₀ için istasyonlarda eksik olan nem, rüzgâr ve ışınım, ücretsiz ve anahtarsız NASA POWER'dan alınacak. `.github/workflows/nasa-power-indir.yml` yalnız elle çalışır. 81 il ağırlık merkezi, NOAA GHCN istasyonları ve Kahramanmaraş A kabı sahası için günlük T2M, T2M_MAX, T2M_MIN, T2MDEW, RH2M, WS2M, ALLSKY_SFC_SW_DWN (MJ/m²/gün), PRECTOTCORR ve PS indirir (varsayılan 1981–2025). Sonuç `veri-nasa-power` Release ekine konur; main ve data dallarına yazmaz.
 
 Bu oturumun ağı `power.larc.nasa.gov` adresine izin vermediği için indirme GitHub makinesinde yapılır. Veri model ve uydu türevidir (MERRA-2, CERES), ölçüm değildir. İlk iş: Kahramanmaraş sahasında saha sıcaklığını NASA POWER nem, rüzgâr ve ışınımıyla birleştirip saha FAO-56 ET₀'ıyla karşılaştırmak. AgERA5 aylık karması sahaya göre %13 düşük kalmıştı.
+
+## ERA5-Land saatlik: karşı uçtan indirme (11 Aralık 2026)
+
+#260 ham veriyi 2015-01'den ileri doğru indiriyor (11 Aralık 11.50'de 2022-08'deydi; Release'te 2015-01 – 2022-04). Kalan ayları hızlandırmak için `.github/workflows/era5-land-saatlik-geri.yml` 2025-12'den geriye doğru indirir.
+- İstek #260 ile aynı. Dosyalar doğrudan `veri-era5-land-saatlik` Release ekine konur, yanında `.sha256` ile.
+- Her aydan önce Release ve #260 dalı okunur. Ay zaten varsa ya da #260'ın vardığı son aya iki ay kalınca durulur; böylece iki taraf aynı ayı indirmez.
+- Bir çalıştırma en çok yaklaşık 5,5 saat sürer; kalan aylar için başlangıç ayı girdisiyle yeniden çalıştırılır.
+- ECMWF kullanıcı başına aynı anda 10 isteğe izin verir ve ERA5-Land için ayda bir istek önerir. #260 ile birlikte aynı anda iki istek olur.
+- Bu yolla gelen aylar main'deki manifestte yok; manifest, iki taraf buluşunca Release eklerinden tek seferde güncellenecek.
