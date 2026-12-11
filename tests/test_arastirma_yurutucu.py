@@ -104,3 +104,27 @@ def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
     assert st["evidence"] == "blocked" and st["publication"] == "pending"
     g2 = ay.grafa_isle(str(tmp_path / "orch2.sqlite"), "r2", ay.arastir(dict(SORU, motorlar=["bilim"]), simdi=SIMDI))
     assert g2["islenen"][1] == ("source_discovery", "blocked") and g2["islenmeyen"] == ["research", "evidence"]
+
+
+def test_three_prototype_questions_run_all_steps_on_repo_data():
+    """V2 §16: üç prototip sorusu yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
+    sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
+    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye"}
+    sonuc = {i: ay.arastir(s, simdi=SIMDI) for i, s in sorular.items()}
+    for i, k in sonuc.items():
+        assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
+        assert all(not v["hesaplandi"] for v in k["sonuc"]["ekonomi"]["sonuclar"].values())
+    b = sonuc["prototip-b-sut-ekonomisi"]
+    th = b["sonuc"]["motorlar"]["thi"]["bulgu"]
+    assert th["il_sayisi"] == 81 and th["tepe_min"] <= th["tepe_medyan"] <= th["tepe_max"]
+    assert "Eşik ve stres sınıfı verilmedi" in b["rapor"]["markdown"] and "| güncel |" in b["rapor"]["markdown"]
+    assert "| tarihsel |" in b["rapor"]["markdown"]  # eski maliyet kalemi güncel gösterilmez
+    assert any(e["neden"] == "bu konu için uzman motor ya da veri yok" for e in b["sonuc"]["eksikler"]["eksikler"])
+    c = sonuc["prototip-c-cukurova-narenciye"]
+    assert any("Çok yıllık ürün (citrus)" in u for u in c["sonuc"]["motorlar"]["ekonomi"]["uyari"])
+    assert c["sonuc"]["motorlar"]["uretim"]["bulgu"]["Adana"]["citrus"]["uretim_ton"] > 0
+
+
+def test_national_question_rejects_province_engines():
+    k = ay.arastir(dict(SORU, iller=[], motorlar=["iklim", "bilim"]), simdi=SIMDI)
+    assert k["adimlar"][0]["durum"] == "basarisiz" and "il verilmeden çalışmayan motor: ['iklim']" in k["adimlar"][0]["hata"]
