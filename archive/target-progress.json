@@ -1,7 +1,7 @@
 {
   "day": "2026-12-11",
   "status_counts": {
-    "aday": 12044,
+    "aday": 12054,
     "künye": 171,
     "doğrulandı": 68,
     "editör onaylı": 15
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 517
+      "aday": 527
     }
   },
   "metrics": {
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 123,
-    "cycle_success_rate": 97.4,
-    "_cycles": 39,
+    "cycle_success_rate": 97.5,
+    "_cycles": 40,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -168,78 +168,6 @@
       "mükerrer": 54,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "exports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "production"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "wheat",
-            "2026/27",
-            "ending stocks"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -344,6 +272,78 @@
             "sunflower",
             "2026/27",
             "imports"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "exports"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "wheat",
+            "2026/27",
+            "ending stocks"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "production"
           ],
           "değerler": [],
           "satır": 2
@@ -704,7 +704,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 97.4,
+      "value": 97.5,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
