@@ -1,16 +1,16 @@
 # Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?
 
-Görev: `prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3` · iç analiz, yayın yok · 2026-12-11T08:38:08Z
+Görev: `prototip-b-sut-ekonomisi-20261211T192352Z-0d1dd2e3` · iç analiz, yayın yok · 2026-12-11T19:23:52Z
 
 ## Adımlar
 
 | # | Adım | Durum | Süre | Not |
 |---|---|---|---|---|
 | 1 | Sorunun çerçevesi | tamam | 1 ms |  |
-| 2 | Ürün ve coğrafya eşleştirme | tamam | 4 ms |  |
-| 3 | Ortak hazine taraması | tamam | 1362 ms |  |
+| 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
+| 3 | Ortak hazine taraması | tamam | 1404 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 480 ms |  |
+| 5 | Uzman motorlar | tamam | 449 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 0 ms |  |
@@ -25,11 +25,11 @@ Görev: `prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3` · iç analiz, yay�
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
 | yem | tamam | 1 ms | 7 | Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister. |
-| hayvancilik | tamam | 168 ms | 0 | Türkiye düzeyindedir; il düzeyi değildir. |
-| thi | tamam | 296 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
+| hayvancilik | tamam | 157 ms | 0 | Türkiye düzeyindedir; il düzeyi değildir. |
+| thi | tamam | 269 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
 | pazar | tamam | 8 ms | 0 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
-| bilim | tamam | 7 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
-| teknoloji | tamam | 1 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir. |
+| bilim | tamam | 5 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| teknoloji | tamam | 10 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
 
 ## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
 
@@ -135,6 +135,7 @@ Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulatio
 ## Belirsizlikler ve saha kanıtı ihtiyacı
 
 - Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.
+- CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.
 - DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
 - NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
@@ -160,5 +161,6 @@ Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulatio
 - TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
+- CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
 
 *AgroEngine iç analizi. Model türevi değerler ölçüm değildir; maliyetler türetilmiştir; yayın yapılmaz.*
