@@ -21,6 +21,8 @@ Tablolar:
   turkey_candidates  (eksik, adres) başına tek satır; ilk/son görülme. Kanıt değildir; editör inceler.
   search_engine_runs (çalışma, arama motoru) başına tek satır: sorgu, sonuç getirdiği sorgu, sonuç, cevapsız
                      sayısı ve en sık 3 neden (SearXNG `unresponsive_engines`). Motor başına bağımsız başarı ölçümü.
+  world_candidates   çok dilli dünya araması: (eksik, adres) başına tek satır; dil, sorgu, alan adı ülke uzantısı,
+                     ilk/son görülme. Türkiye karşılığı ve bağımsız kanıt değildir; editör inceler.
 """
 import argparse
 import json
@@ -48,6 +50,9 @@ CAND_DDL = ("CREATE TABLE IF NOT EXISTS turkey_candidates (gap_id VARCHAR, url V
 ENG_DDL = ("CREATE TABLE IF NOT EXISTS search_engine_runs (ts VARCHAR, engine VARCHAR, queries INTEGER, answered INTEGER, "
            "results INTEGER, unresponsive INTEGER, reasons JSON, PRIMARY KEY (ts, engine))")
 ENGINE = re.compile(r"^[a-z0-9][a-z0-9 ._-]{0,39}$")
+WORLD_DDL = ("CREATE TABLE IF NOT EXISTS world_candidates (gap_id VARCHAR, url VARCHAR, lang VARCHAR, domain VARCHAR, "
+             "title VARCHAR, query VARCHAR, country_tld VARCHAR, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (gap_id, url))")
+WORLD_LANGS = {"en", "es", "pt", "fr", "de", "it"}
 MAX_ATTACH = 3
 
 
@@ -84,7 +89,10 @@ def run_record(run_dir, heartbeat):
                             for i in turkey.get("items", [])],
                   "engines": {e: {k: s.get(k) for k in ("sorgu", "sorgu_yaniti", "sonuc", "cevapsiz", "nedenler")}
                               for e, s in (turkey.get("engines") or {}).items()},
-                  "fallback_used": turkey.get("fallback_used")}
+                  "fallback_used": turkey.get("fallback_used"),
+                  "world": [{"gap_id": w["gap_id"], "lang": w["lang"], "query": w["query"],
+                             "results": [{k: r.get(k) for k in ("url", "domain", "title", "country_tld")} for r in w.get("results", [])]}
+                            for w in turkey.get("world", [])]}
     gw_file = run_dir / "pilot-output" / "github-watch.json"
     try:
         github = json.loads(gw_file.read_text()) if gw_file.exists() else None
@@ -203,6 +211,12 @@ def validate(bundle):
             for res in item.get("results", []):
                 if not str(res.get("url", "")).startswith(("https://", "http://")):
                     raise ValueError("Geçersiz aday adresi")
+        for w in ((r.get("turkey_search") or {}).get("world") or []):
+            if not re.fullmatch(r"[0-9a-f]{16}", str(w.get("gap_id", ""))) or w.get("lang") not in WORLD_LANGS:
+                raise ValueError("Geçersiz dünya araması kaydı")
+            for res in w.get("results", []):
+                if not str(res.get("url", "")).startswith(("https://", "http://")):
+                    raise ValueError("Geçersiz dünya adayı adresi")
         for e, s in ((r.get("turkey_search") or {}).get("engines") or {}).items():
             if not ENGINE.match(str(e)) or not isinstance(s, dict):
                 raise ValueError("Geçersiz arama motoru adı")
@@ -219,11 +233,12 @@ def ingest(bundle, archive, status_path=None):
     import duckdb
     validate(bundle)
     now = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
-    new_runs = new_cands = 0
+    new_runs = new_cands = new_world = 0
     with closing(duckdb.connect(str(archive))) as db:
         db.execute(RUNS_DDL)
         db.execute(CAND_DDL)
         db.execute(ENG_DDL)
+        db.execute(WORLD_DDL)
         db.execute("BEGIN")
         try:
             for r in bundle["runs"]:
@@ -244,6 +259,17 @@ def ingest(bundle, archive, status_path=None):
                                        [*key, res.get("domain"), (res.get("title") or "")[:200], item.get("query"),
                                         bool(res.get("turkish_domain")), r["ts"], r["ts"]])
                             new_cands += 1
+                for w in ((r.get("turkey_search") or {}).get("world") or []):
+                    for res in w.get("results", []):
+                        key = [w["gap_id"], res["url"]]
+                        if db.execute("SELECT count(*) FROM world_candidates WHERE gap_id=? AND url=?", key).fetchone()[0]:
+                            db.execute("UPDATE world_candidates SET last_seen=greatest(last_seen, ?) WHERE gap_id=? AND url=?",
+                                       [r["ts"], *key])
+                        else:
+                            db.execute("INSERT INTO world_candidates VALUES (?,?,?,?,?,?,?,?,?)",
+                                       [*key, w["lang"], res.get("domain"), (res.get("title") or "")[:200], (w.get("query") or "")[:200],
+                                        res.get("country_tld"), r["ts"], r["ts"]])
+                            new_world += 1
                 for e, s in ((r.get("turkey_search") or {}).get("engines") or {}).items():
                     db.execute("INSERT OR IGNORE INTO search_engine_runs VALUES (?,?,?,?,?,?,?)",
                                [r["ts"], e, s["sorgu"], s["sorgu_yaniti"], s["sonuc"], s["cevapsiz"],
@@ -253,7 +279,8 @@ def ingest(bundle, archive, status_path=None):
             db.execute("ROLLBACK")
             raise
         totals = {"server_runs": db.execute("SELECT count(*) FROM server_runs").fetchone()[0],
-                  "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0]}
+                  "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0],
+                  "world_candidates": db.execute("SELECT count(*) FROM world_candidates").fetchone()[0]}
     # TÜİK SDMX ayrı dosyada (archive/tuik.duckdb); eski tablolar hazineden taşınır ve hazine küçülür.
     from app import tuik_sdmx
     tuik = tuik_sdmx.merge_file(archive, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
@@ -269,7 +296,7 @@ def ingest(bundle, archive, status_path=None):
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     if status_path:
         Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
-    summary = {"new_runs": new_runs, "new_candidates": new_cands, **totals, "tuik": tuik, "latest": status["latest_run"]}
+    summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik, "latest": status["latest_run"]}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
     return summary
 

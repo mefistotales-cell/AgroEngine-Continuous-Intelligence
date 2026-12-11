@@ -126,6 +126,59 @@ def test_no_fallback_when_first_search_has_results():
 
 def test_run_report_carries_engine_stats(tmp_path):
     (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
-    rep = ts.run(tmp_path, fetcher=lambda url: PAYLOAD, base="http://127.0.0.1:8888")
+    rep = ts.run(tmp_path, fetcher=lambda url: PAYLOAD, base="http://127.0.0.1:8888", langs=[])
     assert rep["engines"]["bing"]["sorgu"] == 1 and rep["engines"]["bing"]["sorgu_yaniti"] == 1
     assert rep["fallback_used"] == 0 and rep["items"][0]["path"] == "ilk"
+
+
+def test_world_query_uses_agrovoc_label_and_english_terms_only():
+    """Çok dilli sorgu: ürün adı o dilde AGROVOC'tan, teknik terim başlıktaki İngilizce terim; çeviri uydurulmaz."""
+    labels = {("tomato", "es"): "tomate", ("tomato", "en"): "tomato"}
+    assert ts.world_query(GAP, "es", labels) == "tomate robotic harvesting"
+    assert ts.world_query(GAP, "en", labels) == "tomato robotic harvesting"
+    assert ts.world_query(GAP, "de", labels) is None  # AGROVOC adı yoksa aranmaz
+    sade = dict(GAP, development_title="Farm news of the week")
+    assert ts.world_query(sade, "en", labels) == "tomato farm"  # İngilizce başlığın kendi kelimeleri (çeviri yok)
+    assert ts.world_query(sade, "es", labels) is None  # İngilizce dışında terim yoksa aranmaz
+    assert ts.world_query(dict(GAP, development_title="GROWING TOGETHER: POTATOES"), "es", labels) is None  # büyük harf kısaltma değil
+    gercek = ts._labels()
+    assert gercek[("wheat", "de")] == "weizen" and ("wheat", "it") not in gercek  # parantezli ad alınmaz
+
+
+def test_langs_rotate_and_always_include_english():
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2026, 12, 11, 0, 0, tzinfo=timezone.utc)
+    seen = {ts.langs_for(t0 + timedelta(hours=4 * i))[1] for i in range(5)}
+    assert seen == set(ts.WORLD_LANGS) and all(ts.langs_for(t0 + timedelta(hours=h))[0] == "en" for h in range(24))
+
+
+def test_world_results_exclude_turkish_domains_and_are_separate(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+    istekler = []
+
+    def fetcher(url):
+        istekler.append(url)
+        if "language=tr" in url:
+            return PAYLOAD
+        return {"results": [{"url": "https://www.hortoinfo.es/robot", "title": "robot tomate", "engines": ["brave"]},
+                            {"url": "https://tarimorman.gov.tr/x", "title": "tr", "engines": ["brave"]},
+                            {"url": "https://example.com/y", "title": "y", "engines": ["brave"]}]}
+    rep = ts.run(tmp_path, fetcher=fetcher, base="http://127.0.0.1:8888", langs=["en", "es"])
+    assert [w["lang"] for w in rep["world"]] == ["en", "es"]
+    es = rep["world"][1]
+    assert [r["domain"] for r in es["results"]] == ["hortoinfo.es", "example.com"]
+    assert es["results"][0]["country_tld"] == "es" and es["results"][1]["country_tld"] is None
+    assert [r["domain"] for r in rep["items"][0]["results"]] == ["tarimorman.gov.tr", "example.com"]  # Türkiye araması aynı
+    assert rep["engines"]["brave"]["sorgu"] == 3 and "language=es" in istekler[-1]
+
+
+def test_world_search_failure_keeps_turkish_results(tmp_path):
+    (tmp_path / "gaps-report.json").write_text(json.dumps({"gaps": [GAP]}))
+
+    def fetcher(url):
+        if "language=tr" in url:
+            return PAYLOAD
+        raise OSError("bağlantı koptu")
+    rep = ts.run(tmp_path, fetcher=fetcher, base="http://127.0.0.1:8888", langs=["en"])
+    assert rep["status"] == "ok" and rep["items"][0]["results"] and rep["world"] == []
+    assert rep["world_error"].startswith("OSError")
