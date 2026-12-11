@@ -144,7 +144,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | Modül | Kayıt | Yer | Sunucu adımı | Girdi | Bağımlı olduğu | Ağ | Ortam değişkeni | Hata | Yedek yol (kayıt) | Kaynak | Görev |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `api` | yok | otomatik çalıştırıcı yok | — | — | core, policy, workflow | — | — | 0 | kayıtta yok | ölçülmedi | — |
-| `arastirma_yurutucu` | yok | betik | — | research.duckdb | agroengine_hesap, master_orchestrator, research_synthesis | biruni.tuik.gov.tr, doi.org, www.w3.org | — | 2 | kayıtta yok | ölçülmedi | Ortak orchestrator'ın araştırma yürütücüsü (V2 §15): tek bir araştırma sorusundan 13 adım. |
+| `arastirma_yurutucu` | yok | betik | — | research.duckdb | agroengine_hesap, master_orchestrator, research_synthesis | biruni.tuik.gov.tr, cordis.europa.eu, doi.org … | — | 2 | kayıtta yok | ölçülmedi | Ortak orchestrator'ın araştırma yürütücüsü (V2 §15): tek bir araştırma sorusundan 13 adım. |
 | `cli` | yok | otomatik çalıştırıcı yok | — | — | core, store | — | — | 0 | kayıtta yok | ölçülmedi | — |
 | `continuous` | pilot-arşivi | otomatik çalıştırıcı yok | — | — | research_network, site_memory | www.cukurovadefteri.com | — | 3 | — | ölçülmedi | Persistent, review-gated learning loop. Never deploys or executes generated code. |
 | `core` | yok | otomatik çalıştırıcı yok | — | research.json | — | — | — | 0 | kayıtta yok | ölçülmedi | — |
@@ -268,9 +268,9 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 
 Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.
 
-MODULES.md'de adı hiç geçmeyen 25 app modülü: `article_pilot`, `benchmark_pilot`, `cli`, `comparison.draft_issues`, `continuous`, `core`, `discovery_pilot`, `engine_evolution`, `engine_readiness`, `evidence_pilot`, `extended_discovery`, `fairs`, `fulltext_pilot`, `integration`, `live_pilot`, `memory_restore`, `multilingual_pilot`, `news_pilot`, `pilot_health`, `pilot_outputs`, `pilot_pipeline`, `quality_pilot`, `visual_intelligence`, `web_pilot`, `workflow`.
+MODULES.md'de adı hiç geçmeyen 0 app modülü: yok.
 
-Tablo satır adı app, scripts ya da config altında aynı adla bulunmayan 10 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `akademik_paket`, `era5_land_saatlik`, `faostat_toplu`, `iklim_chirps`, `il_urun_pazar`, `kullanim_miktarlari`, `medas_arsiv`, `pilot_30_gun`.
+Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen 4 kayıt (belge başlığı, eski ad ya da başka yerdeki dosya olabilir; silinmedi): `Eksikler panosu`, `Yayın onay kapısı`, `era5_land_saatlik`, `iklim_chirps`.
 
 ## Ölçülmüş kaynak tüketimi
 

@@ -232,3 +232,36 @@ CORDIS tarım projeleri (`scripts/cordis_tarim.py`, `datasets/agtech/cordis/`, `
 - **Hazineden editör kararıyla geri çekme (ai/claude/dis-hekimligi-geri-cekme):** `config/hazine_geri_cekme.json` (şemalı) editörün geri çektiği kayıtları tutar. `knowledge.run` (tek yazar) her kayıt için bir `geri_cekildi` sürümü yazar: kayıt silinmez, eski sürümler tabloda kalır, origin korunur. `knowledge.latest` ve hazineyi doğrudan SQL ile okuyanlar (`comparison/science`, `science_fulltext`, `sample_audit`, `kayit`, `target_progress`, `scripts/eksik_arastirma`) geri çekilmiş kaydı görmez; aynı anahtar yeniden gelirse yazılmaz. İlk karar (11 Aralık 2026): 3 diş hekimliği ve 1 insan karaciğer hastalıkları makalesi. Kök neden: `bil-07` Europe PMC sorgusunda 'irrigation' kök kanalı yıkamasını da buluyordu; sorgu diş ve klinik terimleri dışlar (eski 15 sonuçtan 3'ü diş, yeni sorguda 0).
 - **Kusur hazinesi (ai/claude/kusur-hazinesi, V4 §18):** `app/kusur_kaydi.py` + `config/kusurlar.json` (şema; K-001…K-020 başlangıç kaydı; K-014…K-020 11 Aralık kaynak, süreç ve sınav denetiminden). `research.duckdb` içinde ekleme-yalnız `defect_log` (kimlik, sürüm). `run_ledger` her çalışmada editör kaydını eşitler ve otomatik adayları yazar (boş sağlayıcı çağrısı, kaynak kapsamı < %95, kuyruk > 48 sa, kanıt sözleşmesi). Kapanış şema ile kilitli: düzeltme PR'ı + regresyon testi + geçen yeniden doğrulama + editör onayı + kapanış tarihi. Var olmayan teste atıf test ile engellenir. `engines.json`'a `kusur_kaydi`; `engine_registry.TABLES`'a `defect_log`. Sistem paneli açık P0/P1 uyarısı. Yeni veritabanı ve iş akışı değişikliği yok. Ayrıntı `docs/KUSUR_HAZINESI.md`.
 - **V4 başlangıç denetimi (ai/claude/v4-baslangic):** `docs/V4_BASLANGIC.md` (V4 §3): ana dal `4c39ffd`, veri dalı `d5c1b3e`, açık PR'lar, 116 modül ve 32 motorun işletme/doğruluk durumu (bağımsız denetim yoksa ÖLÇÜLMEDİ), üç veritabanının tablo sayıları, kaynak/arama/yapay zekâ, kuyruk, sunucu, yedek, test kapsamı (%85 satır) ve ilk kusur listesi K-001…K-013. Kod değişikliği yok; sonraki V4 iyileştirmelerinin karşılaştırma tabanı.
+
+
+## Envanterde MODULES.md'de anılmayan modüller (11 Aralık 2026)
+
+Açıklama, modülün kendi belge dizesinin Türkçesidir. Belge dizesi yoksa kodda görülen yazılır. Katman ve çalışma yeri `docs/MOTOR_ENVANTERI.md` kod denetiminden alındı. Bu satırlar katkıyı değerlendirmez. Arşive alma ya da silme kararı editördedir.
+
+| Modül | Katman | Çalışma yeri | Kodun kendi tanımı |
+|---|---|---|---|
+| article_pilot | Yapay zekâ analiz katmanı | yok (elle) | Belirlenimci araştırma dosyası taslağı; özerk editoryal yazar değildir. |
+| benchmark_pilot | Saha doğrulaması ve geri bildirim | GitHub | Tekrarlanabilir yerel çıkarım karşılaştırması; motora onay vermez. |
+| cli | Ortak orchestrator | yok (elle) | Belge dizesi yok. `python -m app.cli demo`: `examples/demo.json` kaydını `core.normalize` ile doğrulayıp `store`'a yazar (ilk iskeletten kalma). |
+| comparison.draft_issues | Raporlama ve görselleştirme | sunucu, GitHub, betik | Editör onayı bekleyen taslakları GitHub issue'su olarak sunar; yayın yapmaz. |
+| continuous | Ortak orchestrator | yok (elle); kayıtta pilot-arşivi | Kalıcı, inceleme kapılı öğrenme döngüsü; üretilen kodu yayına almaz ve çalıştırmaz. |
+| core | Ortak orchestrator | yalnız `api`, `cli`, `workflow` içe aktarır | Belge dizesi yok. `normalize` (HTTPS adres, kategori/bölge `config/research.json`'dan, gelecek tarih reddi) ve `score` (0–5 puan ağırlıklı). |
+| discovery_pilot | Kaynak keşfi | yok (elle) | Açık fotoğraf ve akademik üstveri keşfi; indirme ve yayın yok. |
+| engine_evolution | Ortak orchestrator | yalnız `integration` içe aktarır | İnceleme kapılı motor kaydı; otomatik kurulum ya da üretilen kodu çalıştırma yok. |
+| engine_readiness | Ortak orchestrator | GitHub | Salt okunur motor test kanıtı defteri; üretim onayı vermez. |
+| evidence_pilot | Uzman araştırma motorları | yok (elle) | Sınırlı akademik kanıt dosyaları; özetler tam metin ya da doğrulanmış iddia değildir. |
+| extended_discovery | Kaynak keşfi | yok (elle) | Salt okunur akademik ve yazılım keşfi; adaylar kurulmaz, yayınlanmaz. |
+| fairs | Uzman araştırma motorları | sunucu, GitHub, betik | Tarım fuarları: haber tespiti ve yaklaşan fuar takvimi; yayın yok. |
+| fulltext_pilot | Veri toplama | yok (elle) | Açık erişim JATS yapı taraması; iddia doğrulaması ve yayın yok. |
+| integration | Ortak orchestrator | yok (elle) | Paylaşılan yerel bütünleştirme; dış sağlayıcılar ve yayın kapalı başarısız olur. |
+| live_pilot | Veri toplama | yok (elle) | Sınırlı salt okunur pilot: resmî açık veri ve site anlık görüntüsü; yayın yok. |
+| memory_restore | Ortak bilgi hazinesi | GitHub | Aynı daldaki başarılı CI çalışmalarından sınırlı DuckDB arşivini geri yükler. |
+| multilingual_pilot | Kaynak keşfi | yok (elle) | Crossref ile sınırlı çok dilli akademik keşif; genel tarayıcı değildir. |
+| news_pilot | Kaynak keşfi | yok (elle) | Salt okunur RSS keşif pilotu; kimlik bilgisi ve yayın yok. |
+| pilot_health | Ortak bilgi hazinesi | yok (elle) | Toplu hazırlık raporu ve kalıcı, sürümlü keşif üstverisi. |
+| pilot_outputs | Raporlama ve görselleştirme | yok (elle) | Pilot kanıtını işler ve arşivler; editör denetimlerini tamamlanmış işaretlemez. |
+| pilot_pipeline | Ortak orchestrator | GitHub | Bağımlılık kapılı ve süre sınırlı alt süreçlerle denetlenebilir pilot çalıştırıcı. |
+| quality_pilot | Veri temizleme ve doğrulama | yok (elle) | Pilot çıktılarının kapalı başarısız denetimi; iddia doğrulaması ve yayın yok. |
+| visual_intelligence | Raporlama ve görselleştirme | betik | Editoryal görsel planları ve belirlenimci hesaplar; indirme ve yayın yok. |
+| web_pilot | Veri toplama | GitHub | Açıkça onaylanmış kamu kurum sayfalarının sınırlı, salt okunur incelemesi. |
+| workflow | Ortak orchestrator | yalnız `api` içe aktarır | Belge dizesi yok. SQLite (`WORKFLOW_DB`, varsayılan `data/workflow.sqlite3`) kayıt ve denetim günlüğü: `ingest`, `transition`, `audit`, `export_archive`; ortak hazineden ayrı ilk iskelet deposu. |
