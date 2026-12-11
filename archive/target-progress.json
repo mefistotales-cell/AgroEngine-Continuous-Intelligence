@@ -1,7 +1,7 @@
 {
-  "day": "2026-12-10",
+  "day": "2026-12-11",
   "status_counts": {
-    "aday": 9608,
+    "aday": 9645,
     "künye": 94,
     "doğrulandı": 68,
     "editör onaylı": 15
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 433
+      "aday": 470
     }
   },
   "metrics": {
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 118,
-    "cycle_success_rate": 96.8,
-    "_cycles": 31,
+    "cycle_success_rate": 96.9,
+    "_cycles": 32,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -168,6 +168,30 @@
       "mükerrer": 48,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -245,6 +269,42 @@
           "anahtar": [
             "usda psd",
             "türkiye",
+            "maize",
+            "2026/27",
+            "domestic consumption"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "feed dom. consumption"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "sunflower",
+            "2026/27",
+            "imports"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
             "barley",
             "2026/27",
             "exports"
@@ -284,66 +344,6 @@
             "wheat",
             "2026/27",
             "ending stocks"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "domestic consumption"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "feed dom. consumption"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "sunflower",
-            "2026/27",
-            "imports"
           ],
           "değerler": [],
           "satır": 2
@@ -575,7 +575,7 @@
       "value": 66,
       "target": 300,
       "due": "2027-01-07",
-      "expected_by_now": 29,
+      "expected_by_now": 39,
       "percent_of_target": 22.0,
       "status": "yolunda"
     },
@@ -617,7 +617,7 @@
       "value": 83,
       "target": 25000,
       "due": "2027-03-07",
-      "expected_by_now": 833,
+      "expected_by_now": 1111,
       "percent_of_target": 0.3,
       "status": "geride"
     },
@@ -627,7 +627,7 @@
       "value": 118,
       "target": 150,
       "due": "2027-01-07",
-      "expected_by_now": 15,
+      "expected_by_now": 19,
       "percent_of_target": 78.7,
       "status": "yolunda"
     },
@@ -637,7 +637,7 @@
       "value": 5,
       "target": 1000,
       "due": "2027-03-07",
-      "expected_by_now": 33,
+      "expected_by_now": 44,
       "percent_of_target": 0.5,
       "status": "geride"
     },
@@ -647,7 +647,7 @@
       "value": 0,
       "target": 250,
       "due": "2027-03-07",
-      "expected_by_now": 8,
+      "expected_by_now": 11,
       "percent_of_target": 0.0,
       "status": "geride"
     },
@@ -657,7 +657,7 @@
       "value": 19335,
       "target": 500,
       "due": "2027-03-07",
-      "expected_by_now": 17,
+      "expected_by_now": 22,
       "percent_of_target": 3867.0,
       "status": "yolunda"
     },
@@ -667,7 +667,7 @@
       "value": 92,
       "target": 100,
       "due": "2027-03-07",
-      "expected_by_now": 3,
+      "expected_by_now": 4,
       "percent_of_target": 92.0,
       "status": "yolunda"
     },
@@ -704,7 +704,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 96.8,
+      "value": 96.9,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -747,7 +747,7 @@
       "value": 1,
       "target": 25,
       "due": "2027-06-07",
-      "expected_by_now": 0,
+      "expected_by_now": 1,
       "percent_of_target": 4.0,
       "status": "yolunda"
     }
@@ -766,7 +766,7 @@
     }
   ],
   "approval_pace": {
-    "bugün": "2026-12-10",
+    "bugün": "2026-12-11",
     "son 7 günde editör onayı (700 tanımı, tekil)": 15,
     "toplam (700 tanımı, tekil, tüm zamanlar)": 15,
     "ayrı satırlar (tüm zamanlar)": {
@@ -774,14 +774,14 @@
       "#170 editör kararları (A1 incelemesi; sayılmaz)": 15
     },
     "veri başlangıcı": "2026-12-06",
-    "verinin kapsadığı gün": 5,
+    "verinin kapsadığı gün": 6,
     "bugün editör onaylı (status_counts)": 15,
     "hedef": 700,
     "hedef tarihi": "2027-01-07",
-    "kalan gün": 28,
-    "gereken haftalık hız": 171.2,
+    "kalan gün": 27,
+    "gereken haftalık hız": 177.6,
     "ölçülen haftalık hız (son 7 gün)": null,
-    "uyarı": "veri yalnız 5 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 171.2"
+    "uyarı": "veri yalnız 6 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 177.6"
   },
   "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
   "publish_enabled": false

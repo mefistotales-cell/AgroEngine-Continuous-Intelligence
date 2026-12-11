@@ -1,8 +1,8 @@
-# Hedef ilerlemesi — 2026-12-10
+# Hedef ilerlemesi — 2026-12-11
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 9608, künye 94, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 9645, künye 94, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -29,37 +29,37 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 15 / 3773 (%0.4), çelişkili anahtar 15
+- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | yield → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | production → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | domestic consumption → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | feed dom. consumption → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | imports → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | cotton | 2026/27 | exports → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | domestic consumption → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 90, teknoloji 0; nedenler {'research': {'atıf': 90}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 0 (0 yem, 0 kaynak)
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
-| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 29 | yolunda |
+| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 39 | yolunda |
 | A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 92.1 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
-| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 833 | geride |
-| Aktif veri kaynağı (son 7 günde okunan alan adı) | 118 | 150 (2027-01-07) | 15 | yolunda |
-| Bilimsel yayın kaydı (künye) | 5 | 1000 (2027-03-07) | 33 | geride |
-| Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 8 | geride |
-| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 17 | yolunda |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 92 | 100 (2027-03-07) | 3 | yolunda |
+| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 1111 | geride |
+| Aktif veri kaynağı (son 7 günde okunan alan adı) | 118 | 150 (2027-01-07) | 19 | yolunda |
+| Bilimsel yayın kaydı (künye) | 5 | 1000 (2027-03-07) | 44 | geride |
+| Tarımsal teknoloji ve uygulama kaydı | 0 | 250 (2027-03-07) | 11 | geride |
+| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 22 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 92 | 100 (2027-03-07) | 4 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 1 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | yolunda |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 96.8 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 96.9 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.01 | 0.99 (2027-01-07) | — | yolunda |
 | Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
-| Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 0 | yolunda |
+| Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 1 | yolunda |
 
 Ölçülmeyen hedefler:
 - Uygulanabilir çözüm önerisi: Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek.
@@ -67,5 +67,5 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 
 **Onay hızı (700 hedefi, 2027-01-07):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, 700 tanımı, tekil): 15
 - ayrı satırlar (tüm zamanlar, ana sayıya eklenmez): örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz) 14, #170 editör kararları (A1 incelemesi; sayılmaz) 15
-- bugün editör onaylı: 15; kalan: 685; kalan gün: 28; gereken haftalık hız: 171.2; ölçülen haftalık hız: —
-- veri yalnız 5 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 171.2
+- bugün editör onaylı: 15; kalan: 685; kalan gün: 27; gereken haftalık hız: 177.6; ölçülen haftalık hız: —
+- veri yalnız 6 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 177.6
