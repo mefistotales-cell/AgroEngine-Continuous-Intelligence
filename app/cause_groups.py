@@ -250,8 +250,8 @@ def write_groups(path, records):
 
 
 def _read_series(db):
-    names = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
-    if "regional_statistics" not in names:
+    from app.official_tables import medas_view
+    if not medas_view(db):  # tablo kardeş tuik.duckdb'de (10 Aralık 2026)
         return []
     cols = ("province", "product", "product_code", "metric", "year", "value")
     return [dict(zip(cols, row)) for row in db.execute(

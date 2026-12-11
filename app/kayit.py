@@ -187,6 +187,9 @@ def summarize(db, names=None):
 
     mükerrer oranı = (satır − tekil kayıt) / satır; satırlar tablolara göre değerlendirilir, hepsi toplanır."""
     names = names if names is not None else {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    from app.official_tables import medas_view
+    if "regional_statistics" not in names and medas_view(db):  # tablo kardeş tuik.duckdb'de (10 Aralık 2026)
+        names = set(names) | {"regional_statistics"}
     by_table, conflicts = {}, []
     livestock = set()
     for table, rows in _small_tables(db, names):
