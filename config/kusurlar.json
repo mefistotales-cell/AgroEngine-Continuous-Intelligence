@@ -612,13 +612,18 @@
         "ekonomik": "Yok"
       },
       "oncelik": "P1",
-      "durum": "düzeltiliyor",
+      "durum": "doğrulama bekliyor",
       "duzeltme_pr": [
-        327
+        327,
+        345
       ],
-      "regresyon_testi": [],
+      "regresyon_testi": [
+        "tests/test_knowledge.py::test_editor_withdrawal_hides_record_keeps_history_and_blocks_reentry"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "data c29ae13: 4 geri çekme kaydının 4'ünde son sürüm geri_cekildi; knowledge.latest ile görünen research kayıtlarında diş/insan tıbbı başlığı yok (kalan 'oral' eşleşmeleri veteriner ve yem çalışmaları); V4 sınavı geliştirme 25/0/10/0, nihai 8/1/6/0 (S6, S7 doğru çekimser). Sınav okuyucusu son sürümü okuyacak biçimde düzeltildi (#345)."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
