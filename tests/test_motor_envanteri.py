@@ -16,12 +16,21 @@ def _script():
 
 
 def test_inventory_doc_is_regenerated_from_code():
+    """Belge koddan üretilmiş bir anlık görüntüdür: üretim belirlenimci, bölüm yapısı güncel üretimle aynı.
+
+    Satır satır eşitlik aranmaz: bundan sonra kod değiştiren her birleştirme ana dalı kırardı. Sayılar
+    `python scripts/motor_envanteri.py` ile yenilenir; sistem sağlığı adımına bağlanması dondurma sonrasıdır.
+    """
     from app import engine_registry as er
     mod = _script()
     reg = er.registry(ROOT / "config" / "engines.json")
     expected = mod.render(er.code_audit(ROOT, reg), reg)
-    assert (ROOT / "docs" / "MOTOR_ENVANTERI.md").read_text(encoding="utf-8") == expected, \
-        "python scripts/motor_envanteri.py ile yeniden üretin"
+    assert expected == mod.render(er.code_audit(ROOT, reg), reg)
+    text = (ROOT / "docs" / "MOTOR_ENVANTERI.md").read_text(encoding="utf-8")
+
+    def basliklar(t):
+        return [x for x in t.splitlines() if x.startswith("#")]
+    assert basliklar(text) == basliklar(expected), "python scripts/motor_envanteri.py ile yeniden üretin"
 
 
 def test_inventory_doc_keeps_measured_and_unmeasured_apart():

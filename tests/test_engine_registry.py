@@ -71,3 +71,12 @@ def test_code_audit_resolves_package_imports_and_finds_exact_duplicates(tmp_path
     assert out["registry_issues"] == []
     reg["module_layers"].pop("c")
     assert er.code_audit(tmp_path, reg)["registry_issues"] == ["c: katman yazılmamış"]
+    # modül katmanını kendi sabitiyle bildirebilir; config ile çelişirse ya da katman bilinmiyorsa sorun yazılır
+    (tmp_path / "app" / "c.py").write_text('"""C."""\nV2_KATMAN = "Kaynak keşfi"\n', encoding="utf-8")
+    out = er.code_audit(tmp_path, reg)
+    assert out["registry_issues"] == [] and out["modules"]["c"]["layer"] == "Kaynak keşfi"
+    reg["module_layers"]["c"] = "Veri toplama"
+    assert er.code_audit(tmp_path, reg)["registry_issues"] == ["c: config katmanı 'Veri toplama', modül sabiti 'Kaynak keşfi'"]
+    reg["module_layers"].pop("c")
+    (tmp_path / "app" / "c.py").write_text('"""C."""\nV2_KATMAN = "Uydurma"\n', encoding="utf-8")
+    assert er.code_audit(tmp_path, reg)["registry_issues"] == ["c: bilinmeyen katman 'Uydurma'"]

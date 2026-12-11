@@ -155,6 +155,9 @@ def code_audit(root=None, reg=None):
         text = path.read_text(encoding="utf-8")
         tree = ast.parse(text)
         doc = (ast.get_docstring(tree) or "").strip().splitlines()
+        declared = next((n.value.value for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
+                         and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "V2_KATMAN"
+                         and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str)), None)
         raw = set()
         for n in ast.walk(tree):
             if isinstance(n, ast.ImportFrom) and n.module and (n.module == "app" or n.module.startswith("app.")):
@@ -177,7 +180,7 @@ def code_audit(root=None, reg=None):
         for h, fns in _body_hashes(tree).items():
             hashes.setdefault(h, []).extend(f"{mod}.{f}" for f in fns)
         mods[mod] = {
-            "path": str(path.relative_to(root)), "lines": text.count("\n") + 1, "purpose": doc[0] if doc else "",
+            "path": str(path.relative_to(root)), "declared_layer": declared, "lines": text.count("\n") + 1, "purpose": doc[0] if doc else "",
             "registered": short in names or mod in names, "imports": sorted(imports),
             "server_steps": steps, "workflows": runners, "cli": "__main__" in text,
             "configs": sorted(set(re.findall(r"config/([\w./-]+\.json)", text))),
@@ -232,11 +235,16 @@ def code_audit(root=None, reg=None):
         if mod and mods[mod]["runs_on_server"] and not mods[mod]["server_steps"] and "server" not in e["runs_on"] and e["status"] == "aktif":
             reg_notes.append(f"{e['name']}: sunucu döngüsünde yalnız içe aktarılarak yüklü (kendi adımı yok)")
     layers = reg.get("module_layers") or {}
-    reg_issues += [f"{m}: katman yazılmamış" for m in mods if m not in layers]
-    reg_issues += [f"{m}: katman kaydında var, modülü yok" for m in layers if m not in mods]
-    reg_issues += [f"{m}: bilinmeyen katman {v!r}" for m, v in layers.items() if v not in LAYERS]
+    # katman config'te ya da modülün kendi `V2_KATMAN = "..."` sabitinde yazılır (yeni modül config'e dokunmadan bildirir);
+    # ikisi birden yazılmış ve farklıysa çelişkidir
     for m, x in mods.items():
-        x["layer"] = layers.get(m)
+        d = x.get("declared_layer")
+        if d and m in layers and layers[m] != d:
+            reg_issues.append(f"{m}: config katmanı {layers[m]!r}, modül sabiti {d!r}")
+        x["layer"] = layers.get(m) or d
+    reg_issues += [f"{m}: katman yazılmamış" for m, x in mods.items() if not x["layer"]]
+    reg_issues += [f"{m}: katman kaydında var, modülü yok" for m in layers if m not in mods]
+    reg_issues += [f"{m}: bilinmeyen katman {x['layer']!r}" for m, x in mods.items() if x["layer"] and x["layer"] not in LAYERS]
     running_unregistered = sorted(m for m, x in mods.items() if not x["registered"] and (x["server_steps"] or x["workflows"]))
     unused = sorted(m for m, x in mods.items() if not (x["runs_on_server"] or x["runs_on_github"] or x["runs_via_script"] or x["imported_by"]))
     return {"modules": mods, "duplicate_bodies": sorted(dups), "registry_issues": reg_issues, "registry_notes": reg_notes,
