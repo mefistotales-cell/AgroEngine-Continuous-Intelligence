@@ -149,6 +149,51 @@ def _norm_price(p, sources, issues):
             "date": p.get("date"), "ids": [pid], "labels": [], "adjusted": False, "orig": None, "notes": [], "item": p.get("item"), "crop": p.get("crop")}
 
 
+def _drop_superseded(prices, raw, out, province=None):
+    """`superseded_by` yazılı ve hedefi geçerli fiyatlarda bulunan kayıtlar aday olmaz (silinmez); hesap iline ait olanlar `out` listesine yazılır."""
+    live = {p["id"] for p in prices}
+    sup = {p.get("id"): p.get("superseded_by") for p in raw if isinstance(p, dict) and p.get("superseded_by")}
+    keep = []
+    for p in prices:
+        tgt = sup.get(p["id"])
+        if tgt and tgt in live:
+            if province is None or p["region"] == province:
+                out.append({"price_id": p["id"], "superseded_by": tgt})
+        else:
+            keep.append(p)
+    return keep
+
+
+def _year_runs(ys):
+    """[2015, 2017, 2018, 2019] → '2015, 2017-2019' (kesintili yıllar aralık gibi yazılmaz)."""
+    runs, start = [], ys[0]
+    for a, b in zip(ys, ys[1:] + [None]):
+        if b != a + 1:
+            runs.append(str(start) if start == a else f"{start}-{a}")
+            start = b
+    return ", ".join(runs)
+
+
+def _group_reasons(why):
+    """Aynı nedeni taşıyan 'kimlik: neden' satırlarını tek satırda toplar (sıra korunur)."""
+    groups, years = {}, {}
+    for w in why:
+        pid, _, reason = w.partition(": ")
+        reason = reason or w
+        m = re.search(r"(miktar [^,]+), fiyat (\d{4})\)", reason)
+        if m and "dönem uyuşmuyor" in reason:  # yalnız fiyat yılı farklı olanlar tek satır: "fiyat 2019-2025"
+            reason = reason.replace(m.group(0), m.group(1) + ", fiyat {Y})")
+            years.setdefault(reason, set()).add(int(m.group(2)))
+        groups.setdefault(reason, []).append(pid)
+    out = []
+    for reason, ids in groups.items():
+        ys = sorted(years.get(reason, ()))
+        if ys:
+            reason = reason.replace("{Y}", _year_runs(ys))
+        out.append(f"{ids[0]}: {reason}" if len(ids) == 1 else f"{ids[0]} ve {len(ids) - 1} fiyat daha: {reason}")
+    return out
+
+
 def _derive_nutrients(prices, conv, issues):
     """Ticari gübre fiyatından saf besin (N, P2O5) fiyatı: aynı yıl ve bölge içinde, kaynaklı besin yüzdeleriyle.
     Fosfor için aralık: düşük = DAP'taki azot, saf azot fiyatıyla kredilendikten sonra; yüksek = kredisiz."""
@@ -377,7 +422,7 @@ def _plain(component, reasons):
             hit = txt.split(": ", 1)[-1]
         if "bölge uyumsuz" in txt and any("dönemi belirsiz" in str(x) for x in reasons):
             continue  # asıl neden miktarın döneminin belgede olmaması; başka il fiyatları ikincil
-        m = re.search(r"miktar (\d{4}(?:-\d{4})?), fiyat (\d{4})", txt)
+        m = re.search(r"miktar (\d{4}(?:-\d{4})?), fiyat (\d{4}(?:(?:-|, )\d{4})*)\)", txt)
         if m and "dönem uyuşmuyor" in txt:
             hit = f"{m.group(1)} miktarı ile {m.group(2)} fiyatının yılı farklı" + ("; endeksleme kapalı (varsayılan)" if "endeksleme kapalı" in txt else "")
             m2 = re.search(r"Tarım-GFE değişimi yok \((\d{4})→(\d{4})\)", txt)
@@ -391,7 +436,7 @@ def _plain(component, reasons):
 def _empty(province, crop, error=None):
     return {"label": LABEL, "value_kind": DERIVED_LABEL, "formula": FORMULA, "sources": [], "original_prices": [], "internal_only": True, "publish_enabled": False, "site_visible": False,
             "indexing_enabled": False, "contains_indexed_estimates": False, "province": province, "crop": crop, "unit": "TL/da", "total": None, "total_range": None, "partial_total_range": None,
-            "complete": False, "components": {}, "gaps": [], "missing": [], "issues": [], "price_years": [], "mixed_price_years": False,
+            "complete": False, "components": {}, "gaps": [], "missing": [], "issues": [], "superseded": [], "price_years": [], "mixed_price_years": False,
             "counts_toward_province_coverage": COUNTS_TOWARD_PROVINCE_COVERAGE, "official": False, "error": error}
 
 
@@ -440,6 +485,7 @@ def _calculate(data, province, crop, prices, quantities, conversions, indexing=N
         issues.append({"reason": "il ya da ürün belirtilmedi"})
         return _explain(r)
     norm_prices = [x for x in (_norm_price(p, sources, issues) for p in raw) if x]
+    norm_prices = _drop_superseded(norm_prices, raw, r["superseded"], province)
     all_prices = norm_prices + _derive_nutrients(norm_prices, conv, issues) + _derive_taxed(norm_prices, conv, issues)
     parts, gaps = {}, []
     direct_keys = _direct_dekar_keys(conv)
@@ -486,10 +532,21 @@ def _calculate(data, province, crop, prices, quantities, conversions, indexing=N
                 reasons.append(f"{q.get('key')}: kaynaklı fiyat yok")
                 ok = False
                 continue
-            ms, why = [], []
+            ms, why, other = [], [], []
             for p in cands:
                 m, w = _match(p, q, qpd, province, conv, r["indexing_enabled"])
-                (ms.append(m) if m else why.append(f"{p['id']}: {w}"))
+                if m:
+                    ms.append(m)
+                elif w.startswith("bölge uyumsuz"):
+                    other.append(p["region"])
+                else:
+                    why.append(f"{p['id']}: {w}")
+            if other and not why and not ms:
+                # İlin kendi fiyatı yok: başka illerin her fiyatını ayrı satır yazmak asıl nedeni gömer; tek özet satır.
+                regs = sorted(set(other))
+                why.append(f"{q.get('key')}: bölge uyumsuz ({province} için fiyat yok; {len(other)} fiyat başka {len(regs)} bölgeye ait: "
+                           + ", ".join(regs[:6]) + (" …" if len(regs) > 6 else "") + ")")
+            why = _group_reasons(why)
             if not ms:
                 reasons.extend(why)
                 ok = False
@@ -616,6 +673,7 @@ def price_problems(pf):
     if pf.get("publish_enabled") is not False:
         errs.append("publish_enabled false olmalı")
     ids = [p.get("id") for p in pf.get("prices", [])]
+    byid = {p.get("id"): p for p in pf.get("prices", []) if isinstance(p, dict)}
     if len(set(ids)) != len(ids):
         errs.append("fiyat kimlikleri tekil değil")
     for p in pf.get("prices", []):
@@ -630,6 +688,10 @@ def price_problems(pf):
             errs.append(f"{p.get('id')}: değer yazılışı alıntıda yok")
         if not isinstance(p.get("year"), int) or not p.get("region") or not p.get("date"):
             errs.append(f"{p.get('id')}: yıl, bölge ve tarih zorunlu")
+        if p.get("superseded_by"):
+            t = byid.get(p["superseded_by"])
+            if t is None or (t.get("key"), t.get("region"), t.get("year")) != (p.get("key"), p.get("region"), p.get("year")) or t.get("superseded_by"):
+                errs.append(f"{p.get('id')}: superseded_by hedefi yok ya da anahtar, bölge, yıl farklı")
         if not str(p.get("key", "")).startswith(str(p.get("component")) + ":"):
             errs.append(f"{p.get('id')}: anahtar bileşenle başlamalı")
         if _money_factor(p.get("unit"))[0] is None or _money_factor(p.get("unit"))[1] is None:
