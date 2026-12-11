@@ -55,6 +55,12 @@ AGROVOC_EXCLUDE = {
     "papa",      # es: Papa
     "reis",      # de pirinç; pt "krallar"
     "costero", "bellaco", "cambur", "manano", "plantino", "mirasol", "colorau", "grand soleil",  # genel sözcük/yerel ad
+    # 10 Aralık 2026, 9 yeni kavram (nohut, mercimek, kuru fasulye, soğan, çay, fındık, kayısı, şeker pancarı, yulaf):
+    "ceci",       # fr: "bu"
+    "linse", "lentille",  # de/fr: optik mercek
+    "damasco",    # pt/es: Şam
+    "chabacano",  # es: Filipin kreol dili
+    "tea", "te", "the", "cha", "tee",  # çay: fr "thé" → "the"; tek başına sağlık/içecek yazılarına taşar; elle yazılmış çok sözcüklü adlar kalır
 }
 AGROVOC_FILE = Path(__file__).resolve().parents[2] / "config/agrovoc_concepts.json"
 

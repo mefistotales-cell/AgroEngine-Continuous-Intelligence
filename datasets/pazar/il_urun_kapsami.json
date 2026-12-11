@@ -1,0 +1,1261 @@
+{
+ "note": "il-urun-kapsami paketi ile AgroEngine hazinelerinin karşılaştırması. Fiyatlar yalnız birincil kaynaktan; Çukurova Defteri içerik kapsamı AgroEngine veri kapsamından ayrı tutulur.",
+ "publish_enabled": false,
+ "erisim_tarihi": "2026-12-10",
+ "paket_dosyalari": {
+  "BENIOKU.md": "cca9bfcca6c9fd4fd0f2a7142ad12edad82e580b740cfa95e83a0575cb05fce7",
+  "depo-kapsami/borsa-urunleri.csv": "073fc182753749e1047ab143410e3df7e0112ce098e74e4c6c03fc0762edadb6",
+  "depo-kapsami/hal-urunleri.csv": "b8fbf9ce04cf9a7a2c43ac5ba7b7b5f2504208e8df4655e4130da580a70b8324",
+  "depo-kapsami/hayvansal-kapsam.csv": "2d6118daf4281c36b810447bdcfacc0a877cc96e19b02d25e3d7f70052c91343",
+  "depo-kapsami/il-kapsami.csv": "1e325ada8ac1e119a45886820716385d07a5a23c9a8de9d875c7d8696c9873ab",
+  "tuik/medas-yapisi.md": "0dbb259f8f2f0a9d1ff0fa31db39bcac84107ce4c972c62fba10058ea34d3708",
+  "tuik/tuik-urunler-tahillar.csv": "16b2e754c4ef5e50b65549f96134ec4c030e0d63c5f3d68d166894a5532b0362"
+ },
+ "kaynak_sayfalar": [
+  [
+   "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+   "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+  ],
+  [
+   "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx?tarih=02.12.2026",
+   "6e387cb391e66d35ac4456f4c93f21af8ab11789fef53ee5241158afe4154b07"
+  ],
+  [
+   "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx?tarih=10.12.2026",
+   "33f179e4df947604f90adcd364f35c6a142c81895351bf168732cf090a2e756b"
+  ],
+  [
+   "https://www.esk.gov.tr/tr/17489/Karkas-Geri-Alim-Fiyat-Listesi",
+   "5cceaa2ffc7a2a45a4a1c85ce2edef7924d45876ca38d4d1eb3d58dcc48efb0c"
+  ],
+  [
+   "https://www.gtb.org.tr/salon-satis-fiyatlari",
+   "d4c38ba91dc5c0c9dd22b8737b9c7662064a3a7681ebffa248486cee174a2738"
+  ]
+ ],
+ "tuik_kod_karsilastirma": {
+  "paket_kod": 99,
+  "agroengine_medas_tahil_kod": 96,
+  "ortak": 96,
+  "yalniz_pakette": [
+   {
+    "kod": "01.11.71.00",
+    "ad": "Fasulye, Kuru"
+   },
+   {
+    "kod": "01.19.10.10",
+    "ad": "Fiğ (Yeşilot)"
+   },
+   {
+    "kod": "01.19.31.06",
+    "ad": "Fiğ Tohumu"
+   }
+  ],
+  "ad_farki": [
+   {
+    "kod": "01.28.30.00.12",
+    "paket": "Ihlamur Çiçeği Ve Yaprağı",
+    "agroengine": "Ihlamur Çiçeği Ve Yağrağı"
+   }
+  ],
+  "katalog_anahtarli_kod": 17,
+  "agroengine_sebze_kod": 58,
+  "agroengine_meyve_kod": 81,
+  "medas_yillar": "2004-2025",
+  "medas_il": 81
+ },
+ "borsa_paket_dogrulama": [
+  {
+   "kurum": "Adana Ticaret Borsası",
+   "bulten": "Günlük işlem fiyatları, 9 Aralık 2026",
+   "urun": "Buğday (1–3. sınıf, serbest piyasa)",
+   "durum": "ayni: pzr-d21ca4f78616ad4c;pzr-4e357098c6b9a27d;pzr-8fde5cac76cb21a5"
+  },
+  {
+   "kurum": "Adana Ticaret Borsası",
+   "bulten": "Günlük işlem fiyatları, 9 Aralık 2026",
+   "urun": "Mısır (1. sınıf Serbest Piyasa Fiyatı)",
+   "durum": "ayni: pzr-09c7d2bf74140501;pzr-c8ad08617ccaae02"
+  },
+  {
+   "kurum": "Adana Ticaret Borsası",
+   "bulten": "Günlük işlem fiyatları, 9 Aralık 2026",
+   "urun": "Mısır (1. sınıf TÜRİB Ort. Fiyatı)",
+   "durum": "ayni: pzr-09c7d2bf74140501;pzr-c8ad08617ccaae02"
+  },
+  {
+   "kurum": "Adana Ticaret Borsası",
+   "bulten": "Günlük işlem fiyatları, 9 Aralık 2026",
+   "urun": "Soya Fasulyesi",
+   "durum": "ayni: pzr-42122053e9985df3"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (Konya malları)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (Doğu malları)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (natürel)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (makarnalık)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (makarnalık)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (yemlik)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday kepeği",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday aşur.paketli",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (döğmelik)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Mersin Ticaret Borsası",
+   "bulten": "Teslim fiyatları ve salon bülteni, 2 Aralık 2026",
+   "urun": "Buğday (kara)",
+   "durum": "dogrulanamadi: mersintb.org.tr bu ortamdan yanıt vermedi"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Düşük Vasıflı Durum Buğdayı",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Standart Dışı Durum Buğdayı",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Kırmızı Sert Buğday (1.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Kırmızı Sert Buğday (2.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Kırmızı Sert Buğday (3.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Beyaz Sert Buğday (3.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Diğer Kırmızı Buğday (2.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Diğer Kırmızı Buğday (3.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Diğer Beyaz Buğday (3.Derece)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Standart Dışı Buğday",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Beyaz Arpa (1.Grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Beyaz Arpa (2.Grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Standart Dışı Arpa",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Konya Ticaret Borsası",
+   "bulten": "TR Hububat Bülteni (Konya sütunu), 4 Aralık 2026",
+   "urun": "Standart Dışı Mısır",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Sert buğday (Güneydoğu - baklavalık)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Sert buğday (Güneydoğu - 1. grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Sert buğday (Güneydoğu - 2. grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Ekmeklik buğday (1. grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Ekmeklik buğday (2. grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Ekmeklik buğday (3. grup)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Ekmeklik buğday (yemlik)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Çakır arpa",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Beyaz arpa (İç Anadolu)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Mısır (1. grup - naturel)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Gaziantep Ticaret Borsası",
+   "bulten": "Salon satış fiyatları, 4 Aralık 2026",
+   "urun": "Mısır (3. grup - rutubetli)",
+   "durum": "dogrulanamadi: kaynak sayfa artık başka tarihi gösteriyor"
+  },
+  {
+   "kurum": "Et ve Süt Kurumu",
+   "bulten": "Hayvan alım fiyat listesi, 2 Aralık 2026'da kontrol edildi",
+   "urun": "Tosun, I. kalite (randıman 57 ve üzeri)",
+   "durum": "dogrulanamadi: gösterilen adreste bu kalem yok; aynı sayfadaki yalnız karkas geri alım listesi alındı"
+  },
+  {
+   "kurum": "Et ve Süt Kurumu",
+   "bulten": "Hayvan alım fiyat listesi, 2 Aralık 2026'da kontrol edildi",
+   "urun": "Düve, erkek manda, II. kalite",
+   "durum": "dogrulanamadi: gösterilen adreste bu kalem yok; aynı sayfadaki yalnız karkas geri alım listesi alındı"
+  },
+  {
+   "kurum": "Et ve Süt Kurumu",
+   "bulten": "Hayvan alım fiyat listesi, 2 Aralık 2026'da kontrol edildi",
+   "urun": "İnek, dişi manda, III. kalite (randıman 49+)",
+   "durum": "dogrulanamadi: gösterilen adreste bu kalem yok; aynı sayfadaki yalnız karkas geri alım listesi alındı"
+  },
+  {
+   "kurum": "Et ve Süt Kurumu",
+   "bulten": "Hayvan alım fiyat listesi, 2 Aralık 2026'da kontrol edildi",
+   "urun": "Kuzu (15–26 kg, kuyruk yağlı)",
+   "durum": "dogrulanamadi: gösterilen adreste bu kalem yok; aynı sayfadaki yalnız karkas geri alım listesi alındı"
+  },
+  {
+   "kurum": "Et ve Süt Kurumu",
+   "bulten": "Hayvan alım fiyat listesi, 2 Aralık 2026'da kontrol edildi",
+   "urun": "Koyun (22 kg ve üzeri)",
+   "durum": "dogrulanamadi: gösterilen adreste bu kalem yok; aynı sayfadaki yalnız karkas geri alım listesi alındı"
+  },
+  {
+   "kurum": "Ulusal Süt Konseyi",
+   "bulten": "Çiğ süt tavsiye fiyatı, 1 Mayıs 2026'dan beri geçerli (2 Aralık 2026'da kontrol edildi)",
+   "urun": "Çiğ inek sütü (%3,6 yağ, %3,2 protein)",
+   "durum": "hazinede_var: datasets/hayvancilik USK kaydı 24.30 TL/L (2026: 1 Mayıs -); yeni kayıt açılmadı"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Kırmızı ekmeklik buğday (2. derece)",
+   "durum": "ayni: pzr-f87f33871114b611"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Düşük vasıflı kırmızı ekmeklik buğday",
+   "durum": "ayni: pzr-93c483533995ae77"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Düşük vasıflı beyaz ekmeklik buğday",
+   "durum": "ayni: pzr-2c97deea1390d217"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Standart dışı buğday",
+   "durum": "ayni: pzr-a85a90acd0b5bda1"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Beyaz arpa (1. grup)",
+   "durum": "ayni: pzr-cdddc8e32ba5556a"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Beyaz arpa (2. grup)",
+   "durum": "ayni: pzr-ce392a75834ca3f1"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Standart dışı arpa",
+   "durum": "ayni: pzr-32933615636a4d30"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Yulaf (2. grup)",
+   "durum": "ayni: pzr-9675b408db2c58c7"
+  },
+  {
+   "kurum": "Polatlı Ticaret Borsası",
+   "bulten": "Günlük bülten, 2 Aralık 2026",
+   "urun": "Standart dışı mısır",
+   "durum": "ayni: pzr-c8e0380ef732894e"
+  }
+ ],
+ "borsa_paket_ozet": {
+  "ayni": 13,
+  "dogrulanamadi": 40,
+  "hazinede_var": 1
+ },
+ "fiyat_kaydi": 46,
+ "fiyat_birim_tam": 2,
+ "fiyat_islem_yok": 3,
+ "hal_olcu": {
+  "Adana|adet": 6,
+  "Adana|bağ": 5,
+  "Adana|kg": 65,
+  "Antalya|adet": 8,
+  "Antalya|bağ": 10,
+  "Antalya|kg": 64,
+  "Mersin|adet": 13,
+  "Mersin|bağ": 5,
+  "Mersin|kg": 178
+ },
+ "il_kapsami": [
+  {
+   "il": "Adana",
+   "tuik_tahil_kod_uretim": 46,
+   "tuik_sebze_kod_uretim": 44,
+   "tuik_meyve_kod_uretim": 58,
+   "borsa_fiyat_kaydi": 14,
+   "hal_bulteni": true,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Adıyaman",
+   "tuik_tahil_kod_uretim": 30,
+   "tuik_sebze_kod_uretim": 25,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Afyonkarahisar",
+   "tuik_tahil_kod_uretim": 45,
+   "tuik_sebze_kod_uretim": 32,
+   "tuik_meyve_kod_uretim": 34,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Aksaray",
+   "tuik_tahil_kod_uretim": 33,
+   "tuik_sebze_kod_uretim": 36,
+   "tuik_meyve_kod_uretim": 10,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Amasya",
+   "tuik_tahil_kod_uretim": 47,
+   "tuik_sebze_kod_uretim": 35,
+   "tuik_meyve_kod_uretim": 20,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Ankara",
+   "tuik_tahil_kod_uretim": 50,
+   "tuik_sebze_kod_uretim": 51,
+   "tuik_meyve_kod_uretim": 41,
+   "borsa_fiyat_kaydi": 18,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Antalya",
+   "tuik_tahil_kod_uretim": 40,
+   "tuik_sebze_kod_uretim": 48,
+   "tuik_meyve_kod_uretim": 55,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": true,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Ardahan",
+   "tuik_tahil_kod_uretim": 13,
+   "tuik_sebze_kod_uretim": 2,
+   "tuik_meyve_kod_uretim": 8,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Artvin",
+   "tuik_tahil_kod_uretim": 11,
+   "tuik_sebze_kod_uretim": 28,
+   "tuik_meyve_kod_uretim": 36,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Aydın",
+   "tuik_tahil_kod_uretim": 38,
+   "tuik_sebze_kod_uretim": 51,
+   "tuik_meyve_kod_uretim": 45,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Ağrı",
+   "tuik_tahil_kod_uretim": 19,
+   "tuik_sebze_kod_uretim": 10,
+   "tuik_meyve_kod_uretim": 9,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Balıkesir",
+   "tuik_tahil_kod_uretim": 55,
+   "tuik_sebze_kod_uretim": 48,
+   "tuik_meyve_kod_uretim": 45,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bartın",
+   "tuik_tahil_kod_uretim": 20,
+   "tuik_sebze_kod_uretim": 39,
+   "tuik_meyve_kod_uretim": 29,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Batman",
+   "tuik_tahil_kod_uretim": 12,
+   "tuik_sebze_kod_uretim": 14,
+   "tuik_meyve_kod_uretim": 19,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bayburt",
+   "tuik_tahil_kod_uretim": 19,
+   "tuik_sebze_kod_uretim": 16,
+   "tuik_meyve_kod_uretim": 8,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bilecik",
+   "tuik_tahil_kod_uretim": 34,
+   "tuik_sebze_kod_uretim": 34,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bingöl",
+   "tuik_tahil_kod_uretim": 17,
+   "tuik_sebze_kod_uretim": 16,
+   "tuik_meyve_kod_uretim": 17,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bitlis",
+   "tuik_tahil_kod_uretim": 14,
+   "tuik_sebze_kod_uretim": 15,
+   "tuik_meyve_kod_uretim": 25,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bolu",
+   "tuik_tahil_kod_uretim": 17,
+   "tuik_sebze_kod_uretim": 23,
+   "tuik_meyve_kod_uretim": 18,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Burdur",
+   "tuik_tahil_kod_uretim": 47,
+   "tuik_sebze_kod_uretim": 48,
+   "tuik_meyve_kod_uretim": 52,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Bursa",
+   "tuik_tahil_kod_uretim": 55,
+   "tuik_sebze_kod_uretim": 54,
+   "tuik_meyve_kod_uretim": 48,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Denizli",
+   "tuik_tahil_kod_uretim": 49,
+   "tuik_sebze_kod_uretim": 46,
+   "tuik_meyve_kod_uretim": 40,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Diyarbakır",
+   "tuik_tahil_kod_uretim": 35,
+   "tuik_sebze_kod_uretim": 29,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Düzce",
+   "tuik_tahil_kod_uretim": 21,
+   "tuik_sebze_kod_uretim": 27,
+   "tuik_meyve_kod_uretim": 27,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Edirne",
+   "tuik_tahil_kod_uretim": 37,
+   "tuik_sebze_kod_uretim": 41,
+   "tuik_meyve_kod_uretim": 27,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Elazığ",
+   "tuik_tahil_kod_uretim": 28,
+   "tuik_sebze_kod_uretim": 33,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Erzincan",
+   "tuik_tahil_kod_uretim": 33,
+   "tuik_sebze_kod_uretim": 34,
+   "tuik_meyve_kod_uretim": 26,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Erzurum",
+   "tuik_tahil_kod_uretim": 20,
+   "tuik_sebze_kod_uretim": 29,
+   "tuik_meyve_kod_uretim": 24,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Eskişehir",
+   "tuik_tahil_kod_uretim": 47,
+   "tuik_sebze_kod_uretim": 51,
+   "tuik_meyve_kod_uretim": 36,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Gaziantep",
+   "tuik_tahil_kod_uretim": 24,
+   "tuik_sebze_kod_uretim": 27,
+   "tuik_meyve_kod_uretim": 28,
+   "borsa_fiyat_kaydi": 12,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Giresun",
+   "tuik_tahil_kod_uretim": 15,
+   "tuik_sebze_kod_uretim": 24,
+   "tuik_meyve_kod_uretim": 35,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Gümüşhane",
+   "tuik_tahil_kod_uretim": 24,
+   "tuik_sebze_kod_uretim": 16,
+   "tuik_meyve_kod_uretim": 22,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Hakkari",
+   "tuik_tahil_kod_uretim": 13,
+   "tuik_sebze_kod_uretim": 15,
+   "tuik_meyve_kod_uretim": 26,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Hatay",
+   "tuik_tahil_kod_uretim": 41,
+   "tuik_sebze_kod_uretim": 43,
+   "tuik_meyve_kod_uretim": 61,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Isparta",
+   "tuik_tahil_kod_uretim": 35,
+   "tuik_sebze_kod_uretim": 43,
+   "tuik_meyve_kod_uretim": 39,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Iğdır",
+   "tuik_tahil_kod_uretim": 19,
+   "tuik_sebze_kod_uretim": 17,
+   "tuik_meyve_kod_uretim": 15,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kahramanmaraş",
+   "tuik_tahil_kod_uretim": 37,
+   "tuik_sebze_kod_uretim": 31,
+   "tuik_meyve_kod_uretim": 41,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Karabük",
+   "tuik_tahil_kod_uretim": 24,
+   "tuik_sebze_kod_uretim": 37,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Karaman",
+   "tuik_tahil_kod_uretim": 31,
+   "tuik_sebze_kod_uretim": 32,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kars",
+   "tuik_tahil_kod_uretim": 17,
+   "tuik_sebze_kod_uretim": 0,
+   "tuik_meyve_kod_uretim": 4,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kastamonu",
+   "tuik_tahil_kod_uretim": 37,
+   "tuik_sebze_kod_uretim": 46,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kayseri",
+   "tuik_tahil_kod_uretim": 35,
+   "tuik_sebze_kod_uretim": 32,
+   "tuik_meyve_kod_uretim": 27,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kilis",
+   "tuik_tahil_kod_uretim": 14,
+   "tuik_sebze_kod_uretim": 20,
+   "tuik_meyve_kod_uretim": 23,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kocaeli",
+   "tuik_tahil_kod_uretim": 24,
+   "tuik_sebze_kod_uretim": 41,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Konya",
+   "tuik_tahil_kod_uretim": 58,
+   "tuik_sebze_kod_uretim": 48,
+   "tuik_meyve_kod_uretim": 35,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kütahya",
+   "tuik_tahil_kod_uretim": 58,
+   "tuik_sebze_kod_uretim": 50,
+   "tuik_meyve_kod_uretim": 39,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kırklareli",
+   "tuik_tahil_kod_uretim": 33,
+   "tuik_sebze_kod_uretim": 37,
+   "tuik_meyve_kod_uretim": 31,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kırıkkale",
+   "tuik_tahil_kod_uretim": 28,
+   "tuik_sebze_kod_uretim": 32,
+   "tuik_meyve_kod_uretim": 7,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Kırşehir",
+   "tuik_tahil_kod_uretim": 28,
+   "tuik_sebze_kod_uretim": 30,
+   "tuik_meyve_kod_uretim": 27,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Malatya",
+   "tuik_tahil_kod_uretim": 29,
+   "tuik_sebze_kod_uretim": 24,
+   "tuik_meyve_kod_uretim": 34,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Manisa",
+   "tuik_tahil_kod_uretim": 53,
+   "tuik_sebze_kod_uretim": 47,
+   "tuik_meyve_kod_uretim": 39,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Mardin",
+   "tuik_tahil_kod_uretim": 25,
+   "tuik_sebze_kod_uretim": 26,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Mersin",
+   "tuik_tahil_kod_uretim": 28,
+   "tuik_sebze_kod_uretim": 38,
+   "tuik_meyve_kod_uretim": 54,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": true,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Muğla",
+   "tuik_tahil_kod_uretim": 57,
+   "tuik_sebze_kod_uretim": 54,
+   "tuik_meyve_kod_uretim": 64,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Muş",
+   "tuik_tahil_kod_uretim": 19,
+   "tuik_sebze_kod_uretim": 16,
+   "tuik_meyve_kod_uretim": 14,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Nevşehir",
+   "tuik_tahil_kod_uretim": 35,
+   "tuik_sebze_kod_uretim": 36,
+   "tuik_meyve_kod_uretim": 25,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Niğde",
+   "tuik_tahil_kod_uretim": 29,
+   "tuik_sebze_kod_uretim": 27,
+   "tuik_meyve_kod_uretim": 23,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Ordu",
+   "tuik_tahil_kod_uretim": 20,
+   "tuik_sebze_kod_uretim": 27,
+   "tuik_meyve_kod_uretim": 34,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Osmaniye",
+   "tuik_tahil_kod_uretim": 21,
+   "tuik_sebze_kod_uretim": 30,
+   "tuik_meyve_kod_uretim": 36,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Rize",
+   "tuik_tahil_kod_uretim": 3,
+   "tuik_sebze_kod_uretim": 17,
+   "tuik_meyve_kod_uretim": 32,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Sakarya",
+   "tuik_tahil_kod_uretim": 30,
+   "tuik_sebze_kod_uretim": 41,
+   "tuik_meyve_kod_uretim": 29,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Samsun",
+   "tuik_tahil_kod_uretim": 41,
+   "tuik_sebze_kod_uretim": 48,
+   "tuik_meyve_kod_uretim": 31,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Siirt",
+   "tuik_tahil_kod_uretim": 19,
+   "tuik_sebze_kod_uretim": 16,
+   "tuik_meyve_kod_uretim": 21,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Sinop",
+   "tuik_tahil_kod_uretim": 31,
+   "tuik_sebze_kod_uretim": 38,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Sivas",
+   "tuik_tahil_kod_uretim": 27,
+   "tuik_sebze_kod_uretim": 27,
+   "tuik_meyve_kod_uretim": 26,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Tekirdağ",
+   "tuik_tahil_kod_uretim": 36,
+   "tuik_sebze_kod_uretim": 42,
+   "tuik_meyve_kod_uretim": 34,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Tokat",
+   "tuik_tahil_kod_uretim": 44,
+   "tuik_sebze_kod_uretim": 42,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Trabzon",
+   "tuik_tahil_kod_uretim": 7,
+   "tuik_sebze_kod_uretim": 28,
+   "tuik_meyve_kod_uretim": 34,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Tunceli",
+   "tuik_tahil_kod_uretim": 15,
+   "tuik_sebze_kod_uretim": 15,
+   "tuik_meyve_kod_uretim": 18,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Uşak",
+   "tuik_tahil_kod_uretim": 52,
+   "tuik_sebze_kod_uretim": 42,
+   "tuik_meyve_kod_uretim": 37,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Van",
+   "tuik_tahil_kod_uretim": 13,
+   "tuik_sebze_kod_uretim": 25,
+   "tuik_meyve_kod_uretim": 20,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Yalova",
+   "tuik_tahil_kod_uretim": 16,
+   "tuik_sebze_kod_uretim": 30,
+   "tuik_meyve_kod_uretim": 30,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Yozgat",
+   "tuik_tahil_kod_uretim": 32,
+   "tuik_sebze_kod_uretim": 36,
+   "tuik_meyve_kod_uretim": 23,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Zonguldak",
+   "tuik_tahil_kod_uretim": 15,
+   "tuik_sebze_kod_uretim": 25,
+   "tuik_meyve_kod_uretim": 25,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Çanakkale",
+   "tuik_tahil_kod_uretim": 39,
+   "tuik_sebze_kod_uretim": 45,
+   "tuik_meyve_kod_uretim": 38,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Çankırı",
+   "tuik_tahil_kod_uretim": 27,
+   "tuik_sebze_kod_uretim": 30,
+   "tuik_meyve_kod_uretim": 22,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Çorum",
+   "tuik_tahil_kod_uretim": 51,
+   "tuik_sebze_kod_uretim": 44,
+   "tuik_meyve_kod_uretim": 35,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "İstanbul",
+   "tuik_tahil_kod_uretim": 33,
+   "tuik_sebze_kod_uretim": 44,
+   "tuik_meyve_kod_uretim": 33,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "İzmir",
+   "tuik_tahil_kod_uretim": 48,
+   "tuik_sebze_kod_uretim": 50,
+   "tuik_meyve_kod_uretim": 46,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Şanlıurfa",
+   "tuik_tahil_kod_uretim": 27,
+   "tuik_sebze_kod_uretim": 22,
+   "tuik_meyve_kod_uretim": 28,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  },
+  {
+   "il": "Şırnak",
+   "tuik_tahil_kod_uretim": 17,
+   "tuik_sebze_kod_uretim": 26,
+   "tuik_meyve_kod_uretim": 24,
+   "borsa_fiyat_kaydi": 0,
+   "hal_bulteni": false,
+   "hayvan_sayisi": "veri_yok"
+  }
+ ],
+ "hayvansal": {
+  "il_hayvan_sayisi": "AgroEngine'de yok (yalnız il karma yem üretimi 2025, K3). TÜİK MEDAS 'Hayvancılık İstatistikleri' bu ortamdan kapalı; editör Excel indirmesiyle official_tables MEDAS yoluna alınabilir.",
+  "eksik": "hay-11"
+ },
+ "cukurova_defteri_icerik_kapsami": {
+  "not": "Bu bölüm Çukurova Defteri (ayrı depo) yazı kapsamıdır; AgroEngine veri kapsamı değildir.",
+  "yazida_gecmeyen_il": [
+   "Afyonkarahisar",
+   "Aksaray",
+   "Ardahan",
+   "Artvin",
+   "Ağrı",
+   "Batman",
+   "Bilecik",
+   "Bingöl",
+   "Bitlis",
+   "Bolu",
+   "Düzce",
+   "Gümüşhane",
+   "Hakkari",
+   "Iğdır",
+   "Karabük",
+   "Kütahya",
+   "Muş",
+   "Sakarya",
+   "Siirt",
+   "Sinop",
+   "Sivas",
+   "Tunceli",
+   "Zonguldak",
+   "Çankırı",
+   "Çorum",
+   "Şırnak"
+  ],
+  "fiyat_sayfasi_olan_il": [
+   "Adana",
+   "Ankara",
+   "Antalya",
+   "Gaziantep",
+   "Konya",
+   "Mersin"
+  ],
+  "hayvansal": {
+   "Sığır (kültür, melez, yerli)": "88",
+   "Manda": "6",
+   "Koyun": "64",
+   "Keçi": "60",
+   "Tavuk (et, yumurta)": "32",
+   "Hindi, kaz, ördek": "1",
+   "Arı ve bal": "5",
+   "İpek böceği": "1",
+   "At, eşek, katır": "3",
+   "Su ürünleri (balık)": "41",
+   "Çiğ süt": "118",
+   "Kırmızı et": "18",
+   "Yapağı, tiftik, kıl, yün": "3"
+  }
+ },
+ "agrovoc_aday_kavramlar": {
+  "not": "scripts/agrovoc_build.py TERMS içinde olup config/agrovoc_concepts.json'a girmemiş 9 ürün; AGROVOC REST API'den 2026-12-10'da doğrulandı. Dosyaya eklenmedi: maliyet motoru (app/agroengine_hesap.crop_keys) ürün kapsamını bu dosyadan okur, ekleme motoru 23'ten 32 ürüne genişletir. Editör kararı gerekir.",
+  "lisans": "CC BY 4.0, FAO AGROVOC",
+  "kavramlar": {
+   "chickpea": {
+    "id": "c_9785",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_9785",
+    "tr": "nohut",
+    "en": "chickpeas"
+   },
+   "lentil": {
+    "id": "c_12140",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_12140",
+    "tr": "mercimek",
+    "en": "lentils"
+   },
+   "dry_bean": {
+    "id": "c_04e08adc",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_04e08adc",
+    "tr": "kuru fasulye",
+    "en": "dry beans"
+   },
+   "onion": {
+    "id": "c_12934",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_12934",
+    "tr": "soğan (sebze)",
+    "en": "onions"
+   },
+   "tea": {
+    "id": "c_7634",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_7634",
+    "tr": "çay (içecek)",
+    "en": "tea"
+   },
+   "hazelnut": {
+    "id": "c_18248",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_18248",
+    "tr": "fındık",
+    "en": "hazelnuts"
+   },
+   "apricot": {
+    "id": "c_545",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_545",
+    "tr": "kayısı",
+    "en": "apricots"
+   },
+   "sugar_beet": {
+    "id": "c_7499",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_7499",
+    "tr": "şeker pancarı",
+    "en": "sugar beet"
+   },
+   "oats": {
+    "id": "c_5287",
+    "uri": "http://aims.fao.org/aos/agrovoc/c_5287",
+    "tr": "yulaf",
+    "en": "oats"
+   }
+  }
+ }
+}
