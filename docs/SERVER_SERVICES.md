@@ -11,6 +11,13 @@ Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile ç
 ## Türkiye karşılığı araması (`app/turkey_search.py`)
 - Sunucu döngüsünde, eksik tespitinden sonra: "Türkiye karşılığı bulunamadı" denen açık dünya gelişmeleri (en çok 12, Çukurova önceliği önce) için ürün + konu + "Türkiye" ifadesiyle Türkçe arama yapılır. Sonuçlar `.tr` alan adları önce, alan adı başına bir sonuç, en çok 5.
 - Sonuçlar **kanıt değildir**: editörün inceleyeceği olası karşılıklardır; eksik kaydı ve güven değişmez.
+- **Motor başına ölçüm ve otomatik alternatif (11 Aralık 2026, V3 arama eksikleri).**
+  - Her sorguda SearXNG'nin bildirdiği cevap vermeyen motorlar (`unresponsive_engines`, nedeniyle) ve her motorun getirdiği sonuç sayılır.
+  - Sorgu sonuçsuz kalırsa bir kez yedek motorlarla yeniden aranır: `FALLBACK_ENGINES` listesinden o sorguda cevap vermeyenler çıkarılır.
+  - Ölçüm `turkey-search.json` içindeki `engines` ve `fallback_used` alanlarına yazılır.
+  - `server_sync` bunu hazinede `search_engine_runs` tablosuna taşır: çalışma × motor başına bir satır; aynı paket iki kez gelirse çoğalmaz. Son döngünün ölçümü `server-status.json` dosyasında `search_engines` alanına da yazılır.
+  - Sistem paneli 4. göstergede motor başına "sonuç getirdiği sorgu / sorgu"yu gösterir. Hiç sonuç getirmeyen motor için uyarı yazar. Ölçüm gelmemişse "ölçülmedi" yazar.
+  - Sınır: SearXNG'de kapalı olan motor yedek listede olsa da kullanılmaz. Ölçüm yalnız gerçekten cevap veren ya da cevapsız bildirilen motorları gösterir; tahmin yapılmaz.
 - SearXNG erişilemezse durum `unavailable` olur ve adım başarısız sayılır (kalp atışında `degraded`); boş sonuç "karşılık yok" diye raporlanmaz. SearXNG kurulmadıysa adım atlanır ve `steps.txt`'ye yazılır.
 
 ## Scrapy

@@ -20,6 +20,12 @@ ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
 MAX_GAPS = 12
 PER_GAP = 5
 NOTE = "Olası Türkiye karşılıkları (SearXNG, Türkçe arama). Eşleşme kanıtı değildir; editör inceler."
+# Arama motoru başına bağımsız ölçüm ve otomatik alternatif (V3 §4 arama eksikleri, 11 Aralık 2026).
+# SearXNG yanıtındaki `unresponsive_engines` ve sonuçların `engines` alanı motor başına sayılır. Sorgu sonuçsuz kalırsa
+# bir kez yedek motorlarla (o sorguda cevap vermeyenler hariç) yeniden aranır. Liste yalnız SearXNG'nin anahtarsız
+# genel motorlarıdır; SearXNG'de kapalı olan motor yok sayılır (ölçümde "sonuç yok" görünür, uydurma yapılmaz).
+FALLBACK_ENGINES = ("duckduckgo", "brave", "startpage", "qwant", "mojeek", "wikipedia", "bing")
+ENGINE_NAME = __import__("re").compile(r"[a-z0-9][a-z0-9 ._-]{0,39}")
 
 
 # Gelişmeye özgü teknik terimlerin Türkçesi (sözlük; yapay zekâ kullanılmaz). Eşleşme yoksa terim alınmaz.
@@ -73,12 +79,71 @@ def endpoint(base=SEARX):
     return base.rstrip("/") + "/search"
 
 
-def search(query, fetcher=None, base=SEARX):
-    url = endpoint(base) + "?" + urllib.parse.urlencode({"q": query, "format": "json", "language": "tr"})
+def search(query, fetcher=None, base=SEARX, engines=None):
+    params = {"q": query, "format": "json", "language": "tr"}
+    if engines:
+        params["engines"] = ",".join(engines)
+    url = endpoint(base) + "?" + urllib.parse.urlencode(params)
     if fetcher:
         return fetcher(url)
     with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=30) as r:
         return json.loads(r.read(5_000_000))
+
+
+def _engine(name):
+    name = str(name or "").strip().lower()
+    return name if ENGINE_NAME.fullmatch(name) else None
+
+
+def tally(payload, stats):
+    """Bir SearXNG yanıtını motor başına sayar: sonuç getiren, cevap vermeyen (nedeniyle). stats yerinde güncellenir."""
+    payload = payload if isinstance(payload, dict) else {}
+    seen = set()
+    for r in payload.get("results", []) or []:
+        for e in r.get("engines", []) or []:
+            e = _engine(e)
+            if e:
+                s = stats.setdefault(e, {"sonuc": 0, "sorgu_yaniti": 0, "cevapsiz": 0, "nedenler": {}})
+                s["sonuc"] += 1
+                seen.add(e)
+    for e in seen:
+        stats[e]["sorgu_yaniti"] += 1
+    down = []
+    for row in payload.get("unresponsive_engines", []) or []:
+        name, reason = (row + [None, None])[:2] if isinstance(row, list) else (row, None)
+        e = _engine(name)
+        if not e:
+            continue
+        s = stats.setdefault(e, {"sonuc": 0, "sorgu_yaniti": 0, "cevapsiz": 0, "nedenler": {}})
+        s["cevapsiz"] += 1
+        r = str(reason or "bilinmiyor")[:60]
+        s["nedenler"][r] = s["nedenler"].get(r, 0) + 1
+        down.append(e)
+    return down
+
+
+def search_measured(query, stats, fetcher=None, base=SEARX):
+    """Ölçümlü arama: sonuçsuz kalırsa bir kez yedek motorlarla (cevap vermeyenler hariç) yeniden aranır.
+    Dönüş: (yanıt, kullanılan yol). Bağlantı hatası çağırana gider (SearXNG kapalı: 'unavailable')."""
+    payload = search(query, fetcher, base)
+    down = tally(payload, stats)
+    if (payload or {}).get("results"):
+        return payload, "ilk"
+    yedek = [e for e in FALLBACK_ENGINES if e not in down]
+    if not yedek:
+        return payload, "ilk (yedek motor kalmadı)"
+    payload2 = search(query, fetcher, base, engines=yedek)
+    tally(payload2, stats)
+    return payload2, "yedek: " + ",".join(yedek)
+
+
+def engine_summary(stats, queries):
+    """Motor başına bağımsız başarı: sorgu başına yanıt oranı (sonuç getirdiği sorgu / toplam sorgu)."""
+    out = {}
+    for e, s in sorted(stats.items()):
+        out[e] = {**s, "sorgu": queries, "basari_orani": round(s["sorgu_yaniti"] / queries, 3) if queries else None,
+                  "nedenler": dict(sorted(s["nedenler"].items(), key=lambda x: -x[1])[:3])}
+    return out
 
 
 def domain(url):
@@ -113,18 +178,21 @@ def select(gaps, limit=MAX_GAPS):
 def run(output, fetcher=None, base=SEARX, archive=None):
     p = Path(output)
     gaps = json.loads((p / "gaps-report.json").read_text())["gaps"]
-    items, status, error = [], "ok", None
+    items, status, error, stats, queries = [], "ok", None, {}, 0
     recent = recently_searched(archive)  # önceki aramalar hazinede: tekrar aranmaz
     for g in select([g for g in gaps if g["id"] not in recent]):
         query = query_for(g)
         try:
-            rows = candidates(search(query, fetcher, base))
+            queries += 1
+            payload, path = search_measured(query, stats, fetcher, base)
+            rows = candidates(payload)
         except Exception as e:  # SearXNG kapalı ya da yanıt bozuk: sonuçsuzluk "karşılık yok" sayılmaz
             status, error = "unavailable", f"{type(e).__name__}: {str(e)[:200]}"
             break
         items.append({"gap_id": g["id"], "title": g.get("development_title") or g["title"], "query": query,
-                      "results": rows})
+                      "path": path, "results": rows})
     report = {"status": status, "error": error, "note": NOTE, "searched": len(items), "reused": len(recent),
+              "engines": engine_summary(stats, queries), "fallback_used": sum(i["path"].startswith("yedek") for i in items),
               "with_candidates": sum(bool(i["results"]) for i in items),
               "candidates": sum(len(i["results"]) for i in items), "items": items, "publish_enabled": False}
     (p / "turkey-search.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
@@ -135,7 +203,10 @@ def run(output, fetcher=None, base=SEARX, archive=None):
 def summary(path):
     """Sunucu durum adımı için kısa özet (yalnızca standart kütüphane)."""
     d = json.loads(Path(path).read_text())
-    print(json.dumps({k: d.get(k) for k in ("status", "error", "searched", "with_candidates", "candidates")}, ensure_ascii=False))
+    print(json.dumps({k: d.get(k) for k in ("status", "error", "searched", "with_candidates", "candidates", "fallback_used")},
+                     ensure_ascii=False))
+    for e, s in (d.get("engines") or {}).items():
+        print(f"  motor {e}: {s['sorgu_yaniti']}/{s['sorgu']} sorguda sonuç, {s['cevapsiz']} kez cevapsız {s['nedenler'] or ''}")
     for item in d.get("items", [])[:5]:
         print("-", item["query"], "→", ", ".join(r["domain"] for r in item.get("results", [])[:3]) or "sonuç yok")
 
