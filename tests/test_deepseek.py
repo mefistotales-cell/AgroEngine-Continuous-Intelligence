@@ -10,8 +10,8 @@ mr = pytest.importorskip("app.model_router")
 def test_order_requires_explicit_permission_and_never_promotes_claude():
     env = {"GROQ_API_KEY": "x", "DEEPSEEK_API_KEY": "y", "ANTHROPIC_API_KEY": "z"}
     assert mr.order(env) == ["groq"]  # sıfır harcama varsayılan: ücretli sağlayıcı yok
-    assert mr.order(env | {"PAID_PROVIDERS": "deepseek"}) == ["groq", "deepseek"]
-    assert mr.order(env | {"PAID_PROVIDERS": "deepseek,claude"}) == ["groq", "deepseek"]  # Claude yazmaya alınmaz
+    assert mr.order(env | {"PAID_PROVIDERS": "deepseek"}) == ["deepseek", "groq"]  # editör kararı (11 Aralık): DeepSeek ilk
+    assert mr.order(env | {"PAID_PROVIDERS": "deepseek,claude"}) == ["deepseek", "groq"]  # Claude yazmaya alınmaz
     assert mr.order({"GROQ_API_KEY": "x", "PAID_PROVIDERS": "deepseek"}) == ["groq"]  # anahtar yoksa yok
     assert mr.limits({})["deepseek"] == 60 and mr.limits({"MODEL_DAILY_LIMITS": "deepseek=5"})["deepseek"] == 5
 
