@@ -6714,18 +6714,20 @@
         "tomato"
       ],
       "evidence": [
+        "https://doi.org/10.3389/fclim.2020.584245",
         "https://www.hortidaily.com/article/9901874/malawi-s-tomato-growers-brace-for-el-nino-after-a-season-of-losses/"
       ],
       "evidence_publishers": [
+        "doi.org",
         "hortidaily.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -6738,7 +6740,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-11",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fclim.2020.584245",
+          "url": "https://doi.org/10.3389/fclim.2020.584245",
+          "title": "Farmer Preparedness for Building Resilient Agri-Food Systems: Lessons From the 2015/2016 El Niño Drought in Malawi",
+          "year": 2021,
+          "venue": "Frontiers in Climate",
+          "authors": [
+            "Mkwambisi, David D.",
+            "Jew, Eleanor K. K.",
+            "Dougill, Andrew J."
+          ],
+          "cited_by": 24,
+          "term_overlap": 2,
+          "open_access": "https://www.frontiersin.org/articles/10.3389/fclim.2020.584245/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3124209308"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
