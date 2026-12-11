@@ -560,6 +560,51 @@ def il_kuraklik(girdi, yillar, olcekler=OLCEKLER, en_az=EN_AZ_YIL, kalibrasyon=N
     return satirlar
 
 
+def turkiye_yagis(kok=None):
+    """CHIRPS il alanı ortalamalarından Türkiye yıllık yağışı → ({yıl: il alanıyla ağırlıklı mm}, {yıl: ağırlıksız il ortalaması}).
+    MGM'nin alansal ortalamasıyla karşılaştırılabilir olan ağırlıklı değerdir; ağırlıksız ortalama küçük ve yağışlı illeri büyük
+    illerle eş tutar (2025: 461 mm'ye karşı 424 mm; 1991–2020 normali 706'ya karşı 653 mm)."""
+    from collections import defaultdict
+    from pathlib import Path
+    kok = Path(kok or Path(__file__).resolve().parents[1] / "datasets/iklim")
+    alan = defaultdict(float)
+    for r in _oku_gz(kok / "chirps_hucre_agirlik.csv.gz"):
+        alan[int(r["plaka"])] += float(r["il_hucre_alani_km2"])
+    yil = defaultdict(lambda: defaultdict(float))
+    for r in _oku_gz(kok / "chirps_il_aylik.csv.gz"):
+        if r["yagis_mm_alan"]:
+            yil[int(r["yil"])][int(r["plaka"])] += float(r["yagis_mm_alan"])
+    return ({y: sum(v * alan[p] for p, v in d.items()) / sum(alan[p] for p in d) for y, d in yil.items()},
+            {y: sum(d.values()) / len(d) for y, d in yil.items()})
+
+
+def resmi_dogrulama(kok=None, normal=(1991, 2020)):
+    """MGM resmî Türkiye alansal yağışı (datasets/iklim/mgm_resmi_yagis.csv) ile CHIRPS'i yıl yıl karşılaştırır.
+    Resmî ölçüm ile model/uydu türevi ayrı alanlarda kalır; biri ötekinin yerine yazılmaz. Mutlak mm ve yüzde için MGM esas
+    alınır; CHIRPS türevi indeksler iller arası ve ay ay göreli izleme içindir."""
+    import csv
+    from pathlib import Path
+    kok = Path(kok or Path(__file__).resolve().parents[1] / "datasets/iklim")
+    ag, duz = turkiye_yagis(kok)
+    n = sum(ag[y] for y in range(normal[0], normal[1] + 1)) / (normal[1] - normal[0] + 1)
+    mgm = {}
+    with open(kok / "mgm_resmi_yagis.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["olcu"] == "yillik_alansal_yagis" and r["alan"] == "Türkiye" and r["donem"].isdigit():
+                mgm.setdefault(int(r["donem"]), r)
+    out = []
+    for y in sorted(set(mgm) | {k for k in ag if k >= min(mgm or [9999])}):
+        m = mgm.get(y)
+        if y not in ag:
+            continue
+        out.append({"yil": y, "mgm_mm": float(m["deger"]) if m else None, "mgm_rapor": m["rapor"] if m else None,
+                    "mgm_sayfa": int(m["sayfa"]) if m else None, "chirps_mm": round(ag[y], 1),
+                    "chirps_agirliksiz_mm": round(duz[y], 1), "chirps_normale_gore_yuzde": round(100 * (ag[y] / n - 1), 1),
+                    "fark_yuzde": round(100 * (ag[y] / float(m["deger"]) - 1), 1) if m else None,
+                    "resmi_kaynak_turu": "resmi_istasyon_alansal", "model_kaynak_turu": "model_uydu_turevi"})
+    return {"satirlar": out, "chirps_normal_mm": round(n, 1), "normal_donemi": f"{normal[0]}-{normal[1]}"}
+
+
 KALIBRASYON = (1991, 2020)  # WMO standart normal dönemi
 
 
@@ -590,6 +635,13 @@ def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None, kalibrasyon=KALIB
                 sayac["spi_zayif_uyum"] += s["spi_uyum"].startswith("zayıf")
                 sayac["spei_zayif_uyum"] += s["spei_uyum"].startswith("zayıf")
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    dogrulama = None
+    if (kok / "mgm_resmi_yagis.csv").exists():
+        d = [r for r in resmi_dogrulama(kok)["satirlar"] if r["fark_yuzde"] is not None]
+        dogrulama = {"kaynak": "datasets/iklim/mgm_resmi_yagis.csv (MGM yıllık raporları, sayfa referanslı)", "yil": len(d),
+                     "chirps_mgm_fark_yuzde_aralik": [min(r["fark_yuzde"] for r in d), max(r["fark_yuzde"] for r in d)] if d else None,
+                     "not": "CHIRPS Türkiye yağışını MGM'den genelde yüksek verir; 2025'te fark küçük, normal yüksek olduğu için "
+                            "2025 açığı CHIRPS türevi indekslerde MGM'den büyük görünür. Mutlak mm için MGM kullanılır."}
     kaynaklar = ["chirps_il_aylik.csv.gz", "agera5_et0_1981_2014_il_aylik.csv.gz", "agera5_et0_il_aylik.csv.gz"]
     manifest = {"cikti": cikti.name, "sha256": sha(cikti), "donem": [yillar[0], yillar[-1]], "iller": len(girdi),
                 "olcekler_ay": list(OLCEKLER), **sayac,
@@ -602,7 +654,7 @@ def kuraklik_arsivi(cikti, yillar=range(1981, 2026), kok=None, kalibrasyon=KALIB
                 "degisiklik": ("Sürüm 2 (2026-12-10): (1) L-moment kestiricisi yansız PWM'e çevrildi; çizim konumlu α-PWM konumdan "
                                "bağımsız değildi ve kurak aylarda SPEI dağılımını dar kuruyordu (sürüm 1'de 5.040 zayıf uyum). "
                                "(2) Kalibrasyon 1991–2020. (3) Yedek dağılımlar."),
-                "onceki_surum_sha256": onceki,
+                "onceki_surum_sha256": onceki, "resmi_dogrulama": dogrulama,
                 "yagis": "CHIRPS v2.0 il alanı ortalaması", "et0": "AgERA5 FAO-56 il ortalaması",
                 "kaynaklar": {k: sha(kok / k) for k in kaynaklar}, "spi_kaynak": SPI_KAYNAK, "spei_kaynak": SPEI_KAYNAK,
                 "not": "Model ve uydu türevi; istasyon ölçümü değildir. Uygunluk ya da kuraklık ilanı değildir."}

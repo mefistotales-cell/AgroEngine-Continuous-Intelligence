@@ -66,16 +66,46 @@ def yukle(yol):
     return kayit
 
 
+# Yayımlanmış rapor değerlerinden türetilen tablolar; istasyon ham verisi değildir.
+RAPOR_TURETILMIS = ("mgm_resmi_yagis.csv", "mgm_chirps_karsilastirma.csv")
+
+
+def _rapor_muaf(kok, iklim):
+    """Editör kararıyla depoda tutulan yayımlanmış raporlar (SHA-256 manifest ile eşleşmeli)."""
+    import hashlib
+    try:
+        izinli = ayar().get("rapor_pdf_depoda") is True
+    except (OSError, KeyError, ValueError):
+        izinli = False
+    if not izinli:
+        return set()
+    klasor = iklim / "mgm_raporlar"
+    manifest = klasor / "manifest.json"
+    if not manifest.exists():
+        return set()
+    muaf = {manifest, *(iklim / ad for ad in RAPOR_TURETILMIS)}
+    for r in json.loads(manifest.read_text(encoding="utf-8")).get("raporlar", []):
+        p = klasor / r.get("dosya", "")
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == r.get("sha256"):
+            muaf.add(p)
+    return muaf
+
+
 def depoda_ham_var(kok=KOK):
-    """İzin kapalıyken depoya girmiş MGM ham dosyası var mı."""
+    """İzin kapalıyken depoya girmiş MGM ham dosyası var mı.
+
+    Yalnız manifestte SHA-256'sı kayıtlı rapor PDF'leri ve onlardan türetilen tablolar muaftır;
+    manifestte olmayan veya içeriği değişmiş her dosya yine ham sayılır.
+    """
     iklim = kok / "datasets" / "iklim"
     if not iklim.exists():
         return []
+    muaf = _rapor_muaf(kok, iklim)
     bulunan = []
     for p in iklim.rglob("*"):
-        if not p.is_file():
+        if not p.is_file() or p in muaf:
             continue
         ad = p.name.lower()
-        if ad.startswith("mgm_") or ad.startswith("mgm-") or "/mgm/" in str(p).lower():
+        if ad.startswith("mgm_") or ad.startswith("mgm-") or "/mgm/" in str(p).lower() or "/mgm_raporlar/" in str(p).lower():
             bulunan.append(str(p.relative_to(kok)))
     return bulunan
