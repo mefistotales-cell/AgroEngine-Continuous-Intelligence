@@ -67,6 +67,30 @@ def test_agri_only_filter_keeps_only_agricultural_headlines():
     assert len(unfiltered)==3
 
 
+def test_feed_body_gzip_bom_and_error_names_body_kind():
+    """K-001: gzip gönderen sunucu ve baştaki BOM/boşluk ayrıştırılır; ayrıştırılamayan gövdenin türü hataya yazılır."""
+    import gzip
+    import pytest
+    from app.source_intake import feed_root, body_kind
+    rss=b'<rss><channel><item><title>A</title></item></channel></rss>'
+    assert feed_root(gzip.compress(rss)).tag=="rss"
+    assert feed_root(b"\xef\xbb\xbf\n  "+rss).tag=="rss"
+    html=b"<!DOCTYPE html><html><head><title>x</title></head><body><p>a<br></body></html>"
+    with pytest.raises(Exception, match="akış yerine HTML sayfası"):
+        feed_root(html)
+    assert body_kind(b"") == "boş gövde" and body_kind(b'{"a":1}') == "akış yerine JSON"
+    bomb=gzip.compress(b"<rss>"+b" "*30_000_000+b"</rss>")
+    with pytest.raises(ValueError, match="Response too large"):
+        feed_root(bomb)
+
+
+def test_failure_kinds_for_parse_html_and_size():
+    from app.run_ledger import failure_kind
+    assert failure_kind({"status": "failed", "error": "mismatched tag: line 93, column 2"}) == "ayristirma"
+    assert failure_kind({"status": "failed", "error": "akış yerine HTML sayfası: mismatched tag: line 93"}) == "akis_html"
+    assert failure_kind({"status": "failed", "error": "Response too large"}) == "yanit_cok_buyuk"
+
+
 def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     """K-001: robots_gate data.tuik.gov.tr için veriportali.tuik.gov.tr/robots.txt ister; eş ad onaylı sayılmazsa
     istek gönderilmeden 'Unapproved publisher URL' ile reddediliyordu (50 çalışmanın 50'sinde)."""
