@@ -14,7 +14,7 @@
   "pending": 5,
   "needs_editor": 0,
   "stale_pending": 5,
-  "oldest_pending_hours": 101.0,
+  "oldest_pending_hours": 101.5,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
@@ -22,7 +22,7 @@
       "attempts": 24,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: openrouter: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi",
-      "hours": 101.0
+      "hours": 101.5
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -30,7 +30,7 @@
       "attempts": 23,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — ministral-14b-latest: Model çağrısı başarısız: HTTP 402 | ministral-3b-latest: Model çağrısı başarısız: HTTP 402 | ministral-8b-latest: Model çağrısı ",
-      "hours": 100.5
+      "hours": 101.0
     },
     {
       "task": "draft|67b967853778f7f6",
@@ -38,7 +38,7 @@
       "attempts": 23,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — mistral-code-latest: Model çağrısı başarısız: HTTP 402 | mistral-vibe-cli-latest: Model çağrısı başarısız: HTTP 402 | openrouter: openrouter: kullanıl",
-      "hours": 100.5
+      "hours": 101.0
     },
     {
       "task": "draft|6500564cb7308b64",
@@ -46,7 +46,7 @@
       "attempts": 9,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — openai/gpt-oss-120b: Model çağrısı başarısız: HTTP 413 Request too large for model `openai/gpt-oss-120b` in organization `org_01m96g2hbke76rfzxntz67z76p` service | openai/gpt-oss-20b: Model çağrısı başarısız: HTTP 413 Request to",
-      "hours": 81.7
+      "hours": 82.2
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -54,7 +54,7 @@
       "attempts": 8,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | mistral: mistral: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi | openrouter: openrouter: kullanılabilir model kalmadı — hepsi bu çalışmada tükendi",
-      "hours": 81.3
+      "hours": 81.8
     }
   ],
   "this_run": {

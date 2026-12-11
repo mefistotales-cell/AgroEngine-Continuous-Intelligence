@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -133,7 +133,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.2135/cropsci2016.05.0343",
@@ -240,7 +240,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -412,7 +412,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.1108/jadee-06-2017-0065",
@@ -518,7 +518,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.5897/ajar2025.17006",
@@ -599,7 +599,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.32854/agrop.v16i3.2392",
@@ -690,7 +690,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.1051/ocl/2016044",
@@ -794,7 +794,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.55885/jprsp.v4i3.446",
@@ -875,7 +875,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -1524,7 +1524,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.59331/njaat.v2i1.2",
@@ -1578,6 +1578,67 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "6037cf66d03ffb81",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Milho mantém preços estáveis no Brasil e exportações avançam — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.mlwa.2021.100140",
+        "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html",
+      "development_title": "Milho mantém preços estáveis no Brasil e exportações avançam",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Milho mantém preços estáveis no Brasil e exportações avançam"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.mlwa.2021.100140",
+          "url": "https://doi.org/10.1016/j.mlwa.2021.100140",
+          "title": "Network analysis of corn cash price comovements",
+          "year": 2021,
+          "venue": "Machine Learning with Applications",
+          "authors": [
+            "Xu, Xiaojie",
+            "Zhang, Yun"
+          ],
+          "cited_by": 110,
+          "term_overlap": 2,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666827021000700/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3198504201"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6500564cb7308b64",
@@ -1848,7 +1909,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -2309,7 +2370,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -2460,6 +2521,93 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4377940505"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "773d96f2dbaf9f67",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.25308/aduziraat.1906803",
+        "https://globorural.globo.com/agricultura/algodao/noticia/2026/12/estimativa-de-producao-e-estoque-mundial-de-algodao-em-202627-do-usda-e-reduzida.ghtml"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "globo.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://globorural.globo.com/agricultura/algodao/noticia/2026/12/estimativa-de-producao-e-estoque-mundial-de-algodao-em-202627-do-usda-e-reduzida.ghtml",
+      "development_title": "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/pamuk-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Pamuk Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261211T132105Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.25308/aduziraat.1906803",
+          "url": "https://doi.org/10.25308/aduziraat.1906803",
+          "title": "The Economics of White Gold: Dynamics in Global Cotton Production and Türkiye’s Position",
+          "year": 2026,
+          "venue": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+          "authors": [
+            "Ken, Enver",
+            "Çobanoğlu, Ferit",
+            "Semerci, Arif",
+            "Yılmaz, Halil İbrahim"
+          ],
+          "cited_by": 1,
+          "term_overlap": 3,
+          "open_access": "https://dergipark.org.tr/tr/download/article-file/5801039",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7167041702"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -2704,7 +2852,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11248-023-00345-x",
@@ -2866,7 +3014,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.1186/s12870-023-04058-5",
@@ -2957,7 +3105,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.14218/jcth.2017.00019",
@@ -3229,7 +3377,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
@@ -3374,7 +3522,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2023.1105079",
@@ -3821,7 +3969,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.33140/jahr.09.01.06",
@@ -3902,7 +4050,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.3389/fclim.2020.584245",
@@ -3988,7 +4136,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=46",
@@ -4349,7 +4497,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
@@ -4694,7 +4842,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "2379bd368076790d",
@@ -4735,7 +4883,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
@@ -4913,7 +5061,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "3495524ad33dfce7",
@@ -4954,7 +5102,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
@@ -5271,7 +5419,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirmalab.iuc.edu.tr/arlab/file/iuc_Katalog_Turkce.pdf",
@@ -5398,67 +5546,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "6037cf66d03ffb81",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Milho mantém preços estáveis no Brasil e exportações avançam — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.mlwa.2021.100140",
-        "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html"
-      ],
-      "evidence_publishers": [
-        "agrolink.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agrolink.com.br/noticias/milho-mantem-precos-estaveis-no-brasil-e-exportacoes-avancam_522245.html",
-      "development_title": "Milho mantém preços estáveis no Brasil e exportações avançam",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-11",
-      "world_titles": [
-        "Milho mantém preços estáveis no Brasil e exportações avançam"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.mlwa.2021.100140",
-          "url": "https://doi.org/10.1016/j.mlwa.2021.100140",
-          "title": "Network analysis of corn cash price comovements",
-          "year": 2021,
-          "venue": "Machine Learning with Applications",
-          "authors": [
-            "Xu, Xiaojie",
-            "Zhang, Yun"
-          ],
-          "cited_by": 110,
-          "term_overlap": 2,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666827021000700/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3198504201"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "67085faaa72f7309",
@@ -6062,94 +6149,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11"
-    },
-    {
-      "id": "773d96f2dbaf9f67",
-      "agrovoc": [
-        "c_1926"
-      ],
-      "type": "practice_absent",
-      "title": "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "cotton"
-      ],
-      "evidence": [
-        "https://doi.org/10.25308/aduziraat.1906803",
-        "https://globorural.globo.com/agricultura/algodao/noticia/2026/12/estimativa-de-producao-e-estoque-mundial-de-algodao-em-202627-do-usda-e-reduzida.ghtml"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "globo.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://globorural.globo.com/agricultura/algodao/noticia/2026/12/estimativa-de-producao-e-estoque-mundial-de-algodao-em-202627-do-usda-e-reduzida.ghtml",
-      "development_title": "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-10",
-      "world_titles": [
-        "Estimativa de produção e estoque mundial de algodão em 2026/27 do USDA é reduzida"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://abp.com.tr/pamuk-uretimi/",
-          "domain": "abp.com.tr",
-          "title": "Pamuk Üretimi – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
-          "turkish_domain": true,
-          "last_seen": "20261211T132105Z"
-        },
-        {
-          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
-          "turkish_domain": true,
-          "last_seen": "20261211T132105Z"
-        },
-        {
-          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
-          "domain": "ticaret.gov.tr",
-          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261211T132105Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.25308/aduziraat.1906803",
-          "url": "https://doi.org/10.25308/aduziraat.1906803",
-          "title": "The Economics of White Gold: Dynamics in Global Cotton Production and Türkiye’s Position",
-          "year": 2026,
-          "venue": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
-          "authors": [
-            "Ken, Enver",
-            "Çobanoğlu, Ferit",
-            "Semerci, Arif",
-            "Yılmaz, Halil İbrahim"
-          ],
-          "cited_by": 1,
-          "term_overlap": 3,
-          "open_access": "https://dergipark.org.tr/tr/download/article-file/5801039",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7167041702"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "last_seen": "2026-12-12"
     },
     {
       "id": "86c1ca2e016ad8a0",
@@ -6188,7 +6188,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/soya-uretimi/",
@@ -6285,7 +6285,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://bilgilikadin.com.tr/avakado-hangi-ayda-hasat-edilir",
@@ -6489,7 +6489,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "94c93ad5e968a188",
@@ -6873,7 +6873,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "beca22ef33038aa3",
@@ -6983,7 +6983,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "c649dc94b6f3afa2",
@@ -7270,7 +7270,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "fd8cbce79bcf73ac",
@@ -8221,7 +8221,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "scientific_evidence": [
         {
           "doi": "10.1017/age.2016.4",
@@ -8904,7 +8904,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "42220418ac9fa894",
@@ -9308,7 +9308,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "7562558bff0fa40c",
@@ -9665,7 +9665,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/5075395",
@@ -11119,7 +11119,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "d3606eed44019223",
@@ -11257,7 +11257,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     {
       "id": "dfa7098f7a27a149",
