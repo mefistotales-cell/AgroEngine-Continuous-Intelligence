@@ -66,6 +66,21 @@ def test_failure_reasons_are_classified_and_kept(tmp_path):
     assert len(s["failed_detail"]["I"]) <= len("diger: ") + rl.DETAIL_CHARS
 
 
+def test_robots_unreachable_is_split_by_real_cause(tmp_path):
+    """V4 §18: robots.txt'ye ulaşılamaması gerçek bir "Disallow" ile aynı sınıfa yazılmaz."""
+    pre = "robots disallows homepage: "
+    st = "robots_unavailable_or_disallowed"
+    sources = [{"name": "A", "status": st, "error": pre + "erişilemez (bağlantı yok: TimeoutError: timed out)"},
+               {"name": "B", "status": st, "error": pre + "erişilemez (bağlantı yok: ValueError: Redirect outside approved publisher)"},
+               {"name": "C", "status": st, "error": pre + "erişilemez (bağlantı yok: SSLCertVerificationError: zincir)"},
+               {"name": "D", "status": st, "error": pre + "erişilemez (HTTP Error 503)"},
+               {"name": "E", "status": st, "error": pre + "erişilemez (bağlantı yok)"},
+               {"name": "F", "status": st, "error": pre + "robots.txt okundu"},
+               {"name": "G", "status": st, "error": pre + "robots.txt yerine HTML sayfası (engel/giriş sayfası)"}]
+    assert [rl.failure_kind(s) for s in sources] == ["robots_zaman_asimi", "robots_yonlendirme", "robots_ssl",
+                                                      "robots_http_5xx", "robots_erisilemez", "robots", "robots"]
+
+
 def test_no_failures_gives_empty_reasons(tmp_path):
     write(tmp_path, "source-intake.json", {"sources": [{"name": "A", "status": "ok"}]})
     s, _ = rl.summarize(tmp_path)
