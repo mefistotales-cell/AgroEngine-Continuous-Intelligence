@@ -192,6 +192,38 @@ def _derive_nutrients(prices, conv, issues):
     return [d for d in out if d["low"] > 0 and d["high"] >= d["low"]]
 
 
+def _derive_taxed(prices, conv, issues):
+    """Vergisiz akaryakıt fiyatından vergili fiyat: (vergisiz + ÖTV) × (1 + KDV/100), aynı yıl, kaynaklı ÖTV ve KDV ile.
+    Denetim: aynı yılın kaynaklı vergili fiyatı (ör. İstanbul nihai satış) varsa sapma `tolerance_pct` üstündeyse türetilmez."""
+    out = []
+    for t in conv.get("fuel_taxes", []) if isinstance(conv, dict) else []:
+        if not isinstance(t, dict):
+            continue
+        otv, kdv, yr, tol = _num(t.get("otv_tl_per_lt")), _num(t.get("kdv_pct")), t.get("year"), _num(t.get("tolerance_pct"))
+        base = [p for p in prices if p["key"] == t.get("from_key") and p["year"] == yr and p["per"] == "lt"]
+        if not (otv and kdv and tol and len(base) == 1):
+            issues.append({"price_id": f"vergi:{t.get('id')}", "reason": "vergili fiyat türetilmedi: ÖTV, KDV, sapma sınırı ya da tek vergisiz fiyat eksik"})
+            continue
+        b = base[0]
+        low, high = (b["low"] + otv) * (1 + kdv / 100), (b["high"] + otv) * (1 + kdv / 100)
+        chk = [p for p in prices if p["id"] == t.get("check_price_id")]
+        if not chk:
+            issues.append({"price_id": f"vergi:{t.get('id')}", "reason": "vergili fiyat türetilmedi: denetim fiyatı yok"})
+            continue
+        dev = abs(low - chk[0]["low"]) / chk[0]["low"] * 100
+        if dev > tol:
+            issues.append({"price_id": f"vergi:{t.get('id')}", "reason": f"vergili fiyat türetilmedi: denetim fiyatından sapma %{dev:.1f} > %{tol:g}"})
+            continue
+        note = (f"(vergisiz {b['low']:.4g} + ÖTV {t.get('otv_value_text')} TL/lt) × (1 + KDV {t.get('kdv_value_text')}); kaynak {t.get('source')}; "
+                f"denetim: {chk[0]['id']} ({chk[0]['region']}) ile sapma %{dev:.1f}")
+        out.append({"id": f"türetilmiş:{t.get('to_key')}:{yr}:{b['id']}", "component": b["component"], "key": t.get("to_key"), "per": "lt",
+                    "low": low, "high": high, "year": yr, "region": t.get("region"), "date": b.get("date"), "ids": [b["id"], chk[0]["id"]],
+                    "labels": [DERIVED_LABEL], "adjusted": False,
+                    "orig": {"kind": "kaynaklı vergisiz fiyat", "prices": [{"id": b["id"], "year": b["year"], "date": b.get("date"), "low": b["low"], "high": b["high"], "per": b["per"]}]},
+                    "notes": [note], "item": "vergili motorin (türetilmiş: vergisiz + ÖTV + KDV)"})
+    return out
+
+
 def _nutrient(key, comp, yr, region, low, high, pairs, note):
     ids = [p["id"] for p, _ in pairs]
     return {"id": f"türetilmiş:{key}:{yr}:{region}:{'+'.join(ids)}", "component": comp, "key": key, "per": "kg saf besin", "low": low, "high": high, "year": yr,
@@ -408,7 +440,7 @@ def _calculate(data, province, crop, prices, quantities, conversions, indexing=N
         issues.append({"reason": "il ya da ürün belirtilmedi"})
         return _explain(r)
     norm_prices = [x for x in (_norm_price(p, sources, issues) for p in raw) if x]
-    all_prices = norm_prices + _derive_nutrients(norm_prices, conv, issues)
+    all_prices = norm_prices + _derive_nutrients(norm_prices, conv, issues) + _derive_taxed(norm_prices, conv, issues)
     parts, gaps = {}, []
     direct_keys = _direct_dekar_keys(conv)
     for comp in COMPONENTS:
@@ -616,9 +648,15 @@ def conversion_problems(conv):
     if not isinstance(conv, dict) or not conv:
         return ["dönüşüm dosyası boş ya da okunamadı"]
     sources = {s["id"]: s for s in conv.get("sources", []) if isinstance(s, dict) and "id" in s}
+    for d in load_prices().get("documents") or []:  # vergi kalemleri fiyat dosyasındaki belgeye bağlanabilir (aynı belge iki kez yazılmaz)
+        if isinstance(d, dict) and d.get("id"):
+            sources.setdefault(d["id"], d)
     if conv.get("publish_enabled") is not False:
         errs.append("publish_enabled false olmalı")
-    for coll in ("fertilizers", "unit_conversions", "index_steps"):
+    for t in conv.get("fuel_taxes", []):
+        if not (str(t.get("otv_value_text")) in str(t.get("quote")) and str(t.get("kdv_value_text")) in str(t.get("quote"))):
+            errs.append(f"fuel_taxes/{t.get('id')}: ÖTV ya da KDV yazılışı alıntıda yok")
+    for coll in ("fertilizers", "unit_conversions", "index_steps", "fuel_taxes"):
         for e in conv.get(coll, []):
             if not has_source(e, sources):
                 errs.append(f"{coll}/{e.get('id')}: kaynak ya da alıntı eksik")

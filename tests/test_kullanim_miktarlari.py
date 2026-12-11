@@ -58,6 +58,34 @@ def test_epdk_motorin_vergisiz_ve_istanbul_ayri():
             assert p["region"].startswith("İstanbul")  # vergili fiyat Türkiye geneli sayılmaz
         else:
             assert p["key"] == "mazot:lt_vergisiz" and p["region"].startswith("Türkiye")
-    # vergisiz Türkiye fiyatı vergili mazot miktarıyla çarpılmaz: Diyarbakır pamuk (2018) mazotu hâlâ eksik
+    # vergisiz Türkiye fiyatı doğrudan çarpılmaz; yalnız ÖTV + KDV eklenmiş türetilmiş fiyat eşleşir
     r = a.calculate(DATA, "Diyarbakır", "cotton")
-    assert "mazot" not in r["components"]
+    cands = [m for ln in r["components"]["mazot"]["lines"] for m in ln["candidates"]]
+    assert cands and all(m["price_id"].startswith("türetilmiş:mazot:lt:") and a.DERIVED_LABEL in m["labels"] for m in cands)
+    assert {m["year"] for m in cands} == {2018, 2019}  # miktar dönemi 2018-2019
+
+
+def _norm():
+    pf, issues = a.load_prices(), []
+    src = {d["id"]: d for d in pf["documents"]}
+    return [x for x in (a._norm_price(p, src, issues) for p in pf["prices"]) if x]
+
+
+def test_vergili_motorin_turetme_denetimli():
+    issues = []
+    out = {t["year"]: t for t in a._derive_taxed(_norm(), a.load_conversions(), issues)}
+    assert set(out) == {2015, 2017, 2018, 2019, 2020, 2021}
+    assert out[2019]["low"] == __import__("pytest").approx((3.59 + 1.7418) * 1.18)
+    assert out[2019]["region"].startswith("Türkiye") and out[2019]["key"] == "mazot:lt"
+    # 2016: raporun ÖTV tutarı yıl ortalamasıyla uyuşmuyor (İstanbul nihai fiyattan %4,2 sapma): türetilmez, gerekçe yazılır
+    assert any("epdk-2016" in i["price_id"] and "sapma" in i["reason"] for i in issues)
+
+
+def test_vergi_turetme_denetim_fiyati_olmadan_yapilmaz():
+    conv = a.load_conversions()
+    t = dict(conv["fuel_taxes"][0], check_price_id="yok")
+    issues = []
+    assert a._derive_taxed(_norm(), {"fuel_taxes": [t]}, issues) == [] and "denetim fiyatı yok" in issues[0]["reason"]
+    t = dict(conv["fuel_taxes"][0], tolerance_pct=0.0001)
+    issues = []
+    assert a._derive_taxed(_norm(), {"fuel_taxes": [t]}, issues) == []

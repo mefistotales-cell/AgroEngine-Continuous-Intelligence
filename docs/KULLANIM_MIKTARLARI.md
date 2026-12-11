@@ -111,11 +111,41 @@ EPDK'nın 2015–2021 Petrol Piyasası Sektör Raporlarından her yıl için iki
 
 - Çiftçinin ödediği fiyat vergilidir. Raporlarda vergili fiyat yalnız İstanbul Avrupa Yakası için var. Bu kayıt başka ilde bölge uyumsuz sayılır; Türkiye geneli yerine kullanılmaz.
 - Türkiye geneli değer vergisizdir. Ayrı anahtarla (`mazot:lt_vergisiz`) kayıtlı, mazot miktarlarıyla çarpılmaz.
-- Bu yüzden mazot turu hiçbir ürün-il çiftine yeni bileşen eklemedi. İki yol var, ikisi de editör kararıdır:
-  - İstanbul fiyatını Türkiye geneli yerine kabul etmek;
-  - vergisiz fiyata ÖTV ve KDV'yi kaynaklı oranlarla eklemek.
+- Vergisiz fiyat tek başına çarpılmaz. Editör kararıyla ikinci yol seçildi: vergisiz fiyata ÖTV ve KDV eklenir (aşağıdaki "Vergi turu").
 - Yayın tarihi indirme sayfasında yazmıyor. Kayıtlarda dosya üst verisindeki tarih kullanıldı.
 - 2017 raporunun tablosunda yıl hücresi "2016" yazılı. Bu bir dizgi hatası; raporun metni 2017 diyor.
 - 2013–2014 raporları sayfada yok.
 - TZOB (www.tzob.org.tr) ve TEPGE sunucuları TLS el sıkışmasında yanıt vermiyor. Erişim engeli aşılmadı.
 - Türkiye geneli yıllık gübre ve işçilik fiyatları için kaynak bulunamadı. TÜİK hostları izinli değil, TZOB'a erişilemiyor.
+
+## Vergi turu: vergisiz motorine ÖTV ve KDV (11 Aralık 2026)
+
+Editör kararı: "Vergisiz fiyata ÖTV ve KDV ekle."
+
+- Formül: `(vergisiz bayi ortalaması + ÖTV) × (1 + KDV/100)`.
+- Vergi tutarları aynı EPDK raporlarından alındı. Her raporun fiyat bölümünde "Motorin Türleri için ÖTV … TL/LT KDV oranı %18" satırı var. Alıntı ve değerler `config/agroengine_donusumler.json` içindeki `fuel_taxes` listesinde; şema `fuel_taxes` alanını denetliyor.
+- `conversion_problems` iki şeyi denetler: kaynağın künyesi olmalı, ÖTV ve KDV metni alıntının içinde geçmeli.
+- Türetilen fiyat `mazot:lt` anahtarıyla oluşur. Etiketi "türetilmiş / tahmin". Bölgesi "Türkiye geneli (türetilmiş: …)". Notunda formül ve denetim sapması yazar. Kaynak fiyat kayıtları değişmedi; türetme her hesapta yeniden yapılır, dosyaya yazılmaz.
+- **Denetim.** Raporlar ÖTV tutarının hangi tarihte geçerli olduğunu yazmıyor; yıl içinde ÖTV birkaç kez değişti. Bu yüzden her yıl türetilen fiyat aynı raporun İstanbul Avrupa Yakası nihai fiyatıyla karşılaştırılır. Sapma %2'yi aşarsa o yıl türetilmez ve sorun listesine gerekçe yazılır.
+
+| Yıl | Vergisiz | ÖTV (TL/lt) | KDV | Türetilen (TL/lt) | İstanbul nihai | Sapma | Durum |
+|---|---|---|---|---|---|---|---|
+| 2015 | 1,63 | 1,5945 | %18 | 3,805 | 3,80 | %0,1 | türetildi |
+| 2016 | 1,56 | 1,7945 | %18 | 3,958 | 3,80 | %4,2 | **türetilmedi** |
+| 2017 | 2,12 | 1,7945 | %18 | 4,619 | 4,62 | %0,0 | türetildi |
+| 2018 | 3,25 | 1,5767 | %18 | 5,696 | 5,701 | %0,1 | türetildi |
+| 2019 | 3,59 | 1,7418 | %18 | 6,292 | 6,293 | %0,0 | türetildi |
+| 2020 | 3,02 | 2,0022 | %18 | 5,926 | 5,935 | %0,1 | türetildi |
+| 2021 | 5,37 | 0,8942 | %18 | 7,392 | 7,399 | %0,1 | türetildi |
+
+Sonuç (yeni eşleşmeler):
+
+| İl | Ürün | Mazot (TL/da) | Fiyat yılı |
+|---|---|---|---|
+| Diyarbakır | pamuk | 145,29–160,50 | 2018 ve 2019 (miktar dönemi 2018-2019) |
+| Karaman | mısır | 35,24 | 2020 |
+| Adana | turunçgil | 40,45–70,01 (değişmedi) | 2021 türetilmiş fiyat TZOB aralığının içinde kaldı |
+
+- Hiçbir ürün-il çiftinde 7 kalemin tamamı hâlâ yok.
+- Türetilmiş fiyat Türkiye ortalamasıdır, il fiyatı değildir. İstasyon farkı ve tarımsal ÖTV iadesi hesaba katılmadı. Mazot desteği (alan bazlı) ayrı bir kalemdir ve düşülmedi.
+- Motor koduna `_derive_taxed` eklendi. Saf besin türetmesiyle aynı yoldan çalışır; başka bileşene dokunmaz.
