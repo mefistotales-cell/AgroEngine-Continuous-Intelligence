@@ -10,6 +10,8 @@ Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Scienc
 türevidir (MERRA-2, CERES), ölçüm değildir; ızgara yaklaşık 0,5° × 0,625°.
 
     python -m scripts.nasa_power_indir --out nasa_power --baslangic 1981 --bitis 2025
+
+Aylık iş akışı (`nasa-power-aylik.yml`) her ayın 8'inde 1981'den dünkü güne kadar bütün seriyi tazeler.
 """
 import argparse
 import csv
@@ -47,9 +49,16 @@ def noktalar():
     return out
 
 
+def bitis_gunu(bitis, bugun=None):
+    """YYYYAAGG. İçinde bulunulan yıl istenirse dün; NASA'ya gelecek tarih sorulmaz."""
+    bugun = bugun or dt.date.today()
+    son = min(dt.date(bitis, 12, 31), bugun - dt.timedelta(days=1))
+    return son.strftime("%Y%m%d")
+
+
 def istek_url(n, baslangic, bitis):
     q = {"parameters": ",".join(PARAMETRELER), "community": "AG", "longitude": f"{n['boylam']:.4f}",
-         "latitude": f"{n['enlem']:.4f}", "start": f"{baslangic}0101", "end": f"{bitis}1231", "format": "JSON",
+         "latitude": f"{n['enlem']:.4f}", "start": f"{baslangic}0101", "end": bitis_gunu(bitis), "format": "JSON",
          "time-standard": "LST"}
     return f"{API}?{urllib.parse.urlencode(q)}"
 

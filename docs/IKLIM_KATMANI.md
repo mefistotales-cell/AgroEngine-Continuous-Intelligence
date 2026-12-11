@@ -292,6 +292,6 @@ Editörün yüklediği MGM raporları (14 PDF, 78 MB) `datasets/iklim/mgm_raporl
 
 ## NASA POWER (11 Aralık 2026)
 
-FAO-56 ET₀ için istasyonlarda eksik olan nem, rüzgâr ve ışınım, ücretsiz ve anahtarsız NASA POWER'dan alınacak. `.github/workflows/nasa-power-indir.yml` yalnız elle çalışır. 81 il ağırlık merkezi, NOAA GHCN istasyonları ve Kahramanmaraş A kabı sahası için günlük T2M, T2M_MAX, T2M_MIN, T2MDEW, RH2M, WS2M, ALLSKY_SFC_SW_DWN (MJ/m²/gün), PRECTOTCORR ve PS indirir (varsayılan 1981–2025). Sonuç `veri-nasa-power` Release ekine konur; main ve data dallarına yazmaz.
+FAO-56 ET₀ için istasyonlarda eksik olan nem, rüzgâr ve ışınım, ücretsiz ve anahtarsız NASA POWER'dan alınacak. `.github/workflows/nasa-power-indir.yml` yalnız elle çalışır. 81 il ağırlık merkezi, NOAA GHCN istasyonları ve Kahramanmaraş A kabı sahası için günlük T2M, T2M_MAX, T2M_MIN, T2MDEW, RH2M, WS2M, ALLSKY_SFC_SW_DWN (MJ/m²/gün), PRECTOTCORR ve PS indirir (varsayılan 1981–2025). Sonuç `veri-nasa-power` Release ekine konur; main ve data dallarına yazmaz. `.github/workflows/nasa-power-aylik.yml` her ayın 8'inde 06.41 TSİ'de bütün seriyi 1981'den dünkü güne kadar tazeler; aynı adlı ek yenilenir.
 
 Bu oturumun ağı `power.larc.nasa.gov` adresine izin vermediği için indirme GitHub makinesinde yapılır. Veri model ve uydu türevidir (MERRA-2, CERES), ölçüm değildir. İlk iş: Kahramanmaraş sahasında saha sıcaklığını NASA POWER nem, rüzgâr ve ışınımıyla birleştirip saha FAO-56 ET₀'ıyla karşılaştırmak. AgERA5 aylık karması sahaya göre %13 düşük kalmıştı.
