@@ -1,5 +1,5 @@
 {
- "note": "AgroEngine hesabı dönüşüm katmanı: her dönüşüm kaynak adresi, tarih ve birebir alıntı taşır. Resmî değil; kapsama sayılmaz; publish_enabled false. İzinli yerleşik dönüşümler (tanım): ton→kg ÷1000, kuruş→TL ÷100, hektar→dekar ÷10. Aşağıdakiler kaynaklıdır: gübre besin yüzdeleri, işçilik gün→saat, Tarım-GFE yıllık değişimleri. Sulama (kWh ↔ sulama sayısı) için kaynaklı değer yoktur, bu nedenle dönüşüm tanımlı değildir ve motor boşluk raporlar. Editör kararı 2026-12-09: AgroEngine hesabı yalnız iç analizdir, sitede görünmez; Tarım-GFE endekslemesi varsayılan olarak KAPALIDIR (indexing_enabled false). Açıkça açılırsa sonuç 'tahmin (endekslenmiş)' etiketlidir ve kaynaklı değerlerden ayrıdır. Tarım-GFE adımları 2021→2025 (genel, gübre 20_3, tohum 20_1) üretimdeki TÜİK SDMX gözlemlerinden (2020=100, Aralık→Aralık yıllık değişim) 11 Aralık 2026'da eklendi; tohum kalemi tohum alt endeksine bağlandı. Açık soru (editör): mevcut 2020→2021 adımları eski 2015=100 bülteninden (genel %45,61, gübre %152,42); TÜİK'in bugünkü 2020=100 serisi aynı yıl için genel %64,39, gübre %197,81 veriyor. Eski kayıt silinmedi. 2025→2026 adımı yok: Aralık 2026 yayımlanmadı.",
+ "note": "AgroEngine hesabı dönüşüm katmanı: her dönüşüm kaynak adresi, tarih ve birebir alıntı taşır. Resmî değil; kapsama sayılmaz; publish_enabled false. İzinli yerleşik dönüşümler (tanım): ton→kg ÷1000, kuruş→TL ÷100, hektar→dekar ÷10. Aşağıdakiler kaynaklıdır: gübre besin yüzdeleri, işçilik gün→saat, Tarım-GFE yıllık değişimleri. Sulama (kWh ↔ sulama sayısı) için kaynaklı değer yoktur, bu nedenle dönüşüm tanımlı değildir ve motor boşluk raporlar. Editör kararı 2026-12-09: AgroEngine hesabı yalnız iç analizdir, sitede görünmez; Tarım-GFE endekslemesi varsayılan olarak KAPALIDIR (indexing_enabled false). Açıkça açılırsa sonuç 'tahmin (endekslenmiş)' etiketlidir ve kaynaklı değerlerden ayrıdır. Tarım-GFE adımları 2021→2025 (genel, gübre 20_3, tohum 20_1) üretimdeki TÜİK SDMX gözlemlerinden (2020=100, Aralık→Aralık yıllık değişim) 11 Aralık 2026'da eklendi; tohum kalemi tohum alt endeksine bağlandı. 2020→2021 adımları da aynı seriye çevrildi (editör kararı 11 Aralık 2026, 'hangisi doğruysa'): zincir tek bazda (2020=100) kalsın diye eski 2015=100 bülten değerleri (Gıda Hattı, genel %45,61, gübre %152,42; kaynak kaydı `gidahatti-gfe-2021-12` duruyor) yerine TÜİK'in güncel serisindeki genel %64,39 ve gübre %197,81 kullanılır. Eski değerler o tarihteki 2015=100 seri için doğruydu; TÜİK 2020=100 bazına geçince yeni seri bunların yerine geçti. 2025→2026 adımı yok: Aralık 2026 yayımlanmadı.",
  "checked": "2026-12-11",
  "publish_enabled": false,
  "indexing_enabled": false,
@@ -103,26 +103,26 @@
  },
  "index_steps": [
   {
-   "id": "gfe-genel-2021",
+   "id": "gfe-genel-2021-2020baz",
    "group": "genel",
    "from_year": 2020,
    "to_year": 2021,
-   "change_pct": 45.61,
-   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, Tarım-GFE genel (2015=100)",
-   "source": "gidahatti-gfe-2021-12",
-   "quote": "Tarımsal Girdi Fiyat Endeksi’nin (Tarım-GFE) yıllık yüzde 45,61, aylık yüzde 9,82 arttığı 2021 yılı Aralık ayında, en yüksek yıllık artış yüzde 152,42 ile gübrede gerçekleşti.",
-   "value_text": "45,61"
+   "change_pct": 64.39,
+   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, Tarım-GFE genel, 2020=100 (TÜİK SDMX, DEGISIM=4). Eski 2015=100 bülten değerinin yerine (editör: 'hangisi doğruysa', 11 Aralık 2026)",
+   "source": "tuik-sdmx-tarim-gfe-2020",
+   "quote": "BASE_PER=2020.DEGISIM=4.FREQ=M.INDICATOR=F_TARGFE.REF_AREA=TR.TARIMSAL_FIYAT_1437=2.UNIT_MEASURE=RO 2021-12 64.39",
+   "value_text": "64.39"
   },
   {
-   "id": "gfe-gubre-2021",
+   "id": "gfe-gubre-2021-2020baz",
    "group": "gübre",
    "from_year": 2020,
    "to_year": 2021,
-   "change_pct": 152.42,
-   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, 'gübre ve toprak geliştiriciler' alt grubu",
-   "source": "gidahatti-gfe-2021-12",
-   "quote": "Tarımsal Girdi Fiyat Endeksi’nin (Tarım-GFE) yıllık yüzde 45,61, aylık yüzde 9,82 arttığı 2021 yılı Aralık ayında, en yüksek yıllık artış yüzde 152,42 ile gübrede gerçekleşti.",
-   "value_text": "152,42"
+   "change_pct": 197.81,
+   "basis": "Aralık 2020 → Aralık 2021 yıllık değişim, 'gübre ve toprak geliştiriciler' alt grubu (kod 20_3), 2020=100 (TÜİK SDMX, DEGISIM=4). Eski 2015=100 bülten değerinin yerine (editör: 'hangisi doğruysa', 11 Aralık 2026)",
+   "source": "tuik-sdmx-tarim-gfe-2020",
+   "quote": "BASE_PER=2020.DEGISIM=4.FREQ=M.INDICATOR=F_TARGFE.REF_AREA=TR.TARIMSAL_FIYAT_1437=20_3.UNIT_MEASURE=RO 2021-12 197.81",
+   "value_text": "197.81"
   },
   {
    "id": "gfe-genel-2022-2020baz",
