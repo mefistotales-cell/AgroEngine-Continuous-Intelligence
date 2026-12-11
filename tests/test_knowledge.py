@@ -212,3 +212,55 @@ def test_research_requests_follow_priority_and_skip_closed():
     assert set(ids).isdisjoint(r["sorgusuz"])
     closed = [{"key": ids[0], "payload": {"status": "kapandi"}}]
     assert ids[0] not in [x["gap_id"] for x in k.research_requests(inv, closed)["requests"]]
+
+
+def test_editor_withdrawal_hides_record_keeps_history_and_blocks_reentry(tmp_path):
+    """Editör kararı (11 Aralık 2026): diş hekimliği ve insan tıbbı makaleleri hazineden geri çekilir.
+    Kayıt silinmez; geri çekme bir sürümdür. Okuyucular görmez, aynı kayıt tekrar gelirse yazılmaz."""
+    duckdb = pytest.importorskip("duckdb")
+    db, karar = tmp_path / "r.duckdb", tmp_path / "geri.json"
+    gap = {"id": "bil-07", "subjects": ["genel"], "scientific_evidence": [
+        {"doi": "10.1186/dis", "url": "https://doi.org/10.1186/dis", "title": "Root canal irrigation", "venue": "BMC Oral Health", "year": 2026},
+        {"doi": "10.1/tarla", "url": "https://doi.org/10.1/tarla", "title": "Drip irrigation of maize", "venue": "Field Crops", "year": 2025}]}
+    k.store(db, k.from_science({"gaps": [gap]}), "2026-12-10")
+    karar.write_text(json.dumps({"aciklama": "x", "kayitlar": [
+        {"kind": "research", "key": "doi:10.1186/dis|bil-07", "neden": "tarım dışı: diş hekimliği", "kanit": "Crossref",
+         "karar": {"editor": "editör", "tarih": "2026-12-11", "yer": "test"}}]}))
+    tomb = k.from_withdrawals(db, karar)
+    assert len(tomb) == 1 and tomb[0]["payload"]["geri_cekildi"] and tomb[0]["origin"] == "science"
+    k.store(db, tomb, "2026-12-11")
+    assert [e["key"] for e in k.latest(db, ["research"])] == ["doi:10.1/tarla|bil-07"]
+    assert len(k.latest(db, ["research"], include_withdrawn=True)) == 2
+    with duckdb.connect(str(db), read_only=True) as c:  # eski sürüm silinmedi
+        assert c.execute("SELECT count(*) FROM knowledge_entries WHERE key = 'doi:10.1186/dis|bil-07'").fetchone()[0] == 2
+    assert k.from_withdrawals(db, karar) == []  # ikinci çalışmada yeni sürüm yok
+    # doğrudan SQL ile en son sürümü okuyan denetim de görmez
+    with duckdb.connect(str(db), read_only=True) as c:
+        anahtarlar = [r[1] for r in c.execute(
+            "SELECT kind, key FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, "
+            "TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) rn FROM knowledge_entries) "
+            "WHERE rn = 1 AND COALESCE(payload->>'geri_cekildi', '') <> 'true'").fetchall()]
+    assert anahtarlar == ["doi:10.1/tarla|bil-07"]
+
+
+def test_withdrawal_config_cites_editor_decision_and_existing_keys_format():
+    kararlar = k.geri_cekilenler()
+    assert kararlar, "geri çekme kaydı boş"
+    for (kind, key), r in kararlar.items():
+        assert kind == "research" and key.startswith("doi:" + r["doi"] + "|")
+        assert r["karar"]["editor"] and r["neden"].startswith("tarım dışı")
+
+
+def test_bil07_query_excludes_dental_and_clinical_terms():
+    """Kök neden: 'irrigation' diş hekimliğinde kök kanalı yıkamasıdır; sorgu tıbbi terimleri dışlar."""
+    def bul(o):
+        if isinstance(o, dict):
+            if o.get("id") == "bil-07":
+                return o
+            o = list(o.values())
+        if isinstance(o, list):
+            return next((x for x in map(bul, o) if x), None)
+        return None
+    with open("config/bilgi_hazinesi_eksikleri.json") as f:
+        sorgu = bul(json.load(f))["arama"]["sorgu"]
+    assert "NOT (dental" in sorgu and '"root canal"' in sorgu and "surgery" in sorgu

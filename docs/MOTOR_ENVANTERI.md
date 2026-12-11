@@ -8,11 +8,11 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 116 |
-| Motor kaydında olan | 29 (kayıtta 32 motor) |
+| app modülü | 117 |
+| Motor kaydında olan | 30 (kayıtta 33 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 18 |
-| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 54 |
-| GitHub iş akışında yüklü | 70 |
+| Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 55 |
+| GitHub iş akışında yüklü | 71 |
 | Hiçbir otomatik çalıştırıcıya ulaşmayan | 24 |
 | Birebir aynı gövdeli işlev grubu | 2 |
 | Kayıt ile kod çelişkisi | 0 |
@@ -23,7 +23,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 |---|---|
 | Kaynak keşfi | 8 |
 | Veri toplama | 18 |
-| Veri temizleme ve doğrulama | 12 |
+| Veri temizleme ve doğrulama | 13 |
 | Ortak bilgi hazinesi | 15 |
 | Uzman araştırma motorları | 22 |
 | Ortak orchestrator | 13 |
@@ -88,6 +88,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `cross_verify` | yok | GitHub | — | cross_verify.json, source_provenance.json, research.duckdb, tuik.duckdb | official_tables | — | — | 1 | kayıtta yok | ölçülmedi | Çapraz doğrulama: aynı değeri birbirinden farklı yayıncılarda bulan kayıt 'doğrulandı' olur. |
 | `image_check` | aktif | GitHub | — | — | — | api.openverse.org, creativecommons.org | — | 1 | Uyarıyla atlanır | ölçülmedi | Openverse görsel adayları: lisans ve bağlam doğrulaması. İndirme ve yayın yok. |
 | `kayit` | yok | GitHub | — | tuik.duckdb | comparison.gaps, cross_verify, official_tables | — | — | 0 | kayıtta yok | ölçülmedi | Kayıt tanımı (docs/KAYIT_TANIMI.md; editör kararı 9 Aralık 2026). Yapay zekâ kullanmaz, yayın yok, hazineye ya |
+| `kusur_kaydi` | aktif | sunucu GitHub | — | kusurlar.json, research.duckdb | — | — | — | 0 | Hata özete yazılır; çalışma özeti düşmez | ölçülmedi | Kusur ve doğrulama hazinesi (V4 §18): yeni veritabanı yok, research.duckdb içinde ekleme-yalnız `defect_log`. |
 | `quality_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Fail-closed audit of pilot artifacts. No claim verification or publication. |
 
 ### Ortak bilgi hazinesi
@@ -106,7 +107,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `memory_restore` | yok | GitHub | — | research.duckdb | — | api.github.com | GH_TOKEN, GITHUB_REF_NAME, GITHUB_REPOSITORY | 0 | kayıtta yok | ölçülmedi | Restore a bounded DuckDB archive from successful same-branch CI runs. |
 | `pilot_health` | yok | otomatik çalıştırıcı yok | — | research.duckdb | — | — | — | 0 | kayıtta yok | ölçülmedi | Consolidated readiness report and persistent versioned discovery metadata. |
 | `research_memory` | aktif | sunucu GitHub | research_memory | research.duckdb | site_memory | — | — | 1 | Arşiv geri yüklenemezse sürüm geçmişinden (memory_restore) | ölçülmedi | Versioned research intake archive; no automatic publication. |
-| `run_ledger` | aktif | sunucu GitHub | run_ledger | research.duckdb | engine_registry | — | GITHUB_RUN_ID | 0 | — | ölçülmedi | Her çalışma için tek özet kayıt (run ledger) ve kaynak devre kesici. |
+| `run_ledger` | aktif | sunucu GitHub | run_ledger | research.duckdb | engine_registry, kusur_kaydi | — | GITHUB_RUN_ID | 1 | — | ölçülmedi | Her çalışma için tek özet kayıt (run ledger) ve kaynak devre kesici. |
 | `server_sync` | aktif | sunucu GitHub | (adım dışı çağrı) | research.duckdb, tuik.duckdb | tuik_sdmx | nsiws.tuik.gov.tr | — | 1 | Paket yoksa bildirim; sağlık denetimi sessizliği bildirir | ölçülmedi | Sunucu ↔ ortak bilgi hazinesi (tek yazar kuralı). Yapay zekâ kullanmaz, yayın yok. |
 | `store` | yok | otomatik çalıştırıcı yok | — | research.duckdb | — | — | — | 0 | kayıtta yok | ölçülmedi | — |
 
@@ -162,7 +163,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `article_pilot` | yok | otomatik çalıştırıcı yok | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Deterministic research dossier draft; not an autonomous editorial writer. |
 | `comparison.draft` | aktif | sunucu GitHub betik | — | research.duckdb | analysis_queue, comparison.decision, comparison.draft_issues, comparison.evidence_kinds, comparison.gaps … | — | DRAFT_TIME_BUDGET_S | 1 | Model yoksa kuyrukta bekler | ölçülmedi | V9 PR E — Karşılaştırma, eksik ve öneri kartından Türkçe makale taslağı. |
 | `model_draft` | yok | sunucu GitHub betik | — | — | category_map, model_router | api.anthropic.com, api.deepseek.com, api.groq.com … | ANTHROPIC_API_KEY, ANTHROPIC_MODEL, DEEPSEEK_API_KEY | 1 | kayıtta yok | ölçülmedi | Opt-in model draft generation from reviewed evidence; never publishes. |
-| `model_router` | aktif | sunucu GitHub betik | — | — | model_draft | — | MODEL_RETRY_WAIT_S, MODEL_USAGE_DB | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
+| `model_router` | aktif | sunucu GitHub betik | — | — | model_draft | — | MODEL_BREAKER_H, MODEL_RETRY_WAIT_S, MODEL_USAGE_DB | 0 | Sıradaki sağlayıcı; hepsi düşerse kuyruk | ölçülmedi | Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota. |
 | `policy` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Evidence-first analysis scaffold; no external AI calls or publication. |
 
 ### Türkiye uyarlama katmanı
@@ -174,7 +175,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `comparison.queue_context` | yok | sunucu GitHub betik | — | — | comparison.gaps, comparison.match | — | — | 0 | kayıtta yok | ölçülmedi | V9 PR F — İnceleme kuyruğuna karar destek bağlamı: Türkiye karşılığı, ilgili eksik, öneri potansiyeli. |
 | `il_urun` | yok | otomatik çalıştırıcı yok | — | rehber_medas_eslesme.json | ekim_dikim | — | — | 0 | kayıtta yok | ölçülmedi | 81 il ürün listesi: TAGEM–DSİ 2017 rehberi (ürün, ETc, Kc) + TÜİK MEDAS il ekim alanı. |
 | `target_progress` | yok | GitHub | — | cross_verify.json, official_tables.json, targets.json, research.duckdb, tuik.duckdb | consistency, cost_discovery, cross_verify, engine_registry, kayit … | — | — | 3 | kayıtta yok | ölçülmedi | Vizyon hedeflerinin günlük ölçümü (VISION_AND_TARGETS.md, config/targets.json). |
-| `turkey_search` | aktif | sunucu | turkey_search | research.duckdb | comparison.draft, comparison.gaps | — | SEARXNG_URL | 1 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded) | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
+| `turkey_search` | aktif | sunucu | turkey_search | research.duckdb | comparison.draft, comparison.gaps | — | SEARXNG_URL | 2 | SearXNG yoksa adım atlanır ya da 'unavailable' (degraded) | ölçülmedi | Türkiye karşılığı araması (V10-C, sunucu): SearXNG ile Türkçe meta arama. Yapay zekâ kullanmaz, yayın yok. |
 
 ### Ekonomik hesaplama
 
