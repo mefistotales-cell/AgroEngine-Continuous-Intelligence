@@ -1,0 +1,263 @@
+# ===== TAGEM YAYINLARI: 11 SPB + TOPRAKSU GÜBRE TAVSİYE + BİTKİ SU TÜKETİMLERİ (editör yüklemesi 2026-12-12) =====
+def _tnum(x):
+    if x in (None, ""): return None
+    f = float(x); return int(f) if f.is_integer() else f
+_XD = os.path.dirname(os.path.abspath(__file__))
+_TU = "https://www.tarimorman.gov.tr/TAGEM/Belgeler/yayin/"
+_TV = " (editör verdi; bu ortamdan tarimorman.gov.tr'ye erişilemedi, adres doğrulanamadı)"
+_TGV = "Resmî kamu yayını (TOB TAGEM)"
+_TLIS = "Belirtilmemiş (kamu yayını; PDF'te lisans ibaresi yok)"
+_TDOG = "PDF metninden okundu (pdftotext); editör yüklemesi SHA-256 ile kayıtlı; yayın adresi doğrulanamadı"
+for _k, _dos, _bas, _yil, _sha in (
+        ("tg_sulama", "Tar%C4%B1msal%20Sulama%20SPB_2021-2025.pdf", "Tarımsal Sulama Sektör Politika Belgesi 2021-2025", 2021, "c11a2501"),
+        ("tg_biyo", "Biyolojik%20%C3%87esitlilik%20ve%20Genetik%20Kaynaklar%20SPB%202021-2025.pdf", "Biyolojik Çeşitlilik ve Genetik Kaynaklar Sektör Politika Belgesi 2021-2025", 2021, "637208c5"),
+        ("tg_bag", "Ba%C4%9Fc%C4%B1l%C4%B1k%20Sekt%C3%B6r%20Politika%20Belgesi%202022-2026.pdf", "Bağcılık Sektör Politika Belgesi 2022-2026", 2022, "22c77544"),
+        ("tg_zeytin", "Zeytin%20ve%20Zeytinyag%C4%B1%20Sektor%20Politika%20Belgesi%202022-2026.pdf", "Zeytin ve Zeytinyağı Sektör Politika Belgesi 2022-2026", 2022, "7ad0e58d"),
+        ("tg_sut", "Su%CC%88t%20Sekto%CC%88r%20Politika%20Belgesi%202023-2027.pdf", "Süt Sektör Politika Belgesi 2023-2027", 2023, "917a5384"),
+        ("tg_kanatli", "Kanatl%C4%B1%20Hayvanc%C4%B1l%C4%B1k%20Sekt%C3%B6r%20Politika%20Belgesi%202023-2027.pdf", "Kanatlı Hayvancılık Sektör Politika Belgesi 2023-2027", 2023, "d9906824"),
+        ("tg_makine", "Tarim_Makineleri%20ve%20Teknolojileri%20Sekt%C3%B6r%20Politika%20Belgesi%202023-2027.pdf", "Tarım Makineleri ve Teknolojileri Sektör Politika Belgesi 2023-2027", 2023, "43f2261a"),
+        ("tg_antep", "Antep%20F%C4%B1st%C4%B1%C4%9F%C4%B1%20Sektor%20Politika%20Belgesi%20(2025-2029).pdf", "Antep Fıstığı Sektör Politika Belgesi 2025-2029", 2025, "0a4e1c4e"),
+        ("tg_turuncgil", "Turun%C3%A7gil%20Sekt%C3%B6r%20Politika%20Belgesi%20(2025-2029).pdf", "Turunçgil Sektör Politika Belgesi 2025-2029", 2025, "aaabcc94"),
+        ("tg_incir", "%C4%B0ncir%20Sekt%C3%B6r%20Politika%20Belgesi%20%20(2025-2029).pdf", "İncir Sektör Politika Belgesi 2025-2029", 2025, "7630bc3e"),
+        ("tg_suurun", "Su%20%C3%9Cr%C3%BCnleri%20Sekt%C3%B6r%20Politika%20Belgesi%20(2025-2029).pdf", "Su Ürünleri Sektör Politika Belgesi 2025-2029", 2025, "e283d757"),
+        ("tg_topraksu", "TOPRAKSU%20G%C3%9CBRE%20TAVS%C4%B0YE%20%20Verileri.pdf", "TOPRAKSU Gübre Tavsiye Verileri", None, "(bkz. yükleme kaydı)"),
+        ("tg_bsu", "Tu%CC%88rkiyede%20Sulanan%20Bitkilerin%20Bitki%20Su%20Tu%CC%88ketimleri.pdf", "Türkiye'de Sulanan Bitkilerin Bitki Su Tüketimleri (TAGEM-DSİ)", 2017, "1c3033d3")):
+    M[_k] = dict(doi=None, url=_TU + _dos + _TV, baslik=_bas, yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM" + (" ve DSİ" if _k == "tg_bsu" else ""), yil=_yil,
+                 web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı=_TLIS, Doğrulama_durumu=_TDOG + f"; SHA-256 {_sha}…"))
+_TNOT = {
+    "tg_sulama": "Girilenler: Su altyapısı (sulanamayan alan payı 2008-2020, sulama altyapısı ve kurumsal sayılar), Bilimsel bulgu (2020 DSİ bitki deseni, su kaynakları), tablo satırları. Tablo 3 (hedef) girilmedi. Editör aynı PDF'i iki kez yükledi (aynı SHA-256); tek kayıt.",
+    "tg_biyo": "Girilenler: Destek politika (Tablo 4), Bilimsel bulgu (gen bankası, korunan alan, tescil sayıları), tablo satırları. Tablo 6 (eylem tablosu) ve Tablo 8 (kayıt formu) sayısal veri olmadığı için girilmedi.",
+    "tg_bag": "Girilenler: Üretim verim (Tablo 25 Türkiye 2000-2021, Tablo 26 ilk 10 il 2021), Ürün fiyat (Tablo 28), tablo satırları, çelişkiler. Tablo 29 (reel fiyat, türetilmiş) seçilmiş sayfaya alınmadı; Tablo 44-45 projeksiyon girilmedi.",
+    "tg_zeytin": "Girilenler: Üretim verim (Tablo 10, 30, 33), Bitkisel maliyet (Tablo 19-20), Ürün fiyat (Tablo 36), Destek politika (Tablo 22 zeytinyağı satırı), tablo satırları, çelişkiler. Tablo 24-28 (tahmin) girilmedi.",
+    "tg_topraksu": "27 çizelgenin tamamı 'Gübre tavsiye (ek)' sayfasında (4.629 değer). Yayın yılı belgede yazılı değil.",
+    "tg_bsu": "Bu belgenin verisi depoda (datasets/ekim/tagem_dsi_2017_*) zaten vardı ve hazinede (Meteoroloji istasyon, Sulama ihtiyacı, Ekim hasat) kullanılıyor. Bu turda bağımsız yeniden okundu: 7.408 istasyon×ürün satırı depo ile birebir aynı, 0 fark. 36 onluk değer ilk kez 'Onluk ETc ETo yağış (ek)' sayfasına girildi.",
+}
+for _k in [k for k in M if k.startswith("tg_")]:
+    _m = M[_k]
+    add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=_m["yil"], Başlık=_m["baslik"], Yazar=_m["yazar"], Yayın_yılı=_m["yil"], Dil="Türkçe", Tam_metin_URL=_m["url"],
+        Lisans=_TLIS, Geri_çekilme_durumu="Uygulanmaz (kamu yayını)", Güvenilirlik=_TGV,
+        Not=_TNOT.get(_k, "Bu turda yalnız tablo satırları ('SPB tablo satırı (ek)') girildi; seçilmiş sayfalara aktarım sonraki tura kaldı."), **mk(_k, "Künye"))
+
+def _tdk(y_):
+    return None if y_ == 2026 else f"DİKKAT: {y_} değeri, 2026 değil."
+def _tbul(k, sf, sonuc, birim=None, yil=None, ur="Tarım (toplam)", yon="Resmî istatistik derlemesi (sektör politika belgesi)", orn="Türkiye geneli", not_=None, kay=None):
+    add("Bilimsel bulgu", TG, İlçe_veya_alt_bölge=TGI, Yıl=yil, Ürün_veya_tür=ur, Yöntem=yon, Örneklem=orn, Sonuç=sonuc, Birim=birim, Sayfa_tablo=sf,
+        Sınırlama="Belgedeki derleme; birincil kaynak ayrıca doğrulanmadı", Güvenilirlik=_TGV + (f"; birincil {kay}" if kay else ""),
+        Not=" ".join(x for x in (_tdk(yil) if isinstance(yil, int) else ("DİKKAT: 2026 değeri değil." if yil else None), not_) if x) or None, **mk(k, sf))
+def _tcel(k, sf, y_, anahtar, deg, ka, va, kb, vb, birim, neden, not_=None):
+    add("Veri çelişki", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Kayıt_anahtarı=anahtar, Değişken=deg, Kaynak_A=ka, Değer_A=va, Kaynak_B=kb, Değer_B=vb, Birim=birim,
+        Neden_sınıfı=neden, Editör_kararı=KARAR[anahtar], Güvenilirlik=_TGV, Not=not_, **mk(k, sf))
+
+# --- 1) Tablo satırları (genel; sütun eşlemesi denetlenmedi) ---
+SPBT_H = ["İl kodu", "İl", "İlçe veya alt bölge", "Yıl", "Belge", "Tablo", "Tablo başlığı", "Satır sırası", "Satır metni", "Tablo kaynağı", "Kaynak URL", "Belge sayfası",
+          "Erişim tarihi", "Kaynak lisansı", "Güvenilirlik", "Doğrulama durumu", "Not"]
+H["SPB tablo satırı (ek)"] = SPBT_H
+_SPBK = {"sulama": "tg_sulama", "biyocesit": "tg_biyo", "bag": "tg_bag", "zeytin": "tg_zeytin", "sut": "tg_sut", "kanatli": "tg_kanatli", "makine": "tg_makine",
+         "antep": "tg_antep", "turuncgil": "tg_turuncgil", "incir": "tg_incir", "suurun2": "tg_suurun"}
+_DISLA = re.compile(r"eylem tablosu|kayıt formu|eylem plan|sorun alan|hedef|NHYP Projesi", re.I)
+_SPBN = collections.Counter(); _SPBD = []
+for _t in json.load(open(os.path.join(_XD, "spb_tablo.json"), encoding="utf-8")):
+    if _t["belge"] not in _SPBK: continue
+    if _t["projeksiyon"] or _DISLA.search(_t["baslik"]):
+        _SPBD.append((_t["belge"], _t["tablo"], _t["baslik"])); continue
+    _k = _SPBK[_t["belge"]]
+    for _i, (_sf, _ln) in enumerate(_t["satirlar"], 1):
+        add("SPB tablo satırı (ek)", TG, İlçe_veya_alt_bölge=TGI, Belge=M[_k]["baslik"], Tablo=_t["tablo"], Tablo_başlığı=_t["baslik"], Satır_sırası=_i, Satır_metni=_ln,
+            Tablo_kaynağı=_t["kaynak"] or "Belgede tablo altında kaynak satırı bulunamadı", Kaynak_URL=M[_k]["url"], Belge_sayfası=f"PDF s.{_sf}",
+            Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı=_TLIS, Güvenilirlik=_TGV, Doğrulama_durumu=_TDOG,
+            Not=f"Ham tablo satırı: hücreler ' | ' ile ayrıldı, metin değiştirilmedi; sütun başlıklarıyla eşleme denetlenmedi (birleşik başlıklarda kayma olabilir). DİKKAT: belge {M[_k]['yil']} yayını; değerler 2026 değil.")
+        _SPBN[_t["belge"]] += 1
+
+# --- 2) Gübre tavsiye (TOPRAKSU) ---
+GT_H = ["İl kodu", "İl", "İlçe veya alt bölge", "Yıl", "Çizelge", "Besin elementi", "Bitki", "Tarım şekli", "Toprak analiz sınıfı", "Sınıf ölçütü", "Tavsiye miktarı", "Birim", "Belgedeki yazım",
+        "Kaynak URL", "Belge sayfası", "Erişim tarihi", "Kaynak lisansı", "Güvenilirlik", "Doğrulama durumu", "Not"]
+H["Gübre tavsiye (ek)"] = GT_H
+_GTV = json.load(open(os.path.join(_XD, "tagem_gubre.json"), encoding="utf-8"))
+_OLC = {"N": "Topraktaki organik madde (%)", "K2O": "Bitkiye yarayışlı potasyum (kg K2O/da)", "P2O5": "Bitkiye yarayışlı fosfor, Olsen (kg P2O5/da)"}
+for _x in _GTV["kayit"]:
+    _n = ["Yayın yılı belgede yok; TOPRAKSU dönemi verisi, 2026 değil."]
+    if _x["ham"] == "-": _n.append("Belgede '-' (bu sınıfta tavsiye verilmemiş); değer boş bırakıldı.")
+    if _x["cizelge"] in ("Çizelge 16", "Çizelge 18"): _n.append("Belgede Ege bölgesi için iki ayrı potasyum çizelgesi (16 ve 18) var; değerleri farklı. Veri çelişki sayfasına bakın.")
+    if _x["besin"] == "N": _n.append("Belgede yıldızlı baklagiller için azot yerine bakteri aşılaması önerilir.") if "*" in _x["bitki"] else None
+    add("Gübre tavsiye (ek)", TG, İlçe_veya_alt_bölge=f"{_x['bolge']} bölgesi", Çizelge=_x["cizelge"], Besin_elementi=_x["besin"], Bitki=_x["bitki"], Tarım_şekli=_x["sekil"],
+        Toprak_analiz_sınıfı=_x["sinif"], Sınıf_ölçütü=_OLC[_x["besin"]], Tavsiye_miktarı=_x["deger"], Birim=f"kg {_x['besin']}/da", Belgedeki_yazım=_x["ham"], **mk("tg_topraksu", f"PDF s.{_x['sayfa']}, {_x['cizelge']}"),
+        Güvenilirlik=_TGV + " (TOPRAKSU arşiv verisi)", Not=" ".join(_n))
+for _x in _GTV["atlanan"]:
+    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=f"TOPRAKSU gübre tavsiye: {_x['cizelge']} satırı", Beklenen_kapsam="Satırdaki tüm toprak sınıfları",
+        Mevcut_kapsam="Satırda sınıf sayısından az hücre var", Eksik_kayıt=_x["satir"], Öncelik="Düşük", Sorumlu="Editör", Durum="Açık: hücre-sınıf eşlemesi belirsiz; değer uydurulmadı",
+        Güvenilirlik=_TGV, **mk("tg_topraksu", f"PDF s.{_x['sayfa']}"), Not="Satır girilmedi; PDF görüntüsünden editör kontrolü gerekli.")
+KARAR["topraksu_ege_k2o_cift"] = KK + "Çizelge 16 ve 18'in ikisi de 'Ege Bölgesi' potasyum tavsiyesi başlığını taşıyor; 100 ortak hücrenin 36'sında değer farklı. Potasyum bölümünde Trakya çizelgesi yok; çizelgelerden biri büyük olasılıkla Trakya'ya ait ve başlığı hatalı. Birincil kaynakla doğrulanamadı; ikisi de çizelge numarasıyla girildi. Ege için Çizelge 16 (bölümdeki ilk Ege çizelgesi) kullanılsın, Çizelge 18 analizde kullanılmasın."
+KARAR["topraksu_kno3_azot"] = KK + "Azot bölümünde potasyum nitrat '%44 Azot - %13 Fosfor' diye tanımlanıyor; KNO3 gerçekte %13 N, %44-46 K2O içerir ve belgedeki 7,7 katsayısı (100/13) %13 N ile tutarlı. Metin hatası; çizelge değerleri etkilenmiyor."
+_tcel("tg_topraksu", "Çizelge 16 ve 18", None, "topraksu_ege_k2o_cift", "Ege bölgesi potasyum tavsiyesi (kg K2O/da)", "Çizelge 16 (Ege)", "100 hücre", "Çizelge 18 (Ege)", "100 hücre, 36'sı farklı",
+      "kg K2O/da", "Belge içi çift başlık", "Örnek: farklı hücreler 'Gübre tavsiye (ek)' sayfasında iki çizelge numarasıyla karşılaştırılabilir.")
+_tcel("tg_topraksu", "Azot bölümü metni", None, "topraksu_kno3_azot", "Potasyum nitrat bileşimi", "Belge metni", "%44 N, %13 P", "Belgenin kendi katsayısı (7,7 = 100/13)", "%13 N", "%", "Metin yazım hatası")
+
+# --- 3) Bitki Su Tüketimleri: onluk (dekad) değerler, depodaki doğrulanmış CSV'lerden ---
+_AY = ["ocak", "subat", "mart", "nisan", "mayis", "haziran", "temmuz", "agustos", "eylul", "ekim", "kasim", "aralik"]
+_AYT = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+_OC = [f"{a}_{r}" for a in _AY for r in ("I", "II", "III")]
+_OH = [f"{a} {r}" for a in _AYT for r in ("I", "II", "III")]
+ON_H = ["İl kodu", "İl", "İlçe veya alt bölge", "Yıl", "Değişken", "Ürün", "İklim bölgesi"] + _OH + ["Toplam mm", "Kaynak URL", "Belge sayfası", "Erişim tarihi", "Kaynak lisansı",
+        "Güvenilirlik", "Doğrulama durumu", "Not"]
+H["Onluk ETc ETo yağış (ek)"] = ON_H
+_ISTIL = {x["istasyon"]: x["il"] for x in rd("datasets/ekim/tagem_dsi_2017_istasyonlar.csv")}
+_ONN = ("Onluk: I = ayın 1-10. günleri, II = 11-20, III = 21-son gün. İklim verisi belgede 'son 30 yıl' günlük veri; yıllar belirtilmemiş (yayın 2017). "
+        "DİKKAT: uzun dönem ortalaması, 2026 değeri değil. FAO-56 Penman-Monteith.")
+for _fn, _deg in (("tagem_dsi_2017_etc_dekad_mm.csv.gz", "ETc (bitki su tüketimi)"), ("tagem_dsi_2017_eto_dekad_mm.csv", "ETo (referans)"),
+                  ("tagem_dsi_2017_yagis_dekad_mm.csv", "Toplam yağış (etkili yağış değil)")):
+    for _x in rd("datasets/ekim/" + _fn):
+        _kv = {h.replace(" ", "_"): _tnum(_x[c]) for h, c in zip(_OH, _OC)}
+        add("Onluk ETc ETo yağış (ek)", _x.get("il") or _ISTIL.get(_x["istasyon"]), İlçe_veya_alt_bölge=_x["istasyon"], Yıl="son 30 yıl ort.", Değişken=_deg,
+            Ürün=_x.get("urun"), İklim_bölgesi=f"{_x['bolge_no']}. {_x['bolge']}", Toplam_mm=_tnum(_x["toplam"]), **_kv, **mk("tg_bsu", f"PDF s.{_x['sayfa']}"),
+            Güvenilirlik=_TGV + " (TAGEM-DSİ rehberi)",
+            Not=_ONN + (f" Belgedeki toplam ile onluk toplamı farkı: {_x['toplam_farki']} mm (yuvarlama)." if _x.get("toplam_farki") not in (None, "", "0") else "")
+                + (" Değerler bu turda bağımsız yeniden okumayla birebir doğrulandı." if _fn.startswith("tagem_dsi_2017_etc") else ""))
+KARAR["bsu_ust_ust_katman"] = KT + "PDF'in 59 ETc sayfasında (ilk: s.240, 244, 253, 259) görünen tablonun altında, başka istasyona ait görünmeyen ikinci bir metin katmanı var (dizgi artığı). Metin çıkarımı iki katmanı birlikte verir. Depodaki veri bu sayfalarda görünen istasyonu doğru almış (ör. s.311 Göztepe/İpsala; gizli Antalya katmanı alınmamış; 9.129 satırda tekrar eden istasyon-ürün yok, onluk toplamları belgedeki TOPLAM ile ±3 mm içinde). Bu turdaki bağımsız okuma bu 59 sayfayı atladı; diğer 7.408 satır birebir aynı."
+_tcel("tg_bsu", "PDF s.233-596 (59 sayfa)", None, "bsu_ust_ust_katman", "ETc tablo metin katmanı", "Görünen sayfa (sayfa görüntüsü)", "1 istasyon", "PDF metin katmanı", "2 istasyon (biri gizli)",
+      "-", "Belge biçim kusuru (gizli katman)", "Etkilenen sayfalardaki 1.721 depo satırı iç tutarlılık ve tekrar denetiminden geçti; bağımsız okuma ile karşılaştırılamadı.")
+
+# --- 4) Tarımsal Sulama SPB ---
+for _y, _v in ((2008, 16), (2009, 7), (2012, 5), (2013, 4), (2014, 9), (2015, 4), (2016, 6), (2017, 9), (2018, 12), (2019, 6), (2020, 9.4)):
+    add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Tesis="DSİ işletmedeki ve devredilen sulama tesisleri", Sulanan_alan=_v,
+        Alan_birimi="% (sulamaya açık alanın su yetersizliği nedeniyle sulanamayan payı)", Sulanmama_nedeni="Su yetersizliği", Güvenilirlik=_TGV + "; birincil DSİ",
+        Not=_tdk(_y) + " Belgede 2010 ve 2011 değeri yok.", **mk("tg_sulama", "Su yetersizliği grafiği/metni"))
+for _ad, _v, _b, _y, _n in (("Ekonomik olarak sulanabilir alan", 8.5, "milyon ha", 2020, None), ("Sulamaya açılan brüt alan (tüm kurumlar)", 6.7, "milyon ha", 2020, "DSİ verisi."),
+                             ("DSİ'ce sulanabilir alan", 9110640, "ha", 2020, None), ("10. Kalkınma Planı döneminde işletmeye açılan net alan", 487, "bin ha", 2018, "Dönem 2014-2018."),
+                             ("KKYDP kapsamında sulama yatırımı alanı (2007-)", 2975240.55, "da", 2020, "35.456 proje; 955.478.773 TL hibe.")):
+    add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Tesis=_ad, Sulanan_alan=_v, Alan_birimi=_b, Güvenilirlik=_TGV, Not=" ".join(x for x in (_tdk(_y), _n) if x), **mk("tg_sulama", "Metin (durum analizi)"))
+for _ad, _v, _y in (("Yıllık sulama suyu kullanımı", 38240e6, 2020), ("Sulamada kullanılan yeraltı suyu (yaklaşık)", 4000e6, 2020)):
+    add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Tesis=_ad, Su_hacmi_m3=_v, Güvenilirlik=_TGV + "; birincil DSİ", Not=_tdk(_y) + " Belgede hm³ olarak (38.240 hm³; ~4.000 hm³).", **mk("tg_sulama", "Metin"))
+for _s, _b, _y, _ur in (
+        ("Yerüstü suyu potansiyeli 98 milyar m³, yeraltı suyu 14 milyar m³; toplam kullanılabilir 112 milyar m³. Kullanılan ~60 milyar m³'ün %77'si sulamada.", "milyar m³, %", 2020, "Su kaynakları"),
+        ("Türkiye tarım arazisi 23,1 milyon ha.", "milyon ha", 2020, "Tarım arazisi"),
+        ("Sulama oranı %69, sulama randımanı %48,4 (DSİ işletmedeki tesisler).", "%", 2020, "Sulama performansı"),
+        ("DSİ sulama şebekeleri: %72 açık kanal, %28 borulu; sulama yöntemi %62 yüzey, %21 yağmurlama, %17 damla.", "%", 2020, "Sulama altyapısı"),
+        ("1.042 sulama tesisi 828 kuruluşa devredildi; devredilen alanın %85'i sulama birliklerinde. 180 sulama birliği; 2.447 sulama kooperatifi (~300 bin ortak).", "adet", 2020, "Sulama yönetimi"),
+        ("805 akım ölçüm tesisi; 4.836 su kalitesi izleme istasyonu (2.520 yerüstü + 2.316 yeraltı); 20 mobil laboratuvar.", "adet", 2020, "İzleme altyapısı"),
+        ("Çiftçi eğitimi: 464 eğitim, 5.094 katılımcı, 9.878 sertifikalı çiftçi (%14 kadın), 93.970 yayım materyali.", "adet", 2020, "Yayım"),
+        ("Su kullanım indeksi: 2010 %21,3; 2012 %23,9; 2014 %21,6; 2016 %25,8; 2018 %26,3.", "%", 2018, "Su kullanım indeksi")):
+    _tbul("tg_sulama", "Metin (durum analizi)", _s, _b, _y, _ur)
+for _ur, _v in (("Mısır", 25.6), ("Hububat", 16.6), ("Pamuk", 9.3), ("Meyve", 6.6), ("Yem bitkileri", 6.6), ("Sebze", 4.9), ("Şeker pancarı", 4.5), ("Çeltik", 3.7), ("Ayçiçeği", 3.7),
+                ("Narenciye", 3.6), ("Fidan", 2.2), ("Baklagiller", 1.9), ("Bağ", 1.5), ("Yerfıstığı", 1.3), ("Zeytinlik", 1.3), ("Bostan", 1.2), ("Patates", 1.0),
+                ("Soğan-sarımsak", 0.7), ("Çayır-mera", 0.6), ("Tütün-susam", 0.8), ("Diğer", 2.4)):
+    _tbul("tg_sulama", "Bitki deseni grafiği", f"DSİ sulama alanında payı %{str(_v).replace('.', ',')}", "% (DSİ sulanan alan bitki deseni)", 2020, _ur, kay="DSİ 2020")
+
+# --- 5) Biyolojik Çeşitlilik SPB ---
+for _ur, _prog, _t, _b in (("Büyükbaş (yerli ırklar)", "Hayvan genetik kaynakları halk elinde koruma", 600, "TL/baş"), ("Küçükbaş (yerli ırklar)", "Hayvan genetik kaynakları halk elinde koruma", 90, "TL/baş"),
+                           ("Sığır (pedigrili)", "Hayvan genetik kaynakları halk elinde koruma (pedigrili)", 800, "TL/baş"), ("İpekböceği", "İpekböceği genetik kaynakları koruma", 115, "TL/kg yaş koza"),
+                           ("Bal arısı (Kafkas arısı)", "Arı genetik kaynakları koruma", 45, "TL/kovan")):
+    add("Destek politika", TG, İlçe_veya_alt_bölge=TGI, Ürün=_ur, Program=_prog + " [TOB Biyolojik Çeşitlilik SPB]", Uygunluk="Koruma programındaki yetiştiriciler (Tablo 5'teki ırk ve iller)",
+        Tutar=_t, Para_birimi="TL", Birim=_b, Güvenilirlik=_TGV, **mk("tg_biyo", "Tablo 4 (PDF s.65)"),
+        Not="Tabloda yıl yazılı değil; belge 2021 yayını. DİKKAT: 2026 değeri değil. 6 sığır, 6 koyun, 6 keçi ırkı ile Kafkas arısı ve ipekböceği destek kapsamında.")
+for _s, _b, _y, _ur in (
+        ("Ulusal Gen Bankası: ~3.400 tür, ~117 bin örnek; 18 arazi gen bankasında 107 tür, ~10.000 örnek; geofit koleksiyonu 7.000 popülasyon, 1.000 tür.", "adet", 2021, "Bitki genetik kaynakları"),
+        ("Orman genetik kaynakları: 922 tesis, 86.695,45 ha (Tablo 1).", "adet, ha", 2021, "Orman genetik kaynakları"),
+        ("Nuh'un Gemisi ulusal biyolojik çeşitlilik veri bankası kayıt sayısı: 518.642 (2007-2014), 1.006.559, 1.350.744 (2017), 1.747.574, 1.901.238 (2019).", "kayıt", 2019, "Biyolojik çeşitlilik envanteri"),
+        ("Su ürünleri genetik kaynakları: 193 tür, 23.526 doku örneği, 34.560 sekans.", "adet", 2021, "Su ürünleri genetik kaynakları"),
+        ("Tescilli çeşit sayısı 1963-2021: 4.983 + 6.877 + 1.791 = 13.651 (toplam belge değeriyle tutarlı); Ocak 2021'de 702 (369 + 315 + 18). 9.409 çeşidin tohumu muhafazada.", "çeşit", 2021, "Bitki çeşitleri"),
+        ("Korunan alanlar: 46 milli park, 260 tabiat parkı, 31 tabiatı koruma alanı, 114 tabiat anıtı; ülke yüzölçümünün ~%9,5'i (~7,5 milyon ha). Doğal sit 3.283 adet, 2.173.004,18 ha; özel çevre koruma bölgesi 18 adet, 3.832.959,71 ha.", "adet, ha", 2021, "Korunan alanlar"),
+        ("Tescilli coğrafi işaret ~900 (220'si işlenmemiş meyve-sebze); ~120 başvuru.", "adet", 2021, "Coğrafi işaret"),
+        ("Ar-Ge ve bilgi sistemi (ARİBS) kayıtlı proje: 449 (2020), 605 (2021); 918 uzman, 25 bin adam/gün.", "adet", 2021, "Araştırma kapasitesi"),
+        ("Halk elinde koruma (2020) hayvan sayısı: Boz ırk 1.666, Yerli Kara 2.266, Güney Sarısı 2.065, Hemşin 665; Kafkas arısı 9.373 kovan (Tablo 2 toplamları metinle tutarlı).", "baş, kovan", 2020, "Hayvan genetik kaynakları")):
+    _tbul("tg_biyo", "Metin ve Tablo 1-3", _s, _b, _y, _ur)
+KARAR["biyo_denizli_tavugu"] = KK + "Metin 295, Tablo 3 296 Denizli tavuğu veriyor; belge içinde doğrulama yok. Tablo değeri (296) kullanılsın; tablolar metinden daha ayrıntılı ve diğer ırk toplamları tablolarla tutarlı."
+KARAR["biyo_ttsm_2020_basvuru"] = KK + "2020 tescil başvurusu bileşenleri 321 + 593 + 9 = 923; belgede toplam 853 yazıyor. Birincil TTSM kaydıyla doğrulanamadı. Bileşenler kullanılsın, 853 kullanılmasın."
+_tcel("tg_biyo", "Metin ve Tablo 3", 2021, "biyo_denizli_tavugu", "Denizli tavuğu (enstitüde korunan sayı)", "Metin", 295, "Tablo 3", 296, "adet", "Belge içi metin-tablo farkı")
+_tcel("tg_biyo", "Metin (TTSM)", 2020, "biyo_ttsm_2020_basvuru", "Çeşit tescil başvurusu toplamı", "Belgedeki toplam", 853, "Bileşenlerin toplamı (321+593+9)", 923, "başvuru", "Toplam tutmuyor")
+
+# --- 6) Bağcılık SPB ---
+_GB = "Resmî kamu yayını (TOB Bağcılık SPB; birincil "
+for _y, _al, _ur, _sof, _kur, _sar in ((2000, 5350000, 3600000, None, None, None), (2005, 5160000, 3850000, 2000000, 1400000, 450000), (2010, 4777856, 4255000, 2249530, 1543962, 461508),
+                                         (2015, 4619557, 3650000, 1891910, 1334563, 423527), (2016, 4352269, 4000000, 1990604, 1536862, 472534), (2017, 4169068, 4200000, 2109000, 1603000, 488000),
+                                         (2018, 4170410, 3933000, 1945262, 1524091, 463647), (2019, 4054387, 4100000, 2050000, 1599000, 451000), (2020, 4009979, 4208908, 2218056, 1534499, 456353),
+                                         (2021, 3902211, 3670000, 1856929, 1430160, 382911)):
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün="Üzüm (bağ toplamı) [TOB Bağcılık SPB]", Alan=_al, Alan_birimi="da", Üretim=_ur, Üretim_birimi="ton",
+        Güvenilirlik=_GB + "TOB)", Not=_tdk(_y) + (" Belgede 2000 için kullanım ayrımı '-'." if _y == 2000 else ""), **mk("tg_bag", "Tablo 25 (PDF s.28)"))
+    for _n, _v in (("Sofralık", _sof), ("Kurutmalık", _kur), ("Şaraplık", _sar)):
+        if _v is not None:
+            add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün=f"Üzüm ({_n.lower()}) [TOB Bağcılık SPB]", Üretim=_v, Üretim_birimi="ton", Güvenilirlik=_GB + "TOB)",
+                Not=_tdk(_y), **mk("tg_bag", "Tablo 25 (PDF s.28)"))
+for _il, _u, _a, _v in (("Manisa", 1308370, 85892, 1523), ("Mersin", 343308, 17834, 1925), ("Denizli", 324974, 34161, 951), ("Mardin", 165210, 36376, 454), ("Gaziantep", 126229, 16363, 771),
+                         ("Diyarbakır", 100727, 17168, 587), ("Nevşehir", 90751, 18944, 479), ("Elazığ", 71076, 10825, 657), ("Kilis", 51685, 12798, 404), ("Kahramanmaraş", 33702, 12513, 269),
+                         (TG, 3670000, 390221, 940)):
+    add("Üretim verim", _il, İlçe_veya_alt_bölge=TGI if _il == TG else "İl geneli", Yıl=2021, Ürün="Üzüm (toplam) [TOB Bağcılık SPB]", Alan=_a, Alan_birimi="ha", Üretim=_u, Üretim_birimi="ton",
+        Verim=_v, Verim_birimi="kg/da", Güvenilirlik=_GB + "TÜİK 2022)", Not=_tdk(2021) + " Belgede üretimde ilk 10 il.", **mk("tg_bag", "Tablo 26 (PDF s.29)"))
+for _ur, _vs in (("Sofralık çekirdekli üzüm", (1.31, 1.67, 1.73, 1.83, 2.16, 2.60, 3.01, 3.67)), ("Sofralık çekirdeksiz üzüm", (1.29, 1.51, 1.39, 1.41, 1.74, 2.65, 3.28, 3.77)),
+                 ("Şaraplık üzüm", (0.93, 1.04, 1.05, 1.13, 1.72, 2.17, 2.48, 3.29))):
+    for _y, _v in zip((2010, 2015, 2016, 2017, 2018, 2019, 2020, 2021), _vs):
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün=_ur + " [TOB Bağcılık SPB]", Kalite="Üretici fiyatı (cari)", Pazar="Türkiye ortalaması", Fiyat=_v, Para_birimi="TL",
+            Birim="TL/kg", Güvenilirlik=_GB + "TÜİK Tarımsal Yapı)", Not=_tdk(_y), **mk("tg_bag", "Tablo 28 (PDF s.30)"))
+KARAR["bag_romanya_cift"] = KK + "Tablo 34 ve 35'te 'Romanya' iki ayrı satırda farklı değerlerle geçiyor; ikinci satırın başka bir ülke olduğu düşünülüyor ama hangisi olduğu belgeden çıkarılamıyor. İki satır da yalnız 'SPB tablo satırı (ek)' sayfasında; ülke düzeyinde analizde kullanılmasın."
+KARAR["bag_t35_birim"] = KZ + "Tablo 35 başlığı '(Ton)' diyor; değerler Tablo 34'teki tonajlardan farklı ve metin bunları ihracat değeri (bin USD) olarak kullanıyor. Birim bin USD kabul edilsin."
+KARAR["bag_metin_usd"] = KZ + "Metindeki '204.938 USD' tablodaki bin USD değeriyle aynı rakam; doğru birim bin USD (≈205 milyon USD)."
+KARAR["bag_sofralik_ihr_2021"] = KK + "2021 sofralık üzüm ihracatı Tablo 34'te 265.400 ton, çeşit kırılımlı Tablo 37'de 266.178 ton (%0,3 fark). Birincil TÜİK dış ticaret verisiyle bu turda doğrulanmadı; ülke toplamı (Tablo 34) kullanılsın."
+KARAR["bag_superior_2021"] = KK + "Tablo 37'de Superior Seedless 2021 değeri 2020 ile birebir aynı (8.451 / 7.014); tablo dolgu hatası olasılığı. 2021 değeri analizde kullanılmasın."
+KARAR["bag_rusya_pay"] = KT + "Metindeki 'Rusya %56,74' Tablo 35'teki değer payı; Tablo 34 miktar payı %52,46. İkisi de kendi tanımında doğru."
+_tcel("tg_bag", "Tablo 34 ve 35", 2021, "bag_romanya_cift", "Sofralık üzüm ihracatı, Romanya satırı", "Tablo 34/35 ilk Romanya satırı", "ayrı değer", "Tablo 34/35 ikinci Romanya satırı", "ayrı değer", "ton / bin USD", "Belge içi yinelenen ülke adı")
+_tcel("tg_bag", "Tablo 35", 2021, "bag_t35_birim", "Sofralık üzüm ihracatı, ülkelere göre", "Tablo 35 başlığı", "Ton", "Metin ve değer büyüklüğü", "bin USD", "-", "Birim yazım hatası")
+_tcel("tg_bag", "Metin (ihracat)", 2021, "bag_metin_usd", "Sofralık üzüm ihracat değeri", "Metin", "204.938 USD", "Tablo", "204.938 bin USD", "USD", "Birim yazım hatası")
+_tcel("tg_bag", "Tablo 34 ve 37", 2021, "bag_sofralik_ihr_2021", "Sofralık üzüm ihracatı toplamı", "Tablo 34 (ülkeler)", 265400, "Tablo 37 (çeşitler)", 266178, "ton", "Belge içi toplam farkı")
+_tcel("tg_bag", "Tablo 37", 2021, "bag_superior_2021", "Superior Seedless ihracatı", "Tablo 37, 2020", "8.451 / 7.014", "Tablo 37, 2021", "8.451 / 7.014", "ton / bin USD", "Yinelenmiş değer şüphesi")
+_tcel("tg_bag", "Metin ve Tablo 34-35", 2021, "bag_rusya_pay", "Rusya'nın sofralık üzüm ihracatındaki payı", "Metin (değer payı, Tablo 35)", 56.74, "Tablo 34 (miktar payı)", 52.46, "%", "Tanım farkı (değer/miktar)")
+
+# --- 7) Zeytin ve Zeytinyağı SPB ---
+_GZ = "Resmî kamu yayını (TOB Zeytin SPB; birincil "
+for _ur, _a, _u, _v, _ag in (("Zeytin (sofralık)", 231855, 534487, 10.50, 59457186), ("Zeytin (yağlık)", 656266, 993166, 9.00, 128463983), ("Zeytin (toplam)", 888122, 1527653, 9.75, 187921168)):
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl="2020/21 ort.", Ürün=_ur + " [TOB Zeytin SPB]", Alan=_a, Alan_birimi="ha", Üretim=_u, Üretim_birimi="ton", Verim=_v, Verim_birimi="kg/ağaç",
+        Güvenilirlik=_GZ + "TÜİK 2022)", Not=f"DİKKAT: 2020 ve 2021 ortalaması, 2026 değil. Toplam ağaç sayısı {_ag:,}".replace(",", ".") + ".", **mk("tg_zeytin", "Tablo 10 (PDF s.19)"))
+for _y, _v in zip(range(1979, 2022), (430000, 1350000, 400000, 1320000, 400000, 800000, 600000, 1010000, 600000, 1100000, 500000, 1100000, 640000, 750000, 550000, 1400000, 515000, 1800000,
+                                      510000, 1650000, 600000, 1800000, 600000, 1800000, 850000, 1600000, 1200000, 1766750, 1075850, 1464250, 1290654, 1415000, 1750000, 1820000, 1676000,
+                                      1768000, 1700000, 1730000, 2100000, 1500467, 1525000, 1316626, 1738680)):
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün="Zeytin (tane, toplam) [TOB Zeytin SPB]", Üretim=_v, Üretim_birimi="ton", Güvenilirlik=_GZ + "TÜİK 2022)", Not=_tdk(_y),
+        **mk("tg_zeytin", "Tablo 30 (PDF s.93)"))
+for _y, _v in zip(range(1999, 2022), (101, 300, 100, 290, 136, 248, 181, 248, 143, 189, 166, 180, 219, 224, 203, 214, 203, 205, 248, 174, 174, 148, 195)):
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün="Zeytin [TOB Zeytin SPB, IOC serisi]", Verim=_v, Verim_birimi="kg/da", Güvenilirlik=_GZ + "IOC 2022)",
+        Not=_tdk(_y) + " IOC hesabı; TÜİK verimiyle (kg/ağaç) aynı tanımda değil.", **mk("tg_zeytin", "Tablo 33 (PDF s.96)"))
+for _y, _sy, _ye, _ha, _ns in ((2010, 1.81, 2.53, 3.84, 6.55), (2011, 2.28, 3.12, 4.50, 6.41), (2012, 2.39, 2.21, 4.14, 6.47), (2013, 2.37, 3.01, 4.51, 6.67), (2014, 3.27, 3.23, 5.66, 8.03),
+                                (2015, 3.52, 3.28, 8.83, 12.01), (2016, 4.32, 4.51, 9.12, 13.55), (2017, 5.04, 5.16, 12.62, 14.51), (2018, 5.52, 6.62, 12.94, 17.78), (2019, 5.74, 6.62, 12.74, 18.54),
+                                (2020, 6.73, 9.32, 13.03, 20.20), (2021, 9.00, 10.33, 20.08, 26.42)):
+    for _ur, _k, _v, _b in (("Siyah zeytin", "Yemeklik", _sy, "TL/kg"), ("Yeşil zeytin", "Yemeklik", _ye, "TL/kg"), ("Zeytinyağı", "Ham, muhtelif asit", _ha, "TL/lt"), ("Zeytinyağı", "Naturel sızma (dökme)", _ns, "TL/lt")):
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge="İzmir Ticaret Borsası", Yıl=_y, Ürün=_ur + " [TOB Zeytin SPB]", Kalite=_k, Pazar="TOBB-İzmir Ticaret Borsası (borsa fiyatı)", Fiyat=_v,
+            Para_birimi="TL", Birim=_b, Güvenilirlik=_GZ + "TOBB-İTB)", Not=_tdk(_y) + " Yıllık ortalama olduğu belgede belirtilmemiş.", **mk("tg_zeytin", "Tablo 36 (PDF s.98)"))
+add("Bitkisel maliyet", TG, İlçe_veya_alt_bölge="ZAE hesaplaması (bölge belirtilmemiş)", Yıl=2021, Ürün="Zeytin (yağlık dane) [TOB Zeytin SPB]", Sulu_kuru="Belirtilmemiş (sulama kalemi yok)",
+    Gübre=120.35, Mücadele_gideri=56.25, Hasat=180.14, Kira=350.00, Amortisman=200.00, Toplam_maliyet=1435.30, Verim=350.00, Para_birimi="TL", Alan_birimi="da",
+    Güvenilirlik=_GZ + "Zeytincilik Araştırma Enstitüsü 2021)", **mk("tg_zeytin", "Tablo 19 (PDF s.34-35)"),
+    Not="DİKKAT: 2021 değeri, 2026 değil. Toplam = ortalama üretim masrafı (G). Bakım toplamı 804,44; budama 175,24; sürüm 152,14; çapa 85,21+22,86+12,25. Ham dane maliyeti 4,10 TL/kg (kira hariç 2,53). "
+        "Zeytinyağı: işleme 59,29 TL/da, toplam 1.494,60 TL/da, yağ verimi 70 kg/da, maliyet 21,35 TL/kg. Verim birimi kg/da.")
+add("Bitkisel maliyet", TG, İlçe_veya_alt_bölge="ZAE hesaplaması (bölge belirtilmemiş)", Yıl=2021, Ürün="Zeytin (sofralık) [TOB Zeytin SPB]", Sulu_kuru="Sulu",
+    Gübre=240.60, Mücadele_gideri=68.60, Sulama=256.58, Hasat=350.56, Kira=350.00, Amortisman=250.00, Toplam_maliyet=2366.99, Verim=420.00, Para_birimi="TL", Alan_birimi="da",
+    Güvenilirlik=_GZ + "Zeytincilik Araştırma Enstitüsü 2021)", **mk("tg_zeytin", "Tablo 20 (PDF s.35-36)"),
+    Not="DİKKAT: 2021 değeri, 2026 değil. Toplam = ortalama üretim masrafı (G). Bakım toplamı 1.499,48; boylama 8,25. Ham dane maliyeti 5,64 TL/kg. Verim birimi kg/da.")
+for _y, _v in zip(range(2013, 2023), (70, 70, 70, 80, 80, 80, 80, 80, 80, 80)):
+    add("Destek politika", TG, İlçe_veya_alt_bölge=TGI, Yıl=_y, Ürün="Zeytinyağı", Program="Zeytinyağı desteği (Tablo 22 birim fiyatı) [TOB Zeytin SPB]", Tutar=_v, Para_birimi="TL", Birim="kuruş/kg",
+        Güvenilirlik=_TGV, Not=_tdk(_y) + " Tablo 22'nin diğer satırlarında (dane zeytin, mazot, gübre, fidan) yıl sütunu eşlemesi PDF metninden kesinleştirilemedi; yalnız 'SPB tablo satırı (ek)' sayfasında.",
+        **mk("tg_zeytin", "Tablo 22 (PDF s.59)"))
+KARAR["zeytin_siyah_yesil_metin"] = KZ + "Metin '67 bin ton yeşil, 21 bin ton siyah' diyor; Tablo 17 (siyah, ~67 milyon kg) ve Tablo 18 (yeşil, ~21,3 milyon kg) tersini gösteriyor, Tablo 16 da aynı. Tablolar esas: siyah ~67 bin ton, yeşil ~21 bin ton."
+KARAR["zeytin_t17_t16"] = KT + "Siyah sofralık zeytin ihracatı Tablo 17 ülke toplamı 67.089.255 kg, Tablo 16 67.069.306 kg (%0,03 fark); ülke dökümü ile özet tablonun derlenme farkı. Ülke analizinde Tablo 17, özet için Tablo 16 kullanılsın."
+KARAR["zeytin_t18_t16"] = KT + "Yeşil sofralık zeytin ihracatı Tablo 18 toplamı 21.304.685 kg, Tablo 16 21.304.069 kg (616 kg fark); derleme farkı. Ülke analizinde Tablo 18 kullanılsın."
+KARAR["zeytin_t10_metin"] = KZ + "Tablo 10 toplam üretimi 1.527.653 ton; bileşenler 534.487 + 993.166 = 1.527.653 ile tutuyor. Metindeki '1.527 623' yazım hatası; tablo değeri girildi."
+KARAR["zeytin_t32_t34"] = KK + "Tablo 32 ve 34 aynı 'sofralık zeytin' başlığını taşıyor; Tablo 34'ün değerleri zeytinyağı serisine benziyor. IOC birincil verisiyle doğrulanamadı; iki tablo yalnız 'SPB tablo satırı (ek)' sayfasında, seçilmiş sayfalara alınmadı."
+_tcel("tg_zeytin", "Metin ve Tablo 16-18", 2021, "zeytin_siyah_yesil_metin", "Sofralık zeytin ihracatı (siyah/yeşil)", "Metin", "yeşil 67, siyah 21 bin ton", "Tablo 17-18", "siyah 67,1, yeşil 21,3 milyon kg", "ton", "Metin-tablo uyumsuzluğu")
+_tcel("tg_zeytin", "Tablo 16 ve 17", 2021, "zeytin_t17_t16", "Siyah sofralık zeytin ihracatı", "Tablo 16", 67069306, "Tablo 17 ülke toplamı", 67089255, "kg", "Belge içi toplam farkı")
+_tcel("tg_zeytin", "Tablo 16 ve 18", 2021, "zeytin_t18_t16", "Yeşil sofralık zeytin ihracatı", "Tablo 16", 21304069, "Tablo 18 ülke toplamı", 21304685, "kg", "Belge içi toplam farkı")
+_tcel("tg_zeytin", "Tablo 10 ve metin", "2020/21 ort.", "zeytin_t10_metin", "Tane zeytin üretimi", "Metin", "1.527 623", "Tablo 10", 1527653, "ton", "Metin yazım hatası")
+_tcel("tg_zeytin", "Tablo 32 ve 34", None, "zeytin_t32_t34", "Sofralık zeytin serisi (IOC)", "Tablo 32", "sofralık başlıklı seri", "Tablo 34", "aynı başlık, zeytinyağı benzeri değerler", "bin ton", "Başlık hatası şüphesi")
+
+# --- 8) Bilgi açığı: bu turda seçilmiş sayfalara aktarılmayan belgeler ve dışlanan tablolar ---
+for _k, _b in (("tg_sut", "sut"), ("tg_kanatli", "kanatli"), ("tg_makine", "makine"), ("tg_antep", "antep"), ("tg_turuncgil", "turuncgil"), ("tg_incir", "incir"), ("tg_suurun", "suurun2")):
+    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=f"{M[_k]['baslik']}: seçilmiş sayfalara aktarım", Beklenen_kapsam="Üretim, fiyat, ticaret, maliyet ve destek tabloları ilgili şablon sayfalarında",
+        Mevcut_kapsam=f"{_SPBN[_b]} ham tablo satırı 'SPB tablo satırı (ek)' sayfasında", Eksik_kayıt="Seçilmiş sayfalara sütun eşlemeli aktarım", Öncelik="Orta", Sorumlu="AgroEngine",
+        Durum="Açık: sonraki turda işlenecek", Güvenilirlik=_TGV, **mk(_k, "Tüm belge"),
+        Not=("Belgenin tablolarının çoğu 'EK n.n' ekleridir ve tablo altında kaynak satırı yoktur." if _b in ("turuncgil", "suurun2") else None))
+add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu="Bitki Su Tüketimleri: Kc katsayıları ve ürün gelişim dönemleri (bağımsız doğrulama)", Beklenen_kapsam="259 istasyon × ürün Kc1/Kc3/Kc4; 30 iklim bölgesi gelişim dönemleri",
+    Mevcut_kapsam="Depodaki Kc ve ekim dönemi verisi hazinede (Sulama ihtiyacı notu, Ekim hasat); bu turda yeniden okunmadı", Eksik_kayıt="Kc sayfalarının (PDF s.83-205) bağımsız doğrulaması",
+    Öncelik="Düşük", Sorumlu="AgroEngine", Durum="Açık", Güvenilirlik=_TGV, **mk("tg_bsu", "PDF s.39-205"), Not="Etkili yağış ve net sulama ihtiyacı belgede yok; boş bırakıldı.")
+add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu="tarimorman.gov.tr TAGEM yayın adresleri", Beklenen_kapsam="13 belgenin yayın adresinin ve dosya özdeşliğinin doğrulanması",
+    Mevcut_kapsam="Editörün verdiği adresler kayıtlı; dosyalar SHA-256 ile kayıtlı", Eksik_kayıt="Adres doğrulaması", Öncelik="Düşük", Sorumlu="Editör",
+    Durum="Açık: erişim engeli (bu ortamdan bağlantı kurulamadı; engel aşılmadı)", Kaynak_URL="https://www.tarimorman.gov.tr/TAGEM", Belge_sayfası="Uygulanmaz",
+    Erişim_tarihi="2026-12-12", Kaynak_lisansı="Uygulanmaz", Güvenilirlik="Erişim denemesi", Doğrulama_durumu="Erişim engeli", Not=None)
+for _b, _t, _bas in _SPBD:
+    if _b not in _SPBK: continue
+    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=f"{M[_SPBK[_b]]['baslik']}: {_t}", Beklenen_kapsam="Uygulanmaz", Mevcut_kapsam="Girilmedi", Eksik_kayıt=_bas,
+        Öncelik="Düşük (kapsam dışı)", Sorumlu="Editör", Durum="Kapatıldı: kural gereği dışlandı (projeksiyon/tahmin/hedef/form tablosu)", Güvenilirlik=_TGV, **mk(_SPBK[_b], _t),
+        Not="Şablon kuralı: projeksiyon, tahmin, hedef ve model tabloları girilmez.")
