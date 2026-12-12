@@ -1,0 +1,31 @@
+# ===== TARIMSAL DIŞ TİCARET SPB 2021-2025 (editör yüklemesi 2026-12-12) =====
+DSV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dis_veri.json"), encoding="utf-8"))
+M["disspb"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TOB Tarımsal Dış Ticaret Sektör Politika Belgesi 2021-2025)", baslik="Tarımsal Dış Ticaret Sektör Politika Belgesi 2021-2025",
+    yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM", yil=2021, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="Belirtilmemiş (kamu yayını; lisans ibaresi aranmadı)",
+    Doğrulama_durumu="PDF metninden okundu (fasıl toplamları belgedeki TOPLAM ile yuvarlama farkı içinde tutuyor; hacim/denge/İİKO yeniden hesaplanıp tutuyor); yayın adresi doğrulanmadı"))
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2021, Başlık=M["disspb"]["baslik"], Yazar=M["disspb"]["yazar"], Yayın_yılı=2021, Dil="Türkçe", Tam_metin_URL=M["disspb"]["url"], Lisans=M["disspb"]["web"]["Kaynak_lisansı"],
+    Geri_çekilme_durumu="Uygulanmaz (kamu politika belgesi)", Güvenilirlik="Resmî kamu yayını (TOB TAGEM)",
+    Not="Girilenler: Tablo 5-8 (Türkiye). Dünya tabloları (T2-T4) ve 2021-2025 projeksiyonu (T9) girilmedi.", **mk("disspb", "Künye"))
+_GD = "Resmî kamu yayını (TOB SPB; birincil Trademap 2021)"
+_FAD = {kod: ad for kod, ad, _, _ in DSV["T6"]}
+for t, ak, sf in (("T5", "İhracat", "Tablo 5"), ("T6", "İthalat", "Tablo 6")):
+    for kod, ad, vs, art in DSV[t]:
+        ad2 = _FAD.get(kod, ad) if "??" in ad else ad
+        for y_, v in zip((2005, 2010, 2015, 2020), vs):
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"HS fasıl {kod}: {ad2.rstrip(';').rstrip('.')} [TOB Dış Ticaret SPB]", HS_kodu=kod, Partner_ülke="Dünya", Akış=ak, Değer=v,
+                Para_birimi="USD (milyon)", Güvenilirlik=_GD,
+                Not=_hd(y_) + f" Belgedeki artış: 2005/2020 %{art[0]}, 2015/2020 %{art[1]}." +
+                    (" Belgedeki 2005/2020 artışı (%7.329) 0,3 milyon $ tabanıyla tutmuyor (yaklaşık 1,0 milyon $ tabanı gerektirir); 2005 değeri belgedeki gibi girildi." if (t, kod) == ("T6", "02") else "") +
+                    (" Fasıl adı belgede '??' ile kesik; Tablo 6'daki ad kullanıldı." if "??" in ad else ""), **mk("disspb", sf))
+for y_, (ih, it, h, d, o) in DSV["T7"]:
+    for ak, v in (("İhracat", ih), ("İthalat", it)):
+        add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Tarım ürünleri toplamı (HS 01-24) [TOB Dış Ticaret SPB]", HS_kodu="01-24", Partner_ülke="Dünya", Akış=ak, Değer=v, Para_birimi="USD (milyon)",
+            Güvenilirlik=_GD, Not=_hd(y_) + f" Hacim {h}, denge {d} milyon $, ihracatın ithalatı karşılama oranı %{o:g}." +
+                (" Tablo 5/6 fasıl tablosunun TOPLAM satırı bu yıl için biraz farklı (ihracat 16.760,92); veri çekim zamanı farkı olabilir." if y_ == 2015 and ak == "İhracat" else ""), **mk("disspb", "Tablo 7"))
+_OK = {"↓": "azalma", "↑": "artış", "↔": "yatay"}
+for kod, ad, ok in DSV["T8"]:
+    metin = "; ".join(f"{p}: {'/'.join(_OK[c] for c in o if c in _OK)} ({o})" for p, o in zip(("2001-2005", "2006-2010", "2011-2015", "2016-2020"), ok))
+    bulgu("disspb", "Tablo 8", "Açıklanmış karşılaştırmalı üstünlük (RCA) eğilimi, dönemsel trend", "Türkiye, HS fasıl düzeyi, 2001-2020 (Trademap)", f"HS fasıl {kod:02d} {ad}: {metin}", "eğilim yönü",
+          yil="2001-2020", ur=f"HS fasıl {kod:02d}", not_="DİKKAT: 2001-2020 değeri, 2026 değil. Belge RCA değerlerinin kendisini vermiyor, yalnız eğilim okları.")
+bulgu("disspb", "s.31 metin", "RCA (Balassa)", "Türkiye, 24 fasıl, 2016-2020", "Rekabet gücü yüksek 13 fasıl: 03, 04, 05, 07, 08, 11, 14, 15, 18, 19, 20, 21, 24; sınırda/düşük: 01, 02, 06, 09, 10, 12, 13, 16, 17, 22, 23. 2016-2020'de 17 fasılda artış, 6 fasılda azalış, 1 fasılda yatay seyir.",
+      "fasıl sayısı", yil="2016-2020", ur="Tarım (toplam)", not_="DİKKAT: 2016-2020 değeri, 2026 değil. Metinde 13 fasıl sayılıyor ama düşük grup 11 fasıl (toplam 24).")

@@ -1,0 +1,51 @@
+
+# --- TÜİK veri akışı TR_DF_TARIMSAL_ISLETME_ISGUCU_ORTALAMA_UCRET_V2 (1.0), editör CSV yüklemesi (4 dosya, değerler birebir aynı) ---
+M["tuikucret"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TÜİK veri akışı TR_DF_TARIMSAL_ISLETME_ISGUCU_ORTALAMA_UCRET_V2, sürüm 1.0, CSV)",
+    baslik="Tarım işçilerinin ortalama günlük ve aylık ücretleri (Tarımsal İşletme İşgücü Ücret Yapısı)", yazar="TÜİK", yil=2026,
+    web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi, CSV)", Kaynak_lisansı="TÜİK yeniden kullanım (kaynak gösterilerek); CSV'de gizlilik durumu 'Yayıma serbest'",
+             Doğrulama_durumu="CSV'de birebir okundu; TÜİK portalında yeniden açılmadı"))
+
+UC = [
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2020, '105,68272593387002'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2021, '127,442808871657'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2022, '238,49137899860705'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2023, '511,830717961001'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2024, '942,9673189377511'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Toplam', 2025, '1299,10874610639'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2020, '115,30381837898'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2021, '138,23082615908203'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2022, '252,69008204370704'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2023, '544,994163479924'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2024, '1007,19148630379'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Erkek', 2025, '1416,29979547998'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2020, '96,51734399865991'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2021, '117,247751273769'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2022, '224,660186889305'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2023, '478,52220669298293'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2024, '889,763839841254'),
+    ('Mevsimlik İşçilere Ödenen Günlük Ortalama Ücret (TL)', 'Kadın', 2025, '1193,15338365102'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2020, '2894,02371330397'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2021, '3456,99103762352'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2022, '6546,54756955674'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2023, '13435,052740688'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2024, '26259,0490278928'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Toplam', 2025, '37304,733429791806'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2020, '2989,38112755613'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2021, '3562,9416362504603'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2022, '6729,021438702091'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2023, '14266,1985281882'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2024, '27787,749882087603'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Erkek', 2025, '39843,0819325029'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2020, '2348,65767973856'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2021, '2863,38702147526'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2022, '5393,46801346801'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2023, '10145,8374965383'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2024, '19328,0161957517'),
+    ('Sürekli İşçilere Ödenen Aylık Ortalama Ücret (TL)', 'Kadın', 2025, '23597,6515151515'),
+]
+for g_, c_, y_, v_ in UC:
+    gunluk = g_.startswith("Mevsimlik")
+    add("Girdi fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Girdi=("İşçilik: mevsimlik tarım işçisi günlük ortalama ücreti" if gunluk else "İşçilik: sürekli tarım işçisi aylık ortalama ücreti") + f", {c_.lower()}",
+        Fiyat=float(v_.replace(",", ".")), Para_birimi="TL", Birim="TL/gün" if gunluk else "TL/ay", Fiyat_tarihi=f"{y_} (yıllık)", Güvenilirlik="Resmî istatistik (TÜİK)",
+        Not=(f"DİKKAT: {y_} değeri, 2026 değil. " if y_ != 2026 else "") + f"TÜİK gösterge adı: '{g_}', cinsiyet: {c_}. CSV'deki tam değer '{v_}' (yuvarlanmadı). Gözlem durumu boş, 'Yayıma serbest'.",
+        **mk("tuikucret", "CSV satırı: " + g_ + " / " + c_ + " / " + str(y_)))
