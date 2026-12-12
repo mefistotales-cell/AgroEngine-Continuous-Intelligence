@@ -8,6 +8,9 @@ Bu klasör, editörün yüklediği kaynak belgelerden (TOB/TEPGE SPB raporları,
 - `*_veri_yap.py`, `*_ayikla.py`: Kaynak belgelerden tabloları ayıklar ve yan JSON dosyalarını yazar.
 - `*_blok.txt`, `*_blok_yaz.py`: Ayıklanan değerleri hazine satırına çeviren bloklardır.
 - `dunya_doldur.py` ve `dunya_belge.py`: Dünya şablonunu FAOSTAT toplu dosyalarından (QCL, PP, TCL, RFN, QV, FS, ASTI) ve belge tablolarından doldurur.
+- `dunya_denge.py`: FAOSTAT FBS, SUA ve gıda dışı bilanço (CB) verilerini tüm ülkeler için ayrı bir gıda dengesi dosyasına yazar.
+- `DUNYA_SABLONU_DURUM.md`: Dünya şablonunda hangi veri seti ve belgenin girildiğini, hangisinin neden girilmediğini gösterir.
+- `BILGI_HAZINESI_EKSIK_TALIMATI.md`: Bilgi hazinesi eksiklerini kapatma talimatı.
 - `*.json`: 1,1 MB'tan küçük ayıklanmış ara veriler.
 
 ## Bilerek dışarıda bırakılanlar
