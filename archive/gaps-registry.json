@@ -7049,6 +7049,148 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "cad8e7c0a66708a7",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Estudo da Embrapa mostra como reduzir os impactos da cigarrinha-do-milho — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s10340-022-01500-9",
+        "https://doi.org/10.23900/artefactum.v25i1.2546",
+        "https://doi.org/10.55905/oelv22n7-033",
+        "https://www.canalrural.com.br/agricultura/milho/estudo-da-embrapa-mostra-como-reduzir-os-impactos-da-cigarrinha-do-milho/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/agricultura/milho/estudo-da-embrapa-mostra-como-reduzir-os-impactos-da-cigarrinha-do-milho/",
+      "development_title": "Estudo da Embrapa mostra como reduzir os impactos da cigarrinha-do-milho",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-12",
+      "world_titles": [
+        "Estudo da Embrapa mostra como reduzir os impactos da cigarrinha-do-milho"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/misir",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Araştırma Enstitüsü Müdürlüğü",
+          "turkish_domain": true,
+          "last_seen": "20261212T131924Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/tarbitderg/article/280251",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Kamu Mısır Araştırmaları - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261212T131924Z"
+        },
+        {
+          "url": "https://tarsustb.tobb.org.tr/Portals/58/dokuman/2024%20MISIR%20RAPORU.pdf?v1723189476900",
+          "domain": "tarsustb.tobb.org.tr",
+          "title": "PDF MISIR RAPORU - tarsustb.tobb.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261212T131924Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.23900/artefactum.v25i1.2546",
+          "url": "https://doi.org/10.23900/artefactum.v25i1.2546",
+          "title": "CORN LEAFHOPPER (Dalbulus maidis): PHYTOSANITARY IMPORTANCE, EPIDEMIOLOGY, AND MANAGEMENT",
+          "year": 2026,
+          "venue": "Artefactum - revista de estudos interdisciplinares",
+          "authors": [
+            "Silva, Alieze Nascimento da",
+            "Possebon, Sandro Borba",
+            "Soares, Eveline Ferreira",
+            "Veiga, Jayne Deboni da",
+            "Kramer, Bruno Ferreira",
+            "Wagner, Thomas Henrique",
+            "Andrade, Jocimara da Rosa",
+            "Floriano, Rafael de Freitas"
+          ],
+          "cited_by": 2,
+          "term_overlap": 2,
+          "open_access": "https://artefactumjournal.com/index.php/artefactum/article/download/2546/1362",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131624167"
+        },
+        {
+          "doi": "10.1007/s10340-022-01500-9",
+          "url": "https://doi.org/10.1007/s10340-022-01500-9",
+          "title": "Bottom-up effect of nitrogen fertilization on the density of the corn leafhopper and its impact on both disease incidence and natural parasitism",
+          "year": 2022,
+          "venue": "Journal of Pest Science",
+          "authors": [
+            "Virla, Eduardo G.",
+            "Albarracín, Erica B. Luft",
+            "Díaz, Cecilia",
+            "Van Nieuwenhove, Guido A.",
+            "Fernández, Franco D.",
+            "Aráoz, María V. Coll",
+            "Melchert, Nicolás A.",
+            "Conci, Luis R.",
+            "Pecci, María P. Giménez"
+          ],
+          "cited_by": 22,
+          "term_overlap": 3,
+          "open_access": "https://www.researchsquare.com/article/rs-840055/latest.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4229008892"
+        },
+        {
+          "doi": "10.55905/oelv22n7-033",
+          "url": "https://doi.org/10.55905/oelv22n7-033",
+          "title": "Susceptibility of corn hybrids to corn stunt complex transmitted by the corn leafhopper, Dalbulus maidis (DeLong & Wolcott, 1923) in Brazil",
+          "year": 2024,
+          "venue": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+          "authors": [
+            "Luz, Giulian Rafael da",
+            "Cargnelutti Filho, Alberto",
+            "Pozebon, Henrique",
+            "Wojahn, Bruna",
+            "Parisi, Pedro Bolzan",
+            "Brum, André Luis Soares de Souza",
+            "Pimenta Neto, Jose Antonio de Barros",
+            "Silva, Emanoel Rolim Farias da",
+            "Loro, Murilo Vieira",
+            "Arnemann, Jonas André"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://ojs.observatoriolatinoamericano.com/ojs/index.php/olel/article/download/5584/3569",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4400247834"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "cc3bd899f93d3238",
       "agrovoc": [
         "c_806"
@@ -11379,7 +11521,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 98,
+    "practice_absent": 99,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
