@@ -31,9 +31,9 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, open_data_records: 15 / 3773 (%0.4), çelişkili anahtar 15
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | yield → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | production → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | exports → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | production → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | yield → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | domestic consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | feed dom. consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | imports → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 1, teknoloji 0; nedenler {'research': {'atıf': 1}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19335
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
