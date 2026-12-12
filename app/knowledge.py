@@ -251,6 +251,44 @@ def from_feed(path=FEED_FILE):
     return out
 
 
+FIELD_TRIAL_FILE = Path(__file__).resolve().parents[1] / "datasets" / "agtech" / "saha_denemeleri.csv"
+
+
+def from_field_trials(path=FIELD_TRIAL_FILE):
+    """Türkiye saha denemeleri (datasets/agtech/saha_denemeleri.csv; hakemli makaleye karşı satır satır denetlendi): kaynakta
+    yazan en az bir sonucu olan her deneme ortak hazinede bir 'research' kaydıdır (aday; doğrulanmış sayılmaz). Kontrol ve
+    deneme sonucu, birim ve denetim notu aynen taşınır; makalede bulunamadığı için silinen değer boş kalır, yeniden yazılmaz.
+    Sonucu kalmayan deneme kayıt üretmez. Değişmeyen satır yeni sürüm üretmez; dosya okunamazsa bilgi adımı durmaz."""
+    import csv
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error) as e:
+        print(f"::warning::Saha denemeleri okunamadı: {type(e).__name__}")
+        return []
+    out = []
+    for r in rows:
+        try:
+            kontrol, deneme = r["kontrol_sonucu"].strip(), r["deneme_sonucu"].strip()
+            if not (kontrol or deneme) or not r["kaynak_url"].strip():
+                continue
+            parca = [f'kontrol ({r["kontrol_grubu"]}) {kontrol}' if kontrol else f'kontrol ({r["kontrol_grubu"]}) kaynakta yok',
+                     f'deneme ({r["deneme_grubu"]}) {deneme}' if deneme else f'deneme ({r["deneme_grubu"]}) kaynakta yok']
+            finding = f'{r["olcut"]} ({r["birim"]}): ' + "; ".join(parca) + (f'. {r["belirsizlik"]}' if r.get("belirsizlik") else "")
+            location = ", ".join(x for x in (r.get("ilce"), r["il"], "Türkiye") if x)
+            payload = {"title": f'Saha denemesi {r["deneme_id"]}: {r["urun"]}, {r["deneme_grubu"]} / {r["kontrol_grubu"]}',
+                       "subjects": ["teknoloji", "saha denemesi"], "finding": finding, "location": location,
+                       "design": r["orneklem"], "year": r["yil"], "crop": r["urun"], "technology_id": r.get("teknoloji_id") or None,
+                       "metric": r["olcut"], "unit": r["birim"], "control": kontrol or None, "treatment": deneme or None,
+                       "area_da": r.get("alan_da") or None, "license": r.get("lisans") or None,
+                       "verification": r.get("dogrulama") or None, "audit_note": r.get("agroengine_denetimi") or None,
+                       "record_id": r["deneme_id"]}
+            out.append(entry("research", f'saha-denemesi:{r["deneme_id"]}', payload, [r["kaynak_url"].strip()], origin="curated"))
+        except (KeyError, ValueError, TypeError):
+            continue  # tek bozuk satır ötekileri durdurmaz
+    return out
+
+
 MARKET_FILE = Path(__file__).resolve().parents[1] / "datasets" / "pazar" / "borsa_fiyatlari.csv"
 TRADE_STATUS = {"islem_var", "islem_yok", "liste_fiyati"}
 
@@ -601,7 +639,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
-        + from_agtech() + from_feed() + from_gap_research() + from_market()
+        + from_agtech() + from_feed() + from_field_trials() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
     if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)
