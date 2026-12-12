@@ -1638,7 +1638,31 @@
           "openalex": "https://openalex.org/W3198504201"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.agro.basf.com.tr/tr/Ilaclama-Programlari/M%C4%B1s%C4%B1r.html",
+          "domain": "agro.basf.com.tr",
+          "title": "Mısır İlaçlama Programı _ BASF Türk",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        },
+        {
+          "url": "https://www.cropscience.bayer.com.tr/turkiye/tarim-haberleri/misir-gubreleme.html",
+          "domain": "cropscience.bayer.com.tr",
+          "title": "Mısır Gübreleme - Bayer Crop Science Türkiye",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        },
+        {
+          "url": "https://www.gubre.biz.tr/organik-gubre/misir-ilaclama-ve-gubreleme",
+          "domain": "gubre.biz.tr",
+          "title": "Mısır ilaçlama ve gübreleme - Gübre",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6500564cb7308b64",
@@ -11257,7 +11281,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-12",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.dsymb.org.tr/",
+          "domain": "dsymb.org.tr",
+          "title": "TDSYMB",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijaws/article/1052823",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        },
+        {
+          "url": "https://tuketbir.org.tr/duyurular/2026-yili-besilik-sigir-ithalati-hak-edis-listeleri-yayinlandi/82",
+          "domain": "tuketbir.org.tr",
+          "title": "2026 Yılı Besilik Sığır İthalatı Hak Ediş Listeleri Yayınlandı",
+          "turkish_domain": true,
+          "last_seen": "20261211T212045Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "dfa7098f7a27a149",
