@@ -12,6 +12,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 import zipfile
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 API = "https://fenixservices.fao.org/faostat/api/v1/en/data/QCL"
@@ -45,6 +46,15 @@ PP_CITATION = "FAO. {year}. FAOSTAT: Agricultural producer prices. Accessed on {
 METHOD = "FAOSTAT QCL verim (üretim / hasat alanı veya hayvan başına); değer FAOSTAT biriminde, dönüştürülmedi"
 
 
+def _valid_value(value):
+    """Reject missing, nonnumeric, nonfinite and negative measurements; keep zero."""
+    try:
+        number = Decimal(str(value))
+        return number.is_finite() and number >= 0
+    except (InvalidOperation, ValueError, TypeError):
+        return False
+
+
 def url(years):
     items = list(ITEMS) + [i for i in PRODUCTION_ITEMS if i not in ITEMS]
     query = {"area": ",".join(map(str, AREAS)), "item": ",".join(map(str, items)),
@@ -67,7 +77,7 @@ def parse(payload, years):
             continue
         if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
             continue
-        if value in (None, "") or not unit or "yield" not in str(row.get("Element", "")).lower():
+        if not _valid_value(value) or not unit or "yield" not in str(row.get("Element", "")).lower():
             continue
         metric, subject = ITEMS[item]
         out.append({
@@ -97,7 +107,7 @@ def parse_prices(payload, years, accessed):
         element, unit, value, year = str(row.get("Element") or ""), str(row.get("Unit") or "").strip(), row.get("Value"), str(row.get("Year"))
         if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
             continue
-        if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or value in (None, "") or not unit:
+        if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or not _valid_value(value) or not unit:
             continue
         out.append({"metric": "producer_price", "label": "fiyat", "kind": "fiyat", "subject": ITEMS[item][1], "region": AREAS[area],
                     "period": year, "unit": unit, "value": str(value), "method": PP_METHOD,
@@ -123,7 +133,7 @@ def parse_production(payload, years):
             continue
         year, value, unit = str(row.get("Year")), row.get("Value"), str(row.get("Unit") or "").strip()
         if (area != TURKEY or item not in PRODUCTION_ITEMS or year not in {str(y) for y in years}
-                or str(row.get("Element", "")).lower() != "production" or value in (None, "") or unit not in ("t", "tonnes")):
+                or str(row.get("Element", "")).lower() != "production" or not _valid_value(value) or unit not in ("t", "tonnes")):
             continue
         out.append({"metric": "crop_production", "subject": PRODUCTION_ITEMS[item], "region": "Türkiye", "period": year, "unit": "t",
                     "method": PRODUCTION_METHOD, "value": str(value),
