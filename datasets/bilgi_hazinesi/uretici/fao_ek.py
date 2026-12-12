@@ -43,8 +43,12 @@ def oku(klasor, kod):
 
 
 def sayi(v):
-    v = float(v)
-    return int(v) if v.is_integer() else v
+    """Sayıysa sayı; '<100' gibi kaynakta metin yazılan değer aynen metin kalır (dönüştürülmez)."""
+    try:
+        f = float(v)
+    except ValueError:
+        return v.strip()
+    return int(f) if f.is_integer() else f
 
 
 def oran_mi(el, unit):

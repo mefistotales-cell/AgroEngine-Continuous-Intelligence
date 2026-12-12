@@ -72,3 +72,33 @@ Dizin dosyası `faostat_datasets_E_2026-12-12.json` (69 veri seti). İndirilen 2
 - EMN ve öteki emisyon alt setleri: FAO tahmini.
 
 **Türkiye hazinesi:** 207.410 satır eklendi, 200.366'sı TM ticaret satırı. `turkiye_hazine_doldur.py` artık her "(ek)" sayfasını kendiliğinden yazıyor. Tutarlılık denetiminde mükerrer 0, çelişki kararı 91/91.
+
+## FAOSTAT ek, 2. tur (editör release'i `veri-faostat-ek`)
+
+Kaynak: editörün yüklediği `FAOSTAT_A-S_E.zip` ve `FAOSTAT_T-Z_E.zip` paketleri. SHA-256 değerleri GitHub'daki release ile eşleşti. Ayıklayıcı `fao_ek2.py`, yazıcı `fao_ek2_yaz.py`, Türkiye bloğu `faoek2_blok.txt`.
+
+**Dünya ek dosyası:** `AgroEngine_Dunya_FAOSTAT_ek2_kaynakli.xlsx`, yaklaşık 181 MB, yaklaşık 3 milyon satır. Boyutu yüzünden depoya konmadı.
+
+| Veri seti | Hedef sayfa | Satır | Bayrak kuralı |
+|---|---|---|---|
+| RFM gübre ticaret matrisi | Ticaret | 9.916 | Yalnız Türkiye raportör satırları |
+| ET sıcaklık değişimi | İklim değişimi (ek) | 75.971 | A/X/E |
+| OER kırsal/kentsel istihdam | Nüfus ve istihdam (ek) | 50.868 | Model kaynakları girilmedi |
+| SDGB SKA göstergeleri | SDG göstergeleri (ek) | 142.793 | A/X/E. "<100" gibi değerler metin olarak aynen yazıldı. |
+| CAHD sağlıklı beslenme maliyeti, SUAFD arz-kullanım | Beslenme ve diyet (ek) | 7.026 / 547.388 | A/X |
+| BE biyoenerji, EP pestisit göstergeleri | Çevre göstergeleri (ek) | 22.519 / 2.898 | A/X, oranlarda E |
+| EL arazi göstergeleri | Arazi kullanımı (ek) | 17.800 | A/X, oranlarda E |
+| ESS toprak besin göstergeleri | Toprak besin bilançosu (ek) | 12.125 | FAO bilançosu, E kabul |
+| SXS cinsiyete göre göstergeler | Cinsiyet göstergeleri (ek) | 106.484 | A/X |
+| CISP tarıma kamu harcaması payı, GFDI | Makro ve yatırım (ek) | 16.029 / 18.660 | A/X, oranlarda E |
+| FO ormancılık üretim/ticaret, FOP orman ürünleri fiyatı | Ormancılık (ek) | 378.027 / 17.489 | FO A/X; FOP yalnız A |
+| TI ticaret endeksleri | Ticaret göstergesi (ek) | 1.606.992 | Endeks, A/X/E |
+
+**Girilmeyenler:**
+- EI ve EW: model ürünleri.
+- HCES, FDIQ, MDD-W, RLIS: ülke kodu sütunu yok.
+- Bayrak nedeniyle atlananlar: FO'da E bayraklı 169.506 ve I bayraklı 36.426 satır, SXS'de E bayraklı 11.669 satır ve diğerleri.
+
+**Türkiye hazinesi:** 28.276 satır eklendi. Ticaret 270.595 satıra çıktı. Tutarlılık denetiminde mükerrer 0, çelişki kararı 91/91.
+
+`fao_ek.py` düzeltmesi: `sayi()` sayıya çevrilemeyen değeri ("<100" gibi) artık hata vermeden olduğu gibi metin olarak döndürüyor.
