@@ -21,28 +21,30 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
+      "Source intake and category validation",
       "Server sync",
       "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-12T14:56:02Z",
-        "age_h": 2.8,
+        "age_h": 5.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-12T14:44:35Z",
+        "last": "2026-12-12T17:45:14Z",
         "age_h": 3.0,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-12T14:57:00Z",
-        "age_h": 2.8,
+        "last": "2026-12-12T17:43:38Z",
+        "age_h": 3.0,
         "limit_h": 2
       }
     },
-    "checked_at": "20261212T174305Z",
+    "checked_at": "20261212T204305Z",
     "kicked": [
+      "Source intake and category validation",
       "Server sync",
       "Health check"
     ]
@@ -63,5 +65,5 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261212T174340Z"
+  "synced_at": "20261212T204344Z"
 }
