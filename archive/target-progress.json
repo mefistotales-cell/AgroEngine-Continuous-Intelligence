@@ -155,7 +155,7 @@
     "feasibility_studies": 1,
     "active_sources": 123,
     "cycle_success_rate": 97.6,
-    "_cycles": 41,
+    "_cycles": 42,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -168,6 +168,30 @@
       "mükerrer": 54,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -284,30 +308,6 @@
             "wheat",
             "2026/27",
             "imports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
           ],
           "değerler": [],
           "satır": 2
