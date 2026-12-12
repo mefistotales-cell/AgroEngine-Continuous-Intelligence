@@ -29,3 +29,11 @@
 | Tab ve yem SPB ülke tabloları | Girildi. Tablolar ITC verisine dayanır. |
 | Özden 2016, Güler & Börüban 2019, Merdan 2024 | Girilmedi. Bu belgelerde ülke bazında değer yok; yalnız gelir grubu ortalaması, model katsayısı veya dünya toplamı var. |
 | SPB'lerdeki FAO kaynaklı dünya tabloları | Girilmedi. Aynı değerler doğrudan FAOSTAT'tan girildi. |
+
+## Gıda dengesi çıktısı (12 Aralık 2026 çalıştırması)
+
+- **Girilen satırlar:** FBS 719.498, SUA 1.454.749, CB 38.486.
+- **Sayfalara dağılım:** Üretim verim 1.297.510 satır (iki sayfaya bölündü), Ticaret 915.223 satır.
+- **Atlanan I bayraklı değerler (modelle doldurulmuş):** FBS 657.757, SUA 218.002, CB 2.974.
+- **Türkiye satırları:** Şablonda Türkiye olmadığı için yazılmadı (SUA 10.365, FBS 4.191, CB 379). Türkiye'nin bu verileri Türkiye hazinesinde.
+- **Çıktı:** Yaklaşık 144 MB olduğu için depoya konmadı. Dünya ana çıktısı (147 MB) da aynı nedenle depoda yok.
