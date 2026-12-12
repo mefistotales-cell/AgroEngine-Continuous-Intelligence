@@ -26,21 +26,21 @@
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-11T21:11:39Z",
-        "age_h": 0.5,
+        "age_h": 3.5,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-11T18:44:48Z",
+        "last": "2026-12-11T21:45:18Z",
         "age_h": 3.0,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-11T21:12:39Z",
-        "age_h": 0.5,
+        "last": "2026-12-11T23:42:02Z",
+        "age_h": 1.0,
         "limit_h": 2
       }
     },
-    "checked_at": "20261211T214305Z",
+    "checked_at": "20261212T004225Z",
     "kicked": [
       "Server sync"
     ]
@@ -61,5 +61,5 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261211T214339Z"
+  "synced_at": "20261212T004256Z"
 }

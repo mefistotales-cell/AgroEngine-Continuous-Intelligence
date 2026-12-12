@@ -1,4 +1,4 @@
-# Hedef ilerlemesi — 2026-12-11
+# Hedef ilerlemesi — 2026-12-12
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
@@ -40,20 +40,20 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
-| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 39 | yolunda |
+| A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 48 | yolunda |
 | A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 92.1 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
-| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 1111 | geride |
-| Aktif veri kaynağı (son 7 günde okunan alan adı) | 123 | 150 (2027-01-07) | 19 | yolunda |
-| Bilimsel yayın kaydı (künye) | 195 | 1000 (2027-03-07) | 44 | yolunda |
-| Tarımsal teknoloji ve uygulama kaydı | 20 | 250 (2027-03-07) | 11 | yolunda |
-| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 22 | yolunda |
-| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 109 | 100 (2027-03-07) | 4 | yolunda |
+| Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 1389 | geride |
+| Aktif veri kaynağı (son 7 günde okunan alan adı) | 123 | 150 (2027-01-07) | 24 | yolunda |
+| Bilimsel yayın kaydı (künye) | 195 | 1000 (2027-03-07) | 56 | yolunda |
+| Tarımsal teknoloji ve uygulama kaydı | 20 | 250 (2027-03-07) | 14 | yolunda |
+| Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19335 | 500 (2027-03-07) | 28 | yolunda |
+| Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 109 | 100 (2027-03-07) | 6 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 1 | yolunda |
-| Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | yolunda |
-| Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 1 | yolunda |
+| Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | geride |
+| Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 2 | yolunda |
 | Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 97.5 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
@@ -67,5 +67,5 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 
 **Onay hızı (700 hedefi, 2027-01-07):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, 700 tanımı, tekil): 15
 - ayrı satırlar (tüm zamanlar, ana sayıya eklenmez): örneklem denetimi: bilgi kaydı 'doğru' (künye doğruluğu; sayılmaz) 14, #170 editör kararları (A1 incelemesi; sayılmaz) 15
-- bugün editör onaylı: 15; kalan: 685; kalan gün: 27; gereken haftalık hız: 177.6; ölçülen haftalık hız: —
-- veri yalnız 6 günü kapsıyor (ilk kayıt 2026-12-06); haftalık hız ölçülmedi; son 7 gün sayısı 15, gereken 177.6
+- bugün editör onaylı: 15; kalan: 685; kalan gün: 26; gereken haftalık hız: 184.4; ölçülen haftalık hız: 15
+- ERKEN UYARI: ölçülen haftalık hız 15 < gereken 184.4; 700 hedefi bu hızla tutmaz
