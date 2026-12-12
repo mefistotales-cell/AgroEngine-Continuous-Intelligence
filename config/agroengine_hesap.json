@@ -207,6 +207,16 @@
    "province": "Kırklareli",
    "crop": "çerezlik kabak",
    "crop_key": "cerezlik_kabak"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday",
+   "url": "https://doi.org/10.37908/mkutbd.1321727",
+   "title": "Buğday üretiminde girdi kullanım düzeyinin ve son yıllarda girdi kullanımında meydana gelen değişikliklerin belirlenmesi: Hatay ili örneği",
+   "publisher": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi 28(3):606-615 (Çelik, Sarıoğlu); CC BY-NC 4.0",
+   "published": "2023",
+   "province": "Hatay",
+   "crop": "buğday",
+   "crop_key": "wheat"
   }
  ],
  "quantities": [
@@ -1366,6 +1376,84 @@
    "quote": "Seed kg 11.65 12.50 145.63 1.45",
    "note": "deneme tarlası (Kavaklı); ürün AgroEngine kataloğunda yok",
    "key": "tohum:çerezlik_kabak"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:01",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "tohum",
+   "item": "tohum",
+   "value": 28.97,
+   "value_text": "28.97",
+   "unit": "kg/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Tohum (kg da-1) 104 20.00 38.00 3 013.00 28.97 3.31",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 8, N=104 ortalama. Özet ve sonuç bölümü 28.87 yazıyor; çizelge ve metindeki 28.97 alındı. Ekmeklik/makarnalık ayrımı yok.",
+   "key": "tohum:buğday"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:02",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "gübre",
+   "item": "toplam gübre (ticari, saf besin değil)",
+   "value": 72.34,
+   "value_text": "72.34",
+   "unit": "kg/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Toplam Gübre (kg da-1) 104 00.00 125.00 7 523.00 72.34 20.52",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 8, N=104 ortalama. Tür kırılımı (yalnız kullanan işletmelerin ortalaması): 18-46 22.89 (N=65), 20-20 29.89 (N=19), 15-15-15 27.33 (N=15), şeker gübresi 33.33 (N=3), üre 43.49 (N=98), 26 nitrat 27.22 (N=18) kg/da; yaprak gübresi 223.10 cc/da (N=50). Kırılım çift sayım olmasın diye ayrı miktar yazılmadı. Sonuç bölümü aynı değeri 'azotlu gübre' diye anıyor; çizelgede 'Toplam Gübre'.",
+   "key": "gübre:ticari_belirsiz"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:03",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "ilaç",
+   "item": "toplam zirai ilaç (herbisit, insektisit, fungusit)",
+   "value": 345.55,
+   "value_text": "345.55",
+   "unit": "cc/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Toplam zirai ilaç (cc da-1) 104 0.00 740.00 35 937.00 345.55 125.56",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 8, N=104 ortalama. Kırılım (kullananların ortalaması): herbisit 148.32 (N=100), insektisit 63.38 (N=71), fungusit 171.19 (N=97) cc/da. Birim cc (ml); litreye çevrilmedi.",
+   "key": "ilaç:cc"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:04",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "mazot",
+   "item": "mazot (toprak işleme, gübreleme, ilaçlama, hasat; biçerdöver dahil)",
+   "value": 14.94,
+   "value_text": "14.94",
+   "unit": "lt/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Mazot miktarı (biçerdöverli) lt da-1 104 4.16 32.00 14.94",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 9, N=104 ortalama. Biçerdöver hariç 12.82 lt/da. Sulama mazotu ayrı (sulama bileşeninde). Makine gücü 1.34 sa/da (biçerdöverli) yedi bileşende yer almadığı için yazılmadı.",
+   "key": "mazot:lt"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:05",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "sulama",
+   "item": "sulama elektriği",
+   "value": 51.54,
+   "value_text": "51.54",
+   "unit": "kw/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Elektrik tüketimi (sulama) KW da-1 28 7.00 133.00 51.54",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 9; YALNIZ elektrikle sulayan 28 işletmenin ortalaması (104'ün tamamı değil). Birim makalede 'KW'; kWh olduğu varsayılmadı. Ortalama sulama sayısı 0.90 (N=97).",
+   "key": "sulama:elektrik_kw"
+  },
+  {
+   "id": "celik-sarioglu-2023-hatay-bugday:06",
+   "source": "celik-sarioglu-2023-hatay-bugday",
+   "component": "sulama",
+   "item": "sulama mazotu",
+   "value": 3.21,
+   "value_text": "3.21",
+   "unit": "lt/da",
+   "period": "belirtilmedi (anket; ÇKS 2021 çerçevesi, etik onay 07.06.2022)",
+   "quote": "Mazot miktarı (sulama) lt da-1 39 0.60 10.00 3.21",
+   "note": "Hatay 7 ilçe, 104 işletme yüz yüze anket; Çizelge 9; YALNIZ mazotla sulayan 39 işletmenin ortalaması. Elektrik satırıyla toplanması işletme ortalamasını abartır (iki ayrı alt örneklem); sınırlama PR'da yazılı.",
+   "key": "sulama:mazot_lt"
   }
  ],
  "prices": [],
@@ -1374,6 +1462,7 @@
   "Kaynaklı girdi fiyatı yok: gübre, mazot, ilaç, tohum, işçilik ve sulama (su/elektrik) için dönem ve bölge belirtilmiş, açık bir fiyat kaynağı bu çalışmada bulunmadı (resmî tarım girdi fiyat bültenleri/TÜİK girdi fiyat endeksi ayrı bir kaynak çalışması gerektirir).",
   "Kaynaklı kira bedeli kullanım miktarı olarak 1 dekar tanımlıdır; Çukurova için kira değerleri ara kaynak dosyasında (pamuk, Adana/Hatay) 'tarla kirası' kalemi olarak duruyor, ancak onlar maliyet kalemidir, girdi fiyatı değil; hesaba karıştırılmadı.",
   "Mazot, ilaç (miktar) ve işçilik/sulama miktarları Adana için eksik veya yalnız sayı (defa); Hatay'da mazot sulama mazotuyla karışık.",
-  "10 Aralık 2026 kullanım miktarı turu: 12 açık erişim çalışmadan 77 kaynaklı miktar (yerfıstığı, portakal, mandarin, pamuk, mısır, zeytin, biber, patates, çeltik, buğday, soya, çerezlik kabak). Örneklem ve dönem her miktarın notunda. Saf besin olduğu yazmayan azot/fosfor/potasyum 'belirsiz' anahtarla kayıtlı, fiyatla eşleşmez; 'yakıt' ya da 'yakıt + yağ' mazot fiyatıyla eşleştirilmez. Çerezlik kabak AgroEngine kataloğunda yok (crop_key 'cerezlik_kabak', editör kararı). Kaynak bulunamayan: avokado, muz, arpa, karpuz (ijabe.org erişimi yok), üzüm (bulunan çalışma yalnız TL maliyet veriyor), nar (Springer, ücretli), patlıcan. Hayvancılık ürünlerinde (sığır, süt, keçi, koyun, kanatlı, bal) bu yedi bileşen uygulanmaz."
+  "10 Aralık 2026 kullanım miktarı turu: 12 açık erişim çalışmadan 77 kaynaklı miktar (yerfıstığı, portakal, mandarin, pamuk, mısır, zeytin, biber, patates, çeltik, buğday, soya, çerezlik kabak). Örneklem ve dönem her miktarın notunda. Saf besin olduğu yazmayan azot/fosfor/potasyum 'belirsiz' anahtarla kayıtlı, fiyatla eşleşmez; 'yakıt' ya da 'yakıt + yağ' mazot fiyatıyla eşleştirilmez. Çerezlik kabak AgroEngine kataloğunda yok (crop_key 'cerezlik_kabak', editör kararı). Kaynak bulunamayan: avokado, muz, arpa, karpuz (ijabe.org erişimi yok), üzüm (bulunan çalışma yalnız TL maliyet veriyor), nar (Springer, ücretli), patlıcan. Hayvancılık ürünlerinde (sığır, süt, keçi, koyun, kanatlı, bal) bu yedi bileşen uygulanmaz.",
+  "Hatay buğday (Çelik ve Sarıoğlu 2023): işçilik makalede işletme başına 2.45 yevmiyeli işçi ve 7.9 çalışılan gün olarak veriliyor; dekar başına değildir, dönüştürülmedi. Makine gücü 1.34 sa/da yedi bileşen dışında."
  ]
 }
