@@ -441,6 +441,13 @@ hdr(ws, KR_H)
 _r = sorted(ROWS["Tarımsal kredi (ek)"], key=lambda r: (r[0], str(r[2]), str(r[3]), str(r[4])))
 for r in _r: ws.append(r)
 ozet.append(("Tarımsal kredi (ek)", len(_r), len({r[1] for r in _r} - {"Türkiye geneli"})))
+for _t, _h in list(H.items()):
+    if _t.endswith("(ek)") and _t not in ("Hayvan varlığı (ek)", "Tarım GSYH (ek)", "Tarımsal kredi (ek)") and ROWS.get(_t):
+        ws = wb.create_sheet(_t[:31])
+        hdr(ws, _h)
+        _r = sorted(ROWS[_t], key=lambda r: (r[0], str(r[3]), str(r[4]), str(r[5])))
+        for r in _r: ws.append(r)
+        ozet.append((_t, len(_r), 0))
 ac = wb.create_sheet("AgroEngine açıklama")
 hdr(ac, ["Sayfa", "Kaynaklı satır", "Verisi olan il", "Açıklama"])
 NEDEN = {
