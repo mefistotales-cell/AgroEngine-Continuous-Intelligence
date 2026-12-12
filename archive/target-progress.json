@@ -1,7 +1,7 @@
 {
   "day": "2026-12-12",
   "status_counts": {
-    "aday": 12367,
+    "aday": 12372,
     "künye": 171,
     "doğrulandı": 68,
     "editör onaylı": 15
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 528
+      "aday": 533
     }
   },
   "metrics": {
@@ -155,7 +155,7 @@
     "feasibility_studies": 1,
     "active_sources": 123,
     "cycle_success_rate": 97.7,
-    "_cycles": 43,
+    "_cycles": 44,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -168,6 +168,30 @@
       "mükerrer": 54,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "barley",
+            "2026/27",
+            "yield"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "production"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -236,30 +260,6 @@
             "wheat",
             "2026/27",
             "imports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
           ],
           "değerler": [],
           "satır": 2

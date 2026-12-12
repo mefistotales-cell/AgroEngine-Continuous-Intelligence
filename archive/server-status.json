@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261212T093455Z",
+  "exported_at": "20261212T133417Z",
   "code_version": "38418895af6fe052d5a098f1eb31ee7b2b65d306",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3022,
+    "mem_available_mb": 3061,
     "disk_free_gb": 70.2,
-    "load1": 0.14
+    "load1": 0.11
   },
   "latest_run": {
-    "ts": "20261212T091924Z",
+    "ts": "20261212T131924Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1126
+    "news_items": 1097
   },
   "recent_statuses": [
     "ok",
@@ -21,30 +21,48 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
-      "Server sync"
+      "Source intake and category validation",
+      "Server sync",
+      "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-12T08:50:33Z",
-        "age_h": 2.9,
+        "age_h": 5.9,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-12T08:44:18Z",
-        "age_h": 3.0,
+        "last": "2026-12-12T12:02:18Z",
+        "age_h": 2.7,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-12T10:13:13Z",
-        "age_h": 1.5,
+        "last": "2026-12-12T12:43:46Z",
+        "age_h": 2.0,
         "limit_h": 2
       }
     },
-    "checked_at": "20261212T114305Z",
+    "checked_at": "20261212T144225Z",
     "kicked": [
+      "Source intake and category validation",
       "Server sync"
     ]
   },
-  "search_engines": null,
-  "synced_at": "20261212T120044Z"
+  "search_engines": {
+    "duckduckgo": {
+      "sorgu": 2,
+      "sorgu_yaniti": 2,
+      "sonuc": 20,
+      "cevapsiz": 0,
+      "nedenler": {}
+    },
+    "google cse": {
+      "sorgu": 2,
+      "sorgu_yaniti": 2,
+      "sonuc": 40,
+      "cevapsiz": 0,
+      "nedenler": {}
+    }
+  },
+  "synced_at": "20261212T144258Z"
 }
