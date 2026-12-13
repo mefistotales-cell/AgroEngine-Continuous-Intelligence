@@ -24,13 +24,13 @@ Birim TL/dönüm; parsel 5 dönüm.
 
 ## Gelir ve net
 
-Verim 1.250–2.000 kg/dönüm (damla ve salma için ayrı verim beyan edilmedi; ikisine aynı aralık uygulanır); satış 14–14,50 TL/kg.
+Verim 1.250–2.000 kg (damla ve salma için ayrı verim beyan edilmedi; ikisine aynı aralık uygulanır); satış 14–14,50 TL/kg.
 
 | | Damla | Salma |
 |---|---|---|
 | Gelir | 17.500–29.000 | 17.500–29.000 |
 | **Net** | **4.608,50–16.208,50** | **4.358,50–15.958,50** |
-| Başabaş verimi (kg/dönüm) | 882–921 | 899–939 |
+| Başabaş verimi (kg) | 882–921 | 899–939 |
 
 Net, en kötü uç (düşük verim × düşük fiyat − yüksek gider) ile en iyi uç arasıdır.
 

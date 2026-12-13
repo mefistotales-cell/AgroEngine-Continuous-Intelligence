@@ -15,7 +15,8 @@ GIRDI = ROOT / "datasets" / "maliyet" / "saha_beyanlari"
 CIKTI = ROOT / "reports" / "saha-beyani"
 
 
-SINIF = {"uretici_beyani": "üretici beyanı", "ticari_satici_sayfasi": "ticari satıcı sayfası"}
+SINIF = {"uretici_beyani": "üretici beyanı", "uretici_orgutu_hesabi": "üretici örgütü hesabı",
+         "ticari_satici_sayfasi": "ticari satıcı sayfası"}
 
 
 def hesapla(b):
@@ -28,9 +29,10 @@ def hesapla(b):
         out[y] = {"gider": (g_lo, g_hi)}
         if gelirli:
             (v_lo, v_hi), (f_lo, f_hi) = b["verim_kg_donum"], b["satis_fiyati_tl_kg"]
-            gelir = (v_lo * f_lo, v_hi * f_hi)
+            ek = round(sum(x["tutar"] for x in b.get("diger_gelir") or []), 2)  # destek, yan ürün
+            gelir = (round(v_lo * f_lo + ek, 2), round(v_hi * f_hi + ek, 2))
             out[y].update(gelir=gelir, net=(round(gelir[0] - g_hi, 2), round(gelir[1] - g_lo, 2)),
-                          basabas_kg=(round(g_lo / f_hi), round(g_hi / f_lo)))
+                          basabas_kg=(round((g_lo - ek) / f_hi), round((g_hi - ek) / f_lo)))
     return out
 
 
@@ -60,6 +62,10 @@ def rapor(b):
     for k in b["giderler"]:
         if k.get("varsayim"):
             sat += ["", f"¹ Varsayım: {k['varsayim']}."]
+    if b.get("diger_gelir"):
+        sat += ["", "Diğer gelir (gelire eklenir): " + "; ".join(f"{x['kalem']} {tl(x['tutar'])}" for x in b["diger_gelir"]) + "."]
+    if b.get("kaynagin_kendi_degerleri"):
+        sat += ["", f"Kaynağın kendi değerleri: {b['kaynagin_kendi_degerleri']}."]
     if b.get("sayfanin_kendi_toplami"):
         sat += ["", f"Kaynağın kendi toplamı: {b['sayfanin_kendi_toplami']}."]
     if b.get("sayfanin_ton_maliyeti"):
@@ -70,11 +76,12 @@ def rapor(b):
         sat += ["", "## Kayıtta olmayan kalemler", ""] + [f"- {e}" for e in b["eksik_kalemler"]]
         return "\n".join(sat) + "\n"
     sat += ["", "## Gelir ve net", "",
-            f"Verim {aralik(*b['verim_kg_donum'])} kg/dönüm ({b['verim_notu']}); satış {aralik(*b['satis_fiyati_tl_kg'])} TL/kg.", "",
+            f"Verim {aralik(*b['verim_kg_donum'])} kg ({b['verim_notu']}); satış {aralik(*b['satis_fiyati_tl_kg'])} TL/kg"
+            + (f" ({b['fiyat_notu']})" if b.get("fiyat_notu") else "") + ".", "",
             "| | " + " | ".join(y.capitalize() for y in yy) + " |", "|---|" + "---|" * len(yy),
             "| Gelir | " + " | ".join(aralik(*h[y]["gelir"]) for y in yy) + " |",
             "| **Net** | " + " | ".join(f"**{aralik(*h[y]['net'])}**" for y in yy) + " |",
-            "| Başabaş verimi (kg/dönüm) | " + " | ".join(aralik(*h[y]["basabas_kg"]) for y in yy) + " |", "",
+            "| Başabaş verimi (kg) | " + " | ".join(aralik(*h[y]["basabas_kg"]) for y in yy) + " |", "",
             "Net, en kötü uç (düşük verim × düşük fiyat − yüksek gider) ile en iyi uç arasıdır.", "",
             "## Beyanda olmayan kalemler (net olduğundan yüksek görünebilir)", ""]
     sat += [f"- {e}" for e in b["eksik_kalemler"]]

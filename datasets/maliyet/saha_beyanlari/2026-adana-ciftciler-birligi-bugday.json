@@ -1,0 +1,39 @@
+{
+ "id": "orgut-2026-adana-ciftciler-birligi-bugday",
+ "kanit_sinifi": "uretici_orgutu_hesabi",
+ "kaynak": "Adana Çiftçiler Birliği, \"2026 Buğday Maliyeti\" tablosu (tablodaki kaynak satırı: 'Kaynak: Adana Çiftçiler Birliği'); bir haber sitesinde yayımlanan tablonun ekran görüntüsü, editör tarafından 13 Aralık 2026'da iletildi; haber adresi kayıtta yok",
+ "dogrulama": "tablo aritmetiği denetlendi (ara toplam, %5 genel gider ve %9 finansman ara toplam üzerinden, brüt, net, kg maliyeti, %35 kâr ve beklenen fiyat tutarlı); değerler bağımsız kaynakla doğrulanmadı",
+ "il": "Adana",
+ "ilce": "",
+ "urun": "buğday",
+ "sezon": 2026,
+ "ekim": "belirtilmemiş",
+ "birim": "TL/dekar",
+ "parsel_donum": null,
+ "sulama_yontemleri": ["tablo"],
+ "giderler": [
+  {"kalem": "Tohum (25 kg × 28 TL)", "bilesen": "tohum", "tablo": [700, 700], "miktar": {"kg": 25, "TL/kg": 28}},
+  {"kalem": "Taban gübre (20-20, 30 kg × 21 TL)", "bilesen": "gübre", "tablo": [630, 630], "miktar": {"20-20 kg": 30, "TL/kg": 21}},
+  {"kalem": "Üst gübre (üre, 40 kg × 32 TL)", "bilesen": "gübre", "tablo": [1280, 1280], "miktar": {"üre kg": 40, "TL/kg": 32}},
+  {"kalem": "Ot ilacı", "bilesen": "ilaç", "tablo": [120, 120]},
+  {"kalem": "Zirai ilaç ve yaprak gübresi", "bilesen": "ilaç", "tablo": [430, 430]},
+  {"kalem": "İşçilik", "bilesen": "işçilik", "tablo": [330, 330]},
+  {"kalem": "Mazot (7 lt × 66 TL)", "bilesen": "mazot", "tablo": [462, 462], "miktar": {"lt": 7, "TL/lt": 66}},
+  {"kalem": "Tarla kirası", "bilesen": "kira", "tablo": [1650, 1650]},
+  {"kalem": "Hasat", "bilesen": "hasat", "tablo": [420, 420]},
+  {"kalem": "Nakliye", "bilesen": "nakliye", "tablo": [200, 200]},
+  {"kalem": "Genel gider ve amortisman (%5, ara toplam 6.222 TL üzerinden)", "bilesen": "genel gider", "tablo": [311.1, 311.1]},
+  {"kalem": "Finansman gideri (%9, ara toplam üzerinden)", "bilesen": "finansman", "tablo": [559.98, 559.98]}
+ ],
+ "diger_gelir": [
+  {"kalem": "2026 buğday temel desteği", "tutar": 403},
+  {"kalem": "2026 buğday planlı üretim desteği", "tutar": 403},
+  {"kalem": "Saman satış geliri", "tutar": 420}
+ ],
+ "verim_kg_donum": [480, 480],
+ "verim_notu": "kaynağın varsayımı: 'yağışların beklentilerin üzerinde gerçekleşmesiyle dekar başına verim ortalaması 480 kilogram'",
+ "satis_fiyati_tl_kg": [16.5, 16.5],
+ "fiyat_notu": "kaynağın beklenen fiyatı: net maliyet 12,22 TL/kg + %35 çiftçi kârı 4,28 TL/kg; piyasa fiyatı değildir",
+ "kaynagin_kendi_degerleri": "ara toplam 6.222,00; brüt maliyet 7.093,08; net maliyet 5.867,08 TL/dekar; 480 kg verimde 12,22 TL/kg; %35 çiftçi kârı 4,28 TL/kg; beklenen fiyat 16,50 TL/kg",
+ "eksik_kalemler": ["sulama (tablo kuru koşul gibi; belirtilmemiş)", "TARSİM sigortası", "toprak işleme ayrıca yazılmamış (mazot kalemi içinde olabilir)"]
+}
