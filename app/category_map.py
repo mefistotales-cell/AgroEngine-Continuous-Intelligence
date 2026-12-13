@@ -123,7 +123,15 @@ def classify_topic(title,summary,source_topics=()):
 
 
 # Agricultural vocabulary for general-news feeds (filter: "agri_only"). Title-only, normalized.
-AGRI_TERMS=r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|ziraat\w*|hasat\w*|rekolte\w*|gubre\w*|yem(?:i|in|e|de|den|ler|leri|lerin)?|yem fiyat\w*|tohum\w*|sulama\w*|sera(?:lar|da|larda|lari|ci\w*)?|besici\w*|buyukbas\w*|kucukbas\w*|sut(?:u|un|e|te|ten|ler)?|cig sut|bugday\w*|misir (?:hasad|fiyat|uretim|ekim|tarla|ithal|silaj)\w*|pamuk\w*|arpa(?:nin|ya|da)?|findik\w*|narenciye\w*|zeytin\w*|meyve\w*|sebze\w*|tavuk\w*|yumurta\w*|kirmizi et|tmo|tigem|tkdk|cks|kooperatif\w*|kirsal\w*|agricultur\w*|farm\w*|crop\w*|livestock|harvest\w*|fertili\w*)\b"
+AGRI_TERMS=(r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|ziraat\w*|hasat\w*|rekolte\w*|gubre\w*|yem(?:i|in|e|de|den|ler|leri|lerin)?|yem fiyat\w*|tohum\w*|sulama\w*|sera(?:lar|da|larda|lari|ci\w*)?|besici\w*|buyukbas\w*|kucukbas\w*|sut(?:u|un|e|te|ten|ler)?|cig sut|bugday\w*|misir (?:hasad|fiyat|uretim|ekim|tarla|ithal|silaj)\w*|pamuk\w*|arpa(?:nin|ya|da)?|findik\w*|narenciye\w*|zeytin\w*|meyve\w*|sebze\w*|tavuk\w*|yumurta\w*|kirmizi et|tmo|tigem|tkdk|cks|kooperatif\w*|kirsal\w*|agricult\w*|farm\w*|crop\w*|livestock|harvest\w*|fertili\w*"
+            # Küresel kaynaklar (Küresel 1000 Aşama 2): İngilizce ve birkaç Avrupa dili; çok anlamlı sözcükler (plant, seed,
+            # food, bee, agri- — Türkçe "Ağrı") bilerek yok, yalnız tarıma özgü biçimler.
+            r"|wheat|maize|soybeans?|soya|barley|sorghum|cereals?|grains?|rice (?:crop|price|export|import|yield|production)\w*"
+            r"|dairy|milk|cattle|beef|pork|pigs?|hogs?|poultry|broilers?|sheep|goats?|fodder|forage|pastures?|silage|feedlots?"
+            r"|irrigat\w*|soils?|drought\w*|pesticid\w*|herbicid\w*|fungicid\w*|insecticid\w*|agronom\w*|agroecolog\w*"
+            r"|agrifood\w*|agritech\w*|agribusiness\w*|horticultur\w*|orchards?|vineyards?|viticultur\w*|aquacultur\w*"
+            r"|fisheries|beekeep\w*|honey|veterinar\w*|tractors?|food security|food prices?|olive oil|sugar beets?|cotton"
+            r"|rural|landwirt\w*|agricol\w*|agrari\w*|recolte\w*|elevage|cosecha\w*)\b")
 # Kişi adı olarak "Çiftçi" (ör. "İçişleri Bakanı Çiftçi", "Bakan Çiftçi'ye"): bu kalıp eşleşmeden önce çıkarılır;
 # başlıkta ayrıca tarım terimi varsa (ör. "çiftçilere destek") yine tarımdır.
 KISI_CIFTCI=r"\bbakan(?:i)? (?:mustafa )?ciftci(?:ye|nin|den|yi)?\b"
