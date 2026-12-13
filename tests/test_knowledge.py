@@ -264,3 +264,27 @@ def test_bil07_query_excludes_dental_and_clinical_terms():
     with open("config/bilgi_hazinesi_eksikleri.json") as f:
         sorgu = bul(json.load(f))["arama"]["sorgu"]
     assert "NOT (dental" in sorgu and '"root canal"' in sorgu and "surgery" in sorgu
+
+
+def test_surumler_v7_alanlari_ayni_icerik_surum_acmaz_degisen_acar(tmp_path):
+    """V7 §9 / CLC Aşama 3: sürüm görünümü mevcut tablodan türetilir; aynı bilgi yeni sürüm açmaz, değişen açar."""
+    pytest.importorskip("duckdb")
+    db = tmp_path / "r.duckdb"
+    p = {"subject": "wheat", "region": "Adana", "period": "2025", "value": "100", "unit": "TL/da", "currency": "TRY"}
+    a = k.entry("production_cost", "bugday-adana-2025", p, ["https://a.example"])
+    k.store(db, [a], "2026-01-10")
+    assert k.store(db, [k.entry("production_cost", "bugday-adana-2025", dict(p), ["https://a.example"])],
+                   "2026-03-01")["added_versions"] == 0
+    b = k.entry("production_cost", "bugday-adana-2025", dict(p, value="120", revision=1), ["https://a.example"])
+    assert k.store(db, [b], "2026-06-01")["added_versions"] == 1
+    v1, v2 = k.surumler(db, key="bugday-adana-2025")
+    assert (v1["version"], v2["version"]) == (1, 2)
+    assert v1["knowledge_id"] == v2["knowledge_id"] == "production_cost:bugday-adana-2025"
+    assert v1["content_hash"] == a["digest"] and v2["previous_version_id"] == a["digest"] and v1["previous_version_id"] is None
+    assert (v1["valid_from"], v1["valid_until"], v1["status"]) == ("2026-01-10", "2026-06-01", "yerine_gecildi")
+    assert (v2["valid_until"], v2["status"]) == (None, "gecerli")
+    assert v1["next_review_at"] is None and v2["next_review_at"] == "2027-06-01"  # üretim maliyeti: 365 gün
+    assert v2["confidence_score"] is None  # kayıt taşımıyorsa uydurulmaz
+    assert [v["key"] for v in k.gozden_gecirilecekler(db, "2027-06-01")] == ["bugday-adana-2025"]
+    assert k.gozden_gecirilecekler(db, "2027-05-31") == []
+    assert k.surumler(tmp_path / "yok.duckdb") == []
