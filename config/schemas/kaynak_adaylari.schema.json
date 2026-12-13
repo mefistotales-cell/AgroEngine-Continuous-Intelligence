@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "aciklama",
+    "adaylar"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "aciklama": {
+      "type": "string"
+    },
+    "adaylar": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kategori",
+          "homepage"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kategori": {
+            "enum": [
+              "merkezi_kamu",
+              "arastirma_enstitusu",
+              "universite",
+              "dergi",
+              "borsa",
+              "il_mudurlugu",
+              "kalkinma_ajansi",
+              "uretici_birligi",
+              "teknoloji",
+              "meslek_kurulusu",
+              "haber_ekonomi"
+            ]
+          },
+          "homepage": {
+            "type": "string",
+            "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+          },
+          "kesif_adresleri": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        }
+      }
+    }
+  }
+}

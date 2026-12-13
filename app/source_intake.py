@@ -197,7 +197,7 @@ def build_item(source,day,link,title,stamp,summary):
 def read_api(source,day,hosts):
     """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz."""
     from app import api_kanallari, robots_gate
-    url=api_kanallari.istek(source["api"],day)
+    url=api_kanallari.istek(source["api"],day,source)
     host=urllib.parse.urlsplit(url).hostname
     rp=robots_gate.rules_for(url,fetch_robots)
     if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows API: "+rp.reason)
@@ -218,7 +218,16 @@ def read_source(source,day):
         first=erisim_onarim.onar(source,day,first,read_once)
     first.setdefault("homepage",source["homepage"])
     return first
+GUNLER=("pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar")
+def haftalik_atla(source,day):
+    """Kayıtta `okuma_gunu` varsa kaynak yalnız o gün okunur (haftalık; ör. dergi kanalları). Diğer günlerde hiç istek
+    gönderilmez; durum "ok" kalır (kaynak hatası değildir, onarım zinciri tetiklenmez), `atlandi` nedeni yazar."""
+    g=source.get("okuma_gunu")
+    if not g or GUNLER.index(g)+1==datetime.fromisoformat(day).isoweekday():return None
+    return {"name":source["name"],"status":"ok","method":"haftalik","atlandi":f"haftalık kaynak: yalnız {g} okunur","items":[]}
 def read_once(source,day):
+    atla=haftalik_atla(source,day)
+    if atla:return atla
     home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
     hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
     from app import robots_gate

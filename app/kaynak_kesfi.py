@@ -10,6 +10,11 @@ Her kaynak için (robots izniyle, kaynak başına en çok 1 + SAYFA_SINIRI istek
      Haber/duyuru/bülten sözcüğü geçen gruplar öne alınır.
   2. Öndeki grupların ilk bağlantıları açılır: açık yayın tarihi (JSON-LD `datePublished`, `article:published_time`,
      `<time datetime>`, adresteki /YYYY/MM/DD/) ve başlık var mı, kaydedilir.
+  3. Tarihli örneği çıkan ilk DENEME_SINIRI grup için liste okuyucu denenir (`source_intake.read_once`, kayıttaki
+     okuma hattının aynısı: robots, süzgeç, tarih penceresi): liste adresi, desen, tarihli öğe sayısı ve ilk başlıklar
+     yazılır. Bu yalnız ölçümdür; kayda ekleme insan incelemesiyle PR'dadır.
+Kayıttaki kaynaklara ek olarak `config/kaynak_adaylari.json` (kayıtta olmayan, buluttan açılmayan Türkiye kurumları)
+aynı yoldan keşfedilir; sonuçta `aday: true` ile ayrılır. Alan adı doğrulanmamış adaylar kayda kendiliğinden girmez.
 Sonuç `kaynak-kesfi.json`; sunucu paketiyle GitHub'a gelir (`server-status.json` → `kaynak_kesfi`). Engel aşılmaz:
 robots yasağı, 403 ve zaman aşımı olduğu gibi yazılır.
 
@@ -33,6 +38,9 @@ V2_KATMAN = "Kaynak keşfi"
 VARSAYILAN = ("TÜİK", "TMO", "TCMB", "Tarım ve Orman Bakanlığı", "TAGEM", "DSİ")
 SAYFA_SINIRI = 8
 GRUP_SINIRI = 6
+DENEME_SINIRI = 2
+PARALEL = 4
+ADAYLAR = Path(__file__).resolve().parents[1] / "config" / "kaynak_adaylari.json"
 ARALIK_SAAT = 24
 HABER = re.compile(r"haber|duyuru|bulten|bülten|basin|basın|news|press|aktuel|duyurular|etkinlik", re.I)
 
@@ -86,7 +94,7 @@ def kesfet(source, fetch, robots_for, accept, agent):
         out["hata"] = f"robots: {type(e).__name__}: {str(e)[:120]}"
         return out
     out["robots"] = robots_ozeti(rp, agent)
-    toplam = {}
+    toplam, sayfasi = {}, {}
     for adres in [home, *source.get("kesif_adresleri", [])]:
         izin = rp.can_fetch(agent, adres)
         kayit = {"adres": adres, "robots": izin}
@@ -100,10 +108,11 @@ def kesfet(source, fetch, robots_for, accept, agent):
             continue
         kayit["bayt"] = len(raw)
         for k, v in gruplar(raw.decode("utf-8", "replace"), son, hosts).items():
+            sayfasi.setdefault(k, adres)
             toplam.setdefault(k, [])
             toplam[k] += [u for u in v if u not in toplam[k]]
     secili = sirala(toplam)[:GRUP_SINIRI]
-    out["gruplar"] = [{"onek": k, "baglanti": len(v), "ilk": v[:3]} for k, v in secili]
+    out["gruplar"] = [{"onek": k, "baglanti": len(v), "ilk": v[:3], "sayfa": sayfasi[k]} for k, v in secili]
     okunan = 0
     for k, v in secili:
         for u in v[:2]:
@@ -125,17 +134,52 @@ def kesfet(source, fetch, robots_for, accept, agent):
     return out
 
 
-def run(cikti, adlar=VARSAYILAN):
+def liste_denemesi(source, kesif, okur):
+    """Tarihli örneği olan ilk DENEME_SINIRI grup: liste okuyucu (kayıt hattı) o grubun bulunduğu sayfadan denenir."""
+    sayfa = {g["onek"]: g.get("sayfa") or source["homepage"] for g in kesif.get("gruplar", [])}
+    out = []
+    for onek in dict.fromkeys(o["onek"] for o in kesif.get("ornekler", []) if o.get("tarih")):
+        if len(out) >= DENEME_SINIRI:
+            break
+        deneme = {"liste_url": sayfa.get(onek, source["homepage"]), "liste_deseni": "^" + re.escape(onek) + r"[^?]+$"}
+        try:
+            r = okur({**source, **deneme})
+        except Exception as e:  # noqa: BLE001
+            r = {"status": "hata", "error": f"{type(e).__name__}: {str(e)[:120]}", "items": []}
+        out.append({**deneme, "durum": r.get("status"), "tarihli": r.get("tarihli"), "oge": len(r.get("items") or []),
+                    "basliklar": [str(i.get("title", ""))[:100] for i in (r.get("items") or [])[:3]],
+                    **({"hata": str(r["error"])[:160]} if r.get("error") else {})})
+    return out
+
+
+def adaylar(yol=ADAYLAR):
+    try:
+        return json.loads(Path(yol).read_text(encoding="utf-8")).get("adaylar", [])
+    except (OSError, ValueError):
+        return []
+
+
+def run(cikti, adlar=VARSAYILAN, aday_listesi=None):
     from app import robots_gate
     from app import source_intake as si
     from app.research_network import registry
     kayit = {s["name"]: s for s in registry()}
-    sonuc = []
-    for ad in adlar:
-        if ad not in kayit:
-            sonuc.append({"name": ad, "hata": "kayıtta yok"})
-            continue
-        sonuc.append(kesfet(kayit[ad], si.fetch, lambda u: robots_gate.rules_for(u, si.fetch_robots), si.ACCEPT_HTML, si.AGENT))
+    gun = datetime.now(timezone.utc).date().isoformat()
+    varsayilan = {"region": "Türkiye", "language": "tr", "kind": "official", "topics": ["policy"]}
+
+    def okur(s):
+        return si.read_once({**varsayilan, **s}, gun)
+
+    def tek(source, aday=False):
+        r = kesfet(source, si.fetch, lambda u: robots_gate.rules_for(u, si.fetch_robots), si.ACCEPT_HTML, si.AGENT)
+        if r.get("tarihli_ornek"):
+            r["liste_denemesi"] = liste_denemesi({**varsayilan, **source}, r, okur)
+        return {**r, "aday": True, "kategori": source.get("kategori")} if aday else r
+    from concurrent.futures import ThreadPoolExecutor
+    isler = [(kayit[ad], False) if ad in kayit else ad for ad in adlar]
+    isler += [(a, True) for a in (adaylar() if aday_listesi is None else aday_listesi) if a["name"] not in kayit]
+    with ThreadPoolExecutor(PARALEL) as ex:  # farklı kurumlar; kurum başına istekler sıralı ve sınırlı kalır
+        sonuc = list(ex.map(lambda i: {"name": i, "hata": "kayıtta yok"} if isinstance(i, str) else tek(*i), isler))
     rapor = {"kaynaklar": sonuc, "ozet": dict(Counter("tarihli" if r.get("tarihli_ornek") else "tarihsiz" for r in sonuc)),
              "publish_enabled": False}
     Path(cikti).mkdir(parents=True, exist_ok=True)

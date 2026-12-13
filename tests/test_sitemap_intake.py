@@ -18,3 +18,8 @@ def test_discovery():
     r=discover(S,"2026-12-06",Robots(),{"example.org"},fetch,allowed,date_value,"test")
     assert r["status"]=="ok" and len(r["items"])==1
     assert calls==["https://example.org/map.xml"]
+def test_agri_only_suzgeci_site_haritasinda_da_uygulanir():
+    genel=XML.replace(b'</urlset>',b'<url><loc>https://example.org/kar</loc><n:news><n:publication_date>2026-12-06</n:publication_date><n:title>4 ilde yogun kar: yollar kapandi</n:title></n:news></url></urlset>')
+    assert len(parse(genel,S,"2026-12-06",date_value)[0])==2                     # süzgeçsiz: ikisi de
+    items,_=parse(genel,{**S,"filter":"agri_only"},"2026-12-06",date_value)
+    assert [i["title"] for i in items]==["Ciftciye destek"]                       # süzgeçli: yalnız tarım başlığı

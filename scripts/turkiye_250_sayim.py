@@ -1,0 +1,95 @@
+"""Türkiye 250 kaynak bilgi ağı: hedef listesi (config/turkiye_250.json) ile mevcut kayıt ve kanalların sayımı.
+
+Durum elle yazılmaz; şu kaynaklardan hesaplanır:
+- config/global_sources.json: hedefin `kayit` adları (source_intake okur, sunucu ve GitHub).
+- `kanal`: kayıt dışı sürekli kanallar (app.open_data borsa/uyari adımları, app.tuik_sdmx).
+- --sunucu archive/server-status.json (data dalı): sunucunun son döngüde okuyamadığı kayıtlar (`server_sources.failed`).
+
+Sınıflar: "kanalda" (en az bir kaydı ya da kanalı var), "sunucuda okunamadı" (kayıtlı ama son döngüde hepsi başarısız),
+"eksik" (hiç kaydı yok). Bir kurum, kaç kaydı olursa olsun bir benzersiz kaynaktır (ör. TarımTürk'ün 4 akışı).
+Bu sayım erişim sayımıdır; kaynağın bilgi ürettiği ayrıca (source_yield, intake) ölçülür.
+
+Kullanım: python scripts/turkiye_250_sayim.py [--sunucu server-status.json] [--md docs/TURKIYE_250_ENVANTER.md]
+"""
+import argparse
+import json
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parents[1]
+KANALLAR = {"adanatb", "gtb", "ptb", "mgm", "mgm_zirai", "tuik_sdmx"}
+
+
+def yukle(hedef=None, kayit=None):
+    h = json.loads(Path(hedef or KOK / "config/turkiye_250.json").read_text(encoding="utf-8"))
+    k = json.loads(Path(kayit or KOK / "config/global_sources.json").read_text(encoding="utf-8"))
+    return h, {s["name"]: s for s in k}
+
+
+def say(hedef, kayitlar, basarisiz=None):
+    basarisiz = set(basarisiz or ())
+    sonuc, satirlar = {}, []
+    for kat in hedef["kategoriler"]:
+        sonuc[kat["id"]] = {"ad": kat["ad"], "hedef": kat["hedef"], "listede": 0, "kanalda": 0, "sunucuda_okunamadi": 0, "eksik": 0}
+    for s in hedef["kaynaklar"]:
+        r = sonuc[s["kategori"]]
+        r["listede"] += 1
+        bilinmeyen = [a for a in s["kayit"] if a not in kayitlar] + [c for c in s["kanal"] if c not in KANALLAR]
+        if bilinmeyen:
+            raise ValueError(f"{s['ad']}: kayıtta ya da kanallarda yok: {bilinmeyen}")
+        if not s["kayit"] and not s["kanal"]:
+            durum = "eksik"
+        elif not s["kanal"] and basarisiz and all(a in basarisiz for a in s["kayit"]):
+            durum = "sunucuda_okunamadi"
+        else:
+            durum = "kanalda"
+        r[durum] += 1
+        satirlar.append({**s, "durum": durum})
+    hedefte = {a for s in hedef["kaynaklar"] for a in s["kayit"]}
+    disarida = sorted(n for n, v in kayitlar.items() if v.get("region") == "Türkiye" and n not in hedefte)
+    toplam = {k: sum(r[k] for r in sonuc.values()) for k in ("hedef", "listede", "kanalda", "sunucuda_okunamadi", "eksik")}
+    return {"kategoriler": sonuc, "toplam": toplam, "kaynaklar": satirlar, "hedef_disi_kayitlar": disarida}
+
+
+DURUM_AD = {"kanalda": "kanalda", "sunucuda_okunamadi": "sunucuda okunamadı", "eksik": "eksik"}
+
+
+def md(rap, sunucu_zamani=None):
+    t = rap["toplam"]
+    out = ["# Türkiye 250 kaynak bilgi ağı: envanter (Aşama 1)", "",
+           "Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.",
+           "Sunucu durumu: " + (f"data dalı `archive/server-status.json`, {sunucu_zamani}." if sunucu_zamani else "verilmedi."), "",
+           f"Hedef **{t['hedef']}**, talimatta adı geçen **{t['listede']}** kurum, kanalı olan **{t['kanalda']}**, "
+           f"kayıtlı ama sunucuda okunamayan **{t['sunucuda_okunamadi']}**, kanalı olmayan **{t['eksik']}**. "
+           f"Kalan {t['hedef'] - t['listede']} kurum resmî listelerden doğrulanarak seçilecek.", "",
+           "| Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |", "|---|---|---|---|---|---|"]
+    for r in rap["kategoriler"].values():
+        out.append(f"| {r['ad']} | {r['hedef']} | {r['listede']} | {r['kanalda']} | {r['sunucuda_okunamadi']} | {r['eksik']} |")
+    out.append(f"| **Toplam** | {t['hedef']} | {t['listede']} | {t['kanalda']} | {t['sunucuda_okunamadi']} | {t['eksik']} |")
+    for kat in rap["kategoriler"]:
+        out += ["", f"## {rap['kategoriler'][kat]['ad']}", "", "| Kurum | Durum | Kayıt / kanal |", "|---|---|---|"]
+        for s in rap["kaynaklar"]:
+            if s["kategori"] == kat:
+                out.append(f"| {s['ad']} | {DURUM_AD[s['durum']]} | {', '.join(s['kayit'] + s['kanal']) or '-'} |")
+    out += ["", "## Hedef listesi dışındaki Türkiye kayıtları", "",
+            "Kayıtta Türkiye bölgesinde olup hedef listesinde karşılığı olmayanlar (sayıma girmez, silinmez):", ""]
+    out += [f"- {n}" for n in rap["hedef_disi_kayitlar"]] or ["- yok"]
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--sunucu", help="data dalındaki archive/server-status.json")
+    ap.add_argument("--md", help="Markdown çıktısı")
+    a = ap.parse_args(argv)
+    hedef, kayitlar = yukle()
+    durum = json.loads(Path(a.sunucu).read_text(encoding="utf-8")) if a.sunucu else {}
+    rap = say(hedef, kayitlar, (durum.get("server_sources") or {}).get("failed"))
+    if a.md:
+        Path(a.md).write_text(md(rap, durum.get("exported_at")), encoding="utf-8")
+    print(json.dumps({"toplam": rap["toplam"], "kategoriler": {k: {x: v[x] for x in ("hedef", "kanalda", "eksik")}
+                                                               for k, v in rap["kategoriler"].items()}}, ensure_ascii=False))
+    return rap
+
+
+if __name__ == "__main__":
+    main()

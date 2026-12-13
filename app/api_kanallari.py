@@ -11,8 +11,12 @@ sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman
 - `openalex_tr`: aynı alan, yazarlarından en az biri Türkiye adresli (authorships.countries:TR), son 7 gün.
 - `openalex_turkce`: aynı alan, Türkçe makaleler (language:tr), son 7 gün. Çoğu DergiPark dergisidir; DergiPark'ın
   kendi OAI-PMH ucu (/api/) robots.txt ile yasak olduğundan DergiPark künyeleri bu yoldan gelir (13 Ara 2026).
+- `openalex_dergi`: tek bir derginin (kayıttaki `issn`, ISSN-L) son 30 gündeki makaleleri; alan süzgeci yok (dergi
+  zaten tarım/veteriner/gıda dergisidir). Her dergi ayrı yayıncıdır (Türkiye 250, bilimsel dergiler); OpenAlex yalnız
+  erişim yoludur. Künyedir, bulgu değildir. Aynı makale başka kanaldan da gelirse DOI bağlantısı aynıdır (tekil kalır).
 """
 import json
+import re
 import urllib.parse
 from datetime import date, timedelta
 
@@ -53,6 +57,16 @@ def openalex(gun, ek=""):
     return "https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":,")
 
 
+def openalex_dergi(gun, kaynak):
+    issn = str((kaynak or {}).get("issn") or "")
+    if not re.fullmatch(r"\d{4}-\d{3}[\dX]", issn):
+        raise ValueError(f"openalex_dergi: geçerli ISSN yok: {issn!r}")
+    bas = (date.fromisoformat(gun) - timedelta(days=30)).isoformat()
+    q = {"filter": f"primary_location.source.issn:{issn},from_publication_date:{bas},to_publication_date:{gun}",
+         "sort": "publication_date:desc", "per-page": SINIR, "select": "id,doi,display_name,publication_date"}
+    return "https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":,")
+
+
 def openalex_satirlar(veri):
     for w in (veri or {}).get("results") or []:
         yield {"link": _https(w.get("doi") or w.get("id")), "title": str(w.get("display_name") or "").strip(),
@@ -61,13 +75,15 @@ def openalex_satirlar(veri):
 
 KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex": (openalex, openalex_satirlar),
             "openalex_tr": (lambda gun: openalex(gun, "authorships.countries:TR,"), openalex_satirlar),
-            "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar)}
+            "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar),
+            "openalex_dergi": (openalex_dergi, openalex_satirlar)}
+KAYNAKLI = {"openalex_dergi"}  # istek kaydın kendi alanını (issn) kullanır
 
 
-def istek(ad, gun):
+def istek(ad, gun, kaynak=None):
     if ad not in KANALLAR:
         raise ValueError(f"Bilinmeyen API kanalı: {ad}")
-    return KANALLAR[ad][0](gun)
+    return KANALLAR[ad][0](gun, kaynak) if ad in KAYNAKLI else KANALLAR[ad][0](gun)
 
 
 def satirlar(ad, govde):
