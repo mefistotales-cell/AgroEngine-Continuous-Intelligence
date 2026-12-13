@@ -636,24 +636,36 @@
   "wheat": [
    "buğday",
    "durum buğdayı",
-   "ekmeklik buğday"
+   "ekmeklik buğday",
+   "wheat",
+   "durum wheat",
+   "bread wheat"
   ],
   "barley": [
-   "arpa"
+   "arpa",
+   "barley"
   ],
   "maize": [
    "mısır",
-   "dane mısır"
+   "dane mısır",
+   "maize",
+   "corn",
+   "grain maize"
   ],
   "silage_maize": [
    "silajlık mısır",
-   "silaj mısır"
+   "silaj mısır",
+   "silage maize",
+   "maize silage",
+   "corn silage"
   ],
   "cotton": [
-   "pamuk"
+   "pamuk",
+   "cotton"
   ],
   "sunflower": [
-   "ayçiçeği"
+   "ayçiçeği",
+   "sunflower"
   ],
   "citrus": [
    "narenciye",
@@ -661,78 +673,149 @@
    "limon",
    "portakal",
    "mandalina",
-   "greyfurt"
+   "greyfurt",
+   "citrus",
+   "orange",
+   "oranges",
+   "lemon",
+   "lemons",
+   "mandarin",
+   "mandarins",
+   "grapefruit"
   ],
   "tomato": [
-   "domates"
+   "domates",
+   "tomato",
+   "tomatoes"
   ],
   "pepper": [
-   "biber"
+   "biber",
+   "pepper",
+   "peppers"
   ],
   "cucumber": [
    "hıyar",
-   "salatalık"
+   "salatalık",
+   "cucumber",
+   "cucumbers"
   ],
   "potato": [
-   "patates"
+   "patates",
+   "potato",
+   "potatoes"
   ],
   "onion": [
-   "soğan"
+   "soğan",
+   "onion",
+   "onions"
   ],
   "sugar_beet": [
-   "şeker pancarı"
+   "şeker pancarı",
+   "sugar beet",
+   "sugar beets"
   ],
   "chickpea": [
-   "nohut"
+   "nohut",
+   "chickpea",
+   "chickpeas"
   ],
   "lentil": [
-   "mercimek"
+   "mercimek",
+   "lentil",
+   "lentils"
   ],
   "hazelnut": [
-   "fındık"
+   "fındık",
+   "hazelnut",
+   "hazelnuts"
   ],
   "olive": [
-   "zeytin"
+   "zeytin",
+   "olive",
+   "olives",
+   "olive oil"
   ],
   "grape": [
    "üzüm",
-   "bağcılık"
+   "bağcılık",
+   "grape",
+   "grapes",
+   "grapevine",
+   "vineyard",
+   "vineyards"
   ],
   "apple": [
-   "elma"
+   "elma",
+   "apple",
+   "apples"
   ],
   "cherry": [
-   "kiraz"
+   "kiraz",
+   "cherry",
+   "cherries",
+   "sweet cherry"
   ],
   "alfalfa": [
-   "yonca"
+   "yonca",
+   "alfalfa",
+   "lucerne"
   ],
   "dairy": [
    "süt sığırı",
    "süt ineği",
-   "süt sığırcılığı"
+   "süt sığırcılığı",
+   "dairy",
+   "dairy cows",
+   "milk yield"
   ],
   "cattle": [
    "besi sığırı",
    "besicilik",
-   "sığır"
+   "sığır",
+   "cattle",
+   "cow",
+   "cows",
+   "calf",
+   "calves",
+   "beef",
+   "heifer",
+   "heifers"
   ],
   "sheep": [
-   "koyun"
+   "koyun",
+   "sheep",
+   "ewe",
+   "ewes",
+   "lamb",
+   "lambs"
   ],
   "goat": [
-   "keçi"
+   "keçi",
+   "goat",
+   "goats"
   ],
   "poultry": [
    "tavuk",
    "broyler",
-   "yumurta tavuğu"
+   "yumurta tavuğu",
+   "poultry",
+   "broiler",
+   "broilers",
+   "laying hen",
+   "laying hens",
+   "chicken",
+   "chickens"
   ],
   "aquaculture": [
    "su ürünleri",
    "alabalık",
    "levrek",
-   "çipura"
+   "çipura",
+   "aquaculture",
+   "fish farming",
+   "rainbow trout",
+   "sea bass",
+   "sea bream"
   ]
  },
  "belge_isleme": {
