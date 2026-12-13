@@ -129,6 +129,24 @@ def paketle_tablolar(state, beats, surum):
             taban.unlink()
 
 
+KESIF_SINIRI = 400_000
+
+
+def son_kesif(state, beats):
+    """Son çalışmanın kaynak keşfi (app.kaynak_kesfi); yoksa ya da çok büyükse None."""
+    for b in reversed(beats):
+        ts = str(b.get("ts", ""))
+        if not TS.fullmatch(ts):
+            continue
+        p = Path(b.get("run") or Path(state) / "runs" / ts) / "pilot-output" / "kaynak-kesfi.json"
+        if p.exists() and p.stat().st_size <= KESIF_SINIRI:
+            try:
+                return {"ts": ts, **json.loads(p.read_text())}
+            except ValueError:
+                return None
+    return None
+
+
 def paketle_son_calisma(state, beats, surum):
     """Son çalışmanın kaynak okumasını giden kutusuna paketler: `haber` (adaylar) ve `kaynak_durumu` (kaynak başına
     okuma sonucu). Aynı çalışma yeniden paketlenirse aynı kimlik çıkar, kutuda ikinci dosya oluşmaz."""
@@ -211,6 +229,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     paketle_son_calisma(state, beats, code_version or "")
     paketler, kutu = tp.kutudakiler(state)
     bundle["paketler"], bundle["kutu"] = paketler, kutu
+    bundle["kaynak_kesfi"] = son_kesif(state, beats)
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -365,6 +384,7 @@ def ingest(bundle, archive, status_path=None):
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
+    status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")
@@ -420,6 +440,13 @@ BIRLESTIRICILER = {"haber": _birlestir_haber, "kaynak_durumu": _birlestir_kaynak
 
 ADAY_SINIRI = 4000
 ADAY_OMRU_SAAT = 48
+
+
+def onceki_durum(status_path):
+    try:
+        return json.loads(Path(status_path).read_text()) if status_path and Path(status_path).exists() else {}
+    except ValueError:
+        return {}
 
 
 def sunucu_adaylari(paketler, yon, status_path, now):

@@ -897,6 +897,41 @@
     "last_error": "no_feed_discovered"
   },
   {
+    "name": "TAGEM",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://arastirma.tarimorman.gov.tr/tagem",
+    "topics": [
+      "science",
+      "crops",
+      "livestock",
+      "technology"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "last_error": "GitHub/buluttan bağlantı sıfırlanıyor (13 Ara 2026); sunucu keşfi bekleniyor",
+    "access_note": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; enstitü duyuru ve yayınları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek."
+  },
+  {
+    "name": "DSİ",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.dsi.gov.tr/",
+    "topics": [
+      "production",
+      "policy",
+      "inputs"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "last_error": "sunucu keşfi bekleniyor (13 Ara 2026)",
+    "access_note": "Devlet Su İşleri; sulama, baraj doluluk ve su yönetimi duyuruları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek."
+  },
+  {
     "name": "Ulusal Süt Konseyi",
     "region": "Türkiye",
     "language": "tr",

@@ -89,6 +89,8 @@ step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckd
 step agris "$PY" -m app.agris_pilot kos --state "$STATE" --cikti "$OUT" --arsiv "$OUT/research.duckdb"
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
+# Kaynak keşfi (salt okur): akışı bulunamayan Türkiye kaynaklarının liste adayları; sonuç sunucu paketiyle gelir.
+step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

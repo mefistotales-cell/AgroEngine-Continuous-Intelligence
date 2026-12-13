@@ -1,0 +1,65 @@
+"""Sunucu kaynak keşfi (ağ yok): grup sıralaması, robots, tarih ölçümü, pakete ve durum dosyasına aktarım."""
+import json
+
+from app import kaynak_kesfi as kk
+from app import server_sync as ss
+
+ANA = """<a href="/Haberler/2026/tmo-alim-fiyati">1</a><a href="/Haberler/2026/hububat">2</a>
+<a href="/kurumsal/hakkimizda">3</a><a href="/yasak/sayfa">4</a><a href="https://baska.gov.tr/x">5</a><a href="/style.css">6</a>"""
+SAYFALAR = {
+    "https://www.ornek.gov.tr/": ANA,
+    "https://www.ornek.gov.tr/Haberler/2026/tmo-alim-fiyati": '<h1>TMO hububat alım fiyatlarını açıkladı</h1><time datetime="2026-12-10">',
+    "https://www.ornek.gov.tr/Haberler/2026/hububat": "<h1>Tarihsiz uzun bir duyuru başlığı</h1>",
+    "https://www.ornek.gov.tr/kurumsal/hakkimizda": "<h1>Hakkımızda sayfası başlığı</h1>",
+}
+
+
+class Robots:
+    def can_fetch(self, agent, url):
+        return "/yasak/" not in url
+
+
+def fetch(url, hosts, accept=None, truncate=False):
+    return SAYFALAR[url].encode(), url
+
+
+def test_haber_grubu_once_tarih_olculur():
+    r = kk.kesfet({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, fetch, lambda u: Robots(), "text/html", "Ajan")
+    assert r["gruplar"][0]["onek"] == "/Haberler/2026/" and r["gruplar"][0]["baglanti"] == 2
+    assert all("baska.gov.tr" not in g["ilk"][0] and not g["onek"].endswith(".css/") for g in r["gruplar"])
+    ornek = {o["adres"].rsplit("/", 1)[-1]: o for o in r["ornekler"]}
+    assert ornek["tmo-alim-fiyati"]["tarih"] == "2026-12-10" and ornek["hububat"]["tarih"] is None
+    assert ornek["sayfa"]["robots"] is False and "baslik" not in ornek["sayfa"]  # yasak sayfa açılmaz
+    assert r["tarihli_ornek"] == 1
+
+
+def test_ana_sayfa_yasaksa_okunmaz():
+    class Yasak:
+        def can_fetch(self, a, u):
+            return False
+    istek = []
+
+    def f(url, hosts, accept=None, truncate=False):
+        istek.append(url)
+        return b"", url
+    r = kk.kesfet({"name": "Bakanlık", "homepage": "https://www.ornek.gov.tr/"}, f, lambda u: Yasak(), "text/html", "Ajan")
+    assert istek == [] and r["sayfalar"][0]["robots"] is False and r["ornekler"] == []
+
+
+def test_kesif_pakete_ve_durum_dosyasina(tmp_path):
+    state = tmp_path / "state"
+    run = state / "runs" / "20261213T060000Z"
+    (run / "pilot-output").mkdir(parents=True)
+    (run / "pilot-output" / "kaynak-kesfi.json").write_text(json.dumps({"kaynaklar": [{"name": "TMO", "tarihli_ornek": 1}]}))
+    (run / "steps.txt").write_text("ok kaynak_kesfi\n")
+    hb = {"ts": "20261213T060000Z", "status": "ok", "run": str(run)}
+    (state / "uptime.log").write_text(json.dumps(hb) + "\n")
+    (state / "heartbeat.json").write_text(json.dumps(hb))
+    b = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    assert b["kaynak_kesfi"]["ts"] == "20261213T060000Z" and b["kaynak_kesfi"]["kaynaklar"][0]["name"] == "TMO"
+    st = tmp_path / "server-status.json"
+    ss.ingest(b, tmp_path / "h.duckdb", st)
+    assert json.loads(st.read_text())["kaynak_kesfi"]["kaynaklar"][0]["tarihli_ornek"] == 1
+    b2 = {**b, "kaynak_kesfi": None}
+    ss.ingest(b2, tmp_path / "h.duckdb", st)  # yeni keşif yoksa önceki korunur
+    assert json.loads(st.read_text())["kaynak_kesfi"]["ts"] == "20261213T060000Z"
