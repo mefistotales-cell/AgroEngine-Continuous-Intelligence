@@ -5397,6 +5397,294 @@
    "adres": "epo.org"
   },
   {
+   "ad": "European Research Council",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "erc.europa.eu"
+  },
+  {
+   "ad": "UKRI",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "ukri.org"
+  },
+  {
+   "ad": "Innovate UK Business Connect",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "iuk-business-connect.org.uk"
+  },
+  {
+   "ad": "Gates Foundation Agricultural Development",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "gatesfoundation.org"
+  },
+  {
+   "ad": "IDRC",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "idrc-crdi.ca"
+  },
+  {
+   "ad": "Wine Australia R&D",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "wineaustralia.com"
+  },
+  {
+   "ad": "Robohub",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "robohub.org"
+  },
+  {
+   "ad": "IEEE Spectrum",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "spectrum.ieee.org"
+  },
+  {
+   "ad": "GPS World",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "gpsworld.com"
+  },
+  {
+   "ad": "Geospatial World",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "geospatialworld.net"
+  },
+  {
+   "ad": "DroneLife",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "dronelife.com"
+  },
+  {
+   "ad": "Commercial UAV News",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "commercialuavnews.com"
+  },
+  {
+   "ad": "CropLife International",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "croplife.org"
+  },
+  {
+   "ad": "CropLife Europe",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "croplifeeurope.eu"
+  },
+  {
+   "ad": "National Pork Producers Council",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nppc.org"
+  },
+  {
+   "ad": "National Milk Producers Federation",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nmpf.org"
+  },
+  {
+   "ad": "Grain Farmers of Ontario",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "gfo.ca"
+  },
+  {
+   "ad": "Rainforest Alliance",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "rainforest-alliance.org"
+  },
+  {
+   "ad": "Irish Creamery Milk Suppliers Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "icmsa.ie"
+  },
+  {
+   "ad": "National Association of Wheat Growers",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "wheatworld.org"
+  },
+  {
+   "ad": "La Via Campesina",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "viacampesina.org"
+  },
+  {
+   "ad": "Coninagro",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "coninagro.org.ar"
+  },
+  {
+   "ad": "Carbon Brief",
+   "kategori": "iklim_toprak_su",
+   "tur": "haber",
+   "adres": "carbonbrief.org"
+  },
+  {
+   "ad": "Climate Home News",
+   "kategori": "iklim_toprak_su",
+   "tur": "haber",
+   "adres": "climatechangenews.com"
+  },
+  {
+   "ad": "SIWI",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "siwi.org"
+  },
+  {
+   "ad": "USDA Climate Hubs",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climatehubs.usda.gov"
+  },
+  {
+   "ad": "Climate Policy Initiative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climatepolicyinitiative.org"
+  },
+  {
+   "ad": "EUMETSAT",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "eumetsat.int"
+  },
+  {
+   "ad": "Water Footprint Network",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "waterfootprint.org"
+  },
+  {
+   "ad": "4 per 1000 Initiative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "4p1000.org"
+  },
+  {
+   "ad": "CIHEAM",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ciheam.org"
+  },
+  {
+   "ad": "UNCCD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "unccd.int"
+  },
+  {
+   "ad": "APAARI",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "apaari.org"
+  },
+  {
+   "ad": "Union for the Mediterranean",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ufmsecretariat.org"
+  },
+  {
+   "ad": "GAFSP",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "gafspfund.org"
+  },
+  {
+   "ad": "ReliefWeb",
+   "kategori": "uluslararasi_kurum",
+   "tur": "platform",
+   "adres": "reliefweb.int"
+  },
+  {
+   "ad": "ECOWAS",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ecowas.int"
+  },
+  {
+   "ad": "ASEAN",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "asean.org"
+  },
+  {
+   "ad": "Commonwealth Secretariat",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "thecommonwealth.org"
+  },
+  {
+   "ad": "Hortidaily",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "hortidaily.com"
+  },
+  {
+   "ad": "NOAA Climate.gov",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climate.gov"
+  },
+  {
+   "ad": "International Water Management Institute",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "iwmi.org"
+  },
+  {
+   "ad": "AHDB",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "ahdb.org.uk"
+  },
+  {
+   "ad": "Drought.gov",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "drought.gov"
+  },
+  {
+   "ad": "National Farmers Union (ABD)",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nfu.org"
+  },
+  {
+   "ad": "European Dairy Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "eda.euromilk.org"
+  },
+  {
+   "ad": "USPTO",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "uspto.gov"
+  },
+  {
+   "ad": "U.S. Cattlemen's Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "uscattlemen.org"
+  },
+  {
    "ad": "Fraunhofer",
    "kategori": "tarim_teknolojisi",
    "tur": "kurum",
@@ -5629,12 +5917,6 @@
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
    "adres": null
-  },
-  {
-   "ad": "AHDB Farm Economics",
-   "kategori": "ekonomi_piyasa",
-   "tur": "veri_seti",
-   "adres": "ahdb.org.uk"
   },
   {
    "ad": "DairyNZ Economic Survey",

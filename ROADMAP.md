@@ -101,7 +101,7 @@ Diller: TR, EN, DE, FR, ES, PT, ZH, JA. Birinci dilimde FAOSTAT İngilizce alan 
 | Parça | Durum |
 |---|---|
 | Dört alan envanteri (kayıtlı / okunan / besleyen ayrı) | var; okunan teknoloji 5/80, hayvancılık 9/60, patent 0/40, ekonomi 6/60 |
-| Talimat kaynaklarının eşlenmesi, mükerrersiz ekleme | var; 145 kaynağın hepsi bir listede, 43 yeni hedef |
+| Talimat kaynaklarının eşlenmesi, mükerrersiz ekleme | var; 145 kaynağın hepsi bir listede, 42 yeni hedef |
 | Kanıt eşlemesi B0–B5 | var; mevcut B0–B6 ve doğrulama durumuna bağlı |
 | Teknoloji, patent, maliyet ve hayvancılık kayıt standartları | var (kod + test); gerçek kayıt girişi sonraki iş |
 | 23 ürün maliyet listesi | 13 ürün motorda; 10 ürün AGROVOC ve kullanım miktarı bekliyor |

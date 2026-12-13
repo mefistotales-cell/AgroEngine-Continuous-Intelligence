@@ -8,7 +8,7 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 
 | Hedef | Listede | Okunuyor | Kayıtlı, okunamıyor | Yalnız yapılandırmada | Eksik | Hazineyi besliyor |
 |---|---|---|---|---|---|---|
-| 1000 | 1069 | 640 | 93 | 49 | 287 | 127 |
+| 1000 | 1113 | 641 | 136 | 49 | 287 | 127 |
 
 - **Okunuyor:** kayıtta, etkin ve sunucunun son turunda `ok`; ya da kayıtta olmasa da açık veri kanalı (`open_data_records`) bu adla kayıt üretiyor.
 - **Kayıtlı, okunamıyor:** kayıtta ama kapalı ya da son turda `ok` değil.
@@ -20,18 +20,18 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 
 | Kategori | Hedef | Listede | Okunuyor | Okunamıyor | Yalnız yapılandırma | Eksik | Besliyor |
 |---|---|---|---|---|---|---|---|
-| Uluslararası kurumlar | 40 | 51 | 8 | 10 | 7 | 26 | 2 |
-| Ulusal tarım kurumları | 100 | 56 | 25 | 12 | 5 | 14 | 11 |
+| Uluslararası kurumlar | 40 | 60 | 8 | 19 | 7 | 26 | 2 |
+| Ulusal tarım kurumları | 100 | 55 | 24 | 12 | 5 | 14 | 11 |
 | Üniversiteler | 150 | 234 | 232 | 0 | 0 | 2 | 3 |
-| Araştırma enstitüleri | 100 | 178 | 130 | 11 | 5 | 32 | 31 |
+| Araştırma enstitüleri | 100 | 177 | 130 | 10 | 5 | 32 | 30 |
 | Bilimsel dergiler ve yayın platformları | 150 | 172 | 150 | 3 | 8 | 11 | 3 |
-| Ekonomi ve piyasa kaynakları | 60 | 58 | 6 | 7 | 1 | 44 | 7 |
-| İklim, toprak ve su | 60 | 86 | 5 | 10 | 7 | 64 | 4 |
-| Hayvancılık ve yem | 60 | 54 | 9 | 1 | 3 | 41 | 4 |
-| Tarım teknolojileri | 80 | 42 | 5 | 3 | 1 | 33 | 3 |
-| Patent ve Ar-Ge | 40 | 17 | 0 | 2 | 5 | 10 | 0 |
-| Üretici kuruluşları | 60 | 29 | 9 | 10 | 2 | 8 | 0 |
-| Haber ve sektörel yayınlar | 100 | 92 | 61 | 24 | 5 | 2 | 59 |
+| Ekonomi ve piyasa kaynakları | 60 | 57 | 6 | 6 | 1 | 44 | 6 |
+| İklim, toprak ve su | 60 | 97 | 6 | 20 | 7 | 64 | 5 |
+| Hayvancılık ve yem | 60 | 55 | 10 | 1 | 3 | 41 | 5 |
+| Tarım teknolojileri | 80 | 49 | 6 | 9 | 1 | 33 | 4 |
+| Patent ve Ar-Ge | 40 | 24 | 0 | 9 | 5 | 10 | 0 |
+| Üretici kuruluşları | 60 | 42 | 9 | 23 | 2 | 8 | 0 |
+| Haber ve sektörel yayınlar | 100 | 91 | 60 | 24 | 5 | 2 | 58 |
 
 ## Kaynak türüne göre (kurum, veri seti ve kanal ayrı sayılır)
 
@@ -39,19 +39,19 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 |---|---|---|---|---|
 | dergi | 150 | 0 | 0 | 0 |
 | firma | 0 | 0 | 0 | 4 |
-| haber | 9 | 9 | 5 | 3 |
+| haber | 10 | 17 | 5 | 3 |
 | kanal | 1 | 1 | 2 | 7 |
-| kurum | 356 | 31 | 23 | 114 |
-| mevcut_kayit | 106 | 34 | 0 | 0 |
-| platform | 0 | 3 | 8 | 18 |
-| savunuculuk | 17 | 6 | 3 | 13 |
-| veri_seti | 1 | 9 | 8 | 128 |
+| kurum | 358 | 54 | 23 | 114 |
+| mevcut_kayit | 104 | 33 | 0 | 0 |
+| platform | 0 | 4 | 8 | 18 |
+| savunuculuk | 17 | 19 | 3 | 13 |
+| veri_seti | 1 | 8 | 8 | 128 |
 
 ## Yapılandırma dosyaları
 
 | Dosya | Kaynak/öğe | Farklı alan adı |
 |---|---|---|
-| `config/global_sources.json` | 871 | 302 |
+| `config/global_sources.json` | 915 | 346 |
 | `config/source_inventory.json` | 75 | 54 |
 | `config/source_candidates.json` | 264 | 263 |
 | `config/kaynak_adaylari.json` | 83 | 57 |
@@ -177,6 +177,15 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | IEA Bioenergy | kurum | ieabioenergy.com | okunuyor | IEA Bioenergy |
 | International Maritime Organization | kurum | imo.org | eksik |  |
 | Food and Agriculture Organization of the United Nations | kurum | doğrulanmadı | okunuyor | Food and Agriculture Organization of the United Nations |
+| CIHEAM | kurum | ciheam.org | kayıtlı, okunamıyor | CIHEAM |
+| UNCCD | kurum | unccd.int | kayıtlı, okunamıyor | UNCCD |
+| APAARI | kurum | apaari.org | kayıtlı, okunamıyor | APAARI |
+| Union for the Mediterranean | kurum | ufmsecretariat.org | kayıtlı, okunamıyor | Union for the Mediterranean |
+| GAFSP | kurum | gafspfund.org | kayıtlı, okunamıyor | GAFSP |
+| ReliefWeb | platform | reliefweb.int | kayıtlı, okunamıyor | ReliefWeb |
+| ECOWAS | kurum | ecowas.int | kayıtlı, okunamıyor | ECOWAS |
+| ASEAN | kurum | asean.org | kayıtlı, okunamıyor | ASEAN |
+| Commonwealth Secretariat | kurum | thecommonwealth.org | kayıtlı, okunamıyor | Commonwealth Secretariat |
 
 ## Ulusal tarım kurumları
 
@@ -234,7 +243,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | IPCC | mevcut_kayit | ipcc.ch | okunuyor | IPCC (besliyor: 4 bilgi, 0 açık veri) |
 | Copernicus | mevcut_kayit | eu-space.europa.eu | okunuyor | Copernicus |
 | USDA ARS | mevcut_kayit | ars.usda.gov | okunuyor | USDA ARS |
-| NOAA Climate | mevcut_kayit | climate.gov | okunuyor | NOAA Climate |
 | DEFRA Farming Blog | mevcut_kayit | defrafarming.blog.gov.uk | okunuyor | DEFRA Farming Blog (besliyor: 11 bilgi, 0 açık veri) |
 | GOV.UK DEFRA | mevcut_kayit | gov.uk | okunuyor | GOV.UK DEFRA (besliyor: 11 bilgi, 0 açık veri) |
 | Rural News NZ | mevcut_kayit | ruralnewsgroup.co.nz | okunuyor | Rural News NZ (besliyor: 65 bilgi, 0 açık veri) |
@@ -636,7 +644,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | CIMMYT | mevcut_kayit | cimmyt.org | okunuyor | CIMMYT (besliyor: 34 bilgi, 0 açık veri) |
 | ICARDA | mevcut_kayit | icarda.org | okunuyor | ICARDA |
 | CIP | mevcut_kayit | cipotato.org | kayıtlı, okunamıyor | CIP (besliyor: 18 bilgi, 0 açık veri) |
-| IWMI | mevcut_kayit | iwmi.org | kayıtlı, okunamıyor | IWMI (besliyor: 17 bilgi, 0 açık veri) |
 | WorldFish | mevcut_kayit | worldfishcenter.org | okunuyor | WorldFish |
 | ICBA | mevcut_kayit | biosaline.org | okunuyor | ICBA |
 | ScienceDaily Agriculture | mevcut_kayit | sciencedaily.com | okunuyor | ScienceDaily Agriculture (besliyor: 28 bilgi, 0 açık veri) |
@@ -896,7 +903,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | North Dakota State Crop Budgets | veri_seti | doğrulanmadı | eksik |  |
 | University of Illinois Farmdoc | kurum | farmdoc.illinois.edu | eksik |  |
 | Teagasc National Farm Survey | veri_seti | doğrulanmadı | eksik |  |
-| AHDB Farm Economics | veri_seti | ahdb.org.uk | kayıtlı, okunamıyor | AHDB (besliyor: 33 bilgi, 0 açık veri) |
 | DairyNZ Economic Survey | veri_seti | doğrulanmadı | eksik |  |
 | ABARES Farm Surveys | veri_seti | agriculture.gov.au/abares | kayıtlı, okunamıyor | ABARES (besliyor: 10 bilgi, 0 açık veri) |
 | CONAB üretim maliyetleri | veri_seti | conab.gov.br | eksik |  |
@@ -991,6 +997,17 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Global Carbon Project | veri_seti | doğrulanmadı | eksik |  |
 | International Biochar Initiative | kurum | biochar-international.org | eksik |  |
 | Copernicus İklim Değişikliği Servisi (C3S) | kurum | climate.copernicus.eu | kayıtlı, okunamıyor | Copernicus İklim Değişikliği Servisi (C3S) |
+| Carbon Brief | haber | carbonbrief.org | kayıtlı, okunamıyor | Carbon Brief |
+| Climate Home News | haber | climatechangenews.com | kayıtlı, okunamıyor | Climate Home News |
+| SIWI | kurum | siwi.org | kayıtlı, okunamıyor | SIWI |
+| USDA Climate Hubs | kurum | climatehubs.usda.gov | kayıtlı, okunamıyor | USDA Climate Hubs |
+| Climate Policy Initiative | kurum | climatepolicyinitiative.org | kayıtlı, okunamıyor | Climate Policy Initiative |
+| EUMETSAT | kurum | eumetsat.int | kayıtlı, okunamıyor | EUMETSAT |
+| Water Footprint Network | kurum | waterfootprint.org | kayıtlı, okunamıyor | Water Footprint Network |
+| 4 per 1000 Initiative | kurum | 4p1000.org | kayıtlı, okunamıyor | 4 per 1000 Initiative |
+| NOAA Climate.gov | kurum | climate.gov | okunuyor | NOAA Climate |
+| International Water Management Institute | kurum | iwmi.org | kayıtlı, okunamıyor | IWMI (besliyor: 17 bilgi, 0 açık veri) |
+| Drought.gov | kurum | drought.gov | kayıtlı, okunamıyor | Drought.gov |
 
 ## Hayvancılık ve yem
 
@@ -1037,6 +1054,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Bee Informed Partnership | kurum | beeinformed.org | eksik |  |
 | IPIFF | savunuculuk | ipiff.org | okunuyor | IPIFF |
 | International Society for Mushroom Science | kurum | isms.biz | eksik |  |
+| AHDB | kurum | ahdb.org.uk | okunuyor | AHDB (besliyor: 33 bilgi, 0 açık veri) |
 | World Poultry Science Association | kurum | wpsa.com | okunuyor | WPSA (besliyor: 5 bilgi, 0 açık veri) |
 | University of Wisconsin Dairy Research | kurum | doğrulanmadı | eksik |  |
 | Cornell PRO-DAIRY | kurum | doğrulanmadı | eksik |  |
@@ -1076,6 +1094,13 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Agritechnica | kurum | agritechnica.com | eksik |  |
 | SIMA | kurum | doğrulanmadı | eksik |  |
 | Institute of Food Technologists | kurum | ift.org | kayıtlı, okunamıyor | Institute of Food Technologists |
+| Robohub | haber | robohub.org | kayıtlı, okunamıyor | Robohub |
+| IEEE Spectrum | haber | spectrum.ieee.org | kayıtlı, okunamıyor | IEEE Spectrum |
+| GPS World | haber | gpsworld.com | kayıtlı, okunamıyor | GPS World |
+| Geospatial World | haber | geospatialworld.net | kayıtlı, okunamıyor | Geospatial World |
+| DroneLife | haber | dronelife.com | kayıtlı, okunamıyor | DroneLife |
+| Commercial UAV News | haber | commercialuavnews.com | kayıtlı, okunamıyor | Commercial UAV News |
+| Hortidaily | haber | hortidaily.com | okunuyor | HortiDaily (besliyor: 176 bilgi, 0 açık veri) |
 | Fraunhofer | kurum | fraunhofer.de | eksik |  (besliyor: 2 bilgi, 0 açık veri) |
 | MIT Open Agriculture arşivi | kurum | doğrulanmadı | eksik |  |
 | Lincoln Agri-Robotics | kurum | doğrulanmadı | eksik |  |
@@ -1119,6 +1144,13 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Eureka Network | kurum | eurekanetwork.org | eksik |  |
 | Enterprise Europe Network | kurum | een.ec.europa.eu | eksik |  |
 | Avrupa Patent Ofisi (EPO) | kurum | epo.org | kayıtlı, okunamıyor | Avrupa Patent Ofisi (EPO) |
+| European Research Council | kurum | erc.europa.eu | kayıtlı, okunamıyor | European Research Council |
+| UKRI | kurum | ukri.org | kayıtlı, okunamıyor | UKRI haberleri |
+| Innovate UK Business Connect | kurum | iuk-business-connect.org.uk | kayıtlı, okunamıyor | Innovate UK Business Connect |
+| Gates Foundation Agricultural Development | kurum | gatesfoundation.org | kayıtlı, okunamıyor | Gates Foundation |
+| IDRC | kurum | idrc-crdi.ca | kayıtlı, okunamıyor | IDRC |
+| Wine Australia R&D | kurum | wineaustralia.com | kayıtlı, okunamıyor | Wine Australia |
+| USPTO | kurum | uspto.gov | kayıtlı, okunamıyor | USPTO |
 
 ## Üretici kuruluşları
 
@@ -1148,6 +1180,19 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | US Wheat Associates | savunuculuk | uswheat.org | okunuyor | US Wheat Associates |
 | US Grains Council | savunuculuk | grains.org | kayıtlı, okunamıyor | US Grains Council |
 | National Cattlemen's Beef Association | savunuculuk | ncba.org | eksik |  |
+| CropLife International | savunuculuk | croplife.org | kayıtlı, okunamıyor | CropLife International |
+| CropLife Europe | savunuculuk | croplifeeurope.eu | kayıtlı, okunamıyor | CropLife Europe |
+| National Pork Producers Council | savunuculuk | nppc.org | kayıtlı, okunamıyor | National Pork Producers Council |
+| National Milk Producers Federation | savunuculuk | nmpf.org | kayıtlı, okunamıyor | National Milk Producers Federation |
+| Grain Farmers of Ontario | savunuculuk | gfo.ca | kayıtlı, okunamıyor | Grain Farmers of Ontario |
+| Rainforest Alliance | savunuculuk | rainforest-alliance.org | kayıtlı, okunamıyor | Rainforest Alliance |
+| Irish Creamery Milk Suppliers Association | savunuculuk | icmsa.ie | kayıtlı, okunamıyor | Irish Creamery Milk Suppliers Association |
+| National Association of Wheat Growers | savunuculuk | wheatworld.org | kayıtlı, okunamıyor | National Association of Wheat Growers |
+| La Via Campesina | savunuculuk | viacampesina.org | kayıtlı, okunamıyor | La Via Campesina |
+| Coninagro | savunuculuk | coninagro.org.ar | kayıtlı, okunamıyor | Coninagro |
+| National Farmers Union (ABD) | savunuculuk | nfu.org | kayıtlı, okunamıyor | National Farmers Union (ABD) |
+| European Dairy Association | savunuculuk | eda.euromilk.org | kayıtlı, okunamıyor | European Dairy Association |
+| U.S. Cattlemen's Association | savunuculuk | uscattlemen.org | kayıtlı, okunamıyor | U.S. Cattlemen's Association |
 | Agbiz South Africa | mevcut_kayit | agbiz.co.za | kayıtlı, okunamıyor | Agbiz South Africa |
 | DairyNZ | mevcut_kayit | dairynz.co.nz | kayıtlı, okunamıyor | DairyNZ |
 | Dairy Australia | mevcut_kayit | dairyaustralia.com.au | kayıtlı, okunamıyor | Dairy Australia |
@@ -1220,7 +1265,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Urban Ag News | mevcut_kayit | urbanagnews.com | okunuyor | Urban Ag News |
 | FreshPlaza | mevcut_kayit | freshplaza.com | okunuyor | FreshPlaza (besliyor: 164 bilgi, 0 açık veri) |
 | Fruitnet | mevcut_kayit | fruitnet.com | kayıtlı, okunamıyor | Fruitnet (besliyor: 10 bilgi, 0 açık veri) |
-| HortiDaily | mevcut_kayit | hortidaily.com | okunuyor | HortiDaily (besliyor: 176 bilgi, 0 açık veri) |
 | Hortgro | mevcut_kayit | hortgro.co.za | okunuyor | Hortgro (besliyor: 11 bilgi, 0 açık veri) |
 | Feedipedia | mevcut_kayit | feedipedia.org | okunuyor | Feedipedia (besliyor: 1 bilgi, 0 açık veri) |
 | Dairy Herd | mevcut_kayit | dairyherd.com | okunuyor | Dairy Herd (besliyor: 6 bilgi, 0 açık veri) |

@@ -9,12 +9,12 @@ Kayıtlı kaynak (listede) ile gerçekten okunan ve bilgi hazinesini besleyen ka
 
 | Alan | Son bildirilen | V7 hedefi | Listede | Okunuyor | Kayıtlı, okunamıyor | Yalnız yapılandırma | Eksik | Hazineyi besliyor |
 |---|---|---|---|---|---|---|---|---|
-| Tarım teknolojileri | 5 | 80 | 42 | 5 | 3 | 1 | 33 | 3 |
-| Hayvancılık ve yem | 8 | 60 | 54 | 9 | 1 | 3 | 41 | 4 |
-| Patent ve Ar-Ge | 2 | 40 | 17 | 0 | 2 | 5 | 10 | 0 |
-| Ekonomi ve piyasa | 8 | 60 | 58 | 6 | 7 | 1 | 44 | 7 |
+| Tarım teknolojileri | 5 | 80 | 49 | 6 | 9 | 1 | 33 | 4 |
+| Hayvancılık ve yem | 8 | 60 | 55 | 10 | 1 | 3 | 41 | 5 |
+| Patent ve Ar-Ge | 2 | 40 | 24 | 0 | 9 | 5 | 10 | 0 |
+| Ekonomi ve piyasa | 8 | 60 | 57 | 6 | 6 | 1 | 44 | 6 |
 
-Toplam: son bildirilen 23, V7 hedefi 240, okunan 20, besleyen 14.
+Toplam: son bildirilen 23, V7 hedefi 240, okunan 22, besleyen 15.
 
 ## 2. Talimatta adı geçen kaynaklar
 
@@ -25,7 +25,7 @@ Başka kategoride (üniversite, araştırma enstitüsü, haber) zaten kayıtlı 
 | Tarım teknolojileri | 48 | 10 | 12 | 4 | 2 | 30 | 6 |
 | Hayvancılık ve yem | 51 | 12 | 12 | 5 | 4 | 30 | 5 |
 | Patent ve Ar-Ge | 20 | 4 | 2 | 2 | 5 | 11 | 0 |
-| Ekonomi ve piyasa | 26 | 2 | 4 | 4 | 1 | 17 | 5 |
+| Ekonomi ve piyasa | 26 | 3 | 5 | 3 | 1 | 17 | 5 |
 
 ### Tarım teknolojileri
 
@@ -181,7 +181,7 @@ Başka kategoride (üniversite, araştırma enstitüsü, haber) zaten kayıtlı 
 | North Dakota State Crop Budgets | küresel 1000 | ekonomi_piyasa | eksik | — |
 | University of Illinois Farmdoc | küresel 1000 | ekonomi_piyasa | eksik | — |
 | Teagasc National Farm Survey | küresel 1000 | ekonomi_piyasa | eksik | — |
-| AHDB Farm Economics | küresel 1000 | ekonomi_piyasa | kayitli_okunamiyor | evet |
+| AHDB | küresel 1000 | hayvancilik_yem | okunuyor | evet |
 | DairyNZ Economic Survey | küresel 1000 | ekonomi_piyasa | eksik | — |
 | ABARES Farm Surveys | küresel 1000 | ekonomi_piyasa | kayitli_okunamiyor | evet |
 | Farm Credit Canada | küresel 1000 | ekonomi_piyasa | yalniz_yapilandirma | — |
@@ -409,10 +409,10 @@ Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_progr
 
 ## 11. Kalan eksikler
 
-- Tarım teknolojileri: okunan 5 / hedef 80 (listede 42, besleyen 3)
-- Hayvancılık ve yem: okunan 9 / hedef 60 (listede 54, besleyen 4)
-- Patent ve Ar-Ge: okunan 0 / hedef 40 (listede 17, besleyen 0)
-- Ekonomi ve piyasa: okunan 6 / hedef 60 (listede 58, besleyen 7)
+- Tarım teknolojileri: okunan 6 / hedef 80 (listede 49, besleyen 4)
+- Hayvancılık ve yem: okunan 10 / hedef 60 (listede 55, besleyen 5)
+- Patent ve Ar-Ge: okunan 0 / hedef 40 (listede 24, besleyen 0)
+- Ekonomi ve piyasa: okunan 6 / hedef 60 (listede 57, besleyen 6)
 - Tarım teknolojileri: talimattaki 32 kaynağın okuyucusu yok: ASABE, IEEE Xplore, Fraunhofer, MIT Open Agriculture arşivi, Lincoln Agri-Robotics, UC Davis Smart Farm, Cornell Digital Agriculture, University of Sydney Australian Centre for Robotics, Carnegie Mellon Robotics Institute, University of Illinois Center for Digital Agriculture, University of Nebraska Agricultural Technology, Purdue Agricultural and Biological Engineering, farmOS, OpenTEAM, AgOpenGPS, ROS Agriculture, OpenDroneMap, OpenET, QGIS, FIWARE, OpenAg Data Alliance, FarmBot, Open Food Network, GitHub açık kaynak tarım projeleri, Precision Farming Dealer, FIRA, Agritechnica, World Agri-Tech Innovation Summit, AEF, AgGateway, Agri-TechE, AgriFoodTech araştırma ağları
 - Hayvancılık ve yem: talimattaki 34 kaynağın okuyucusu yok: WOAH, FAO DAD-IS, FAO EMPRES-i+, Interbull, International Dairy Federation, International Meat Secretariat, International Poultry Council, International Egg Commission, ADSA, ASAS, EFSA Animal Health and Welfare, University of Wisconsin Dairy Research, Cornell PRO-DAIRY, Penn State Dairy Extension, University of Minnesota Dairy Extension, University of Florida Animal Sciences, UC Davis Animal Science, Kansas State Animal Sciences, Texas A&M Animal Science, Wageningen Livestock Research, INRAE Animal Nutrition, Friedrich-Loeffler-Institut, Feedtables (INRAE-CIRAD-AFZ), NASEM hayvan besleme, FEDNA, CVB Feed Tables, NorFor, CNCPS, USDA FoodData Central, FAO yem araştırmaları, IFIF, AFIA, FeedNavigator, MycoKey
 - Patent ve Ar-Ge: talimattaki 16 kaynağın okuyucusu yok: WIPO PATENTSCOPE, Espacenet, EPO Open Patent Services, USPTO Open Data Portal, Google Patents, The Lens, CORDIS, Horizon Europe proje sonuçları, EU CAP Network, EIP-AGRI, USDA NIFA proje arşivleri, UKRI Gateway to Research, Eureka Network, CGIAR proje veri tabanları, Joint Research Centre, Enterprise Europe Network
