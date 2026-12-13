@@ -1,0 +1,59 @@
+"""Resmî API kanalları ve Eurostat tarım süzgeci (ağsız)."""
+import json
+
+import pytest
+
+from app import api_kanallari as ak
+from app import robots_gate
+from app import source_intake as si
+
+GUN = "2026-12-13"
+WB = {"total": 2, "documents": {
+    "D1": {"docdt": "2026-12-10T00:00:00Z", "display_title": "Agricultural Productivity Report",
+           "url": "http://documents.worldbank.org/curated/en/1", "abstracts": {"cdata!": "Farm output"}},
+    "D2": {"docdt": "2025-01-01T00:00:00Z", "display_title": "Eski rapor", "url": "http://documents.worldbank.org/curated/en/2"},
+    "facets": {}}}
+OA = {"results": [{"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1/x", "display_name": "Wheat yield",
+                   "publication_date": "2026-12-12"},
+                  {"id": "https://openalex.org/W2", "doi": None, "display_name": "", "publication_date": "2026-12-12"}]}
+
+
+def test_request_urls_are_bounded_and_keyless():
+    wb = ak.istek("worldbank_wds", GUN)
+    assert wb.startswith("https://search.worldbank.org/api/v3/wds?") and "strdate=2026-11-13" in wb
+    oa = ak.istek("openalex", GUN)
+    assert "from_publication_date:2026-12-06" in oa and "topics.field.id:11" in oa and "key" not in oa
+    with pytest.raises(ValueError):
+        ak.istek("bilinmeyen", GUN)
+
+
+def test_rows_https_and_required_fields():
+    wb = ak.satirlar("worldbank_wds", json.dumps(WB).encode())
+    assert wb[0]["link"] == "https://documents.worldbank.org/curated/en/1" and wb[0]["summary"] == "Farm output"
+    oa = ak.satirlar("openalex", json.dumps(OA).encode())
+    assert [r["link"] for r in oa] == ["https://doi.org/10.1/x"]  # başlıksız kayıt atılır
+    with pytest.raises(ValueError):
+        ak.satirlar("openalex", b"<html>")
+
+
+def test_read_api_uses_window_and_robots(monkeypatch):
+    robots_gate.clear()
+    monkeypatch.setattr(si, "fetch_robots", lambda u: (b"User-agent: *\nAllow: /\n", u))
+    monkeypatch.setattr(si, "fetch", lambda url, hosts, accept=None, truncate=False: (json.dumps(WB).encode(), url))
+    src = {"name": "World Bank", "region": "Dünya", "language": "en", "topics": ["economics"],
+           "homepage": "https://worldbank.org/", "api": "worldbank_wds"}
+    r = si.read_once(src, GUN)
+    assert r["status"] == "ok" and r["method"] == "api" and [i["title"] for i in r["items"]] == ["Agricultural Productivity Report"]
+    robots_gate.clear()
+    monkeypatch.setattr(si, "fetch_robots", lambda u: (b"User-agent: *\nDisallow: /api/\n", u))
+    assert si.read_once(src, GUN)["status"] == "failed"  # robots yasaklarsa istek gönderilmez
+    robots_gate.clear()
+
+
+def test_eurostat_filter_keeps_only_agriculture_datasets():
+    src = {"name": "Eurostat", "region": "Avrupa", "language": "en", "topics": ["economics"], "filter": "eurostat_tarim"}
+    tarim = si.build_item(src, GUN, "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_CPSH1",
+                          'APRO_CPSH1 - "Dataset: updated data"', "2026-12-12 11:00:00.0", "Crop production in EU standard humidity")
+    assert tarim["title"] == "Eurostat veri güncellemesi: APRO_CPSH1 — Crop production in EU standard humidity"
+    assert si.build_item(src, GUN, "https://ec.europa.eu/eurostat/databrowser/product/page/LFSQ_X",
+                         'LFSQ_EGAN - "Dataset: updated data"', "2026-12-12 11:00:00.0", "Employment") is None

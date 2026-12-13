@@ -156,16 +156,17 @@
     "region": "ABD",
     "language": "en",
     "kind": "media",
-    "homepage": "https://agri-pulse.com/",
+    "homepage": "https://www.agri-pulse.com/",
     "topics": [
       "policy",
       "finance",
       "trade"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "status": "ok",
+    "feed_url": "https://www.agri-pulse.com/rss/articles",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Hedef 150 (13 Aralık 2026): ana sayfa akış bağlantısı ilan etmiyor; /rss/articles RSS 2.0, 30 öğe, robots izinli (yalnız /search vb. yasak)."
   },
   {
     "name": "Feedstuffs",
@@ -527,10 +528,12 @@
       "consumption",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "filter": "eurostat_tarim",
+    "access_note": "Hedef 150 (13 Aralık 2026): resmî veri seti güncelleme RSS'i (haftada ~2.400 güncelleme, ~70'i tarım); yalnız tarım kodları alınır."
   },
   {
     "name": "Wageningen",
@@ -1277,10 +1280,12 @@
       "inputs",
       "economics"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "enabled": true,
+    "api": "worldbank_wds",
+    "discovery_method": "api",
+    "access_note": "Hedef 150 (13 Aralık 2026): haber API'si Eylül 2026'dan beri güncel değil; Documents & Reports API v3, Publications & Research, tarım (ayda ~20 rapor)."
   },
   {
     "name": "CGIAR",
@@ -1342,10 +1347,12 @@
       "technology",
       "economics"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "enabled": true,
+    "api": "openalex",
+    "discovery_method": "api",
+    "access_note": "Hedef 150 (13 Aralık 2026): OpenAlex works API, Agricultural and Biological Sciences alanı, son 7 gün; robots Allow /; anahtarsız."
   },
   {
     "name": "Crossref",

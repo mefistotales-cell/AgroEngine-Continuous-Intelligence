@@ -152,17 +152,42 @@ def parse_feed(raw,source,day):
             stamp=val("published") or val("pubDate") or val("date")
             title=val("title")
             summary=val("description") or val("summary") or val("content")
-            # General news feeds contribute only explicitly agricultural headlines.
-            if source.get("filter")=="agri_only" and not is_agricultural(title):continue
-            classification=classify_topic(title,summary,source.get("topics",[]))
-            topic=classification["topic"]
-            published,confidence=date_info(stamp)
-            item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=topic,language=source["language"],topic_review_required=True),day)
-            item["date_confidence"]=confidence
-            out.append({**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))})
+            item=build_item(source,day,link,title,stamp,summary)
+            if item:out.append(item)
         except (ValueError,TypeError,AttributeError,IndexError):continue
         if len(out)>=30:break
     return out
+EUROSTAT_TARIM=re.compile(r"^(APRO|AACT|AEI|AGR|EF|ORG|TAG\d|FOOD|SDG_02)[A-Z0-9_]*\b")
+def build_item(source,day,link,title,stamp,summary):
+    """Akış ve API öğesi için ortak yol: süzgeç, sınıflandırma, tarih penceresi (intake). Süzgeçten geçmezse None."""
+    # General news feeds contribute only explicitly agricultural headlines.
+    if source.get("filter")=="agri_only" and not is_agricultural(title):return None
+    if source.get("filter")=="eurostat_tarim":
+        # Eurostat veri seti güncelleme akışı: yalnız tarım veri setleri (kod öneki); başlık kod + veri seti adı
+        m=EUROSTAT_TARIM.match(title)
+        if not m:return None
+        title=f"Eurostat veri güncellemesi: {m.group(0)} — {summary}".strip(" —")
+    classification=classify_topic(title,summary,source.get("topics",[]))
+    published,confidence=date_info(stamp)
+    item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=classification["topic"],language=source["language"],topic_review_required=True),day)
+    item["date_confidence"]=confidence
+    return {**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))}
+def read_api(source,day,hosts):
+    """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz."""
+    from app import api_kanallari, robots_gate
+    url=api_kanallari.istek(source["api"],day)
+    host=urllib.parse.urlsplit(url).hostname
+    rp=robots_gate.rules_for(url,fetch_robots)
+    if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows API: "+rp.reason)
+    raw,_=fetch(url,hosts|{host},accept=api_kanallari.ACCEPT_JSON)
+    out=[]
+    for r in api_kanallari.satirlar(source["api"],raw):
+        try:
+            item=build_item(source,day,r["link"],r["title"],r["stamp"],r["summary"])
+        except (ValueError,TypeError):continue
+        if item:out.append(item)
+        if len(out)>=30:break
+    return {"name":source["name"],"status":"ok","feed_url":url,"method":"api","items":out}
 def read_source(source,day):
     """Kaynağı okur; başarısızsa güvenli onarım zincirini dener (app.erisim_onarim). Bilgi akışı tek hatayla kopmaz."""
     first=read_once(source,day)
@@ -179,6 +204,7 @@ def read_once(source,day):
     feed=source.get("feed_url") or KNOWN.get(source["name"])
     if feed:hosts.add(urllib.parse.urlsplit(feed).hostname)
     try:
+        if source.get("api"):return read_api(source,day,hosts)
         if not feed:
             robots_url="https://"+host+"/robots.txt"
             try:
