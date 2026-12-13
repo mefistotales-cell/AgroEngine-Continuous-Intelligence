@@ -157,7 +157,7 @@ step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-
 # erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
 # Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
 step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
-# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 4 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
+# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 8 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
 # tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
 # (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 2 GB.
 # Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
