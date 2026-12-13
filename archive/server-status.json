@@ -62,51 +62,10 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261213T134228Z",
-  "server_sources": {
-    "total": 806,
-    "ok": 770,
-    "failed": [
-      "AMIS",
-      "AgFunderNews",
-      "AgWeb",
-      "Agbiz South Africa",
-      "Agronews Castilla y León",
-      "Agronotizie",
-      "CIP",
-      "CSIRO",
-      "DSİ",
-      "Dairy Australia",
-      "DairyNZ",
-      "EU Agri-food Data",
-      "Embrapa",
-      "Farmers Weekly",
-      "Fruitnet",
-      "IBGE",
-      "ICRAF",
-      "IFPRI",
-      "INIA Uruguay",
-      "INRAE",
-      "IWMI",
-      "Meat & Livestock Australia",
-      "Morning Ag Clips",
-      "Notícias Agrícolas",
-      "RealAgriculture",
-      "Successful Farming",
-      "TAGEM",
-      "TMO",
-      "Tarım ve Orman Bakanlığı",
-      "TÜİK",
-      "USDA FAS",
-      "Valencia Fruits",
-      "Western Producer",
-      "Çin Tarım Bakanlığı",
-      "Çin İstatistik Bürosu",
-      "İzmir Kalkınma Ajansı"
-    ]
-  },
+  "synced_at": "20261213T134426Z",
+  "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20261213T134228Z",
+    "uretildi": "20261213T134426Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -918,7 +877,7 @@
     "sunucuda": 771
   },
   "sunucu_adaylari": {
-    "uretildi": "20261213T134228Z",
+    "uretildi": "20261213T134426Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-updates-directive-concerning-fgis-fda-memorandum-understanding",
@@ -34048,42 +34007,13 @@
   },
   "server_package_summary": {
     "received": 16,
-    "processed": 16,
-    "duplicate": 0,
+    "processed": 0,
+    "duplicate": 16,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 35,
-    "new_by_publisher": {
-      "Agriland": 3,
-      "Boerderij": 2,
-      "Farmers Weekly South Africa": 1,
-      "Nieuwe Oogst": 1,
-      "Tarımdan Haber": 2,
-      "The Hindu BusinessLine": 11,
-      "Top Agrar Polska": 1,
-      "AHDB": 1,
-      "Agrarheute": 1,
-      "Agrolink": 2,
-      "Agropolska": 1,
-      "Globo Rural": 1,
-      "Agri-Pulse": 1,
-      "Agrodigital": 1,
-      "Bichos de Campo": 2,
-      "Canal Rural": 1,
-      "Clarín Rural": 2,
-      "Infocampo": 1
-    },
-    "tables": {
-      "knowledge_entries": {
-        "gelen": 585,
-        "yeni": 45
-      },
-      "source_files": {
-        "gelen": 8,
-        "yeni": 0
-      }
-    }
+    "new_articles": 0,
+    "new_by_publisher": {}
   },
   "kaynak_kesfi": {
     "ts": "20261213T112356Z",
