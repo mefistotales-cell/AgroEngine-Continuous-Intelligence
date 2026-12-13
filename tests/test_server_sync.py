@@ -37,6 +37,33 @@ def test_export_bundle_small_and_atomic(tmp_path):
     assert b["runs"][0]["github_watch"] is None  # bekçi çıktısı yoksa boş
 
 
+def test_export_recovers_science_without_source_intake(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app import knowledge
+
+    state = make_state(tmp_path)
+    for ts in ("20261207T120000Z", "20261208T120000Z"):
+        run = state / "runs" / ts
+        duckdb.connect(str(run / "baseline.duckdb")).close()
+        candidate = knowledge.entry("research", "agris:" + ts, {
+            "title": "Irrigation", "subjects": ["sulama"], "finding": "Künye", "location": "belirtilmedi",
+            "design": "künye", "verification": "aday",
+        }, ["https://agris.fao.org/"], "science")
+        knowledge.store(run / "pilot-output" / "research.duckdb", [candidate], "2026-12-07")
+
+    bundle = ss.export(state, tmp_path / "bundle.json", code_version="abc1234")
+    assert [p["kaynak"] for p in bundle["paketler"]] == [
+        "tablo:knowledge_entries@20261207T120000Z#0", "tablo:knowledge_entries@20261208T120000Z#0",
+    ]
+    archive = tmp_path / "research.duckdb"
+    status = tmp_path / "server-status.json"
+    ss.ingest(bundle, archive, status)
+    persisted = json.loads(status.read_text())
+    assert persisted["server_package_summary"]["tables"]["knowledge_entries"]["yeni"] == 2
+    assert persisted["server_outbox"]["gonderilen"] == 2
+    assert ss.ingest_packages(bundle["paketler"], archive)["duplicate"] == 2
+
+
 def test_export_prefers_code_version_file(tmp_path, monkeypatch):
     """Deploy'un yazdığı tam commit git'ten önce gelir; git hiç çağrılmaz."""
     state = make_state(tmp_path, statuses=("ok",))
@@ -88,6 +115,9 @@ def test_export_records_git_error_without_secrets(tmp_path, monkeypatch):
     ss.ingest(b, tmp_path / "research.duckdb", status)
     st = json.loads(status.read_text())
     assert st["code_version"] is None and st["code_version_error"] == b["code_version_error"]
+    assert set(st["kaynak_yonlendirme"]) == {"uretildi", "kaynaklar", "sunucuda"}
+    assert st["sunucu_adaylari"]["adaylar"] == []
+    assert st["server_package_summary"]["errors"] == []
     assert "ghp_" not in status.read_text()
 
     def missing_git(*_a, **_k):

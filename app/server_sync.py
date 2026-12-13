@@ -113,7 +113,23 @@ def run_record(run_dir, heartbeat):
             "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey, "github_watch": github}
 
 
-def paketle_son_calisma(state, beats):
+def paketle_tablolar(state, beats, surum):
+    """Recover any saved table differences even when source intake failed in that run."""
+    from app import toplama_paketi as tp
+
+    for b in beats:
+        ts = str(b.get("ts", ""))
+        if not TS.fullmatch(ts):
+            continue
+        run = Path(b.get("run") or Path(state) / "runs" / ts)
+        taban, guncel = run / "baseline.duckdb", run / "pilot-output" / "research.duckdb"
+        if taban.exists() and guncel.exists():
+            gun = datetime.strptime(ts, "%Y%m%dT%H%M%SZ").date().isoformat()
+            tp.tablo_paketleri(state, taban, guncel, ts, gun, surum)
+            taban.unlink()
+
+
+def paketle_son_calisma(state, beats, surum):
     """Son çalışmanın kaynak okumasını giden kutusuna paketler: `haber` (adaylar) ve `kaynak_durumu` (kaynak başına
     okuma sonucu). Aynı çalışma yeniden paketlenirse aynı kimlik çıkar, kutuda ikinci dosya oluşmaz."""
     from app import toplama_paketi as tp
@@ -132,14 +148,6 @@ def paketle_son_calisma(state, beats):
                  for r in data.get("sources", []) if isinstance(r, dict) and r.get("name")]
         adaylar = [{k: v for k, v in c.items() if k != "site_review"} for c in data.get("candidates", [])
                    if isinstance(c, dict) and str(c.get("url", "")).startswith(("https://", "http://"))]
-        surum = resolve_code_version()[0] or ""
-        # Toplayıcıların hazine kopyasına yazdığı yeni satırlar (bilimsel, istatistik, maliyet, hayvancılık, belge).
-        # Taban, döngü başında data dalından indirilen kopyadır; paketlendikten sonra silinir (disk).
-        run_dir = Path(b.get("run") or Path(state) / "runs" / b["ts"])
-        taban, guncel = run_dir / "baseline.duckdb", run_dir / "pilot-output" / "research.duckdb"
-        if taban.exists() and guncel.exists():
-            tp.tablo_paketleri(state, taban, guncel, b["ts"], gun, surum)
-            taban.unlink()
         tp.kutuya_koy(state, tp.zarf("kaynak_durumu", f"source_intake@{b['ts']}", durum, gun, "iç ölçüm", surum))
         if adaylar:
             tp.kutuya_koy(state, tp.zarf("haber", f"source_intake@{b['ts']}", adaylar, gun,
@@ -199,7 +207,8 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
               "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
     from app import toplama_paketi as tp
-    paketle_son_calisma(state, beats)
+    paketle_tablolar(state, beats, code_version or "")
+    paketle_son_calisma(state, beats, code_version or "")
     paketler, kutu = tp.kutudakiler(state)
     bundle["paketler"], bundle["kutu"] = paketler, kutu
     if version_error:
@@ -346,8 +355,6 @@ def ingest(bundle, archive, status_path=None):
               "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),
               "search_engines": ((latest or {}).get("turkey_search") or {}).get("engines") or None,
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
-    if status_path:
-        Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
     status["server_sources"] = news.get("sources")
     from app import toplama_paketi as tp
     with closing(duckdb.connect(str(archive))) as db:
@@ -357,6 +364,12 @@ def ingest(bundle, archive, status_path=None):
                                     "sunucuda": sum(1 for v in yon.values() if v == "sunucu")}
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
+    status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
+    if status_path:
+        path = Path(status_path)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(status, ensure_ascii=False, indent=2))
+        temp.replace(path)
     summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik,
                "server_news": news, "latest": status["latest_run"]}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
