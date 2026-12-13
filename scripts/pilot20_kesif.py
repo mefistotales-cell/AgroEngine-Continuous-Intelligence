@@ -43,6 +43,11 @@ def soru_kimligi(soru):
     return soru if isinstance(soru, str) else soru["id"]
 
 
+def imza(g):
+    """Arama imzası: keşif sorgusu konu + ürün + kapsamdan kurulur; aynı imza aynı aramadır."""
+    return ("imza", g["konu"], g["urun"], g["kapsam"])
+
+
 def gorev_sec(db, sid, haric=(), tercih=()):
     """Pilot sorusunun talep ettiği görevlerden: önce pilot konusundaki (`tercih`), sonra soruya özgü (standart motor
     konusu dışı), en son öteki; her grupta ürünü belli ve puanı yüksek olan. Başka pilotun aldığı görev (`haric`)
@@ -51,7 +56,7 @@ def gorev_sec(db, sid, haric=(), tercih=()):
     c.row_factory = sqlite3.Row
     try:
         rows = [dict(r) for r in c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ?", (f'%"{sid}"%',))
-                if r["gorev_id"] not in haric]
+                if r["gorev_id"] not in haric and imza(r) not in haric]
     finally:
         c.close()
 
@@ -146,7 +151,13 @@ def main(argv=None):
         from app import cozum_kesfi as ck
         t = ck.terimler()
         sec = {int(x) for x in a.yalniz.split(",")} if a.yalniz else None
-        alinan = {json.loads(j.read_text(encoding="utf-8"))["gorev"]["gorev_id"] for j in OUT.glob("*/acik-kesif.json")}
+        alinan = set()
+        for j in OUT.glob("*/acik-kesif.json"):
+            eg = json.loads(j.read_text(encoding="utf-8"))["gorev"]
+            if not sec or int(j.parent.name[:2]) not in sec:  # yeniden aranan pilotun eski imzası serbest
+                alinan |= {eg["gorev_id"], imza(eg)}
+            else:
+                alinan.add(eg["gorev_id"])
         for no, slug, _baslik, soru, *_ in p20.PILOTLAR:
             if sec and no not in sec:
                 continue
@@ -161,7 +172,7 @@ def main(argv=None):
             bas = time.time()
             s = ck.kesfet(g["eksik"], g["konu"], g["urun"], t=t, il=g["kapsam"], n=5, metin_ust=2)
             sure = round(time.time() - bas, 1)
-            alinan.add(g["gorev_id"])
+            alinan |= {g["gorev_id"], imza(g)}
             if a.ham:
                 h = Path(a.ham) / d.name
                 h.mkdir(parents=True, exist_ok=True)

@@ -1,30 +1,33 @@
 {
  "gorev": {
-  "gorev_id": "arg-01535d838157e155",
-  "konu": "ekonomi",
-  "urun": "sheep",
-  "kapsam": "İzmir",
-  "eksik": "İlaç: kullanım miktarı kaynağı bulunamadı",
-  "oncelik": "P0",
+  "gorev_id": "arg-1dc2293edf1989fd",
+  "konu": "yem",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok",
+  "oncelik": "P1",
   "puan": 60
  },
- "sure_sn": 59.7,
+ "sure_sn": 121.8,
  "ozet": {
   "deneme": 25,
   "erisilemedi": 1,
-  "ham_sonuc": 82,
-  "ilgili_yayin": 19,
-  "cozum_cumlesi_olan": 12,
-  "olculmus_etki_olan": 9,
-  "acik_erisim": 16,
-  "turkiye_adresli": 0,
+  "ham_sonuc": 92,
+  "ilgili_yayin": 46,
+  "cozum_cumlesi_olan": 24,
+  "olculmus_etki_olan": 10,
+  "acik_erisim": 38,
+  "turkiye_adresli": 4,
   "dil_basina": {
-   "en": 11,
-   "fa": 2,
-   "pt": 2,
-   "fr": 2,
-   "ru": 1,
-   "es": 1
+   "en": 20,
+   "es": 6,
+   "tr": 6,
+   "pt": 5,
+   "de": 3,
+   "fr": 3,
+   "sp": 1,
+   "fa": 1,
+   "bilinmiyor": 1
   }
  },
  "robots_reddi": {
@@ -36,104 +39,100 @@
  },
  "editor_bakabilir": {
   "SciELO": {
-   "en": "https://search.scielo.org/?q=sheep%20reducing%20production%20cost",
-   "tr": "https://search.scielo.org/?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://search.scielo.org/?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://search.scielo.org/?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://search.scielo.org/?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://search.scielo.org/?q=Schafe%20Senkung%20Produktionskosten"
+   "en": "https://search.scielo.org/?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://search.scielo.org/?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://search.scielo.org/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://search.scielo.org/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://search.scielo.org/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://search.scielo.org/?q=alternative%20Futtermittel%20Kostensenkung"
   },
   "DergiPark": {
-   "en": "https://dergipark.org.tr/tr/search?q=sheep%20reducing%20production%20cost",
-   "tr": "https://dergipark.org.tr/tr/search?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://dergipark.org.tr/tr/search?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://dergipark.org.tr/tr/search?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://dergipark.org.tr/tr/search?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://dergipark.org.tr/tr/search?q=Schafe%20Senkung%20Produktionskosten"
+   "en": "https://dergipark.org.tr/tr/search?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://dergipark.org.tr/tr/search?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://dergipark.org.tr/tr/search?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://dergipark.org.tr/tr/search?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://dergipark.org.tr/tr/search?q=alternative%20Futtermittel%20Kostensenkung"
   },
   "HAL": {
-   "en": "https://hal.science/search/index/?q=sheep%20reducing%20production%20cost",
-   "tr": "https://hal.science/search/index/?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://hal.science/search/index/?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://hal.science/search/index/?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://hal.science/search/index/?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://hal.science/search/index/?q=Schafe%20Senkung%20Produktionskosten"
+   "en": "https://hal.science/search/index/?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://hal.science/search/index/?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://hal.science/search/index/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://hal.science/search/index/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://hal.science/search/index/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://hal.science/search/index/?q=alternative%20Futtermittel%20Kostensenkung"
   },
   "AGRIS": {
-   "en": "https://agris.fao.org/search/en?query=sheep%20reducing%20production%20cost",
-   "tr": "https://agris.fao.org/search/en?query=koyun%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://agris.fao.org/search/en?query=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://agris.fao.org/search/en?query=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://agris.fao.org/search/en?query=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://agris.fao.org/search/en?query=Schafe%20Senkung%20Produktionskosten"
+   "en": "https://agris.fao.org/search/en?query=alternative%20feed%20cost%20reduction",
+   "tr": "https://agris.fao.org/search/en?query=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://agris.fao.org/search/en?query=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://agris.fao.org/search/en?query=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://agris.fao.org/search/en?query=alternative%20Futtermittel%20Kostensenkung"
   }
  },
  "adaylar": [
   {
-   "baslik": "Planning and Manufacturing of Circular Forcing Pen for Veterinary Operations and Sheep Washing and Comparing it with Traditional Method.",
-   "yil": 2026,
-   "doi": "10.1080/10888705.2026.2755787",
-   "url": "https://doi.org/10.1080/10888705.2026.2755787",
-   "dergi": "Journal of applied animal welfare science : JAAWS",
+   "baslik": "Kaba Yem Kaynağı Olarak Şerbetçi Otu (Humulus lupulus L.)",
+   "yil": 2021,
+   "doi": null,
+   "url": "https://dergipark.org.tr/tr/pub/bseufbd/issue/70447/1027051",
+   "dergi": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "For this reason, alternative roughage sources should be included in the rations.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Optimal dairy feed input selection under alternative feeds availability and relative prices",
+   "yil": 2019,
+   "doi": "10.1016/j.inpa.2019.03.004",
+   "url": "https://doi.org/10.1016/j.inpa.2019.03.004",
+   "dergi": "Information Processing in Agriculture",
    "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": false,
-   "bulan": [
-    "europepmc:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "For both vaccines, vaccination time and the number of injured ewes were significantly reduced using the CFP compared with the TM ( p   p  = 0.015 and  p  = 0.047, respectively).",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "In the washing experiment, the CFP significantly reduced washing time ( p   p = 0.063 ).",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Using the CFP decreased plasma cortisol concentrations, heart rates, and respiratory rates during both vaccination and washing procedures compared with the TM ( p  < 0.001).",
-     "tur": "olculmus_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Efficiency of crossing ewes of the Pechora breed with rams of the Ostfriesian breed in the conditions of Far North",
-   "yil": 2020,
-   "doi": "10.30766/2072-9081.2020.21.4.443-452",
-   "url": "https://www.agronauka-sv.ru/jour/article/view/583",
-   "dergi": "Аграрная наука Евро-Северо-Востока",
-   "dil": "ru",
    "ulkeler": [
-    "RU"
+    "NL",
+    "OM",
+    "US"
    ],
    "acik_erisim": true,
    "bulan": [
-    "doaj:en"
+    "openalex:en"
    ],
    "alintilar": [
     {
-     "cumle": "The wool fineness of crossbreeds has increased to 56-60 quality, and the fleece evenness to 100 %, while twice reducing the cost of shearing.",
+     "cumle": "Furthermore, and on average, multiple meal feed scenarios provided 10% higher dietary crude protein contents compared to grain based feed scenarios (i.e.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "There is a tendency to increase the average daily gain in live weight of Pechora-Ostfriesian young sheep at the age of three to seven months by 17.4 g, or 18.1 %.",
+     "cumle": "Meanwhile, multiple meal feeding cost was 11% lower than that in the grain based feeding scenarios.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "However, the production of live weight gain per ewe per year was higher in crossbreeds by 4.4 kg, which suggests the prospects of crossing.",
+     "cumle": "Additionally, the use of multiple meals reduces alfalfa dietary inclusion by 7% on dry matter basis.",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "The Effect of Non-Forage Fiber Sources in the Starter Diet of Holstein Heifer Calves on Performance, Rumen Fermentation and Blood Parameters",
+   "baslik": "Welding productivity improvement by novel high deposition dual wire gas metal arc welding technology",
    "yil": 2026,
-   "doi": "10.22067/ijasr.2026.96569.1280",
-   "url": "https://ijasr.um.ac.ir/article_47960_4a907eba6a8d0223e39ee7d45672e26b.pdf",
-   "dergi": "پژوهشهای علوم دامی ایران",
-   "dil": "fa",
+   "doi": "10.1016/j.jmrt.2026.11.223",
+   "url": "http://www.sciencedirect.com/science/article/pii/S223878542603142X",
+   "dergi": "Journal of Materials Research and Technology",
+   "dil": "en",
    "ulkeler": [
-    "IR"
+    "NL"
    ],
    "acik_erisim": true,
    "bulan": [
@@ -141,25 +140,52 @@
    ],
    "alintilar": [
     {
-     "cumle": "This study may contribute to a better understanding of the role of non-forage fiber sources in improving calf health and performance and provide practical insights for optimizing nutritional strategies in dairy production systems.Materials and Methods: The experiment was conducted using 24 Holstein ",
+     "cumle": "Results demonstrate that a preheated secondary wire feeding ratio of 67% (2/3 of the primary wire speed during filling passes) ensures smooth wire entry and prevents solid-to-solid contact.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "The concentrations of triglycerides and VLDL were significantly lower (P < 0.05) in calves fed the wheat bran diet compared with the other treatments.",
+     "cumle": "This optimized configuration yielded a 30% reduction in total welding time and a 30% decrease in total cumulative linear energy, preserving the low-heat-input regime characteristic of GMAW.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Rumination was visually assessed, and the onset of rumination was defined as the age at which each calf was observed ruminating for three consecutive days; this age was recorded at the end of the third day.Results and Discussion: The results indicated that calves fed wheat bran had higher average da",
+     "cumle": "However, current strategies to improve productivity, such as increasing wire feed speed or wire diameter, are limited by process stability and inherently result in higher heat input negatively affecting joint properties.",
      "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "Análisis de la competitividad del sistema extensivo de producción ovina de pequeña escala en el sureste hidalguense.",
-   "yil": 2024,
-   "doi": "10.22231/asyd.v21i3.1625",
-   "url": "http://dx.doi.org/10.22231/asyd.v21i3.1625",
-   "dergi": "Agricultura Sociedad y Desarrollo",
+   "baslik": "Sunflower Protein Concentrate as an Alternative to Soybean Meal in Broiler Diets: Effects on Growth Performance, Ileal Amino Acid Digestibility, and Intestinal Fermentation.",
+   "yil": 2026,
+   "doi": "10.3390/ani16223646",
+   "url": "https://doi.org/10.3390/ani16223646",
+   "dergi": "Animals : an open access journal from MDPI",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Increasing SBM replacement with SFC improved growth performance, with significant linear responses for body weight (BW), BW gain (BWG), and feed conversion ratio (FCR) over the 35-day experimental period ( p   p   p  < 0.05), indicating reduced proteolytic fermentation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Despite higher feed costs with increasing SFC inclusion, SFC 2/3 provided the most favorable balance between performance and economic return.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The combined biological and economic responses indicate that partial replacement, particularly around two-thirds of SBM protein, may provide a more favorable balance than complete replacement under the price conditions evaluated.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Uso de residuos citrícolas en la alimentación de bovinos y caprinos lecheros: revisión sistemática",
+   "yil": 2026,
+   "doi": "10.29059/cvpa.v4i1.49",
+   "url": "https://doi.org/10.29059/cvpa.v4i1.49",
+   "dergi": "Ciencias Veterinarias y Producción Animal",
    "dil": "es",
    "ulkeler": [
     "MX"
@@ -170,24 +196,80 @@
    ],
    "alintilar": [
     {
-     "cumle": "Los resultados revelaron que el pastoreo como base alimenticia (escenario real), en lugar de alimento comercial (escenario simulado), incrementa la rentabilidad del sistema ovino en 53%, lo que se traduce en una reducción de costo (32%) y un aumento en la utilidad de $10,830 (diez mil ochocientos tr",
+     "cumle": "En ganado bovino, la inclusión del 12.3% en MS en la dieta mejora la producción láctea diaria (38.0 kg/d.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "La alta dependencia del pastoreo y mano de obra familiar observada en el escenario simulado, indican que la producción ovina de pequeña escala en Singuilucan, podría ser vulnerable, si perdiera las ventajas microregionales que le aportan estos factores, lo cual, se traduciría en una reducción compet",
+     "cumle": "En cabras la inclusión del 59.4% en MS mejora la producción de leche diaria (reportando hasta 2.01 kg/d).",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Economic Evaluation of Research Projects Related to Sheep and Goat in Ardabil Province",
-   "yil": 2023,
-   "doi": null,
-   "url": "http://rap.sanru.ac.ir/article-1-1348-en.pdf",
-   "dergi": "پژوهشهای تولیدات دامی",
-   "dil": "fa",
+   "baslik": "Alimentos funcionales, una nueva alternativa de alimentación",
+   "yil": 2006,
+   "doi": "10.22579/20112629.194",
+   "url": "http://dx.doi.org/10.22579/20112629.194",
+   "dergi": "Orinoquia",
+   "dil": "es",
    "ulkeler": [
-    "IR"
+    "ES"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "El consecuente crecimiento en la producción, mercado y consumo de los alimentos funcionales crea nuevas alternativas económicas y empresariales, que para muchos países pueden constituir además de la generación de divisas, una excelente alternativa en la lucha por mejorar la nutrición y salud de sus ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Resulta casi familiar encontrar actualmente en los supermercados de muchos países del mundo, alimentos que reducen el colesterol, ayudan a disminuir el peso corporal, evitan la osteoporosis, regulan la tensión arterial, o inclusive caramelos que evitan la caries dental.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Foods that reduce cholesterol intake, help weight loss, avoid osteoporosis, regulate blood pressure and even candy that prevents dental cavities can habitually be found in many supermarkets around the world.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "[ICT in the evaluation of the quality of medical care].",
+   "yil": 2025,
+   "doi": "10.5281/zenodo.14901762",
+   "url": "https://doi.org/10.5281/zenodo.14901762",
+   "dergi": "Revista medica del Instituto Mexicano del Seguro Social",
+   "dil": "sp",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The cost of the IP was 9.3 times higher than that of the VV.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Background The Virtual Verification Application (VVA) was developed as an information and communication technology with the potential to support the formative aspect of evaluation, reduce costs, improve productivity, and provide results and feedback immediately.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclusions The VVA and the IP evaluations have similar performance, with a significant reduction in costs.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "<b>Fish by-product meal in diets for commercial laying hens",
+   "yil": 2017,
+   "doi": "10.4025/actascianimsci.v39i3.34102",
+   "url": "https://periodicos.uem.br/ojs/index.php/ActaSciAnimSci/article/view/34102",
+   "dergi": "Acta Scientiarum: Animal Sciences",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
    ],
    "acik_erisim": true,
    "bulan": [
@@ -195,86 +277,11 @@
    ],
    "alintilar": [
     {
-     "cumle": "The data used for economic evaluation in this project is the type of recorded (library) data related to research costs and transfer of research results to users, including All the direct costs of the implementation of the relevant research projects (the implementation cost included in the project ce",
+     "cumle": "This study aimed to evaluate the increasing levels (0, 1, 2, 3 e 4%) of fish by-product meal in diets for laying hens on performance, egg quality and economic analysis.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "The results of this research, considering the comprehensiveness of research incomes and costs and the use of different methods such as cost-benefit ratio analysis and internal rate of return to estimate the economic effects of research activities, provide documentary evidence to be presented to poli",
-     "tur": "nitel_etki"
-    },
-    {
-     "cumle": "The cost-benefit analysis criteria and the internal rate of return are clear criteria for the economic evaluation of research results.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Vaccine approaches for the 'therapeutic management' of Mycobacterium avium subspecies paratuberculosis infection in domestic livestock",
-   "yil": 2019,
-   "doi": "10.1080/01652176.2019.1667042",
-   "url": "http://dx.doi.org/10.1080/01652176.2019.1667042",
-   "dergi": "Veterinary Quarterly",
-   "dil": "en",
-   "ulkeler": [
-    "GB"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "doaj:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "Internationally, 146 vaccine trials/studies have been conducted in different countries for the control of JD and have shown remarkable reduction in its national prevalence.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Good herd management, improved hygiene, ‘test and cull’ methodology, proper disposal of animal excreta and monitoring of MAP bio-load were also regarded as crucial in the 'therapeutic' management of JD.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Suggestions for reformation in sheep farms based on production cost",
-   "yil": 2009,
-   "doi": null,
-   "url": "http://agris.fao.org/agris-search/search.do?recordID=US201301725603",
-   "dergi": "Eureka! Institutional Repository (Eureka!)",
-   "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": false,
-   "bulan": [
-    "openalex:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "As an application of the proposed methodology, we used economic data from 110 Greek sheep farms.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "It is concluded that all efforts to reduce production costs should aim at: a) a productive use and rational utilisation of the fixed capital, b) a reduction of production costs for animal food, c) a productive valorisation of family labour.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Implementation of Targeted Selective Treatment (TST) in a Commercial Smallholder Sheep Flock: Reduction in Anthelmintic Expenditure.",
-   "yil": 2026,
-   "doi": "10.1002/vms3.71286",
-   "url": "https://doi.org/10.1002/vms3.71286",
-   "dergi": "Veterinary medicine and science",
-   "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": true,
-   "bulan": [
-    "europepmc:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "A fecal egg count reduction test (FECRT) was conducted prior to implementation, and levamisole was the AH with the best efficacy, with 90% (95% CI: 79%-94%) of FEC reduction.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "To evaluate the reduction in AH expenditure after the implementation of the TST, a counterfactual simulated whole-flock treatment (WFT) group was constructed, representing a scenario where all sheep continued to receive monthly AH treatment according to the previously established regimen.",
+     "cumle": "It can be concluded that fish by-product meal can be used in diets for hens as alternative feed, with better results in egg production, feed conversion, egg weight, yolk-albumen ratio and a reduction in feed cost and production cost.",
      "tur": "nitel_etki"
     }
    ]

@@ -79,11 +79,16 @@ def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
     k = _yukle("pilot20_kesif")
     db = tmp_path / "k.sqlite"
     c = sqlite3.connect(db)
-    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan, konu)")
-    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?,?)", [("a", '["s1","s2"]', "milk", 90, "ekonomi"), ("b", '["s1"]', "milk", 50, "su")])
+    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan, konu, kapsam)")
+    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?,?,?)",
+                  [("a", '["s1","s2"]', "milk", 90, "ekonomi", "TR"), ("b", '["s1"]', "milk", 50, "su", "TR"),
+                   ("c", '["s3"]', "milk", 70, "ekonomi", "TR"), ("d", '["s3"]', None, 10, "yem", "TR")])
     c.commit()
     c.close()
     assert k.gorev_sec(str(db), "s1")["gorev_id"] == "a"
     assert k.gorev_sec(str(db), "s1", {"a"})["gorev_id"] == "b"
     assert k.gorev_sec(str(db), "s2", {"a"}) is None
     assert k.gorev_sec(str(db), "s1", (), ("su",))["gorev_id"] == "b"  # pilot konusu puandan önce
+    # aynı arama imzası (konu, ürün, kapsam) başka pilotta kullanıldıysa farklı görevle de tekrarlanmaz
+    a = k.gorev_sec(str(db), "s1")
+    assert k.gorev_sec(str(db), "s3", {a["gorev_id"], k.imza(a)})["gorev_id"] == "d"
