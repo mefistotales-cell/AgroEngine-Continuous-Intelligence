@@ -272,11 +272,66 @@ def test_parse_mgm_soa_metin_yazildigi_gibi():
     assert od.parse_mgm_soa(MGM_XML.replace(b"13.12.2026-06:00", b"bilinmiyor"), "2026-12-13") == []  # dönem yoksa kayıt yok
 
 
-def test_uyari_degismeyen_bulten_yeniden_yazilmaz(tmp_path):
+def test_uyari_degismeyen_bulten_yeniden_yazilmaz(tmp_path, monkeypatch):
     pytest.importorskip("duckdb")
     robots_gate.clear()
+    monkeypatch.setattr(od, "pdf_metni", lambda raw, duzen=True: raw.decode())
+    xml, pdf = server(MGM_XML, etag='"m1"'), server(ZIRAI_METIN.encode(), etag='"z1"')
+
+    def opener(url, headers):
+        return (pdf if url.endswith(".pdf") else xml)(url, headers)
     a = tmp_path / "a.duckdb"
-    ilk = od.uyari(a, tmp_path / "o", opener=server(MGM_XML, etag='"m1"'))
-    assert ilk["durum"] == "ok" and ilk["dosya"] == "yeni" and ilk["new"] == 3
-    again = od.uyari(a, tmp_path / "o", opener=server(MGM_XML, etag='"m1"'))
-    assert again["dosya"] == "değişmedi" and again["kayit"] == 0 and again["total"] == 3
+    ilk = od.uyari(a, tmp_path / "o", opener=opener)
+    assert ilk["mgm"]["durum"] == "ok" and ilk["mgm"]["dosya"] == "yeni" and ilk["mgm"]["new"] == 3
+    assert ilk["mgm_zirai"]["durum"] == "ok" and ilk["mgm_zirai"]["new"] == 5 + 7 * 5
+    again = od.uyari(a, tmp_path / "o", opener=opener)
+    assert again["mgm"]["dosya"] == "değişmedi" and again["mgm"]["kayit"] == 0
+    assert again["mgm_zirai"]["dosya"] == "değişmedi" and again["mgm_zirai"]["new"] == 0
+
+
+_B = [("MARMARA", "Marmara", "127.0", "72.0", "99.8", "15.9", "15.7"), ("EGE", "Ege", "80.1", "47.2", "71.4", "17.3", "16.4"),
+      ("AKDENİZ", "Akdeniz", "154.2", "48.7", "55.7", "19.4", "18.3"),
+      ("İÇ ANADOLU", "İç Anadolu", "49.1", "31.5", "27.0", "12.7", "12.6"),
+      ("KARADENİZ", "Karadeniz", "74.1", "74.5", "83.2", "14.5", "14.9"),
+      ("DOĞU ANADOLU", "Doğu Anadolu", "112.7", "45.5", "40.5", "12.0", "12.2"),
+      ("GÜNEYDOĞU ANADOLU", "Güneydoğu Anadolu", "106.6", "33.8", "18.5", "19.5", "18.9")]
+
+
+def _iki_sutun(baslik, govde):
+    # pdftotext (düzensiz) iki sütunlu sayfayı başlık çifti + paragraf çifti sırasıyla verir
+    out = []
+    for i in range(0, 7, 2):
+        par = _B[i:i + 2]
+        out += [baslik(p) for p in par] + [govde(p) for p in par]
+    return "\n".join(out)
+
+
+ZIRAI_METIN = ("Zirai Meteoroloji Bülteni\nEkim 2026\nSayı: 249\nYAĞIŞ DEĞERLENDİRMESİ\nTürkiye genelinde 2026 yılı Ekim ayında "
+               "ortalama 96.4 mm yağış kaydedilmiştir. Ekim ayı\nnormali 49.4 mm (1991-2020) ve geçen yıl ekim ayı yağışı 53.5 mm’dir. "
+               "Karadeniz Bölgesi’nde normali civarında.\nBÖLGESEL DEĞERLENDİRME\n"
+               + _iki_sutun(lambda p: f"{p[0]} BÖLGESİ", lambda p: f"Bölgenin ekim ayı yağışı {p[2]} mm,\nnormali {p[3]} mm ve 2025 "
+                            f"yılı Ekim ayı yağışı {p[4]} mm'dir.")
+               + "\nSICAKLIK DEĞERLENDİRMESİ\n1991-2020 normalleri Ekim ayı ortalama sıcaklığı 15.6 °C olup 2026 yılı Ekim ayı "
+               "sıcaklığı\nda 15.3 °C olarak gerçekleşmiştir.\n"
+               + _iki_sutun(lambda p: f"{p[1]} Bölgesi", lambda p: f"Bölgenin Ekim ayı uzun yıllar ortalama sıcaklığı {p[5]} °C "
+                            f"iken, 2026 Ekim ayı {p[6]} °C olarak gerçekleşmiştir.")
+               + "\nEKSTREM SICAKLIK DEĞERLENDİRMESİ\n")
+
+
+def test_parse_mgm_zirai_bolgeler_sirayla_eslesir():
+    rows = od.parse_mgm_zirai(ZIRAI_METIN, "2026-12-13")
+    v = {(r["region"], r["measure"]): r["value"] for r in rows}
+    assert len(rows) == 40 and {r["period"] for r in rows} == {"2026-10"}
+    assert v[("Türkiye", "aylık yağış")] == "96.4" and v[("Türkiye", "aylık yağış normali 1991-2020")] == "49.4"
+    for _, ad, yag, nor, gecen, snor, sic in _B:
+        assert (v[(ad, "aylık yağış")], v[(ad, "aylık yağış normali")], v[(ad, "geçen yıl aynı ay yağışı")]) == (yag, nor, gecen)
+        assert (v[(ad, "aylık ortalama sıcaklık")], v[(ad, "uzun yıllar ortalama sıcaklığı")]) == (sic, snor)
+    assert all("kontrolden geçmemiş" in r["unit"] and "sayı 249" in r["citation"] for r in rows)
+
+
+def test_parse_mgm_zirai_bolge_sayisi_tutmazsa_bolge_degeri_yok():
+    eksik = ZIRAI_METIN.replace("EGE BÖLGESİ", "EGE")                         # bir başlık okunamadı
+    rows = od.parse_mgm_zirai(eksik, "2026-12-13")
+    assert not [r for r in rows if r["measure"] == "aylık yağış" and r["region"] != "Türkiye"]   # yanlış bölgeye yazmaz
+    assert len([r for r in rows if r["measure"] == "aylık ortalama sıcaklık"]) == 8        # sıcaklık bölümü etkilenmez
+    assert od.parse_mgm_zirai("künyesiz metin", "2026-12-13") == []

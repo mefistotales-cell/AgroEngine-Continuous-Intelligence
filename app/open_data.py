@@ -21,6 +21,11 @@
   deniz ve Uyari1..8 alanları MGM'nin yazdığı metin olarak kaydedilir (yorum, il/parsel eşlemesi yok); dönem saatleri
   yerel saattir (TSİ). Dosya ETag'i değişmediyse yeniden ayrıştırılmaz. MeteoAlarm'ın Türkiye akışı Aralık 2026'da
   yayında değil (tüm "legacy" akışlar HTTP 500); kaynak MGM'nin kendisidir. V7 Aşama 5 (hava uyarıları).
+- MGM Zirai Meteoroloji Bülteni (aylık PDF, FTPDATA/zirai/urunler/aylikbulten.pdf; her ay aynı adrese yazılır):
+  metin katmanından yalnız açık cümleler okunur: Türkiye ve 7 bölgenin aylık yağışı (mm, normal, geçen yıl) ve
+  ortalama sıcaklığı (°C, normal). Bölge değerleri yalnız 7 bölge başlığı ve 7 değer cümlesi birebir eşleşirse
+  alınır; harita ve tablolar görüntüdür, okunmaz. MGM bülteni "kontrolden geçmemiş verilerle" hazırlar: her
+  kayıtta bu not taşınır (kesin ölçüm gibi sunulmaz). Dosya değişmediyse indirilmez (koşullu istek).
 
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
 ETag/Last-Modified/SHA-256). Değişmeyen dosya yeniden ayrıştırılmaz. Kayıtlar `open_data_records` tablosuna
@@ -63,9 +68,11 @@ PTB_URL = "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx"
 BORSA_GUN = 5
 HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatliborsa.org.tr"]})
 MGM_SOA = "https://www.mgm.gov.tr/FTPDATA/analiz/sonSOA.xml"
-HOSTS["mgm"] = ["www.mgm.gov.tr"]
+MGM_ZIRAI = "https://www.mgm.gov.tr/FTPDATA/zirai/urunler/aylikbulten.pdf"
+HOSTS["mgm"] = HOSTS["mgm_zirai"] = ["www.mgm.gov.tr"]
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası",
-                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü"}
+                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü",
+                "mgm_zirai": "Meteoroloji Genel Müdürlüğü"}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -192,7 +199,7 @@ def parse_adanatb(text, pdf_url, accessed):
     return out
 
 
-def pdf_metni(raw):
+def pdf_metni(raw, duzen=True):
     import shutil
     import subprocess
     import tempfile
@@ -201,7 +208,7 @@ def pdf_metni(raw):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(raw)
         f.flush()
-        r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=120)
+        r = subprocess.run(["pdftotext", *(["-layout"] if duzen else []), f.name, "-"], capture_output=True, timeout=120)
     if r.returncode:
         raise RuntimeError("pdftotext: " + r.stderr.decode("utf-8", "replace")[:200])
     return r.stdout.decode("utf-8", "replace")
@@ -363,13 +370,78 @@ def parse_mgm_soa(raw, accessed):
     return out
 
 
+AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+BOLGELER = ("Marmara", "Ege", "Akdeniz", "İç Anadolu", "Karadeniz", "Doğu Anadolu", "Güneydoğu Anadolu")
+_SIRALI = sorted(BOLGELER, key=len, reverse=True)  # "Güneydoğu Anadolu" "Doğu Anadolu"dan önce denenir
+_BUYUK = [b.replace("i", "İ").upper() for b in _SIRALI]
+MGM_NOT = "MGM: kontrolden geçmemiş verilerle hazırlanmıştır"
+_S = r"(\d+(?:\.\d+)?)"
+
+
+def _bolge(ad):
+    a = re.sub(r"\s+", " ", ad).strip()
+    return next((b for b in BOLGELER if a in (b, b.replace("i", "İ").upper())), None)
+
+
+def _sira(bolum, baslik_re, deger_re):
+    """İki sütunlu sayfada başlıklar ve değer cümleleri aynı sırayla gelir: yalnız 7 bilinen başlık ve 7 değer
+    birebir eşleşirse eşler; aksi hâlde bölge değeri alınmaz (yanlış bölgeye yazmaktansa boş)."""
+    basliklar = [_bolge(m.group(1)) for m in re.finditer(baslik_re, bolum)]
+    degerler = [m.groups() for m in re.finditer(deger_re, bolum)]
+    if len(basliklar) != 7 or set(basliklar) != set(BOLGELER) or len(degerler) != 7:
+        return []
+    return list(zip(basliklar, degerler))
+
+
+def parse_mgm_zirai(metin, accessed):
+    """Zirai Meteoroloji Bülteni (pdftotext, düzensiz okuma sırası) → aylık yağış ve sıcaklık kayıtları."""
+    t = re.sub(r"\s+", " ", metin)
+    kunye = re.search(rf"({'|'.join(AYLAR)}) (20\d\d) Sayı: (\d+)", t)
+    if not kunye:
+        return []
+    ay, yil, sayi = kunye.groups()
+    period = f"{yil}-{AYLAR.index(ay) + 1:02d}"
+    out = []
+
+    def kayit(bolge, olcu, deger, birim):
+        out.append({"source": SOURCE_NAMES["mgm_zirai"], "dataset": f"Zirai Meteoroloji Bülteni sayı {sayi}",
+                    "series": f"zirai|{bolge}|{olcu}", "subject": olcu, "region": bolge, "period": period, "measure": olcu,
+                    "value": deger, "unit": f"{birim} ({MGM_NOT})", "source_url": MGM_ZIRAI,
+                    "citation": f"T.C. Meteoroloji Genel Müdürlüğü, Zirai Meteoroloji Bülteni {ay} {yil}, sayı {sayi}; erişim {accessed}"})
+    yag = t.split("SICAKLIK DEĞERLENDİRMESİ")[0]
+    sic = t.split("SICAKLIK DEĞERLENDİRMESİ", 1)[1].split("EKSTREM SICAKLIK")[0] if "SICAKLIK DEĞERLENDİRMESİ" in t else ""
+    m = re.search(rf"Türkiye genelinde {yil} yılı {ay} ayında ortalama {_S} mm yağış kaydedilmiştir\. {ay} ayı normali {_S} mm "
+                  rf"\((\d{{4}}-\d{{4}})\) ve geçen yıl {ay.lower()} ayı yağışı {_S} mm", yag, re.I)
+    if m:
+        kayit("Türkiye", "aylık yağış", m.group(1), "mm")
+        kayit("Türkiye", f"aylık yağış normali {m.group(3)}", m.group(2), "mm")
+        kayit("Türkiye", "geçen yıl aynı ay yağışı", m.group(4), "mm")
+    for b, (deger, normal, gecen) in _sira(yag, rf"({'|'.join(_BUYUK)}) BÖLGESİ(?![’'])",
+                                         rf"Bölgenin {ay.lower()} ayı yağışı {_S} mm, normali {_S} mm ve \d{{4}} yılı {ay} ayı yağışı {_S} mm"):
+        kayit(b, "aylık yağış", deger, "mm")
+        kayit(b, "aylık yağış normali", normal, "mm")
+        kayit(b, "geçen yıl aynı ay yağışı", gecen, "mm")
+    m = re.search(rf"(\d{{4}}-\d{{4}}) normalleri {ay} ayı ortalama sıcaklığı {_S} °C olup {yil} yılı {ay} ayı sıcaklığı da {_S} °C", sic)
+    if m:
+        kayit("Türkiye", "aylık ortalama sıcaklık", m.group(3), "°C")
+        kayit("Türkiye", f"aylık ortalama sıcaklık normali {m.group(1)}", m.group(2), "°C")
+    for b, (normal, deger) in _sira(sic, rf"({'|'.join(_SIRALI)}) Bölgesi(?![’'])",
+                                     rf"uzun yıllar ortalama sıcaklığı {_S} °C (?:iken|olup),? {yil} {ay} ayı (?:da )?{_S} °C"):
+        kayit(b, "aylık ortalama sıcaklık", deger, "°C")
+        kayit(b, "uzun yıllar ortalama sıcaklığı", normal, "°C")                 # bültenin kendi ifadesi
+    return out
+
+
 def uyari(archive, out=None, now=None, opener=None):
-    """MGM günlük tahmin ve uyarı bülteni (sunucu döngüsü, her döngü): değişen bülten arşive yazılır.
-    Değişmeyen dosya (ETag/SHA-256) ayrıştırılmaz; erişilemezse yalnız source_yield'a 'erişilemedi' düşer."""
-    rep = collect("mgm", archive, out, opener=opener, now=now)
-    sonuc = {"durum": rep["status"], "dosya": rep.get("file_status"), "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
-    if archive:
-        sonuc.update(persist(rep, archive))
+    """MGM günlük tahmin ve uyarı bülteni ile aylık Zirai Meteoroloji Bülteni (sunucu döngüsü, her döngü): değişen
+    dosya arşive yazılır. Değişmeyen dosya (ETag/SHA-256) ayrıştırılmaz; erişilemezse source_yield'a 'erişilemedi' düşer."""
+    sonuc = {}
+    for k in ("mgm", "mgm_zirai"):
+        rep = collect(k, archive, out, opener=opener, now=now)
+        sonuc[k] = {"durum": rep["status"], "dosya": rep.get("file_status"), "kayit": len(rep["records"]),
+                    "not": rep.get("note", "")[:200]}
+        if archive:
+            sonuc[k].update(persist(rep, archive))
     print("UYARI " + json.dumps(sonuc, ensure_ascii=False))
     return sonuc
 
@@ -431,7 +503,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED, "gtb": GTB_URL,
-           "ptb": PTB_URL, "mgm": MGM_SOA}[source]
+           "ptb": PTB_URL, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
@@ -448,7 +520,8 @@ def collect(source, archive=None, out=None, opener=None, now=None):
         rep["file"] = got["meta"]
         rep["file_status"] = got["status"]
         if got["status"] != "değişmedi" and source != "fao":
-            rep["records"] = {"psd": parse_psd, "eurostat": parse_eurostat, "mgm": parse_mgm_soa}[source](got["data"], accessed)
+            rep["records"] = {"psd": parse_psd, "eurostat": parse_eurostat, "mgm": parse_mgm_soa,
+                              "mgm_zirai": lambda d, a: parse_mgm_zirai(pdf_metni(d, duzen=False), a)}[source](got["data"], accessed)
         elif source == "fao":
             rep["note"] = "FAOSTAT toplu dosya " + got["status"] + " (indirme source-intake'te)"
     except _Bitti:
@@ -571,7 +644,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mgm"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mgm", "mgm_zirai"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
