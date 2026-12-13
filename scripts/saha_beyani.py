@@ -1,0 +1,78 @@
+"""Üretici (saha) beyanından dönüm başına maliyet, gelir ve net aralığı.
+
+Girdi `datasets/maliyet/saha_beyanlari/*.json`. Her değer beyandır (kanıt sınıfı `uretici_beyani`): AgroEngine maliyet
+motorunun (app.agroengine_hesap, kaynak adresi ve alıntı ister) yerine geçmez, ona girmez, bilgi hazinesine yazılmaz.
+Aralıklar alt-üst uçlarla toplanır; net = gelir − gider en kötü ve en iyi uçlardan; başabaş verimi = gider ÷ fiyat.
+
+    python scripts/saha_beyani.py [DOSYA ...]    # rapor: reports/saha-beyani/<id>.md
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GIRDI = ROOT / "datasets" / "maliyet" / "saha_beyanlari"
+CIKTI = ROOT / "reports" / "saha-beyani"
+
+
+def hesapla(b):
+    out = {}
+    v_lo, v_hi = b["verim_kg_donum"]
+    f_lo, f_hi = b["satis_fiyati_tl_kg"]
+    gelir = (v_lo * f_lo, v_hi * f_hi)
+    for y in b["sulama_yontemleri"]:
+        g_lo = round(sum(k[y][0] for k in b["giderler"]), 2)
+        g_hi = round(sum(k[y][1] for k in b["giderler"]), 2)
+        out[y] = {"gider": (g_lo, g_hi), "gelir": gelir, "net": (round(gelir[0] - g_hi, 2), round(gelir[1] - g_lo, 2)),
+                  "basabas_kg": (round(g_lo / f_hi), round(g_hi / f_lo))}
+    return out
+
+
+def tl(x):
+    s = f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return s[:-3] if s.endswith(",00") else s
+
+
+def aralik(a, b):
+    return tl(a) if a == b else f"{tl(a)}–{tl(b)}"
+
+
+def rapor(b):
+    h = hesapla(b)
+    yy = b["sulama_yontemleri"]
+    sat = [f"# Saha beyanı: {b['urun']}, {b['il']} {b['ilce']}, {b['sezon']} ({b['ekim']})", "",
+           f"> Kanıt sınıfı **üretici beyanı**. {b['kaynak']}. Doğrulama: {b['dogrulama']}. Resmî istatistik ya da "
+           "AgroEngine maliyet motoru hesabı değildir; yayın değerleriyle karıştırılmaz.", "",
+           f"Birim {b['birim']}; parsel {b['parsel_donum']} dönüm.", "",
+           "## Giderler", "", "| Kalem | " + " | ".join(y.capitalize() for y in yy) + " |", "|---|" + "---|" * len(yy)]
+    for k in b["giderler"]:
+        not_ = " ¹" if k.get("varsayim") else ""
+        sat.append(f"| {k['kalem']}{not_} | " + " | ".join(aralik(*k[y]) for y in yy) + " |")
+    sat.append("| **Toplam** | " + " | ".join(f"**{aralik(*h[y]['gider'])}**" for y in yy) + " |")
+    for k in b["giderler"]:
+        if k.get("varsayim"):
+            sat += ["", f"¹ Varsayım: {k['varsayim']}."]
+    sat += ["", "## Gelir ve net", "",
+            f"Verim {aralik(*b['verim_kg_donum'])} kg/dönüm ({b['verim_notu']}); satış {aralik(*b['satis_fiyati_tl_kg'])} TL/kg.", "",
+            "| | " + " | ".join(y.capitalize() for y in yy) + " |", "|---|" + "---|" * len(yy),
+            "| Gelir | " + " | ".join(aralik(*h[y]["gelir"]) for y in yy) + " |",
+            "| **Net** | " + " | ".join(f"**{aralik(*h[y]['net'])}**" for y in yy) + " |",
+            "| Başabaş verimi (kg/dönüm) | " + " | ".join(aralik(*h[y]["basabas_kg"]) for y in yy) + " |", "",
+            "Net, en kötü uç (düşük verim × düşük fiyat − yüksek gider) ile en iyi uç arasıdır.", "",
+            "## Beyanda olmayan kalemler (net olduğundan yüksek görünebilir)", ""]
+    sat += [f"- {e}" for e in b["eksik_kalemler"]]
+    return "\n".join(sat) + "\n"
+
+
+def main(argv=None):
+    dosyalar = [Path(x) for x in (argv if argv is not None else sys.argv[1:])] or sorted(GIRDI.glob("*.json"))
+    CIKTI.mkdir(parents=True, exist_ok=True)
+    for f in dosyalar:
+        b = json.loads(f.read_text(encoding="utf-8"))
+        (CIKTI / f"{b['id']}.md").write_text(rapor(b), encoding="utf-8")
+        print(b["id"], json.dumps(hesapla(b), ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
