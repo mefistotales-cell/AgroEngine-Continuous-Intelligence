@@ -46,12 +46,16 @@ refresh_archive() {
 }
 if refresh_archive; then
   echo "ok archive_refresh" >>"$RUN/steps.txt"
-  # Dağıtık toplama: döngü sonunda toplayıcıların eklediği satırlar bu tabana göre paketlenir (app/toplama_paketi).
-  cp "$OUT/research.duckdb" "$RUN/baseline.duckdb" || echo "baseline kopyalanamadı" >>"$RUN/log.txt"
 else
   echo "FAIL archive_refresh" >>"$RUN/steps.txt"; failed+=("archive_refresh")
   rm -f "$OUT/research.duckdb"
   [ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
+fi
+# Yerel hazineye düşüldüğünde de toplayıcıların yeni satırları için aynı tabanı sakla.
+if [ -f "$OUT/research.duckdb" ]; then
+  step baseline cp "$OUT/research.duckdb" "$RUN/baseline.duckdb"
+else
+  step baseline "$PY" -c 'import duckdb, sys; duckdb.connect(sys.argv[1]).close()' "$RUN/baseline.duckdb"
 fi
 # Dağıtık toplama: GitHub'ın hazineye işlediği (data dalındaki server_packages) paketler giden kutusundan silinir.
 # Onaylanmayan paket kalır ve sonraki dışa aktarımda yeniden gönderilir (app/toplama_paketi).
