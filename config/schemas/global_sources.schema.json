@@ -135,7 +135,8 @@
           "worldbank_wds",
           "openalex",
           "openalex_tr",
-          "openalex_turkce"
+          "openalex_turkce",
+          "openalex_dergi"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
       },
@@ -156,6 +157,23 @@
           "type": "string",
           "pattern": "^https://[^\\s/@]+(/\\S*)?$"
         }
+      },
+      "issn": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{3}[\\dX]$",
+        "description": "ISSN-L (openalex_dergi kanalı için zorunlu)"
+      },
+      "okuma_gunu": {
+        "enum": [
+          "pazartesi",
+          "sali",
+          "carsamba",
+          "persembe",
+          "cuma",
+          "cumartesi",
+          "pazar"
+        ],
+        "description": "Haftalık kaynak: yalnız bu gün okunur (source_intake.haftalik_atla)"
       }
     },
     "allOf": [
@@ -206,6 +224,23 @@
                 "liste_deseni"
               ]
             }
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "api": {
+              "const": "openalex_dergi"
+            }
+          },
+          "required": [
+            "api"
+          ]
+        },
+        "then": {
+          "required": [
+            "issn"
           ]
         }
       }
