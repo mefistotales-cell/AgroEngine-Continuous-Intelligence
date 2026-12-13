@@ -3476,21 +3476,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
           "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
+          "last_seen": "20261213T131516Z"
         },
         {
           "url": "https://avesis.atauni.edu.tr/advisingtheses/showdocument/1de4ee72-d2b7-493b-9497-9459398a2d14",
           "domain": "avesis.atauni.edu.tr",
           "title": "Türki̇ye'De Patates Üreti̇mi̇,",
           "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
+          "last_seen": "20261213T131516Z"
         },
         {
           "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
           "turkish_domain": true,
-          "last_seen": "20261210T132005Z"
+          "last_seen": "20261213T131516Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -4463,21 +4463,21 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'deki Buğday Üretimine Kantitatif Bir Yaklaşım",
           "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
+          "last_seen": "20261213T112356Z"
         },
         {
           "url": "https://itb.org.tr/makale/13-bugday-sektor-raporu",
           "domain": "itb.org.tr",
           "title": "Buğday Sektör Raporu | İzmir Ticaret Borsası",
           "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
+          "last_seen": "20261213T112356Z"
         },
         {
           "url": "https://www.gubretas.com.tr/uploads/editor/files/Bugday-Tarimi.pdf",
           "domain": "gubretas.com.tr",
           "title": "PDF Bugday-Tarimi - gubretas.com.tr",
           "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
+          "last_seen": "20261213T112356Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -7663,6 +7663,69 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "dd05fed8f2f4351a",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Eurostat veri güncellemesi: TAG00121 — Grapes by production — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00121"
+      ],
+      "evidence_publishers": [
+        "europa.eu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00121",
+      "development_title": "Eurostat veri güncellemesi: TAG00121 — Grapes by production",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Eurostat veri güncellemesi: TAG00121 — Grapes by production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://magaza.tarisuzum.com.tr/kategori/uzum",
+          "domain": "magaza.tarisuzum.com.tr",
+          "title": "Tariş Kuru Üzüm ''Üreticiden Tüketiciye En Kısa Yol''",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        },
+        {
+          "url": "https://pazargunleri.com.tr/hal-fiyatlari/uzum",
+          "domain": "pazargunleri.com.tr",
+          "title": "Üzüm hal fiyatı bugün: Türkiye, İstanbul, İzmir",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        },
+        {
+          "url": "https://uzumfidani.com.tr/",
+          "domain": "uzumfidani.com.tr",
+          "title": "Üzüm Fidanı Satışı | Sertifikalı Tüplü ve Açık Köklü Fidan",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "e0bf224b611849b6",
       "type": "practice_absent",
       "title": "Chile pepper supply expected to increase following growing region transition — Türkiye karşılığı bulunamadı",
@@ -10149,25 +10212,25 @@
       "last_seen": "2026-12-13",
       "possible_turkey_counterparts": [
         {
-          "url": "http://www.cookers.com.tr/yulaf--unu",
-          "domain": "cookers.com.tr",
-          "title": "Yulaf Unu - COOKERS GIDA SAN. TİC. A.Ş.",
-          "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
-        },
-        {
           "url": "https://cinarim.com.tr/yulaf-ezmesi/",
           "domain": "cinarim.com.tr",
           "title": "YULAF EZMESİ | ÇINARIM",
           "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
+          "last_seen": "20261213T112356Z"
         },
         {
-          "url": "https://www.soulkitchen.com.tr/kategori/organik-yulaf-ezmesi",
-          "domain": "soulkitchen.com.tr",
-          "title": "Organik Yulaf Ezmesi Çeşitleri ve Fiyatları | Pestisitsiz, Analizli",
+          "url": "https://www.kappadokiagida.com.tr/",
+          "domain": "kappadokiagida.com.tr",
+          "title": "Yulaf Ezmesi, En uygun Fiyatta | Kappadokia Gıda - Online Alışveriş Site",
           "turkish_domain": true,
-          "last_seen": "20261213T104847Z"
+          "last_seen": "20261213T112356Z"
+        },
+        {
+          "url": "https://www.ogstore.com.tr/organik-yulaf-ezmesi-500-gr",
+          "domain": "ogstore.com.tr",
+          "title": "Organik Yulaf Ezmesi 500 GR - OG Store",
+          "turkish_domain": true,
+          "last_seen": "20261213T112356Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -12280,7 +12343,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 109,
+    "practice_absent": 110,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
