@@ -1,5 +1,5 @@
 {
- "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok; editör kararıyla (13 Aralık 2026) hedefte Mardin'in Kızıltepe ve Nusaybin borsalarıyla değiştirildi (adresler TOBB listesinden). Kayda giren adaylar listeden çıkarılır (keşif kayıttaki adları zaten atlar): 11 üniversite openalex_kurum ile kayıtta. Orta Anadolu, Trakya ve Kuzeydoğu Anadolu kalkınma ajansları buluttan açılmıyor ya da yalnız betik kabuğu döndürüyor (13 Aralık 2026). İhlas Haber Ajansı: robots.txt Allow: /, ancak bulut ağından her adres (RSS, site haritası) Cloudflare doğrulamasıyla 403 dönüyor (13 Aralık 2026); sunucudan erişim ölçülür, doğrulama çıkarsa aşılmaz.",
+ "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok; editör kararıyla (13 Aralık 2026) hedefte Mardin'in Kızıltepe ve Nusaybin borsalarıyla değiştirildi (adresler TOBB listesinden). Kayda giren adaylar listeden çıkarılır (keşif kayıttaki adları zaten atlar): 11 üniversite openalex_kurum ile kayıtta. Orta Anadolu, Trakya ve Kuzeydoğu Anadolu kalkınma ajansları buluttan açılmıyor ya da yalnız betik kabuğu döndürüyor (13 Aralık 2026). İhlas Haber Ajansı: robots.txt Allow: /, ancak bulut ağından her adres (RSS, site haritası) Cloudflare doğrulamasıyla 403 dönüyor (13 Aralık 2026); sunucudan erişim ölçülür, doğrulama çıkarsa aşılmaz. Konya, Osmaniye, Eskişehir ve Erzurum borsaları (adres TOBB'dan): buluttan yalnız kısa betik sayfası, 403 ya da 500 dönüyor (13 Aralık 2026). Kırklareli Ticaret Borsası kayda alınmadı: liste okuyucunun okuduğu her haberde aynı tarih ve saat (sitenin ortak damgası) çıktı; yanlış tarih üretmemek için bekletiliyor.",
  "adaylar": [
   {
    "name": "Orta Karadeniz Kalkınma Ajansı",
@@ -359,6 +359,26 @@
     "https://www.iha.com.tr/rss",
     "https://www.iha.com.tr/ekonomi"
    ]
+  },
+  {
+   "name": "Konya Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.ktb.org.tr/"
+  },
+  {
+   "name": "Osmaniye Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.osmaniyetb.org.tr/"
+  },
+  {
+   "name": "Eskişehir Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.esktb.org.tr/"
+  },
+  {
+   "name": "Erzurum Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.erzurumtb.org.tr/"
   }
  ]
 }
