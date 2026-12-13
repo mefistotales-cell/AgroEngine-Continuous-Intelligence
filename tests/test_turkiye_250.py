@@ -140,3 +140,19 @@ def test_meslek_kuruluslari_ve_gida_muhendisleri_adresi():
 def test_epias_rss_ile_kayitta():
     kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
     assert kayit["EPİAŞ"]["feed_url"] == "https://www.epias.com.tr/feed/" and kayit["EPİAŞ"]["filter"] == "agri_only"
+
+
+HAFTALIK = {"carsamba": ["İpekyolu Kalkınma Ajansı", "Batı Akdeniz Kalkınma Ajansı", "Doğu Akdeniz Kalkınma Ajansı", "Ahiler Kalkınma Ajansı"],
+            "persembe": ["Diyarbakır Ticaret Borsası", "Sivas Ticaret Borsası", "Kayseri Ticaret Borsası"],
+            "cuma": ["YUM-BİR", "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği", "TSÜAB", "Akdeniz İhracatçı Birlikleri",
+                     "Türkiye Ziraat Odaları Birliği", "Türk Veteriner Hekimleri Birliği"],
+            "pazartesi": ["TÜBİTAK MAM", "İTÜ ARI Teknokent", "EPİAŞ"]}
+
+
+def test_turkiye_250_ile_eklenenler_haftalik_okunur():
+    # Editör talimatı (13 Aralık 2026): Türkiye 250 ile eklenen kaynaklar haftada bir okunur; yük günlere dağıtılır.
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    for gun, adlar in HAFTALIK.items():
+        for ad in adlar:
+            assert kayit[ad]["okuma_gunu"] == gun, ad
+    assert all(s["okuma_gunu"] == "sali" for s in kayit.values() if s.get("api") == "openalex_kurum")
