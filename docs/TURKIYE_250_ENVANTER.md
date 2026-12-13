@@ -3,11 +3,11 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **122**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **120**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **119**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
-| Merkezi kamu kurumları | 25 | 25 | 12 | 4 | 9 |
+| Merkezi kamu kurumları | 25 | 25 | 13 | 4 | 8 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 35 | 0 | 0 |
 | Bilimsel dergiler | 30 | 30 | 30 | 0 | 0 |
@@ -18,7 +18,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **122**, kayıt
 | Tarım teknolojisi kuruluşları | 10 | 10 | 3 | 0 | 7 |
 | Meslek kuruluşları | 10 | 10 | 5 | 0 | 5 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 122 | 4 | 120 |
+| **Toplam** | 250 | 246 | 123 | 4 | 119 |
 
 ## Merkezi kamu kurumları
 
@@ -45,7 +45,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **122**, kayıt
 | EPDK | eksik | - |
 | EPİAŞ | kanalda | EPİAŞ |
 | Strateji ve Bütçe Başkanlığı | kanalda | SBB |
-| Resmî Gazete | eksik | - |
+| Resmî Gazete | kanalda | Resmî Gazete |
 | TÜRKPATENT | kanalda | TÜRKPATENT |
 | Orman Genel Müdürlüğü | eksik | - |
 | YÖK | kanalda | YÖK |

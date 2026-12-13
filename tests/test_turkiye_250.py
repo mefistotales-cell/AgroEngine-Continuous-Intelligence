@@ -162,3 +162,9 @@ def test_toprak_su_dergisi_soil_studies_issn_ile():
     kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
     s = kayit["Toprak Su Dergisi"]
     assert s["api"] == "openalex_dergi" and s["issn"] == "2146-7072" and s["okuma_gunu"] == "pazartesi"
+
+
+def test_resmi_gazete_gunluk_ve_tarim_suzgecli():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    s = kayit["Resmî Gazete"]
+    assert s["api"] == "resmi_gazete" and s["filter"] == "agri_only" and "okuma_gunu" not in s  # sayfa yalnız o günü verir

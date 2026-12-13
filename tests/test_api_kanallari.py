@@ -137,3 +137,23 @@ def test_haftalik_kaynak_yalniz_okuma_gununde_istek_gonderir(monkeypatch):
     assert r["status"] == "ok" and r["items"] == [] and "pazartesi" in r["atlandi"] and istek == []
     assert si.read_once(s, "2026-12-14")["status"] == "ok" and istek == ["2026-12-14"]   # pazartesi okunur
     assert si.haftalik_atla({"name": "x"}, "2026-12-13") is None                   # alan yoksa her gün
+
+
+RG_ORNEK = """<span style="font-weight: bold">YÖNETMELİKLER</span>
+<p><a href="20261211-3.htm" style="text-decoration: none"><span class="Normal1"><font size="1">––&nbsp; </font></span>
+<font size="1">5300 Sayılı Tarım Ürünleri Lisanslı
+Depoculuk Kanununun Uygulanmasına Dair Yönetmelik</font></a></p>
+<span style="font-weight: bold">TEBLİĞLER</span>
+<p><a href="20261211-4.pdf"><font>––&nbsp; </font><font>Gıda Tebliği</font></a></p>
+<a href="http://www.resmigazete.gov.tr/main.aspx?home=x">a - Yargı İlânları</a><a href="20261211.pdf">Tam metin</a>"""
+
+
+def test_resmi_gazete_icindekiler_satirlari():
+    from app import api_kanallari as ak
+    assert ak.istek("resmi_gazete", "2026-12-11") == "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211.htm"
+    s = ak.satirlar("resmi_gazete", RG_ORNEK.encode("windows-1254"))
+    assert [r["title"] for r in s] == ["5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanununun Uygulanmasına Dair Yönetmelik",
+                                       "Gıda Tebliği"]  # ilân ve tam metin bağlantıları madde değil
+    assert s[0] == {"link": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-3.htm", "title": s[0]["title"],
+                    "stamp": "2026-12-11", "summary": "YÖNETMELİKLER"}
+    assert s[1]["summary"] == "TEBLİĞLER"

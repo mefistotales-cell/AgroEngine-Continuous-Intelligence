@@ -21,6 +21,10 @@ sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman
 - `wp_json`: WordPress sitelerinin herkese açık yazı listesi (`/wp-json/wp/v2/posts`), kaydın kendi ana sayfa alan
   adında; son 30 gün, en yeni 30 yazı (tarih, bağlantı, başlık, özet). RSS'i kapatılmış WordPress kurumları için
   (ör. TZOB: `/feed/` ana sayfaya yönleniyor). robots API adresinde ayrıca denetlenir; giriş ya da anahtar gerekmez.
+- `resmi_gazete`: Resmî Gazete'nin o günkü içindekiler sayfası (`/eskiler/YYYY/MM/YYYYMMDD.htm`; JSON değil, HTML,
+  windows-1254). Her madde (`–– başlık`, kendi PDF/htm bağlantısıyla) bir satırdır; tarih dosya adındaki gündür,
+  özet bölüm başlığıdır (YÖNETMELİKLER, TEBLİĞLER...). Tarım süzgeci (agri_only) yalnız tarımla ilgili mevzuatı bırakır.
+  Günlük okunur (sayfa yalnız o günü verir); mükerrer sayılar ve ilân bölümü okunmaz. Mevzuat metni değil, künyedir.
 """
 import html
 import json
@@ -106,6 +110,37 @@ def wp_json_satirlar(veri):
                    "summary": _duz(p.get("excerpt"))[:600]}
 
 
+RG_KOK = "https://www.resmigazete.gov.tr/eskiler/"
+
+
+def resmi_gazete(gun):
+    d = date.fromisoformat(gun)
+    return f"{RG_KOK}{d:%Y/%m/%Y%m%d}.htm"
+
+
+_RG_MADDE = re.compile(r'<a\s+href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+_RG_BOLUM = re.compile(r'<span style="font-weight: bold">([^<]{3,60})</span>', re.I)
+
+
+def resmi_gazete_satirlar(govde):
+    """İçindekiler HTML'i → satırlar. Yalnız `––` ile başlayan ve adı YYYYMMDD[-n].pdf|htm olan maddeler."""
+    bolum, out = "", []
+    konumlar = sorted([(m.start(), "b", m) for m in _RG_BOLUM.finditer(govde)] +
+                      [(m.start(), "a", m) for m in _RG_MADDE.finditer(govde)], key=lambda x: x[0])
+    for _, tur, m in konumlar:
+        if tur == "b":
+            bolum = html.unescape(m.group(1)).strip()
+            continue
+        dosya = re.fullmatch(r"(\d{4})(\d{2})(\d{2})(?:-\d+)?\.(?:pdf|htm)", m.group(1).strip())
+        metin = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+        if not dosya or not metin.startswith("––"):
+            continue
+        y, a, g = dosya.groups()
+        out.append({"link": f"{RG_KOK}{y}/{a}/{m.group(1).strip()}", "title": metin.lstrip("– ").strip(),
+                    "stamp": f"{y}-{a}-{g}", "summary": bolum})
+    return out
+
+
 def openalex_satirlar(veri):
     for w in (veri or {}).get("results") or []:
         yield {"link": _https(w.get("doi") or w.get("id")), "title": str(w.get("display_name") or "").strip(),
@@ -116,7 +151,8 @@ KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex"
             "openalex_tr": (lambda gun: openalex(gun, "authorships.countries:TR,"), openalex_satirlar),
             "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar),
             "openalex_dergi": (openalex_dergi, openalex_satirlar), "openalex_kurum": (openalex_kurum, openalex_satirlar),
-            "wp_json": (wp_json, wp_json_satirlar)}
+            "wp_json": (wp_json, wp_json_satirlar), "resmi_gazete": (resmi_gazete, resmi_gazete_satirlar)}
+HTML_KANAL = {"resmi_gazete"}  # yanıt JSON değil: satır işlevi çözülmüş metni alır
 KAYNAKLI = {"openalex_dergi", "openalex_kurum", "wp_json"}  # istek kaydın kendi alanını (issn, openalex_kurum, homepage) kullanır
 
 
@@ -127,6 +163,9 @@ def istek(ad, gun, kaynak=None):
 
 
 def satirlar(ad, govde):
+    if ad in HTML_KANAL:
+        metin = govde.decode("windows-1254", "replace") if isinstance(govde, bytes) else govde
+        return [s for s in KANALLAR[ad][1](metin) if s["link"].startswith("https://") and s["title"] and s["stamp"]]
     try:
         veri = json.loads(govde)
     except ValueError as e:
