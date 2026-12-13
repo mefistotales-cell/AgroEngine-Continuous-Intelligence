@@ -1,0 +1,71 @@
+{
+ "uretim_tarihi": "2026-12-11",
+ "kaynak": "ERA5-Land saatlik (reanalysis-era5-land), veri-era5-land-saatlik Release ekleri",
+ "kok_turu": "model_yeniden_analiz",
+ "olcum_degil": true,
+ "cozunurluk_derece": 0.1,
+ "doi": "https://doi.org/10.24381/cds.e2161bac",
+ "lisans": "CC BY 4.0",
+ "atif": "Muñoz Sabater, J. (2019): ERA5-Land hourly data from 1950 to present. C3S CDS. Contains modified Copernicus Climate Change Service information 2026.",
+ "girdi_dosyalari": 132,
+ "girdi_denetimi": "her ZIP manifestteki bayt ve SHA-256 ile tuttu",
+ "gun_araligi": [
+  "2015-01-01",
+  "2025-12-31"
+ ],
+ "il_sayisi": 81,
+ "gunluk_satir": 325458,
+ "eksik_gunluk_deger": {
+  "t2m_ort_c": 0,
+  "t2m_min_c": 0,
+  "t2m_max_c": 0,
+  "yagis_mm": 81,
+  "buharlasma_mm": 81,
+  "swvl1": 0,
+  "swvl2": 0,
+  "swvl3": 0,
+  "swvl4": 0
+ },
+ "gun_tanimi": "UTC; tp ve e için D günü = D+1 00 UTC birikimi; t2m ve swvl 00…23 UTC",
+ "agirlik_tablosu": "worldcover_agera5_hucre_agirlik.csv.gz",
+ "kapsama_en_dusuk": {
+  "alan": 0.8317,
+  "tarim": 0.6356
+ },
+ "ciktilar": {
+  "era5land_il_aylik.csv.gz": {
+   "sha256": "ae558712f1cf68e3576dee965a58cf2242e7b439b811b9f876e210b943d7cb02",
+   "bayt": 699627,
+   "satir": 21384
+  },
+  "era5land_il_yillik.csv.gz": {
+   "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c",
+   "bayt": 54721,
+   "satir": 1782
+  },
+  "era5land_il_gunluk_ornek.csv.gz": {
+   "sha256": "2ef6484d9ebbd2267491effae240ca69f94e17e9cdc06ea8104244e97389e704",
+   "bayt": 361993,
+   "satir": 16072
+  },
+  "era5land_il_gunluk.csv.gz": {
+   "sha256": "d6b1fb321167d45da017134e5cc933e319c6a79edfdb35fe83ca4214a56aba1f",
+   "bayt": 7353683,
+   "satir": 325458
+  }
+ },
+ "depoda_olmayan": "Tam günlük seri (81 il, tarım ağırlıklı) depoya girmez; --gunluk-tam ile yerelde üretilir, SHA-256'sı burada.",
+ "karsilastirma": {
+  "agera5_il_merkezi_aylik_t_ort": {
+   "r": 0.985,
+   "ortalama_fark_c": -0.27,
+   "agirlik": "alan"
+  },
+  "chirps_aylik_yagis": {
+   "r": 0.842,
+   "toplam_orani_era5land_chirps": 1.1,
+   "agirlik": "alan"
+  },
+  "not": "ERA5-Land yağışı dağlık iç ve doğu illerinde istasyon normallerinin belirgin üstünde (ör. Erzurum yıllık ~647 mm); yağış için CHIRPS ya da istasyon tercih edilmeli, ERA5-Land yağışı göreli (yıllar arası) kullanılmalı."
+ }
+}

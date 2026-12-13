@@ -30,6 +30,12 @@ COLUMNS = ("task_id", "kind", "subject", "input_key", "status", "attempts", "qua
            "updated_at", "last_error", "error_kind", "result")
 MAX_QUALITY_FAILURES = 6
 STALE_PENDING_H = 48
+# Kota/sağlayıcı ya da ağ hatası alan bekleyen görev, bekleme süresi dolmadan yeniden denenmez (V3 §13: aynı başarısız
+# isteği kontrolsüz tekrarlama). 11 Aralık 2026: beş taslak 7–23 kez denenmişti; her çalışmada aynı sağlayıcı zinciri
+# yeniden harcanıyordu. Süre: 2^(deneme-1) saat, en çok BACKOFF_MAX_H. Kalite hatası (denetim) bu sınıra girmez,
+# MAX_QUALITY_FAILURES ile editöre gider; süre bütçesi (time) model çağrısı değildir, beklemeye sokmaz.
+BACKOFF_KINDS = ("ai", "network")
+BACKOFF_MAX_H = 24
 NOT_CONFIGURED = "Model credentials or model ID not configured"
 
 
@@ -106,6 +112,28 @@ class Queue:
         t = self.get(kind, subject)
         return bool(t and t["status"] == "needs_editor" and t["input_key"] == input_key)
 
+    def backoff_h(self, task):
+        """Görevin yeniden denenebilmesi için son hatadan sonra geçmesi gereken saat (0: hemen)."""
+        if task["status"] != "pending" or task.get("error_kind") not in BACKOFF_KINDS:
+            return 0
+        n = max(int(task.get("attempts") or 0), 1)
+        return min(2 ** (n - 1), BACKOFF_MAX_H) if n > 1 else 0
+
+    def cooling(self, kind, subject, input_key):
+        """Aynı girdiyle kota/ağ hatası almış ve bekleme süresi dolmamış görev: model çağrılmaz, görev değişmez.
+        Dönüş: kalan saat (yuvarlanmış) ya da None. Girdi değiştiyse bekleme yoktur (yeni görev)."""
+        t = self.get(kind, subject)
+        if not t or t.get("input_key") != input_key:
+            return None
+        return self._left(t)
+
+    def _left(self, t):
+        wait = self.backoff_h(t)
+        if not wait or not isinstance(t.get("updated_at"), datetime):
+            return None
+        left = wait - (self.clock() - t["updated_at"]).total_seconds() / 3600
+        return round(left, 1) if left > 0 else None
+
     def pending_subjects(self, kind):
         return {t["subject"] for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"}
 
@@ -114,7 +142,8 @@ class Queue:
         önce, sonra daha az denenen, sonra en eski. Böylece her çalışmada başarısız olan görevler bütçeyi tüketip
         sıradakileri aç bırakmaz (8 Aralık: iki taslak 10 çalışma boyunca 'süre bütçesi doldu')."""
         pend = {t["subject"]: (0 if t.get("error_kind") == "time" else 1, t.get("attempts", 0), t["created_at"])
-                for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"}
+                for t in self.tasks.values() if t["kind"] == kind and t["status"] == "pending"
+                and not self._left(t)}
         first = sorted((i for i in items if subject_of(i) in pend), key=lambda i: pend[subject_of(i)])
         return first + [i for i in items if subject_of(i) not in pend]
 

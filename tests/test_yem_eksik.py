@@ -61,3 +61,36 @@ def test_rapor_ihtiyac_ve_kapsam():
 def test_dosya_yoksa_degerlendirme_yapilmaz(tmp_path, capsys):
     assert ye.main([str(tmp_path / "yok.csv")]) == 1
     assert "değerlendirme yapılmadı" in capsys.readouterr().out
+
+
+def test_usda_referansi_tanimsal_donusum_ve_lisans():
+    import csv
+    ref = ye.usda_referans()
+    assert ref and all(r["lisans"].startswith("CC0 1.0") for r in ref)
+    assert len({r["kayit_id"] for r in ref}) == len(ref)
+    # Eşleşmedeki her USDA adı referansta var; insan gıdası olarak kavuzsuz arpa/yulaf ve pamuk küspesi eşlenmez.
+    adlar = {r["yem_adi"] for r in ref}
+    assert {n for v in ye.ESLESME_USDA.values() for n in v} <= adlar
+    assert not {"Arpa", "Yulaf (dane)", "Pamuk tohumu küspesi (PTK)"} & set(ye.ESLESME_USDA)
+    mis = {r["parametre"]: r for r in ref if r["yem_adi"] == "Corn grain, yellow"}
+    km = float(mis["KM"]["ortalama"])
+    assert mis["KM"]["temel"] == "yas" and round(100 - km, 2) == 10.37  # USDA su 10,37 g/100 g
+    # HP = protein 9,42 × 6,25 / 6,25 (mısırda çarpan 6,25), KM temeline: 9,42 × 100 / KM
+    assert abs(float(mis["HP"]["ortalama"]) - 9.42 * 100 / km) < 1e-3 and mis["HP"]["temel"] == "km"
+    # P: 210 mg/100 g yaş -> 2,1 g/kg yaş -> KM temeli
+    assert abs(float(mis["P"]["ortalama"]) - 2.1 * 100 / km) < 1e-3 and mis["P"]["birim"] == "g/kg KM"
+    bugday = {r["parametre"]: r for r in ref if r["yem_adi"] == "Wheat, hard red winter"}
+    # Buğdayda USDA çarpanı 5,83: HP N × 6,25'e çevrilir.
+    assert abs(float(bugday["HP"]["ortalama"]) - 12.61 * 6.25 / 5.83 * 100 / float(bugday["KM"]["ortalama"])) < 1e-3
+    # Enerji, yağ ve diyet lifi kıyas parametresine çevrilmez.
+    assert not {r["parametre"] for r in ref} & {"ME", "HY", "HS", "NDF", "TDN1x"}
+    with open(ye.USDA_CSV, encoding="utf-8", newline="") as f:
+        kayitli = list(csv.DictReader(f))
+    assert kayitli and all(r["tr_yem"] in ye.ESLESME_USDA for r in kayitli)
+
+
+def test_usda_kiyasi_guncel(tmp_path):
+    ye.usda_kiyas(csv_yol=tmp_path / "k.csv", md_yol=tmp_path / "k.md")
+    assert (tmp_path / "k.csv").read_bytes() == ye.USDA_CSV.read_bytes()
+    md = (tmp_path / "k.md").read_text(encoding="utf-8")
+    assert md == ye.USDA_MD.read_text(encoding="utf-8") and "CC0 1.0" in md and "yayımlanmaz" not in md.splitlines()[0]

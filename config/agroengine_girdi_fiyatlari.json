@@ -579,7 +579,8 @@
    "date": "2019",
    "quote": "TARLA KİRASI 300,00",
    "official": false,
-   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki zmo-hatay-2019-pamuk#001"
+   "note": "Maliyet tablosunda yazan kira bedeli; kiralık piyasa fiyat listesi değil. cost_open_sources.json içindeki zmo-hatay-2019-pamuk#001; 11 Aralık 2026: ürün alanı boştu, bütün Hatay ürünlerine uygulanıyordu; kaynak pamuk maliyet tablosu olduğu için yalnız pamuğa sınırlandı (değer değişmedi)",
+   "crop": "pamuk"
   },
   {
    "id": "kadirli-2023-pamuk:22",

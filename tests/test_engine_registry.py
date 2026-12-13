@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -80,3 +81,20 @@ def test_code_audit_resolves_package_imports_and_finds_exact_duplicates(tmp_path
     reg["module_layers"].pop("c")
     (tmp_path / "app" / "c.py").write_text('"""C."""\nV2_KATMAN = "Uydurma"\n', encoding="utf-8")
     assert er.code_audit(tmp_path, reg)["registry_issues"] == ["c: bilinmeyen katman 'Uydurma'"]
+
+
+def test_contract_treats_annotated_kunye_and_withdrawal_as_kunye_but_not_findings():
+    """K-013: 'künye (Europe PMC)' künyedir, geri çekme kaydı bulgu iddia etmez; bilim kaydı başka düzey iddia ederse ihlal."""
+    duckdb = pytest.importorskip("duckdb")
+    con = duckdb.connect()
+    con.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, sources VARCHAR, origin VARCHAR, payload VARCHAR)")
+    src = json.dumps(["https://doi.org/1"])
+    for key, v in (("a", "künye"), ("b", "künye (Europe PMC)"), ("c", "geri_cekildi"), ("d", "doğrulandı"), ("e", None), ("f", "künyesiz")):
+        con.execute("INSERT INTO knowledge_entries VALUES ('research', ?, ?, 'science', ?)", [key, src, json.dumps({"verification": v})])
+    k = er.contract(con, sample=10)["tables"]["knowledge_entries"]
+    assert (k["total"], k["compliant"]) == (6, 3) and sorted(k["violations"]) == ["research:d", "research:e", "research:f"]
+
+
+def test_europe_pmc_seed_writes_plain_kunye():
+    text = (Path(__file__).resolve().parents[1] / "app/comparison/science_fulltext.py").read_text(encoding="utf-8")
+    assert '"verification": "künye (Europe PMC)"' not in text and '"verification": "künye"' in text

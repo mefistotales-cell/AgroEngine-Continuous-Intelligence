@@ -11,7 +11,7 @@ import argparse
 import hashlib
 import json
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from app.comparison.gaps import publisher, valid_source
@@ -251,6 +251,44 @@ def from_feed(path=FEED_FILE):
     return out
 
 
+FIELD_TRIAL_FILE = Path(__file__).resolve().parents[1] / "datasets" / "agtech" / "saha_denemeleri.csv"
+
+
+def from_field_trials(path=FIELD_TRIAL_FILE):
+    """Türkiye saha denemeleri (datasets/agtech/saha_denemeleri.csv; hakemli makaleye karşı satır satır denetlendi): kaynakta
+    yazan en az bir sonucu olan her deneme ortak hazinede bir 'research' kaydıdır (aday; doğrulanmış sayılmaz). Kontrol ve
+    deneme sonucu, birim ve denetim notu aynen taşınır; makalede bulunamadığı için silinen değer boş kalır, yeniden yazılmaz.
+    Sonucu kalmayan deneme kayıt üretmez. Değişmeyen satır yeni sürüm üretmez; dosya okunamazsa bilgi adımı durmaz."""
+    import csv
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error) as e:
+        print(f"::warning::Saha denemeleri okunamadı: {type(e).__name__}")
+        return []
+    out = []
+    for r in rows:
+        try:
+            kontrol, deneme = r["kontrol_sonucu"].strip(), r["deneme_sonucu"].strip()
+            if not (kontrol or deneme) or not r["kaynak_url"].strip():
+                continue
+            parca = [f'kontrol ({r["kontrol_grubu"]}) {kontrol}' if kontrol else f'kontrol ({r["kontrol_grubu"]}) kaynakta yok',
+                     f'deneme ({r["deneme_grubu"]}) {deneme}' if deneme else f'deneme ({r["deneme_grubu"]}) kaynakta yok']
+            finding = f'{r["olcut"]} ({r["birim"]}): ' + "; ".join(parca) + (f'. {r["belirsizlik"]}' if r.get("belirsizlik") else "")
+            location = ", ".join(x for x in (r.get("ilce"), r["il"], "Türkiye") if x)
+            payload = {"title": f'Saha denemesi {r["deneme_id"]}: {r["urun"]}, {r["deneme_grubu"]} / {r["kontrol_grubu"]}',
+                       "subjects": ["teknoloji", "saha denemesi"], "finding": finding, "location": location,
+                       "design": r["orneklem"], "year": r["yil"], "crop": r["urun"], "technology_id": r.get("teknoloji_id") or None,
+                       "metric": r["olcut"], "unit": r["birim"], "control": kontrol or None, "treatment": deneme or None,
+                       "area_da": r.get("alan_da") or None, "license": r.get("lisans") or None,
+                       "verification": r.get("dogrulama") or None, "audit_note": r.get("agroengine_denetimi") or None,
+                       "record_id": r["deneme_id"]}
+            out.append(entry("research", f'saha-denemesi:{r["deneme_id"]}', payload, [r["kaynak_url"].strip()], origin="curated"))
+        except (KeyError, ValueError, TypeError):
+            continue  # tek bozuk satır ötekileri durdurmaz
+    return out
+
+
 MARKET_FILE = Path(__file__).resolve().parents[1] / "datasets" / "pazar" / "borsa_fiyatlari.csv"
 TRADE_STATUS = {"islem_var", "islem_yok", "liste_fiyati"}
 
@@ -330,8 +368,41 @@ def store(db_path, entries, day):
             "by_kind": {KIND_TR[k]: {"versions": n, "subjects": keys} for k, n, keys in rows}, "publish_enabled": False}
 
 
-def latest(db_path, kinds=None):
-    """Her kaydın en son sürümü (geçmiş sürümler tabloda kalır)."""
+GERI_CEKME_FILE = Path(__file__).resolve().parents[1] / "config" / "hazine_geri_cekme.json"
+
+
+def geri_cekilenler(path=GERI_CEKME_FILE):
+    """Editör kararıyla geri çekilen kayıtlar: {(kind, key): karar}. Kayıt silinmez; geri çekme bir sürümdür."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    return {(r["kind"], r["key"]): r for r in json.loads(path.read_text())["kayitlar"]}
+
+
+def from_withdrawals(db_path, path=GERI_CEKME_FILE):
+    """Geri çekilen her kayıt için yeni sürüm: önceki içerik korunur, `geri_cekildi` işaretlenir, konu boşaltılır.
+
+    Kaynak (origin) değişmez; böylece yalnız kendi kaynağının son sürümüne bakan okuyucular da geri çekmeyi görür.
+    Hazinede olmayan ya da zaten geri çekilmiş kayıt için sürüm yazılmaz. Eski sürümler tabloda kalır.
+    """
+    kararlar = geri_cekilenler(path)
+    if not kararlar:
+        return []
+    mevcut = {(e["kind"], e["key"]): e for e in latest(db_path, include_withdrawn=True)}
+    out = []
+    for (kind, key), karar in sorted(kararlar.items()):
+        e = mevcut.get((kind, key))
+        if not e or e["payload"].get("geri_cekildi"):
+            continue
+        payload = {**e["payload"], "geri_cekildi": True, "subjects": ["geri_cekildi"],
+                   "verification": "geri_cekildi", "revision": int(e["payload"].get("revision") or 0) + 1,
+                   "geri_cekme": {"neden": karar["neden"], "kanit": karar["kanit"], "karar": karar["karar"]}}
+        out.append(entry(kind, key, payload, e["sources"], origin=e["origin"]))
+    return out
+
+
+def latest(db_path, kinds=None, include_withdrawn=False):
+    """Her kaydın en son sürümü (geçmiş sürümler tabloda kalır). Geri çekilen kayıt varsayılan olarak dönmez."""
     import duckdb
     if not Path(db_path).exists():
         return []
@@ -343,7 +414,65 @@ def latest(db_path, kinds=None):
                           "FROM knowledge_entries").fetchall()
     out = [{"kind": k, "key": key, "payload": json.loads(p), "sources": json.loads(s), "origin": o, "recorded": str(r)}
            for k, key, p, s, o, r, rn in rows if rn == 1]
-    return [e for e in out if not kinds or e["kind"] in kinds]
+    return [e for e in out if (not kinds or e["kind"] in kinds) and (include_withdrawn or not e["payload"].get("geri_cekildi"))]
+
+
+# V7 §9 gözden geçirme aralığı (gün). Editöryal varsayılandır, ölçüm değildir: fiyat hızlı, yapısal bilgi yavaş eskir.
+# Listede olmayan tür için VARSAYILAN_GOZDEN_GECIRME kullanılır.
+GOZDEN_GECIRME_GUN = {"market_price": 30, "production_cost": 365, "policy": 180, "development": 90,
+                      "source_reliability": 30, "gap_closure": 180, "institutional_gap": 180,
+                      "recommendation_outcome": 180, "investment": 365, "technology": 365,
+                      "research": 730, "feed_nutrient": 730, "editor_correction": 365}
+VARSAYILAN_GOZDEN_GECIRME = 365
+
+
+def surumler(db_path, kinds=None, key=None, include_withdrawn=True):
+    """V7 §9 sürüm görünümü, mevcut `knowledge_entries` tablosundan türetilir (şema değişmez, geriye uyumlu).
+
+    knowledge_id = tür:anahtar; version_id = content_hash = içerik özeti (digest); version 1'den artar;
+    previous_version_id önceki sürümün özeti; valid_from kaydın ilk yazıldığı gün; valid_until sonraki sürümün
+    yazıldığı gün (güncel sürümde boş); next_review_at yalnız güncel sürümde, valid_from + tür aralığı.
+    confidence_score yalnız kayıt kendi taşıyorsa doldurulur; uydurulmaz. Aynı içerik yeni sürüm açmaz (aynı özet).
+    Sıra `latest` ile aynıdır: gün, revizyon, özet.
+    """
+    import duckdb
+    if not Path(db_path).exists():
+        return []
+    with closing(duckdb.connect(str(db_path), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return []
+        rows = db.execute("SELECT kind, key, digest, payload, sources, origin, recorded, "
+                          "row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) AS rn, "
+                          "count(*) OVER (PARTITION BY kind, key) AS n FROM knowledge_entries").fetchall()
+    gruplar = {}
+    for k, kk, dg, p, src, o, rec, rn, n in rows:
+        if (kinds and k not in kinds) or (key is not None and kk != key):
+            continue
+        gruplar.setdefault((k, kk), []).append((n - rn + 1, dg, json.loads(p), json.loads(src), o, rec))
+    out = []
+    for (k, kk), vs in sorted(gruplar.items()):
+        vs.sort(key=lambda v: v[0])
+        for i, (ver, dg, p, src, o, rec) in enumerate(vs):
+            guncel = i == len(vs) - 1
+            if guncel and p.get("geri_cekildi") and not include_withdrawn:
+                continue
+            gun = GOZDEN_GECIRME_GUN.get(k, VARSAYILAN_GOZDEN_GECIRME)
+            out.append({"knowledge_id": f"{k}:{kk}", "kind": k, "key": kk, "version": ver, "version_id": dg,
+                        "content_hash": dg, "previous_version_id": vs[i - 1][1] if i else None,
+                        "valid_from": str(rec), "valid_until": None if guncel else str(vs[i + 1][5]),
+                        "status": "geri_cekildi" if p.get("geri_cekildi") else "gecerli" if guncel else "yerine_gecildi",
+                        "next_review_at": str(rec + timedelta(days=gun)) if guncel else None,
+                        "confidence_score": p.get("confidence_score"),
+                        "verification": p.get("verification") or p.get("evidence_class"),
+                        "sources": src, "origin": o})
+    return out
+
+
+def gozden_gecirilecekler(db_path, day):
+    """`next_review_at` günü gelmiş ya da geçmiş güncel sürümler (geri çekilenler hariç)."""
+    gun = str(day)
+    return [v for v in surumler(db_path, include_withdrawn=False)
+            if v["next_review_at"] and v["next_review_at"] <= gun]
 
 
 def context(entries, subjects, publishers=(), limit=12):
@@ -568,13 +697,16 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
-        + from_agtech() + from_feed() + from_gap_research() + from_market()
+        + from_agtech() + from_feed() + from_field_trials() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
     if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)
         more, more_rejected = from_closures(closures_from_research(gap_research, screen=research_screen()))
         closures, rejected = closures + more, list(rejected) + list(more_rejected)
-    result = store(db_path or p / "research.duckdb", entries + closures, day)
+    hazine = db_path or p / "research.duckdb"
+    cekilen = geri_cekilenler()
+    entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen] + from_withdrawals(hazine)
+    result = store(hazine, entries + closures, day)
     inv = inventory()
     if inv:
         cov = coverage(inv, latest(db_path or p / "research.duckdb", ["gap_closure"]), rejected)

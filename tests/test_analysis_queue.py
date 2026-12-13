@@ -109,3 +109,43 @@ def test_order_gives_starved_tasks_a_turn():
         "c": {"kind": "draft", "subject": "c", "status": "pending", "attempts": 2, "error_kind": "quality", "created_at": "2026-12-07T03"},
     }
     assert q.order("draft", ["a", "b", "c", "new"], lambda i: i) == ["b", "c", "a", "new"]
+
+
+def test_ai_failures_back_off_and_do_not_repeat_every_run():
+    """V3 §13: aynı başarısız istek her çalışmada tekrarlanmaz. 2. hatadan sonra 2, 4, 8, 16 ve en çok 24 saat beklenir."""
+    from app.analysis_queue import BACKOFF_MAX_H
+    clock = Clock()
+    q = Queue(clock=clock)
+    k = key({"brief": 1})
+    q.fail("draft", "g1", k, "Tüm sağlayıcılar başarısız — groq: HTTP 429")
+    assert q.cooling("draft", "g1", k) is None  # ilk hatadan sonra bir sonraki çalışma dener
+    beklemeler = []
+    for _ in range(7):
+        q.fail("draft", "g1", k, "Tüm sağlayıcılar başarısız — groq: HTTP 429")
+        beklemeler.append(q.cooling("draft", "g1", k))
+    assert beklemeler == [2, 4, 8, 16, BACKOFF_MAX_H, BACKOFF_MAX_H, BACKOFF_MAX_H]
+    clock.t += timedelta(hours=23)
+    assert q.cooling("draft", "g1", k) == 1.0
+    clock.t += timedelta(hours=1)
+    assert q.cooling("draft", "g1", k) is None
+    # Bekleme görevi değiştirmez; girdi değişirse (editör düzeltmesi) bekleme yoktur.
+    assert q.get("draft", "g1")["status"] == "pending"
+    assert q.cooling("draft", "g1", key({"brief": 2})) is None
+
+
+def test_time_and_quality_failures_do_not_back_off():
+    clock = Clock()
+    q = Queue(clock=clock)
+    for _ in range(5):
+        q.fail("draft", "t", "k", "Süre bütçesi doldu", error_kind="time")
+        q.fail("draft", "q", "k", "denetim", error_kind="quality")
+    assert q.cooling("draft", "t", "k") is None and q.cooling("draft", "q", "k") is None
+
+
+def test_cooling_tasks_do_not_take_the_front_of_the_queue():
+    clock = Clock()
+    q = Queue(clock=clock)
+    for _ in range(3):
+        q.fail("draft", "soguyan", "k1", "HTTP 429")
+    q.fail("draft", "sirada", "k2", "Süre bütçesi doldu", error_kind="time")
+    assert q.order("draft", ["yeni", "soguyan", "sirada"], lambda s: s) == ["sirada", "yeni", "soguyan"]

@@ -1,0 +1,69 @@
+# ===== FAO AQUASTAT: toplu veri, Türkiye olgu kartı, Türkiye ülke profili 2008 (editör yüklemeleri 2026-12-12) =====
+H["Su kaynakları AQUASTAT (ek)"] = GEN_EK_H
+_AQV = "FAO AQUASTAT kullanım koşulları (dosyada yazmıyor; FAO veri lisansı doğrulanmalı)"
+M["aq_bulk"] = dict(doi=None, url="https://data.apps.fao.org/aquastat/?lang=en", baslik="FAO AQUASTAT toplu indirme (Statistics Bulk Download)", yazar="FAO", yil=2026,
+                    web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi; zip SHA-256 0b8f462d…)", Kaynak_lisansı=_AQV, Doğrulama_durumu="Toplu CSV'den birebir okundu"))
+M["aq_cf"] = dict(doi=None, url="https://storage.googleapis.com/fao-aquastat.appspot.com/countries_regions/factsheets/summary_statistics/en/TUR-CF.pdf",
+                  baslik="AQUASTAT Country Fact Sheet: Türkiye", yazar="FAO", yil=2023,
+                  web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı=_AQV, Doğrulama_durumu="PDF metninden okundu; adres editörden, bu ortamdan doğrulanmadı"))
+M["aq_prof"] = dict(doi=None, url="https://openknowledge.fao.org/server/api/core/bitstreams/6babb0c8-7fdd-4d55-bc02-90c3b5b9e476/content",
+                    baslik="AQUASTAT Country Profile – Turkey (version 2008)", yazar="FAO", yil=2008,
+                    web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="© FAO 2008; ticari olmayan kullanım için kaynak gösterilerek çoğaltılabilir (belgedeki ibare)",
+                             Doğrulama_durumu="PDF metninden okundu; adres editörden, bu ortamdan doğrulanmadı"))
+for _k, _n in (("aq_bulk", "Veri tabanı; Türkiye satırları 'Su kaynakları AQUASTAT (ek)' sayfasında, diğer ülkeler ayrı Dünya AQUASTAT dosyasında. I ve W bayrakları girilmedi; E yalnız oran/yüzde/kişi başı/endekste."),
+               ("aq_cf", "Olgu kartındaki 2023 değerlerinin çoğu toplu veride I (önceki yıldan taşınmış) bayraklı; bu yüzden olgu kartı değerleri ayrıca girilmedi, toplu verinin bayraklı satırları kullanıldı. Kartta 'TRWR per capita' birimi km³/year yazılmış; toplu veride doğru birim m³/inhab/year (yazım hatası)."),
+               ("aq_prof", "2008 profili. Girilenler: Tablo 2 (26 havza), Tablo 7 (kurum türüne göre sulanan alan), Tablo 8 (bölge ve su kaynağına göre sulama alanı), Tablo 9 (sulanamama nedenleri 2002). Tablo 1, 3, 4, 6 toplu veride bulunduğu için ayrıca girilmedi.")):
+    _m = M[_k]
+    add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=_m["yil"], Başlık=_m["baslik"], Yazar=_m["yazar"], Yayın_yılı=_m["yil"], Dil="İngilizce", Tam_metin_URL=_m["url"],
+        Lisans=_m["web"]["Kaynak_lisansı"], Geri_çekilme_durumu="Uygulanmaz (istatistik yayını)", Güvenilirlik="Uluslararası resmî istatistik (FAO AQUASTAT)", Not=_n, **mk(_k, "Künye"))
+for _s, _kv in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aquastat_tur.json"), encoding="utf-8")):
+    _kv = dict(_kv); _kv["İlçe_veya_alt_bölge"] = TGI
+    add(_s, TG, **_kv)
+_GP = "Uluslararası resmî istatistik (FAO AQUASTAT profili 2008; birincil "
+for _no, _ad, _alan, _sul, _q, _akis, _cik in (
+        (1, "Fırat", 127304, 377680, 8.3, 31.61, "Suriye/Irak/İran (Basra Körfezi)"), (2, "Dicle", 57614, 31875, 13.1, 21.33, "Irak/İran (Basra Körfezi)"),
+        (3, "Doğu Akdeniz (South Mediterranean)", 22048, 39685, 15.6, 11.07, "Akdeniz"), (4, "Antalya", 19577, 96773, 24.2, 11.06, "Akdeniz"),
+        (5, "Batı Akdeniz", 20953, 47139, 12.4, 8.93, "Akdeniz"), (6, "Seyhan", 20450, 134675, 12.3, 8.01, "Akdeniz"), (7, "Ceyhan", 21982, 162713, 10.7, 7.18, "Akdeniz"),
+        (8, "Asi", 7796, 34947, 3.4, 1.17, "Akdeniz"), (9, "Büyük Menderes", 24976, 176732, 3.9, 3.03, "Ege Denizi"), (10, "Kuzey Ege", 10003, 27496, 7.4, 2.09, "Ege Denizi"),
+        (11, "Gediz", 18000, 118551, 3.6, 1.95, "Ege Denizi"), (12, "Meriç-Ergene", 14560, 80480, 2.9, 1.33, "Ege Denizi"), (13, "Küçük Menderes", 6907, 16076, 5.3, 1.19, "Ege Denizi"),
+        (14, "Marmara", 24100, 42479, 11.0, 8.33, "Marmara Denizi"), (15, "Susurluk", 22399, 105241, 7.2, 5.43, "Marmara Denizi"), (16, "Doğu Karadeniz", 24077, 4848, 19.5, 14.90, "Karadeniz"),
+        (17, "Batı Karadeniz", 29598, 36334, 10.6, 9.93, "Karadeniz"), (18, "Kızılırmak", 78180, 114716, 2.6, 6.48, "Karadeniz"), (19, "Sakarya", 58160, 120802, 3.6, 6.40, "Karadeniz"),
+        (20, "Yeşilırmak", 36114, 114461, 5.1, 5.80, "Karadeniz"), (21, "Çoruh", 19872, 13498, 10.1, 6.30, "Gürcistan, sonra Karadeniz"), (22, "Aras", 27548, 81900, 5.3, 4.63, "Ermenistan/Azerbaycan/İran (Hazar)"),
+        (23, "Konya Kapalı", 53850, 385173, 2.5, 4.52, "İç (kapalı havza)"), (24, "Van Gölü", 19405, 47320, 5.0, 2.39, "İç (kapalı havza)"), (25, "Burdur Gölleri", 6374, 47465, 1.8, 0.50, "İç (kapalı havza)"),
+        (26, "Akarçay", 7605, 60706, 1.9, 0.49, "İç (kapalı havza)"), (None, "Toplam", 779452, 2519765, 209.3, 186.05, None)):
+    add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=2003, Havza=(f"{_no}. {_ad}" if _no else "Tüm havzalar (toplam)"), Tesis="DSİ sulama donanımlı alan", Sulanan_alan=_sul, Alan_birimi="ha",
+        Güvenilirlik=_GP + "GDRS 2003)", **mk("aq_prof", "Tablo 2"),
+        Not=f"DİKKAT: 2003 değeri, 2026 değil. Havza alanı {_alan:,} km²; özgül akım {_q} l/s/km²; yıllık toplam akış {_akis} km³/yıl".replace(",", ".") + (f"; boşaldığı yer: {_cik}." if _cik else ".")
+            + (" Fırat akışı 26,3-31,6 km³/yıl arasında değişir; tabloda üst değer kullanılmış." if _no == 1 else " Dicle akışı 18,0-21,3 km³/yıl; tabloda üst değer." if _no == 2 else "")
+            + (" Toplam satırındaki 209,3 özgül akımların toplamıdır (belgedeki gibi)." if _no is None else ""))
+for _ad, _v in (("DSİ (toplam)", 1908954), ("DSİ: doğrudan DSİ işletmesi", 245224), ("DSİ: çiftçilere devredilen (toplam)", 1663730), ("DSİ devri: köy tüzel kişiliği", 33643),
+                ("DSİ devri: belediye", 56619), ("DSİ devri: sulama birlikleri", 1518118), ("DSİ devri: kooperatif", 54318), ("DSİ devri: diğer", 1032), ("Köy Hizmetleri (GDRS)", 981000),
+                ("Kooperatif (DSİ ve GDRS'nin geliştirdiği yeraltı suyu sulaması)", 371000), ("Çiftçi (kendi imkânıyla)", 1080000), ("Diğer", 17046), ("Toplam", 4358000)):
+    add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=2002, Tesis=f"Kurum türüne göre sulanan alan: {_ad}", Sulanan_alan=_v, Alan_birimi="ha", Güvenilirlik=_GP + "Özlü vd. 2002)",
+        Not="DİKKAT: 2002 civarı değer (Özlü vd. 2002), 2026 değil.", **mk("aq_prof", "Tablo 7"))
+_KAY = ("Kuyu", "Kaynak", "Akarsu", "Göl", "Gölet", "Baraj", "Diğer", "Toplam")
+for _bl, _vs in (("Orta Kuzey", (93.47, 14.09, 80.37, 1.18, 7.62, 17.16, 10.87, 224.76)), ("Ege", (249.65, 65.39, 151.46, 22.3, 21.72, 152.69, 22.12, 685.33)),
+                 ("Trakya", (37.22, 9.99, 62.69, 14.28, 6.84, 12.45, 12.28, 155.75)), ("Akdeniz", (199.16, 62.85, 198.99, 12.46, 9.58, 170.87, 12.96, 666.87)),
+                 ("Kuzeydoğu", (20.95, 40.85, 174.21, 0.25, 14.31, 12.49, 5.36, 268.42)), ("Güneydoğu", (264.29, 63.26, 120.92, 1.68, 10.8, 128.61, 7.26, 596.82)),
+                 ("Karadeniz", (36.95, 11.67, 51.27, 1.23, 7.31, 4.23, 6.57, 119.23)), ("Ortadoğu", (34.58, 62.42, 128.03, 8.35, 18.56, 20.50, 3.70, 276.14)),
+                 ("Orta Güney", (380.02, 21.80, 35.91, 5.93, 2.98, 37.34, 27.88, 511.86)), ("Toplam", (1316.29, 352.32, 1003.85, 67.66, 99.72, 556.34, 109.00, 3505.18))):
+    for _ks, _v in zip(_KAY, _vs):
+        add("Su altyapısı", TG, İlçe_veya_alt_bölge=f"{_bl} tarım bölgesi" if _bl != "Toplam" else TGI, Yıl=2003, Tesis=f"Kamu sulamaları, su kaynağına göre: {_ks}", Sulanan_alan=_v, Alan_birimi="bin ha",
+            Güvenilirlik=_GP + "DİE (SIS) 2003)", Not="DİKKAT: 2003 değeri, 2026 değil. Bölge adları DİE tarım bölgeleri (belgedeki İngilizce adların çevirisi).", **mk("aq_prof", "Tablo 8"))
+for _ned, _a, _ap, _b, _bp, _t, _tp in (("Yetersiz su kaynağı", 1987, 1.7, 32693, 6.7, 34680, 5.7), ("Yetersiz sulama altyapısı", 1519, 1.3, 33690, 6.9, 35209, 5.8),
+                                        ("Yetersiz bakım", 7556, 6.4, 7165, 1.5, 14721, 2.4), ("Topoğrafik koşullar", 4285, 3.6, 18545, 3.8, 22830, 3.8),
+                                        ("Kuru tarımda kullanım", 46364, 39.0, 144043, 29.7, 190407, 31.5), ("Nadas", 20280, 17.1, 16604, 3.4, 36884, 6.1),
+                                        ("Ekonomik ve sosyal sorunlar", 26196, 22.0, 115504, 23.8, 141700, 23.5), ("Drenaj: yüksek taban suyu", 2440, 2.1, 9275, 1.9, 11715, 1.9),
+                                        ("Drenaj: tuzluluk", 750, 0.6, 17169, 3.5, 17919, 3.0), ("Diğer nedenler", 7537, 6.3, 90629, 18.7, 98166, 16.2), ("Toplam", 118914, 100.0, 485317, 100.0, 604231, 100.0)):
+    for _tes, _v, _p in (("DSİ işletmesindeki sulamalar", _a, _ap), ("Çiftçilere devredilmiş sulamalar", _b, _bp), ("DSİ ve devredilmiş toplam", _t, _tp)):
+        add("Su altyapısı", TG, İlçe_veya_alt_bölge=TGI, Yıl=2002, Tesis=_tes, Sulanan_alan=_v, Alan_birimi="ha (sulanamayan alan)", Sulanmama_nedeni=_ned, Kayıp_oranı=None,
+            Güvenilirlik=_GP + "DSİ 2002-2003)", Not=f"DİKKAT: 2002 değeri, 2026 değil. Sulanamayan alan içindeki payı %{str(_p).replace('.', ',')}. 2005'te 678.448 ha, 2006'da ~650.000 ha sulanamadı (metin).",
+            **mk("aq_prof", "Tablo 9"))
+KARAR["aq_sulama_alani_2022_2023"] = KZ + "AQUASTAT'ta Türkiye sulama donanımlı alanı 2022'de 3.564 bin ha (A, resmî), 2023'te 1.958 bin ha (E; alt kalemlerin toplamı 1.945 + 13). 2023 değeri yarıya düşüş gösteriyor ve yalnız tam kontrol + taban arazi kalemlerinin toplamı; E bayraklı miktar olduğu için kural gereği girilmedi. 2022 A değeri kullanılsın."
+KARAR["aq_dsi_sulama_alani"] = KT + "AQUASTAT 'area equipped for irrigation' 2020'de 3.463 bin ha (A); Tarımsal Sulama SPB DSİ verisiyle 'sulamaya açılan brüt alan' 6,7 milyon ha (2020). Tanımlar farklı (AQUASTAT ülke bildirimi/donanımlı alan; DSİ tüm kurumların açtığı brüt alan) ve fark büyük; belgelerden uzlaştırılamıyor. Türkiye içi analizde DSİ/TOB değeri, ülkeler arası kıyasta AQUASTAT değeri kullanılsın."
+add("Veri çelişki", TG, İlçe_veya_alt_bölge=TGI, Yıl="2022-2023", Kayıt_anahtarı="aq_sulama_alani_2022_2023", Değişken="Sulama donanımlı alan (toplam)", Kaynak_A="AQUASTAT 2022 (A)", Değer_A=3564,
+    Kaynak_B="AQUASTAT 2023 (E) ve olgu kartı", Değer_B=1958, Birim="bin ha", Neden_sınıfı="Seri kırılması / tahmin", Editör_kararı=KARAR["aq_sulama_alani_2022_2023"],
+    Güvenilirlik="Uluslararası resmî istatistik (FAO AQUASTAT)", Not=None, **mk("aq_bulk", "Area equipped for irrigation: total"))
+add("Veri çelişki", TG, İlçe_veya_alt_bölge=TGI, Yıl=2020, Kayıt_anahtarı="aq_dsi_sulama_alani", Değişken="Sulama altyapısı olan alan", Kaynak_A="AQUASTAT (A)", Değer_A=3463,
+    Kaynak_B="TOB Tarımsal Sulama SPB 2021-2025 (DSİ)", Değer_B=6700, Birim="bin ha", Neden_sınıfı="Tanım farkı", Editör_kararı=KARAR["aq_dsi_sulama_alani"],
+    Güvenilirlik="Uluslararası resmî istatistik ve resmî kamu yayını", Not="DSİ değeri belgede '6,7 milyon ha' olarak yazılı.", **mk("aq_bulk", "Area equipped for irrigation: total, 2020"))

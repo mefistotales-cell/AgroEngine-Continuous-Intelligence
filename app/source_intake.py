@@ -1,6 +1,7 @@
 """Bounded RSS/Atom discovery for registered public publishers."""
 import json, re, urllib.request, urllib.parse
 from html.parser import HTMLParser
+from html.entities import name2codepoint
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -50,8 +51,44 @@ def date_info(s):
     return stamp.astimezone(timezone.utc).date().isoformat(),"yüksek"
 def date_value(s):
     return date_info(s)[0]
+XML_ENTITIES={"amp","lt","gt","quot","apos"}
+def html_entities_to_numeric(raw):
+    """XML'de tanımsız HTML adlı varlıklarını (&nbsp; &ccedil; …) sayısal karşılığına çevirir.
+
+    Bazı yayıncılar (ör. TÜSEDAD) RSS içine HTML varlığı koyar; XML ayrıştırıcı "undefined entity" ile reddeder.
+    Yalnız html.entities'te bilinen adlar çevrilir; bilinmeyen ad olduğu gibi kalır (ayrıştırma yine dürüstçe başarısız).
+    DTD/dış varlık açılmaz: defusedxml korunur.
+    """
+    def num(m):
+        name=m.group(1).decode("ascii")
+        code=None if name in XML_ENTITIES else name2codepoint.get(name)
+        return b"&#%d;"%code if code is not None else m.group(0)
+    return re.sub(rb"&([A-Za-z][A-Za-z0-9]{1,31});",num,raw)
+GZIP_LIMIT=10_000_000
+def body_kind(raw):
+    """Ayrıştırılamayan gövdenin türü (yalnız kayıt için): gerçek nedeni bir sonraki çalışma gösterir (K-001)."""
+    b=(raw if isinstance(raw,bytes) else str(raw).encode("utf-8"))[:512].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if not b:return "boş gövde"
+    if b.startswith(b"\x1f\x8b"):return "gzip gövde"
+    if b.startswith((b"<!doctype html",b"<html",b"<head",b"<body")) or b"<html" in b:return "akış yerine HTML sayfası"
+    if b[:1] in (b"{",b"["):return "akış yerine JSON"
+    if b.startswith((b"<?xml",b"<rss",b"<feed",b"<rdf")):return "bozuk XML akışı"
+    return "tanınmayan gövde"
+def feed_root(raw):
+    # Bazı sunucular (ör. AHDB /rss, 11 Aralık 2026) belgenin sonuna NUL baytı dolgusu ekler; yalnız sondaki dolgu atılır.
+    if isinstance(raw,bytes):
+        # İstemeden gzip gönderen sunucu ve baştaki BOM/boşluk (XML bildirimi belgenin ilk baytında olmalı)
+        if raw[:2]==b"\x1f\x8b":
+            import zlib
+            d=zlib.decompressobj(16+zlib.MAX_WBITS);raw=d.decompress(raw,GZIP_LIMIT)
+            if d.unconsumed_tail:raise ValueError("Response too large (gzip açılınca)")
+        raw=raw.rstrip(b"\x00").lstrip(b"\xef\xbb\xbf \t\r\n")
+    try:return ET.fromstring(raw)
+    except ET.ParseError as e:
+        if "undefined entity" not in str(e):raise ET.ParseError(f"{body_kind(raw)}: {e}") from e
+        return ET.fromstring(html_entities_to_numeric(raw if isinstance(raw,bytes) else str(raw).encode("utf-8")))
 def parse_feed(raw,source,day):
-    root=ET.fromstring(raw);out=[]
+    root=feed_root(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
     for e in list(root.iter()):
         if e.tag.split("}")[-1] not in ("item","entry"):continue
@@ -77,6 +114,8 @@ def parse_feed(raw,source,day):
 def read_source(source,day):
     home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
     hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
+    from app import robots_gate
+    hosts=set(robots_gate.hosts_with_aliases(hosts))  # robots_gate eş ada gider (data.tuik → veriportali.tuik); K-001
     feed=source.get("feed_url") or KNOWN.get(source["name"])
     if feed:hosts.add(urllib.parse.urlsplit(feed).hostname)
     try:

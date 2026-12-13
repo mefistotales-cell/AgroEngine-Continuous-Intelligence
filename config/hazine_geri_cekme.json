@@ -1,0 +1,53 @@
+{
+  "aciklama": "Editör kararıyla hazineden geri çekilen kayıtlar. Kayıt silinmez: knowledge.run yeni bir 'geri_cekildi' sürümü yazar, okuyucular bu kaydı görmez, eski sürümler tabloda kalır.",
+  "kayitlar": [
+    {
+      "kind": "research",
+      "key": "doi:10.1016/j.jdsr.2025.12.001|bil-07",
+      "doi": "10.1016/j.jdsr.2025.12.001",
+      "neden": "tarım dışı: diş hekimliği (kök kanalı yıkama tekniği; 'irrigation' sözcüğü tarımsal sulama değil)",
+      "kanit": "Crossref /works/10.1016/j.jdsr.2025.12.001 container-title: The Japanese Dental Science Review (11 Aralık 2026)",
+      "karar": {
+        "editor": "editör",
+        "tarih": "2026-12-11",
+        "yer": "sohbet talimatı: 'Diş hekimliğini sil hazineden', 'Onlarda çek'"
+      }
+    },
+    {
+      "kind": "research",
+      "key": "doi:10.1186/s12903-026-07688-x|bil-07",
+      "doi": "10.1186/s12903-026-07688-x",
+      "neden": "tarım dışı: diş hekimliği (kök kanalı dezenfeksiyonu)",
+      "kanit": "Crossref /works/10.1186/s12903-026-07688-x container-title: BMC Oral Health (11 Aralık 2026)",
+      "karar": {
+        "editor": "editör",
+        "tarih": "2026-12-11",
+        "yer": "sohbet talimatı: 'Diş hekimliğini sil hazineden', 'Onlarda çek'"
+      }
+    },
+    {
+      "kind": "research",
+      "key": "doi:10.1186/s12903-026-08289-4|bil-07",
+      "doi": "10.1186/s12903-026-08289-4",
+      "neden": "tarım dışı: diş hekimliği (implant yerleştirme)",
+      "kanit": "Crossref /works/10.1186/s12903-026-08289-4 container-title: BMC Oral Health (11 Aralık 2026)",
+      "karar": {
+        "editor": "editör",
+        "tarih": "2026-12-11",
+        "yer": "sohbet talimatı: 'Diş hekimliğini sil hazineden', 'Onlarda çek'"
+      }
+    },
+    {
+      "kind": "research",
+      "key": "doi:10.14218/jcth.2017.00019|965a4105900de97a",
+      "doi": "10.14218/jcth.2017.00019",
+      "neden": "tarım dışı: insan tıbbı (karaciğer; alkol ve şekerli içecekle soya özütü)",
+      "kanit": "Crossref /works/10.14218/jcth.2017.00019 container-title: Journal of Clinical and Translational Hepatology (11 Aralık 2026)",
+      "karar": {
+        "editor": "editör",
+        "tarih": "2026-12-11",
+        "yer": "sohbet talimatı: 'Diş hekimliğini sil hazineden', 'Onlarda çek'"
+      }
+    }
+  ]
+}

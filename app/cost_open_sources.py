@@ -145,6 +145,10 @@ def sum_mismatches(data, tol=0.015):
     chk(m["subtotal"], parts)
     if abs(m["subtotal"]["value"] * 1.17 - m["total_cost_gross"]["value"]) > 0.02:
         found.append((m["total_cost_gross"]["id"], round(m["subtotal"]["value"] * 1.17, 2), m["total_cost_gross"]["value"]))
+    # Gemlik zeytin: ara toplam = 7 kalem (toplam maliyet finansman, amortisman ve genel idareyi ayrıca içerir)
+    m = _by(vals, "agronews-2026-gemlik-zeytin")
+    if m:
+        chk(m["subtotal"], [v for k, v in m.items() if k not in ("subtotal", "total_cost", "unit_cost")])
     # Mersin limon: değişken + sabit = toplam (ilçe sırasıyla üçlü)
     lv = [v for v in vals if v["document"] == "dergipark-5059013-limon" and v["unit"] == "TL/işletme"]
     for i in range(0, len(lv), 3):

@@ -66,3 +66,12 @@ Anahtarlar: `il` adı MEDAS (`datasets/official/medas_il.csv.gz`) yazımıyla, p
 - `yontem = resmi_tablo` (Mustafa, 9 Aralık 2026: "TÜİK ve AQUASTAT tabloları için resmi_tablo; SoilGrids için tek_hucre ya da il_ortalamasi"). AQUASTAT dosyasındaki eski `kaynak_tablosu` değeri de `resmi_tablo` yapıldı.
 - Lisans: TÜİK Yasal Uyarı sayfası: internet sitesinden, yayınlardan ve veri tabanlarından elde edilen verilerin kaynak gösterilerek izin gerekmeksizin yeniden kullanımı mümkündür (depo `config/source_inventory.json`, doğrulanmış kayıt). Bu indirmede lisans sayfası yeniden açılmadı.
 - Betik: `tuik_isle.py` (ağ kullanmaz); `isle.py` sonunda çağrılır.
+
+## SoilGrids 250 m il özeti, Google Earth Engine (editör, 11 Aralık 2026)
+
+- Dosya: `ek/soilgrids_gee_250m_il_ozet.csv.gz` (1.134 satır = 81 il × 14 değişken; SHA-256 `bbb42709…873d`). Editörün yüklediği `soilgrids_turkiye_81il_ozet.parquet` (41.546 bayt, SHA-256 `91a74e7f…87d9`) birebir CSV'ye çevrildi; değer değiştirilmedi, boş değer yok.
+- Üretim: editör Google Earth Engine'de ISRIC SoilGrids 250 m varlıklarından il bazında hesapladı (ortalama, medyan, std, p10, p90, min, max, piksel sayısı). Üretim betiği, varlık kimlikleri ve il sınırı kaynağı depoda yok; bu yüzden **kayıt sayılmaz**, `soilgrids_il.csv.gz` kayıtlarının yerine geçmez. `denetle` yalnız üst düzey `*.csv.gz` dosyalarını okur; `ek/` sayılmaz.
+- Bağımsız denetim: depodaki 1000 m resmî ürünün il ortalamalarıyla (8 değişken, 0–5 cm) karşılaştırıldı: 80 il × 8 = 640 çift, fark en çok ±%1,9 (soc), çoğu ±%0,5 içinde. Hakkâri yazım farkı (`Hakkâri` / `Hakkari`) nedeniyle eşleşmedi.
+- Depodaki üründe olmayan 6 değişken: `cfvo` (iri parça, hacim %), `ocd` (organik karbon yoğunluğu, kg/m³), `ocs` (0–30 cm organik karbon stoku, t/ha), `wv0010`, `wv0033`, `wv1500` (10, 33 ve 1500 kPa'da hacimsel su içeriği, %; tarla kapasitesi ve solma noktası tahmini için). Hepsi 0–5 cm (ocs hariç). Bunlar yalnız bu dosyadan gelir; 1000 m ürünle denetlenmedi.
+- Model tahminidir, ölçüm değildir. Lisans CC BY 4.0 (ISRIC).
+- 1 km ızgara: `ek/soilgrids_gee_1km_izgara.parquet` (editörün yüklediği `soilgrids_turkiye_1km_grid.parquet`, bayt bayt aynı: 912.766 nokta, 12.921.757 bayt, SHA-256 `224e6871a7fe97019764d40eb24a0bd61a3b71e0f17f9e9693f54f0c383cacd8`; editör kararıyla depoya eklendi, 11 Aralık 2026). Sütunlar: il_id, il_adi, il_iso, lat, lon ve 14 değişken (derinlik sütunu yok; il özetiyle aynı derinlikler varsayılır, doğrulanmadı). bdod ve wv0033'te 37 boş hücre. Kayıt sayılmaz; aynı köken notu geçerli.

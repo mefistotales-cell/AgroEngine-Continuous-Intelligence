@@ -18,7 +18,9 @@ def _arsiv(k):
     (k / "server-status.json").write_text(json.dumps({
         "code_version": "fb400c5abc", "synced_at": "20261211T050239Z", "exported_at": "20261211T041951Z",
         "resources": {"load1": 0.1, "mem_available_mb": 3000, "mem_total_mb": 3915, "disk_free_gb": 70.3},
-        "github_schedule": {"status": "gecikme", "stale": ["Server sync"]}}), encoding="utf-8")
+        "github_schedule": {"status": "gecikme", "stale": ["Server sync"]},
+        "search_engines": {"duckduckgo": {"sorgu": 4, "sorgu_yaniti": 3, "sonuc": 9, "cevapsiz": 1},
+                           "google": {"sorgu": 4, "sorgu_yaniti": 0, "sonuc": 0, "cevapsiz": 4}}}), encoding="utf-8")
     (k / "gaps-registry.json").write_text(json.dumps({"counts": {"data_missing": 1}}), encoding="utf-8")
     with duckdb.connect(str(k / "research.duckdb")) as db:
         db.execute("CREATE TABLE server_runs (ts VARCHAR, status VARCHAR, failed JSON, steps JSON, code_version VARCHAR)")
@@ -61,9 +63,13 @@ def test_panel_has_all_15_indicators_and_threshold_warnings(tmp_path):
     assert g["yeni_benzersiz_kayit_24s"]["deger"] == {"intake_versions": 1, "knowledge_entries": 0}
     assert g["yz_basari_7g"]["deger"] == {"groq": "1/1", "mistral": "0/12"}
     assert g["son_geri_yukleme_testi"]["deger"] == "success"
+    assert g["kaynak_erisimi"]["deger"]["neden"] == "kayıtlı değil (bu sürümden önceki çalışma)"
+    assert g["kaynak_erisimi"]["deger"]["arama_motorlari"] == {"duckduckgo": "3/4 sorgu, 1 cevapsız",
+                                                              "google": "0/4 sorgu, 4 cevapsız"}
     u = g["uyarilar"]["deger"]
     for parca in ("başarısız adım: gaps", "en eskisi 88.0 saat", "source-intake.yml son çalışması: failure",
-                  "source-intake.yml son 4 çalışmanın 0'i", "mistral: 7 günde 12", "gecikmesi: Server sync", "#251 açık"):
+                  "source-intake.yml son 4 çalışmanın 0'i", "mistral: 7 günde 12", "gecikmesi: Server sync", "#251 açık",
+                  "Arama motoru google: son döngüde 4 sorgunun hiçbirinde"):
         assert any(parca in x for x in u), (parca, u)
     text = sp.md(pn)
     assert text.count("\n| ") == 16 and "Uyarılar" in text
@@ -82,3 +88,17 @@ def test_missing_inputs_say_not_measured_and_network_errors_are_isolated(tmp_pat
     for k in ("motorlar", "son_hafiza_yazma", "kaynak_erisimi", "kaynak_kullanimi", "son_yedek", "github_actions"):
         assert g[k]["deger"] == "ölçülmedi" and g[k]["neden"], k
     assert pn["yayin"] is False
+
+
+def test_panel_warns_open_p0_p1_defects(tmp_path):
+    """V4 §19: açık P0/P1 kusur varken panel uyarır; kapalı ve P2 kayıtlar sayılmaz."""
+    from app import kusur_kaydi as kk
+    k = _arsiv(tmp_path / "a")
+    kayitlar = kk.load()["kusurlar"]
+    with duckdb.connect(str(k / "research.duckdb")) as db:
+        kk.esitle(db, {"sources_registered": 3, "sources_ok": 3}, kayitlar, datetime(2026, 12, 11))
+    a = sp.arsiv_oku(k, SIMDI)
+    p1 = sum(x["oncelik"] == "P1" and x["durum"] != "kapandı" for x in kayitlar)
+    assert a["db"]["kusur_acik"] == {"editör:P1": p1}
+    u = sp.panel(a, None, SIMDI)["gostergeler"]["uyarilar"]["deger"]
+    assert any(x.startswith("Açık P0/P1 kusur") and f"editör:P1 {p1}" in x for x in u)

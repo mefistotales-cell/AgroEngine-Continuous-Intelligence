@@ -1,0 +1,39 @@
+{
+ "kaynak": {
+  "tur": "ara_parquet",
+  "dosya": "cordis_tarim_projeleri_2014_2027.parquet",
+  "bayt": 4802184,
+  "sha256": "0afc0b7ce0ca79f0d735688fd426d45d09b3dc499a493f147539628c21b0e678",
+  "satir": 6136,
+  "turkiye_ortakli": 218,
+  "koken": "Editörün 11 Aralık 2026'da verdiği dosya. Başka bir araçla CORDIS HORIZON ve H2020 toplu ZIP'lerinden geniş süzgeçle (başlık+özet anahtar sözcüğü ya da EuroSciVoc) üretilmiş; kaynak ZIP'lerin özeti bilinmiyor, o araç kendini başka bir tarayıcı adıyla tanıtıyordu.",
+  "ozgun_url": {
+   "HORIZON": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
+   "H2020": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip"
+  }
+ },
+ "uretim": "2026-12-11",
+ "lisans": "CC BY 4.0",
+ "atif": "European Commission, CORDIS – EU research projects under Horizon Europe (2021-2027) and Horizon 2020 (2014-2020), data.europa.eu. CC BY 4.0. Değiştirildi: tarım projeleri ayıklandı.",
+ "yontem": {
+  "kural": "yalnız başlık",
+  "baslik_terimleri": "\\b(?:agricultur\\w*|agronom\\w*|agroecolog\\w*|agri-?food|agritech|farm|farms|farmers?|farming|crops?|cropping|irrigat\\w*|livestock|ruminants?|cattle|dairy|poultry|pigs?|sheep|goats?|forage|fodder|silage|pastures?|grassland|horticultur\\w*|viticultur\\w*|vineyards?|orchards?|greenhouses?|fertili[sz]\\w*|pesticides?|herbicides?|weeds?|wheat|maize|barley|rice|cotton|olives?|citrus|legumes?|soybeans?|seeds?|plant breeding|agricultural soils?|soil health)\\b",
+  "not": "Hibe kaydıdır; teknolojinin etkisini kanıtlamaz."
+ },
+ "sinirlar": [
+  "Ara dosya geniş bir süzgeçle üretildiğinden, yalnız bu çalışmanın eklediği terimleri (ör. farm, crops, rice, seeds, citrus, legumes) taşıyan projeler eksik olabilir.",
+  "EuroSciVoc yolu yok: tarim_alani boş, yontem hep 'baslik'.",
+  "Türk kuruluşu tablosu yok: turkiye_ortakli yalnız ara dosyanın bayrağıdır, kuruluş adı ve katkısı verilmez.",
+  "Tam ve doğrulanabilir üretim: cordis.europa.eu erişimiyle 'getir' + 'uret'."
+ ],
+ "ozet": {
+  "proje": 1389,
+  "program": {
+   "H2020": 793,
+   "HORIZON": 596
+  },
+  "turkiye_ortakli": 62,
+  "ab_katkisi_eur": 3957040510,
+  "turkiye_ortakli_ab_katkisi_eur": 484658728
+ }
+}

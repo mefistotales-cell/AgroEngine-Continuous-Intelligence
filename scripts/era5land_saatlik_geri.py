@@ -95,6 +95,17 @@ def karar(yil, ay, ekler, dal, tampon=TAMPON):
     return "indir"
 
 
+def istemci():
+    """CDS istemcisi. Secret'ın sonundaki satır sonu ve boşluklar atılır: 11 Aralık'taki ilk çalıştırma
+    'Invalid leading whitespace ... in header value' hatasıyla düştü (anahtar sonunda '\\n\\n' vardı)."""
+    import cdsapi
+    anahtar = (os.environ.get("CDSAPI_KEY") or "").strip()
+    if not anahtar:
+        raise SystemExit("CDSAPI_KEY boş.")
+    url = (os.environ.get("CDSAPI_URL") or "https://cds.climate.copernicus.eu/api").strip()
+    return cdsapi.Client(url=url, key=anahtar, quiet=True)
+
+
 def indir(c, yil, ay, hedef):
     for deneme in range(1, 6):
         gecici = hedef.with_suffix(".part")
@@ -106,6 +117,8 @@ def indir(c, yil, ay, hedef):
             return hedef
         except Exception as e:
             print(f"  {yil}-{ay:02d} deneme {deneme} hata: {str(e)[:200]}", flush=True)
+            if "header value" in str(e) or "401" in str(e) or "403" in str(e):
+                raise RuntimeError(f"{yil}-{ay:02d}: kalıcı hata (anahtar ya da yetki), yeniden denenmedi") from None
             time.sleep(60 * deneme)
     raise RuntimeError(f"{yil}-{ay:02d} indirilemedi")
 
@@ -126,8 +139,7 @@ def main(argv=None):
     p.add_argument("--sure-dk", type=int, default=320, help="Bu süreden sonra yeni ay başlatılmaz")
     p.add_argument("--out", default="era5_geri")
     a = p.parse_args(argv)
-    import cdsapi
-    c = cdsapi.Client(quiet=True)
+    c = istemci()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()

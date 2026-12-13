@@ -385,6 +385,10 @@ def queued_draft(queue, gid, input_key, b, evidence, provider, started):
     if queue.blocked("draft", gid, input_key):
         return {"status": "blocked", "reason": "Model çıktısı üst üste denetimden geçmedi; editör bekliyor (girdiyi düzeltin)",
                 "publishable": False}, "editör bekliyor"
+    left = queue.cooling("draft", gid, input_key)
+    if left is not None:
+        reason = f"Önceki deneme yapay zekâ/ağ hatası verdi; yeniden deneme {left} saat sonra (aynı istek tekrarlanmaz)"
+        return {"status": "blocked", "reason": reason, "publishable": False}, "kuyrukta (bekleme)"
     task = queue.get("draft", gid)
     partial = task["result"] if task and task["status"] == "pending" and task["input_key"] == input_key else None
     if evidence and time.monotonic() - started > TIME_BUDGET_S:

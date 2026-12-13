@@ -1,0 +1,26 @@
+
+# ===== FAOSTAT ek veri setleri (bulks-faostat.fao.org, 12 Aralık 2026 indirmesi; dunya/fao_ek.py ile aynı kurallar) =====
+GEN_EK_H = ["İl kodu", "İl", "İlçe veya alt bölge", "Yıl", "Konu", "Gösterge", "Ay", "Değer", "Birim", "Kaynak URL", "Belge sayfası", "Erişim tarihi",
+            "Kaynak lisansı", "Güvenilirlik", "Doğrulama durumu", "Not"]
+for _s in ("Arazi kullanımı (ek)", "Toprak besin bilançosu (ek)", "Makro ve yatırım (ek)", "Nüfus ve istihdam (ek)", "Tarım sayımı (ek)", "Döviz kuru (ek)",
+           "Emisyon (ek)", "Ticaret göstergesi (ek)", "Hayvan birimi (ek)", "Kalkınma yardımı (ek)"):
+    H[_s] = GEN_EK_H
+FAOEK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fao_ek_tur.json"), encoding="utf-8"))
+FAOEK_AD = {"CP": "Consumer Price Indices", "PD": "Deflators", "PE": "Exchange rates", "RL": "Land Use", "RP": "Pesticides Use", "RT": "Pesticides Trade",
+            "RFB": "Fertilizers by Product", "ESB": "Cropland Nutrient Balance", "IC": "Credit to Agriculture", "IG": "Government Expenditure",
+            "MK": "Macro Indicators", "CS": "Capital Stock", "FDI": "Foreign Direct Investment", "OA": "Annual population", "OEA": "Employment Indicators: Agriculture",
+            "WCAD": "World Census of Agriculture", "TCLI": "Trade indicators", "EK": "Livestock Patterns", "GT": "Emissions totals", "EA": "Development Flows to Agriculture",
+            "TM": "Detailed trade matrix", "AE": "ASTI Expenditures"}
+for _k in sorted({_kv["Belge_sayfası"].split(",")[0] for _s, _kv in FAOEK if _kv.get("Belge_sayfası")} | ({"AE"} if any(_s == "Bilimsel bulgu" for _s, _ in FAOEK) else set())):
+    if _k not in FAOEK_AD:
+        continue
+    _u = f"https://www.fao.org/faostat/en/#data/{_k}"
+    add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2026, Başlık=f"FAOSTAT {FAOEK_AD[_k]} ({_k}), toplu indirme", Yazar="FAO", Yayın_yılı=2026, Dil="İngilizce",
+        Tam_metin_URL=_u, Lisans="FAO istatistik veri tabanı kullanım koşulları (dosyada yazmıyor)", Geri_çekilme_durumu="Uygulanmaz (istatistik veri tabanı)",
+        Güvenilirlik="Uluslararası resmî istatistik (FAO)", Not="Veri tabanı. I bayraklı değerler girilmedi; E yalnız FAO oran/endeks/bilançosunda girildi; model ürünleri girilmedi.",
+        Kaynak_URL=_u, Belge_sayfası="Künye", Erişim_tarihi="2026-12-12 (FAOSTAT toplu indirme)", Kaynak_lisansı="FAO istatistik veri tabanı kullanım koşulları",
+        Doğrulama_durumu="Toplu CSV'den birebir okundu")
+for _s, _kv in FAOEK:
+    _kv = dict(_kv)
+    _kv["İlçe_veya_alt_bölge"] = TGI
+    add(_s, TG, **_kv)

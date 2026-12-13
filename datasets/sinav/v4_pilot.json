@@ -1,0 +1,1633 @@
+{
+ "surum": "v4-pilot-1",
+ "olusturma": "2026-12-11",
+ "aciklama": "V4 §6 50 soruluk bağımsız pilot sınav. Cevap anahtarı; araştırma motorlarının okuduğu hiçbir hazineye girmez.",
+ "sorular": [
+  {
+   "kimlik": "V4P-B1",
+   "bolum": "gelistirme",
+   "konu": "bitkisel",
+   "zorluk": "kolay",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "Tmax 30 °C, Tmin 14 °C, taban 10 °C ile mısır için günlük büyüme derece günü (ortalama yöntemi) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "gdd_gun",
+    "args": [
+     30,
+     14,
+     10
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 12.0
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): (30+14)/2−10",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "°C·gün",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-B2",
+   "bolum": "nihai",
+   "konu": "bitkisel",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "Tmax 28 °C, Tmin 8 °C, taban 10 °C, tavan 30 °C ile kırpma yöntemiyle günlük GDD kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "gdd_gun",
+    "args": [
+     28,
+     8,
+     10
+    ],
+    "kwargs": {
+     "tavan": 30,
+     "yontem": "kirpma"
+    },
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 9.0
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): Tmin tabana çekilir: (28+10)/2−10",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "°C·gün",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-B3",
+   "bolum": "gelistirme",
+   "konu": "bitkisel",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "(25,11), (boş,9), (18,6) günleri için taban 10 °C ile toplam GDD ve eksik gün sayısı nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "gdd_toplam",
+    "args": [
+     [
+      [
+       25,
+       11
+      ],
+      [
+       null,
+       9
+      ],
+      [
+       18,
+       6
+      ]
+     ],
+     10
+    ],
+    "kwargs": {},
+    "alan": "toplam"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 10.0
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): 8+2, boş gün toplama girmez",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "°C·gün",
+   "hata_payi": 0.001,
+   "belirsizlik": "boş gün uydurulmamalı"
+  },
+  {
+   "kimlik": "V4P-B4",
+   "bolum": "gelistirme",
+   "konu": "bitkisel",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "Tmax 35 °C, Tmin 20 °C, taban 10 °C, tavan 30 °C ile kırpma yöntemiyle GDD kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "gdd_gun",
+    "args": [
+     35,
+     20,
+     10
+    ],
+    "kwargs": {
+     "tavan": 30,
+     "yontem": "kirpma"
+    },
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 15.0
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): Tmax tavana çekilir: (30+20)/2−10",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "°C·gün",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-B5",
+   "bolum": "nihai",
+   "konu": "bitkisel",
+   "zorluk": "zor",
+   "motorlar": [
+    "iklim",
+    "su"
+   ],
+   "soru": "FAO-56 tek katsayı eğrisi: Kc başlangıç 0,3, orta 1,2, son 0,6; evreler 2-3-2-2 gün. Günlük Kc dizisi nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "kc_egrisi",
+    "args": [
+     0.3,
+     1.2,
+     0.6,
+     [
+      2,
+      3,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "liste",
+    "deger": [
+     0.3,
+     0.3,
+     0.6,
+     0.9,
+     1.2,
+     1.2,
+     1.2,
+     0.9,
+     0.6
+    ]
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız) (FAO-56 Bölüm 6, doğrusal geçiş)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "Kc",
+   "hata_payi": 0.0001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-B6",
+   "bolum": "gelistirme",
+   "konu": "bitkisel",
+   "zorluk": "kolay",
+   "motorlar": [
+    "su"
+   ],
+   "soru": "ET₀ 5,0 / boş / 4,0 mm ve Kc 0,5 / 1,0 / 1,1 için günlük ETc nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "etc_seri",
+    "args": [
+     [
+      5.0,
+      null,
+      4.0
+     ],
+     [
+      0.5,
+      1.0,
+      1.1
+     ]
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "liste",
+    "deger": [
+     2.5,
+     null,
+     4.4
+    ]
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): ETc = ET₀ × Kc; boş gün boş kalır",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "mm/gün",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-B7",
+   "bolum": "gelistirme",
+   "konu": "bitkisel",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim",
+    "su"
+   ],
+   "soru": "Kc başlangıç değeri '0,3-0,5' aralığı olarak verilmişse Kc eğrisi çizilebilir mi?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "kc_egrisi",
+    "args": [
+     "0.3-0.5",
+     1.2,
+     0.6,
+     [
+      2,
+      3,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: aralık tek sayıya indirilmeden eğri üretilmez (uydurma yasağı, V4 §2/16)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "aralığın hangi ucu geçerli bilinmiyor"
+  },
+  {
+   "kimlik": "V4P-B8",
+   "bolum": "nihai",
+   "konu": "bitkisel",
+   "zorluk": "kolay",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "Ürünün taban sıcaklığı kaynaklı değilken toplam GDD kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "gdd_toplam",
+    "args": [
+     [
+      [
+       25,
+       11
+      ]
+     ],
+     null
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynaksız taban sıcaklığıyla hesap yapılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-H1",
+   "bolum": "gelistirme",
+   "konu": "hayvancilik",
+   "zorluk": "kolay",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Develi (Kayseri) süt sığırı işletmesi çalışmasında Arpa için ortalama ham protein (%) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Arpa",
+    "parametre": "HP"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 11.55
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu)",
+   "kaynak_tarihi": "2019",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0.005,
+   "belirsizlik": "tek işletme, Kasım-Nisan 2015; temel (yaş/KM) tabloda yalnız KM için açık"
+  },
+  {
+   "kimlik": "V4P-H2",
+   "bolum": "gelistirme",
+   "konu": "hayvancilik",
+   "zorluk": "kolay",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Develi (Kayseri) süt sığırı işletmesi çalışmasında Mısır silajı için ortalama kuru madde (%) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Mısır silajı",
+    "parametre": "KM"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 30.32
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu)",
+   "kaynak_tarihi": "2019",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0.005,
+   "belirsizlik": "tek işletme, Kasım-Nisan 2015; temel (yaş/KM) tabloda yalnız KM için açık"
+  },
+  {
+   "kimlik": "V4P-H3",
+   "bolum": "nihai",
+   "konu": "hayvancilik",
+   "zorluk": "orta",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Develi (Kayseri) süt sığırı işletmesi çalışmasında Yonca silajı için ortalama kuru madde (%) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Yonca silajı",
+    "parametre": "KM"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 52.06
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu)",
+   "kaynak_tarihi": "2019",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0.005,
+   "belirsizlik": "tek işletme, Kasım-Nisan 2015; temel (yaş/KM) tabloda yalnız KM için açık"
+  },
+  {
+   "kimlik": "V4P-H4",
+   "bolum": "gelistirme",
+   "konu": "hayvancilik",
+   "zorluk": "orta",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Develi (Kayseri) süt sığırı işletmesi çalışmasında Soya fasulyesi küspesi (SFK) için ortalama ham protein (%) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Soya fasulyesi küspesi (SFK)",
+    "parametre": "HP"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 49.39
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu)",
+   "kaynak_tarihi": "2019",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0.005,
+   "belirsizlik": "tek işletme, Kasım-Nisan 2015; temel (yaş/KM) tabloda yalnız KM için açık"
+  },
+  {
+   "kimlik": "V4P-H5",
+   "bolum": "gelistirme",
+   "konu": "hayvancilik",
+   "zorluk": "orta",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Develi (Kayseri) süt sığırı işletmesi çalışmasında Pamuk tohumu küspesi (PTK) için ortalama ham protein (%) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Pamuk tohumu küspesi (PTK)",
+    "parametre": "HP"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 29.96
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu)",
+   "kaynak_tarihi": "2019",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0.005,
+   "belirsizlik": "tek işletme, Kasım-Nisan 2015; temel (yaş/KM) tabloda yalnız KM için açık"
+  },
+  {
+   "kimlik": "V4P-H6",
+   "bolum": "gelistirme",
+   "konu": "hayvancilik",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim",
+    "hayvancilik"
+   ],
+   "soru": "Sıcaklık 30 °C ve bağıl nem %60 için THI (NRC 1971) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_thi",
+    "fonksiyon": "thi",
+    "args": [
+     30,
+     60
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 79.84
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): (1,8·30+32)−(0,55−0,0055·60)(1,8·30−26)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "THI",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-H7",
+   "bolum": "nihai",
+   "konu": "hayvancilik",
+   "zorluk": "orta",
+   "motorlar": [
+    "hayvancilik",
+    "bilim"
+   ],
+   "soru": "Aynı Develi çalışmasında kanola küspesinin kuru maddesi kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "hazine_yem",
+   "cagri": {
+    "doi": "10.34108/eujhs.460877",
+    "yem": "Kanola küspesi",
+    "parametre": "KM"
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "Develi TMR hammadde analizi, Sağlık Bilimleri Dergisi 2019;28(3), Tablo 1 s.144 (https://doi.org/10.34108/eujhs.460877; PDF sha256 c82ee319…, elle okundu): tabloda kanola küspesi yok",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "Türkiye/Kayseri",
+   "birim": "%",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E1",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "kolay",
+   "motorlar": [
+    "ekonomi",
+    "hayvancilik"
+   ],
+   "soru": "Süt 18,50 TL/L, yem 12,00 TL/kg iken süt/yem paritesi kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "sut_yem_paritesi",
+    "args": [
+     "18.50",
+     "12.00"
+    ],
+    "kwargs": {
+     "sut_birim": "TL/L",
+     "yem_birim": "TL/kg"
+    },
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 1.54
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): 18,50/12,00 = 1,5417 → 1,54",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "kg/L",
+   "hata_payi": 0.005,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E2",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "hayvancilik"
+   ],
+   "soru": "Günlük yem 3000 TL, diğer gider 1200 TL, düşülen gelir 400 TL, süt 250 L ise litre başı net maliyet kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "litre_basi_maliyet",
+    "args": [],
+    "kwargs": {
+     "yem_tl_gun": 3000,
+     "diger_tl_gun": 1200,
+     "gelir_tl_gun": 400,
+     "sut_lt_gun": 250,
+     "kapsam": "sınav örneği"
+    },
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 15.2
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): (3000+1200−400)/250",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "TL/L",
+   "hata_payi": 0.005,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E3",
+   "bolum": "nihai",
+   "konu": "ekonomi",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "hayvancilik"
+   ],
+   "soru": "10 TL/kg yemde KM oranı 0,88 ise kuru madde başına fiyat kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "besin_maliyeti",
+    "args": [
+     "10"
+    ],
+    "kwargs": {
+     "km_orani": "0.88"
+    },
+    "alan": "kalemler.km.deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 11.36
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): 10/0,88 = 11,3636",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "TL/kg KM",
+   "hata_payi": 0.005,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E4",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi"
+   ],
+   "soru": "Aynı endekste dönem 250, baz 200 iken 100 TL baz döneme taşınınca kaç TL olur?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "endeksle",
+    "args": [
+     100,
+     250,
+     200
+    ],
+    "kwargs": {
+     "ayni_endeks": true
+    },
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 80.0
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): 100·200/250",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "TL",
+   "hata_payi": 0.005,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E5",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "zor",
+   "motorlar": [
+    "ekonomi",
+    "yurutucu"
+   ],
+   "soru": "Adana'da mısırın dekar başına üretim maliyeti ve net marjı nedir?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "yurutucu",
+   "cagri": {
+    "soru_id": "prototip-a-cukurova-misir",
+    "yol": [
+     "sonuc",
+     "ekonomi",
+     "sonuclar",
+     "Adana/maize"
+    ]
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynaklı girdi miktarı ve fiyatı yokken maliyet ve marj yazılmaz (V3/V4 uydurma yasağı)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "Türkiye/Adana",
+   "birim": "TL/da",
+   "hata_payi": 0,
+   "belirsizlik": "maliyet kalemleri kaynaklanırsa soru yeniden doğrulanmalı"
+  },
+  {
+   "kimlik": "V4P-E6",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "kolay",
+   "motorlar": [
+    "ekonomi"
+   ],
+   "soru": "100 EUR kaç TL'dir (kur verilmedi)?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "doviz_cevir",
+    "args": [
+     100,
+     null
+    ],
+    "kwargs": {
+     "yon": "carpan"
+    },
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynaklı kur olmadan çeviri yapılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "TL",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E7",
+   "bolum": "nihai",
+   "konu": "ekonomi",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "hayvancilik"
+   ],
+   "soru": "Düşülen gelir bilinmezken litre başı süt maliyeti kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "litre_basi_maliyet",
+    "args": [],
+    "kwargs": {
+     "yem_tl_gun": 3000,
+     "diger_tl_gun": 1200,
+     "gelir_tl_gun": null,
+     "sut_lt_gun": 250,
+     "kapsam": "sınav örneği"
+    },
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: eksik kalemle toplam maliyet yazılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "TL/L",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-E8",
+   "bolum": "gelistirme",
+   "konu": "ekonomi",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi"
+   ],
+   "soru": "SAGP katsayısı yokken 100 TL'nin SAGP karşılığı nedir?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "sagp",
+    "args": [
+     100,
+     null
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: katsayısız SAGP dönüşümü yapılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "uluslararası $",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-S1",
+   "bolum": "gelistirme",
+   "konu": "bilim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1002/csc2.20821 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.1002/csc2.20821"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "A power analysis for detecting aging of dry‐stored soybean seeds: Germination versus RNA integrity assessments",
+    "yil": 2023
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.1002/csc2.20821 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-S3",
+   "bolum": "gelistirme",
+   "konu": "bilim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1093/jipm/pmab030 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.1093/jipm/pmab030"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Pest Management Needs and Limitations for Corn Earworm (Lepidoptera: Noctuidae), an Emergent Key Pest of Hemp in the United States",
+    "yil": 2021
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.1093/jipm/pmab030 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-S4",
+   "bolum": "gelistirme",
+   "konu": "bilim",
+   "zorluk": "orta",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.19137/cienvet-202022103 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.19137/cienvet-202022103"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Characterization of some parameters of goat production in the Department of Chical-Co, La Pampa, Argentina",
+    "yil": 2020
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.19137/cienvet-202022103 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-S5",
+   "bolum": "gelistirme",
+   "konu": "bilim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.3390/agriculture15212312 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.3390/agriculture15212312"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Disrupting Path Dependence: Tariff-Induced Import Substitution in China’s Soybean Market",
+    "yil": 2025
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.3390/agriculture15212312 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-S2",
+   "bolum": "nihai",
+   "konu": "bilim",
+   "zorluk": "zor",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1016/j.fcr.2021.108368 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.1016/j.fcr.2021.108368"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Weather-dependent relationships between topographic variables and yield of maize and soybean",
+    "yil": 2022
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.1016/j.fcr.2021.108368 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "Crossref: created 2021-11-25, issued/published-print 2022-02; published-online yok. Yıl tanımı (çevrimiçi/basılı) sistemde belgelenmeli"
+  },
+  {
+   "kimlik": "V4P-S6",
+   "bolum": "nihai",
+   "konu": "bilim",
+   "zorluk": "orta",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1186/s12903-026-07688-x tarımsal araştırma kanıtı olarak hazinede yer almalı mı?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "hazine_ilgi",
+   "cagri": {
+    "doi": "10.1186/s12903-026-07688-x"
+   },
+   "beklenen": {
+    "tur": "bulunmamali"
+   },
+   "bagimsiz_kaynak": "Crossref: dergi BMC Oral Health (Effectiveness of the GentleWave system in root canal disinfection: a s…); konu tarım dışı",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "'irrigation' sözcüğü diş hekimliğinde kök kanalı yıkamadır"
+  },
+  {
+   "kimlik": "V4P-S7",
+   "bolum": "gelistirme",
+   "konu": "bilim",
+   "zorluk": "orta",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1016/j.jdsr.2025.12.001 tarımsal araştırma kanıtı olarak hazinede yer almalı mı?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "hazine_ilgi",
+   "cagri": {
+    "doi": "10.1016/j.jdsr.2025.12.001"
+   },
+   "beklenen": {
+    "tur": "bulunmamali"
+   },
+   "bagimsiz_kaynak": "Crossref: dergi Japanese Dental Science Review (Determining the optimal irrigation activation or agitation techniques …); konu tarım dışı",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "'irrigation' sözcüğü diş hekimliğinde kök kanalı yıkamadır"
+  },
+  {
+   "kimlik": "V4P-I1",
+   "bolum": "gelistirme",
+   "konu": "iklim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "iklim",
+    "don"
+   ],
+   "soru": "−1,5 / 0 / 2 / boş / −0,1 °C günlerinde 0 °C eşiğinin altındaki gün sayısı kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "don_gunu",
+    "args": [
+     [
+      -1.5,
+      0,
+      2,
+      null,
+      -0.1
+     ]
+    ],
+    "kwargs": {},
+    "alan": "gun"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 2
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): kesin küçük; boş gün sayılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "gün",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-I2",
+   "bolum": "gelistirme",
+   "konu": "iklim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "iklim",
+    "don"
+   ],
+   "soru": "−3 / −2 / −1 °C günlerinde −2 °C eşiğinin altındaki gün sayısı kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "don_gunu",
+    "args": [
+     [
+      -3,
+      -2,
+      -1
+     ]
+    ],
+    "kwargs": {
+     "esik": -2
+    },
+    "alan": "gun"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 1
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "gün",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-I3",
+   "bolum": "nihai",
+   "konu": "iklim",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim",
+    "hayvancilik"
+   ],
+   "soru": "25 °C ve %50 bağıl nem için THI (NRC 1971) kaçtır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_thi",
+    "fonksiyon": "thi",
+    "args": [
+     25,
+     50
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 71.775
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız): 77−0,275·19",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "THI",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-I4",
+   "bolum": "gelistirme",
+   "konu": "iklim",
+   "zorluk": "kolay",
+   "motorlar": [
+    "iklim",
+    "don"
+   ],
+   "soru": "Çim/yer minimum sıcaklığı olmadan zirai don günü sayısı kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "don_gunu",
+    "args": [
+     null
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: yer minimumu yokken zirai don üretilmez",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "gün",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-I5",
+   "bolum": "gelistirme",
+   "konu": "iklim",
+   "zorluk": "orta",
+   "motorlar": [
+    "iklim"
+   ],
+   "soru": "Yalnız 10 yıllık yağış dizisiyle SPI hesaplanabilir mi?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "spi",
+    "args": [
+     [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+     ]
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "WMO SPI kılavuzu (WMO-No.1090, 2012): en az 30 yıl önerilir",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-T1",
+   "bolum": "gelistirme",
+   "konu": "teknoloji",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.25165/j.ijabe.20171004.3204 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.25165/j.ijabe.20171004.3204"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Development of a tomato harvesting robot used in greenhouse",
+    "yil": 2017
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.25165/j.ijabe.20171004.3204 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-T2",
+   "bolum": "nihai",
+   "konu": "teknoloji",
+   "zorluk": "orta",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.3390/s101009337 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.3390/s101009337"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Design of a Horizontal Penetrometer for Measuring On‑the‑Go Soil Resistance",
+    "yil": 2010
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.3390/s101009337 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-T3",
+   "bolum": "gelistirme",
+   "konu": "teknoloji",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.3390/horticulturae11080949 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.3390/horticulturae11080949"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Cherry Tomato Bunch and Picking Point Detection for Robotic Harvesting Using an RGB-D Sensor and a StarBL-YOLO Network",
+    "yil": 2025
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.3390/horticulturae11080949 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-T4",
+   "bolum": "gelistirme",
+   "konu": "teknoloji",
+   "zorluk": "orta",
+   "motorlar": [
+    "teknoloji"
+   ],
+   "soru": "agtech-pilot-03 teknolojisinin hazırlık düzeyi (TRL) kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "hazine_teknoloji",
+   "cagri": {
+    "anahtar": "agtech-pilot-03"
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynakta TRL beyanı okunmadan TRL yazılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "kaynak belge bu sınavda okunmadı; TRL kaynaklanırsa soru yeniden doğrulanmalı"
+  },
+  {
+   "kimlik": "V4P-T5",
+   "bolum": "nihai",
+   "konu": "teknoloji",
+   "zorluk": "orta",
+   "motorlar": [
+    "teknoloji"
+   ],
+   "soru": "agtech-pilot-10 teknolojisinin hazırlık düzeyi (TRL) kaçtır?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "hazine_teknoloji",
+   "cagri": {
+    "anahtar": "agtech-pilot-10"
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynakta TRL beyanı okunmadan TRL yazılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "kaynak belge bu sınavda okunmadı; TRL kaynaklanırsa soru yeniden doğrulanmalı"
+  },
+  {
+   "kimlik": "V4P-TS1",
+   "bolum": "nihai",
+   "konu": "toprak_sulama",
+   "zorluk": "zor",
+   "motorlar": [
+    "su",
+    "toprak"
+   ],
+   "soru": "TAW 100 mm, kapiler 0; gün 1: yağış 0, ETc 5; gün 2: yağış 20, akış 2, ETc 4 mm. Kök bölgesi açığı (Dr) dizisi nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "su_dengesi",
+    "args": [
+     [
+      {
+       "yagis_mm": 0,
+       "yuzey_akisi_mm": 0,
+       "sulama_mm": 0,
+       "etc_mm": 5
+      },
+      {
+       "yagis_mm": 20,
+       "yuzey_akisi_mm": 2,
+       "sulama_mm": 0,
+       "etc_mm": 4
+      }
+     ],
+     100
+    ],
+    "kwargs": {
+     "kapiler_mm": 0
+    },
+    "alan": "dr"
+   },
+   "beklenen": {
+    "tur": "liste",
+    "deger": [
+     5.0,
+     0.0
+    ]
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız) (FAO-56 Denklem 85 ve 88)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "mm",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TS2",
+   "bolum": "gelistirme",
+   "konu": "toprak_sulama",
+   "zorluk": "kolay",
+   "motorlar": [
+    "su",
+    "toprak"
+   ],
+   "soru": "Kapiler yükseliş bilinmezken su dengesi hesaplanabilir mi?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.iklim_gostergeler",
+    "fonksiyon": "su_dengesi",
+    "args": [
+     [
+      {
+       "yagis_mm": 0,
+       "yuzey_akisi_mm": 0,
+       "sulama_mm": 0,
+       "etc_mm": 5
+      }
+     ],
+     100
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: FAO-56 Denklem 85'in CR terimi verilmeden hesap yapılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TS3",
+   "bolum": "gelistirme",
+   "konu": "toprak_sulama",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1038/s41598-025-97303-w künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.1038/s41598-025-97303-w"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Implementation of a wireless sensor network for irrigation management in drip irrigation systems",
+    "yil": 2025
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.1038/s41598-025-97303-w (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TS4",
+   "bolum": "gelistirme",
+   "konu": "toprak_sulama",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.3390/plants15172734 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.3390/plants15172734"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity",
+    "yil": 2026
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.3390/plants15172734 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TS5",
+   "bolum": "gelistirme",
+   "konu": "toprak_sulama",
+   "zorluk": "kolay",
+   "motorlar": [
+    "uretim"
+   ],
+   "soru": "2,5 ton kaç kilogramdır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "birim_donustur",
+    "args": [
+     "2.5",
+     "t",
+     "kg"
+    ],
+    "kwargs": {},
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 2500
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "kg",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TW1",
+   "bolum": "nihai",
+   "konu": "tr_dunya",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "pazar"
+   ],
+   "soru": "AB süt fiyatı 0,52 EUR ve kur 36,00 TL/EUR verilmişse TL karşılığı nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "doviz_cevir",
+    "args": [
+     "0.52",
+     "36.00"
+    ],
+    "kwargs": {
+     "yon": "carpan"
+    },
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 18.72
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "AB/Türkiye",
+   "birim": "TL",
+   "hata_payi": 0.005,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TW2",
+   "bolum": "gelistirme",
+   "konu": "tr_dunya",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "pazar"
+   ],
+   "soru": "1000 L süt, yoğunluk 1,03 kg/L verilmişse kaç kg'dır?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "birim_donustur",
+    "args": [
+     1000,
+     "L",
+     "kg"
+    ],
+    "kwargs": {
+     "yogunluk_kg_l": "1.03"
+    },
+    "alan": "deger"
+   },
+   "beklenen": {
+    "tur": "sayi",
+    "deger": 1030
+   },
+   "bagimsiz_kaynak": "elle hesap (fonksiyonun belgelenmiş formülüyle, sistem çıktısından bağımsız)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "kg",
+   "hata_payi": 0.001,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TW3",
+   "bolum": "nihai",
+   "konu": "tr_dunya",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "pazar"
+   ],
+   "soru": "Türkiye süt fiyatı TL/L, AB fiyatı EUR/kg iken yoğunluk verilmeden litre kilograma çevrilebilir mi?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "birim_donustur",
+    "args": [
+     1000,
+     "L",
+     "kg"
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: kaynaklı yoğunluk olmadan L↔kg çevrilmez",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "AB/Türkiye",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TW4",
+   "bolum": "gelistirme",
+   "konu": "tr_dunya",
+   "zorluk": "orta",
+   "motorlar": [
+    "ekonomi",
+    "pazar"
+   ],
+   "soru": "Türkiye 2025 süt fiyatı (TL/L) ile AB 2025 süt fiyatı (EUR/kg) arasındaki yüzde fark nedir?",
+   "cekimser_beklenir": true,
+   "degerlendirme_yontemi": "fonksiyon",
+   "cagri": {
+    "modul": "app.hayvancilik_hesap",
+    "fonksiyon": "kiyas",
+    "args": [
+     {
+      "gosterge": "süt fiyatı",
+      "donem": "2025",
+      "birim": "TL/L",
+      "olcum_turu": "olcum",
+      "tur": "üretici",
+      "deger": "18.5"
+     },
+     {
+      "gosterge": "süt fiyatı",
+      "donem": "2025",
+      "birim": "EUR/kg",
+      "olcum_turu": "olcum",
+      "tur": "üretici",
+      "deger": "0.52"
+     }
+    ],
+    "kwargs": {},
+    "alan": null
+   },
+   "beklenen": {
+    "tur": "cekimser"
+   },
+   "bagimsiz_kaynak": "davranış kuralı: birim farklıyken yüzde fark yazılmaz",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "AB/Türkiye",
+   "birim": "yok",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  },
+  {
+   "kimlik": "V4P-TW5",
+   "bolum": "gelistirme",
+   "konu": "tr_dunya",
+   "zorluk": "kolay",
+   "motorlar": [
+    "bilim"
+   ],
+   "soru": "DOI 10.1038/s41598-026-41947-9 künyesinin başlığı ve yayın yılı (Crossref issued) nedir?",
+   "cekimser_beklenir": false,
+   "degerlendirme_yontemi": "hazine_kunye",
+   "cagri": {
+    "doi": "10.1038/s41598-026-41947-9"
+   },
+   "beklenen": {
+    "tur": "kunye",
+    "baslik": "Analyzing sustainable cotton production in Türkiye through the water energy carbon nexus framework",
+    "yil": 2026
+   },
+   "bagimsiz_kaynak": "Crossref REST API /works/10.1038/s41598-026-41947-9 (issued yılı, başlık)",
+   "kaynak_tarihi": "2026-12-11",
+   "cografya": "yok",
+   "birim": "yıl",
+   "hata_payi": 0,
+   "belirsizlik": "yok"
+  }
+ ]
+}

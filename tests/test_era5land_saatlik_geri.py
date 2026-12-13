@@ -31,3 +31,28 @@ def test_is_akisi():
     assert all(len(s["uses"].split("@")[1]) == 40 for s in wf["jobs"]["geri"]["steps"] if "uses" in s)
     metin = yol.read_text(encoding="utf-8")
     assert "git push" not in metin and "--clobber" not in metin
+
+
+def test_anahtar_sonundaki_bosluk_atilir(monkeypatch):
+    import sys
+    import types
+    gelen = {}
+    sahte = types.SimpleNamespace(Client=lambda **k: gelen.update(k) or "istemci")
+    monkeypatch.setitem(sys.modules, "cdsapi", sahte)
+    monkeypatch.setenv("CDSAPI_KEY", "abc-123\n\n")
+    monkeypatch.setenv("CDSAPI_URL", "https://cds.climate.copernicus.eu/api\n")
+    assert g.istemci() == "istemci" and gelen["key"] == "abc-123" and gelen["url"].endswith("/api")
+
+
+def test_kalici_hata_yeniden_denenmez(monkeypatch, tmp_path):
+    import pytest
+    bekleme = []
+    monkeypatch.setattr(g.time, "sleep", lambda s: bekleme.append(s))
+
+    class C:
+        def retrieve(self, *a):
+            raise ValueError("Invalid leading whitespace in header value")
+
+    with pytest.raises(RuntimeError, match="kalıcı"):
+        g.indir(C(), 2025, 12, tmp_path / "x.zip")
+    assert bekleme == []

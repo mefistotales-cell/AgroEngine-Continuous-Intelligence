@@ -1,0 +1,70 @@
+{
+ "note": "Henüz verisi olmayan resmî kaynaklar için DuckDB staging tablo tanımları. Editörün 11 Aralık 2026'da verdiği vekil paketteki üç boş tablodan alındı; sütunlar korundu, birim ve kural eklendi. Tablolar boştur: satır ancak kaynak dosyası (adres + SHA-256) ile ve app.staging.denetle kurallarından geçerek girer. Hiçbir değer uydurulmaz, vekil veriyle doldurulmaz.",
+ "checked": "2026-12-11",
+ "publish_enabled": false,
+ "tablolar": [
+  {
+   "ad": "staging_tamsis_81il_maliyet",
+   "amac": "TAMSİS il × ürün üretim maliyeti (dekar başına değişen ve sabit masraf, verim, birim maliyet)",
+   "kurum": "Tarım ve Orman Bakanlığı (TAMSİS)",
+   "durum": "veri_yok",
+   "anahtar": ["yil", "il_kodu", "urun_adi", "uretim_sekli"],
+   "sutunlar": [
+    {"ad": "yil", "tur": "INTEGER", "zorunlu": true},
+    {"ad": "il_kodu", "tur": "INTEGER", "zorunlu": true, "aciklama": "plaka 1–81"},
+    {"ad": "il_adi", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "urun_adi", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "uretim_sekli", "tur": "VARCHAR", "zorunlu": true, "aciklama": "sulu / kuru / örtüaltı vb., kaynaktaki gibi"},
+    {"ad": "verim_kg_da", "tur": "DOUBLE", "birim": "kg/da"},
+    {"ad": "degisen_masraf_tl_da", "tur": "DOUBLE", "birim": "TL/da"},
+    {"ad": "sabit_masraf_tl_da", "tur": "DOUBLE", "birim": "TL/da"},
+    {"ad": "toplam_masraf_tl_da", "tur": "DOUBLE", "birim": "TL/da"},
+    {"ad": "birim_maliyet_tl_kg", "tur": "DOUBLE", "birim": "TL/kg"},
+    {"ad": "kaynak", "tur": "VARCHAR", "zorunlu": true, "aciklama": "kaynak dosyanın adresi"},
+    {"ad": "guncelleme_tarihi", "tur": "DATE"}
+   ],
+   "kurallar": ["plaka", "negatif_yok", "toplam_masraf", "birim_maliyet"]
+  },
+  {
+   "ad": "staging_dsi_2025_istatistik",
+   "amac": "DSİ 2025 istatistik tabloları (havza ya da il düzeyinde gösterge, uzun biçim)",
+   "kurum": "Devlet Su İşleri Genel Müdürlüğü",
+   "durum": "veri_yok",
+   "anahtar": ["yil", "tablo_kodu", "havza_veya_il", "gosterge_adi"],
+   "sutunlar": [
+    {"ad": "yil", "tur": "INTEGER", "zorunlu": true},
+    {"ad": "tablo_kodu", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "havza_veya_il", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "gosterge_adi", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "deger", "tur": "DOUBLE", "zorunlu": true},
+    {"ad": "birim", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "kaynak_excel_dosyasi", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "kaynak_url", "tur": "VARCHAR", "zorunlu": true}
+   ],
+   "kurallar": []
+  },
+  {
+   "ad": "staging_yem_mineral_60_parametre",
+   "amac": "Yem hammaddesi besin ve mineral içeriği (60 parametre, uzun biçim)",
+   "kurum": "belirlenmedi (laboratuvar ya da resmî yem tablosu)",
+   "durum": "veri_yok",
+   "anahtar": ["yem_kodu", "parametre_kodu", "baz_tipi"],
+   "sutunlar": [
+    {"ad": "yem_kodu", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "yem_adi_tr", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "yem_adi_en", "tur": "VARCHAR"},
+    {"ad": "parametre_kodu", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "parametre_adi", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "baz_tipi", "tur": "VARCHAR", "zorunlu": true, "aciklama": "kuru madde (KM) ya da yaş (as fed)"},
+    {"ad": "ortalama", "tur": "DOUBLE", "zorunlu": true},
+    {"ad": "standart_sapma", "tur": "DOUBLE"},
+    {"ad": "min_deger", "tur": "DOUBLE"},
+    {"ad": "max_deger", "tur": "DOUBLE"},
+    {"ad": "gozlem_sayisi", "tur": "INTEGER"},
+    {"ad": "birim", "tur": "VARCHAR", "zorunlu": true},
+    {"ad": "kaynak", "tur": "VARCHAR", "zorunlu": true}
+   ],
+   "kurallar": ["min_ort_max"]
+  }
+ ]
+}

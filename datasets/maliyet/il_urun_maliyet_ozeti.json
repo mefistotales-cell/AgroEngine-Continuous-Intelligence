@@ -1,0 +1,153 @@
+{
+ "note": "Maliyet motorunun kendi sonucu; resmî değil, iç analiz. Hücre değeri tahmin değildir; eksik kalem sıfır yazılmaz. İl kapsam sayımına ve siteye bağlanmaz.",
+ "label": "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)",
+ "counts_toward_province_coverage": false,
+ "site_visible": false,
+ "satir": 2916,
+ "il": 81,
+ "urun": 36,
+ "sinif": {
+  "miktar_kaynagi_yok": 1361,
+  "uygulanmaz_hayvansal": 486,
+  "kismi": 13,
+  "hesap_yok": 3,
+  "katalogda_yok": 1053
+ },
+ "uretimi_olan_katalog_hucresi": 834,
+ "uretimi_olan_sinif": {
+  "miktar_kaynagi_yok": 818,
+  "kismi": 13,
+  "hesap_yok": 3
+ },
+ "en_az_bir_bilesen_il": [
+  "Adana",
+  "Aydın",
+  "Diyarbakır",
+  "Edirne",
+  "Hatay",
+  "Karaman",
+  "Konya",
+  "Yozgat",
+  "Çanakkale",
+  "İzmir"
+ ],
+ "bilesen_durumu": {
+  "gübre": {
+   "miktar_yok": 1363,
+   "fiyat_yok": 7,
+   "var": 4,
+   "donem_farki": 3
+  },
+  "mazot": {
+   "miktar_yok": 1368,
+   "var": 4,
+   "fiyat_yok": 3,
+   "donem_farki": 2
+  },
+  "ilaç": {
+   "miktar_yok": 1365,
+   "fiyat_yok": 8,
+   "var": 4
+  },
+  "tohum": {
+   "miktar_yok": 1366,
+   "var": 4,
+   "fiyat_yok": 6,
+   "miktar_donemi_yok": 1
+  },
+  "işçilik": {
+   "miktar_yok": 1364,
+   "var": 6,
+   "miktar_donemi_yok": 2,
+   "donem_farki": 2,
+   "bolge_fiyati_yok": 2,
+   "fiyat_yok": 1
+  },
+  "sulama": {
+   "miktar_yok": 1366,
+   "var": 3,
+   "fiyat_yok": 6,
+   "donem_farki": 2
+  },
+  "kira": {
+   "fiyat_yok": 1053,
+   "var": 6,
+   "bolge_fiyati_yok": 318
+  }
+ },
+ "en_cok_bilesen": [
+  {
+   "il": "Edirne",
+   "urun": "wheat",
+   "bilesen": 5
+  },
+  {
+   "il": "Çanakkale",
+   "urun": "rice",
+   "bilesen": 5
+  },
+  {
+   "il": "Adana",
+   "urun": "cotton",
+   "bilesen": 4
+  },
+  {
+   "il": "Yozgat",
+   "urun": "wheat",
+   "bilesen": 4
+  },
+  {
+   "il": "Adana",
+   "urun": "citrus",
+   "bilesen": 3
+  },
+  {
+   "il": "Adana",
+   "urun": "soy",
+   "bilesen": 2
+  },
+  {
+   "il": "Aydın",
+   "urun": "olive",
+   "bilesen": 2
+  },
+  {
+   "il": "Adana",
+   "urun": "pepper",
+   "bilesen": 1
+  },
+  {
+   "il": "Diyarbakır",
+   "urun": "cotton",
+   "bilesen": 1
+  },
+  {
+   "il": "Hatay",
+   "urun": "cotton",
+   "bilesen": 1
+  },
+  {
+   "il": "Karaman",
+   "urun": "maize",
+   "bilesen": 1
+  },
+  {
+   "il": "Konya",
+   "urun": "sunflower",
+   "bilesen": 1
+  },
+  {
+   "il": "İzmir",
+   "urun": "potato",
+   "bilesen": 1
+  }
+ ],
+ "girdiler": {
+  "datasets/pazar/il_urun_pazar_matrisi.csv": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+  "config/il_merkezleri.json": "6b49ac87e220025bd67c2a068e4bec139242ee33eb8442556748b926b86e732b",
+  "config/agroengine_hesap.json": "ea3b04525d3c81e5ce074f93e642a513acdd757f8ae9cf2d515ca62465d811e2",
+  "config/agroengine_girdi_fiyatlari.json": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d",
+  "config/agroengine_donusumler.json": "930246c1959f9f4330800f389bf02398d9344f5c80e28122e0e9e8cfcb123d98",
+  "config/agrovoc_concepts.json": "45e014513c35636a39e563dd477d9c1177e5f24eadc09cbc88a27bf8dc59a82d"
+ }
+}

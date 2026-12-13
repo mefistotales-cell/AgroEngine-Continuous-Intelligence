@@ -458,3 +458,28 @@ def test_region_citation_is_required_on_each_sentence():
     leaked = body_for(OUTLINE).replace("## " + EXPECTED + "\n", "## " + EXPECTED + "\nEge'de fayda sınırlı kalır.\n", 1)
     leaked_problems = check_draft({"seo_title": "Domates robotu", "draft": leaked}, b, evidence())
     assert any("Ege'de fayda sınırlı kalır." in p for p in leaked_problems)
+
+
+def test_queue_backoff_stops_repeating_failed_provider_chain(tmp_path):
+    """11 Aralık 2026: beş taslak 7–23 kez denenmişti. İkinci yapay zekâ hatasından sonra bekleme süresi dolmadan
+    model çağrılmaz; süre dolunca yeniden denenir."""
+    from datetime import datetime, timedelta
+
+    from app.analysis_queue import Queue
+    gap, reviewed = _setup_run(tmp_path)
+    saat = {"t": datetime(2026, 12, 11, 6, 0)}
+    q = Queue(clock=lambda: saat["t"])
+    calls = []
+
+    def quota(p):
+        calls.append(p)
+        raise RuntimeError("Tüm sağlayıcılar başarısız — groq: HTTP 429 quota")
+    run(tmp_path, reviewed, provider=quota, queue=q)
+    run(tmp_path, reviewed, provider=quota, queue=q)
+    assert len(calls) == 2
+    report = run(tmp_path, reviewed, provider=quota, queue=q)
+    assert len(calls) == 2 and report["items"][0]["queue"] == "kuyrukta (bekleme)"
+    assert q.get("draft", gap["id"])["attempts"] == 2
+    saat["t"] += timedelta(hours=2)
+    report = run(tmp_path, reviewed, provider=lambda p: calls.append(p) or good_draft(p), queue=q)
+    assert len(calls) == 3 and report["items"][0]["status"] == "editor_review"

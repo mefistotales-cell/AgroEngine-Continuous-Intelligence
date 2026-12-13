@@ -1,0 +1,19 @@
+{
+ "kaynak": "NASA LaRC POWER, günlük nokta API (AG topluluğu)",
+ "api": "https://power.larc.nasa.gov/api/temporal/daily/point",
+ "atif": "These data were obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Science Program.",
+ "kaynak_dosya": "nasa_power_gunluk_1981_2025.csv.gz",
+ "kaynak_sha256": "3bf6e688a438bff6e55062e2905ff6c9eb3934aefc2ab6990c4556ab86dc0c60",
+ "indirme_zamani": "2026-12-11T07:33:55+00:00",
+ "release_eki": "veri-nasa-power",
+ "donem": [
+  1981,
+  2025
+ ],
+ "nokta": 141,
+ "satir": 76140,
+ "kaynak_turu": "model_yeniden_analiz_turevi",
+ "not": "Model ve uydu türevi, ölçüm değil. Eksik günü olan değişkenin o ay özeti boş. don_gunu: T2M_MIN < 0 °C (ürün zarar eşiği değil). THI günlük ortalama T ve RH ile (öğle THI'si değil); eşik yazılmaz.",
+ "editor_karari": "NASA POWER API kullanımı: editör #303'ü birleştirip iş akışını 11 Aralık 2026'da çalıştırdı (docs/IKLIM_KATMANI.md karar kaydı).",
+ "publish_enabled": false
+}
