@@ -219,10 +219,17 @@ def read_source(source,day):
     first.setdefault("homepage",source["homepage"])
     return first
 GUNLER=("pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar")
-def haftalik_atla(source,day):
-    """Kayıtta `okuma_gunu` varsa kaynak yalnız o gün okunur (haftalık; ör. dergi kanalları). Diğer günlerde hiç istek
-    gönderilmez; durum "ok" kalır (kaynak hatası değildir, onarım zinciri tetiklenmez), `atlandi` nedeni yazar."""
+GUNLUK="gunluk"
+GUNLUK_SAAT=range(4,8)  # UTC; sunucu döngüsü 00/4:17'de: günde tek döngü (04.17 UTC = 07.17 TSİ) bu aralığa düşer
+def haftalik_atla(source,day,saat=None):
+    """Kayıtta `okuma_gunu` varsa kaynak yalnız o gün okunur (haftalık; ör. dergi kanalları). "gunluk": her gün yalnız
+    GUNLUK_SAAT aralığındaki döngüde (günde bir kez). Diğer zamanlarda hiç istek gönderilmez; durum "ok" kalır (kaynak
+    hatası değildir, onarım zinciri tetiklenmez), `atlandi` nedeni yazar."""
     g=source.get("okuma_gunu")
+    if g==GUNLUK:
+        saat=datetime.now(timezone.utc).hour if saat is None else saat
+        if saat in GUNLUK_SAAT:return None
+        return {"name":source["name"],"status":"ok","method":"gunluk","atlandi":f"günlük kaynak: yalnız {GUNLUK_SAAT.start:02d}-{GUNLUK_SAAT.stop:02d} UTC döngüsünde okunur","items":[]}
     if not g or GUNLER.index(g)+1==datetime.fromisoformat(day).isoweekday():return None
     return {"name":source["name"],"status":"ok","method":"haftalik","atlandi":f"haftalık kaynak: yalnız {g} okunur","items":[]}
 def read_once(source,day):

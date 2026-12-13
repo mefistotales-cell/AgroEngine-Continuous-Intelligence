@@ -7708,7 +7708,8 @@
     "feed_url": "https://www.thedairysite.com/all.rss",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (21 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (21 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "The Poultry Site",
@@ -7724,7 +7725,8 @@
     "feed_url": "https://www.thepoultrysite.com/all.rss",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (18 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (18 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "The Pig Site",
@@ -7740,7 +7742,8 @@
     "feed_url": "https://www.thepigsite.com/all.rss",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (20 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (20 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "The Cattle Site",
@@ -7756,7 +7759,8 @@
     "feed_url": "https://www.thecattlesite.com/all.rss",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (24 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (24 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "Potato News Today",
@@ -7772,7 +7776,8 @@
     "feed_url": "https://www.potatonewstoday.com/feed/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 25 öğe (11 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 25 öğe (11 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "Food Tank",
@@ -7788,7 +7793,8 @@
     "feed_url": "https://foodtank.com/feed/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (15 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (15 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "Milling and Grain",
@@ -7804,7 +7810,8 @@
     "feed_url": "https://millingandgrain.com/feed/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (5 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "Feed & Additive Magazine",
@@ -7820,7 +7827,8 @@
     "feed_url": "https://www.feedandadditive.com/feed/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (5 tarım terimli başlık)."
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "CATIE",
