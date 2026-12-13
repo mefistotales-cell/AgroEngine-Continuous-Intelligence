@@ -2,7 +2,8 @@ name: NASA POWER aylık
 
 # Her ayın 8'inde 03.41 UTC (06.41 TSİ) ve elle. 81 il ağırlık merkezi, NOAA istasyonları ve Kahramanmaraş sahası
 # için NASA POWER günlük serisini 1981'den dünkü güne kadar tazeler; `veri-nasa-power` Release ekine koyar (aynı
-# adlı ek yenilenir). main ve data dallarına yazmaz; anahtar gerekmez.
+# adlı ek yenilenir; yükleme doğrulanınca manifestin göstermediği eski `nasa_power_gunluk_*` eki silinir,
+# `scripts/nasa_power_ek_temizle.py`). main ve data dallarına yazmaz; anahtar gerekmez.
 on:
   schedule:
     - cron: "41 3 8 * *"
@@ -51,3 +52,7 @@ jobs:
           gh release upload "$ETIKET" nasa_power/*.csv.gz nasa_power/nasa_power_manifest.json \
             --repo "$GITHUB_REPOSITORY" --clobber
           echo "::notice::$(ls nasa_power/*.csv.gz) Release ekine kondu"
+      - name: Eski günlük eki sil (mükerrer önleme)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.nasa_power_ek_temizle --manifest nasa_power/nasa_power_manifest.json --repo "$GITHUB_REPOSITORY"
