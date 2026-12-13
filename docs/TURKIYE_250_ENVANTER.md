@@ -3,7 +3,7 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **111**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **131**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **115**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **127**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
@@ -11,14 +11,14 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **111**, kayıt
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 35 | 0 | 0 |
 | Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
-| Ticaret borsaları | 35 | 35 | 6 | 0 | 29 |
+| Ticaret borsaları | 35 | 35 | 10 | 0 | 25 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
 | Kalkınma ajansları | 15 | 15 | 10 | 0 | 5 |
 | Üretici birlikleri ve kooperatifler | 15 | 15 | 4 | 0 | 11 |
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Meslek kuruluşları | 10 | 10 | 3 | 0 | 7 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 111 | 4 | 131 |
+| **Toplam** | 250 | 246 | 115 | 4 | 127 |
 
 ## Merkezi kamu kurumları
 
@@ -167,7 +167,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **111**, kayıt
 | Mersin Ticaret Borsası | kanalda | mtb |
 | Tarsus Ticaret Borsası | eksik | - |
 | Şanlıurfa Ticaret Borsası | eksik | - |
-| Diyarbakır Ticaret Borsası | eksik | - |
+| Diyarbakır Ticaret Borsası | kanalda | Diyarbakır Ticaret Borsası |
 | Kızıltepe Ticaret Borsası | eksik | - |
 | Hatay Ticaret Borsası | eksik | - |
 | Osmaniye Ticaret Borsası | eksik | - |
@@ -180,11 +180,11 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **111**, kayıt
 | Bandırma Ticaret Borsası | eksik | - |
 | Edirne Ticaret Borsası | eksik | - |
 | Tekirdağ Ticaret Borsası | eksik | - |
-| Kırklareli Ticaret Borsası | eksik | - |
+| Kırklareli Ticaret Borsası | kanalda | Kırklareli Ticaret Borsası |
 | Eskişehir Ticaret Borsası | eksik | - |
 | Afyonkarahisar Ticaret Borsası | eksik | - |
-| Kayseri Ticaret Borsası | eksik | - |
-| Sivas Ticaret Borsası | eksik | - |
+| Kayseri Ticaret Borsası | kanalda | Kayseri Ticaret Borsası |
+| Sivas Ticaret Borsası | kanalda | Sivas Ticaret Borsası |
 | Yozgat Ticaret Borsası | eksik | - |
 | Çorum Ticaret Borsası | eksik | - |
 | Tokat Ticaret Borsası | eksik | - |

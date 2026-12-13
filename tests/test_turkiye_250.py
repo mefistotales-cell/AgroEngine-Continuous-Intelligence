@@ -98,3 +98,14 @@ def test_iha_sunucu_kesfinde_rss_adresiyle():
     adaylar = {a["name"]: a for a in json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]}
     iha = adaylar["İhlas Haber Ajansı"]
     assert iha["kategori"] == "haber_ekonomi" and "https://www.iha.com.tr/rss" in iha["kesif_adresleri"]
+
+
+def test_borsalar_liste_okuyucuda_ve_hedefe_esli():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    hedef = {k["ad"]: k for k in json.loads((KOK / "config/turkiye_250.json").read_text(encoding="utf-8"))["kaynaklar"]}
+    for ad in ("Diyarbakır Ticaret Borsası", "Sivas Ticaret Borsası", "Kayseri Ticaret Borsası", "Kırklareli Ticaret Borsası"):
+        s = kayit[ad]
+        assert s["liste_url"].startswith(s["homepage"].rstrip("/")) and s["liste_deseni"].startswith("^/")
+        assert s["filter"] == "agri_only" and "TOBB" in s["access_note"] and hedef[ad]["kayit"] == [ad]
+    adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
+    assert not {a["name"] for a in adaylar} & set(kayit)
