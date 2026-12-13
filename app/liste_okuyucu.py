@@ -4,11 +4,16 @@ Kayıtta `liste_url` (yayıncının kendi haber/basın listesi) ve `liste_deseni
 Akış:
   1. Liste sayfası robots.txt izniyle okunur; yalnız aynı yayıncının, desene uyan bağlantıları alınır.
   2. Makale sayfası (robots izniyle, en çok MAKALE_SINIRI sayfa) okunur. Tarih AÇIK olmalıdır: adresteki
-     /YYYY/MM/DD/ kalıbı, yoksa JSON-LD `datePublished`, `article:published_time` ya da ilk `<time datetime>`. Tarih bulunamayan makale atılır; tarih tahmin edilmez, `lastmod` kullanılmaz.
+     /YYYY/MM/DD/ kalıbı, yoksa JSON-LD `datePublished`, `article:published_time` ya da ilk `<time datetime>`; bunlar
+     da yoksa sayfa metninde yazılı TEK tarih (`gorunur_tarih`: "11.12.2026" ya da "11 Aralık 2026"; sayfada birden
+     çok farklı tarih varsa hangisinin haber tarihi olduğu belirsizdir ve kullanılmaz). Tarih bulunamayan makale
+     atılır; tarih tahmin edilmez, `lastmod` kullanılmaz. (Türkiye kamu sitelerinin çoğu tarihi işaretlemeden yazar:
+     13 Aralık 2026 ölçümünde Ticaret, Enerji, TÜRKPATENT, YÖK.)
   3. Başlık JSON-LD `headline`, `<h1>`, `og:title` ya da `<title>`; öğe `source_intake.build_item` yolundan geçer (süzgeç, sınıf, tarih penceresi).
 Engel aşılmaz: 403/Cloudflare sayfası hata olarak kalır. İstek sayısı kaynak başına 1 + MAKALE_SINIRI ile sınırlıdır (30 öğe sınırı akışlarla aynı).
 """
 import re
+from collections import Counter
 import html
 from urllib.parse import urljoin, urlsplit
 
@@ -52,16 +57,56 @@ def sayfa_tarihi(govde):
     return None
 
 
-def baslik(govde):
-    """JSON-LD headline > <h1> > og:title > <title> (DLG'de og:title genel 'Detail' sözcüğü)."""
+AYLAR = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9,
+         "ekim": 10, "kasım": 11, "aralık": 12}
+_GORUNUR = re.compile(r"(?<![\d.])(\d{1,2})[./](\d{1,2})[./](20\d\d)(?![\d.])|(?<!\d)(\d{1,2})\s+([^\W\d_]+)\s+(20\d\d)(?!\d)")
+_GIZLI = re.compile(r"<(script|style|noscript)[^>]*>.*?</\1>", re.S | re.I)
+
+
+def _ay(ad):
+    """Türkçe ay adı → numara; büyük/küçük harf ve i/ı/İ/I farkı yok sayılır. Ay adı değilse None."""
+    return {_sade(k): v for k, v in AYLAR.items()}.get(_sade(ad))
+
+
+def _sade(ad):
+    return ad.replace("İ", "i").replace("I", "i").lower().replace("ı", "i").replace("i̇", "i")
+
+
+def gorunur_tarih(govde):
+    """Sayfa metninde yazılı tek tarih (ISO). Birden çok farklı tarih ya da geçersiz tarih varsa None (tahmin yok)."""
+    from datetime import date
+    metin = html.unescape(re.sub(r"<[^>]+>", " ", _GIZLI.sub(" ", govde)))
+    bulunan = set()
+    for m in _GORUNUR.finditer(metin):
+        try:
+            if m.group(1):
+                d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+            elif _ay(m.group(5)):
+                d = date(int(m.group(6)), _ay(m.group(5)), int(m.group(4)))
+            else:
+                continue                                  # "3 kişi 2026" gibi: tarih değil
+        except ValueError:
+            return None
+        bulunan.add(d.isoformat())
+        if len(bulunan) > 1:
+            return None
+    return next(iter(bulunan), None)
+
+
+def basliklar(govde):
+    """Başlık adayları, öncelik sırasıyla: JSON-LD headline > her <h1> > og:title > <title> > her <h2>.
+    (DLG'de og:title genel 'Detail' sözcüğü; TİGEM'de ilk <h1> boş; Ticaret'te <h1> site adı, başlık <h2>'de.)"""
     for rx in (r'"headline"\s*:\s*"([^"]+)"', r"<h1[^>]*>(.*?)</h1>", r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"',
-               r"<title[^>]*>(.*?)</title>"):
-        m = re.search(rx, govde, re.S)
-        if m:
-            ad = html.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(1))).strip()
+               r"<title[^>]*>(.*?)</title>", r"<h2[^>]*>(.*?)</h2>"):
+        for m in re.finditer(rx, govde, re.S):
+            ad = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(1)))).strip()
             if len(ad) > 8:
-                return re.sub(r"\s+", " ", ad)
-    return ""
+                yield ad
+
+
+def baslik(govde, genel=()):
+    """İlk uygun aday; `genel` (aynı kaynağın birden çok sayfasında aynen geçen site adı) atlanır."""
+    return next((ad for ad in basliklar(govde) if ad not in genel), "")
 
 
 def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
@@ -71,19 +116,23 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
         raise ValueError("robots disallows list page")
     raw, son = fetch(liste, hosts, accept=accept, truncate=True)
     adresler = baglantilar(raw.decode("utf-8", "replace"), son, source["liste_deseni"], hosts)
-    items, okunan = [], 0
+    sayfalar, okunan = [], 0
     for u in adresler:
-        if len(items) >= 30 or okunan >= MAKALE_SINIRI:
+        if okunan >= MAKALE_SINIRI:
             break
         if not robots.can_fetch(agent, u):
             continue
         okunan += 1  # başlık makale sayfasından okunur (liste bağlantı metni güvenilir değil)
         try:
-            g = fetch(u, hosts, accept=accept, truncate=True)[0].decode("utf-8", "replace")
+            sayfalar.append((u, fetch(u, hosts, accept=accept, truncate=True)[0].decode("utf-8", "replace")))
         except Exception:
             continue
-        tarih, ad = adres_tarihi(u) or sayfa_tarihi(g), baslik(g)
-        if not tarih or not ad:
+    ilk = Counter(baslik(g) for _, g in sayfalar)
+    genel = {ad for ad, n in ilk.items() if n > 1 and ad}  # farklı makalelerde aynı "başlık" = site adı
+    items = []
+    for u, g in sayfalar:
+        tarih, ad = adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g), baslik(g, genel)
+        if not tarih or not ad or len(items) >= 30:
             continue
         try:
             item = build_item(source, day, u, ad, tarih, "")
