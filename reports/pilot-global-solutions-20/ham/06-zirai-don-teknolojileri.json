@@ -35,6 +35,14 @@
   [
    "zh",
    "果园 霜冻 防霜"
+  ],
+  [
+   "en (ikinci tur)",
+   "spring frost orchard sprinkler wind machine evaluation"
+  ],
+  [
+   "en (ikinci tur)",
+   "frost forecasting orchard microclimate sensors"
   ]
  ],
  "denemeler": [
@@ -270,11 +278,160 @@
    "sayi": 1,
    "yeni": 1,
    "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "spring frost orchard sprinkler wind machine evaluation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "spring frost orchard sprinkler wind machine evaluation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "spring frost orchard sprinkler wind machine evaluation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "spring frost orchard sprinkler wind machine evaluation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "spring frost orchard sprinkler wind machine evaluation",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "yeni": 3,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "frost forecasting orchard microclimate sensors",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "frost forecasting orchard microclimate sensors",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "frost forecasting orchard microclimate sensors",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "frost forecasting orchard microclimate sensors",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "frost forecasting orchard microclimate sensors",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "yeni": 5,
+   "neden": null
   }
  ],
- "ham_sonuc": 149,
- "tekil_aday": 46,
+ "ham_sonuc": 218,
+ "tekil_aday": 62,
  "adaylar": [
+  {
+   "anahtar": "doi:10.36899/japs.2026.1.0008",
+   "doi": "10.36899/japs.2026.1.0008",
+   "baslik": "ASSESSMENT OF FLORAL STAGE-SPECIFIC FROST INJURY UNDER CONTROLLED CONDITIONS AND EVALUATION OF MITIGATION SYSTEMS IN A'FUJI’ APPLE ORCHARD",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "The Journal of Animal and Plant Sciences",
+   "url": "https://doi.org/10.36899/japs.2026.1.0008",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Controlled freezing tests using floral samples from M.9-grafted trees demonstrated that frost sensitivity increased as development progressed, with injury evident from –4 °C at the tight cluster stage and complete necrosis observed at –2 °C during full bloom.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 °C",
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "The wind machine increased orchard air temperature by up to 2.2 °C but had minimal effect on humidity, whereas the sprinkler system moderately raised temperature and markedly elevated relative humidity by more than 10%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "10%",
+      "2.2 °C"
+     ]
+    },
+    {
+     "cumle": "These modifications reduced floral injury rates to 17.8% and 19.5%, compared with 28.2% in the untreated control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17.8%",
+      "19.5%",
+      "28.2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
   {
    "anahtar": "doi:10.3390/agriculture16101113",
    "doi": "10.3390/agriculture16101113",
@@ -326,6 +483,54 @@
    "kosul": {
     "ulkeler": [
      "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18517/ijaseit.15.6.21655",
+   "doi": "10.18517/ijaseit.15.6.21655",
+   "baslik": "Development of a Lightweight LLM-based Edge Computing System for Pest and Disease Diagnosis in Fruit Trees",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal on Advanced Science Engineering and Information Technology",
+   "url": "https://doi.org/10.18517/ijaseit.15.6.21655",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Automation reduced water use by 28% and pesticides by 32%, improved marketable rate by 13 pp, and increased yield by 12%, yielding added revenue of 7.2 M KRW/ha (peach) and 5.2 M KRW/ha (plum) with 14-month ROI.",
+     "sinif": "arka plan",
+     "birimler": [
+      "12%",
+      "28%",
+      "32%"
+     ]
+    },
+    {
+     "cumle": "Objectives were to (i) enable on-device natural-language Q&A and explainable diagnosis, (ii) fuse images, microclimate time series, and field metadata into a calibrated Orchard Risk Index (ORI), and (iii) close the loop to safe actuation for irrigation, ventilation, frost prevention, and precision…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
     ],
     "sure": []
    },
@@ -431,6 +636,97 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1186/s13750-021-00247-7",
+   "doi": "10.1186/s13750-021-00247-7",
+   "baslik": "Strategies for managing spring frost risks in orchards: effectiveness and conditionality—A systematic review protocol",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Environmental Evidence",
+   "url": "https://doi.org/10.1186/s13750-021-00247-7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Data will be extracted regarding the study setup (study design, location, characteristics of frosts) and the resulting temperature increase, crop development alteration and/or damage reductions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agrformet.2019.107868",
+   "doi": "10.1016/j.agrformet.2019.107868",
+   "baslik": "Towards a physics-based understanding of fruit frost protection using wind machines",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Agricultural and Forest Meteorology",
+   "url": "https://doi.org/10.1016/j.agrformet.2019.107868",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In agreement with previous studies, the wind machine was able to achieve rotation-averaged temperature increases of up to 50% of the inversion strength ( ≈ 3 K) in an area of 3–5 ha at 1 m height.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "5 ha",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Furthermore, it was observed that even weak ambient winds (<1 m/s) already may cause strong upwind-downwind asymmetries in the protected area, the downwind area being larger.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Interestingly, it was found that slower rotation times of the wind machine (3 to 6 min) lead to a significant increase of affected area, while the temperature enhancement itself stayed relatively constant.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.21273/hortsci.43.6.1652",
    "doi": "10.21273/hortsci.43.6.1652",
    "baslik": "Spring Cold Injury to Winegrapes and Protection Strategies and Methods",
@@ -475,6 +771,207 @@
     "sure": [
      "5 years"
     ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-21322-w",
+   "doi": "10.1038/s41598-025-21322-w",
+   "baslik": "Design of anti-frost smoke machine system for mountain orchard based on multi-objective optimization",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-025-21322-w",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Simulation results show that compared with traditional methods, this optimization approach can achieve a maximum reduction of 55.55% in the number of smoke machines, and an even more significant saving of up to 44.16% in wiring length.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "44.16%",
+      "55.55%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.22664567",
+   "doi": "10.5281/zenodo.22664567",
+   "baslik": "Frost Risk Forecasting for Orchards: Pilot Study of Microclimate Sensing Against Regional Warnings",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.22664567",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BG",
+     "IT",
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs13020273",
+   "doi": "10.3390/rs13020273",
+   "baslik": "UAV-Based Heating Requirement Determination for Frost Management in Apple Orchard",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs13020273",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/en13020378",
+   "doi": "10.3390/en13020378",
+   "baslik": "Thermofluid Modelling of Large-Scale Orchards for Optimal Design and Control of Active Frost Prevention Systems",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Energies",
+   "url": "https://doi.org/10.3390/en13020378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Next, the use of the developed parametric CTFD model was demonstrated through a case study to calculate the minimal thermal energy required to prevent frost under different frost levels in a test Prunus armeniaca orchard located in Malatya, Turkey, which is the world capital for dry apricot product…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "IT",
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy16161604",
+   "doi": "10.3390/agronomy16161604",
+   "baslik": "Spring Frost Damage in Selected Sweet Cherry (Prunus avium L.) Cultivars in Central Poland: Effects of Phenological Stage, Cultivar Susceptibility and Orchard Environment",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy16161604",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Mean injury was higher in Orchard A after both episodes, reaching 45.3% and 55.3%, compared with 25.0% and 41.9% in Orchard B.",
+     "sinif": "bulgu",
+     "birimler": [
+      "25.0%",
+      "41.9%",
+      "45.3%",
+      "55.3%"
+     ]
+    },
+    {
+     "cumle": "Frost injury and yield were significantly affected by orchard environment, cultivar and their interaction, indicating that cultivar responses were environment-dependent. ‘Earlise’ and ‘Kordia’ were among the most severely injured cultivars, whereas ‘Staccato’, ‘Carmen’ and ‘Regina’ showed lower inj…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "BBCH stage was not significantly correlated with injury or final yield."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
@@ -528,6 +1025,103 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1016/j.scienta.2026.114817",
+   "doi": "10.1016/j.scienta.2026.114817",
+   "baslik": "Adaptation to spring frost: Evaluating late-flowering apple cultivars in southwest Germany",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientia Horticulturae",
+   "url": "https://doi.org/10.1016/j.scienta.2026.114817",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Screening of traditional germplasm identified 22 consistently late-flowering cultivars that remained several BBCH stages behind Golden Delicious, implying substantially improved stage-dependent frost tolerance.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, modern commercial cultivars show limited phenological diversity, whereas traditional germplasm offers a much wider range for breeding late-flowering genotypes to reduce spring frost exposure and thereby enhance yield stability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": [
+     "25 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agsy.2024.104255",
+   "doi": "10.1016/j.agsy.2024.104255",
+   "baslik": "Model-based decision support for the choice of active spring frost protection measures in apple production",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agricultural Systems",
+   "url": "https://doi.org/10.1016/j.agsy.2024.104255",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "RESULTS AND CONCLUSIONS The highest chance for increasing the NPV was determined for the use of stationary wind machines in the Lake Constance region (46 %), while overhead irrigation had the strongest effect on apple yield in both regions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "46 %"
+     ]
+    },
+    {
+     "cumle": "METHODS The model was designed to investigate the impact of choices between eight active protection measures on an orchard's economic performance (Net Present Value, NPV) and apple yield, compared to apple production without frost protection.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Results indicate that frost protection measures do not necessarily increase farmers' revenues in the current economic situation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.1002/ird.2995",
    "doi": "10.1002/ird.2995",
    "baslik": "Reasons of sprinkler freezing and rotational irrigation for frost protection in tea plantations",
@@ -554,6 +1148,39 @@
    "basarisiz": [],
    "kosul": {
     "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jclepro.2023.139808",
+   "doi": "10.1016/j.jclepro.2023.139808",
+   "baslik": "Design and optimization of intelligent orchard frost prevention machine under low-carbon emission reduction",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Cleaner Production",
+   "url": "https://doi.org/10.1016/j.jclepro.2023.139808",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -621,6 +1248,86 @@
    "basarisiz": [],
    "kosul": {
     "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1177/15501477211053777",
+   "doi": "10.1177/15501477211053777",
+   "baslik": "Effect of frost on plants, leaves, and forecast of frost events using convolutional neural networks",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Distributed Sensor Networks",
+   "url": "https://doi.org/10.1177/15501477211053777",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "MY",
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0200201",
+   "doi": "10.1371/journal.pone.0200201",
+   "baslik": "Spring frost risk for regional apple production under a warmer climate",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0200201",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While current knowledge does not allow for drawing conclusions as to any change in future frequency and duration of blocking episodes due to climate change, the combination of their stable occurrence with the biological system under a warming trend can lead to economic damage increases.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Our findings indicate that overall frost risk for apple cultures will remain in a warmer climate and potentially even increase due to a stronger connection between blocking and cold spells in early spring that can be identified from observational data.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "CH"
+    ],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -726,6 +1433,39 @@
    "kaynak_turu": "DOI'siz kayıt"
   },
   {
+   "anahtar": "doi:10.31421/ijhs/17/4-5/977",
+   "doi": "10.31421/ijhs/17/4-5/977",
+   "baslik": "Effect of late spring frost event on nutrition aspects of a sour cherry orchard in East Hungary",
+   "yil": 2011,
+   "dil": null,
+   "dergi": "International Journal of Horticultural Science",
+   "url": "https://doi.org/10.31421/ijhs/17/4-5/977",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "It was found that the frost affected the nutrient uptake negatively, but the effect of it was not significantly sometimes."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.1016/j.agrformet.2006.08.019",
    "doi": "10.1016/j.agrformet.2006.08.019",
    "baslik": "Apple orchard frost protection with wind machine operation",
@@ -758,10 +1498,56 @@
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1071/ea04014",
+   "doi": "10.1071/ea04014",
+   "baslik": "Effect of sprinkler irrigation system on air temperatures and use of chemicals to protect cherry and peach trees from early spring frost",
+   "yil": 2006,
+   "dil": null,
+   "dergi": "Australian Journal of Experimental Agriculture",
+   "url": "https://doi.org/10.1071/ea04014",
+   "acik_erisim": null,
+   "lisans": "https://doi.org/10.1071/journalslicense",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Applications before frost of urea, copper hydroxide and a mix of glycerine or captan + vitamins C and E reduced the damage to flowers (at rates up to 40–60%), while application of gibberellic acid in combination with captan and pinoline 6 h after frost, reduced the damage by 40–50%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%",
+      "6 h",
+      "60%"
+     ]
+    },
+    {
+     "cumle": "The use of some chemicals including vitamins C and E, copper hydroxide, gibberellic acid, pinolene, urea, captan, ethephon, chlormequat chloride and paclobutrazol for early spring frost protection of cherry and peach trees was studied.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   }
  ],
  "dislanan": {
-  "sayi": 34,
+  "sayi": 59,
   "ornek": [
    {
     "baslik": "Influences of Sprinkler Control Methods on Tea Canopy Ice Interception in Frost Protection Sprinkler Irrigation",
@@ -1084,8 +1870,17 @@
   "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
   "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
  },
- "sure_sn": 90.2,
+ "sure_sn": 150.6,
  "ram_mb_tepe": 223.8,
  "ts": "2026-12-13T21:13:22Z",
- "publish_enabled": false
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "spring frost orchard sprinkler wind machine evaluation",
+   "frost forecasting orchard microclimate sensors"
+  ],
+  "ham": 69,
+  "eklenen": 16,
+  "sure_sn": 60.4
+ }
 }

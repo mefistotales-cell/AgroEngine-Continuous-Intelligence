@@ -92,3 +92,23 @@ def test_ders_adaylari_hatadan_uretilir():
                "denemeler": [{"saglayici": "europepmc", "durum": "erisilemedi", "neden": "zaman aşımı"}]}}
     turler = {x["tur"] for x in gr.ders_adaylari(ham, CFG)}
     assert {"çökme", "kaynak erişim hatası", "zayıf kapsam", "tam metin okunamadı"} <= turler
+
+
+def test_gorev_ozel_dislama_dersi_D09():
+    cfg = gc.dersleri_uygula({"ortak_dislama": [], "gorevler": [{"no": 20, "dislama": []}, {"no": 5, "dislama": []}]},
+                             [{"id": "D09", "kural": {"tur": "dislama", "gorev": 20, "terimler": ["aeolipile"]}}])
+    assert cfg["gorevler"][0]["dislama"] == ["aeolipile"] and cfg["gorevler"][1]["dislama"] == []
+    assert cfg["ortak_dislama"] == [] and cfg["uygulanan_dersler"] == ["D09"]
+    g20 = next(g for g in CFG["gorevler"] if g["no"] == 20)
+    a = {"baslik": "Heron's aeolipile: an early invention", "ozet": "A prototype steam device for agriculture."}
+    assert gc.denetle(a, g20, CFG)["karar"] == "dışlandı"
+
+
+def test_eposta_kisisel_veri_maskelenir():
+    s = gc.kisisel_temizle("E-mail: ad.soyad@ornek.edu.tr increased the grain yield 143% over the control")
+    assert "@" not in s and "[e-posta silindi]" in s and "143%" in s
+
+
+def test_metrik_eposta_sanilmaz():
+    s = "YOLO achieved an mAP@0.5 of 97.6% and mAP@0.5:0.95 of 70.3%."
+    assert gc.kisisel_temizle(s) == s

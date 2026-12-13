@@ -36,7 +36,7 @@ def yukle():
     gorev = {g["no"]: g for g in cfg["gorevler"]}
     ham = {}
     for p in sorted((CIKTI / "ham").glob("*.json")):
-        r = json.loads(p.read_text(encoding="utf-8"))
+        r = json.loads(gc.kisisel_temizle(p.read_text(encoding="utf-8")))
         g = gorev.get(r["no"])
         if g and not r.get("hata"):
             d = gc.desen(g["konu"] + g["cozum"])

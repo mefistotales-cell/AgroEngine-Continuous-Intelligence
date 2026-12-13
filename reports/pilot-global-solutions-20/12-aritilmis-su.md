@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Su kıtlığı nedeniyle arıtılmış atık su sulamada giderek daha çok kullanılıyor. Risk ağır metal birikimi, patojenler, antibiyotik direnç genleri (ARG) ve tuzluluktur.
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+Atık suda besin (N, P) yanında tuz, metal, mikroorganizma ve ilaç kalıntısı bulunur; arıtma düzeyi (ikincil, üçüncül) ve sulama yöntemi (damla, yağmurlama) bitkiye ve toprağa geçişi belirler.
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ Consejo Superior de Investigaciones Científicas 48, Chinese Academy of Sciences
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Üçüncül arıtma, damla ile toprak altı uygulama, su kalitesi standartları (WHO, AB 2020/741). Marulda ARG düzeyi sulama suyundakinin yalnız %4–6'sı kadardı (10.3389/fmicb.2025.1729855); arıtılmış su ile sulama gübresiz koşulda N2O'yu kontrole göre %33,8, üre varken %4,1 artırdı (10.1002/jeq2.70301, tam metin).
 
 İlgili yayınların çalışma türü: belirsiz 39, derleme 8, saha denemesi 4, laboratuvar 3, model/benzetim 3, anket/gözlem 2, sera/saksı 1.
 
@@ -62,6 +62,8 @@ _Sentez yazılmadı._
 - “Interestingly, no significant difference was observed in dry biomass between the NUT and PW treatments.” — https://doi.org/10.3389/fpls.2026.1919603
 - “No significant difference was observed between these treatments (Figure 3A).” — https://doi.org/10.3389/fpls.2026.1919603
 
+Biyolojik arıtmada alg patlamaları nedeniyle katı madde ve azot giderimi etkisiz kaldı (DOI'siz kayıt): arıtma tesisinin performansı sulama güvenliğini doğrudan etkiliyor. EC-SAR değerleri tuzluluk riski nedeniyle kullanımı kısıtladı (10.4067/s0718-34292016000100003).
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - Gıda Sanayii Arıtma Tesisi Atık Suyu'nun Sulama Suyu Olarak Kullanım Olanağı (2005) https://dergipark.org.tr/en/pub/ziraatuludag/article/174127
@@ -73,15 +75,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+Büyükşehir arıtma tesislerine yakın tarım alanları (Konya, Ankara, İzmir, Bursa), su kıtlığı olan Van ve İç Anadolu. Türkiye'de silajlık mısırda farklı sulama yöntemleriyle arıtılmış su uygulaması (10.33462/jotaf.589446) ve Van örneği (10.54975/isubuzfd.1763163) var. Öneridir; sağlık mevzuatıyla birlikte değerlendirilmeli.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye'de arıtılmış su ile sulanan sebzelerde patojen ve ARG izleme.
+- Damla ve yağmurlamanın bitkiye metal ve patojen geçişine etkisinin karşılaştırması.
+- Uzun dönem toprak tuzlanması ve sodyumlaşması izlemesi.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- Su kalitesi parametrelerini (EC, SAR, metal, E. coli) mevzuat eşikleriyle karşılaştıran kontrol listesi.
+- Sağlık ve çevre riski bulgularını ayrı etiketle tutma.
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

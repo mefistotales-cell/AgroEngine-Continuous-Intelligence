@@ -1,0 +1,4330 @@
+{
+ "no": 19,
+ "ad": "erken-uyari-platformlari",
+ "baslik": "Tarımsal bilgi ve erken uyarı platformları",
+ "soru": "Hastalık, iklim ve üretim erken uyarı ile karar destek platformları nerede kullanılıyor ve sahada ne kadar doğru?",
+ "sorgular": [
+  [
+   "en",
+   "decision support system crop disease forecasting early warning validation"
+  ],
+  [
+   "tr",
+   "karar destek sistemi hastalık tahmin erken uyarı"
+  ],
+  [
+   "de",
+   "Entscheidungsunterstützungssystem Prognose Pflanzenkrankheiten Warndienst"
+  ],
+  [
+   "fr",
+   "outil d'aide à la décision prévision maladies avertissement"
+  ],
+  [
+   "es",
+   "sistema de apoyo a la decisión pronóstico enfermedades alerta temprana"
+  ],
+  [
+   "pt",
+   "sistema de suporte à decisão previsão de doenças alerta"
+  ],
+  [
+   "ja",
+   "病害予察 意思決定支援"
+  ],
+  [
+   "zh",
+   "病害预测 预警 决策支持"
+  ],
+  [
+   "en (ikinci tur)",
+   "plant disease forecasting decision support validation"
+  ],
+  [
+   "en (ikinci tur)",
+   "agricultural early warning system drought crop"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "decision support system crop disease forecasting early warning validation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "decision support system crop disease forecasting early warning validation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "decision support system crop disease forecasting early warning validation",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "decision support system crop disease forecasting early warning validation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "karar destek sistemi hastalık tahmin erken uyarı",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "karar destek sistemi hastalık tahmin erken uyarı",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "karar destek sistemi hastalık tahmin erken uyarı",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Entscheidungsunterstützungssystem Prognose Pflanzenkrankheiten Warndienst",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Entscheidungsunterstützungssystem Prognose Pflanzenkrankheiten Warndienst",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Entscheidungsunterstützungssystem Prognose Pflanzenkrankheiten Warndienst",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "outil d'aide à la décision prévision maladies avertissement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "outil d'aide à la décision prévision maladies avertissement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "outil d'aide à la décision prévision maladies avertissement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "sistema de apoyo a la decisión pronóstico enfermedades alerta temprana",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "sistema de apoyo a la decisión pronóstico enfermedades alerta temprana",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "sistema de apoyo a la decisión pronóstico enfermedades alerta temprana",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "sistema de suporte à decisão previsão de doenças alerta",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "sistema de suporte à decisão previsão de doenças alerta",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "sistema de suporte à decisão previsão de doenças alerta",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "病害予察 意思決定支援",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "病害予察 意思決定支援",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "病害予察 意思決定支援",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "病害预测 预警 决策支持",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "病害预测 预警 决策支持",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "病害预测 预警 决策支持",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "plant disease forecasting decision support validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "plant disease forecasting decision support validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "plant disease forecasting decision support validation",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "plant disease forecasting decision support validation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "plant disease forecasting decision support validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agricultural early warning system drought crop",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agricultural early warning system drought crop",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agricultural early warning system drought crop",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agricultural early warning system drought crop",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "agricultural early warning system drought crop",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 304,
+ "tekil_aday": 164,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1899310",
+   "doi": "10.3389/fpls.2026.1899310",
+   "baslik": "From detection accuracy to safety assurance in intelligent plant health early warning systems.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1899310",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This Mini Review argues that intelligent plant health warning systems should be evaluated not only as prediction models, but also as safety-relevant decision-support systems embedded in biological, agronomic, and operational contexts.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Future systems should be evaluated through detection performance and response-oriented indicators such as lead time, calibration, false-alert burden, missed-warning rate, response completion, disease suppression, economic value, and learning after field action.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15172564",
+   "doi": "10.3390/plants15172564",
+   "baslik": "Multimodal Deep Learning and Foundation Models for Early Detection and Forecasting of Plant Diseases.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15172564",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This review synthesizes a decade of progress across four interconnected frontiers: the evolution of deep learning architectures for plant disease detection; the adaptation of foundation models including CLIP, SAM, and DINOv2 to agricultural contexts; the development of multimodal fusion frameworks…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Descriptive comparison of reported performance metrics across these studies indicated that multimodal approaches generally achieved higher accuracy and sensitivity than single-modality models, particularly for pre-symptomatic disease detection.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/pdis-09-20-1961-re",
+   "doi": "10.1094/pdis-09-20-1961-re",
+   "baslik": "Validation of a Decision Support System for Blueberry Anthracnose and Fungicide Sensitivity of <i>Colletotrichum gloeosporioides</i> Isolates",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Plant Disease",
+   "url": "https://doi.org/10.1094/pdis-09-20-1961-re",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Following recommendations from the model resulted in disease control as effective as the standard program and in some cases with fewer applications.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects17101009",
+   "doi": "10.3390/insects17101009",
+   "baslik": "Beyond Algorithmic Accuracy: Field Readiness, Ecological Intelligence and Real-World Validation of Artificial Intelligence for Insect Pest Management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://doi.org/10.3390/insects17101009",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15162510",
+   "doi": "10.3390/plants15162510",
+   "baslik": "Early Warning of Cucumber Angular Leaf Spot by Estimating Airborne Pathogen Aerosols with Particulate Matter Sensors.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15162510",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47820/recima21.v7i6.7842",
+   "doi": "10.47820/recima21.v7i6.7842",
+   "baslik": "ARTIFICIAL INTELLIGENCE FOR PLANT DISEASE DETECTION, MONITORING, AND FORECASTING: ADVANCES, CHALLENGES, AND FUTURE GAPS",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "RECIMA21 - Revista Científica Multidisciplinar",
+   "url": "https://doi.org/10.47820/recima21.v7i6.7842",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results show that convolutional neural networks and temporal architectures, such as LSTM, have substantially increased the diagnostic accuracy and forecasting potential of the systems, especially when integrated with environmental data.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2026.110302",
+   "doi": "10.1016/j.agwat.2026.110302",
+   "baslik": "Integrating drought indices and machine learning approaches to predict rainfed potato yield in North China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0378377426001836",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The RMI demonstrated superior capability (R²=0.48) for predicting potato yield reduction rate compared to SPEI (R²=0.44), CI (R²=0.29), and SPI (R²=0.09).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The RF model, coupled with drought index combinations during the tuber initiation phase (from tuberization to 30 days post tuberization), demonstrated the highest predictive capability for potato yield reduction, achieving a simulation accuracy of 88%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "30 days",
+      "88%"
+     ]
+    },
+    {
+     "cumle": "Under climate change emission scenarios SSP245/SSP585, future potato yield reduction rates in northern China remain relatively stable compared to current climate condition except a 20% decrease in yield reduction rate in the northern agro-pastoral ecotone under the SSP585 scenario during 20712100.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/jstars.2020.3013340",
+   "doi": "10.1109/jstars.2020.3013340",
+   "baslik": "Automatic System for Crop Pest and Disease Dynamic Monitoring and Early Forecasting",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+   "url": "https://doi.org/10.1109/jstars.2020.3013340",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on the developed system, we forecasted the infected areas of rust and locust in China, in 2019, with these R-square values are higher than 0.87.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:ai based early warning system for disease forecasting in integrated aquaculture agriculture systems",
+   "doi": null,
+   "baslik": "AI-Based Early Warning System for Disease Forecasting in Integrated Aquaculture–Agriculture Systems",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "National Journal of Smart Agriculture and Rural Innovation",
+   "url": "https://aasrresearch.com/index.php/NJSARI/article/view/204",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This paper suggests an early warning system that uses AI and Long Short-Term Memory (LSTM) deep learning models to predict outbreak of disease in integrated aquaponic and irrigation systems.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The suggested system will combine the predictive model with an IoT-based real-time monitoring platform that will produce automated alerts and visual risk dashboards to be used on site to make decisions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.9734/bpi/bsrdi/v2/8015",
+   "doi": "10.9734/bpi/bsrdi/v2/8015",
+   "baslik": "Climate-Driven Pest and Disease Emergence in Cropping Systems: Risks, Early Warning and Resilient Crop Protection",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Book Publisher International (a part of SCIENCEDOMAIN International)",
+   "url": "https://doi.org/10.9734/bpi/bsrdi/v2/8015",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s13007-026-01556-z",
+   "doi": "10.1186/s13007-026-01556-z",
+   "baslik": "DAPR-AM-Net: an end-to-end smart farming system powered by dual-attention progressive refinement and adaptive MixUp for explainable tomato leaf disease classification and forecasting.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant methods",
+   "url": "https://doi.org/10.1186/s13007-026-01556-z",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The method introduces four key innovations: (1) a Dual Attention Fusion Mechanism (DAFM) that jointly leverages channel-wise and spatial attention to enhance lesion-related texture, color, and structural cues while suppressing background noise via the CBAM module, thereby directing the network's fo…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14569/ijacsa.2026.01710115",
+   "doi": "10.14569/ijacsa.2026.01710115",
+   "baslik": "A Digital Decision Support Framework Integrating SARIMA and Intelligent Algorithms for Proactive Phytopathogen Forecasting: A Case Study on Late Blight",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Advanced Computer Science and Applications",
+   "url": "https://doi.org/10.14569/ijacsa.2026.01710115",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "By generating proactive, actionable advisory recommendations such as optimized fungicide application schedules, this hybrid intelligent computing architecture enhances climate resilience and food security, offering a robust digital solution for mitigating agricultural risks in developing regions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "15-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.23392786",
+   "doi": "10.5281/zenodo.23392786",
+   "baslik": "Artificial Intelligence and Predictive Modeling for Plant Disease Forecasting: Concepts and Techniques",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.23392786",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-10449818/v1",
+   "doi": "10.21203/rs.3.rs-10449818/v1",
+   "baslik": "FitoView: A Decision Support Application Integrating Weather Forecasts and CNNs for Plant Disease Classification and Severity Assessment - Case Study on Cercospora Leaf Spot in Chili Pepper",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-10449818/v1",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Field validation in Lagarto, Sergipe, confirmed the system’s practical use: it accurately detected Cercospora leaf spot, estimated severity, and, combined with climatic risk, generated recommendations for alternative treatment and short-term re-evaluation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1088/1748-9326/ae3dff",
+   "doi": "10.1088/1748-9326/ae3dff",
+   "baslik": "Agrometeorological hazards associated with crop yield variability and severe losses in Sub-Saharan Africa",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/ae3dff",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Maize-growing regions are projected to experience a 1.8 °C rise in maximum temperature and a 0.14 kPa increase in VPD, while rice-growing areas may see a 1.5 °C rise in maximum temperature, a 15% increase in days above 35 °C, and a 0.13 kPa rise in VPD.",
+     "sinif": "arka plan",
+     "birimler": [
+      "1.5 °C",
+      "1.8 °C",
+      "15%",
+      "35 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.11898/1001-7313.20260101",
+   "doi": "10.11898/1001-7313.20260101",
+   "baslik": "A Review on Drought Disasters of Winter Wheat in China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "应用气象学报",
+   "url": "http://qikan.camscma.cn/en/article/doi/10.11898/1001-7313.20260101",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Through literature analysis method, this study systematically reviews existing research results from multiple aspects, including the definition and classification of drought, its impacts on agricultural systems, disaster formation mechanisms, quantification indicators, spatio-temporal evolution pat…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Future research should focus on in-depth investigations into the response mechanisms of winter wheat to drought stress, the construction of dynamic drought identification indices that reflect crop drought resistance characteristics, continuous innovation in drought disaster monitoring and early war…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1088/1748-9326/aea91b",
+   "doi": "10.1088/1748-9326/aea91b",
+   "baslik": "Coupled drought–land use dynamics and agricultural resilience in mainland Southeast Asia",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/aea91b",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We conclude that sustaining MSEA’s agrarian and aquatic economies requires coordinated investment in data integration, context-appropriate land and water interventions, and inclusive basin-scale governance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-443-41741-2.00018-1",
+   "doi": "10.1016/b978-0-443-41741-2.00018-1",
+   "baslik": "Integrating disaster risk reduction and early warning systems into agricultural systems and the role of crop model prediction",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Elsevier eBooks",
+   "url": "https://doi.org/10.1016/b978-0-443-41741-2.00018-1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.psj.2026.107634",
+   "doi": "10.1016/j.psj.2026.107634",
+   "baslik": "Climate change and poultry production in Africa: a systematic scoping review of climate resilience and adaptation strategies.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Poultry science",
+   "url": "https://doi.org/10.1016/j.psj.2026.107634",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For example, in Tanzania, drought and irregular precipitation were linked to a 15-20% decline in the biomass of scavenging feed and a 25% increase in chick mortality rates.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20%",
+      "25%"
+     ]
+    },
+    {
+     "cumle": "In Nigeria, heat stress led to a 15-25% decrease in feed intake and a 20-30% decline in egg production.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%",
+      "30%"
+     ]
+    },
+    {
+     "cumle": "In South Africa, drought and heatwaves caused a 10-12% increase in poultry mortality rates and a rise in operational costs associated with cooling and water provision.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/21501203.2026.2688589",
+   "doi": "10.1080/21501203.2026.2688589",
+   "baslik": "Progress in green control of maize ear rot and its toxin contamination.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Mycology",
+   "url": "https://doi.org/10.1080/21501203.2026.2688589",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12133/j.smartag.sa202507014",
+   "doi": "10.12133/j.smartag.sa202507014",
+   "baslik": "Current Status and Trends of Application Scenarios and Industrial Development in the Agricultural Low-Altitude Economy",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "智慧农业",
+   "url": "https://www.smartag.net.cn/CN/10.12133/j.smartag.SA202507014",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "To fully realize its potential, several strategic directions should be pursued.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Third, agricultural low-altitude economy's infrastructure backbone should be reinforced through the deployment of distributed drone ports, mobile ground control stations, and secure data networks, particularly in underserved regions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These programs aim to enhance operational capabilities, ensure safety compliance, and foster human capital that can support the sustainable growth of agricultural low-altitude economy applications across rural regions.[Conclusions and Prospects]Agricultural low-altitude economy is transitioning fro…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1360/tb-2024-1242",
+   "doi": "10.1360/tb-2024-1242",
+   "baslik": "On the methods for impact-based early warning of agricultural drought",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Chinese Science Bulletin (Chinese Version)",
+   "url": "https://doi.org/10.1360/tb-2024-1242",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Agricultural droughts, causing 9%–10% loss in global crop yield, seriously threaten food security and sustainable socio-economic development at regional and global scales.",
+     "sinif": "arka plan",
+     "birimler": [
+      "10%",
+      "9%"
+     ]
+    },
+    {
+     "cumle": "In order to promote the research on impact-based early warning of agricultural droughts, we suggest that more reliable agricultural drought impact dataset with high resolution should be generated by applying both statistical and dynamic downscaling methods, and the relative threshold method should…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Meanwhile, more efforts should focus on establishing synthetic agricultural drought early warning system by coupling physical models and artificial intelligence methods, and multi-dimensional influencing factors and their cascading impacts on socio-economic developments should be considered togethe…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envdev.2025.101253",
+   "doi": "10.1016/j.envdev.2025.101253",
+   "baslik": "The 2023/24 summer drought tracked by the Agricultural Drought Early Warning System (ADEWS) for South Africa",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Environmental Development",
+   "url": "https://doi.org/10.1016/j.envdev.2025.101253",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During the 2023/24 summer growing season, a high-intensity, rapid-onset flash drought occurred from mid-January to late March, resulting in significant grain price increases due to lower production of white maize, the main staple in South Africa.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/02626667.2024.2326187",
+   "doi": "10.1080/02626667.2024.2326187",
+   "baslik": "Three-dimensional copula framework for early warning of agricultural droughts using meteorological drought and vegetation health conditions",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Hydrological Sciences Journal",
+   "url": "https://doi.org/10.1080/02626667.2024.2326187",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5337/2023.223",
+   "doi": "10.5337/2023.223",
+   "baslik": "Afghanistan Drought Early Warning Decision Support (AF-DEWS) Tool",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://doi.org/10.5337/2023.223",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This demonstrates the capabilities of the AF-DEWS Tool in supporting drought early warning and informing preparedness and risk reduction measures.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/met.2149",
+   "doi": "10.1002/met.2149",
+   "baslik": "Detecting agricultural drought risks: A case study of the rice crop (Oryza sativa) and the TAMSAT‐ALERT system in Guyana",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Meteorological Applications",
+   "url": "https://doi.org/10.1002/met.2149",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": [
+     "1997 growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.925548",
+   "doi": "10.3389/fpls.2022.925548",
+   "baslik": "Impact of climate change on agricultural production; Issues, challenges, and opportunities in Asia",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.925548/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "DSSAT predicted that there would be a yield reduction of 15.2% in rice and 14.1% in wheat and APSIM showed that there would be a yield reduction of 17.2% in rice and 12% in wheat.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12%",
+      "14.1%",
+      "15.2%",
+      "17.2%"
+     ]
+    },
+    {
+     "cumle": "Future climatic predictions showed a significant increase in temperature, and erratic rainfall with higher intensity while variability exists in climatic patterns for climate extremes prediction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "For the quantification of adverse impacts of climate change in farmer fields, a multidisciplinary approach consisted of five climate models (GCMs), two crop models (DSSAT and APSIM) and an economic model [Trade-off Analysis, Minimum Data Model Approach (TOAMD)] was used in this case study.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1139/er-2021-0102",
+   "doi": "10.1139/er-2021-0102",
+   "baslik": "The role of spatial scale in drought monitoring and early warning systems: a review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Environmental Reviews",
+   "url": "https://doi.org/10.1139/er-2021-0102",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4018/ijdsst.2021010102",
+   "doi": "10.4018/ijdsst.2021010102",
+   "baslik": "Lands DSS",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "International Journal of Decision Support System Technology",
+   "url": "https://doi.org/10.4018/ijdsst.2021010102",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/3.0/deed.en_US",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/phyto-05-20-0185-r",
+   "doi": "10.1094/phyto-05-20-0185-r",
+   "baslik": "Forecasting Risk of Crop Disease with Anomaly Detection Algorithms",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Phytopathology",
+   "url": "https://doi.org/10.1094/phyto-05-20-0185-r",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijerph17010374",
+   "doi": "10.3390/ijerph17010374",
+   "baslik": "Evaluation on Early Drought Warning System in the Jinghui Channel Irrigation Area",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Environmental Research and Public Health",
+   "url": "http://dx.doi.org/10.3390/ijerph17010374",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22491/rac.2019.v32n1.12",
+   "doi": "10.22491/rac.2019.v32n1.12",
+   "baslik": "Sistema de alerta e previsões para o controle das doenças da macieira no estado de Santa Catarina",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Agropecuária Catarinense",
+   "url": "https://doi.org/10.22491/rac.2019.v32n1.12",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1175/bams-d-17-0233.1",
+   "doi": "10.1175/bams-d-17-0233.1",
+   "baslik": "Recognizing the Famine Early Warning Systems Network: Over 30 Years of Drought Early Warning Science Advances and Partnerships Promoting Global Food Security",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Bulletin of the American Meteorological Society",
+   "url": "https://doi.org/10.1175/bams-d-17-0233.1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31142/ijtsrd12734",
+   "doi": "10.31142/ijtsrd12734",
+   "baslik": "Artificial Intelligence Assisted Weather Based Plant Disease Forecasting System",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "International Journal of Trend in Scientific Research and Development",
+   "url": "https://doi.org/10.31142/ijtsrd12734",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/20809",
+   "doi": "10.5772/20809",
+   "baslik": "Decision Support Systems in Agriculture: Administration of Meteorological Data, Use of Geographic Information Systems(GIS) and Validation Methods in Crop Protection Warning Service",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "InTech eBooks",
+   "url": "https://doi.org/10.5772/20809",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the second part the results of a study how to increase the accuracy of simulation models by using Geographic Information Systems (GIS) are presented.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/1471-2105-7-485",
+   "doi": "10.1186/1471-2105-7-485",
+   "baslik": "Machine learning techniques in disease forecasting: a case study on rice blast prediction",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "BMC Bioinformatics",
+   "url": "https://doi.org/10.1186/1471-2105-7-485",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For cross-year models, the conventional multiple regression (REG) approach achieved an average correlation coefficient (r) of 0.50, which increased to 0.60 and percent mean absolute error (%MAE) decreased from 65.42 to 52.24 when back-propagation neural network (BPNN) was used.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "With generalized regression neural network (GRNN), the r increased to 0.70 and %MAE also improved to 46.30, which further increased to r = 0.77 and %MAE = 36.66 when support vector machine (SVM) based method was used.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The SVM-based method outperformed all the three approaches by further increasing r to 0.74 with improvement in %MAE to 44.12.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-49002-3",
+   "doi": "10.1038/s41598-026-49002-3",
+   "baslik": "AgroDualNet: a dual deep learning-based crop disease forecasting and fruit ripening detection",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-026-49002-3",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The crop-disease prediction module integrates ResNet50 with a Convolutional Block Attention Module (CBAM), and a Sequential Minimal Optimization (SMO)-based SVM classifier to enhance feature learning and classification performance Several different architectural designs are benchmarked and the resu…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Experiments show that the hybrid CBAM + ResNet50 + SMO model achieves 99.6% accuracy for crop disease classification on a three-class configuration of the PlantVillage dataset and maintains consistently higher accuracy than strong baseline in a 38-class setting, with statistically significant resul…",
+     "sinif": "bulgu",
+     "birimler": [
+      "98.88%",
+      "99.6%"
+     ]
+    },
+    {
+     "cumle": "The fruit-ripeness module employs YOLOv8 for real-time fruit localization and MobileNetV2 for lightweight ripeness classification suitable for edge deployment and a prototype decision-support layer maps predictions to actionable recommendations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ecoinf.2026.103667",
+   "doi": "10.1016/j.ecoinf.2026.103667",
+   "baslik": "Potato crop disease prediction in Prince Edward Island using machine learning: A decision support approach for farmers",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Ecological Informatics",
+   "url": "https://doi.org/10.1016/j.ecoinf.2026.103667",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CA",
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1924539",
+   "doi": "10.3389/fpls.2026.1924539",
+   "baslik": "Editorial: Plant pest and disease model forecasting: enhancing precise and data-driven agricultural practices.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1924539",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/microorganisms14112511",
+   "doi": "10.3390/microorganisms14112511",
+   "baslik": "Forecasting Models for Fire Blight Severity in Pear Orchards Under Tunisian Climatic Conditions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Microorganisms",
+   "url": "https://doi.org/10.3390/microorganisms14112511",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-70317-8",
+   "doi": "10.1038/s41598-026-70317-8",
+   "baslik": "Impact of dimensionality reduction on machine learning-based crop health prediction.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-70317-8",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1871510",
+   "doi": "10.3389/fpls.2026.1871510",
+   "baslik": "Smart agriculture using digital holography and artificial intelligence.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1871510",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.62441/actainnovations.v64i.3309",
+   "doi": "10.62441/actainnovations.v64i.3309",
+   "baslik": "AI-ENABLED EARLY WARNING SYSTEM FOR DROUGHT, CROP LOSS AND DISTRESS MIGRATION: INTEGRATING SATELLITE DATA, WEATHER DATA AND FARM HOUSEHOLD DATA IN SEMI-ARID REGIONS",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Acta Innovations",
+   "url": "https://doi.org/10.62441/actainnovations.v64i.3309",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26154760",
+   "doi": "10.3390/s26154760",
+   "baslik": "Mapping Drought Vulnerability in the Chi River Basin, Thailand: A Machine Learning Framework Using H3 Hexagonal Grids and Topographic Variables.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26154760",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.cliser.2025.100589",
+   "doi": "10.1016/j.cliser.2025.100589",
+   "baslik": "A weather-forecast driven early warning system for wheat blast disease: User-centered design, validation, and scaling in Bangladesh and Brazil",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Climate Services",
+   "url": "https://doi.org/10.1016/j.cliser.2025.100589",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD",
+     "BR",
+     "MX",
+     "NL",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.70166",
+   "doi": "10.1002/ps.70166",
+   "baslik": "Advancing Sclerotinia risk forecasting for winter rapeseed in Germany: integrating crop phenology and disease development into a decision support system",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Pest Management Science",
+   "url": "https://doi.org/10.1002/ps.70166",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Integration of these models into SkleroPro improved disease risk prediction, increasing accuracy from 39% to 66%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "39%",
+      "66%"
+     ]
+    },
+    {
+     "cumle": "CONCLUSION: The enhanced SkleroPro model improves disease risk forecasting by identifying high- and low-risk windows for fungicide application, reducing unnecessary treatments while maintaining effective disease control.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22214/ijraset.2025.74938",
+   "doi": "10.22214/ijraset.2025.74938",
+   "baslik": "Effects of Weather Parameters on Plant Disease Detection and Prevention",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal for Research in Applied Science and Engineering Technology",
+   "url": "https://doi.org/10.22214/ijraset.2025.74938",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2025.110951",
+   "doi": "10.1016/j.compag.2025.110951",
+   "baslik": "Ai-powered decision-support system for maize Turcicum Leaf Blight: Novel ensemble models for disease forecasting with integrated fungicide advisory",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2025.110951",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.crsus.2025.100386",
+   "doi": "10.1016/j.crsus.2025.100386",
+   "baslik": "Drought in agriculture and climate-smart mitigation strategies",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Cell Reports Sustainability",
+   "url": "https://doi.org/10.1016/j.crsus.2025.100386",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ejrh.2025.102556",
+   "doi": "10.1016/j.ejrh.2025.102556",
+   "baslik": "Developing earth observation-based combined drought indicator to monitor agricultural drought in Ethiopia",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Hydrology: Regional Studies",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2214581825003817",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-024-10164-7",
+   "doi": "10.1007/s11119-024-10164-7",
+   "baslik": "Integrative approaches in modern agriculture: IoT, ML and AI for disease forecasting amidst climate change",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Precision Agriculture",
+   "url": "https://doi.org/10.1007/s11119-024-10164-7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ejrh.2024.101778",
+   "doi": "10.1016/j.ejrh.2024.101778",
+   "baslik": "Understanding the spatiotemporal dynamics of vegetation drought and its time-lag link with teleconnection factors on the Loess Plateau",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Hydrology: Regional Studies",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2214581824001265",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "New hydrological insights for the region: Findings indicated that: (1) ITVDI is an effective tool for vegetation drought monitoring; (2) the vegetation droughts were primarily characterized by mild to moderate intensity, with spring manifesting the most expansive drought-stressed areas (about 61.89…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "61.89%",
+      "70.65%",
+      "71.69%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40537-022-00683-3",
+   "doi": "10.1186/s40537-022-00683-3",
+   "baslik": "Artificial intelligence models for prediction of monthly rainfall without climatic data for meteorological stations in Ethiopia",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Big Data",
+   "url": "https://doi.org/10.1186/s40537-022-00683-3",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/nhess-23-2419-2023",
+   "doi": "10.5194/nhess-23-2419-2023",
+   "baslik": "Indicator-to-impact links to help improve agricultural drought preparedness in Thailand",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Natural Hazards and Earth System Sciences",
+   "url": "https://nhess.copernicus.org/articles/23/2419/2023/nhess-23-2419-2023.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/978-2-7598-2660-5.c014",
+   "doi": "10.1051/978-2-7598-2660-5.c014",
+   "baslik": "Chapter 9 Crop Pest and Disease Monitoring and Forecasting System",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Crop Pest and Disease Remote Sensing Monitoring and Forecasting",
+   "url": "https://doi.org/10.1051/978-2-7598-2660-5.c014",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1553/giscience2022_01_s58",
+   "doi": "10.1553/giscience2022_01_s58",
+   "baslik": "Development of a Drought Early Warning System based on the Prediction of Agricultural Productivity: A Data Science Approach",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "GI_Forum",
+   "url": "https://doi.org/10.1553/giscience2022_01_s58",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Further development of the early warning system, including validation, should be accompanied by ground-truth information and work with local partners.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envc.2022.100495",
+   "doi": "10.1016/j.envc.2022.100495",
+   "baslik": "Climate change, climatic extremes, and households’ food consumption in Bangladesh: A longitudinal data analysis",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Environmental Challenges",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2667010022000555",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the upshots findings, therefore, the study recommends intensifying agricultural research through robust budget allocation, launching crop insurance scheme and development of variety and technology sustaining in the saline, drought, and flood-prone areas along with high promotion for the adoption…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/bdcc5010002",
+   "doi": "10.3390/bdcc5010002",
+   "baslik": "Forecasting Plant and Crop Disease: An Explorative Study on Current Algorithms",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Big Data and Cognitive Computing",
+   "url": "https://doi.org/10.3390/bdcc5010002",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22059/jdesert.2021.294825.1006760",
+   "doi": "10.22059/jdesert.2021.294825.1006760",
+   "baslik": "Assessment of agricultural drought using MODIS derived FAO's agriculture stress index system (ASIS) over the Iran croplands",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Desert",
+   "url": "https://jdesert.ut.ac.ir/article_82458_a3daaadcb864ed10dd390efa7f91a96b.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/cli9090134",
+   "doi": "10.3390/cli9090134",
+   "baslik": "Drought Early Warning in Agri-Food Systems",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Climate",
+   "url": "https://doi.org/10.3390/cli9090134",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12244018",
+   "doi": "10.3390/rs12244018",
+   "baslik": "Linkages between Rainfed Cereal Production and Agricultural Drought through Remote Sensing Indices and a Land Data Assimilation System: A Case Study in Morocco",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://www.mdpi.com/2072-4292/12/24/4018",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "By integrating the indices on the main phenological stages of wheat using a dynamic threshold approach instead of the monthly time scale, the correlation between indices and yield increased by up to 14%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "14%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/conecct50063.2020.9198687",
+   "doi": "10.1109/conecct50063.2020.9198687",
+   "baslik": "An Early Warning System for Agricultural Drought",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "2020 IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)",
+   "url": "https://doi.org/10.1109/conecct50063.2020.9198687",
+   "acik_erisim": false,
+   "lisans": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4060/cb0624en",
+   "doi": "10.4060/cb0624en",
+   "baslik": "Practical guidelines for Early Warning – Early Action plans on agricultural drought",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "FAO eBooks",
+   "url": "https://doi.org/10.4060/cb0624en",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rse.2019.111553",
+   "doi": "10.1016/j.rse.2019.111553",
+   "baslik": "Strengthening agricultural decisions in countries at risk of food insecurity: The GEOGLAM Crop Monitor for Early Warning",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Remote Sensing of Environment",
+   "url": "https://doi.org/10.1016/j.rse.2019.111553",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Prior to 2014, this figure had been on the decline and this recent slow in hunger reduction jeopardizes the United Nations' goal of eradicating hunger by 2030, as specified in the United Nations 2030 Agenda for Sustainable Development, particularly Sustainable Development Goals (SDG) 2: Zero Hunger.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Existing literature suggests climate change will exacerbate nutrient deficiency among those populations already most vulnerable to food insecurity (e.g.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "CH",
+     "IT",
+     "JP",
+     "KE",
+     "US",
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1088/1748-9326/ab4034",
+   "doi": "10.1088/1748-9326/ab4034",
+   "baslik": "An early warning system to predict and mitigate wheat rust diseases in Ethiopia",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/ab4034",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET",
+     "GB",
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs11040371",
+   "doi": "10.3390/rs11040371",
+   "baslik": "Building A High-Resolution Vegetation Outlook Model to Monitor Agricultural Drought for the Upper Blue Nile Basin, Ethiopia",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://www.mdpi.com/2072-4292/11/4/371",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The coefficient of determination (<i>R</i><sup>2</sup>) of the predictive and observed vegetation condition shows a higher value (<i>R</i><sup>2</sup> &gt; 0.8) for one-month prediction and a relatively lower value (<i>R</i><sup>2</sup> &#8773; 0.70) for three-month prediction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The overarching goal of this study was to develop a higher-spatial-resolution vegetation outlook (VegOut-UBN) model that integrates multiple satellite, climatic, and biophysical input variables for the Upper Blue Nile (UBN) basin.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The result, in general, shows that the predictive accuracy of the model decreases as the prediction interval increases for the cross-validation years.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4324/9780429301735-12",
+   "doi": "10.4324/9780429301735-12",
+   "baslik": "An Operational Early Warning Agricultural Weather System",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Planning for Drought",
+   "url": "https://doi.org/10.4324/9780429301735-12",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This chapter deals with the application of known weather-plant responses to provide an early alert for potential deviations from normally expected crop development and crop yield potential, and suggests that how these data can be integrated into the non-meteorologist user community.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The Joint Agricultural Weather Facility (JAWF) facility was established as a world agricultural weather information center in 1978, dedicated to serve the needs of US Department of Agriculture economic intelligence work.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15481603.2018.1552508",
+   "doi": "10.1080/15481603.2018.1552508",
+   "baslik": "Developing a satellite-based combined drought indicator to monitor agricultural drought: a case study for Ethiopia",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "GIScience & Remote Sensing",
+   "url": "https://doi.org/10.1080/15481603.2018.1552508",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Relatively higher correlation coefficient values (r > 0.65) were obtained when CDI-E was compared with the 3-month SPI across the majority of Ethiopia.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "NL",
+     "US"
+    ],
+    "sure": [
+     "15-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/ekma9765",
+   "doi": "10.56669/ekma9765",
+   "baslik": "Prevention strategy and early warning system to reduce natural disasters in Vietnamese crop production: systematic effort and tools",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Strengthening the Prevention Strategies and Early Warning Systems of Agricultural Disasters Through ICT Techniques",
+   "url": "https://doi.org/10.56669/ekma9765",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/fdmb9685",
+   "doi": "10.56669/fdmb9685",
+   "baslik": "Developing disaster early warning system and adaptation strategies for crop production in Taiwan",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Strengthening the Prevention Strategies and Early Warning Systems of Agricultural Disasters Through ICT Techniques",
+   "url": "https://doi.org/10.56669/fdmb9685",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5423/ppj.oa.07.2015.0136",
+   "doi": "10.5423/ppj.oa.07.2015.0136",
+   "baslik": "BGRcast: A Disease Forecast Model to Support Decision-making for Chemical Sprays to Control Bacterial Grain Rot of Rice",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "The Plant Pathology Journal",
+   "url": "https://doi.org/10.5423/ppj.oa.07.2015.0136",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/b18509-44",
+   "doi": "10.1201/b18509-44",
+   "baslik": "The study of agricultural drought disaster risk early warning system",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "CRC Press eBooks",
+   "url": "https://doi.org/10.1201/b18509-44",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/hess-18-1591-2014",
+   "doi": "10.5194/hess-18-1591-2014",
+   "baslik": "Exploring drought vulnerability in Africa: an indicator based analysis to be used in early warning systems",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Hydrology and earth system sciences",
+   "url": "https://doi.org/10.5194/hess-18-1591-2014",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We propose a composite drought vulnerability indicator (DVI) that reflects different aspects of drought vulnerability evaluated at Pan-African level for four components: the renewable natural capital, the economic capacity, the human and civic resources, and the infrastructure and technology.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "ES",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:25 risk assessments for pests and diseases of field crops especially forecasting and warning systems",
+   "doi": null,
+   "baslik": "25 Risk Assessments for Pests and Diseases of Field Crops, especially Forecasting and Warning Systems",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Uppsala University Publications (Uppsala University)",
+   "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-175334",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:creación de asociaciones para los sistemas de alerta temprana relacionados con la salud",
+   "doi": null,
+   "baslik": "Creación de asociaciones para los sistemas de alerta temprana relacionados con la salud",
+   "yil": 2011,
+   "dil": "es",
+   "dergi": "Arcimis (State Meteorological Agency)",
+   "url": "http://hdl.handle.net/20.500.11765/3705",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La sanidad también precisa de una gran inversión en medidas sociales y medioambientales que ayuden a las sociedades a adaptarse al cambio climático, contribuyendo así a reducir los riesgos de desastre, y garantizando el acceso a agua limpia y la mejora de la seguridad alimentaria; de este modo, se…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Su colaboración en el desarrollo de sistemas destinados a la detección o alerta temprana sobre riesgos para la salud resulta fundamental para mitigar los efectos de las enfermedades.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.4000/economierurale.3071",
+   "doi": "10.4000/economierurale.3071",
+   "baslik": "Réduire l’usage des pesticides. Un défi pour le conseil aux agriculteurs",
+   "yil": 2011,
+   "dil": "fr",
+   "dergi": "Économie rurale",
+   "url": "https://doi.org/10.4000/economierurale.3071",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Leurs résultats indiquent que divers aménagements dans l’organisation actuelle de la recherche et du développement sont nécessaires pour améliorer la diffusion de l’agriculture intégrée.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5423/ppj.2010.26.1.037",
+   "doi": "10.5423/ppj.2010.26.1.037",
+   "baslik": "A Web-based Information System for Plant Disease Forecast Based on Weather Data at High Spatial Resolution",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "The Plant Pathology Journal",
+   "url": "https://doi.org/10.5423/ppj.2010.26.1.037",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0103-90162008000700013",
+   "doi": "10.1590/s0103-90162008000700013",
+   "baslik": "Obtaining weather data for input to crop disease-warning systems: leaf wetness duration as a case study",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Scientia Agricola",
+   "url": "https://doi.org/10.1590/s0103-90162008000700013",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "CA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/oso/9780195162349.003.0032",
+   "doi": "10.1093/oso/9780195162349.003.0032",
+   "baslik": "Livestock Early Warning System for Africa’s Rangelands",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Monitoring and Predicting Agricultural Drought",
+   "url": "https://doi.org/10.1093/oso/9780195162349.003.0032",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In East Africa, by contrast, areas with higher rainfall (up to 600 mm) are inhabited by pastoralists rather than farmers.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "600 mm"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/oso/9780195162349.003.0029",
+   "doi": "10.1093/oso/9780195162349.003.0029",
+   "baslik": "Drought Monitoring Techniques for Famine Early Warning Systems in Africa",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Monitoring and Predicting Agricultural Drought",
+   "url": "https://doi.org/10.1093/oso/9780195162349.003.0029",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/oso/9780195162349.003.0045",
+   "doi": "10.1093/oso/9780195162349.003.0045",
+   "baslik": "International Activities Related to Dryland Degradation Assessment and Drought Early Warning",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Monitoring and Predicting Agricultural Drought",
+   "url": "https://doi.org/10.1093/oso/9780195162349.003.0045",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "50 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/oso/9780195162349.003.0036",
+   "doi": "10.1093/oso/9780195162349.003.0036",
+   "baslik": "A Drought Warning System for Thailand",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Monitoring and Predicting Agricultural Drought",
+   "url": "https://doi.org/10.1093/oso/9780195162349.003.0036",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/16549716.2026.2757958",
+   "doi": "10.1080/16549716.2026.2757958",
+   "baslik": "Assessing policy readiness for climate-informed infectious disease early warning systems in Vietnam: a scoping review and stakeholder consultation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Global health action",
+   "url": "https://doi.org/10.1080/16549716.2026.2757958",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusions Strengthening policies and operational guidance for forecasting, data integration, and forecast-based action will be critical to enhancing preparedness for and responses to climate-sensitive infectious diseases in Vietnam.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54033/cadpedv23n5-007",
+   "doi": "10.54033/cadpedv23n5-007",
+   "baslik": "Inteligência Artificial em sanidade vegetal: da detecção de doenças à epidemiologia preditiva",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Caderno Pedagógico",
+   "url": "https://doi.org/10.54033/cadpedv23n5-007",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pgph.0005634",
+   "doi": "10.1371/journal.pgph.0005634",
+   "baslik": "Development of a climate-sensitive disease forecasting tool in the Horn of Africa: A multi-stakeholder exploration of priorities in Ethiopia, Kenya, Somalia, and Uganda.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PLOS global public health",
+   "url": "https://doi.org/10.1371/journal.pgph.0005634",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21956/wellcomeopenres.25461.r113869",
+   "doi": "10.21956/wellcomeopenres.25461.r113869",
+   "baslik": "Peer Review Report For: VEClim: An early warning decision support system for climate-sensitive vector activity and vector-borne disease risk assessment [version 1; peer review: 1 approved, 1 approved with reservations]",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Wellcome Open Research",
+   "url": "https://doi.org/10.21956/wellcomeopenres.25461.r113869",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56238/levv16n44-018",
+   "doi": "10.56238/levv16n44-018",
+   "baslik": "IMPACTO DA INTELIGÊNCIA ARTIFICIAL NA MEDICINA: REVISÃO BIBLIOGRÁFICA SOBRE DIAGNÓSTICO, TRATAMENTO E SISTEMAS DE APOIO À DECISÃO",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "LUMEN ET VIRTUS",
+   "url": "https://doi.org/10.56238/levv16n44-018",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7705/biomedica.7934",
+   "doi": "10.7705/biomedica.7934",
+   "baslik": "Sistema de alerta temprana para altas temperaturas y olas de calor: la necesidad de una política de salud pública en Colombia",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Biomédica",
+   "url": "https://doi.org/10.7705/biomedica.7934",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": [
+     "65 años"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29372/rab202106",
+   "doi": "10.29372/rab202106",
+   "baslik": "Simplificação dos sistemas de previsão de doenças com vistas à tomada de decisão do momento do controle químico: uma nova abordagem",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Revista Agronomia Brasileira",
+   "url": "https://doi.org/10.29372/rab202106",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects17101064",
+   "doi": "10.3390/insects17101064",
+   "baslik": "WingShape-Warn: A Morphology-Driven Early-Warning Pipeline for Mosquito-Borne Disease Surveillance.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://doi.org/10.3390/insects17101064",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7202/1096441ar",
+   "doi": "10.7202/1096441ar",
+   "baslik": "Outil d’aide à la décision pour les maladies infectieuses lors de l’arrivée des usagers à l’urgence",
+   "yil": 2023,
+   "dil": "fr",
+   "dergi": "Soins d’urgence",
+   "url": "https://doi.org/10.7202/1096441ar",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781789243185.0330",
+   "doi": "10.1079/9781789243185.0330",
+   "baslik": "From disease assessment to decision support systems.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Plant pathology and plant diseases",
+   "url": "https://doi.org/10.1079/9781789243185.0330",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-814011-6.00003-8",
+   "doi": "10.1016/b978-0-12-814011-6.00003-8",
+   "baslik": "Drought early warning systems",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Drought Early Warning and Forecasting",
+   "url": "https://doi.org/10.1016/b978-0-12-814011-6.00003-8",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-814011-6.00002-6",
+   "doi": "10.1016/b978-0-12-814011-6.00002-6",
+   "baslik": "Drought early warning—definitions, challenges, and opportunities",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Drought Early Warning and Forecasting",
+   "url": "https://doi.org/10.1016/b978-0-12-814011-6.00002-6",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13140/rg.2.2.16628.30082",
+   "doi": "10.13140/rg.2.2.16628.30082",
+   "baslik": "Co-diseñar un sistema de monitoreo y alerta temprana de hambre estacional relacionado a variabilidad climática en Guatemala",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://hdl.handle.net/10568/103505",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Public response is often too late and ineffective."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:cómo los pronósticos climáticos fortalecen la seguridad alimentaria",
+   "doi": null,
+   "baslik": "Cómo los pronósticos climáticos fortalecen la seguridad alimentaria",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "Arcimis (State Meteorological Agency)",
+   "url": "http://hdl.handle.net/20.500.11765/9058",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La Red de sistemas de alerta temprana para casos de hambruna (conocida por sus siglas en inglés FEWS NET; en este artículo, \"la Red\") es una actividad de apoyo a la toma de decisiones que genera información puntual basada en evidencias sobre la inseguridad alimentaria.Ayuda a los programas de respu…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1094/grow-soy-10-16-137",
+   "doi": "10.1094/grow-soy-10-16-137",
+   "baslik": "Soybean Disease Forecasting",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Grow: Plant Health Exchange",
+   "url": "https://doi.org/10.1094/grow-soy-10-16-137",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.wace.2014.03.005",
+   "doi": "10.1016/j.wace.2014.03.005",
+   "baslik": "Information systems in a changing climate: Early warnings and drought risk management",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Weather and Climate Extremes",
+   "url": "https://doi.org/10.1016/j.wace.2014.03.005",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5585/conssaude.v6i1.920",
+   "doi": "10.5585/conssaude.v6i1.920",
+   "baslik": "Desenvolvimento de um modelo computacional para geração de alertas contra doenças infecciosas",
+   "yil": 2008,
+   "dil": "pt",
+   "dergi": "ConScientiae Saúde",
+   "url": "https://doi.org/10.5585/conssaude.v6i1.920",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1175/waf1009.1",
+   "doi": "10.1175/waf1009.1",
+   "baslik": "The Warning Decision Support System–Integrated Information",
+   "yil": 2007,
+   "dil": null,
+   "dergi": "Weather and Forecasting",
+   "url": "https://doi.org/10.1175/waf1009.1",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 94,
+  "ornek": [
+   {
+    "baslik": "Akıllı Tarım Uygulamaları için Yapay Zekâ Destekli Dijital İzleme ve Karar Destek Modeli",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sepsis Erken Tespiti için Açıklanabilir Makine Öğrenmesi Tabanlı Klinik Karar Destek Sistemi: SepsisRisk",
+    "neden": "dışlama terimi: patient"
+   },
+   {
+    "baslik": "Tütün kullanımının farmakoterapiye etkileri: Klinik karar destek sistemi ile entegre yenilikçi bir yaklaşım",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Vague Set–Driven Decision Support System for Early Warning of Water Quality Deterioration in Aquaculture",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Orman Yangınlarının Yönetimi: Karar Destek Sistemleri, Operasyonel Yönetim ve Tahmin Modelleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Virus influenza aviar. Alerta temprana de riesgos en la interfaz fauna silvestre, ganadería, humanos",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Decision letter for \"An explainable, policy-aware early-warning system for Mediterranean temperate reefs: forecasting climate-driven mortal…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sağlıkta Büyük Veri, Veri Analitiği, Klinik Karar Destek Sistemleri, Yapay Zekâ ve Görüntü İşleme",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Tarhan: “Yapay zekâ, karar destek sistemi olarak hızla klinik pratiğimize girmekte”",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El sistema de alerta temprana en la evaluación lectora en alumnos de segundo grado",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "SAĞLIKTA YAPAY ZEKÂ İSTATİSTİKSEL TEMELLER, KLİNİK TAHMİN MODELLERİ VE KARAR DESTEK SİSTEMLERİ",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Índice de sensação térmica como indicador de previsão de risco de incêndio: estudo de caso",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fpls.2026.1899310",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13552264",
+   "durum": "okundu",
+   "sozcuk": 3379,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "This Mini Review argues that intelligent plant health warning systems should be evaluated not only as prediction models, but also as safety-relevant decision-support systems embedded in biological, agronomic, and operational contexts.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Future systems should be evaluated through detection performance and response-oriented indicators such as lead time, calibration, false-alert burden, missed-warning rate, response completion, disease suppression, economic value, and learning after field action.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Nevertheless, many AI-based systems still provide limited guidance on how uncertainty should affect decision thresholds, how alerts should be verified and followed through in practice, and how false or missed warnings should inform subsequent decisions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Existing DSSs already operationalize weather inputs, infection periods, host resistance, disease observations, spray timing, and user-facing recommendations.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The added assurance functions focus on failure-mode logging, communication of uncertainty, risk-sensitive threshold review, tiered verification, and tracking whether recommended actions were carried out and what outcomes followed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Established systems such as BlightPro and vite.net therefore provide operational comparators for forecasting, threshold-based recommendations, and field implementation.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This distinction also helps explain why a safety-assured warning should be evaluated at several levels.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It should also document whether the alert arrived before the biologically relevant decision point, whether the recommended action matched local disease pressure, and whether the user had the resources to confirm and implement that action.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "These concepts should be adapted proportionally.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "They also support comparison with established DSSs: a safety-assured workflow should be judged by whether it reduces harmful missed warnings without imposing unacceptable false-alert burden, labor demand, chemical use, or decision complexity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/plants15172564",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13567198",
+   "durum": "okundu",
+   "sozcuk": 7790,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "Comparative studies demonstrated accuracy drops of 30–50 percentage points when PlantVillage-trained CNNs were applied to real field images, exposing a fundamental domain shift problem that image augmentation alone could not resolve [23].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The primary compression techniques applicable to agricultural AI include: (1) knowledge distillation, in which a lightweight student network is trained to replicate the output distributions of a large teacher model [82]; (2) pruning, which removes redundant weights below a magnitude threshold, typi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2%",
+      "90%"
+     ]
+    },
+    {
+     "cumle": "This review synthesizes a decade of progress across four interconnected frontiers: the evolution of deep learning architectures for plant disease detection; the adaptation of foundation models including CLIP, SAM, and DINOv2 to agricultural contexts; the development of multimodal fusion frameworks…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Domain adaptation, domain generalization, self-supervised pre-training, and invariant representation learning may further improve transferability, but their effectiveness should be assessed using geographically and temporally independent datasets rather than only random within-dataset partitions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Looking forward, the future of plant disease management lies in the convergence of multimodal sensing, explainable AI, climate-informed disease forecasting, and autonomous decision-support systems capable of continuously learning from diverse field observations and delivering timely, adaptive manag…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Descriptive comparison of reported performance metrics across these studies indicated that multimodal approaches generally achieved higher accuracy and sensitivity than single-modality models, particularly for pre-symptomatic disease detection.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Vision-language models such as CLIP, segmentation frameworks such as the Segment Anything Model (SAM), and self-supervised representation learning approaches have demonstrated the potential to improve model generalization, reduce annotation requirements, and facilitate adaptation across diverse agr…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To improve the reliability of the synthesized evidence, the methodological quality of the included studies was critically evaluated using criteria adapted from previous systematic reviews of artificial intelligence applications in agriculture.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Studies demonstrating comprehensive methodological reporting and robust experimental validation were considered to present a lower risk of bias, whereas studies with incomplete reporting or limited validation were interpreted cautiously during evidence synthesis.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Representative studies indicate that multimodal integration can improve disease classification, early diagnosis, severity estimation, and contextual interpretation compared with corresponding single-source approaches [56,59].",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "CGIAR",
+    "sayi": 213
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 191
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 144
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 140
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 138
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 135
+   },
+   {
+    "ad": "University of London",
+    "sayi": 130
+   },
+   {
+    "ad": "Helmholtz Association of German Research Centres",
+    "sayi": 118
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 115
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 113
+   },
+   {
+    "ad": "University of KwaZulu-Natal",
+    "sayi": 98
+   },
+   {
+    "ad": "United Nations",
+    "sayi": 97
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 1649
+   },
+   {
+    "ad": "India",
+    "sayi": 1349
+   },
+   {
+    "ad": "China",
+    "sayi": 1226
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 947
+   },
+   {
+    "ad": "Italy",
+    "sayi": 572
+   },
+   {
+    "ad": "Germany",
+    "sayi": 520
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 492
+   },
+   {
+    "ad": "France",
+    "sayi": 464
+   },
+   {
+    "ad": "Australia",
+    "sayi": 441
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 419
+   },
+   {
+    "ad": "Spain",
+    "sayi": 383
+   },
+   {
+    "ad": "Nigeria",
+    "sayi": 376
+   }
+  ],
+  "turkiye": 196
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 208.8,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:26:00Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "plant disease forecasting decision support validation",
+   "agricultural early warning system drought crop"
+  ],
+  "ham": 107,
+  "eklenen": 62,
+  "sure_sn": 97.4
+ }
+}

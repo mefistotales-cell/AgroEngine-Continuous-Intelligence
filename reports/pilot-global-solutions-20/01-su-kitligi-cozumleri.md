@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Kurak ve yarı kurak bölgelerde sulama suyu, tarımın en büyük su tüketimi kalemidir ve kuraklık dönemlerinde tahsis kısılıyor. Sorun yalnız miktar değil: karık/salma sulamada suyun önemli kısmı bitkiye ulaşmadan kayboluyor, yeraltı suyu düşüyor ve tuzlanma artıyor.
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+Bitki su tüketimi (ETc) iklimle belirlenir. Kayıplar ise yöntemden (yüzey akışı, derine sızma, buharlaşma) ve zamanlamadan (gereksiz sulama) kaynaklanır. Birçok ürün belirli gelişme dönemlerinde su açığına dayanıklıdır; kontrollü su açığı (RDI) bu fizyolojiye dayanır.
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ State Council of the People's Republic of China 211, Ministry of Agriculture and
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Damla ve toprakaltı damla sulama, kontrollü ve sürekli kısıntılı sulama (RDI, SDI), kısmi kök bölgesi kurutma, toprak nemi sensörüyle (tansiyometre, kPa eşiği) zamanlama, AquaCrop gibi modellerle planlama ve IoT izleme. Bu taramada ülke dağılımında Çin, ABD, Hindistan, İtalya ve İspanya öne çıkıyor; Türkiye 362 yayınla 7. sırada (OpenAlex, yayın sayısı).
 
 İlgili yayınların çalışma türü: saha denemesi 36, belirsiz 19, sera/saksı 2, derleme 2, anket/gözlem 1.
 
@@ -69,6 +69,8 @@ _Sentez yazılmadı._
 - “2) Soybean yield did not increase with irrigation in the three years including 2010.” — https://doi.org/10.24514/00001565
 - “There was no significant effect on the alfalfa ETa between CI and AI under 10 and 20 mm IVs in 2018.” — https://doi.org/10.3389/fpls.2026.1909849
 
+Kısıntılı sulama her zaman su verimliliğini artırmıyor. Tüketilen su (ET) bazında yaklaşık %20'den fazla kısıntıda su verimliliği düşüyor (10.13031/irrig.20152143372). Birçok denemede %80–90 ETc ile tam sulama arasında verim farkı anlamlı çıkmadı (10.1002/ird.2539, 10.4172/2168-9768.1000172). İspanya kirazında kontrollü ve sürekli kısıntı ilk yıl %41 ve %23 su tasarrufu sağladı (DOI yok; başlık: Respuesta del cerezo var Prime Giant al riego deficitario). Bu, suyun tasarruf edilebildiğini ama kazancın ürüne ve döneme bağlı olduğunu gösteriyor.
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - The effects of different water deficit levels on yield and water use productivity of sesame irrigated by subsurface drip irrigation (2025) https://doi.org/10.1007/s00271-025-01033-w
@@ -81,15 +83,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+Konya Kapalı Havzası (yeraltı suyu düşüşü; buğday, şeker pancarı, mısır), GAP Harran Ovası (pamuk, tuzlanma riski), Ege ve Akdeniz (zeytin, bağ, narenciye: RDI için uygun çok yıllık bitkiler), Trakya (ayçiçeği). Bu öneri iklim ve ürün desenine dayanır; bölgesel saha denemesi gerekir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye'de zeytin, bağ ve narenciyede çok yıllı RDI denemeleri ve meyve kalitesine etkisi.
+- Konya Havzası'nda toprak nemi sensörü eşiğine dayalı zamanlamanın, çiftçi uygulamasıyla aynı parsellerde karşılaştırılması.
+- Kısıntının tuzlanma (kök bölgesinde tuz birikimi) üzerindeki uzun dönem etkisi.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- Ürün ve gelişme dönemine göre su açığı toleransı bilgisini yapılandırılmış tablo olarak tutmak.
+- Meteoroloji verisinden ETc hesaplayıp sulama zamanı önerisi üreten modül (karar destek; yayın değil).
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

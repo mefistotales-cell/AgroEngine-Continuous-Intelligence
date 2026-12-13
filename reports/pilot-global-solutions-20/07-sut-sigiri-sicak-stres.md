@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Sıcak stres süt verimini, döl verimini ve hayvan refahını düşürüyor. Türkiye'nin güney ve güneydoğusunda yaz aylarında sıcaklık-nem indeksi eşikleri aşılıyor (Hatay, Diyarbakır, Şanlıurfa, Siirt çalışmaları: 10.37908/mkutbd.1004986, 10.47027/duvetfd.903780, 10.31196/huvfd.828885, 10.19159/tutad.338044).
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+İnek metabolik ısı üretir; THI yükseldiğinde ısı atamaz, yem tüketimi düşer, solunum ve vücut sıcaklığı yükselir. Sıcak stres rektal sıcaklığı artırdı (10.3168/jds.2009-2343).
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ University of Florida 40, Indian Council of Agricultural Research 37, University
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Islatma + fan (soaking), tünel havalandırma, otomatik serinletme sistemleri, rumen bolusu ve boyun tasmasıyla vücut sıcaklığı ve geviş izleme. Çin'de 1208 inekte otomatik serinletme mekanizması çalışıldı (10.3390/ani14172586); 8 serinletme seansında solunum sayısı ve yeme süresi 5 seansa göre düşük (10.3390/su151511665). Bir etki değerlendirmesinde laktasyon başına yaklaşık 0,31 ton süt kaybı önlendi (95% GA 0,15–0,48; 10.1371/journal.pone.0350503, model/gözlem). Sıcak iklimde tünel havalandırmanın rektal sıcaklığa etkisi Türkiye adresli çalışmada ölçüldü (10.1007/s11250-020-02309-3).
 
 İlgili yayınların çalışma türü: belirsiz 37, derleme 11, saha denemesi 5, meta-analiz 2, model/benzetim 2, anket/gözlem 2, sera/saksı 1.
 
@@ -56,6 +56,8 @@ _Sentez yazılmadı._
 - “Changes in ∆THI, ∆Tdb, and ∆RH over a two-day period had no significant effects on ∆MF or ∆MY.” — https://doi.org/10.3390/ani16193106
 - “Below these thresholds, MY was not significantly correlated with either THI or Tdb (p > 0.05); however, beyond the thresholds, MY declined significantly (p < 0.001; Table 3).” — https://doi.org/10.3390/ani16193106
 
+Ek serinletme seansları vücut iç sıcaklığını anlamlı değiştirmedi (10.3390/su151511665): solunum ve davranış düzelse de iç sıcaklık her zaman düşmüyor. Sıcak stresin süt bileşimine ve somatik hücreye etkisi bir çalışmada bulunmadı (10.3168/jds.2024-25498).
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - Doğu Anadolu Bölgesindeki Sığırcılık İşletmelerinde Hayvan Sağlığı ve Refahı Uygulamaları: Erzurum İli Aşkale İlçesi Örneği (2024) https://doi.org/10.24925/turjaf.v12i7.1120-1128.6398
@@ -68,15 +70,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+Şanlıurfa, Diyarbakır, Hatay, Adana, Aydın (yüksek THI). Islatma+fan ve tünel havalandırma ilk adaylar; öneridir, işletme ölçeğinde ölçüm gerekir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye işletmelerinde ıslatma+fan ve tünel havalandırmanın süt verimi ve döl verimine etkisi (yaz boyu, kontrollü).
+- Yerli ırk melezleri ile Holstein'ın sıcak stres yanıtı.
+- Sensör verisiyle (geviş, aktivite, vücut sıcaklığı) sıcak stres uyarısı.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- İl bazında günlük THI hesaplayıp süt sığırı uyarısı üretme.
+- Hayvan sensör verisi için içe aktarma şeması (geviş, aktivite, sıcaklık).
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

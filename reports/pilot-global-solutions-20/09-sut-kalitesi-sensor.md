@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Klinik ve subklinik mastitis süt kalitesini düşürür, antibiyotik kullanımını artırır. Robotik sağım yaygınlaştıkça her sağımda süt kalitesini otomatik ölçen sensörler önem kazanıyor.
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+Meme enfeksiyonu somatik hücre sayısını (SCC) ve elektriksel iletkenliği artırır, laktoz düşer. Yüksek verimli inekler daha duyarlı: mastitisli ineklerin pik süt verimi sağlıklılardan yüksek (p<0,005; 10.3390/ani14030427).
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ Lithuanian University of Health Sciences 19, University of Veterinary Medicine V
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Çevrimiçi elektriksel iletkenlik, renk, SCC ve spektroskopi sensörleri; otomatik sağım robotlarında sensör füzyonu. Bulanık mantıkla sensör birleştirme klinik mastitis tespitinde başarı oranını iki-üç kat artırdı (aralık %21,9–32,0; 10.3920/9789086866632_039). Tüm robot üreticilerinin sensör işaretleri, DHIA SCC sınıflamasıyla ilişkili bulundu (10.3390/ani12162131, Almanya).
 
 İlgili yayınların çalışma türü: belirsiz 25, saha denemesi 13, sistematik derleme 1, laboratuvar 1, derleme 1.
 
@@ -54,6 +54,8 @@ _Sentez yazılmadı._
 - “They analyzed both non-transformed and Z-standardized datasets and found no significant differences between the two datasets.” — https://doi.org/10.3390/ani14030427
 - “Analyses of variance indicated mostly non-significant effects (p > 0.05) for the time-lagged period THI22–28 on all AMS response traits.” — https://doi.org/10.3390/ani16172671
 
+Sensör tek başına düşük başarı veriyor (füzyonla bile %21,9–32,0 başarı oranı). Kuru döneme girişte enfekte ve sağlıklı loblar arasında SCC farkı anlamlı çıkmadı (10.1501/vetfak_0000002626): SCC tek başına güvenilir ayırıcı değil. Üretici iddiaları bağımsız doğrulamadan ayrı tutulmalı.
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - Dijital (Hassas) Teknolojiler ve Süt Sığırcılığında Kullanımı (2026) https://doi.org/10.32707/ercivet.1809972
@@ -64,15 +66,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+Robotik ve büyük ölçekli işletmelerin yoğun olduğu İzmir, Balıkesir, Konya, Bursa. Türkiye'de robotik sağımın SCC'ye etkisi çalışılmış (10.33188/vetheder.1225545); öneridir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye işletmelerinde sensör uyarılarının klinik muayene ve bakteriyolojiyle doğrulanması (duyarlılık/özgüllük).
+- Küçük işletmeler için düşük maliyetli iletkenlik sensörü prototipi.
+- Mastitis uyarısının antibiyotik kullanımına etkisi.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- Sensör doğrulama çalışmalarında duyarlılık, özgüllük ve yanlış alarm oranını yapılandırılmış alan olarak çıkarma.
+- Üretici firma beyanı ile bağımsız çalışmayı ayıran kaynak etiketi.
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

@@ -35,6 +35,14 @@
   [
    "zh",
    "草原 恢复 放牧管理"
+  ],
+  [
+   "en (ikinci tur)",
+   "rangeland rehabilitation reseeding semi-arid"
+  ],
+  [
+   "en (ikinci tur)",
+   "rotational grazing vegetation cover recovery field"
   ]
  ],
  "denemeler": [
@@ -270,10 +278,100 @@
    "sayi": 15,
    "yeni": 15,
    "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "rangeland rehabilitation reseeding semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "rangeland rehabilitation reseeding semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "rangeland rehabilitation reseeding semi-arid",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "rangeland rehabilitation reseeding semi-arid",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "rangeland rehabilitation reseeding semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "yeni": 8,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "rotational grazing vegetation cover recovery field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "rotational grazing vegetation cover recovery field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "rotational grazing vegetation cover recovery field",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "rotational grazing vegetation cover recovery field",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "rotational grazing vegetation cover recovery field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
   }
  ],
- "ham_sonuc": 199,
- "tekil_aday": 114,
+ "ham_sonuc": 283,
+ "tekil_aday": 164,
  "adaylar": [
   {
    "anahtar": "doi:10.1002/advs.202522212",
@@ -392,6 +490,59 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.2458/azu_jrm_v59i3_jacobo",
+   "doi": "10.2458/azu_jrm_v59i3_jacobo",
+   "baslik": "Rotational Grazing Effects on Rangeland Vegetation at a Farm Scale",
+   "yil": 2006,
+   "dil": null,
+   "dergi": "Rangeland Ecology &amp; Management",
+   "url": "https://doi.org/10.2458/azu_jrm_v59i3_jacobo",
+   "acik_erisim": null,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We evaluated the adequacy of rotational grazing to improve rangeland condition in the Flooding Pampa region, eastern Argentina, comparing the floristic composition dynamic of the 2 main plant communities under rotational and continuous grazing over a study period of 4 years (1993-1996).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "As the stocking rate was approximately 60% higher than the average stocking rate of the Flooding Pampa region, we believe that productivity and sustainability may be compatible by replacing continuous with rotational grazing.",
+     "sinif": "bulgu",
+     "birimler": [
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Under rotational grazing, litter cover was higher in both communities while the amount of bare soil showed a significant reduction in lowlands and a tendency to be lower in midslope.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Plant species diversity did not change in response to grazing."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "4 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.2989/10220119.2026.2659324",
    "doi": "10.2989/10220119.2026.2659324",
    "baslik": "Farmer-reported restoration practices and vegetation recovery in degraded Karoo rangelands, South Africa",
@@ -468,6 +619,147 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1007/s11258-026-01622-5",
+   "doi": "10.1007/s11258-026-01622-5",
+   "baslik": "The savanna vegetation under cattle grazing in Central Brazil",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Ecology",
+   "url": "https://doi.org/10.1007/s11258-026-01622-5",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Species richness decreased from 133 species in ungrazed to 100 species in ungrazed for 2.5 years and 96 species in grazed site.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Fuel load was 61% lower in the grazed site compared to the ungrazed site.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "61%"
+     ]
+    },
+    {
+     "cumle": "These findings suggest that Cerrado savannas have the potential to be used as intermittent pastures on private farms, as they did not severely impact vegetation structure and diversity, and reduced fuel loads in fire-excluded savanna fragments.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "5 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15121879",
+   "doi": "10.3390/plants15121879",
+   "baslik": "A 15-Day Grazing-15-Day Rest Regime Promotes Plant Diversity and Leaf-Trait Responses in an Alpine Shrub Meadow of the Qilian Mountains, Northeastern Qinghai-Tibet Plateau.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15121879",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Specific leaf area, specific leaf weight, and leaf length-width ratio showed higher variability and calculated plasticity than leaf thickness and leaf dry matter content, suggesting that resource-acquisition and morphological traits were more responsive to grazing than conservative structural trait…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The coefficient of variation of leaf traits was positively associated with the plasticity index, although this association should be interpreted cautiously because both indices were calculated from the same underlying trait dataset.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Grazing generally reduced the leaf length, leaf width, and leaf area, whereas T2 showed relatively stronger leaf recovery among grazing treatments.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0362455",
+   "doi": "10.1371/journal.pone.0362455",
+   "baslik": "Spatial patterns of plant life-forms along elevation and aridity gradients in temperate deserts of northern Xinjiang, China.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0362455",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This observed elevational unimodal pattern is consistent with the expectation of the mid-domain effect, yet such hump-shaped distributions can also arise from climatic, edaphic or topographic filtering and cannot serve as definitive direct empirical evidence for geometric mid-domain constraints. (2…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "3 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.25260/ea.23.33.2.0.1949",
    "doi": "10.25260/ea.23.33.2.0.1949",
    "baslik": "Restauración de pastizales en canteras de conchilla en los talares del este de Buenos Aires: Un estudio de caso",
@@ -502,6 +794,224 @@
     ],
     "sure": [
      "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4081/ija.2023.2185",
+   "doi": "10.4081/ija.2023.2185",
+   "baslik": "Assessing the effect of rotational grazing adoption in Iberian silvopastoral systems with Normalized Difference Vegetation Index time series",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Italian Journal of Agronomy",
+   "url": "https://doi.org/10.4081/ija.2023.2185",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results suggested that in a relatively short period (4-5 years), the AMP grazing system can represent a strategy to improve forage availability and exploitation by grazing animals under low stocking rates in extensively managed Mediterranean silvopastoral systems.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The AMP adoption resulted in higher estimated values of NDVI at the beginning (under grassland land cover), the end, and the peak of the growing season, while no differences were observed in parameters estimating the length of the growing season.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The spatial variability of NDVI was always lower under AMP than in continuously grazed areas, except in the early stages of the growing season under grassland land cover.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "IT"
+    ],
+    "sure": [
+     "5 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fenvs.2022.844151",
+   "doi": "10.3389/fenvs.2022.844151",
+   "baslik": "Effect of Grazing Exclusion and Rotational Grazing on Soil Aggregate Stability in Typical Grasslands in Inner Mongolia, China",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Environmental Science",
+   "url": "https://doi.org/10.3389/fenvs.2022.844151",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results showed that the stable aggregates fraction were significantly increased under grazing exclusion for both fine (0.25–1 mm) and coarse (1–2 mm) size fractions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 mm",
+      "2 mm"
+     ]
+    },
+    {
+     "cumle": "We suggest that rotational grazing rather than long-term grazing exclusion is a better way for soil aggregate stability and soil health, and current grazing prohibition policies may need to be adjusted.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "At the rotational grazing site, stability of fine aggregates was significantly enhanced under grazing compared with no grazing, while there was little influence on stability of coarse aggregates.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "NO"
+    ],
+    "sure": [
+     "21 years",
+     "34 years",
+     "5 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2989/10220119.2020.1838608",
+   "doi": "10.2989/10220119.2020.1838608",
+   "baslik": "Assessment of soil surface scarification and reseeding with sulla (Hedysarum coronarium L.) of degraded Mediterranean semi-arid rangelands",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "African Journal of Range and Forage Science",
+   "url": "https://doi.org/10.2989/10220119.2020.1838608",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sulla contribution in the species composition of reseeded rangelands increased from 1.7% in 2018 to 2% in 2019.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.7%",
+      "2%"
+     ]
+    },
+    {
+     "cumle": "Although soil surface scarification increased the vegetation cover, its effect on biomass production was not significant.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Although soil surface scarification increased the vegetation cover, its effect on biomass production was not significant."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "LB",
+     "TN",
+     "US"
+    ],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/ejss.12952",
+   "doi": "10.1111/ejss.12952",
+   "baslik": "Effect of grazing exclusion and rotational grazing on labile soil organic carbon in north China",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "European Journal of Soil Science",
+   "url": "https://doi.org/10.1111/ejss.12952",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results show that grazing exclusion significantly enhances labile SOC stocks and potential N min rate compared to ambient grazing (e.g., POC stock at long‐ and medium‐term exclusion and ambient grazing are 5.71 ± 0.94 Mg C ha −1, 3.25 ± 0.30 Mg C ha −1 and 2.12 ± 0.38 Mg C ha −1, respectively).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Five years of rotational grazing significantly enhances HWEC, but not POC and potential N min rate, when comparing the highest grazing intensity (1.88 sheep ha −1 yr −1) with grazing exclusion during the same period.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Controlled grazing is recommended for restoring grassland and enhancing SOC stocks.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Five years of high‐intensity rotational grazing increased HWEC with no significant effects on POC."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "NO"
+    ],
+    "sure": [
+     "21 years",
+     "34 years",
+     "Five years"
     ]
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -546,6 +1056,74 @@
    "kaynak_turu": "DOI'siz kayıt"
   },
   {
+   "anahtar": "doi:10.1071/rj15023",
+   "doi": "10.1071/rj15023",
+   "baslik": "Competition indices of three perennial grasses used to rehabilitate degraded semi-arid rangelands in Kenya",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "The Rangeland Journal",
+   "url": "https://doi.org/10.1071/rj15023",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1134/s2079096114040076",
+   "doi": "10.1134/s2079096114040076",
+   "baslik": "Natural vegetation cover dynamic under grazing-rotation managements in desert rangelands of Tunisia",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Arid Ecosystems",
+   "url": "https://doi.org/10.1134/s2079096114040076",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TN"
+    ],
+    "sure": [
+     "3 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.24514/00001219",
    "doi": "10.24514/00001219",
    "baslik": "東北地域における耕作放棄地の草地化とミニ放牧技術の開発",
@@ -575,6 +1153,81 @@
      "birimler": []
     }
    ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/j.1365-2494.2007.00579.x",
+   "doi": "10.1111/j.1365-2494.2007.00579.x",
+   "baslik": "Effects of livestock breed and grazing intensity on grazing systems: 3. Effects on diversity of vegetation",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Grass and Forage Science",
+   "url": "https://doi.org/10.1111/j.1365-2494.2007.00579.x",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In less diverse, more productive swards, structural heterogeneity decreased where large patches were initially found on the UK site, and increased where smaller patches were initially found on the D site.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "FR",
+     "GB",
+     "IT"
+    ],
+    "sure": [
+     "3 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16152384",
+   "doi": "10.3390/ani16152384",
+   "baslik": "The Necessity and Feasibility of Implementing Regenerative Practices in Pasture-Based Beef Cattle Farming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16152384",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
    "basarisiz": [],
    "kosul": {
     "ulkeler": [],
@@ -720,6 +1373,43 @@
      "50 years",
      "80 years"
     ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/vms3.71003",
+   "doi": "10.1002/vms3.71003",
+   "baslik": "Fasciola Metacercaria Contamination in Wetland Pastures and Its Association With Forage Characteristics Across Agro-Ecological Zones: Case of Gamo Zone, Southern Ethiopia.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary medicine and science",
+   "url": "https://doi.org/10.1002/vms3.71003",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Integrated control strategies combining targeted grazing management and strategic anthelmintic treatment are recommended to reduce infection risk while maintaining feed availability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
@@ -942,6 +1632,53 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.3390/agriculture15010027",
+   "doi": "10.3390/agriculture15010027",
+   "baslik": "A New Grazing–Vegetation Tradeoff and Coordination Indicator: The Grazing Intensity and Vegetation Cover Harmonization Index (GVCI)",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture15010027",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The overall GVCI of the QTP was in the “Harmonization” state, with the proportion of areas in the “Harmonization” state fluctuating upwards. (2) The level of economic development intuitively affects the harmonization between grazing and the VE.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "PLCs with higher GDP levels exhibited a strong positive correlation between the GVCI and regional GDP. (3) The simulation results indicate that an increasing number of PLCs on the QTP will shift toward a “Harmonization” state.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Gross Domestic Product (GDP) is one of the important indicators of economic development level.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.4314/ijbcs.v14i3.23",
    "doi": "10.4314/ijbcs.v14i3.23",
    "baslik": "Ressources fourragères, affourragement et pâturage dans le Sud et à l’Est du Sénégal",
@@ -1015,6 +1752,45 @@
     "sure": [
      "100 years"
     ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15406/mojes.2019.04.00147",
+   "doi": "10.15406/mojes.2019.04.00147",
+   "baslik": "Rehabilitating benefits and its sustainability of a degraded semi-arid Rangeland in Yabello Southern Ethiopia",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "MOJ Ecology & Environmental Sciences",
+   "url": "https://doi.org/10.15406/mojes.2019.04.00147",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "From this we recommend that there is a need to enhance market linkages for restored rangeland products that would then drive the adoption of rangeland restoration initiatives and those helps for sustainable utilization of the rehabilitated.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
@@ -1105,6 +1881,37 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1071/rj16046",
+   "doi": "10.1071/rj16046",
+   "baslik": "Lygeum spartum L.: a review of a candidate for West Mediterranean arid rangeland rehabilitation",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "The Rangeland Journal",
+   "url": "https://doi.org/10.1071/rj16046",
+   "acik_erisim": null,
+   "lisans": "https://doi.org/10.1071/journalslicense",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.5846/stxb201406051160",
    "doi": "10.5846/stxb201406051160",
    "baslik": "Herders'desirable stocking rate and the ways to realize ecological grass-animal balance management in the rangeland regions of northern China",
@@ -1136,6 +1943,123 @@
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/j.1365-2494.2010.00780.x",
+   "doi": "10.1111/j.1365-2494.2010.00780.x",
+   "baslik": "An international terminology for grazing lands and grazing animals",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Grass and Forage Science",
+   "url": "https://doi.org/10.1111/j.1365-2494.2010.00780.x",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "At the XVII International Grassland Congress (IGC), held jointly in New Zealand and Australia in 1993, a resolution was passed at the final business meeting as follows: ‘It is recommended that the International Grassland Congress endorse the continuing development of uniformity of terminology for g…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Because of international variations in a few terms, we have included a list of the various international interpretations in an Appendix but have recommended the use of a specific term and definition.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "We have listed these in an Appendix and provided an explanation for our recommendation that they are not used.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1071/rj09022",
+   "doi": "10.1071/rj09022",
+   "baslik": "Rangeland condition in relation to environmental variables, grazing intensity and livestock owners' perceptions in semi-arid rangeland in western Iran",
+   "yil": 2010,
+   "dil": null,
+   "dergi": "The Rangeland Journal",
+   "url": "https://doi.org/10.1071/rj09022",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A questionnaire was used to obtain information about management practices, the perception of livestock owners on range condition and suggested solutions to problems in the different grazing areas.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:the challenges of rehabilitating denuded patches of a semi arid environment in kenya",
+   "doi": null,
+   "baslik": "The challenges of rehabilitating denuded patches of a semi-arid environment in Kenya",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "African Journal of Environmental Science and Technology",
+   "url": "https://www.researchgate.net/profile/Kevin_Mganga/publication/236646433_The_challenges_of_rehabilitating_denuded_patches_of_a_semi-arid_environment_in_Kenya/links/00b49518a3816eb493000000.pdf?origin=publication_detail",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Reseeded trial plots also failed to establish due to the low amounts of rainfall received."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
   },
   {
    "anahtar": "doi:10.20870/productions-animales.2009.22.3.3341",
@@ -1215,6 +2139,39 @@
    "basarisiz": [],
    "kosul": {
     "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ecolmodel.2005.07.003",
+   "doi": "10.1016/j.ecolmodel.2005.07.003",
+   "baslik": "Examining post-wildfire reseeding on arid rangeland: A multivariate tobit modelling approach",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Ecological Modelling",
+   "url": "https://doi.org/10.1016/j.ecolmodel.2005.07.003",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -1313,6 +2270,65 @@
    ],
    "kosul": {
     "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12911/22998993/152313",
+   "doi": "10.12911/22998993/152313",
+   "baslik": "Changes in the Quality of Vegetation Cover and Soil of Pastures in Semi-Deserts of West Kazakhstan, Depending on the Grazing Methods",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Ecological Engineering",
+   "url": "https://doi.org/10.12911/22998993/152313",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Intensive grazing also reduced the quality of the soil, where a low content (0.83 percent) and reserves of humus (34,19 t/ha) and phosphorus (0.65 mg/100 g-1) were found, and the soil compacted to 1.38 g/cm3, its structure decreased to 53,15%, the soil degraded to the 3rd degree and became moderate…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "34,19 t/ha",
+      "53,15%"
+     ]
+    },
+    {
+     "cumle": "In the rotational grazing variant, the yield difference compared to the control variant amounted to 0.41 t/ha, and the yield of feed units (0.07 t/ha), digestible protein (0.011 t/ha), and exchange energy (1.08 GJ/ha) had increased.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.011 t/ha",
+      "0.07 t/ha",
+      "0.41 t/ha"
+     ]
+    },
+    {
+     "cumle": "A higher content of available phosphorus (0.95 mg/100g of soil), agronomically valuable structural aggregates (67.55%), a looser density (1.24 g/cm3), and weak salinity were found in the soil cover of rotational grazing pastures.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "67.55%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KZ",
+     "RU"
+    ],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -1665,6 +2681,218 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.21203/rs.3.rs-11073962/v1",
+   "doi": "10.21203/rs.3.rs-11073962/v1",
+   "baslik": "Trade-offs between vegetation recovery and soil fertility under semi-arid rangeland rehabilitation: insights from Central Tunisia",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-11073962/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings suggest that although rehabilitation techniques promote vegetation recovery, they may also result in a decline in soil fertility.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Scarification significantly enhanced plant density and diversity, particularly of perennial species, indicating a trajectory toward ecosystem recovery.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.bbrep.2026.102496",
+   "doi": "10.1016/j.bbrep.2026.102496",
+   "baslik": "Investigating the effect of rhubarb (&lt;i&gt;Rheum ribes&lt;/i&gt; L.) root and leaf extracts on seed germination timing and early growth parameters: An approach to plant allelopathy.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Biochemistry and biophysics reports",
+   "url": "https://doi.org/10.1016/j.bbrep.2026.102496",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "barbata exhibited delayed germination and reduced root and shoot growth under concentrated root extracts, indicating high sensitivity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32854/wmtr3044",
+   "doi": "10.32854/wmtr3044",
+   "baslik": "Impact of 22-Year Rotational Grazing on the Soil Cover of a Grassland in Northern-Central Mexico",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agro Productividad",
+   "url": "https://doi.org/10.32854/wmtr3044",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results: Rotational grazing increased the plant base, leaf litter cover, and soil cover, while it reduced bare soil and mature crust.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Findings/Conclusions: Rotational grazing was fundamental to improve soil cover in the grassland.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The increase of the plant base of perennial plants was associated with a precipitation increase.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "22-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16203288",
+   "doi": "10.3390/ani16203288",
+   "baslik": "Permanent and Regenerative Grazing Systems Are Associated with Distinct Fecal Bacterial and Fungal Microbiota Patterns in Donkeys Under Extensive Pasture Conditions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16203288",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Donkeys under regenerative grazing showed higher average daily gain than those under permanent grazing (378.0 ± 57.8 vs.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s13021-026-00422-8",
+   "doi": "10.1186/s13021-026-00422-8",
+   "baslik": "Spatiotemporal dynamics and associations of soil organic carbon and total nitrogen in the Qilian Mountain Grasslands.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Carbon balance and management",
+   "url": "https://doi.org/10.1186/s13021-026-00422-8",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is recommended to plant deep-rooted grass species, limit heavy machinery, and maintain long-term ecological protection to prevent declines after initial gains from interventions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In the northern and southeastern areas, grazing exclusion or low-intensity grazing is recommended to promote organic matter accumulation.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The results revealed that SOCD and STND were higher in the northern and east-central grasslands and lower in the southwestern regions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.38001/ijlsb.1689676",
    "doi": "10.38001/ijlsb.1689676",
    "baslik": "Odunsu Bitkilerin İstilasına Maruz Kalan Bir Meranın Islahı İçin Öneriler: Hacıosmanoğlu Köyü Merası Örneği, Bartın",
@@ -1770,6 +2998,121 @@
     "ulkeler": [
      "MX"
     ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-7194961/v1",
+   "doi": "10.21203/rs.3.rs-7194961/v1",
+   "baslik": "Effects of Grazing Intensity on Soil Properties of Rangeland in Semi-arid Rangeland of Borana Zone, Southern Ethiopia",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-7194961/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "The soil pH value was significantly different (P &gt; 0.05) among study sites, but there was no significant difference between rangeland types and soil depths."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30955/gnj.07257",
+   "doi": "10.30955/gnj.07257",
+   "baslik": "Effects of changes in non-photosynthetic vegetation cover and grazing amount on rainfall erosion in grasslands on the Qinghai-Tibet Plateau",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Global NEST Journal",
+   "url": "https://doi.org/10.30955/gnj.07257",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that: (1) the erosive power of rainfall on the Qinghai-Tibet Plateau has experienced ‘N’-shaped fluctuations, and its spatial distribution shows an increasing trend from northwest to southeast. (2) Non-photosynthetic vegetation cover was positively correlated with rainfall erosiv…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The positive and negative correlation zones of grassland carrying capacity were staggered. (3) Non-photosynthetic vegetation cover and grassland livestock carrying capacity together affected 17.66% of the image area with increased rainfall erosivity.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17.66%"
+     ]
+    },
+    {
+     "cumle": "In contrast, only 3.07% of the image area experienced reduced rainfall erosivity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.07%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5289214",
+   "doi": "10.2139/ssrn.5289214",
+   "baslik": "Vegetation-Soil-Microbial Relationships in Native Grasslands Under Rotational Grazing",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "SSRN Electronic Journal",
+   "url": "https://doi.org/10.2139/ssrn.5289214",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -2067,6 +3410,72 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.52202/071171-0187",
+   "doi": "10.52202/071171-0187",
+   "baslik": "The Influence of High Density Grazing and Conventional, Rotational Grazing on Soil and Vegetation Parameters in the Semi-Arid and Mesic Grasslands of South Africa",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "XXV International Grassland Congress (IGC 2023)",
+   "url": "https://doi.org/10.52202/071171-0187",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.52202/071171-0280",
+   "doi": "10.52202/071171-0280",
+   "baslik": "Bale Grazing: Feeding Hay on Pasture Using Rotational Grazing Techniques",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "XXV International Grassland Congress (IGC 2023)",
+   "url": "https://doi.org/10.52202/071171-0280",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.5846/stxb202110072757",
    "doi": "10.5846/stxb202110072757",
    "baslik": "Response of keystone species changes in alpine grassland plant communities to different herbivore assemblage grazing",
@@ -2229,6 +3638,97 @@
     "sure": []
    },
    "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rala.2022.02.003",
+   "doi": "10.1016/j.rala.2022.02.003",
+   "baslik": "Seed mix performance and cheatgrass suppression on arid rangelands",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Rangelands",
+   "url": "https://doi.org/10.1016/j.rala.2022.02.003",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The use of the pre-emergent herbicide, Imazapic, decreased cheatgrass densities >95% during the fallow year and before sowing seed the following fall during this study, which significantly reduced the cheatgrass competition for seedlings of seeded species.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "95%"
+     ]
+    },
+    {
+     "cumle": "Seed mix performances were significantly higher in herbicide-treated plots than control plots for both sites for both years.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Cheatgrass densities were significantly higher in the control plots at both sites for both years compared with herbicide/seed mix-treated plots.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.applanim.2022.105799",
+   "doi": "10.1016/j.applanim.2022.105799",
+   "baslik": "A preliminary investigation of the effect of solar panels and rotation frequency on the grazing behavior of sheep (Ovis aries) grazing dormant pasture",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Applied Animal Behaviour Science",
+   "url": "https://doi.org/10.1016/j.applanim.2022.105799",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Both forage digestibility and protein content were higher in the S than in the NR paddocks.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
    "anahtar": "doi:10.19159/tutad.875860",
@@ -2479,6 +3979,92 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1007/s44177-021-00007-9",
+   "doi": "10.1007/s44177-021-00007-9",
+   "baslik": "Combining Rainwater Harvesting and Grass Reseeding to Revegetate Denuded African Semi-arid Landscapes",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Anthropocene Science",
+   "url": "https://doi.org/10.1007/s44177-021-00007-9",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These results suggest that Eragrostis superba is more sensitive to drought stress than Enteropogon macrostachyus that is adapted to a wide range of soil moisture conditions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Thus, combining rainwater harvesting and reseeding techniques can produce measurable improvements in pastoral livelihoods and should be incorporated in dryland development policies in the region.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Soil moisture content gradually decreased after the rainy season, but was higher closer to the trench.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FI",
+     "KE",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/2688-8319.12078",
+   "doi": "10.1002/2688-8319.12078",
+   "baslik": "Morphoecological characteristics of grasses used to restore degraded semi‐arid African rangelands",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Ecological Solutions and Evidence",
+   "url": "https://doi.org/10.1002/2688-8319.12078",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FI",
+     "KE",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.21071/az.v69i267.5357",
    "doi": "10.21071/az.v69i267.5357",
    "baslik": "Efecto del pastoreo de llamas y vacunos en la función hidrológica de pastizales altoandinos",
@@ -2585,6 +4171,56 @@
    "kosul": {
     "ulkeler": [
      "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy9050219",
+   "doi": "10.3390/agronomy9050219",
+   "baslik": "Climate Effects on Tallgrass Prairie Responses to Continuous and Rotational Grazing",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "http://dx.doi.org/10.3390/agronomy9050219",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The enhanced vegetation index (EVI) and gross primary productivity (GPP) were compared between grazing systems (C vs.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The average EVI in rep a was usually higher than that in rep b which could be explained by different land characteristics (e.g., soil types) associated with different landscape positions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Similar to EVI, GPP was usually higher in rep a than rep b.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
     ],
     "sure": []
    },
@@ -2698,10 +4334,552 @@
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/avsc.12389",
+   "doi": "10.1111/avsc.12389",
+   "baslik": "A 5‐year rotational grazing changes the botanical composition of sub‐alpine and alpine grasslands",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Applied Vegetation Science",
+   "url": "https://doi.org/10.1111/avsc.12389",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusions The implementation of RGS with stocking rate adjustments proved to be an effective and a sustainable management tool to enhance botanical composition and plant diversity of sub‐alpine and alpine grasslands over a 5‐year span.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The meso‐eutrophic species number and cover significantly increased within thermic, mesotrophic and pre‐forest groups, suggesting greater use of such areas by livestock under RGS than under continuous grazing.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Results Considering the whole vegetation dataset, species richness, H ′ index and N index significantly increased from 2011 to 2016.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ece3.4508",
+   "doi": "10.1002/ece3.4508",
+   "baslik": "Vegetation type and grazing intensity jointly shape grazing effects on grassland biodiversity",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Ecology and Evolution",
+   "url": "https://doi.org/10.1002/ece3.4508",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The detected trend suggests that with increased intensity the overall selectivity of grazing decreased.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "We stress that one-size-fits-all strategies cannot be recommended and actions should be fine-tuned at least at the level of grassland type.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In the Palaearctic steppe zone, overgrazing was identified as one of the key drivers of declining grassland biodiversity, which underlines the necessity of the functional evaluation of increased grazing pressure on grassland vegetation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11258-016-0691-9",
+   "doi": "10.1007/s11258-016-0691-9",
+   "baslik": "Rehabilitation of community-owned, mixed-use rangelands: lessons from the Ewaso ecosystem in Kenya",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Plant Ecology",
+   "url": "https://doi.org/10.1007/s11258-016-0691-9",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:a prospective method for overcoming challenges of rehabilitating degraded semi arid rangelands of tanzania a case of gairo district",
+   "doi": null,
+   "baslik": "A prospective method for overcoming challenges of rehabilitating degraded semi-arid rangelands of Tanzania: a case of Gairo district",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": null,
+   "url": "http://hdl.handle.net/123456789/727",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Home pasture nursery (HPN) is a new innovative approach that was developed and tested in the communal semi-arid rangelands of Gairo district that has indicated high potential for enhancing adoption of pasture production technologies under communal semi-arid grazing systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1186/s40064-015-1390-z",
+   "doi": "10.1186/s40064-015-1390-z",
+   "baslik": "Enclosing the commons: reasons for the adoption and adaptation of enclosures in the arid and semi-arid rangelands of Chepareria, Kenya",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "SpringerPlus",
+   "url": "https://doi.org/10.1186/s40064-015-1390-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While rangeland enclosures in Chepareria were mainly established for boundary demarcation, to alleviate pasture scarcity and enable proper management of formerly degraded areas; they have facilitated land restoration and rehabilitation by increasing flexibility in land, fodder and livestock managem…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE",
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0136157",
+   "doi": "10.1371/journal.pone.0136157",
+   "baslik": "Impacts of Rotational Grazing on Soil Carbon in Native Grass-Based Pastures in Southern Australia",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0136157",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Pasture productivity approximated as the normalized difference vegetation index (NDVI) was on average no different between management categories, but when the data from all sites were aggregated as log response ratios (rotational/continuous) a significant positive trend of increasing NDVI under rot…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "We suggest three reasons for the lack of SOC response.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Lastly, the management data suggests that there is a gradation in implementation of rotational grazing and the use of two fixed categories (i.e.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ldr.2315",
+   "doi": "10.1002/ldr.2315",
+   "baslik": "Impact of Community Conservation Management on Herbaceous Layer and Soil Nutrients in a Kenyan Semi‐Arid Savannah",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Land Degradation and Development",
+   "url": "https://doi.org/10.1002/ldr.2315",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We recommend long‐term monitoring of the impact of the community conservation model on the rangeland and timely incorporation of remedial measures such as shifting bomas (cattle corrals) across the grazing zones, aggressive rangeland rehabilitation of severely degraded areas through reseeding and r…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The conservation zones also had higher total organic carbon, organic nitrogen and exchangeable basic cations content, indicating improved soil nutrient status.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The grazing zones exhibited loss of vegetation cover and reduction of forage production, with a decline in rangeland condition, whereas the conservation zones showed recovery and improvement of the rangeland condition.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s40333-014-0065-x",
+   "doi": "10.1007/s40333-014-0065-x",
+   "baslik": "Impact of enclosure management on soil properties and microbial biomass in a restored semi-arid rangeland, Kenya",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Journal of Arid Land",
+   "url": "https://doi.org/10.1007/s40333-014-0065-x",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/sed-6-3197-2014",
+   "doi": "10.5194/sed-6-3197-2014",
+   "baslik": "Livestock redistribute runoff and sediments in semi-arid rangeland areas",
+   "yil": 2014,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.5194/sed-6-3197-2014",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:seedbed preparation influence on morphometric characteristics of perennial grasses of a semi arid rangeland in kenya",
+   "doi": null,
+   "baslik": "Seedbed preparation influence on morphometric characteristics of perennial grasses of a semi-arid rangeland in Kenya",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "African Journal of Plant Science",
+   "url": "https://biblio.ugent.be/publication/2074410/file/2081316.pdf",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Seedling survival, foliage cover, plant height, leaf and tiller numbers, and aboveground biomass were significantly higher in ripped plots than hand-cleared plots.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2111/rem-d-09-00184.1",
+   "doi": "10.2111/rem-d-09-00184.1",
+   "baslik": "Rotational Grazing Systems and Livestock Grazing Behavior in Shrub-Dominated Semi-Arid and Arid Rangelands",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Rangeland Ecology &amp; Management",
+   "url": "https://doi.org/10.2111/rem-d-09-00184.1",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1127/0340-269x/2010/0040-0432",
+   "doi": "10.1127/0340-269x/2010/0040-0432",
+   "baslik": "Semi-arid rangeland vegetation of the Greater Caucasus foothills in Azerbaijan and its driving environmental conditions",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Phytocoenologia",
+   "url": "https://doi.org/10.1127/0340-269x/2010/0040-0432",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2111/06-159r.1",
+   "doi": "10.2111/06-159r.1",
+   "baslik": "Rotational Grazing on Rangelands: Reconciliation of Perception and Experimental Evidence",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Rangeland Ecology & Management",
+   "url": "https://doi.org/10.2111/06-159r.1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jaridenv.2004.09.024",
+   "doi": "10.1016/j.jaridenv.2004.09.024",
+   "baslik": "Restoring degraded patches in a semi-arid rangeland of South Africa",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Journal of Arid Environments",
+   "url": "https://doi.org/10.1016/j.jaridenv.2004.09.024",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   }
  ],
  "dislanan": {
-  "sayi": 26,
+  "sayi": 45,
   "ornek": [
    {
     "baslik": "ESTRATEGIAS PARA LA RECUPERACIÓN Y RESTAURACIÓN DE PASTIZALES ÁRIDOS Y SEMIÁRIDOS",
@@ -3061,8 +5239,17 @@
   "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
   "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
  },
- "sure_sn": 122.4,
+ "sure_sn": 180.6,
  "ram_mb_tepe": 157.2,
  "ts": "2026-12-13T21:18:39Z",
- "publish_enabled": false
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "rangeland rehabilitation reseeding semi-arid",
+   "rotational grazing vegetation cover recovery field"
+  ],
+  "ham": 84,
+  "eklenen": 50,
+  "sure_sn": 58.2
+ }
 }

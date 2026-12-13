@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Kaba yem açığı ve kuraklık, yonca ve silajlık mısıra bağımlılığı riskli hale getiriyor. Kurağa dayanıklı, az su isteyen yem bitkileri Türkiye'de yeterince yaygın değil.
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+Yonca ve mısır yüksek su ister; kuru ve sıcak bölgelerde verim düşer. Sorgum-sudanotu, tritikale, fiğ-tahıl karışımları ve kışlık ara ürünler suyu daha verimli kullanabilir.
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ Kansas State University 23, United States Department of Agriculture 13, Agricult
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Sorgum × sudanotu (BMR), tritikale ve fiğ karışımları, kışlık ara ürün yem bitkileri, brassica yemler. Bezelyede ekim normunun 80 kg/ha'ya çıkması ham proteini artırdı (10.3390/su14063637); BMR sorgum × sudanotu ile beslenme günlük metanı %66 azalttı (10.1093/jas/sky025, ABD); brassica yemler tahıllara göre ENL verimini %27,5–47,3 artırabildi (10.22319/rmcp.v14i1.6225, Meksika).
 
 İlgili yayınların çalışma türü: belirsiz 27, saha denemesi 6, laboratuvar 5, derleme 3.
 
@@ -57,6 +57,8 @@ _Sentez yazılmadı._
 - “The effect of the growing season and its In barley no significant differences were found” — https://doi.org/10.1007/s10705-022-10240-2
 - “NS: not significant. *, ** and ***significant for P < 0.05,” — https://doi.org/10.1007/s10705-022-10240-2
 
+Örtü bitkisi sonrası sorgum silajında ham protein %3–8 düştü (10.1002/agj2.21334): her ara ürün kaliteyi artırmıyor. Mera denemesinde kuru madde tüketimi meralar arasında farklı çıkmadı (10.7717/peerj.17840).
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - Bazı tritikale çeşitlerinde farklı olgunlaşma dönemlerinin silolamada fermantasyon özellikleri ve yem değeri üzerine etkileri (2019) https://doi.org/10.33188/vetheder.499308
@@ -67,15 +69,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+İç Anadolu ve Güneydoğu (kuru koşul: sorgum-sudanotu, tritikale), Trakya ve Marmara (fiğ+tahıl karışımı, kışlık ara ürün), Doğu Anadolu (kısa sezon tahıl-baklagil karışımları). Türkiye'de tritikale silajı, çavdar ve fiğ çalışmaları var (10.33188/vetheder.499308, 10.20479/bursauludagziraat.1140890, 10.18016/ksutarimdoga.vi.1224673). Öneridir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Sorgum-sudanotunun kuru İç Anadolu'da su verimliliği ve silaj kalitesinin mısırla karşılaştırması.
+- Fiğ+tritikale karışımlarının kışlık ara ürün olarak sonraki ürüne etkisi.
+- Ağaç yapraklarının yem değeri (10.37609/akya.4339.c20384) için hayvan denemesi.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- Yem bitkisi × bölge iklimi uygunluk matrisi (sıcaklık, yağış, sezon uzunluğu).
+- Yem besin değerlerini (HP, NDF, ENL) kaynaklı tablo olarak saklama.
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

@@ -69,7 +69,12 @@ def dersleri_uygula(cfg, ders_listesi):
     uygulanan = []
     for d in ders_listesi:
         k = d.get("kural") or {}
-        if k.get("tur") == "dislama":
+        if k.get("tur") == "dislama" and k.get("gorev"):
+            for g in cfg["gorevler"]:
+                if g["no"] == k["gorev"]:
+                    g["dislama"] = sorted(set(g.get("dislama") or []) | set(k["terimler"]))
+            uygulanan.append(d["id"])
+        elif k.get("tur") == "dislama":
             cfg["ortak_dislama"] = sorted(set(cfg["ortak_dislama"]) | set(k["terimler"]))
             uygulanan.append(d["id"])
         elif k.get("tur") == "arka_plan_kalibi":
@@ -293,6 +298,14 @@ def sadelestir(a):
             **a["denetim"]}
 
 
+EPOSTA = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
+
+
+def kisisel_temizle(metin):
+    """Tam metinden gelen yazar e-postası gibi kişisel verileri maskeler (kişisel veri toplanmaz)."""
+    return EPOSTA.sub("[e-posta silindi]", metin)
+
+
 def hiz_siniri(paralel):
     for h in list(mp.ARALIK):
         mp.ARALIK[h] = max(mp.ARALIK[h], 1.0) * paralel
@@ -329,6 +342,13 @@ def ek_tur(g, ortak, ist, hedef, n=15):
     r = json.loads(hedef.read_text(encoding="utf-8"))
     t, anahtar = terim_sozlugu(g)
     t0 = time.monotonic()
+    # D09: dışlama listesi sonradan genişlerse eldeki adaylar da yeniden denetlenir (başlık + saklanan cümleler).
+    dis = desen(g.get("dislama", []) + ortak["ortak_dislama"])
+    for a in r["adaylar"]:
+        metin = kucuk((a.get("baslik") or "") + " " + " ".join(c["cumle"] for c in a.get("cumleler") or []))
+        if dis and a.get("karar") != "dışlandı" and dis.search(metin):
+            a.update(karar="dışlandı", neden="dışlama terimi (yeniden denetim): " + dis.search(metin).group(0).strip())
+            r["dislanan"]["sayi"] += 1
     anahtarlar = {a.get("doi") for a in r["adaylar"] if a.get("doi")} | {re.sub(r"\W+", " ", (a.get("baslik") or "").lower()).strip() for a in r["adaylar"]}
     yeni_ham, eklenen, yeniler = 0, 0, []
     for q in g.get("ek_sorgu") or []:
@@ -362,7 +382,7 @@ def ek_tur(g, ortak, ist, hedef, n=15):
     r["ikinci_tur"] = {"sorgular": g.get("ek_sorgu"), "ham": yeni_ham, "eklenen": eklenen, "sure_sn": round(time.monotonic() - t0, 1)}
     r["sure_sn"] = round(r["sure_sn"] + time.monotonic() - t0, 1)
     r["ram_mb_tepe"] = max(r["ram_mb_tepe"], round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1))
-    hedef.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    hedef.write_text(kisisel_temizle(json.dumps(r, ensure_ascii=False, indent=1)), encoding="utf-8")
     return r
 
 
@@ -400,7 +420,7 @@ def main(argv=None):
             r = tara(g, cfg, ist)
         except Exception as e:  # noqa: BLE001 — görev çökmesi kayda geçer, diğerleri sürer
             r = {"no": g["no"], "ad": g["ad"], "baslik": g["baslik"], "hata": f"{type(e).__name__}: {e}"[:300]}
-        (CIKTI / "ham" / f"{g['no']:02d}-{g['ad']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        (CIKTI / "ham" / f"{g['no']:02d}-{g['ad']}.json").write_text(kisisel_temizle(json.dumps(r, ensure_ascii=False, indent=1)), encoding="utf-8")
         ad = r.get("adaylar") or []
         print(f"{g['no']:02d} {g['baslik']}: ham {r.get('ham_sonuc')} tekil {r.get('tekil_aday')} ilgili "
               f"{sum(x['karar'] == 'ilgili' for x in ad)} dışlanan {(r.get('dislanan') or {}).get('sayi')} bulgu "

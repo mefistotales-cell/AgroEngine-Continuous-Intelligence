@@ -19,18 +19,18 @@
   {
    "no": 2,
    "durum": "kısmi",
-   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
-   "ham": 179,
-   "tekil": 76,
-   "ilgili": 59,
-   "dislanan": 12,
-   "bulgu_ozet": 3,
+   "neden": "saha/meta-analiz düzeyinde bulgu 1 (<3)",
+   "ham": 293,
+   "tekil": 150,
+   "ilgili": 133,
+   "dislanan": 29,
+   "bulgu_ozet": 5,
    "bulgu_tam_metin": 0,
-   "saha_meta_bulgu": 0,
+   "saha_meta_bulgu": 1,
    "tam_metin_denenen": 2,
    "tam_metin_okunan": 2,
-   "sure_sn": 300.0,
-   "ram_mb_tepe": 28.7
+   "sure_sn": 370.4,
+   "ram_mb_tepe": 28.8
   },
   {
    "no": 3,
@@ -50,50 +50,50 @@
   },
   {
    "no": 4,
-   "durum": "kısmi",
-   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
-   "ham": 199,
-   "tekil": 92,
-   "ilgili": 30,
-   "dislanan": 62,
-   "bulgu_ozet": 1,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 304,
+   "tekil": 130,
+   "ilgili": 68,
+   "dislanan": 102,
+   "bulgu_ozet": 6,
    "bulgu_tam_metin": 0,
-   "saha_meta_bulgu": 0,
+   "saha_meta_bulgu": 3,
    "tam_metin_denenen": 4,
    "tam_metin_okunan": 2,
-   "sure_sn": 128.0,
+   "sure_sn": 167.1,
    "ram_mb_tepe": 218.0
   },
   {
    "no": 5,
    "durum": "kısmi",
-   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
-   "ham": 203,
-   "tekil": 76,
-   "ilgili": 45,
-   "dislanan": 30,
-   "bulgu_ozet": 0,
+   "neden": "saha/meta-analiz düzeyinde bulgu 1 (<3)",
+   "ham": 297,
+   "tekil": 128,
+   "ilgili": 92,
+   "dislanan": 47,
+   "bulgu_ozet": 3,
    "bulgu_tam_metin": 0,
-   "saha_meta_bulgu": 0,
+   "saha_meta_bulgu": 1,
    "tam_metin_denenen": 2,
    "tam_metin_okunan": 2,
-   "sure_sn": 165.0,
+   "sure_sn": 229.2,
    "ram_mb_tepe": 29.5
   },
   {
    "no": 6,
    "durum": "kısmi",
-   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
-   "ham": 149,
-   "tekil": 46,
-   "ilgili": 12,
-   "dislanan": 34,
-   "bulgu_ozet": 0,
+   "neden": "saha/meta-analiz düzeyinde bulgu 2 (<3)",
+   "ham": 218,
+   "tekil": 62,
+   "ilgili": 28,
+   "dislanan": 59,
+   "bulgu_ozet": 3,
    "bulgu_tam_metin": 0,
-   "saha_meta_bulgu": 0,
+   "saha_meta_bulgu": 2,
    "tam_metin_denenen": 3,
    "tam_metin_okunan": 2,
-   "sure_sn": 90.2,
+   "sure_sn": 150.6,
    "ram_mb_tepe": 223.8
   },
   {
@@ -111,6 +111,22 @@
    "tam_metin_okunan": 2,
    "sure_sn": 208.3,
    "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 8,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 199,
+   "tekil": 104,
+   "ilgili": 60,
+   "dislanan": 25,
+   "bulgu_ozet": 3,
+   "bulgu_tam_metin": 3,
+   "saha_meta_bulgu": 4,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 133.0,
+   "ram_mb_tepe": 140.3
   },
   {
    "no": 9,
@@ -145,6 +161,22 @@
    "ram_mb_tepe": 218.0
   },
   {
+   "no": 11,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 2 (<3)",
+   "ham": 283,
+   "tekil": 164,
+   "ilgili": 110,
+   "dislanan": 45,
+   "bulgu_ozet": 4,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 2,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 180.6,
+   "ram_mb_tepe": 157.2
+  },
+  {
    "no": 12,
    "durum": "tamamlandı",
    "neden": null,
@@ -159,15 +191,143 @@
    "tam_metin_okunan": 2,
    "sure_sn": 195.1,
    "ram_mb_tepe": 223.8
+  },
+  {
+   "no": 13,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 170,
+   "tekil": 73,
+   "ilgili": 40,
+   "dislanan": 32,
+   "bulgu_ozet": 8,
+   "bulgu_tam_metin": 4,
+   "saha_meta_bulgu": 8,
+   "tam_metin_denenen": 5,
+   "tam_metin_okunan": 2,
+   "sure_sn": 198.2,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 14,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 270,
+   "tekil": 122,
+   "ilgili": 59,
+   "dislanan": 85,
+   "bulgu_ozet": 7,
+   "bulgu_tam_metin": 5,
+   "saha_meta_bulgu": 10,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 287.3,
+   "ram_mb_tepe": 143.4
+  },
+  {
+   "no": 15,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 300,
+   "tekil": 159,
+   "ilgili": 127,
+   "dislanan": 49,
+   "bulgu_ozet": 10,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 5,
+   "tam_metin_okunan": 2,
+   "sure_sn": 239.1,
+   "ram_mb_tepe": 223.8
+  },
+  {
+   "no": 16,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 321,
+   "tekil": 129,
+   "ilgili": 107,
+   "dislanan": 23,
+   "bulgu_ozet": 11,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 259.0,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 17,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 1 (<3)",
+   "ham": 320,
+   "tekil": 172,
+   "ilgili": 151,
+   "dislanan": 31,
+   "bulgu_ozet": 9,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 1,
+   "tam_metin_denenen": 4,
+   "tam_metin_okunan": 2,
+   "sure_sn": 240.1,
+   "ram_mb_tepe": 215.2
+  },
+  {
+   "no": 18,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 289,
+   "tekil": 121,
+   "ilgili": 62,
+   "dislanan": 88,
+   "bulgu_ozet": 0,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 140.6,
+   "ram_mb_tepe": 223.8
+  },
+  {
+   "no": 19,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 304,
+   "tekil": 164,
+   "ilgili": 82,
+   "dislanan": 94,
+   "bulgu_ozet": 2,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 208.8,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 20,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 290,
+   "tekil": 79,
+   "ilgili": 28,
+   "dislanan": 97,
+   "bulgu_ozet": 0,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 224.7,
+   "ram_mb_tepe": 176.9
   }
  ],
  "toplam": {
-  "rapor": 10,
-  "ham": 1882,
-  "ilgili": 458,
-  "tam_metin": 19,
-  "bulgu": 49,
-  "saha_meta_bulgu": 32
+  "rapor": 20,
+  "ham": 5010,
+  "ilgili": 1459,
+  "tam_metin": 39,
+  "bulgu": 128,
+  "saha_meta_bulgu": 64
  },
  "kalite_kapilari": [
   {
@@ -178,27 +338,27 @@
   {
    "kapi": "DOI kanıt sayılmadı (kanıt = bulgu sınıfı cümle)",
    "gecti": true,
-   "ayrinti": "49 bulgu"
+   "ayrinti": "128 bulgu"
   },
   {
    "kapi": "Özet ve tam metin ayrı sayıldı",
    "gecti": true,
-   "ayrinti": "özet 31, tam metin 18"
+   "ayrinti": "özet 98, tam metin 30"
   },
   {
    "kapi": "Soruyla ilişkisiz ve arka plan cümleleri bulgu sayılmadı",
    "gecti": true,
-   "ayrinti": "elenen cümle: zayıf bulgu 114, soruyla ilişkisiz 195, nitel 140, etkisiz/başarısız 7, arka plan 10"
+   "ayrinti": "elenen cümle: zayıf bulgu 349, soruyla ilişkisiz 619, nitel 469, etkisiz/başarısız 32, arka plan 33"
   },
   {
    "kapi": "Bulgularda birim kaydı",
    "gecti": true,
-   "ayrinti": "49/49 bulguda birim"
+   "ayrinti": "128/128 bulguda birim"
   },
   {
    "kapi": "Başarısız/etkisiz sonuçlar raporlandı",
    "gecti": true,
-   "ayrinti": "30 cümle"
+   "ayrinti": "116 cümle"
   },
   {
    "kapi": "Aynı yayın görev içinde tekrar sayılmadı",
@@ -218,46 +378,46 @@
  ],
  "tekrar_denetimi": {
   "onceki_40_doi": 889,
-  "ilgili_doi": 430,
-  "onceki_ile_ortak": 3,
-  "gorevler_arasi_ortak_doi": 1
+  "ilgili_doi": 1381,
+  "onceki_ile_ortak": 4,
+  "gorevler_arasi_ortak_doi": 3
  },
  "ram_mb_tepe": 223.8,
  "hedefler": [
   {
    "hedef": "Araştırma raporu",
    "deger": 20,
-   "gerceklesen": 10
+   "gerceklesen": 20
   },
   {
    "hedef": "Taranan yayın adayı (ham)",
    "deger": 3000,
-   "gerceklesen": 1882
+   "gerceklesen": 5010
   },
   {
    "hedef": "Konuya uygun yayın (ilgi denetiminden geçen)",
    "deger": 500,
-   "gerceklesen": 458
+   "gerceklesen": 1459
   },
   {
    "hedef": "İzinli tam metin",
    "deger": 30,
-   "gerceklesen": 19
+   "gerceklesen": 39
   },
   {
    "hedef": "Doğrulanabilir bulgu (bulgu sınıfı, DOI/bağlantılı)",
    "deger": 100,
-   "gerceklesen": 49
+   "gerceklesen": 128
   },
   {
    "hedef": "Gerçek saha uygulaması (saha/meta-analiz düzeyi bulgu)",
    "deger": 40,
-   "gerceklesen": 32
+   "gerceklesen": 64
   },
   {
    "hedef": "Yeni teknoloji keşfi",
    "deger": 30,
-   "gerceklesen": 0
+   "gerceklesen": 36
   },
   {
    "hedef": "Yeni güvenilir kaynak adayı",
@@ -267,12 +427,12 @@
   {
    "hedef": "Ar-Ge proje önerisi",
    "deger": 15,
-   "gerceklesen": 0
+   "gerceklesen": 17
   },
   {
    "hedef": "Bilimsel araştırma boşluğu",
    "deger": 20,
-   "gerceklesen": 0
+   "gerceklesen": 60
   }
  ]
 }

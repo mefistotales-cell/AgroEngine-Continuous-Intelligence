@@ -1,6 +1,6 @@
 # 02 — Narenciye hastalıkları ve bahçe koruma
 
-**Durum:** kısmi (saha/meta-analiz düzeyinde bulgu 0 (<3)) · tarama 2026-12-13T21:13:42Z
+**Durum:** kısmi (saha/meta-analiz düzeyinde bulgu 1 (<3)) · tarama 2026-12-13T21:13:42Z
 
 > Kanıt yalnız “bulgu” sınıfındaki cümledir (sayı + etki + karşılaştırma, soruyla ilişkili). DOI kanıt sayılmaz. Özet ve tam metin ayrı gösterilir. Alıntılar doğrulanmamış adaydır; hazineye yazılmadı. Maliyet hesabı yapılmadı.
 
@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Huanglongbing (HLB, greening), turunçgil kanseri, tristeza ve Phytophthora dünyada narenciye üretimini tehdit ediyor. HLB Florida ve Brezilya'da büyük kayıplara yol açtı; São Paulo'da kanserli parsel oranı mevzuat gevşetildikten sonra 2009–2012'de %893 arttı (10.1590/s0103-20032014000300008).
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+HLB, psillid (Diaphorina citri) ile taşınan ve floemde yaşayan bir bakteridir (Candidatus Liberibacter); belirtiler aylar sonra çıkar, bu yüzden erken teşhis zor. Kanser yağmur ve rüzgârla, tristeza yaprak bitleriyle yayılır.
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,18 +28,19 @@ University of Florida 346, United States Department of Agriculture 263, Agricult
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Derin öğrenmeyle yaprak hastalığı tespiti (kamuya açık veri setinde mAP %88,74, kendi veri setinde %99,23; 10.3389/fpls.2026.1987151 — model/laboratuvar düzeyi), uzaktan algılama, vektör (psillid) yönetimi, hastalıklı ağaçların sökümü, sertifikalı fidan ve böcek geçirmez örtüler. Araştırmada Florida Üniversitesi ve USDA-ARS öne çıkıyor. İkinci turda 74 yeni ilgili yayın eklendi (toplam 133). Brezilya/ABD saha denemesinde bir uygulamada hastalık görülme oranı %90, ilerleme hızı %50 azaldı; bu etki vektör kontrolü olan ve olmayan parsellerde benzerdi (10.1094/pdis-03-12-0314-re). Uzaktan algılamada kanser yaprak tespitinde RBF sınıflandırıcı %94–100 doğruluk verdi (10.3390/rs11111373, laboratuvar).
 
-İlgili yayınların çalışma türü: belirsiz 41, derleme 6, saha denemesi 5, model/benzetim 3, laboratuvar 2, sera/saksı 1, anket/gözlem 1.
+İlgili yayınların çalışma türü: belirsiz 77, saha denemesi 24, derleme 10, laboratuvar 8, model/benzetim 8, anket/gözlem 4, sera/saksı 2.
 
 ## 6. Gerçek saha sonuçları
 
 ### Saha denemesi ve meta-analiz düzeyi (özet)
 
-- Bu düzeyde bulgu yok.
+- “In E1, the disease incidence was reduced by 90% and the disease progress rate by 50% in plots both with and without vector control.” — saha denemesi; birim: 50%, 90%; ülke: BR, US; süre: — — https://doi.org/10.1094/pdis-03-12-0314-re
 
 ### Diğer düzeyler (sera, laboratuvar, model; özet)
 
+- “The overall classification accuracy of the RBF was higher (94%, 96%, and 100%) than the KNN method (94%, 95%, and 96%) for detecting canker in leaves.” — laboratuvar; birim: 100%, 94%, 95%, 96% — https://doi.org/10.3390/rs11111373
 - “Experimental results on the public CLS dataset and the self-constructed JXCL citrus leaf disease dataset show that MSAF-DETR achieves mAP values of 88.74% and 99.23%, respectively, representing improvements of 6.94% and 3.52% over the baseline RT-DETR model.” — model/benzetim; birim: 3.52%, 6.94%, 88.74%, 99.23% — https://doi.org/10.3389/fpls.2026.1987151
 - “Assim, este estudo buscou mostrar o impacto econômico que pode seralcançado pela melhoria na detecção e consequente eliminação de plantas com HLB.Para isto, foi considerada a evolução da doença num cenário com o atual sistema dedetecção (27% de detecção das plantas doentes) em relação a um cenário…” — belirsiz; birim: 27%, 80% — https://doi.org/10.25070/rea.v9i3.190
 - “O índice de talhões contaminados com cancro cítrico aumentou 893% entre 2009 e 2012, logo após mudanças na legislação paulista de controle da doença, o que justifica a importância de analisar seus impactos econômicos, dado que o manejo da doença tem grande relevância econômica.” — belirsiz; birim: 893% — https://doi.org/10.1590/s0103-20032014000300008
@@ -50,63 +51,73 @@ _Sentez yazılmadı._
 
 ## 7. Başarısız ya da etkisiz yöntemler
 
+- “A comparative assessment of SJ extract and rutin, an established anti-HLB flavonoid, on HLB cure was performed, revealing no significant difference in efficacy.” — https://doi.org/10.1515/opag-2025-0470
+- “Non-significant effect of EPF on the natural enemies of D.” — https://doi.org/10.1186/s41938-020-00358-2
+- “Roguing proved ineffective.” — https://doi.org/10.1079/9781786394088.0222
+- “In the F₁ generation, fecundity and R₀ decreased under fenoxycarb (with a smaller, non-significant reduction under novaluron), whereas r and λ increased owing to shortened generation time.” — https://doi.org/10.1002/ps.71435
 - “Societal Impact Statement Huánglóngbìng (HLB) is a bacterial disease of citrus that has significantly impacted Brazil and the United States, although citrus production in the Mediterranean Basin remains unaffected.” — https://doi.org/10.1002/ppp3.10643
+- “Although we detected no significant difference in the survival of immature O.” — https://doi.org/10.1016/j.ecoenv.2023.115632
+- “Moreover, whereas there were no significant differences in adult longevity between the 0.127 g a.i.” — https://doi.org/10.1016/j.ecoenv.2023.115632
 - “Intensive chemical control of ACP is the primary management strategy currently advocated for HLB, but this strategy is costly, unsustainable, and generally ineffective.” — https://doi.org/10.1111/eea.12025
-- “Callus formation typically began after 10–14 days in darkness, whereas explants under photoperiod required >20 days and frequently failed to initiate callus.” — https://doi.org/10.3390/plants15172664
+
+Psillidin yoğun kimyasal kontrolü HLB yönetiminin ana yolu olarak öneriliyor ama pahalı, sürdürülebilir değil ve genel olarak etkisiz bulunuyor (10.1111/eea.12025). Brezilya ve ABD'de HLB'ye rağmen üretim sürdürülse de hastalık kontrol altına alınamadı (10.1002/ppp3.10643). Ders: tek başına ilaçlama çözüm değil; bölgesel koordinasyon, sertifikalı fidan ve erken söküm birlikte gerekir. İkinci tur başarısızlıkları: hastalıklı ağaç sökümü (roguing) bir çalışmada etkisiz bulundu (10.1079/9781786394088.0222). Psillidin yoğun kimyasal kontrolü HLB'ye karşı ana strateji olarak öneriliyor ama pahalı, sürdürülemez ve genellikle etkisiz (10.1111/eea.12025). Bir bitki ekstraktı HLB tedavisinde bilinen bir flavonoidden farklı etki göstermedi (10.1515/opag-2025-0470). São Paulo'da kanserli parsel oranı 2009–2012 arasında, mevzuat gevşetildikten sonra %893 arttı (10.1590/s0103-20032014000300008). Bu, düzenleme gevşemesinin bedelini gösteriyor.
 
 ## 8. Türkiye'de benzer araştırma var mı?
 
-- Bu taramada Türkiye adresli ya da Türkçe ilgili yayın bulunmadı.
+- Automatic detection and delineation of citrus trees from VHR satellite imagery (2015) https://doi.org/10.1080/01431161.2015.1079663
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+Akdeniz kıyısı narenciye kuşağı (Adana, Mersin, Hatay, Antalya, Muğla). HLB Türkiye'de bildirilmedi; bu taramada Türkiye adresli HLB yayını yok (OpenAlex'te konu sorgusunda Türkiye 27 yayın). Öncelik hastalık girişi öncesi izleme olmalı; bu bir öneridir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye'de psillid (D. citri ve Trioza erytreae) izleme ağı ve tuzak verisi.
+- Yerel narenciye hastalıkları (kanser, Alternaria, Phytophthora) için görüntü tabanlı teşhis modelinin Türkiye bahçe verisiyle doğrulanması.
+- Sertifikalı fidan sisteminin hastalık girişini önlemedeki etkisinin değerlendirilmesi.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- Karantina zararlıları için uluslararası bildirim (EPPO) izleme kanalı.
+- Görüntü teşhis modellerinin saha doğruluğunu laboratuvar doğruluğundan ayıran alan.
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 
-1. Deep learning-based visual diagnosis of Huanglongbing and zinc deficiency in citrus leaves for sustainable and precision orchard management. (2026) — saha denemesi — https://doi.org/10.3389/fpls.2026.1853541
-2. Foliar Applications of Microbe-Associated Molecular Pattern Molecules Enhance Citrus Resistance Against Huanglongbing. (2026) — saha denemesi — https://doi.org/10.1094/phyto-05-26-0161-r
-3. Molecular Responses to Small Regulating Molecules against Huanglongbing Disease. (2016) — saha denemesi — https://doi.org/10.1371/journal.pone.0159610
-4. Detection of Huanglongbing Disease in Citrus Using Fluorescence Spectroscopy (2012) — saha denemesi — https://doi.org/10.13031/2013.41241
-5. Research progress on huanglongbing management and other citrus dieases (2008) — saha denemesi — https://doi.org/10.56669/nwuv9214
-6. Dual-gRNA CRISPR/Cas9 Deletion of CsDMR6 in Sweet Orange Supported by Improved In Vitro Regeneration. (2026) — laboratuvar — https://doi.org/10.3390/plants15172664
-7. Spatial and temporal detection of 'Candidatus Liberibacter asiaticus' in Diaphorina citri through optimized scouting, sampling, DNA isolation, and qPCR amplification in California citrus groves. (2025) — laboratuvar — https://doi.org/10.1371/journal.pone.0323908
-8. Examination of the Responses of Different Genotypes of Citrus to Huanglongbing (Citrus Greening) Under Different Conditions (2009) — sera/saksı — https://doi.org/10.1094/phyto-99-12-1346
-9. Citrus leaf disease detection via multi-scale directional features and adaptive cross-scale modulation. (2026) — model/benzetim — https://doi.org/10.3389/fpls.2026.1987151
-10. Beyond the Single Pathogen Paradigm in Citrus: A Pathobiome Perspective on Disease Complexes, Microbiome Dysbiosis, and Management. (2026) — model/benzetim — https://doi.org/10.3390/plants15203180
-11. Developing epidemiological preparedness for a plant disease invasion: Modelling citrus huánglóngbìng in the European Union (2025) — model/benzetim — https://doi.org/10.1002/ppp3.10643
-12. El impacto de Huanglongbing, HLB, en la producción mundial de cítricos (2024) — derleme — https://doi.org/10.34098/2078-3949.41.1.5
-13. Métodos de detección de Huanglongbing en cítricos (2024) — derleme — https://doi.org/10.29312/remexca.v15i4.3300
-14. Caracterización del sistema productivo de cítricos, con énfasis en la enfermedad huanglongbing, en Ponedera, Atlántico (2021) — anket/gözlem — https://doi.org/10.21897/rta.v26i2.2889
-15. Identificación de tecnologías y métodos para la detección temprana del Huanglongbing (HLB) a través de cienciometría en artículos científicos y patentes: una revision (2020) — derleme — https://doi.org/10.21930/rcta.vol21_num2_art:1208
-16. A review of techniques for detecting Huanglongbing (greening) in citrus (2016) — derleme — https://doi.org/10.1139/cjm-2016-0022
-17. Huanglongbing: An overview of a complex pathosystem ravaging the world's citrus (2015) — derleme — https://doi.org/10.1111/jipb.12437
-18. Asian citrus psyllid, D iaphorina citri, vector of citrus huanglongbing disease (2012) — derleme — https://doi.org/10.1111/eea.12025
-19. IMPACTOS ECONÔMICOS DO SISTEMA DE DETECÇÃO E ELIMINAÇÃO PRECOCE DE CITROS COM HUANGLONGING (2015) — belirsiz — https://doi.org/10.25070/rea.v9i3.190
-20. Análise econômica da prevenção e controle do cancro cítrico no estado de São Paulo (2014) — belirsiz — https://doi.org/10.1590/s0103-20032014000300008
-21. Huanglongbing (HLB): Retos y Soluciones en la Citricultura Moderna (2026) — belirsiz — https://doi.org/10.5281/zenodo.19075151
-22. Citrus Huanglongbing: innovative strategies for sustainable management (2026) — belirsiz — https://doi.org/10.1007/s42360-026-00953-7
-23. Implementation Effect of “Technical Specification for Huanglongbing Prevention and Control of Citrus in Dongkou County” (2026) — belirsiz — https://doi.org/10.12677/hjas.2026.166109
-24. Development and Validation of a Real-Time One-Pot RPA-CRISPR/Cas-Based Assay for Detection of ‘Candidatus Liberibacter Asiaticus,’ the Agent Associated with Citrus Greening Disease or Huanglongbing (HLB) (2026) — belirsiz — bağlantı yok
-25. Analysis of variable number of tandem repeats of '&lt;i&gt;Candidatus&lt;/i&gt; Liberibacter asiaticus' using CLIBASIA_01645 locus. (2026) — belirsiz — https://doi.org/10.3389/fmicb.2026.1854860
+1. Efficacy of Area-Wide Inoculum Reduction and Vector Control on Temporal Progress of Huanglongbing in Young Sweet Orange Plantings (2012) — saha denemesi — https://doi.org/10.1094/pdis-03-12-0314-re
+2. Deep learning-based visual diagnosis of Huanglongbing and zinc deficiency in citrus leaves for sustainable and precision orchard management. (2026) — saha denemesi — https://doi.org/10.3389/fpls.2026.1853541
+3. Foliar Applications of Microbe-Associated Molecular Pattern Molecules Enhance Citrus Resistance Against Huanglongbing. (2026) — saha denemesi — https://doi.org/10.1094/phyto-05-26-0161-r
+4. Exogenous methyl jasmonate spray modulates Citrus × limon (L.) Osbeck volatiles and impairs Trioza erytreae (Del Guercio) development. (2026) — saha denemesi — https://doi.org/10.1002/ps.71292
+5. From detection accuracy to safety assurance in intelligent plant health early warning systems (2026) — saha denemesi — https://doi.org/10.3389/fpls.2026.1899310
+6. Dataset for orange fruit detection from UAV in citrus orchards. (2026) — saha denemesi — https://doi.org/10.1016/j.dib.2026.112733
+7. Herbal extracts: For green control of citrus Huanglongbing (2025) — saha denemesi — https://doi.org/10.1515/opag-2025-0470
+8. ‘Candidatus Liberibacter asiaticus’ colonization in citrus trees grafted onto rootstocks of citrus relatives (2025) — saha denemesi — https://doi.org/10.1079/ejhs.2025.0016
+9. Effect of Systemic Insecticides Applied via Drench on the Mortality of <i>Diaphorina citri</i> on Curry Leaf (2023) — saha denemesi — https://doi.org/10.3390/insects14050422
+10. Biological control of the Asian citrus psyllid, Diaphorina citri Kuwayama (Hemiptera: Liviidae) by Entomopathogenic fungi and their side effects on natural enemies (2021) — saha denemesi — https://doi.org/10.1186/s41938-020-00358-2
+11. Effectiveness of the Brown Lacewing, Sympherobius barberi Banks as a Biological Control Agent of the Asian Citrus Psyllid Diaphorina citri Kuwayama (2020) — saha denemesi — https://doi.org/10.3389/fpls.2020.567212
+12. Management of Asian citrus psyllid in California. (2020) — saha denemesi — https://doi.org/10.1079/9781786394088.0250
+13. Repellency of forty‐one aromatic plant species to the Asian citrus psyllid, vector of the bacterium associated with huanglongbing (2020) — saha denemesi — https://doi.org/10.1002/ece3.6876
+14. Integrated management of Asian citrus psyllid and huanglongbing in Florida: past, present and future. (2020) — saha denemesi — https://doi.org/10.1079/9781786394088.0222
+15. Field Evaluation of Integrated Management for Mitigating Citrus Huanglongbing in Florida (2019) — saha denemesi — https://doi.org/10.3389/fpls.2018.01890
+16. Use of the entomopathogenic fungi Beauveria bassiana (Hyphomycetes: Moniliales) and Isaria fumosorosea (Hypocreales: Cordycipitaceae) to control Diaphorina citri Kuwayama (Hemiptera: Liviidae) under laboratory and semi-… (2018) — saha denemesi — https://doi.org/10.1186/s41938-018-0071-y
+17. Economic injury levels for Asian citrus psyllid control in process oranges from mature trees with high incidence of huanglongbing (2017) — saha denemesi — https://doi.org/10.1371/journal.pone.0175333
+18. Molecular Responses to Small Regulating Molecules against Huanglongbing Disease. (2016) — saha denemesi — https://doi.org/10.1371/journal.pone.0159610
+19. Repellent Activity of Botanical Oils against Asian Citrus Psyllid, Diaphorina citri (Hemiptera: Liviidae) (2016) — saha denemesi — https://doi.org/10.3390/insects7030035
+20. Insecticidal Suppression of Asian Citrus Psyllid Diaphorina citri (Hemiptera: Liviidae) Vector of Huanglongbing Pathogens (2014) — saha denemesi — https://doi.org/10.1371/journal.pone.0112331
+21. A rapid field detection system for citrus huanglongbing associated ‘Candidatus Liberibacter asiaticus’ from the psyllid vector, Diaphorina citri Kuwayama and its implications in disease management (2014) — saha denemesi — https://doi.org/10.1016/j.cropro.2014.10.026
+22. Vector Control and Foliar Nutrition for Management of Huanglongbing in Florida Citrus (2014) — saha denemesi — https://doi.org/10.5070/c411025123
+23. Detection of Huanglongbing Disease in Citrus Using Fluorescence Spectroscopy (2012) — saha denemesi — https://doi.org/10.13031/2013.41241
+24. Research progress on huanglongbing management and other citrus dieases (2008) — saha denemesi — https://doi.org/10.56669/nwuv9214
+25. UAV-Based Remote Sensing Technique to Detect Citrus Canker Disease Utilizing Hyperspectral Imaging and Machine Learning (2019) — laboratuvar — https://doi.org/10.3390/rs11111373
 
 ## Sayılar, motorlar, erişim
 
-- Ham sonuç 179 · tekil aday 76 · ilgili 59 · belirsiz (tarım bağlamı yok) 1 · dışlanan 12
-- Özeti olan ilgili yayın 52 · bulgu cümlesi: özet 3, tam metin 0
+- Ham sonuç 293 · tekil aday 150 · ilgili 133 · belirsiz (tarım bağlamı yok) 1 · dışlanan 29
+- Özeti olan ilgili yayın 123 · bulgu cümlesi: özet 5, tam metin 0
 - Tam metin: denenen 2, okunan 2 — 10.3389/fpls.2026.1853541: okundu; 10.3390/plants15172664: okundu
 - Dışlanan örnekleri: Türkiye Turunçgil Uçucu Yağları İhracatında Uluslararası Pazar Fırsatlarının Değerlendirilmesi [konu ya da çözüm terimi yok]; Manejo del suelo en plantaciones de cítricos y distribución del sistema radicular. [konu ya da çözüm terimi yok]; El IVIA busca patrones de cítricos resistentes al HLB [dışlama terimi: hasta]; La citricultura venezolana en tiempos del Huanglongbing. Visión actual y retos futuros. [dışlama terimi: hasta]; Grening en Los Cítricos [konu ya da çözüm terimi yok]
 - Motorlar: app.cozum_kesfi.kesfet (OpenAlex, Crossref, DOAJ, Semantic Scholar; 8 dil), Europe PMC araması (İngilizce) ve tam metin API'si, OpenAlex kurum/ülke gruplaması, pdfplumber; ilgi ve kanıt denetimi scripts/global_cozumler20.py.
-- Süre 300.0 sn · süreç bellek tepesi 28.7 MB
-- Erişilemeyen: semanticscholar/en: HTTP 429: 2 yeniden denemeden sonra sürdü. SciELO arama: search.scielo.org: robots.txt yasaklıyor; HAL arama: api.archives-ouvertes.fr/search: robots.txt yasaklıyor; Zenodo API: zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat); DergiPark arama: dergipark.org.tr/search: robots.txt yasaklıyor; AGRIS arama: agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)
+- Süre 370.4 sn · süreç bellek tepesi 28.8 MB
+- Erişilemeyen: semanticscholar/en: HTTP 429: 2 yeniden denemeden sonra sürdü; semanticscholar/en: HTTP 429: 2 yeniden denemeden sonra sürdü; semanticscholar/en: HTTP 429: 2 yeniden denemeden sonra sürdü. SciELO arama: search.scielo.org: robots.txt yasaklıyor; HAL arama: api.archives-ouvertes.fr/search: robots.txt yasaklıyor; Zenodo API: zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat); DergiPark arama: dergipark.org.tr/search: robots.txt yasaklıyor; AGRIS arama: agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)
 
 ## Güvenilirlik
 

@@ -8,11 +8,11 @@
 
 ## 1. Dünyada hangi sorun yaşanıyor?
 
-_Sentez yazılmadı._
+Çiftçi verimi ile iklimin ve çeşidin izin verdiği verim potansiyeli arasında büyük bir açık var. Örneğin Kansas'ta çiftçi verimi potansiyelin yaklaşık 35 bushel/akre altında bildiriliyor (10.4148/2378-5977.7449). Türkiye için de verim açığını hesaplayan bir çalışma var (10.24925/turjaf.v6i10.1339-1346.1825).
 
 ## 2. Sorunun bilimsel nedenleri
 
-_Sentez yazılmadı._
+Verim açığı azot ve kükürt yetersizliği, geç veya seyrek ekim, hastalık (fungisit eksikliği), su stresi, toprak işleme ve ekim nöbeti gibi birçok yönetim kaleminin birleşiminden doğar. Modern çeşitler genetik potansiyeli yükseltti (yerel çeşitlere göre ortamlar ortalamasında +%102; 10.3390/plants10122612), ancak yönetim eksik kalırsa bu potansiyel kullanılamıyor.
 
 ## 3. Hangi ülkeler çözüm geliştirmiş?
 
@@ -28,7 +28,7 @@ State Council of the People's Republic of China 2408, CGIAR 2199, Institut Natio
 
 ## 5. Hangi teknolojiler denenmiş?
 
-_Sentez yazılmadı._
+Bütünleşik yönetim paketleri (azot+kükürt+sıklık+fungisit), azot-fosfor yönetiminin optimize edilmesi (bir denemede verimde %12,7, azot kullanım etkinliğinde %47,6 artış; 10.3389/fpls.2026.1952966), ekim nöbetine baklagil ve çok yıllık otlar eklenmesi (10.3389/fagro.2025.1732922), korumalı toprak işleme (sıfır ve azaltılmış işlemede 4457 ve 4449 kg/ha; 10.29133/yyutbd.236391).
 
 İlgili yayınların çalışma türü: belirsiz 22, saha denemesi 20, derleme 4, anket/gözlem 2, model/benzetim 2.
 
@@ -65,6 +65,8 @@ _Sentez yazılmadı._
 - “During the 2020–2021 growing season, no significant changes were observed in the GLAI of wheat across all growth stages.” — https://doi.org/10.3389/fpls.2026.1952966
 - “Compared with fallow, green manure incorporation numerically increased cumulative CO2 emissions by 7.29%−44.30% and GWP by 7.44%−39.64%, although treatment differences in GWP were not significant, with CO2 contributing more than 85% of total GWP.” — https://doi.org/10.1371/journal.pone.0360932
 
+Kansas'ta yoğun yönetim, 'genişletilmiş' düzeyin ötesinde ek verim getirmedi (10.3389/fpls.2022.772232): girdiyi artırmak her zaman verimi artırmıyor. Derin sürüm en yüksek verimi verse de net getirisi korumalı işlemeden düşük kaldı (10.29133/yyutbd.236391).
+
 ## 8. Türkiye'de benzer araştırma var mı?
 
 - İleri Ekmeklik Buğday (Triticum aestivum L.) Hatlarının Verim, Verim Unsuru ve Kalite Özellikleri Bakımından Değerlendirilmesi (2022) https://doi.org/10.31590/ejosat.1063624
@@ -76,15 +78,18 @@ _Sentez yazılmadı._
 
 ## 9. Türkiye'nin hangi bölgelerine uygulanabilir? (öneri — kanıtla kesinleşmedi)
 
-_Sentez yazılmadı._
+İç Anadolu (kuru tarım; su ve azot yönetimi belirleyici), Güneydoğu Anadolu (Mardin-Kızıltepe'de tescilli çeşit denemeleri var: 10.29133/yyutbd.236278), Trakya ve Çukurova (yüksek potansiyel; hastalık ve azot yönetimi), Van (yüksek rakım; 10.29133/yyutbd.495652). Öneri; saha doğrulaması gerekir.
 
 ## 10. Hangi yeni araştırmalar yapılmalı?
 
-- _Sentez yazılmadı._
+- Türkiye'de il bazında verim açığının çok lokasyonlu 'yoğun yönetim vs çiftçi uygulaması' denemeleriyle ölçülmesi (Kansas modeli).
+- Kuru koşulda azot dozu × ekim zamanı × çeşit etkileşimi.
+- Korumalı toprak işlemenin iç bölgelerde uzun dönem verim kararlılığı.
 
 ## 11. AgroEngine hangi yetenekleri kazanmalı?
 
-- _Sentez yazılmadı._
+- İl ve ilçe ölçeğinde verim potansiyeli (iklim + toprak) ile TÜİK verimi arasındaki açığı hesaplayan analiz.
+- Deneme sonuçlarını 'yönetim kalemi → verim etkisi' biçiminde yapılandırılmış saklama.
 
 ## Kaynakça (ilgili, kanıt düzeyine göre)
 

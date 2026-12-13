@@ -35,6 +35,14 @@
   [
    "zh",
    "农业 创新体系 科研 推广"
+  ],
+  [
+   "en (ikinci tur)",
+   "agricultural research extension system performance"
+  ],
+  [
+   "en (ikinci tur)",
+   "public private partnership agricultural research impact"
   ]
  ],
  "denemeler": [
@@ -270,10 +278,100 @@
    "sayi": 15,
    "yeni": 15,
    "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agricultural research extension system performance",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agricultural research extension system performance",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agricultural research extension system performance",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agricultural research extension system performance",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "agricultural research extension system performance",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "public private partnership agricultural research impact",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "public private partnership agricultural research impact",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "public private partnership agricultural research impact",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "public private partnership agricultural research impact",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "public private partnership agricultural research impact",
+   "durum": "erisilemedi",
+   "neden": "robots.txt izin vermiyor",
+   "sayi": 0,
+   "yeni": 0
   }
  ],
- "ham_sonuc": 205,
- "tekil_aday": 91,
+ "ham_sonuc": 289,
+ "tekil_aday": 121,
  "adaylar": [
   {
    "anahtar": "doi:10.1007/s11250-024-04210-9",
@@ -303,6 +401,41 @@
    "kosul": {
     "ulkeler": [
      "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9734/bpi/racas/v4/6855c",
+   "doi": "10.9734/bpi/racas/v4/6855c",
+   "baslik": "Enhancing Research-Extension-Farmers-Market Linkage for Improving Performance of Extension Delivery System",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Research Advances and Challenges in Agricultural Sciences Vol. 4",
+   "url": "https://doi.org/10.9734/bpi/racas/v4/6855c",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "This ineffective link between research and extension has hindered the developing and transferring of technology appropriate for small resource poor farmers in heterogeneous agro-ecological area."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "IN"
     ],
     "sure": []
    },
@@ -424,6 +557,82 @@
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:redefining the nigerian agricultural extension system for effective agricultural transformation",
+   "doi": null,
+   "baslik": "Redefining the Nigerian Agricultural Extension System for Effective Agricultural Transformation",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Developing Country Studies",
+   "url": "https://iiste.org/Journals/index.php/DCS/article/download/23087/23606",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compelling evidence among the BRIC nations (Brazil, Russia, India and China) was found that market-orientated agricultural policy reform leads to higher rural incomes, increased agricultural productivity and reduced rural poverty, with countries such as Brazil and China leading the way in achieving…",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The major challenges of Nigeria's agricultural extension and advisory services have been identified to include: lack of a legislated agricultural extension policy, compounded by policy somersaults; grossly inadequate and untimely funding; poor leadership and coordination, low private sector partici…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:a study on the agricultural research and extension systems in the usa japan the netherlands",
+   "doi": null,
+   "baslik": "A Study on the Agricultural Research and Extension Systems in the USA, Japan, & the Netherlands",
+   "yil": 2010,
+   "dil": "ko",
+   "dergi": "농촌지도와 개발",
+   "url": "http://kiss.kstudy.com/thesis/thesis-view.asp?key=2886883",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on the reviews, the following implications and recommendations should be considered at national and local level for improvement of agricultural extension system in Korea; (1) a systemic approach on the linkages of agricultural research, extension, and farmer education, (2) strengthening on-fa…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
   },
   {
    "anahtar": "doi:10.33545/26180723.2026.v9.i5e.3603",
@@ -577,6 +786,465 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.12133/j.smartag.sa202509011",
+   "doi": "10.12133/j.smartag.sa202509011",
+   "baslik": "Key Factor Extraction Method of Agricultural User Demand Based on Large Language Models",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "智慧农业",
+   "url": "https://www.smartag.net.cn/CN/10.12133/j.smartag.SA202509011",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "First, during the domain knowledge pretraining stage, 80 000 agriculture-related texts, including crop cultivation manuals, pest and disease control guides, agricultural policy documents, and farmer consultation records, were used to construct domain-specific semantic understanding, thereby enhanci…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Through this division of labor and collaborative mechanism, the framework achieved efficient and structured analysis of agricultural user demands.[Results and Discussions]Experimental results demonstrate that the proposed Agri-NeedAgent achieved a demand classification accuracy of 84.6%, a key-fact…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "84.6%",
+      "85.2%",
+      "94.2%"
+     ]
+    },
+    {
+     "cumle": "Additionally, removing the external knowledge base reduced the interpretability score from 90.2 to 77.6, underscoring its essential role in providing theoretical grounding, reasoning support, and professional explanations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:performance of agricultural extension workers at the agricultural extension center of babirik district hulu sungai utara regency",
+   "doi": null,
+   "baslik": "Performance of Agricultural Extension Workers at the Agricultural Extension Center of Babirik District, Hulu Sungai Utara Regency",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "American Journal of Science on Integration and Human Development (2993-2750)",
+   "url": "https://grnjournal.us/index.php/AJSIHD/article/view/9684",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "To improve the performance of agricultural extension workers at the Babirik District Extension Office of North Hulu Sungai Regency, it is suggested that the Head of the Babirik BPK improve the quality of human resources of agricultural instructors.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "It is recommended that Gapoktan and Poktan respond more to the new skills successfully taught by the instructors to be applied so that they will further increase agricultural production.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "After the data is collected, it is then analyzed using techniques including data reduction, data presentation, and conclusion drawing.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1002/pei3.70253",
+   "doi": "10.1002/pei3.70253",
+   "baslik": "Drought-Tolerant Maize Adoption, Profit Efficiency and Agroecological Technology Gaps in Ghana: Evidence From a Stochastic Metafrontier Framework.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant-environment interactions (Hoboken, N.J.)",
+   "url": "https://doi.org/10.1002/pei3.70253",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The original survey of 590 maize farms was audited for duplicate questionnaires and inconsistent economic variables, yielding 580 economically unique farms.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Drought-tolerant maize adoption was not significantly associated with profit inefficiency, whereas farming experience reduced inefficiency and age and extension access were positively associated with estimated inefficiency.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Drought-tolerant maize adoption was not significantly associated with profit inefficiency, whereas farming experience reduced inefficiency and age and extension access were positively associated with estimated inefficiency."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-11078747/v1",
+   "doi": "10.21203/rs.3.rs-11078747/v1",
+   "baslik": "TransFarm: A Farm-scale Tool Evaluating Trade-offs in Agroecological Transitions",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-11078747/v1",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-10506051/v1",
+   "doi": "10.21203/rs.3.rs-10506051/v1",
+   "baslik": "Unveiling the Synergy: A Comparative Factor Analysis of Research Extension and Education Integration in Nepal",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-10506051/v1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40066-026-00623-x",
+   "doi": "10.1186/s40066-026-00623-x",
+   "baslik": "Analysis of the maize and groundnut seed value chains in central and northern Tanzania.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agriculture & food security",
+   "url": "https://doi.org/10.1186/s40066-026-00623-x",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study aimed at establishing key components for model maize and groundnut seed VCs by understanding the formal and informal seed VCs to provide relevant recommendations for; improving these value chains, propose interventions that would encourage more investment by seed companies, and improve ac…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclusion This study provides recommendations for strengthening the seed value chains in Tanzania by addressing identified gaps along the VC components.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Community seed banks were recognized as an efficient option for providing improved groundnut varieties to smallholder farmers.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2478/jofnem-2026-0023",
+   "doi": "10.2478/jofnem-2026-0023",
+   "baslik": "Policy, collaboration, and extension: creating a global framework for plant-parasitic nematode management",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Nematology",
+   "url": "https://doi.org/10.2478/jofnem-2026-0023",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Recommendations are to fund multi‑actor platforms, invest in diagnostics and adoption science (the study of factors influencing adoption of technologies and management practices), harmonized regulatory frameworks, and scale digital extension in global hotspots.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "A Horizon Europe project (NEM‑EMERGE) demonstrates how coordinated work packages (i.e., closely integrated and jointly managed components of the project) that span spatial modelling, heat‑stable resistance, virulence diagnostics, and soil health can be coupled to socio‑economic engagement to drive…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:between reciprocity and agrarian transformation challenges to land tenancy and labor relations among rice farming communities in lahat regency south sumatra province indonesia",
+   "doi": null,
+   "baslik": "Between reciprocity and agrarian transformation: Challenges to land tenancy and labor relations among rice-farming communities in Lahat Regency, South Sumatra Province, Indonesia",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Dynamics of Rural Society Journal",
+   "url": "https://drsj.fis.ung.ac.id/index.php/website/blog/index.php/DRSJ/article/view/107",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings suggest that development policies should aim to reinforce these community-based systems to improve agricultural sustainability and social equity in rural Indonesia.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Theoretically, this study contributes to rural sociology by demonstrating how informal systems of tenancy and labor persist as rational and adaptive responses to socio-economic constraints, while also highlighting their potential vulnerability to erosion under agrarian pressures.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2499/p15738coll2.136539",
+   "doi": "10.2499/p15738coll2.136539",
+   "baslik": "Agricultural extension: Global status and performance in selected countries, in Japanese",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "http://dx.doi.org/10.2499/p15738coll2.136539",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Agricultural Extension should be a valuable resource for policymakers, extension practitioners, and others concerned with agricultural development.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fsufs.2022.1051930",
+   "doi": "10.3389/fsufs.2022.1051930",
+   "baslik": "Transfer of sustainability training in land and conservation agriculture project: A behavioral study in Iran",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Sustainable Food Systems",
+   "url": "https://www.frontiersin.org/articles/10.3389/fsufs.2022.1051930/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/fes3.287",
+   "doi": "10.1002/fes3.287",
+   "baslik": "A farming system typology for the adoption of new technology in Bangladesh",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Food and Energy Security",
+   "url": "https://doi.org/10.1002/fes3.287",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Accordingly, a survey was conducted in North‐Western Bangladesh to understand how socio‐economic traits influence technology adoption and to identify and characterize key farm types.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The survey was based on farm household characteristics, farm structure, farming practices and livestock as well as the economic performance of the farm.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.20289/zfdergi.620318",
    "doi": "10.20289/zfdergi.620318",
    "baslik": "EGE BÖLGESİNDE TARIMSAL YAYIM ve İNOVATİF KÜLTÜR",
@@ -646,6 +1314,80 @@
     "ulkeler": [
      "NG"
     ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:understanding factors affecting the performance of agricultural extension system in ethiopia",
+   "doi": null,
+   "baslik": "Understanding Factors Affecting the Performance of Agricultural Extension System in Ethiopia",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Ethiopian journal of agricultural sciences",
+   "url": "https://www.ajol.info/index.php/ejas/article/view/201145",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This research showed that number of DAs is not a sufficient condition of enhancing extension performance, but an effective extension system needs to focus on the enabling environment for DAs to be motivated to work as mandated.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2499/9780896293755",
+   "doi": "10.2499/9780896293755",
+   "baslik": "Agricultural extension: Global status and performance in selected countries",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://doi.org/10.2499/9780896293755",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Agricultural Extension should be a valuable resource for policymakers, extension practitioners, and others concerned with agricultural development.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -757,6 +1499,37 @@
     "ulkeler": [
      "TR"
     ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21608/fjard.2013.194654",
+   "doi": "10.21608/fjard.2013.194654",
+   "baslik": "Performance of Agricultural Extension Workers To The Some Extension Activities In Elbeida City- Libya",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Fayoum Journal of Agricultural Research and Development",
+   "url": "https://doi.org/10.21608/fjard.2013.194654",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -987,6 +1760,45 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.22099/iar.2022.44863.1511",
+   "doi": "10.22099/iar.2022.44863.1511",
+   "baslik": "The performance and inhibitors of the new agricultural extension system: Towards empowering small-scale farmers in Iran",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Iran Agricultural Research",
+   "url": "https://iar.shirazu.ac.ir/article_6835_3c979e2bd106a0596604c7843de46430.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Some recommendations and implications are offered to improve the effectiveness of the NAES.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.29048/makufebed.788909",
    "doi": "10.29048/makufebed.788909",
    "baslik": "Bağcılıkta Araştırma-Yayım- Çiftçi İlişkilerinin Değerlendirilmesi: Isparta, Burdur ve Antalya Örneği",
@@ -1104,6 +1916,76 @@
    "kosul": {
     "ulkeler": [
      "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1108/978-1-78714-493-420171007",
+   "doi": "10.1108/978-1-78714-493-420171007",
+   "baslik": "Public–Private Partnerships for Agricultural Transformation – Trends and Lessons from Developing Countries",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Emerald Group Publishing Limited eBooks",
+   "url": "https://doi.org/10.1108/978-1-78714-493-420171007",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings suggest that while positive contributions to agricultural transformation objectives exist, there remain several outstanding issues associated with the impact of agri-PPPs on poverty reduction and inclusion which still need to be addressed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56093/ijas.v87i5.70127",
+   "doi": "10.56093/ijas.v87i5.70127",
+   "baslik": "Impact of public private partnership model on women empowerment in agriculture",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "The Indian Journal of Agricultural Sciences",
+   "url": "http://dx.doi.org/10.56093/ijas.v87i5.70127",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
     ],
     "sure": []
    },
@@ -1247,6 +2129,101 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "doi:10.1515/ata-2015-0016",
+   "doi": "10.1515/ata-2015-0016",
+   "baslik": "Potential To Increase Productivity And Sustainability In Argentinean Agriculture With Controlled Traffic Farming: A Short Discussion",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Acta Technologica Agriculturae",
+   "url": "https://doi.org/10.1515/ata-2015-0016",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conservative estimates indicate that crop yields could be improved by at least 15% if NT is used in conjunction with CTF.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15%"
+     ]
+    },
+    {
+     "cumle": "Despite this, and based on reported evidence internationally, a shift toward increased uptake of CTF within Argentinean agriculture is likely to: (1) improve productivity and farm profitability, (2) enhance environmental performance, and (3) maintain competitiveness of the agricultural sector.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This suggests that the benefits of no-tillage (NT), which represents the dominant form of cropping in Argentina, are not fully realised.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56093/ijas.v85i6.49257",
+   "doi": "10.56093/ijas.v85i6.49257",
+   "baslik": "Developing linkages for agricultural technology transfer: A case study of research institution and voluntary organization partnership",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "The Indian Journal of Agricultural Sciences",
+   "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/49257",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The advisory services through IARI-YFA linkage, higher yield of IARI released varieties, social participation of farmers and their education were the major determinants for the adoption of IARI varieties.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Although, the linkage was perceived highly effective in terms of the delivery of farm technologies, advisory services, farm literature supplied, farmers' fair, front line demonstrations, impact on yield and income of farmers and satisfaction of farmers but non-availability of seeds in desired quant…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.4324/9781315071886-15",
    "doi": "10.4324/9781315071886-15",
    "baslik": "Forging partnership between farmers, extension and research in Tanzania",
@@ -1309,6 +2286,83 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "baslik:a partnership approach for effective engagement of the private sector in agricultural research and development",
+   "doi": null,
+   "baslik": "A Partnership Approach for Effective Engagement of the Private Sector in Agricultural Research and Development",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": null,
+   "url": "http://www.idosi.org/wjas/wjas9(1)13/8.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Recent agricultural research and development discourse have indicated a shortfall in the way agricultural research and development activities are conducted and suggested a model that engages all the required partners to foster the development of the sector.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "It suggested an approach for engaging this sector and recommended the Integrated Agricultural Research for Development Concept (IAR4D) and its innovation platform on which the private sector can effectively be engaged to contribute to agricultural research and development.",
+     "sinif": "nitel",
+     "birimler": [
+      "4D"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-404560-6.00014-9",
+   "doi": "10.1016/b978-0-12-404560-6.00014-9",
+   "baslik": "Public-Private Partnership and Policy Reforms for Effective Agricultural Research, Development, and Training",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Agricultural Sustainability",
+   "url": "https://doi.org/10.1016/b978-0-12-404560-6.00014-9",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "baslik:la innovación y la transferencia de tecnologías en la estación experimental indio hatuey 50 años propiciando el desarrollo del sector rural cubano parte i innovation and technology transference at the experimental station indio hatuey 50 years propitiating development in the cuban rural sector part i",
    "doi": null,
    "baslik": "La Innovación y la transferencia de tecnologías en la Estación Experimental \"Indio Hatuey\": 50 años propiciando el desarrollo del sector rural cubano (Parte I) Innovation and technology transference at the Experimental…",
@@ -1343,6 +2397,81 @@
     "ulkeler": [
      "CU"
     ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/su3071064",
+   "doi": "10.3390/su3071064",
+   "baslik": "Public-Private Partnerships and Sustainable Agricultural Development",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su3071064",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:perception of prospective users about the performance of agricultural expert system",
+   "doi": null,
+   "baslik": "Perception of Prospective Users about the Performance of Agricultural Expert System",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Indian Research Journal of Extension Education",
+   "url": "https://www.cabidigitallibrary.org/doi/10.5555/20113265024",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "At the same time, content and relevancy of information provided in the ‘Diagnos-4’ should be improved by providing more information on preventive measures, biological control measures and cultural practices considering chemical control methods as the last option.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The prospects and better performance of Agricultural Expert System was perceived more at the lower category of stakeholders in the dissemination of agricultural information.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
     "sure": []
    },
    "kaynak_turu": "DOI'siz kayıt"
@@ -1392,6 +2521,76 @@
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
   },
   {
+   "anahtar": "baslik:research article digital green participatory video and mediated instruction for agricultural extension",
+   "doi": null,
+   "baslik": "Research Article Digital Green: Participatory Video and Mediated Instruction for Agricultural Extension",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": null,
+   "url": "http://www.itidjournal.org/index.php/itid/article/download/322/145",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In a 13- month trial involving 16 villages (eight control and eight experimental villages balanced for parameters such as size and mix of crops) and a total of 1,470 households, Digital Green increased the adoption of certain agriculture practices seven-fold over a classic Training and Visit-based…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.4038/tare.v9i0.5406",
+   "doi": "10.4038/tare.v9i0.5406",
+   "baslik": "Linkage between research system and extension system in marine fisheries in Kerala, India",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Tropical Agricultural Research and Extension",
+   "url": "https://doi.org/10.4038/tare.v9i0.5406",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
    "anahtar": "doi:10.5565/rev/redes.118",
    "doi": "10.5565/rev/redes.118",
    "baslik": "Análisis de Redes Sociales aplicado al estudio de los procesos de innovación agrícola",
@@ -1420,6 +2619,70 @@
     "ulkeler": [
      "US"
     ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/1744-8603-4-12",
+   "doi": "10.1186/1744-8603-4-12",
+   "baslik": "The role of business in addressing the long-term implications of the current food crisis",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Globalization and Health",
+   "url": "http://www.globalizationandhealth.com/content/4/1/12",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22004/ag.econ.46707",
+   "doi": "10.22004/ag.econ.46707",
+   "baslik": "Building public-private partnerships for agricultural innovation",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "AgEcon Search (University of Minnesota, USA)",
+   "url": "http://ageconsearch.umn.edu/record/46707",
+   "acik_erisim": true,
+   "lisans": "public-domain",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
     "sure": []
    },
    "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
@@ -1457,7 +2720,7 @@
   }
  ],
  "dislanan": {
-  "sayi": 59,
+  "sayi": 88,
   "ornek": [
    {
     "baslik": "Ege Tarımsal Araştırma Enstitüsü (ETAE) “IZ” Herbaryumu’nun Revizyonu ve Dijitalleştirilmesinin Türkiye Florası’na Katkısı",
@@ -1755,8 +3018,17 @@
   "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
   "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
  },
- "sure_sn": 72.1,
+ "sure_sn": 140.6,
  "ram_mb_tepe": 223.8,
  "ts": "2026-12-13T21:22:28Z",
- "publish_enabled": false
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "agricultural research extension system performance",
+   "public private partnership agricultural research impact"
+  ],
+  "ham": 84,
+  "eklenen": 30,
+  "sure_sn": 68.5
+ }
 }
