@@ -1,0 +1,288 @@
+{
+ "gorev": {
+  "gorev_id": "arg-10f8308b83eb0b55",
+  "konu": "ekonomi",
+  "urun": "wheat",
+  "kapsam": "Samsun",
+  "eksik": "İlaç: kullanım miktarı kaynağı bulunamadı",
+  "oncelik": "P0",
+  "puan": 80
+ },
+ "sure_sn": 113.0,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 90,
+  "ilgili_yayin": 24,
+  "cozum_cumlesi_olan": 13,
+  "olculmus_etki_olan": 7,
+  "acik_erisim": 18,
+  "turkiye_adresli": 0,
+  "dil_basina": {
+   "en": 14,
+   "pt": 3,
+   "es": 2,
+   "de": 2,
+   "bilinmiyor": 2,
+   "fa": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=wheat%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Weizen%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=wheat%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Weizen%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=wheat%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Weizen%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=wheat%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Weizen%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "The Effect of Plant Growth-Promoting Rhizobacteria on Soil Properties and the Physiological and Anatomical Characteristics of Wheat under Water-Deficit Stress Conditions",
+   "yil": 2023,
+   "doi": "10.3390/agriculture13112042",
+   "url": "https://www.mdpi.com/2077-0472/13/11/2042",
+   "dergi": "Agriculture",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Results showed that water stress significantly decreased physiological characters such as chlorophyll content (6.7 and 9.8%) and relative water content (13.7 and 11.2%) in both seasons, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Nevertheless, proline and malondialdehyde (MDA) were increased significantly (26.9, 12.3% and 90.2, 96.4%) in both seasons, respectively, as signals for water stress.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Moreover, the combination of integrated PGPR and 140 kg N ha<sup>−1</sup> significantly improved grain yield and its components as well as grain N uptake in comparison to control treatments.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Bridging industrial pretreatment and downstream bioconversion through low-enzyme high-solids ethanol production from unwashed wheat straw",
+   "yil": 2026,
+   "doi": "10.1016/j.indcrop.2026.124311",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0926669026017000",
+   "dergi": "Industrial Crops and Products",
+   "dil": "en",
+   "ulkeler": [
+    "NL"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Combining sodium hydroxide neutralization, PVA-assisted enzyme protection, and fed-batch feeding improved hydrolysis yield by 18.4%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The optimized unwashed fed-batch process produced 35.4 g/L ethanol at 25% solids and 2.7 FPU/g dry substrate, with improved ethanol productivity per unit enzyme and a hydrolysis-stage consumables cost of 2988.8 CNY per metric tonne of ethanol under the tested conditions, excluding costs outside the ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Baseline hydrolysis showed that enzyme dosage was the main limitation under low-enzyme conditions, while increasing solids loading intensified mass-transfer resistance.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "USO DE SENSORES ÓPTICOS PARA LA FERTILIZACIÓN DE TRIGO (Triticum aestivum L.)",
+   "yil": 2013,
+   "doi": null,
+   "url": "https://www.redalyc.org/pdf/573/57328308002.pdf",
+   "dergi": "Terra Latinoamericana",
+   "dil": "es",
+   "ulkeler": [
+    "MX",
+    "US"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "No se detectó reducción en los rendimientos al comparar la práctica convencional de los productores y el uso de sensores (P = 0.2713), la fertilización media aplicada, de acuerdo con la tecnología del uso de sensores, fue inferior en 68 kg de N ha-1 en comparación con la aplicada por los productores",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Estos ahorros representaron $1339 ha-1.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Se obtuvo una ecuación de predicción del rendimiento, que demostró ser útil en la recomendación de dosis óptimas de fertilizante nitrogenado.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Wheat yield sensitivity to compound hot-dry-windy events is increasing in China.",
+   "yil": 2026,
+   "doi": "10.1038/s43016-026-01452-8",
+   "url": "https://doi.org/10.1038/s43016-026-01452-8",
+   "dergi": "Nature food",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "High-temperature, low-humidity events increased by 0.7 hours per decade and were associated with the largest yield losses, reducing county-level yield by up to 7.6% at approximately 10 hours of exposure.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "County-level yield sensitivity also became increasingly negative during 1981-2018, with estimated changes of -31.5 kg ha -  1  h -1  to -15.6 kg ha -1  h -1 , particularly during the middle and late reproductive stages.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Análisis econométrico de la rentabilidad de los inversionistas en la industria panificadora y de pastas colombiana, 2000-2013",
+   "yil": 2016,
+   "doi": "10.25100/cdea.v32i55.4255",
+   "url": "https://cuadernosdeadministracion.univalle.edu.co/index.php/cuadernos_de_administracion/article/view/4255",
+   "dergi": "Cuadernos de Administración",
+   "dil": "en",
+   "ulkeler": [
+    "CO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "La rentabilidad del patrimonio (ROE) evidencia una reducción progresiva al pasar de 14,1% en 2000 a 4,4% en 2013; asimismo, el modelo de regresión lineal confirma este comportamiento, explicado en gran medida por los cambios en el margen bruto y la rentabilidad de sus activos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "De otro lado, un aumento en los precios de venta ajustados a la inflación y una reducción sustancial en el consumo per cápita de pan en los 13 últimos años, al pasar de 32 a 24 kilos-habitante-año, indican un pobre desempeño de los ingresos y el uso de sus activos fijos.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Dinâmica da produção de grãos no estado de Santa Catarina no período de 2014 a 2024",
+   "yil": 2025,
+   "doi": null,
+   "url": "https://publicacoes.epagri.sc.gov.br/rac/article/view/2054",
+   "dergi": "Agropecuária Catarinense",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Como resultado, a área total cultivada com grãos em Santa Catarina aumentou 289 mil hectares no período avaliado, refletindo mudanças no uso do solo e na estratégia produtiva dos agricultores.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "O milho resultando no aumento da dependência de grãos de outros estados e países.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Agricultura en el Cono Sur ¿Qué se conoce, qué falta por conocer?",
+   "yil": 2018,
+   "doi": "10.29166/siembra.v2i1.1443",
+   "url": "http://revistadigital.uce.edu.ec/index.php/SIEMBRA/article/view/1443",
+   "dergi": "Siembra",
+   "dil": "en",
+   "ulkeler": [
+    "EC"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "El aumento de la producción de granos de los últimos 20 años se ha basado principalmente en una fuerte expansión del área sembrada, en especial la de soya, a partir de la incorporación de nuevas áreas y del cambio de uso de la tierra con una drástica reducción de las áreas bajo pasturas y, en menor ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "En este artículo se discuten aspectos relacionados al manejo de suelos y cultivos y de los sistemas de producción en cuatro países del Cono Sur en lo que se refiere a: 1) su compleja actualidad (que se conoce), y 2) conceptos y líneas de trabajo que podrían contribuir a una agricultura sostenible (¿",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Abschätzung der Chancen aus der Förderung von Biokraftstoffen für die ländlichen Regionen in Nordrhein-Westfalen",
+   "yil": 2006,
+   "doi": null,
+   "url": "http://hdl.handle.net/20.500.11811/1231",
+   "dergi": "bonndoc (University of Bonn)",
+   "dil": "de",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:de"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Damit eine Steigerung der Wertschöpfung im Ländlichen Raum in NRW durch die Biokraftstoffe/ Bioenergie realisiert werden kann, sollten die Landwirte zu Energiewirten werden.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Hier wäre der Aufbau eines Kompetenzzentrums mit regionalen Agenturen in den verschiedenen Agrarlandschaften (Regionalmanagement Nachwachsende Rohstoffe) als optimaler Förderansatz zu empfehlen.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Es zeigt sich, dass die nachhaltige Nutzung der Nachwachsenden Rohstoffe ein Querschnittsthema darstellt, und entsprechend sollte die weitere Forschung integrativ und entlang der Produktionskette ausgerichtet sein.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}
