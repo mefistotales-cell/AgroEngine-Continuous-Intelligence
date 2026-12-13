@@ -1,0 +1,146 @@
+"""Araştırma ders kaydı — bütün araştırma motorlarının ortak kuralları.
+
+`config/arastirma_dersleri.json` hata defteridir: her ders bir çalışmada görülen hatadan çıkar. Yalnız `durum: etkin`
+dersler uygulanır; `aday` dersler editör onayı bekler, `emekli` dersler uygulanmaz. Bu modül ağ ya da dosya yazımı yapmaz.
+
+Kullanan motorlar: app.cozum_kesfi (yayın dışlama, cümle sınıfı, kişisel veri maskesi), app.comparison.science
+(yayın dışlama), app.comparison.science_fulltext (alıntıda kişisel veri maskesi), scripts/global_cozumler20.py.
+
+Kural türleri:
+- dislama            : yayın başlık+özetinde terim geçerse konu dışıdır (`gorev` verilirse yalnız o göreve).
+- arka_plan_kalibi   : cümle bulgu değil arka plan bilgisidir (dünya nüfusu, pazar büyüklüğü...).
+- bulgu_tanimi (D08) : bulgu = sayı + karşılaştırma + birim; birimsiz sayı "zayıf bulgu".
+Diğer türler (istemci, zamanlama, tam metin önceliği...) ilgili motorun kodunda uygulanır; burada yalnız listelenir.
+"""
+from __future__ import annotations
+
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+YOL = Path(__file__).resolve().parents[1] / "config" / "arastirma_dersleri.json"
+
+KARSILASTIRMA = re.compile(r"compared|than\b|control|versus|\bvs\.?|relative to|untreated|baseline|kontrol|göre|karşı|"
+                           r"gegenüber|im vergleich|kontroll|par rapport|témoin|comparad|respecto|em relação|testemunha|对照|比", re.I)
+ARKA_PLAN = re.compile(r"\b(worldwide|globally|global(ly)? |world'?s|by 20[3-9]0|projected|population (growth|will)|"
+                       r"since (19|20)\d\d|account(s|ed)? for|responsible for|market|billion|million (people|tonnes|ha)|"
+                       r"dünya genelinde|küresel|dünyada|mondial|mundial|weltweit|is estimated|estimated to)\b", re.I)
+SIFIR = re.compile(r"\b(no significant|not significant\w*|did not (affect|differ|change|improve|increase|reduce|prevent)|"
+                   r"no (effect|difference|benefit)|non-?significant|unaffected|failed to|ineffective|not effective|"
+                   r"anlamlı (bir )?(fark|etki) (bulunmadı|yok|görülmedi)|etkisiz|sin efecto|sin diferencias|sem efeito|"
+                   r"keine signifikant|pas d'effet|aucun effet)\b", re.I)
+BIRIM = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[- ]?1|t/ha|kg\s?ha[- ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[- ]?1|mg/(?:kg|L|l)|"
+                   r"g\s?(?:kg|d|L)[- ]?1|g/(?:d|day|kg|L)|dS\s?m[- ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
+                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|μmol|µmol|cells/mL|×\s?10)", re.I)
+# Ders kaydı öncesi en dar arka plan kalıbı (ölçümde karşılaştırma tabanı olarak kullanılır).
+TEMEL_ARKA_PLAN = r"\b(worldwide|globally|by 20[3-9]0|population (?:growth|will))"
+EPOSTA = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
+
+
+def kucuk(m):
+    return (m or "").replace("İ", "i").replace("I", "ı").lower()
+
+
+def kisisel_temizle(metin):
+    """Yazar e-postası gibi kişisel verileri maskeler ("mAP@0.5" gibi ölçüler e-posta sayılmaz)."""
+    return EPOSTA.sub("[e-posta silindi]", metin) if metin else metin
+
+
+def desen(terimler):
+    """Sözcük başında eşleşme (CJK için alt dize). Sonunda boşluk olan terim ("hasta ") tam sözcüktür:
+    "hastalık" ile eşleşmez (ders D11)."""
+    lat, cjk = [], []
+    for t in terimler:
+        if not t or not t.strip():
+            continue
+        if re.search(r"[a-zçğıöşüéèáíóúãõâêôàäß]", t.lower()):
+            x = re.escape(t.strip().lower())
+            lat.append(x + r"(?![^\W\d_])" if t.endswith(" ") else x)
+        else:
+            cjk.append(re.escape(t.strip()))
+    parca = []
+    if lat:
+        parca.append(r"(?<![^\W\d_])(?:" + "|".join(lat) + ")")
+    if cjk:
+        parca.append("(?:" + "|".join(cjk) + ")")
+    return re.compile("|".join(parca), re.I) if parca else None
+
+
+def yukle(path=YOL):
+    p = Path(path)
+    return json.loads(p.read_text(encoding="utf-8"))["dersler"] if p.exists() else []
+
+
+def etkin(path=YOL):
+    return [d for d in yukle(path) if d.get("durum") == "etkin"]
+
+
+@lru_cache(maxsize=8)
+def _etkin_onbellek(path):
+    return tuple(json.dumps(d, sort_keys=True) for d in etkin(path))
+
+
+def _dersler(path=YOL):
+    return [json.loads(x) for x in _etkin_onbellek(str(path))]
+
+
+def dislama_terimleri(gorev=None, path=YOL):
+    """Ortak dışlama terimleri; `gorev` verilirse o göreve özel terimler de eklenir."""
+    out = set()
+    for d in _dersler(path):
+        k = d.get("kural") or {}
+        if k.get("tur") == "dislama" and (not k.get("gorev") or k.get("gorev") == gorev):
+            out |= set(k.get("terimler") or [])
+    return sorted(out)
+
+
+def dislama_eslesmesi(metin, gorev=None, ek=(), path=YOL):
+    """Konu dışı terim (yoksa None)."""
+    d = desen(list(dislama_terimleri(gorev, path)) + list(ek))
+    m = d.search(kucuk(metin)) if d else None
+    return m.group(0).strip() if m else None
+
+
+def arka_plan_deseni(path=YOL):
+    kal = [x for d in _dersler(path) if (d.get("kural") or {}).get("tur") == "arka_plan_kalibi" for x in d["kural"]["kaliplar"]]
+    return re.compile(ARKA_PLAN.pattern + ("|" + "|".join(re.escape(x) for x in kal) if kal else ""), re.I)
+
+
+def birim_sarti(path=YOL):
+    return any((d.get("kural") or {}).get("tur") == "bulgu_tanimi" for d in _dersler(path))
+
+
+def cumle_sinifi(c, ilgi_desen=None, path=YOL):
+    """etkisiz/başarısız · arka plan · soruyla ilişkisiz (ilgi deseni verilirse) · bulgu · zayıf bulgu · nitel."""
+    if SIFIR.search(c):
+        return "etkisiz/başarısız"
+    if arka_plan_deseni(path).search(c):
+        return "arka plan"
+    if ilgi_desen is not None and not ilgi_desen.search(kucuk(c)):
+        return "soruyla ilişkisiz"
+    from app import cozum_kesfi as ck
+    sayi = ck.SAYI.search(ck.ATIF_NO.sub(" ", c))
+    if sayi and KARSILASTIRMA.search(c) and (BIRIM.search(c) or not birim_sarti(path)):
+        return "bulgu"
+    return "zayıf bulgu" if sayi else "nitel"
+
+
+def dersleri_uygula(cfg, ders_listesi=None):
+    """Görev ayarına etkin dışlama derslerini ekler (ortak ya da göreve özel); uygulanan ders kimliklerini yazar."""
+    uygulanan = []
+    for d in etkin() if ders_listesi is None else ders_listesi:
+        k = d.get("kural") or {}
+        if k.get("tur") != "dislama":
+            if k.get("tur") in ("arka_plan_kalibi", "bulgu_tanimi"):
+                uygulanan.append(d["id"])
+            continue
+        if k.get("gorev"):
+            for g in cfg.get("gorevler") or []:
+                if g["no"] == k["gorev"]:
+                    g["dislama"] = sorted(set(g.get("dislama") or []) | set(k["terimler"]))
+        else:
+            cfg["ortak_dislama"] = sorted(set(cfg.get("ortak_dislama") or []) | set(k["terimler"]))
+        uygulanan.append(d["id"])
+    cfg["uygulanan_dersler"] = uygulanan
+    return cfg

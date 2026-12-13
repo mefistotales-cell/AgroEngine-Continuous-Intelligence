@@ -153,6 +153,17 @@
         "deger": "Gönderme zamiriyle (this/these/such ...) başlayan cümlede ilişki denetimi önceki cümleyle birlikte yapılır."
       },
       "onlem": "Editör onayı bekliyor; uygulanırsa yanlış pozitif riski ölçülmeli (yalnızca aynı özetteki bir önceki cümle)."
+    },
+    {
+      "id": "D11",
+      "durum": "etkin",
+      "ilk_gorulme": "ders ölçümü (13 Aralık 2026): pilot-global-solutions-20 dışlama örneklerinde 26 yayın 'hasta' terimiyle dışlandı",
+      "hata": "Dışlama terimi 'hasta ' (sonunda boşluk) desen kurulurken kırpıldı ve sözcük başı eşleşmesiyle 'hastalık' kelimesini de yakaladı; Türkçe bitki ve hayvan hastalığı yayınları konu dışı sayıldı.",
+      "kural": {
+        "tur": "desen",
+        "deger": "Sonunda boşluk olan terim tam sözcüktür (app.arastirma_dersleri.desen)."
+      },
+      "onlem": "Ortak modülde düzeltildi; test: 'narenciye hastalıkları' dışlanmaz, 'hasta yatağı' dışlanır."
     }
   ]
 }

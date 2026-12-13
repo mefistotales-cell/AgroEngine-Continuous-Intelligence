@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from app import arastirma_dersleri as ad  # noqa: E402
 from app import cozum_kesfi as ck  # noqa: E402
 from app import multilingual_pilot as mp  # noqa: E402
 
@@ -64,23 +65,11 @@ def dersler(path=DERS):
 
 
 def dersleri_uygula(cfg, ders_listesi):
-    """Etkin derslerin dışlama ve arka plan kurallarını çalışma ayarına ekler; uygulanan ders kimliklerini döndürür."""
+    """Etkin derslerin dışlama ve arka plan kurallarını çalışma ayarına ekler (ortak modül app.arastirma_dersleri)."""
     global ARKA_PLAN
-    uygulanan = []
-    for d in ders_listesi:
-        k = d.get("kural") or {}
-        if k.get("tur") == "dislama" and k.get("gorev"):
-            for g in cfg["gorevler"]:
-                if g["no"] == k["gorev"]:
-                    g["dislama"] = sorted(set(g.get("dislama") or []) | set(k["terimler"]))
-            uygulanan.append(d["id"])
-        elif k.get("tur") == "dislama":
-            cfg["ortak_dislama"] = sorted(set(cfg["ortak_dislama"]) | set(k["terimler"]))
-            uygulanan.append(d["id"])
-        elif k.get("tur") == "arka_plan_kalibi":
-            ARKA_PLAN = re.compile(ARKA_PLAN.pattern + "|" + "|".join(re.escape(x) for x in k["kaliplar"]), ARKA_PLAN.flags)
-            uygulanan.append(d["id"])
-    cfg["uygulanan_dersler"] = uygulanan
+    cfg = ad.dersleri_uygula(cfg, ders_listesi)
+    kal = [x for d in ders_listesi if (d.get("kural") or {}).get("tur") == "arka_plan_kalibi" for x in d["kural"]["kaliplar"]]
+    ARKA_PLAN = re.compile(ad.ARKA_PLAN.pattern + ("|" + "|".join(re.escape(x) for x in kal) if kal else ""), re.I)
     return cfg
 
 
@@ -88,20 +77,8 @@ def ayar():
     return dersleri_uygula(json.loads(GOREV.read_text(encoding="utf-8")), dersler())
 
 
-def desen(terimler):
-    """Sözcük başında eşleşme (CJK için alt dize)."""
-    lat = [t.strip().lower() for t in terimler if t.strip() and re.search(r"[a-zçğıöşüéèáíóúãõâêôàäß]", t.lower())]
-    cjk = [t for t in terimler if t.strip() and not re.search(r"[a-z]", t.lower())]
-    parca = []
-    if lat:
-        parca.append(r"(?<![^\W\d_])(?:" + "|".join(re.escape(x) for x in lat) + ")")
-    if cjk:
-        parca.append("|".join(re.escape(x) for x in cjk))
-    return re.compile("|".join(parca), re.I) if parca else None
-
-
-def kucuk(m):
-    return (m or "").replace("İ", "i").replace("I", "ı").lower()
+desen = ad.desen  # sondaki boşluk tam sözcük demektir (D11)
+kucuk = ad.kucuk
 
 
 def kisalt(s, n=ALINTI):
@@ -120,26 +97,18 @@ TUR = [("meta-analiz", 1, r"meta-?analy|metaanaliz|méta-analyse|metaanálisis|m
        ("model/benzetim", 4, r"simulat|model(l)?ing|crop model|scenario"),
        ("anket/gözlem", 4, r"survey|questionnaire|interview|anket|encuesta|entrevista"),
        ("derleme", 4, r"\breview\b|derleme|overview|revisión|revisão|synthèse|übersicht")]
-KARSILASTIRMA = re.compile(r"compared|than\b|control|versus|\bvs\.?|relative to|untreated|baseline|kontrol|göre|karşı|"
-                           r"gegenüber|im vergleich|kontroll|par rapport|témoin|comparad|respecto|em relação|testemunha|对照|比", re.I)
-ARKA_PLAN = re.compile(r"\b(worldwide|globally|global(ly)? |world'?s|by 20[3-9]0|projected|population (growth|will)|"
-                       r"since (19|20)\d\d|account(s|ed)? for|responsible for|market|billion|million (people|tonnes|ha)|"
-                       r"dünya genelinde|küresel|dünyada|mondial|mundial|weltweit|is estimated|estimated to)\b", re.I)
-SIFIR = re.compile(r"\b(no significant|not significant\w*|did not (affect|differ|change|improve|increase|reduce|prevent)|"
-                   r"no (effect|difference|benefit)|non-?significant|unaffected|failed to|ineffective|not effective|"
-                   r"anlamlı (bir )?(fark|etki) (bulunmadı|yok|görülmedi)|etkisiz|sin efecto|sin diferencias|sem efeito|"
-                   r"keine signifikant|pas d'effet|aucun effet)\b", re.I)
-BIRIM = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[- ]?1|t/ha|kg\s?ha[- ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[- ]?1|mg/(?:kg|L|l)|"
-                   r"g\s?(?:kg|d|L)[- ]?1|g/(?:d|day|kg|L)|dS\s?m[- ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
-                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|μmol|µmol|cells/mL|×\s?10)", re.I)
+KARSILASTIRMA = ad.KARSILASTIRMA
+ARKA_PLAN = ad.ARKA_PLAN
+SIFIR = ad.SIFIR
+BIRIM = ad.BIRIM
 SURE = re.compile(r"\b(\d+|two|three|four|five|six|ten)[- ](years?|seasons?|growing seasons|yıl|sezon|años|anos|ans|jahre)\b", re.I)
 FIRMA = re.compile(r"®|™|\b(Ltd|Inc\.|GmbH|S\.A\.|company|manufacturer|commercial product|proprietary|firma|şirket)\b")
 
 
 def calisma_turu(metin):
-    for ad, duzey, d in TUR:
+    for tur_adi, duzey, d in TUR:
         if re.search(d, metin or "", re.I):
-            return ad, duzey
+            return tur_adi, duzey
     return "belirsiz", 5
 
 
@@ -298,12 +267,8 @@ def sadelestir(a):
             **a["denetim"]}
 
 
-EPOSTA = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
-
-
-def kisisel_temizle(metin):
-    """Tam metinden gelen yazar e-postası gibi kişisel verileri maskeler (kişisel veri toplanmaz)."""
-    return EPOSTA.sub("[e-posta silindi]", metin)
+EPOSTA = ad.EPOSTA
+kisisel_temizle = ad.kisisel_temizle
 
 
 def hiz_siniri(paralel):
