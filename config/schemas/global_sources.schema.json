@@ -137,7 +137,8 @@
           "openalex_tr",
           "openalex_turkce",
           "openalex_dergi",
-          "openalex_kurum"
+          "openalex_kurum",
+          "wp_json"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
       },

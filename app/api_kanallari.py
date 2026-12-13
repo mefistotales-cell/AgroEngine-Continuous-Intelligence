@@ -18,7 +18,11 @@ sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman
   `authorships.institutions.lineage`) son 30 gündeki tarım alanı (field 11) makaleleri. Türkiye 250 üniversite ve
   araştırma enstitüleri: kurumun kendi sitesinde makine okunur tarihli liste olmadığında kurumun yayın üretimi.
   Künyedir, bulgu değildir; bir makalenin birden çok kurumu olabilir, DOI bağlantısı aynı olduğundan tekil kalır.
+- `wp_json`: WordPress sitelerinin herkese açık yazı listesi (`/wp-json/wp/v2/posts`), kaydın kendi ana sayfa alan
+  adında; son 30 gün, en yeni 30 yazı (tarih, bağlantı, başlık, özet). RSS'i kapatılmış WordPress kurumları için
+  (ör. TZOB: `/feed/` ana sayfaya yönleniyor). robots API adresinde ayrıca denetlenir; giriş ya da anahtar gerekmez.
 """
+import html
 import json
 import re
 import urllib.parse
@@ -80,6 +84,26 @@ def openalex_kurum(gun, kaynak):
                    f"to_publication_date:{gun},type:article",
          "sort": "publication_date:desc", "per-page": SINIR, "select": "id,doi,display_name,publication_date"}
     return "https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":,")
+def wp_json(gun, kaynak):
+    u = urllib.parse.urlsplit(str((kaynak or {}).get("homepage") or ""))
+    if u.scheme != "https" or not u.hostname or u.username or u.password or u.port:
+        raise ValueError(f"wp_json: geçerli https ana sayfa yok: {u.geturl()!r}")
+    bas = (date.fromisoformat(gun) - timedelta(days=30)).isoformat()
+    q = {"per_page": SINIR, "after": f"{bas}T00:00:00", "orderby": "date", "order": "desc",
+         "_fields": "date,link,title,excerpt"}
+    return f"https://{u.hostname}/wp-json/wp/v2/posts?" + urllib.parse.urlencode(q)
+
+
+def _duz(v):
+    v = v.get("rendered", "") if isinstance(v, dict) else str(v or "")
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v))).strip()
+
+
+def wp_json_satirlar(veri):
+    for p in veri if isinstance(veri, list) else []:
+        if isinstance(p, dict):
+            yield {"link": _https(p.get("link")), "title": _duz(p.get("title")), "stamp": str(p.get("date") or ""),
+                   "summary": _duz(p.get("excerpt"))[:600]}
 
 
 def openalex_satirlar(veri):
@@ -91,8 +115,9 @@ def openalex_satirlar(veri):
 KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex": (openalex, openalex_satirlar),
             "openalex_tr": (lambda gun: openalex(gun, "authorships.countries:TR,"), openalex_satirlar),
             "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar),
-            "openalex_dergi": (openalex_dergi, openalex_satirlar), "openalex_kurum": (openalex_kurum, openalex_satirlar)}
-KAYNAKLI = {"openalex_dergi", "openalex_kurum"}  # istek kaydın kendi alanını (issn, openalex_kurum) kullanır
+            "openalex_dergi": (openalex_dergi, openalex_satirlar), "openalex_kurum": (openalex_kurum, openalex_satirlar),
+            "wp_json": (wp_json, wp_json_satirlar)}
+KAYNAKLI = {"openalex_dergi", "openalex_kurum", "wp_json"}  # istek kaydın kendi alanını (issn, openalex_kurum, homepage) kullanır
 
 
 def istek(ad, gun, kaynak=None):
