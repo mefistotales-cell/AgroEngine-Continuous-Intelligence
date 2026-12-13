@@ -130,3 +130,69 @@ def test_ledger_does_not_count_routed_sources_as_failed(tmp_path):
         {"name": "TMO", "status": "sunucuda"}, {"name": "FAO", "status": "ok"}, {"name": "X", "status": "failed", "error": "e"}]}))
     summary, failed = run_ledger.summarize(tmp_path)
     assert failed == ["X"] and summary["sources_routed_server"] == 1 and summary["sources_ok"] == 1
+
+
+def _db(path, rows, extra=()):
+    with duckdb.connect(str(path)) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS indicator_observations (identity VARCHAR PRIMARY KEY, value DOUBLE, tags VARCHAR[])")
+        db.execute("CREATE TABLE IF NOT EXISTS comparisons (id VARCHAR PRIMARY KEY)")
+        for r in rows:
+            db.execute("INSERT INTO indicator_observations VALUES (?, ?, ?)", r)
+        for x in extra:
+            db.execute(x)
+
+
+def test_table_diff_packages_only_new_collector_rows_and_merges_once(tmp_path):
+    taban, guncel, hedef = tmp_path / "taban.duckdb", tmp_path / "guncel.duckdb", tmp_path / "hazine.duckdb"
+    _db(taban, [("a", 1.0, ["x"])])
+    _db(guncel, [("a", 1.0, ["x"]), ("b", 2.0, ["y", "z"])], ["INSERT INTO comparisons VALUES ('islenmis')"])
+    state = tmp_path / "state"
+    ids = tp.tablo_paketleri(state, taban, guncel, "20261213T010000Z", "2026-12-13", "abc")
+    secilen, _ = tp.kutudakiler(state)
+    assert len(ids) == 1 and secilen[0]["tur"] == "istatistik" and secilen[0]["kayit_sayisi"] == 1  # comparisons GitHub'ın işi
+    r1 = ss.ingest_packages(secilen, hedef)  # hedefte tablo yok: paketteki şemayla (birincil anahtar) oluşturulur
+    assert r1["processed"] == 1 and r1["tables"] == {"indicator_observations": {"gelen": 1, "yeni": 1}}
+    _db(hedef, [])
+    z2 = tp.zarf("istatistik", "tablo:indicator_observations@20261213T050000Z#0", secilen[0]["kayitlar"], "2026-12-13", "", "",
+                 ek=secilen[0]["ek"])  # başka çalışmada aynı satır
+    r2 = ss.ingest_packages([z2], hedef)
+    assert r2["tables"]["indicator_observations"] == {"gelen": 1, "yeni": 0}
+    with duckdb.connect(str(hedef), read_only=True) as db:
+        assert db.execute("SELECT identity, value, tags FROM indicator_observations").fetchall() == [("b", 2.0, ["y", "z"])]
+
+
+def test_table_merge_rejects_unlisted_table_and_schema_drift(tmp_path):
+    hedef = tmp_path / "hazine.duckdb"
+    kotu = tp.zarf("istatistik", "tablo:comparisons@x#0", [{"id": "1"}], "2026-12-13", "", "",
+                   ek={"tablo": "comparisons", "ddl": "CREATE TABLE comparisons(id VARCHAR)", "sutunlar": ["id"]})
+    farkli = tp.zarf("istatistik", "tablo:indicator_observations@x#0", [{"identity": "q", "yeni_sutun": 1}], "2026-12-13", "", "",
+                     ek={"tablo": "indicator_observations", "ddl": "", "sutunlar": ["identity", "yeni_sutun"]})
+    _db(hedef, [])
+    r = ss.ingest_packages([kotu, farkli], hedef)
+    assert r["processed"] == 0 and len(r["errors"]) == 2  # onay yok: paketler sunucuda kalır
+
+
+def test_server_candidates_reach_github_processing_with_window(tmp_path, monkeypatch):
+    from app import source_intake as si
+    now = datetime(2026, 12, 13, 12)
+    yon = {"Tarım ve Orman Bakanlığı": "sunucu", "FAO": "github"}
+    paket = tp.zarf("haber", "x", [HABER, {**HABER, "publisher": "FAO", "url": "https://fao.org/1"}], "2026-12-13", "", "")
+    durum = tmp_path / "server-status.json"
+    a = ss.sunucu_adaylari([paket], yon, durum, now)
+    assert [c["publisher"] for c in a["adaylar"]] == ["Tarım ve Orman Bakanlığı"]
+    durum.write_text(json.dumps({"sunucu_adaylari": a}))
+    assert ss.sunucu_adaylari([], yon, durum, now.replace(hour=20))["adaylar"] == a["adaylar"]  # yeni paket yok: korunur
+    assert ss.sunucu_adaylari([], yon, durum, now.replace(day=16))["adaylar"] == []  # 48 saat doldu
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    st = json.dumps({"kaynak_yonlendirme": {"uretildi": "20261213T100000Z", "kaynaklar": yon}, "sunucu_adaylari": a})
+    y, ad = si.sunucu_durumu(getir=lambda u: st.encode(), simdi=now.replace(tzinfo=timezone.utc))
+    items = si.sunucudan(ad["Tarım ve Orman Bakanlığı"], "2026-12-13")
+    assert items[0]["okuyan_ortam"] == "sunucu" and si.sunucudan(ad["Tarım ve Orman Bakanlığı"], "2027-03-01") == []
+
+
+def test_reader_field_does_not_create_second_version(tmp_path):
+    from app import research_memory
+    db = tmp_path / "r.duckdb"
+    research_memory.store(db, [HABER], "2026-12-13")
+    r = research_memory.store(db, [{**HABER, "okuyan_ortam": "sunucu"}], "2026-12-13")
+    assert r["versions"] == 1

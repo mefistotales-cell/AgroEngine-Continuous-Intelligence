@@ -133,6 +133,13 @@ def paketle_son_calisma(state, beats):
         adaylar = [{k: v for k, v in c.items() if k != "site_review"} for c in data.get("candidates", [])
                    if isinstance(c, dict) and str(c.get("url", "")).startswith(("https://", "http://"))]
         surum = resolve_code_version()[0] or ""
+        # Toplayıcıların hazine kopyasına yazdığı yeni satırlar (bilimsel, istatistik, maliyet, hayvancılık, belge).
+        # Taban, döngü başında data dalından indirilen kopyadır; paketlendikten sonra silinir (disk).
+        run_dir = Path(b.get("run") or Path(state) / "runs" / b["ts"])
+        taban, guncel = run_dir / "baseline.duckdb", run_dir / "pilot-output" / "research.duckdb"
+        if taban.exists() and guncel.exists():
+            tp.tablo_paketleri(state, taban, guncel, b["ts"], gun, surum)
+            taban.unlink()
         tp.kutuya_koy(state, tp.zarf("kaynak_durumu", f"source_intake@{b['ts']}", durum, gun, "iç ölçüm", surum))
         if adaylar:
             tp.kutuya_koy(state, tp.zarf("haber", f"source_intake@{b['ts']}", adaylar, gun,
@@ -348,6 +355,7 @@ def ingest(bundle, archive, status_path=None):
     # GitHub'daki kaynak okuması bu dosyayı (data dalı) okur; `sunucu` olan kaynağı yeniden sorgulamaz.
     status["kaynak_yonlendirme"] = {"uretildi": status["synced_at"], "kaynaklar": yon,
                                     "sunucuda": sum(1 for v in yon.values() if v == "sunucu")}
+    status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
     summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik,
                "server_news": news, "latest": status["latest_run"]}
@@ -397,6 +405,31 @@ def _birlestir_kaynak_durumu(z, archive):
 BIRLESTIRICILER = {"haber": _birlestir_haber, "kaynak_durumu": _birlestir_kaynak_durumu}
 
 
+ADAY_SINIRI = 4000
+ADAY_OMRU_SAAT = 48
+
+
+def sunucu_adaylari(paketler, yon, status_path, now):
+    """GitHub'ın işleme zinciri (eşleştirme, eksik, bilim, inceleme kuyruğu) için sunucuya yönlendirilen kaynakların
+    son haber adayları. Bu pakette yeni haber yoksa önceki durum dosyasındakiler ömrü (48 saat) dolana dek korunur."""
+    sunucuda = {k for k, v in yon.items() if v == "sunucu"}
+    yeni = []
+    for z in paketler:
+        if isinstance(z, dict) and z.get("tur") == "haber" and isinstance(z.get("kayitlar"), list):
+            yeni += [c for c in z["kayitlar"] if isinstance(c, dict) and c.get("publisher") in sunucuda]
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    if not yeni and status_path and Path(status_path).exists():
+        try:
+            onceki = json.loads(Path(status_path).read_text()).get("sunucu_adaylari") or {}
+            t = datetime.strptime(onceki["uretildi"], "%Y%m%dT%H%M%SZ")
+            if (now - t).total_seconds() <= ADAY_OMRU_SAAT * 3600:
+                return {"uretildi": onceki["uretildi"], "adaylar": [c for c in onceki.get("adaylar", []) if c.get("publisher") in sunucuda]}
+        except (ValueError, KeyError, TypeError):
+            pass
+    tekil = list({c["url"]: c for c in yeni if isinstance(c.get("url"), str)}.values())[:ADAY_SINIRI]
+    return {"uretildi": stamp, "adaylar": tekil}
+
+
 def ingest_packages(paketler, archive):
     """Her paket: özet doğrulanır, kimliğiyle bir kez işlenir (tekrar gelen paket atlanır), türün birleştiricisine
     verilir; başarılıysa `server_packages`'a yazılır (sunucunun silme onayı). Hata olursa onay yazılmaz: paket
@@ -418,7 +451,7 @@ def ingest_packages(paketler, archive):
         if z["paket_id"] in done:
             out["duplicate"] += 1
             continue
-        merge = BIRLESTIRICILER.get(z["tur"])
+        merge = tp.tablo_birlestir if str(z.get("kaynak", "")).startswith("tablo:") else BIRLESTIRICILER.get(z["tur"])
         if merge is None:
             out["no_merger"].append(z["tur"])
             continue
@@ -441,6 +474,10 @@ def ingest_packages(paketler, archive):
                 out["new_by_publisher"][k] = out["new_by_publisher"].get(k, 0) + v
         elif z["tur"] == "kaynak_durumu":
             out["sources"] = sonuc
+        if "tablo" in sonuc:
+            t = out.setdefault("tables", {}).setdefault(sonuc["tablo"], {"gelen": 0, "yeni": 0})
+            t["gelen"] += sonuc["gelen"]
+            t["yeni"] += sonuc["yeni"]
     return out
 
 

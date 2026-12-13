@@ -46,6 +46,8 @@ refresh_archive() {
 }
 if refresh_archive; then
   echo "ok archive_refresh" >>"$RUN/steps.txt"
+  # Dağıtık toplama: döngü sonunda toplayıcıların eklediği satırlar bu tabana göre paketlenir (app/toplama_paketi).
+  cp "$OUT/research.duckdb" "$RUN/baseline.duckdb" || echo "baseline kopyalanamadı" >>"$RUN/log.txt"
 else
   echo "FAIL archive_refresh" >>"$RUN/steps.txt"; failed+=("archive_refresh")
   rm -f "$OUT/research.duckdb"
@@ -58,7 +60,9 @@ if printf '%s\n' "${failed[@]:-}" | grep -qx archive_refresh; then
 else
   step outbox_ack "$PY" -m app.toplama_paketi onay --state "$STATE" --arsiv "$OUT/research.duckdb"
 fi
-step inventory curl --fail --max-time 25 --max-filesize 8000000 -s https://www.cukurovadefteri.com/haber/icerik.json -o "$OUT/inventory.json"
+# Dağıtık toplama (talimat madde 16): sunucu toplama merkezidir, siteden okumaz. Site içerik listesi yalnız mükerrer
+# kontrolü ve eşleştirme içindir; bunlar GitHub'daki işleme zincirinde yapılır.
+echo "skip inventory (site, toplama yükünden ayrıldı)" >>"$RUN/steps.txt"
 step source_intake "$PY" -m app.source_intake "$OUT"
 step content_intake "$PY" -m app.content_intake "$OUT"
 step corroboration "$PY" -m app.corroboration "$OUT"
