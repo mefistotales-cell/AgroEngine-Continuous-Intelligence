@@ -140,3 +140,15 @@ def test_agri_only_kisi_adi_ciftci_tarim_sayilmaz():
     assert not is_agricultural("Bakan Çiftçi'den açıklama")
     assert is_agricultural("Bakan Yumaklı: çiftçiye destek") and is_agricultural("Bakan Çiftçi çiftçilere müjde verdi")
     assert is_agricultural("Çiftçi Kayıt Sistemi başvuruları")
+
+
+def test_tarim_suzgeci_kuresel_terimler():
+    """agri_only: İngilizce/Avrupa dillerinde tarıma özgü terimler; çok anlamlı sözcükler (plant, seed, Ağrı) tarım sayılmaz."""
+    from app.category_map import is_agricultural
+    for t in ("FAO Food Price Index declines in November, led by maize and sugar prices",
+              "Projected Cattle Finishing Breakeven Prices for 2027", "Irrigation scheduling in orchards",
+              "Elevage : la base nationale des opérateurs", "La cosecha de soja", "Rice export ban lifted"):
+        assert is_agricultural(t), t
+    for t in ("IMF raises global growth forecast", "Ağrı'da trafik kazası", "Power plant outage in Texas",
+              "Startup closes seed funding round", "Rice University study on batteries", "Price of gold rises"):
+        assert not is_agricultural(t), t
