@@ -110,3 +110,13 @@ def test_borsalar_liste_okuyucuda_ve_hedefe_esli():
     adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
     assert not {a["name"] for a in adaylar} & set(kayit)
     assert "Kırklareli Ticaret Borsası" not in kayit  # her haberde aynı tarih (sitenin ortak damgası): yanlış tarih üretilmez
+
+
+def test_uretici_birlikleri_liste_okuyucuda():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    hedef = {k["ad"]: k for k in json.loads((KOK / "config/turkiye_250.json").read_text(encoding="utf-8"))["kaynaklar"]}
+    for ad in ("YUM-BİR", "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği"):
+        s = kayit[ad]
+        assert s["liste_deseni"].startswith("^/") and "livestock" in s["topics"] and hedef[ad]["kayit"] == [ad]
+    # her haberde aynı tarih (sitenin ortak damgası) ya da tarih yok: yanlış tarih üretilmez
+    assert not {"Türkiye Tarım Kredi Kooperatifleri", "MARMARABİRLİK", "ÇUKOBİRLİK"} & set(kayit)

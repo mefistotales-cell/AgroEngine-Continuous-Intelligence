@@ -4595,5 +4595,43 @@
     "liste_deseni": "^/(?:duyurular|haberler)/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 4 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "YUM-BİR",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://yum-bir.org/",
+    "topics": [
+      "livestock",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://yum-bir.org/haberler/",
+    "liste_deseni": "^/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 üretici birliği (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 9 tarihli haber, tarihler haber başına farklı. RSS ve wp-json yalnız sabit sayfaları veriyor; haberler /haberler/ altında. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.dsymb.org.tr/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.dsymb.org.tr/",
+    "liste_deseni": "^/haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 üretici birliği (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 9 tarihli haber, tarihler haber başına farklı. Yalnız tarım başlıkları (agri_only)."
   }
 ]
