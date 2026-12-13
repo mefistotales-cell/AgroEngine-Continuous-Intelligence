@@ -4425,5 +4425,42 @@
     "discovery_method": "api",
     "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I148202161 (Giresun University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
     "okuma_gunu": "sali"
+  },
+  {
+    "name": "Türkiye Ziraat Odaları Birliği",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.tzob.org.tr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "inputs",
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON; buluttan canlı okuma 18 haber (13 Kasım–10 Aralık). Ara sertifika certs/intermediates.pem ile doğrulanır (doğrulama kapatılmaz)."
+  },
+  {
+    "name": "Türk Veteriner Hekimleri Birliği",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.tvhb.org.tr/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON, en yeni yazı 10 Aralık 2026 (buluttan canlı okuma)."
   }
 ]

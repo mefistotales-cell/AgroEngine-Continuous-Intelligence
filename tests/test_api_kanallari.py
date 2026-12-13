@@ -114,6 +114,20 @@ def test_universite_kayitlari_tekil_kurum_haftalik_ve_semada_zorunlu():
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate([eksik], sema)
 
+def test_wp_json_kaydin_alan_adinda_ve_html_temizlenir():
+    u = ak.istek("wp_json", GUN, {"homepage": "https://www.tzob.org.tr/"})
+    assert u.startswith("https://www.tzob.org.tr/wp-json/wp/v2/posts?") and "after=2026-11-13T00%3A00%3A00" in u
+    for kotu in (None, {}, {"homepage": "http://www.tzob.org.tr/"}, {"homepage": "https://u:p@x.org/"}):
+        with pytest.raises(ValueError):
+            ak.istek("wp_json", GUN, kotu)
+    govde = json.dumps([{"date": "2026-12-10T18:33:50", "link": "https://www.tzob.org.tr/a/",
+                         "title": {"rendered": "Manisa&#8217;da <b>zeytin</b>"}, "excerpt": {"rendered": "<p>Özet</p>"}},
+                        {"date": "", "link": "https://www.tzob.org.tr/b/", "title": {"rendered": "Tarihsiz"}}]).encode()
+    s = ak.satirlar("wp_json", govde)
+    assert s == [{"link": "https://www.tzob.org.tr/a/", "title": "Manisa’da zeytin", "stamp": "2026-12-10T18:33:50",
+                  "summary": "Özet"}]                                                # tarihsiz yazı alınmaz
+    assert ak.satirlar("wp_json", b'{"code": "rest_forbidden"}') == []
+
 
 def test_haftalik_kaynak_yalniz_okuma_gununde_istek_gonderir(monkeypatch):
     istek = []
