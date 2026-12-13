@@ -1,0 +1,122 @@
+{
+ "gorev": {
+  "gorev_id": "arg-2fa69b32a04d3052",
+  "konu": "Türkiye saha görüntü veri seti",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "bu konu için uzman motor ya da veri yok",
+  "oncelik": "P2",
+  "puan": 30
+ },
+ "sure_sn": 34.8,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 0,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 10,
+  "cozum_cumlesi_olan": 3,
+  "olculmus_etki_olan": 1,
+  "acik_erisim": 5,
+  "turkiye_adresli": 4,
+  "dil_basina": {
+   "tr": 6,
+   "bilinmiyor": 4
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Korunga (Onobrychis viciifolia) Gelişim Evrelerinin Makine Öğrenmesiyle Sınıflandırılması için Referans Tabanlı Sentetik Veri Seti",
+   "yil": 2026,
+   "doi": "10.46876/ja.2072266",
+   "url": "https://doi.org/10.46876/ja.2072266",
+   "dergi": "Journal of Agriculture",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Standartlaştırılmış veride K-means kümeleme üç evreyi hatasız ayırmış (düzeltilmiş Rand indeksi = 1.000; k = 3 için ortalama silhouette genişliği = 0.772); Destek Vektör Makineleri (SVM), Rassal Ormanlar (RF) ve Aşırı Gradyan Artırma (XGBoost) algoritmaları test setinde 1.000 doğruluk sağlamıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Duyarlılık analizinde, evre içi varyans n = 182 varsayımıyla artırıldığında doğruluk 0.817–0.850 düzeyine gerilemiş ve fiziksel olarak olanaksız gözlemler ortaya çıkmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Reçeteden Kotaya: Türkiye İlaç ve OTC Sektörünün Görünmeyen Saha Ekonomisi",
+   "yil": 2026,
+   "doi": "10.5281/zenodo.22739233",
+   "url": "https://doi.org/10.5281/zenodo.22739233",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu çalışma, Türkiye’de ilaç ve OTC ürünlerinin üreticiden hastaya uzanan tanıtım, tavsiye, reçeteleme, satış ve dağıtım zincirinde ortaya çıkan ticari, etik, hukuki ve örgütsel gerilimleri eleştirel bir uygulayıcı perspektifiyle incelemektedir.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Tıbbi tanıtım temsilcilerinin çalışma koşulları ve performans baskısı; kota ve ziyaret hedefleri; CRM, GPS ve dijital çalışan gözetimi; hekim reçeteleme kararlarının çevresindeki tanıtım dinamikleri; eczanelerde OTC ve takviye edici gıda tavsiyeleri; iskonto, mal fazlası ve stok yükleme uygulamaları",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "İnsansız Hava Aracı ve Görüntü İşleme Destekli Yasaklı Bitki Tespiti",
+   "yil": 2026,
+   "doi": "10.17134/khosbd.1886801",
+   "url": "https://doi.org/10.17134/khosbd.1886801",
+   "dergi": "Savunma Bilimleri Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Önerilen çalışma ile tarım arazilerinde ekilmesi yasak olan bitkilerin tespiti yapılarak erken müdahale edilmesinin avantajı sağlanacaktır.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}
