@@ -129,16 +129,19 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
             continue
     ilk = Counter(baslik(g) for _, g in sayfalar)
     genel = {ad for ad, n in ilk.items() if n > 1 and ad}  # farklı makalelerde aynı "başlık" = site adı
-    items = []
+    items, tarihli = [], 0
     for u, g in sayfalar:
         tarih, ad = adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g), baslik(g, genel)
         if not tarih or not ad or len(items) >= 30:
             continue
+        tarihli += 1
         try:
             item = build_item(source, day, u, ad, tarih, "")
         except (ValueError, TypeError):
             continue
         if item:
             items.append({**item, "discovery_method": "liste"})
-    return {"name": source["name"], "status": "ok" if items else "liste_tarihli_haber_yok", "method": "liste",
-            "feed_url": liste, "adres_sayisi": len(adresler), "items": items}
+    # Tarihli haber bulunup süzgeçte (agri_only, 30 gün penceresi) elendiyse kaynak çalışıyordur: akışlardaki gibi "ok"
+    # ve 0 öğe. Onarım zinciri yalnız gerçekten tarihli haber okunamadığında devreye girer.
+    return {"name": source["name"], "status": "ok" if items or tarihli else "liste_tarihli_haber_yok", "method": "liste",
+            "feed_url": liste, "adres_sayisi": len(adresler), "tarihli": tarihli, "items": items}
