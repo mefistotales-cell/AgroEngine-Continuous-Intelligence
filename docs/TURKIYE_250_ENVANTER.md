@@ -3,22 +3,22 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T073214Z.
 
-Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **208**. Kalan 12 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **41**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **193**. Kalan 12 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
 | Merkezi kamu kurumları | 25 | 25 | 11 | 4 | 10 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
-| Üniversiteler | 35 | 35 | 0 | 0 | 35 |
+| Üniversiteler | 35 | 35 | 2 | 0 | 33 |
 | Bilimsel dergiler | 30 | 22 | 0 | 0 | 22 |
-| Ticaret borsaları | 35 | 35 | 3 | 0 | 32 |
+| Ticaret borsaları | 35 | 35 | 5 | 0 | 30 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
-| Kalkınma ajansları | 15 | 15 | 0 | 0 | 15 |
-| Üretici birlikleri ve kooperatifler | 15 | 15 | 3 | 0 | 12 |
+| Kalkınma ajansları | 15 | 15 | 5 | 0 | 10 |
+| Üretici birlikleri ve kooperatifler | 15 | 15 | 4 | 0 | 11 |
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
-| Meslek kuruluşları | 10 | 10 | 0 | 0 | 10 |
-| Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 8 | 0 | 12 |
-| **Toplam** | 250 | 238 | 26 | 4 | 208 |
+| Meslek kuruluşları | 10 | 10 | 1 | 0 | 9 |
+| Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
+| **Toplam** | 250 | 238 | 41 | 4 | 193 |
 
 ## Merkezi kamu kurumları
 
@@ -89,10 +89,10 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | Ankara Üniversitesi | eksik | - |
 | Ege Üniversitesi | eksik | - |
 | Akdeniz Üniversitesi | eksik | - |
-| Atatürk Üniversitesi | eksik | - |
+| Atatürk Üniversitesi | kanalda | Atatürk Üniversitesi |
 | Selçuk Üniversitesi | eksik | - |
 | Bursa Uludağ Üniversitesi | eksik | - |
-| Ondokuz Mayıs Üniversitesi | eksik | - |
+| Ondokuz Mayıs Üniversitesi | kanalda | Ondokuz Mayıs Üniversitesi |
 | Harran Üniversitesi | eksik | - |
 | Tekirdağ Namık Kemal Üniversitesi | eksik | - |
 | Aydın Adnan Menderes Üniversitesi | eksik | - |
@@ -164,7 +164,7 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | Hatay Ticaret Borsası | eksik | - |
 | Osmaniye Ticaret Borsası | eksik | - |
 | Kahramanmaraş Ticaret Borsası | eksik | - |
-| İzmir Ticaret Borsası | eksik | - |
+| İzmir Ticaret Borsası | kanalda | İzmir Ticaret Borsası |
 | Aydın Ticaret Borsası | eksik | - |
 | Manisa Ticaret Borsası | eksik | - |
 | Balıkesir Ticaret Borsası | eksik | - |
@@ -180,7 +180,7 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | Yozgat Ticaret Borsası | eksik | - |
 | Çorum Ticaret Borsası | eksik | - |
 | Tokat Ticaret Borsası | eksik | - |
-| Samsun Ticaret Borsası | eksik | - |
+| Samsun Ticaret Borsası | kanalda | Samsun Ticaret Borsası |
 | Amasya Ticaret Borsası | eksik | - |
 | Karaman Ticaret Borsası | eksik | - |
 | Aksaray Ticaret Borsası | eksik | - |
@@ -222,17 +222,17 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Çukurova Kalkınma Ajansı | eksik | - |
+| Çukurova Kalkınma Ajansı | kanalda | Çukurova Kalkınma Ajansı |
 | Doğu Akdeniz Kalkınma Ajansı | eksik | - |
-| Karacadağ Kalkınma Ajansı | eksik | - |
+| Karacadağ Kalkınma Ajansı | kanalda | Karacadağ Kalkınma Ajansı |
 | İpekyolu Kalkınma Ajansı | eksik | - |
 | Mevlana Kalkınma Ajansı | eksik | - |
 | Ahiler Kalkınma Ajansı | eksik | - |
 | Orta Anadolu Kalkınma Ajansı | eksik | - |
 | Batı Akdeniz Kalkınma Ajansı | eksik | - |
-| Güney Ege Kalkınma Ajansı | eksik | - |
-| Zafer Kalkınma Ajansı | eksik | - |
-| İzmir Kalkınma Ajansı | eksik | - |
+| Güney Ege Kalkınma Ajansı | kanalda | Güney Ege Kalkınma Ajansı |
+| Zafer Kalkınma Ajansı | kanalda | Zafer Kalkınma Ajansı |
+| İzmir Kalkınma Ajansı | kanalda | İzmir Kalkınma Ajansı |
 | Trakya Kalkınma Ajansı | eksik | - |
 | Güney Marmara Kalkınma Ajansı | eksik | - |
 | Orta Karadeniz Kalkınma Ajansı | eksik | - |
@@ -251,7 +251,7 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | YUM-BİR | eksik | - |
 | Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği | eksik | - |
 | Türkiye Damızlık Koyun Keçi Yetiştiricileri Merkez Birliği | eksik | - |
-| Türkiye Arı Yetiştiricileri Merkez Birliği | eksik | - |
+| Türkiye Arı Yetiştiricileri Merkez Birliği | kanalda | Türkiye Arı Yetiştiricileri Merkez Birliği |
 | ÇUKOBİRLİK | eksik | - |
 | TARİŞ | eksik | - |
 | TRAKYABİRLİK | eksik | - |
@@ -278,7 +278,7 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
 | Türkiye Ziraat Odaları Birliği | eksik | - |
-| Ziraat Mühendisleri Odası | eksik | - |
+| Ziraat Mühendisleri Odası | kanalda | Ziraat Mühendisleri Odası |
 | Türk Veteriner Hekimleri Birliği | eksik | - |
 | Gıda Mühendisleri Odası | eksik | - |
 | Türkiye Odalar ve Borsalar Birliği | eksik | - |
@@ -303,11 +303,11 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **26**, kayıtl
 | Ekonomim | kanalda | Ekonomi Gazetesi – Tarım süzgeci |
 | Dünya Gazetesi | eksik | - |
 | Anadolu Ajansı | kanalda | Anadolu Ajansı Ekonomi – Tarım süzgeci |
-| TRT Haber | eksik | - |
-| NTV | eksik | - |
-| CNBC-e | eksik | - |
+| TRT Haber | kanalda | TRT Haber |
+| NTV | kanalda | NTV |
+| CNBC-e | kanalda | CNBC-e |
 | İhlas Haber Ajansı | eksik | - |
-| Demirören Haber Ajansı | eksik | - |
+| Demirören Haber Ajansı | kanalda | Demirören Haber Ajansı |
 | Yeni Adana | eksik | - |
 | Mersin yerel basını (seçilecek) | eksik | - |
 | Konya yerel basını (seçilecek) | eksik | - |
