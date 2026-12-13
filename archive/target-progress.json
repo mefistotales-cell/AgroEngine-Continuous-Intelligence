@@ -1,14 +1,14 @@
 {
   "day": "2026-12-13",
   "status_counts": {
-    "aday": 14290,
+    "aday": 14305,
     "künye": 186,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 8416,
+      "aday": 8431,
       "künye": 186,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -155,7 +155,7 @@
     "feasibility_studies": 1,
     "active_sources": 155,
     "cycle_success_rate": 98.4,
-    "_cycles": 62,
+    "_cycles": 63,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,8 +163,8 @@
     "duplicate_rate": 0.11,
     "duplicate_rate_eski_yontem": 0.31,
     "duplicate_detail": {
-      "satır": 569331,
-      "tekil": 568723,
+      "satır": 569353,
+      "tekil": 568745,
       "mükerrer": 608,
       "çelişkili_anahtar": 321,
       "çelişkiler": [
@@ -411,11 +411,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 6464,
-          "tekil": 6430,
+          "satır": 6479,
+          "tekil": 6445,
           "mükerrer": 34,
           "çelişkili anahtar": 0,
-          "oran": 0.53
+          "oran": 0.52
         },
         "livestock_records": {
           "satır": 18792,
@@ -453,11 +453,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 5138,
-          "tekil": 4571,
+          "satır": 5145,
+          "tekil": 4578,
           "mükerrer": 567,
           "çelişkili anahtar": 321,
-          "oran": 11.04
+          "oran": 11.02
         }
       }
     },

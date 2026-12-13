@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 14290, künye 186, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 14305, künye 186, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,14 +21,14 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 569331, tekil kayıt 568723, mükerrer 608 (oran %0.11; eski ölçü %0.31); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 34 / 6464 (%0.53), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 569353, tekil kayıt 568745, mükerrer 608 (oran %0.11; eski ölçü %0.31); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 34 / 6479 (%0.52), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
-- mükerrer, open_data_records: 567 / 5138 (%11.04), çelişkili anahtar 321
+- mükerrer, open_data_records: 567 / 5145 (%11.02), çelişkili anahtar 321
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | domestic consumption → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | feed dom. consumption → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | yield → değerler (tabloda)
