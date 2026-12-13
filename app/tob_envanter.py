@@ -122,11 +122,17 @@ def sonraki(simdi, basarili, neden, ardisik):
     return simdi + timedelta(days=min(30, 2 ** max(0, ardisik - 1)))
 
 
+# Editör kararı (13 Aralık 2026): #419 kabul ölçütleri için araştırma enstitüleri, *.tarimorman.gov.tr alt alan adları,
+# istatistik sitesi ve Bakanlık ana sitesi (robots durumu) sıranın başına alınır. Robots ve hız sınırları değişmez.
+ONCELIKLI_TUR = {"enstitu": 0, "alt_alan_adi": 1, "istatistik": 1, "bakanlik": 2}
+
+
 def sira(db, env, simdi, parti):
-    """Zamanı gelen kaynaklar, hiç denenmemiş ve en eski 'sonraki_deneme' önce (yarıda kalan çalışma buradan sürer)."""
+    """Zamanı gelen kaynaklar: önce öncelikli türler (enstitü, alt alan adı, istatistik, ana site), sonra hiç denenmemiş
+    ve en eski 'sonraki_deneme' (yarıda kalan çalışma buradan sürer)."""
     p = {r[0]: r[1] for r in db.execute("SELECT id, sonraki_deneme FROM profil")}
     gelen = [k for k in env if not p.get(k["id"]) or p[k["id"]] <= simdi.isoformat()]
-    return sorted(gelen, key=lambda k: (p.get(k["id"]) or "", k["id"]))[:parti]
+    return sorted(gelen, key=lambda k: (ONCELIKLI_TUR.get(k.get("tur"), 9), p.get(k["id"]) or "", k["id"]))[:parti]
 
 
 # ---------- tek kaynak ölçümü ----------
