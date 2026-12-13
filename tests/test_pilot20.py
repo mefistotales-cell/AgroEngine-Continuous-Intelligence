@@ -92,3 +92,13 @@ def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
     # aynı arama imzası (konu, ürün, kapsam) başka pilotta kullanıldıysa farklı görevle de tekrarlanmaz
     a = k.gorev_sec(str(db), "s1")
     assert k.gorev_sec(str(db), "s3", {a["gorev_id"], k.imza(a)})["gorev_id"] == "d"
+
+
+def test_acik_kesif_genel_eksik_metninde_konu_aranir():
+    k = _yukle("pilot20_kesif")
+    g = {"konu": "robotların Türkiye fiyatı ve servis ağı", "urun": None, "kapsam": "Türkiye",
+         "eksik": "bu konu için uzman motor ya da veri yok"}
+    assert k.arama_sorunu(g) == "robotların Türkiye fiyatı ve servis ağı"
+    h = dict(g, konu="Türkiye saha görüntü veri seti")
+    assert k.imza(g) != k.imza(h)
+    assert k.arama_sorunu({"konu": "ekonomi", "eksik": "Gübre: kullanım miktarı kaynağı bulunamadı"}).startswith("Gübre")

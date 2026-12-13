@@ -43,9 +43,18 @@ def soru_kimligi(soru):
     return soru if isinstance(soru, str) else soru["id"]
 
 
+GENEL_EKSIK = ("uzman motor ya da veri yok",)
+
+
+def arama_sorunu(g):
+    """Eksik metni genel bir cümleyse ("bu konu için uzman motor ya da veri yok") asıl konu metni aranır."""
+    eksik = g.get("eksik") or ""
+    return g["konu"] if any(x in eksik for x in GENEL_EKSIK) else eksik
+
+
 def imza(g):
-    """Arama imzası: keşif sorgusu konu + ürün + kapsamdan kurulur; aynı imza aynı aramadır."""
-    return ("imza", g["konu"], g["urun"], g["kapsam"])
+    """Arama imzası: keşif sorgusu konu + ürün + kapsam + aranan metinden kurulur; aynı imza aynı aramadır."""
+    return ("imza", g["konu"], g["urun"], g["kapsam"], arama_sorunu(g) if g["konu"] not in STANDART else "")
 
 
 def gorev_sec(db, sid, haric=(), tercih=()):
@@ -170,7 +179,7 @@ def main(argv=None):
                 print(no, "görev yok", flush=True)
                 continue
             bas = time.time()
-            s = ck.kesfet(g["eksik"], g["konu"], g["urun"], t=t, il=g["kapsam"], n=5, metin_ust=2)
+            s = ck.kesfet(arama_sorunu(g), g["konu"], g["urun"], t=t, il=g["kapsam"], n=5, metin_ust=2)
             sure = round(time.time() - bas, 1)
             alinan |= {g["gorev_id"], imza(g)}
             if a.ham:
