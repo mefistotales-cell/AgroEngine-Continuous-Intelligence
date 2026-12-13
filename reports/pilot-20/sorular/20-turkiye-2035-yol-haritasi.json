@@ -6,10 +6,28 @@
   "maize",
   "tomato"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
   "bilim",
-  "teknoloji"
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "agricultural technology",
@@ -34,5 +52,6 @@
  "motoru_olmayan_konular": [
   "yerli sanayi kapasitesi envanteri",
   "Türkiye patent ve proje sayıları"
- ]
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

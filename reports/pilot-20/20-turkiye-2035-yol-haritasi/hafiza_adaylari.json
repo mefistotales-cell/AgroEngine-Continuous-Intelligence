@@ -1,5 +1,195 @@
 {
- "adaylar": [],
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 1071929,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1900999,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 765150,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 299468,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1031473,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 119036,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İzmir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 91077,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İzmir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 76882,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İzmir",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 1105525,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bursa",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 216363,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bursa",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 165827,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bursa",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 1335416,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Samsun",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 304535,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Samsun",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 28664,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Samsun",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 43538,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzurum",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 212488,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzurum",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 302,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzurum",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 7968,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şanlıurfa",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 519328,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şanlıurfa",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1108056,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şanlıurfa",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 404493,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
  "yazildi": false,
  "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
 }

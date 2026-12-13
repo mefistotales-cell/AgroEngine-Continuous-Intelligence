@@ -5,12 +5,28 @@
   "dairy",
   "cattle"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
-  "yem",
-  "hayvancilik",
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
   "pazar",
-  "bilim"
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "soybean meal replacement",
@@ -49,5 +65,6 @@
   "hayvan sağlığı ve besleme sonucu uzman doğrulaması (veteriner/zootekni)",
   "yerli küspe tedarik sürekliliği ve mevsimsel bulunabilirlik",
   "yem mevzuatı uygunluğu"
- ]
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

@@ -4,14 +4,28 @@
  "urunler": [
   "dairy"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
-  "yem",
-  "hayvancilik",
-  "thi",
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
   "pazar",
   "bilim",
-  "teknoloji"
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "dairy",
@@ -39,5 +53,6 @@
   "il düzeyi süt üretimi ve hayvan sayısı (TÜİK indirmesi bekleniyor)",
   "veteriner ve hayvan sağlığı maliyeti",
   "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
- ]
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

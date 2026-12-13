@@ -5,23 +5,24 @@
 | Alan | Değer |
 |---|---|
 | Başarı durumu | **tamamlandı** |
-| Görev | `pilot20-aycicegi-20261213T180622Z-ee5f70ee` |
+| Görev | `pilot20-aycicegi-20261213T181645Z-aca74fa2` |
+| İller | Edirne, Tekirdağ, Kırklareli, Konya |
 | Yöntem | `app.arastirma_yurutucu` 13 adım (çerçeve → hafıza adayları); ortak hazine (`research.duckdb`, data dalı) salt okunur tarandı |
-| Motorlar | iklim (tamam), don (tamam), toprak (tamam), su (tamam), uretim (tamam), ekonomi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam) |
-| Kaynak | 20 izlenebilir kaynak (adres + SHA-256), 3 DOI; Bakanlık/TAGEM künye eşleşmesi 78 |
-| Veri | iklim, don, toprak, su, uretim, ekonomi, pazar, bilim, teknoloji motorlarından bulgu |
-| Ekonomik hesap | yayınlanmış kaynaklı değer: 7 yayın, 2020 sonrası 5 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: yapılmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok; Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik |
+| Motorlar | iklim (tamam), don (tamam), toprak (tamam), su (tamam), uretim (tamam), ekonomi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam), hayvancilik (tamam), yem (tamam), thi (tamam) |
+| Kaynak | 23 izlenebilir kaynak (adres + SHA-256), 3 DOI; Bakanlık/TAGEM künye eşleşmesi 78 |
+| Veri | iklim, don, toprak, su, uretim, ekonomi, pazar, bilim, teknoloji, hayvancilik, yem, thi motorlarından bulgu |
+| Ekonomik hesap | yayınlanmış kaynaklı değer: 8 yayın, 2020 sonrası 6 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: yapılmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok; Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik |
 | Bilimsel kanıt | hazine: eşleşen kayıt 1, düzey {'B3': 1} (kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış); OpenAlex özetlerinden sayısal bulgu çıkan yayın: 21 |
 | Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health |
-| Eksikler | 41 (ayrıntı aşağıda) |
+| Eksikler | 47 (ayrıntı aşağıda) |
 | İşlenen PDF | 0 (bu çalıştırma PDF indirmez; PDF işleme sunucuda `tob_belge` adımındadır) |
-| Süre / RAM | 4.9 sn / 180.8 MB (en yüksek, alt süreç) |
+| Süre / RAM | 5.3 sn / 168.6 MB (en yüksek, alt süreç) |
 | Yayın | yok (iç analiz; publish_enabled false) |
 
 ---
 # Trakya ve Konya'da ayçiçeği üretiminde maliyet, verim, kuraklık ve fiyat riski nasıl; kuraklığa dayanıklı çeşit ve azaltılmış toprak işleme geliri korur mu?
 
-Görev: `pilot20-aycicegi-20261213T180622Z-ee5f70ee` · iç analiz, yayın yok · 2026-12-13T18:06:22Z
+Görev: `pilot20-aycicegi-20261213T181645Z-aca74fa2` · iç analiz, yayın yok · 2026-12-13T18:16:45Z
 
 ## Adımlar
 
@@ -29,9 +30,9 @@ Görev: `pilot20-aycicegi-20261213T180622Z-ee5f70ee` · iç analiz, yayın yok �
 |---|---|---|---|---|
 | 1 | Sorunun çerçevesi | tamam | 1 ms |  |
 | 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 2508 ms |  |
+| 3 | Ortak hazine taraması | tamam | 2457 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 2225 ms |  |
+| 5 | Uzman motorlar | tamam | 2727 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 0 ms |  |
@@ -45,15 +46,18 @@ Görev: `pilot20-aycicegi-20261213T180622Z-ee5f70ee` · iç analiz, yayın yok �
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| iklim | tamam | 579 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
+| iklim | tamam | 585 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
 | don | tamam | 1 ms | 4 |  |
-| toprak | tamam | 14 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
-| su | tamam | 88 ms | 4 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
-| uretim | tamam | 1300 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
-| ekonomi | tamam | 218 ms | 27 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz. |
-| pazar | tamam | 9 ms | 5 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
-| bilim | tamam | 8 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| toprak | tamam | 13 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 85 ms | 4 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
+| uretim | tamam | 1236 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 223 ms | 27 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz. |
+| pazar | tamam | 8 ms | 5 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| bilim | tamam | 6 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
 | teknoloji | tamam | 8 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
+| hayvancilik | tamam | 304 ms | 4 | Türkiye düzeyindedir; il düzeyi değildir. |
+| yem | tamam | 0 ms | 1 | Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı. |
+| thi | tamam | 258 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
 
 ## İklim
 
@@ -116,6 +120,25 @@ DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme)
 - Kırklareli: clay_0-5cm_mean 29.0286 %; phh2o_0-5cm_mean 6.6244 pH; sand_0-5cm_mean 33.5850 %; soc_0-5cm_mean 49.8421 g/kg; ocd_0-5cm_250m 42.671 kg/m3; ocs_0-30cm_250m 46.9989 t/ha; cfvo_0-5cm_250m 11.6202 vol%; wv0033_0-5cm_250m 32.8019 vol%; wv1500_0-5cm_250m 16.0159 vol%
 - Tekirdağ: clay_0-5cm_mean 30.4048 %; phh2o_0-5cm_mean 6.8157 pH; sand_0-5cm_mean 30.9585 %; soc_0-5cm_mean 45.2177 g/kg; ocd_0-5cm_250m 40.2457 kg/m3; ocs_0-30cm_250m 46.6673 t/ha; cfvo_0-5cm_250m 13.2449 vol%; wv0033_0-5cm_250m 32.0366 vol%; wv1500_0-5cm_250m 16.565 vol%
 
+## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
+
+4 ilde yılın en yüksek aylık öğle THI'si: en düşük 77.5, medyan 78.4, en yüksek 81.2. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).
+
+| İl | En yüksek aylık THI | Ay |
+|---|---|---|
+| Edirne | 81.2 | 7 |
+| Tekirdağ | 78.4 | 7 |
+| Kırklareli | 77.9 | 7 |
+| Konya | 77.5 | 7 |
+
+**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 3 ayrı hücre (2 yüksek hücreli nokta elendi): en düşük 79.7, medyan 79.98, en yüksek 80.24.
+
+| Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |
+|---|---|---|---|---|
+| EDIRNE | Edirne | 118.81 | 80.24 | 7 |
+| TEKIRDAG | Tekirdağ | 98.23 | 79.98 | 7 |
+| Kırklareli | Kırklareli | 175.48 | 79.7 | 7 |
+
 ## Pazar (borsa bültenleri)
 
 - Edirne / sunflower: işlem görmüş fiyat 0; hal bülteninde yok
@@ -123,7 +146,7 @@ DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme)
 - Kırklareli / sunflower: işlem görmüş fiyat 0; hal bülteninde yok
 - Tekirdağ / sunflower: işlem görmüş fiyat 0; hal bülteninde yok
 
-## Eksik bilgiler (41)
+## Eksik bilgiler (47)
 
 - don / sunflower / Edirne: don–ekim karşılaştırması bu ürün için yok
 - don / sunflower / Tekirdağ: don–ekim karşılaştırması bu ürün için yok
@@ -166,6 +189,12 @@ DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme)
 - pazar / sunflower / Konya: işlem görmüş borsa fiyatı yok
 - pazar / sunflower: TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok
 - teknoloji / Türkiye: eşleşen pilot/proje tasarımı yok
+- hayvancilik / Edirne: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Tekirdağ: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kırklareli: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Konya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- yem / sunflower / Türkiye: bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır
+- thi / Türkiye: öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)
 
 ## Ekonomi
 
@@ -214,10 +243,14 @@ Eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_wel
 - Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.
 - ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).
 - MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.
+- NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
 - Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
 - SoilGrids model tahminidir; tarla analizinin yerini tutmaz.
+- THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.
 - TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
+- Türkiye düzeyindedir; il düzeyi değildir.
+- Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.
 - İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.
 - İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
 - **Saha:** Edirne/sunflower: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
@@ -254,6 +287,9 @@ Eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_wel
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
 - CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
+- Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
+- THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
+- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
 
 ![Yıllık yağış normali](yagis.svg)
 
@@ -261,7 +297,7 @@ Eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_wel
 
 ## Kaynaklı maliyet ve kârlılık değerleri (Türkiye adresli yayınlar, OpenAlex özeti; kısa alıntı)
 
-Konuya uyan **7** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts/pilot20_maliyet.py`). Değerler yayının kendi yılı, yeri ve yöntemiyle geçerlidir; birbirleriyle ya da bugünkü fiyatlarla toplanmaz, AgroEngine hesabı değildir ve editör doğrulaması bekler. Yıl farkı olan değerler güncel maliyet sayılmaz.
+Konuya uyan **8** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts/pilot20_maliyet.py`). Değerler yayının kendi yılı, yeri ve yöntemiyle geçerlidir; birbirleriyle ya da bugünkü fiyatlarla toplanmaz, AgroEngine hesabı değildir ve editör doğrulaması bekler. Yıl farkı olan değerler güncel maliyet sayılmaz.
 
 - **İklim Değişikliği Boyutunda Tarımsal Üreticilerin Net Karı Yüksek Ürünlere Yönlendirilmesi; Şakayık (Paeonia) Bitkisi Örneği** (2026, Tarım Ekonomisi Araştırmaları Dergisi; lisans: belirtilmemiş) — https://doi.org/10.61513/tead.1797137
   - “İncelenen işletmelerde arpanın dekara net getirisi 828 TL, çerezlik ayçiçeğinin dekara net getirisi 2.364 TL, dane mısırın dekara net getirisi 5.498 TL, ekmeklik buğdayın dekara net getirisi 1.583 TL, fasulyenin (kuru) dekara net getirisi 8.203TL, şeker pancarının dekara net getirisi 9.465 TL olduğu”
@@ -269,6 +305,9 @@ Konuya uyan **7** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts/
 
 - **Evaluation of the Profitability and Competitiveness of Strategic Products with the Policy Analysis Matrix: The Case of Tekirdağ, Türkiye** (2025, Sustainability; lisans: cc-by) — https://doi.org/10.3390/su17115112
   - “The findings reveal positive private profitability for wheat (354.86 USD/ha) and sunflower (240.82 USD/ha), with higher social profitability (431.78 USD/ha for wheat, 641.39 USD/ha for sunflower) indicating inherent efficiency.”
+
+- **Response of conventional sunflower cultivars to drift rates of synthetic auxin herbicides** (2024, PeerJ; lisans: cc-by) — https://doi.org/10.7717/peerj.16729
+  - “Quinclorac and FBP drift rates resulted in up to 52-61% and 85-100% injury and 82-88% and 100% yield loss, respectively.”
 
 - **Yağlık Ayçiçeği (Helianthus annuus, L.) Üretiminde İşletme Büyüklük Gruplarına Göre Girdi Kullanım Etkinliğinin Analizi** (2022, Türk Tarım ve Doğa Bilimleri Dergisi; lisans: belirtilmemiş) — https://doi.org/10.30910/turkjans.903082
   - “İşletmelerin geneline göre yağlık ayçiçeği üretim maliyeti 873.29 USD ha-1 olup, en düşük maliyet 866.20 USD ha-1 ile büyük işletmelere, kg başına en düşük maliyet ise 0.48 USD ha-1 ile orta büyüklükteki işletmelere aittir.”
@@ -290,7 +329,7 @@ Konuya uyan **7** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts/
 
 ## Okunan bilimsel bulgular (OpenAlex özetleri; kısa alıntı, özet metni saklanmadı)
 
-Künye eşleşmelerinden en yeni 40 yayın seçildi; özeti olan 32, sayısal bulgu çıkan **21**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
+Künye eşleşmelerinden en yeni yayınlar (eşleşme azsa Türkiye adresli OpenAlex aramasıyla tamamlanır; `kaynak: openalex_tr_arama`) — toplam 40 yayın seçildi; özeti olan 32, sayısal bulgu çıkan **21**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
 
 - **Yield and Stability in Confectionery Sunflower Genotypes: AMMI–GGE and WAASBY Approach** (2026, ISPEC Journal of Agricultural Sciences; lisans: cc-by) — https://doi.org/10.5281/zenodo.20178745
   - girdiler: “In this study, the seed yield performance and genotype × environment interaction (GEI) of five genotypes (G1–G5) were evaluated in a multi-location field trial of sunflower grown for confectionery sunflower seed production at four locations in Türkiye (Edirne, Konya, Bursa, and Manisa).”

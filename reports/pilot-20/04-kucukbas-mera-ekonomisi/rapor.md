@@ -5,23 +5,24 @@
 | Alan | Değer |
 |---|---|
 | Başarı durumu | **tamamlandı** |
-| Görev | `pilot20-kucukbas-mera-20261213T180558Z-bbd1255c` |
+| Görev | `pilot20-kucukbas-mera-20261213T181614Z-6d529cad` |
+| İller | Konya, Adana, İzmir, Bursa, Samsun, Erzurum, Şanlıurfa — Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok) |
 | Yöntem | `app.arastirma_yurutucu` 13 adım (çerçeve → hafıza adayları); ortak hazine (`research.duckdb`, data dalı) salt okunur tarandı |
-| Motorlar | yem (tamam), hayvancilik (tamam), thi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam) |
-| Kaynak | 10 izlenebilir kaynak (adres + SHA-256), 0 DOI; Bakanlık/TAGEM künye eşleşmesi 264 |
-| Veri | yem, hayvancilik, thi, pazar, bilim, teknoloji motorlarından bulgu |
-| Ekonomik hesap | yayınlanmış kaynaklı değer: 9 yayın, 2020 sonrası 8 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: soru kapsamında ekonomi motoru yok |
+| Motorlar | iklim (tamam), don (tamam), toprak (tamam), su (tamam), uretim (tamam), ekonomi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam), hayvancilik (tamam), yem (tamam), thi (tamam) |
+| Kaynak | 24 izlenebilir kaynak (adres + SHA-256), 2 DOI; Bakanlık/TAGEM künye eşleşmesi 264 |
+| Veri | iklim, don, toprak, su, uretim, ekonomi, pazar, bilim, teknoloji, hayvancilik, yem, thi motorlarından bulgu |
+| Ekonomik hesap | yayınlanmış kaynaklı değer: 9 yayın, 2020 sonrası 8 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: yapılmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok; kg/da verim yok |
 | Bilimsel kanıt | hazine: eşleşen kayıt 3, düzey {'B2': 3} (kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış); OpenAlex özetlerinden sayısal bulgu çıkan yayın: 14 |
-| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health |
-| Eksikler | 8 (ayrıntı aşağıda) |
+| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health |
+| Eksikler | 148 (ayrıntı aşağıda) |
 | İşlenen PDF | 0 (bu çalıştırma PDF indirmez; PDF işleme sunucuda `tob_belge` adımındadır) |
-| Süre / RAM | 2.7 sn / 167.0 MB (en yüksek, alt süreç) |
+| Süre / RAM | 7.5 sn / 189.3 MB (en yüksek, alt süreç) |
 | Yayın | yok (iç analiz; publish_enabled false) |
 
 ---
 # Türkiye'de koyun ve keçi yetiştiriciliğinde mera kullanımı, yem maliyeti ve sıcak stresi işletme ekonomisini nasıl etkiliyor; mera ıslahı ve rotasyonlu otlatma kârlılığı artırır mı?
 
-Görev: `pilot20-kucukbas-mera-20261213T180558Z-bbd1255c` · iç analiz, yayın yok · 2026-12-13T18:05:58Z
+Görev: `pilot20-kucukbas-mera-20261213T181614Z-6d529cad` · iç analiz, yayın yok · 2026-12-13T18:16:14Z
 
 ## Adımlar
 
@@ -29,9 +30,9 @@ Görev: `pilot20-kucukbas-mera-20261213T180558Z-bbd1255c` · iç analiz, yayın 
 |---|---|---|---|---|
 | 1 | Sorunun çerçevesi | tamam | 1 ms |  |
 | 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 1927 ms |  |
+| 3 | Ortak hazine taraması | tamam | 4135 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 616 ms |  |
+| 5 | Uzman motorlar | tamam | 3294 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 0 ms |  |
@@ -45,34 +46,105 @@ Görev: `pilot20-kucukbas-mera-20261213T180558Z-bbd1255c` · iç analiz, yayın 
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| yem | tamam | 1 ms | 7 | Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister. |
-| hayvancilik | tamam | 314 ms | 0 | Türkiye düzeyindedir; il düzeyi değildir.; SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz. |
-| thi | tamam | 277 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
-| pazar | tamam | 10 ms | 0 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| iklim | tamam | 952 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
+| don | tamam | 1 ms | 14 |  |
+| toprak | tamam | 14 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 90 ms | 7 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
+| uretim | tamam | 1226 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 422 ms | 98 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz. |
+| pazar | tamam | 8 ms | 14 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
 | bilim | tamam | 5 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
 | teknoloji | tamam | 9 ms | 0 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
+| hayvancilik | tamam | 305 ms | 7 | Türkiye düzeyindedir; il düzeyi değildir.; SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz. |
+| yem | tamam | 0 ms | 7 | Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister. |
+| thi | tamam | 263 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
+
+## İklim
+
+AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tarım alanını temsil eden değer CHIRPS tarım alanı ağırlıklı yağış normalidir.
+
+| İl | Hücre | Dönem | Sıcaklık °C | Yağış mm (tek hücre) | Yağış normali mm (tarım alanı, 1991-2020) | Tmax≥35 gün | Don günü | Kurak yıl (SPEI-12 < -1) |
+|---|---|---|---|---|---|---|---|---|
+| Konya | 38.0, 32.6 | 2015-2025 | 12.8 | 345.2 | 427.9 | 4.7 | 84.1 | 3/2016-2025 |
+| Adana | 37.4, 35.6 | 2015-2025 | 19.2 | 1119.9 | 751.2 | 67.6 | 5.0 | 5/2016-2025 |
+| İzmir | 38.5, 27.3 | 2015-2025 | 15.5 | 736.6 | 706.0 | 8.3 | 17.6 | 5/2016-2025 |
+| Bursa | 40.1, 29.0 | 2015-2025 | 12.3 | 872.0 | 692.4 | 0.0 | 44.3 | 4/2016-2025 |
+| Samsun | 41.2, 36.0 | 2015-2025 | 11.1 | 871.4 | 744.9 | 0.0 | 62.2 | 2/2016-2025 |
+| Erzurum | 40.1, 41.5 | 2015-2025 | 4.6 | 752.1 | 524.4 | 0.0 | 181.5 | 4/2016-2025 |
+| Şanlıurfa | 37.2, 39.1 | 2015-2025 | 19.0 | 364.9 | 461.1 | 95.6 | 12.9 | 5/2016-2025 |
+- **Adana**: tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor.
+- **Erzurum**: tek hücre yağışı 752.1 mm, tarım alanı normali 524.4 mm (%+43); tek hücre değerleri bu il için tarımı temsil etmiyor.
+
+ERA5-Land, tarım alanı ağırlıklı (0,1°, yeniden analiz; gün UTC). Tek hücreden farkı temsil farkıdır.
+
+| İl | Dönem | Sıcaklık °C | Yağış mm | Tmax≥35 gün | Don günü | Tarım kapsaması |
+|---|---|---|---|---|---|---|
+| Konya | 2015-2025 | 12.9 | 371.5 | 4.4 | 82.0 | 1.0 |
+| Adana | 2015-2025 | 18.2 | 885.8 | 19.7 | 8.5 | 0.9525 |
+| İzmir | 2015-2025 | 17.2 | 713.5 | 31.0 | 16.1 | 0.9836 |
+| Bursa | 2015-2025 | 14.4 | 728.1 | 2.5 | 28.5 | 0.998 |
+| Samsun | 2015-2025 | 12.5 | 725.4 | 0.1 | 46.0 | 0.9767 |
+| Erzurum | 2015-2025 | 7.2 | 642.1 | 0.0 | 162.1 | 1.0 |
+| Şanlıurfa | 2015-2025 | 18.7 | 444.2 | 89.4 | 23.5 | 1.0 |
+
+## Su
+
+| İl | ET₀ tarım ağırlıklı (mm/yıl) | Dönem | Ürün ETc (rehber, mm) | DSİ sulama oranı |
+|---|---|---|---|---|
+| Adana | 1350.0 | 2015-2025 | — | 0.98 (2024) |
+| Bursa | 1085.0 | 2015-2025 | — | 0.77 (2024) |
+| Erzurum | 1000.0 | 2015-2025 | — | 0.53 (2024) |
+| İzmir | 1358.0 | 2015-2025 | — | 0.76 (2024) |
+| Konya | 1291.0 | 2015-2025 | — | 0.56 (2024) |
+| Samsun | 998.0 | 2015-2025 | — | 0.66 (2024) |
+| Şanlıurfa | 1648.0 | 2015-2025 | — | 1.0091 (2024) |
+
+DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme): alan 149–3428 TL/da, hacim 200–1104 TL/1000 m³. Maliyete konmadı.
+
+## Su: Türkiye düzeyi (FAO AQUASTAT)
+
+| Gösterge | Son resmî (A) | Son kayıt | Not |
+|---|---|---|---|
+| % of the cultivated area equipped for irrigation [4331] | — | 8.168 % (2023, tahmin) |  |
+| Agricultural water withdrawal [4250] | 56.127 10^9 m3/year (2022) | 56.127 10^9 m3/year (2023, imputasyon) |  |
+| Agricultural water withdrawal as % of total water withdrawal [4254] | — | 86.927 % (2023, imputasyon) |  |
+| Area equipped for full control irrigation: actually irrigated [4461] | 1945 1000 ha (2022) | 1945 1000 ha (2023, imputasyon) |  |
+| Area equipped for irrigation: total [4313] | 3564 1000 ha (2022) | 1958 1000 ha (2023, tahmin) | seri kırılması: 2023 tahmin değeri 1958, son resmî (2022) 3564; resmî değer esas alınır, fark kaynakla doğrulanmadan yorumlanmaz |
+| Ratio between rainfed and irrigated yields [4557] | — | 1.607 birimsiz (2023, imputasyon) |  |
+| SDG 6.4.2. Water Stress [4550] | — | 47.887 % (2023, tahmin) |  |
+| Total renewable water resources [4188] | — | 211.6 10^9 m3/year (2023, imputasyon) |  |
+| Total water withdrawal [4253] | 64.568 10^9 m3/year (2022) | 64.568 10^9 m3/year (2023, imputasyon) |  |
+
+## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)
+
+- Adana: clay_0-5cm_mean 31.0687 %; phh2o_0-5cm_mean 6.8930 pH; sand_0-5cm_mean 31.2191 %; soc_0-5cm_mean 45.1802 g/kg; ocd_0-5cm_250m 39.6479 kg/m3; ocs_0-30cm_250m 47.6709 t/ha; cfvo_0-5cm_250m 16.6275 vol%; wv0033_0-5cm_250m 30.7326 vol%; wv1500_0-5cm_250m 20.547 vol%
+- Bursa: clay_0-5cm_mean 26.4728 %; phh2o_0-5cm_mean 6.6052 pH; sand_0-5cm_mean 37.0629 %; soc_0-5cm_mean 58.7476 g/kg; ocd_0-5cm_250m 43.18 kg/m3; ocs_0-30cm_250m 50.2467 t/ha; cfvo_0-5cm_250m 15.9228 vol%; wv0033_0-5cm_250m 30.3721 vol%; wv1500_0-5cm_250m 17.3162 vol%
+- Erzurum: clay_0-5cm_mean 27.9807 %; phh2o_0-5cm_mean 6.8834 pH; sand_0-5cm_mean 34.0050 %; soc_0-5cm_mean 57.8647 g/kg; ocd_0-5cm_250m 42.9051 kg/m3; ocs_0-30cm_250m 61.0659 t/ha; cfvo_0-5cm_250m 18.5129 vol%; wv0033_0-5cm_250m 29.964 vol%; wv1500_0-5cm_250m 17.1419 vol%
+- Konya: clay_0-5cm_mean 30.3750 %; phh2o_0-5cm_mean 7.3679 pH; sand_0-5cm_mean 28.9746 %; soc_0-5cm_mean 31.5282 g/kg; ocd_0-5cm_250m 33.0637 kg/m3; ocs_0-30cm_250m 42.7469 t/ha; cfvo_0-5cm_250m 13.5161 vol%; wv0033_0-5cm_250m 30.4316 vol%; wv1500_0-5cm_250m 19.3488 vol%
+- Samsun: clay_0-5cm_mean 32.5975 %; phh2o_0-5cm_mean 6.7896 pH; sand_0-5cm_mean 27.9404 %; soc_0-5cm_mean 60.3251 g/kg; ocd_0-5cm_250m 47.2748 kg/m3; ocs_0-30cm_250m 56.3171 t/ha; cfvo_0-5cm_250m 12.3541 vol%; wv0033_0-5cm_250m 33.1571 vol%; wv1500_0-5cm_250m 17.8946 vol%
+- İzmir: clay_0-5cm_mean 27.9408 %; phh2o_0-5cm_mean 6.6411 pH; sand_0-5cm_mean 33.8723 %; soc_0-5cm_mean 45.0181 g/kg; ocd_0-5cm_250m 41.542 kg/m3; ocs_0-30cm_250m 48.599 t/ha; cfvo_0-5cm_250m 15.9069 vol%; wv0033_0-5cm_250m 30.7705 vol%; wv1500_0-5cm_250m 18.8838 vol%
+- Şanlıurfa: clay_0-5cm_mean 44.4922 %; phh2o_0-5cm_mean 7.2960 pH; sand_0-5cm_mean 15.6886 %; soc_0-5cm_mean 24.5869 g/kg; ocd_0-5cm_250m 29.2254 kg/m3; ocs_0-30cm_250m 38.4611 t/ha; cfvo_0-5cm_250m 13.7412 vol%; wv0033_0-5cm_250m 29.4867 vol%; wv1500_0-5cm_250m 23.7835 vol%
 
 ## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
 
-81 ilde yılın en yüksek aylık öğle THI'si: en düşük 63.5, medyan 77.1, en yüksek 85.4. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).
+7 ilde yılın en yüksek aylık öğle THI'si: en düşük 69.5, medyan 77.5, en yüksek 85.4. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).
 
 | İl | En yüksek aylık THI | Ay |
 |---|---|---|
 | Adana | 85.4 | 8 |
-| Osmaniye | 85.3 | 7 |
-| Antalya | 84.3 | 8 |
 | Şanlıurfa | 82.9 | 7 |
-| Aydın | 82.6 | 7 |
+| İzmir | 79.7 | 7 |
+| Konya | 77.5 | 7 |
+| Bursa | 75.1 | 7 |
 
-**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 17 ayrı hücre (119 yüksek hücreli nokta elendi): en düşük 75.52, medyan 79.63, en yüksek 83.39.
+**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 4 ayrı hücre (10 yüksek hücreli nokta elendi): en düşük 77.96, medyan 80.58, en yüksek 83.39.
 
 | Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |
 |---|---|---|---|---|
 | INCIRLIK | Adana | 80.9 | 83.39 | 8 |
 | IZMIR/GUZELYALI | İzmir | 127.14 | 80.58 | 7 |
 | İzmir | İzmir | 249.06 | 80.34 | 7 |
-| EDIRNE | Edirne | 118.81 | 80.24 | 7 |
-| Trabzon | Trabzon | 155.92 | 80.02 | 7 |
+| SAMSUN | Samsun | 157.87 | 77.96 | 8 |
 
 ## Hayvancılık (Türkiye düzeyi; her göstergenin en son kaydı)
 
@@ -150,8 +222,148 @@ Görev: `pilot20-kucukbas-mera-20261213T180558Z-bbd1255c` · iç analiz, yayın 
 
 Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 takvim ayından uzun bir döneme yayılabilir.
 
-## Eksik bilgiler (8)
+## Eksik bilgiler (148)
 
+- don / sheep / Konya: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / Adana: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / İzmir: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / Bursa: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / Samsun: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / Erzurum: don–ekim karşılaştırması bu ürün için yok
+- don / sheep / Şanlıurfa: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Konya: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Adana: don–ekim karşılaştırması bu ürün için yok
+- don / goat / İzmir: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Bursa: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Samsun: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Erzurum: don–ekim karşılaştırması bu ürün için yok
+- don / goat / Şanlıurfa: don–ekim karşılaştırması bu ürün için yok
+- su / Konya: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Adana: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / İzmir: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Bursa: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Samsun: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Erzurum: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Şanlıurfa: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- ekonomi / sheep / Konya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Konya: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Konya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Konya: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Adana: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Adana: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / İzmir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / İzmir: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / İzmir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / İzmir: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / Bursa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Bursa: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Bursa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Bursa: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / Samsun: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Samsun: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Samsun: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Samsun: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / Erzurum: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Erzurum: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Erzurum: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Erzurum: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / sheep / Şanlıurfa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / sheep / Şanlıurfa: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / goat / Şanlıurfa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / goat / Şanlıurfa: Kira: kaynaklı fiyat bulunamadı
+- pazar / sheep / Konya: işlem görmüş borsa fiyatı yok
+- pazar / goat / Konya: işlem görmüş borsa fiyatı yok
+- pazar / sheep / Adana: işlem görmüş borsa fiyatı yok
+- pazar / goat / Adana: işlem görmüş borsa fiyatı yok
+- pazar / sheep / İzmir: işlem görmüş borsa fiyatı yok
+- pazar / goat / İzmir: işlem görmüş borsa fiyatı yok
+- pazar / sheep / Bursa: işlem görmüş borsa fiyatı yok
+- pazar / goat / Bursa: işlem görmüş borsa fiyatı yok
+- pazar / sheep / Samsun: işlem görmüş borsa fiyatı yok
+- pazar / goat / Samsun: işlem görmüş borsa fiyatı yok
+- pazar / sheep / Erzurum: işlem görmüş borsa fiyatı yok
+- pazar / goat / Erzurum: işlem görmüş borsa fiyatı yok
+- pazar / sheep / Şanlıurfa: işlem görmüş borsa fiyatı yok
+- pazar / goat / Şanlıurfa: işlem görmüş borsa fiyatı yok
+- hayvancilik / Konya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Adana: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / İzmir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bursa: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Samsun: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Erzurum: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Şanlıurfa: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
 - yem / Türkiye: Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
 - yem / Türkiye: Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
 - yem / Türkiye: Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok
@@ -165,8 +377,41 @@ Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 t
 
 Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir.
 
-- **sheep** (Raw milk from sheep): 2026-10 52.01 TL/kg; bir yıl önce aynı ay 37.35. Maliyet kalemi kataloğu olmadığı için marj ve süt/yem paritesi hesaplanmadı (yem fiyatı kuru madde başına; aynı tabana çevrilmedi).
-- **goat** (Raw milk from goats): 2026-10 42.69 TL/kg; bir yıl önce aynı ay 31.74. Maliyet kalemi kataloğu olmadığı için marj ve süt/yem paritesi hesaplanmadı (yem fiyatı kuru madde başına; aynı tabana çevrilmedi).
+- **Konya/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Konya/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **İzmir/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **İzmir/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bursa/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bursa/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Samsun/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Samsun/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Erzurum/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Erzurum/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Şanlıurfa/sheep**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Şanlıurfa/goat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+
+## Destek (ayrı gelir kalemi; maliyetten düşülmez)
+
+Temel destek koşulsuzdur; koşullu destekler (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) kesin gelir sayılmaz ve toplanmaz.
+
+| İl | Ürün | Yıl | Temel TL/da | Koşullu TL/da |
+|---|---|---|---|---|
+| Konya | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Konya | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Adana | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Adana | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| İzmir | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| İzmir | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Bursa | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Bursa | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Samsun | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Samsun | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Erzurum | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Erzurum | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Şanlıurfa | sheep | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
+| Şanlıurfa | goat | — | — | bitkisel üretim desteği hayvansal ürüne uygulanmaz |
 
 ## Bilimsel kanıt
 
@@ -174,20 +419,44 @@ Eşleşen kayıt 3; düzey {'B2': 3}; bulgu metni okunmamış 3. Sonuç: kanıt 
 
 ## Türkiye uyarlaması
 
-Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
+Eksik etkenler: farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
 
 ## Belirsizlikler ve saha kanıtı ihtiyacı
 
+- AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.
+- AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).
+- AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.
 - Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.
 - CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.
 - DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
+- DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.
+- Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.
+- ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).
+- MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.
 - NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
+- Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
 - SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.
+- SoilGrids model tahminidir; tarla analizinin yerini tutmaz.
 - THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.
 - TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
 - Türkiye düzeyindedir; il düzeyi değildir.
+- İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.
 - İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
+- **Saha:** Konya/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Konya/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Adana/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Adana/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** İzmir/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** İzmir/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Bursa/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Bursa/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Samsun/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Samsun/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Erzurum/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Erzurum/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Şanlıurfa/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Şanlıurfa/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Bilimsel kayıtların tam metin incelemesi ve uzman etiketi
 - **Saha:** İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)
 
@@ -198,16 +467,32 @@ Eksik etkenler: soil, water, farm_scale, local_prices, infrastructure, regulatio
 
 ## Kaynaklar
 
-- Yem besin başına maliyet (turetilmis) — datasets/hayvancilik/yem_besin_basina_maliyet.csv · sha256 eaa0453071eb · izlenebilir
-- Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
-- TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar (resmi_yayin) — datasets/bilgi_hazinesi/uretici/spb_std.csv.gz · sha256 e5c17ed3a181 · izlenebilir
-- THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
-- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
+- Copernicus AgERA5 il yıllık özeti (tek hücre) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.6c68c9bb · sha256 5fdab0397584 · izlenebilir
+- Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.e2161bac · sha256 c878c60d49e3 · izlenebilir
+- CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı) (uydu_istasyon_birlesik, 1991-2020) — datasets/iklim/chirps_il_normal_1991_2020.csv.gz · sha256 e58f18bc054c · izlenebilir
+- SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması) (model_yeniden_analiz_turevi) — datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz · sha256 36d2f57e1180 · izlenebilir
+- Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi (yayin_tablosu, 1978-2012) — datasets/iklim/don_rehber_ekim_karsilastirma.csv · sha256 8a0646f9ab9d · izlenebilir
+- ISRIC SoilGrids 2.0 il ortalaması (model_tahmini) — datasets/su_toprak/soilgrids_il.csv.gz · sha256 cce16bc49353 · izlenebilir
+- ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya) (model_tahmini) — datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz · sha256 bbb427090f5d · izlenebilir
+- AgERA5 FAO-56 ET₀ (tarım ağırlıklı) (model_yeniden_analiz_turevi) — datasets/iklim/agera5_et0_il_yillik.csv.gz · sha256 3a7c2e7cbf81 · izlenebilir
+- FAO AQUASTAT Türkiye (kurumsal_derleme) — https://data.apps.fao.org/aquastat/ · sha256 032cf169db75 · izlenebilir
+- TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS (resmi_yayin, 2017) — datasets/ekim/il_urun_rehber_medas.csv · sha256 c0b86de2716e · izlenebilir
+- DSİ 2024 istatistikleri, sulama oranı (resmi_istatistik) — datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz · sha256 8d6bfe09d74b · izlenebilir
+- DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme) (ikincil_derleme, 2026) — config/tepge_raporlari.json · sha256 73ffd8292177 · izlenebilir
+- TÜİK MEDAS bitkisel üretim il tablosu (resmi_istatistik) — https://biruni.tuik.gov.tr/medas/ · sha256 1c027e7d81aa · izlenebilir
+- AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 71232246d3fd · izlenebilir
 - İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
 - TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
 - CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
+- Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
+- TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar (resmi_yayin) — datasets/bilgi_hazinesi/uretici/spb_std.csv.gz · sha256 e5c17ed3a181 · izlenebilir
+- Yem besin başına maliyet (turetilmis) — datasets/hayvancilik/yem_besin_basina_maliyet.csv · sha256 eaa0453071eb · izlenebilir
+- THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
+- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
+
+![Yıllık yağış normali](yagis.svg)
 
 *AgroEngine iç analizi. Model türevi değerler ölçüm değildir; maliyetler türetilmiştir; yayın yapılmaz.*
 
@@ -249,7 +534,7 @@ Konuya uyan **9** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts/
 
 ## Okunan bilimsel bulgular (OpenAlex özetleri; kısa alıntı, özet metni saklanmadı)
 
-Künye eşleşmelerinden en yeni 40 yayın seçildi; özeti olan 37, sayısal bulgu çıkan **14**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
+Künye eşleşmelerinden en yeni yayınlar (eşleşme azsa Türkiye adresli OpenAlex aramasıyla tamamlanır; `kaynak: openalex_tr_arama`) — toplam 40 yayın seçildi; özeti olan 37, sayısal bulgu çıkan **14**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
 
 - **Mitigating transport stress in sheep: impacts of intramuscular quercetin and grape seed extract on metabolic, oxidative, and meat quality parameters** (2026, Journal of the Science of Food and Agriculture; lisans: cc-by-nc-nd) — https://doi.org/10.1002/jsfa.70473
   - girdiler: “RESULTS: Twenty-four 12-month-old Akkaraman sheep were randomly allocated to four groups (n = 6): control, GSE50 (50 mg kg-1 grape seed extract), GSE100 (100 mg kg-1 grape seed extract), and QUE100 (100 mg kg-1 quercetin).”

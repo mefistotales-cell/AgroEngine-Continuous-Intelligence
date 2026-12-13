@@ -8,14 +8,33 @@
   "citrus",
   "dairy"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
   "bilim",
-  "teknoloji"
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "TAGEM",
   "Agricultural Research"
  ],
- "alternatifler": []
+ "alternatifler": [],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

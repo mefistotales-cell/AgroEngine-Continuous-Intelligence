@@ -367,7 +367,8 @@ def kart(no, baslik, soru, k, olcum, tob_n, ek_pdf=0, okunan=0, maliyet=()):
     veri = [m for m in mot if mot.get(m)]
     eksik_kalem = []
     guncel_maliyet = [m for m in maliyet if (m.get("yil") or 0) >= 2020]
-    if ("ekonomi" in soru["motorlar"] or no in EKONOMIK) and not eko_h and not guncel_maliyet:
+    # Tüm motorlar çalıştığında ekonomi motoru her pilotta vardır; ekonomik değer yalnız sorusu maliyet/kârlılık olanda şarttır.
+    if no in EKONOMIK and not eko_h and not guncel_maliyet:
         eksik_kalem.append("ekonomik hesap yapılamadı (" + "; ".join(eko_n[:3]) + ")" if eko_n else
                            "ekonomik hesap yapılamadı (maliyet kalemi kataloğu ve kaynaklı kullanım miktarı yok)")
     if not okunmus and not bil.get("okunmus_bulgu"):

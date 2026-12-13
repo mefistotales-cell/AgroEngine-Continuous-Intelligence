@@ -45,3 +45,6 @@ def test_karttaki_durum_maliyet_sorusunda_ekonomik_deger_ister():
     assert durum == "tamamlandı"
     _, durum, _ = p.kart(5, "Buğday", soru, k, olcum, 0, okunan=0, maliyet=[{"yil": 2023}])
     assert durum == "kısmi"
+    # maliyet sorusu olmayan pilotta (12 toprak) ekonomi motoru çalışsa da ekonomik değer şart değil
+    _, durum, _ = p.kart(12, "Toprak", soru, k, olcum, 0, okunan=1)
+    assert durum == "tamamlandı"

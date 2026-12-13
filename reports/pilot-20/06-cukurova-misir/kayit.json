@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-a-cukurova-misir-20261213T180607Z-b9b53044",
- "baslangic": "2026-12-13T18:06:07Z",
+ "gorev_id": "prototip-a-cukurova-misir-20261213T181629Z-a15fb428",
+ "baslangic": "2026-12-13T18:16:29Z",
  "soru": {
   "id": "prototip-a-cukurova-misir",
   "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
@@ -20,7 +20,10 @@
    "ekonomi",
    "pazar",
    "bilim",
-   "teknoloji"
+   "teknoloji",
+   "hayvancilik",
+   "yem",
+   "thi"
   ],
   "anahtar_kelimeler": [
    "corn"
@@ -41,7 +44,7 @@
    }
   ]
  },
- "sure_ms": 4024,
+ "sure_ms": 4377,
  "adimlar": [
   {
    "no": 1,
@@ -66,7 +69,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 2038,
+   "sure_ms": 1866,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -84,7 +87,7 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 1981,
+   "sure_ms": 2507,
    "motorlar": [
     "iklim",
     "don",
@@ -94,7 +97,10 @@
     "ekonomi",
     "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "kaynaklar": []
   },
@@ -125,7 +131,11 @@
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -195,7 +205,11 @@
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -220,7 +234,7 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 489,
+   "sure_ms": 465,
    "hata": null,
    "kaynak_sayisi": 4,
    "eksik_sayisi": 0
@@ -241,21 +255,21 @@
   },
   "su": {
    "durum": "tamam",
-   "sure_ms": 84,
+   "sure_ms": 85,
    "hata": null,
    "kaynak_sayisi": 5,
    "eksik_sayisi": 2
   },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1208,
+   "sure_ms": 1202,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 166,
+   "sure_ms": 162,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 14
@@ -280,6 +294,27 @@
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 1
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 300,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 2
+  },
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 0,
+   "hata": null,
+   "kaynak_sayisi": 0,
+   "eksik_sayisi": 1
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 260,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
   }
  },
  "sonuc": {
@@ -301,7 +336,10 @@
     "ekonomi",
     "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "alternatifler": [
     {
@@ -544,7 +582,7 @@
      "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
     ],
     "durum": "tamam",
-    "sure_ms": 489
+    "sure_ms": 465
    },
    "don": {
     "bulgu": {
@@ -871,7 +909,7 @@
      "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
     ],
     "durum": "tamam",
-    "sure_ms": 84
+    "sure_ms": 85
    },
    "uretim": {
     "bulgu": {
@@ -928,7 +966,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1208
+    "sure_ms": 1202
    },
    "ekonomi": {
     "bulgu": {
@@ -1113,7 +1151,7 @@
     ],
     "spb": {},
     "durum": "tamam",
-    "sure_ms": 166
+    "sure_ms": 162
    },
    "pazar": {
     "bulgu": {
@@ -1328,6 +1366,154 @@
     ],
     "durum": "tamam",
     "sure_ms": 8
+   },
+   "hayvancilik": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "hayvancilik",
+      null,
+      "Adana",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Mersin",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ]
+    ],
+    "spb": {
+     "Türkiye/maize": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mısır (dane) [TOB Kanatlı SPB T23; TÜİK]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 8500.0,
+       "kaynak": "kanatli SPB, Tablo 23, PDF s.31",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      }
+     ]
+    },
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir.",
+     "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 300
+   },
+   "yem": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "yem",
+      "maize",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ]
+    ],
+    "kaynaklar": [],
+    "uyari": [
+     "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 0
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 2,
+     "tepe_min": 73.7,
+     "tepe_medyan": 85.4,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Mersin",
+       "thi": 73.7,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 1,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 3,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 83.39,
+      "tepe_medyan": 83.39,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 260
    }
   },
   "eksikler": {
@@ -1439,6 +1625,30 @@
      "urun": null,
      "il": "Türkiye",
      "neden": "eşleşen pilot/proje tasarımı yok"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Adana",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Mersin",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "yem",
+     "urun": "maize",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
     }
    ],
    "konu_basina": {
@@ -1450,7 +1660,10 @@
     "ekonomi": 14,
     "pazar": 1,
     "bilim": 0,
-    "teknoloji": 1
+    "teknoloji": 1,
+    "hayvancilik": 2,
+    "yem": 1,
+    "thi": 1
    }
   },
   "kaynaklar": {
@@ -1659,10 +1872,50 @@
      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+     "tur": "resmi_yayin",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+     "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 20,
+    "izlenebilir": 24,
     "adres_var_ozet_yok": 0,
     "izlenemez": 0
    },
@@ -1765,10 +2018,15 @@
     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.",
     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.",
     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],
@@ -1779,7 +2037,7 @@
     "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
    ],
    "calismayan_motorlar": [],
-   "eksik_sayisi": 18
+   "eksik_sayisi": 22
   },
   "hafiza": {
    "adaylar": [

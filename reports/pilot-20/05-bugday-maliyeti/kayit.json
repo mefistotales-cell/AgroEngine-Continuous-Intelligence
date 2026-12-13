@@ -1,6 +1,6 @@
 {
- "gorev_id": "v7-bugday-dunya-maliyet-20261213T180602Z-c62ee90f",
- "baslangic": "2026-12-13T18:06:02Z",
+ "gorev_id": "v7-bugday-dunya-maliyet-20261213T181623Z-d5ede1ae",
+ "baslangic": "2026-12-13T18:16:23Z",
  "soru": {
   "id": "v7-bugday-dunya-maliyet",
   "soru": "Türkiye'de buğday üretim maliyeti ve kârlılığı, karşılaştırılabilir üretim koşullarındaki ülkelerle (ABD, Fransa, Almanya, Polonya, Avustralya, Kanada) nasıl kıyaslanır?",
@@ -12,11 +12,18 @@
    "Adana"
   ],
   "motorlar": [
+   "iklim",
+   "don",
+   "toprak",
+   "su",
    "uretim",
    "ekonomi",
    "pazar",
    "bilim",
-   "teknoloji"
+   "teknoloji",
+   "hayvancilik",
+   "yem",
+   "thi"
   ],
   "anahtar_kelimeler": [
    "wheat production cost",
@@ -43,7 +50,7 @@
    "kuru ve sulu koşul ayrımıyla ülke örnekleri"
   ]
  },
- "sure_ms": 3482,
+ "sure_ms": 4407,
  "adimlar": [
   {
    "no": 1,
@@ -68,7 +75,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 2003,
+   "sure_ms": 1867,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -86,13 +93,20 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 1473,
+   "sure_ms": 2535,
    "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
     "uretim",
     "ekonomi",
     "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "kaynaklar": []
   },
@@ -104,6 +118,18 @@
    "sure_ms": 0,
    "motorlar": [],
    "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
@@ -111,7 +137,10 @@
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -162,6 +191,18 @@
    "sure_ms": 0,
    "motorlar": [],
    "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "config/agroengine_girdi_fiyatlari.json",
     "datasets/pazar/il_urun_pazar_matrisi.csv",
@@ -169,7 +210,10 @@
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -192,16 +236,44 @@
   }
  ],
  "motor_gunlugu": {
+  "iklim": {
+   "durum": "tamam",
+   "sure_ms": 484,
+   "hata": null,
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 0
+  },
+  "don": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 2
+  },
+  "toprak": {
+   "durum": "tamam",
+   "sure_ms": 14,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "su": {
+   "durum": "tamam",
+   "sure_ms": 86,
+   "hata": null,
+   "kaynak_sayisi": 5,
+   "eksik_sayisi": 2
+  },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1282,
+   "sure_ms": 1193,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 168,
+   "sure_ms": 166,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 14
@@ -215,7 +287,7 @@
   },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 5,
+   "sure_ms": 4,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
@@ -223,6 +295,27 @@
   "teknoloji": {
    "durum": "tamam",
    "sure_ms": 9,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 310,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 2
+  },
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 0,
+   "hata": null,
+   "kaynak_sayisi": 0,
+   "eksik_sayisi": 1
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 261,
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 1
@@ -239,11 +332,18 @@
     "Adana"
    ],
    "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
     "uretim",
     "ekonomi",
     "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "alternatifler": [
     {
@@ -381,6 +481,448 @@
    "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
   },
   "motorlar": {
+   "iklim": {
+    "bulgu": {
+     "Konya": {
+      "plaka": 42,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.0,
+       32.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.8,
+      "yillik_yagis_mm": 345.2,
+      "don_gunu": 84.1,
+      "tmax_35_ustu_gun": 4.7,
+      "gdd_taban10": 2046.5,
+      "en_uzun_kurak_dizi_gun": 54.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.9,
+       "yillik_yagis_mm": 371.5,
+       "don_gunu": 82.0,
+       "tmax_35_ustu_gun": 4.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 427.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Adana": {
+      "plaka": 1,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.4,
+       35.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.2,
+      "yillik_yagis_mm": 1119.9,
+      "don_gunu": 5.0,
+      "tmax_35_ustu_gun": 67.6,
+      "gdd_taban10": 3632.2,
+      "en_uzun_kurak_dizi_gun": 23.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.2,
+       "yillik_yagis_mm": 885.8,
+       "don_gunu": 8.5,
+       "tmax_35_ustu_gun": 19.7,
+       "kapsama": 0.9525,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.23,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 751.2,
+      "temsil_uyarisi": "tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC-BY",
+      "url": "https://doi.org/10.24381/cds.6c68c9bb",
+      "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+      "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816"
+     },
+     {
+      "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC BY 4.0",
+      "url": "https://doi.org/10.24381/cds.e2161bac",
+      "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+      "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c"
+     },
+     {
+      "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+      "tur": "uydu_istasyon_birlesik",
+      "donem": "1991-2020",
+      "lisans": "",
+      "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+      "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e"
+     },
+     {
+      "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+      "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8"
+     }
+    ],
+    "uyari": [
+     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
+    ],
+    "durum": "tamam",
+    "sure_ms": 484
+   },
+   "don": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "don",
+      "wheat",
+      "Konya",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "wheat",
+      "Adana",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+      "tur": "yayin_tablosu",
+      "donem": "1978-2012",
+      "lisans": "",
+      "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+      "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94"
+     }
+    ],
+    "uyari": [],
+    "durum": "tamam",
+    "sure_ms": 1
+   },
+   "toprak": {
+    "bulgu": {
+     "Adana": {
+      "clay_0-5cm_mean": "31.0687 %",
+      "phh2o_0-5cm_mean": "6.8930 pH",
+      "sand_0-5cm_mean": "31.2191 %",
+      "soc_0-5cm_mean": "45.1802 g/kg",
+      "ocd_0-5cm_250m": "39.6479 kg/m3",
+      "ocs_0-30cm_250m": "47.6709 t/ha",
+      "cfvo_0-5cm_250m": "16.6275 vol%",
+      "wv0033_0-5cm_250m": "30.7326 vol%",
+      "wv1500_0-5cm_250m": "20.547 vol%"
+     },
+     "Konya": {
+      "clay_0-5cm_mean": "30.3750 %",
+      "phh2o_0-5cm_mean": "7.3679 pH",
+      "sand_0-5cm_mean": "28.9746 %",
+      "soc_0-5cm_mean": "31.5282 g/kg",
+      "ocd_0-5cm_250m": "33.0637 kg/m3",
+      "ocs_0-30cm_250m": "42.7469 t/ha",
+      "cfvo_0-5cm_250m": "13.5161 vol%",
+      "wv0033_0-5cm_250m": "30.4316 vol%",
+      "wv1500_0-5cm_250m": "19.3488 vol%"
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+      "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     },
+     {
+      "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+      "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d"
+     }
+    ],
+    "uyari": [
+     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 14
+   },
+   "su": {
+    "bulgu": {
+     "Adana": {
+      "et0_yillik_ort_mm": 1350.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 410.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 410.0
+      },
+      "dsi_sulama_orani": 0.98,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Konya": {
+      "et0_yillik_ort_mm": 1291.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 518.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 518.0
+      },
+      "dsi_sulama_orani": 0.56,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     }
+    },
+    "eksik": [
+     [
+      "su",
+      null,
+      "Konya",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Adana",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ]
+    ],
+    "ulusal": {
+     "aquastat": {
+      "% of the cultivated area equipped for irrigation [4331]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 8.168,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Agricultural water withdrawal [4250]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Agricultural water withdrawal as % of total water withdrawal [4254]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 86.927,
+        "birim": "%",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for full control irrigation: actually irrigated [4461]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for irrigation: total [4313]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 3564.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1958.0,
+        "birim": "1000 ha",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       },
+       "uyari": "seri kırılması: 2023 tahmin değeri 1958, son resmî (2022) 3564; resmî değer esas alınır, fark kaynakla doğrulanmadan yorumlanmaz"
+      },
+      "Ratio between rainfed and irrigated yields [4557]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 1.607,
+        "birim": "birimsiz",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "SDG 6.4.2. Water Stress [4550]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 47.887,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Total renewable water resources [4188]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 211.6,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Total water withdrawal [4253]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      }
+     }
+    },
+    "kaynaklar": [
+     {
+      "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+      "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f"
+     },
+     {
+      "ad": "FAO AQUASTAT Türkiye",
+      "tur": "kurumsal_derleme",
+      "donem": "",
+      "lisans": "CC BY-NC-SA 4.0",
+      "url": "https://data.apps.fao.org/aquastat/",
+      "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+      "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25"
+     },
+     {
+      "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+      "tur": "resmi_yayin",
+      "donem": "2017",
+      "lisans": "",
+      "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+      "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8"
+     },
+     {
+      "ad": "DSİ 2024 istatistikleri, sulama oranı",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+      "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+     },
+     {
+      "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+      "tur": "ikincil_derleme",
+      "donem": "2026",
+      "lisans": "",
+      "dosya": "config/tepge_raporlari.json",
+      "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c"
+     }
+    ],
+    "uyari": [
+     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+     "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
+     "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 86
+   },
    "uretim": {
     "bulgu": {
      "Konya": {
@@ -436,7 +978,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1282
+    "sure_ms": 1193
    },
    "ekonomi": {
     "bulgu": {
@@ -627,7 +1169,7 @@
     ],
     "spb": {},
     "durum": "tamam",
-    "sure_ms": 168
+    "sure_ms": 166
    },
    "pazar": {
     "bulgu": {
@@ -837,7 +1379,7 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 5
+    "sure_ms": 4
    },
    "teknoloji": {
     "bulgu": {
@@ -881,10 +1423,158 @@
     ],
     "durum": "tamam",
     "sure_ms": 9
+   },
+   "hayvancilik": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "hayvancilik",
+      null,
+      "Konya",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Adana",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ]
+    ],
+    "spb": {},
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 310
+   },
+   "yem": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "yem",
+      "wheat",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ]
+    ],
+    "kaynaklar": [],
+    "uyari": [
+     "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 0
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 2,
+     "tepe_min": 77.5,
+     "tepe_medyan": 85.4,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Konya",
+       "thi": 77.5,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 1,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 3,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 83.39,
+      "tepe_medyan": 83.39,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 261
    }
   },
   "eksikler": {
    "eksikler": [
+    {
+     "konu": "don",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Konya",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Adana",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
     {
      "konu": "ekonomi",
      "urun": "wheat",
@@ -988,6 +1678,30 @@
      "neden": "eşleşen pilot/proje tasarımı yok"
     },
     {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Konya",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Adana",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "yem",
+     "urun": "wheat",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+    },
+    {
      "konu": "dünya maliyet kaynaklarının (USDA, agri benchmark, FADN) aynı kalem tanımına eşlenmesi",
      "urun": null,
      "il": null,
@@ -1001,15 +1715,145 @@
     }
    ],
    "konu_basina": {
+    "iklim": 0,
+    "don": 2,
+    "toprak": 0,
+    "su": 2,
     "uretim": 0,
     "ekonomi": 14,
     "pazar": 2,
     "bilim": 0,
-    "teknoloji": 1
+    "teknoloji": 1,
+    "hayvancilik": 2,
+    "yem": 1,
+    "thi": 1
    }
   },
   "kaynaklar": {
    "kaynaklar": [
+    {
+     "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC-BY",
+     "url": "https://doi.org/10.24381/cds.6c68c9bb",
+     "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+     "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC BY 4.0",
+     "url": "https://doi.org/10.24381/cds.e2161bac",
+     "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+     "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+     "tur": "uydu_istasyon_birlesik",
+     "donem": "1991-2020",
+     "lisans": "",
+     "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+     "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+     "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+     "tur": "yayin_tablosu",
+     "donem": "1978-2012",
+     "lisans": "",
+     "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+     "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94",
+     "motor": "don",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+     "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+     "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+     "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "FAO AQUASTAT Türkiye",
+     "tur": "kurumsal_derleme",
+     "donem": "",
+     "lisans": "CC BY-NC-SA 4.0",
+     "url": "https://data.apps.fao.org/aquastat/",
+     "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+     "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+     "tur": "resmi_yayin",
+     "donem": "2017",
+     "lisans": "",
+     "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+     "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ 2024 istatistikleri, sulama oranı",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+     "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+     "tur": "ikincil_derleme",
+     "donem": "2026",
+     "lisans": "",
+     "dosya": "config/tepge_raporlari.json",
+     "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
     {
      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
      "tur": "resmi_istatistik",
@@ -1091,10 +1935,40 @@
      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 8,
+    "izlenebilir": 23,
     "adres_var_ozet_yok": 0,
     "izlenemez": 0
    },
@@ -1112,9 +1986,9 @@
   },
   "turkiye": {
    "factors": {
-    "climate": "unknown",
-    "soil": "unknown",
-    "water": "unknown",
+    "climate": "supported",
+    "soil": "supported",
+    "water": "supported",
     "farm_scale": "unknown",
     "local_prices": "supported",
     "infrastructure": "unknown",
@@ -1123,9 +1997,6 @@
    },
    "constraints": [],
    "missing": [
-    "climate",
-    "soil",
-    "water",
     "farm_scale",
     "infrastructure",
     "regulation",
@@ -1175,13 +2046,24 @@
   },
   "belirsizlik": {
    "uyarilar": [
+    "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
+    "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.",
     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
+    "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],
    "saha_ihtiyaci": [
@@ -1191,7 +2073,7 @@
     "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
    ],
    "calismayan_motorlar": [],
-   "eksik_sayisi": 19
+   "eksik_sayisi": 27
   },
   "hafiza": {
    "adaylar": [

@@ -5,23 +5,24 @@
 | Alan | Değer |
 |---|---|
 | Başarı durumu | **tamamlandı** |
-| Görev | `pilot20-hasat-sonrasi-20261213T181027Z-324ea5a2` |
+| Görev | `pilot20-hasat-sonrasi-20261213T181927Z-d99bc96a` |
+| İller | Adana, Mersin, Antalya |
 | Yöntem | `app.arastirma_yurutucu` 13 adım (çerçeve → hafıza adayları); ortak hazine (`research.duckdb`, data dalı) salt okunur tarandı |
-| Motorlar | uretim (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam) |
-| Kaynak | 8 izlenebilir kaynak (adres + SHA-256), 0 DOI; Bakanlık/TAGEM künye eşleşmesi 271 |
-| Veri | uretim, pazar, bilim, teknoloji motorlarından bulgu |
-| Ekonomik hesap | yayınlanmış kaynaklı değer: 23 yayın, 2020 sonrası 18 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: yapılmadı — TL/kg birimi doğrulanmış işlem fiyatı yok; kg/da verim yok; maliyet hesabı yok |
+| Motorlar | iklim (tamam), don (tamam), toprak (tamam), su (tamam), uretim (tamam), ekonomi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam), hayvancilik (tamam), yem (tamam), thi (tamam) |
+| Kaynak | 36 izlenebilir kaynak (adres + SHA-256), 3 DOI; Bakanlık/TAGEM künye eşleşmesi 271 |
+| Veri | iklim, don, toprak, su, uretim, ekonomi, pazar, bilim, teknoloji, hayvancilik, yem, thi motorlarından bulgu |
+| Ekonomik hesap | yayınlanmış kaynaklı değer: 23 yayın, 2020 sonrası 18 (aşağıda; yayının kendi yılı ve yeri). AgroEngine hesabı: yapılmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok; Tam maliyet hesaplanamadı: 7 kalemden 4'ü eksik; kg/da verim yok |
 | Bilimsel kanıt | hazine: eşleşen kayıt 9, düzey {'B2': 4, 'B3': 4, 'B1': 1} (kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış); OpenAlex özetlerinden sayısal bulgu çıkan yayın: 16 |
-| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: climate, soil, water, farm_scale, infrastructure, regulation, animal_welfare_or_crop_health |
-| Eksikler | 9 (ayrıntı aşağıda) |
+| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_health |
+| Eksikler | 86 (ayrıntı aşağıda) |
 | İşlenen PDF | 0 (bu çalıştırma PDF indirmez; PDF işleme sunucuda `tob_belge` adımındadır) |
-| Süre / RAM | 8.8 sn / 193.0 MB (en yüksek, alt süreç) |
+| Süre / RAM | 10.0 sn / 176.4 MB (en yüksek, alt süreç) |
 | Yayın | yok (iç analiz; publish_enabled false) |
 
 ---
 # Çukurova ve Antalya'da narenciye, domates ve buğdayda hasat sonrası kayıp ne düzeyde; soğuk zincir ve modifiye atmosfer ambalaj kaybı ve maliyeti azaltır mı?
 
-Görev: `pilot20-hasat-sonrasi-20261213T181027Z-324ea5a2` · iç analiz, yayın yok · 2026-12-13T18:10:27Z
+Görev: `pilot20-hasat-sonrasi-20261213T181927Z-d99bc96a` · iç analiz, yayın yok · 2026-12-13T18:19:27Z
 
 ## Adımlar
 
@@ -29,9 +30,9 @@ Görev: `pilot20-hasat-sonrasi-20261213T181027Z-324ea5a2` · iç analiz, yayın 
 |---|---|---|---|---|
 | 1 | Sorunun çerçevesi | tamam | 1 ms |  |
 | 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 7395 ms |  |
+| 3 | Ortak hazine taraması | tamam | 6991 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 1315 ms |  |
+| 5 | Uzman motorlar | tamam | 2860 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 0 ms |  |
@@ -45,10 +46,37 @@ Görev: `pilot20-hasat-sonrasi-20261213T181027Z-324ea5a2` · iç analiz, yayın 
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| uretim | tamam | 1289 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| iklim | tamam | 523 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
+| don | tamam | 1 ms | 6 |  |
+| toprak | tamam | 13 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 84 ms | 4 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
+| uretim | tamam | 1248 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 345 ms | 60 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.; Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.; SPB maliyet, fiyat ve destek kayıtları belgedeki yıl ve birimiyle verilir; AgroEngine maliyet hesabına konmaz (yıl, kapsam ve birim farklı olabilir). |
 | pazar | tamam | 8 ms | 9 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
 | bilim | tamam | 6 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
-| teknoloji | tamam | 12 ms | 0 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
+| teknoloji | tamam | 14 ms | 0 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
+| hayvancilik | tamam | 360 ms | 3 | Türkiye düzeyindedir; il düzeyi değildir.; SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz. |
+| yem | tamam | 0 ms | 3 | Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı. |
+| thi | tamam | 257 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
+
+## İklim
+
+AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tarım alanını temsil eden değer CHIRPS tarım alanı ağırlıklı yağış normalidir.
+
+| İl | Hücre | Dönem | Sıcaklık °C | Yağış mm (tek hücre) | Yağış normali mm (tarım alanı, 1991-2020) | Tmax≥35 gün | Don günü | Kurak yıl (SPEI-12 < -1) |
+|---|---|---|---|---|---|---|---|---|
+| Adana | 37.4, 35.6 | 2015-2025 | 19.2 | 1119.9 | 751.2 | 67.6 | 5.0 | 5/2016-2025 |
+| Mersin | 36.7, 33.8 | 2015-2025 | 10.4 | 520.3 | 731.1 | 0.0 | 113.5 | 3/2016-2025 |
+| Antalya | 36.9, 30.9 | 2015-2025 | 19.8 | 905.6 | 751.8 | 36.9 | 0.7 | 4/2016-2025 |
+- **Adana**: tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor.
+
+ERA5-Land, tarım alanı ağırlıklı (0,1°, yeniden analiz; gün UTC). Tek hücreden farkı temsil farkıdır.
+
+| İl | Dönem | Sıcaklık °C | Yağış mm | Tmax≥35 gün | Don günü | Tarım kapsaması |
+|---|---|---|---|---|---|---|
+| Adana | 2015-2025 | 18.2 | 885.8 | 19.7 | 8.5 | 0.9525 |
+| Mersin | 2015-2025 | 16.2 | 621.3 | 1.6 | 15.7 | 0.9699 |
+| Antalya | 2015-2025 | 14.4 | 768.9 | 3.5 | 39.3 | 0.9733 |
 
 ## Üretim (TÜİK MEDAS)
 
@@ -144,6 +172,167 @@ Görev: `pilot20-hasat-sonrasi-20261213T181027Z-324ea5a2` · iç analiz, yayın 
 | Antalya/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 115 (Verim) | turuncgil SPB, EK 4.15, PDF s.284 |
 | Antalya/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 41897 (Üretim) | turuncgil SPB, EK 4.15, PDF s.284 |
 
+## Don riski (Karaoğlu 2014 × TAGEM-DSİ 2017 ekim günü)
+
+- Adana / tomato: ekim 01-04, son don en geç 11/04 → bazi_yillarda_sonrasinda_don
+- Mersin / tomato: ekim 01-04, son don en geç 03/03 → hic_bir_yil_sonrasinda_don_yok
+- Antalya / tomato: ekim 01-04, son don en geç 15/03 → hic_bir_yil_sonrasinda_don_yok
+
+## Su
+
+| İl | ET₀ tarım ağırlıklı (mm/yıl) | Dönem | Ürün ETc (rehber, mm) | DSİ sulama oranı |
+|---|---|---|---|---|
+| Adana | 1350.0 | 2015-2025 | buğday: 410; domates (sofralık): 568; narenciye: 741 | 0.98 (2024) |
+| Antalya | 1237.0 | 2015-2025 | buğday: 455; domates (sofralık): 656; narenciye: 901 | 0.5455 (2024) |
+| Mersin | 1316.0 | 2015-2025 | buğday: 512; narenciye: 897 | 0.76 (2024) |
+
+DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme): alan 149–3428 TL/da, hacim 200–1104 TL/1000 m³. Maliyete konmadı.
+
+## Su: Türkiye düzeyi (FAO AQUASTAT)
+
+| Gösterge | Son resmî (A) | Son kayıt | Not |
+|---|---|---|---|
+| % of the cultivated area equipped for irrigation [4331] | — | 8.168 % (2023, tahmin) |  |
+| Agricultural water withdrawal [4250] | 56.127 10^9 m3/year (2022) | 56.127 10^9 m3/year (2023, imputasyon) |  |
+| Agricultural water withdrawal as % of total water withdrawal [4254] | — | 86.927 % (2023, imputasyon) |  |
+| Area equipped for full control irrigation: actually irrigated [4461] | 1945 1000 ha (2022) | 1945 1000 ha (2023, imputasyon) |  |
+| Area equipped for irrigation: total [4313] | 3564 1000 ha (2022) | 1958 1000 ha (2023, tahmin) | seri kırılması: 2023 tahmin değeri 1958, son resmî (2022) 3564; resmî değer esas alınır, fark kaynakla doğrulanmadan yorumlanmaz |
+| Ratio between rainfed and irrigated yields [4557] | — | 1.607 birimsiz (2023, imputasyon) |  |
+| SDG 6.4.2. Water Stress [4550] | — | 47.887 % (2023, tahmin) |  |
+| Total renewable water resources [4188] | — | 211.6 10^9 m3/year (2023, imputasyon) |  |
+| Total water withdrawal [4253] | 64.568 10^9 m3/year (2022) | 64.568 10^9 m3/year (2023, imputasyon) |  |
+
+## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)
+
+- Adana: clay_0-5cm_mean 31.0687 %; phh2o_0-5cm_mean 6.8930 pH; sand_0-5cm_mean 31.2191 %; soc_0-5cm_mean 45.1802 g/kg; ocd_0-5cm_250m 39.6479 kg/m3; ocs_0-30cm_250m 47.6709 t/ha; cfvo_0-5cm_250m 16.6275 vol%; wv0033_0-5cm_250m 30.7326 vol%; wv1500_0-5cm_250m 20.547 vol%
+- Antalya: clay_0-5cm_mean 23.1445 %; phh2o_0-5cm_mean 6.9140 pH; sand_0-5cm_mean 38.8401 %; soc_0-5cm_mean 47.4318 g/kg; ocd_0-5cm_250m 40.5699 kg/m3; ocs_0-30cm_250m 49.7693 t/ha; cfvo_0-5cm_250m 20.981 vol%; wv0033_0-5cm_250m 30.6359 vol%; wv1500_0-5cm_250m 19.2303 vol%
+- Mersin: clay_0-5cm_mean 25.9723 %; phh2o_0-5cm_mean 7.0898 pH; sand_0-5cm_mean 36.2646 %; soc_0-5cm_mean 44.9070 g/kg; ocd_0-5cm_250m 38.9118 kg/m3; ocs_0-30cm_250m 45.9255 t/ha; cfvo_0-5cm_250m 20.0835 vol%; wv0033_0-5cm_250m 29.7991 vol%; wv1500_0-5cm_250m 19.4424 vol%
+
+## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
+
+3 ilde yılın en yüksek aylık öğle THI'si: en düşük 73.7, medyan 84.3, en yüksek 85.4. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).
+
+| İl | En yüksek aylık THI | Ay |
+|---|---|---|
+| Adana | 85.4 | 8 |
+| Antalya | 84.3 | 8 |
+| Mersin | 73.7 | 7 |
+
+**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 1 ayrı hücre (6 yüksek hücreli nokta elendi): en düşük 83.39, medyan 83.39, en yüksek 83.39.
+
+| Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |
+|---|---|---|---|---|
+| INCIRLIK | Adana | 80.9 | 83.39 | 8 |
+
+## Hayvancılık (TAGEM/TOB SPB; her kaydın en son yılı, tarihsel değerler güncel değildir)
+
+| İl/ürün | Kayıt | Yıl | Değer | Kaynak |
+|---|---|---|---|---|
+| Adana/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 124729 (Alan) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Adana/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 235 (Verim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Adana/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 631276 (Üretim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Adana/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 44158 (Alan) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Adana/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 232 (Verim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Adana/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 235426 (Üretim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Adana/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 80571 (Alan) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Adana/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 237.1 (Verim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Adana/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 395850 (Üretim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Adana/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 333358 (Alan) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Adana/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 437 (Verim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Adana/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 1.32317e+06 (Üretim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Adana/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 247156 (Alan) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Adana/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 152 (Verim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Adana/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 921667 (Üretim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Antalya/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 130062 (Alan) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Antalya/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 168 (Verim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Antalya/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 578105 (Üretim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Antalya/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 100091 (Alan) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Antalya/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 182 (Verim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Antalya/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 479762 (Üretim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Antalya/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 29971 (Alan) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Antalya/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 123 (Verim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Antalya/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 98343 (Üretim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Antalya/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 8846 (Alan) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Antalya/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 278 (Verim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Antalya/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 27128 (Üretim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Antalya/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 14167 (Alan) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Antalya/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 115 (Verim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Antalya/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 41897 (Üretim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Mersin/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 61130 (Alan) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Mersin/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 154 (Verim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Mersin/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 256674 (Üretim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Mersin/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 19732 (Alan) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Mersin/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 156 (Verim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Mersin/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 95806 (Üretim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Mersin/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 41398 (Alan) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Mersin/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 152.3 (Verim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Mersin/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 160868 (Üretim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Mersin/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 72361 (Alan) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Mersin/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 657 (Verim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Mersin/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 310359 (Üretim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Mersin/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Alan_birimi: da | 2023 | 233374 (Alan) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Mersin/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Verim_birimi: kg/meyve veren ağaç | 2023 | 166 (Verim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Mersin/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.15]; İlçe_veya_alt_bölge: İl geneli; Üretim_birimi: ton | 2023 | 1.0696e+06 (Üretim) | turuncgil SPB, EK 4.15, PDF s.284 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 494817 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 692613 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 564389 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Altıntop [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 49450 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Turunç [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 3 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Turunçgil (toplam) [TAGEM Turunçgil SPB EK 1.4]; Alan_birimi: da | 2023 | 1.80127e+06 (Alan) | turuncgil SPB, EK 1.4, PDF s.197 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.11]; Alan_birimi: da | 2023 | 494817 (Alan) | turuncgil SPB, EK 2.11, PDF s.217 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.11]; Verim_birimi: kg/meyve veren ağaç | 2023 | 491 (Verim) | turuncgil SPB, EK 2.11, PDF s.217 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.11]; Üretim_birimi: ton | 2023 | 2.31134e+06 (Üretim) | turuncgil SPB, EK 2.11, PDF s.217 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Alan_birimi: da | 2023 | 494816 (Alan) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Verim_birimi: kg/meyve veren ağaç | 2023 | 175 (Verim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.12]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Üretim_birimi: ton | 2023 | 2.31133e+06 (Üretim) | turuncgil SPB, EK 2.12, PDF s.218 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]; Alan_birimi: da | 2023 | 305352 (Alan) | turuncgil SPB, EK 2.13, PDF s.219 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]; Verim_birimi: kg/meyve veren ağaç | 2023 | 176 (Verim) | turuncgil SPB, EK 2.13, PDF s.219 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]; Üretim_birimi: ton | 2023 | 1.50026e+06 (Üretim) | turuncgil SPB, EK 2.13, PDF s.219 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Alan_birimi: da | 2023 | 305352 (Alan) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Verim_birimi: kg/meyve veren ağaç | 2023 | 176 (Verim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Türkiye/citrus | Ürün: Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Üretim_birimi: ton | 2023 | 1.50026e+06 (Üretim) | turuncgil SPB, EK 2.14, PDF s.220 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]; Alan_birimi: da | 2023 | 10922 (Alan) | turuncgil SPB, EK 2.15, PDF s.221 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]; Verim_birimi: kg/meyve veren ağaç | 2023 | 137 (Verim) | turuncgil SPB, EK 2.15, PDF s.221 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]; Üretim_birimi: ton | 2023 | 57867 (Üretim) | turuncgil SPB, EK 2.15, PDF s.221 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]; Alan_birimi: da | 2023 | 10922 (Alan) | turuncgil SPB, EK 2.16, PDF s.222 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]; Verim_birimi: kg/meyve veren ağaç | 2023 | 137 (Verim) | turuncgil SPB, EK 2.16, PDF s.222 |
+| Türkiye/citrus | Ürün: Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]; Üretim_birimi: ton | 2023 | 57867 (Üretim) | turuncgil SPB, EK 2.16, PDF s.222 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]; Alan_birimi: da | 2023 | 178543 (Alan) | turuncgil SPB, EK 2.17, PDF s.223 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]; Verim_birimi: kg/meyve veren ağaç | 2023 | 178 (Verim) | turuncgil SPB, EK 2.17, PDF s.223 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]; Üretim_birimi: ton | 2023 | 753211 (Üretim) | turuncgil SPB, EK 2.17, PDF s.223 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Alan_birimi: da | 2023 | 189465 (Alan) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Verim_birimi: kg/meyve veren ağaç | 2023 | 174.5 (Verim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Türkiye/citrus | Ürün: Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Üretim_birimi: ton | 2023 | 811078 (Üretim) | turuncgil SPB, EK 2.18, PDF s.224 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.10]; Alan_birimi: da | 2023 | 692613 (Alan) | turuncgil SPB, EK 3.10, PDF s.251 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.10]; Verim_birimi: kg/meyve veren ağaç | 2023 | 571 (Verim) | turuncgil SPB, EK 3.10, PDF s.251 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.10]; Üretim_birimi: ton | 2023 | 2.95278e+06 (Üretim) | turuncgil SPB, EK 3.10, PDF s.251 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Alan_birimi: da | 2023 | 692613 (Alan) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Verim_birimi: kg/meyve veren ağaç | 2023 | 3918 (Verim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.11]; İlçe_veya_alt_bölge: Türkiye toplamı (tablodaki); Üretim_birimi: ton | 2023 | 2.95278e+06 (Üretim) | turuncgil SPB, EK 3.11, PDF s.252 |
+| Türkiye/citrus | Ürün: Mandarin (Satsuma Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]; Üretim_birimi: ton | 2023 | 1.22318e+06 (Üretim) | turuncgil SPB, EK 3.12, PDF s.253 |
+| Türkiye/citrus | Ürün: Mandarin (King Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]; Üretim_birimi: ton | 2023 | 8452 (Üretim) | turuncgil SPB, EK 3.12, PDF s.253 |
+| Türkiye/citrus | Ürün: Mandarin (Klemantine Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]; Üretim_birimi: ton | 2023 | 123896 (Üretim) | turuncgil SPB, EK 3.12, PDF s.253 |
+| Türkiye/citrus | Ürün: Mandarin (Diğer Mandarin Üretimi) [TAGEM Turunçgil SPB EK 3.12]; Üretim_birimi: ton | 2023 | 1.59725e+06 (Üretim) | turuncgil SPB, EK 3.12, PDF s.253 |
+| Türkiye/citrus | … ve 34 kayıt daha (kayit.json) | | | |
+
+## Maliyet, fiyat ve destek (TAGEM/TOB SPB; belgedeki yıl ve birimle, AgroEngine hesabına konmadı)
+
+| İl/ürün | Kayıt | Yıl | Değer | Kaynak |
+|---|---|---|---|---|
+| Türkiye/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 5.33 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Washington Novel Portakal [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 6.11 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Diğer Portakallar [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 6.49 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Mandarin (satsuma) [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 5.55 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Diğer Mandarinler [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 7.36 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Altıntop [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2023 | 7.91 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Portakal [TAGEM Turunçgil SPB EK 2.3]; Pazar: Üretici fiyatı (ülkeler karşılaştırması); Para_birimi: ABD doları; Birim: $/ton | 2022 | 223.7 (Fiyat) | turuncgil SPB, EK 2.3, PDF s.209 |
+| Türkiye/citrus | Ürün: Yafa Portakal [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2022 | 3.12 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Klemantin (Mandarin) [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2022 | 3.97 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: King (Mandarin) [TAGEM Turunçgil SPB EK 2.34]; Pazar: Çiftçi eline geçen fiyat (Türkiye); Para_birimi: TL; Birim: TL/kg | 2022 | 3.92 (Fiyat) | turuncgil SPB, EK 2.34, PDF s.240 |
+| Türkiye/citrus | Ürün: Mandarin [TAGEM Turunçgil SPB EK 3.3]; Pazar: Üretici fiyatı (ülkeler karşılaştırması); Para_birimi: ABD doları; Birim: $/ton | 2022 | 321.4 (Fiyat) | turuncgil SPB, EK 3.3, PDF s.244 |
+| Türkiye/citrus | Ürün: Limon [TAGEM Turunçgil SPB EK 4.3]; Pazar: Üretici fiyatı (ülkeler karşılaştırması); Para_birimi: ABD doları; Birim: $/ton | 2022 | 353.7 (Fiyat) | turuncgil SPB, EK 4.3, PDF s.272 |
+| Türkiye/citrus | Ürün: Altıntop [TAGEM Turunçgil SPB EK 5.3]; Pazar: Üretici fiyatı (ülkeler karşılaştırması); Para_birimi: ABD doları; Birim: $/ton | 2022 | 309.8 (Fiyat) | turuncgil SPB, EK 5.3, PDF s.296 |
+
 ## Ulusal üretici fiyatı (TÜİK, Türkiye geneli aylık; il ya da borsa fiyatı değil)
 
 | Ürün | Madde | Son dönem | Son değer | Son 12 kayıt aralığı | Bir yıl önce aynı ay | Birim |
@@ -168,8 +357,78 @@ Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 t
 - Mersin / tomato: işlem görmüş fiyat 0; hal bülteninde var
 - Mersin / wheat: işlem görmüş fiyat 0; hal bülteninde yok
 
-## Eksik bilgiler (9)
+## Eksik bilgiler (86)
 
+- don / citrus / Adana: don–ekim karşılaştırması bu ürün için yok
+- don / citrus / Mersin: don–ekim karşılaştırması bu ürün için yok
+- don / citrus / Antalya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Adana: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Mersin: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Antalya: don–ekim karşılaştırması bu ürün için yok
+- su / Adana: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / Mersin: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- su / tomato / Mersin: TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok
+- su / Antalya: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
+- ekonomi / citrus / Adana: Gübre: kaynaklı fiyat bulunamadı
+- ekonomi / citrus / Adana: İlaç: kaynaklı fiyat bulunamadı
+- ekonomi / citrus / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Adana: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / tomato / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Adana: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Kira: fiyat başka bir ile ait
+- ekonomi / citrus / Mersin: Gübre: kaynaklı fiyat bulunamadı
+- ekonomi / citrus / Mersin: Mazot: 2013 miktarı ile 2015, 2017-2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)
+- ekonomi / citrus / Mersin: İlaç: kaynaklı fiyat bulunamadı
+- ekonomi / citrus / Mersin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Mersin: İşçilik: 2013 miktarı ile 2019-2025 fiyatının yılı farklı; endeksleme kapalı (varsayılan)
+- ekonomi / citrus / Mersin: Sulama: 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)
+- ekonomi / citrus / Mersin: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / tomato / Mersin: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Mersin: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Mersin: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Kira: fiyat başka bir ile ait
+- ekonomi / citrus / Antalya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / citrus / Antalya: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / tomato / Antalya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / tomato / Antalya: Kira: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Antalya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Kira: fiyat başka bir ile ait
 - pazar / citrus / Adana: işlem görmüş borsa fiyatı yok
 - pazar / tomato / Adana: işlem görmüş borsa fiyatı yok
 - pazar / citrus / Mersin: işlem görmüş borsa fiyatı yok
@@ -179,23 +438,64 @@ Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 t
 - pazar / tomato / Antalya: işlem görmüş borsa fiyatı yok
 - pazar / wheat / Antalya: işlem görmüş borsa fiyatı yok
 - pazar / wheat: TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok
+- hayvancilik / Adana: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Mersin: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Antalya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- yem / citrus / Türkiye: bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır
+- yem / tomato / Türkiye: bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır
+- yem / wheat / Türkiye: bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır
+- thi / Türkiye: öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)
 
 ## Ekonomi
 
 Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir.
 
-- **Adana/citrus**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/citrus**: marj hesaplanmadı — Tam maliyet hesaplanamadı: 7 kalemden 4'ü eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
   - Brüt gelir hesaplanmadı: verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor.
-- **Adana/tomato**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Adana/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Mersin/citrus**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/tomato**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Mersin/citrus**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
   - Brüt gelir hesaplanmadı: verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor.
-- **Mersin/tomato**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Mersin/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Antalya/citrus**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Mersin/tomato**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Mersin/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Antalya/citrus**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
   - Brüt gelir hesaplanmadı: verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor.
-- **Antalya/tomato**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Antalya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Antalya/tomato**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Antalya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+
+## Destek (ayrı gelir kalemi; maliyetten düşülmez)
+
+Temel destek koşulsuzdur; koşullu destekler (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) kesin gelir sayılmaz ve toplanmaz.
+
+| İl | Ürün | Yıl | Temel TL/da | Koşullu TL/da |
+|---|---|---|---|---|
+| Adana | citrus (Diğer ürünler) | 2025 | 244.0 | — |
+| Adana | citrus (Diğer ürünler) | 2026 | 367.0 | — |
+| Adana | citrus (Diğer ürünler) | 2027 | 442.0 | — |
+| Adana | tomato (Diğer ürünler) | 2025 | 244.0 | — |
+| Adana | tomato (Diğer ürünler) | 2026 | 367.0 | — |
+| Adana | tomato (Diğer ürünler) | 2027 | 442.0 | — |
+| Adana | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Adana | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Adana | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Mersin | citrus (Diğer ürünler) | 2025 | 244.0 | — |
+| Mersin | citrus (Diğer ürünler) | 2026 | 367.0 | — |
+| Mersin | citrus (Diğer ürünler) | 2027 | 442.0 | — |
+| Mersin | tomato (Diğer ürünler) | 2025 | 244.0 | — |
+| Mersin | tomato (Diğer ürünler) | 2026 | 367.0 | — |
+| Mersin | tomato (Diğer ürünler) | 2027 | 442.0 | — |
+| Mersin | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Mersin | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Mersin | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Antalya | citrus (Diğer ürünler) | 2025 | 244.0 | — |
+| Antalya | citrus (Diğer ürünler) | 2026 | 367.0 | — |
+| Antalya | citrus (Diğer ürünler) | 2027 | 442.0 | — |
+| Antalya | tomato (Diğer ürünler) | 2025 | 244.0 | — |
+| Antalya | tomato (Diğer ürünler) | 2026 | 367.0 | — |
+| Antalya | tomato (Diğer ürünler) | 2027 | 442.0 | — |
+| Antalya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Antalya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Antalya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
 
 ## Bilimsel kanıt
 
@@ -203,15 +503,31 @@ Eşleşen kayıt 9; düzey {'B2': 4, 'B3': 4, 'B1': 1}; bulgu metni okunmamış 
 
 ## Türkiye uyarlaması
 
-Eksik etkenler: climate, soil, water, farm_scale, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
+Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
 
 ## Belirsizlikler ve saha kanıtı ihtiyacı
 
+- AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.
+- AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).
+- AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.
 - CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.
 - DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
+- DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.
+- Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.
+- ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).
 - MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.
+- NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
+- Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
+- SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.
+- SPB maliyet, fiyat ve destek kayıtları belgedeki yıl ve birimiyle verilir; AgroEngine maliyet hesabına konmaz (yıl, kapsam ve birim farklı olabilir).
+- SoilGrids model tahminidir; tarla analizinin yerini tutmaz.
+- THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.
 - TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
+- Türkiye düzeyindedir; il düzeyi değildir.
+- Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.
+- Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.
+- İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.
 - İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
 - **Saha:** Adana/citrus: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Adana/tomato: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
@@ -232,14 +548,44 @@ Eksik etkenler: climate, soil, water, farm_scale, infrastructure, regulation, an
 
 ## Kaynaklar
 
+- Copernicus AgERA5 il yıllık özeti (tek hücre) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.6c68c9bb · sha256 5fdab0397584 · izlenebilir
+- Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.e2161bac · sha256 c878c60d49e3 · izlenebilir
+- CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı) (uydu_istasyon_birlesik, 1991-2020) — datasets/iklim/chirps_il_normal_1991_2020.csv.gz · sha256 e58f18bc054c · izlenebilir
+- SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması) (model_yeniden_analiz_turevi) — datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz · sha256 36d2f57e1180 · izlenebilir
+- Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi (yayin_tablosu, 1978-2012) — datasets/iklim/don_rehber_ekim_karsilastirma.csv · sha256 8a0646f9ab9d · izlenebilir
+- ISRIC SoilGrids 2.0 il ortalaması (model_tahmini) — datasets/su_toprak/soilgrids_il.csv.gz · sha256 cce16bc49353 · izlenebilir
+- ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya) (model_tahmini) — datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz · sha256 bbb427090f5d · izlenebilir
+- AgERA5 FAO-56 ET₀ (tarım ağırlıklı) (model_yeniden_analiz_turevi) — datasets/iklim/agera5_et0_il_yillik.csv.gz · sha256 3a7c2e7cbf81 · izlenebilir
+- FAO AQUASTAT Türkiye (kurumsal_derleme) — https://data.apps.fao.org/aquastat/ · sha256 032cf169db75 · izlenebilir
+- TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS (resmi_yayin, 2017) — datasets/ekim/il_urun_rehber_medas.csv · sha256 c0b86de2716e · izlenebilir
+- DSİ 2024 istatistikleri, sulama oranı (resmi_istatistik) — datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz · sha256 8d6bfe09d74b · izlenebilir
+- DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme) (ikincil_derleme, 2026) — config/tepge_raporlari.json · sha256 73ffd8292177 · izlenebilir
 - TÜİK MEDAS bitkisel üretim il tablosu (resmi_istatistik) — https://biruni.tuik.gov.tr/medas/ · sha256 1c027e7d81aa · izlenebilir
 - TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar (resmi_yayin) — datasets/bilgi_hazinesi/uretici/spb_std.csv.gz · sha256 e5c17ed3a181 · izlenebilir
+- tzob-2022-01:03 (maliyet_kaynagi) — https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/ · adres_var_ozet_yok
+- tzob-2022-01:04 (maliyet_kaynagi) — https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/ · adres_var_ozet_yok
+- epdk-petrol-2021:01 (maliyet_kaynagi) — https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y= · adres_var_ozet_yok
+- epdk-petrol-2021:02 (maliyet_kaynagi) — https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y= · adres_var_ozet_yok
+- candemir-2025-adana-mandarin:06 (maliyet_kaynagi) — https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635 · adres_var_ozet_yok
+- tuik-sdmx-isgucu-illere-gore:TR621:2021:e (maliyet_kaynagi) — https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019 · adres_var_ozet_yok
+- tuik-sdmx-isgucu-illere-gore:TR621:2022:e (maliyet_kaynagi) — https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019 · adres_var_ozet_yok
+- tuik-sdmx-isgucu-illere-gore:TR621:2021:k (maliyet_kaynagi) — https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019 · adres_var_ozet_yok
+- tuik-sdmx-isgucu-illere-gore:TR621:2022:k (maliyet_kaynagi) — https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019 · adres_var_ozet_yok
+- candemir-2025-adana-mandarin:01 (maliyet_kaynagi) — https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635 · adres_var_ozet_yok
+- tzob-2022-01:05 (maliyet_kaynagi) — https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/ · adres_var_ozet_yok
+- candemir-2025-adana-mandarin:07 (maliyet_kaynagi) — https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635 · adres_var_ozet_yok
+- AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 71232246d3fd · izlenebilir
 - İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
 - Adana Ticaret Borsası (borsa_bulteni, 2026-12-09) — https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf · sha256 d820a61c4bb8 · izlenebilir
 - TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
 - CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
+- Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
+- THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
+- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
+
+![Yıllık yağış normali](yagis.svg)
 
 *AgroEngine iç analizi. Model türevi değerler ölçüm değildir; maliyetler türetilmiştir; yayın yapılmaz.*
 
@@ -282,7 +628,7 @@ Konuya uyan **23** yayında birimli maliyet/gelir/kâr değeri bulundu (`scripts
 
 ## Okunan bilimsel bulgular (OpenAlex özetleri; kısa alıntı, özet metni saklanmadı)
 
-Künye eşleşmelerinden en yeni 40 yayın seçildi; özeti olan 34, sayısal bulgu çıkan **16**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
+Künye eşleşmelerinden en yeni yayınlar (eşleşme azsa Türkiye adresli OpenAlex aramasıyla tamamlanır; `kaynak: openalex_tr_arama`) — toplam 40 yayın seçildi; özeti olan 34, sayısal bulgu çıkan **16**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
 
 - **Synergistic Antimicrobial Activity of Juniperus excelsa Essential Oil and Streptococcus thermophilus Postbiotic in Inhibiting Foodborne Pathogens in Chicken Mea** (2026, Microorganisms; lisans: cc-by) — https://doi.org/10.3390/microorganisms14020399
   - anlamlilik: “In vitro assays revealed that JEO showed high antimicrobial activity against Gram-positive S. aureus with a zone diameter of 35.50 mm (p < 0.05).”

@@ -1,5 +1,398 @@
 {
- "adaylar": [],
+ "adaylar": [
+  {
+   "tur": "resmi_yayin",
+   "il": "Adana",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 170087.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Adana",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 98993.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Adana",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 12697.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Adana",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 281777.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Bursa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 243449.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Bursa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 51971.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Bursa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 3055.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Bursa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 298475.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Erzurum",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 193047.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Erzurum",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 728238.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Erzurum",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 16562.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Erzurum",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 937847.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Konya",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 1046354.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Konya",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 230933.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Konya",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 9600.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Konya",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 1286887.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Samsun",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 144733.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Samsun",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 196380.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Samsun",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 29722.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Samsun",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 370835.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "İzmir",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 1049704.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "İzmir",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 89672.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "İzmir",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 11462.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "İzmir",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 1150838.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Şanlıurfa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 56846.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Şanlıurfa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 182004.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Şanlıurfa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 46612.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  },
+  {
+   "tur": "resmi_yayin",
+   "il": "Şanlıurfa",
+   "urun": "cattle",
+   "yil": 2019,
+   "alanlar": {
+    "İlçe_veya_alt_bölge": "İl geneli",
+    "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+    "Üretim_birimi": null
+   },
+   "Üretim": 285463.0,
+   "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+   "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+  }
+ ],
  "yazildi": false,
  "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
 }

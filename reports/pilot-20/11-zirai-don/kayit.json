@@ -1,6 +1,6 @@
 {
- "gorev_id": "pilot20-zirai-don-20261213T180711Z-233d173f",
- "baslangic": "2026-12-13T18:07:11Z",
+ "gorev_id": "pilot20-zirai-don-20261213T182036Z-fe69c294",
+ "baslangic": "2026-12-13T18:20:36Z",
  "soru": {
   "id": "pilot20-zirai-don",
   "soru": "Akdeniz, İç Anadolu ve Doğu Anadolu'da zirai don riski ekim takvimiyle nasıl örtüşüyor; hangi ürün ve illerde don koruması öncelikli?",
@@ -20,9 +20,16 @@
   "motorlar": [
    "iklim",
    "don",
+   "toprak",
+   "su",
    "uretim",
+   "ekonomi",
+   "pazar",
    "bilim",
-   "teknoloji"
+   "teknoloji",
+   "hayvancilik",
+   "yem",
+   "thi"
   ],
   "anahtar_kelimeler": [
    "frost",
@@ -39,7 +46,7 @@
    }
   ]
  },
- "sure_ms": 11414,
+ "sure_ms": 11756,
  "adimlar": [
   {
    "no": 1,
@@ -55,7 +62,7 @@
    "adim": "eslestir",
    "ad": "Ürün ve coğrafya eşleştirme",
    "durum": "tamam",
-   "sure_ms": 3,
+   "sure_ms": 4,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -64,7 +71,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 9087,
+   "sure_ms": 8471,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -82,13 +89,20 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 2322,
+   "sure_ms": 3278,
    "motorlar": [
     "iklim",
     "don",
+    "toprak",
+    "su",
     "uretim",
+    "ekonomi",
+    "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "kaynaklar": []
   },
@@ -105,11 +119,37 @@
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
     "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+    "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -138,7 +178,9 @@
    "ad": "Ekonomik hesap",
    "durum": "tamam",
    "sure_ms": 0,
-   "motorlar": [],
+   "motorlar": [
+    "ekonomi"
+   ],
    "kaynaklar": []
   },
   {
@@ -155,7 +197,7 @@
    "adim": "rapor",
    "ad": "Rapor ve grafik",
    "durum": "tamam",
-   "sure_ms": 0,
+   "sure_ms": 1,
    "motorlar": [],
    "kaynaklar": [
     "https://doi.org/10.24381/cds.6c68c9bb",
@@ -163,11 +205,37 @@
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
     "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
     "https://biruni.tuik.gov.tr/medas/",
     "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+    "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+    "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -192,7 +260,7 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 668,
+   "sure_ms": 634,
    "hata": null,
    "kaynak_sayisi": 4,
    "eksik_sayisi": 0
@@ -204,12 +272,40 @@
    "kaynak_sayisi": 1,
    "eksik_sayisi": 10
   },
+  "toprak": {
+   "durum": "tamam",
+   "sure_ms": 14,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "su": {
+   "durum": "tamam",
+   "sure_ms": 98,
+   "hata": null,
+   "kaynak_sayisi": 5,
+   "eksik_sayisi": 8
+  },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1634,
+   "sure_ms": 1287,
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 2
+  },
+  "ekonomi": {
+   "durum": "tamam",
+   "sure_ms": 604,
+   "hata": null,
+   "kaynak_sayisi": 14,
+   "eksik_sayisi": 137
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 10,
+   "eksik_sayisi": 19
   },
   "bilim": {
    "durum": "tamam",
@@ -224,6 +320,27 @@
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 0
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 354,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 5
+  },
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 0,
+   "hata": null,
+   "kaynak_sayisi": 0,
+   "eksik_sayisi": 4
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 261,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
   }
  },
  "sonuc": {
@@ -245,9 +362,16 @@
    "motorlar": [
     "iklim",
     "don",
+    "toprak",
+    "su",
     "uretim",
+    "ekonomi",
+    "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "alternatifler": [
     {
@@ -694,7 +818,7 @@
      "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
     ],
     "durum": "tamam",
-    "sure_ms": 668
+    "sure_ms": 634
    },
    "don": {
     "bulgu": {
@@ -834,6 +958,505 @@
     "uyari": [],
     "durum": "tamam",
     "sure_ms": 1
+   },
+   "toprak": {
+    "bulgu": {
+     "Adana": {
+      "clay_0-5cm_mean": "31.0687 %",
+      "phh2o_0-5cm_mean": "6.8930 pH",
+      "sand_0-5cm_mean": "31.2191 %",
+      "soc_0-5cm_mean": "45.1802 g/kg",
+      "ocd_0-5cm_250m": "39.6479 kg/m3",
+      "ocs_0-30cm_250m": "47.6709 t/ha",
+      "cfvo_0-5cm_250m": "16.6275 vol%",
+      "wv0033_0-5cm_250m": "30.7326 vol%",
+      "wv1500_0-5cm_250m": "20.547 vol%"
+     },
+     "Antalya": {
+      "clay_0-5cm_mean": "23.1445 %",
+      "phh2o_0-5cm_mean": "6.9140 pH",
+      "sand_0-5cm_mean": "38.8401 %",
+      "soc_0-5cm_mean": "47.4318 g/kg",
+      "ocd_0-5cm_250m": "40.5699 kg/m3",
+      "ocs_0-30cm_250m": "49.7693 t/ha",
+      "cfvo_0-5cm_250m": "20.981 vol%",
+      "wv0033_0-5cm_250m": "30.6359 vol%",
+      "wv1500_0-5cm_250m": "19.2303 vol%"
+     },
+     "Konya": {
+      "clay_0-5cm_mean": "30.3750 %",
+      "phh2o_0-5cm_mean": "7.3679 pH",
+      "sand_0-5cm_mean": "28.9746 %",
+      "soc_0-5cm_mean": "31.5282 g/kg",
+      "ocd_0-5cm_250m": "33.0637 kg/m3",
+      "ocs_0-30cm_250m": "42.7469 t/ha",
+      "cfvo_0-5cm_250m": "13.5161 vol%",
+      "wv0033_0-5cm_250m": "30.4316 vol%",
+      "wv1500_0-5cm_250m": "19.3488 vol%"
+     },
+     "Malatya": {
+      "clay_0-5cm_mean": "32.9848 %",
+      "phh2o_0-5cm_mean": "7.3640 pH",
+      "sand_0-5cm_mean": "28.0741 %",
+      "soc_0-5cm_mean": "38.6427 g/kg",
+      "ocd_0-5cm_250m": "35.5964 kg/m3",
+      "ocs_0-30cm_250m": "48.9525 t/ha",
+      "cfvo_0-5cm_250m": "20.1712 vol%",
+      "wv0033_0-5cm_250m": "30.4767 vol%",
+      "wv1500_0-5cm_250m": "20.7539 vol%"
+     },
+     "Mersin": {
+      "clay_0-5cm_mean": "25.9723 %",
+      "phh2o_0-5cm_mean": "7.0898 pH",
+      "sand_0-5cm_mean": "36.2646 %",
+      "soc_0-5cm_mean": "44.9070 g/kg",
+      "ocd_0-5cm_250m": "38.9118 kg/m3",
+      "ocs_0-30cm_250m": "45.9255 t/ha",
+      "cfvo_0-5cm_250m": "20.0835 vol%",
+      "wv0033_0-5cm_250m": "29.7991 vol%",
+      "wv1500_0-5cm_250m": "19.4424 vol%"
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+      "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     },
+     {
+      "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+      "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d"
+     }
+    ],
+    "uyari": [
+     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 14
+   },
+   "su": {
+    "bulgu": {
+     "Adana": {
+      "et0_yillik_ort_mm": 1350.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 410.0
+       },
+       "tomato": {
+        "domates (sofralık)": 568.0
+       },
+       "maize": {
+        "mısır (dane)": 628.0,
+        "mısır (silajlık)": 358.0
+       },
+       "citrus": {
+        "narenciye": 741.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 410.0,
+       "tomato": 568.0,
+       "maize": 628.0,
+       "citrus": 741.0
+      },
+      "dsi_sulama_orani": 0.98,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Antalya": {
+      "et0_yillik_ort_mm": 1237.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 455.0
+       },
+       "tomato": {
+        "domates (sofralık)": 656.0
+       },
+       "maize": {
+        "mısır (dane)": 737.0,
+        "mısır (silajlık)": 435.0
+       },
+       "citrus": {
+        "narenciye": 901.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 455.0,
+       "tomato": 656.0,
+       "maize": 737.0,
+       "citrus": 901.0
+      },
+      "dsi_sulama_orani": 0.5455,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Mersin": {
+      "et0_yillik_ort_mm": 1316.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 512.0
+       },
+       "maize": {
+        "mısır (dane)": 850.0,
+        "mısır (silajlık)": 514.0
+       },
+       "citrus": {
+        "narenciye": 897.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 512.0,
+       "maize": 850.0,
+       "citrus": 897.0
+      },
+      "dsi_sulama_orani": 0.76,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Konya": {
+      "et0_yillik_ort_mm": 1291.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 518.0
+       },
+       "tomato": {
+        "domates (sofralık)": 689.0
+       },
+       "maize": {
+        "mısır (dane)": 692.0,
+        "mısır (silajlık)": 597.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 518.0,
+       "tomato": 689.0,
+       "maize": 692.0
+      },
+      "dsi_sulama_orani": 0.56,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Malatya": {
+      "et0_yillik_ort_mm": 1290.0,
+      "et0_donem": "2015-2025",
+      "urun_etc_cesit_mm": {
+       "wheat": {
+        "buğday": 569.0
+       },
+       "tomato": {
+        "domates (sofralık)": 778.0
+       },
+       "maize": {
+        "mısır (dane)": 782.0,
+        "mısır (silajlık)": 671.0
+       }
+      },
+      "urun_etc_mm": {
+       "wheat": 569.0,
+       "tomato": 778.0,
+       "maize": 782.0
+      },
+      "dsi_sulama_orani": 0.72,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     }
+    },
+    "eksik": [
+     [
+      "su",
+      null,
+      "Adana",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Mersin",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      "tomato",
+      "Mersin",
+      "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+     ],
+     [
+      "su",
+      null,
+      "Antalya",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Konya",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      "citrus",
+      "Konya",
+      "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+     ],
+     [
+      "su",
+      null,
+      "Malatya",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      "citrus",
+      "Malatya",
+      "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+     ]
+    ],
+    "ulusal": {
+     "aquastat": {
+      "% of the cultivated area equipped for irrigation [4331]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 8.168,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Agricultural water withdrawal [4250]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Agricultural water withdrawal as % of total water withdrawal [4254]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 86.927,
+        "birim": "%",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for full control irrigation: actually irrigated [4461]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for irrigation: total [4313]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 3564.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1958.0,
+        "birim": "1000 ha",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       },
+       "uyari": "seri kırılması: 2023 tahmin değeri 1958, son resmî (2022) 3564; resmî değer esas alınır, fark kaynakla doğrulanmadan yorumlanmaz"
+      },
+      "Ratio between rainfed and irrigated yields [4557]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 1.607,
+        "birim": "birimsiz",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "SDG 6.4.2. Water Stress [4550]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 47.887,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Total renewable water resources [4188]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 211.6,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Total water withdrawal [4253]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      }
+     }
+    },
+    "kaynaklar": [
+     {
+      "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+      "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f"
+     },
+     {
+      "ad": "FAO AQUASTAT Türkiye",
+      "tur": "kurumsal_derleme",
+      "donem": "",
+      "lisans": "CC BY-NC-SA 4.0",
+      "url": "https://data.apps.fao.org/aquastat/",
+      "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+      "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25"
+     },
+     {
+      "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+      "tur": "resmi_yayin",
+      "donem": "2017",
+      "lisans": "",
+      "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+      "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8"
+     },
+     {
+      "ad": "DSİ 2024 istatistikleri, sulama oranı",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+      "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+     },
+     {
+      "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+      "tur": "ikincil_derleme",
+      "donem": "2026",
+      "lisans": "",
+      "dosya": "config/tepge_raporlari.json",
+      "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c"
+     }
+    ],
+    "uyari": [
+     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+     "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
+     "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 98
    },
    "uretim": {
     "bulgu": {
@@ -2264,7 +2887,2276 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1634
+    "sure_ms": 1287
+   },
+   "ekonomi": {
+    "bulgu": {
+     "Adana": {
+      "citrus": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": [
+        226.94603395850285,
+        461.4751724993653
+       ],
+       "bilesenler": {
+        "mazot": {
+         "aralik": null,
+         "birim": null
+        },
+        "işçilik": {
+         "aralik": null,
+         "birim": null
+        },
+        "sulama": {
+         "aralik": null,
+         "birim": null
+        }
+       },
+       "baslik": "Tam maliyet hesaplanamadı: 7 kalemden 4'ü eksik",
+       "fiyat_yillari": [
+        2021,
+        2022
+       ],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "tomato": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     },
+     "Mersin": {
+      "citrus": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "tomato": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     },
+     "Antalya": {
+      "citrus": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "tomato": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     },
+     "Konya": {
+      "citrus": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "tomato": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     },
+     "Malatya": {
+      "citrus": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "tomato": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Diğer ürünler",
+        "diger_urunler": true,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {}
+         },
+         "2026": {
+          "temel_tl_da": 367.0,
+          "kosullu": {}
+         },
+         "2027": {
+          "temel_tl_da": 442.0,
+          "kosullu": {}
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     }
+    },
+    "eksik": [
+     [
+      "ekonomi",
+      "citrus",
+      "Adana",
+      "Gübre: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Adana",
+      "İlaç: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "Gübre: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "Mazot: 2013 miktarı ile 2015, 2017-2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "İlaç: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "İşçilik: 2013 miktarı ile 2019-2025 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "Sulama: 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Mersin",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Mersin",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Mersin",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Mersin",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Antalya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Antalya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Antalya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Antalya",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "citrus",
+      "Malatya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "tomato",
+      "Malatya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Malatya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Malatya",
+      "Kira: fiyat başka bir ile ait"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "tzob-2022-01:03",
+      "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tzob-2022-01:04",
+      "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "epdk-petrol-2021:01",
+      "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "epdk-petrol-2021:02",
+      "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "candemir-2025-adana-mandarin:06",
+      "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:e",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:e",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:k",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:k",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "candemir-2025-adana-mandarin:01",
+      "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tzob-2022-01:05",
+      "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "candemir-2025-adana-mandarin:07",
+      "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "AgroEngine girdi fiyatları",
+      "tur": "kaynakli_fiyat",
+      "donem": "",
+      "lisans": "",
+      "dosya": "config/agroengine_girdi_fiyatlari.json",
+      "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
+     "Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.",
+     "SPB maliyet, fiyat ve destek kayıtları belgedeki yıl ve birimiyle verilir; AgroEngine maliyet hesabına konmaz (yıl, kapsam ve birim farklı olabilir)."
+    ],
+    "spb": {
+     "Türkiye/citrus": [
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 5.33,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Washington Novel Portakal [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 6.11,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Diğer Portakallar [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 6.49,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Mandarin (satsuma) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 5.55,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Diğer Mandarinler [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 7.36,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 7.91,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 223.7,
+       "kaynak": "turuncgil SPB, EK 2.3, PDF s.209",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Yafa Portakal [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.12,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Klemantin (Mandarin) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.97,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "King (Mandarin) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.92,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 321.4,
+       "kaynak": "turuncgil SPB, EK 3.3, PDF s.244",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 353.7,
+       "kaynak": "turuncgil SPB, EK 4.3, PDF s.272",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 5.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 309.8,
+       "kaynak": "turuncgil SPB, EK 5.3, PDF s.296",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ]
+    },
+    "durum": "tamam",
+    "sure_ms": 604
+   },
+   "pazar": {
+    "bulgu": {
+     "Adana": {
+      "citrus": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 2,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Mısır (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Mısır (1.Sınıf TÜRİB Ort. Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      },
+      "tomato": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": true,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 6,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Buğday (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Buğday (2.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Buğday (3.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (1.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 16.75,
+         "en_cok": 16.75,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (2.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 16.5,
+         "en_cok": 16.5,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (3.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 15.75,
+         "en_cok": 15.75,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      }
+     },
+     "Antalya": {
+      "citrus": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "tomato": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": true,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     },
+     "Konya": {
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "tomato": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     },
+     "Malatya": {
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "tomato": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     },
+     "Mersin": {
+      "citrus": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "tomato": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": true,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     }
+    },
+    "eksik": [
+     [
+      "pazar",
+      "citrus",
+      "Adana",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "tomato",
+      "Adana",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "citrus",
+      "Mersin",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "tomato",
+      "Mersin",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "maize",
+      "Mersin",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      "Mersin",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "citrus",
+      "Antalya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "tomato",
+      "Antalya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "maize",
+      "Antalya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      "Antalya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "citrus",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "tomato",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "maize",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "citrus",
+      "Malatya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "tomato",
+      "Malatya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "maize",
+      "Malatya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      "Malatya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      null,
+      "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "citrus": {
+      "grapefruit": {
+       "madde": "Grapefruits",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 10.18,
+       "son12_kayit_donem": [
+        "2024-11",
+        "2026-10"
+       ],
+       "son12_min": 9.78,
+       "son12_max": 30.11,
+       "kayit": 16,
+       "bir_yil_once": 30.11
+      },
+      "lemon": {
+       "madde": "Lemons and limes",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 9.57,
+       "son12_kayit_donem": [
+        "2025-01",
+        "2026-10"
+       ],
+       "son12_min": 8.43,
+       "son12_max": 51.91,
+       "kayit": 19,
+       "bir_yil_once": 30.76
+      },
+      "mandarin": {
+       "madde": "Mandarins",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 8.05,
+       "son12_kayit_donem": [
+        "2024-02",
+        "2026-10"
+       ],
+       "son12_min": 6.51,
+       "son12_max": 19.53,
+       "kayit": 13,
+       "bir_yil_once": 13.1
+      },
+      "orange": {
+       "madde": "Oranges",
+       "birim": "TL/kg",
+       "son_donem": "2026-04",
+       "son_deger": 17.94,
+       "son12_kayit_donem": [
+        "2024-11",
+        "2026-04"
+       ],
+       "son12_min": 13.25,
+       "son12_max": 20.66,
+       "kayit": 16,
+       "bir_yil_once": 19.12
+      }
+     },
+     "tomato": {
+      "tomato": {
+       "madde": "Tomatoes",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 19.85,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 15.73,
+       "son12_max": 64.33,
+       "kayit": 34,
+       "bir_yil_once": 17.36
+      }
+     },
+     "maize": {
+      "maize": {
+       "madde": "Maize",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 14.45,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 11.06,
+       "son12_max": 14.45,
+       "kayit": 34,
+       "bir_yil_once": 11.04
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
    },
    "bilim": {
     "bulgu": {
@@ -2446,6 +5338,1727 @@
     ],
     "durum": "tamam",
     "sure_ms": 11
+   },
+   "hayvancilik": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "hayvancilik",
+      null,
+      "Adana",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Mersin",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Antalya",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Konya",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Malatya",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ]
+    ],
+    "spb": {
+     "Adana/citrus": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 124729.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 235.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 631276.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 44158.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 232.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 235426.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 80571.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 237.1,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 395850.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 333358.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 437.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1323166.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 247156.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 152.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 921667.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ],
+     "Antalya/citrus": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 130062.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 168.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 578105.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 100091.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 182.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 479762.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 29971.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 123.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 98343.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 8846.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 278.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 27128.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 14167.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 115.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 41897.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ],
+     "Mersin/citrus": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 61130.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 154.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 256674.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 19732.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 156.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 95806.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 41398.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 152.3,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 160868.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 72361.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 657.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 310359.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 233374.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 166.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1069605.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ],
+     "Türkiye/citrus": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 494817.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 692613.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 564389.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 49450.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Turunç [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 3.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Turunçgil (toplam) [TAGEM Turunçgil SPB EK 1.4]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 1801272.0,
+       "kaynak": "turuncgil SPB, EK 1.4, PDF s.197",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.11]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 494817.0,
+       "kaynak": "turuncgil SPB, EK 2.11, PDF s.217",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.11]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 491.0,
+       "kaynak": "turuncgil SPB, EK 2.11, PDF s.217",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.11]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2311335.0,
+       "kaynak": "turuncgil SPB, EK 2.11, PDF s.217",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 494816.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 175.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2311334.0,
+       "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 305352.0,
+       "kaynak": "turuncgil SPB, EK 2.13, PDF s.219",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 176.0,
+       "kaynak": "turuncgil SPB, EK 2.13, PDF s.219",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.13]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1500257.0,
+       "kaynak": "turuncgil SPB, EK 2.13, PDF s.219",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 305352.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 176.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1500257.0,
+       "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 10922.0,
+       "kaynak": "turuncgil SPB, EK 2.15, PDF s.221",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 137.0,
+       "kaynak": "turuncgil SPB, EK 2.15, PDF s.221",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.15]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 57867.0,
+       "kaynak": "turuncgil SPB, EK 2.15, PDF s.221",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 10922.0,
+       "kaynak": "turuncgil SPB, EK 2.16, PDF s.222",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 137.0,
+       "kaynak": "turuncgil SPB, EK 2.16, PDF s.222",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (Yafa) [TAGEM Turunçgil SPB EK 2.16]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 57867.0,
+       "kaynak": "turuncgil SPB, EK 2.16, PDF s.222",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 178543.0,
+       "kaynak": "turuncgil SPB, EK 2.17, PDF s.223",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 178.0,
+       "kaynak": "turuncgil SPB, EK 2.17, PDF s.223",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.17]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 753211.0,
+       "kaynak": "turuncgil SPB, EK 2.17, PDF s.223",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 189465.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 174.5,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 811078.0,
+       "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.10]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 692613.0,
+       "kaynak": "turuncgil SPB, EK 3.10, PDF s.251",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.10]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 571.0,
+       "kaynak": "turuncgil SPB, EK 3.10, PDF s.251",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.10]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2952775.0,
+       "kaynak": "turuncgil SPB, EK 3.10, PDF s.251",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 692613.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 3918.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2952775.0,
+       "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Satsuma Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1223181.0,
+       "kaynak": "turuncgil SPB, EK 3.12, PDF s.253",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (King Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 8452.0,
+       "kaynak": "turuncgil SPB, EK 3.12, PDF s.253",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Klemantine Mandarini Üretimi) [TAGEM Turunçgil SPB EK 3.12]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 123896.0,
+       "kaynak": "turuncgil SPB, EK 3.12, PDF s.253",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Diğer Mandarin Üretimi) [TAGEM Turunçgil SPB EK 3.12]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1597246.0,
+       "kaynak": "turuncgil SPB, EK 3.12, PDF s.253",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Satsuma) [TAGEM Turunçgil SPB EK 3.13]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 262812.0,
+       "kaynak": "turuncgil SPB, EK 3.13, PDF s.254",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Satsuma) [TAGEM Turunçgil SPB EK 3.13]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 149.0,
+       "kaynak": "turuncgil SPB, EK 3.13, PDF s.254",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Satsuma) [TAGEM Turunçgil SPB EK 3.13]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1223181.0,
+       "kaynak": "turuncgil SPB, EK 3.13, PDF s.254",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (King) [TAGEM Turunçgil SPB EK 3.14]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 1779.0,
+       "kaynak": "turuncgil SPB, EK 3.14, PDF s.255",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (King) [TAGEM Turunçgil SPB EK 3.14]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 146.0,
+       "kaynak": "turuncgil SPB, EK 3.14, PDF s.255",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (King) [TAGEM Turunçgil SPB EK 3.14]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 8452.0,
+       "kaynak": "turuncgil SPB, EK 3.14, PDF s.255",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Klemantin) [TAGEM Turunçgil SPB EK 3.15]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 28746.0,
+       "kaynak": "turuncgil SPB, EK 3.15, PDF s.256",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Klemantin) [TAGEM Turunçgil SPB EK 3.15]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 130.0,
+       "kaynak": "turuncgil SPB, EK 3.15, PDF s.256",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (Klemantin) [TAGEM Turunçgil SPB EK 3.15]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 123896.0,
+       "kaynak": "turuncgil SPB, EK 3.15, PDF s.256",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (diğer) [TAGEM Turunçgil SPB EK 3.16]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 399276.0,
+       "kaynak": "turuncgil SPB, EK 3.16, PDF s.257",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (diğer) [TAGEM Turunçgil SPB EK 3.16]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 146.0,
+       "kaynak": "turuncgil SPB, EK 3.16, PDF s.257",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mandarin (diğer) [TAGEM Turunçgil SPB EK 3.16]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 1597246.0,
+       "kaynak": "turuncgil SPB, EK 3.16, PDF s.257",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.14]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 564389.0,
+       "kaynak": "turuncgil SPB, EK 4.14, PDF s.283",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.14]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 151.0,
+       "kaynak": "turuncgil SPB, EK 4.14, PDF s.283",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.14]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2325726.0,
+       "kaynak": "turuncgil SPB, EK 4.14, PDF s.283",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 564389.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 150.6,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+        "İlçe_veya_alt_bölge": "Türkiye toplamı (tablodaki)",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 2325726.0,
+       "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 5.12]",
+        "Alan_birimi": "da"
+       },
+       "yil": 2023,
+       "deger_alani": "Alan",
+       "deger": 49450.0,
+       "kaynak": "turuncgil SPB, EK 5.12, PDF s.305",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 5.12]",
+        "Verim_birimi": "kg/meyve veren ağaç"
+       },
+       "yil": 2023,
+       "deger_alani": "Verim",
+       "deger": 267.0,
+       "kaynak": "turuncgil SPB, EK 5.12, PDF s.305",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 5.12]",
+        "Üretim_birimi": "ton"
+       },
+       "yil": 2023,
+       "deger_alani": "Üretim",
+       "deger": 284565.0,
+       "kaynak": "turuncgil SPB, EK 5.12, PDF s.305",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 5.33,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Washington Novel Portakal [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 6.11,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Diğer Portakallar [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 6.49,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Mandarin (satsuma) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 5.55,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Diğer Mandarinler [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 7.36,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 7.91,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 223.7,
+       "kaynak": "turuncgil SPB, EK 2.3, PDF s.209",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Yafa Portakal [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.12,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Klemantin (Mandarin) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.97,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "King (Mandarin) [TAGEM Turunçgil SPB EK 2.34]",
+        "Pazar": "Çiftçi eline geçen fiyat (Türkiye)",
+        "Para_birimi": "TL",
+        "Birim": "TL/kg"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 3.92,
+       "kaynak": "turuncgil SPB, EK 2.34, PDF s.240",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 321.4,
+       "kaynak": "turuncgil SPB, EK 3.3, PDF s.244",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 353.7,
+       "kaynak": "turuncgil SPB, EK 4.3, PDF s.272",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Altıntop [TAGEM Turunçgil SPB EK 5.3]",
+        "Pazar": "Üretici fiyatı (ülkeler karşılaştırması)",
+        "Para_birimi": "ABD doları",
+        "Birim": "$/ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 309.8,
+       "kaynak": "turuncgil SPB, EK 5.3, PDF s.296",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ],
+     "Türkiye/maize": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mısır (dane) [TOB Kanatlı SPB T23; TÜİK]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 8500.0,
+       "kaynak": "kanatli SPB, Tablo 23, PDF s.31",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      }
+     ]
+    },
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir.",
+     "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 354
+   },
+   "yem": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "yem",
+      "citrus",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ],
+     [
+      "yem",
+      "maize",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ],
+     [
+      "yem",
+      "tomato",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ],
+     [
+      "yem",
+      "wheat",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ]
+    ],
+    "kaynaklar": [],
+    "uyari": [
+     "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 0
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 5,
+     "tepe_min": 73.7,
+     "tepe_medyan": 79.6,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Antalya",
+       "thi": 84.3,
+       "ay": 8
+      },
+      {
+       "il": "Malatya",
+       "thi": 79.6,
+       "ay": 8
+      },
+      {
+       "il": "Konya",
+       "thi": 77.5,
+       "ay": 7
+      },
+      {
+       "il": "Mersin",
+       "thi": 73.7,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 1,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 10,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 83.39,
+      "tepe_medyan": 83.39,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 261
    }
   },
   "eksikler": {
@@ -2511,6 +7124,54 @@
      "neden": "don–ekim karşılaştırması bu ürün için yok"
     },
     {
+     "konu": "su",
+     "urun": null,
+     "il": "Adana",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Mersin",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Antalya",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Konya",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Malatya",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok"
+    },
+    {
      "konu": "uretim",
      "urun": "citrus",
      "il": "Konya",
@@ -2521,14 +7182,1017 @@
      "urun": "citrus",
      "il": "Malatya",
      "neden": "MEDAS'ta kayıt yok"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Adana",
+     "neden": "Gübre: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Adana",
+     "neden": "İlaç: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "Gübre: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "Mazot: 2013 miktarı ile 2015, 2017-2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "İlaç: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "İşçilik: 2013 miktarı ile 2019-2025 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "Sulama: 2013 miktarı ile 2021 fiyatının yılı farklı; endeksleme kapalı (varsayılan)"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "pazar",
+     "urun": "citrus",
+     "il": "Adana",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "tomato",
+     "il": "Adana",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "citrus",
+     "il": "Mersin",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "tomato",
+     "il": "Mersin",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Mersin",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": "Mersin",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "citrus",
+     "il": "Antalya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "tomato",
+     "il": "Antalya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Antalya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": "Antalya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "tomato",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "citrus",
+     "il": "Malatya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "tomato",
+     "il": "Malatya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Malatya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": "Malatya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": null,
+     "neden": "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Adana",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Mersin",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Antalya",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Konya",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Malatya",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "yem",
+     "urun": "citrus",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "yem",
+     "urun": "maize",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "yem",
+     "urun": "tomato",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "yem",
+     "urun": "wheat",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
     }
    ],
    "konu_basina": {
     "iklim": 0,
     "don": 10,
+    "toprak": 0,
+    "su": 8,
     "uretim": 2,
+    "ekonomi": 137,
+    "pazar": 19,
     "bilim": 0,
-    "teknoloji": 0
+    "teknoloji": 0,
+    "hayvancilik": 5,
+    "yem": 4,
+    "thi": 1
    }
   },
   "kaynaklar": {
@@ -2586,6 +8250,77 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+     "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+     "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+     "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "FAO AQUASTAT Türkiye",
+     "tur": "kurumsal_derleme",
+     "donem": "",
+     "lisans": "CC BY-NC-SA 4.0",
+     "url": "https://data.apps.fao.org/aquastat/",
+     "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+     "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+     "tur": "resmi_yayin",
+     "donem": "2017",
+     "lisans": "",
+     "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+     "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ 2024 istatistikleri, sulama oranı",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+     "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+     "tur": "ikincil_derleme",
+     "donem": "2026",
+     "lisans": "",
+     "dosya": "config/tepge_raporlari.json",
+     "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
      "tur": "resmi_istatistik",
      "donem": "",
@@ -2604,6 +8339,130 @@
      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
      "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "tzob-2022-01:03",
+     "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tzob-2022-01:04",
+     "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "epdk-petrol-2021:01",
+     "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "epdk-petrol-2021:02",
+     "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=ILaKljYWr0Y=",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "candemir-2025-adana-mandarin:06",
+     "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:e",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:e",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2021:k",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tuik-sdmx-isgucu-illere-gore:TR621:2022:k",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2/all?startPeriod=2019",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "candemir-2025-adana-mandarin:01",
+     "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tzob-2022-01:05",
+     "url": "https://www.tzob.org.tr/tzob-genel-baskani-bayraktar-2021-yilini-degerlendirdi-ve-2022-beklentilerini-acikladi/",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "candemir-2025-adana-mandarin:07",
+     "url": "https://doi.org/10.24925/turjaf.v13i5.1292-1298.7635",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "AgroEngine girdi fiyatları",
+     "tur": "kaynakli_fiyat",
+     "donem": "",
+     "lisans": "",
+     "dosya": "config/agroengine_girdi_fiyatlari.json",
+     "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d",
+     "motor": "ekonomi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Adana Ticaret Borsası",
+     "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+     "tur": "borsa_bulteni",
+     "donem": "2026-12-09",
+     "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
      "durum": "izlenebilir"
     },
     {
@@ -2636,11 +8495,41 @@
      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 10,
-    "adres_var_ozet_yok": 0,
+    "izlenebilir": 24,
+    "adres_var_ozet_yok": 12,
     "izlenemez": 0
    },
    "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
@@ -2658,20 +8547,17 @@
   "turkiye": {
    "factors": {
     "climate": "supported",
-    "soil": "unknown",
-    "water": "unknown",
+    "soil": "supported",
+    "water": "supported",
     "farm_scale": "unknown",
-    "local_prices": "unknown",
+    "local_prices": "supported",
     "infrastructure": "unknown",
     "regulation": "unknown",
     "animal_welfare_or_crop_health": "unknown"
    },
    "constraints": [],
    "missing": [
-    "soil",
-    "water",
     "farm_scale",
-    "local_prices",
     "infrastructure",
     "regulation",
     "animal_welfare_or_crop_health"
@@ -2685,16 +8571,20 @@
     "Adana/citrus": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Tam maliyet hesaplanamadı: 7 kalemden 4'ü eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": [
+      226.94603395850285,
+      461.4751724993653
+     ],
+     "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor"
     },
     "Adana/tomato": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2703,15 +8593,23 @@
     "Adana/maize": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12774.3,
+       16689.75
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Adana/wheat": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": null
@@ -2719,16 +8617,17 @@
     "Mersin/citrus": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor"
     },
     "Mersin/tomato": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2737,15 +8636,23 @@
     "Mersin/maize": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       13614.86,
+       17787.95
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Mersin/wheat": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": null
@@ -2753,16 +8660,17 @@
     "Antalya/citrus": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir_yok": "verim birimi Kg/Meyve Veren Ağaç; kg/da'ya çevrilmedi — SPB'de il alanı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) ve ağaç sayısı (EK 2.12, EK 2.14, EK 2.18, EK 3.11, EK 4.15) var, ancak alan genç (meyve vermeyen) ağaçları da kapsıyor; çevirme yöntemi editör kararı bekliyor"
     },
     "Antalya/tomato": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2771,15 +8679,23 @@
     "Antalya/maize": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       8372.42,
+       10938.65
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Antalya/wheat": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": null
@@ -2787,7 +8703,7 @@
     "Konya/citrus": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2796,7 +8712,7 @@
     "Konya/tomato": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2805,15 +8721,23 @@
     "Konya/maize": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       13106.1,
+       17123.25
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Konya/wheat": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": null
@@ -2821,7 +8745,7 @@
     "Malatya/citrus": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2830,7 +8754,7 @@
     "Malatya/tomato": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "kg/da verim yok",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
@@ -2839,15 +8763,23 @@
     "Malatya/maize": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       763.14,
+       997.05
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Malatya/wheat": {
      "hesaplandi": false,
      "neden": [
-      "maliyet hesabı yok",
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
      "kismi_maliyet_aralik": null
@@ -2868,13 +8800,28 @@
   },
   "belirsizlik": {
    "uyarilar": [
+    "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+    "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.",
+    "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
-    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir."
+    "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.",
+    "SPB maliyet, fiyat ve destek kayıtları belgedeki yıl ve birimiyle verilir; AgroEngine maliyet hesabına konmaz (yıl, kapsam ve birim farklı olabilir).",
+    "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.",
+    "Çok yıllık ürün (citrus): kuruluş ve yıllık işletme maliyeti ayrılmadı; 'tohum' kalemi kuruluşa aittir. Ayrım editör kararı bekliyor; bu ürünlerde maliyet eksikleri bu ayrım yapılmadan yorumlanmamalı.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],
    "saha_ihtiyaci": [
     "Adana/citrus: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
@@ -2901,7 +8848,7 @@
     "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
    ],
    "calismayan_motorlar": [],
-   "eksik_sayisi": 12
+   "eksik_sayisi": 186
   },
   "hafiza": {
    "adaylar": [

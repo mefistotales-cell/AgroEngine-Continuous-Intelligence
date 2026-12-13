@@ -4,14 +4,28 @@
  "urunler": [
   "cattle"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
-  "yem",
-  "hayvancilik",
-  "thi",
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
   "pazar",
   "bilim",
-  "teknoloji"
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "beef cattle",
@@ -37,5 +51,6 @@
  "motoru_olmayan_konular": [
   "besi işletmesi gider kalemleri (veteriner, işçilik, amortisman) kaynaklı kayıt",
   "besi süresi ve başlangıç ağırlığına göre işletme örnekleri"
- ]
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

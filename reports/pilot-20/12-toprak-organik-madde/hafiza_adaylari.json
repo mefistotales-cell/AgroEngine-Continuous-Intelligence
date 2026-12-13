@@ -1,5 +1,1437 @@
 {
- "adaylar": [],
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 299468,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1031473,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adıyaman",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 139698,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adıyaman",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 46150,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Afyonkarahisar",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 293573,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Afyonkarahisar",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 145936,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ağrı",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 224458,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ağrı",
+   "urun": "maize",
+   "yil": 2024,
+   "uretim_ton": 98,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Amasya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 233832,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Amasya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 73047,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ankara",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 772389,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ankara",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 44650,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Antalya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 206089,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Antalya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 18354,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Artvin",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 347,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Artvin",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 654,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Aydın",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 107623,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Aydın",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 34372,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Balıkesir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 297009,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Balıkesir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 31943,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bilecik",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 43800,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bilecik",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1497,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bingöl",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 17895,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bingöl",
+   "urun": "maize",
+   "yil": 2022,
+   "uretim_ton": 833,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bitlis",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 93446,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bitlis",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 280,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bolu",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 142992,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bolu",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 23090,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Burdur",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 65288,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Burdur",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 11728,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bursa",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 216363,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bursa",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 165827,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çanakkale",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 209403,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çanakkale",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 25728,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çankırı",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 175069,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çankırı",
+   "urun": "maize",
+   "yil": 2024,
+   "uretim_ton": 49,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çorum",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 316360,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Çorum",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1717,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Denizli",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 93289,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Denizli",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 128075,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Diyarbakır",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 448573,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Diyarbakır",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 279708,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Edirne",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 500597,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Edirne",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 7040,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Elazığ",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 104852,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Elazığ",
+   "urun": "maize",
+   "yil": 2012,
+   "uretim_ton": 831,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzincan",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 139768,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzincan",
+   "urun": "maize",
+   "yil": 2009,
+   "uretim_ton": 42,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzurum",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 212488,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Erzurum",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 302,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Eskişehir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 472345,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Eskişehir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 506787,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Gaziantep",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 161435,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Gaziantep",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 72189,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Giresun",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 10178,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Giresun",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 2002,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Gümüşhane",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 40500,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Gümüşhane",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 47,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Hakkari",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 6567,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Hakkari",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 9,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Hatay",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 125470,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Hatay",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 159694,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Isparta",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 27836,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Isparta",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 147,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mersin",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 146558,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mersin",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 144216,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İstanbul",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 133074,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İstanbul",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 100,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İzmir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 91077,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "İzmir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 76882,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kars",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 196628,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kastamonu",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 115649,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kastamonu",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1527,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kayseri",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 306698,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kayseri",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 19299,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırklareli",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 379488,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırklareli",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 10112,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırşehir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 129205,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırşehir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1349,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kocaeli",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 26065,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kocaeli",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 14932,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 1071929,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1900999,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kütahya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 191176,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kütahya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 6245,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Malatya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 83583,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Malatya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 35,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Manisa",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 188987,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Manisa",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 160424,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kahramanmaraş",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 221237,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kahramanmaraş",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 199409,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mardin",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 295540,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mardin",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 505081,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Muğla",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 70634,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Muğla",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 7937,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Muş",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 242545,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Muş",
+   "urun": "maize",
+   "yil": 2024,
+   "uretim_ton": 1443,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Nevşehir",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 149477,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Nevşehir",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 519,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Niğde",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 170116,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Niğde",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1382,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ordu",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 5305,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ordu",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 9631,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Rize",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 254,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sakarya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 22216,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sakarya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 141251,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Samsun",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 304535,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Samsun",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 28664,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Siirt",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 52076,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Siirt",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 12986,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sinop",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 44077,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sinop",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 4935,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sivas",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 519258,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Sivas",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1832,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tekirdağ",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 665016,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tekirdağ",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 520,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tokat",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 346252,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tokat",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 140083,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Trabzon",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 10944,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tunceli",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 25664,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tunceli",
+   "urun": "maize",
+   "yil": 2004,
+   "uretim_ton": 3,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şanlıurfa",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 519328,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şanlıurfa",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1108056,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Uşak",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 29385,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Uşak",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1321,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Van",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 83228,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Van",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 139,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Yozgat",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 329214,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Yozgat",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 57,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Zonguldak",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 866,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Zonguldak",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1304,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Aksaray",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 205887,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Aksaray",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 167297,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bayburt",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 48762,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bayburt",
+   "urun": "maize",
+   "yil": 2017,
+   "uretim_ton": 0,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Karaman",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 57394,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Karaman",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 417423,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırıkkale",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 191141,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırıkkale",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 14793,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Batman",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 70284,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Batman",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 74018,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şırnak",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 49221,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Şırnak",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 39689,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bartın",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 4113,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Bartın",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 5259,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ardahan",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 26903,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Ardahan",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 2,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Iğdır",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 56891,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Iğdır",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 47738,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Yalova",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 5639,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Yalova",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 25,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Karabük",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 28632,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Karabük",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 140,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kilis",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 11264,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kilis",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 3645,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Osmaniye",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 74638,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Osmaniye",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 385722,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Düzce",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 1145,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Düzce",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 19378,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
  "yazildi": false,
  "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
 }

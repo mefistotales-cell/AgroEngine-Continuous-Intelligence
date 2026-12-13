@@ -5,23 +5,24 @@
 | Alan | Değer |
 |---|---|
 | Başarı durumu | **tamamlandı** |
-| Görev | `pilot20-81-il-kuraklik-20261213T180636Z-fbb651de` |
+| Görev | `pilot20-81-il-kuraklik-20261213T182000Z-4f1985bb` |
+| İller | 81 il |
 | Yöntem | `app.arastirma_yurutucu` 13 adım (çerçeve → hafıza adayları); ortak hazine (`research.duckdb`, data dalı) salt okunur tarandı |
-| Motorlar | iklim (tamam), su (tamam), uretim (tamam) |
-| Kaynak | 10 izlenebilir kaynak (adres + SHA-256), 2 DOI; Bakanlık/TAGEM künye eşleşmesi 119 |
-| Veri | iklim, su, uretim motorlarından bulgu |
-| Ekonomik hesap | yapılmadı — TL/kg birimi doğrulanmış işlem fiyatı yok; kg/da verim yok; maliyet hesabı yok |
-| Bilimsel kanıt | hazine: eşleşen kayıt 0, düzey {} (—); OpenAlex özetlerinden sayısal bulgu çıkan yayın: 9 |
-| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: soil, farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health |
-| Eksikler | 93 (ayrıntı aşağıda) |
+| Motorlar | iklim (tamam), don (tamam), toprak (tamam), su (tamam), uretim (tamam), ekonomi (tamam), pazar (tamam), bilim (tamam), teknoloji (tamam), hayvancilik (tamam), yem (tamam), thi (tamam) |
+| Kaynak | 39 izlenebilir kaynak (adres + SHA-256), 4 DOI; Bakanlık/TAGEM künye eşleşmesi 119 |
+| Veri | iklim, don, toprak, su, uretim, ekonomi, pazar, bilim, teknoloji, hayvancilik, yem, thi motorlarından bulgu |
+| Ekonomik hesap | yapılmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok; Tam maliyet hesaplanamadı: 7 kalemden 2'si eksik; Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik |
+| Bilimsel kanıt | hazine: eşleşen kayıt 4, düzey {'B2': 2, 'B3': 2} (kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış); OpenAlex özetlerinden sayısal bulgu çıkan yayın: 9 |
+| Türkiye uyarlaması | öneri: local_pilot_and_expert_review_required; eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_health |
+| Eksikler | 895 (ayrıntı aşağıda) |
 | İşlenen PDF | 0 (bu çalıştırma PDF indirmez; PDF işleme sunucuda `tob_belge` adımındadır) |
-| Süre / RAM | 33.1 sn / 282.6 MB (en yüksek, alt süreç) |
+| Süre / RAM | 34.7 sn / 267.6 MB (en yüksek, alt süreç) |
 | Yayın | yok (iç analiz; publish_enabled false) |
 
 ---
 # Türkiye'nin 81 ilinde son on yılda kuraklık sıklığı (SPEI-12), yağış normali ve buğday üretimi nasıl; hangi iller öncelikli kuraklık riski taşıyor?
 
-Görev: `pilot20-81-il-kuraklik-20261213T180636Z-fbb651de` · iç analiz, yayın yok · 2026-12-13T18:06:36Z
+Görev: `pilot20-81-il-kuraklik-20261213T182000Z-4f1985bb` · iç analiz, yayın yok · 2026-12-13T18:20:00Z
 
 ## Adımlar
 
@@ -29,9 +30,9 @@ Görev: `pilot20-81-il-kuraklik-20261213T180636Z-fbb651de` · iç analiz, yayın
 |---|---|---|---|---|
 | 1 | Sorunun çerçevesi | tamam | 1 ms |  |
 | 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
-| 3 | Ortak hazine taraması | tamam | 26453 ms |  |
+| 3 | Ortak hazine taraması | tamam | 25970 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 6529 ms |  |
+| 5 | Uzman motorlar | tamam | 8650 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 1 ms |  |
@@ -45,9 +46,18 @@ Görev: `pilot20-81-il-kuraklik-20261213T180636Z-fbb651de` · iç analiz, yayın
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| iklim | tamam | 5127 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
-| su | tamam | 89 ms | 91 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
-| uretim | tamam | 1313 ms | 2 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| iklim | tamam | 4617 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
+| don | tamam | 1 ms | 81 |  |
+| toprak | tamam | 13 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 88 ms | 91 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
+| uretim | tamam | 1294 ms | 2 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 2021 ms | 558 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz. |
+| pazar | tamam | 10 ms | 79 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| bilim | tamam | 5 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| teknoloji | tamam | 9 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
+| hayvancilik | tamam | 320 ms | 81 | Türkiye düzeyindedir; il düzeyi değildir. |
+| yem | tamam | 0 ms | 1 | Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı. |
+| thi | tamam | 272 ms | 1 | THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.; NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir. |
 
 ## İklim
 
@@ -430,8 +440,277 @@ DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme)
 | Total renewable water resources [4188] | — | 211.6 10^9 m3/year (2023, imputasyon) |  |
 | Total water withdrawal [4253] | 64.568 10^9 m3/year (2022) | 64.568 10^9 m3/year (2023, imputasyon) |  |
 
-## Eksik bilgiler (93)
+## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)
 
+- Adana: clay_0-5cm_mean 31.0687 %; phh2o_0-5cm_mean 6.8930 pH; sand_0-5cm_mean 31.2191 %; soc_0-5cm_mean 45.1802 g/kg; ocd_0-5cm_250m 39.6479 kg/m3; ocs_0-30cm_250m 47.6709 t/ha; cfvo_0-5cm_250m 16.6275 vol%; wv0033_0-5cm_250m 30.7326 vol%; wv1500_0-5cm_250m 20.547 vol%
+- Adıyaman: clay_0-5cm_mean 40.0366 %; phh2o_0-5cm_mean 7.2107 pH; sand_0-5cm_mean 20.6314 %; soc_0-5cm_mean 38.0475 g/kg; ocd_0-5cm_250m 36.6646 kg/m3; ocs_0-30cm_250m 47.5535 t/ha; cfvo_0-5cm_250m 18.9515 vol%; wv0033_0-5cm_250m 30.0013 vol%; wv1500_0-5cm_250m 23.7207 vol%
+- Afyonkarahisar: clay_0-5cm_mean 28.4444 %; phh2o_0-5cm_mean 7.1209 pH; sand_0-5cm_mean 34.4334 %; soc_0-5cm_mean 38.5508 g/kg; ocd_0-5cm_250m 37.7493 kg/m3; ocs_0-30cm_250m 45.3292 t/ha; cfvo_0-5cm_250m 14.6558 vol%; wv0033_0-5cm_250m 30.7615 vol%; wv1500_0-5cm_250m 17.7938 vol%
+- Aksaray: clay_0-5cm_mean 33.4064 %; phh2o_0-5cm_mean 7.6002 pH; sand_0-5cm_mean 24.5246 %; soc_0-5cm_mean 28.0525 g/kg; ocd_0-5cm_250m 28.5286 kg/m3; ocs_0-30cm_250m 38.3295 t/ha; cfvo_0-5cm_250m 11.5099 vol%; wv0033_0-5cm_250m 30.1786 vol%; wv1500_0-5cm_250m 19.2001 vol%
+- Amasya: clay_0-5cm_mean 29.9494 %; phh2o_0-5cm_mean 7.0060 pH; sand_0-5cm_mean 28.5169 %; soc_0-5cm_mean 50.6948 g/kg; ocd_0-5cm_250m 40.7424 kg/m3; ocs_0-30cm_250m 49.4385 t/ha; cfvo_0-5cm_250m 14.6741 vol%; wv0033_0-5cm_250m 31.8703 vol%; wv1500_0-5cm_250m 16.6635 vol%
+- Ankara: clay_0-5cm_mean 30.2678 %; phh2o_0-5cm_mean 7.2685 pH; sand_0-5cm_mean 32.0251 %; soc_0-5cm_mean 36.2230 g/kg; ocd_0-5cm_250m 34.2125 kg/m3; ocs_0-30cm_250m 44.5173 t/ha; cfvo_0-5cm_250m 14.6278 vol%; wv0033_0-5cm_250m 30.6099 vol%; wv1500_0-5cm_250m 18.1568 vol%
+- Antalya: clay_0-5cm_mean 23.1445 %; phh2o_0-5cm_mean 6.9140 pH; sand_0-5cm_mean 38.8401 %; soc_0-5cm_mean 47.4318 g/kg; ocd_0-5cm_250m 40.5699 kg/m3; ocs_0-30cm_250m 49.7693 t/ha; cfvo_0-5cm_250m 20.981 vol%; wv0033_0-5cm_250m 30.6359 vol%; wv1500_0-5cm_250m 19.2303 vol%
+- Ardahan: clay_0-5cm_mean 27.6100 %; phh2o_0-5cm_mean 6.5660 pH; sand_0-5cm_mean 32.9417 %; soc_0-5cm_mean 68.1647 g/kg; ocd_0-5cm_250m 48.2667 kg/m3; ocs_0-30cm_250m 63.3429 t/ha; cfvo_0-5cm_250m 14.2154 vol%; wv0033_0-5cm_250m 31.6682 vol%; wv1500_0-5cm_250m 16.9548 vol%
+- Artvin: clay_0-5cm_mean 24.8837 %; phh2o_0-5cm_mean 6.2044 pH; sand_0-5cm_mean 35.0718 %; soc_0-5cm_mean 83.6191 g/kg; ocd_0-5cm_250m 51.4999 kg/m3; ocs_0-30cm_250m 65.4656 t/ha; cfvo_0-5cm_250m 16.2236 vol%; wv0033_0-5cm_250m 32.2125 vol%; wv1500_0-5cm_250m 17.118 vol%
+- Aydın: clay_0-5cm_mean 27.8473 %; phh2o_0-5cm_mean 6.6846 pH; sand_0-5cm_mean 31.8770 %; soc_0-5cm_mean 41.7301 g/kg; ocd_0-5cm_250m 41.8327 kg/m3; ocs_0-30cm_250m 47.2918 t/ha; cfvo_0-5cm_250m 17.992 vol%; wv0033_0-5cm_250m 30.4291 vol%; wv1500_0-5cm_250m 19.4606 vol%
+- Ağrı: clay_0-5cm_mean 26.7705 %; phh2o_0-5cm_mean 7.0177 pH; sand_0-5cm_mean 33.9559 %; soc_0-5cm_mean 49.5243 g/kg; ocd_0-5cm_250m 39.6905 kg/m3; ocs_0-30cm_250m 58.727 t/ha; cfvo_0-5cm_250m 17.0321 vol%; wv0033_0-5cm_250m 30.3572 vol%; wv1500_0-5cm_250m 17.1035 vol%
+- Balıkesir: clay_0-5cm_mean 26.5898 %; phh2o_0-5cm_mean 6.5093 pH; sand_0-5cm_mean 38.5810 %; soc_0-5cm_mean 52.1706 g/kg; ocd_0-5cm_250m 43.996 kg/m3; ocs_0-30cm_250m 52.5668 t/ha; cfvo_0-5cm_250m 16.1892 vol%; wv0033_0-5cm_250m 30.6138 vol%; wv1500_0-5cm_250m 19.4331 vol%
+- Bartın: clay_0-5cm_mean 30.0222 %; phh2o_0-5cm_mean 6.5858 pH; sand_0-5cm_mean 30.6291 %; soc_0-5cm_mean 75.1397 g/kg; ocd_0-5cm_250m 48.0065 kg/m3; ocs_0-30cm_250m 64.4249 t/ha; cfvo_0-5cm_250m 12.3479 vol%; wv0033_0-5cm_250m 34.4412 vol%; wv1500_0-5cm_250m 18.4685 vol%
+- Batman: clay_0-5cm_mean 34.7807 %; phh2o_0-5cm_mean 7.1387 pH; sand_0-5cm_mean 23.6390 %; soc_0-5cm_mean 38.1920 g/kg; ocd_0-5cm_250m 37.3931 kg/m3; ocs_0-30cm_250m 50.038 t/ha; cfvo_0-5cm_250m 19.214 vol%; wv0033_0-5cm_250m 30.0634 vol%; wv1500_0-5cm_250m 22.0813 vol%
+- Bayburt: clay_0-5cm_mean 29.2077 %; phh2o_0-5cm_mean 6.9840 pH; sand_0-5cm_mean 32.0741 %; soc_0-5cm_mean 51.8302 g/kg; ocd_0-5cm_250m 40.8134 kg/m3; ocs_0-30cm_250m 56.239 t/ha; cfvo_0-5cm_250m 17.1321 vol%; wv0033_0-5cm_250m 30.6031 vol%; wv1500_0-5cm_250m 17.3129 vol%
+- Bilecik: clay_0-5cm_mean 28.3337 %; phh2o_0-5cm_mean 6.7983 pH; sand_0-5cm_mean 35.3114 %; soc_0-5cm_mean 52.7776 g/kg; ocd_0-5cm_250m 41.3291 kg/m3; ocs_0-30cm_250m 46.2534 t/ha; cfvo_0-5cm_250m 15.6434 vol%; wv0033_0-5cm_250m 30.9474 vol%; wv1500_0-5cm_250m 15.7454 vol%
+- Bingöl: clay_0-5cm_mean 26.6334 %; phh2o_0-5cm_mean 6.7589 pH; sand_0-5cm_mean 34.5465 %; soc_0-5cm_mean 62.0422 g/kg; ocd_0-5cm_250m 44.2331 kg/m3; ocs_0-30cm_250m 71.1671 t/ha; cfvo_0-5cm_250m 22.0369 vol%; wv0033_0-5cm_250m 28.3411 vol%; wv1500_0-5cm_250m 18.4338 vol%
+- Bitlis: clay_0-5cm_mean 24.0747 %; phh2o_0-5cm_mean 6.8122 pH; sand_0-5cm_mean 36.0097 %; soc_0-5cm_mean 64.9920 g/kg; ocd_0-5cm_250m 44.4482 kg/m3; ocs_0-30cm_250m 70.206 t/ha; cfvo_0-5cm_250m 22.5707 vol%; wv0033_0-5cm_250m 28.8165 vol%; wv1500_0-5cm_250m 18.4332 vol%
+- Bolu: clay_0-5cm_mean 24.8773 %; phh2o_0-5cm_mean 6.4960 pH; sand_0-5cm_mean 35.1746 %; soc_0-5cm_mean 69.0549 g/kg; ocd_0-5cm_250m 44.7224 kg/m3; ocs_0-30cm_250m 53.0521 t/ha; cfvo_0-5cm_250m 14.9966 vol%; wv0033_0-5cm_250m 30.9907 vol%; wv1500_0-5cm_250m 15.6033 vol%
+- Burdur: clay_0-5cm_mean 24.0423 %; phh2o_0-5cm_mean 6.9515 pH; sand_0-5cm_mean 38.9905 %; soc_0-5cm_mean 37.5409 g/kg; ocd_0-5cm_250m 39.5215 kg/m3; ocs_0-30cm_250m 45.8844 t/ha; cfvo_0-5cm_250m 17.6829 vol%; wv0033_0-5cm_250m 30.0765 vol%; wv1500_0-5cm_250m 20.6836 vol%
+- Bursa: clay_0-5cm_mean 26.4728 %; phh2o_0-5cm_mean 6.6052 pH; sand_0-5cm_mean 37.0629 %; soc_0-5cm_mean 58.7476 g/kg; ocd_0-5cm_250m 43.18 kg/m3; ocs_0-30cm_250m 50.2467 t/ha; cfvo_0-5cm_250m 15.9228 vol%; wv0033_0-5cm_250m 30.3721 vol%; wv1500_0-5cm_250m 17.3162 vol%
+- Denizli: clay_0-5cm_mean 25.4773 %; phh2o_0-5cm_mean 6.8071 pH; sand_0-5cm_mean 37.1602 %; soc_0-5cm_mean 38.6535 g/kg; ocd_0-5cm_250m 40.4322 kg/m3; ocs_0-30cm_250m 45.3219 t/ha; cfvo_0-5cm_250m 17.5599 vol%; wv0033_0-5cm_250m 30.3549 vol%; wv1500_0-5cm_250m 20.9176 vol%
+- Diyarbakır: clay_0-5cm_mean 37.2011 %; phh2o_0-5cm_mean 7.2300 pH; sand_0-5cm_mean 20.5770 %; soc_0-5cm_mean 35.3939 g/kg; ocd_0-5cm_250m 36.291 kg/m3; ocs_0-30cm_250m 47.8597 t/ha; cfvo_0-5cm_250m 15.9535 vol%; wv0033_0-5cm_250m 30.0822 vol%; wv1500_0-5cm_250m 22.7504 vol%
+- Düzce: clay_0-5cm_mean 28.2871 %; phh2o_0-5cm_mean 6.3494 pH; sand_0-5cm_mean 30.8719 %; soc_0-5cm_mean 77.0708 g/kg; ocd_0-5cm_250m 45.7398 kg/m3; ocs_0-30cm_250m 58.0171 t/ha; cfvo_0-5cm_250m 14.4872 vol%; wv0033_0-5cm_250m 32.1813 vol%; wv1500_0-5cm_250m 16.2821 vol%
+- Edirne: clay_0-5cm_mean 31.1497 %; phh2o_0-5cm_mean 6.8932 pH; sand_0-5cm_mean 31.2923 %; soc_0-5cm_mean 42.6228 g/kg; ocd_0-5cm_250m 39.9057 kg/m3; ocs_0-30cm_250m 41.128 t/ha; cfvo_0-5cm_250m 11.7868 vol%; wv0033_0-5cm_250m 33.0271 vol%; wv1500_0-5cm_250m 16.5162 vol%
+- Elazığ: clay_0-5cm_mean 31.6846 %; phh2o_0-5cm_mean 7.1378 pH; sand_0-5cm_mean 27.5464 %; soc_0-5cm_mean 40.3997 g/kg; ocd_0-5cm_250m 38.4477 kg/m3; ocs_0-30cm_250m 55.817 t/ha; cfvo_0-5cm_250m 18.7934 vol%; wv0033_0-5cm_250m 29.4495 vol%; wv1500_0-5cm_250m 20.0495 vol%
+- Erzincan: clay_0-5cm_mean 30.1695 %; phh2o_0-5cm_mean 7.0359 pH; sand_0-5cm_mean 32.6105 %; soc_0-5cm_mean 52.8989 g/kg; ocd_0-5cm_250m 40.4198 kg/m3; ocs_0-30cm_250m 57.5265 t/ha; cfvo_0-5cm_250m 22.1428 vol%; wv0033_0-5cm_250m 29.2937 vol%; wv1500_0-5cm_250m 18.7179 vol%
+- Erzurum: clay_0-5cm_mean 27.9807 %; phh2o_0-5cm_mean 6.8834 pH; sand_0-5cm_mean 34.0050 %; soc_0-5cm_mean 57.8647 g/kg; ocd_0-5cm_250m 42.9051 kg/m3; ocs_0-30cm_250m 61.0659 t/ha; cfvo_0-5cm_250m 18.5129 vol%; wv0033_0-5cm_250m 29.964 vol%; wv1500_0-5cm_250m 17.1419 vol%
+- Eskişehir: clay_0-5cm_mean 31.3758 %; phh2o_0-5cm_mean 7.2673 pH; sand_0-5cm_mean 32.2302 %; soc_0-5cm_mean 37.3088 g/kg; ocd_0-5cm_250m 34.4554 kg/m3; ocs_0-30cm_250m 43.8688 t/ha; cfvo_0-5cm_250m 13.4877 vol%; wv0033_0-5cm_250m 30.4373 vol%; wv1500_0-5cm_250m 18.01 vol%
+- Gaziantep: clay_0-5cm_mean 43.3382 %; phh2o_0-5cm_mean 7.1362 pH; sand_0-5cm_mean 19.0036 %; soc_0-5cm_mean 29.2953 g/kg; ocd_0-5cm_250m 32.6302 kg/m3; ocs_0-30cm_250m 41.262 t/ha; cfvo_0-5cm_250m 16.2214 vol%; wv0033_0-5cm_250m 29.7424 vol%; wv1500_0-5cm_250m 23.1741 vol%
+- Giresun: clay_0-5cm_mean 29.5718 %; phh2o_0-5cm_mean 6.4459 pH; sand_0-5cm_mean 32.2338 %; soc_0-5cm_mean 70.6860 g/kg; ocd_0-5cm_250m 48.0946 kg/m3; ocs_0-30cm_250m 62.2045 t/ha; cfvo_0-5cm_250m 16.7816 vol%; wv0033_0-5cm_250m 31.5515 vol%; wv1500_0-5cm_250m 17.4609 vol%
+- Gümüşhane: clay_0-5cm_mean 30.0990 %; phh2o_0-5cm_mean 6.8303 pH; sand_0-5cm_mean 32.1849 %; soc_0-5cm_mean 60.3451 g/kg; ocd_0-5cm_250m 44.0917 kg/m3; ocs_0-30cm_250m 57.1049 t/ha; cfvo_0-5cm_250m 17.2118 vol%; wv0033_0-5cm_250m 30.6725 vol%; wv1500_0-5cm_250m 17.2413 vol%
+- Hakkari: clay_0-5cm_mean 27.1569 %; phh2o_0-5cm_mean 7.0969 pH; sand_0-5cm_mean 31.2126 %; soc_0-5cm_mean 62.4757 g/kg
+- Hatay: clay_0-5cm_mean 28.3547 %; phh2o_0-5cm_mean 6.5127 pH; sand_0-5cm_mean 34.0367 %; soc_0-5cm_mean 51.3986 g/kg; ocd_0-5cm_250m 39.6746 kg/m3; ocs_0-30cm_250m 49.8199 t/ha; cfvo_0-5cm_250m 17.2602 vol%; wv0033_0-5cm_250m 31.8485 vol%; wv1500_0-5cm_250m 18.6194 vol%
+- Isparta: clay_0-5cm_mean 23.1216 %; phh2o_0-5cm_mean 6.9360 pH; sand_0-5cm_mean 38.5847 %; soc_0-5cm_mean 42.3883 g/kg; ocd_0-5cm_250m 41.0523 kg/m3; ocs_0-30cm_250m 48.3429 t/ha; cfvo_0-5cm_250m 18.7628 vol%; wv0033_0-5cm_250m 29.9752 vol%; wv1500_0-5cm_250m 19.7562 vol%
+- Iğdır: clay_0-5cm_mean 26.5226 %; phh2o_0-5cm_mean 7.3076 pH; sand_0-5cm_mean 32.9082 %; soc_0-5cm_mean 33.9427 g/kg; ocd_0-5cm_250m 32.1142 kg/m3; ocs_0-30cm_250m 44.939 t/ha; cfvo_0-5cm_250m 14.4578 vol%; wv0033_0-5cm_250m 30.2857 vol%; wv1500_0-5cm_250m 15.9908 vol%
+- Kahramanmaraş: clay_0-5cm_mean 31.8168 %; phh2o_0-5cm_mean 7.1602 pH; sand_0-5cm_mean 29.8493 %; soc_0-5cm_mean 41.5337 g/kg; ocd_0-5cm_250m 36.8093 kg/m3; ocs_0-30cm_250m 49.1677 t/ha; cfvo_0-5cm_250m 19.2338 vol%; wv0033_0-5cm_250m 30.1788 vol%; wv1500_0-5cm_250m 20.5411 vol%
+- Karabük: clay_0-5cm_mean 25.2452 %; phh2o_0-5cm_mean 6.4054 pH; sand_0-5cm_mean 33.4714 %; soc_0-5cm_mean 72.5340 g/kg; ocd_0-5cm_250m 46.1274 kg/m3; ocs_0-30cm_250m 57.5068 t/ha; cfvo_0-5cm_250m 14.4695 vol%; wv0033_0-5cm_250m 31.484 vol%; wv1500_0-5cm_250m 16.0814 vol%
+- Karaman: clay_0-5cm_mean 29.1934 %; phh2o_0-5cm_mean 7.2758 pH; sand_0-5cm_mean 31.5384 %; soc_0-5cm_mean 32.4121 g/kg; ocd_0-5cm_250m 33.5184 kg/m3; ocs_0-30cm_250m 41.5297 t/ha; cfvo_0-5cm_250m 17.8046 vol%; wv0033_0-5cm_250m 29.7631 vol%; wv1500_0-5cm_250m 19.1229 vol%
+- Kars: clay_0-5cm_mean 28.5477 %; phh2o_0-5cm_mean 6.8479 pH; sand_0-5cm_mean 33.1632 %; soc_0-5cm_mean 51.0919 g/kg; ocd_0-5cm_250m 41.3521 kg/m3; ocs_0-30cm_250m 58.7853 t/ha; cfvo_0-5cm_250m 13.4601 vol%; wv0033_0-5cm_250m 30.8928 vol%; wv1500_0-5cm_250m 17.339 vol%
+- Kastamonu: clay_0-5cm_mean 26.7987 %; phh2o_0-5cm_mean 6.4720 pH; sand_0-5cm_mean 32.3607 %; soc_0-5cm_mean 69.7161 g/kg; ocd_0-5cm_250m 46.2407 kg/m3; ocs_0-30cm_250m 59.1999 t/ha; cfvo_0-5cm_250m 12.9329 vol%; wv0033_0-5cm_250m 31.8632 vol%; wv1500_0-5cm_250m 16.3884 vol%
+- Kayseri: clay_0-5cm_mean 32.8942 %; phh2o_0-5cm_mean 7.4809 pH; sand_0-5cm_mean 30.9021 %; soc_0-5cm_mean 35.6340 g/kg; ocd_0-5cm_250m 33.5427 kg/m3; ocs_0-30cm_250m 47.4367 t/ha; cfvo_0-5cm_250m 18.425 vol%; wv0033_0-5cm_250m 30.5949 vol%; wv1500_0-5cm_250m 20.1127 vol%
+- Kilis: clay_0-5cm_mean 44.3759 %; phh2o_0-5cm_mean 7.2003 pH; sand_0-5cm_mean 18.5199 %; soc_0-5cm_mean 29.0704 g/kg; ocd_0-5cm_250m 32.0542 kg/m3; ocs_0-30cm_250m 40.234 t/ha; cfvo_0-5cm_250m 17.026 vol%; wv0033_0-5cm_250m 29.585 vol%; wv1500_0-5cm_250m 22.844 vol%
+- Kocaeli: clay_0-5cm_mean 31.1063 %; phh2o_0-5cm_mean 6.8007 pH; sand_0-5cm_mean 29.5130 %; soc_0-5cm_mean 61.9083 g/kg; ocd_0-5cm_250m 45.771 kg/m3; ocs_0-30cm_250m 55.0266 t/ha; cfvo_0-5cm_250m 11.0083 vol%; wv0033_0-5cm_250m 33.9716 vol%; wv1500_0-5cm_250m 17.8586 vol%
+- Konya: clay_0-5cm_mean 30.3750 %; phh2o_0-5cm_mean 7.3679 pH; sand_0-5cm_mean 28.9746 %; soc_0-5cm_mean 31.5282 g/kg; ocd_0-5cm_250m 33.0637 kg/m3; ocs_0-30cm_250m 42.7469 t/ha; cfvo_0-5cm_250m 13.5161 vol%; wv0033_0-5cm_250m 30.4316 vol%; wv1500_0-5cm_250m 19.3488 vol%
+- Kütahya: clay_0-5cm_mean 25.0763 %; phh2o_0-5cm_mean 6.6138 pH; sand_0-5cm_mean 38.8336 %; soc_0-5cm_mean 48.6162 g/kg; ocd_0-5cm_250m 42.1182 kg/m3; ocs_0-30cm_250m 50.0946 t/ha; cfvo_0-5cm_250m 16.3518 vol%; wv0033_0-5cm_250m 30.3193 vol%; wv1500_0-5cm_250m 16.941 vol%
+- Kırklareli: clay_0-5cm_mean 29.0286 %; phh2o_0-5cm_mean 6.6244 pH; sand_0-5cm_mean 33.5850 %; soc_0-5cm_mean 49.8421 g/kg; ocd_0-5cm_250m 42.671 kg/m3; ocs_0-30cm_250m 46.9989 t/ha; cfvo_0-5cm_250m 11.6202 vol%; wv0033_0-5cm_250m 32.8019 vol%; wv1500_0-5cm_250m 16.0159 vol%
+- Kırıkkale: clay_0-5cm_mean 32.6981 %; phh2o_0-5cm_mean 7.5025 pH; sand_0-5cm_mean 30.1497 %; soc_0-5cm_mean 31.1468 g/kg; ocd_0-5cm_250m 32.2421 kg/m3; ocs_0-30cm_250m 42.3604 t/ha; cfvo_0-5cm_250m 14.8084 vol%; wv0033_0-5cm_250m 30.6196 vol%; wv1500_0-5cm_250m 19.2656 vol%
+- Kırşehir: clay_0-5cm_mean 32.3497 %; phh2o_0-5cm_mean 7.5780 pH; sand_0-5cm_mean 30.2391 %; soc_0-5cm_mean 31.1159 g/kg; ocd_0-5cm_250m 32.2919 kg/m3; ocs_0-30cm_250m 43.7312 t/ha; cfvo_0-5cm_250m 13.5155 vol%; wv0033_0-5cm_250m 30.9001 vol%; wv1500_0-5cm_250m 19.161 vol%
+- Malatya: clay_0-5cm_mean 32.9848 %; phh2o_0-5cm_mean 7.3640 pH; sand_0-5cm_mean 28.0741 %; soc_0-5cm_mean 38.6427 g/kg; ocd_0-5cm_250m 35.5964 kg/m3; ocs_0-30cm_250m 48.9525 t/ha; cfvo_0-5cm_250m 20.1712 vol%; wv0033_0-5cm_250m 30.4767 vol%; wv1500_0-5cm_250m 20.7539 vol%
+- Manisa: clay_0-5cm_mean 28.8681 %; phh2o_0-5cm_mean 6.6404 pH; sand_0-5cm_mean 32.8868 %; soc_0-5cm_mean 39.2107 g/kg; ocd_0-5cm_250m 41.3311 kg/m3; ocs_0-30cm_250m 46.3634 t/ha; cfvo_0-5cm_250m 16.3348 vol%; wv0033_0-5cm_250m 31.0036 vol%; wv1500_0-5cm_250m 20.309 vol%
+- Mardin: clay_0-5cm_mean 37.5677 %; phh2o_0-5cm_mean 7.2652 pH; sand_0-5cm_mean 19.7683 %; soc_0-5cm_mean 28.4796 g/kg; ocd_0-5cm_250m 33.1107 kg/m3; ocs_0-30cm_250m 43.9169 t/ha; cfvo_0-5cm_250m 16.0744 vol%; wv0033_0-5cm_250m 29.3775 vol%; wv1500_0-5cm_250m 22.2885 vol%
+- Mersin: clay_0-5cm_mean 25.9723 %; phh2o_0-5cm_mean 7.0898 pH; sand_0-5cm_mean 36.2646 %; soc_0-5cm_mean 44.9070 g/kg; ocd_0-5cm_250m 38.9118 kg/m3; ocs_0-30cm_250m 45.9255 t/ha; cfvo_0-5cm_250m 20.0835 vol%; wv0033_0-5cm_250m 29.7991 vol%; wv1500_0-5cm_250m 19.4424 vol%
+- Muğla: clay_0-5cm_mean 23.5725 %; phh2o_0-5cm_mean 6.6546 pH; sand_0-5cm_mean 38.0465 %; soc_0-5cm_mean 50.1950 g/kg; ocd_0-5cm_250m 40.9671 kg/m3; ocs_0-30cm_250m 51.7706 t/ha; cfvo_0-5cm_250m 20.9917 vol%; wv0033_0-5cm_250m 31.4982 vol%; wv1500_0-5cm_250m 18.5932 vol%
+- Muş: clay_0-5cm_mean 29.5603 %; phh2o_0-5cm_mean 6.9945 pH; sand_0-5cm_mean 32.0791 %; soc_0-5cm_mean 55.0415 g/kg; ocd_0-5cm_250m 42.1096 kg/m3; ocs_0-30cm_250m 68.7358 t/ha; cfvo_0-5cm_250m 19.3151 vol%; wv0033_0-5cm_250m 29.5128 vol%; wv1500_0-5cm_250m 19.4371 vol%
+- Nevşehir: clay_0-5cm_mean 31.4058 %; phh2o_0-5cm_mean 7.6648 pH; sand_0-5cm_mean 29.4517 %; soc_0-5cm_mean 25.3654 g/kg; ocd_0-5cm_250m 28.9263 kg/m3; ocs_0-30cm_250m 40.0662 t/ha; cfvo_0-5cm_250m 13.637 vol%; wv0033_0-5cm_250m 30.6648 vol%; wv1500_0-5cm_250m 19.0904 vol%
+- Niğde: clay_0-5cm_mean 29.6504 %; phh2o_0-5cm_mean 7.4879 pH; sand_0-5cm_mean 32.6327 %; soc_0-5cm_mean 31.7889 g/kg; ocd_0-5cm_250m 31.4731 kg/m3; ocs_0-30cm_250m 43.2055 t/ha; cfvo_0-5cm_250m 19.2422 vol%; wv0033_0-5cm_250m 30.0456 vol%; wv1500_0-5cm_250m 18.6087 vol%
+- Ordu: clay_0-5cm_mean 31.4273 %; phh2o_0-5cm_mean 6.4590 pH; sand_0-5cm_mean 29.7545 %; soc_0-5cm_mean 71.8820 g/kg; ocd_0-5cm_250m 50.5952 kg/m3; ocs_0-30cm_250m 65.6823 t/ha; cfvo_0-5cm_250m 15.3094 vol%; wv0033_0-5cm_250m 31.6418 vol%; wv1500_0-5cm_250m 18.4677 vol%
+- Osmaniye: clay_0-5cm_mean 28.8719 %; phh2o_0-5cm_mean 6.6125 pH; sand_0-5cm_mean 33.0480 %; soc_0-5cm_mean 47.5418 g/kg; ocd_0-5cm_250m 39.6386 kg/m3; ocs_0-30cm_250m 49.4004 t/ha; cfvo_0-5cm_250m 16.0095 vol%; wv0033_0-5cm_250m 31.199 vol%; wv1500_0-5cm_250m 19.0065 vol%
+- Rize: clay_0-5cm_mean 26.3762 %; phh2o_0-5cm_mean 5.8277 pH; sand_0-5cm_mean 34.5687 %; soc_0-5cm_mean 101.0475 g/kg; ocd_0-5cm_250m 55.1308 kg/m3; ocs_0-30cm_250m 73.0088 t/ha; cfvo_0-5cm_250m 15.8534 vol%; wv0033_0-5cm_250m 32.9433 vol%; wv1500_0-5cm_250m 17.2816 vol%
+- Sakarya: clay_0-5cm_mean 28.5860 %; phh2o_0-5cm_mean 6.6459 pH; sand_0-5cm_mean 30.7595 %; soc_0-5cm_mean 66.4029 g/kg; ocd_0-5cm_250m 45.2046 kg/m3; ocs_0-30cm_250m 54.0458 t/ha; cfvo_0-5cm_250m 13.3513 vol%; wv0033_0-5cm_250m 32.8116 vol%; wv1500_0-5cm_250m 17.0199 vol%
+- Samsun: clay_0-5cm_mean 32.5975 %; phh2o_0-5cm_mean 6.7896 pH; sand_0-5cm_mean 27.9404 %; soc_0-5cm_mean 60.3251 g/kg; ocd_0-5cm_250m 47.2748 kg/m3; ocs_0-30cm_250m 56.3171 t/ha; cfvo_0-5cm_250m 12.3541 vol%; wv0033_0-5cm_250m 33.1571 vol%; wv1500_0-5cm_250m 17.8946 vol%
+- Siirt: clay_0-5cm_mean 33.3049 %; phh2o_0-5cm_mean 7.0311 pH; sand_0-5cm_mean 25.0320 %; soc_0-5cm_mean 44.9590 g/kg; ocd_0-5cm_250m 39.6973 kg/m3; ocs_0-30cm_250m 55.1899 t/ha; cfvo_0-5cm_250m 21.9007 vol%; wv0033_0-5cm_250m 29.6856 vol%; wv1500_0-5cm_250m 21.3292 vol%
+- Sinop: clay_0-5cm_mean 29.1373 %; phh2o_0-5cm_mean 6.7005 pH; sand_0-5cm_mean 31.4182 %; soc_0-5cm_mean 65.9372 g/kg; ocd_0-5cm_250m 47.8221 kg/m3; ocs_0-30cm_250m 57.6441 t/ha; cfvo_0-5cm_250m 12.2804 vol%; wv0033_0-5cm_250m 33.1958 vol%; wv1500_0-5cm_250m 17.6169 vol%
+- Sivas: clay_0-5cm_mean 34.5953 %; phh2o_0-5cm_mean 7.3498 pH; sand_0-5cm_mean 28.6202 %; soc_0-5cm_mean 42.0229 g/kg; ocd_0-5cm_250m 37.1533 kg/m3; ocs_0-30cm_250m 52.9501 t/ha; cfvo_0-5cm_250m 19.6272 vol%; wv0033_0-5cm_250m 30.5504 vol%; wv1500_0-5cm_250m 20.2785 vol%
+- Tekirdağ: clay_0-5cm_mean 30.4048 %; phh2o_0-5cm_mean 6.8157 pH; sand_0-5cm_mean 30.9585 %; soc_0-5cm_mean 45.2177 g/kg; ocd_0-5cm_250m 40.2457 kg/m3; ocs_0-30cm_250m 46.6673 t/ha; cfvo_0-5cm_250m 13.2449 vol%; wv0033_0-5cm_250m 32.0366 vol%; wv1500_0-5cm_250m 16.565 vol%
+- Tokat: clay_0-5cm_mean 29.7394 %; phh2o_0-5cm_mean 6.9610 pH; sand_0-5cm_mean 30.5207 %; soc_0-5cm_mean 53.9325 g/kg; ocd_0-5cm_250m 41.1525 kg/m3; ocs_0-30cm_250m 51.8652 t/ha; cfvo_0-5cm_250m 15.7442 vol%; wv0033_0-5cm_250m 31.3503 vol%; wv1500_0-5cm_250m 16.6788 vol%
+- Trabzon: clay_0-5cm_mean 26.5734 %; phh2o_0-5cm_mean 6.1342 pH; sand_0-5cm_mean 34.8263 %; soc_0-5cm_mean 83.1598 g/kg; ocd_0-5cm_250m 52.3448 kg/m3; ocs_0-30cm_250m 66.4974 t/ha; cfvo_0-5cm_250m 15.8522 vol%; wv0033_0-5cm_250m 32.8698 vol%; wv1500_0-5cm_250m 16.9588 vol%
+- Tunceli: clay_0-5cm_mean 28.3645 %; phh2o_0-5cm_mean 6.7977 pH; sand_0-5cm_mean 34.4030 %; soc_0-5cm_mean 66.8537 g/kg; ocd_0-5cm_250m 44.0051 kg/m3; ocs_0-30cm_250m 66.6371 t/ha; cfvo_0-5cm_250m 21.8626 vol%; wv0033_0-5cm_250m 28.4544 vol%; wv1500_0-5cm_250m 18.9134 vol%
+- Uşak: clay_0-5cm_mean 26.3980 %; phh2o_0-5cm_mean 6.8239 pH; sand_0-5cm_mean 37.2934 %; soc_0-5cm_mean 38.2404 g/kg; ocd_0-5cm_250m 40.4191 kg/m3; ocs_0-30cm_250m 44.3336 t/ha; cfvo_0-5cm_250m 16.42 vol%; wv0033_0-5cm_250m 30.6201 vol%; wv1500_0-5cm_250m 19.5875 vol%
+- Van: clay_0-5cm_mean 26.2401 %; phh2o_0-5cm_mean 7.0720 pH; sand_0-5cm_mean 35.8320 %; soc_0-5cm_mean 51.2017 g/kg; ocd_0-5cm_250m 37.8646 kg/m3; ocs_0-30cm_250m 57.0726 t/ha; cfvo_0-5cm_250m 21.9304 vol%; wv0033_0-5cm_250m 30.0215 vol%; wv1500_0-5cm_250m 17.6073 vol%
+- Yalova: clay_0-5cm_mean 28.5164 %; phh2o_0-5cm_mean 6.6046 pH; sand_0-5cm_mean 32.1978 %; soc_0-5cm_mean 64.8517 g/kg; ocd_0-5cm_250m 43.6558 kg/m3; ocs_0-30cm_250m 51.6814 t/ha; cfvo_0-5cm_250m 15.0363 vol%; wv0033_0-5cm_250m 31.9888 vol%; wv1500_0-5cm_250m 16.4307 vol%
+- Yozgat: clay_0-5cm_mean 32.8478 %; phh2o_0-5cm_mean 7.4428 pH; sand_0-5cm_mean 30.7596 %; soc_0-5cm_mean 36.6590 g/kg; ocd_0-5cm_250m 33.9976 kg/m3; ocs_0-30cm_250m 47.4471 t/ha; cfvo_0-5cm_250m 14.7629 vol%; wv0033_0-5cm_250m 31.1578 vol%; wv1500_0-5cm_250m 18.9585 vol%
+- Zonguldak: clay_0-5cm_mean 32.1965 %; phh2o_0-5cm_mean 6.6297 pH; sand_0-5cm_mean 28.2457 %; soc_0-5cm_mean 73.2282 g/kg; ocd_0-5cm_250m 46.5826 kg/m3; ocs_0-30cm_250m 63.6276 t/ha; cfvo_0-5cm_250m 13.7584 vol%; wv0033_0-5cm_250m 34.3693 vol%; wv1500_0-5cm_250m 18.4835 vol%
+- Çanakkale: clay_0-5cm_mean 26.2412 %; phh2o_0-5cm_mean 6.4714 pH; sand_0-5cm_mean 39.4479 %; soc_0-5cm_mean 56.4893 g/kg; ocd_0-5cm_250m 42.5678 kg/m3; ocs_0-30cm_250m 51.2285 t/ha; cfvo_0-5cm_250m 14.2334 vol%; wv0033_0-5cm_250m 30.5704 vol%; wv1500_0-5cm_250m 17.2961 vol%
+- Çankırı: clay_0-5cm_mean 28.7229 %; phh2o_0-5cm_mean 6.9017 pH; sand_0-5cm_mean 32.1876 %; soc_0-5cm_mean 49.9814 g/kg; ocd_0-5cm_250m 40.4669 kg/m3; ocs_0-30cm_250m 49.685 t/ha; cfvo_0-5cm_250m 15.5158 vol%; wv0033_0-5cm_250m 30.8588 vol%; wv1500_0-5cm_250m 16.9818 vol%
+- Çorum: clay_0-5cm_mean 29.6068 %; phh2o_0-5cm_mean 7.0795 pH; sand_0-5cm_mean 30.4952 %; soc_0-5cm_mean 47.4786 g/kg; ocd_0-5cm_250m 39.4082 kg/m3; ocs_0-30cm_250m 48.6248 t/ha; cfvo_0-5cm_250m 15.4954 vol%; wv0033_0-5cm_250m 31.2946 vol%; wv1500_0-5cm_250m 17.1474 vol%
+- İstanbul: clay_0-5cm_mean 31.5620 %; phh2o_0-5cm_mean 6.7418 pH; sand_0-5cm_mean 28.3720 %; soc_0-5cm_mean 60.0022 g/kg; ocd_0-5cm_250m 44.2735 kg/m3; ocs_0-30cm_250m 52.8587 t/ha; cfvo_0-5cm_250m 11.7775 vol%; wv0033_0-5cm_250m 33.1563 vol%; wv1500_0-5cm_250m 17.4249 vol%
+- İzmir: clay_0-5cm_mean 27.9408 %; phh2o_0-5cm_mean 6.6411 pH; sand_0-5cm_mean 33.8723 %; soc_0-5cm_mean 45.0181 g/kg; ocd_0-5cm_250m 41.542 kg/m3; ocs_0-30cm_250m 48.599 t/ha; cfvo_0-5cm_250m 15.9069 vol%; wv0033_0-5cm_250m 30.7705 vol%; wv1500_0-5cm_250m 18.8838 vol%
+- Şanlıurfa: clay_0-5cm_mean 44.4922 %; phh2o_0-5cm_mean 7.2960 pH; sand_0-5cm_mean 15.6886 %; soc_0-5cm_mean 24.5869 g/kg; ocd_0-5cm_250m 29.2254 kg/m3; ocs_0-30cm_250m 38.4611 t/ha; cfvo_0-5cm_250m 13.7412 vol%; wv0033_0-5cm_250m 29.4867 vol%; wv1500_0-5cm_250m 23.7835 vol%
+- Şırnak: clay_0-5cm_mean 34.5854 %; phh2o_0-5cm_mean 7.1356 pH; sand_0-5cm_mean 23.0142 %; soc_0-5cm_mean 47.3458 g/kg; ocd_0-5cm_250m 38.4882 kg/m3; ocs_0-30cm_250m 52.6554 t/ha; cfvo_0-5cm_250m 21.6182 vol%; wv0033_0-5cm_250m 29.4045 vol%; wv1500_0-5cm_250m 21.8682 vol%
+
+## Sıcaklık-nem indeksi (THI, 2025, aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre)
+
+81 ilde yılın en yüksek aylık öğle THI'si: en düşük 63.5, medyan 77.1, en yüksek 85.4. Eşik ve stres sınıfı verilmedi (türe ve ırka göre değişir).
+
+| İl | En yüksek aylık THI | Ay |
+|---|---|---|
+| Adana | 85.4 | 8 |
+| Osmaniye | 85.3 | 7 |
+| Antalya | 84.3 | 8 |
+| Şanlıurfa | 82.9 | 7 |
+| Aydın | 82.6 | 7 |
+
+**NASA POWER günlük (2025).** günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük). Rakımı ≤ 300 m olan 17 ayrı hücre (119 yüksek hücreli nokta elendi): en düşük 75.52, medyan 79.63, en yüksek 83.39.
+
+| Nokta | İl | Hücre rakımı m | En yüksek günlük THI | Ay |
+|---|---|---|---|---|
+| INCIRLIK | Adana | 80.9 | 83.39 | 8 |
+| IZMIR/GUZELYALI | İzmir | 127.14 | 80.58 | 7 |
+| İzmir | İzmir | 249.06 | 80.34 | 7 |
+| EDIRNE | Edirne | 118.81 | 80.24 | 7 |
+| Trabzon | Trabzon | 155.92 | 80.02 | 7 |
+
+## Pazar (borsa bültenleri)
+
+- Adana / wheat: işlem görmüş fiyat 3; hal bülteninde yok; Ekmeklik Buğday (1.Sınıf) 16.75–16.75 TL (birim: kanit_gerekli, 2026-12-09); Ekmeklik Buğday (2.Sınıf) 16.5–16.5 TL (birim: kanit_gerekli, 2026-12-09); Ekmeklik Buğday (3.Sınıf) 15.75–15.75 TL (birim: kanit_gerekli, 2026-12-09)
+- Adıyaman / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Afyonkarahisar / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Aksaray / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Amasya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Ankara / wheat: işlem görmüş fiyat 8; hal bülteninde yok; DÜŞÜK VASIFLI BEYAZ EKMEKLİK BUĞDAY 17.47–17.47 kanit_gerekli (birim: kanit_gerekli, 2026-12-02); DÜŞÜK VASIFLI KIRMIZI EKMEKLİK BUĞDAY 16.41–21.87 kanit_gerekli (birim: kanit_gerekli, 2026-12-02); KIRMIZI EKMEKLİK BUĞDAY (2.DERECE) 20.51–21.52 kanit_gerekli (birim: kanit_gerekli, 2026-12-02)
+- Antalya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Ardahan / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Artvin / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Aydın / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Ağrı / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Balıkesir / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bartın / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Batman / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bayburt / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bilecik / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bingöl / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bitlis / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bolu / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Burdur / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Bursa / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Denizli / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Diyarbakır / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Düzce / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Edirne / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Elazığ / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Erzincan / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Erzurum / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Eskişehir / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Gaziantep / wheat: işlem görmüş fiyat 7; hal bülteninde yok; EKMEKLİK BUĞDAY (1. GRUP) 19.0–19.5 kanit_gerekli (birim: kanit_gerekli, 2026-12-10); EKMEKLİK BUĞDAY (2. GRUP) 18.6–18.8 kanit_gerekli (birim: kanit_gerekli, 2026-12-10); EKMEKLİK BUĞDAY (3. GRUP) 17.2–17.5 kanit_gerekli (birim: kanit_gerekli, 2026-12-10)
+- Giresun / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Gümüşhane / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Hakkari / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Hatay / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Isparta / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Iğdır / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kahramanmaraş / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Karabük / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Karaman / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kars / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kastamonu / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kayseri / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kilis / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kocaeli / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Konya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kütahya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kırklareli / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kırıkkale / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Kırşehir / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Malatya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Manisa / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Mardin / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Mersin / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Muğla / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Muş / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Nevşehir / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Niğde / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Ordu / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Osmaniye / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Sakarya / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Samsun / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Siirt / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Sinop / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Sivas / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Tekirdağ / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Tokat / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Tunceli / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Uşak / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Van / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Yalova / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Yozgat / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Zonguldak / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Çanakkale / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Çankırı / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Çorum / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- İstanbul / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- İzmir / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Şanlıurfa / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+- Şırnak / wheat: işlem görmüş fiyat 0; hal bülteninde yok
+
+## Eksik bilgiler (895)
+
+- don / wheat / Adana: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Adıyaman: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Afyonkarahisar: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Ağrı: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Amasya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Ankara: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Antalya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Artvin: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Aydın: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Balıkesir: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bilecik: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bingöl: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bitlis: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bolu: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Burdur: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bursa: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Çanakkale: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Çankırı: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Çorum: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Denizli: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Diyarbakır: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Edirne: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Elazığ: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Erzincan: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Erzurum: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Eskişehir: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Gaziantep: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Giresun: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Gümüşhane: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Hakkari: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Hatay: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Isparta: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Mersin: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / İstanbul: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / İzmir: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kars: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kastamonu: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kayseri: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kırklareli: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kırşehir: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kocaeli: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Konya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kütahya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Malatya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Manisa: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kahramanmaraş: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Mardin: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Muğla: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Muş: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Nevşehir: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Niğde: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Ordu: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Rize: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Sakarya: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Samsun: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Siirt: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Sinop: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Sivas: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Tekirdağ: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Tokat: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Trabzon: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Tunceli: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Şanlıurfa: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Uşak: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Van: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Yozgat: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Zonguldak: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Aksaray: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bayburt: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Karaman: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kırıkkale: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Batman: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Şırnak: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Bartın: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Ardahan: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Iğdır: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Yalova: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Karabük: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Kilis: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Osmaniye: don–ekim karşılaştırması bu ürün için yok
+- don / wheat / Düzce: don–ekim karşılaştırması bu ürün için yok
 - su / Adana: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
 - su / Adıyaman: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
 - su / Afyonkarahisar: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
@@ -525,106 +804,1093 @@ DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme)
 - su / Düzce: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
 - uretim / wheat / Rize: MEDAS'ta kayıt yok
 - uretim / wheat / Trabzon: MEDAS'ta kayıt yok
+- ekonomi / wheat / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adana: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Adıyaman: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Adıyaman: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Afyonkarahisar: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Afyonkarahisar: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Ağrı: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ağrı: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Amasya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Amasya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Ankara: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ankara: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Antalya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Antalya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Artvin: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Artvin: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Aydın: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aydın: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Balıkesir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Balıkesir: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bilecik: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bilecik: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bingöl: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bingöl: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bitlis: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bitlis: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bolu: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bolu: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Burdur: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Burdur: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bursa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bursa: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Çanakkale: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çanakkale: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Çankırı: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çankırı: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Çorum: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Çorum: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Denizli: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Denizli: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Diyarbakır: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Diyarbakır: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Edirne: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Edirne: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Elazığ: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Erzincan: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzincan: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Erzurum: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Erzurum: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Eskişehir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Eskişehir: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Gaziantep: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gaziantep: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Giresun: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Giresun: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Gümüşhane: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Gümüşhane: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Hakkari: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hakkari: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Hatay: Gübre: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Hatay: Mazot: miktarın dönemi belgede yok
+- ekonomi / wheat / Hatay: İlaç: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Hatay: Tohum: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Hatay: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Hatay: Sulama: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Hatay: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Isparta: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Isparta: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Mersin: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mersin: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / İstanbul: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İstanbul: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / İzmir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / İzmir: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kars: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kars: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kastamonu: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kastamonu: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kayseri: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kayseri: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kırklareli: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırklareli: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kırşehir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırşehir: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kocaeli: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kocaeli: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Konya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Konya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kütahya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kütahya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Malatya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Malatya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Manisa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Manisa: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kahramanmaraş: Gübre: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Kahramanmaraş: Mazot: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Kahramanmaraş: İlaç: kaynaklı fiyat bulunamadı
+- ekonomi / wheat / Kahramanmaraş: Tohum: miktarın dönemi belgede yok
+- ekonomi / wheat / Kahramanmaraş: İşçilik: miktarın dönemi belgede yok
+- ekonomi / wheat / Kahramanmaraş: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kahramanmaraş: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Mardin: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Mardin: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Muğla: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muğla: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Muş: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Muş: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Nevşehir: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Nevşehir: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Niğde: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Niğde: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Ordu: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ordu: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Rize: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Rize: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Sakarya: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sakarya: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Samsun: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Samsun: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Siirt: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Siirt: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Sinop: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sinop: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Sivas: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Sivas: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Tekirdağ: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tekirdağ: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Tokat: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tokat: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Trabzon: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Trabzon: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Tunceli: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Tunceli: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Şanlıurfa: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şanlıurfa: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Uşak: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Uşak: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Van: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Van: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Yozgat: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yozgat: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yozgat: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Zonguldak: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Aksaray: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Aksaray: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bayburt: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bayburt: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Karaman: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karaman: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kırıkkale: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kırıkkale: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Batman: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Batman: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Şırnak: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Şırnak: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Bartın: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Bartın: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Ardahan: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Ardahan: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Iğdır: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Iğdır: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Yalova: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Yalova: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Karabük: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Karabük: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Kilis: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Kilis: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Osmaniye: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Osmaniye: Kira: fiyat başka bir ile ait
+- ekonomi / wheat / Düzce: Gübre: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: Mazot: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: İlaç: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: Tohum: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: İşçilik: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: Sulama: kullanım miktarı kaynağı bulunamadı
+- ekonomi / wheat / Düzce: Kira: fiyat başka bir ile ait
+- pazar / wheat / Adıyaman: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Afyonkarahisar: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Ağrı: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Amasya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Antalya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Artvin: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Aydın: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Balıkesir: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bilecik: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bingöl: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bitlis: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bolu: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Burdur: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bursa: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Çanakkale: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Çankırı: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Çorum: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Denizli: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Diyarbakır: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Edirne: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Elazığ: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Erzincan: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Erzurum: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Eskişehir: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Giresun: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Gümüşhane: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Hakkari: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Hatay: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Isparta: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Mersin: işlem görmüş borsa fiyatı yok
+- pazar / wheat / İstanbul: işlem görmüş borsa fiyatı yok
+- pazar / wheat / İzmir: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kars: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kastamonu: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kayseri: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kırklareli: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kırşehir: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kocaeli: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Konya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kütahya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Malatya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Manisa: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kahramanmaraş: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Mardin: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Muğla: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Muş: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Nevşehir: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Niğde: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Ordu: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Rize: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Sakarya: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Samsun: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Siirt: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Sinop: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Sivas: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Tekirdağ: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Tokat: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Trabzon: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Tunceli: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Şanlıurfa: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Uşak: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Van: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Yozgat: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Zonguldak: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Aksaray: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bayburt: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Karaman: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kırıkkale: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Batman: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Şırnak: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Bartın: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Ardahan: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Iğdır: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Yalova: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Karabük: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Kilis: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Osmaniye: işlem görmüş borsa fiyatı yok
+- pazar / wheat / Düzce: işlem görmüş borsa fiyatı yok
+- pazar / wheat: TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok
+- teknoloji / Türkiye: eşleşen pilot/proje tasarımı yok
+- hayvancilik / Adana: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Adıyaman: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Afyonkarahisar: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Ağrı: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Amasya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Ankara: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Antalya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Artvin: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Aydın: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Balıkesir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bilecik: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bingöl: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bitlis: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bolu: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Burdur: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bursa: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Çanakkale: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Çankırı: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Çorum: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Denizli: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Diyarbakır: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Edirne: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Elazığ: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Erzincan: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Erzurum: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Eskişehir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Gaziantep: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Giresun: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Gümüşhane: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Hakkari: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Hatay: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Isparta: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Mersin: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / İstanbul: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / İzmir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kars: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kastamonu: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kayseri: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kırklareli: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kırşehir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kocaeli: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Konya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kütahya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Malatya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Manisa: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kahramanmaraş: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Mardin: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Muğla: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Muş: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Nevşehir: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Niğde: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Ordu: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Rize: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Sakarya: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Samsun: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Siirt: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Sinop: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Sivas: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Tekirdağ: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Tokat: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Trabzon: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Tunceli: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Şanlıurfa: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Uşak: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Van: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Yozgat: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Zonguldak: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Aksaray: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bayburt: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Karaman: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kırıkkale: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Batman: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Şırnak: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Bartın: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Ardahan: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Iğdır: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Yalova: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Karabük: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Kilis: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Osmaniye: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- hayvancilik / Düzce: il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)
+- yem / wheat / Türkiye: bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır
+- thi / Türkiye: öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)
 
 ## Ekonomi
 
 Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir.
 
-- **Adana/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Adıyaman/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Afyonkarahisar/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Ağrı/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Amasya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Ankara/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Antalya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Artvin/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Aydın/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Balıkesir/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bilecik/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bingöl/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bitlis/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bolu/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Burdur/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bursa/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Çanakkale/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Çankırı/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Çorum/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Denizli/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Diyarbakır/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Edirne/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Elazığ/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Erzincan/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Erzurum/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Eskişehir/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Gaziantep/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Giresun/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Gümüşhane/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Hakkari/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Hatay/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Isparta/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Mersin/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **İstanbul/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **İzmir/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kars/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kastamonu/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kayseri/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kırklareli/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kırşehir/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kocaeli/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Konya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kütahya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Malatya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Manisa/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kahramanmaraş/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Mardin/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Muğla/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Muş/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Nevşehir/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Niğde/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Ordu/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Rize/wheat**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Sakarya/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Samsun/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Siirt/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Sinop/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Sivas/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Tekirdağ/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Tokat/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Trabzon/wheat**: marj hesaplanmadı — maliyet hesabı yok; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Tunceli/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Şanlıurfa/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Uşak/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Van/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Yozgat/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Zonguldak/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Aksaray/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bayburt/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Karaman/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kırıkkale/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Batman/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Şırnak/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Bartın/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Ardahan/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Iğdır/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Yalova/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Karabük/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Kilis/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Osmaniye/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
-- **Düzce/wheat**: marj hesaplanmadı — maliyet hesabı yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adana/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Adıyaman/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Afyonkarahisar/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Ağrı/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Amasya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Ankara/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Antalya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Artvin/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Aydın/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Balıkesir/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bilecik/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bingöl/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bitlis/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bolu/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Burdur/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bursa/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Çanakkale/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Çankırı/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Çorum/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Denizli/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Diyarbakır/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Edirne/wheat**: marj hesaplanmadı — Tam maliyet hesaplanamadı: 7 kalemden 2'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Elazığ/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Erzincan/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Erzurum/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Eskişehir/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Gaziantep/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Giresun/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Gümüşhane/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Hakkari/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Hatay/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Isparta/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Mersin/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **İstanbul/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **İzmir/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kars/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kastamonu/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kayseri/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kırklareli/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kırşehir/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kocaeli/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Konya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kütahya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Malatya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Manisa/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kahramanmaraş/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Mardin/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Muğla/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Muş/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Nevşehir/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Niğde/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Ordu/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Rize/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Sakarya/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Samsun/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Siirt/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Sinop/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Sivas/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Tekirdağ/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Tokat/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Trabzon/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; kg/da verim yok; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Tunceli/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Şanlıurfa/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Uşak/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Van/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Yozgat/wheat**: marj hesaplanmadı — Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Zonguldak/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Aksaray/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bayburt/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Karaman/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kırıkkale/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Batman/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Şırnak/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Bartın/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Ardahan/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Iğdır/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Yalova/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Karabük/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Kilis/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Osmaniye/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+- **Düzce/wheat**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
+
+## Destek (ayrı gelir kalemi; maliyetten düşülmez)
+
+Temel destek koşulsuzdur; koşullu destekler (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) kesin gelir sayılmaz ve toplanmaz.
+
+| İl | Ürün | Yıl | Temel TL/da | Koşullu TL/da |
+|---|---|---|---|---|
+| Adana | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Adana | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Adana | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Adıyaman | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Adıyaman | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Adıyaman | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Afyonkarahisar | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Afyonkarahisar | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Afyonkarahisar | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Ağrı | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Ağrı | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Ağrı | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Amasya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Amasya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Amasya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Ankara | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Ankara | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Ankara | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Antalya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Antalya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Antalya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Artvin | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Artvin | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Artvin | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Aydın | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Aydın | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Aydın | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Balıkesir | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Balıkesir | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Balıkesir | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bilecik | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bilecik | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bilecik | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bingöl | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bingöl | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bingöl | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bitlis | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bitlis | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bitlis | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bolu | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bolu | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bolu | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Burdur | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Burdur | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Burdur | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bursa | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bursa | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bursa | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Çanakkale | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Çanakkale | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Çanakkale | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Çankırı | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Çankırı | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Çankırı | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Çorum | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Çorum | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Çorum | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Denizli | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Denizli | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Denizli | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Diyarbakır | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Diyarbakır | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Diyarbakır | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Edirne | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Edirne | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Edirne | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Elazığ | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Elazığ | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Elazığ | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Erzincan | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Erzincan | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Erzincan | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Erzurum | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Erzurum | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Erzurum | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Eskişehir | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Eskişehir | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Eskişehir | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Gaziantep | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Gaziantep | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Gaziantep | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Giresun | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Giresun | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Giresun | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Gümüşhane | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Gümüşhane | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Gümüşhane | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Hakkari | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Hakkari | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Hakkari | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Hatay | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Hatay | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Hatay | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Isparta | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Isparta | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Isparta | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Mersin | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Mersin | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Mersin | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| İstanbul | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| İstanbul | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| İstanbul | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| İzmir | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| İzmir | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| İzmir | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kars | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kars | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kars | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kastamonu | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kastamonu | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kastamonu | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kayseri | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kayseri | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kayseri | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kırklareli | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kırklareli | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kırklareli | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kırşehir | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kırşehir | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kırşehir | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kocaeli | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kocaeli | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kocaeli | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Konya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Konya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Konya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kütahya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kütahya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kütahya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Malatya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Malatya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Malatya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Manisa | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Manisa | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Manisa | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kahramanmaraş | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kahramanmaraş | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kahramanmaraş | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Mardin | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Mardin | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Mardin | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Muğla | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Muğla | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Muğla | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Muş | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Muş | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Muş | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Nevşehir | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Nevşehir | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Nevşehir | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Niğde | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Niğde | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Niğde | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Ordu | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Ordu | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Ordu | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Rize | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Rize | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Rize | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Sakarya | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Sakarya | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Sakarya | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Samsun | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Samsun | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Samsun | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Siirt | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Siirt | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Siirt | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Sinop | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Sinop | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Sinop | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Sivas | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Sivas | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Sivas | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Tekirdağ | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Tekirdağ | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Tekirdağ | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Tokat | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Tokat | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Tokat | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Trabzon | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Trabzon | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Trabzon | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Tunceli | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Tunceli | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Tunceli | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Şanlıurfa | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Şanlıurfa | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Şanlıurfa | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Uşak | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Uşak | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Uşak | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Van | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Van | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Van | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Yozgat | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Yozgat | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Yozgat | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Zonguldak | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Zonguldak | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Zonguldak | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Aksaray | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Aksaray | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Aksaray | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bayburt | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bayburt | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bayburt | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Karaman | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Karaman | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Karaman | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kırıkkale | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kırıkkale | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kırıkkale | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Batman | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Batman | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Batman | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Şırnak | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Şırnak | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Şırnak | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Bartın | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Bartın | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Bartın | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Ardahan | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Ardahan | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Ardahan | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Iğdır | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Iğdır | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Iğdır | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Yalova | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Yalova | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Yalova | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Karabük | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Karabük | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Karabük | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Kilis | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Kilis | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Kilis | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Osmaniye | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Osmaniye | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Osmaniye | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+| Düzce | wheat (Buğday) | 2025 | 317.2 | planli_uretim: 317.2, yeralti_su_kisiti: 341.6, sertifikali_tohum: 122 |
+| Düzce | wheat (Buğday) | 2026 | 477.1 | planli_uretim: 477.1, yeralti_su_kisiti: 513.8, sertifikali_tohum: 205.52 |
+| Düzce | wheat (Buğday) | 2027 | 574.6 | planli_uretim: 574.6, yeralti_su_kisiti: 618.8, sertifikali_tohum: 247.52 |
+
+## Bilimsel kanıt
+
+Eşleşen kayıt 4; düzey {'B2': 2, 'B3': 2}; bulgu metni okunmamış 4. Sonuç: kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış. Bağımsızlık: denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı).
 
 ## Türkiye uyarlaması
 
-Eksik etkenler: soil, farm_scale, local_prices, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
+Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_health. 'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir.
 
 ## Belirsizlikler ve saha kanıtı ihtiyacı
 
 - AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.
 - AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).
+- AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.
+- CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.
+- DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
 - DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.
+- Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.
 - ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).
 - MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.
+- NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.
+- Pilot tasarımları gerçekleşmiş saha denemesi değildir.
 - Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
+- SoilGrids model tahminidir; tarla analizinin yerini tutmaz.
+- THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.
+- TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.
+- Türkiye düzeyindedir; il düzeyi değildir.
+- Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.
 - İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.
+- İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.
 - **Saha:** Adana/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Adıyaman/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Afyonkarahisar/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
@@ -706,6 +1972,7 @@ Eksik etkenler: soil, farm_scale, local_prices, infrastructure, regulation, anim
 - **Saha:** Kilis/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Osmaniye/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
 - **Saha:** Düzce/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)
+- **Saha:** Bilimsel kayıtların tam metin incelemesi ve uzman etiketi
 - **Saha:** İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)
 
 ## Kaynaklar
@@ -714,12 +1981,41 @@ Eksik etkenler: soil, farm_scale, local_prices, infrastructure, regulation, anim
 - Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.e2161bac · sha256 c878c60d49e3 · izlenebilir
 - CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı) (uydu_istasyon_birlesik, 1991-2020) — datasets/iklim/chirps_il_normal_1991_2020.csv.gz · sha256 e58f18bc054c · izlenebilir
 - SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması) (model_yeniden_analiz_turevi) — datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz · sha256 36d2f57e1180 · izlenebilir
+- Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi (yayin_tablosu, 1978-2012) — datasets/iklim/don_rehber_ekim_karsilastirma.csv · sha256 8a0646f9ab9d · izlenebilir
+- ISRIC SoilGrids 2.0 il ortalaması (model_tahmini) — datasets/su_toprak/soilgrids_il.csv.gz · sha256 cce16bc49353 · izlenebilir
+- ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya) (model_tahmini) — datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz · sha256 bbb427090f5d · izlenebilir
 - AgERA5 FAO-56 ET₀ (tarım ağırlıklı) (model_yeniden_analiz_turevi) — datasets/iklim/agera5_et0_il_yillik.csv.gz · sha256 3a7c2e7cbf81 · izlenebilir
 - FAO AQUASTAT Türkiye (kurumsal_derleme) — https://data.apps.fao.org/aquastat/ · sha256 032cf169db75 · izlenebilir
 - TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS (resmi_yayin, 2017) — datasets/ekim/il_urun_rehber_medas.csv · sha256 c0b86de2716e · izlenebilir
 - DSİ 2024 istatistikleri, sulama oranı (resmi_istatistik) — datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz · sha256 8d6bfe09d74b · izlenebilir
 - DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme) (ikincil_derleme, 2026) — config/tepge_raporlari.json · sha256 73ffd8292177 · izlenebilir
 - TÜİK MEDAS bitkisel üretim il tablosu (resmi_istatistik) — https://biruni.tuik.gov.tr/medas/ · sha256 1c027e7d81aa · izlenebilir
+- aydin-2022-edirne-bugday:05 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:06 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:07 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:08 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:03 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:04 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:01 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:02 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- aydin-2022-edirne-bugday:09 (maliyet_kaynagi) — https://doi.org/10.25308/aduziraat.1057144 · adres_var_ozet_yok
+- erbas-2020-yozgat-bugday:02 (maliyet_kaynagi) — https://doi.org/10.21597/jist.607975 · adres_var_ozet_yok
+- erbas-2020-yozgat-bugday:03 (maliyet_kaynagi) — https://doi.org/10.21597/jist.607975 · adres_var_ozet_yok
+- erbas-2020-yozgat-bugday:01 (maliyet_kaynagi) — https://doi.org/10.21597/jist.607975 · adres_var_ozet_yok
+- erbas-2020-yozgat-bugday:04 (maliyet_kaynagi) — https://doi.org/10.21597/jist.607975 · adres_var_ozet_yok
+- AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 71232246d3fd · izlenebilir
+- İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
+- Adana Ticaret Borsası (borsa_bulteni, 2026-12-09) — https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf · sha256 d820a61c4bb8 · izlenebilir
+- Gaziantep Ticaret Borsası (borsa_bulteni, 2026-12-10) — https://www.gtb.org.tr/salon-satis-fiyatlari · sha256 d4c38ba91dc5 · izlenebilir
+- Polatlı Ticaret Borsası (borsa_bulteni, 2026-12-02) — https://bulten.polatliborsa.org.tr/BultenGunluk.ashx?tarih=02.12.2026 · sha256 6e387cb391e6 · izlenebilir
+- Polatlı Ticaret Borsası (borsa_bulteni, 2026-12-10) — https://bulten.polatliborsa.org.tr/BultenGunluk.ashx?tarih=10.12.2026 · sha256 33f179e4df94 · izlenebilir
+- TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
+- Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
+- AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
+- CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
+- Hayvancılık kayıtları (FAOSTAT, ulusal) (resmi_istatistik) — datasets/hayvancilik/kayitlar.jsonl · sha256 cd28c471aa40 · izlenebilir
+- THI il aylık (AgERA5 türevi, NRC 1971 formülü) (model_yeniden_analiz_turevi) — datasets/iklim/thi_il_aylik.csv.gz · sha256 65fce599b17f · izlenebilir
+- NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre) (model_yeniden_analiz_turevi) — datasets/iklim/nasa_power_nokta_aylik.csv.gz · sha256 34a6eef9afe7 · izlenebilir
 
 ![Yıllık yağış normali](yagis.svg)
 
@@ -727,7 +2023,7 @@ Eksik etkenler: soil, farm_scale, local_prices, infrastructure, regulation, anim
 
 ## Okunan bilimsel bulgular (OpenAlex özetleri; kısa alıntı, özet metni saklanmadı)
 
-Künye eşleşmelerinden en yeni 40 yayın seçildi; özeti olan 26, sayısal bulgu çıkan **9**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
+Künye eşleşmelerinden en yeni yayınlar (eşleşme azsa Türkiye adresli OpenAlex aramasıyla tamamlanır; `kaynak: openalex_tr_arama`) — toplam 40 yayın seçildi; özeti olan 26, sayısal bulgu çıkan **9**. Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister.
 
 - **Exogenous Nitric Oxide Donor Mitigates Drought Stress in Pot Marigold (Calendula officinalis) Via Enhanced Osmoregulation and Oxidative Stress Management** (2026, Journal of Plant Growth Regulation; lisans: cc-by) — https://doi.org/10.1007/s00344-025-12029-3
   - anlamlilik: “Stress treatment and SNP concentration significantly influenced all measured parameters (p ≤ 0.01).”

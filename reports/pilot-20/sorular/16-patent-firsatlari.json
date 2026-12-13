@@ -5,10 +5,28 @@
   "wheat",
   "dairy"
  ],
- "iller": [],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
  "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
   "bilim",
-  "teknoloji"
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
  ],
  "anahtar_kelimeler": [
   "agricultural patent",
@@ -35,5 +53,6 @@
  "motoru_olmayan_konular": [
   "patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor)",
   "TÜRKPATENT tarım sınıfı sayıları"
- ]
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
 }

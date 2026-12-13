@@ -1,6 +1,6 @@
 {
- "gorev_id": "pilot20-akilli-sulama-20261213T180629Z-991d6559",
- "baslangic": "2026-12-13T18:06:29Z",
+ "gorev_id": "pilot20-akilli-sulama-20261213T181652Z-7a49d6c4",
+ "baslangic": "2026-12-13T18:16:52Z",
  "soru": {
   "id": "pilot20-akilli-sulama",
   "soru": "Adana ve Şanlıurfa'da mısır ve pamukta akıllı sulama (sensörlü planlama, damla, kısıntılı sulama) su tüketimini ve maliyeti verim kaybı olmadan ne kadar azaltabilir?",
@@ -14,12 +14,17 @@
   ],
   "motorlar": [
    "iklim",
+   "don",
    "toprak",
    "su",
    "uretim",
    "ekonomi",
+   "pazar",
    "bilim",
-   "teknoloji"
+   "teknoloji",
+   "hayvancilik",
+   "yem",
+   "thi"
   ],
   "anahtar_kelimeler": [
    "irrigation scheduling",
@@ -47,7 +52,7 @@
    }
   ]
  },
- "sure_ms": 4742,
+ "sure_ms": 5434,
  "adimlar": [
   {
    "no": 1,
@@ -72,7 +77,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 2656,
+   "sure_ms": 2721,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -90,15 +95,20 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 2081,
+   "sure_ms": 2708,
    "motorlar": [
     "iklim",
+    "don",
     "toprak",
     "su",
     "uretim",
     "ekonomi",
+    "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "kaynaklar": []
   },
@@ -114,6 +124,7 @@
     "https://doi.org/10.24381/cds.e2161bac",
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
     "datasets/su_toprak/soilgrids_il.csv.gz",
     "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
     "datasets/iklim/agera5_et0_il_yillik.csv.gz",
@@ -133,9 +144,16 @@
     "https://kadirliubfd.com/index.php/kubfd/article/view/69",
     "https://kadirliubfd.com/index.php/kubfd/article/view/69",
     "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -190,6 +208,7 @@
     "https://doi.org/10.24381/cds.e2161bac",
     "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
     "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
     "datasets/su_toprak/soilgrids_il.csv.gz",
     "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
     "datasets/iklim/agera5_et0_il_yillik.csv.gz",
@@ -209,9 +228,16 @@
     "https://kadirliubfd.com/index.php/kubfd/article/view/69",
     "https://kadirliubfd.com/index.php/kubfd/article/view/69",
     "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
     "datasets/agtech/projects.json",
-    "https://cordis.europa.eu/"
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
    ]
   },
   {
@@ -236,49 +262,84 @@
  "motor_gunlugu": {
   "iklim": {
    "durum": "tamam",
-   "sure_ms": 476,
+   "sure_ms": 550,
    "hata": null,
    "kaynak_sayisi": 4,
    "eksik_sayisi": 0
   },
+  "don": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
   "toprak": {
    "durum": "tamam",
-   "sure_ms": 13,
+   "sure_ms": 14,
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 0
   },
   "su": {
    "durum": "tamam",
-   "sure_ms": 90,
+   "sure_ms": 92,
    "hata": null,
    "kaynak_sayisi": 5,
    "eksik_sayisi": 2
   },
   "uretim": {
    "durum": "tamam",
-   "sure_ms": 1270,
+   "sure_ms": 1210,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "ekonomi": {
    "durum": "tamam",
-   "sure_ms": 214,
+   "sure_ms": 204,
    "hata": null,
    "kaynak_sayisi": 11,
    "eksik_sayisi": 24
   },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 9,
+   "hata": null,
+   "kaynak_sayisi": 7,
+   "eksik_sayisi": 2
+  },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 6,
+   "sure_ms": 7,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "teknoloji": {
    "durum": "tamam",
-   "sure_ms": 12,
+   "sure_ms": 9,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 321,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 2
+  },
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 0,
+   "hata": null,
+   "kaynak_sayisi": 0,
+   "eksik_sayisi": 2
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 290,
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 1
@@ -297,12 +358,17 @@
    ],
    "motorlar": [
     "iklim",
+    "don",
     "toprak",
     "su",
     "uretim",
     "ekonomi",
+    "pazar",
     "bilim",
-    "teknoloji"
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
    ],
    "alternatifler": [
     {
@@ -589,7 +655,49 @@
      "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
     ],
     "durum": "tamam",
-    "sure_ms": 476
+    "sure_ms": 550
+   },
+   "don": {
+    "bulgu": {
+     "Adana": {
+      "maize": {
+       "rehber_ekim_gunu": "11-03",
+       "son_don_en_gec": "11/04",
+       "durum": "bazi_yillarda_sonrasinda_don"
+      },
+      "cotton": {
+       "rehber_ekim_gunu": "11-04",
+       "son_don_en_gec": "11/04",
+       "durum": "bazi_yillarda_sonrasinda_don"
+      }
+     },
+     "Şanlıurfa": {
+      "maize": {
+       "rehber_ekim_gunu": "01-04",
+       "son_don_en_gec": "05/04",
+       "durum": "bazi_yillarda_sonrasinda_don"
+      },
+      "cotton": {
+       "rehber_ekim_gunu": "01-05",
+       "son_don_en_gec": "05/04",
+       "durum": "hic_bir_yil_sonrasinda_don_yok"
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+      "tur": "yayin_tablosu",
+      "donem": "1978-2012",
+      "lisans": "",
+      "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+      "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94"
+     }
+    ],
+    "uyari": [],
+    "durum": "tamam",
+    "sure_ms": 1
    },
    "toprak": {
     "bulgu": {
@@ -639,7 +747,7 @@
      "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
     ],
     "durum": "tamam",
-    "sure_ms": 13
+    "sure_ms": 14
    },
    "su": {
     "bulgu": {
@@ -892,7 +1000,7 @@
      "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
     ],
     "durum": "tamam",
-    "sure_ms": 90
+    "sure_ms": 92
    },
    "uretim": {
     "bulgu": {
@@ -981,7 +1089,7 @@
      "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1270
+    "sure_ms": 1210
    },
    "ekonomi": {
     "bulgu": {
@@ -1369,7 +1477,195 @@
     ],
     "spb": {},
     "durum": "tamam",
-    "sure_ms": 214
+    "sure_ms": 204
+   },
+   "pazar": {
+    "bulgu": {
+     "Adana": {
+      "cotton": {
+       "borsa_fiyat_kaydi": 3,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Kütlü Pamuk (40 Rand. Makine Toplama)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 38.0,
+         "en_cok": 39.5,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Roll. Çuk. Std. 1B (51-52R)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 93.0,
+         "en_cok": 94.0,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Roll. Çuk. Std. Eks.(41R)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 94.0,
+         "en_cok": 95.0,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 2,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Mısır (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Mısır (1.Sınıf TÜRİB Ort. Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      }
+     },
+     "Şanlıurfa": {
+      "cotton": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     }
+    },
+    "eksik": [
+     [
+      "pazar",
+      "maize",
+      "Şanlıurfa",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "cotton",
+      "Şanlıurfa",
+      "işlem görmüş borsa fiyatı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "maize": {
+      "maize": {
+       "madde": "Maize",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 14.45,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 11.06,
+       "son12_max": 14.45,
+       "kayit": 34,
+       "bir_yil_once": 11.04
+      }
+     },
+     "cotton": {
+      "cotton": {
+       "madde": "Cotton (not ginned)",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 36.92,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 27.17,
+       "son12_max": 36.92,
+       "kayit": 34,
+       "bir_yil_once": 28.28
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 9
    },
    "bilim": {
     "bulgu": {
@@ -1436,7 +1732,7 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 6
+    "sure_ms": 7
    },
    "teknoloji": {
     "bulgu": {
@@ -1496,7 +1792,161 @@
      "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
     ],
     "durum": "tamam",
-    "sure_ms": 12
+    "sure_ms": 9
+   },
+   "hayvancilik": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "hayvancilik",
+      null,
+      "Adana",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Şanlıurfa",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ]
+    ],
+    "spb": {
+     "Türkiye/maize": [
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Mısır (dane) [TOB Kanatlı SPB T23; TÜİK]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 8500.0,
+       "kaynak": "kanatli SPB, Tablo 23, PDF s.31",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      }
+     ]
+    },
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir.",
+     "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 321
+   },
+   "yem": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "yem",
+      "cotton",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ],
+     [
+      "yem",
+      "maize",
+      "Türkiye",
+      "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+     ]
+    ],
+    "kaynaklar": [],
+    "uyari": [
+     "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 0
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 2,
+     "tepe_min": 82.9,
+     "tepe_medyan": 85.4,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Şanlıurfa",
+       "thi": 82.9,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 1,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 3,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 83.39,
+      "tepe_medyan": 83.39,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 290
    }
   },
   "eksikler": {
@@ -1658,20 +2108,67 @@
      "neden": "Kira: fiyat başka bir ile ait"
     },
     {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Şanlıurfa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "cotton",
+     "il": "Şanlıurfa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
      "konu": "teknoloji",
      "urun": null,
      "il": "Türkiye",
      "neden": "eşleşen pilot/proje tasarımı yok"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Adana",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Şanlıurfa",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "yem",
+     "urun": "cotton",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "yem",
+     "urun": "maize",
+     "il": "Türkiye",
+     "neden": "bu tür için yem besin başına maliyet senaryosu yok (mevcut senaryolar geviş getiren yemleri); yem fiyatı varsa hayvancılık motorundaki SPB girdi fiyatlarındadır"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
     }
    ],
    "konu_basina": {
     "iklim": 0,
+    "don": 0,
     "toprak": 0,
     "su": 2,
     "uretim": 0,
     "ekonomi": 24,
+    "pazar": 2,
     "bilim": 0,
-    "teknoloji": 1
+    "teknoloji": 1,
+    "hayvancilik": 2,
+    "yem": 2,
+    "thi": 1
    }
   },
   "kaynaklar": {
@@ -1716,6 +2213,16 @@
      "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
      "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
      "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+     "tur": "yayin_tablosu",
+     "donem": "1978-2012",
+     "lisans": "",
+     "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+     "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94",
+     "motor": "don",
      "durum": "izlenebilir"
     },
     {
@@ -1881,6 +2388,36 @@
      "durum": "izlenebilir"
     },
     {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Adana Ticaret Borsası",
+     "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+     "tur": "borsa_bulteni",
+     "donem": "2026-12-09",
+     "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
      "tur": "bilimsel_kunye",
      "donem": "",
@@ -1910,10 +2447,50 @@
      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+     "tur": "resmi_yayin",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+     "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 16,
+    "izlenebilir": 24,
     "adres_var_ozet_yok": 10,
     "izlenemez": 0
    },
@@ -1935,7 +2512,7 @@
     "soil": "supported",
     "water": "supported",
     "farm_scale": "unknown",
-    "local_prices": "unknown",
+    "local_prices": "supported",
     "infrastructure": "unknown",
     "regulation": "unknown",
     "animal_welfare_or_crop_health": "unknown"
@@ -1943,7 +2520,6 @@
    "constraints": [],
    "missing": [
     "farm_scale",
-    "local_prices",
     "infrastructure",
     "regulation",
     "animal_welfare_or_crop_health"
@@ -1960,7 +2536,15 @@
       "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12774.3,
+       16689.75
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Adana/cotton": {
      "hesaplandi": false,
@@ -1971,7 +2555,15 @@
      "kismi_maliyet_aralik": [
       1621.5926275992438,
       2002.0
-     ]
+     ],
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12661.22,
+       17204.72
+      ],
+      "fiyat": "Cotton (not ginned) 27.17–36.92 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Şanlıurfa/maize": {
      "hesaplandi": false,
@@ -1979,7 +2571,15 @@
       "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       9024.96,
+       11791.2
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     },
     "Şanlıurfa/cotton": {
      "hesaplandi": false,
@@ -1987,7 +2587,15 @@
       "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
       "TL/kg birimi doğrulanmış işlem fiyatı yok"
      ],
-     "kismi_maliyet_aralik": null
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12932.92,
+       17573.92
+      ],
+      "fiyat": "Cotton (not ginned) 27.17–36.92 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
     }
    },
    "ulusal_fiyat": {},
@@ -2026,10 +2634,17 @@
     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.",
     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
-    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir."
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "Yem senaryoları geviş getiren hayvanlar içindir; bu türe uygulanmadı.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
    ],
    "saha_ihtiyaci": [
     "Adana/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
@@ -2040,7 +2655,7 @@
     "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
    ],
    "calismayan_motorlar": [],
-   "eksik_sayisi": 27
+   "eksik_sayisi": 34
   },
   "hafiza": {
    "adaylar": [
