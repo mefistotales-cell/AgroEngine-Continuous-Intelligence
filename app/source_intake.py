@@ -22,19 +22,57 @@ class Links(HTMLParser):
 def allowed(url,hosts):
     u=urllib.parse.urlsplit(url)
     return u.scheme=="https" and u.hostname in hosts and not u.username and not u.password and u.port in (None,443)
+def https_upgrade(url):
+    """http:// yönlendirmesini aynı adresin https:// biçimine çevirir (Aşama 4.1). Bazı sunucular (argentina.gob.ar,
+    ers.usda.gov, dergipark DOI) önce http'ye, sonra yine https'e yönlendirir; http'yi hiç açmadan https denenir.
+    Kimlik bilgisi taşıyan adres yükseltilmez."""
+    u=urllib.parse.urlsplit(url)
+    if u.scheme=="http" and not u.username and not u.password and u.port in (None,80):
+        return urllib.parse.urlunsplit(("https",u.hostname,u.path,u.query,u.fragment))
+    return url
 class Redirect(urllib.request.HTTPRedirectHandler):
     def __init__(self,hosts):self.hosts=hosts
     def redirect_request(self,req,fp,code,msg,headers,newurl):
-        if not allowed(newurl,self.hosts):raise ValueError("Redirect outside approved publisher")
+        newurl=https_upgrade(newurl)
+        if not allowed(newurl,self.hosts):raise ValueError("Redirect outside approved publisher: "+newurl[:160])
         return super().redirect_request(req,fp,code,msg,headers,newurl)
-def fetch(url,hosts):
+# Zaman aşımı (sn). 7 sn, yavaş resmî sunucularda (TÜİK, TKDK, La France Agricole) sağlıklı yanıtı kesiyordu;
+# Aşama 4.1 erişim denetiminde bu kaynaklar 8-20 sn'de yanıt verdi. 8 işçiyle toplam süre sınırlı kalır.
+TIMEOUT=25
+ROBOTS_MAX=512_000  # RFC 9309 §2.5: en az 500 KiB ayrıştırılmalı
+class RobotsRedirect(urllib.request.HTTPRedirectHandler):
+    """RFC 9309 §2.3.1.2: robots.txt yönlendirmeleri alan adı değişse de izlenir (en çok 5). Yalnız https.
+    Kurallar yine ilk alan adına uygulanır. Önceden onaylı yayıncı dışına yönlenen robots.txt 'erişilemez' sayılıyor,
+    bu da RFC'ye göre 'tümü yasak' kararı verip kaynağı kapatıyordu (All About Feed, CEPEA, Dairy Global, ODEPA)."""
+    max_redirections=5
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        newurl=https_upgrade(newurl);u=urllib.parse.urlsplit(newurl)
+        if u.scheme!="https" or u.username or u.password:raise ValueError("robots.txt https dışına yönleniyor")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+def fetch_robots(url):
+    from app import tls
+    u=urllib.parse.urlsplit(url)
+    if u.scheme!="https" or u.path!="/robots.txt":raise ValueError("Yalnız https robots.txt")
+    opener=urllib.request.build_opener(RobotsRedirect(),tls.handler())
+    req=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":"text/plain,*/*;q=0.5"})
+    with opener.open(req,timeout=TIMEOUT) as r:
+        return r.read(ROBOTS_MAX),r.url
+# Accept başlığı: başlıksız istek bazı WAF'larda 403 alıyordu (Drovers index.rss: başlıksız 403, başlıkla 200).
+# Ajan adı değişmez; tarayıcı taklidi yoktur.
+ACCEPT_FEED="application/rss+xml,application/atom+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.5"
+ACCEPT_HTML="text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"
+def fetch(url,hosts,accept=ACCEPT_FEED,truncate=False):
+    """truncate=True: sınırı aşan gövde hata yerine ilk 2 MB ile döner (ana sayfada akış bağlantısı <head> içindedir;
+    Crossref ana sayfası 2 MB'ı aşıyordu ve akış keşfi 'Response too large' ile düşüyordu)."""
     if not allowed(url,hosts):raise ValueError("Unapproved publisher URL")
     from app import tls
     opener=urllib.request.build_opener(Redirect(hosts),tls.handler())
-    req=urllib.request.Request(url,headers={"User-Agent":AGENT})
-    with opener.open(req,timeout=7) as r:
+    req=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":accept})
+    with opener.open(req,timeout=TIMEOUT) as r:
         raw=r.read(2_000_001)
-        if len(raw)>2_000_000:raise ValueError("Response too large")
+        if len(raw)>2_000_000:
+            if not truncate:raise ValueError("Response too large")
+            raw=raw[:2_000_000]
         return raw,r.url
 def date_info(s):
     """Yayın tarihi ve güveni. Saat dilimli tarih UTC gününe çevrilir (Türkiye'de gece 00-03 arası yayınlar
@@ -85,8 +123,22 @@ def feed_root(raw):
         raw=raw.rstrip(b"\x00").lstrip(b"\xef\xbb\xbf \t\r\n")
     try:return ET.fromstring(raw)
     except ET.ParseError as e:
-        if "undefined entity" not in str(e):raise ET.ParseError(f"{body_kind(raw)}: {e}") from e
-        return ET.fromstring(html_entities_to_numeric(raw if isinstance(raw,bytes) else str(raw).encode("utf-8")))
+        if "undefined entity" in str(e):
+            return ET.fromstring(html_entities_to_numeric(raw if isinstance(raw,bytes) else str(raw).encode("utf-8")))
+        cut=truncated_feed(raw)
+        if cut is not None:
+            try:return ET.fromstring(cut)
+            except ET.ParseError:pass
+        raise ET.ParseError(f"{body_kind(raw)}: {e}") from e
+def truncated_feed(raw):
+    """Sonu bozuk akış (kesik gövde, kapanmamış CDATA: MPOB, 13 Aralık 2026): son TAM öğeye kadar alınır, kök etiketler
+    kapatılır. Yalnız kurtarma; bozuk öğe uydurulmaz, atılır. Hiç tam öğe yoksa None."""
+    if not isinstance(raw,bytes):raw=str(raw).encode("utf-8")
+    for end,close in ((b"</item>",b"</channel></rss>"),(b"</entry>",b"</feed>")):
+        i=raw.rfind(end)
+        if i>0 and (b"<rss" in raw[:4096] or b"<feed" in raw[:4096]):
+            return raw[:i+len(end)]+close
+    return None
 def parse_feed(raw,source,day):
     root=feed_root(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
@@ -112,6 +164,14 @@ def parse_feed(raw,source,day):
         if len(out)>=30:break
     return out
 def read_source(source,day):
+    """Kaynağı okur; başarısızsa güvenli onarım zincirini dener (app.erisim_onarim). Bilgi akışı tek hatayla kopmaz."""
+    first=read_once(source,day)
+    if first["status"]!="ok":
+        from app import erisim_onarim
+        first=erisim_onarim.onar(source,day,first,read_once)
+    first.setdefault("homepage",source["homepage"])
+    return first
+def read_once(source,day):
     home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
     hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
     from app import robots_gate
@@ -123,15 +183,20 @@ def read_source(source,day):
             robots_url="https://"+host+"/robots.txt"
             try:
                 from app import robots_gate  # RFC 9309: 4xx serbest, 5xx/erişilemez/HTML yasak
-                rp=robots_gate.rules_for(robots_url,lambda u:fetch(u,hosts))
+                rp=robots_gate.rules_for(robots_url,fetch_robots)
                 if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage: "+rp.reason)
             except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
             if source.get("sitemap_url"):
                 return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
-            raw,final=fetch(home,hosts);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
+            raw,final=fetch(home,hosts,accept=ACCEPT_HTML,truncate=True);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
             candidates=[urllib.parse.urljoin(final,x) for x in parser.feeds]
             feed=next((x for x in candidates if allowed(x,hosts) and rp.can_fetch(AGENT,x)),None)
             if not feed:return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
+        if source.get("_robots_kontrol"):
+            # Onarımın tahmin ettiği akış yolu (kayıtlı değil): robots.txt izni olmadan istenmez.
+            from app import robots_gate
+            rp=robots_gate.rules_for(feed,fetch_robots)
+            if not rp.can_fetch(AGENT,feed):raise ValueError("robots disallows guessed feed: "+rp.reason)
         raw,_=fetch(feed,hosts);items=parse_feed(raw,source,day)
         return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
@@ -150,6 +215,8 @@ def run(output):
             items.append({**item,"site_review":inspect(candidate,rows) if rows is not None else None})
     report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,"publish_enabled":False}
     (p/"source-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    from app import erisim_onarim  # onarılanlar (kayıt önerisiyle) ve onarılamayanlar (çözüm önerisiyle); kayıt değişmez
+    (p/"erisim-onarim.json").write_text(json.dumps(erisim_onarim.rapor(results,day),ensure_ascii=False,indent=2))
     print(json.dumps({"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" and r.get("feed_url") is not None for r in results),"working_sitemaps":sum(r["status"]=="ok" and r.get("method")=="news_sitemap" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
     return report
 if __name__=="__main__":
