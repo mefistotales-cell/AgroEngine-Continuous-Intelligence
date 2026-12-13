@@ -1,30 +1,31 @@
 {
  "gorev": {
-  "gorev_id": "arg-10f8308b83eb0b55",
-  "konu": "ekonomi",
-  "urun": "wheat",
-  "kapsam": "Samsun",
-  "eksik": "İlaç: kullanım miktarı kaynağı bulunamadı",
-  "oncelik": "P0",
-  "puan": 80
+  "gorev_id": "pilot20-17-konu",
+  "konu": "bilim",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "TAGEM araştırmaları",
+  "oncelik": "—",
+  "puan": null
  },
- "sure_sn": 113.0,
+ "sure_sn": 180.7,
  "ozet": {
   "deneme": 25,
-  "erisilemedi": 1,
-  "ham_sonuc": 90,
-  "ilgili_yayin": 24,
-  "cozum_cumlesi_olan": 13,
-  "olculmus_etki_olan": 7,
-  "acik_erisim": 18,
-  "turkiye_adresli": 0,
+  "erisilemedi": 3,
+  "ham_sonuc": 88,
+  "ilgili_yayin": 51,
+  "cozum_cumlesi_olan": 31,
+  "olculmus_etki_olan": 11,
+  "acik_erisim": 35,
+  "turkiye_adresli": 1,
   "dil_basina": {
-   "en": 14,
-   "pt": 3,
-   "es": 2,
-   "de": 2,
-   "bilinmiyor": 2,
-   "fa": 1
+   "en": 20,
+   "es": 10,
+   "bilinmiyor": 8,
+   "pt": 6,
+   "fr": 5,
+   "tr": 1,
+   "de": 1
   }
  },
  "robots_reddi": {
@@ -36,74 +37,66 @@
  },
  "editor_bakabilir": {
   "SciELO": {
-   "en": "https://search.scielo.org/?q=wheat%20reducing%20production%20cost",
-   "tr": "https://search.scielo.org/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://search.scielo.org/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://search.scielo.org/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://search.scielo.org/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://search.scielo.org/?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://search.scielo.org/?q=yield%20gap%20closing%20practices",
+   "tr": "https://search.scielo.org/?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1",
+   "es": "https://search.scielo.org/?q=brecha%20de%20rendimiento%20pr%C3%A1cticas",
+   "pt": "https://search.scielo.org/?q=lacuna%20de%20produtividade%20pr%C3%A1ticas",
+   "fr": "https://search.scielo.org/?q=%C3%A9cart%20de%20rendement%20pratiques",
+   "de": "https://search.scielo.org/?q=Ertragsl%C3%BCcke%20Ma%C3%9Fnahmen"
   },
   "DergiPark": {
-   "en": "https://dergipark.org.tr/tr/search?q=wheat%20reducing%20production%20cost",
-   "tr": "https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://dergipark.org.tr/tr/search?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://dergipark.org.tr/tr/search?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://dergipark.org.tr/tr/search?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://dergipark.org.tr/tr/search?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://dergipark.org.tr/tr/search?q=yield%20gap%20closing%20practices",
+   "tr": "https://dergipark.org.tr/tr/search?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1",
+   "es": "https://dergipark.org.tr/tr/search?q=brecha%20de%20rendimiento%20pr%C3%A1cticas",
+   "pt": "https://dergipark.org.tr/tr/search?q=lacuna%20de%20produtividade%20pr%C3%A1ticas",
+   "fr": "https://dergipark.org.tr/tr/search?q=%C3%A9cart%20de%20rendement%20pratiques",
+   "de": "https://dergipark.org.tr/tr/search?q=Ertragsl%C3%BCcke%20Ma%C3%9Fnahmen"
   },
   "HAL": {
-   "en": "https://hal.science/search/index/?q=wheat%20reducing%20production%20cost",
-   "tr": "https://hal.science/search/index/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://hal.science/search/index/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://hal.science/search/index/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://hal.science/search/index/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://hal.science/search/index/?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://hal.science/search/index/?q=yield%20gap%20closing%20practices",
+   "tr": "https://hal.science/search/index/?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1",
+   "es": "https://hal.science/search/index/?q=brecha%20de%20rendimiento%20pr%C3%A1cticas",
+   "pt": "https://hal.science/search/index/?q=lacuna%20de%20produtividade%20pr%C3%A1ticas",
+   "fr": "https://hal.science/search/index/?q=%C3%A9cart%20de%20rendement%20pratiques",
+   "de": "https://hal.science/search/index/?q=Ertragsl%C3%BCcke%20Ma%C3%9Fnahmen"
   },
   "AGRIS": {
-   "en": "https://agris.fao.org/search/en?query=wheat%20reducing%20production%20cost",
-   "tr": "https://agris.fao.org/search/en?query=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://agris.fao.org/search/en?query=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://agris.fao.org/search/en?query=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://agris.fao.org/search/en?query=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://agris.fao.org/search/en?query=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://agris.fao.org/search/en?query=yield%20gap%20closing%20practices",
+   "tr": "https://agris.fao.org/search/en?query=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1",
+   "es": "https://agris.fao.org/search/en?query=brecha%20de%20rendimiento%20pr%C3%A1cticas",
+   "pt": "https://agris.fao.org/search/en?query=lacuna%20de%20produtividade%20pr%C3%A1ticas",
+   "fr": "https://agris.fao.org/search/en?query=%C3%A9cart%20de%20rendement%20pratiques",
+   "de": "https://agris.fao.org/search/en?query=Ertragsl%C3%BCcke%20Ma%C3%9Fnahmen"
   }
  },
  "adaylar": [
   {
-   "baslik": "The Effect of Plant Growth-Promoting Rhizobacteria on Soil Properties and the Physiological and Anatomical Characteristics of Wheat under Water-Deficit Stress Conditions",
-   "yil": 2023,
-   "doi": "10.3390/agriculture13112042",
-   "url": "https://www.mdpi.com/2077-0472/13/11/2042",
-   "dergi": "Agriculture",
-   "dil": "en",
+   "baslik": "İlk Atama Branşı Sınıf Öğretmenliği Olan Alan Dışı Eğitim Fakültesi Mezunlarının Öğretmenliğe Yönelik Motivasyonları, Karşılaştıkları Sorunlar ve Mesleki Deneyimleri",
+   "yil": 2025,
+   "doi": "10.64087/upues.2025.14",
+   "url": "https://doi.org/10.64087/upues.2025.14",
+   "dergi": "Upues Journal",
+   "dil": "tr",
    "ulkeler": [
-    "CH"
+    "TR"
    ],
    "acik_erisim": true,
    "bulan": [
-    "doaj:en"
+    "openalex:tr"
    ],
    "alintilar": [
     {
-     "cumle": "Results showed that water stress significantly decreased physiological characters such as chlorophyll content (6.7 and 9.8%) and relative water content (13.7 and 11.2%) in both seasons, respectively.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Nevertheless, proline and malondialdehyde (MDA) were increased significantly (26.9, 12.3% and 90.2, 96.4%) in both seasons, respectively, as signals for water stress.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Moreover, the combination of integrated PGPR and 140 kg N ha<sup>−1</sup> significantly improved grain yield and its components as well as grain N uptake in comparison to control treatments.",
-     "tur": "olculmus_etki"
+     "cumle": "Önerilen stratejiler arasında, öğretmen adaylarına yönelik özel olarak tasarlanmış yoğun pedagojik formasyon programlarının uygulanması, yeni atanmış öğretmenler için mentorluk sistemlerinin kurulması ve öğretmenlerin mesleki gelişimlerini sürekli destekleyecek eğitimlerin düzenlenmesi bulunmaktadır",
+     "tur": "oneri"
     }
    ]
   },
   {
-   "baslik": "Bridging industrial pretreatment and downstream bioconversion through low-enzyme high-solids ethanol production from unwashed wheat straw",
-   "yil": 2026,
-   "doi": "10.1016/j.indcrop.2026.124311",
-   "url": "http://www.sciencedirect.com/science/article/pii/S0926669026017000",
-   "dergi": "Industrial Crops and Products",
+   "baslik": "Conservation agriculture for closing maize yield gap and enhancing climate resilience in semi-arid Eastern Rwanda",
+   "yil": 2025,
+   "doi": "10.1016/j.farsys.2025.100151",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2949911925000152",
+   "dergi": "Farming System",
    "dil": "en",
    "ulkeler": [
     "NL"
@@ -114,29 +107,60 @@
    ],
    "alintilar": [
     {
-     "cumle": "Combining sodium hydroxide neutralization, PVA-assisted enzyme protection, and fed-batch feeding improved hydrolysis yield by 18.4%.",
+     "cumle": "However, national maize yields (1.52 ​t ​ha−1) remain significantly lower than the global (5.88 ​t ​ha−1) and African (2.27 ​t ​ha−1) averages, posing a challenge to food security and economic growth.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "The optimized unwashed fed-batch process produced 35.4 g/L ethanol at 25% solids and 2.7 FPU/g dry substrate, with improved ethanol productivity per unit enzyme and a hydrolysis-stage consumables cost of 2988.8 CNY per metric tonne of ethanol under the tested conditions, excluding costs outside the ",
+     "cumle": "This study evaluates the agronomic and economic performance of CA compared to conventional tillage (CT) using survey data from 222 farms in the Kirehe district.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Baseline hydrolysis showed that enzyme dosage was the main limitation under low-enzyme conditions, while increasing solids loading intensified mass-transfer resistance.",
-     "tur": "nitel_etki"
+     "cumle": "Results show that CA farmers incurred higher total production costs (p ​< ​0.001), particularly for fertilizers, seeds, weeding, and irrigation, while CT farmers had significantly higher land preparation costs (p ​< ​0.001).",
+     "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "USO DE SENSORES ÓPTICOS PARA LA FERTILIZACIÓN DE TRIGO (Triticum aestivum L.)",
-   "yil": 2013,
+   "baslik": "Closing yield gaps in oil palm production systems in Ghana through Best Management Practices",
+   "yil": 2020,
+   "doi": "10.1016/j.eja.2020.126011",
+   "url": "https://doi.org/10.1016/j.eja.2020.126011",
+   "dergi": "European Journal of Agronomy",
+   "dil": "en",
+   "ulkeler": [
+    "GB",
+    "GH",
+    "NL",
+    "US"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "We evaluated short-term (≤1 year) yield increases with 'yield taking' (improved crop recovery), and long-term increases (>1 year) with 'yield making' (better agronomy) practices and identified the factors that contributed most to yield improvements.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Average fruit bunch yield increases with BMP were 2.1 t ha−1 (+19%) and 4.7 t ha−1 (+89%) with yield taking and 4.7 t ha−1 (+36%) and 7.6 t ha−1 (+76%) with yield making at plantations and smallholder farms respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Increasing yields to 21.0 t ha−1 on land already planted to oil palm, can increase national fruit bunch production from 2.5 Mt to 6.9 Mt, sparing 600,000 ha of land.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Incremento del potencial de rendimiento",
+   "yil": 2012,
    "doi": null,
-   "url": "https://www.redalyc.org/pdf/573/57328308002.pdf",
-   "dergi": "Terra Latinoamericana",
+   "url": "https://saber.ucv.ve/ojs/index.php/rev_agro/article/view/15061",
+   "dergi": "Revista de la Facultad de Agronomía",
    "dil": "es",
    "ulkeler": [
-    "MX",
-    "US"
+    "CO"
    ],
    "acik_erisim": true,
    "bulan": [
@@ -144,141 +168,116 @@
    ],
    "alintilar": [
     {
-     "cumle": "No se detectó reducción en los rendimientos al comparar la práctica convencional de los productores y el uso de sensores (P = 0.2713), la fertilización media aplicada, de acuerdo con la tecnología del uso de sensores, fue inferior en 68 kg de N ha-1 en comparación con la aplicada por los productores",
+     "cumle": "La inversión de recursos en el mejoramiento del rendimiento potencial debe ser analizada en relación con la inversión en el mejoramiento del manejo agronómico del cultivo, pues la mayoría de los productores alcanzan menos del 60% del potencial genético de la variedad y del clima en un determinado si",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Estos ahorros representaron $1339 ha-1.",
+     "cumle": "Según los mismos autores, esto significa que existe una brecha en el rendimiento de aproximadamente 35 a 40% que podría cerrarse con mejores prácticas de manejo agronómico.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Se obtuvo una ecuación de predicción del rendimiento, que demostró ser útil en la recomendación de dosis óptimas de fertilizante nitrogenado.",
-     "tur": "oneri"
+     "cumle": "Entretanto, suponiendo que con el mejoramiento se pueden alcanzar unas 12 toneladas de rendimiento potencial, esto significaría un 20% de oportunidad para aumentar la producción.",
+     "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Wheat yield sensitivity to compound hot-dry-windy events is increasing in China.",
+   "baslik": "Beyond soil quality mapping: integrating fertility indices and TOPSIS for sustainable land management in arid areas",
    "yil": 2026,
-   "doi": "10.1038/s43016-026-01452-8",
-   "url": "https://doi.org/10.1038/s43016-026-01452-8",
-   "dergi": "Nature food",
+   "doi": "10.3389/fsufs.2026.1930186",
+   "url": "https://www.frontiersin.org/articles/10.3389/fsufs.2026.1930186/full",
+   "dergi": "Frontiers in Sustainable Food Systems",
    "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": false,
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
    "bulan": [
-    "europepmc:en"
+    "doaj:en"
    ],
    "alintilar": [
     {
-     "cumle": "High-temperature, low-humidity events increased by 0.7 hours per decade and were associated with the largest yield losses, reducing county-level yield by up to 7.6% at approximately 10 hours of exposure.",
+     "cumle": "The recently cultivated soils exhibit a somewhat coarser texture compared to the older cultivated soils, with a correspondingly lower fine-fraction content: mean sand, silt and clay percentages of 67.7, 12.5 and 19.7%.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "County-level yield sensitivity also became increasingly negative during 1981-2018, with estimated changes of -31.5 kg ha -  1  h -1  to -15.6 kg ha -1  h -1 , particularly during the middle and late reproductive stages.",
+     "cumle": "Old cultivated soils, by contrast, benefit from higher organic carbon (up to 1.46%), lower salinity (below 4 dS/m), and a more balanced ESP, which together produce their higher aggregate stability and SQI values.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Upstream dam construction and increasingly erratic precipitation are projected to reduce Nile discharge and to raise irrigation demand for major crops such as wheat by roughly 15%, even as groundwater in hyper-arid regions continues to be depleted; Upper Egypt is especially exposed to intensifying d",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Análisis econométrico de la rentabilidad de los inversionistas en la industria panificadora y de pastas colombiana, 2000-2013",
-   "yil": 2016,
-   "doi": "10.25100/cdea.v32i55.4255",
-   "url": "https://cuadernosdeadministracion.univalle.edu.co/index.php/cuadernos_de_administracion/article/view/4255",
-   "dergi": "Cuadernos de Administración",
+   "baslik": "Exploiting Co-Benefits of Increased Rice Production and Reduced Greenhouse Gas Emission through Optimized Crop and Soil Management.",
+   "yil": 2015,
+   "doi": "10.1371/journal.pone.0140023",
+   "url": "https://doi.org/10.1371/journal.pone.0140023",
+   "dergi": "PLoS ONE",
    "dil": "en",
    "ulkeler": [
-    "CO"
+    "US"
    ],
    "acik_erisim": true,
    "bulan": [
-    "doaj:es"
+    "doaj:en"
    ],
    "alintilar": [
     {
-     "cumle": "La rentabilidad del patrimonio (ROE) evidencia una reducción progresiva al pasar de 14,1% en 2000 a 4,4% en 2013; asimismo, el modelo de regresión lineal confirma este comportamiento, explicado en gran medida por los cambios en el margen bruto y la rentabilidad de sus activos.",
+     "cumle": "Extrapolating from our farm data, this strategy could increase rice production in China by 18%, which would meet the demand for direct human consumption of rice by 2030.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "De otro lado, un aumento en los precios de venta ajustados a la inflación y una reducción sustancial en el consumo per cápita de pan en los 13 últimos años, al pasar de 32 a 24 kilos-habitante-año, indican un pobre desempeño de los ingresos y el uso de sus activos fijos.",
-     "tur": "olculmus_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Dinâmica da produção de grãos no estado de Santa Catarina no período de 2014 a 2024",
-   "yil": 2025,
-   "doi": null,
-   "url": "https://publicacoes.epagri.sc.gov.br/rac/article/view/2054",
-   "dergi": "Agropecuária Catarinense",
-   "dil": "en",
-   "ulkeler": [
-    "BR"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "doaj:pt"
-   ],
-   "alintilar": [
-    {
-     "cumle": "Como resultado, a área total cultivada com grãos em Santa Catarina aumentou 289 mil hectares no período avaliado, refletindo mudanças no uso do solo e na estratégia produtiva dos agricultores.",
+     "cumle": "It would also reduce fertilizer nitrogen consumption by 22% and decrease CO2-equivalent emissions during the rice growing period by 7% compared with current farming practice continues.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "O milho resultando no aumento da dependência de grãos de outros estados e países.",
+     "cumle": "Advances in nitrogen, water and crop management (Best Management Practices-BMPs) helped closing existing yield gaps and resulted in a substantial reduction in CO2-equivalent emission of rice farming despite a tradeoff of increase N2O emission.",
      "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "Agricultura en el Cono Sur ¿Qué se conoce, qué falta por conocer?",
-   "yil": 2018,
-   "doi": "10.29166/siembra.v2i1.1443",
-   "url": "http://revistadigital.uce.edu.ec/index.php/SIEMBRA/article/view/1443",
-   "dergi": "Siembra",
-   "dil": "en",
-   "ulkeler": [
-    "EC"
-   ],
-   "acik_erisim": true,
+   "baslik": "Farklı Sulama Uygulamaları ile Farklı Ekim Yöntemlerinin Çeltikte Verim, Büyüme Parametrelerine Etkisi",
+   "yil": 2024,
+   "doi": "10.24925/turjaf.v12is3.2734-2741.7180",
+   "url": "https://doi.org/10.24925/turjaf.v12is3.2734-2741.7180",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
    "bulan": [
-    "doaj:es"
+    "crossref:tr"
    ],
    "alintilar": [
     {
-     "cumle": "El aumento de la producción de granos de los últimos 20 años se ha basado principalmente en una fuerte expansión del área sembrada, en especial la de soya, a partir de la incorporación de nuevas áreas y del cambio de uso de la tierra con una drástica reducción de las áreas bajo pasturas y, en menor ",
+     "cumle": "Tane verimi açısından su uygulamasında geleneksel sulama ile alternatif ıslatma kurutma sulama yöntemi arasında %25 oranında tane verimin azaldığı tespit edilmiştir.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "En este artículo se discuten aspectos relacionados al manejo de suelos y cultivos y de los sistemas de producción en cuatro países del Cono Sur en lo que se refiere a: 1) su compleja actualidad (que se conoce), y 2) conceptos y líneas de trabajo que podrían contribuir a una agricultura sostenible (¿",
-     "tur": "oneri"
+     "cumle": "Küresel ölçekte su kaynakları hızla azalmaktadır ve çeltik üretiminde ihtiyaç duyulan toplam sulama suyu miktarı; kullanılan çeltik çeşidi, toprağın özellikleri ve ekim yöntemleri gibi çeşitli faktörlere göre farklılık göstermektedir.",
+     "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "Abschätzung der Chancen aus der Förderung von Biokraftstoffen für die ländlichen Regionen in Nordrhein-Westfalen",
-   "yil": 2006,
-   "doi": null,
-   "url": "http://hdl.handle.net/20.500.11811/1231",
-   "dergi": "bonndoc (University of Bonn)",
-   "dil": "de",
+   "baslik": "Nivelación de Brechas de Rendimiento Académico a través de Tecnología en Tiempo de Pandemia",
+   "yil": 2022,
+   "doi": "10.35588/pp.v15i1.5578",
+   "url": "http://dx.doi.org/10.35588/pp.v15i1.5578",
+   "dergi": "Políticas públicas",
+   "dil": "es",
    "ulkeler": [],
    "acik_erisim": true,
    "bulan": [
-    "openalex:de"
+    "openalex:es"
    ],
    "alintilar": [
     {
-     "cumle": "Damit eine Steigerung der Wertschöpfung im Ländlichen Raum in NRW durch die Biokraftstoffe/ Bioenergie realisiert werden kann, sollten die Landwirte zu Energiewirten werden.",
-     "tur": "oneri"
-    },
-    {
-     "cumle": "Hier wäre der Aufbau eines Kompetenzzentrums mit regionalen Agenturen in den verschiedenen Agrarlandschaften (Regionalmanagement Nachwachsende Rohstoffe) als optimaler Förderansatz zu empfehlen.",
-     "tur": "oneri"
-    },
-    {
-     "cumle": "Es zeigt sich, dass die nachhaltige Nutzung der Nachwachsenden Rohstoffe ein Querschnittsthema darstellt, und entsprechend sollte die weitere Forschung integrativ und entlang der Produktionskette ausgerichtet sein.",
-     "tur": "oneri"
+     "cumle": "Además, en la nivelación de la asignatura de lenguaje, el quintil con más bajos resultado en el diagnóstico, logró disminuir la brecha con respecto al quintil con más alto, en un 10.39%.",
+     "tur": "olculmus_etki"
     }
    ]
   }
