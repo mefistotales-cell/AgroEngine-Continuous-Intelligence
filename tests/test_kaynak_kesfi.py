@@ -155,3 +155,18 @@ def test_baslik_ve_numara_yolu_tek_grup():
     g = kk.gruplar('<a href="/haber/kilis-zeytinyagi/793">1</a><a href="/haber/besni-uzumu/791">2</a>'
                    '<a href="/Haberler/2026/x">3</a>', "https://www.ika.org.tr/", {"www.ika.org.tr"})
     assert set(g) == {"/haber/", "/Haberler/2026/"} and len(g["/haber/"]) == 2
+
+
+def test_tarihsiz_ornekte_tarih_adaylari_cevresiyle_kaydedilir():
+    sayfalar = {"https://www.ornek.gov.tr/": '<a href="/Haber/12/a">1</a><a href="/Haber/13/b">2</a>',
+                "https://www.ornek.gov.tr/Haber/12/a": '<h1>Zeytin hasadı başladı başlığı</h1><div class="tarih">12.12.2026</div>'
+                                                      '<div class="yan">03.12.2026</div>',
+                "https://www.ornek.gov.tr/Haber/13/b": '<h1>Tek tarihli haber başlığı burada</h1><time datetime="2026-12-10">'}
+
+    def f(url, hosts, accept=None, truncate=False):
+        return sayfalar[url].encode(), url
+    r = kk.kesfet({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, f, lambda u: Robots(), "text/html", "Ajan")
+    o = {x["adres"].rsplit("/", 1)[-1]: x for x in r["ornekler"]}
+    assert o["a"]["tarih"] is None and [t["ifade"] for t in o["a"]["tarih_adaylari"]] == ["12.12.2026", "03.12.2026"]
+    assert 'class="tarih"' in o["a"]["tarih_adaylari"][0]["cevre"] and len(o["a"]["tarih_adaylari"][0]["cevre"]) <= 160
+    assert o["b"]["tarih"] == "2026-12-10" and "tarih_adaylari" not in o["b"]  # tarih bulunduysa teşhis yazılmaz

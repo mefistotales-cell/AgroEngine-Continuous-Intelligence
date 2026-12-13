@@ -83,6 +83,21 @@ def dis_alanlar(govde, son, hosts):
 
 
 DIS_SINIRI = 8
+ADAY_SINIRI = 5
+_TARIH_BENZERI = re.compile(r"(?<![\d.])\d{1,2}[./-]\d{1,2}[./-]20\d\d(?![\d.])|20\d\d-\d{2}-\d{2}|(?<!\d)\d{1,2}\s+[A-ZÇĞİÖŞÜa-zçğıöşü]{3,8}\s+20\d\d(?!\d)")
+
+
+def tarih_adaylari(govde):
+    """Tarihi bulunamayan örnek sayfada tarihe benzeyen ilk ifadeler, çevresindeki ham HTML ile (en çok 5 × 160 karakter).
+    Yalnız teşhis: hangi etiket ya da alanda yazıldığı görülür ve kurum sistemine özgü tarih okuyucu buna göre yazılır
+    (Bakanlık il müdürlükleri, TEPGE: /Haber/<numara>/<başlık>, 13 Ara 2026). Kayda ya da hazineye gitmez."""
+    out = []
+    for m in _TARIH_BENZERI.finditer(govde):
+        bas = max(0, m.start() - 100)
+        out.append({"ifade": m.group(0), "cevre": re.sub(r"\s+", " ", govde[bas:m.end() + 60])[:160]})
+        if len(out) >= ADAY_SINIRI:
+            break
+    return out
 
 
 def sirala(gr):
@@ -154,6 +169,8 @@ def kesfet(source, fetch, robots_for, accept, agent):
                 continue
             ornek.update(tarih=lo.adres_tarihi(u) or lo.sayfa_tarihi(g) or lo.gorunur_tarih(g), baslik=lo.baslik(g)[:120],
                          ic_baglanti=sum(len(x) for x in gruplar(g, u, hosts).values()))
+            if not ornek["tarih"]:
+                ornek["tarih_adaylari"] = tarih_adaylari(g)
     out["tarihli_ornek"] = sum(1 for o in out["ornekler"] if o.get("tarih"))
     return out
 
