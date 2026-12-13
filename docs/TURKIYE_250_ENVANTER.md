@@ -3,14 +3,14 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T073214Z.
 
-Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **41**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **193**. Kalan 12 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **70**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **172**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
 | Merkezi kamu kurumları | 25 | 25 | 11 | 4 | 10 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 2 | 0 | 33 |
-| Bilimsel dergiler | 30 | 22 | 0 | 0 | 22 |
+| Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
 | Ticaret borsaları | 35 | 35 | 5 | 0 | 30 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
 | Kalkınma ajansları | 15 | 15 | 5 | 0 | 10 |
@@ -18,7 +18,7 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **41**, kayıtl
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Meslek kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 238 | 41 | 4 | 193 |
+| **Toplam** | 250 | 246 | 70 | 4 | 172 |
 
 ## Merkezi kamu kurumları
 
@@ -125,28 +125,36 @@ Hedef **250**, talimatta adı geçen **238** kurum, kanalı olan **41**, kayıtl
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Turkish Journal of Agriculture and Forestry | eksik | - |
-| Turkish Journal of Veterinary and Animal Sciences | eksik | - |
-| Anadolu Tarım Bilimleri Dergisi | eksik | - |
-| Tarım Bilimleri Dergisi | eksik | - |
-| Çukurova Tarım ve Gıda Bilimleri Dergisi | eksik | - |
-| Ege Üniversitesi Ziraat Fakültesi Dergisi | eksik | - |
-| Harran Tarım ve Gıda Bilimleri Dergisi | eksik | - |
-| Mediterranean Agricultural Sciences | eksik | - |
-| Türkiye Tarımsal Araştırmalar Dergisi | eksik | - |
-| Bahçe | eksik | - |
-| Bitki Koruma Bülteni | eksik | - |
+| Turkish Journal of Agriculture and Forestry | kanalda | Turkish Journal of Agriculture and Forestry |
+| Turkish Journal of Veterinary and Animal Sciences | kanalda | Turkish Journal of Veterinary and Animal Sciences |
+| Anadolu Tarım Bilimleri Dergisi | kanalda | Anadolu Tarım Bilimleri Dergisi |
+| Tarım Bilimleri Dergisi | kanalda | Tarım Bilimleri Dergisi |
+| Çukurova Tarım ve Gıda Bilimleri Dergisi | kanalda | Çukurova Tarım ve Gıda Bilimleri Dergisi |
+| Ege Üniversitesi Ziraat Fakültesi Dergisi | kanalda | Ege Üniversitesi Ziraat Fakültesi Dergisi |
+| Harran Tarım ve Gıda Bilimleri Dergisi | kanalda | Harran Tarım ve Gıda Bilimleri Dergisi |
+| Mediterranean Agricultural Sciences | kanalda | Mediterranean Agricultural Sciences |
+| Türkiye Tarımsal Araştırmalar Dergisi | kanalda | Türkiye Tarımsal Araştırmalar Dergisi |
+| Bahçe | kanalda | Bahçe |
+| Bitki Koruma Bülteni | kanalda | Bitki Koruma Bülteni |
 | Toprak Su Dergisi | eksik | - |
-| Tarım Ekonomisi Dergisi | eksik | - |
-| Hayvansal Üretim | eksik | - |
-| Kafkas Üniversitesi Veteriner Fakültesi Dergisi | eksik | - |
-| Ankara Üniversitesi Veteriner Fakültesi Dergisi | eksik | - |
-| Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi | eksik | - |
-| Gıda | eksik | - |
-| Akademik Gıda | eksik | - |
-| Türk Tarım ve Doğa Bilimleri Dergisi | eksik | - |
-| Journal of Agricultural Faculty of Gaziosmanpasa University | eksik | - |
-| Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi | eksik | - |
+| Tarım Ekonomisi Dergisi | kanalda | Tarım Ekonomisi Dergisi |
+| Hayvansal Üretim | kanalda | Hayvansal Üretim |
+| Kafkas Üniversitesi Veteriner Fakültesi Dergisi | kanalda | Kafkas Üniversitesi Veteriner Fakültesi Dergisi |
+| Ankara Üniversitesi Veteriner Fakültesi Dergisi | kanalda | Ankara Üniversitesi Veteriner Fakültesi Dergisi |
+| Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi | kanalda | Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi |
+| Gıda | kanalda | Gıda |
+| Akademik Gıda | kanalda | Akademik Gıda |
+| Türk Tarım ve Doğa Bilimleri Dergisi | kanalda | Türk Tarım ve Doğa Bilimleri Dergisi |
+| Journal of Agricultural Faculty of Gaziosmanpasa University | kanalda | Journal of Agricultural Faculty of Gaziosmanpasa University |
+| Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi | kanalda | Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi |
+| Tekirdağ Ziraat Fakültesi Dergisi | kanalda | Tekirdağ Ziraat Fakültesi Dergisi |
+| Selcuk Journal of Agricultural and Food Sciences | kanalda | Selcuk Journal of Agricultural and Food Sciences |
+| Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi | kanalda | Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi |
+| Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi | kanalda | Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi |
+| Turkish Journal of Agriculture - Food Science and Technology | kanalda | Turkish Journal of Agriculture - Food Science and Technology |
+| Turkish Journal of Fisheries and Aquatic Sciences | kanalda | Turkish Journal of Fisheries and Aquatic Sciences |
+| Ege Journal of Fisheries and Aquatic Sciences | kanalda | Ege Journal of Fisheries and Aquatic Sciences |
+| Uludağ Arıcılık Dergisi | kanalda | Uludağ Arıcılık Dergisi |
 
 ## Ticaret borsaları
 

@@ -65,3 +65,36 @@ def test_openalex_turkiye_ve_turkce_kanallari():
     assert all("topics.field.id:11," in u and "from_publication_date:2026-12-06" in u for u in (tr, turkce))
     assert "countries" not in ak.istek("openalex", "2026-12-13")          # dünya kanalı değişmedi
     assert ak.satirlar("openalex_turkce", json.dumps(OA).encode())[0]["link"] == "https://doi.org/10.1/x"
+
+
+def test_openalex_dergi_issn_ile_ve_zorunlu():
+    u = ak.istek("openalex_dergi", GUN, {"issn": "1300-011X"})
+    assert "primary_location.source.issn:1300-011X" in u and "from_publication_date:2026-11-13" in u and "topics.field" not in u
+    for kotu in (None, {}, {"issn": "1300011X"}, {"issn": "1300-011X,language:tr"}):   # süzgece ek koşul sokulamaz
+        with pytest.raises(ValueError):
+            ak.istek("openalex_dergi", GUN, kotu)
+    assert ak.istek("openalex", GUN, {"issn": "1300-011X"}) == ak.istek("openalex", GUN)  # diğer kanallar kaydı kullanmaz
+
+
+def test_dergi_kayitlari_tekil_issn_ve_semada_zorunlu():
+    import json as _j
+    from pathlib import Path
+    jsonschema = pytest.importorskip("jsonschema")
+    kok = Path(__file__).resolve().parents[1]
+    reg = _j.loads((kok / "config/global_sources.json").read_text(encoding="utf-8"))
+    dergi = [s for s in reg if s.get("api") == "openalex_dergi"]
+    assert len(dergi) >= 29 and len({s["issn"] for s in dergi}) == len(dergi)
+    sema = _j.loads((kok / "config/schemas/global_sources.schema.json").read_text(encoding="utf-8"))
+    eksik = {k: v for k, v in dergi[0].items() if k != "issn"}
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate([eksik], sema)
+
+
+def test_haftalik_kaynak_yalniz_okuma_gununde_istek_gonderir(monkeypatch):
+    istek = []
+    monkeypatch.setattr(si, "read_api", lambda s, d, h: istek.append(d) or {"name": s["name"], "status": "ok", "items": []})
+    s = {"name": "Dergi", "homepage": "https://openalex.org/S1", "api": "openalex_dergi", "issn": "1300-011X", "okuma_gunu": "pazartesi"}
+    r = si.read_once(s, "2026-12-13")                                              # pazar
+    assert r["status"] == "ok" and r["items"] == [] and "pazartesi" in r["atlandi"] and istek == []
+    assert si.read_once(s, "2026-12-14")["status"] == "ok" and istek == ["2026-12-14"]   # pazartesi okunur
+    assert si.haftalik_atla({"name": "x"}, "2026-12-13") is None                   # alan yoksa her gün

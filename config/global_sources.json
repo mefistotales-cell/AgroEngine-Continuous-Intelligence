@@ -3194,5 +3194,557 @@
     "liste_deseni": "^/duyuru-arsivi/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Duyuru arşivi (Emtia Gündemi bülteni dahil); süzgeçsiz (borsa)."
+  },
+  {
+    "name": "Turkish Journal of Agriculture and Forestry",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S148591575",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-011X",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S148591575 (TURKISH JOURNAL OF AGRICULTURE AND FORESTRY), ISSN-L 1300-011X, 2026'da 52 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Turkish Journal of Veterinary and Animal Sciences",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S74425158",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-0128",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S74425158 (TURKISH JOURNAL OF VETERINARY AND ANIMAL SCIENCES), ISSN-L 1300-0128, 2026'da 27 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Anadolu Tarım Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210222065",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1308-8750",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210222065 (ANADOLU JOURNAL OF AGRICULTURAL SCIENCES), ISSN-L 1308-8750, 2026'da 56 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Tarım Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S969997697",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-7580",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S969997697 (Tarım Bilimleri Dergisi), ISSN-L 1300-7580, 2026'da 78 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Çukurova Tarım ve Gıda Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210193396",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-4700",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210193396 (Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi), ISSN-L 1300-4700, 2026'da 10 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306508930",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1018-8851",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4306508930 (Ege Üniversitesi Ziraat Fakültesi Dergisi), ISSN-L 1018-8851, 2026'da 30 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Harran Tarım ve Gıda Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210169737",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2148-5003",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210169737 (Harran Tarım ve Gıda Bilimleri Dergisi), ISSN-L 2148-5003, 2026'da 27 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Mediterranean Agricultural Sciences",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2765049807",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2528-9675",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2765049807 (Mediterranean Agricultural Sciences), ISSN-L 2528-9675, 2026'da 16 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Türkiye Tarımsal Araştırmalar Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210200027",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2148-2306",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210200027 (Türkiye Tarımsal Araştırmalar Dergisi), ISSN-L 2148-2306, 2026'da 20 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Bahçe",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210174837",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-8943",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210174837 (Bahçe), ISSN-L 1300-8943, 2026'da 23 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Bitki Koruma Bülteni",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306504471",
+    "topics": [
+      "crops",
+      "inputs",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0406-3597",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4306504471 (Bitki Koruma Bülteni), ISSN-L 0406-3597, 2026'da 32 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Tarım Ekonomisi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306531588",
+    "topics": [
+      "economics",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1303-0183",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4306531588 (Tarım Ekonomisi Dergisi), ISSN-L 1303-0183, 2026'da 29 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Hayvansal Üretim",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210187465",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1301-9597",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210187465 (Hayvansal Üretim), ISSN-L 1301-9597, 2026'da 8 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Kafkas Üniversitesi Veteriner Fakültesi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S1014464595",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-6045",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S1014464595 (Kafkas Universitesi Veteriner Fakultesi Dergisi), ISSN-L 1300-6045, 2026'da 78 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S152883613",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-0861",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S152883613 (Ankara Üniversitesi Veteriner Fakültesi Dergisi), ISSN-L 1300-0861, 2026'da 78 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210184880",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1308-7576",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210184880 (Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi), ISSN-L 1308-7576, 2026'da 74 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Gıda",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S3023402427",
+    "topics": [
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-3070",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S3023402427 (GIDA / THE JOURNAL OF FOOD), ISSN-L 1300-3070, 2026'da 80 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Akademik Gıda",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306501255",
+    "topics": [
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1304-7582",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4306501255 (Akademik Gıda), ISSN-L 1304-7582, 2026'da 13 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764896560",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2148-3647",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2764896560 (Türk Tarım ve Doğa Bilimleri Dergisi), ISSN-L 2148-3647, 2026'da 63 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Journal of Agricultural Faculty of Gaziosmanpasa University",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764717409",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-2910",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2764717409 (Journal of Agricultural Faculty of Gaziosmanpasa University), ISSN-L 1300-2910, 2026'da 19 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210209525",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2667-7733",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210209525 (Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi), ISSN-L 2667-7733, 2026'da 80 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2765024375",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1302-7050",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2765024375 (Tekirdağ Ziraat Fakültesi Dergisi), ISSN-L 1302-7050, 2026'da 154 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Selcuk Journal of Agricultural and Food Sciences",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210170488",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1309-0550",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210170488 (Selcuk Journal of Agricultural and Food Sciences), ISSN-L 1309-0550, 2026'da 64 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4220651179",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1301-3165",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4220651179 (Uludağ Üniversitesi Ziraat Fakültesi dergisi/Bursa uludağ üniversitesi ziraat fakültesi dergisi), ISSN-L 1301-3165, 2026'da 15 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210204552",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1309-1743",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210204552 (Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi), ISSN-L 1309-1743, 2026'da 180 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Turkish Journal of Agriculture - Food Science and Technology",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2739411730",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2148-127X",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2739411730 (Turkish Journal of Agriculture - Food Science and Technology), ISSN-L 2148-127X, 2026'da 400 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Turkish Journal of Fisheries and Aquatic Sciences",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S114992977",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1303-2712",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S114992977 (Turkish Journal of Fisheries and Aquatic Sciences), ISSN-L 1303-2712, 2026'da 28 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Ege Journal of Fisheries and Aquatic Sciences",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764614631",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-1590",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S2764614631 (Ege Journal of Fisheries and Aquatic Sciences), ISSN-L 1300-1590, 2026'da 52 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Uludağ Arıcılık Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210234999",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1303-0248",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): OpenAlex kaynak kaydı S4210234999 (Uludağ Arıcılık Dergisi), ISSN-L 1303-0248, 2026'da 30 makale. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
   }
 ]
