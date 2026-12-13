@@ -20,6 +20,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -432,12 +433,16 @@ def rapor(sonuc, en_cok=15):
     return "\n".join(sat) + "\n"
 
 
-def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, **kw):
-    """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir."""
+def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, saat=time.monotonic, **kw):
+    """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir. `butce_sn` verilirse süre
+    dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi)."""
     from app import arastirma_kuyrugu as aq
     t = terimler()
     sonuclar = []
+    bas = saat()
     for _ in range(en_cok):
+        if butce_sn is not None and saat() - bas >= butce_sn:
+            break
         g = aq.al(db, sahip, simdi)
         if not g:
             break
@@ -462,6 +467,7 @@ def main(argv=None):
     p.add_argument("--kuyruk", help="arastirma_kuyrugu SQLite: görevleri kuyruktan al")
     p.add_argument("--sahip", default="cozum-kesfi")
     p.add_argument("--en-cok", type=int, default=1)
+    p.add_argument("--butce-sn", type=float, help="kuyruk kipinde süre bütçesi: dolunca yeni görev alınmaz")
     p.add_argument("--diller", help="virgülle (ör. en,es,pt)")
     p.add_argument("--saglayicilar", help="virgülle (ör. openalex,europepmc)")
     p.add_argument("-n", type=int, default=8, help="kaynak × dil başına en çok sonuç")
@@ -471,7 +477,7 @@ def main(argv=None):
           "saglayicilar": a.saglayicilar.split(",") if a.saglayicilar else None, "n": a.n,
           "metin_ust": a.metin_ust}
     if a.kuyruk:
-        print(json.dumps(kuyruktan(a.kuyruk, a.sahip, a.en_cok, a.out, **kw), ensure_ascii=False, indent=1))
+        print(json.dumps(kuyruktan(a.kuyruk, a.sahip, a.en_cok, a.out, butce_sn=a.butce_sn, **kw), ensure_ascii=False, indent=1))
         return 0
     if not (a.sorun and a.konu):
         p.error("--sorun ve --konu gerekli (ya da --kuyruk)")

@@ -1,6 +1,7 @@
 """CLC Aşama 4 — sorundan çözüme çok dilli keşif (ağ yok; sahte istemci)."""
 import json
 import urllib.error
+from pathlib import Path
 from datetime import datetime, timezone
 
 import pytest
@@ -282,3 +283,23 @@ def test_hicbir_sey_bulunamazsa_retry_ve_veri_yok(tmp_path):
     assert out[0]["durum"] == "retry"
     with aq.baglan(db) as c:
         assert c.execute("SELECT sonuc FROM deneyim").fetchone()[0] == "veri_yok"
+
+
+def test_kuyruk_sure_butcesi_dolunca_yeni_gorev_almaz(tmp_path):
+    db = str(tmp_path / "k.sqlite")
+    t0 = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    es = [{"konu": "don", "urun": "citrus", "il": il, "neden": "x"} for il in ("Adana", "Mersin", "Antalya")]
+    aq.uret(db, aq.yurutucu_gorevleri({"soru": {"id": "s1"}, "sonuc": {"eksikler": {"eksikler": es}}}), t0)
+    saniye = iter([0, 0, 50, 120, 999])  # başlangıç, 1. görev öncesi, 2. görev öncesi, 3. görev öncesi (bütçe 100)
+    out = ck.kuyruktan(db, "k", 3, tmp_path / "o", istemci=Sahte({}).istemci(), simdi=t0, saglayicilar=["openalex"],
+                       diller=["en"], metin_ust=0, butce_sn=100, saat=lambda: next(saniye))
+    assert len(out) == 2
+    with aq.baglan(db) as c:
+        assert c.execute("SELECT count(*) FROM gorevler WHERE durum='pending'").fetchone()[0] == 1
+
+
+def test_sunucu_dongusu_eksikleri_kuyruga_alir_ve_acik_kaynakta_arastirir():
+    c = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    i, j = c.index("step derin_arastirma"), c.index("step kuyruk_kesfi")
+    assert i < j and "app.arastirma_kuyrugu uret" in c[i:j] and "--butce-sn" in c[j:c.index("\n", j)]
+    assert '--kuyruk "$STATE/arastirma-kuyrugu.sqlite3"' in c[j:c.index("\n", j)]
