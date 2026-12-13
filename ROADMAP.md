@@ -93,3 +93,32 @@ Birinci dilim bu depoda: dört arşiv, soru-kanıt katmanı, iki pilot. Ayrınt�
 | 8 | Kalan 18 pilot. Sığır ithalatı, Brezilya eti, Yeni Zelanda merası, Hollanda verimi, İrlanda, buzağı kaybı, küçük işletme, alternatif yem, sıcak stres, küçükbaş, kooperatif, robot, gübre, kanatlı FCR, bal, hastalık, destek, ölçülmüş model | sonraki |
 
 Diller: TR, EN, DE, FR, ES, PT, ZH, JA. Birinci dilimde FAOSTAT İngilizce alan adı ve Türkçe kayıt yan yana durur. Diğer diller sonraki dilimdedir. Her dilde de kaynak zorunludur.
+
+# Sunucu ilkesi: toplama sunucuda, yayın GitHub'da (13 Aralık 2026)
+
+Ayrıntı `docs/SUNUCU_ILKESI.md`.
+
+| Parça | Durum |
+|---|---|
+| Kaynak okuma | sunucuda; GitHub yalnız işler ve yayınlar (acil yedek: sunucu 24 saat sessizse) |
+| Açık veri (PSD, FAOSTAT, Eurostat), teknoloji taraması, kaynak keşfi, derin araştırma | sunucu döngüsüne eklendi; sunucuya dağıtım editör onayıyla |
+| GitHub'daki eş toplayıcıların kapatılması | 14 Aralık 2026 13.50 TSİ dondurması sonrası; yama hazır (`docs/dondurma-sonrasi/`) |
+| Patent kanalları | okuyucu hazır, kapalı; editör lisans onayı ve sunucu anahtarı bekliyor |
+| Erişilemeyen 35 kaynak | TMO açıldı; 33'ü sunucu onarım keşfinde, 2'si robots yasağı (`docs/KAYNAK_ONARIM.md`) |
+| Kalıcı öğrenme hafızası | yürütücü deneyimi okuyor ve yazıyor; sunucuda derin araştırmayla |
+| İklim ve toplu arşivler, PDF tabloları | GitHub'da; sunucuda bellek ölçümü sonrası karar |
+
+# V7: teknoloji, hayvancılık, patent ve üretim ekonomisi (13 Aralık 2026)
+
+Ölçüm ve kalan iş `docs/V7_DENETIM.md` (`python scripts/v7_denetim.py --arsiv archive/research.duckdb --md docs/V7_DENETIM.md`). Hedef kaynak sayısı değil, okunan ve hazineyi besleyen kaynaktır.
+
+| Parça | Durum |
+|---|---|
+| Dört alan envanteri (kayıtlı / okunan / besleyen ayrı) | var; okunan teknoloji 6/80, hayvancılık 10/60, patent 0/40, ekonomi 6/60 |
+| Talimat kaynaklarının eşlenmesi, mükerrersiz ekleme | var; 145 kaynağın hepsi bir listede, 42 yeni hedef |
+| Kanıt eşlemesi B0–B5 | var; mevcut B0–B6 ve doğrulama durumuna bağlı |
+| Teknoloji, patent, maliyet ve hayvancılık kayıt standartları | var (kod + test); gerçek kayıt girişi sonraki iş |
+| 23 ürün maliyet listesi | 13 ürün motorda; 10 ürünün anahtarı ve AGROVOC terimi tanımlı, kavramı sunucu doğrulaması getirir; il bazında kaynaklı kullanım miktarı bekliyor. Makine, hasat, nakliye, depolama `karlilik(degisken_ek)` ile kaynaklı girilir |
+| 20 pilot araştırma | 20/20 pilot soruya bağlı; her V7 sorusu yürütücüde baştan sona çalışır |
+| Derin araştırma haftalık programı | `app.derin_arastirma` sunucu döngüsünde (iş akışı dosyası değil); sunucuya dağıtım editör onayı ve süren döngü bitince |
+| Patent ve Ar-Ge okuyucuları | okuyucu `app.patent_kanallari` hazır ve kapalı; lisans doğrulaması ve anahtar bekliyor |

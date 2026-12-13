@@ -107,9 +107,26 @@ def test_routing_prefers_fresh_successful_server(tmp_path):
         tp.ortam_kaydet(db, "sunucu", [{"name": "TMO", "status": "ok"}, {"name": "FAO", "status": "failed", "error": "x"}], gun, ts)
         tp.ortam_kaydet(db, "github", [{"name": "TMO", "status": "failed"}, {"name": "FAO", "status": "ok"},
                                         {"name": "AA", "status": "sunucuda"}], gun, ts)
-        assert tp.yonlendirme(db) == {"TMO": "sunucu", "FAO": "github"}
+        assert tp.yonlendirme(db, ilke="karma") == {"TMO": "sunucu", "FAO": "github"}
         gec = datetime.now(timezone.utc).replace(year=datetime.now(timezone.utc).year + 1)
-        assert tp.yonlendirme(db, simdi=gec)["TMO"] == "github"  # sunucu başarısı bayat: GitHub okur
+        assert tp.yonlendirme(db, simdi=gec, ilke="karma")["TMO"] == "github"  # sunucu başarısı bayat: GitHub okur
+        # Sunucu ilkesi (varsayılan): sunucunun denediği her kaynak sunucuda, başarısız ve bayat olanlar da
+        assert tp.TOPLAMA_ILKESI == "sunucu"
+        assert tp.yonlendirme(db) == {"TMO": "sunucu", "FAO": "sunucu"}
+        assert tp.yonlendirme(db, simdi=gec) == {"TMO": "sunucu", "FAO": "sunucu"}
+
+
+def test_server_policy_github_reads_no_source(monkeypatch):
+    from app import source_intake as si
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    simdi = datetime(2026, 12, 13, 12, tzinfo=timezone.utc)
+    durum = json.dumps({"kaynak_yonlendirme": {"uretildi": "20261213T020000Z", "ilke": "sunucu",
+                                               "kaynaklar": {"TMO": "sunucu", "FAO": "github"}},
+                        "sunucu_adaylari": {"adaylar": [{"publisher": "Yeni Kaynak", "url": "https://x.org/1"}]}})
+    yon, ad = si.sunucu_durumu(getir=lambda u: durum.encode(), simdi=simdi)
+    assert yon["FAO"] == "sunucu" and yon.get("Kayıtsız", yon["*"]) == "sunucu"
+    assert list(ad) == ["Yeni Kaynak"]
+    assert si.sunucu_durumu(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == ({}, {})  # sunucu kesik: acil yedek
 
 
 def test_github_skips_server_routed_sources_only_with_fresh_status(monkeypatch):
@@ -178,6 +195,7 @@ def test_server_candidates_reach_github_processing_with_window(tmp_path, monkeyp
     yon = {"Tarım ve Orman Bakanlığı": "sunucu", "FAO": "github"}
     paket = tp.zarf("haber", "x", [HABER, {**HABER, "publisher": "FAO", "url": "https://fao.org/1"}], "2026-12-13", "", "")
     durum = tmp_path / "server-status.json"
+    monkeypatch.setattr(tp, "TOPLAMA_ILKESI", "karma")
     a = ss.sunucu_adaylari([paket], yon, durum, now)
     assert [c["publisher"] for c in a["adaylar"]] == ["Tarım ve Orman Bakanlığı"]
     durum.write_text(json.dumps({"sunucu_adaylari": a}))

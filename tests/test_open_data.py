@@ -431,3 +431,21 @@ def test_piyasa_hic_okunamazsa_damga_yazilmaz(tmp_path):
     son = tmp_path / "piyasa-son.json"
     r = od.piyasa(None, tmp_path / "o", son, now=datetime(2026, 12, 11, 8, tzinfo=timezone.utc), opener=opener)
     assert r["ab_piyasa"]["durum"] == "erişilemedi" and not son.exists()
+
+
+def test_kuresel_acik_veri_sunucuda_araligina_gore_okunur(tmp_path, monkeypatch):
+    """Sunucu ilkesi: USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık; damga yalnız başarıda, kaynak başına."""
+    cagri = []
+
+    def collect(k, archive, out, opener=None, now=None):
+        cagri.append(k)
+        return {"source": k, "status": "failed" if k == "eurostat" else "ok", "records": [1], "note": ""}
+    monkeypatch.setattr(od, "collect", collect)
+    monkeypatch.setattr(od, "persist", lambda rep, archive: {"new": 1, "total": 1})
+    t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
+    r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0)
+    assert cagri == ["psd", "fao", "eurostat"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
+    assert not (tmp_path / "acik-veri-eurostat-son.json").exists()  # başarısız: sonraki döngü yeniden dener
+    cagri.clear()
+    r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0 + timedelta(hours=25))
+    assert cagri == ["psd", "eurostat"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir

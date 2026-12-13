@@ -8,7 +8,7 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 
 | Hedef | Listede | Okunuyor | Kayıtlı, okunamıyor | Yalnız yapılandırmada | Eksik | Hazineyi besliyor |
 |---|---|---|---|---|---|---|
-| 1000 | 1075 | 641 | 136 | 49 | 249 | 125 |
+| 1000 | 1113 | 641 | 136 | 49 | 287 | 127 |
 
 - **Okunuyor:** kayıtta, etkin ve sunucunun son turunda `ok`; ya da kayıtta olmasa da açık veri kanalı (`open_data_records`) bu adla kayıt üretiyor.
 - **Kayıtlı, okunamıyor:** kayıtta ama kapalı ya da son turda `ok` değil.
@@ -21,17 +21,17 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 | Kategori | Hedef | Listede | Okunuyor | Okunamıyor | Yalnız yapılandırma | Eksik | Besliyor |
 |---|---|---|---|---|---|---|---|
 | Uluslararası kurumlar | 40 | 60 | 8 | 19 | 7 | 26 | 2 |
-| Ulusal tarım kurumları | 100 | 56 | 24 | 13 | 5 | 14 | 12 |
+| Ulusal tarım kurumları | 100 | 55 | 24 | 12 | 5 | 14 | 11 |
 | Üniversiteler | 150 | 234 | 232 | 0 | 0 | 2 | 3 |
 | Araştırma enstitüleri | 100 | 177 | 130 | 10 | 5 | 32 | 30 |
 | Bilimsel dergiler ve yayın platformları | 150 | 172 | 150 | 3 | 8 | 11 | 3 |
-| Ekonomi ve piyasa kaynakları | 60 | 49 | 6 | 5 | 1 | 37 | 4 |
+| Ekonomi ve piyasa kaynakları | 60 | 57 | 6 | 6 | 1 | 44 | 6 |
 | İklim, toprak ve su | 60 | 97 | 6 | 20 | 7 | 64 | 5 |
-| Hayvancılık ve yem | 60 | 42 | 9 | 1 | 3 | 29 | 4 |
-| Tarım teknolojileri | 80 | 28 | 4 | 9 | 1 | 14 | 1 |
+| Hayvancılık ve yem | 60 | 55 | 10 | 1 | 3 | 41 | 5 |
+| Tarım teknolojileri | 80 | 49 | 6 | 9 | 1 | 33 | 4 |
 | Patent ve Ar-Ge | 40 | 24 | 0 | 9 | 5 | 10 | 0 |
-| Üretici kuruluşları | 60 | 43 | 10 | 23 | 2 | 8 | 1 |
-| Haber ve sektörel yayınlar | 100 | 93 | 62 | 24 | 5 | 2 | 60 |
+| Üretici kuruluşları | 60 | 42 | 9 | 23 | 2 | 8 | 0 |
+| Haber ve sektörel yayınlar | 100 | 91 | 60 | 24 | 5 | 2 | 58 |
 
 ## Kaynak türüne göre (kurum, veri seti ve kanal ayrı sayılır)
 
@@ -39,13 +39,13 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 |---|---|---|---|---|
 | dergi | 150 | 0 | 0 | 0 |
 | firma | 0 | 0 | 0 | 4 |
-| haber | 9 | 17 | 5 | 2 |
-| kanal | 1 | 1 | 2 | 6 |
-| kurum | 356 | 54 | 23 | 90 |
-| mevcut_kayit | 107 | 34 | 0 | 0 |
-| platform | 0 | 4 | 8 | 13 |
+| haber | 10 | 17 | 5 | 3 |
+| kanal | 1 | 1 | 2 | 7 |
+| kurum | 358 | 54 | 23 | 114 |
+| mevcut_kayit | 104 | 33 | 0 | 0 |
+| platform | 0 | 4 | 8 | 18 |
 | savunuculuk | 17 | 19 | 3 | 13 |
-| veri_seti | 1 | 7 | 8 | 121 |
+| veri_seti | 1 | 8 | 8 | 128 |
 
 ## Yapılandırma dosyaları
 
@@ -237,7 +237,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Çin Tarım Bakanlığı | mevcut_kayit | english.moa.gov.cn | kayıtlı, okunamıyor | Çin Tarım Bakanlığı |
 | Çin İstatistik Bürosu | mevcut_kayit | stats.gov.cn | kayıtlı, okunamıyor | Çin İstatistik Bürosu |
 | MAFF Japan | mevcut_kayit | maff.go.jp | okunuyor | MAFF Japan (besliyor: 30 bilgi, 0 açık veri) |
-| ABARES | mevcut_kayit | agriculture.gov.au | kayıtlı, okunamıyor | ABARES (besliyor: 10 bilgi, 0 açık veri) |
 | FAOSTAT | mevcut_kayit | fao.org | okunuyor | FAOSTAT (besliyor: 982 bilgi, 0 açık veri) |
 | AMIS | mevcut_kayit | amis-outlook.org | kayıtlı, okunamıyor | AMIS |
 | World Bank | mevcut_kayit | worldbank.org | okunuyor | World Bank (besliyor: 21 bilgi, 0 açık veri) |
@@ -899,6 +898,14 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | IAOM | savunuculuk | iaom.org | okunuyor | IAOM |
 | GEAPS | savunuculuk | geaps.com | okunuyor | GEAPS |
 | Avrupa Komisyonu Tarım-Gıda Veri Portalı | veri_seti | agridata.ec.europa.eu | kayıtlı, okunamıyor | EU Agri-food Data |
+| Iowa State Ag Decision Maker | veri_seti | extension.iastate.edu/agdm | eksik |  (besliyor: 17 bilgi, 0 açık veri) |
+| University of Nebraska Crop Budgets | veri_seti | doğrulanmadı | eksik |  |
+| North Dakota State Crop Budgets | veri_seti | doğrulanmadı | eksik |  |
+| University of Illinois Farmdoc | kurum | farmdoc.illinois.edu | eksik |  |
+| Teagasc National Farm Survey | veri_seti | doğrulanmadı | eksik |  |
+| DairyNZ Economic Survey | veri_seti | doğrulanmadı | eksik |  |
+| ABARES Farm Surveys | veri_seti | agriculture.gov.au/abares | kayıtlı, okunamıyor | ABARES (besliyor: 10 bilgi, 0 açık veri) |
+| CONAB üretim maliyetleri | veri_seti | conab.gov.br | eksik |  |
 
 ## İklim, toprak ve su
 
@@ -1048,6 +1055,19 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | IPIFF | savunuculuk | ipiff.org | okunuyor | IPIFF |
 | International Society for Mushroom Science | kurum | isms.biz | eksik |  |
 | AHDB | kurum | ahdb.org.uk | okunuyor | AHDB (besliyor: 33 bilgi, 0 açık veri) |
+| World Poultry Science Association | kurum | wpsa.com | okunuyor | WPSA (besliyor: 5 bilgi, 0 açık veri) |
+| University of Wisconsin Dairy Research | kurum | doğrulanmadı | eksik |  |
+| Cornell PRO-DAIRY | kurum | doğrulanmadı | eksik |  |
+| Penn State Dairy Extension | kurum | extension.psu.edu/animals-and-livestock/dairy | eksik |  |
+| University of Minnesota Dairy Extension | kurum | doğrulanmadı | eksik |  |
+| University of Florida Animal Sciences | kurum | animal.ifas.ufl.edu | eksik |  |
+| UC Davis Animal Science | kurum | animalscience.ucdavis.edu | eksik |  |
+| Kansas State Animal Sciences | kurum | asi.k-state.edu | eksik |  |
+| Texas A&M Animal Science | kurum | animalscience.tamu.edu | eksik |  |
+| Wageningen Livestock Research | kurum | doğrulanmadı | eksik |  |
+| INRAE Animal Nutrition | kurum | doğrulanmadı | eksik |  |
+| Friedrich-Loeffler-Institut | kurum | fli.de | eksik |  |
+| FAO yem araştırmaları | kurum | doğrulanmadı | eksik |  |
 
 ## Tarım teknolojileri
 
@@ -1081,6 +1101,27 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | DroneLife | haber | dronelife.com | kayıtlı, okunamıyor | DroneLife |
 | Commercial UAV News | haber | commercialuavnews.com | kayıtlı, okunamıyor | Commercial UAV News |
 | Hortidaily | haber | hortidaily.com | okunuyor | HortiDaily (besliyor: 176 bilgi, 0 açık veri) |
+| Fraunhofer | kurum | fraunhofer.de | eksik |  (besliyor: 2 bilgi, 0 açık veri) |
+| MIT Open Agriculture arşivi | kurum | doğrulanmadı | eksik |  |
+| Lincoln Agri-Robotics | kurum | doğrulanmadı | eksik |  |
+| UC Davis Smart Farm | kurum | doğrulanmadı | eksik |  |
+| Cornell Digital Agriculture | kurum | cida.cornell.edu | eksik |  |
+| University of Sydney Australian Centre for Robotics | kurum | doğrulanmadı | eksik |  |
+| Carnegie Mellon Robotics Institute | kurum | ri.cmu.edu | eksik |  |
+| University of Illinois Center for Digital Agriculture | kurum | digitalag.illinois.edu | eksik |  |
+| University of Nebraska Agricultural Technology | kurum | doğrulanmadı | eksik |  |
+| Purdue Agricultural and Biological Engineering | kurum | engineering.purdue.edu/abe | eksik |  |
+| OpenDroneMap | platform | opendronemap.org | eksik |  |
+| OpenET | veri_seti | openetdata.org | eksik |  |
+| QGIS | platform | qgis.org | eksik |  |
+| FIWARE | platform | fiware.org | eksik |  |
+| FarmBot | platform | farm.bot | eksik |  |
+| Open Food Network | platform | openfoodnetwork.org | eksik |  |
+| GitHub açık kaynak tarım projeleri | kanal | doğrulanmadı | eksik |  |
+| Precision Farming Dealer | haber | precisionfarmingdealer.com | eksik |  |
+| AgriFoodTech araştırma ağları | kurum | doğrulanmadı | eksik |  |
+| Farm Progress teknoloji yayınları | haber | farmprogress.com | okunuyor | Farm Progress (besliyor: 154 bilgi, 0 açık veri) |
+| DLG Innovation Awards | kurum | dlg.org | okunuyor | DLG (besliyor: 10 bilgi, 0 açık veri) |
 
 ## Patent ve Ar-Ge
 
@@ -1152,7 +1193,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | National Farmers Union (ABD) | savunuculuk | nfu.org | kayıtlı, okunamıyor | National Farmers Union (ABD) |
 | European Dairy Association | savunuculuk | eda.euromilk.org | kayıtlı, okunamıyor | European Dairy Association |
 | U.S. Cattlemen's Association | savunuculuk | uscattlemen.org | kayıtlı, okunamıyor | U.S. Cattlemen's Association |
-| DLG | mevcut_kayit | dlg.org | okunuyor | DLG (besliyor: 10 bilgi, 0 açık veri) |
 | Agbiz South Africa | mevcut_kayit | agbiz.co.za | kayıtlı, okunamıyor | Agbiz South Africa |
 | DairyNZ | mevcut_kayit | dairynz.co.nz | kayıtlı, okunamıyor | DairyNZ |
 | Dairy Australia | mevcut_kayit | dairyaustralia.com.au | kayıtlı, okunamıyor | Dairy Australia |
@@ -1189,7 +1229,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Agri-TechE | haber | agri-tech-e.co.uk | yalnız yapılandırmada | `source_candidates` |
 | Successful Farming | mevcut_kayit | agriculture.com | kayıtlı, okunamıyor | Successful Farming |
 | AgWeb | mevcut_kayit | agweb.com | kayıtlı, okunamıyor | AgWeb (besliyor: 3 bilgi, 0 açık veri) |
-| Farm Progress | mevcut_kayit | farmprogress.com | okunuyor | Farm Progress (besliyor: 154 bilgi, 0 açık veri) |
 | Agri-Pulse | mevcut_kayit | agri-pulse.com | okunuyor | Agri-Pulse (besliyor: 35 bilgi, 0 açık veri) |
 | Feedstuffs | mevcut_kayit | feedstuffs.com | okunuyor | Feedstuffs (besliyor: 77 bilgi, 0 açık veri) |
 | WATT Poultry | mevcut_kayit | wattagnet.com | okunuyor | WATT Poultry (besliyor: 10 bilgi, 0 açık veri) |
@@ -1228,7 +1267,6 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Fruitnet | mevcut_kayit | fruitnet.com | kayıtlı, okunamıyor | Fruitnet (besliyor: 10 bilgi, 0 açık veri) |
 | Hortgro | mevcut_kayit | hortgro.co.za | okunuyor | Hortgro (besliyor: 11 bilgi, 0 açık veri) |
 | Feedipedia | mevcut_kayit | feedipedia.org | okunuyor | Feedipedia (besliyor: 1 bilgi, 0 açık veri) |
-| WPSA | mevcut_kayit | wpsa.com | okunuyor | WPSA (besliyor: 5 bilgi, 0 açık veri) |
 | Dairy Herd | mevcut_kayit | dairyherd.com | okunuyor | Dairy Herd (besliyor: 6 bilgi, 0 açık veri) |
 | Beef Magazine | mevcut_kayit | beefmagazine.com | okunuyor | Beef Magazine (besliyor: 77 bilgi, 0 açık veri) |
 | Drovers | mevcut_kayit | drovers.com | okunuyor | Drovers (besliyor: 12 bilgi, 0 açık veri) |

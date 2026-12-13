@@ -2,6 +2,8 @@
 # AgroEngine sunucu döngüsü (systemd zamanlayıcısıyla). Kaynak okuma → hafıza → karşılaştırma → eksikler → bilim →
 # öneri → bilgi birikimi → çalışma kaydı. Yayın yok, GitHub'a ve siteye yazma yok, yapay zekâ anahtarı yok (model
 # gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+# Sunucu ilkesi (editör kararı, 13 Aralık 2026): kaynaklar ve toplayıcı motorlar sunucuda çalışır; GitHub yalnız
+# sunucu paketini hazineye işler ve yayın/inceleme için kullanılır (docs/SUNUCU_ILKESI.md).
 # Tek bilgi hazinesi `data` dalıdır: döngü başında hazine oradan tazelenir (erişilemezse yerel kopya); döngü sonunda
 # sunucuya özgü sonuçlar bir pakete yazılır, GitHub (server-sync.yml) paketi okuyup hazineye birleştirir.
 set -uo pipefail
@@ -24,6 +26,19 @@ step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
   local name=$1; shift
   if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
+}
+# periyot <ad> <saat> <komut...>: adım en çok <saat> saatte bir çalışır; damga yalnız başarıda yazılır (hata olursa
+# sonraki döngü yeniden dener). Sunucu ilkesi (13 Aralık 2026): GitHub'daki toplayıcılar sunucuya taşınır.
+periyot() {
+  local name=$1 saat=$2; shift 2
+  local damga="$STATE/stamps/$name" once=${#failed[@]}
+  mkdir -p "$STATE/stamps"
+  if [ -f "$damga" ] && [ $(( $(date -u +%s) - $(stat -c %Y "$damga") )) -lt $(( saat * 3600 - 1800 )) ]; then
+    echo "skip $name (son başarılı çalışma $saat saatten yeni)" >>"$RUN/steps.txt"; return 0
+  fi
+  step "$name" "$@"
+  [ ${#failed[@]} -eq "$once" ] && touch "$damga"
+  return 0
 }
 
 # Hazine `data` dalından tazelenir; indirilemez ya da geçersizse yerel kopya kullanılır (adım "FAIL" olarak kaydedilir).
@@ -95,6 +110,12 @@ step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-so
 # Küresel 1000 sunucu keşfi (salt okur, en çok 24 saatte bir): bulut makinesinden açılmayan küresel hedef kaynaklar
 # (config/kuresel_kesif.json) sunucudan okunabiliyor mu; okuma özeti ve liste adayları sunucu paketiyle gelir.
 step kuresel_kesif "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kuresel_kesif.json --dosya kuresel-kesif.json --okuma --son "$STATE/kuresel-kesif-son.json"
+# Onarım keşfi (günde bir, salt okur): sunucuda son 3 gün hiç okunamamış kayıt kaynakları (gerçek robots yasağı hariç,
+# en çok 40) için liste adayları ve üretim okuyucusu yeniden ölçülür; düzeltme kayda insan incelemesiyle PR'da girer.
+step onarim_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --basarisiz "$OUT/research.duckdb" --dosya onarim-kesfi.json --okuma --son "$STATE/onarim-kesfi-son.json"
+# Resmî alternatif kanallar (günde bir, salt okur): taşınan alan adı, haber ajansı alt alanı, www ya da dil sürümü
+# (config/kaynak_onarim_adaylari.json). 403/402 ve robots yasağı için başka uç denenmez.
+step onarim_adaylari "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kaynak_onarim_adaylari.json --dosya onarim-adaylari.json --okuma --son "$STATE/onarim-adaylari-son.json"
 # Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
 step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
@@ -108,6 +129,24 @@ step piyasa "$PY" -m app.open_data piyasa --archive "$OUT/research.duckdb" --out
 # Haftalık hedef tazeleme (salt okur, en çok 7 günde bir): TZOB ziraat odaları listesi ve TOBB borsa web adresleri
 # depodaki hedef listeleriyle karşılaştırılır; liste dosyalarına yazılmaz, rapor sunucu paketiyle gelir.
 step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazeleme-son.json"
+# V7 derin araştırma programı (salt okur, TSİ gününe göre günde en çok bir kez): config/v7_gelistirme.json
+# derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
+# Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
+step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3"
+# Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
+# aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
+step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
+# Tarım teknolojisi taraması (agtech-research.yml'nin sunucu karşılığı; günde bir): son 30 günün yayınları, editör
+# inceleme dosyaları $OUT/agtech altında. Yayın yok.
+periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
+# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
+periyot kaynak_arama 168 "$PY" -m app.source_discovery "$OUT/kaynak-arama"
+# V7 sunucu doğrulaması (haftada bir, salt okur): eksik ürünlerin AGROVOC kavramı ve talimat dergilerinin OpenAlex kaydı;
+# rapor sunucu paketiyle gelir, yapılandırmaya ekleme editör PR'ıyla.
+step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-son.json"
+# Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
+# yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
+step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

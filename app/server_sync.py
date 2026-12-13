@@ -233,6 +233,11 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["kaynak_kesfi"] = son_kesif(state, beats)
     bundle["hedef_tazeleme"] = son_kesif(state, beats, "hedef-tazeleme.json")
     bundle["kuresel_kesif"] = son_kesif(state, beats, "kuresel-kesif.json")
+    bundle["onarim_kesfi"] = son_kesif(state, beats, "onarim-kesfi.json")
+    bundle["onarim_adaylari"] = son_kesif(state, beats, "onarim-adaylari.json")
+    bundle["derin_arastirma"] = son_kesif(state, beats, "derin-arastirma.json")
+    bundle["v7_dogrulama"] = son_kesif(state, beats, "v7-dogrulama.json")
+    bundle["patent_kanallari"] = son_kesif(state, beats, "patent-kanallari.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -382,7 +387,7 @@ def ingest(bundle, archive, status_path=None):
     with closing(duckdb.connect(str(archive))) as db:
         yon = tp.yonlendirme(db)
     # GitHub'daki kaynak okuması bu dosyayı (data dalı) okur; `sunucu` olan kaynağı yeniden sorgulamaz.
-    status["kaynak_yonlendirme"] = {"uretildi": status["synced_at"], "kaynaklar": yon,
+    status["kaynak_yonlendirme"] = {"uretildi": status["synced_at"], "kaynaklar": yon, "ilke": tp.TOPLAMA_ILKESI,
                                     "sunucuda": sum(1 for v in yon.values() if v == "sunucu")}
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
@@ -390,6 +395,11 @@ def ingest(bundle, archive, status_path=None):
     status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
     status["hedef_tazeleme"] = bundle.get("hedef_tazeleme") or (onceki_durum(status_path).get("hedef_tazeleme"))
     status["kuresel_kesif"] = bundle.get("kuresel_kesif") or (onceki_durum(status_path).get("kuresel_kesif"))
+    status["onarim_kesfi"] = bundle.get("onarim_kesfi") or (onceki_durum(status_path).get("onarim_kesfi"))
+    status["onarim_adaylari"] = bundle.get("onarim_adaylari") or (onceki_durum(status_path).get("onarim_adaylari"))
+    status["derin_arastirma"] = bundle.get("derin_arastirma") or (onceki_durum(status_path).get("derin_arastirma"))
+    status["v7_dogrulama"] = bundle.get("v7_dogrulama") or (onceki_durum(status_path).get("v7_dogrulama"))
+    status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")
@@ -458,17 +468,22 @@ def sunucu_adaylari(paketler, yon, status_path, now):
     """GitHub'ın işleme zinciri (eşleştirme, eksik, bilim, inceleme kuyruğu) için sunucuya yönlendirilen kaynakların
     son haber adayları. Bu pakette yeni haber yoksa önceki durum dosyasındakiler ömrü (48 saat) dolana dek korunur."""
     sunucuda = {k for k, v in yon.items() if v == "sunucu"}
+    from app import toplama_paketi as tp
+    if tp.TOPLAMA_ILKESI == "sunucu":
+        # Sunucu ilkesi: sunucunun okuduğu her haber adayı GitHub'ın işleme ve yayın zincirine gelir.
+        sunucuda = None
     yeni = []
     for z in paketler:
         if isinstance(z, dict) and z.get("tur") == "haber" and isinstance(z.get("kayitlar"), list):
-            yeni += [c for c in z["kayitlar"] if isinstance(c, dict) and c.get("publisher") in sunucuda]
+            yeni += [c for c in z["kayitlar"] if isinstance(c, dict) and (sunucuda is None or c.get("publisher") in sunucuda)]
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     if not yeni and status_path and Path(status_path).exists():
         try:
             onceki = json.loads(Path(status_path).read_text()).get("sunucu_adaylari") or {}
             t = datetime.strptime(onceki["uretildi"], "%Y%m%dT%H%M%SZ")
             if (now - t).total_seconds() <= ADAY_OMRU_SAAT * 3600:
-                return {"uretildi": onceki["uretildi"], "adaylar": [c for c in onceki.get("adaylar", []) if c.get("publisher") in sunucuda]}
+                return {"uretildi": onceki["uretildi"],
+                        "adaylar": [c for c in onceki.get("adaylar", []) if sunucuda is None or c.get("publisher") in sunucuda]}
         except (ValueError, KeyError, TypeError):
             pass
     tekil = list({c["url"]: c for c in yeni if isinstance(c.get("url"), str)}.values())[:ADAY_SINIRI]

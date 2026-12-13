@@ -1,0 +1,1043 @@
+{
+ "aciklama": "AgroEngine V7 (teknoloji, hayvancılık, patent ve üretim ekonomisi) talimatının mevcut motorlara eşlemesi. Yeni motor ya da çakışan sınıflandırma değildir: her madde mevcut modül, yapılandırma ya da fonksiyona bağlanır; karşılığı olmayan madde 'eksik' olarak scripts/v7_denetim.py raporunda (docs/V7_DENETIM.md) görünür. Kaynak adları config/kuresel_1000.json, config/global_sources.json ya da config/turkiye_250.json içindeki adlardır; liste dışı kaynak eklenmez.",
+ "publish_enabled": false,
+ "alanlar": [
+  {
+   "id": "tarim_teknolojisi",
+   "ad": "Tarım teknolojileri",
+   "son_bildirilen": 5,
+   "hedef": 80
+  },
+  {
+   "id": "hayvancilik_yem",
+   "ad": "Hayvancılık ve yem",
+   "son_bildirilen": 8,
+   "hedef": 60
+  },
+  {
+   "id": "patent_arge",
+   "ad": "Patent ve Ar-Ge",
+   "son_bildirilen": 2,
+   "hedef": 40
+  },
+  {
+   "id": "ekonomi_piyasa",
+   "ad": "Ekonomi ve piyasa",
+   "son_bildirilen": 8,
+   "hedef": 60
+  }
+ ],
+ "talimat_kaynaklari": {
+  "tarim_teknolojisi": [
+   "ASABE",
+   "IEEE Xplore",
+   "IEEE RAS",
+   "EurAgEng",
+   "Wageningen University & Research",
+   "Fraunhofer",
+   "Agroscope",
+   "NARO",
+   "CSIRO",
+   "USDA ARS",
+   "MIT Open Agriculture arşivi",
+   "Lincoln Agri-Robotics",
+   "Harper Adams University",
+   "UC Davis Smart Farm",
+   "Cornell Digital Agriculture",
+   "University of Sydney Australian Centre for Robotics",
+   "Carnegie Mellon Robotics Institute",
+   "University of Illinois Center for Digital Agriculture",
+   "University of Nebraska Agricultural Technology",
+   "Purdue Agricultural and Biological Engineering",
+   "AgStack",
+   "farmOS",
+   "OpenTEAM",
+   "AgOpenGPS",
+   "ROS Agriculture",
+   "OpenDroneMap",
+   "OpenET",
+   "QGIS",
+   "OGC",
+   "FIWARE",
+   "OpenAg Data Alliance",
+   "FarmBot",
+   "Open Food Network",
+   "GitHub açık kaynak tarım projeleri",
+   "Future Farming",
+   "Precision Farming Dealer",
+   "AgFunderNews",
+   "FIRA",
+   "Agritechnica",
+   "World Agri-Tech Innovation Summit",
+   "CEMA",
+   "AEF",
+   "AgGateway",
+   "EIT Food",
+   "Agri-TechE",
+   "AgriFoodTech araştırma ağları",
+   "Farm Progress teknoloji yayınları",
+   "DLG Innovation Awards"
+  ],
+  "hayvancilik_yem": [
+   "WOAH",
+   "FAO DAD-IS",
+   "FAO EMPRES-i+",
+   "ILRI",
+   "ICAR",
+   "Interbull",
+   "International Dairy Federation",
+   "International Meat Secretariat",
+   "International Poultry Council",
+   "International Egg Commission",
+   "EAAP",
+   "ADSA",
+   "ASAS",
+   "World Poultry Science Association",
+   "EFSA Animal Health and Welfare",
+   "University of Wisconsin Dairy Research",
+   "Cornell PRO-DAIRY",
+   "Penn State Dairy Extension",
+   "University of Minnesota Dairy Extension",
+   "University of Florida Animal Sciences",
+   "UC Davis Animal Science",
+   "Kansas State Animal Sciences",
+   "Texas A&M Animal Science",
+   "University of Guelph",
+   "University of Alberta",
+   "Wageningen Livestock Research",
+   "Teagasc - The Irish Agriculture and Food Development Authority",
+   "DairyNZ",
+   "Dairy Australia",
+   "Meat & Livestock Australia",
+   "National Dairy Research Institute",
+   "INRAE Animal Nutrition",
+   "Friedrich-Loeffler-Institut",
+   "National Mastitis Council",
+   "Dairy Cattle Reproduction Council",
+   "Feedipedia",
+   "Feedtables (INRAE-CIRAD-AFZ)",
+   "NASEM hayvan besleme",
+   "FEDNA",
+   "CVB Feed Tables",
+   "NorFor",
+   "CNCPS",
+   "USDA FoodData Central",
+   "FAO yem araştırmaları",
+   "IFIF",
+   "FEFAC",
+   "AFIA",
+   "Feed Strategy",
+   "FeedNavigator",
+   "All About Feed",
+   "MycoKey"
+  ],
+  "patent_arge": [
+   "WIPO PATENTSCOPE",
+   "Espacenet",
+   "EPO Open Patent Services",
+   "USPTO Open Data Portal",
+   "Google Patents",
+   "The Lens",
+   "TÜRKPATENT",
+   "CORDIS",
+   "Horizon Europe proje sonuçları",
+   "EU CAP Network",
+   "EIP-AGRI",
+   "NSF Award Search",
+   "USDA NIFA proje arşivleri",
+   "UKRI Gateway to Research",
+   "Eureka Network",
+   "CGIAR proje veri tabanları",
+   "TÜBİTAK",
+   "TAGEM",
+   "Joint Research Centre",
+   "Enterprise Europe Network"
+  ],
+  "ekonomi_piyasa": [
+   "USDA Commodity Costs and Returns",
+   "USDA ARMS",
+   "USDA Agricultural Baseline",
+   "agri benchmark",
+   "IFCN Dairy Research Network",
+   "EU FADN/FSDN",
+   "UC Davis Cost Studies",
+   "FINBIN",
+   "Center for Farm Financial Management",
+   "Purdue Center for Commercial Agriculture",
+   "Kansas State AgManager",
+   "Iowa State Ag Decision Maker",
+   "University of Nebraska Crop Budgets",
+   "North Dakota State Crop Budgets",
+   "University of Illinois Farmdoc",
+   "Teagasc National Farm Survey",
+   "AHDB",
+   "DairyNZ Economic Survey",
+   "ABARES Farm Surveys",
+   "Farm Credit Canada",
+   "OECD-FAO Agricultural Outlook",
+   "World Bank Commodity Markets",
+   "IMF Primary Commodity Prices",
+   "CEPEA",
+   "CONAB üretim maliyetleri",
+   "Agriculture and Agri-Food Canada"
+  ]
+ },
+ "talimat_dergileri": [
+  "Journal of Dairy Science",
+  "Animal",
+  "Journal of Animal Science",
+  "Animal Nutrition",
+  "Animal Feed Science and Technology",
+  "Livestock Science",
+  "Small Ruminant Research",
+  "Poultry Science",
+  "Veterinary Research",
+  "Preventive Veterinary Medicine",
+  "Journal of Animal Physiology and Animal Nutrition",
+  "Journal of Dairy Research",
+  "Applied Animal Behaviour Science",
+  "Translational Animal Science"
+ ],
+ "kanit_eslemesi": [
+  {
+   "v7": "B0",
+   "tanim": "Kaynak bulunamadı",
+   "karsilik": "Kayıt yazılmaz; karar destek sorusu 'kanıt gerekli' (app/comparison/decision.py)",
+   "bilim": [],
+   "dogrulama": []
+  },
+  {
+   "v7": "B1",
+   "tanim": "Haber veya tanıtım",
+   "karsilik": "Haber/aday kaydı; agtech talep sınıfı 'üretici beyanı'; hayvancılık K3 (yeniden yayımlama)",
+   "bilim": [],
+   "dogrulama": [
+    "aday"
+   ]
+  },
+  {
+   "v7": "B2",
+   "tanim": "Bilimsel yayın künyesi",
+   "karsilik": "Bilimsel künye (tam metin okunmadı)",
+   "bilim": [
+    "B0",
+    "B1"
+   ],
+   "dogrulama": [
+    "künye"
+   ]
+  },
+  {
+   "v7": "B3",
+   "tanim": "İncelenmiş bilimsel metin",
+   "karsilik": "Tam metinde özet ya da yöntem okundu (science_fulltext)",
+   "bilim": [
+    "B2",
+    "B3"
+   ],
+   "dogrulama": [
+    "künye"
+   ]
+  },
+  {
+   "v7": "B4",
+   "tanim": "Kaynaklı nicel sonuç veya doğrulanmış saha denemesi",
+   "karsilik": "Tabloyla eşleşen sonuç (editör onaylı B4); PDF tablosuyla birebir eşleşme; agtech 'bağımsız saha sonucu'; hayvancılık K1",
+   "bilim": [
+    "B4"
+   ],
+   "dogrulama": [
+    "doğrulandı",
+    "editör onaylı"
+   ]
+  },
+  {
+   "v7": "B5",
+   "tanim": "Birden fazla bağımsız kanıtla desteklenen sonuç",
+   "karsilik": "Bağımsız araştırmalarla karşılaştırma (bilim B5; Türkiye saha kanıtı B6) ya da iki bağımsız ölçüm",
+   "bilim": [
+    "B5",
+    "B6"
+   ],
+   "dogrulama": [
+    "doğrulandı"
+   ]
+  }
+ ],
+ "kesin_oneri_alt_siniri": "B4",
+ "teknoloji_konulari": [
+  {
+   "konu": "Hassas tarım",
+   "alanlar": [
+    1
+   ]
+  },
+  {
+   "konu": "Yapay zekâ destekli üretim",
+   "alanlar": [
+    2
+   ]
+  },
+  {
+   "konu": "Tarımsal robotlar",
+   "alanlar": [
+    3
+   ]
+  },
+  {
+   "konu": "Otonom tarım makineleri",
+   "alanlar": [
+    10
+   ]
+  },
+  {
+   "konu": "Uydu görüntüleme",
+   "alanlar": [
+    4
+   ]
+  },
+  {
+   "konu": "Bitki hastalıklarının görüntüyle teşhisi",
+   "alanlar": [
+    13,
+    5
+   ]
+  },
+  {
+   "konu": "Akıllı sulama",
+   "alanlar": [
+    7
+   ]
+  },
+  {
+   "konu": "Toprak ve bitki sensörleri",
+   "alanlar": [
+    8
+   ]
+  },
+  {
+   "konu": "Değişken oranlı gübreleme",
+   "alanlar": [
+    12
+   ]
+  },
+  {
+   "konu": "Hassas ekim",
+   "alanlar": [
+    36
+   ]
+  },
+  {
+   "konu": "Otomatik hasat",
+   "alanlar": [
+    11
+   ]
+  },
+  {
+   "konu": "Tarımsal IoT",
+   "alanlar": [
+    9
+   ]
+  },
+  {
+   "konu": "Dijital ikizler",
+   "alanlar": [
+    37
+   ]
+  },
+  {
+   "konu": "Sera otomasyonu",
+   "alanlar": [
+    14
+   ]
+  },
+  {
+   "konu": "Otomatik sağım",
+   "alanlar": [
+    24
+   ]
+  },
+  {
+   "konu": "Hassas hayvan besleme",
+   "alanlar": [
+    25
+   ]
+  },
+  {
+   "konu": "Hayvan sağlık takip sistemleri",
+   "alanlar": [
+    27,
+    26
+   ]
+  },
+  {
+   "konu": "Akıllı depolama",
+   "alanlar": [
+    28
+   ]
+  },
+  {
+   "konu": "Tarımsal enerji teknolojileri",
+   "alanlar": [
+    20,
+    21
+   ]
+  },
+  {
+   "konu": "Gıda işleme otomasyonu",
+   "alanlar": [
+    38
+   ]
+  },
+  {
+   "konu": "Tarımsal karar destek yazılımları",
+   "alanlar": [
+    39,
+    31
+   ]
+  },
+  {
+   "konu": "Düşük maliyetli teknoloji (KOBİ işletmeleri)",
+   "alanlar": [
+    35
+   ]
+  }
+ ],
+ "teknoloji_standardi": [
+  {
+   "alan": "Teknoloji adı",
+   "karsilik": "name"
+  },
+  {
+   "alan": "Geliştirici kurum",
+   "karsilik": "developer"
+  },
+  {
+   "alan": "Çözdüğü tarımsal sorun",
+   "karsilik": "problem"
+  },
+  {
+   "alan": "Kullanıldığı ürün veya hayvan türü",
+   "karsilik": "species"
+  },
+  {
+   "alan": "Çalışma prensibi",
+   "karsilik": "principle"
+  },
+  {
+   "alan": "Teknoloji olgunluk seviyesi (TRL)",
+   "karsilik": "trl"
+  },
+  {
+   "alan": "Prototip durumu",
+   "karsilik": "prototype_status"
+  },
+  {
+   "alan": "Saha denemesi",
+   "karsilik": "field_trial"
+  },
+  {
+   "alan": "Ticari kullanım durumu",
+   "karsilik": "commercial_use"
+  },
+  {
+   "alan": "Yatırım maliyeti",
+   "karsilik": "capex"
+  },
+  {
+   "alan": "Yıllık işletme gideri",
+   "karsilik": "opex"
+  },
+  {
+   "alan": "Bakım ve servis ihtiyacı",
+   "karsilik": "maintenance"
+  },
+  {
+   "alan": "İşçilik tasarrufu",
+   "karsilik": "labour_saving"
+  },
+  {
+   "alan": "Su tasarrufu",
+   "karsilik": "water_saving"
+  },
+  {
+   "alan": "Enerji tasarrufu",
+   "karsilik": "energy_saving"
+  },
+  {
+   "alan": "Gübre ve yem tasarrufu",
+   "karsilik": "input_saving"
+  },
+  {
+   "alan": "Verim değişimi",
+   "karsilik": "yield_gain"
+  },
+  {
+   "alan": "Yatırım geri dönüş süresi",
+   "karsilik": "payback"
+  },
+  {
+   "alan": "Türkiye'de uygulanabilirlik",
+   "karsilik": "turkey_fit"
+  },
+  {
+   "alan": "Kaynak ve kanıt seviyesi",
+   "karsilik": "evidence_level"
+  }
+ ],
+ "patent_siniflari": [
+  "A01B",
+  "A01C",
+  "A01D",
+  "A01F",
+  "A01G",
+  "A01J",
+  "A01K",
+  "A23K",
+  "C05",
+  "G06V",
+  "G01N",
+  "G05D",
+  "B25J"
+ ],
+ "patent_standardi": [
+  {
+   "alan": "Patent numarası",
+   "karsilik": "publication_number"
+  },
+  {
+   "alan": "Başvuru numarası",
+   "karsilik": "application_number"
+  },
+  {
+   "alan": "Patent ailesi",
+   "karsilik": "patent_family"
+  },
+  {
+   "alan": "Başvuru sahibi",
+   "karsilik": "applicants"
+  },
+  {
+   "alan": "Buluş sahipleri",
+   "karsilik": "inventors"
+  },
+  {
+   "alan": "Ülke",
+   "karsilik": "country"
+  },
+  {
+   "alan": "Başvuru tarihi",
+   "karsilik": "filing_date"
+  },
+  {
+   "alan": "Yayın tarihi",
+   "karsilik": "publication_date"
+  },
+  {
+   "alan": "Hukuki durum",
+   "karsilik": "legal_status"
+  },
+  {
+   "alan": "IPC ve CPC kodları",
+   "karsilik": "ipc_cpc"
+  },
+  {
+   "alan": "Çözdüğü sorun",
+   "karsilik": "problem"
+  },
+  {
+   "alan": "Teknik yenilik",
+   "karsilik": "innovation"
+  },
+  {
+   "alan": "İlgili ürün veya hayvan",
+   "karsilik": "subject"
+  },
+  {
+   "alan": "Bilimsel yayın bağlantısı",
+   "karsilik": "publication_link"
+  },
+  {
+   "alan": "Prototip kanıtı",
+   "karsilik": "prototype_evidence"
+  },
+  {
+   "alan": "Ticari kullanım kanıtı",
+   "karsilik": "commercial_evidence"
+  },
+  {
+   "alan": "Türkiye ile ilişkisi",
+   "karsilik": "turkey_link"
+  },
+  {
+   "alan": "Kaynak adresi",
+   "karsilik": "source"
+  }
+ ],
+ "maliyet_urunleri": [
+  {
+   "urun": "Buğday",
+   "anahtar": "wheat"
+  },
+  {
+   "urun": "Arpa",
+   "anahtar": "barley"
+  },
+  {
+   "urun": "Dane mısır",
+   "anahtar": "maize"
+  },
+  {
+   "urun": "Silajlık mısır",
+   "anahtar": "silage_maize",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Ayçiçeği",
+   "anahtar": "sunflower"
+  },
+  {
+   "urun": "Soya",
+   "anahtar": "soy"
+  },
+  {
+   "urun": "Pamuk",
+   "anahtar": "cotton"
+  },
+  {
+   "urun": "Şeker pancarı",
+   "anahtar": "sugar_beet",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Patates",
+   "anahtar": "potato"
+  },
+  {
+   "urun": "Kuru soğan",
+   "anahtar": "onion",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Domates",
+   "anahtar": "tomato"
+  },
+  {
+   "urun": "Biber",
+   "anahtar": "pepper"
+  },
+  {
+   "urun": "Salatalık",
+   "anahtar": "cucumber",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Portakal",
+   "anahtar": "citrus",
+   "not": "narenciye grup anahtarı"
+  },
+  {
+   "urun": "Mandalina",
+   "anahtar": "citrus",
+   "not": "narenciye grup anahtarı"
+  },
+  {
+   "urun": "Limon",
+   "anahtar": "citrus",
+   "not": "narenciye grup anahtarı"
+  },
+  {
+   "urun": "Zeytin",
+   "anahtar": "olive"
+  },
+  {
+   "urun": "Elma",
+   "anahtar": "apple",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Kiraz",
+   "anahtar": "cherry",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Fındık",
+   "anahtar": "hazelnut",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Yonca",
+   "anahtar": "alfalfa",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Nohut",
+   "anahtar": "chickpea",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  },
+  {
+   "urun": "Mercimek",
+   "anahtar": "lentil",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
+  }
+ ],
+ "maliyet_standardi": [
+  {
+   "alan": "Tohum miktarı ve fiyatı",
+   "karsilik": "bileşen: tohum"
+  },
+  {
+   "alan": "Fide miktarı ve fiyatı",
+   "karsilik": "bileşen: tohum (fide ayrı anahtar)"
+  },
+  {
+   "alan": "Gübre miktarı ve fiyatı",
+   "karsilik": "bileşen: gübre"
+  },
+  {
+   "alan": "Bitki koruma giderleri",
+   "karsilik": "bileşen: ilaç"
+  },
+  {
+   "alan": "Mazot tüketimi",
+   "karsilik": "bileşen: mazot"
+  },
+  {
+   "alan": "Elektrik tüketimi",
+   "karsilik": "bileşen: sulama (elektrik anahtarı)"
+  },
+  {
+   "alan": "Sulama suyu miktarı",
+   "karsilik": "bileşen: sulama"
+  },
+  {
+   "alan": "Sulama hizmet bedeli",
+   "karsilik": "bileşen: sulama (DSİ tarifesi)"
+  },
+  {
+   "alan": "İşçilik süresi ve ücreti",
+   "karsilik": "bileşen: işçilik"
+  },
+  {
+   "alan": "Makine kullanım gideri",
+   "karsilik": "karlilik(degisken_ek)"
+  },
+  {
+   "alan": "Arazi kirası",
+   "karsilik": "bileşen: kira"
+  },
+  {
+   "alan": "Hasat maliyeti",
+   "karsilik": "karlilik(degisken_ek)"
+  },
+  {
+   "alan": "Nakliye",
+   "karsilik": "karlilik(degisken_ek)"
+  },
+  {
+   "alan": "Depolama",
+   "karsilik": "karlilik(degisken_ek)"
+  },
+  {
+   "alan": "Sigorta",
+   "karsilik": "karlilik(sabit_ek)"
+  },
+  {
+   "alan": "Finansman gideri",
+   "karsilik": "karlilik(sabit_ek)"
+  },
+  {
+   "alan": "Amortisman",
+   "karsilik": "karlilik(sabit_ek)"
+  },
+  {
+   "alan": "Verim",
+   "karsilik": "karlilik(verim)"
+  },
+  {
+   "alan": "Satış fiyatı",
+   "karsilik": "karlilik(fiyat)"
+  },
+  {
+   "alan": "Destekleme tutarı",
+   "karsilik": "karlilik(destek) / tarimsal_destek"
+  },
+  {
+   "alan": "Yan ürün geliri",
+   "karsilik": "karlilik(yan_urun)"
+  }
+ ],
+ "hayvancilik_gostergeleri": [
+  {
+   "gosterge": "Litre başına süt maliyeti",
+   "fonksiyon": "litre_basi_maliyet"
+  },
+  {
+   "gosterge": "Kilogram canlı ağırlık artışı maliyeti",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Kilogram et üretim maliyeti",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Yumurta başına maliyet",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Hayvan başına günlük yem maliyeti",
+   "fonksiyon": "gunluk_yem_maliyeti"
+  },
+  {
+   "gosterge": "Yem dönüşüm oranı",
+   "fonksiyon": "yem_donusum_orani"
+  },
+  {
+   "gosterge": "Süt-yem paritesi",
+   "fonksiyon": "sut_yem_paritesi"
+  },
+  {
+   "gosterge": "Et-yem paritesi",
+   "fonksiyon": "et_yem_paritesi"
+  },
+  {
+   "gosterge": "İşçilik maliyeti",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Veterinerlik giderleri",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Enerji ve su maliyeti",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Amortisman",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Brüt kâr",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Net kâr",
+   "fonksiyon": "uretim_ekonomisi"
+  },
+  {
+   "gosterge": "Başabaş satış fiyatı",
+   "fonksiyon": "uretim_ekonomisi"
+  }
+ ],
+ "teknoloji_senaryolari": [
+  "mevcut",
+  "teknoloji",
+  "dusuk_yatirim",
+  "orta_yatirim",
+  "kooperatif",
+  "olumsuz_piyasa"
+ ],
+ "pilot_arastirmalar": [
+  {
+   "no": 1,
+   "baslik": "Türkiye'de süt üretim maliyetinin azaltılması",
+   "soru_id": "prototip-b-sut-ekonomisi"
+  },
+  {
+   "no": 2,
+   "baslik": "İthal soya küspesine alternatif yerli yemler",
+   "soru_id": "v7-yerli-yem"
+  },
+  {
+   "no": 3,
+   "baslik": "Besi işletmelerinde ekonomik performans",
+   "soru_id": "v7-besi-ekonomisi"
+  },
+  {
+   "no": 4,
+   "baslik": "Sıcaklık stresinin süt verimine etkisi",
+   "soru_id": "prototip-b-sut-ekonomisi",
+   "not": "THI motoru ve 'sıcak stresi azaltma' alternatifi"
+  },
+  {
+   "no": 5,
+   "baslik": "Hassas yemleme teknolojilerinin ekonomik karşılığı",
+   "soru_id": "v7-hassas-yemleme",
+   "not": "agtech alan 25 + v7_scenarios; soru tanımı bekliyor"
+  },
+  {
+   "no": 6,
+   "baslik": "Hayvan hastalıklarının erken teşhis teknolojileri",
+   "soru_id": "v7-hayvan-hastalik-erken-teshis",
+   "not": "agtech alan 27; WOAH/EMPRES kaynakları; soru tanımı bekliyor"
+  },
+  {
+   "no": 7,
+   "baslik": "Çukurova mısırında su ve gübre tasarrufu",
+   "soru_id": "prototip-a-cukurova-misir"
+  },
+  {
+   "no": 8,
+   "baslik": "Buğday üretiminde dünya maliyet karşılaştırması",
+   "soru_id": "v7-bugday-dunya-maliyet"
+  },
+  {
+   "no": 9,
+   "baslik": "Pamukta hassas tarım teknolojileri",
+   "soru_id": "v7-pamuk-hassas-tarim"
+  },
+  {
+   "no": 10,
+   "baslik": "Narenciye üretiminde kârlılığın artırılması",
+   "soru_id": "prototip-c-cukurova-narenciye"
+  },
+  {
+   "no": 11,
+   "baslik": "Akıllı sulamanın ekonomik geri dönüşü",
+   "soru_id": "prototip-a-cukurova-misir",
+   "not": "damla sulama alternatifi; agtech alan 7"
+  },
+  {
+   "no": 12,
+   "baslik": "Sera üretiminde enerji maliyetlerinin azaltılması",
+   "soru_id": "v7-sera-enerji"
+  },
+  {
+   "no": 13,
+   "baslik": "Küçük üreticilere uygun tarım robotları",
+   "soru_id": "v7-kucuk-uretici-robot",
+   "not": "agtech alan 3 ve 35; soru tanımı bekliyor"
+  },
+  {
+   "no": 14,
+   "baslik": "Açık kaynak tarımsal otomasyon",
+   "soru_id": "v7-acik-kaynak-otomasyon",
+   "not": "agtech alan 35; agtech_ip.github_search"
+  },
+  {
+   "no": 15,
+   "baslik": "Tarımsal sensörlerin yerli üretim olanakları",
+   "soru_id": "v7-yerli-sensor",
+   "not": "agtech alan 8; soru tanımı bekliyor"
+  },
+  {
+   "no": 16,
+   "baslik": "Hayvancılıkta otomatik sağlık takibi",
+   "soru_id": "v7-hayvan-saglik-takibi",
+   "not": "agtech alan 26, 27"
+  },
+  {
+   "no": 17,
+   "baslik": "Yapay zekâ ile bitki hastalığı teşhisi",
+   "soru_id": "v7-yz-bitki-hastaligi",
+   "not": "agtech alan 13, 5"
+  },
+  {
+   "no": 18,
+   "baslik": "Tarımsal atıkların ekonomik değerlendirilmesi",
+   "soru_id": "v7-tarimsal-atik",
+   "not": "agtech alan 23"
+  },
+  {
+   "no": 19,
+   "baslik": "Türkiye'de geliştirilebilecek tarımsal teknolojiler",
+   "soru_id": "v7-turkiye-teknoloji",
+   "not": "agtech_turkiye raporu"
+  },
+  {
+   "no": 20,
+   "baslik": "Dünya patentlerinden Türkiye için yeni Ar-Ge araştırma konuları",
+   "soru_id": "v7-patent-arge-konulari",
+   "not": "agtech_ip.patent_record + aile_sayimi; patent kanalı canlı erişimi doğrulanmadı"
+  }
+ ],
+ "derin_arastirma_programi": {
+  "not": "Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_program) değişmez. Bu tablo okuma değil, derin araştırma görevlerinin günüdür. Görevler derin_arastirma_gorevleri içinde; sunucu döngüsünde app.derin_arastirma günde en çok bir kez çalıştırır (iş akışı dosyası değişmez).",
+  "pazartesi": "Bilimsel yayın ve tam metin analizi",
+  "sali": "Üniversite araştırmaları",
+  "carsamba": "Hayvancılık, yem ve araştırma enstitüleri",
+  "persembe": "Teknoloji, patent ve Ar-Ge",
+  "cuma": "Üretim maliyetleri ve piyasa verileri",
+  "cumartesi": "Türkiye-dünya karşılaştırması",
+  "pazar": "Bilgi açığı, kalite ve araştırma sonuçları"
+ },
+ "derin_arastirma_gorevleri": {
+  "pazartesi": [
+   "prototip-a-cukurova-misir",
+   "v7-yz-bitki-hastaligi"
+  ],
+  "sali": [
+   "v7-acik-kaynak-otomasyon",
+   "v7-yerli-sensor"
+  ],
+  "carsamba": [
+   "prototip-b-sut-ekonomisi",
+   "v7-yerli-yem",
+   "v7-besi-ekonomisi",
+   "v7-hassas-yemleme",
+   "prototip-f-kanatli"
+  ],
+  "persembe": [
+   "v7-kucuk-uretici-robot",
+   "v7-hayvan-saglik-takibi",
+   "v7-hayvan-hastalik-erken-teshis",
+   "v7-turkiye-teknoloji",
+   "v7-patent-arge-konulari"
+  ],
+  "cuma": [
+   "v7-bugday-dunya-maliyet",
+   "prototip-c-cukurova-narenciye",
+   "v7-sera-enerji"
+  ],
+  "cumartesi": [
+   "v7-pamuk-hassas-tarim",
+   "prototip-d-ege-incir",
+   "prototip-e-antep-fistigi",
+   "prototip-g-su-urunleri",
+   "v7-tarimsal-atik"
+  ],
+  "pazar": [
+   "v7_denetim"
+  ]
+ },
+ "karsilastirma_ulkeleri": [
+  "Türkiye",
+  "ABD",
+  "Brezilya",
+  "Arjantin",
+  "Almanya",
+  "Fransa",
+  "Hollanda",
+  "İspanya",
+  "İtalya",
+  "İsrail",
+  "Avustralya",
+  "Yeni Zelanda",
+  "Kanada",
+  "Çin",
+  "Hindistan",
+  "Danimarka",
+  "İrlanda",
+  "Polonya",
+  "Yunanistan"
+ ],
+ "basari_gostergeleri": [
+  "Doğrulanmış teknoloji kaynağı",
+  "Doğrulanmış hayvancılık kaynağı",
+  "Patent ve Ar-Ge kaynağı",
+  "Ekonomik veri kaynağı",
+  "İşlenen bilimsel tam metin",
+  "Doğrulanmış nicel bulgu",
+  "Yeni maliyet kaydı",
+  "Eksik girdi miktarı tamamlanan ürün",
+  "Yeni patent ailesi",
+  "Doğrulanmış saha denemesi",
+  "Türkiye'ye uyarlanabilir teknoloji",
+  "Tamamlanan ekonomik analiz",
+  "Kapatılan bilgi açığı",
+  "Gerçek erişim başarı oranı",
+  "Veri aktarım hatası",
+  "Sunucu kaynak tüketimi",
+  "Başarılı ve başarısız testler"
+ ]
+}

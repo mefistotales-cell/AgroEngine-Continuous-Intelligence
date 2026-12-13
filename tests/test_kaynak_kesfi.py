@@ -208,3 +208,38 @@ def test_kuresel_kesif_pakete_ayri_anahtarla(tmp_path):
     assert json.loads(st.read_text())["kuresel_kesif"]["kaynaklar"][0]["okuma"]["durum"] == "ok"
     ss.ingest({**b, "kuresel_kesif": None}, tmp_path / "h.duckdb", st)       # yeni keşif yoksa önceki korunur
     assert json.loads(st.read_text())["kuresel_kesif"]["ts"] == "20261213T060000Z"
+
+
+def test_onarim_listesi_sunucuda_okunamayanlar_robots_yasagi_haric(tmp_path):
+    import duckdb
+    from datetime import date
+    db = tmp_path / "a.duckdb"
+    with duckdb.connect(str(db)) as c:
+        c.execute("CREATE TABLE kaynak_ortam_basari(name VARCHAR, ortam VARCHAR, gun DATE, deneme INTEGER, basari INTEGER, "
+                  "son_hata VARCHAR, son_basari VARCHAR)")
+        bugun = date.today()
+        c.executemany("INSERT INTO kaynak_ortam_basari VALUES (?,?,?,?,?,?,?)", [
+            ("B", "sunucu", bugun, 4, 0, "HTTP Error 403: Forbidden", None),
+            ("A", "sunucu", bugun, 4, 0, "no_feed_discovered", None),
+            ("Y", "sunucu", bugun, 4, 0, "robots disallows homepage: robots.txt okundu", None),
+            ("O", "sunucu", bugun, 4, 3, None, "20261213T000000Z"),
+            ("G", "github", bugun, 4, 0, "x", None)])
+    assert kk.basarisizlar(db) == ["A", "B"]
+    assert kk.basarisizlar(db, sinir=1) == ["A"]
+    assert kk.basarisizlar(tmp_path / "yok.duckdb") == []
+
+
+def test_onarim_adaylari_resmi_alternatif_kanal_engel_asilmaz():
+    """Alternatif kanal yalnız kayıttaki, okunamayan bir kaynağın kendi resmî giriş noktasıdır; robots yasağı ve
+    403/402 veren kaynak için aday yoktur; aday adı kayıtta yoktur (ölçümde kayıt kaynağı yerine geçmez)."""
+    from pathlib import Path
+    kok = Path(__file__).resolve().parents[1]
+    kayit = {s["name"]: s for s in json.loads((kok / "config/global_sources.json").read_text(encoding="utf-8"))}
+    ad = json.loads((kok / "config/kaynak_onarim_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
+    engel = {"DSİ", "Tarım ve Orman Bakanlığı", "AgFunderNews", "AgWeb", "Agronotizie", "CIP", "DairyNZ", "INIA Uruguay",
+             "IWMI", "Morning Ag Clips", "RealAgriculture", "Western Producer", "Successful Farming"}
+    for a in ad:
+        assert a["onarim_icin"] in kayit and a["name"] not in kayit
+        assert a["onarim_icin"] not in engel
+        assert "403" not in a["bulut_hatasi"] and "402" not in a["bulut_hatasi"]
+    assert len({a["name"] for a in ad}) == len(ad)

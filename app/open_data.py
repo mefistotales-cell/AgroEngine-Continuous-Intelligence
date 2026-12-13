@@ -717,6 +717,42 @@ def borsa(archive, out=None, son=None, now=None, opener=None):
     return sonuc
 
 
+# Sunucu ilkesi (13 Aralık 2026): GitHub'ın open-data iş akışındaki uluslararası açık veriler sunucuda da okunur.
+# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık); dosya değişmediyse
+# (ETag / Last-Modified) ayrıştırılmaz. Yeni satırlar sunucu paketiyle GitHub'a gelir, yayın GitHub'dan.
+KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28}
+
+
+def _damga_yas_saat(dosya, now):
+    try:
+        ts = datetime.fromisoformat(json.loads(Path(dosya).read_text())["ts"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return (now - ts).total_seconds() / 3600
+
+
+def kuresel(archive, out=None, son_dizin=None, now=None, opener=None, aralik=None):
+    """Sunucu döngüsü: KURESEL_ARALIK_SAAT'e göre zamanı gelen açık veri kaynaklarını toplar ve arşive yazar.
+    Damga kaynak başınadır ve yalnız okuma başarılıysa yazılır; erişilemeyen kaynak sonraki döngüde yeniden denenir."""
+    from app.kaynak_kesfi import damgala
+    now = now or datetime.now(timezone.utc)
+    sonuc = {}
+    for k, saat in (aralik or KURESEL_ARALIK_SAAT).items():
+        damga = Path(son_dizin) / f"acik-veri-{k}-son.json" if son_dizin else None
+        yas = _damga_yas_saat(damga, now) if damga else None
+        if yas is not None and yas < saat:
+            sonuc[k] = {"durum": "atlandi", "not": f"son okuma {round(yas, 1)} saat önce (aralık {saat} saat)"}
+            continue
+        rep = collect(k, archive, out, opener=opener, now=now)
+        sonuc[k] = {"durum": rep["status"], "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
+        if rep["status"] == "ok":
+            sonuc[k].update(persist(rep, archive))
+            if damga:
+                damgala(damga, now)
+    print("KURESEL_ACIK_VERI " + json.dumps(sonuc, ensure_ascii=False))
+    return sonuc
+
+
 PIYASA_GUNU = 5  # Küresel 1000 haftalık programı (config/kuresel_1000.json): ekonomi ve piyasa kaynakları cuma
 
 
@@ -816,11 +852,17 @@ def main(argv=None):
     pz.add_argument("--archive", required=True)
     pz.add_argument("--out", default="open-data")
     pz.add_argument("--son", help="son okuma damgası; yalnız cuma, haftada bir")
+    k = sub.add_parser("kuresel", help="sunucu: USDA PSD, FAOSTAT, Eurostat (aralıklı, damgalı)")
+    k.add_argument("--archive", required=True)
+    k.add_argument("--out", default="open-data")
+    k.add_argument("--son-dizin", help="kaynak başına son okuma damgalarının klasörü")
     u = sub.add_parser("uyari")
     u.add_argument("--archive", required=True)
     u.add_argument("--out", default="open-data")
     a = ap.parse_args(argv)
-    if a.cmd == "piyasa":
+    if a.cmd == "kuresel":
+        kuresel(a.archive, a.out, a.son_dizin)
+    elif a.cmd == "piyasa":
         piyasa(a.archive, a.out, a.son)
     elif a.cmd == "uyari":
         uyari(a.archive, a.out)

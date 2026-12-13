@@ -282,7 +282,8 @@ def read_once(source,day):
 YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"
 def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
     """(yönlendirme, sunucu adayları): server-sync'in data dalına yazdığı server-status.json. Yalnız GitHub'da; dosya
-    alınamaz, bozuk ya da 24 saatten eskiyse ({}, {}) döner ve GitHub her kaynağı okur (bilgi akışı kopmaz)."""
+    alınamaz, bozuk ya da 24 saatten eskiyse ({}, {}) döner ve GitHub her kaynağı okur (yalnız sunucu kesintisinde acil yedek;
+    bilgi akışı kopmaz). Sunucu ilkesinde (`ilke: sunucu`) GitHub hiçbir kaynağı sorgulamaz (`*` anahtarı)."""
     import os
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("AGROENGINE_YONLENDIRME")=="0":return {},{}
     try:
@@ -292,9 +293,12 @@ def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
         t=datetime.strptime(y["uretildi"],"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
         if (now-t).total_seconds()>24*3600:return {},{}
         yon={k:v for k,v in (y.get("kaynaklar") or {}).items() if v in ("sunucu","github")}
+        if y.get("ilke")=="sunucu":
+            # Sunucu ilkesi: GitHub kaynak sorgulamaz, yalnız sunucunun okuduğunu işler ve yayınlar (data dalı).
+            yon={**{k:"sunucu" for k in yon},"*":"sunucu"}
         adaylar={}
         for c in (d.get("sunucu_adaylari") or {}).get("adaylar") or []:
-            if isinstance(c,dict) and yon.get(c.get("publisher"))=="sunucu":adaylar.setdefault(c["publisher"],[]).append(c)
+            if isinstance(c,dict) and yon.get(c.get("publisher"),yon.get("*"))=="sunucu":adaylar.setdefault(c["publisher"],[]).append(c)
         return yon,adaylar
     except Exception:return {},{}
 def yonlendirme(url=YONLENDIRME_URL,simdi=None,getir=None):
@@ -315,7 +319,7 @@ def run(output):
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
         # (server-status.json) işleme zincirine buradan girer, hazineye ayrıca paketle yazılır.
-        if yon.get(s["name"])=="sunucu":
+        if yon.get(s["name"],yon.get("*"))=="sunucu":
             return {"name":s["name"],"status":"sunucuda","items":sunucudan(sunucu_adaylari.get(s["name"],[]),day),"homepage":s["homepage"]}
         return read_source(s,day)
     with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(oku,sources))

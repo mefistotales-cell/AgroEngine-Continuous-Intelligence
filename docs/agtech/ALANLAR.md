@@ -35,3 +35,7 @@
 33. Ürün izlenebilirliği
 34. Tarımsal erken uyarı
 35. Düşük maliyetli açık kaynak donanım ve yazılım
+36. Hassas ekim
+37. Tarımsal dijital ikizler
+38. Gıda işleme otomasyonu
+39. Tarımsal karar destek yazılımları
