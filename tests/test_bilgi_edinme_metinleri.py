@@ -14,9 +14,9 @@ def body(path):
     return m.group(1)
 
 
-def test_four_institutions():
+def test_institutions():
     assert [p.stem for p in FILES] == ["1-tarim-orman-bakanligi", "2-adana-il-mudurlugu", "3-mersin-il-mudurlugu",
-                                       "4-hatay-il-mudurlugu"]
+                                       "4-hatay-il-mudurlugu", "5-tubitak-ulakbim"]
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
