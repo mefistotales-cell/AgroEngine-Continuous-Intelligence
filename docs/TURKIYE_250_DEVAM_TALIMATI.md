@@ -192,7 +192,7 @@ gh api -X POST repos/mefistotales-cell/AgroEngine-Continuous-Intelligence/action
 
 İşlem notları:
 - `raw.githubusercontent.com` önbellekli eski kopya verir. Durum dosyası gh contents API ile okunur.
-- Sunucu keşfi 24 saatte bir çalışır (damga: `kaynak-kesfi-son-3.json`). Yeni aday eklendiğinde sonucu bir sonraki keşifte görülür. Damga adı değiştirilirse hemen çalışır.
+- Sunucu keşfi 24 saatte bir çalışır (damga: `kaynak-kesfi-son-4.json`). Yeni aday eklendiğinde sonucu bir sonraki keşifte görülür. Damga adı değiştirilirse hemen çalışır.
 - Kayda yeni giriş eklerken şunlar zorunlu:
   - şema (`config/schemas/`);
   - `access_note`: ne zaman, nasıl doğrulandı;

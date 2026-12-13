@@ -133,3 +133,19 @@ def test_adaylar_kayit_disi_ve_isaretli(tmp_path, monkeypatch):
 
 def test_aday_listesi_gecerli():
     assert 0 < len(kk.adaylar()) <= 60 and all(a["homepage"].startswith("https://") for a in kk.adaylar())
+
+
+def test_sayisal_kimlik_tek_grup_ve_dis_alanlar_kaydedilir():
+    ana = ('<a href="/kurum-haber/1351/rapor">1</a><a href="/kurum-haber/1354/satis">2</a>'
+           '<a href="https://www.tarimorman.gov.tr/TAGEM/Haber/1/x">3</a><a href="http://eski.ornek.gov.tr/a">4</a>')
+    sayfalar = {"https://www.ornek.gov.tr/": ana,
+                "https://www.ornek.gov.tr/kurum-haber/1351/rapor": "<h1>Fenolojik değerlendirme raporu yayımlandı</h1><p>10.12.2026</p>",
+                "https://www.ornek.gov.tr/kurum-haber/1354/satis": "<h1>Hububat satışları sürüyor başlığı</h1><p>3 Aralık 2026 ve 4 Aralık 2026</p>"}
+
+    def f(url, hosts, accept=None, truncate=False):
+        return sayfalar[url].encode(), url
+    r = kk.kesfet({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, f, lambda u: Robots(), "text/html", "Ajan")
+    assert [g["onek"] for g in r["gruplar"]] == ["/kurum-haber/"] and r["gruplar"][0]["baglanti"] == 2
+    assert r["sayfalar"][0]["dis_alanlar"] == {"www.tarimorman.gov.tr": ["/TAGEM/Haber/1/x"], "http://eski.ornek.gov.tr": ["/a"]}
+    tarih = {o["adres"].rsplit("/", 1)[-1]: o["tarih"] for o in r["ornekler"]}
+    assert tarih == {"rapor": "2026-12-10", "satis": None}  # görünür tek tarih alınır; iki farklı tarih tahmin edilmez
