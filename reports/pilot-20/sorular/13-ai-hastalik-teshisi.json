@@ -1,0 +1,52 @@
+{
+ "id": "v7-yz-bitki-hastaligi",
+ "soru": "Yapay zekâ ve akıllı telefonla bitki hastalığı teşhisi Türkiye ürünlerinde (domates, narenciye, buğday) saha koşullarında ne kadar doğru, ilaç kullanımını azaltır mı?",
+ "urunler": [
+  "tomato",
+  "citrus",
+  "wheat"
+ ],
+ "iller": [
+  "Antalya",
+  "Adana",
+  "Konya"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "plant disease detection",
+  "deep learning",
+  "smartphone diagnosis",
+  "image classification"
+ ],
+ "alternatifler": [
+  {
+   "ad": "akıllı telefon uygulaması",
+   "anahtar_kelimeler": [
+    "smartphone app"
+   ]
+  },
+  {
+   "ad": "drone görüntüsü",
+   "anahtar_kelimeler": [
+    "UAV imagery"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "Türkiye saha görüntü veri seti",
+  "ilaç kullanımına etki ölçümü"
+ ]
+}

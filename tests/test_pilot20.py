@@ -1,0 +1,50 @@
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _yukle(ad):
+    spec = importlib.util.spec_from_file_location(ad, ROOT / "scripts" / f"{ad}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_kunye_esle_kisa_kelime_sinirli_rpa_haric():
+    p = _yukle("pilot20")
+    k = [{"baslik": "Cornelian cherry genotypes", "konular": []}, {"baslik": "Corn yield under drip", "konular": []},
+         {"baslik": "Continuous Auditing", "konular": ["Robotic Process Automation Applications"]},
+         {"baslik": "Mısırda verim", "konular": []}]
+    assert [x["baslik"] for x in p.kunye_esle(k, ["corn", "mısır"])] == ["Corn yield under drip", "Mısırda verim"]
+    assert p.kunye_esle(k, ["robot", "automation"]) == []
+
+
+def test_pilotlar_yirmi_ve_tekil():
+    p = _yukle("pilot20")
+    assert [x[0] for x in p.PILOTLAR] == list(range(1, 21))
+    assert len({x[1] for x in p.PILOTLAR}) == 20
+
+
+def test_maliyet_degerleri_birimli_ve_kayip_yuzdesi_alintisi_kisa():
+    m = _yukle("pilot20_maliyet")
+    d = m.degerler("Wheat production cost was 1018.92 TL da-1 in 2022. Postharvest loss was 25% in tomato. The weather was nice.")
+    assert len(d) == 2 and all(len(x["alinti"]) <= 300 for x in d)
+    assert m.degerler("The cost was high.") == []
+
+
+def test_karttaki_durum_maliyet_sorusunda_ekonomik_deger_ister():
+    p = _yukle("pilot20")
+    k = {"gorev_id": "g", "adimlar": [{"adim": "cerceve", "durum": "tamam"}], "motor_gunlugu": {},
+         "sonuc": {"ekonomi": {"sonuclar": {"Konya/wheat": {"hesaplandi": False, "neden": ["Maliyet hesaplanamadı"]}}}}}
+    soru = {"soru": "s", "motorlar": ["ekonomi"]}
+    olcum = {"sure_sn": 1, "bellek_mb": 1}
+    _, durum, _ = p.kart(5, "Buğday", soru, k, olcum, 0, okunan=1)
+    assert durum == "kısmi"
+    _, durum, _ = p.kart(5, "Buğday", soru, k, olcum, 0, okunan=1, maliyet=[{"yil": 2023}])
+    assert durum == "tamamlandı"
+    _, durum, _ = p.kart(5, "Buğday", soru, k, olcum, 0, okunan=0, maliyet=[{"yil": 2023}])
+    assert durum == "kısmi"
+    # maliyet sorusu olmayan pilotta (12 toprak) ekonomi motoru çalışsa da ekonomik değer şart değil
+    _, durum, _ = p.kart(12, "Toprak", soru, k, olcum, 0, okunan=1)
+    assert durum == "tamamlandı"

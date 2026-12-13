@@ -1,0 +1,42 @@
+{
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Antalya",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 2684609,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Antalya",
+   "urun": "pepper",
+   "yil": 2025,
+   "uretim_ton": 778798,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mersin",
+   "urun": "tomato",
+   "yil": 2025,
+   "uretim_ton": 725007,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Mersin",
+   "urun": "pepper",
+   "yil": 2025,
+   "uretim_ton": 235854,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
+ "yazildi": false,
+ "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+}
