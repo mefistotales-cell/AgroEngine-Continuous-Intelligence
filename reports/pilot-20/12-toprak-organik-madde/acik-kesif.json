@@ -1,30 +1,32 @@
 {
  "gorev": {
-  "gorev_id": "arg-0ac11e94961db258",
-  "konu": "ekonomi",
-  "urun": "wheat",
-  "kapsam": "İzmir",
-  "eksik": "İlaç: kullanım miktarı kaynağı bulunamadı",
-  "oncelik": "P0",
-  "puan": 80
+  "gorev_id": "pilot20-12-konu",
+  "konu": "toprak",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "Toprak organik madde",
+  "oncelik": "—",
+  "puan": null
  },
- "sure_sn": 123.8,
+ "sure_sn": 176.0,
  "ozet": {
   "deneme": 25,
-  "erisilemedi": 0,
-  "ham_sonuc": 95,
-  "ilgili_yayin": 28,
-  "cozum_cumlesi_olan": 17,
-  "olculmus_etki_olan": 8,
-  "acik_erisim": 22,
-  "turkiye_adresli": 0,
+  "erisilemedi": 4,
+  "ham_sonuc": 87,
+  "ilgili_yayin": 78,
+  "cozum_cumlesi_olan": 40,
+  "olculmus_etki_olan": 16,
+  "acik_erisim": 49,
+  "turkiye_adresli": 1,
   "dil_basina": {
-   "en": 14,
-   "bilinmiyor": 6,
-   "pt": 3,
-   "es": 2,
-   "de": 2,
-   "fa": 1
+   "en": 32,
+   "bilinmiyor": 11,
+   "pt": 9,
+   "de": 8,
+   "es": 7,
+   "tr": 5,
+   "fr": 5,
+   "ge": 1
   }
  },
  "robots_reddi": {
@@ -36,45 +38,45 @@
  },
  "editor_bakabilir": {
   "SciELO": {
-   "en": "https://search.scielo.org/?q=wheat%20reducing%20production%20cost",
-   "tr": "https://search.scielo.org/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://search.scielo.org/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://search.scielo.org/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://search.scielo.org/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://search.scielo.org/?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://search.scielo.org/?q=soil%20fertility%20management",
+   "tr": "https://search.scielo.org/?q=toprak%20verimlili%C4%9Fi%20y%C3%B6netimi",
+   "es": "https://search.scielo.org/?q=manejo%20de%20la%20fertilidad%20del%20suelo",
+   "pt": "https://search.scielo.org/?q=manejo%20da%20fertilidade%20do%20solo",
+   "fr": "https://search.scielo.org/?q=gestion%20de%20la%20fertilit%C3%A9%20du%20sol",
+   "de": "https://search.scielo.org/?q=Bodenfruchtbarkeit%20Management"
   },
   "DergiPark": {
-   "en": "https://dergipark.org.tr/tr/search?q=wheat%20reducing%20production%20cost",
-   "tr": "https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://dergipark.org.tr/tr/search?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://dergipark.org.tr/tr/search?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://dergipark.org.tr/tr/search?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://dergipark.org.tr/tr/search?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://dergipark.org.tr/tr/search?q=soil%20fertility%20management",
+   "tr": "https://dergipark.org.tr/tr/search?q=toprak%20verimlili%C4%9Fi%20y%C3%B6netimi",
+   "es": "https://dergipark.org.tr/tr/search?q=manejo%20de%20la%20fertilidad%20del%20suelo",
+   "pt": "https://dergipark.org.tr/tr/search?q=manejo%20da%20fertilidade%20do%20solo",
+   "fr": "https://dergipark.org.tr/tr/search?q=gestion%20de%20la%20fertilit%C3%A9%20du%20sol",
+   "de": "https://dergipark.org.tr/tr/search?q=Bodenfruchtbarkeit%20Management"
   },
   "HAL": {
-   "en": "https://hal.science/search/index/?q=wheat%20reducing%20production%20cost",
-   "tr": "https://hal.science/search/index/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://hal.science/search/index/?q=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://hal.science/search/index/?q=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://hal.science/search/index/?q=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://hal.science/search/index/?q=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://hal.science/search/index/?q=soil%20fertility%20management",
+   "tr": "https://hal.science/search/index/?q=toprak%20verimlili%C4%9Fi%20y%C3%B6netimi",
+   "es": "https://hal.science/search/index/?q=manejo%20de%20la%20fertilidad%20del%20suelo",
+   "pt": "https://hal.science/search/index/?q=manejo%20da%20fertilidade%20do%20solo",
+   "fr": "https://hal.science/search/index/?q=gestion%20de%20la%20fertilit%C3%A9%20du%20sol",
+   "de": "https://hal.science/search/index/?q=Bodenfruchtbarkeit%20Management"
   },
   "AGRIS": {
-   "en": "https://agris.fao.org/search/en?query=wheat%20reducing%20production%20cost",
-   "tr": "https://agris.fao.org/search/en?query=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma",
-   "es": "https://agris.fao.org/search/en?query=trigo%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
-   "pt": "https://agris.fao.org/search/en?query=trigo%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
-   "fr": "https://agris.fao.org/search/en?query=bl%C3%A9%20r%C3%A9duction%20co%C3%BBt%20de%20production",
-   "de": "https://agris.fao.org/search/en?query=Weizen%20Senkung%20Produktionskosten"
+   "en": "https://agris.fao.org/search/en?query=soil%20fertility%20management",
+   "tr": "https://agris.fao.org/search/en?query=toprak%20verimlili%C4%9Fi%20y%C3%B6netimi",
+   "es": "https://agris.fao.org/search/en?query=manejo%20de%20la%20fertilidad%20del%20suelo",
+   "pt": "https://agris.fao.org/search/en?query=manejo%20da%20fertilidade%20do%20solo",
+   "fr": "https://agris.fao.org/search/en?query=gestion%20de%20la%20fertilit%C3%A9%20du%20sol",
+   "de": "https://agris.fao.org/search/en?query=Bodenfruchtbarkeit%20Management"
   }
  },
  "adaylar": [
   {
-   "baslik": "The Effect of Plant Growth-Promoting Rhizobacteria on Soil Properties and the Physiological and Anatomical Characteristics of Wheat under Water-Deficit Stress Conditions",
-   "yil": 2023,
-   "doi": "10.3390/agriculture13112042",
-   "url": "https://www.mdpi.com/2077-0472/13/11/2042",
-   "dergi": "Agriculture",
+   "baslik": "Assessment of ecosystem service benefits from sloping agricultural land technology in hilly sub-tropics",
+   "yil": 2026,
+   "doi": "10.3389/fagro.2026.1778290",
+   "url": "https://www.frontiersin.org/articles/10.3389/fagro.2026.1778290/full",
+   "dergi": "Frontiers in Agronomy",
    "dil": "en",
    "ulkeler": [
     "CH"
@@ -85,155 +87,25 @@
    ],
    "alintilar": [
     {
-     "cumle": "Results showed that water stress significantly decreased physiological characters such as chlorophyll content (6.7 and 9.8%) and relative water content (13.7 and 11.2%) in both seasons, respectively.",
+     "cumle": "BackgroundThe Lower Shivalik region of the Indian Himalayas is characterized by fragile agro-ecosystems where sloping lands suffer from severe soil erosion, high runoff losses, declining soil fertility, and low agricultural productivity, leading to ecological degradation and socio-economic stress.Pu",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Nevertheless, proline and malondialdehyde (MDA) were increased significantly (26.9, 12.3% and 90.2, 96.4%) in both seasons, respectively, as signals for water stress.",
+     "cumle": "Economic valuation of ecosystem services was carried out using prevailing market prices.ResultsSALT implementation enhanced provisioning services through the production of 5.47 Mg ha-¹ of crops, fodder, fuelwood, and grasses and generated 80 additional man-days ha-¹ year-¹ of employment.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Moreover, the combination of integrated PGPR and 140 kg N ha<sup>−1</sup> significantly improved grain yield and its components as well as grain N uptake in comparison to control treatments.",
+     "cumle": "Regulating services improved significantly, where runoff harvesting increased by 3,383 m³ ha-¹ year-¹, soil loss was reduced by 0.91 t ha-¹ year-¹, and an additional 62.2 Mg ha-¹ of carbon was sequestered with the inclusion of agroforestry components.",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Bridging industrial pretreatment and downstream bioconversion through low-enzyme high-solids ethanol production from unwashed wheat straw",
-   "yil": 2026,
-   "doi": "10.1016/j.indcrop.2026.124311",
-   "url": "http://www.sciencedirect.com/science/article/pii/S0926669026017000",
-   "dergi": "Industrial Crops and Products",
-   "dil": "en",
-   "ulkeler": [
-    "NL"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "doaj:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "Combining sodium hydroxide neutralization, PVA-assisted enzyme protection, and fed-batch feeding improved hydrolysis yield by 18.4%.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "The optimized unwashed fed-batch process produced 35.4 g/L ethanol at 25% solids and 2.7 FPU/g dry substrate, with improved ethanol productivity per unit enzyme and a hydrolysis-stage consumables cost of 2988.8 CNY per metric tonne of ethanol under the tested conditions, excluding costs outside the ",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Baseline hydrolysis showed that enzyme dosage was the main limitation under low-enzyme conditions, while increasing solids loading intensified mass-transfer resistance.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "USO DE SENSORES ÓPTICOS PARA LA FERTILIZACIÓN DE TRIGO (Triticum aestivum L.)",
-   "yil": 2013,
-   "doi": null,
-   "url": "https://www.redalyc.org/pdf/573/57328308002.pdf",
-   "dergi": "Terra Latinoamericana",
-   "dil": "es",
-   "ulkeler": [
-    "MX",
-    "US"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "openalex:es"
-   ],
-   "alintilar": [
-    {
-     "cumle": "No se detectó reducción en los rendimientos al comparar la práctica convencional de los productores y el uso de sensores (P = 0.2713), la fertilización media aplicada, de acuerdo con la tecnología del uso de sensores, fue inferior en 68 kg de N ha-1 en comparación con la aplicada por los productores",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Estos ahorros representaron $1339 ha-1.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Se obtuvo una ecuación de predicción del rendimiento, que demostró ser útil en la recomendación de dosis óptimas de fertilizante nitrogenado.",
-     "tur": "oneri"
-    }
-   ]
-  },
-  {
-   "baslik": "Wheat yield sensitivity to compound hot-dry-windy events is increasing in China.",
-   "yil": 2026,
-   "doi": "10.1038/s43016-026-01452-8",
-   "url": "https://doi.org/10.1038/s43016-026-01452-8",
-   "dergi": "Nature food",
-   "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": false,
-   "bulan": [
-    "europepmc:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "High-temperature, low-humidity events increased by 0.7 hours per decade and were associated with the largest yield losses, reducing county-level yield by up to 7.6% at approximately 10 hours of exposure.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "County-level yield sensitivity also became increasingly negative during 1981-2018, with estimated changes of -31.5 kg ha -  1  h -1  to -15.6 kg ha -1  h -1 , particularly during the middle and late reproductive stages.",
-     "tur": "olculmus_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Investigation of a robust pretreatment technique based on ultrasound-assisted, cost-effective ionic liquid for enhancing saccharification and bioethanol production from wheat straw",
-   "yil": 2023,
-   "doi": "10.1038/s41598-022-27258-9",
-   "url": "https://www.semanticscholar.org/paper/d4b4fba2f6a9ac407eaba0da8b107205e2051d83",
-   "dergi": "Scientific Reports",
-   "dil": null,
-   "ulkeler": [],
-   "acik_erisim": true,
-   "bulan": [
-    "semanticscholar:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "A new approach is aimed to enhance the pretreatment of wheat straw by using low-cost ionic liquid [TEA][HSO 4 ] coupled with ultrasound irradiation.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Moreover, this pretreatment resulted in producing total reducing sugars of 24.5 and 32.1 mg/mL in enzymatic saccharification, respectively, which corresponds to saccharification yields of 67.7% and 79.8% with commercial cellulase enzyme CelluMax for 72 h.",
-     "tur": "olculmus_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Análisis econométrico de la rentabilidad de los inversionistas en la industria panificadora y de pastas colombiana, 2000-2013",
-   "yil": 2016,
-   "doi": "10.25100/cdea.v32i55.4255",
-   "url": "https://cuadernosdeadministracion.univalle.edu.co/index.php/cuadernos_de_administracion/article/view/4255",
-   "dergi": "Cuadernos de Administración",
-   "dil": "en",
-   "ulkeler": [
-    "CO"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "doaj:es"
-   ],
-   "alintilar": [
-    {
-     "cumle": "La rentabilidad del patrimonio (ROE) evidencia una reducción progresiva al pasar de 14,1% en 2000 a 4,4% en 2013; asimismo, el modelo de regresión lineal confirma este comportamiento, explicado en gran medida por los cambios en el margen bruto y la rentabilidad de sus activos.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "De otro lado, un aumento en los precios de venta ajustados a la inflación y una reducción sustancial en el consumo per cápita de pan en los 13 últimos años, al pasar de 32 a 24 kilos-habitante-año, indican un pobre desempeño de los ingresos y el uso de sus activos fijos.",
-     "tur": "olculmus_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Dinâmica da produção de grãos no estado de Santa Catarina no período de 2014 a 2024",
-   "yil": 2025,
-   "doi": null,
-   "url": "https://publicacoes.epagri.sc.gov.br/rac/article/view/2054",
-   "dergi": "Agropecuária Catarinense",
+   "baslik": "The effect of plantation silviculture on soil organic matter and particle-size fractions in Amazonia O efeito de manejo silvicultural de eucalipto sobre matéria orgânica e frações de solo na Amazônia",
+   "yil": 2009,
+   "doi": "10.1590/s0100-06832009000600008",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-06832009000600008",
+   "dergi": "Revista Brasileira de Ciência do Solo",
    "dil": "en",
    "ulkeler": [
     "BR"
@@ -244,24 +116,28 @@
    ],
    "alintilar": [
     {
-     "cumle": "Como resultado, a área total cultivada com grãos em Santa Catarina aumentou 289 mil hectares no período avaliado, refletindo mudanças no uso do solo e na estratégia produtiva dos agricultores.",
+     "cumle": "Aggregates of the managed soils did not decrease in mass as hypothesized, which indicates that soil cultivation in 6 year cycles did not cause large decreases in soil aggregation in either soil texture.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "O milho resultando no aumento da dependência de grãos de outros estados e países.",
+     "cumle": "Agregados dos solos manejados não diminuíram em massa, o que indica que a subsolagem e o manejo em ciclos de 6 anos não causaram um efeito negativo na agregação do solo em ambas as texturas.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The organic matter in the clay plantation soil increased in the fractions considered less protected while this shift from C to structural forms considered more protected was not observed.<br>Este trabalho teve como objetivo investigar a dinâmica dos agregados do solo e das suas frações derivadas dos",
      "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "Agricultura en el Cono Sur ¿Qué se conoce, qué falta por conocer?",
-   "yil": 2018,
-   "doi": "10.29166/siembra.v2i1.1443",
-   "url": "http://revistadigital.uce.edu.ec/index.php/SIEMBRA/article/view/1443",
-   "dergi": "Siembra",
+   "baslik": "Validation of a site speciï¬c management for plant nutrition in the cocoa crop in the province of Guayas, Ecuador Validación del manejo de la nutrición por sitio especíï¬co en una plantación de cacao en la provincia de Guayas, Ecuador",
+   "yil": 2006,
+   "doi": null,
+   "url": "http://revistas.unal.edu.co/index.php/acta_agronomica/article/view/234",
+   "dergi": "Acta Agronómica",
    "dil": "en",
    "ulkeler": [
-    "EC"
+    "CO"
    ],
    "acik_erisim": true,
    "bulan": [
@@ -269,12 +145,139 @@
    ],
    "alintilar": [
     {
-     "cumle": "El aumento de la producción de granos de los últimos 20 años se ha basado principalmente en una fuerte expansión del área sembrada, en especial la de soya, a partir de la incorporación de nuevas áreas y del cambio de uso de la tierra con una drástica reducción de las áreas bajo pasturas y, en menor ",
+     "cumle": "This area cover 62.7 ha and represent 20.2% of the total area, in which it is necessary to improve the drainage system.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "En este artículo se discuten aspectos relacionados al manejo de suelos y cultivos y de los sistemas de producción en cuatro países del Cono Sur en lo que se refiere a: 1) su compleja actualidad (que se conoce), y 2) conceptos y líneas de trabajo que podrían contribuir a una agricultura sostenible (¿",
-     "tur": "oneri"
+     "cumle": "La implantaci&amp;oacute;n del manejo por sitio espec&amp;iacute;ï¬co permiti&amp;oacute; corregir problemas de acidez del suelo y toxicidad de hierro y mejorar la productividad en los lotes de la hacienda Las Ca&amp;ntilde;as. &lt;/p&gt;&lt;p align=\"justify\"&gt;&lt;strong&gt;Palabras clave:&lt;/st",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In the cocoa crop at Las Ca&amp;ntilde;as Farm, Puerto Inca, Canton Naranjal, province of Guayas, Ecuador, a site speciï¬c management experiment for plant nutrition to optimize the use of fertilizers and to improve productivity was carried out.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Agricultural Use of Lands Affected by Deep-Seated Landslides in the Transylvanian Basin and Its Consequences on Soil Physicochemical Properties",
+   "yil": 2026,
+   "doi": "10.3390/app16083744",
+   "url": "https://www.mdpi.com/2076-3417/16/8/3744",
+   "dergi": "Applied Sciences",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Exposed zones exhibit reduced nitrogen and humus content, altered textures, and higher carbonate influence, indicating lower fertility potential despite 65 years of pedogenesis.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Spatial assessment using Sentinel-2-derived NDMI and USLE-based erosion modelling confirms increased moisture stress and higher erosion susceptibility in areas with exposed substratum.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "These findings demonstrate that the leveling of the two studied deep-seated landslide bodies, although effective in expanding arable surfaces, leads to persistent soil degradation patterns and reduced agro-ecological resilience.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Tarımsal Kirlilik ve Toprak Sağlığı",
+   "yil": 2026,
+   "doi": "10.37609/akya.4095.c6483",
+   "url": "https://doi.org/10.37609/akya.4095.c6483",
+   "dergi": "Akademisyen Kitabevi eBooks",
+   "dil": "tr",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bölüm, 4R esaslı besin yönetimi, entegre zararlı yönetimi, koruyucu toprak işleme, hassas tarım uygulamaları ve biyokömür gibi iyileştirici stratejileri değerlendirerek sürdürülebilir toprak yönetimi için bütüncül bir çerçeve sunmaktadır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The chapter further presents an integrated framework for sustainable soil management by assessing remedial and preventive strategies, including 4R nutrient stewardship, integrated pest management, conservation tillage, precision agriculture practices, and biochar applications.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Gestion intégrée de la fertilité du sol et des mauvaises  herbes en riziculture de bas-fond dans l’ouest du  Burkina Faso.",
+   "yil": 2023,
+   "doi": "10.35759/jabs.191.5",
+   "url": "https://doi.org/10.35759/jabs.191.5",
+   "dergi": "Journal of Applied Biosciences",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Le traitement désherbage chimique + compost + fumure minérale a permis une réduction de la  biomasse des mauvaises herbes de 78 % et de relever le niveau du pH de 15,9 % par rapport à  l’association désherbage chimique témoin sans fertilisation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The chemical weed control + compost + mineral fertilizer treatment reduced weed  biomass by 78% and raised pH levels by 15.9% compared with the chemical weed control without  fertilization.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Effets de différents modes de gestion de la fertilité du sol sur les performances du niébé (Vigna unguiculata) et de l’Ambérique (Vigna radiata) à l’Ouest du Burkina Faso",
+   "yil": 2023,
+   "doi": "10.4314/ijbcs.v17i1.19",
+   "url": "https://doi.org/10.4314/ijbcs.v17i1.19",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "dil": "fr",
+   "ulkeler": [
+    "BF"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Les résultats montrent une augmentation significative du nombre de nodules avec T2 (25,74 nodules/pied) par rapport aux autres modes de travail du sol.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The results show a significant increase in nodule number with T2 (25.74 nodules/foot) compared to the other tillage modes.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "The Potential of Microgranular Fertilizers to Reduce Nutrient Surpluses When Growing Maize (<i>Zea mays</i>) in Regions with High Livestock Farming Intensity.",
+   "yil": 2024,
+   "doi": "10.3390/life14010081",
+   "url": "https://doi.org/10.3390/life14010081",
+   "dergi": "Life (Basel, Switzerland)",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:de"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The application of the organomineral microgranular fertilizer resulted in dry matter yields that were 15% higher (2.8 Mg per hectare) than the DAP variant, while higher yields using the mineral microgranular fertilizer only occurred in a single year.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The higher yield of the organomineral microgranular fertilizer and the lower phosphorus amounts as a result of using that product resulted in a moderate phosphorus excess of 2.7 kg P ha -1 , while DAP fertilization resulted in a surplus of 25.5 kg per hectare.",
+     "tur": "olculmus_etki"
     }
    ]
   }
