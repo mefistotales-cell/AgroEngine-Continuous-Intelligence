@@ -90,6 +90,30 @@ def test_dergi_kayitlari_tekil_issn_ve_semada_zorunlu():
         jsonschema.validate([eksik], sema)
 
 
+def test_openalex_kurum_kimlik_ile_ve_zorunlu():
+    u = ak.istek("openalex_kurum", GUN, {"openalex_kurum": "I55931168"})
+    assert "authorships.institutions.lineage:I55931168," in u and "topics.field.id:11," in u
+    assert "from_publication_date:2026-11-13" in u and "type:article" in u
+    for kotu in (None, {}, {"openalex_kurum": "55931168"}, {"openalex_kurum": "I1,language:tr"}):  # süzgece ek koşul sokulamaz
+        with pytest.raises(ValueError):
+            ak.istek("openalex_kurum", GUN, kotu)
+    assert ak.satirlar("openalex_kurum", json.dumps(OA).encode())[0]["link"] == "https://doi.org/10.1/x"
+
+
+def test_universite_kayitlari_tekil_kurum_haftalik_ve_semada_zorunlu():
+    import json as _j
+    from pathlib import Path
+    jsonschema = pytest.importorskip("jsonschema")
+    kok = Path(__file__).resolve().parents[1]
+    reg = _j.loads((kok / "config/global_sources.json").read_text(encoding="utf-8"))
+    kurum = [s for s in reg if s.get("api") == "openalex_kurum"]
+    assert len(kurum) >= 33 and len({s["openalex_kurum"] for s in kurum}) == len(kurum)
+    assert all(s["okuma_gunu"] and s["homepage"] == f"https://openalex.org/{s['openalex_kurum']}" for s in kurum)
+    sema = _j.loads((kok / "config/schemas/global_sources.schema.json").read_text(encoding="utf-8"))
+    eksik = {k: v for k, v in kurum[0].items() if k != "openalex_kurum"}
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate([eksik], sema)
+
 def test_wp_json_kaydin_alan_adinda_ve_html_temizlenir():
     u = ak.istek("wp_json", GUN, {"homepage": "https://www.tzob.org.tr/"})
     assert u.startswith("https://www.tzob.org.tr/wp-json/wp/v2/posts?") and "after=2026-11-13T00%3A00%3A00" in u

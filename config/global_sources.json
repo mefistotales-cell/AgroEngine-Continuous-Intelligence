@@ -3767,6 +3767,666 @@
     "okuma_gunu": "pazartesi"
   },
   {
+    "name": "Çukurova Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I55931168",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I55931168",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I55931168 (Cukurova University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Ankara Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I149218525",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I149218525",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I149218525 (Ankara University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Ege Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I41641357",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I41641357",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I41641357 (Ege University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Akdeniz Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I197907453",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I197907453",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I197907453 (Akdeniz University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Selçuk Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I137996928",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I137996928",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I137996928 (Selçuk University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Bursa Uludağ Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I131835042",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I131835042",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I131835042 (Bursa Uludağ Üni̇versi̇tesi̇), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Harran Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I80538482",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I80538482",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I80538482 (Harran University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Tekirdağ Namık Kemal Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I125454184",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I125454184",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I125454184 (Tekirdağ Namık Kemal University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Aydın Adnan Menderes Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I76806599",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I76806599",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I76806599 (Adnan Menderes University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Tokat Gaziosmanpaşa Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I238144855",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I238144855",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I238144855 (Tokat Gaziosmanpaşa Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Erciyes Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I87673952",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I87673952",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I87673952 (Erciyes University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Dicle Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I123466251",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I123466251",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I123466251 (Dicle University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Isparta Uygulamalı Bilimler Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210118295",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210118295",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I4210118295 (Isparta University of Applied Sciences), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Kahramanmaraş Sütçü İmam Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I46017",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I46017",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I46017 (Kahramanmaraş Sütçü İmam University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Hatay Mustafa Kemal Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I46000314",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I46000314",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I46000314 (Mustafa Kemal University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Niğde Ömer Halisdemir Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I198265615",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I198265615",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I198265615 (Niğde Ömer Halisdemir Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Mersin Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I51780484",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I51780484",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I51780484 (Mersin Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Eskişehir Osmangazi Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I51209816",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I51209816",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I51209816 (Eskişehir Osmangazi University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Van Yüzüncü Yıl Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I118567650",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I118567650",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I118567650 (Van Yüzüncü Yıl Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Bingöl Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I147699246",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I147699246",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I147699246 (Bingöl University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Siirt Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I149717392",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I149717392",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I149717392 (Siirt Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Kırşehir Ahi Evran Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I204483917",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I204483917",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I204483917 (Ahi Evran University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Bolu Abant İzzet Baysal Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I76973811",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I76973811",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I76973811 (Bolu Abant İzzet Baysal University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Çanakkale Onsekiz Mart Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I115953327",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I115953327",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I115953327 (Çanakkale Onsekiz Mart Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Uşak Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I204585392",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I204585392",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I204585392 (Usak University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Yozgat Bozok Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I2799303410",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I2799303410",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I2799303410 (Yozgat Bozok Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Kafkas Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I135987583",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I135987583",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I135987583 (Kafkas University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Burdur Mehmet Akif Ersoy Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I54515432",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I54515432",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I54515432 (Burdur Mehmet Akif Ersoy Üniversitesi), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Aksaray Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I121596126",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I121596126",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I121596126 (Aksaray University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Kastamonu Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I98905743",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I98905743",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I98905743 (Kastamonu University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Recep Tayyip Erdoğan Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I161597582",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I161597582",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I161597582 (Recep Tayyip Erdoğan University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Ordu Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I64957398",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I64957398",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I64957398 (Ordu University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Giresun Üniversitesi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I148202161",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I148202161",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 üniversite (13 Aralık 2026): OpenAlex kurum kaydı I148202161 (Giresun University), alt birimleri dahil; 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) makale var (canlı sayım). Haftalık (salı) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
     "name": "Türkiye Ziraat Odaları Birliği",
     "region": "Türkiye",
     "language": "tr",
