@@ -11,7 +11,7 @@ import argparse
 import hashlib
 import json
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from app.comparison.gaps import publisher, valid_source
@@ -415,6 +415,64 @@ def latest(db_path, kinds=None, include_withdrawn=False):
     out = [{"kind": k, "key": key, "payload": json.loads(p), "sources": json.loads(s), "origin": o, "recorded": str(r)}
            for k, key, p, s, o, r, rn in rows if rn == 1]
     return [e for e in out if (not kinds or e["kind"] in kinds) and (include_withdrawn or not e["payload"].get("geri_cekildi"))]
+
+
+# V7 §9 gözden geçirme aralığı (gün). Editöryal varsayılandır, ölçüm değildir: fiyat hızlı, yapısal bilgi yavaş eskir.
+# Listede olmayan tür için VARSAYILAN_GOZDEN_GECIRME kullanılır.
+GOZDEN_GECIRME_GUN = {"market_price": 30, "production_cost": 365, "policy": 180, "development": 90,
+                      "source_reliability": 30, "gap_closure": 180, "institutional_gap": 180,
+                      "recommendation_outcome": 180, "investment": 365, "technology": 365,
+                      "research": 730, "feed_nutrient": 730, "editor_correction": 365}
+VARSAYILAN_GOZDEN_GECIRME = 365
+
+
+def surumler(db_path, kinds=None, key=None, include_withdrawn=True):
+    """V7 §9 sürüm görünümü, mevcut `knowledge_entries` tablosundan türetilir (şema değişmez, geriye uyumlu).
+
+    knowledge_id = tür:anahtar; version_id = content_hash = içerik özeti (digest); version 1'den artar;
+    previous_version_id önceki sürümün özeti; valid_from kaydın ilk yazıldığı gün; valid_until sonraki sürümün
+    yazıldığı gün (güncel sürümde boş); next_review_at yalnız güncel sürümde, valid_from + tür aralığı.
+    confidence_score yalnız kayıt kendi taşıyorsa doldurulur; uydurulmaz. Aynı içerik yeni sürüm açmaz (aynı özet).
+    Sıra `latest` ile aynıdır: gün, revizyon, özet.
+    """
+    import duckdb
+    if not Path(db_path).exists():
+        return []
+    with closing(duckdb.connect(str(db_path), read_only=True)) as db:
+        if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return []
+        rows = db.execute("SELECT kind, key, digest, payload, sources, origin, recorded, "
+                          "row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) AS rn, "
+                          "count(*) OVER (PARTITION BY kind, key) AS n FROM knowledge_entries").fetchall()
+    gruplar = {}
+    for k, kk, dg, p, src, o, rec, rn, n in rows:
+        if (kinds and k not in kinds) or (key is not None and kk != key):
+            continue
+        gruplar.setdefault((k, kk), []).append((n - rn + 1, dg, json.loads(p), json.loads(src), o, rec))
+    out = []
+    for (k, kk), vs in sorted(gruplar.items()):
+        vs.sort(key=lambda v: v[0])
+        for i, (ver, dg, p, src, o, rec) in enumerate(vs):
+            guncel = i == len(vs) - 1
+            if guncel and p.get("geri_cekildi") and not include_withdrawn:
+                continue
+            gun = GOZDEN_GECIRME_GUN.get(k, VARSAYILAN_GOZDEN_GECIRME)
+            out.append({"knowledge_id": f"{k}:{kk}", "kind": k, "key": kk, "version": ver, "version_id": dg,
+                        "content_hash": dg, "previous_version_id": vs[i - 1][1] if i else None,
+                        "valid_from": str(rec), "valid_until": None if guncel else str(vs[i + 1][5]),
+                        "status": "geri_cekildi" if p.get("geri_cekildi") else "gecerli" if guncel else "yerine_gecildi",
+                        "next_review_at": str(rec + timedelta(days=gun)) if guncel else None,
+                        "confidence_score": p.get("confidence_score"),
+                        "verification": p.get("verification") or p.get("evidence_class"),
+                        "sources": src, "origin": o})
+    return out
+
+
+def gozden_gecirilecekler(db_path, day):
+    """`next_review_at` günü gelmiş ya da geçmiş güncel sürümler (geri çekilenler hariç)."""
+    gun = str(day)
+    return [v for v in surumler(db_path, include_withdrawn=False)
+            if v["next_review_at"] and v["next_review_at"] <= gun]
 
 
 def context(entries, subjects, publishers=(), limit=12):

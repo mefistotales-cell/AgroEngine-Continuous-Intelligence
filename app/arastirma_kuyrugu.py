@@ -13,12 +13,16 @@ Kurallar:
   - Başarısız görev, `retry` durumunda 2^(deneme-1) saat (en çok BEKLEME_UST_H) beklemeden yeniden verilmez;
     EN_COK_DENEME başarısızlıktan sonra `blocked` olur (editör kararı bekler).
   - Her durum değişikliği ekleme-yalnız `gorev_gecmisi` tablosuna yazılır; görev silinmez (`archived`).
+  - Deneyim belleği (Aşama 3): yürütücü koşuları `kosular`a, kaynak başına sonuç (`veri_yok`, `basarisiz`, `hata`,
+    `basarili`) `deneyim`e yazılır. `al` görevi bir planla verir: aynı eksik ailesinde tekrar tekrar sonuç vermemiş
+    kaynaklar `kacinilacak` olur; başarısız yöntem körlemesine tekrarlanmaz.
 
 Depolama: ayrı SQLite dosyası (işletim durumu). Ortak hazineye (research.duckdb) yazmaz; tek yazar kuralı korunur.
 Ağ, yapay zekâ ya da yayın yoktur.
 
     python -m app.arastirma_kuyrugu uret --db KUYRUK.sqlite [--kayit ARASTIRMA_CIKTI/kayit.json ...]
     python -m app.arastirma_kuyrugu durum --db KUYRUK.sqlite
+    python -m app.arastirma_kuyrugu plan --db KUYRUK.sqlite --gorev eks-eko-02
 """
 import argparse
 import hashlib
@@ -99,7 +103,26 @@ CREATE TABLE IF NOT EXISTS gorev_gecmisi(
   sira INTEGER PRIMARY KEY, gorev_id TEXT NOT NULL REFERENCES gorevler(gorev_id), onceki TEXT, sonraki TEXT NOT NULL,
   aktor TEXT NOT NULL, not_ TEXT, zaman TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS gorev_durum ON gorevler(durum, puan);
+CREATE TABLE IF NOT EXISTS kosular(
+  kosu_id TEXT PRIMARY KEY, soru_id TEXT NOT NULL, baslangic TEXT, sure_ms INTEGER, motorlar TEXT NOT NULL,
+  eksik_sayisi INTEGER NOT NULL, kaydedilme TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS deneyim(
+  sira INTEGER PRIMARY KEY, olay TEXT NOT NULL, gorev_id TEXT NOT NULL DEFAULT '', konu TEXT NOT NULL,
+  kaynak TEXT NOT NULL, sonuc TEXT NOT NULL, neden TEXT, zaman TEXT NOT NULL, UNIQUE(olay, gorev_id, kaynak));
+CREATE INDEX IF NOT EXISTS deneyim_gorev ON deneyim(gorev_id);
 """
+
+# Deneyim belleği (V7 CLC Aşama 3): hangi kaynak hangi eksik için denendi, sonuç ne oldu.
+#   veri_yok  : yürütücü motoru kaynağa baktı, eksik bilgi orada yok (koşu kaydından)
+#   basarisiz : görev denemesi bu kaynakla sonuç vermedi (`ilerlet(..., "retry", denenen_kaynaklar=...)`)
+#   hata      : motor çalışırken hata verdi
+#   basarili  : görev bu kaynakla doğrulandı ya da tamamlandı
+SONUCLAR = ("veri_yok", "basarisiz", "hata", "basarili")
+BASARISIZ_SONUC = ("veri_yok", "basarisiz")
+# Bir kaynak, aynı eksik ailesinde (görev + aynı envanter eksiğine bağlı görevler) en az bu kadar AYRI olayda
+# sonuç vermemiş ve hiç başarılı olmamışsa planda "kaçınılacak" olur. Tek olay tesadüf sayılır.
+KACIN_ESIK = 2
+MOTOR_YOK = "(uzman motor yok)"
 
 
 def _simdi(simdi=None):
@@ -154,6 +177,98 @@ def envanter_gorevleri(kuyruk):
     return out
 
 
+def _arg_kimligi(e):
+    return "arg-" + _kimlik(e.get("konu"), e.get("urun"), e.get("il"), e.get("neden") or "")
+
+
+def _kaynak_adi(k):
+    return k.get("ad") or k.get("dosya") or k.get("url") or "(adsız kaynak)"
+
+
+def _surum(k):
+    """Kaynağın içerik sürümü: dosya SHA-256'sı; yoksa kaynak kaydının (ad, adres, dönem, değer…) özeti."""
+    return (k.get("sha256") or "")[:16] or _kimlik(json.dumps(k, ensure_ascii=False, sort_keys=True))
+
+
+def kosu_kaydet(db, kayit, simdi=None):
+    """Yürütücü koşusunu kalıcı deneyime yazar: koşu özeti ve her eksik için bakılan kaynaklar (`veri_yok`), hata veren
+    motorlar (`hata`). Aynı koşu (yürütücü `gorev_id`) ikinci kez yazılmaz. Olay kaynağın içerik sürümüdür
+    (`_surum`): değişmemiş veriyle tekrarlanan koşu, aynı gözlemi yeniden saymaz. Koşu kaydının yalnız sayımları ve
+    kaynak adları saklanır; bulgu değerleri hazinede ve çıktı klasöründedir."""
+    kid = kayit.get("gorev_id")
+    if not kid:
+        raise ValueError("kayıtta gorev_id yok")
+    t = _simdi(simdi)
+    sonuc = kayit.get("sonuc") or {}
+    motorlar = sonuc.get("motorlar") or {}
+    eks = (sonuc.get("eksikler") or {}).get("eksikler") or []
+    gunluk = kayit.get("motor_gunlugu") or {}
+    say = {"yeni_kosu": False, "veri_yok": 0, "hata": 0}
+    with baglan(db) as c:
+        if c.execute("SELECT 1 FROM kosular WHERE kosu_id=?", (kid,)).fetchone():
+            return say
+        c.execute("INSERT INTO kosular VALUES(?,?,?,?,?,?,?)",
+                  (kid, (kayit.get("soru") or {}).get("id") or "", kayit.get("baslangic"), kayit.get("sure_ms"),
+                   json.dumps(gunluk, ensure_ascii=False, sort_keys=True), len(eks), t))
+        say["yeni_kosu"] = True
+        for e in eks:
+            konu = e.get("konu") or ""
+            kaynaklar = {_kaynak_adi(k): _surum(k) for k in (motorlar.get(konu) or {}).get("kaynaklar") or []}
+            for k, surum in (kaynaklar or {MOTOR_YOK: None}).items():
+                # Olay = kaynağın içerik sürümü: aynı veriyle tekrarlanan koşu yeni kanıt değildir.
+                olay = "veri:" + surum if surum else "kosu:" + kid
+                n = c.execute("INSERT OR IGNORE INTO deneyim(olay,gorev_id,konu,kaynak,sonuc,neden,zaman) VALUES(?,?,?,?,?,?,?)",
+                              (olay, _arg_kimligi(e), konu, k, "veri_yok", e.get("neden"), t)).rowcount
+                say["veri_yok"] += n
+        for m, g in sorted(gunluk.items()):
+            if g.get("durum") != "tamam":
+                c.execute("INSERT OR IGNORE INTO deneyim(olay,gorev_id,konu,kaynak,sonuc,neden,zaman) VALUES(?,?,?,?,?,?,?)",
+                          ("kosu:" + kid, "", m, "motor:" + m, "hata", g.get("hata") or g.get("durum"), t))
+                say["hata"] += 1
+    return say
+
+
+def _aile(c, r):
+    """Görevin eksik ailesi: kendisi, bağlı olduğu envanter görevi ve aynı envanter eksiğine bağlı diğer görevler."""
+    bag = r["envanter_bagi"] or (r["kaynak_kimligi"] if r["kaynak"] == "envanter" else None)
+    if not bag:
+        return [r["gorev_id"]]
+    ids = [x[0] for x in c.execute("SELECT gorev_id FROM gorevler WHERE envanter_bagi=?", (bag,))]
+    return sorted({r["gorev_id"], "eks-" + bag, *ids})
+
+
+def _plan(c, r):
+    aile = _aile(c, r)
+    q = ",".join("?" * len(aile))
+    kay = {}
+    for kaynak, sonuc, olay in c.execute(f"SELECT kaynak, sonuc, olay FROM deneyim WHERE gorev_id IN ({q})", aile):
+        d = kay.setdefault(kaynak, {"basarisiz_olay": set(), "basarili": 0, "hata": 0})
+        if sonuc in BASARISIZ_SONUC:
+            d["basarisiz_olay"].add(olay)
+        elif sonuc == "basarili":
+            d["basarili"] += 1
+        else:
+            d["hata"] += 1
+    kacin = sorted(k for k, d in kay.items()
+                   if not k.startswith("(") and d["basarili"] == 0 and len(d["basarisiz_olay"]) >= KACIN_ESIK)
+    onerilen = [k for k in json.loads(r["onerilen_kaynaklar"]) if k not in kacin]
+    return {"aile": aile, "kacinilacak": kacin, "onerilen": onerilen,
+            "motor_yok": MOTOR_YOK in kay,
+            "deneyim": {k: {"basarisiz": len(d["basarisiz_olay"]), "basarili": d["basarili"], "hata": d["hata"]}
+                        for k, d in sorted(kay.items())},
+            "kural": f"Aynı eksik ailesinde ≥{KACIN_ESIK} ayrı olayda sonuç vermeyen ve hiç başarılı olmayan kaynak "
+                     "yeniden denenmez; yeni kaynak ya da yöntem gerekir."}
+
+
+def plan(db, gorev_id):
+    """Görev için deneyime dayalı plan: kaçınılacak kaynaklar, kalan önerilen kaynaklar, kaynak başına geçmiş."""
+    with baglan(db) as c:
+        r = c.execute("SELECT * FROM gorevler WHERE gorev_id=?", (gorev_id,)).fetchone()
+        if not r:
+            raise ValueError(f"görev yok: {gorev_id}")
+        return _plan(c, r)
+
+
 def yurutucu_gorevleri(kayit):
     """Araştırma yürütücüsü kaydının eksikleri → görev tanımları. Aynı (konu, ürün, il, neden) tek görevdir."""
     soru = kayit.get("soru") or {}
@@ -163,7 +278,7 @@ def yurutucu_gorevleri(kayit):
     for e in eks:
         konu, urun, il, neden = e.get("konu"), e.get("urun"), e.get("il"), e.get("neden") or ""
         motor = konu if konu in YURUTUCU_ONCELIK else None
-        out.append({"gorev_id": "arg-" + _kimlik(konu, urun, il, neden), "kaynak": "arastirma",
+        out.append({"gorev_id": _arg_kimligi(e), "kaynak": "arastirma",
                     "kaynak_kimligi": f"{konu}|{urun}|{il}", "konu": konu or "", "urun": urun, "kapsam": il or "Türkiye",
                     "eksik": neden, "gerekce": f"Araştırma sorusu '{sid}' bu bilgi olmadan tamamlanamadı ({konu})",
                     "oncelik": YURUTUCU_ONCELIK.get(motor, "P2") if motor else "P2", "eksiklik": "baslanmadi",
@@ -243,7 +358,8 @@ def al(db, sahip, simdi=None, kira_dk=KIRA_DK, konu=None):
         c.execute("INSERT INTO gorev_gecmisi(gorev_id,onceki,sonraki,aktor,not_,zaman) VALUES(?,?,?,?,?,?)",
                   (r["gorev_id"], r["durum"], "researching", sahip,
                    f"kira süresi dolmuş görev devralındı (önceki sahip {r['kilit_sahibi']})" if devralma else "alındı", t))
-        return dict(c.execute("SELECT * FROM gorevler WHERE gorev_id=?", (r["gorev_id"],)).fetchone())
+        g = c.execute("SELECT * FROM gorevler WHERE gorev_id=?", (r["gorev_id"],)).fetchone()
+        return {**dict(g), "plan": _plan(c, g)}
 
 
 def ilerlet(db, gorev_id, sahip, durum, not_="", denenen_kaynaklar=(), sonuc=None, dogrulama=None, simdi=None):
@@ -283,6 +399,12 @@ def ilerlet(db, gorev_id, sahip, durum, not_="", denenen_kaynaklar=(), sonuc=Non
                    r["kilit_sahibi"] if tut else None, r["kira_bitis"] if tut else None, t, gorev_id))
         c.execute("INSERT INTO gorev_gecmisi(gorev_id,onceki,sonraki,aktor,not_,zaman) VALUES(?,?,?,?,?,?)",
                   (gorev_id, r["durum"], hedef, sahip, not_, t))
+        sonuc_turu = "basarisiz" if durum == "retry" else "basarili" if hedef in ("validated", "completed") else None
+        if sonuc_turu:
+            olay = f"deneme:{deneme}" if sonuc_turu == "basarisiz" else f"dogrulama:{hedef}"
+            for k in dict.fromkeys(denenen_kaynaklar):
+                c.execute("INSERT OR IGNORE INTO deneyim(olay,gorev_id,konu,kaynak,sonuc,neden,zaman) VALUES(?,?,?,?,?,?,?)",
+                          (olay, gorev_id, r["konu"], k, sonuc_turu, not_, t))
         return hedef
 
 
@@ -296,7 +418,14 @@ def durum(db):
         ust = [dict(r) for r in c.execute(
             "SELECT gorev_id, puan, oncelik, konu, urun, kapsam, talep, substr(eksik,1,120) AS eksik FROM gorevler "
             "WHERE durum IN ('pending','retry') ORDER BY puan DESC, olusturma, gorev_id LIMIT 10")]
-    return {"durum": say, "acik_oncelik": onc, "kaynak": kay, "en_oncelikli": ust}
+        kosu = c.execute("SELECT count(*), count(DISTINCT soru_id) FROM kosular").fetchone()
+        den = {r[0]: r[1] for r in c.execute("SELECT sonuc, count(*) FROM deneyim GROUP BY 1")}
+        tekrar = [dict(r) for r in c.execute(
+            "SELECT konu, kaynak, count(DISTINCT olay) AS olay, count(DISTINCT gorev_id) AS gorev FROM deneyim "
+            "WHERE sonuc IN ('veri_yok','basarisiz') AND kaynak NOT LIKE '(%' GROUP BY 1, 2 HAVING count(DISTINCT olay)>=? "
+            "ORDER BY olay DESC, gorev DESC, konu, kaynak LIMIT 10", (KACIN_ESIK,))]
+    return {"durum": say, "acik_oncelik": onc, "kaynak": kay, "en_oncelikli": ust,
+            "deneyim": {"kosu": kosu[0], "soru": kosu[1], "sonuc": den, "tekrar_eden_basarisizlik": tekrar}}
 
 
 def gecmis(db, gorev_id):
@@ -314,15 +443,25 @@ def main(argv=None):
     u.add_argument("--envanter-yok", action="store_true", help="bilgi hazinesi eksik envanterini katma")
     d = alt.add_parser("durum")
     d.add_argument("--db", required=True)
+    pl = alt.add_parser("plan")
+    pl.add_argument("--db", required=True)
+    pl.add_argument("--gorev", required=True)
     a = p.parse_args(argv)
     if a.komut == "uret":
         tanim = []
         if not a.envanter_yok:
             from app import knowledge
             tanim += envanter_gorevleri(knowledge.queue())
-        for k in a.kayit:
-            tanim += yurutucu_gorevleri(json.loads(Path(k).read_text(encoding="utf-8")))
+        kayitlar = [json.loads(Path(k).read_text(encoding="utf-8")) for k in a.kayit]
+        for k in kayitlar:
+            tanim += yurutucu_gorevleri(k)
         print("KUYRUK", json.dumps(uret(a.db, tanim), ensure_ascii=False))
+        kos = [kosu_kaydet(a.db, k) for k in kayitlar]
+        print("DENEYIM", json.dumps({"yeni_kosu": sum(k["yeni_kosu"] for k in kos), "veri_yok": sum(k["veri_yok"] for k in kos),
+                                     "hata": sum(k["hata"] for k in kos)}, ensure_ascii=False))
+    elif a.komut == "plan":
+        print(json.dumps(plan(a.db, a.gorev), ensure_ascii=False, indent=1))
+        return 0
     print(json.dumps(durum(a.db), ensure_ascii=False, indent=1))
     return 0
 
