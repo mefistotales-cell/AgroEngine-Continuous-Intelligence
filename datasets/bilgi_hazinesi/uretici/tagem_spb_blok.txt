@@ -29,7 +29,7 @@ _TNOT = {
     "tg_biyo": "Girilenler: Destek politika (Tablo 4), Bilimsel bulgu (gen bankası, korunan alan, tescil sayıları), tablo satırları. Tablo 6 (eylem tablosu) ve Tablo 8 (kayıt formu) sayısal veri olmadığı için girilmedi.",
     "tg_bag": "Girilenler: Üretim verim (Tablo 25 Türkiye 2000-2021, Tablo 26 ilk 10 il 2021), Ürün fiyat (Tablo 28), tablo satırları, çelişkiler. Tablo 29 (reel fiyat, türetilmiş) seçilmiş sayfaya alınmadı; Tablo 44-45 projeksiyon girilmedi.",
     "tg_zeytin": "Girilenler: Üretim verim (Tablo 10, 30, 33), Bitkisel maliyet (Tablo 19-20), Ürün fiyat (Tablo 36), Destek politika (Tablo 22 zeytinyağı satırı), tablo satırları, çelişkiler. Tablo 24-28 (tahmin) girilmedi.",
-    "tg_topraksu": "27 çizelgenin tamamı 'Gübre tavsiye (ek)' sayfasında (4.629 değer). Yayın yılı belgede yazılı değil.",
+    "tg_topraksu": "27 çizelgenin tamamı 'Gübre tavsiye (ek)' sayfasında (4.694 hücre; metin satırında hücresi eksik 8 satır konum eşlemesi ve sayfa görüntüsüyle çözüldü). Yayın yılı belgede yazılı değil.",
     "tg_bsu": "Bu belgenin verisi depoda (datasets/ekim/tagem_dsi_2017_*) zaten vardı ve hazinede (Meteoroloji istasyon, Sulama ihtiyacı, Ekim hasat) kullanılıyor. Bu turda bağımsız yeniden okundu: 7.408 istasyon×ürün satırı depo ile birebir aynı, 0 fark. 36 onluk değer ilk kez 'Onluk ETc ETo yağış (ek)' sayfasına girildi.",
 }
 for _k in [k for k in M if k.startswith("tg_")]:
@@ -82,11 +82,18 @@ for _x in _GTV["kayit"]:
     add("Gübre tavsiye (ek)", TG, İlçe_veya_alt_bölge=f"{_x['bolge']} bölgesi", Çizelge=_x["cizelge"], Besin_elementi=_x["besin"], Bitki=_x["bitki"], Tarım_şekli=_x["sekil"],
         Toprak_analiz_sınıfı=_x["sinif"], Sınıf_ölçütü=_OLC[_x["besin"]], Tavsiye_miktarı=_x["deger"], Birim=f"kg {_x['besin']}/da", Belgedeki_yazım=_x["ham"], **mk("tg_topraksu", f"PDF s.{_x['sayfa']}, {_x['cizelge']}"),
         Güvenilirlik=_TGV + " (TOPRAKSU arşiv verisi)", Not=" ".join(_n))
-for _x in _GTV["atlanan"]:
-    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=f"TOPRAKSU gübre tavsiye: {_x['cizelge']} satırı", Beklenen_kapsam="Satırdaki tüm toprak sınıfları",
-        Mevcut_kapsam="Satırda sınıf sayısından az hücre var", Eksik_kayıt=_x["satir"], Öncelik="Düşük", Sorumlu="Editör", Durum="Açık: hücre-sınıf eşlemesi belirsiz; değer uydurulmadı",
-        Güvenilirlik=_TGV, **mk("tg_topraksu", f"PDF s.{_x['sayfa']}"), Not="Satır girilmedi; PDF görüntüsünden editör kontrolü gerekli.")
-KARAR["topraksu_ege_k2o_cift"] = KK + "Çizelge 16 ve 18'in ikisi de 'Ege Bölgesi' potasyum tavsiyesi başlığını taşıyor; 100 ortak hücrenin 36'sında değer farklı. Potasyum bölümünde Trakya çizelgesi yok; çizelgelerden biri büyük olasılıkla Trakya'ya ait ve başlığı hatalı. Birincil kaynakla doğrulanamadı; ikisi de çizelge numarasıyla girildi. Ege için Çizelge 16 (bölümdeki ilk Ege çizelgesi) kullanılsın, Çizelge 18 analizde kullanılmasın."
+for _x in json.load(open(os.path.join(_XD, "tagem_gubre_konum.json"), encoding="utf-8")):
+    # pdftotext satırında hücre eksikti; değerler kelime konumuyla sütunlara eşlendi ve sayfa görüntüsünden doğrulandı
+    _b, _s = [c.strip() for c in _x["satir"].split("|")][:2]
+    _g = next(g for g in _GTV["kayit"] if g["cizelge"] == _x["cizelge"])
+    _es = {e["sinif"]: e["deger"] for e in _x["eslesme"]}
+    for _sn in _x["siniflar"]:
+        _h = _es.get(_sn)
+        add("Gübre tavsiye (ek)", TG, İlçe_veya_alt_bölge=f"{_g['bolge']} bölgesi", Çizelge=_x["cizelge"], Besin_elementi=_g["besin"], Bitki=_b, Tarım_şekli=_s,
+            Toprak_analiz_sınıfı=_sn.replace("-", "–"), Sınıf_ölçütü=_OLC[_g["besin"]], Tavsiye_miktarı=(float(_h) if _h not in (None, "-") else None), Birim=f"kg {_g['besin']}/da",
+            Belgedeki_yazım=(_h if _h is not None else "(boş hücre)"), **mk("tg_topraksu", f"PDF s.{_x['sayfa']}, {_x['cizelge']}", Doğrulama_durumu="Metin satırında hücre eksikti; kelime konumuyla sütuna eşlendi ve sayfa görüntüsünden doğrulandı"), Güvenilirlik=_TGV + " (TOPRAKSU arşiv verisi)",
+            Not="Yayın yılı belgede yok; TOPRAKSU dönemi verisi, 2026 değil." + (" Belgede '-' (tavsiye verilmemiş)." if _h == "-" else " Belgede hücre boş; değer bilinmiyor." if _h is None else ""))
+KARAR["topraksu_ege_k2o_cift"] = KK + "Çizelge 16 ve 18'in ikisi de belgede 'Ege Bölgesi' potasyum tavsiyesi başlığını taşıyor; 100 ortak hücrenin 36'sında değer farklı. Hangisinin hangi bölgeye ait olduğu belgeden kanıtlanamadı; hiçbiri başka bölgeye (ör. Trakya) atanmadı, ikisi de belgedeki başlığıyla ve çizelge numarasıyla tutuldu. Ege için potasyum tavsiyesi kullanılırken iki çizelge birlikte gösterilsin ve fark belirtilsin; birincil TOPRAKSU kaydı bulunursa karar yenilenecek."
 KARAR["topraksu_kno3_azot"] = KK + "Azot bölümünde potasyum nitrat '%44 Azot - %13 Fosfor' diye tanımlanıyor; KNO3 gerçekte %13 N, %44-46 K2O içerir ve belgedeki 7,7 katsayısı (100/13) %13 N ile tutarlı. Metin hatası; çizelge değerleri etkilenmiyor."
 _tcel("tg_topraksu", "Çizelge 16 ve 18", None, "topraksu_ege_k2o_cift", "Ege bölgesi potasyum tavsiyesi (kg K2O/da)", "Çizelge 16 (Ege)", "100 hücre", "Çizelge 18 (Ege)", "100 hücre, 36'sı farklı",
       "kg K2O/da", "Belge içi çift başlık", "Örnek: farklı hücreler 'Gübre tavsiye (ek)' sayfasında iki çizelge numarasıyla karşılaştırılabilir.")
@@ -115,6 +122,13 @@ for _fn, _deg in (("tagem_dsi_2017_etc_dekad_mm.csv.gz", "ETc (bitki su tüketim
 KARAR["bsu_ust_ust_katman"] = KT + "PDF'in 59 ETc sayfasında (ilk: s.240, 244, 253, 259) görünen tablonun altında, başka istasyona ait görünmeyen ikinci bir metin katmanı var (dizgi artığı). Metin çıkarımı iki katmanı birlikte verir. Depodaki veri bu sayfalarda görünen istasyonu doğru almış (ör. s.311 Göztepe/İpsala; gizli Antalya katmanı alınmamış; 9.129 satırda tekrar eden istasyon-ürün yok, onluk toplamları belgedeki TOPLAM ile ±3 mm içinde). Bu turdaki bağımsız okuma bu 59 sayfayı atladı; diğer 7.408 satır birebir aynı."
 _tcel("tg_bsu", "PDF s.233-596 (59 sayfa)", None, "bsu_ust_ust_katman", "ETc tablo metin katmanı", "Görünen sayfa (sayfa görüntüsü)", "1 istasyon", "PDF metin katmanı", "2 istasyon (biri gizli)",
       "-", "Belge biçim kusuru (gizli katman)", "Etkilenen sayfalardaki 1.721 depo satırı iç tutarlılık ve tekrar denetiminden geçti; bağımsız okuma ile karşılaştırılamadı.")
+
+# --- Bitki Su Tüketimleri: Kc bağımsız okuma (PDF s.83-205) ve depo karşılaştırması ---
+KARAR["bsu_kc_bolge"] = KZ + "Kc değerleri 12.130 satırın hepsinde depoyla birebir aynı. Depodaki tagem_dsi_2017_kc.csv.gz dosyasında 25 istasyonun 503 satırı yanlış iklim bölgesine yazılmıştı: 24 istasyon (479 satır) bölge geçiş sayfalarında bir önceki bölgeye yazılmış, Iğdır'ın 24 satırı belgenin s.131 sütun düzeni nedeniyle 13. bölgede kalmış. Belge sayfa görüntüsü, aynı belgenin ETc tabloları ve istasyon listesi doğru bölgeyi gösteriyor. Editör talimatıyla (2026-12-12) depo dosyasında yalnız bolge_no ve bolge sütunları düzeltildi; Kc değerleri değişmedi. Satır listesi: datasets/bilgi_hazinesi/uretici/kc_bolge_duzeltme.csv."
+for _x in json.load(open(os.path.join(_XD, "bsu_kc_bolge_fark.json"), encoding="utf-8")):
+    _tcel("tg_bsu", "PDF s.83-205 (Kc tabloları)", None, "bsu_kc_bolge", f"Kc tablosunda iklim bölgesi: {_x['istasyon']}", "Depo (tagem_dsi_2017_kc.csv.gz)", f"{_x['depo_bolge']}. bölge",
+          "Belge (sayfa görüntüsü), ETc tablosu ve istasyon listesi", f"{_x['belge_bolge']}. bölge ({_x['belge_bolge_adi']})", "-", "Depo ayrıştırma hatası (bölge ataması); düzeltildi",
+          f"{_x['satir']} Kc satırı düzeltildi. ETc tablosundaki bölge {_x['etc_bolge']}, istasyon listesindeki kod {_x['istasyon_listesi_kodu']}. {_x.get('gerekce','')}")
 
 # --- 4) Tarımsal Sulama SPB ---
 for _y, _v in ((2008, 16), (2009, 7), (2012, 5), (2013, 4), (2014, 9), (2015, 4), (2016, 6), (2017, 9), (2018, 12), (2019, 6), (2020, 9.4)):
@@ -250,8 +264,8 @@ for _k, _b in (("tg_sut", "sut"), ("tg_kanatli", "kanatli"), ("tg_makine", "maki
         Durum="Açık: sonraki turda işlenecek", Güvenilirlik=_TGV, **mk(_k, "Tüm belge"),
         Not=("Belgenin tablolarının çoğu 'EK n.n' ekleridir ve tablo altında kaynak satırı yoktur." if _b in ("turuncgil", "suurun2") else None))
 add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu="Bitki Su Tüketimleri: Kc katsayıları ve ürün gelişim dönemleri (bağımsız doğrulama)", Beklenen_kapsam="259 istasyon × ürün Kc1/Kc3/Kc4; 30 iklim bölgesi gelişim dönemleri",
-    Mevcut_kapsam="Depodaki Kc ve ekim dönemi verisi hazinede (Sulama ihtiyacı notu, Ekim hasat); bu turda yeniden okunmadı", Eksik_kayıt="Kc sayfalarının (PDF s.83-205) bağımsız doğrulaması",
-    Öncelik="Düşük", Sorumlu="AgroEngine", Durum="Açık", Güvenilirlik=_TGV, **mk("tg_bsu", "PDF s.39-205"), Not="Etkili yağış ve net sulama ihtiyacı belgede yok; boş bırakıldı.")
+    Mevcut_kapsam="Kc sayfaları (PDF s.83-205) bağımsız yeniden okundu (bsu_kc.py) ve depodaki tagem_dsi_2017_kc.csv.gz ile karşılaştırıldı (bsu_kc_kiyas.py): Kc değerleri uyumlu; 25 istasyonun bölge numarası depoda kaymıştı, 503 satır düzeltildi (kc_bolge_duzeltme.csv, sayfa görüntüsü + ETc tablosu + istasyon listesi üçlü kanıt)", Eksik_kayıt="Yok",
+    Öncelik="Düşük", Sorumlu="AgroEngine", Durum="Kapandı (PR #365; editör talimatı 2026-12-12 'Hepsini çöz hata kalmasın')", Güvenilirlik=_TGV, **mk("tg_bsu", "PDF s.39-205"), Not="Etkili yağış ve net sulama ihtiyacı belgede yok; boş bırakıldı.")
 add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu="tarimorman.gov.tr TAGEM yayın adresleri", Beklenen_kapsam="13 belgenin yayın adresinin ve dosya özdeşliğinin doğrulanması",
     Mevcut_kapsam="Editörün verdiği adresler kayıtlı; dosyalar SHA-256 ile kayıtlı", Eksik_kayıt="Adres doğrulaması", Öncelik="Düşük", Sorumlu="Editör",
     Durum="Açık: erişim engeli (bu ortamdan bağlantı kurulamadı; engel aşılmadı)", Kaynak_URL="https://www.tarimorman.gov.tr/TAGEM", Belge_sayfası="Uygulanmaz",

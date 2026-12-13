@@ -28,7 +28,9 @@ EK_SAYFA = {"Arazi kullanımı (ek)": GEN_H, "Toprak besin bilançosu (ek)": GEN
 
 
 def iso_of(m49):
-    m49 = (m49 or "").strip("'")
+    m49 = (m49 or "").strip().strip("'")
+    if m49.isdigit():  # AQUASTAT CSV kodu sıfırsız yazar ('4' = Afganistan); pycountry üç haneli ister ('004')
+        m49 = m49.zfill(3)
     if m49 not in _iso:
         c = pycountry.countries.get(numeric=m49) if m49 else None
         _iso[m49] = c.alpha_3 if c else None
