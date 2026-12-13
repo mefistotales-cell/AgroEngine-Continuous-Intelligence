@@ -51,6 +51,13 @@ else
   rm -f "$OUT/research.duckdb"
   [ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
 fi
+# Dağıtık toplama: GitHub'ın hazineye işlediği (data dalındaki server_packages) paketler giden kutusundan silinir.
+# Onaylanmayan paket kalır ve sonraki dışa aktarımda yeniden gönderilir (app/toplama_paketi).
+if printf '%s\n' "${failed[@]:-}" | grep -qx archive_refresh; then
+  echo "skip outbox_ack (hazine bu döngüde tazelenmedi; onay okunmadı)" >>"$RUN/steps.txt"
+else
+  step outbox_ack "$PY" -m app.toplama_paketi onay --state "$STATE" --arsiv "$OUT/research.duckdb"
+fi
 step inventory curl --fail --max-time 25 --max-filesize 8000000 -s https://www.cukurovadefteri.com/haber/icerik.json -o "$OUT/inventory.json"
 step source_intake "$PY" -m app.source_intake "$OUT"
 step content_intake "$PY" -m app.content_intake "$OUT"
