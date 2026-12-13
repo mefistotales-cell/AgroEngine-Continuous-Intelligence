@@ -1,0 +1,145 @@
+{
+ "gorev": {
+  "gorev_id": "arg-734b3d0856b261d1",
+  "konu": "robotların Türkiye fiyatı ve servis ağı",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "bu konu için uzman motor ya da veri yok",
+  "oncelik": "P2",
+  "puan": 40
+ },
+ "sure_sn": 40.7,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 1,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 8,
+  "cozum_cumlesi_olan": 4,
+  "olculmus_etki_olan": 2,
+  "acik_erisim": 6,
+  "turkiye_adresli": 6,
+  "dil_basina": {
+   "tr": 6,
+   "bilinmiyor": 2
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Petrol Fiyatı ve Döviz Kurunun Gıda Fiyatları Üzerine Asimetrik Etkisi: Türkiye Örneği",
+   "yil": 2021,
+   "doi": "10.20409/berj.2021.340",
+   "url": "https://doi.org/10.20409/berj.2021.340",
+   "dergi": "Business and Economics Research Journal",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "If oil prices increase by 1 U.S.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Dollar, the food price index increases by 0.30 units, and when the U.S.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Dollar rate increases by 1 TL (Turkish Lira), the food price index increases by 16.6 units.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Akıllı Turizm (Turizm 4.0) Teknolojileri Üzerine İktisadi Bir Yaklaşım: Türkiye Örneği",
+   "yil": 2023,
+   "doi": "10.58636/jtis.1244836",
+   "url": "https://doi.org/10.58636/jtis.1244836",
+   "dergi": "Journal of Tourism Intelligence and Smartness",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Dolayısıyla Endüstri 4.0 ile yaşanan süreçte teknoloji ve inovasyona ilişkin gelişmeler, dijital dönüşüm noktasında turizm işletmelerinin rekabetlerini artırmaktadır.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Aracı Kurum Tavsiyelerinin Hisse Senedi Fiyatı Üzerindeki Etkisi: Türkiye Örneği",
+   "yil": 2017,
+   "doi": "10.25095/mufad.396861",
+   "url": "https://doi.org/10.25095/mufad.396861",
+   "dergi": "Muhasebe ve Finansman Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The purpose of this study is to examine the impact of analysts` recommendations on the stock prices of the listed companies in Borsa Istanbul.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Using the event study analysis, it is revealed that there is a significant relationship between analysts’ recommendations and stock prices in the short term and it is possible to earn abnormal returns in the post- event period.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Hasta Akışı ve Bekleme Süreleri: Acil Servis ve Poliklinikte Yalın Çözümler",
+   "yil": 2026,
+   "doi": "10.55094/holistence.599.c38",
+   "url": "https://doi.org/10.55094/holistence.599.c38",
+   "dergi": "Yalın Sağlıkta Türkiye: Örnekler ve Gelecek Vizyonu",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Sonuç olarak, yalın ve nicel araçların entegrasyonu, beklemeyi azaltan, öğrenmeye dayalı, sürdürülebilir bir akış yönetim sisteminin kurulmasını sağlar.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}
