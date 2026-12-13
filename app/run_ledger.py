@@ -105,6 +105,8 @@ def summarize(output):
         **_enabled_split(sources, failed),
         # Neden sınıfları ve kaynak başına kısa hata (V3 §3: başarısız kaynakların kök nedeni).
         **dict(zip(("failure_kinds", "failed_detail"), failures(sources))),
+        # Onarım zinciriyle bu çalışmada geri kazanılan kaynaklar (yol adıyla); kayıt değişmedi, öneri raporda.
+        "sources_repaired": {s["name"]: s["onarim"]["yol"] for s in sources if s.get("onarim")},
         "news_items": len(intake.get("candidates", [])),
         "world_funnel": comparison.get("funnel"),
         "memory_versions_added": knowledge.get("added_versions"),
@@ -120,6 +122,12 @@ def summarize(output):
         "publish_enabled": False,
     }
     return summary, failed
+
+
+def sources_for_memory(output):
+    p = Path(output) / "source-intake.json"
+    # "sunucuda": GitHub bu kaynağı denemedi (sunucudan okunuyor); erişim hafızasına başarısızlık olarak girmez.
+    return [s for s in json.loads(p.read_text()).get("sources", []) if s.get("status") != "sunucuda"] if p.exists() else []
 
 
 def degraded(history, current_failed, limit=DEGRADED_AFTER):
@@ -152,6 +160,12 @@ def record(output, db_path, run_id=None):
             summary["kusurlar"] = kusur_kaydi.esitle(db, summary)
         except Exception as e:  # kusur kaydı çalışma özetini düşürmez; hata özete yazılır, gizlenmez
             summary["kusurlar"] = {"hata": f"{type(e).__name__}: {str(e)[:200]}"}
+        # Erişim hafızası (Aşama 4.1): kaynak başına son çalışan akış ve ardışık sonuç; onarım zinciri bunu kullanır.
+        try:
+            from app import erisim_onarim
+            erisim_onarim.hafiza_yaz(db, sources_for_memory(output), datetime.now(timezone.utc).replace(tzinfo=None))
+        except Exception as e:  # hafıza yazılamazsa özet düşmez; hata özete yazılır
+            summary["erisim_hafizasi_hata"] = f"{type(e).__name__}: {str(e)[:200]}"
         # Dağıtık toplama: GitHub'daki okumanın kaynak sonuçları ortam başarı hafızasına (sunucununki paketle gelir).
         if os.environ.get("GITHUB_ACTIONS") == "true":
             try:

@@ -98,12 +98,15 @@ def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     from app import source_intake as s
     robots_gate.clear()
     calls=[]
-    def fetch(u,hosts):
+    def fetch(u,hosts,**kw):
         calls.append(u)
         assert s.allowed(u,hosts)  # gerçek fetch'in ilk denetimi
-        if u.endswith("/robots.txt"):return b"User-agent: *\nDisallow: /gizli/\n",u
         return b"<html><head></head><body></body></html>",u
+    def fetch_robots(u):
+        calls.append(u)
+        return b"User-agent: *\nDisallow: /gizli/\n",u
     monkeypatch.setattr(s,"fetch",fetch)
+    monkeypatch.setattr(s,"fetch_robots",fetch_robots)
     r=s.read_source({"name":"TÜİK","homepage":"https://data.tuik.gov.tr/","topics":["production"],"language":"tr","region":"Türkiye"},"2026-12-11")
     assert calls[0]=="https://veriportali.tuik.gov.tr/robots.txt"
     assert r["status"]!="robots_unavailable_or_disallowed" and "Unapproved" not in str(r.get("error",""))

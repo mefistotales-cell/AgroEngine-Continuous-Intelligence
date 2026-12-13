@@ -4,16 +4,17 @@
     "region": "ABD",
     "language": "en",
     "kind": "official",
-    "homepage": "https://ams.usda.gov/",
+    "homepage": "https://www.ams.usda.gov/",
     "topics": [
       "market",
       "production",
       "trade"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: TLS hostname mismatch"
+    "status": "ok",
+    "feed_url": "https://www.ams.usda.gov/rss.xml",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): ams.usda.gov sertifikasının süresi dolmuş; www.ams.usda.gov geçerli, /rss.xml 10 öğe",
+    "discovery_method": "rss"
   },
   {
     "name": "USDA ERS",
@@ -27,10 +28,11 @@
       "consumption",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "status": "ok",
+    "feed_url": "https://ers.usda.gov/rss.xml",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): akış ana sayfada ilan edilmiyor; /rss.xml çalışıyor",
+    "discovery_method": "rss"
   },
   {
     "name": "USDA NASS",
@@ -185,16 +187,17 @@
     "region": "ABD",
     "language": "en",
     "kind": "media",
-    "homepage": "https://wattagnet.com/",
+    "homepage": "https://www.wattagnet.com/",
     "topics": [
       "feed",
       "livestock",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: HTTP 403"
+    "status": "ok",
+    "feed_url": "https://www.wattagnet.com/rss",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): ana sayfa Cloudflare doğrulaması istiyor; /rss doğrulamasız 10 öğe",
+    "discovery_method": "rss"
   },
   {
     "name": "AgFunderNews",
@@ -316,7 +319,7 @@
     "region": "Güney Amerika",
     "language": "pt",
     "kind": "official",
-    "homepage": "https://conab.gov.br/",
+    "homepage": "https://www.gov.br/conab/pt-br",
     "topics": [
       "production",
       "market",
@@ -325,7 +328,8 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: TLS hostname mismatch"
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): conab.gov.br sertifika adı uyuşmuyor; kurum gov.br/conab altına taşınmış",
+    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
     "name": "CEPEA",
@@ -414,16 +418,18 @@
     "region": "Güney Amerika",
     "language": "es",
     "kind": "research",
-    "homepage": "https://argentina.gob.ar/inta/",
+    "homepage": "https://www.argentina.gob.ar/inta",
     "topics": [
       "crops",
       "livestock",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: redirect outside publisher"
+    "status": "ok",
+    "feed_url": "https://www.argentina.gob.ar/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): argentina.gob.ar genel akışı; yalnız tarım başlıkları alınır",
+    "discovery_method": "rss"
   },
   {
     "name": "Infocampo",
@@ -622,7 +628,7 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "media",
-    "homepage": "https://dairyglobal.net/",
+    "homepage": "https://www.foodagribusiness.world/dairy",
     "topics": [
       "livestock",
       "feed",
@@ -631,14 +637,15 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: redirect outside publisher"
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): dairyglobal.net kalıcı olarak foodagribusiness.world/dairy'e yönleniyor",
+    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
     "name": "All About Feed",
     "region": "Avrupa",
     "language": "en",
     "kind": "media",
-    "homepage": "https://allaboutfeed.net/",
+    "homepage": "https://www.foodagribusiness.world/feed",
     "topics": [
       "feed",
       "technology",
@@ -647,7 +654,8 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: redirect outside publisher"
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): allaboutfeed.net kalıcı olarak foodagribusiness.world/feed'e yönleniyor",
+    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
     "name": "Future Farming",
@@ -960,9 +968,9 @@
   {
     "name": "Çin Tarım Bakanlığı",
     "region": "Asya",
-    "language": "zh",
+    "language": "en",
     "kind": "official",
-    "homepage": "https://moa.gov.cn/",
+    "homepage": "https://english.moa.gov.cn/",
     "topics": [
       "production",
       "policy",
@@ -971,14 +979,15 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: DNS failure"
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): www.moa.gov.cn robots yasak; english.moa.gov.cn robots izinli",
+    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
     "name": "Çin İstatistik Bürosu",
     "region": "Asya",
     "language": "zh",
     "kind": "official",
-    "homepage": "https://stats.gov.cn/",
+    "homepage": "https://www.stats.gov.cn/",
     "topics": [
       "production",
       "consumption",
@@ -987,41 +996,44 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: DNS failure"
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): stats.gov.cn DNS kaydı yok; www.stats.gov.cn erişilebilir (akış yok)",
+    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
     "name": "MAFF Japan",
     "region": "Asya",
     "language": "ja",
     "kind": "official",
-    "homepage": "https://maff.go.jp/",
+    "homepage": "https://www.maff.go.jp/",
     "topics": [
       "production",
       "policy",
       "market",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: DNS failure"
+    "status": "ok",
+    "feed_url": "https://www.maff.go.jp/rss.xml",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): maff.go.jp DNS kaydı yok; www.maff.go.jp/rss.xml çalışıyor",
+    "discovery_method": "rss"
   },
   {
     "name": "ICAR India",
     "region": "Asya",
     "language": "en",
     "kind": "research",
-    "homepage": "https://icar.gov.in/",
+    "homepage": "https://icar.org.in/",
     "topics": [
       "crops",
       "livestock",
       "technology",
       "feed"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: TLS hostname mismatch"
+    "status": "ok",
+    "feed_url": "https://icar.org.in/rss.xml",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): icar.gov.in kaydı yanlış; kurum alanı icar.org.in, /rss.xml 10 öğe",
+    "discovery_method": "rss"
   },
   {
     "name": "The Hindu BusinessLine",
@@ -1340,16 +1352,17 @@
     "region": "Dünya",
     "language": "en",
     "kind": "research",
-    "homepage": "https://crossref.org/",
+    "homepage": "https://www.crossref.org/",
     "topics": [
       "science",
       "technology",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: response too large"
+    "status": "ok",
+    "feed_url": "https://www.crossref.org/blog/index.xml",
+    "enabled": true,
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): ana sayfa 2 MB'ı aşıyor; blog akışı doğrudan kaydedildi",
+    "discovery_method": "rss"
   },
   {
     "name": "TarımTürk – Genel",

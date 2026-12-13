@@ -177,11 +177,20 @@ def test_robots_block_stops_the_document_request():
 def test_html_robots_and_unreachable_robots_do_not_fetch_the_page():
     def html(url, timeout):
         if url.endswith("/robots.txt"):
-            return 200, b"<!DOCTYPE html><html>engel</html>", url
+            return 200, b"<!DOCTYPE html><html>Erisim engellendi</html>", url
         raise AssertionError(url)
 
     rows = cs.check_access(CATALOG, html, timeout=5, only=["nasa-power"])
     assert rows == [{"id": "nasa-power", "result": "robots yasak", "detail": "robots.txt yerine HTML sayfası (engel/giriş sayfası)"}]
+
+    # Aşama 4.1: engel izi taşımayan HTML (soft 404, ana sayfaya yönlendirme) robots.txt'nin yokluğudur, engel değil.
+    def soft404(url, timeout):
+        if url.endswith("/robots.txt"):
+            return 200, b"<!DOCTYPE html><html><body>Haberler</body></html>", url
+        return 200, b"<html>sayfa</html>", url
+
+    rows = cs.check_access(CATALOG, soft404, timeout=5, only=["nasa-power"])
+    assert rows[0]["result"] != "robots yasak"
 
     def down(url, timeout):
         if url.endswith("/robots.txt"):
