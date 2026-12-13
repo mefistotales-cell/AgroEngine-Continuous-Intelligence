@@ -2748,5 +2748,41 @@
     "enabled": true,
     "discovery_method": "rss",
     "filter": "agri_only"
+  },
+  {
+    "name": "OpenAlex Türkiye tarım makaleleri",
+    "region": "Türkiye",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_tr",
+    "discovery_method": "api",
+    "access_note": "OpenAlex works API (anahtarsız): Agricultural and Biological Sciences alanı, Türkiye adresli yazar, son 7 gün; künyedir, bulgu değildir. OpenAlex'in alt kanalıdır: benzersiz kurum sayımında OpenAlex ile tek sayılır. 13 Ara 2026: son 30 günde 1108 makale."
+  },
+  {
+    "name": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/",
+    "topics": [
+      "science",
+      "crops",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_turkce",
+    "discovery_method": "api",
+    "access_note": "DergiPark OAI-PMH (/api/) robots.txt ile yasak; Türkçe tarım makalelerinin künyeleri OpenAlex'ten (language:tr, son 7 gün). Çoğu DergiPark dergisidir ama tamamı değildir. OpenAlex'in alt kanalıdır: benzersiz kurum sayımında tek sayılır. 13 Ara 2026: son 30 günde 145 makale."
   }
 ]

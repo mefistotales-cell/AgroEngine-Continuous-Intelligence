@@ -8,6 +8,9 @@ sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman
   araması. Haber API'si (v2/news) Eylül 2026'dan beri güncellenmiyor; kullanılmaz.
 - `openalex`: OpenAlex works, "Agricultural and Biological Sciences" alanı (field 11), son 7 gün, makale. Künyedir,
   bulgu değildir (bilimsel motor ayrıca okur).
+- `openalex_tr`: aynı alan, yazarlarından en az biri Türkiye adresli (authorships.countries:TR), son 7 gün.
+- `openalex_turkce`: aynı alan, Türkçe makaleler (language:tr), son 7 gün. Çoğu DergiPark dergisidir; DergiPark'ın
+  kendi OAI-PMH ucu (/api/) robots.txt ile yasak olduğundan DergiPark künyeleri bu yoldan gelir (13 Ara 2026).
 """
 import json
 import urllib.parse
@@ -43,9 +46,9 @@ def worldbank_wds_satirlar(veri):
                "stamp": str(d.get("docdt") or ""), "summary": _cdata(d.get("abstracts"))[:600]}
 
 
-def openalex(gun):
+def openalex(gun, ek=""):
     bas = (date.fromisoformat(gun) - timedelta(days=7)).isoformat()
-    q = {"filter": f"topics.field.id:11,from_publication_date:{bas},to_publication_date:{gun},type:article",
+    q = {"filter": f"topics.field.id:11,{ek}from_publication_date:{bas},to_publication_date:{gun},type:article",
          "sort": "publication_date:desc", "per-page": SINIR, "select": "id,doi,display_name,publication_date"}
     return "https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":,")
 
@@ -56,7 +59,9 @@ def openalex_satirlar(veri):
                "stamp": str(w.get("publication_date") or ""), "summary": ""}
 
 
-KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex": (openalex, openalex_satirlar)}
+KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex": (openalex, openalex_satirlar),
+            "openalex_tr": (lambda gun: openalex(gun, "authorships.countries:TR,"), openalex_satirlar),
+            "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar)}
 
 
 def istek(ad, gun):

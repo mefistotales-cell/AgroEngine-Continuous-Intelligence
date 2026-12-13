@@ -133,7 +133,9 @@
       "api": {
         "enum": [
           "worldbank_wds",
-          "openalex"
+          "openalex",
+          "openalex_tr",
+          "openalex_turkce"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
       },

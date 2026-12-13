@@ -57,3 +57,11 @@ def test_eurostat_filter_keeps_only_agriculture_datasets():
     assert tarim["title"] == "Eurostat veri güncellemesi: APRO_CPSH1 — Crop production in EU standard humidity"
     assert si.build_item(src, GUN, "https://ec.europa.eu/eurostat/databrowser/product/page/LFSQ_X",
                          'LFSQ_EGAN - "Dataset: updated data"', "2026-12-12 11:00:00.0", "Employment") is None
+
+
+def test_openalex_turkiye_ve_turkce_kanallari():
+    tr, turkce = ak.istek("openalex_tr", "2026-12-13"), ak.istek("openalex_turkce", "2026-12-13")
+    assert "authorships.countries:TR," in tr and "language:tr," in turkce
+    assert all("topics.field.id:11," in u and "from_publication_date:2026-12-06" in u for u in (tr, turkce))
+    assert "countries" not in ak.istek("openalex", "2026-12-13")          # dünya kanalı değişmedi
+    assert ak.satirlar("openalex_turkce", json.dumps(OA).encode())[0]["link"] == "https://doi.org/10.1/x"
