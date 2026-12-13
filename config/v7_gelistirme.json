@@ -711,7 +711,7 @@
   },
   {
    "alan": "Makine kullanım gideri",
-   "karsilik": null
+   "karsilik": "karlilik(degisken_ek)"
   },
   {
    "alan": "Arazi kirası",
@@ -719,15 +719,15 @@
   },
   {
    "alan": "Hasat maliyeti",
-   "karsilik": null
+   "karsilik": "karlilik(degisken_ek)"
   },
   {
    "alan": "Nakliye",
-   "karsilik": null
+   "karsilik": "karlilik(degisken_ek)"
   },
   {
    "alan": "Depolama",
-   "karsilik": null
+   "karsilik": "karlilik(degisken_ek)"
   },
   {
    "alan": "Sigorta",
@@ -853,13 +853,13 @@
   {
    "no": 5,
    "baslik": "Hassas yemleme teknolojilerinin ekonomik karşılığı",
-   "soru_id": null,
+   "soru_id": "v7-hassas-yemleme",
    "not": "agtech alan 25 + v7_scenarios; soru tanımı bekliyor"
   },
   {
    "no": 6,
    "baslik": "Hayvan hastalıklarının erken teşhis teknolojileri",
-   "soru_id": null,
+   "soru_id": "v7-hayvan-hastalik-erken-teshis",
    "not": "agtech alan 27; WOAH/EMPRES kaynakları; soru tanımı bekliyor"
   },
   {
@@ -896,54 +896,54 @@
   {
    "no": 13,
    "baslik": "Küçük üreticilere uygun tarım robotları",
-   "soru_id": null,
+   "soru_id": "v7-kucuk-uretici-robot",
    "not": "agtech alan 3 ve 35; soru tanımı bekliyor"
   },
   {
    "no": 14,
    "baslik": "Açık kaynak tarımsal otomasyon",
-   "soru_id": null,
+   "soru_id": "v7-acik-kaynak-otomasyon",
    "not": "agtech alan 35; agtech_ip.github_search"
   },
   {
    "no": 15,
    "baslik": "Tarımsal sensörlerin yerli üretim olanakları",
-   "soru_id": null,
+   "soru_id": "v7-yerli-sensor",
    "not": "agtech alan 8; soru tanımı bekliyor"
   },
   {
    "no": 16,
    "baslik": "Hayvancılıkta otomatik sağlık takibi",
-   "soru_id": null,
+   "soru_id": "v7-hayvan-saglik-takibi",
    "not": "agtech alan 26, 27"
   },
   {
    "no": 17,
    "baslik": "Yapay zekâ ile bitki hastalığı teşhisi",
-   "soru_id": null,
+   "soru_id": "v7-yz-bitki-hastaligi",
    "not": "agtech alan 13, 5"
   },
   {
    "no": 18,
    "baslik": "Tarımsal atıkların ekonomik değerlendirilmesi",
-   "soru_id": null,
+   "soru_id": "v7-tarimsal-atik",
    "not": "agtech alan 23"
   },
   {
    "no": 19,
    "baslik": "Türkiye'de geliştirilebilecek tarımsal teknolojiler",
-   "soru_id": null,
+   "soru_id": "v7-turkiye-teknoloji",
    "not": "agtech_turkiye raporu"
   },
   {
    "no": 20,
    "baslik": "Dünya patentlerinden Türkiye için yeni Ar-Ge araştırma konuları",
-   "soru_id": null,
+   "soru_id": "v7-patent-arge-konulari",
    "not": "agtech_ip.patent_record + aile_sayimi; patent kanalı canlı erişimi doğrulanmadı"
   }
  ],
  "derin_arastirma_programi": {
-  "not": "Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_program) değişmez. Bu tablo okuma değil, derin araştırma görevlerinin günüdür. İş akışı dondurması (14 Aralık 2026 13.50 TSİ) bitmeden zamanlayıcıya bağlanmaz.",
+  "not": "Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_program) değişmez. Bu tablo okuma değil, derin araştırma görevlerinin günüdür. Görevler derin_arastirma_gorevleri içinde; sunucu döngüsünde app.derin_arastirma günde en çok bir kez çalıştırır (iş akışı dosyası değişmez).",
   "pazartesi": "Bilimsel yayın ve tam metin analizi",
   "sali": "Üniversite araştırmaları",
   "carsamba": "Hayvancılık, yem ve araştırma enstitüleri",
@@ -951,6 +951,45 @@
   "cuma": "Üretim maliyetleri ve piyasa verileri",
   "cumartesi": "Türkiye-dünya karşılaştırması",
   "pazar": "Bilgi açığı, kalite ve araştırma sonuçları"
+ },
+ "derin_arastirma_gorevleri": {
+  "pazartesi": [
+   "prototip-a-cukurova-misir",
+   "v7-yz-bitki-hastaligi"
+  ],
+  "sali": [
+   "v7-acik-kaynak-otomasyon",
+   "v7-yerli-sensor"
+  ],
+  "carsamba": [
+   "prototip-b-sut-ekonomisi",
+   "v7-yerli-yem",
+   "v7-besi-ekonomisi",
+   "v7-hassas-yemleme",
+   "prototip-f-kanatli"
+  ],
+  "persembe": [
+   "v7-kucuk-uretici-robot",
+   "v7-hayvan-saglik-takibi",
+   "v7-hayvan-hastalik-erken-teshis",
+   "v7-turkiye-teknoloji",
+   "v7-patent-arge-konulari"
+  ],
+  "cuma": [
+   "v7-bugday-dunya-maliyet",
+   "prototip-c-cukurova-narenciye",
+   "v7-sera-enerji"
+  ],
+  "cumartesi": [
+   "v7-pamuk-hassas-tarim",
+   "prototip-d-ege-incir",
+   "prototip-e-antep-fistigi",
+   "prototip-g-su-urunleri",
+   "v7-tarimsal-atik"
+  ],
+  "pazar": [
+   "v7_denetim"
+  ]
  },
  "karsilastirma_ulkeleri": [
   "Türkiye",

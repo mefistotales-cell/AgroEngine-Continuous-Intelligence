@@ -201,7 +201,7 @@ def kalan_eksikler(s: dict) -> list[str]:
     bekleyen = [str(p["no"]) for p in s["pilotlar"] if p["durum"] != "soru tanımlı"]
     if bekleyen:
         out.append("Araştırma sorusu tanımlanmamış pilotlar: " + ", ".join(bekleyen))
-    out.append("Derin araştırma programı zamanlayıcıya bağlı değil (iş akışı dondurması 14 Aralık 2026 13.50 TSİ'ye kadar).")
+    out.append("Derin araştırma programı sunucu döngüsüne (scripts/server/cycle.sh, app.derin_arastirma) bağlandı; sunucuya dağıtım editör onayı ve süren döngünün bitişini bekler.")
     out.append("Patent kanalları (PATENTSCOPE, Espacenet/OPS, USPTO, Lens) için API ve lisans koşulları doğrulanmadan otomatik erişim kurulmadı.")
     return out
 

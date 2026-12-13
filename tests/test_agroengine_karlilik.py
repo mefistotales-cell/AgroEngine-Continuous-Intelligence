@@ -49,3 +49,12 @@ def test_aralik_ve_ek_sabit_gider():
     d = r["desteksiz"]
     assert d["toplam_maliyet"] == [1000, 1200] and d["sabit_gider"] == [400, 400]
     assert d["gelir"] == 1200 and d["net_kar"] == [0, 200]
+
+
+def test_makine_hasat_nakliye_depolama_degisken_kalem():
+    ek = [{"ad": "hasat", **_v(80, "TL/da")}, {"ad": "nakliye", **_v(20, "TL/da")}]
+    d = h.karlilik(_cost(), _v(500, "kg/da"), _v(3, "TL/kg"), degisken_ek=ek)
+    assert d["desteksiz"]["toplam_maliyet"] == [1100, 1100] and d["desteksiz"]["degisken_gider"] == [800, 800]
+    assert d["ek_degisken_kalemler"] == {"hasat": 80, "nakliye": 20}
+    bad = h.karlilik(_cost(), _v(500, "kg/da"), _v(3, "TL/kg"), degisken_ek=[{"ad": "keyfi", **_v(1, "TL/da")}])
+    assert bad["desteksiz"] is None and "tanımsız" in bad["nedenler"][0]

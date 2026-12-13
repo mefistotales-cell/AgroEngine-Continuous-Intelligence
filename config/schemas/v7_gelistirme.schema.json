@@ -5,7 +5,7 @@
   "required": ["aciklama", "publish_enabled", "alanlar", "talimat_kaynaklari", "talimat_dergileri", "kanit_eslemesi",
                "kesin_oneri_alt_siniri", "teknoloji_konulari", "teknoloji_standardi", "patent_siniflari", "patent_standardi",
                "maliyet_urunleri", "maliyet_standardi", "hayvancilik_gostergeleri", "teknoloji_senaryolari",
-               "pilot_arastirmalar", "derin_arastirma_programi", "karsilastirma_ulkeleri", "basari_gostergeleri"],
+               "pilot_arastirmalar", "derin_arastirma_programi", "derin_arastirma_gorevleri", "karsilastirma_ulkeleri", "basari_gostergeleri"],
   "$defs": {
     "ad": {"type": "string", "minLength": 2},
     "esleme": {"type": "object", "additionalProperties": false, "required": ["alan", "karsilik"],
@@ -51,6 +51,10 @@
     "derin_arastirma_programi": {"type": "object", "additionalProperties": false,
       "required": ["not", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar"],
       "patternProperties": {"^(not|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)$": {"type": "string", "minLength": 5}}},
+    "derin_arastirma_gorevleri": {"type": "object", "additionalProperties": false,
+      "required": ["pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar"],
+      "patternProperties": {"^(pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)$":
+        {"type": "array", "maxItems": 6, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_-]+$"}}}},
     "karsilastirma_ulkeleri": {"type": "array", "minItems": 19, "uniqueItems": true, "items": {"$ref": "#/$defs/ad"}},
     "basari_gostergeleri": {"type": "array", "minItems": 17, "uniqueItems": true, "items": {"$ref": "#/$defs/ad"}}
   }

@@ -622,6 +622,8 @@ def _explain(r):
 
 # V7 §19: kârlılık ve başabaş. Sabit giderler: kira + kaynaklı ek sabit kalemler (amortisman, sigorta, finansman…).
 FIXED_COMPONENTS = ("kira",)
+# Motorun yedi bileşeninde ayrı karşılığı olmayan değişken kalemler (V7 §18); yalnız kaynaklı TL/da tutarla girer.
+DEGISKEN_EK_KALEMLER = ("makine", "hasat", "nakliye", "depolama")
 SCENARIO_LABEL = "hesaplanmış senaryo (gerçek gözlem değil)"
 
 
@@ -644,11 +646,13 @@ def _sourced(item, unit, name, reasons):
     return None
 
 
-def karlilik(cost, verim, fiyat, *, destek=None, yan_urun=None, sabit_ek=None, satilabilir_oran=None):
+def karlilik(cost, verim, fiyat, *, destek=None, yan_urun=None, sabit_ek=None, degisken_ek=None, satilabilir_oran=None):
     """Kaynaklı maliyet hesabı (calculate çıktısı) + kaynaklı verim (kg/da) ve satış fiyatı (TL/kg) ile kârlılık.
 
     Gelir = satılabilir üretim × fiyat (+ yan ürün). Brüt kâr = gelir − değişken gider; net kâr = gelir − toplam maliyet.
     Başabaş fiyatı = toplam maliyet / satılabilir üretim; başabaş verimi = toplam maliyet / fiyat.
+    degisken_ek: motorun yedi bileşeni dışındaki kaynaklı değişken kalemler (TL/da): makine kullanımı, hasat, nakliye,
+    depolama ({"ad", "value", "unit": "TL/da", "source"}); ad DEGISKEN_EK_KALEMLER içinden olmalı.
     Destekli ve desteksiz sonuçlar ayrı verilir. Maliyet eksikse ya da girdi kaynaksızsa sonuç yoktur (`nedenler`).
     Fiyat/miktar yılları karışıksa ya da endeksli fiyat varsa sonuç "hesaplanmış senaryo" olarak işaretlenir. Hata fırlatmaz.
     """
@@ -675,13 +679,24 @@ def karlilik(cost, verim, fiyat, *, destek=None, yan_urun=None, sabit_ek=None, s
     for i, e in enumerate(sabit_ek or []):
         v = _sourced(e, "TL/da", f"sabit gider {e.get('ad', i) if isinstance(e, dict) else i}", reasons)
         extra += v or 0.0
+    var_extra, kalemler = 0.0, {}
+    for i, e in enumerate(degisken_ek or []):
+        ad = e.get("ad") if isinstance(e, dict) else None
+        if ad not in DEGISKEN_EK_KALEMLER:
+            reasons.append(f"değişken kalem {ad or i}: tanımsız (izinli: {', '.join(DEGISKEN_EK_KALEMLER)})")
+            continue
+        v = _sourced(e, "TL/da", f"değişken kalem {ad}", reasons)
+        if v is not None:
+            var_extra += v
+            kalemler[ad] = kalemler.get(ad, 0.0) + v
     if reasons:
         return out
     if y == 0 or p == 0:
         out["nedenler"].append("verim ve fiyat sıfırdan büyük olmalı")
         return out
     fixed = [sum(cost["components"][c][k] for c in FIXED_COMPONENTS if c in cost["components"]) + extra for k in ("low", "high")]
-    total = [cost["total_range"][0] + extra, cost["total_range"][1] + extra]
+    total = [cost["total_range"][0] + extra + var_extra, cost["total_range"][1] + extra + var_extra]
+    out["ek_degisken_kalemler"] = kalemler
     variable = [total[0] - fixed[0], total[1] - fixed[1]]
     sat = y * oran
     years = {str(x) for x in cost.get("price_years") or []} | {str(v["year"]) for v in (verim, fiyat) if v.get("year")}

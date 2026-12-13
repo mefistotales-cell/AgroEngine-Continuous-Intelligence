@@ -335,11 +335,11 @@ Kârlılık ve başabaş: maliyet motorunun `karlilik` fonksiyonu (gelir, brüt/
 | Sulama suyu miktarı | bileşen: sulama |
 | Sulama hizmet bedeli | bileşen: sulama (DSİ tarifesi) |
 | İşçilik süresi ve ücreti | bileşen: işçilik |
-| Makine kullanım gideri | YOK |
+| Makine kullanım gideri | karlilik(degisken_ek) |
 | Arazi kirası | bileşen: kira |
-| Hasat maliyeti | YOK |
-| Nakliye | YOK |
-| Depolama | YOK |
+| Hasat maliyeti | karlilik(degisken_ek) |
+| Nakliye | karlilik(degisken_ek) |
+| Depolama | karlilik(degisken_ek) |
 | Sigorta | karlilik(sabit_ek) |
 | Finansman gideri | karlilik(sabit_ek) |
 | Amortisman | karlilik(sabit_ek) |
@@ -376,22 +376,22 @@ Kârlılık ve başabaş: maliyet motorunun `karlilik` fonksiyonu (gelir, brüt/
 | 2 | İthal soya küspesine alternatif yerli yemler | v7-yerli-yem | soru tanımlı |  |
 | 3 | Besi işletmelerinde ekonomik performans | v7-besi-ekonomisi | soru tanımlı |  |
 | 4 | Sıcaklık stresinin süt verimine etkisi | prototip-b-sut-ekonomisi | soru tanımlı | THI motoru ve 'sıcak stresi azaltma' alternatifi |
-| 5 | Hassas yemleme teknolojilerinin ekonomik karşılığı | — | soru tanımı bekliyor | agtech alan 25 + v7_scenarios; soru tanımı bekliyor |
-| 6 | Hayvan hastalıklarının erken teşhis teknolojileri | — | soru tanımı bekliyor | agtech alan 27; WOAH/EMPRES kaynakları; soru tanımı bekliyor |
+| 5 | Hassas yemleme teknolojilerinin ekonomik karşılığı | v7-hassas-yemleme | soru tanımlı | agtech alan 25 + v7_scenarios; soru tanımı bekliyor |
+| 6 | Hayvan hastalıklarının erken teşhis teknolojileri | v7-hayvan-hastalik-erken-teshis | soru tanımlı | agtech alan 27; WOAH/EMPRES kaynakları; soru tanımı bekliyor |
 | 7 | Çukurova mısırında su ve gübre tasarrufu | prototip-a-cukurova-misir | soru tanımlı |  |
 | 8 | Buğday üretiminde dünya maliyet karşılaştırması | v7-bugday-dunya-maliyet | soru tanımlı |  |
 | 9 | Pamukta hassas tarım teknolojileri | v7-pamuk-hassas-tarim | soru tanımlı |  |
 | 10 | Narenciye üretiminde kârlılığın artırılması | prototip-c-cukurova-narenciye | soru tanımlı |  |
 | 11 | Akıllı sulamanın ekonomik geri dönüşü | prototip-a-cukurova-misir | soru tanımlı | damla sulama alternatifi; agtech alan 7 |
 | 12 | Sera üretiminde enerji maliyetlerinin azaltılması | v7-sera-enerji | soru tanımlı |  |
-| 13 | Küçük üreticilere uygun tarım robotları | — | soru tanımı bekliyor | agtech alan 3 ve 35; soru tanımı bekliyor |
-| 14 | Açık kaynak tarımsal otomasyon | — | soru tanımı bekliyor | agtech alan 35; agtech_ip.github_search |
-| 15 | Tarımsal sensörlerin yerli üretim olanakları | — | soru tanımı bekliyor | agtech alan 8; soru tanımı bekliyor |
-| 16 | Hayvancılıkta otomatik sağlık takibi | — | soru tanımı bekliyor | agtech alan 26, 27 |
-| 17 | Yapay zekâ ile bitki hastalığı teşhisi | — | soru tanımı bekliyor | agtech alan 13, 5 |
-| 18 | Tarımsal atıkların ekonomik değerlendirilmesi | — | soru tanımı bekliyor | agtech alan 23 |
-| 19 | Türkiye'de geliştirilebilecek tarımsal teknolojiler | — | soru tanımı bekliyor | agtech_turkiye raporu |
-| 20 | Dünya patentlerinden Türkiye için yeni Ar-Ge araştırma konuları | — | soru tanımı bekliyor | agtech_ip.patent_record + aile_sayimi; patent kanalı canlı erişimi doğrulanmadı |
+| 13 | Küçük üreticilere uygun tarım robotları | v7-kucuk-uretici-robot | soru tanımlı | agtech alan 3 ve 35; soru tanımı bekliyor |
+| 14 | Açık kaynak tarımsal otomasyon | v7-acik-kaynak-otomasyon | soru tanımlı | agtech alan 35; agtech_ip.github_search |
+| 15 | Tarımsal sensörlerin yerli üretim olanakları | v7-yerli-sensor | soru tanımlı | agtech alan 8; soru tanımı bekliyor |
+| 16 | Hayvancılıkta otomatik sağlık takibi | v7-hayvan-saglik-takibi | soru tanımlı | agtech alan 26, 27 |
+| 17 | Yapay zekâ ile bitki hastalığı teşhisi | v7-yz-bitki-hastaligi | soru tanımlı | agtech alan 13, 5 |
+| 18 | Tarımsal atıkların ekonomik değerlendirilmesi | v7-tarimsal-atik | soru tanımlı | agtech alan 23 |
+| 19 | Türkiye'de geliştirilebilecek tarımsal teknolojiler | v7-turkiye-teknoloji | soru tanımlı | agtech_turkiye raporu |
+| 20 | Dünya patentlerinden Türkiye için yeni Ar-Ge araştırma konuları | v7-patent-arge-konulari | soru tanımlı | agtech_ip.patent_record + aile_sayimi; patent kanalı canlı erişimi doğrulanmadı |
 
 ## 10. Derin araştırma programı
 
@@ -405,7 +405,7 @@ Kârlılık ve başabaş: maliyet motorunun `karlilik` fonksiyonu (gelir, brüt/
 | cumartesi | Türkiye-dünya karşılaştırması |
 | pazar | Bilgi açığı, kalite ve araştırma sonuçları |
 
-Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_program) değişmez. Bu tablo okuma değil, derin araştırma görevlerinin günüdür. İş akışı dondurması (14 Aralık 2026 13.50 TSİ) bitmeden zamanlayıcıya bağlanmaz.
+Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_program) değişmez. Bu tablo okuma değil, derin araştırma görevlerinin günüdür. Görevler derin_arastirma_gorevleri içinde; sunucu döngüsünde app.derin_arastirma günde en çok bir kez çalıştırır (iş akışı dosyası değişmez).
 
 ## 11. Kalan eksikler
 
@@ -419,9 +419,7 @@ Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_progr
 - Ekonomi ve piyasa: talimattaki 18 kaynağın okuyucusu yok: USDA Commodity Costs and Returns, USDA ARMS, USDA Agricultural Baseline, EU FADN/FSDN, UC Davis Cost Studies, FINBIN, Purdue Center for Commercial Agriculture, Iowa State Ag Decision Maker, University of Nebraska Crop Budgets, North Dakota State Crop Budgets, University of Illinois Farmdoc, Teagasc National Farm Survey, DairyNZ Economic Survey, Farm Credit Canada, OECD-FAO Agricultural Outlook, World Bank Commodity Markets, IMF Primary Commodity Prices, CONAB üretim maliyetleri
 - Talimat dergileri dergi ağında yok: Journal of Dairy Research, Translational Animal Science
 - Maliyet motorunda olmayan talimat ürünleri (AGROVOC kimliği ve kaynaklı kullanım miktarı gerekli): Silajlık mısır, Şeker pancarı, Kuru soğan, Salatalık, Elma, Kiraz, Fındık, Yonca, Nohut, Mercimek
-- Maliyet motorunda ayrı bileşeni olmayan kalemler: Makine kullanım gideri, Hasat maliyeti, Nakliye, Depolama
-- Araştırma sorusu tanımlanmamış pilotlar: 5, 6, 13, 14, 15, 16, 17, 18, 19, 20
-- Derin araştırma programı zamanlayıcıya bağlı değil (iş akışı dondurması 14 Aralık 2026 13.50 TSİ'ye kadar).
+- Derin araştırma programı sunucu döngüsüne (scripts/server/cycle.sh, app.derin_arastirma) bağlandı; sunucuya dağıtım editör onayı ve süren döngünün bitişini bekler.
 - Patent kanalları (PATENTSCOPE, Espacenet/OPS, USPTO, Lens) için API ve lisans koşulları doğrulanmadan otomatik erişim kurulmadı.
 
 ## 12. Haftalık başarı göstergeleri
