@@ -177,7 +177,7 @@ deploy() {
   # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
   systemctl daemon-reload
-  systemctl enable --now agroengine-cycle.timer
+  systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
   if [ ! -f /var/lib/agroengine/service-start ]; then
     date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start
