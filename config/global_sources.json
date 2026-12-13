@@ -15666,5 +15666,279 @@
     "discovery_method": "api",
     "okuma_gunu": "persembe",
     "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): NSF Award Search API (api.nsf.gov, anahtarsız, robots.txt yok); son 30 günde özetinde 'agriculture' geçen ödüllerden başlığı tarım terimli olanlar. 13 Ara 2026 denemesinde süzgeçsiz 8 ödül, süzgeçten geçen 0. Ödül fonlanan projedir; sonuç ya da çalışan teknoloji kanıtı değildir."
+  },
+  {
+    "name": "Global Dairy Trade",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.globaldairytrade.info/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.globaldairytrade.info/blog",
+    "liste_deseni": "^/blog/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.globaldairytrade.info/blog) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 5 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu ya da işletme: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Community Plant Variety Office",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://cpvo.europa.eu/",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://cpvo.europa.eu/en/news-and-events/articles",
+    "liste_deseni": "^/en/news\\-and\\-events/articles/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://cpvo.europa.eu/en/news-and-events/articles) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 2 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Institute of Food Technologists",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ift.org/",
+    "topics": [
+      "technology",
+      "consumption"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.ift.org/about-us/press/",
+    "liste_deseni": "^/about\\-us/press/press\\-releases/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.ift.org/about-us/press/) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "American Farm Bureau Federation",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.fb.org/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.fb.org/news",
+    "liste_deseni": "^/news\\-release/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.fb.org/news) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 7 öğe (6 tarım terimli başlık). Savunuculuk/sektör kuruluşu ya da işletme: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "WFP",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://openalex.org/I1295768896",
+    "topics": [
+      "policy",
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1295768896",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I1295768896 (World Food Programme, ana sayfa http://www.wfp.org/) hedef listesindeki alan adıyla (wfp.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 2 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Asian Development Bank",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://openalex.org/I4210129130",
+    "topics": [
+      "finance",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210129130",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I4210129130 (Asian Development Bank, ana sayfa https://www.adb.org/) hedef listesindeki alan adıyla (adb.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 2 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Vietnam Academy of Agricultural Sciences",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210156679",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210156679",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I4210156679 (Vietnam Academy of Agricultural Sciences, ana sayfa https://vaas.vn) hedef listesindeki alan adıyla (vaas.vn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 1 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Agriculture Victoria",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210113619",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210113619",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I4210113619 (Agriculture Victoria, ana sayfa https://agriculture.vic.gov.au/) hedef listesindeki alan adıyla (agriculture.vic.gov.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 6 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Queensland Department of Primary Industries",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210164589",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210164589",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I4210164589 (Department of Primary Industries, ana sayfa https://www.dpi.qld.gov.au) hedef listesindeki alan adıyla (dpi.qld.gov.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 10 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IFDC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1279585755",
+    "topics": [
+      "inputs",
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1279585755",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I1279585755 (International Fertilizer Development Center, ana sayfa https://ifdc.org/) hedef listesindeki alan adıyla (ifdc.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 3 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "NOAA Fisheries",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210109053",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210109053",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış/liste yok; OpenAlex kurum kaydı I4210109053 (NOAA National Marine Fisheries Service Alaska Fisheries Science Center, ana sayfa https://www.fisheries.noaa.gov/about/alaska-fisheries-science-center) hedef listesindeki alan adıyla (fisheries.noaa.gov) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 10 makale. Haftalık okunur; en çok 30 künye; künyedir, bulgu değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "UNCTAD",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://unctad.org/",
+    "topics": [
+      "trade",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://unctad.org/data-stories",
+    "liste_deseni": "^/news/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://unctad.org/data-stories) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 7 tarihli öğe; genel kurum olduğundan yalnız tarım terimli başlıklar alınır (agri_only), bu dönemde süzgeçten geçen 0.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "UNEP",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.unep.org/",
+    "topics": [
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.unep.org/en/media-centre",
+    "liste_deseni": "^/en/news\\-and\\-stories/press\\-release/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.unep.org/en/media-centre) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 6 tarihli öğe; genel kurum olduğundan yalnız tarım terimli başlıklar alınır (agri_only), bu dönemde süzgeçten geçen 0.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Green Climate Fund",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.greenclimate.fund/",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.greenclimate.fund/about/news-and-updates",
+    "liste_deseni": "^/about/news\\-and\\-updates/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.greenclimate.fund/about/news-and-updates) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 4 tarihli öğe; genel kurum olduğundan yalnız tarım terimli başlıklar alınır (agri_only), bu dönemde süzgeçten geçen 0.",
+    "okuma_gunu": "cumartesi"
   }
 ]

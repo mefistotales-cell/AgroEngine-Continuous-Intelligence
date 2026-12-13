@@ -8,7 +8,7 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 
 | Hedef | Listede | Okunuyor | Kayıtlı, okunamıyor | Yalnız yapılandırmada | Eksik | Hazineyi besliyor |
 |---|---|---|---|---|---|---|
-| 1000 | 1031 | 640 | 79 | 49 | 263 | 125 |
+| 1000 | 1031 | 640 | 93 | 49 | 249 | 125 |
 
 - **Okunuyor:** kayıtta, etkin ve sunucunun son turunda `ok`; ya da kayıtta olmasa da açık veri kanalı (`open_data_records`) bu adla kayıt üretiyor.
 - **Kayıtlı, okunamıyor:** kayıtta ama kapalı ya da son turda `ok` değil.
@@ -20,17 +20,17 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 
 | Kategori | Hedef | Listede | Okunuyor | Okunamıyor | Yalnız yapılandırma | Eksik | Besliyor |
 |---|---|---|---|---|---|---|---|
-| Uluslararası kurumlar | 40 | 51 | 8 | 4 | 7 | 32 | 2 |
-| Ulusal tarım kurumları | 100 | 57 | 25 | 11 | 5 | 16 | 12 |
+| Uluslararası kurumlar | 40 | 51 | 8 | 10 | 7 | 26 | 2 |
+| Ulusal tarım kurumları | 100 | 57 | 25 | 13 | 5 | 14 | 12 |
 | Üniversiteler | 150 | 234 | 232 | 0 | 0 | 2 | 3 |
-| Araştırma enstitüleri | 100 | 178 | 130 | 10 | 5 | 33 | 31 |
+| Araştırma enstitüleri | 100 | 178 | 130 | 11 | 5 | 32 | 31 |
 | Bilimsel dergiler ve yayın platformları | 150 | 172 | 150 | 3 | 8 | 11 | 3 |
-| Ekonomi ve piyasa kaynakları | 60 | 49 | 6 | 4 | 1 | 38 | 4 |
-| İklim, toprak ve su | 60 | 86 | 5 | 9 | 7 | 65 | 4 |
-| Hayvancılık ve yem | 60 | 41 | 8 | 0 | 3 | 30 | 3 |
-| Tarım teknolojileri | 80 | 21 | 3 | 2 | 1 | 15 | 0 |
+| Ekonomi ve piyasa kaynakları | 60 | 49 | 6 | 5 | 1 | 37 | 4 |
+| İklim, toprak ve su | 60 | 86 | 5 | 10 | 7 | 64 | 4 |
+| Hayvancılık ve yem | 60 | 41 | 8 | 1 | 3 | 29 | 3 |
+| Tarım teknolojileri | 80 | 21 | 3 | 3 | 1 | 14 | 0 |
 | Patent ve Ar-Ge | 40 | 17 | 0 | 2 | 5 | 10 | 0 |
-| Üretici kuruluşları | 60 | 31 | 10 | 10 | 2 | 9 | 2 |
+| Üretici kuruluşları | 60 | 31 | 10 | 11 | 2 | 8 | 2 |
 | Haber ve sektörel yayınlar | 100 | 94 | 63 | 24 | 5 | 2 | 61 |
 
 ## Kaynak türüne göre (kurum, veri seti ve kanal ayrı sayılır)
@@ -41,17 +41,17 @@ Sunucu bilgisi: arşivdeki son sunucu turu (`server_source_status`) ve bilgi haz
 | firma | 0 | 0 | 0 | 4 |
 | haber | 8 | 9 | 5 | 2 |
 | kanal | 1 | 1 | 2 | 6 |
-| kurum | 354 | 19 | 23 | 102 |
+| kurum | 354 | 31 | 23 | 90 |
 | mevcut_kayit | 109 | 36 | 0 | 0 |
 | platform | 0 | 3 | 8 | 13 |
-| savunuculuk | 17 | 5 | 3 | 14 |
-| veri_seti | 1 | 6 | 8 | 122 |
+| savunuculuk | 17 | 6 | 3 | 13 |
+| veri_seti | 1 | 7 | 8 | 121 |
 
 ## Yapılandırma dosyaları
 
 | Dosya | Kaynak/öğe | Farklı alan adı |
 |---|---|---|
-| `config/global_sources.json` | 857 | 295 |
+| `config/global_sources.json` | 871 | 302 |
 | `config/source_inventory.json` | 75 | 54 |
 | `config/source_candidates.json` | 264 | 263 |
 | `config/kaynak_adaylari.json` | 83 | 57 |
@@ -127,22 +127,22 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Kaynak | Tür | Adres | Durum | Kayıt / yapılandırma |
 |---|---|---|---|---|
 | IFAD | kurum | ifad.org | yalnız yapılandırmada | `source_candidates` |
-| WFP | kurum | wfp.org | eksik |  |
+| WFP | kurum | wfp.org | kayıtlı, okunamıyor | WFP |
 | WTO | kurum | wto.org | yalnız yapılandırmada | `source_candidates` |
-| UNCTAD | kurum | unctad.org | eksik |  |
+| UNCTAD | kurum | unctad.org | kayıtlı, okunamıyor | UNCTAD |
 | OECD | kurum | oecd.org | yalnız yapılandırmada | `source_candidates` |
 | IMF | kurum | imf.org | eksik |  |
 | UNDP | kurum | undp.org | eksik |  |
-| UNEP | kurum | unep.org | eksik |  |
+| UNEP | kurum | unep.org | kayıtlı, okunamıyor | UNEP |
 | UNIDO | kurum | unido.org | eksik |  |
 | International Trade Centre | kurum | intracen.org | kayıtlı, okunamıyor | International Trade Centre |
 | UN Comtrade | veri_seti | comtradeplus.un.org | yalnız yapılandırmada | `source_candidates` |
 | ILOSTAT | veri_seti | ilostat.ilo.org | eksik |  |
 | UN Statistics | veri_seti | unstats.un.org | eksik |  |
 | Global Environment Facility | kurum | thegef.org | kayıtlı, okunamıyor | Global Environment Facility |
-| Green Climate Fund | kurum | greenclimate.fund | eksik |  |
+| Green Climate Fund | kurum | greenclimate.fund | kayıtlı, okunamıyor | Green Climate Fund |
 | African Development Bank | kurum | afdb.org | yalnız yapılandırmada | `source_candidates` |
-| Asian Development Bank | kurum | adb.org | eksik |  |
+| Asian Development Bank | kurum | adb.org | kayıtlı, okunamıyor | Asian Development Bank |
 | Inter-American Development Bank | kurum | iadb.org | eksik |  |
 | European Investment Bank | kurum | eib.org | eksik |  |
 | EBRD | kurum | ebrd.com | eksik |  |
@@ -159,7 +159,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | AGRHYMET | kurum | agrhymet.cilss.int | kayıtlı, okunamıyor | AGRHYMET |
 | ICPAC | kurum | icpac.net | eksik |  |
 | UPOV | kurum | upov.int | eksik |  |
-| Community Plant Variety Office | kurum | cpvo.europa.eu | eksik |  |
+| Community Plant Variety Office | kurum | cpvo.europa.eu | kayıtlı, okunamıyor | Community Plant Variety Office |
 | OECD Seed Schemes | veri_seti | oecd.org/en/topics/seeds.html | eksik |  |
 | EPPO Global Database | veri_seti | gd.eppo.int | eksik |  |
 | IPPC | kurum | ippc.int | okunuyor | IPPC |
@@ -194,8 +194,8 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | AgriFutures Australia | kurum | agrifutures.com.au | yalnız yapılandırmada | `source_candidates` |
 | Cotton Research and Development Corporation | kurum | crdc.com.au | eksik |  |
 | Hort Innovation | kurum | horticulture.com.au | eksik |  |
-| Agriculture Victoria | kurum | agriculture.vic.gov.au | eksik |  |
-| Queensland Department of Primary Industries | kurum | dpi.qld.gov.au | eksik |  |
+| Agriculture Victoria | kurum | agriculture.vic.gov.au | kayıtlı, okunamıyor | Agriculture Victoria |
+| Queensland Department of Primary Industries | kurum | dpi.qld.gov.au | kayıtlı, okunamıyor | Queensland Department of Primary Industries |
 | NSW Department of Primary Industries and Regional Development | kurum | dpi.nsw.gov.au | okunuyor | NSW Department of Primary Industries and Regional Development |
 | New Zealand Ministry for Primary Industries | kurum | mpi.govt.nz | yalnız yapılandırmada | `source_candidates` |
 | Stats NZ | veri_seti | stats.govt.nz | eksik |  |
@@ -523,7 +523,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Pakistan Agricultural Research Council | kurum | parc.gov.pk | okunuyor | Pakistan Agricultural Research Council |
 | MARDI | kurum | mardi.gov.my | okunuyor | MARDI |
 | Philippine Rice Research Institute | kurum | philrice.gov.ph | okunuyor | Philippine Rice Research Institute |
-| Vietnam Academy of Agricultural Sciences | kurum | vaas.vn | eksik |  |
+| Vietnam Academy of Agricultural Sciences | kurum | vaas.vn | kayıtlı, okunamıyor | Vietnam Academy of Agricultural Sciences |
 | BRIN | kurum | brin.go.id | okunuyor | BRIN |
 | KALRO | kurum | kalro.org | okunuyor | KALRO |
 | Agricultural Research Council South Africa | kurum | arc.agric.za | okunuyor | Agricultural Research Council South Africa |
@@ -872,7 +872,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Zhengzhou Commodity Exchange | kurum | doğrulanmadı | eksik |  |
 | NCDEX | kurum | ncdex.com | eksik |  |
 | JSE Commodity Derivatives | kurum | jse.co.za | eksik |  |
-| Global Dairy Trade | veri_seti | globaldairytrade.info | eksik |  |
+| Global Dairy Trade | veri_seti | globaldairytrade.info | kayıtlı, okunamıyor | Global Dairy Trade |
 | EU Milk Market Observatory | veri_seti | agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/milk_en | eksik |  |
 | EU Meat Market Observatory | veri_seti | agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/meat_en | eksik |  |
 | EU Crops Market Observatory | veri_seti | agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/crops_en | eksik |  |
@@ -897,7 +897,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 
 | Kaynak | Tür | Adres | Durum | Kayıt / yapılandırma |
 |---|---|---|---|---|
-| IFDC | kurum | ifdc.org | eksik |  |
+| IFDC | kurum | ifdc.org | kayıtlı, okunamıyor | IFDC |
 | Fertilizers Europe | savunuculuk | fertilizerseurope.com | okunuyor | Fertilizers Europe |
 | The Fertilizer Institute | savunuculuk | tfi.org | okunuyor | The Fertilizer Institute |
 | IFA veri platformları | veri_seti | ifastat.org | eksik |  |
@@ -1023,7 +1023,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | Global Seafood Alliance | savunuculuk | globalseafood.org | okunuyor | Global Seafood Alliance |
 | Aquaculture Stewardship Council | kurum | asc-aqua.org | eksik |  |
 | World Aquaculture Society | kurum | was.org | eksik |  |
-| NOAA Fisheries | kurum | fisheries.noaa.gov | eksik |  |
+| NOAA Fisheries | kurum | fisheries.noaa.gov | kayıtlı, okunamıyor | NOAA Fisheries |
 | Apimondia | kurum | apimondia.org | okunuyor | Apimondia |
 | COLOSS | kurum | coloss.org | eksik |  |
 | Bee Informed Partnership | kurum | beeinformed.org | eksik |  |
@@ -1054,7 +1054,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | World Agri-Tech Innovation Summit | kurum | worldagritechusa.com | eksik |  |
 | Agritechnica | kurum | agritechnica.com | eksik |  |
 | SIMA | kurum | doğrulanmadı | eksik |  |
-| Institute of Food Technologists | kurum | ift.org | eksik |  |
+| Institute of Food Technologists | kurum | ift.org | kayıtlı, okunamıyor | Institute of Food Technologists |
 
 ## Patent ve Ar-Ge
 
@@ -1091,7 +1091,7 @@ Kurulmamış (eşik dolunca değerlendirilecek):
 | European Biogas Association | savunuculuk | europeanbiogas.eu | okunuyor | European Biogas Association |
 | World Farmers' Organisation | savunuculuk | wfo-oma.org | kayıtlı, okunamıyor | World Farmers' Organisation |
 | Copa-Cogeca | savunuculuk | copa-cogeca.eu | eksik |  |
-| American Farm Bureau Federation | savunuculuk | fb.org | eksik |  |
+| American Farm Bureau Federation | savunuculuk | fb.org | kayıtlı, okunamıyor | American Farm Bureau Federation |
 | National Farmers Union UK | savunuculuk | nfuonline.com | yalnız yapılandırmada | `source_candidates` |
 | National Farmers' Federation Australia | savunuculuk | nff.org.au | okunuyor | National Farmers' Federation Australia |
 | Canadian Federation of Agriculture | savunuculuk | cfa-fca.ca | okunuyor | Canadian Federation of Agriculture |
