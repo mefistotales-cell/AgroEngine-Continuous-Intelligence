@@ -202,7 +202,9 @@
   {
    "ad": "EPİAŞ",
    "kategori": "merkezi_kamu",
-   "kayit": [],
+   "kayit": [
+    "EPİAŞ"
+   ],
    "kanal": []
   },
   {
@@ -216,7 +218,9 @@
   {
    "ad": "Resmî Gazete",
    "kategori": "merkezi_kamu",
-   "kayit": [],
+   "kayit": [
+    "Resmî Gazete"
+   ],
    "kanal": []
   },
   {
@@ -768,7 +772,9 @@
   {
    "ad": "Toprak Su Dergisi",
    "kategori": "dergi",
-   "kayit": [],
+   "kayit": [
+    "Toprak Su Dergisi"
+   ],
    "kanal": []
   },
   {
@@ -1448,13 +1454,17 @@
   {
    "ad": "YUM-BİR",
    "kategori": "uretici_birligi",
-   "kayit": [],
+   "kayit": [
+    "YUM-BİR"
+   ],
    "kanal": []
   },
   {
    "ad": "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
    "kategori": "uretici_birligi",
-   "kayit": [],
+   "kayit": [
+    "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği"
+   ],
    "kanal": []
   },
   {
@@ -1512,7 +1522,9 @@
   {
    "ad": "TÜBİTAK MAM",
    "kategori": "teknoloji",
-   "kayit": [],
+   "kayit": [
+    "TÜBİTAK MAM"
+   ],
    "kanal": []
   },
   {
@@ -1548,7 +1560,9 @@
   {
    "ad": "İTÜ ARI Teknokent",
    "kategori": "teknoloji",
-   "kayit": [],
+   "kayit": [
+    "İTÜ ARI Teknokent"
+   ],
    "kanal": []
   },
   {
@@ -1614,7 +1628,9 @@
   {
    "ad": "TSÜAB",
    "kategori": "meslek_kurulusu",
-   "kayit": [],
+   "kayit": [
+    "TSÜAB"
+   ],
    "kanal": []
   },
   {
@@ -1626,7 +1642,9 @@
   {
    "ad": "Akdeniz İhracatçı Birlikleri",
    "kategori": "meslek_kurulusu",
-   "kayit": [],
+   "kayit": [
+    "Akdeniz İhracatçı Birlikleri"
+   ],
    "kanal": []
   },
   {
