@@ -53,8 +53,8 @@ def arama_sorunu(g):
 
 
 def imza(g):
-    """Arama imzası: keşif sorgusu konu + ürün + kapsam + aranan metinden kurulur; aynı imza aynı aramadır."""
-    return ("imza", g["konu"], g["urun"], g["kapsam"], arama_sorunu(g) if g["konu"] not in STANDART else "")
+    """Arama imzası: keşif sorgusu konu + ürün (+ motoru olmayan konuda aranan metin) ile kurulur; kapsam sorguyu değiştirmez."""
+    return ("imza", g["konu"], g["urun"], arama_sorunu(g) if g["konu"] not in STANDART else "")
 
 
 def gorev_sec(db, sid, haric=(), tercih=()):

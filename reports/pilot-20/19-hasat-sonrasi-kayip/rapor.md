@@ -703,3 +703,38 @@ En yeni 10 yayın:
 | 2026 | Bafra Ovası Üzerinde Farklı Arazi Kullanımları Altındaki Toprakların Karbon Depolama Potansiyellerinin Belirlenmesi | Türkiye Tarımsal Araştırmalar Dergisi | cc-by-nc-nd | https://doi.org/10.19159/tutad.1821908 |
 | 2026 | Postharvest preservation of apples and potatoes using a Dictyosphaerium algal oil emulsion–chitosan hydrogel coating: efficacy against Enter | Materials Today Communications | cc-by | https://doi.org/10.1016/j.mtcomm.2026.115051 |
 | 2026 | Development of Quince Peel Extract Loaded Chitosan/PVA‐Based Edible Films for Food Coating | Journal of Food Science | cc-by-nc | https://doi.org/10.1111/1750-3841.71028 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-1346f9db3075194e`, P3, puan 50): **işlem görmüş borsa fiyatı yok** — konu `pazar`, ürün `wheat`, kapsam Antalya.
+
+Arama: 25 kaynak × dil, 2 erişilemedi; 66 ham sonuç, 21 ilgili yayın, 11 yayında aday cümle, 3 yayında ölçülmüş etki; Türkiye adresli 2. Süre 158.9 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Yozgat İlinde Makarnalık Buğday Üretim ve Pazarlama Yapısının İncelenmesi (2020; Anadolu Ege Tarımsal Araştırma Enstitüsü Dergisi; TR; dil tr) — https://doi.org/10.18615/anadolu.834935
+   - *oneri:* Ayrıca gelecek yıllardaki makarnalık buğday ekim alanlarında ve üretim miktarında azalmanın olabileceği de göz önünde bulundurularak, özellikle Güneydoğu Anadolu ve Orta Anadolu Bölgeleri’nde makarnalık buğday üretim alanları belirlenerek, bu alanlarda makarnalık buğdaya ayrı bir tarımsal destekleme
+2. Exploring the effects, mechanisms, and heterogeneity of cluster agriculture on wheat production technical efficiency: evidence from Ethiopia (2026; Journal of the science of food and agriculture.; ülke bilgisi yok; dil en) — 
+   - *olculmus_etki:* Cluster‐farming participants achieved higher mean TE (0.842) than non‐participants (0.738).
+   - *oneri:* The aims of policy should be to expand cluster farming participation, strengthen the identified mechanisms of input supply chains, enhance knowledge transfer for yield improvement, and promote collective marketing.
+   - *nitel_etki:* Mediation analysis showed that cluster farming enhanced TE primarily through improved yield per hectare, better access to inputs, and higher farm‐gate selling prices.
+3. Preços do trigo em alta garantem o retorno do produtor (2022; AgroANALYSIS; ülke bilgisi yok; dil pt) — https://periodicos.fgv.br/agroanalysis/article/view/86637
+   - *olculmus_etki:* Mesmo com um aumento de 10,0% nos custos de produção, o produtor de trigo deve registar um lucro médio de R$ 795,05 por hectare na safra 2020/21.
+4. Volatilidade e Transmissão dos Preços Internacionais do Trigo para os Preços Domésticos do Trigo e Derivados no Brasil (2018; Future Studies Research Journal Trends and Strategies; BR; dil pt) — https://doi.org/10.24023/futurejournal/2175-5825/2018.v10i1.334
+   - *olculmus_etki:* No curto prazo, o modelo VEC indicou que uma hipotética variação de 1% no preço do trigo argentino levaria a um aumento de 1,34%, no preço do trigo brasileiro, e a variação de 1% no preço do trigo norte-americano, ampliaria em 1,29% a variação do preço da farinha de trigo no Brasil.
+5. FROM GOVERNMENT OUTLAYS TO FARM GATE: REVISITING THE IMPACT OF U.S. FARM PROGRAMS ON WHEAT SPOT PRICE VOLATILITY (2025; International Journal of Professional Business Review; ülke bilgisi yok; dil —) — https://doi.org/10.26668/businessreview/2025.v10i7.5566
+   - *oneri:* Results and Discussion: Our empirical findings suggest that the government does, in fact, respond to volatility in wheat prices.
+   - *oneri:* Conversely, when wheat prices are high, government outlays remain largely unaffected, suggesting a more market-oriented approach with limited government involvement.
+   - *nitel_etki:* When wheat prices are relatively low, government outlays increase in response to price volatility, indicating more active intervention.
+6. Abschätzung der Chancen aus der Förderung von Biokraftstoffen für die ländlichen Regionen in Nordrhein-Westfalen (2006; bonndoc (University of Bonn); ülke bilgisi yok; dil de) — http://hdl.handle.net/20.500.11811/1231
+   - *oneri:* Damit eine Steigerung der Wertschöpfung im Ländlichen Raum in NRW durch die Biokraftstoffe/ Bioenergie realisiert werden kann, sollten die Landwirte zu Energiewirten werden.
+   - *oneri:* Hier wäre der Aufbau eines Kompetenzzentrums mit regionalen Agenturen in den verschiedenen Agrarlandschaften (Regionalmanagement Nachwachsende Rohstoffe) als optimaler Förderansatz zu empfehlen.
+   - *oneri:* Es zeigt sich, dass die nachhaltige Nutzung der Nachwachsenden Rohstoffe ein Querschnittsthema darstellt, und entsprechend sollte die weitere Forschung integrativ und entlang der Produktionskette ausgerichtet sein.
+7. Minimum Support Price and Farm-Level Losses: Evidence from Wheat Farmers in Punjab, Pakistan (2026; —; PK; dil en) — https://doi.org/10.66843/zdtp7300
+   - *oneri:* Collectively, these findings suggest that the incomestabilization potential of MSP schemes is dependent not on the announced price level alone, but also on the institutional infrastructure which govern procurement access, intermediation, and the temporal distribution of sales.
+   - *nitel_etki:* Decomposing the price gap, we find that sales intermediated through commission agents were associated with significantly lower realized prices relative to direct local market sales, consistent with incomplete competition at the farm-gate.
+8. BUĞDAY ÜRETİCİLERİNİN YÖNETSEL, ÜRETİMSEL, İKTİSADİ VE PAZARLAMA PROBLEMLERİ ÜZERİNE KARS İLİNDE BİR ARAŞTIRMA (2013; Kafkas Üniversitesi Sosyal Bilimler Enstitüsü Dergisi; ülke bilgisi yok; dil tr) — https://dergipark.org.tr/tr/pub/sbedergi/issue/11261/134567
+   - *oneri:* Araştırmanın önemi, tarım ve hayvancılığın ekonominin temelini oluşturduğu Kars ilindeki buğday verimini arttırıcı öneriler getiren ilk çalışma olmasıdır.
+   - *oneri:* Netice itibariyle, bölgede oldukça düşük olan verimi arttırıcı öneriler getirilmiştir.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1), [HAL](https://hal.science/search/index/?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1), [AGRIS](https://agris.fao.org/search/en?query=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1)

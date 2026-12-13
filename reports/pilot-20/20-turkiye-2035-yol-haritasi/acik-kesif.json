@@ -1,0 +1,131 @@
+{
+ "gorev": {
+  "gorev_id": "arg-35f8c75a15ff0f7f",
+  "konu": "yerli sanayi kapasitesi envanteri",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "bu konu için uzman motor ya da veri yok",
+  "oncelik": "P2",
+  "puan": 30
+ },
+ "sure_sn": 8.1,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 0,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 10,
+  "cozum_cumlesi_olan": 4,
+  "olculmus_etki_olan": 0,
+  "acik_erisim": 5,
+  "turkiye_adresli": 3,
+  "dil_basina": {
+   "tr": 5,
+   "bilinmiyor": 5
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "YÜKSEKÖĞRETİMDE ÖĞRENCİ MERKEZLİ ÖĞRETME-ÖĞRENME SÜREÇLERİNİN İNCELENMESİ (UZMAN TEMELLİ ODAK GRUP GÖRÜŞMESİ)",
+   "yil": 2019,
+   "doi": null,
+   "url": "https://dergipark.org.tr/tr/pub/ejaes/issue/45527/556581",
+   "dergi": "Journal of Advanced Education Studies",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Öğretim elemanlarının öğretme-öğrenme süreçleri yeterliklerinin geliştirilmesi için ise güncel konu ve içeriklerle hazırlanmış bir eğitici eğitimi programının geliştirilip uygulanması önerilmiştir.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Türkiye’de Görsel Sanatlarda Üstün Yetenekli Çocukları Belirlemek İçin Uygulanan Yöntemler Hakkındaki Uzman Görüşleri",
+   "yil": 2018,
+   "doi": "10.7816/idil-07-47-10",
+   "url": "https://doi.org/10.7816/idil-07-47-10",
+   "dergi": "Idil Journal of Art and Language",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Buna bağlı olarak, Türkiye’de görsel sanatlarda üstün yetenekliliğin belirlenmesinde, çok yönlü tanılama yöntemlerinin kullanılabileceği yönünde çeşitli önerilerde bulunulmuştur.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Kas Yapmak İçin Saatlerce Spor Yapmanıza Gerek Yok",
+   "yil": 2026,
+   "doi": "10.32739/uha.id.90992",
+   "url": "https://doi.org/10.32739/uha.id.90992",
+   "dergi": "üha",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Kas geliştirme, kemik sağlığı, metabolizma, doğru ağırlık seçimi, nefes teknikleri ve sakatlanmaları önleyen uzman önerileriyle kapsamlı rehber.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Kalp Naklinin Psikolojik Etkileri: Zihinsel Sağlığınızı Korumak İçin Uzman Tavsiyeleri",
+   "yil": 2025,
+   "doi": "10.32739/uha.id.63990",
+   "url": "https://doi.org/10.32739/uha.id.63990",
+   "dergi": "üha",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Kalp nakli sonrası psikolojik etkiler, depresyon ve kaygı yönetimi, hasta ve aile desteği, uzman tavsiyeleri ve en çok sorulan sorularla kapsamlı bir rehber.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

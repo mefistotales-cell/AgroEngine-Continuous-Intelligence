@@ -3485,3 +3485,41 @@ En yeni 10 yayın:
 | 2026 | Environmental Controls of Soil Inorganic and Organic Carbon Revealed Through Multivariate Analysis and Machine Learning in the Eastern Black | Soil Use and Management | cc-by-nc-nd | https://doi.org/10.1111/sum.70297 |
 | 2026 | Split Versus Single Applications of Solid and Liquid Vermicompost: Impacts on Growth, Chlorophyll Content and Soil Characteristics of Tea (C | Plants | cc-by | https://doi.org/10.3390/plants15203082 |
 | 2025 | Plant residue-based compost can replace peat in growing media for organically grown olive tree saplings in Mediterranean climates | Biological Agriculture & Horticulture | belirtilmemiş | https://doi.org/10.1080/01448765.2024.2448445 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-0ac11e94961db258`, P0, puan 80): **İlaç: kullanım miktarı kaynağı bulunamadı** — konu `ekonomi`, ürün `wheat`, kapsam İzmir.
+
+Arama: 25 kaynak × dil, 0 erişilemedi; 95 ham sonuç, 28 ilgili yayın, 17 yayında aday cümle, 8 yayında ölçülmüş etki; Türkiye adresli 0. Süre 123.8 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. The Effect of Plant Growth-Promoting Rhizobacteria on Soil Properties and the Physiological and Anatomical Characteristics of Wheat under Water-Deficit Stress Conditions (2023; Agriculture; CH; dil en) — https://doi.org/10.3390/agriculture13112042
+   - *olculmus_etki:* Results showed that water stress significantly decreased physiological characters such as chlorophyll content (6.7 and 9.8%) and relative water content (13.7 and 11.2%) in both seasons, respectively.
+   - *olculmus_etki:* Nevertheless, proline and malondialdehyde (MDA) were increased significantly (26.9, 12.3% and 90.2, 96.4%) in both seasons, respectively, as signals for water stress.
+   - *olculmus_etki:* Moreover, the combination of integrated PGPR and 140 kg N ha<sup>−1</sup> significantly improved grain yield and its components as well as grain N uptake in comparison to control treatments.
+2. Bridging industrial pretreatment and downstream bioconversion through low-enzyme high-solids ethanol production from unwashed wheat straw (2026; Industrial Crops and Products; NL; dil en) — https://doi.org/10.1016/j.indcrop.2026.124311
+   - *olculmus_etki:* Combining sodium hydroxide neutralization, PVA-assisted enzyme protection, and fed-batch feeding improved hydrolysis yield by 18.4%.
+   - *olculmus_etki:* The optimized unwashed fed-batch process produced 35.4 g/L ethanol at 25% solids and 2.7 FPU/g dry substrate, with improved ethanol productivity per unit enzyme and a hydrolysis-stage consumables cost of 2988.8 CNY per metric tonne of ethanol under the tested conditions, excluding costs outside the 
+   - *nitel_etki:* Baseline hydrolysis showed that enzyme dosage was the main limitation under low-enzyme conditions, while increasing solids loading intensified mass-transfer resistance.
+3. USO DE SENSORES ÓPTICOS PARA LA FERTILIZACIÓN DE TRIGO (Triticum aestivum L.) (2013; Terra Latinoamericana; MX, US; dil es) — https://www.redalyc.org/pdf/573/57328308002.pdf
+   - *olculmus_etki:* No se detectó reducción en los rendimientos al comparar la práctica convencional de los productores y el uso de sensores (P = 0.2713), la fertilización media aplicada, de acuerdo con la tecnología del uso de sensores, fue inferior en 68 kg de N ha-1 en comparación con la aplicada por los productores
+   - *olculmus_etki:* Estos ahorros representaron $1339 ha-1.
+   - *oneri:* Se obtuvo una ecuación de predicción del rendimiento, que demostró ser útil en la recomendación de dosis óptimas de fertilizante nitrogenado.
+4. Wheat yield sensitivity to compound hot-dry-windy events is increasing in China. (2026; Nature food; ülke bilgisi yok; dil en) — https://doi.org/10.1038/s43016-026-01452-8
+   - *olculmus_etki:* High-temperature, low-humidity events increased by 0.7 hours per decade and were associated with the largest yield losses, reducing county-level yield by up to 7.6% at approximately 10 hours of exposure.
+   - *olculmus_etki:* County-level yield sensitivity also became increasingly negative during 1981-2018, with estimated changes of -31.5 kg ha -  1  h -1  to -15.6 kg ha -1  h -1 , particularly during the middle and late reproductive stages.
+5. Investigation of a robust pretreatment technique based on ultrasound-assisted, cost-effective ionic liquid for enhancing saccharification and bioethanol production from wheat straw (2023; Scientific Reports; ülke bilgisi yok; dil —) — https://doi.org/10.1038/s41598-022-27258-9
+   - *olculmus_etki:* A new approach is aimed to enhance the pretreatment of wheat straw by using low-cost ionic liquid [TEA][HSO 4 ] coupled with ultrasound irradiation.
+   - *olculmus_etki:* Moreover, this pretreatment resulted in producing total reducing sugars of 24.5 and 32.1 mg/mL in enzymatic saccharification, respectively, which corresponds to saccharification yields of 67.7% and 79.8% with commercial cellulase enzyme CelluMax for 72 h.
+6. Análisis econométrico de la rentabilidad de los inversionistas en la industria panificadora y de pastas colombiana, 2000-2013 (2016; Cuadernos de Administración; CO; dil en) — https://doi.org/10.25100/cdea.v32i55.4255
+   - *olculmus_etki:* La rentabilidad del patrimonio (ROE) evidencia una reducción progresiva al pasar de 14,1% en 2000 a 4,4% en 2013; asimismo, el modelo de regresión lineal confirma este comportamiento, explicado en gran medida por los cambios en el margen bruto y la rentabilidad de sus activos.
+   - *olculmus_etki:* De otro lado, un aumento en los precios de venta ajustados a la inflación y una reducción sustancial en el consumo per cápita de pan en los 13 últimos años, al pasar de 32 a 24 kilos-habitante-año, indican un pobre desempeño de los ingresos y el uso de sus activos fijos.
+7. Dinâmica da produção de grãos no estado de Santa Catarina no período de 2014 a 2024 (2025; Agropecuária Catarinense; BR; dil en) — https://publicacoes.epagri.sc.gov.br/rac/article/view/2054
+   - *olculmus_etki:* Como resultado, a área total cultivada com grãos em Santa Catarina aumentou 289 mil hectares no período avaliado, refletindo mudanças no uso do solo e na estratégia produtiva dos agricultores.
+   - *nitel_etki:* O milho resultando no aumento da dependência de grãos de outros estados e países.
+8. Agricultura en el Cono Sur ¿Qué se conoce, qué falta por conocer? (2018; Siembra; EC; dil en) — https://doi.org/10.29166/siembra.v2i1.1443
+   - *olculmus_etki:* El aumento de la producción de granos de los últimos 20 años se ha basado principalmente en una fuerte expansión del área sembrada, en especial la de soya, a partir de la incorporación de nuevas áreas y del cambio de uso de la tierra con una drástica reducción de las áreas bajo pasturas y, en menor 
+   - *oneri:* En este artículo se discuten aspectos relacionados al manejo de suelos y cultivos y de los sistemas de producción en cuatro países del Cono Sur en lo que se refiere a: 1) su compleja actualidad (que se conoce), y 2) conceptos y líneas de trabajo que podrían contribuir a una agricultura sostenible (¿
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma)

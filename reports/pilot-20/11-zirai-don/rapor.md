@@ -838,3 +838,28 @@ En yeni 10 yayın:
 | 2025 | Sprat Protein Hydrolysate as a Natural Cryoprotectant: A Sustainable Strategy to Preserve Freeze-thawed Fish Mince Quality | Aquatic Food Studies | belirtilmemiş | https://doi.org/10.4194/afs321 |
 | 2024 | Effects of cold stress on protein metabolism of certain walnut cultivars | Frontiers in Life Sciences and Related Technologie | cc-by | https://doi.org/10.51753/flsrt.1375108 |
 | 2024 | Enhanced preservation of viability and species stratification in Lacticaseibacillus group using levan-fortified skim milk as a cryoprotectan | Food Science and Biotechnology | belirtilmemiş | https://doi.org/10.1007/s10068-024-01802-x |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-a6ccdee23f0e126f`, P2, puan 50): **don–ekim karşılaştırması bu ürün için yok** — konu `don`, ürün `wheat`, kapsam Konya.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 63 ham sonuç, 9 ilgili yayın, 4 yayında aday cümle, 3 yayında ölçülmüş etki; Türkiye adresli 0. Süre 75.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. PROTECTION OF TOMATO PLANTS AGAINST COLD AND FROST CONDITIONS BY INTERCROPPING UNDER SOHAG GOVERNORATE (2013; Journal of Plant Production; EG; dil ar) — https://doi.org/10.21608/jpp.2013.73729
+   - *olculmus_etki:* The reduction was estimated 15.5% for fruit set percentage, 25.3% for average fruit weight, 14.5% for number of tomato fruits/plant and 15.8% for yield/fed as compared with solid planting.
+   - *olculmus_etki:* However, the seed and bulb yield/fed were more decreased especially under low density (7.4% for wheat, 57.0% for faba bean and 70.1% for onion).
+   - *nitel_etki:* The obtained results indicated that the intercropping tomato plants with the mentioned crops resulted in protective producer against the low cold temperature and wind which led to decrease percentage of injured plants and flowers as compared with the solid planting.
+2. Improvement of stress tolerance of wheat and barley by modulation of expression of DREB/CBF factors (2011; Plant Biotechnology Journal; AU; dil en) — https://doi.org/10.1111/j.1467-7652.2010.00547.x
+   - *olculmus_etki:* The increased expression of TaDREB2 and TaDREB3 lead to elevated expression in the transgenics of 10 other CBF/DREB genes and a large number of stress responsive LEA/COR/DHN genes known to be responsible for the protection of cell from damage and desiccation under stress.
+   - *nitel_etki:* Transgenic populations with constitutive over-expression showed slower growth, delayed flowering and lower grain yields relative to the nontransgenic controls.
+   - *nitel_etki:* However, both the TaDREB2 and TaDREB3 transgenic plants showed improved survival under severe drought conditions relative to nontransgenic controls.
+3. Frost Hardiness Expression and Characterisation in Wheat at Ear Emergence (2012; Journal of Agronomy and Crop Science; EG, GB; dil en) — https://doi.org/10.1111/j.1439-037x.2012.00524.x
+   - *olculmus_etki:* Molecular analysis of the upregulation of Cbf14 showed that as ear emergence progressed the ability to induce Cbf14 decreased but at early stages of ear emergence Cbf14 was able to be induced by exposure to acclimating temperatures (4 °C).
+   - *nitel_etki:* It was hypothesised that wherever spikelet freezing occurred the spikelet was sterile and grain production per ear was drastically reduced, and in contrary, spikelet survival was as a result of supercooling.
+4. Estimating Effects of Radiation Frost on Wheat Using a Field-Based Frost Control Treatment to Stop Freezing Damage (2022; Genes; AU; dil en) — https://doi.org/10.3390/genes13040578
+   - *nitel_etki:* An automated diesel heater was used to protect field plots of wheat (Triticum aestivum L.) from frost damage.
+   - *nitel_etki:* These results demonstrate that a plot heater is a useful tool to study frost-induced freezing damage in cereal crops, by way of preventing freezing damage in heated field plots for direct comparison to naturally frosted plots.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma), [HAL](https://hal.science/search/index/?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma), [AGRIS](https://agris.fao.org/search/en?query=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma)

@@ -691,3 +691,40 @@ En yeni 10 yayın:
 | 2026 | Field Calibration of Flow over Tilting Weirs in Canals | Journal of Irrigation and Drainage Engineering | belirtilmemiş | https://doi.org/10.1061/jidedh.ireng-10615 |
 | 2026 | Artificial intelligence in soil salinity monitoring and management: Current practices and future directions | Agronomy Journal | belirtilmemiş | https://doi.org/10.1002/agj2.70441 |
 | 2026 | Assessment of spatiotemporal trends in groundwater depth and salinity through GIS‐based geostatistical analysis: The case of Aksu Irrigation | River | cc-by | https://doi.org/10.1002/rvr2.70052 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-d76f52eab7aaf0ab`, P2, puan 50): **eşleşen pilot/proje tasarımı yok** — konu `teknoloji`, ürün `—`, kapsam Türkiye.
+
+Arama: 25 kaynak × dil, 0 erişilemedi; 87 ham sonuç, 54 ilgili yayın, 23 yayında aday cümle, 10 yayında ölçülmüş etki; Türkiye adresli 4. Süre 46.0 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. TARIM 4.0 ÖLÇEĞİNDE BİR DİJİTAL TARIM UYGULAMASI: ÇİFTLİK İZLEME VE YÖNETİM SİSTEMİ (2023; Uluslararası Sürdürülebilir Mühendislik ve Teknoloji Dergisi; TR; dil tr) — https://dergipark.org.tr/tr/pub/usmtd/issue/80956/1354920
+   - *olculmus_etki:* As the need for Agriculture 4.0 technologies becomes increasingly evident, investments in this field are rapidly increasing both globally and in our country.
+   - *olculmus_etki:* Within livestock farming, Agriculture 4.0 technologies offer advantages such as increasing farm efficiency, maintaining animal health and welfare, optimizing production processes, and efficient resource utilization.
+2. Görüntü işleme tabanlı hassas ilaçlama robotu (2014; Tarım Bilimleri Dergisi; TR; dil tr) — https://doi.org/10.1501/tarimbil_0000001299
+   - *olculmus_etki:* When the nozzle height of precision spraying robot is 30 cm and the speed of it is 8.928 cm s, a value of 55.22% saving of drugs was achieved when compared to conventional pesticide applications in a pesticide application on an area of 1.6 m.
+   - *nitel_etki:* It was found that increasing the speed of the spraying robot causes a decrease in the amount of spraying liquid applied on weeds.
+3. Economic and environmental trade-offs of precision agriculture adoption among Small and Mid-Scale U.S. farmers (2026; Engineering Science &amp; Technology Journal; ülke bilgisi yok; dil —) — https://doi.org/10.51594/estj.v7i7.2331
+   - *olculmus_etki:* This article presents a systematic literature review of 76 peer-reviewed studies published between 2015 and 2025 to examine the economic returns, environmental outcomes, and structural trade-offs of precision agriculture adoption among U.S.
+   - *olculmus_etki:* Drawing on evidence from agricultural economics, environmental science, rural sociology, and agronomy, the review finds that precision agriculture delivers substantial environmental benefits, including reductions in nitrous oxide emissions of 15 to 30 percent, nitrogen runoff of 10 to 40 percent, an
+   - *olculmus_etki:* However, the economic returns to individual technology investments are strongly scale-dependent, with full-system returns frequently negative or marginal for farms under 400 acres due to the fixed-cost structure of precision agriculture capital investments.
+4. Spray deposition and coverage on nursery trees from precision applications of a laser-guided variable-rate spray system (2025; Smart Agricultural Technology; NL; dil en) — https://doi.org/10.1016/j.atech.2025.101589
+   - *olculmus_etki:* VRM resulted 40.8–52.4 % of spray volume reduction relative to CRM while achieving comparable canopy deposition (0.92 ± 0.57 vs.
+   - *olculmus_etki:* Ground deposition was notably lower with VRM (0.17 ± 0.10 µL cm⁻², 4 ± 3 % coverage) than CRM (0.38 ± 0.18 µL cm⁻², 9 ± 6 % coverage), indicating reduced spray loss.
+   - *olculmus_etki:* Thus, the conventional sprayer retrofitted with the laser-guided VRM system could potentially reduce chemical usage by 50 %, reduce ground spray loss by 55 %, while maintaining comparable level of spray deposition and coverage inside canopies.
+5. Precision Agriculture Techniques in the Rift Valley Irrigation System of Northern Kenya: Farmer Adoption and Economic Benefits (2012; Zenodo (CERN European Organization for Nuclear Research); KE; dil en) — https://doi.org/10.5281/zenodo.18943417
+   - *olculmus_etki:* However, a notable proportion (35%) of respondents reported seeing economic benefits from adopting these technologies.
+   - *oneri:* Findings suggest that while precision agriculture techniques show promise, significant barriers exist related to initial investment costs and perceived lack of technical knowledge among farmers.
+   - *oneri:* Recommendations include the development and implementation of targeted training programmes to address knowledge gaps among farmers.
+6. The Farm-Level Economic and Environmental Benefits of Precision Agriculture Technology Adoption: A Meta-Analysis of Global Evidence (2025; Sustainability; CN; dil en) — https://doi.org/10.3390/su172411223
+   - *olculmus_etki:* The results indicate that: (1) Overall, the adoption of precision agriculture technologies generates significant economic benefits, increasing the average return on investment by 22.3% and net profit by 18.5%; (2) Environmentally, technology adoption significantly improves nitrogen use efficiency (a
+   - *nitel_etki:* However, empirical research on their farm-level economic benefits and environmental gains has yielded inconclusive and hotly debated results.
+7. Who Benefits from Agricultural Digitalisation? Evidence on Farm Size and Technology Adoption Across Europe (2026; —; ülke bilgisi yok; dil —) — https://doi.org/10.21203/rs.3.rs-11482372/v1
+   - *olculmus_etki:* The analysis employs 2023 Eurostat data, and covers 814 economic-size units in 164 regions across 20 Member States for the farm economic size analysis.
+   - *oneri:* These results imply that in the presence of favourable digital environments, equitable adoption is unlikely.Recommended policies would be to integrate connectivity and financial subsidies, advisory services, ICT skills training and equipment, while assessing their impact using distribution-based ind
+8. Tecnologías Innovadoras en la Agricultura de Precisión (2025; Ciencia Latina Revista Científica Multidisciplinar; MX; dil es) — https://doi.org/10.37811/cl_rcm.v9i2.17319
+   - *olculmus_etki:* Estas herramientas han demostrado aumentar los rendimientos agrícolas en un 20% y reducir costos operativos entre un 15% y 30%, además de contribuir a la sostenibilidad ambiental mediante la disminución de insumos químicos en un 25%.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=hassas%20tar%C4%B1m%20benimsenmesi%20fayda), [DergiPark](https://dergipark.org.tr/tr/search?q=hassas%20tar%C4%B1m%20benimsenmesi%20fayda), [HAL](https://hal.science/search/index/?q=hassas%20tar%C4%B1m%20benimsenmesi%20fayda), [AGRIS](https://agris.fao.org/search/en?query=hassas%20tar%C4%B1m%20benimsenmesi%20fayda)

@@ -647,35 +647,40 @@ En yeni 10 yayın:
 
 ## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
 
-Hazinede kapanmayan eksik (kuyruk görevi `arg-07dbdf3225352f2d`, P0, puan 65): **Kira: kaynaklı fiyat bulunamadı** — konu `ekonomi`, ürün `cattle`, kapsam Bursa.
+Hazinede kapanmayan eksik (kuyruk görevi `arg-0a0af2c265902d80`, P1, puan 60): **il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)** — konu `hayvancilik`, ürün `—`, kapsam Konya.
 
-Arama: 25 kaynak × dil, 1 erişilemedi; 79 ham sonuç, 24 ilgili yayın, 9 yayında aday cümle, 4 yayında ölçülmüş etki; Türkiye adresli 1. Süre 71.6 sn.
+Arama: 25 kaynak × dil, 5 erişilemedi; 94 ham sonuç, 74 ilgili yayın, 34 yayında aday cümle, 12 yayında ölçülmüş etki; Türkiye adresli 5. Süre 169.6 sn.
 
 > Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
 
-1. Yellow Passion Fruit Seed Meal (<i>Passiflora edulis</i> f. <i>flavicarpa</i>) as a Feed Ingredient for Fattening Steers: Effects on Intake, Weight Gain, <i>In Vitro</i> Fermentation and Feed Cost (2026; Animals; CH; dil en) — https://doi.org/10.3390/ani16162513
-   - *olculmus_etki:* Steers fed with 5% and 10% PSM showed numerically higher group-level fresh matter intake (1.10% and 9.34%, respectively), and significantly greater ADG over the entire trial (<i>p</i> = 0.00015) compared to CON.
-   - *olculmus_etki:* Feed cost was reduced by 57% and 46% when using diets containing 5% and 10% PSM, respectively.
-   - *olculmus_etki:* In conclusion, this study reveals that dietary inclusion of up to 10% PSM improves feed intake and growth performance in steers while reducing feed costs, supporting its value as a sustainable feed ingredient for beef cattle.
-2. Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers. (2026; Translational animal science; ülke bilgisi yok; dil en) — https://doi.org/10.1093/tas/txag183
-   - *olculmus_etki:* Starter starch did not affect average pre-weaning grain intake, body weight (BW), or average daily gain (ADG;  P  ≥ 0.25), but grain intake increased more rapidly with age in HS calves (starter × age,  P   P   P  ≥ 0.30).
-   - *olculmus_etki:* Feeding TMR reduced total cost of production by $124 per head ( P   P  = 0.69) and tended to increase net return by $105 per head ( P  = 0.10).
-   - *nitel_etki:* Overall, receiving diet had the greatest influence on production economics, whereas pre-weaning starter influenced liver abscess incidence in combination with receiving diet, indicating that early-life nutrition decisions have lasting consequences for BXD cattle.
-3. Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz (2024; Akademik Ziraat Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.29278/azd.1433917
-   - *olculmus_etki:* Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.
-   - *olculmus_etki:* Yem maliyetinin azaltılması ya da süt veriminin artırılması ile 1 L sütten elde edilen gelir artırılabilir.
-4. Economic and circular economy analysis of including potato waste in beef feedlot diets: a Canadian case study (2025; Frontiers in Sustainability; CH; dil en) — https://doi.org/10.3389/frsus.2025.1628164
-   - *olculmus_etki:* Diversion of cull potatoes from landfill to feed further offset beef finishing GHG emissions by more than 65% and up to 89% for scenarios with higher inclusion rates of cull potatoes.DiscussionIncreasing the use of palatable waste by-products like cull potatoes in feedlot diets can potentially reduc
-   - *nitel_etki:* IntroductionThe present study investigates the combined impact of adding a common agricultural waste by-product alternative feed (cull potatoes) to the diet of feedlot cattle on both economic profitability and greenhouse gas (GHG) emissions.MethodsA standard enterprise budget model for beef feedlots
-   - *nitel_etki:* We compared economic outcomes with the estimated GHG emissions associated with these production systems, along with the offset potential from diverting cull potatoes from landfill to feed for finishing beef cattle.ResultsInclusion of cull potatoes in beef feedlot diets generated a ‘win-win’ scenario
-5. Production Cost Comparisons Among Beef, Pork, and Chicken (2019; Beef Cattle Science Handbook; ülke bilgisi yok; dil en) — https://doi.org/10.1201/9780429045189-101
-   - *oneri:* are always difficult to obtain and define and thus should be viewed with caution.
-   - *oneri:* Economic theory suggests that, if feeder animal production activities are competitive, then profits/losses in producing feeder animals should be driven to zero in the long run.
-6. Avant-propos : Un dossier sur l’élevage caprin : pourquoi ? (2012; INRAE Productions Animales; FR; dil fr) — https://doi.org/10.20870/productions-animales.2012.25.3.3210
-   - *nitel_etki:* Des avancées dans les techniques d’élevage, notamment dans les domaines de l’alimentation et de la génétique, ont permis des améliorations assez rapides des performances des femelles laitières.
-7. Zootechnical Fattening Protocol for Mixed Breed Young Bulls with Zoo-sanitary Management System (2021; Bulletin of University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca: Veterinary Medicine; RO; dil en) — https://doi.org/10.15835/buasvmcn-vm:2020.0041
-   - *nitel_etki:* The addition of Sodium Bicarbonate in the F2 ration helps to alleviate certain digestive disorders, particularly acidosis and diarrhoea; therefore, reducing the production costs per kg of meat obtained from bulls fed with tomato which was available annually.
-8. Improved production efficiency in cattle to reduce their carbon footprint for beef production (2012; South African Journal of Animal Science; ZA; dil en) — https://doi.org/10.4314/sajas.v42i5.1
-   - *oneri:* The livestock industry should be aware of the effect of livestock on climate change and therefore it is important that mechanisms are put in place to mitigate this effect.
+1. Tarla Bitkilerinde Kullanılan Akıllı Tarım Teknolojileri (2025; Türkiye Tarımsal Araştırmalar Dergisi; TR; dil en) — https://doi.org/10.19159/tutad.1730333
+   - *nitel_etki:* Mevcut bulgular, akıllı tarım teknolojilerinin verimliliği artırdığını, üretim maliyetlerini optimize ettiğini, çevresel etkileri ve iş gücüne olan bağımlılığı azalttığını göstermektedir.
+   - *nitel_etki:* Elde edilen sonuçlar, tarla bitkileri yetiştiriciliğinde dijital dönüşümün gerekliliğini ortaya koymakta ve bu teknolojilerin yaygınlaşmasının tarımsal rekabet gücünü artırma potansiyeline sahip olduğunu göstermektedir.
+2. Fotovoltaik - Termal (PV / T) Sistemin Sayısal (CFD) ve Deneysel Analizi (2018; Fırat Üniversitesi Mühendislik Bilimleri Dergisi; TR; dil tr) — https://dergipark.org.tr/en/pub/fumbd/article/400424
+   - *nitel_etki:* Sonuç olarak fotovoltaik panelin elektriksel ve termal veriminin aktif soğutma yapılarak nasıl iyileştirildiği ortaya konulmuştur.
+3. Impacto de la capacitación en la mejora de la productividad en una planta de lubricantes (2017; In Crescendo; ülke bilgisi yok; dil —) — https://doi.org/10.21895/incres.2017.v8n1.09
+   - *olculmus_etki:* Existe relación directa entre la aplicación de la capacitación y la mejora de la productividad, reflejada en el incremento de percepción de productividad, según la escala de Likert de 2.74 en pre-test a 3.43 en post-test, lo que representa un impacto favorable de 25% en la productividad.
+   - *olculmus_etki:* Las competencias obtenidas a través de la capacitación mejoran la eficiencia del capital humano en su puesto de trabajo, ello reflejado en el incremento de percepción de eficiencia, según la escala de Likert de 2.69 en pre-test a 3.32 en post-test (24% más).
+   - *olculmus_etki:* Las competencias obtenidas a través de la capacitación mejoran la eficacia del capital humano en los procesos, ello reflejado en el incremento de percepción de eficacia, según la escala de Likert de 2.79 en pre-test a 3.55 en post-test (27% más).
+4. Évolution des populations locales aux variétés améliorées de blé dur au Maroc en termes d’accroissement de productivité au détriment de la qualité du grain (2016; Revue Marocaine des Sciences Agronomiques et Vétérinaires; MA; dil en) — https://agrimaroc.org/index.php/Actes_IAVH2/article/view/484
+   - *olculmus_etki:* Au cours des dernières décennies du 20ème et du début du 21ème siècle, l’amélioration génétique a conduit à la création de nouveaux cultivars de blé dur hautement homogènes et plus productifs.
+   - *olculmus_etki:* Le gain génétique a été clairement associé à une réduction du cycle végétatif et de la hauteur de la plante, permettant une réduction du rendement en paille et par conséquent, une augmentation du rendement en grains estimé à 15,4 Kg/ha/an.
+   - *olculmus_etki:* Cependant, les résultats ont révélé une réduction des valeurs de presque tous les caractères de qualité; -0,12 % par an pour la teneur en protéines, -0,30 % par an pour la teneur en gluten, -0,31 % par an pour la teneur en pigments jaunes et -0,19 % par an pour le taux de vitrosité.
+5. Evaluation of the Residues of Rice (Oryza sativa L.), Black-Eyed Pea (Vigna unguiculata L.), Dill (Anethum graveolens L.), and Aubergine (Solanum melongena L.) on Characteristics of Soil, in Cultivation without Chemical Inputs Corn (Zea mays L.) (2025; بوم شناسی کشاورزی; IR; dil fa) — https://doi.org/10.22067/agry.2023.84230.1165
+   - *olculmus_etki:* Soil stability increased in both farms in the second year, with the difference that the soil stability increased by 64% in WET Planting and 50% in dry Planting.
+   - *olculmus_etki:* In the first and second years, respectively, there was a 35 and 29% increase in soil moisture compared to the control.
+   - *olculmus_etki:* The rice residues increased the soil organic matter by 51 and 47% in wet Planting and dry Planting.
+6. Hermetic effect of Moringa oleifera leaf extract mitigates salinity stress in maize by modulating photosynthetic efficiency, and antioxidant activities (2024; Notulae Botanicae Horti Agrobotanici Cluj-Napoca; RO; dil en) — https://doi.org/10.15835/nbha52313862
+   - *olculmus_etki:* Additionally, salinity reduced the synthesis of photosynthetic pigments (20-50%), photosynthesis, transpiration, internal carbon, and stomatal conductance.
+   - *olculmus_etki:* Further, MLE also improved the antioxidant activities (catalase: CAT and peroxidase: POD) by 22-56% which reduced the hydrogen peroxide production.
+   - *olculmus_etki:* The application of moringa leaf extract (3%) resulted in a more notable hermetic effect in elevating salinity stress thereby enhancing germination, growth, photosynthesis and antioxidant activities.
+7. Optimización de la eficiencia operativa mediante herramientas de Lean Manufacturing en una empresa manufacturera (2025; —; ülke bilgisi yok; dil —) — https://doi.org/10.1590/scielopreprints.13691
+   - *olculmus_etki:* Inicialmente, la eficiencia era del 67.46%; luego de aplicar las mejoras enfocadas en la organización, la prevención de errores y la sincronización de la producción, se eliminaron el 84.6% de materiales innecesarios y los desperdicios se redujeron en un 62.7%.
+   - *olculmus_etki:* Como resultado, la eficiencia aumentó a 79.37%, reflejando una mejora del 17.65%, mientras que la rentabilidad se incrementó en 13.42%, pasando de 39.5% a 44.8%.
+   - *nitel_etki:* En síntesis, la aplicación de las herramientas Lean fortaleció la organización, la productividad y el aprovechamiento de los recursos, demostrando su efectividad para fomentar la mejora continua y la eficiencia operativa en pequeñas empresas panificadoras.
+8. Impacto de la implementación de las 5s en la mejora de la productividad y competitividad de las microempresas del cantón Alausí provincia de Chimborazo (2024; Revista Científica Multidisciplinar G-nerando; ülke bilgisi yok; dil —) — https://doi.org/10.60100/rcmg.v5i2.295
+   - *olculmus_etki:* La metodología 5S ha sido bien recibida en términos de seguridad y organización, con una media alta en la percepción de mejora en seguridad (3.62).
+   - *olculmus_etki:* Sin embargo, la percepción sobre el aumento de productividad es más baja (3.27), sugiriendo que los beneficios en productividad no son plenamente evidentes.
+   - *oneri:* Se recomienda proporcionar apoyo integral a las microempresas, incluyendo capacitación específica y asesoramiento técnico, para maximizar los beneficios de la implementación de 5S y asegurar su efectividad a largo plazo.
 
-Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma)
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=verim%20art%C4%B1rma), [DergiPark](https://dergipark.org.tr/tr/search?q=verim%20art%C4%B1rma), [HAL](https://hal.science/search/index/?q=verim%20art%C4%B1rma), [AGRIS](https://agris.fao.org/search/en?query=verim%20art%C4%B1rma)

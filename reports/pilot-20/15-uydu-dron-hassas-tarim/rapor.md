@@ -334,3 +334,43 @@ En yeni 10 yayın:
 | 2026 | SWOT Uydu Verilerinin Dar Nehir Kesitlerinde Kullanım Potansiyeli | Turkish Journal of Civil Engineering | belirtilmemiş | https://doi.org/10.18400/tjce.1858946 |
 | 2026 | Longitudinal multispectral image dataset for ToBRFV disease detection in tomato and pepper plants | Data in Brief | cc-by | https://doi.org/10.1016/j.dib.2026.112927 |
 | 2026 | AlphaEarth embeddings versus engineered predictors for soil organic carbon prediction and vegetation greenness-anomaly classification | Zenodo (CERN European Organization for Nuclear Res | belirtilmemiş | https://doi.org/10.5281/zenodo.20683594 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-d557273a76801b1e`, P2, puan 60): **ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı** — konu `su`, ürün `—`, kapsam Adana.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 83 ham sonuç, 68 ilgili yayın, 36 yayında aday cümle, 26 yayında ölçülmüş etki; Türkiye adresli 5. Süre 123.8 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Tarımsal Su Planlamasında CBS Tabanlı Optimum Bitki Deseni Modeli: Cihadiye Kaynarca Göleti Sulaması Örneği (2025; Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi; TR; dil tr) — https://doi.org/10.25308/aduziraat.1707671
+   - *olculmus_etki:* 2023 yılı bitki deseniyle yapılan karşılaştırmada ise aynı alan kullanılarak 1 milyon TL ek kâr ve 163.000 m³ su tasarrufu sağlanmıştır.
+2. PROGRAMACIÓN DE RIEGO EN CÍTRICOS EN BASE A SENSORES DE MEDIDA DEL ESTADO HÍDRICO DEL SUELO Y DE LA PLANTA IRRIGATION SCHEDULING IN CITRUS BASED ON SOIL AND PLANT WATER STATUS MEASURING SENSORS (2011; Revista U.D.C.A Actualidad & Divulgación Científica; CO; dil en) — http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0123-42262011000200007
+   - *olculmus_etki:* La distribución por calibres y por calidad de fruta no difirió significativamente (p<0,05) del control en ninguno de los tratamientos, a pesar del ahorro de agua obtenido, que osciló entre el 12 y el 19%, en base anual.<br>An experiment on regulated deficit irrigation (RDI) strategies was performed 
+   - *olculmus_etki:* Yield and number of fruit per tree was significantly lower (p <0,05) respect to control the RDfixed and MCD 1,35, but not in the MCD 1,25 treatments.
+   - *olculmus_etki:* Fruit size distribution and fruit quality in all treatment did not differ significantly (p <0,05) respect to control, despite the water saving achieved, which ranged from 12 to 19%, on an seasonal basis.
+3. Long-term potato response to different irrigation scheduling methods using saline water in an arid environment (2024; Frontiers in Agronomy; CH; dil en) — https://doi.org/10.3389/fagro.2024.1426034
+   - *olculmus_etki:* The impact of decreasing amounts of irrigation waters on crop yield and soil salinity with waters having a salinity ranging between 3 and 7 dS m−1 was evaluated.
+   - *olculmus_etki:* Results showed improvements in yield (30% to 37%) obtained with the SWB strategy under actual farming conditions, supporting the use of this strategy for irrigation.
+   - *olculmus_etki:* Appropriate scheduling also seems to be a key element in saving water (15%–22%) and in reducing risks of soil salinization.
+4. Efeito de déficit hídrico transiente e doses crescentes de boro sobre a fertilidade de gemas de videira cv. Itália Effects of transient water stress and increasing doses of boron on the bud fertility in grapevines cv. Itália (2011; Revista Brasileira de Fruticultura; BR; dil en) — http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-29452011000200019
+   - *olculmus_etki:* Verificou-se que a fertilidade de gemas mostrou efeito linear negativo em função do aumento da tensão de água no solo, diminuindo de 31,88% (-30 kPa), para 23,66% (-70 kPa).
+   - *olculmus_etki:* Contudo, a fertilidade de gemas nas videiras submetidas a uma restrição hídrica de -30 kPa foi superior à tensão de -10 kPa; o boro a 3% propiciou a maior taxa de fertilidade de gemas em comparação aos demais tratamentos com boro; a restrição hídrica no solo a -30 kPa ocasionou economia no volume de
+   - *olculmus_etki:* It was observed that the bud fertility showed a negative linear effect in keeping with the increase of soil water tension, decreasing from 31.88% (-30 kPa) to 23.66% (-70 kPa).
+5. Balancing Water and Nitrogen Inputs to Improve Nitrogen Use Efficiency and Yield in Water-Saving Rice. (2026; Plants (Basel, Switzerland); ülke bilgisi yok; dil en) — https://doi.org/10.3390/plants15223585
+   - *olculmus_etki:* Results showed that sprinkler irrigation (I2) increased irrigation water use efficiency by 38.2-50.0% but did not result in a consistent yield advantage.
+   - *olculmus_etki:* The application of nitrogen 180 kg ha -1  (N2) better coordinated root uptake, plant N accumulation, and yield attributes, whereas the application of nitrogen 225 kg ha -1  (N3) increased nitrification potential by 25.90-66.12% but also increased ammonia volatilization by 20.39-52.49% and exacerbate
+   - *olculmus_etki:* Compared with the application of N 180 kg ha -1  along with furrow irrigation (N2I1), the application of N 180 kg ha -1  along with furrow-sprinkler irrigation (N2I3) increased nitrification potential by 33.54-45.93%, reduced ammonia volatilization by 18.08-21.02%, and improved root activity and pan
+6. AI optimized fertilization and irrigation improve wheat yield and quality in semi-arid calcareous soils. (2026; iScience; ülke bilgisi yok; dil en) — https://doi.org/10.1016/j.isci.2026.118194
+   - *olculmus_etki:* The AI system reduced water use by 12.5% and nitrogen fertilizer by 28% while increasing grain yield by 8.5%.
+   - *olculmus_etki:* Water productivity improved by 24%, nitrogen use efficiency rose from 43% to 72%, grain protein increased by 13%, zinc by 43%, and iron by 33%.
+   - *olculmus_etki:* Soil organic carbon increased from 0.42% to 0.48%, microbial biomass carbon increased by 68%, and net greenhouse gas emissions fell by 43%.
+7. Evaluación de Cinco Técnicas de Conservación de Agua en Riego por Gravedad en el Cultivo de Maíz (Zea mays) (2025; Ciencia Latina Revista Científica Multidisciplinar; MX; dil es) — https://doi.org/10.37811/cl_rcm.v9i4.19225
+   - *olculmus_etki:* Con el fin de generar alternativas tecnológicas de aplicación inmediata que contribuyan a mejorar la eficiencia en el uso del agua del maíz, en el presente estudio se evaluaron tres técnicas parcelarias de riego por gravedad de alta eficiencia: 1) surcos alternos, 2) camas, 3) riego deficitario, com
+   - *olculmus_etki:* El mejor tratamiento fue reducción de gasto con 89.1 y 92 % de eficiencia de aplicación y uniformidad, seguido del riego intermitente con eficiencia de aplicación de 85.7 % y 93.3 % de uniformidad.
+   - *nitel_etki:* Desde el punto de vista de ahorro y productividad del agua, el mejor tratamiento fue el riego deficitario.
+8. Detección de estrés hídrico y niveles de NPK en algodón (Gossypium barbadense L.) mediante imágenes térmicas (2025; Agronomía Mesoamericana; CR; dil es) — https://doi.org/10.15517/jf693w79
+   - *olculmus_etki:* El uso de imágenes térmicas obtenidas con VANT permitió estimar un IEHC máximo de 0,39, optimizar el momento del riego y lograr un ahorro de agua del 50 %.
+   - *olculmus_etki:* El IEHC demostró ser una herramienta útil para la programación precisa del riego, con potencial para mejorar la eficiencia del uso del agua hasta 2,27 kg/m3 en zonas áridas como La Molina, Perú.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=sulama%20su%20tasarrufu%20programlama), [DergiPark](https://dergipark.org.tr/tr/search?q=sulama%20su%20tasarrufu%20programlama), [HAL](https://hal.science/search/index/?q=sulama%20su%20tasarrufu%20programlama), [AGRIS](https://agris.fao.org/search/en?query=sulama%20su%20tasarrufu%20programlama)
