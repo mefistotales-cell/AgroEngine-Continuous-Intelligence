@@ -12,7 +12,10 @@ from app.site_memory import canonical,inspect,read_inventory
 from app.category_map import classify,classify_topic,is_agricultural
 from app.sitemap_intake import discover as discover_sitemap
 
-KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
+KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss",
+       # TCMB resmî Atom akışı (Alt menü > RSS; 13 Ara 2026): veri yayın takvimi (enflasyon, ödemeler dengesi, anketler).
+       # Tarihler Türkçe ("11 Ara 2026"), bağlantılar http:// → turkce_tarih ve kendi_https.
+       "TCMB":"https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Veriler"}
 AGENT="AgroEngineResearch"
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.feeds=[]
@@ -74,6 +77,16 @@ def fetch(url,hosts,accept=ACCEPT_FEED,truncate=False):
             if not truncate:raise ValueError("Response too large")
             raw=raw[:2_000_000]
         return raw,r.url
+TR_AYLAR={"oca":1,"şub":2,"mar":3,"nis":4,"may":5,"haz":6,"tem":7,"ağu":8,"eyl":9,"eki":10,"kas":11,"ara":12}
+def turkce_tarih(s):
+    """'11 Ara 2026 10:00:00' / '11 Aralık 2026' (TCMB Atom akışları) → ISO gün; saat dilimi yazılmadığı için güven 'orta'.
+    Ay adı ya da kısaltması tanınmazsa ya da gün geçersizse None (tahmin yok)."""
+    m=re.fullmatch(r"(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})(?:\s+\d{1,2}:\d\d(?::\d\d)?)?",s.strip())
+    if not m:return None
+    ay=TR_AYLAR.get(m.group(2).replace("İ","i").replace("I","ı").lower()[:3])
+    if not ay:return None
+    try:return datetime(int(m.group(3)),ay,int(m.group(1))).date().isoformat()
+    except ValueError:return None
 def date_info(s):
     """Yayın tarihi ve güveni. Saat dilimli tarih UTC gününe çevrilir (Türkiye'de gece 00-03 arası yayınlar
     UTC'de önceki gündür; yerel tarih 'gelecek' sayılıp atılmamalı). Saat dilimsiz ya da yalnızca gün → 'orta'."""
@@ -81,6 +94,8 @@ def date_info(s):
     if not s:raise ValueError("Tarih yok")
     try:stamp=datetime.fromisoformat(s.replace("Z","+00:00"))
     except ValueError:
+        tr=turkce_tarih(s)
+        if tr:return tr,"orta"
         stamp=parsedate_to_datetime(s)
         if stamp is None:raise ValueError("Tarih çözülemedi")
     if stamp.tzinfo is None:
@@ -139,6 +154,12 @@ def truncated_feed(raw):
         if i>0 and (b"<rss" in raw[:4096] or b"<feed" in raw[:4096]):
             return raw[:i+len(end)]+close
     return None
+def kendi_https(link,source):
+    """Akışta http:// yazılmış bağlantı, kaynağın KENDİ alan adındaysa https'e yükseltilir (TCMB Atom akışları http
+    yazar, site https sunar). Başka alan adındaki http bağlantısı olduğu gibi kalır ve intake'te reddedilir."""
+    ev=(urllib.parse.urlsplit(source.get("homepage") or "").hostname or "").removeprefix("www.")
+    h=(urllib.parse.urlsplit(link).hostname or "").removeprefix("www.")
+    return https_upgrade(link) if ev and h==ev else link
 def parse_feed(raw,source,day):
     root=feed_root(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
@@ -149,6 +170,7 @@ def parse_feed(raw,source,day):
         try:
             link=val("link")
             if "link" in fields and not link:link=fields["link"].get("href","")
+            link=kendi_https(link,source)
             stamp=val("published") or val("pubDate") or val("date")
             title=val("title")
             summary=val("description") or val("summary") or val("content")

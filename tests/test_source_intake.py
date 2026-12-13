@@ -111,3 +111,24 @@ def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     assert calls[0]=="https://veriportali.tuik.gov.tr/robots.txt"
     assert r["status"]!="robots_unavailable_or_disallowed" and "Unapproved" not in str(r.get("error",""))
     robots_gate.clear()
+
+
+def test_turkce_tarih_tcmb_atom():
+    from app.source_intake import date_info, turkce_tarih
+    assert date_info("11 Ara 2026 10:00:00") == ("2026-12-11", "orta")      # saat dilimi yok: güven orta
+    assert date_info("3 Şub 2026") == ("2026-02-03", "orta")
+    assert date_info("5 AĞUSTOS 2026") == ("2026-08-05", "orta") and date_info("1 EKİM 2026")[0] == "2026-10-01"
+    assert date_info("Thu, 11 Dec 2026 10:00:00 +0300") == ("2026-12-11", "yüksek")  # RFC 822 yolu değişmedi
+    assert turkce_tarih("31 Şub 2026") is None and turkce_tarih("11 Kış 2026") is None
+
+
+def test_tcmb_atom_akisi_http_baglantisi_kendi_alaninda_yukseltilir():
+    raw = """<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title type="text"><![CDATA[Piyasa Katılımcıları Anketi (Aralık 2026)]]></title>
+<link rel="alternate" type="text/html" href="http://www.tcmb.gov.tr/wps/wcm/connect/tr/anket"></link>
+<published>11 Ara 2026 10:00:00</published></entry>
+<entry><title>Başka alan adındaki tarım haberi</title><link href="http://baska.example.org/haber"/>
+<published>11 Ara 2026 10:00:00</published></entry></feed>""".encode()
+    src = {"name": "TCMB", "region": "Türkiye", "language": "tr", "homepage": "https://tcmb.gov.tr/", "topics": ["finance", "economics"]}
+    items = parse_feed(raw, src, "2026-12-13")
+    assert [(i["url"], i["published"]) for i in items] == [("https://www.tcmb.gov.tr/wps/wcm/connect/tr/anket", "2026-12-11")]
