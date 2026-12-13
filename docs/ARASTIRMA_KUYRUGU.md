@@ -131,6 +131,10 @@ Girdi: pilotlardan 20 koşu (7 soru, yürütücünün 4 ayrı sürümü).
 - **`confidence_score`:** Yalnız kayıt kendisi taşıyorsa doldurulur; uydurulmaz.
 - **Sürüm kuralı:** Aynı içerik yeni sürüm açmaz, değişen içerik açar (test).
 
+## Keşif kaydı (Aşama 4)
+
+`kesif` ve `kesif_adaylari` tabloları, `kesif_kaydet` ve `cozum_kesfi.kuyruktan` için bkz. `docs/COZUM_KESFI.md`.
+
 ## Eksikler
 
 - Kuyruğu sürekli besleyen ve görevi gerçekten yürüten zamanlayıcı yok. Bu iş Aşama 8 ve 10'a kalıyor ve dondurma bitene kadar iş akışı eklenmiyor.
