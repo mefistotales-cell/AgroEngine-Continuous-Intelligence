@@ -424,7 +424,9 @@
   {
    "ad": "Atatürk Üniversitesi",
    "kategori": "universite",
-   "kayit": [],
+   "kayit": [
+    "Atatürk Üniversitesi"
+   ],
    "kanal": []
   },
   {
@@ -442,7 +444,9 @@
   {
    "ad": "Ondokuz Mayıs Üniversitesi",
    "kategori": "universite",
-   "kayit": [],
+   "kayit": [
+    "Ondokuz Mayıs Üniversitesi"
+   ],
    "kanal": []
   },
   {
@@ -820,7 +824,9 @@
   {
    "ad": "İzmir Ticaret Borsası",
    "kategori": "borsa",
-   "kayit": [],
+   "kayit": [
+    "İzmir Ticaret Borsası"
+   ],
    "kanal": []
   },
   {
@@ -916,7 +922,9 @@
   {
    "ad": "Samsun Ticaret Borsası",
    "kategori": "borsa",
-   "kayit": [],
+   "kayit": [
+    "Samsun Ticaret Borsası"
+   ],
    "kanal": []
   },
   {
@@ -1108,7 +1116,9 @@
   {
    "ad": "Çukurova Kalkınma Ajansı",
    "kategori": "kalkinma_ajansi",
-   "kayit": [],
+   "kayit": [
+    "Çukurova Kalkınma Ajansı"
+   ],
    "kanal": []
   },
   {
@@ -1120,7 +1130,9 @@
   {
    "ad": "Karacadağ Kalkınma Ajansı",
    "kategori": "kalkinma_ajansi",
-   "kayit": [],
+   "kayit": [
+    "Karacadağ Kalkınma Ajansı"
+   ],
    "kanal": []
   },
   {
@@ -1156,19 +1168,25 @@
   {
    "ad": "Güney Ege Kalkınma Ajansı",
    "kategori": "kalkinma_ajansi",
-   "kayit": [],
+   "kayit": [
+    "Güney Ege Kalkınma Ajansı"
+   ],
    "kanal": []
   },
   {
    "ad": "Zafer Kalkınma Ajansı",
    "kategori": "kalkinma_ajansi",
-   "kayit": [],
+   "kayit": [
+    "Zafer Kalkınma Ajansı"
+   ],
    "kanal": []
   },
   {
    "ad": "İzmir Kalkınma Ajansı",
    "kategori": "kalkinma_ajansi",
-   "kayit": [],
+   "kayit": [
+    "İzmir Kalkınma Ajansı"
+   ],
    "kanal": []
   },
   {
@@ -1258,7 +1276,9 @@
   {
    "ad": "Türkiye Arı Yetiştiricileri Merkez Birliği",
    "kategori": "uretici_birligi",
-   "kayit": [],
+   "kayit": [
+    "Türkiye Arı Yetiştiricileri Merkez Birliği"
+   ],
    "kanal": []
   },
   {
@@ -1362,7 +1382,9 @@
   {
    "ad": "Ziraat Mühendisleri Odası",
    "kategori": "meslek_kurulusu",
-   "kayit": [],
+   "kayit": [
+    "Ziraat Mühendisleri Odası"
+   ],
    "kanal": []
   },
   {
@@ -1501,19 +1523,25 @@
   {
    "ad": "TRT Haber",
    "kategori": "haber_ekonomi",
-   "kayit": [],
+   "kayit": [
+    "TRT Haber"
+   ],
    "kanal": []
   },
   {
    "ad": "NTV",
    "kategori": "haber_ekonomi",
-   "kayit": [],
+   "kayit": [
+    "NTV"
+   ],
    "kanal": []
   },
   {
    "ad": "CNBC-e",
    "kategori": "haber_ekonomi",
-   "kayit": [],
+   "kayit": [
+    "CNBC-e"
+   ],
    "kanal": []
   },
   {
@@ -1525,7 +1553,9 @@
   {
    "ad": "Demirören Haber Ajansı",
    "kategori": "haber_ekonomi",
-   "kayit": [],
+   "kayit": [
+    "Demirören Haber Ajansı"
+   ],
    "kanal": []
   },
   {
