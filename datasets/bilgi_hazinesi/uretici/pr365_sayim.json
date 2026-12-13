@@ -1,0 +1,250 @@
+{
+ "spb": {
+  "sut": {
+   "belge": "Süt ve Süt Ürünleri SPB",
+   "islenen_hucre": 6254,
+   "tablo": 68,
+   "dogrulanan": 6254,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 5804,
+    "küme_doğrulandı": 64,
+    "görsel_doğrulandı": 386
+   },
+   "sutun_denetimi": {
+    "uyumlu": 5788,
+    "denetlenemedi": 80,
+    "çalıştırılmadı": 386
+   },
+   "aktarilan": 2287,
+   "aktarilan_sayfa": {
+    "Hayvan varlığı (ek)": 632,
+    "Üretim verim": 421,
+    "SPB sektör göstergesi (ek)": 287,
+    "Girdi fiyat": 13,
+    "Hayvancılık maliyet": 78,
+    "Destek politika": 176,
+    "Ticaret": 530,
+    "Hayvan performans": 117,
+    "Ürün fiyat": 33
+   },
+   "disarida": 3967,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 16
+  },
+  "kanatli": {
+   "belge": "Kanatlı SPB",
+   "islenen_hucre": 2134,
+   "tablo": 35,
+   "dogrulanan": 2134,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 1895,
+    "görsel_doğrulandı": 239
+   },
+   "sutun_denetimi": {
+    "denetlenemedi": 1330,
+    "uyumlu": 565,
+    "çalıştırılmadı": 239
+   },
+   "aktarilan": 1047,
+   "aktarilan_sayfa": {
+    "Üretim verim": 80,
+    "Ticaret": 324,
+    "SPB sektör göstergesi (ek)": 365,
+    "Hayvancılık maliyet": 17,
+    "Girdi fiyat": 90,
+    "Ürün fiyat": 36,
+    "Destek politika": 19,
+    "Hayvan varlığı (ek)": 116
+   },
+   "disarida": 1087,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 0
+  },
+  "makine": {
+   "belge": "Tarım Makineleri (Mekanizasyon) SPB",
+   "islenen_hucre": 4067,
+   "tablo": 39,
+   "dogrulanan": 4067,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 1523,
+    "küme_doğrulandı": 13,
+    "görsel_doğrulandı": 532,
+    "iki_okuma_uyumlu": 1877,
+    "pdftotext_belirteci_uyumlu": 122
+   },
+   "sutun_denetimi": {
+    "denetlenemedi": 1536,
+    "çalıştırılmadı": 2531
+   },
+   "aktarilan": 3210,
+   "aktarilan_sayfa": {
+    "SPB sektör göstergesi (ek)": 223,
+    "Ticaret": 421,
+    "Makine varlığı": 2558,
+    "Destek politika": 8
+   },
+   "disarida": 857,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 0
+  },
+  "antep": {
+   "belge": "Antep Fıstığı SPB",
+   "islenen_hucre": 1407,
+   "tablo": 21,
+   "dogrulanan": 1407,
+   "dogrulama_dagilimi": {
+    "pdftotext_yapı_doğrulandı": 352,
+    "satır_doğrulandı": 942,
+    "görsel_doğrulandı": 113
+   },
+   "sutun_denetimi": {
+    "uyumlu": 1263,
+    "denetlenemedi": 31,
+    "çalıştırılmadı": 113
+   },
+   "aktarilan": 761,
+   "aktarilan_sayfa": {
+    "Üretim verim": 46,
+    "Ticaret": 598,
+    "SPB sektör göstergesi (ek)": 61,
+    "Ürün fiyat": 42,
+    "Destek politika": 14
+   },
+   "disarida": 646,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 0
+  },
+  "turuncgil": {
+   "belge": "Turunçgil SPB 2025-2029",
+   "islenen_hucre": 15091,
+   "tablo": 130,
+   "dogrulanan": 15089,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 14980,
+    "küme_doğrulandı": 70,
+    "doğrulanamadı": 2,
+    "görsel_doğrulandı": 39
+   },
+   "sutun_denetimi": {
+    "uyumlu": 14416,
+    "denetlenemedi": 634,
+    "uyumsuz": 2,
+    "çalıştırılmadı": 39
+   },
+   "aktarilan": 7721,
+   "aktarilan_sayfa": {
+    "Üretim verim": 1166,
+    "SPB sektör göstergesi (ek)": 5028,
+    "Ticaret": 1310,
+    "Ürün fiyat": 217
+   },
+   "disarida": 7370,
+   "celiskili_hucre": 448,
+   "ingilizce_sayi_bicimi_duzeltilen": 48
+  },
+  "incir": {
+   "belge": "İncir SPB",
+   "islenen_hucre": 490,
+   "tablo": 21,
+   "dogrulanan": 490,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 245,
+    "pdftotext_yapı_doğrulandı": 14,
+    "küme_doğrulandı": 2,
+    "görsel_doğrulandı": 229
+   },
+   "sutun_denetimi": {
+    "uyumlu": 246,
+    "denetlenemedi": 15,
+    "çalıştırılmadı": 229
+   },
+   "aktarilan": 250,
+   "aktarilan_sayfa": {
+    "Üretim verim": 64,
+    "Ticaret": 86,
+    "SPB sektör göstergesi (ek)": 87,
+    "Ürün fiyat": 10,
+    "Bitkisel maliyet": 3
+   },
+   "disarida": 240,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 39
+  },
+  "suurun2": {
+   "belge": "Su Ürünleri SPB",
+   "islenen_hucre": 6722,
+   "tablo": 76,
+   "dogrulanan": 6722,
+   "dogrulama_dagilimi": {
+    "satır_doğrulandı": 3897,
+    "küme_doğrulandı": 18,
+    "görsel_doğrulandı": 345,
+    "iki_okuma_uyumlu": 2396,
+    "pdftotext_belirteci_uyumlu": 66
+   },
+   "sutun_denetimi": {
+    "denetlenemedi": 2071,
+    "uyumlu": 1844,
+    "çalıştırılmadı": 2807
+   },
+   "aktarilan": 4856,
+   "aktarilan_sayfa": {
+    "Üretim verim": 3176,
+    "SPB sektör göstergesi (ek)": 925,
+    "Ticaret": 478,
+    "Ürün fiyat": 149,
+    "Destek politika": 128
+   },
+   "disarida": 1866,
+   "celiskili_hucre": 0,
+   "ingilizce_sayi_bicimi_duzeltilen": 0
+  }
+ },
+ "spb_toplam": {
+  "islenen_hucre": 36165,
+  "dogrulanan": 36163,
+  "aktarilan": 20132,
+  "disarida": 16033,
+  "celiskili_hucre": 448
+ },
+ "aquastat": {
+  "islenen": 1024578,
+  "ulke": 248,
+  "bolge_toplami": 22,
+  "gosterge": 208,
+  "aktarilan_dunya": 565928,
+  "aktarilan_bayrak": {
+   "E": 182167,
+   "X": 224997,
+   "A": 158764
+  },
+  "disarida": 458650,
+  "disarida_neden": {
+   "bayrak E": 201532,
+   "bölge toplamı": 22571,
+   "bayrak W": 9660,
+   "bayrak I": 224887
+  },
+  "turkiye_ham": 6172,
+  "turkiye_aktarilan": 3657,
+  "mukerrer_anahtar": 72,
+  "celiskili": 0,
+  "birimsiz_gosterge": 8,
+  "yil_araligi": [
+   1961,
+   2024
+  ]
+ },
+ "kc": {
+  "bolge_hatali_istasyon": 25,
+  "duzeltilen_satir": 503,
+  "kc_deger_farki": 0,
+  "not_": "Kc katsayıları bağımsız yeniden okumada depo ile birebir aynı; farklar yalnız istasyon-bölge eşleşmesinde."
+ },
+ "zeytin_t22": {
+  "islenen": 53,
+  "çelişki": 1,
+  "doğrulandı": 49,
+  "kesinleşmedi (boş)": 3
+ }
+}

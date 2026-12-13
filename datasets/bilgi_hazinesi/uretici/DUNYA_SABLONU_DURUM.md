@@ -102,3 +102,42 @@ Kaynak: editörün yüklediği `FAOSTAT_A-S_E.zip` ve `FAOSTAT_T-Z_E.zip` paketl
 **Türkiye hazinesi:** 28.276 satır eklendi. Ticaret 270.595 satıra çıktı. Tutarlılık denetiminde mükerrer 0, çelişki kararı 91/91.
 
 `fao_ek.py` düzeltmesi: `sayi()` sayıya çevrilemeyen değeri ("<100" gibi) artık hata vermeden olduğu gibi metin olarak döndürüyor.
+
+## FAO AQUASTAT toplu verisi (12 Aralık 2026, editör yüklemesi)
+
+Kaynak: `AQUASTAT_Statistics_Bulk_Download_-_Review_English.zip` (SHA-256 0b8f462d…). Zip'in içinde uzantısız tek bir CSV var (1.024.579 satır, 270 ülke ve bölge, 1958-2023). İşleyen kod: `aquastat.py`, yazıcı: `aquastat_yaz.py`.
+
+| Bayrak | Kural | Satır |
+|---|---|---|
+| A (resmî) | Girildi | 138.509 |
+| X (uluslararası kuruluş) | Girildi | 197.484 |
+| E (AQUASTAT tahmini) | Yalnız yüzde, oran, kişi başı ve endekste girildi | 160.158 girildi, 201.532 atlandı |
+| I (taşıma, enterpolasyon) | Girilmedi | 224.887 |
+| W (WaPOR uydu modeli türevi) | Girilmedi | 9.660 |
+| Bölge toplamı (ülke kodu yok) | Girilmedi | 92.348 |
+
+- **Dünya dosyası:** `AgroEngine_Dunya_AQUASTAT_kaynakli.xlsx`, "Su kaynakları AQUASTAT (ek)" sayfası. 176 ülke, 492.494 satır, yaklaşık 40 MB. Depoya konmadı.
+- **Türkiye:** 3.657 satır `aquastat_blok.txt` ile Türkiye hazinesine girildi.
+- **TUR olgu kartı (TUR-CF.pdf):** Değerleri ayrıca girilmedi. Kartta 2023 olarak verilen değerlerin çoğu toplu veride I bayraklı, yani önceki yıldan taşınmış.
+- **AQUASTAT Türkiye ülke profili 2008:** Tablo 2 (26 havza), Tablo 7, 8 ve 9 Türkiye hazinesine girildi.
+- **Çelişki 1:** Sulama donanımlı alan 2022'de 3.564 bin ha (A), 2023'te 1.958 bin ha (E). 2023 değeri girilmedi.
+- **Çelişki 2:** AQUASTAT'ın 2020 değeri 3.463 bin ha. DSİ'nin "sulamaya açılan brüt alan" değeri 6,7 milyon ha. Bu bir tanım farkı (KT).
+
+## TAGEM yayınları (12 Aralık 2026, editör yüklemesi; yalnız Türkiye hazinesi)
+
+13 belge işlendi: 11 SPB (Tarımsal Sulama, Biyolojik Çeşitlilik, Bağcılık, Zeytin, Süt 2023-2027, Kanatlı 2023-2027, Tarım Makineleri, Antep Fıstığı, Turunçgil, İncir, Su Ürünleri 2025-2029), TOPRAKSU Gübre Tavsiye Verileri ve Bitki Su Tüketimleri (TAGEM-DSİ 2017).
+
+- **`spb_tablo.py`:** Belgedeki tablo satırlarını ham hâliyle ayıklar ve "SPB tablo satırı (ek)" sayfasına yazar.
+  - Çıktı: 6.631 satır, `spb_tablo.json`.
+  - Girilmeyenler: projeksiyon, tahmin, hedef, eylem ve form tabloları.
+- **Seçilmiş sayfalara aktarılanlar:**
+  - Sulama, Biyoçeşitlilik, Bağcılık ve Zeytin: üretim, fiyat, maliyet, destek ve su altyapısı.
+  - 16 çelişki kaydı, hepsi kararlı.
+  - Öteki 7 belge "Bilgi açığı" olarak kaydedildi; sonraki turda işlenecek.
+- **`topraksu_ayikla.py`:** 27 çizelgeden 4.629 değer çıkardı ve "Gübre tavsiye (ek)" sayfasına yazdı. 7 satır girilmedi, çünkü hücre ile sınıf eşleşmesi belirsiz.
+- **Bitki Su Tüketimleri:**
+  - Bu belgenin verisi depoda (`datasets/ekim/tagem_dsi_2017_*`) zaten vardı.
+  - `bsu_ayikla.py` belgeyi bağımsız olarak yeniden okudu. `bsu_kiyas.py` iki okumayı karşılaştırdı: 7.408 istasyon×ürün satırı birebir aynı, fark 0.
+  - PDF'in 59 ETc sayfasında görünmeyen ikinci bir metin katmanı var. Bağımsız okuma bu sayfaları atladı. Depo verisi bu sayfalarda görünen istasyonu doğru almış.
+  - Onluk değerler ilk kez "Onluk ETc ETo yağış (ek)" sayfasına girildi (9.647 satır).
+  - `bsu_istasyon.py` istasyon listesini 259/259 okudu.
