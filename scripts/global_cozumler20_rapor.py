@@ -137,7 +137,7 @@ def rapor(r, s, dur, neden):
           f"tam metin {sum(1 for b in bl if b[2] == 'tam metin')}",
           f"- Tam metin: denenen {len(tm)}, okunan {sum(x.get('durum') == 'okundu' for x in tm)} — " +
           "; ".join(f"{x.get('doi')}: {x.get('durum')}" for x in tm),
-          f"- Dışlanan örnekleri: " + "; ".join(f"{x['baslik']} [{x['neden']}]" for x in r["dislanan"]["ornek"][:5]),
+          "- Dışlanan örnekleri: " + "; ".join(f"{x['baslik']} [{x['neden']}]" for x in r["dislanan"]["ornek"][:5]),
           "- Motorlar: app.cozum_kesfi.kesfet (OpenAlex, Crossref, DOAJ, Semantic Scholar; 8 dil), Europe PMC araması (İngilizce) ve "
           "tam metin API'si, OpenAlex kurum/ülke gruplaması, pdfplumber; ilgi ve kanıt denetimi scripts/global_cozumler20.py.",
           f"- Süre {r['sure_sn']} sn · süreç bellek tepesi {r['ram_mb_tepe']} MB",
