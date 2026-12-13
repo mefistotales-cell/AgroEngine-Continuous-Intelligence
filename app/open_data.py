@@ -31,6 +31,12 @@
   alınır; harita ve tablolar görüntüdür, okunmaz. MGM bülteni "kontrolden geçmemiş verilerle" hazırlar: her
   kayıtta bu not taşınır (kesin ölçüm gibi sunulmaz). Dosya değişmediyse indirilmez (koşullu istek).
 
+- Avrupa Komisyonu Tarım-Gıda Veri Portalı (agridata.ec.europa.eu; API api.tech.ec.europa.eu/agrifood/api, giriş
+  gerektirmez; robots.txt yok = serbest): AB piyasa gözlemevlerinin haftalık/aylık FİZİKSEL piyasa fiyatları (tahıl,
+  süt ürünleri, sığır, domuz, kanatlı, yağlı tohum, pirinç, zeytinyağı, şeker, gübre); Akdeniz ve Türkiye'ye yakın
+  üye ülkeler, son 35 gün. Fiyat, birim, ürün, pazar ve teslim aşaması portalın YAZDIĞI GİBİ kaydedilir (para birimi
+  çevrilmez, vadeli işlem fiyatı değildir). Küresel 1000 haftalık programı: cuma, haftada bir.
+
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
 ETag/Last-Modified/SHA-256). Değişmeyen dosya yeniden ayrıştırılmaz. Kayıtlar `open_data_records` tablosuna
 (aynı kayıt yeniden yazılmaz), her çalışma `source_yield` tablosuna (kaynak, zaman, yeni kayıt, durum).
@@ -75,9 +81,14 @@ HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatlibo
 MGM_SOA = "https://www.mgm.gov.tr/FTPDATA/analiz/sonSOA.xml"
 MGM_ZIRAI = "https://www.mgm.gov.tr/FTPDATA/zirai/urunler/aylikbulten.pdf"
 HOSTS["mgm"] = HOSTS["mgm_zirai"] = ["www.mgm.gov.tr"]
+AB_API = "https://api.tech.ec.europa.eu/agrifood/api/"
+AB_URUNLER = ("cereal", "dairy", "beef", "pigmeat", "poultry", "oilseeds", "rice", "oliveOil", "sugar", "fertiliser")
+AB_ULKELER = "IT,ES,FR,GR,PT,CY,BG,RO,HU,PL,DE,NL"  # Akdeniz, Türkiye'ye komşu ve büyük üreticiler
+AB_GUN = 35
+HOSTS["ab_piyasa"] = ["api.tech.ec.europa.eu"]
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası",
                 "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mtb": "Mersin Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü",
-                "mgm_zirai": "Meteoroloji Genel Müdürlüğü"}
+                "mgm_zirai": "Meteoroloji Genel Müdürlüğü", "ab_piyasa": "Avrupa Komisyonu Tarım-Gıda Veri Portalı"}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -475,6 +486,66 @@ def html_unescape(v):
     return html.unescape(v)
 
 
+AB_URUN_ALANI = ("productName", "product", "category", "pigClass", "variety", "productType", "type", "productCode")
+AB_ASAMA_ALANI = ("stageName", "marketStage", "stage", "priceType", "contractType")
+AB_PAZAR_ALANI = ("marketName", "market", "sugarRegion")
+AYLAR_EN = {a: i for i, a in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def _ab_tarih(v):
+    g, a, y = str(v).split("/")
+    return f"{int(y):04d}-{int(a):02d}-{int(g):02d}"
+
+
+def _ab_donem(r):
+    if r.get("beginDate") and r.get("endDate"):
+        return f"{_ab_tarih(r['beginDate'])}/{_ab_tarih(r['endDate'])}"
+    if r.get("ym"):
+        return str(r["ym"]).replace("/", "-")
+    if r.get("year") and r.get("month") in AYLAR_EN:
+        return f"{int(r['year']):04d}-{AYLAR_EN[r['month']]:02d}"
+    return None
+
+
+def parse_ab_piyasa(urun, veri, url, accessed):
+    """Tarım-Gıda Veri Portalı fiyat satırları → kayıtlar. Değer ve birim yazıldığı gibi; dönemi ya da fiyatı
+    okunamayan satır kayıt değildir (tahmin yok)."""
+    out = []
+    for r in veri if isinstance(veri, list) else []:
+        donem, fiyat = _ab_donem(r), r.get("price")
+        if not donem or fiyat in (None, "") or not r.get("unit"):
+            continue
+        ad = next((str(r[k]) for k in AB_URUN_ALANI if r.get(k) not in (None, "", "N.A.")), urun)
+        nitelik = [str(r[k]) for k in AB_URUN_ALANI if r.get(k) not in (None, "", "N.A.")]
+        asama = next((str(r[k]) for k in AB_ASAMA_ALANI if r.get(k)), "belirtilmemiş")
+        pazar = next((str(r[k]) for k in AB_PAZAR_ALANI if r.get(k)), "")
+        bolge = r.get("memberStateName") or r.get("sugarRegion") or "AB"
+        out.append({"source": SOURCE_NAMES["ab_piyasa"], "dataset": f"agrifood_{urun}", "subject": ad,
+                    "region": str(bolge) + (f" ({pazar})" if pazar and pazar != bolge else ""), "period": donem,
+                    "measure": f"fiziksel piyasa fiyatı; aşama: {asama}", "value": str(fiyat).strip(),
+                    "unit": f"{r['unit']} (portalın yazdığı gibi; para birimi fiyat metnindeki simgedir)",
+                    "series": "|".join([urun, str(r.get("memberStateCode") or bolge), *nitelik, asama, pazar]),
+                    "source_url": url,
+                    "citation": f"Avrupa Komisyonu Tarım-Gıda Veri Portalı, {urun} fiyatları ({donem}); erişim {accessed}"})
+    return out
+
+
+def _collect_ab(archive, opener, accessed, now):
+    import urllib.parse
+    bas, son = (now - timedelta(days=AB_GUN)).strftime("%d/%m/%Y"), now.strftime("%d/%m/%Y")
+    kayit, hata = [], []
+    for urun in AB_URUNLER:
+        url = AB_API + urun + "/prices?" + urllib.parse.urlencode(
+            {"memberStateCodes": AB_ULKELER, "beginDate": bas, "endDate": son}, safe=",/")
+        try:
+            kayit += parse_ab_piyasa(urun, json.loads(_fetch(url, HOSTS["ab_piyasa"], None, opener=opener)["data"]), url, accessed)
+        except Exception as e:  # bir ürün uç noktası düşerse diğerleri okunur
+            hata.append(f"{urun}: {type(e).__name__}")
+    if len(hata) == len(AB_URUNLER):
+        raise OSError("hiçbir ürün okunamadı: " + "; ".join(hata))
+    return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
+
+
 def _gunler(now):
     return [(now - timedelta(days=i)).date() for i in range(BORSA_GUN)]
 
@@ -561,7 +632,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED, "gtb": GTB_URL,
-           "ptb": PTB_URL, "mtb": MTB_URL, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI}[source]
+           "ptb": PTB_URL, "mtb": MTB_URL, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI, "ab_piyasa": AB_API}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
@@ -569,10 +640,10 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["records"], rep["files"], rep["note"] = _collect_adanatb(archive, opener, accessed)
             rep["file_status"] = f"{len(rep['files'])} PDF"
             raise _Bitti
-        if source in ("gtb", "ptb", "mtb"):
-            rep["records"], rep["files"], rep["note"] = {"gtb": _collect_gtb, "ptb": _collect_ptb,
-                                                         "mtb": _collect_mtb}[source](archive, opener, accessed, now)
-            rep["file_status"] = f"{BORSA_GUN} gün"
+        if source in ("gtb", "ptb", "mtb", "ab_piyasa"):
+            rep["records"], rep["files"], rep["note"] = {"gtb": _collect_gtb, "ptb": _collect_ptb, "mtb": _collect_mtb,
+                                                         "ab_piyasa": _collect_ab}[source](archive, opener, accessed, now)
+            rep["file_status"] = f"{AB_GUN} gün" if source == "ab_piyasa" else f"{BORSA_GUN} gün"
             raise _Bitti
         got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
         rep["file"] = got["meta"]
@@ -646,6 +717,31 @@ def borsa(archive, out=None, son=None, now=None, opener=None):
     return sonuc
 
 
+PIYASA_GUNU = 5  # Küresel 1000 haftalık programı (config/kuresel_1000.json): ekonomi ve piyasa kaynakları cuma
+
+
+def piyasa(archive, out=None, son=None, now=None, opener=None):
+    """Uluslararası fiziksel piyasa fiyatları (sunucu döngüsü): yalnız cuma, o gün en çok bir kez (damga).
+    Damga yalnız okuma başarılıysa yazılır: erişilemezse aynı gün sonraki döngü yeniden dener."""
+    from app.kaynak_kesfi import damgala, zamani_geldi
+    now = now or datetime.now(timezone.utc)
+    if now.isoweekday() != PIYASA_GUNU:
+        print("PIYASA " + json.dumps({"atlandi": "haftalık kaynak: yalnız cuma okunur"}, ensure_ascii=False))
+        return None
+    if son and not zamani_geldi(son, now):
+        print("PIYASA " + json.dumps({"atlandi": "bu hafta okundu"}, ensure_ascii=False))
+        return None
+    rep = collect("ab_piyasa", archive, out, opener=opener, now=now)
+    sonuc = {"ab_piyasa": {"durum": rep["status"], "kayit": len(rep["records"]), "not": rep.get("note", "")[:300]}}
+    if rep["status"] == "ok":
+        if archive:
+            sonuc["ab_piyasa"].update(persist(rep, archive))
+        if son:
+            damgala(son, now)
+    print("PIYASA " + json.dumps(sonuc, ensure_ascii=False))
+    return sonuc
+
+
 # ---------------------------------------------------------------- rapor ve sessiz kaynak
 def report(archive, now=None):
     """Son 7 günde kaynak başına yeni kayıt ve sessiz kaynaklar. Sessiz: son 2 günde başarılı okuma (ok) yok."""
@@ -702,7 +798,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai", "ab_piyasa"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
@@ -716,11 +812,17 @@ def main(argv=None):
     b.add_argument("--archive", required=True)
     b.add_argument("--out", default="open-data")
     b.add_argument("--son", help="son okuma damgası; verilirse en çok 24 saatte bir okunur")
+    pz = sub.add_parser("piyasa")
+    pz.add_argument("--archive", required=True)
+    pz.add_argument("--out", default="open-data")
+    pz.add_argument("--son", help="son okuma damgası; yalnız cuma, haftada bir")
     u = sub.add_parser("uyari")
     u.add_argument("--archive", required=True)
     u.add_argument("--out", default="open-data")
     a = ap.parse_args(argv)
-    if a.cmd == "uyari":
+    if a.cmd == "piyasa":
+        piyasa(a.archive, a.out, a.son)
+    elif a.cmd == "uyari":
         uyari(a.archive, a.out)
     elif a.cmd == "borsa":
         borsa(a.archive, a.out, a.son)
