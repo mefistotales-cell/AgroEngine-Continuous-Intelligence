@@ -91,6 +91,9 @@ step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/sce
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
 # Kaynak keşfi (salt okur, en çok 24 saatte bir): akışı bulunamayan Türkiye kaynaklarının liste adayları; sonuç sunucu paketiyle gelir.
 step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-son.json"
+# Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
+# open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
+step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
