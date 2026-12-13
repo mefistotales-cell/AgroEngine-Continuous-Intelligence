@@ -4633,5 +4633,43 @@
     "liste_deseni": "^/haber/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 üretici birliği (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 9 tarihli haber, tarihler haber başına farklı. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "TÜBİTAK MAM",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://mam.tubitak.gov.tr/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://mam.tubitak.gov.tr/gundem/haberler/",
+    "liste_deseni": "^/[a-z0-9-]{30,}/$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 teknoloji (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber, 8 farklı tarih. RSS zaman aşımına uğruyor, wp-json 403; haberler kök dizinde uzun başlık adresiyle. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "İTÜ ARI Teknokent",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.ariteknokent.com.tr/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.ariteknokent.com.tr/tr/haberler",
+    "liste_deseni": "^/tr/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 teknoloji (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber, 7 farklı tarih. Yalnız tarım başlıkları (agri_only)."
   }
 ]

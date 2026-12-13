@@ -120,3 +120,10 @@ def test_uretici_birlikleri_liste_okuyucuda():
         assert s["liste_deseni"].startswith("^/") and "livestock" in s["topics"] and hedef[ad]["kayit"] == [ad]
     # her haberde aynı tarih (sitenin ortak damgası) ya da tarih yok: yanlış tarih üretilmez
     assert not {"Türkiye Tarım Kredi Kooperatifleri", "MARMARABİRLİK", "ÇUKOBİRLİK"} & set(kayit)
+
+
+def test_teknoloji_liste_okuyucuda():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    for ad in ("TÜBİTAK MAM", "İTÜ ARI Teknokent"):
+        assert kayit[ad]["liste_deseni"].startswith("^/") and "technology" in kayit[ad]["topics"]
+    assert not {"Mersin Teknopark", "TÜBİTAK BİLGEM"} & set(kayit)  # robots yasağı / güncel haber yok
