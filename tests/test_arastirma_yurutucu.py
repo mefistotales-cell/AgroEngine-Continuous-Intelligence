@@ -107,9 +107,10 @@ def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
 
 
 def test_three_prototype_questions_run_all_steps_on_repo_data():
-    """V2 §16: üç prototip sorusu yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
+    """V2 §16: prototip soruları (üç özgün + dört SPB ürünü) yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
     sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
-    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye"}
+    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye",
+                            "prototip-d-ege-incir", "prototip-e-antep-fistigi", "prototip-f-kanatli", "prototip-g-su-urunleri"}
     sonuc = {i: ay.arastir(s, simdi=SIMDI) for i, s in sorular.items()}
     for i, k in sonuc.items():
         assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
@@ -123,6 +124,20 @@ def test_three_prototype_questions_run_all_steps_on_repo_data():
     c = sonuc["prototip-c-cukurova-narenciye"]
     assert any("Çok yıllık ürün (citrus)" in u for u in c["sonuc"]["motorlar"]["ekonomi"]["uyari"])
     assert c["sonuc"]["motorlar"]["uretim"]["bulgu"]["Adana"]["citrus"]["uretim_ton"] > 0
+    # SPB ürünleri (maliyet kataloğunda olmayan incir ve Antep fıstığı): SPB kaydı ve TÜİK madde fiyatı gelir, maliyet yok
+    for i, il, u, madde in (("prototip-d-ege-incir", "Aydın", "fig", "Figs"),
+                            ("prototip-e-antep-fistigi", "Gaziantep", "pistachio", "Pistachios")):
+        mo = sonuc[i]["sonuc"]["motorlar"]
+        assert mo["uretim"]["bulgu"][il][u]["spb"] and mo["ekonomi"]["spb"]
+        assert [x["madde"] for x in mo["pazar"]["ulusal"][u].values()] == [madde]
+        assert "maliyet kataloğunda yok" in sonuc[i]["sonuc"]["ekonomi"]["sonuclar"][f"{il}/{u}"]["neden"][0]
+    f = sonuc["prototip-f-kanatli"]["sonuc"]["motorlar"]
+    assert f["yem"]["bulgu"] == {} and f["yem"]["eksik"][0][1] == "poultry"  # geviş getiren yem senaryosu kanatlıya uygulanmaz
+    assert f["hayvancilik"]["spb"]["Türkiye/poultry"]
+    g = sonuc["prototip-g-su-urunleri"]["sonuc"]["motorlar"]
+    assert len(g["pazar"]["ulusal"]["aquaculture"]) == 4 and g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+    assert not [x for x in g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+                if "avcılı" in ay._kucuk(" ".join(map(str, x["alanlar"].values())))]  # yetiştiricilik ≠ avcılık
 
 
 def test_national_question_rejects_province_engines():
@@ -183,3 +198,72 @@ def test_climate_engine_flags_provinces_where_era5land_rain_departs_from_chirps(
     assert b["Adana"]["era5land_tarim_agirlikli"]["chirps_yagis_orani"]["yil_sayisi"] == 11
     md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
     assert "**Iğdır**: ERA5-Land tarım ağırlıklı yağışı" in md
+
+
+def _es(urunler, iller):
+    return {"urunler": urunler, "iller": iller}
+
+
+def test_water_engine_finds_guide_etc_for_crop_variants_maize():
+    """Pilot hatası: motor 'mısır' arıyordu, rehber anahtarı 'mısır (dane)' / 'mısır (silajlık)' — yanlış 'ETc yok'."""
+    r = ay.motor_su(_es(["maize"], ["Adana", "Mersin"]))
+    assert r["bulgu"]["Adana"]["urun_etc_cesit_mm"]["maize"] == {"mısır (dane)": 628.0, "mısır (silajlık)": 358.0}
+    assert r["bulgu"]["Mersin"]["urun_etc_mm"]["maize"] == 850.0  # birincil çeşit: dane
+    assert not [e for e in r["eksik"] if e[1] == "maize"]
+
+
+def test_water_engine_aquastat_prefers_official_value_and_flags_series_break():
+    aq = ay.motor_su(_es(["maize"], ["Adana"]))["ulusal"]["aquastat"]
+    alan = aq["Area equipped for irrigation: total [4313]"]
+    assert alan["resmi"]["sembol"] == "A" and alan["resmi"]["yil"] == "2022" and alan["resmi"]["deger"] == 3564.0
+    assert alan["son"]["sembol"] == "E" and "seri kırılması" in alan["uyari"]  # 2023 tahmini 1958 bin ha
+    assert "uyari" not in aq["Agricultural water withdrawal [4250]"]
+
+
+def test_spb_records_reach_production_and_economics_with_source_trace():
+    es = _es(["citrus"], ["Adana", "Mersin"])
+    ur = ay.motor_uretim(es)
+    spb = ur["bulgu"]["Adana"]["citrus"]["spb"]
+    por = [x for x in spb if x["deger_alani"] == "Üretim" and x["alanlar"]["Ürün"].startswith("Portakal [")]
+    assert [(x["yil"], x["deger"]) for x in por] == [(2023, 631276.0)]
+    assert all(x["kaynak"].startswith("turuncgil SPB, EK") and "PDF s." in x["kaynak"] and x["dogrulama"] for x in spb)
+    assert any("TAGEM/TOB" in k["ad"] for k in ur["kaynaklar"])
+    ek = ay.motor_ekonomi(es, hesap=lambda il, u: {})["spb"]
+    assert ek and all(k.startswith("Türkiye/") or k.split("/")[0] in es["iller"] for k in ek)
+
+
+def test_spb_term_match_is_word_start_and_uses_only_label_fields():
+    kay, _ = ay._spb_kayitlar(_es(["dairy"], []), {"Hayvancılık maliyet", "Hayvan performans"}, {"Türkiye"})
+    assert kay and all("süt" in ay._kucuk(" ".join(str(a.get(k, "")) for k in ay.SPB_ETIKET)) for _, _, a in kay)
+    son = ay._spb_son(kay)
+    assert len({(x["sayfa"], json.dumps(x["alanlar"], sort_keys=True), x["deger_alani"])
+                for xs in son.values() for x in xs}) == sum(len(xs) for xs in son.values())  # anahtar başına tek (son) yıl
+
+
+def test_hazine_scan_uses_whole_words_on_values_not_column_names(tmp_path):
+    import duckdb
+    yol = tmp_path / "h.duckdb"
+    with duckdb.connect(str(yol)) as db:
+        db.execute("CREATE TABLE t (hucre_sutun VARCHAR, not_ VARCHAR)")
+        db.execute("INSERT INTO t VALUES ('Süt ineği', 'x'), ('a', 'sütun: Toplam'), ('b', 'çiğ süt fiyatı Adana')")
+    k = ay.arastir({"id": "d-sut", "soru": "süt?", "urunler": ["dairy"], "iller": [], "motorlar": ["hayvancilik"]},
+                   hazine=[yol], simdi=SIMDI)
+    assert k["sonuc"]["hazine"]["sayimlar"] == {"h.t": {"urun": 2, "urun_ve_il": 0}}
+
+
+def test_tree_crop_yield_gap_points_to_spb_area_and_tree_count_not_missing_source():
+    k = ay.arastir({**SORU, "id": "d-narenciye", "urunler": ["citrus"], "motorlar": ["uretim", "ekonomi", "pazar"]},
+                   simdi=SIMDI)
+    m = k["sonuc"]["ekonomi"]["sonuclar"]["Adana/citrus"]
+    assert not m["hesaplandi"] and "editör kararı" in m.get("brut_gelir_yok", "")
+
+
+def test_memory_and_report_handle_province_with_only_spb_records():
+    """Birleşik test (#365+#366): MEDAS kaydı olmayıp yalnız SPB kaydı olan il/ürün hafıza adımını düşürmemeli."""
+    spb = [{"sayfa": "Üretim verim", "alanlar": {"Ürün": "Portakal [x]"}, "yil": 2023, "deger_alani": "Üretim",
+            "deger": 10.0, "kaynak": "turuncgil SPB, EK 2.12, PDF s.1", "dogrulama": "d"}]
+    ctx = {"sonuc": {"motorlar": {"uretim": {"bulgu": {"Hatay": {"citrus": {"spb": spb}}}}}}}
+    h = ay.adim_hafiza(ctx)
+    assert h["adaylar"] == [{"tur": "resmi_yayin", "il": "Hatay", "urun": "citrus", "yil": 2023,
+                             "alanlar": {"Ürün": "Portakal [x]"}, "Üretim": 10.0, "kaynak": spb[0]["kaynak"],
+                             "dogrulama": "d"}] and h["yazildi"] is False
