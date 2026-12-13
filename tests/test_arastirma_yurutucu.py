@@ -107,9 +107,10 @@ def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
 
 
 def test_three_prototype_questions_run_all_steps_on_repo_data():
-    """V2 §16: üç prototip sorusu yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
+    """V2 §16: prototip soruları (üç özgün + dört SPB ürünü) yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
     sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
-    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye"}
+    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye",
+                            "prototip-d-ege-incir", "prototip-e-antep-fistigi", "prototip-f-kanatli", "prototip-g-su-urunleri"}
     sonuc = {i: ay.arastir(s, simdi=SIMDI) for i, s in sorular.items()}
     for i, k in sonuc.items():
         assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
@@ -123,6 +124,20 @@ def test_three_prototype_questions_run_all_steps_on_repo_data():
     c = sonuc["prototip-c-cukurova-narenciye"]
     assert any("Çok yıllık ürün (citrus)" in u for u in c["sonuc"]["motorlar"]["ekonomi"]["uyari"])
     assert c["sonuc"]["motorlar"]["uretim"]["bulgu"]["Adana"]["citrus"]["uretim_ton"] > 0
+    # SPB ürünleri (maliyet kataloğunda olmayan incir ve Antep fıstığı): SPB kaydı ve TÜİK madde fiyatı gelir, maliyet yok
+    for i, il, u, madde in (("prototip-d-ege-incir", "Aydın", "fig", "Figs"),
+                            ("prototip-e-antep-fistigi", "Gaziantep", "pistachio", "Pistachios")):
+        mo = sonuc[i]["sonuc"]["motorlar"]
+        assert mo["uretim"]["bulgu"][il][u]["spb"] and mo["ekonomi"]["spb"]
+        assert [x["madde"] for x in mo["pazar"]["ulusal"][u].values()] == [madde]
+        assert "maliyet kataloğunda yok" in sonuc[i]["sonuc"]["ekonomi"]["sonuclar"][f"{il}/{u}"]["neden"][0]
+    f = sonuc["prototip-f-kanatli"]["sonuc"]["motorlar"]
+    assert f["yem"]["bulgu"] == {} and f["yem"]["eksik"][0][1] == "poultry"  # geviş getiren yem senaryosu kanatlıya uygulanmaz
+    assert f["hayvancilik"]["spb"]["Türkiye/poultry"]
+    g = sonuc["prototip-g-su-urunleri"]["sonuc"]["motorlar"]
+    assert len(g["pazar"]["ulusal"]["aquaculture"]) == 4 and g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+    assert not [x for x in g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+                if "avcılı" in ay._kucuk(" ".join(map(str, x["alanlar"].values())))]  # yetiştiricilik ≠ avcılık
 
 
 def test_national_question_rejects_province_engines():
