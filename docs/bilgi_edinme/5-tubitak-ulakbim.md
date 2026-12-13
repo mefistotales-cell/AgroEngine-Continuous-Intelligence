@@ -4,7 +4,8 @@ Durum: **taslak, gönderilmedi.** Gönderim yalnız editörün açık onayıyla 
 
 - **Kurum (CİMER'de seçilecek):** Türkiye Bilimsel ve Teknolojik Araştırma Kurumu (TÜBİTAK). Birim: ULAKBİM.
 - **Başvuru türü:** Bilgi edinme
-- **Ek:** yok. Kişisel bilgiler CİMER formunun kendi alanlarına girilir, metne yazılmaz.
+- **Başvuru metni:** 1733 karakter (3.000 altında tutuldu; sınır resmî kaynaktan doğrulanmadı, gönderimden önce CİMER ekranında kontrol edilmeli)
+- **Ek:** yok. Ek dosya kuralı resmî kaynaktan doğrulanmadı; bu metin ek gerektirmez. Kişisel bilgiler CİMER formunun kendi alanlarına girilir, metne yazılmaz.
 
 ## Neden (13 Aralık 2026 ölçümü)
 
@@ -25,7 +26,7 @@ Durum: **taslak, gönderilmedi.** Gönderim yalnız editörün açık onayıyla 
 2) DergiPark'ın "https://dergipark.org.tr/api/public/oai/" adresindeki OAI-PMH hizmetinin üçüncü kişilerin otomatik meta veri derlemesine açık olup olmadığı, açıksa kullanım koşullarını (istek sınırı, kimlik bildirimi) gösteren mevcut belge. Sitenin robots.txt dosyası "/api/" yolunu kapattığı için bu hizmeti kullanmadım.
 3) TR Dizin yayın ve atıf verilerine otomatik erişim için kamuya açık bir arayüz (API) ya da toplu veri hizmeti bulunup bulunmadığı, bulunuyorsa kullanım koşullarını gösteren mevcut belge. "search.trdizin.gov.tr/robots.txt" adresi robots dosyası yerine bir web sayfası döndürdüğünden otomatik erişim koşulları bu adresten anlaşılamamaktadır.
 
-Talebim tarım bilimleri alanındaki makalelerin künye bilgilerinin (başlık, yazar, dergi, yayın tarihi, DOI) izlenmesi amacıyladır; tam metin ya da kişisel veri talep etmemekteyim. Talebim yeni bir çalışma veya analiz gerektirmemekte olup yalnızca mevcut bilgi ve belgelerin paylaşılmasına ilişkindir. Belgelerin bir kısmı verilemiyorsa verilebilen kısmın verilmesini, verilemeyen kısım için gerekçenin bildirilmesini rica ederim. Cevabın elektronik ortamda verilmesini talep ederim.
+Talebim tarım bilimleri alanındaki makalelerin künye bilgilerinin (başlık, yazar, dergi, yayın tarihi, DOI) izlenmesi amacıyladır; tam metin ya da kişisel veri talep etmemekteyim. Talebim yeni bir çalışma veya analiz gerektirmemekte olup yalnızca mevcut bilgi ve belgelerin paylaşılmasına ilişkindir. Belgelerin bir kısmı verilemiyorsa verilebilen kısmın verilmesini, verilemeyen kısım için gerekçenin bildirilmesini rica ederim. Erişim için 4982 sayılı Kanun'un 10. maddesi uyarınca bir ücret gerekiyorsa tutarın önceden bildirilmesini, cevabın aynı Kanun'un 11. maddesindeki sürede verilmesini rica ederim. Cevabın elektronik ortamda (e-posta ya da CİMER üzerinden) verilmesini talep ederim.
 <!-- METIN-SONU -->
 
 ## Cevap gelirse
