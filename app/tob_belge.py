@@ -619,6 +619,43 @@ def kanitlar(durum, urunler=(), sinir=20):
     return {"belgeler": out, "bagimsiz_koken": len(gruplar)}
 
 
+MODEL_DURUMU = "docling-modeller.json"  # DURUM klasöründe; bootstrap model indirmesinin sonucu
+
+
+def modelleri_indir(hedef, indir=None):
+    """Docling model dosyalarını kurulumda bir kez indirir (bootstrap). Yalnız bu hattın kullandığı modeller: sayfa
+    düzeni, tablo yapısı, form alanı sınıflandırıcısı; OCR ve görüntü/dil modelleri indirilmez (OCR kapalı).
+    Sonuç `<hedef>/../docling-modeller.json`: {"durum": "tamam" | "ortam_hatasi", "hata", "ts"}. Model indirilemezse
+    bu bir ortam hatasıdır, belge hatası değildir. Döner: 0 (tamam) ya da 1."""
+    hedef = Path(hedef)
+    durum = hedef.parent / MODEL_DURUMU
+    ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        if indir is None:
+            from docling.utils.model_downloader import download_models as indir
+        import inspect
+        hedef.mkdir(parents=True, exist_ok=True)
+        istek = {"with_layout": True, "with_tableformer": True, "with_form_field_classifier": True, "with_code_formula": False,
+                 "with_picture_classifier": False, "with_rapidocr": False, "with_easyocr": False}
+        params = inspect.signature(indir).parameters
+        # Docling sürümleri arasında seçenek adları değişebilir: yalnız bu sürümün tanıdıkları gönderilir.
+        indir(output_dir=hedef, **{k: v for k, v in istek.items() if k in params})
+        sonuc = {"durum": "tamam", "hata": None, "ts": ts, "klasor": str(hedef)}
+    except Exception as e:  # noqa: BLE001 — ağ, disk ya da sürüm: ortam hatası
+        sonuc = {"durum": "ortam_hatasi", "hata": f"{type(e).__name__}: {str(e)[:200]}", "ts": ts, "klasor": str(hedef)}
+    durum.write_text(json.dumps(sonuc, ensure_ascii=False))
+    print(json.dumps(sonuc, ensure_ascii=False))
+    return 0 if sonuc["durum"] == "tamam" else 1
+
+
+def model_durumu(durum_yolu):
+    """Bootstrap'ın yazdığı model indirme sonucu (yoksa None)."""
+    try:
+        return json.loads((Path(durum_yolu).parent / MODEL_DURUMU).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def docling_var():
     try:
         import docling  # noqa: F401
@@ -723,6 +760,7 @@ def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots
         if r["durum"] == "ortam_hatasi":  # model dosyası yok: kalan belgeler de aynı hatayı verir
             break
     calisma = {"ts": simdi.isoformat(timespec="seconds"), "kunye_kuyruga_eklenen": eklenen, "ozet_bilgisi": ozet,
+               "docling_modelleri": model_durumu(durum),
                "cozumleyici": ("docling" if (donustur is not None or docling_var()) else ("pdfplumber" if pdfplumber_var() else "yok")),
                "secilen": len(secilen), "islenen": len(sonuclar),
                "yarida_kalan": len(secilen) - len(sonuclar), "sure_sn": round(time.monotonic() - t0, 1),

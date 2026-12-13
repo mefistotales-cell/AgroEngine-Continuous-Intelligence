@@ -297,6 +297,7 @@ Açıklama, modülün kendi belge dizesinin Türkçesidir. Belge dizesi yoksa ko
     - Yayıncı başına hız sınırı (`Hiz`) ve Retry-After.
     - Docling model dosyası sorunu `ortam_hatasi`, belge hatası sayılmaz.
     - Docling yoksa metin tabanlı PDF için pdfplumber yedeği (`requirements-server.txt`).
+    - Docling editör kararıyla kurulur (`deploy/server/docling-enabled`, bootstrap). Modeller kurulumda bir kez indirilir (`modelleri_indir` → `docling-modeller.json`); döngü `DOCLING_ARTIFACTS_PATH` ile çevrimdışı çalışır.
     - İngilizce bölüm adları.
     - Kapalı erişim dahil her künyeden OpenAlex özetiyle kısa alıntılı bilgi (`ozet_bilgi`; özet metni saklanmaz).
     - Tablo yalnız yer olarak (no, sayfa, boyut) yazılır.

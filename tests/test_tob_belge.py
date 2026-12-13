@@ -373,3 +373,36 @@ def test_ozet_bilgisi_kapali_erisim_once_ozet_metni_saklanmaz(tmp_path):
     assert ozet not in json.dumps(a, ensure_ascii=False) or len(ozet) <= 300  # özet metni bütün olarak saklanmaz
     assert not rows["W3"][1]["ozet_var"] and rows["W3"][1]["bilgi"] is None
     assert tb.ozet_bilgileri(db, c, SIMDI, 5, getir, yol, uyku=lambda s: None)["secilen"] == 1  # yalnız kalan W1
+
+
+def test_docling_modelleri_kurulumda_bir_kez_iner_hata_ortam_hatasi(tmp_path):
+    cagri = []
+
+    def indir(output_dir, with_layout=True, with_tableformer=True, with_code_formula=True, with_rapidocr=True):
+        cagri.append((output_dir, with_layout, with_tableformer, with_code_formula, with_rapidocr))
+
+    hedef = tmp_path / "docling-modeller"
+    assert tb.modelleri_indir(hedef, indir) == 0
+    assert cagri == [(hedef, True, True, False, False)]  # OCR ve formül modelleri indirilmez; tanınmayan seçenek gönderilmez
+    durum = tb.model_durumu(tmp_path / "tob-erisim.sqlite3")
+    assert durum["durum"] == "tamam" and durum["klasor"] == str(hedef)
+
+    def bozuk(output_dir, **k):
+        raise OSError("Connection error: huggingface.co unreachable")
+
+    assert tb.modelleri_indir(hedef, bozuk) == 1
+    durum = tb.model_durumu(tmp_path / "tob-erisim.sqlite3")
+    assert durum["durum"] == "ortam_hatasi" and "huggingface" in durum["hata"]
+    assert tb.model_durumu(tmp_path / "yok" / "x.sqlite3") is None
+
+
+def test_bootstrap_docling_editor_karariyla_kurulur_modeller_bir_kez_ve_dongu_cevrimdisi():
+    kok = te.ROOT
+    b = (kok / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
+    assert (kok / "deploy/server/docling-enabled").read_text(encoding="utf-8").startswith("Editör kararı")
+    i = b.index("deploy/server/docling-enabled ]")
+    assert i < b.index("install -m 644 /opt/agroengine/app/deploy/server/docling-enabled /etc/agroengine/docling-enabled") \
+        < b.index("requirements-pdf.txt") < b.index("modelleri_indir(\"/var/lib/agroengine/docling-modeller\")")
+    assert "ortam hatası: docling modelleri indirilemedi" in b and "runuser -u agroengine" in b
+    c = (kok / "scripts/server/cycle.sh").read_text(encoding="utf-8")
+    assert c.index('DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1') < c.index("step tob_belge")

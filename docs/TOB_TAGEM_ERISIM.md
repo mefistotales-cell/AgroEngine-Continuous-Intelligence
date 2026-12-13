@@ -161,7 +161,7 @@ Her öğe özgün metinden kısa alıntı ve sayfa numarasıdır; sayısal sonu�
 
 **Tekillik ve köken:** Belge içerik özetiyle tekildir; farklı adreslerden gelen aynı dosya tek belgedir (`kopyalar`), mükerrer oranı raporda. Aynı kökenli kayıtlar bağımsız doğrulama sayılmaz; her kayıt `koken` taşır.
 
-**Docling kurulumu:** Docling (torch CPU) ağırdır ve sunucuda isteğe bağlıdır. Editör `/etc/agroengine/docling-enabled` dosyasını oluşturup bootstrap'ı çalıştırırsa kurulur. Kurulu değilken `tob_belge` adımı istek göndermeden "docling kurulu değil" der ve damga yazmaz.
+**Docling kurulumu:** Docling (torch CPU) ağırdır ve sunucuda editör kararıyla kurulur. Kararın iki yolu vardır: sunucudaki `/etc/agroengine/docling-enabled` dosyası ya da depodaki `deploy/server/docling-enabled` kaydı (editör kararı, 13 Aralık 2026, #419). Depodaki kayıt kurulumda sunucuya kopyalanır. Model dosyaları (sayfa düzeni, tablo yapısı, form alanı) kurulumda bir kez `/var/lib/agroengine/docling-modeller` klasörüne indirilir (`tob_belge.modelleri_indir`). İndirilemezse `docling-modeller.json` dosyasına "ortam_hatasi" yazılır; bu belge hatası sayılmaz. Döngü modelleri yeniden indirmez: `DOCLING_ARTIFACTS_PATH` ile bu klasörü kullanır ve `HF_HUB_OFFLINE=1` ile çalışır. Docling kurulamazsa `tob_belge` metin tabanlı PDF'lerde pdfplumber ile sürer. Docling, pdfplumber ve künye listesinin üçü birden yoksa adım istek göndermeden atlanır.
 
 **Sınanma durumu:** Testler sahte Docling belgesiyle çalışır (`tests/test_tob_belge.py`). Bu bulut oturumunda Docling kurulamadı (torch CPU deposu ağ politikasıyla kapalı) ve `gov.tr` adreslerine erişilemedi. Gerçek TAGEM PDF'iyle ilk deneme sunucuda Docling kurulduktan sonra yapılacak; bellek tüketimi (2 GB servis sınırı) o denemede ölçülmelidir.
 
