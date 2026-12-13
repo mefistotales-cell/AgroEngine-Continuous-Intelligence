@@ -1,22 +1,24 @@
 {
-  "exported_at": "20261213T193243Z",
-  "code_version": "bd07d20a5b5b393e5cc9c7a61ffc400d6e8602ff",
+  "exported_at": "20261213T201507Z",
+  "code_version": "7dbb695e8e8d361233d104b698857838d0f3e79e",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 3005,
-    "disk_free_gb": 64.4,
-    "load1": 0.22
+    "mem_available_mb": 2912,
+    "disk_free_gb": 64.2,
+    "load1": 0.29
   },
   "latest_run": {
-    "ts": "20261213T190138Z",
-    "status": "ok",
-    "failed": [],
-    "news_items": 1507
+    "ts": "20261213T193626Z",
+    "status": "degraded",
+    "failed": [
+      "kuyruk_kesfi"
+    ],
+    "news_items": 1506
   },
   "recent_statuses": [
     "ok",
     "ok",
-    "ok"
+    "degraded"
   ],
   "github_schedule": {
     "status": "gecikme",
@@ -46,10 +48,49 @@
     ]
   },
   "search_engines": null,
-  "synced_at": "20261213T201438Z",
-  "server_sources": null,
+  "synced_at": "20261213T202015Z",
+  "server_sources": {
+    "total": 906,
+    "ok": 872,
+    "failed": [
+      "AMIS",
+      "AgFunderNews",
+      "AgWeb",
+      "Agbiz South Africa",
+      "Agronews Castilla y León",
+      "Agronotizie",
+      "CIP",
+      "CSIRO",
+      "DSİ",
+      "Dairy Australia",
+      "DairyNZ",
+      "EU Agri-food Data",
+      "Embrapa",
+      "Farmers Weekly",
+      "Fruitnet",
+      "IBGE",
+      "ICRAF",
+      "IFPRI",
+      "INIA Uruguay",
+      "INRAE",
+      "IWMI",
+      "Meat & Livestock Australia",
+      "Morning Ag Clips",
+      "Notícias Agrícolas",
+      "RealAgriculture",
+      "Successful Farming",
+      "TAGEM",
+      "Tarım ve Orman Bakanlığı",
+      "TÜİK",
+      "USDA FAS",
+      "Valencia Fruits",
+      "Western Producer",
+      "Çin Tarım Bakanlığı",
+      "Çin İstatistik Bürosu"
+    ]
+  },
   "kaynak_yonlendirme": {
-    "uretildi": "20261213T201438Z",
+    "uretildi": "20261213T202015Z",
     "kaynaklar": {
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
@@ -962,7 +1003,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261213T201438Z",
+    "uretildi": "20261213T202015Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-updates-directive-concerning-fgis-fda-memorandum-understanding",
@@ -1810,27 +1851,6 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
-        "publisher": "Farm Progress",
-        "title": "Peace on Earth, one bag of Kansas wheat at a time",
-        "published": "2026-12-11",
-        "region": "ABD",
-        "topic": "crops",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "wheat"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
         "url": "https://www.farmprogress.com/farm-life/don-t-let-winter-struggles-cloud-your-end-goal",
         "publisher": "Farm Progress",
         "title": "Don’t let winter struggles cloud your end goal",
@@ -1852,9 +1872,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
+        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
         "publisher": "Farm Progress",
-        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
+        "title": "Peace on Earth, one bag of Kansas wheat at a time",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1864,7 +1884,7 @@
         "publishable": false,
         "date_confidence": "yüksek",
         "topic_reason": [
-          "publisher_fallback"
+          "wheat"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -1894,9 +1914,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
+        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
         "publisher": "Farm Progress",
-        "title": "Check out new software built for ranchers, by ranchers",
+        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1928,6 +1948,27 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "price"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
+        "publisher": "Farm Progress",
+        "title": "Check out new software built for ranchers, by ranchers",
+        "published": "2026-12-11",
+        "region": "ABD",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -10112,54 +10153,32 @@
         "discovery_method": "liste"
       },
       {
-        "url": "https://www.agrodigital.com/2026/11/27/recorte-pac-agricultores-bruselas/",
-        "publisher": "Agrodigital",
-        "title": "Tras la marcha de ayer en Bruselas, el campo europeo prepara una movilización mayor para diciembre",
-        "published": "2026-11-27",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true,
-        "discovery_method": "liste"
-      },
-      {
-        "url": "https://www.agrodigital.com/2026/11/24/programas-electorales-campo/",
-        "publisher": "Agrodigital",
-        "title": "Lo que cada partido propone para agricultores y ganaderos si gana el 29N",
-        "published": "2026-11-24",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true,
-        "discovery_method": "liste"
-      },
-      {
         "url": "https://www.agrodigital.com/2026/11/24/explotacion-agrodigital-presidente-datagri/",
         "publisher": "Agrodigital",
         "title": "José Luis Miguel: «La explotación del futuro será agrodigital y exigirá una gestión excelente»",
         "published": "2026-11-24",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true,
+        "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.agrodigital.com/2026/12/10/primera-campana-igp-trufa-negra-teruel/",
+        "publisher": "Agrodigital",
+        "title": "Trufa Negra de Teruel, primera campaña con Indicación Geográfica Protegida",
+        "published": "2026-12-10",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -13341,6 +13360,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.farmonline.com.au/story/9405307/australias-top-50-bull-sales-in-2026-season-delivers-price-lift/?src=rss",
+        "publisher": "Farmonline",
+        "title": "Australia's top bull sales for 2026 revealed as prices and averages climb",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.farmonline.com.au/story/9405013/australian-beef-exports-to-china-double-before-tariff-reset/?src=rss",
         "publisher": "Farmonline",
         "title": "China beef exports double as exporters eye tariff reset",
@@ -13734,27 +13774,6 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "export"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.farmonline.com.au/story/9402972/asic-case-over-noumis-accounts-scandal-ends-in-300000-penalty/?src=rss",
-        "publisher": "Farmonline",
-        "title": "Court penalty for ex-dairy boss Macleod ends costly Noumi accounting scandal",
-        "published": "2026-12-03",
-        "region": "Okyanusya",
-        "topic": "livestock",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "dairy"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -24245,6 +24264,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.agropopular.com/ivan-alvarez-13122026/",
+        "publisher": "Agropopular",
+        "title": "Los mercados de futuros de cereales registran caídas de precios en la comparativa semanal",
+        "published": "2026-12-13",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "precio"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.agropopular.com/emision-agropopular-12122026/",
         "publisher": "Agropopular",
         "title": "Emisión de AGROPOPULAR del 12 de diciembre de 2026",
@@ -24626,27 +24666,6 @@
         "url": "https://www.agropopular.com/feijoo-pac-91226/",
         "publisher": "Agropopular",
         "title": "Feijóo pide al Gobierno información sobre los fondos europeos y el futuro de la PAC",
-        "published": "2026-12-09",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.agropopular.com/reserva-hidrica/",
-        "publisher": "Agropopular",
-        "title": "La reserva hídrica española sigue bajando y se sitúa al 57,1% de su capacidad",
         "published": "2026-12-09",
         "region": "Avrupa",
         "topic": "crops",
@@ -28659,6 +28678,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://bichosdecampo.com/el-folklore-no-ha-muerto-mientras-explotan-las-penas-bailables-en-buenos-aires-una-de-ellas-llamada-la-portena-paso-del-gomero-de-la-rural-a-montar-festivales-masivos-en-el-hipodromo-de-palermo/",
+        "publisher": "Bichos de Campo",
+        "title": "El folklore no ha muerto: Mientras explotan las peñas bailables en Buenos Aires, una de ellas -llamada La Porteña- pasó del gomero de La Rural a montar festivales masivos en el Hipódromo de Palermo",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://bichosdecampo.com/un-grafico-contundente-para-entender-por-que-el-premio-por-diferir-ventas-de-trigo-es-tan-significativo/",
         "publisher": "Bichos de Campo",
         "title": "Un gráfico contundente para entender por qué el “premio” por diferir ventas de trigo es tan significativo",
@@ -28841,27 +28881,6 @@
         "topic_reason": [
           "export",
           "exportación"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://bichosdecampo.com/quien-es-elders-la-historica-empresa-australiana-de-servicios-agropecuarios-que-factura-casi-2-800-millones-de-dolares-al-ano/",
-        "publisher": "Bichos de Campo",
-        "title": "¿Quién es Elders? La histórica empresa australiana de servicios agropecuarios que factura casi 2.800 millones de dólares al año",
-        "published": "2026-12-12",
-        "region": "Güney Amerika",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -32916,13 +32935,27 @@
   },
   "server_package_summary": {
     "received": 4,
-    "processed": 0,
-    "duplicate": 4,
+    "processed": 4,
+    "duplicate": 0,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 0,
-    "new_by_publisher": {}
+    "new_articles": 3,
+    "new_by_publisher": {
+      "Agropopular": 1,
+      "Bichos de Campo": 1,
+      "Farmonline": 1
+    },
+    "tables": {
+      "knowledge_entries": {
+        "gelen": 3,
+        "yeni": 3
+      },
+      "source_files": {
+        "gelen": 2,
+        "yeni": 0
+      }
+    }
   },
   "kaynak_kesfi": {
     "ts": "20261213T112356Z",
@@ -50669,19 +50702,19 @@
     "kayitlar": []
   },
   "tob_erisim": {
-    "ts": "20261213T174902Z",
+    "ts": "20261213T193626Z",
     "calisma": {
-      "ts": "2026-12-13T18:04:24+00:00",
+      "ts": "2026-12-13T19:59:06+00:00",
       "secilen": 10,
       "olculen": 10,
       "yarida_kalan": 0,
-      "yeni_belge": 6,
-      "sure_sn": 5.5,
-      "kuyruk": 6
+      "yeni_belge": 0,
+      "sure_sn": 9.4,
+      "kuyruk": 4413
     },
     "kurum": {
       "envanter": 113,
-      "denenen": 10,
+      "denenen": 20,
       "en_az_bir_kez_okunan": 1,
       "son_denemede_okunan": 1,
       "robots_yasagi": 6,
@@ -50707,15 +50740,46 @@
       "belgesi_bulunan_il": 0
     },
     "belge": {
-      "kesfedilen_benzersiz": 6,
+      "kesfedilen_benzersiz": 4413,
       "uzanti": {
-        "pdf": 6
+        "pdf": 4413
       },
       "indirilen": 0,
       "islenen": 0,
       "not": "Belge indirme ve Docling işleme app.pdf_tables hattına bırakılır; bu adım yalnız keşfeder."
     },
     "hatalar": [
+      {
+        "neden": "sharepoint",
+        "kaynak": 13,
+        "ornekler": [
+          {
+            "id": "arastirma-portali",
+            "ad": "Tarımsal araştırma portalı",
+            "ayrinti": null
+          },
+          {
+            "id": "tepge",
+            "ad": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+            "ayrinti": null
+          },
+          {
+            "id": "tagem-zmmae",
+            "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü",
+            "ayrinti": null
+          },
+          {
+            "id": "tagem-sumae",
+            "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+            "ayrinti": null
+          },
+          {
+            "id": "tagem-ktae",
+            "ad": "Karadeniz Tarımsal Araştırma Enstitüsü",
+            "ayrinti": null
+          }
+        ]
+      },
       {
         "neden": "robots_yasagi",
         "kaynak": 6,
@@ -50746,27 +50810,6 @@
             "ayrinti": "robots.txt okundu"
           }
         ]
-      },
-      {
-        "neden": "sharepoint",
-        "kaynak": 3,
-        "ornekler": [
-          {
-            "id": "arastirma-portali",
-            "ad": "Tarımsal araştırma portalı",
-            "ayrinti": null
-          },
-          {
-            "id": "il-01",
-            "ad": "Adana İl Tarım ve Orman Müdürlüğü",
-            "ayrinti": null
-          },
-          {
-            "id": "il-02",
-            "ad": "Adıyaman İl Tarım ve Orman Müdürlüğü",
-            "ayrinti": null
-          }
-        ]
       }
     ],
     "hedefler_30_gun": [
@@ -50788,14 +50831,14 @@
         "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
         "hedef": 95,
         "birim": "yüzde",
-        "olculen": 25.0,
+        "olculen": 7.1,
         "durum": "geliştirme hedefi"
       },
       {
         "alan": "Bilimsel belge keşfi",
         "hedef": 5000,
         "birim": "belge",
-        "olculen": 6,
+        "olculen": 4413,
         "durum": "geliştirme hedefi"
       },
       {
@@ -50832,8 +50875,69 @@
         "id": "bugday-maliyet",
         "ad": "TAGEM buğday maliyet azaltma araştırmaları",
         "arastirma_sorusu": "v7-bugday-dunya-maliyet",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 47,
+        "ornekler": [
+          {
+            "url": "https://www.euroasiajournal.org/index.php/ejas/article/download/636/494",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Kahramanmaraş Ekolojisinde İleri Kademe Buğday Genotiplerinin Verim ve Verim Unsurlarının Çok Değişkenli İstatistiksel Yöntemlerle (PCA) İncelenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5851309",
+            "kaynak_id": "openalex:I4405263252",
+            "il": null,
+            "metin": "Türkiye, İran ve Afganistan Kökenli Yerel Buğday Genotiplerinin Farklı Agroekolojik Koşullardaki Tane Verimleri ve Kışa Dayanıklılık Dercelerinin Belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/6371733",
+            "kaynak_id": "openalex:I4405253952",
+            "il": null,
+            "metin": "Altındane × Sunco ve Pandas × Sunco Yazlık Ekmeklik Buğday Melezlerinde Anter Kültürü Yanıtı ve Doubled Haploid Hat Geliştirme Potansiyeli"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/5894526",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "TRANSGENİK BUĞDAY (Triticum spp.) ISLAHINDA Agrobacterium tumefaciens ARACILI GEN AKTARIMININ ÖNEMİ"
+          },
+          {
+            "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7231/3502",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Sulamalı Buğday Üretiminde Sulama Yönetimi Yoluyla Enerji Verimliliğinin İyileştirilmesi ve Çevresel Etkinin Azaltılması"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/4114220",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü (TAGEM) Tarafından Geliştirilen Buğday Çeşitlerinin Üretici Memnuniyeti Açısından Değerlendirilmesi; Kahramanmaraş, Mersin, Adana ve Sivas İli Örne"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4992894",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Karabuğday (Fagopyrum esculentum Moench.) Kepeğinin Yem Kalitesi"
+          },
+          {
+            "url": "https://www.agrifoodscience.com/index.php/TURJAF/article/download/8344/3986",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Konya Ovası Koşullarında Kışlık Buğdayda Sulamanın Verime Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3157885",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Buğday’da Hiperspektral Veriler Kullanılarak Sarı Pas Hastalığının İzlenmesinde Spektral Oranlama Tekniğinin Kullanımı"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3451710",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Doğu Akdeniz Bölgesinde Buğday ve Mısır Üretiminde Yakıt Tüketiminden Kaynaklı Karbondioksit Emisyonunun Belirlenmesi"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50843,8 +50947,69 @@
         "id": "cukurova-misir",
         "ad": "Çukurova mısır sulama ve gübreleme",
         "arastirma_sorusu": "prototip-a-cukurova-misir",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 27,
+        "ornekler": [
+          {
+            "url": "https://www.euroasiajournal.org/index.php/ejas/article/download/558/426",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Ceviz Kabuğu Atığının Mısır Silajında Katkı Maddesi Olarak Kullanımı"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3451710",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Doğu Akdeniz Bölgesinde Buğday ve Mısır Üretiminde Yakıt Tüketiminden Kaynaklı Karbondioksit Emisyonunun Belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3700635",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Akdeniz Ekolojik Koşulları Altında Mısır Yetiştiriciliği Yapılan Tarım Topraklarının Ekim Öncesi ve Sonrası N, P ve K Elementlerinin Konumsal Dağılımlarının Belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2848902",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Mısır Bitkisinde Yapraktan Uygulanan Eksogen Uygulamalarının Bitkideki Azota ve Verime Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2244709",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Mersin İli, Tarsus ve Akdeniz ilçelerinde depolanmış buğday ve mısır zararlılarının belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1671545",
+            "kaynak_id": "openalex:I4405262793",
+            "il": null,
+            "metin": "Mısır Alanlarında Potansiyel Yeni Bir Zararlı: Tahıl Yaprak Sineği Cerodontha (Poemyza) incisa (Meigen, 1830) (Diptera: Agromyzidae)"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1785288",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Doğu Akdeniz Bölgesi’ndeki mısır alanlarında Cicadellidae (Hemiptera) türlerinin belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1025208",
+            "kaynak_id": "openalex:I4405253952",
+            "il": null,
+            "metin": "Mısır Bitkisinin Verim Parametreleri ile Toprağın Bazı Fiziksel ve Kimyasal Özellikleri Arasındaki Regresyon Modellerin Belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1164386",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Bazı silajlık mısır çeşitlerinde (Zea mays L.) bitkisel özelliklerinin belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1072281",
+            "kaynak_id": "openalex:I4405253952",
+            "il": null,
+            "metin": "Cin Mısır Genotiplerinin Biplot ( GGE ve AMMI) Analizi İle Kimyasal Kompozisyonlarının Değerlendirilmesi"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50854,8 +51019,69 @@
         "id": "sut-yem-maliyeti",
         "ad": "Süt sığırcılığında yem maliyeti",
         "arastirma_sorusu": "prototip-b-sut-ekonomisi",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 24,
+        "ornekler": [
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/6544002",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Ordu Arı Yetiştiricileri Birliğinin Dört Generasyon Seleksiyon Uygulanmış Islah Materyalinin Ebeveynleriyle Morfolojik Yapı Yönünden Karşılaştırılması"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3145878",
+            "kaynak_id": "openalex:bakanlik",
+            "il": null,
+            "metin": "Broyler Rasyonlarında Prebiyotik ve Organik Asit Kullanımının Performans ve Bazı Kan Parametreleri Üzerine Etkilerinin Belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3392780",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Süt Sığırı Yetiştiriciliğinde Sıcaklık Stresinin Önemi: Aydın İli Bozdoğan İlçesi Örneği"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1878426",
+            "kaynak_id": "openalex:dsi",
+            "il": null,
+            "metin": "KÜRESEL ISINMAYA BAĞLI SICAKLIK ARTIŞININ EVAPOTRANSPIRASYON (PET) ÜZERİNDEKİ ETKİSİNİN 1960-2016 PERİYODU BOYUNCA KARS İLİ İÇİN İNCELENMESİ"
+          },
+          {
+            "url": "https://www.agrifoodscience.com/index.php/TURJAF/article/download/5212/2488",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Rasyona Treonin İlavesinin Büyüyen Bıldırcınların Büyüme Performansı, Karkas Özellikleri ve Serum Parametrelerine Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2173840",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Elazığ İlindeki Küçük Ölçekli Süt Sığırı İşletmelerinde Subklinik Mastitis Prevalansı, Süt Bileşenine Etki Eden Faktörler ve Bunlar Arasındaki İnteraksiyonların Araştırılması"
+          },
+          {
+            "url": "https://doi.org/10.9775/kvfd.2022.27636",
+            "kaynak_id": "openalex:I4405259273",
+            "il": null,
+            "metin": "Koç Spermasının Kısa Süreli Saklanmasına Konsantrasyonun ve Muhafaza Süresinin Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1942904",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Mogan Gölü’nde (Ankara, Türkiye) Sediment Tarama Uygulamalarının Sedimentteki Ağır Metal Konsantrasyonları Açısından Değerlendirilmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/993177",
+            "kaynak_id": "openalex:I4210163458",
+            "il": null,
+            "metin": "BATIK ULTRAFİLTRASYON MEMBRAN BİYOREAKTÖRÜ İLE GERÇEK GRİ SU ARITIMI"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1177759",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Kayseri İli Yahyalı İlçesi Süt Sığırcılık İşletmelerinde Suni Tohumlama Uygulamaları ve Başarıyı Etkileyen Faktörler"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50865,8 +51091,63 @@
         "id": "narenciye-hastalik",
         "ad": "Narenciyede hastalık ve zararlı yönetimi",
         "arastirma_sorusu": "prototip-c-cukurova-narenciye",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 9,
+        "ornekler": [
+          {
+            "url": "https://www.nature.com/articles/s41598-026-49918-w.pdf",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Mixed-scale multivariate analysis reveals phenotypic structure in wood apple (Feronia limonia L.)"
+          },
+          {
+            "url": "https://www.ozguryayinlari.com/site/tr/catalog/download/1662/9600/27500",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Farklı Tozlama Uygulamalarının Turunçgil Anaçlarında Tohum ve Embriyo Oluşumuna Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4569536",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Sürdürülebilir Limon Yetiştiriciliği Tarımında Dijital Toprak Veri Tabanı ve Konumsal Dağılım Haritası Hazırlanması: Mersin-Erdemli İlçesi Örnek Bir Çalışma, Türkiye"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3921694",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "‘Alata’ çekirdeksiz limon çeşidinin doğal soğutmalı depoda muhafazasına uygulama ve paketlemelerin etkileri"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4144799",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Mersin-Erdemli İlçesi Limon Bahçelerinin Zamansal ve Alansal Değişimlerin Uzaktan Algılama ve CBS ile Belirlenmesi"
+          },
+          {
+            "url": "https://www.ispecjournal.com/index.php/ispecjas/article/download/297/329",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Kütdiken Limon Çeşidinde Değişik Uygulamaların Meyve Dökümünün Azaltılması Üzerine Etkileri"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2521386",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Geleneksel ve iyi tarım uygulanan narenciye bahçelerinin (Karataş-Adana) verimlilik durumlarının karşılaştırılması"
+          },
+          {
+            "url": "https://www.agrifoodscience.com/index.php/TURJAF/article/download/3295/1640",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Bazı Turunçgil Anaçlarında Tuza Tolerans için In vitro Testleme"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/611888",
+            "kaynak_id": "openalex:I4405262793",
+            "il": null,
+            "metin": "Beyaz yağın turunçgil unlubiti parazitoiti Leptomastix dactylopii Howard (Hymenoptera: Encyrtidae)’nin davranışı üzerine etkileri"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50876,8 +51157,69 @@
         "id": "kuraklik-cesit",
         "ad": "Kuraklığa dayanıklı yerli çeşitlerin ekonomik etkisi",
         "arastirma_sorusu": null,
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 88,
+        "ornekler": [
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4520592",
+            "kaynak_id": "openalex:I4405263252",
+            "il": null,
+            "metin": "Fusarium culmorum ve Fusarium graminearum başak yanıklığı hastalıklarına karşı Türkiye’de tescil edilmiş bazı arpa (Hordeum vulgare L.) çeşitlerinin Tip-2 reaksiyonlarının belirlenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/5546756",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "KÜRESEL VE AVRUPA BİRLİĞİ PERSPEKTİFİNDE BİYOÇEŞİTLİLİK KORUMA POLİTİKALARI: RİO’DAN CALİ’YE"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5378920",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "KÜRESEL VE AVRUPA BİRLİĞİ PERSPEKTİFİNDE BİYOÇEŞİTLİLİK KORUMA POLİTİKALARI: RİO’DAN CALİ’YE"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4424870",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Ankara Koşullarında Bazı Nohut (Cicer arietinum L.) Çeşitlerinde Organomineral Gübre Uygulanmasının Verim ve Verim Ögeleri Üzerine Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4572888",
+            "kaynak_id": "openalex:I4405272623",
+            "il": null,
+            "metin": "Dünyada Zeytin ve Zeytinyağı Üretimi ve Türkiye’deki Zeytinlerin ve Zeytinyağlarının Coğrafi İşaret Tescili Açısından Değerlendirilmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/4114220",
+            "kaynak_id": "openalex:I4405258191",
+            "il": null,
+            "metin": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü (TAGEM) Tarafından Geliştirilen Buğday Çeşitlerinin Üretici Memnuniyeti Açısından Değerlendirilmesi; Kahramanmaraş, Mersin, Adana ve Sivas İli Örne"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4705823",
+            "kaynak_id": "openalex:I4405263252",
+            "il": null,
+            "metin": "Taze Meyve (Çağla) Olarak Tüketilen Bazı Badem Çeşit ve Genotiplerinin Kimyasal Karakterizasyonu"
+          },
+          {
+            "url": "https://avesis.mku.edu.tr/publication/details/4518cf07-7eed-4f13-888f-b251ccfaaa5a/oai/document.pdf",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Gemlik Anacına Aşılanan Bazı Zeytin Çeşitlerinde Aşı Uyuşmazlığı ile FenolikBileşiklerin İlişkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3074982",
+            "kaynak_id": "openalex:I4405272623",
+            "il": null,
+            "metin": "Fonksiyonel bitki enginarın (Cynara cardunculus var. scolymus L.) tescilli, Bursa ili Hasanağa yöresi plantasyonlarının toprak ve bitki besin maddesi değişimlerinin incelenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3819540",
+            "kaynak_id": "openalex:I4405272623",
+            "il": null,
+            "metin": "Yalova Koşullarında Bazı Aronya Çeşitlerinin Fenolojik ve Morfolojik Özelliklerinin Belirlenmesi"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50887,8 +51229,69 @@
         "id": "su-tasarrufu",
         "ad": "Su tasarrufu sağlayan uygulamalar",
         "arastirma_sorusu": null,
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 33,
+        "ornekler": [
+          {
+            "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/9425/4360",
+            "kaynak_id": "openalex:bakanlik",
+            "il": null,
+            "metin": "Türkiye’de Yeraltı Suyu Kısıtı Destekleri ve Suya Göre Üretim Planlaması: Alakova YAS Sulaması Örneği"
+          },
+          {
+            "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7231/3502",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Sulamalı Buğday Üretiminde Sulama Yönetimi Yoluyla Enerji Verimliliğinin İyileştirilmesi ve Çevresel Etkinin Azaltılması"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5255823",
+            "kaynak_id": "openalex:I4405272623",
+            "il": null,
+            "metin": "Patlıcanda Fenolojik Dönemlere Göre Sulama Yönetiminin Verim Tepkisi ve Su Üretkenliği Üzerindeki Etkisi"
+          },
+          {
+            "url": "https://www.agrifoodscience.com/index.php/TURJAF/article/download/8344/3986",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Konya Ovası Koşullarında Kışlık Buğdayda Sulamanın Verime Etkisi"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/3777251",
+            "kaynak_id": "openalex:I4405259662",
+            "il": null,
+            "metin": "Sulama Alanlarına Saptırılan Sulama Suyunun Yeterlilik Durumu: Çanakkale-Biga Bakacık Barajı Örneği"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3376168",
+            "kaynak_id": "openalex:I4405259662",
+            "il": null,
+            "metin": "Pamukçu ve Aslıhantepecik Ovası Sulamasında Sulama Performansının Değerlendirilmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4259492",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Sulamaya Açılacak Alanlarda Çiftçilerin Sulu Tarıma Geçiş Kararlarında Sosyal Ağlarının Rolü: Ambar Baraj Havzası Örneği, Türkiye"
+          },
+          {
+            "url": "https://zenodo.org/records/8162149/files/u%C4%9Fur%20hoca_pagenumber%20(1).pdf",
+            "kaynak_id": "openalex:I4405259662",
+            "il": null,
+            "metin": "Samsun İlindeki Sulama Birliklerinin Faaliyetlerinin İncelenmesi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2952678",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "TARIMSAL SULAMADA RÜZGAR VE GÜNEŞ ENERJİ SİSTEMLERİNİN KULLANIM OLANAKLARININ ARAŞTIRILMASI: ESKİŞEHİR ÖRNEĞİ"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3510361",
+            "kaynak_id": "openalex:I4405253952",
+            "il": null,
+            "metin": "Temel Bileşenler Analizi Kullanılarak Fındık Bahçesi Toprak Özelliklerine Farklı Sulama Yönetimlerinin Etkilerinin Değerlendirilmesi"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50898,8 +51301,69 @@
         "id": "yerli-yabanci-teknoloji",
         "ad": "Yerli ve yabancı tarım teknolojilerinin karşılaştırılması",
         "arastirma_sorusu": "v7-turkiye-teknoloji",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 25,
+        "ornekler": [
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5386915",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Genom Düzenleme Teknolojileri ve Süs Bitkilerinde Kullanımı"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5773401",
+            "kaynak_id": "openalex:I4405263252",
+            "il": null,
+            "metin": "Ege Tarımsal Araştırma Enstitüsü (ETAE) “IZ” Herbaryumu’nun Revizyonu ve Dijitalleştirilmesinin Türkiye Florası’na Katkısı"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4663402",
+            "kaynak_id": "openalex:I4405272623",
+            "il": null,
+            "metin": "Kesme Çiçek Sektöründe Teknolojik Yenilikler"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4562914",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Tarım Alet ve Makineleri Kullanım Projeksiyonu: Elazığ İli, Türkiye"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/4569536",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Sürdürülebilir Limon Yetiştiriciliği Tarımında Dijital Toprak Veri Tabanı ve Konumsal Dağılım Haritası Hazırlanması: Mersin-Erdemli İlçesi Örnek Bir Çalışma, Türkiye"
+          },
+          {
+            "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7486/3616",
+            "kaynak_id": "openalex:I4405257798",
+            "il": null,
+            "metin": "Tipleri ve Teknolojik Düzeyleri Farklı Seraların Karşılaştırmalı Yatırım Analizi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5282426",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Dijital Dönüşüm ve Yapay Zekanın Tarım Politikası ve Uygulamalarındaki Yeri"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5061977",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Tarımda Dijital Dönüşüm ve Sürdürülebilirlik: Türkiye Örneği Üzerinden Çok Boyutlu Bir Değerlendirme"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/5452867",
+            "kaynak_id": "openalex:I4405259662",
+            "il": null,
+            "metin": "Başyukarı Delme Makinelerinin Performans Tahminine Yönelik Konik ve Buton Uçlarla Yapılan Uç Batırma Deney Verileri Arasındaki İlişkiler"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3648377",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Hızlandırılmış Makine Öğrenmesi Algoritmaları ile Tarım Parseli Tabanlı Ürün Desen Sınıflandırması"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50909,8 +51373,69 @@
         "id": "alternatif-yem",
         "ad": "Alternatif yem kaynakları",
         "arastirma_sorusu": "v7-yerli-yem",
-        "aday_belge": 0,
-        "ornekler": [],
+        "aday_belge": 27,
+        "ornekler": [
+          {
+            "url": "https://www.euroasiajournal.org/index.php/ejas/article/download/558/426",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Ceviz Kabuğu Atığının Mısır Silajında Katkı Maddesi Olarak Kullanımı"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/3882986",
+            "kaynak_id": "openalex:I4210105427",
+            "il": null,
+            "metin": "Farklı Tatlı Sorgum [Sorghum bicolor var. saccharatum (L.) Mohlenbr.] Genotiplerine Ait Posaların Silaj Verimi ve Bazı Sindirilebilir Özellikleri"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2720480",
+            "kaynak_id": "openalex:I4405259662",
+            "il": null,
+            "metin": "Yavru gökkuşağı alabalıkların beslenmesinde fındık küspesi ve zeolit kullanımının büyüme performansı, sindirim oranı ve besin kalitesi üzerine etkilerinin araştırılması"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/2858455",
+            "kaynak_id": "openalex:I4405263252",
+            "il": null,
+            "metin": "Ege Bölgesi Fiğ (Vicia sativa L.) Islah Çalışmalarında Geçmişten Günümüze Gelişmeler"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1440027",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Farklı Oranlarda Üre ve Melas Katkılarının Filotu (Miscanthus x giganteus) Silajlarının Fiziksel ve Bazı Kalite Özellikleri Üzerine Etkileri"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1296642",
+            "kaynak_id": "openalex:I4405262793",
+            "il": null,
+            "metin": "Gonioctena fornicata (Brüggemann, 1873) (Coleoptera: Chrysomelidae)’nin Bolu, Zonguldak ve Bartın illeri yonca alanlarında yayılışı, yoğunluğu ve popülasyon takibi"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1242341",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Bazı Yonca Çeşitlerinde (Medicago sativa L.) Biçim Zamanının Ot Verimi ve Kalitesi Üzerine Etkilerinin Saptanması"
+          },
+          {
+            "url": "https://dergipark.org.tr/en/download/article-file/1571082",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "BAZI TAHILLARIN FARKLI ORANLARDA YAYGIN FİĞ (Vicia sativa L.) İLE KARIŞTIRILARAK SİLAJ KALİTE ÖZELLİKLERİNİN BELİRLENMESİ"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1198505",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Yem Bitkisi Üreticilerinin Tarım Sigortası Yaptırma Kararlarına Etki Eden Faktörler: Balıkesir İli Örneği"
+          },
+          {
+            "url": "https://dergipark.org.tr/tr/download/article-file/1164386",
+            "kaynak_id": "openalex:I4405262973",
+            "il": null,
+            "metin": "Bazı silajlık mısır çeşitlerinde (Zea mays L.) bitkisel özelliklerinin belirlenmesi"
+          }
+        ],
         "yontem": "kanıt gerekli (belge Docling ile işlenmedi)",
         "bulgu": "kanıt gerekli",
         "ekonomik_etki": "kanıt gerekli",
@@ -50919,13 +51444,13 @@
     ],
     "kaynaklar": [
       {
-        "id": "arastirma-portali",
-        "ad": "Tarımsal araştırma portalı",
+        "id": "tagem-alata",
+        "ad": "Alata Bahçe Kültürleri Araştırma Enstitüsü",
         "il": null,
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 0.84,
+        "sn": 1.36,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
@@ -50935,155 +51460,146 @@
         "gruplar": []
       },
       {
-        "id": "bsgm",
-        "ad": "Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
+        "id": "tagem-bursagida",
+        "ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü",
         "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.29,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "bugem",
-        "ad": "Bitkisel Üretim Genel Müdürlüğü",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.0,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "dsi",
-        "ad": "DSİ (Devlet Su İşleri Genel Müdürlüğü)",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.3,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": []
-      },
-      {
-        "id": "esk",
-        "ad": "Et ve Süt Kurumu",
-        "il": null,
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 0.29,
-        "belge": 6,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": [
-          {
-            "onek": "/tr/",
-            "baglanti": 112
-          },
-          {
-            "onek": "/en/",
-            "baglanti": 1
-          },
-          {
-            "onek": "/upload/Node/",
-            "baglanti": 1
-          }
-        ]
-      },
-      {
-        "id": "eydb",
-        "ad": "Eğitim ve Yayın Dairesi Başkanlığı",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.0,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "gkgm",
-        "ad": "Gıda ve Kontrol Genel Müdürlüğü",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.0,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "haygem",
-        "ad": "Hayvancılık Genel Müdürlüğü",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.0,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "il-01",
-        "ad": "Adana İl Tarım ve Orman Müdürlüğü",
-        "il": "Adana",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 1.94,
+        "sn": 0.94,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://adana.tarim.gov.tr:80/sitemap.xml"
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "il-02",
-        "ad": "Adıyaman İl Tarım ve Orman Müdürlüğü",
-        "il": "Adıyaman",
+        "id": "tagem-dagtem",
+        "ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
+        "il": null,
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 1.82,
+        "sn": 0.89,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://adiyaman.tarim.gov.tr:80/sitemap.xml"
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-etae",
+        "ad": "Ege Tarımsal Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.9,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-koyunculuk",
+        "ad": "Koyunculuk Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.85,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-ktae",
+        "ad": "Karadeniz Tarımsal Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.93,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-sumae",
+        "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.86,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-yalovabahce",
+        "ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.86,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tagem-zmmae",
+        "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.87,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "tepge",
+        "ad": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+        "il": null,
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 0.86,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       }
@@ -51248,12 +51764,172 @@
         "benzersiz_kayit": 0,
         "ort_sn": 1.82,
         "sonraki_deneme": "2026-12-14T18:04:24+00:00"
+      },
+      {
+        "id": "tagem-alata",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.36,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-bursagida",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.94,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-dagtem",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.89,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-etae",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.9,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-koyunculuk",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.85,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-ktae",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.93,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-sumae",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.86,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-yalovabahce",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.86,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tagem-zmmae",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.87,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tepge",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T19:59:06+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.86,
+        "sonraki_deneme": "2026-12-14T19:59:06+00:00"
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 0.9,
-      "tepe_bellek_mb": 29.9,
-      "durum_dosyasi_kb": 36.0
+      "cpu_sn": 1.2,
+      "tepe_bellek_mb": 31.7,
+      "durum_dosyasi_kb": 3416.0
     },
     "il_envanteri": [
       {
@@ -52156,91 +52832,92 @@
     "publish_enabled": false
   },
   "tob_belge": {
-    "ts": "20261213T174902Z",
+    "ts": "20261213T193626Z",
     "calisma": {
-      "ts": "2026-12-13T18:04:30+00:00",
-      "kunye_kuyruga_eklenen": 4407,
+      "ts": "2026-12-13T19:59:17+00:00",
+      "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 200,
-        "ozetli": 66,
-        "hata": null
+        "ozetli": 0,
+        "hata": "http_429: HTTP Error 429: Too Many Requests"
       },
       "docling_modelleri": {
         "durum": "tamam",
         "hata": null,
-        "ts": "2026-12-13T17:48:28+00:00",
+        "ts": "2026-12-13T19:36:08+00:00",
         "klasor": "/var/lib/agroengine/docling-modeller"
       },
       "cozumleyici": "docling",
       "secilen": 4,
       "islenen": 4,
       "yarida_kalan": 0,
-      "sure_sn": 207.9,
+      "sure_sn": 273.1,
       "sonuclar": [
         {
-          "url": "https://aab.copernicus.org/articles/58/287/2015/aab-58-287-2015.pdf",
+          "url": "https://aab.copernicus.org/articles/59/107/2016/aab-59-107-2016.pdf",
           "durum": "islendi",
-          "koken": "95dce7a1530a8cd19d47ee73fc55d1b58b09c1c280ddfe223ce21e347946b749",
-          "tablo": 1,
-          "sayisal": 81,
-          "dogrulama": 81,
-          "sn": 104.58
+          "koken": "e4adfdf408493086b502de5c580147fd0fe09c9de21801615cbd5457cfd6ec03",
+          "tablo": 4,
+          "sayisal": 99,
+          "dogrulama": 94,
+          "sn": 123.91
         },
         {
-          "url": "https://academic.oup.com/etc/advance-article-pdf/doi/10.1093/etojnl/vgae061/61340032/vgae061.pdf",
+          "url": "https://academic.oup.com/femsle/advance-article-pdf/doi/10.1093/femsle/fnaf109/64518899/fnaf109.pdf",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/D0DE54137507.pdf",
+          "url": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/F8A574756670.pdf",
           "durum": "islendi",
-          "koken": "eba142eb783fd18b9069e0f747bb7e3315750a9be199d66d2e34143e95e62c2b",
-          "tablo": 0,
-          "sayisal": 0,
-          "dogrulama": 0,
-          "sn": 28.42
+          "koken": "9a40647cf2dd59f99cc3bfccb2787d74f11cb8e2d951a8788341ab7f37390331",
+          "tablo": 6,
+          "sayisal": 72,
+          "dogrulama": 64,
+          "sn": 70.93
         },
         {
-          "url": "https://acikkaynak.bilecik.edu.tr/bitstreams/434a7da3-51d9-4a2f-be07-4e40baf02140/download",
+          "url": "https://acikkaynak.bilecik.edu.tr/bitstreams/59c1cdc6-e451-4bac-bbbf-39a3af49abf9/download",
           "durum": "islendi",
-          "koken": "bb35d0059a90c34bc8aadeaddbc93420564f31048a26c8520e874b82b9b896de",
-          "tablo": 2,
-          "sayisal": 90,
-          "dogrulama": 86,
-          "sn": 74.65
+          "koken": "8ff376af4a6b519ee0708663eab01157138141998d3c1c577ab71ce48ba172c6",
+          "tablo": 3,
+          "sayisal": 64,
+          "dogrulama": 62,
+          "sn": 78.02
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 4413,
-      "islenen_benzersiz": 3,
-      "islenen_adres": 3,
+      "islenen_benzersiz": 6,
+      "islenen_adres": 6,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
-        "hata": 1,
-        "islendi": 3
+        "hata": 2,
+        "islendi": 6
       }
     },
     "kayit": {
-      "sayisal": 171,
-      "etiket_ve_birimli": 4,
-      "dogrulama_kuyrugu": 167,
+      "sayisal": 406,
+      "etiket_ve_birimli": 24,
+      "dogrulama_kuyrugu": 387,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 171,
-      "bilimsel_arastirma": 3,
+      "urunlu": 406,
+      "bilimsel_arastirma": 6,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
-      "il": 14,
-      "ilce": 6,
+      "il": 18,
+      "ilce": 11,
       "konular": {}
     },
     "dogrulama_nedenleri": {
-      "birim yok": 86,
-      "satır etiketi yok": 81
+      "birim yok": 230,
+      "satır etiketi yok": 152,
+      "tabloda sayısal hücre yok": 5
     },
     "pilotlar": [
       {
@@ -52314,8 +52991,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 3,
-      "sayisal_veri_cikan_belge": 2,
+      "islenen_pdf": 6,
+      "sayisal_veri_cikan_belge": 5,
       "ozet_bilgisi": {
         "yayin": 200,
         "ozetli": 66,
@@ -52327,9 +53004,9 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 509.7,
-      "tepe_bellek_mb": 2084.3,
-      "durum_dosyasi_kb": 3408.0
+      "cpu_sn": 697.3,
+      "tepe_bellek_mb": 2125.4,
+      "durum_dosyasi_kb": 3552.0
     },
     "publish_enabled": false
   }
