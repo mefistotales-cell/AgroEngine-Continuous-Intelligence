@@ -80,6 +80,9 @@ else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
 step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
+# AGRIS pilotu (config/agris_pilot.json): seçilmiş sağlayıcıların yeni/güncellenen künyeleri → agris-seed.json →
+# knowledge adımı bilim kuyruğuna (origin=science) yazar. Haftalık zamanlama kapalıyken yalnız ilk koşu yapılır.
+step agris "$PY" -m app.agris_pilot kos --state "$STATE" --cikti "$OUT" --arsiv "$OUT/research.duckdb"
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
 step run_ledger "$PY" -m app.run_ledger "$OUT"
