@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 13246, künye 185, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 13341, künye 185, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,20 +21,20 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 569001, tekil kayıt 568393, mükerrer 608 (oran %0.11; eski ölçü %0.36); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 34 / 6182 (%0.55), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 569122, tekil kayıt 568514, mükerrer 608 (oran %0.11; eski ölçü %0.35); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 34 / 6255 (%0.54), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
-- mükerrer, open_data_records: 567 / 5090 (%11.14), çelişkili anahtar 321
+- mükerrer, open_data_records: 567 / 5138 (%11.04), çelişkili anahtar 321
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | domestic consumption → değerler (tabloda)
 - çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | feed dom. consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | domestic consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | feed dom. consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | cotton | 2026/27 | exports → değerler (tabloda)
-Eksik künye (sayılmaz): bilimsel yayın 33, teknoloji 0; nedenler {'research': {'atıf': 33}, 'technology': {}}
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | yield → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | imports → değerler (tabloda)
+- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | un tatlilik | 2026-12-10 | miktar → değerler (tabloda)
+Eksik künye (sayılmaz): bilimsel yayın 31, teknoloji 0; nedenler {'research': {'atıf': 31}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19350
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
 
@@ -46,15 +46,15 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 7 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 1667 | geride |
-| Aktif veri kaynağı (son 7 günde okunan alan adı) | 145 | 150 (2027-01-07) | 29 | yolunda |
-| Bilimsel yayın kaydı (künye) | 190 | 1000 (2027-03-07) | 67 | yolunda |
+| Aktif veri kaynağı (son 7 günde okunan alan adı) | 151 | 150 (2027-01-07) | 29 | yolunda |
+| Bilimsel yayın kaydı (künye) | 192 | 1000 (2027-03-07) | 67 | yolunda |
 | Tarımsal teknoloji ve uygulama kaydı | 20 | 250 (2027-03-07) | 17 | yolunda |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19350 | 500 (2027-03-07) | 33 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 118 | 100 (2027-03-07) | 7 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 2 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 1 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 2 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 98.0 | 98 (2027-01-07) | — | yolunda |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 98.1 | 98 (2027-01-07) | — | yolunda |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.11 | 0.99 (2027-01-07) | — | yolunda |
