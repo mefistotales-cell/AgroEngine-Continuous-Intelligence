@@ -4459,25 +4459,25 @@
       "last_seen": "2026-12-13",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=46",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Buğday Tarımı (Yazar: Dr. Sami Süzer) - Tarım ve Orman Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
-        },
-        {
           "url": "https://dergipark.org.tr/tr/download/article-file/2145543",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'deki Buğday Üretimine Kantitatif Bir Yaklaşım",
           "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
+          "last_seen": "20261213T104847Z"
         },
         {
           "url": "https://itb.org.tr/makale/13-bugday-sektor-raporu",
           "domain": "itb.org.tr",
           "title": "Buğday Sektör Raporu | İzmir Ticaret Borsası",
           "turkish_domain": true,
-          "last_seen": "20261210T101428Z"
+          "last_seen": "20261213T104847Z"
+        },
+        {
+          "url": "https://www.gubretas.com.tr/uploads/editor/files/Bugday-Tarimi.pdf",
+          "domain": "gubretas.com.tr",
+          "title": "PDF Bugday-Tarimi - gubretas.com.tr",
+          "turkish_domain": true,
+          "last_seen": "20261213T104847Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8270,25 +8270,25 @@
       "last_seen": "2026-12-13",
       "possible_turkey_counterparts": [
         {
-          "url": "https://bku.tarimorman.gov.tr/Bitki/Details/298",
-          "domain": "bku.tarimorman.gov.tr",
-          "title": "Bitki Koruma Ürünleri Veri Tabanı - tarimorman.gov.tr",
+          "url": "https://harmantohumculuk.com.tr/genel",
+          "domain": "harmantohumculuk.com.tr",
+          "title": "ÇELTİK TARIMI Harman Tohumculuk",
           "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
+          "last_seen": "20261213T091619Z"
         },
         {
-          "url": "https://www.find.com.tr/Company/turacziraiilactohumenerjisanayiveticaretlimitedsirketi",
-          "domain": "find.com.tr",
-          "title": "Turaç Zi̇rai̇ İlaç Tohum Enerji̇ Sanayi̇ Ve Ti̇caret Li̇mi̇ted Şi̇rketi̇",
+          "url": "https://proverim.com.tr/celtik-icin-mikrobiyal-gubre",
+          "domain": "proverim.com.tr",
+          "title": "Çeltik için Mikrobiyal Gübre - Proverim",
           "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
+          "last_seen": "20261213T091619Z"
         },
         {
-          "url": "https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Dokumanlar/celtik.pdf",
-          "domain": "tarimorman.gov.tr",
-          "title": "celtik.pdf",
+          "url": "https://www.gubretas.com.tr/tr/urun/super-celtik",
+          "domain": "gubretas.com.tr",
+          "title": "süper çeltik - Ürünler - GÜBRETAŞ (Gübre Fabrikaları Türk A. Ş.)",
           "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
+          "last_seen": "20261213T091619Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -10110,6 +10110,67 @@
       ],
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-13"
+    },
+    {
+      "id": "754e1401c16ef613",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Eurostat veri güncellemesi: TAG00053 — Oats and spring cereal mixtures by area, production and humidity — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "oats"
+      ],
+      "evidence": [
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00053"
+      ],
+      "evidence_publishers": [
+        "europa.eu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00053",
+      "development_title": "Eurostat veri güncellemesi: TAG00053 — Oats and spring cereal mixtures by area, production and humidity",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Eurostat veri güncellemesi: TAG00053 — Oats and spring cereal mixtures by area, production and humidity"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.cookers.com.tr/yulaf--unu",
+          "domain": "cookers.com.tr",
+          "title": "Yulaf Unu - COOKERS GIDA SAN. TİC. A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261213T104847Z"
+        },
+        {
+          "url": "https://cinarim.com.tr/yulaf-ezmesi/",
+          "domain": "cinarim.com.tr",
+          "title": "YULAF EZMESİ | ÇINARIM",
+          "turkish_domain": true,
+          "last_seen": "20261213T104847Z"
+        },
+        {
+          "url": "https://www.soulkitchen.com.tr/kategori/organik-yulaf-ezmesi",
+          "domain": "soulkitchen.com.tr",
+          "title": "Organik Yulaf Ezmesi Çeşitleri ve Fiyatları | Pestisitsiz, Analizli",
+          "turkish_domain": true,
+          "last_seen": "20261213T104847Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "7562558bff0fa40c",
@@ -12219,7 +12280,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 108,
+    "practice_absent": 109,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
