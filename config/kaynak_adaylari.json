@@ -1,5 +1,5 @@
 {
- "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok (Mardin'de Kızıltepe ve Nusaybin TB var): hedef adının değişmesi editör kararı.",
+ "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok; editör kararıyla (13 Aralık 2026) hedefte Mardin'in Kızıltepe ve Nusaybin borsalarıyla değiştirildi (adresler TOBB listesinden).",
  "adaylar": [
   {
    "name": "Orta Karadeniz Kalkınma Ajansı",
@@ -67,9 +67,9 @@
    "homepage": "https://www.afyonborsa.org.tr/"
   },
   {
-   "name": "Amasya Ticaret Borsası",
+   "name": "Nusaybin Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.amasyatb.org.tr/"
+   "homepage": "https://www.nusaybintb.org.tr/"
   },
   {
    "name": "Antalya Ticaret Borsası",
@@ -102,9 +102,9 @@
    "homepage": "https://www.etb.org.tr/"
   },
   {
-   "name": "Mardin Ticaret Borsası",
+   "name": "Kızıltepe Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.mardintb.org.tr/"
+   "homepage": "https://www.kiziltepetb.org.tr/"
   },
   {
    "name": "Tekirdağ Ticaret Borsası",
