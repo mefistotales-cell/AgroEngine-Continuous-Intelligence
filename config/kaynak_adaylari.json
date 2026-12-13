@@ -1,5 +1,5 @@
 {
- "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez.",
+ "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok (Mardin'de Kızıltepe ve Nusaybin TB var): hedef adının değişmesi editör kararı.",
  "adaylar": [
   {
    "name": "Orta Karadeniz Kalkınma Ajansı",
@@ -64,7 +64,7 @@
   {
    "name": "Afyonkarahisar Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.afyontb.org.tr/"
+   "homepage": "https://www.afyonborsa.org.tr/"
   },
   {
    "name": "Amasya Ticaret Borsası",
@@ -74,32 +74,32 @@
   {
    "name": "Antalya Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.antalyatb.org.tr/"
+   "homepage": "https://www.antalyaborsa.org.tr/"
   },
   {
    "name": "Aydın Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.aydintb.org.tr/"
+   "homepage": "https://aydinticaretborsasi.org.tr/"
   },
   {
    "name": "Balıkesir Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.balikesirtb.org.tr/"
+   "homepage": "https://www.balikesirborsa.org.tr/"
   },
   {
    "name": "Bandırma Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.bandirmatb.org.tr/"
+   "homepage": "https://www.bantb.org.tr/"
   },
   {
    "name": "Bursa Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.bursatb.org.tr/"
+   "homepage": "https://www.btb.org.tr/"
   },
   {
    "name": "Edirne Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.edirnetb.org.tr/"
+   "homepage": "https://www.etb.org.tr/"
   },
   {
    "name": "Mardin Ticaret Borsası",
@@ -109,7 +109,7 @@
   {
    "name": "Tekirdağ Ticaret Borsası",
    "kategori": "borsa",
-   "homepage": "https://www.tekirdagtb.org.tr/"
+   "homepage": "https://www.tdag-ticbor.org.tr/"
   },
   {
    "name": "Akdeniz Üniversitesi",
@@ -165,6 +165,231 @@
    "name": "Van Yüzüncü Yıl Üniversitesi",
    "kategori": "universite",
    "homepage": "https://www.yyu.edu.tr/"
+  },
+  {
+   "name": "Adana İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://adana.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://adana.tarimorman.gov.tr/Haber",
+    "https://adana.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Mersin İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://mersin.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://mersin.tarimorman.gov.tr/Haber",
+    "https://mersin.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Hatay İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://hatay.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://hatay.tarimorman.gov.tr/Haber",
+    "https://hatay.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Osmaniye İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://osmaniye.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://osmaniye.tarimorman.gov.tr/Haber",
+    "https://osmaniye.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Antalya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://antalya.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://antalya.tarimorman.gov.tr/Haber",
+    "https://antalya.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Konya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://konya.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://konya.tarimorman.gov.tr/Haber",
+    "https://konya.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Şanlıurfa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://sanliurfa.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://sanliurfa.tarimorman.gov.tr/Haber",
+    "https://sanliurfa.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Diyarbakır İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://diyarbakir.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://diyarbakir.tarimorman.gov.tr/Haber",
+    "https://diyarbakir.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Gaziantep İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://gaziantep.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://gaziantep.tarimorman.gov.tr/Haber",
+    "https://gaziantep.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Mardin İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://mardin.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://mardin.tarimorman.gov.tr/Haber",
+    "https://mardin.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "İzmir İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://izmir.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://izmir.tarimorman.gov.tr/Haber",
+    "https://izmir.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Aydın İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://aydin.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://aydin.tarimorman.gov.tr/Haber",
+    "https://aydin.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Manisa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://manisa.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://manisa.tarimorman.gov.tr/Haber",
+    "https://manisa.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Balıkesir İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://balikesir.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://balikesir.tarimorman.gov.tr/Haber",
+    "https://balikesir.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Bursa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://bursa.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://bursa.tarimorman.gov.tr/Haber",
+    "https://bursa.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Tekirdağ İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://tekirdag.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://tekirdag.tarimorman.gov.tr/Haber",
+    "https://tekirdag.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Edirne İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://edirne.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://edirne.tarimorman.gov.tr/Haber",
+    "https://edirne.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Samsun İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://samsun.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://samsun.tarimorman.gov.tr/Haber",
+    "https://samsun.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Tokat İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://tokat.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://tokat.tarimorman.gov.tr/Haber",
+    "https://tokat.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Amasya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://amasya.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://amasya.tarimorman.gov.tr/Haber",
+    "https://amasya.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Kayseri İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://kayseri.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://kayseri.tarimorman.gov.tr/Haber",
+    "https://kayseri.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Niğde İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://nigde.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://nigde.tarimorman.gov.tr/Haber",
+    "https://nigde.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Aksaray İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://aksaray.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://aksaray.tarimorman.gov.tr/Haber",
+    "https://aksaray.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Erzurum İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://erzurum.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://erzurum.tarimorman.gov.tr/Haber",
+    "https://erzurum.tarimorman.gov.tr/Duyuru"
+   ]
+  },
+  {
+   "name": "Kahramanmaraş İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "homepage": "https://kahramanmaras.tarimorman.gov.tr/",
+   "kesif_adresleri": [
+    "https://kahramanmaras.tarimorman.gov.tr/Haber",
+    "https://kahramanmaras.tarimorman.gov.tr/Duyuru"
+   ]
   }
  ]
 }
