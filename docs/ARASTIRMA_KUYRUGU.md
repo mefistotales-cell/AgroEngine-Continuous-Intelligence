@@ -1,4 +1,4 @@
-# Araştırma görev kuyruğu (V7 CLC Aşama 2)
+# Araştırma görev kuyruğu ve deneyim belleği (V7 CLC Aşama 2–3)
 
 `app/arastirma_kuyrugu.py`, bilgi eksikliklerini tekil, öncelikli ve kilitli araştırma görevlerine çevirir. Yeni bir eksik motoru değildir. Görevler iki mevcut kaynaktan gelir:
 
@@ -92,8 +92,50 @@ En çok talep alan envanter eksikleri:
 
 Sıranın başında eko-01, eko-02 ve eko-03 var (puan 65): girdi miktarı, bölgesel maliyet, kira ve işçilik.
 
+## Deneyim belleği (Aşama 3)
+
+Her yürütücü koşusu `kosular` tablosuna kalıcı olarak yazılır. Kaynak başına sonuçlar `deneyim` tablosuna gider:
+
+| Sonuç | Ne zaman yazılır |
+|---|---|
+| `veri_yok` | Motor kaynağa baktı, eksik bilgi orada yok. Koşu kaydından gelir. |
+| `hata` | Motor çalışırken hata verdi. |
+| `basarisiz` | `retry` ile biten görev denemesinde bu kaynak kullanıldı. |
+| `basarili` | Görev bu kaynakla doğrulandı ya da tamamlandı. |
+
+- **Olay kimliği:** Olay, kaynağın içerik sürümüdür. Dosyanın SHA-256'sı kullanılır; dosya yoksa kaynak kaydının kendi özeti kullanılır. Aynı veriyle tekrarlanan koşu aynı gözlemi yeniden saymaz.
+- **Eksik ailesi:** Görevin kendisi, bağlı olduğu envanter eksiği ve o eksiğe bağlı diğer görevler.
+- **Plan:** `al` görevi bir planla verir; `python -m app.arastirma_kuyrugu plan` da aynı planı gösterir. Bir kaynak aynı eksik ailesinde en az 2 ayrı olayda sonuç vermemiş ve hiç başarılı olmamışsa `kacinilacak` olur ve önerilen kaynaklardan düşer. Kaynak sonradan bir görevde doğrulanırsa kaçınma kalkar.
+- **Motoru olmayan konular:** "Uzman motor yok" eksikleri kaynak sayılmaz. Planda `motor_yok` olarak işaretlenir; bu eksikler yeni yöntem ister.
+
+### Gerçek veriyle çalıştırma
+
+Girdi: pilotlardan 20 koşu (7 soru, yürütücünün 4 ayrı sürümü).
+
+| Ölçüm | İlk sayım | Olay = kaynak sürümü |
+|---|---|---|
+| Kaydedilen `veri_yok` gözlemi | 1019 | 304 |
+| 2 ve daha fazla ayrı olayda tekrarlayan kaynak | 10 (12–20 "olay") | 0 |
+
+İlk sayımda her koşu ayrı olay sayılıyordu, bu yüzden aynı veriyle tekrarlanan koşular "başarısızlık" gibi görünüyordu. Sayım kaynak sürümüne bağlanınca tekrar kalmadı. Yani gerçek veride henüz kaçınılacak kaynak yok. Kaçınma ancak veri değiştikten sonra ya da görev denemeleri başarısız olduğunda devreye girecek.
+
+## Bilgi sürümleme (V7 §9)
+
+`knowledge.surumler()`, V7 §9 alanlarını mevcut `knowledge_entries` tablosundan türetir. Şema ve ortak hazine değişmez.
+
+- **Kimlik:** `knowledge_id` = tür:anahtar. `version_id` ve `content_hash` içerik özetidir.
+- **Zincir:** `previous_version_id` önceki sürümün özetidir. `valid_from` / `valid_until` sürümün yazıldığı ve yerine geçildiği gündür.
+- **Durum:** gecerli, yerine_gecildi ya da geri_cekildi.
+- **`next_review_at`:** Yalnız güncel sürümde, türe göre gözden geçirme aralığıyla hesaplanır. Aralıklar `GOZDEN_GECIRME_GUN`'da: fiyat 30 gün, maliyet 365 gün, araştırma 730 gün. Bunlar editöryal varsayılandır, ölçüm değildir.
+- **`gozden_gecirilecekler(db, gün)`:** Gözden geçirme günü gelmiş kayıtları listeler.
+- **`confidence_score`:** Yalnız kayıt kendisi taşıyorsa doldurulur; uydurulmaz.
+- **Sürüm kuralı:** Aynı içerik yeni sürüm açmaz, değişen içerik açar (test).
+
 ## Eksikler
 
 - Kuyruğu sürekli besleyen ve görevi gerçekten yürüten zamanlayıcı yok. Bu iş Aşama 8 ve 10'a kalıyor ve dondurma bitene kadar iş akışı eklenmiyor.
 - Görev kapanışı henüz `knowledge.gap_closure` ile otomatik bağlı değil. Doğrulama kanıtı elle veriliyor.
+- Yürütücünün kendisi henüz deneyimi okumuyor. Plan kuyruktan alınan görevde kullanılıyor; yürütücü raporuna "bu eksik daha önce şu kaynaklarda arandı" bilgisinin eklenmesi sonraki adım.
+- `veri_yok` gözlemi motor düzeyindedir: motorun baktığı her kaynak, motorun eksiği için "yok" sayılır. Kaynak içinde hangi tabloya bakıldığı ayrıştırılmıyor.
+- `next_review_at` aralıkları tür bazında varsayılandır. Kaynak bazında güncelleme sıklığı (örneğin TÜİK takvimi) henüz kullanılmıyor.
 - `ENVANTER_BAGI` eşleşmesi yürütücünün neden metinlerine dayanıyor. Metin değişirse bağ düşer; `test_envanter_bagi_eslemesi` bunu yakalar.

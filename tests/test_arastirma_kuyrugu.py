@@ -154,3 +154,81 @@ def test_cli_gercek_envanter(db, capsys):
     assert aq.main(["uret", "--db", db]) == 0
     s2 = json.loads(capsys.readouterr().out.split("\n", 1)[0].removeprefix("KUYRUK "))
     assert s2["yeni"] == 0 and s2["ayni"] == s["yeni"]
+
+
+# --- Aşama 3: deneyim belleği -------------------------------------------------------------------------------------
+
+def _kosu(kid, eksikler, kaynaklar, sid="s1", gunluk=None):
+    return {"gorev_id": kid, "baslangic": "2026-12-13T01:00:00Z", "sure_ms": 10, "soru": {"id": sid},
+            "motor_gunlugu": gunluk or {"ekonomi": {"durum": "tamam", "hata": None}},
+            "sonuc": {"eksikler": {"eksikler": eksikler}, "motorlar": {"ekonomi": {"kaynaklar": kaynaklar}}}}
+
+
+KAY_V1 = [{"ad": "AgroEngine girdi fiyatları", "sha256": "a" * 64}]
+KAY_V2 = [{"ad": "AgroEngine girdi fiyatları", "sha256": "b" * 64}]
+
+
+def test_kosu_kalici_deneyim_olur_ve_ayni_veri_yeniden_sayilmaz(db):
+    k1 = _kosu("k1", [EKS_TOHUM], KAY_V1)
+    assert aq.kosu_kaydet(db, k1, T0) == {"yeni_kosu": True, "veri_yok": 1, "hata": 0}
+    assert aq.kosu_kaydet(db, k1, T0)["yeni_kosu"] is False  # aynı koşu ikinci kez yazılmaz
+    # farklı koşu, aynı veri sürümü: aynı gözlem, yeni kanıt değil
+    assert aq.kosu_kaydet(db, _kosu("k2", [EKS_TOHUM], KAY_V1), T0)["veri_yok"] == 0
+    assert aq.kosu_kaydet(db, _kosu("k3", [EKS_TOHUM], KAY_V2), T0)["veri_yok"] == 1  # veri değişti
+    hata = aq.kosu_kaydet(db, _kosu("k4", [], [], gunluk={"pazar": {"durum": "hata", "hata": "dosya yok"}}), T0)
+    assert hata["hata"] == 1
+    with aq.baglan(db) as c:
+        assert c.execute("SELECT count(*) FROM kosular").fetchone()[0] == 4
+    with pytest.raises(ValueError):
+        aq.kosu_kaydet(db, {"soru": {}}, T0)
+
+
+def test_basarisiz_kaynak_planda_kacinilir_basari_kaldirir(db):
+    aq.uret(db, aq.envanter_gorevleri([_env()]) + aq.yurutucu_gorevleri(_kayit("s1", [EKS_TOHUM])), T0)
+    arg = aq.yurutucu_gorevleri(_kayit("s1", [EKS_TOHUM]))[0]["gorev_id"]
+    aq.kosu_kaydet(db, _kosu("k1", [EKS_TOHUM], KAY_V1), T0)
+    p = aq.plan(db, "eks-eko-02")
+    assert arg in p["aile"] and p["kacinilacak"] == []  # tek gözlem tesadüf sayılır
+    assert p["deneyim"]["AgroEngine girdi fiyatları"]["basarisiz"] == 1
+    # envanter görevi aynı kaynakla denendi ve başarısız oldu → ikinci ayrı olay
+    g = aq.al(db, "isci", T0)
+    assert g["gorev_id"] == "eks-eko-02" and g["plan"]["kacinilacak"] == []
+    aq.ilerlet(db, "eks-eko-02", "isci", "retry", denenen_kaynaklar=["AgroEngine girdi fiyatları", "TAGEM SPB"], simdi=T0)
+    p = aq.plan(db, "eks-eko-02")
+    assert p["kacinilacak"] == ["AgroEngine girdi fiyatları"]
+    assert p["onerilen"] == ["TAGEM SPB"]  # önerilenlerden kaçınılan düşer; TAGEM SPB yalnız bir kez başarısız
+    # aynı ailedeki araştırma görevi de bu dersi görür
+    assert aq.plan(db, arg)["kacinilacak"] == ["AgroEngine girdi fiyatları"]
+    # durum özeti tekrar eden başarısızlığı gösterir
+    ozet = aq.durum(db)["deneyim"]
+    assert ozet["kosu"] == 1 and ozet["tekrar_eden_basarisizlik"][0]["kaynak"] == "AgroEngine girdi fiyatları"
+    # kaynak sonunda doğrulanırsa kaçınma kalkar
+    t = T0 + timedelta(hours=2)
+    aq.al(db, "isci", t)
+    aq.ilerlet(db, "eks-eko-02", "isci", "verifying", simdi=t)
+    aq.ilerlet(db, "eks-eko-02", "isci", "validated", denenen_kaynaklar=["AgroEngine girdi fiyatları"],
+               dogrulama={"kaynak": "yeni tablo"}, simdi=t)
+    assert aq.plan(db, "eks-eko-02")["kacinilacak"] == []
+    with pytest.raises(ValueError, match="görev yok"):
+        aq.plan(db, "yok")
+
+
+def test_motoru_olmayan_eksik_kaynak_sayilmaz(db):
+    e = {"konu": "veteriner maliyeti", "urun": "dairy", "il": None, "neden": "bu konu için uzman motor ya da veri yok"}
+    aq.uret(db, aq.yurutucu_gorevleri(_kayit("s1", [e])), T0)
+    for kid in ("k1", "k2", "k3"):
+        aq.kosu_kaydet(db, _kosu(kid, [e], []), T0)
+    gid = aq.yurutucu_gorevleri(_kayit("s1", [e]))[0]["gorev_id"]
+    p = aq.plan(db, gid)
+    assert p["motor_yok"] and p["kacinilacak"] == [] and p["deneyim"][aq.MOTOR_YOK]["basarisiz"] == 3
+
+
+def test_cli_plan_ve_kosu(db, tmp_path, capsys):
+    f = tmp_path / "kayit.json"
+    f.write_text(json.dumps(_kosu("k1", [EKS_TOHUM], KAY_V1)), encoding="utf-8")
+    assert aq.main(["uret", "--db", db, "--envanter-yok", "--kayit", str(f)]) == 0
+    satirlar = capsys.readouterr().out.split("\n")
+    assert json.loads(satirlar[1].removeprefix("DENEYIM ")) == {"yeni_kosu": 1, "veri_yok": 1, "hata": 0}
+    gid = aq.yurutucu_gorevleri(_kayit("s1", [EKS_TOHUM]))[0]["gorev_id"]
+    assert aq.main(["plan", "--db", db, "--gorev", gid]) == 0
+    assert json.loads(capsys.readouterr().out)["deneyim"]["AgroEngine girdi fiyatları"]["basarisiz"] == 1
