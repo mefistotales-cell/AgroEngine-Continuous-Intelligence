@@ -262,3 +262,46 @@ def test_world_candidates_stored_separately_without_duplicates(tmp_path):
     bundle["runs"][0]["turkey_search"]["world"][0]["lang"] = "xx"
     with pytest.raises(ValueError):
         ss.validate(bundle)
+
+
+def _intake(run, cands, sources):
+    (run / "pilot-output" / "source-intake.json").write_text(json.dumps(
+        {"date": "2026-12-13", "sources": sources, "candidates": cands}, ensure_ascii=False))
+
+
+def test_server_news_and_source_status_reach_archive_without_duplicates(tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    from app import research_memory
+    state = make_state(tmp_path)
+    run = sorted((state / "runs").iterdir())[-1]
+    eski = {"url": "https://www.aa.com.tr/haber/1", "publisher": "Anadolu", "title": "Aynı haber", "published": "2026-12-13",
+            "region": "Türkiye", "topic": "market", "language": "tr"}
+    yeni = {**eski, "url": "https://www.tarimorman.gov.tr/Haber/9?utm_source=x", "publisher": "Tarım ve Orman Bakanlığı",
+            "title": "Bakanlık duyurusu", "site_review": {"x": 1}}
+    _intake(run, [eski, yeni, {**yeni, "url": "https://www.tarimorman.gov.tr/Haber/9"}],
+            [{"name": "Tarım ve Orman Bakanlığı", "status": "ok", "items": [yeni]},
+             {"name": "TÜİK", "status": "failed", "error": "timed out", "items": []}])
+    archive = tmp_path / "research.duckdb"
+    research_memory.store(archive, [{**eski, "title": "GitHub sürümü"}], "2026-12-13")  # GitHub zaten okumuş
+    bundle = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    assert "site_review" not in json.dumps(bundle["source_intake"]) and len(bundle["source_intake"]["sources"]) == 2
+    first = ss.ingest(bundle, archive)
+    assert first["server_news"]["new_articles"] == 1
+    assert first["server_news"]["new_by_publisher"] == {"Tarım ve Orman Bakanlığı": 1}
+    assert first["server_news"]["sources"] == {"total": 2, "ok": 1, "failed": ["TÜİK"]}
+    again = ss.ingest(bundle, archive)
+    assert again["server_news"]["new_articles"] == 0
+    with duckdb.connect(str(archive), read_only=True) as db:
+        assert db.execute("SELECT count(*) FROM intake_versions").fetchone()[0] == 2  # GitHub kaydı + bakanlık haberi
+        assert db.execute("SELECT count(*) FROM intake_versions WHERE payload->>'title'='GitHub sürümü'").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM server_source_status").fetchone()[0] == 2
+
+
+def test_validate_rejects_bad_server_news(tmp_path):
+    base = {"schema": 1, "runs": [], "source_intake": {"ts": "20261213T010000Z", "date": "2026-12-13", "sources": [],
+                                                         "candidates": [{"url": "javascript:x", "publisher": "p", "title": "t"}]}}
+    with pytest.raises(ValueError):
+        ss.validate(base)
+    base["source_intake"]["candidates"] = [{"url": "https://a.tr/1", "publisher": "p", "title": "t"}] * (ss.MAX_NEWS + 1)
+    with pytest.raises(ValueError):
+        ss.validate(base)

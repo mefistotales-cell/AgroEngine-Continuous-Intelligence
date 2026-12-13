@@ -23,6 +23,12 @@ Tablolar:
                      sayısı ve en sık 3 neden (SearXNG `unresponsive_engines`). Motor başına bağımsız başarı ölçümü.
   world_candidates   çok dilli dünya araması: (eksik, adres) başına tek satır; dil, sorgu, alan adı ülke uzantısı,
                      ilk/son görülme. Türkiye karşılığı ve bağımsız kanıt değildir; editör inceler.
+  server_source_status (çalışma, kaynak) başına tek satır: sunucudaki okuma durumu, hata, öğe sayısı. GitHub'ın
+                     okuyamadığı kaynakların (Türkiye kamu siteleri yabancı IP'ye kapalı) sunucuda okunup okunmadığı.
+
+Sunucu haberleri (13 Aralık 2026): son çalışmanın `source-intake.json` adaylarından hazinede henüz OLMAYAN makaleler
+(kanonik adres) `research_memory.store` ile `intake_versions`'a eklenir. Var olan makaleye dokunulmaz: GitHub ile sunucu
+aynı haberi okursa ikinci sürüm ya da mükerrer kayıt oluşmaz. Önceden sunucunun okuduğu haberler hazineye hiç gelmiyordu.
 """
 import argparse
 import json
@@ -54,6 +60,10 @@ WORLD_DDL = ("CREATE TABLE IF NOT EXISTS world_candidates (gap_id VARCHAR, url V
              "title VARCHAR, query VARCHAR, country_tld VARCHAR, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (gap_id, url))")
 WORLD_LANGS = {"en", "es", "pt", "fr", "de", "it"}
 MAX_ATTACH = 3
+SRC_DDL = ("CREATE TABLE IF NOT EXISTS server_source_status (ts VARCHAR, name VARCHAR, status VARCHAR, error VARCHAR, "
+           "items INTEGER, PRIMARY KEY (ts, name))")
+MAX_NEWS = 3000  # paket sınırı (≈ 3 MB); bir çalışmada ~1.100 aday
+NEWS_KEYS = ("url", "publisher", "title", "published", "region", "topic", "language")
 
 
 # ---------------------------------------------------------------- sunucu tarafı: paket
@@ -101,6 +111,26 @@ def run_record(run_dir, heartbeat):
     return {"ts": heartbeat["ts"], "status": heartbeat.get("status"),
             "failed": [f for f in str(heartbeat.get("failed") or "").split() if f],
             "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey, "github_watch": github}
+
+
+def latest_intake(state, beats):
+    """Son çalışmanın kaynak okuması: kaynak başına durum ve haber adayları (site_review gibi türetilmiş alanlar yok)."""
+    for b in reversed(beats):
+        if not TS.match(str(b.get("ts", ""))):
+            continue
+        f = Path(b.get("run") or Path(state) / "runs" / b["ts"]) / "pilot-output" / "source-intake.json"
+        try:
+            data = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        sources = [{"name": str(r.get("name", ""))[:120], "status": str(r.get("status", ""))[:60],
+                    "error": str(r.get("error") or "")[:160],
+                    "items": len(r["items"]) if isinstance(r.get("items"), list) else r.get("item_count")}
+                   for r in data.get("sources", []) if isinstance(r, dict)]
+        cands = [{k: v for k, v in c.items() if k != "site_review"} for c in data.get("candidates", [])
+                 if isinstance(c, dict)][:MAX_NEWS]
+        return {"ts": b["ts"], "date": data.get("date"), "sources": sources, "candidates": cands}
+    return None
 
 
 def _public_error(text, limit=200):
@@ -153,6 +183,9 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
               "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
+    news = latest_intake(state, beats)
+    if news:
+        bundle["source_intake"] = news
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -222,6 +255,19 @@ def validate(bundle):
                 raise ValueError("Geçersiz arama motoru adı")
             if any(not isinstance(s.get(k), int) or s.get(k) < 0 for k in ("sorgu", "sorgu_yaniti", "sonuc", "cevapsiz")):
                 raise ValueError("Geçersiz arama motoru sayısı")
+    si = bundle.get("source_intake")
+    if si is not None:
+        if not isinstance(si, dict) or not TS.match(str(si.get("ts", ""))) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(si.get("date", ""))):
+            raise ValueError("Geçersiz sunucu kaynak okuması")
+        if len(si.get("candidates") or []) > MAX_NEWS:
+            raise ValueError("Sunucu haber adayı sınırı aşıldı")
+        for r in si.get("sources") or []:
+            if not isinstance(r, dict) or not str(r.get("name", "")).strip():
+                raise ValueError("Geçersiz sunucu kaynak durumu")
+        for c in si.get("candidates") or []:
+            if not isinstance(c, dict) or not str(c.get("url", "")).startswith(("https://", "http://")) \
+                    or not all(isinstance(c.get(k), str) for k in ("publisher", "title")):
+                raise ValueError("Geçersiz sunucu haber adayı")
     for o in ((bundle.get("tuik") or {}).get("observations") or []):
         if not str(o.get("source", "")).startswith("https://nsiws.tuik.gov.tr/") or not o.get("flow") or not o.get("period"):
             raise ValueError("Geçersiz TÜİK gözlemi")
@@ -281,6 +327,7 @@ def ingest(bundle, archive, status_path=None):
         totals = {"server_runs": db.execute("SELECT count(*) FROM server_runs").fetchone()[0],
                   "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0],
                   "world_candidates": db.execute("SELECT count(*) FROM world_candidates").fetchone()[0]}
+    news = ingest_intake(bundle.get("source_intake"), archive)
     # TÜİK SDMX ayrı dosyada (archive/tuik.duckdb); eski tablolar hazineden taşınır ve hazine küçülür.
     from app import tuik_sdmx
     tuik = tuik_sdmx.merge_file(archive, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
@@ -296,9 +343,44 @@ def ingest(bundle, archive, status_path=None):
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     if status_path:
         Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
-    summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik, "latest": status["latest_run"]}
+    status["server_sources"] = news.get("sources")
+    summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik,
+               "server_news": news, "latest": status["latest_run"]}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
     return summary
+
+
+def ingest_intake(si, archive):
+    """Sunucu kaynak durumu (her çalışma bir kez) ve hazinede olmayan haberler. Var olan makaleye dokunulmaz."""
+    if not si:
+        return {"new_articles": 0, "sources": None}
+    import duckdb
+    from app import research_memory
+    from app.site_memory import canonical
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute(SRC_DDL)
+        db.execute("CREATE TABLE IF NOT EXISTS intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, "
+                   "first_seen DATE, PRIMARY KEY(identity,digest))")
+        db.executemany("INSERT OR IGNORE INTO server_source_status VALUES (?,?,?,?,?)",
+                       [[si["ts"], r["name"], r.get("status"), r.get("error") or None,
+                         r["items"] if isinstance(r.get("items"), int) else None] for r in si.get("sources") or []])
+        known = {r[0] for r in db.execute("SELECT DISTINCT identity FROM intake_versions").fetchall()}
+    new, seen = [], set()
+    for c in si.get("candidates") or []:
+        try:
+            ident = canonical(c["url"])
+        except (ValueError, TypeError):
+            continue
+        if ident not in known and ident not in seen:
+            seen.add(ident)
+            new.append(c)
+    if new:
+        research_memory.store(archive, new, si["date"])
+    srcs = si.get("sources") or []
+    return {"ts": si["ts"], "new_articles": len(new), "new_by_publisher": dict(sorted(
+                {p: sum(1 for c in new if c["publisher"] == p) for p in {c["publisher"] for c in new}}.items())),
+            "sources": {"total": len(srcs), "ok": sum(1 for r in srcs if r.get("status") == "ok"),
+                        "failed": sorted(r["name"] for r in srcs if r.get("status") != "ok")}}
 
 
 def attach(output, archive):
