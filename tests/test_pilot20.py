@@ -48,3 +48,27 @@ def test_karttaki_durum_maliyet_sorusunda_ekonomik_deger_ister():
     # maliyet sorusu olmayan pilotta (12 toprak) ekonomi motoru çalışsa da ekonomik değer şart değil
     _, durum, _ = p.kart(12, "Toprak", soru, k, olcum, 0, okunan=1)
     assert durum == "tamamlandı"
+
+
+def test_acik_kesif_sadelestirir_ozet_metnini_atar_turkiye_ve_olculmus_once():
+    k = _yukle("pilot20_kesif")
+    uzun = "x" * 500
+    sonuc = {"ozet": {"deneme": 4, "erisilemedi": 1, "ilgili_yayin": 2, "turkiye_adresli": 1},
+             "adaylar": [
+                 {"baslik": "Yabancı", "ozet": "ÖZET METNİ", "doi": "10.1/a", "ulkeler": ["US"],
+                  "cozumler": [{"cumle": uzun, "tur": "ölçülmüş etki"}],
+                  "puan": {"turkiye": False, "olculmus": 3, "cozum_cumlesi": 3, "sorun_terimi": 2}},
+                 {"baslik": "Türkiye", "ozet": "ÖZET", "doi": "10.1/b", "ulkeler": ["TR"],
+                  "cozumler": [{"cumle": "Verim %12 arttı.", "tur": "ölçülmüş etki"}],
+                  "puan": {"turkiye": True, "olculmus": 1, "cozum_cumlesi": 1, "sorun_terimi": 1}},
+                 {"baslik": "Cümlesiz", "cozumler": [], "puan": {}}],
+             "editor_bakabilir": {"DergiPark": {"tr": "https://dergipark.org.tr/tr/search?q=x", "en": "e"}}}
+    g = {"gorev_id": "arg-1", "konu": "ekonomi", "urun": "wheat", "kapsam": "Konya", "eksik": "Gübre miktarı",
+         "oncelik": "P1", "puan": 80, "talep_edenler": "[]"}
+    s = k.sadelestir(g, sonuc, 12.5)
+    assert [a["baslik"] for a in s["adaylar"]] == ["Türkiye", "Yabancı"]
+    assert "ozet" not in s["adaylar"][0] and len(s["adaylar"][1]["alintilar"][0]["cumle"]) == 300
+    assert s["publish_enabled"] is False and "talep_edenler" not in s["gorev"]
+    b = k.bolum(s)
+    assert b.startswith(k.ISARET) and "https://doi.org/10.1/b" in b and "dergipark.org.tr/tr/search?q=x" in b
+    assert "ÖZET" not in b and "doğrulanacak bilgi adayı" in b.lower()
