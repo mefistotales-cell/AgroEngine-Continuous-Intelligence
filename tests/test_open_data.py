@@ -251,3 +251,32 @@ def test_borsalar_hic_okunamazsa_damga_yazilmaz(tmp_path):
     son = tmp_path / "s.json"
     od.borsa(tmp_path / "a.duckdb", None, son, now=datetime(2026, 12, 13, tzinfo=timezone.utc), opener=opener)
     assert not son.exists()                                                        # sonraki döngü yeniden dener
+
+
+MGM_XML = ("﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><SOA><Kemo><Tarih>13.12.2026</Tarih><YayinNo>1039</YayinNo>"
+           "<PeryotBaslama>13.12.2026-06:00</PeryotBaslama><PeryotBitis>14.12.2026-06:00</PeryotBitis>"
+           "<GenelDurum>Ülkemiz genelinin çok bulutlu  geçeceği tahmin ediliyor.</GenelDurum><Uyari1></Uyari1>"
+           "<Uyari4>KUVVETLİ YAĞIŞ UYARISI: Sakarya ve Antalya çevrelerinde yerel kuvvetli yağış bekleniyor.</Uyari4>"
+           "<Uyari8>Hava Durumu: Parçalı ve çok bulutlu.</Uyari8></Kemo><sehirler><ili>ADANA</ili></sehirler></SOA>").encode()
+
+
+def test_parse_mgm_soa_metin_yazildigi_gibi():
+    rows = od.parse_mgm_soa(MGM_XML, "2026-12-13")
+    assert [(r["series"], r["subject"], r["measure"]) for r in rows] == [
+        ("soa|GenelDurum", "GenelDurum", "MGM alanı GenelDurum"),
+        ("soa|Uyari4", "KUVVETLİ YAĞIŞ UYARISI", "MGM alanı Uyari4"),
+        ("soa|Uyari8", "Hava Durumu", "MGM alanı Uyari8")]                     # boş Uyari1 kayıt değildir
+    assert rows[0]["value"] == "Ülkemiz genelinin çok bulutlu geçeceği tahmin ediliyor."
+    assert {r["period"] for r in rows} == {"2026-12-13T06:00+03:00/2026-12-14T06:00+03:00"}
+    assert all(r["region"] == "Türkiye" and "yayın 1039" in r["citation"] for r in rows)
+    assert od.parse_mgm_soa(MGM_XML.replace(b"13.12.2026-06:00", b"bilinmiyor"), "2026-12-13") == []  # dönem yoksa kayıt yok
+
+
+def test_uyari_degismeyen_bulten_yeniden_yazilmaz(tmp_path):
+    pytest.importorskip("duckdb")
+    robots_gate.clear()
+    a = tmp_path / "a.duckdb"
+    ilk = od.uyari(a, tmp_path / "o", opener=server(MGM_XML, etag='"m1"'))
+    assert ilk["durum"] == "ok" and ilk["dosya"] == "yeni" and ilk["new"] == 3
+    again = od.uyari(a, tmp_path / "o", opener=server(MGM_XML, etag='"m1"'))
+    assert again["dosya"] == "değişmedi" and again["kayit"] == 0 and again["total"] == 3
