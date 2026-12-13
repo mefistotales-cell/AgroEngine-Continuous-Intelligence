@@ -1,3 +1,4 @@
+import json
 import importlib.util
 from pathlib import Path
 
@@ -80,3 +81,14 @@ def test_ziraat_odalari_listesi_sayfadan_ayristirilir():
     assert zol.ayristir(sayfa) == [("Adana", "Aladağ"), ("Adana", "Ceyhan")]
     yeni = zol.liste([("Adana", "Aladağ")], None, {"odalar": [{"il": "Adana", "ilce": "Aladağ", "kayit": ["x"], "kanal": []}]})
     assert yeni["odalar"][0] == {"ad": "Adana Aladağ Ziraat Odası", "il": "Adana", "ilce": "Aladağ", "kayit": ["x"], "kanal": []}
+
+
+def test_kalkinma_ajanslari_liste_okuyucuda_ve_hedefe_esli():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    hedef = {k["ad"]: k for k in json.loads((KOK / "config/turkiye_250.json").read_text(encoding="utf-8"))["kaynaklar"]}
+    for ad in ("İpekyolu Kalkınma Ajansı", "Batı Akdeniz Kalkınma Ajansı", "Doğu Akdeniz Kalkınma Ajansı", "Ahiler Kalkınma Ajansı"):
+        s = kayit[ad]
+        assert s["liste_url"] and s["liste_deseni"].startswith("^/") and s["filter"] == "agri_only"
+        assert hedef[ad]["kayit"] == [ad]
+    adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
+    assert not {a["name"] for a in adaylar} & set(kayit)  # kayıttaki ad keşifte atlanır: adaylarda tutulmaz

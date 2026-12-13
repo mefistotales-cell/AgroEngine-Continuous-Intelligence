@@ -149,3 +149,9 @@ def test_sayisal_kimlik_tek_grup_ve_dis_alanlar_kaydedilir():
     assert r["sayfalar"][0]["dis_alanlar"] == {"www.tarimorman.gov.tr": ["/TAGEM/Haber/1/x"], "http://eski.ornek.gov.tr": ["/a"]}
     tarih = {o["adres"].rsplit("/", 1)[-1]: o["tarih"] for o in r["ornekler"]}
     assert tarih == {"rapor": "2026-12-10", "satis": None}  # görünür tek tarih alınır; iki farklı tarih tahmin edilmez
+
+
+def test_baslik_ve_numara_yolu_tek_grup():
+    g = kk.gruplar('<a href="/haber/kilis-zeytinyagi/793">1</a><a href="/haber/besni-uzumu/791">2</a>'
+                   '<a href="/Haberler/2026/x">3</a>', "https://www.ika.org.tr/", {"www.ika.org.tr"})
+    assert set(g) == {"/haber/", "/Haberler/2026/"} and len(g["/haber/"]) == 2

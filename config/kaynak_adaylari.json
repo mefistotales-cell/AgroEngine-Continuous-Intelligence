@@ -1,5 +1,5 @@
 {
- "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok; editör kararıyla (13 Aralık 2026) hedefte Mardin'in Kızıltepe ve Nusaybin borsalarıyla değiştirildi (adresler TOBB listesinden).",
+ "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez. İl tarım ve orman müdürlükleri (25): Bakanlığın <il>.tarimorman.gov.tr alt alanları; bulut ağından bağlantı sıfırlanıyor (13 Aralık 2026). Her alt alanın robots.txt'si ayrıca denetlenir; Bakanlık ana alanı gibi yasaksa zorlanmaz, raporlanır. Borsa alan adları TOBB'un il bazında oda/borsa aramasındaki resmî web adresinden düzeltildi (13 Aralık 2026; önceki tahminler DNS hatası veriyordu). TOBB listesinde Mardin ve Amasya adına ticaret borsası yok; editör kararıyla (13 Aralık 2026) hedefte Mardin'in Kızıltepe ve Nusaybin borsalarıyla değiştirildi (adresler TOBB listesinden). Kayda giren adaylar listeden çıkarılır (keşif kayıttaki adları zaten atlar): 11 üniversite openalex_kurum ile kayıtta. Orta Anadolu, Trakya ve Kuzeydoğu Anadolu kalkınma ajansları buluttan açılmıyor ya da yalnız betik kabuğu döndürüyor (13 Aralık 2026).",
  "adaylar": [
   {
    "name": "Orta Karadeniz Kalkınma Ajansı",
@@ -110,61 +110,6 @@
    "name": "Tekirdağ Ticaret Borsası",
    "kategori": "borsa",
    "homepage": "https://www.tdag-ticbor.org.tr/"
-  },
-  {
-   "name": "Akdeniz Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.akdeniz.edu.tr/"
-  },
-  {
-   "name": "Aksaray Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.aksaray.edu.tr/"
-  },
-  {
-   "name": "Bingöl Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.bingol.edu.tr/"
-  },
-  {
-   "name": "Bolu Abant İzzet Baysal Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.ibu.edu.tr/"
-  },
-  {
-   "name": "Dicle Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.dicle.edu.tr/"
-  },
-  {
-   "name": "Isparta Uygulamalı Bilimler Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.isparta.edu.tr/"
-  },
-  {
-   "name": "Kırşehir Ahi Evran Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.ahievran.edu.tr/"
-  },
-  {
-   "name": "Recep Tayyip Erdoğan Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.erdogan.edu.tr/"
-  },
-  {
-   "name": "Selçuk Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.selcuk.edu.tr/"
-  },
-  {
-   "name": "Siirt Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.siirt.edu.tr/"
-  },
-  {
-   "name": "Van Yüzüncü Yıl Üniversitesi",
-   "kategori": "universite",
-   "homepage": "https://www.yyu.edu.tr/"
   },
   {
    "name": "Adana İl Tarım ve Orman Müdürlüğü",
@@ -390,6 +335,21 @@
     "https://kahramanmaras.tarimorman.gov.tr/Haber",
     "https://kahramanmaras.tarimorman.gov.tr/Duyuru"
    ]
+  },
+  {
+   "name": "Orta Anadolu Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "homepage": "https://www.oran.gov.tr/"
+  },
+  {
+   "name": "Trakya Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "homepage": "https://www.trakyaka.org.tr/"
+  },
+  {
+   "name": "Kuzeydoğu Anadolu Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "homepage": "https://www.kudaka.gov.tr/"
   }
  ]
 }
