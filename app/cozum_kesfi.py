@@ -433,6 +433,16 @@ def rapor(sonuc, en_cok=15):
     return "\n".join(sat) + "\n"
 
 
+GENEL_EKSIK = ("uzman motor ya da veri yok",)  # arastirma_yurutucu.adim_eksikler: motoru olmayan konu
+
+
+def gorev_sorunu(g):
+    """Aranacak sorun metni: eksik genel bir cümleyse ("bu konu için uzman motor ya da veri yok") asıl konu metni,
+    yoksa eksik metni. Genel cümleyle yapılan arama her görevde aynı ve anlamsız sonuç verir."""
+    eksik = g.get("eksik") or ""
+    return g["konu"] if any(x in eksik for x in GENEL_EKSIK) else eksik
+
+
 def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, saat=time.monotonic, **kw):
     """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir. `butce_sn` verilirse süre
     dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi)."""
@@ -446,7 +456,7 @@ def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, s
         g = aq.al(db, sahip, simdi)
         if not g:
             break
-        sonuc = kesfet(g["eksik"], g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], **kw)
+        sonuc = kesfet(gorev_sorunu(g), g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], **kw)
         kayit = aq.kesif_kaydet(db, g["gorev_id"], sahip, sonuc, simdi=simdi)
         d = Path(out) / g["gorev_id"]
         d.mkdir(parents=True, exist_ok=True)
