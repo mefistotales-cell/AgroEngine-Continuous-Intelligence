@@ -303,3 +303,11 @@ def test_sunucu_dongusu_eksikleri_kuyruga_alir_ve_acik_kaynakta_arastirir():
     i, j = c.index("step derin_arastirma"), c.index("step kuyruk_kesfi")
     assert i < j and "app.arastirma_kuyrugu uret" in c[i:j] and "--butce-sn" in c[j:c.index("\n", j)]
     assert '--kuyruk "$STATE/arastirma-kuyrugu.sqlite3"' in c[j:c.index("\n", j)]
+
+
+def test_motoru_olmayan_konuda_genel_cumle_yerine_konu_aranir():
+    g = {"konu": "robotların Türkiye fiyatı ve servis ağı", "eksik": "bu konu için uzman motor ya da veri yok"}
+    assert ck.gorev_sorunu(g) == "robotların Türkiye fiyatı ve servis ağı"
+    assert ck.gorev_sorunu({"konu": "don", "eksik": "x eksik"}) == "x eksik"
+    qs = ck.sorgular(g["konu"], None, ck.terimler(), serbest=ck.gorev_sorunu(g))
+    assert qs == [("tr", "robotların Türkiye fiyatı ve servis ağı")]
