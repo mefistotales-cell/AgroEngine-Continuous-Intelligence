@@ -94,6 +94,9 @@ step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-so
 # Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
 step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
+# MGM günlük tahmin ve uyarı bülteni (salt okur, her döngü; ETag değişmediyse ayrıştırılmaz): uyarı metinleri
+# open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.
+step uyari "$PY" -m app.open_data uyari --archive "$OUT/research.duckdb" --out "$OUT/open-data"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

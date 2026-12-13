@@ -16,6 +16,11 @@
   satış tutarı ÷ miktar hesabıyla doğrulanır (`fiyat_okumasi`); hiçbir okuma tutmazsa değer yazıldığı gibi kalır.
 - Polatlı Ticaret Borsası (bulten.polatliborsa.org.tr; robots.txt yok = serbest): günlük bülten JSON ucu
   (BultenGunluk.ashx?tarih=GG.AA.YYYY, son 5 gün). Grup toplamı satırları (fiyat 0) fiyat kaydı değildir.
+- Meteoroloji Genel Müdürlüğü (mgm.gov.tr; robots her şeye izin verir, yalnız /index.aspx/ yasak): ulusal günlük
+  tahmin ve uyarı bülteni FTPDATA/analiz/sonSOA.xml (24 saatlik dönem, yayın numaralı). Genel durum, sıcaklık, rüzgâr,
+  deniz ve Uyari1..8 alanları MGM'nin yazdığı metin olarak kaydedilir (yorum, il/parsel eşlemesi yok); dönem saatleri
+  yerel saattir (TSİ). Dosya ETag'i değişmediyse yeniden ayrıştırılmaz. MeteoAlarm'ın Türkiye akışı Aralık 2026'da
+  yayında değil (tüm "legacy" akışlar HTTP 500); kaynak MGM'nin kendisidir. V7 Aşama 5 (hava uyarıları).
 
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
 ETag/Last-Modified/SHA-256). Değişmeyen dosya yeniden ayrıştırılmaz. Kayıtlar `open_data_records` tablosuna
@@ -27,6 +32,7 @@ Kullanım (open-data.yml):
   python -m app.open_data collect psd|eurostat|fao --archive A --out DIR
   python -m app.open_data report --archive A --out DIR [--apply]
   python -m app.open_data borsa --archive A --out DIR [--son DURUM/borsa-son.json]   (sunucu döngüsü, günde bir)
+  python -m app.open_data uyari --archive A --out DIR   (sunucu döngüsü, her döngü; değişmeyen bülten atlanır)
 """
 import argparse
 import csv
@@ -56,8 +62,10 @@ GTB_URL = "https://www.gtb.org.tr/gunluk-bulten"
 PTB_URL = "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx"
 BORSA_GUN = 5
 HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatliborsa.org.tr"]})
+MGM_SOA = "https://www.mgm.gov.tr/FTPDATA/analiz/sonSOA.xml"
+HOSTS["mgm"] = ["www.mgm.gov.tr"]
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası",
-                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası"}
+                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü"}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -320,6 +328,52 @@ def parse_ptb(veri, period, url, accessed):
     return out
 
 
+MGM_ALANLAR = ("GenelDurum", "HavaSicakligi", "RuzgarDurum", "DenizDurum", *(f"Uyari{i}" for i in range(1, 9)))
+_MGM_ZAMAN = re.compile(r"^(\d{2})\.(\d{2})\.(20\d\d)-(\d{2}):(\d{2})$")
+
+
+def _mgm_zaman(v):
+    m = _MGM_ZAMAN.match((v or "").strip())
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}T{m.group(4)}:{m.group(5)}+03:00" if m else None
+
+
+def parse_mgm_soa(raw, accessed):
+    """MGM sonSOA.xml → kayıtlar. Dönem (başlama/bitiş) okunamazsa kayıt yok. Boş alanlar kayıt değildir.
+    Konu: metnin "BAŞLIK:" öneki (ör. "KUVVETLİ YAĞIŞ UYARISI"), yoksa alan adı; metin olduğu gibi saklanır.
+    Ölçü yalnız MGM'nin alan adıdır: Uyari alanı her zaman uyarı içermez (ör. Uyari8 kimi gün deniz tahminidir)."""
+    import xml.etree.ElementTree as ET
+    kemo = ET.fromstring(raw).find("Kemo")
+    if kemo is None:
+        return []
+    bas, bit = _mgm_zaman(kemo.findtext("PeryotBaslama")), _mgm_zaman(kemo.findtext("PeryotBitis"))
+    if not bas or not bit:
+        return []
+    yayin = (kemo.findtext("YayinNo") or "").strip()
+    out = []
+    for alan in MGM_ALANLAR:
+        metin = re.sub(r"\s+", " ", kemo.findtext(alan) or "").strip()
+        if not metin:
+            continue
+        bas_ek = metin.split(":", 1)[0].strip() if ":" in metin[:60] else ""
+        out.append({"source": SOURCE_NAMES["mgm"], "dataset": f"sonSOA günlük tahmin ve uyarı bülteni (yayın {yayin})",
+                    "series": f"soa|{alan}", "subject": bas_ek or alan, "region": "Türkiye", "period": f"{bas}/{bit}",
+                    "measure": f"MGM alanı {alan}", "value": metin,
+                    "unit": "metin (MGM'nin yazdığı gibi)", "source_url": MGM_SOA,
+                    "citation": f"T.C. Meteoroloji Genel Müdürlüğü, sonSOA.xml yayın {yayin}; erişim {accessed}"})
+    return out
+
+
+def uyari(archive, out=None, now=None, opener=None):
+    """MGM günlük tahmin ve uyarı bülteni (sunucu döngüsü, her döngü): değişen bülten arşive yazılır.
+    Değişmeyen dosya (ETag/SHA-256) ayrıştırılmaz; erişilemezse yalnız source_yield'a 'erişilemedi' düşer."""
+    rep = collect("mgm", archive, out, opener=opener, now=now)
+    sonuc = {"durum": rep["status"], "dosya": rep.get("file_status"), "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
+    if archive:
+        sonuc.update(persist(rep, archive))
+    print("UYARI " + json.dumps(sonuc, ensure_ascii=False))
+    return sonuc
+
+
 def html_unescape(v):
     import html
     return html.unescape(v)
@@ -377,7 +431,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED, "gtb": GTB_URL,
-           "ptb": PTB_URL}[source]
+           "ptb": PTB_URL, "mgm": MGM_SOA}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
@@ -394,7 +448,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
         rep["file"] = got["meta"]
         rep["file_status"] = got["status"]
         if got["status"] != "değişmedi" and source != "fao":
-            rep["records"] = (parse_psd if source == "psd" else parse_eurostat)(got["data"], accessed)
+            rep["records"] = {"psd": parse_psd, "eurostat": parse_eurostat, "mgm": parse_mgm_soa}[source](got["data"], accessed)
         elif source == "fao":
             rep["note"] = "FAOSTAT toplu dosya " + got["status"] + " (indirme source-intake'te)"
     except _Bitti:
@@ -517,7 +571,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mgm"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
@@ -531,8 +585,13 @@ def main(argv=None):
     b.add_argument("--archive", required=True)
     b.add_argument("--out", default="open-data")
     b.add_argument("--son", help="son okuma damgası; verilirse en çok 24 saatte bir okunur")
+    u = sub.add_parser("uyari")
+    u.add_argument("--archive", required=True)
+    u.add_argument("--out", default="open-data")
     a = ap.parse_args(argv)
-    if a.cmd == "borsa":
+    if a.cmd == "uyari":
+        uyari(a.archive, a.out)
+    elif a.cmd == "borsa":
         borsa(a.archive, a.out, a.son)
     elif a.cmd == "collect":
         collect(a.source, a.archive, a.out)
