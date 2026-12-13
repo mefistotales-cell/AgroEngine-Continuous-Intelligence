@@ -110,6 +110,13 @@ CREATE TABLE IF NOT EXISTS deneyim(
   sira INTEGER PRIMARY KEY, olay TEXT NOT NULL, gorev_id TEXT NOT NULL DEFAULT '', konu TEXT NOT NULL,
   kaynak TEXT NOT NULL, sonuc TEXT NOT NULL, neden TEXT, zaman TEXT NOT NULL, UNIQUE(olay, gorev_id, kaynak));
 CREATE INDEX IF NOT EXISTS deneyim_gorev ON deneyim(gorev_id);
+CREATE TABLE IF NOT EXISTS kesif(
+  sira INTEGER PRIMARY KEY, gorev_id TEXT NOT NULL, saglayici TEXT NOT NULL, dil TEXT NOT NULL, sorgu TEXT NOT NULL,
+  durum TEXT NOT NULL, sonuc_sayisi INTEGER NOT NULL, ilgili INTEGER NOT NULL, neden TEXT, zaman TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS kesif_adaylari(
+  gorev_id TEXT NOT NULL, anahtar TEXT NOT NULL, baslik TEXT NOT NULL, yil INTEGER, dil TEXT, url TEXT,
+  acik_erisim INTEGER, ulkeler TEXT NOT NULL, bulan TEXT NOT NULL, cozumler TEXT NOT NULL, zaman TEXT NOT NULL,
+  PRIMARY KEY(gorev_id, anahtar));
 """
 
 # Deneyim belleği (V7 CLC Aşama 3): hangi kaynak hangi eksik için denendi, sonuç ne oldu.
@@ -117,7 +124,8 @@ CREATE INDEX IF NOT EXISTS deneyim_gorev ON deneyim(gorev_id);
 #   basarisiz : görev denemesi bu kaynakla sonuç vermedi (`ilerlet(..., "retry", denenen_kaynaklar=...)`)
 #   hata      : motor çalışırken hata verdi
 #   basarili  : görev bu kaynakla doğrulandı ya da tamamlandı
-SONUCLAR = ("veri_yok", "basarisiz", "hata", "basarili")
+#   aday      : çok dilli keşif ilgili yayın buldu (kanıt değil, inceleme bekler; ne başarı ne başarısızlık sayılır)
+SONUCLAR = ("veri_yok", "basarisiz", "hata", "basarili", "aday")
 BASARISIZ_SONUC = ("veri_yok", "basarisiz")
 # Bir kaynak, aynı eksik ailesinde (görev + aynı envanter eksiğine bağlı görevler) en az bu kadar AYRI olayda
 # sonuç vermemiş ve hiç başarılı olmamışsa planda "kaçınılacak" olur. Tek olay tesadüf sayılır.
@@ -267,6 +275,45 @@ def plan(db, gorev_id):
         if not r:
             raise ValueError(f"görev yok: {gorev_id}")
         return _plan(c, r)
+
+
+KESIF_ADAY_UST = 30
+
+
+def kesif_kaydet(db, gorev_id, sahip, sonuc, simdi=None):
+    """Çok dilli keşif sonucunu (cozum_kesfi.kesfet) göreve yazar: her kaynak × dil denemesi (`kesif`), ilgili adaylar,
+    deneyim (`aday` / `veri_yok` / `hata`) ve görevin denenen kaynakları. Görev: aday çözüm cümlesi varsa
+    `processing` (inceleme bekler), yoksa `retry` (bekleme süresiyle yeniden denenir). Görev `sahip`te olmalıdır."""
+    t = _simdi(simdi)
+    ay = t[:7]
+    with baglan(db) as c:
+        r = c.execute("SELECT * FROM gorevler WHERE gorev_id=?", (gorev_id,)).fetchone()
+        if not r:
+            raise ValueError(f"görev yok: {gorev_id}")
+        if r["durum"] not in CALISIYOR or r["kilit_sahibi"] != sahip:
+            raise ValueError(f"görev {sahip} tarafından alınmış değil")
+        for d in sonuc["denemeler"]:
+            c.execute("INSERT INTO kesif(gorev_id,saglayici,dil,sorgu,durum,sonuc_sayisi,ilgili,neden,zaman) VALUES(?,?,?,?,?,?,?,?,?)",
+                      (gorev_id, d["saglayici"], d["dil"], d["sorgu"], d["durum"], d["sayi"], d.get("ilgili", 0), d["neden"], t))
+            sonuc_turu = "aday" if d.get("ilgili") else "veri_yok" if d["durum"] in ("sonuc_var", "sonuc_yok") else "hata"
+            # Olay = sorgu × ay: aynı ay içinde tekrarlanan aynı arama yeni kanıt değildir.
+            c.execute("INSERT OR IGNORE INTO deneyim(olay,gorev_id,konu,kaynak,sonuc,neden,zaman) VALUES(?,?,?,?,?,?,?)",
+                      (f"kesif:{ay}:{_kimlik(d['sorgu'])}", gorev_id, r["konu"], f"{d['saglayici']}:{d['dil']}", sonuc_turu,
+                       d["neden"] or d["durum"], t))
+        for a in sonuc["adaylar"][:KESIF_ADAY_UST]:
+            c.execute("INSERT OR REPLACE INTO kesif_adaylari VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                      (gorev_id, a["anahtar"], a["baslik"], a["yil"], a["dil"], a["url"], int(bool(a["acik_erisim"])),
+                       json.dumps(a["ulkeler"]), json.dumps(a["bulan"]), json.dumps(a["cozumler"], ensure_ascii=False), t))
+        denenen = json.loads(r["denenen_kaynaklar"])
+        denenen += [k for k in dict.fromkeys(f"{d['saglayici']}:{d['dil']}" for d in sonuc["denemeler"]) if k not in denenen]
+        c.execute("UPDATE gorevler SET denenen_kaynaklar=? WHERE gorev_id=?", (json.dumps(denenen, ensure_ascii=False), gorev_id))
+    o = sonuc["ozet"]
+    hedef = "processing" if o["cozum_cumlesi_olan"] else "retry"
+    not_ = (f"çok dilli keşif: {o['deneme']} arama, {o['ilgili_yayin']} ilgili yayın, {o['cozum_cumlesi_olan']} aday çözümlü, "
+            f"{o['erisilemedi']} erişilemedi")
+    # Deneyim yukarıda kaynak × dil olarak yazıldı; ilerlet'e kaynak verilmez (çift sayım olmasın).
+    durum_ = ilerlet(db, gorev_id, sahip, hedef, not_=not_, simdi=simdi)
+    return {"durum": durum_, "deneme": o["deneme"], "aday": min(len(sonuc["adaylar"]), KESIF_ADAY_UST)}
 
 
 def yurutucu_gorevleri(kayit):
