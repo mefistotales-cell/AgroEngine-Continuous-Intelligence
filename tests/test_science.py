@@ -224,11 +224,14 @@ def test_fulltext_access_license_classes_level_and_versioning(tmp_path):
     sayfa = fetcher(FT_PAGE)
     got = sc.fulltext_access(db, lambda u: (istek.append(u), sayfa(u))[1])
     assert len(istek) == 1 and "doi:10.1/bronze|10.1/cc|10.1/closed|10.1/missing|10.1/nd" in istek[0]
-    assert (got["checked"], got["open"], got["closed"], got["processable"], got["not_found"]) == (5, 3, 1, 2, 1)
+    assert (got["checked"], got["open"], got["closed"], got["processable"], got["not_found"]) == (5, 3, 1, 3, 1)
     ft = {e["payload"]["doi"]: e["payload"]["fulltext"] for e in got["entries"]}
     assert ft["10.1/cc"]["processable"] and ft["10.1/cc"]["pdf_url"] == "https://x.org/cc.pdf"
     assert ft["10.1/nd"]["reuse"].startswith("analiz edilebilir") and ft["10.1/nd"]["processable"]
-    assert not ft["10.1/bronze"]["processable"] and "lisans belirsiz" in ft["10.1/bronze"]["reuse"]
+    # Editör kararı (13 Ara 2026): lisansı belirtilmemiş açık erişim yalnız bilgi çıkarımı için işlenir, CC önce.
+    assert ft["10.1/bronze"]["processable"] and ft["10.1/bronze"]["usage"] == "yalniz_bilgi"
+    assert ft["10.1/bronze"]["reuse"] == "lisans: belirtilmemiş; kullanım: yalnız bilgi"
+    assert ft["10.1/cc"]["usage"] == "cc"
     assert not ft["10.1/closed"]["processable"] and "kapalı" in ft["10.1/closed"]["reuse"]
     assert {e["payload"]["science_level"] for e in got["entries"]} == {"B1"}
     assert all(e["payload"]["authors"] == ["A"] for e in got["entries"])  # önceki alanlar korunur
@@ -257,3 +260,15 @@ def test_fulltext_access_error_limit_and_base(tmp_path):
 def test_only_allowed_hosts_for_fulltext():
     with pytest.raises(ValueError):
         sc.get_json("https://example.org/works?filter=doi:1")
+
+
+def test_lisans_kurali_acik_erisimin_tumu_yalniz_bilgi_kapali_islenmez():
+    pub = {"open_access": {"is_oa": True}, "best_oa_location": {"license": "publisher-specific-oa", "pdf_url": "https://x.org/p.pdf"}}
+    ft = sc.fulltext_status(pub)
+    assert ft["processable"] and ft["usage"] == "yalniz_bilgi" and ft["reuse"] == "lisans: publisher-specific-oa; kullanım: yalnız bilgi"
+    assert not sc.fulltext_status(pub, kural={"diger_acik_erisim": "islenmez"})["processable"]
+    assert not sc.fulltext_status({"open_access": {"is_oa": False}})["processable"]
+    acik = {"open_access": {"is_oa": True}, "best_oa_location": {"license": None, "pdf_url": "https://x.org/b.pdf"}}
+    assert sc.fulltext_status(acik)["processable"]  # config: yalniz_bilgi
+    assert not sc.fulltext_status(acik, kural={"diger_acik_erisim": "islenmez"})["processable"]
+    assert sc.lisans_kurali()["oncelik"] == "cc_once"
