@@ -4671,5 +4671,43 @@
     "liste_deseni": "^/tr/haberler/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 teknoloji (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber, 7 farklı tarih. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "TSÜAB",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.tsuab.org.tr/",
+    "topics": [
+      "inputs",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.tsuab.org.tr/",
+    "liste_deseni": "^/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 6 tarihli haber, 6 farklı tarih. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "Akdeniz İhracatçı Birlikleri",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.akib.org.tr/",
+    "topics": [
+      "trade",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.akib.org.tr/tr/haberler.html",
+    "liste_deseni": "^/tr/haberler-[^?]+\\.html$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber, 8 farklı tarih. Yalnız tarım başlıkları (agri_only)."
   }
 ]
