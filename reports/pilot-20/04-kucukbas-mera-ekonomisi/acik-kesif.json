@@ -1,0 +1,285 @@
+{
+ "gorev": {
+  "gorev_id": "arg-01535d838157e155",
+  "konu": "ekonomi",
+  "urun": "sheep",
+  "kapsam": "İzmir",
+  "eksik": "İlaç: kullanım miktarı kaynağı bulunamadı",
+  "oncelik": "P0",
+  "puan": 60
+ },
+ "sure_sn": 59.7,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 82,
+  "ilgili_yayin": 19,
+  "cozum_cumlesi_olan": 12,
+  "olculmus_etki_olan": 9,
+  "acik_erisim": 16,
+  "turkiye_adresli": 0,
+  "dil_basina": {
+   "en": 11,
+   "fa": 2,
+   "pt": 2,
+   "fr": 2,
+   "ru": 1,
+   "es": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=sheep%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Schafe%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=sheep%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Schafe%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=sheep%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=koyun%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Schafe%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=sheep%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=koyun%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=ovinos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=ovinos%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=ovins%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Schafe%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Planning and Manufacturing of Circular Forcing Pen for Veterinary Operations and Sheep Washing and Comparing it with Traditional Method.",
+   "yil": 2026,
+   "doi": "10.1080/10888705.2026.2755787",
+   "url": "https://doi.org/10.1080/10888705.2026.2755787",
+   "dergi": "Journal of applied animal welfare science : JAAWS",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "For both vaccines, vaccination time and the number of injured ewes were significantly reduced using the CFP compared with the TM ( p   p  = 0.015 and  p  = 0.047, respectively).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In the washing experiment, the CFP significantly reduced washing time ( p   p = 0.063 ).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Using the CFP decreased plasma cortisol concentrations, heart rates, and respiratory rates during both vaccination and washing procedures compared with the TM ( p  < 0.001).",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Efficiency of crossing ewes of the Pechora breed with rams of the Ostfriesian breed in the conditions of Far North",
+   "yil": 2020,
+   "doi": "10.30766/2072-9081.2020.21.4.443-452",
+   "url": "https://www.agronauka-sv.ru/jour/article/view/583",
+   "dergi": "Аграрная наука Евро-Северо-Востока",
+   "dil": "ru",
+   "ulkeler": [
+    "RU"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The wool fineness of crossbreeds has increased to 56-60 quality, and the fleece evenness to 100 %, while twice reducing the cost of shearing.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "There is a tendency to increase the average daily gain in live weight of Pechora-Ostfriesian young sheep at the age of three to seven months by 17.4 g, or 18.1 %.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, the production of live weight gain per ewe per year was higher in crossbreeds by 4.4 kg, which suggests the prospects of crossing.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "The Effect of Non-Forage Fiber Sources in the Starter Diet of Holstein Heifer Calves on Performance, Rumen Fermentation and Blood Parameters",
+   "yil": 2026,
+   "doi": "10.22067/ijasr.2026.96569.1280",
+   "url": "https://ijasr.um.ac.ir/article_47960_4a907eba6a8d0223e39ee7d45672e26b.pdf",
+   "dergi": "پژوهشهای علوم دامی ایران",
+   "dil": "fa",
+   "ulkeler": [
+    "IR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "This study may contribute to a better understanding of the role of non-forage fiber sources in improving calf health and performance and provide practical insights for optimizing nutritional strategies in dairy production systems.Materials and Methods: The experiment was conducted using 24 Holstein ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The concentrations of triglycerides and VLDL were significantly lower (P < 0.05) in calves fed the wheat bran diet compared with the other treatments.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Rumination was visually assessed, and the onset of rumination was defined as the age at which each calf was observed ruminating for three consecutive days; this age was recorded at the end of the third day.Results and Discussion: The results indicated that calves fed wheat bran had higher average da",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Análisis de la competitividad del sistema extensivo de producción ovina de pequeña escala en el sureste hidalguense.",
+   "yil": 2024,
+   "doi": "10.22231/asyd.v21i3.1625",
+   "url": "http://dx.doi.org/10.22231/asyd.v21i3.1625",
+   "dergi": "Agricultura Sociedad y Desarrollo",
+   "dil": "es",
+   "ulkeler": [
+    "MX"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Los resultados revelaron que el pastoreo como base alimenticia (escenario real), en lugar de alimento comercial (escenario simulado), incrementa la rentabilidad del sistema ovino en 53%, lo que se traduce en una reducción de costo (32%) y un aumento en la utilidad de $10,830 (diez mil ochocientos tr",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La alta dependencia del pastoreo y mano de obra familiar observada en el escenario simulado, indican que la producción ovina de pequeña escala en Singuilucan, podría ser vulnerable, si perdiera las ventajas microregionales que le aportan estos factores, lo cual, se traduciría en una reducción compet",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Economic Evaluation of Research Projects Related to Sheep and Goat in Ardabil Province",
+   "yil": 2023,
+   "doi": null,
+   "url": "http://rap.sanru.ac.ir/article-1-1348-en.pdf",
+   "dergi": "پژوهشهای تولیدات دامی",
+   "dil": "fa",
+   "ulkeler": [
+    "IR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The data used for economic evaluation in this project is the type of recorded (library) data related to research costs and transfer of research results to users, including All the direct costs of the implementation of the relevant research projects (the implementation cost included in the project ce",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The results of this research, considering the comprehensiveness of research incomes and costs and the use of different methods such as cost-benefit ratio analysis and internal rate of return to estimate the economic effects of research activities, provide documentary evidence to be presented to poli",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The cost-benefit analysis criteria and the internal rate of return are clear criteria for the economic evaluation of research results.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Vaccine approaches for the 'therapeutic management' of Mycobacterium avium subspecies paratuberculosis infection in domestic livestock",
+   "yil": 2019,
+   "doi": "10.1080/01652176.2019.1667042",
+   "url": "http://dx.doi.org/10.1080/01652176.2019.1667042",
+   "dergi": "Veterinary Quarterly",
+   "dil": "en",
+   "ulkeler": [
+    "GB"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Internationally, 146 vaccine trials/studies have been conducted in different countries for the control of JD and have shown remarkable reduction in its national prevalence.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Good herd management, improved hygiene, ‘test and cull’ methodology, proper disposal of animal excreta and monitoring of MAP bio-load were also regarded as crucial in the 'therapeutic' management of JD.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Suggestions for reformation in sheep farms based on production cost",
+   "yil": 2009,
+   "doi": null,
+   "url": "http://agris.fao.org/agris-search/search.do?recordID=US201301725603",
+   "dergi": "Eureka! Institutional Repository (Eureka!)",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "As an application of the proposed methodology, we used economic data from 110 Greek sheep farms.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "It is concluded that all efforts to reduce production costs should aim at: a) a productive use and rational utilisation of the fixed capital, b) a reduction of production costs for animal food, c) a productive valorisation of family labour.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Implementation of Targeted Selective Treatment (TST) in a Commercial Smallholder Sheep Flock: Reduction in Anthelmintic Expenditure.",
+   "yil": 2026,
+   "doi": "10.1002/vms3.71286",
+   "url": "https://doi.org/10.1002/vms3.71286",
+   "dergi": "Veterinary medicine and science",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "A fecal egg count reduction test (FECRT) was conducted prior to implementation, and levamisole was the AH with the best efficacy, with 90% (95% CI: 79%-94%) of FEC reduction.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "To evaluate the reduction in AH expenditure after the implementation of the TST, a counterfactual simulated whole-flock treatment (WFT) group was constructed, representing a scenario where all sheep continued to receive monthly AH treatment according to the previously established regimen.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

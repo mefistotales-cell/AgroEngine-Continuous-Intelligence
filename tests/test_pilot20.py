@@ -79,10 +79,11 @@ def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
     k = _yukle("pilot20_kesif")
     db = tmp_path / "k.sqlite"
     c = sqlite3.connect(db)
-    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan)")
-    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?)", [("a", '["s1","s2"]', "milk", 90), ("b", '["s1"]', "milk", 50)])
+    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan, konu)")
+    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?,?)", [("a", '["s1","s2"]', "milk", 90, "ekonomi"), ("b", '["s1"]', "milk", 50, "su")])
     c.commit()
     c.close()
     assert k.gorev_sec(str(db), "s1")["gorev_id"] == "a"
     assert k.gorev_sec(str(db), "s1", {"a"})["gorev_id"] == "b"
     assert k.gorev_sec(str(db), "s2", {"a"}) is None
+    assert k.gorev_sec(str(db), "s1", (), ("su",))["gorev_id"] == "b"  # pilot konusu puandan önce

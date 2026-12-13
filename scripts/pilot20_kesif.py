@@ -29,25 +29,36 @@ OUT = ROOT / "reports" / "pilot-20"
 ISARET = "## Açık kaynak keşfi (hazinede bulunamayanı araştırma)"
 EN_COK_ADAY = 8
 ALINTI = 300
+# Pilotun konusu: kuyruktaki görev bu motor konularından seçilir (yoksa soruya özgü eksik, en son öteki konular).
+TERCIH = {1: ("hayvancilik", "ekonomi"), 2: ("yem", "hayvancilik"), 3: ("yem",), 4: ("hayvancilik", "yem"),
+          5: ("ekonomi",), 6: ("su", "ekonomi"), 7: ("ekonomi", "don"), 8: ("uretim", "ekonomi"), 9: ("su",),
+          10: ("su", "iklim"), 11: ("don",), 12: ("toprak",), 13: ("teknoloji", "bilim"), 14: ("teknoloji",),
+          15: ("teknoloji", "su"), 16: ("bilim", "teknoloji"), 17: ("bilim",), 18: ("politika", "ekonomi"),
+          19: ("pazar", "uretim"), 20: ("teknoloji", "bilim", "politika")}
+STANDART = {"iklim", "don", "toprak", "su", "uretim", "ekonomi", "pazar", "bilim", "teknoloji", "hayvancilik", "yem",
+            "thi", "politika"}
 
 
 def soru_kimligi(soru):
     return soru if isinstance(soru, str) else soru["id"]
 
 
-def gorev_sec(db, sid, haric=()):
-    """Pilot sorusunun talep ettiği görevlerden ürünü belli, en yüksek puanlı olan; yoksa en yüksek puanlı. Başka
-    pilotun aldığı görev (`haric`) atlanır; aynı eksik iki kez aranmaz."""
+def gorev_sec(db, sid, haric=(), tercih=()):
+    """Pilot sorusunun talep ettiği görevlerden: önce pilot konusundaki (`tercih`), sonra soruya özgü (standart motor
+    konusu dışı), en son öteki; her grupta ürünü belli ve puanı yüksek olan. Başka pilotun aldığı görev (`haric`)
+    atlanır; aynı eksik iki kez aranmaz."""
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
     try:
-        for r in c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ? ORDER BY (urun IS NULL), puan DESC, gorev_id",
-                           (f'%"{sid}"%',)):
-            if r["gorev_id"] not in haric:
-                return dict(r)
-        return None
+        rows = [dict(r) for r in c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ?", (f'%"{sid}"%',))
+                if r["gorev_id"] not in haric]
     finally:
         c.close()
+
+    def anahtar(r):
+        grup = 0 if r["konu"] in tercih else (1 if r["konu"] not in STANDART else 2)
+        return (grup, r["urun"] is None, -(r["puan"] or 0), r["gorev_id"])
+    return min(rows, key=anahtar) if rows else None
 
 
 def sadelestir(gorev, sonuc, sure_sn):
@@ -140,7 +151,10 @@ def main(argv=None):
             if sec and no not in sec:
                 continue
             d = OUT / f"{no:02d}-{slug}"
-            g = gorev_sec(a.kuyruk, soru_kimligi(soru), alinan)
+            eski = d / "acik-kesif.json"
+            if not sec and eski.exists() and json.loads(eski.read_text(encoding="utf-8"))["gorev"]["konu"] in TERCIH[no]:
+                continue  # konusu uygun sonuç var
+            g = gorev_sec(a.kuyruk, soru_kimligi(soru), alinan, TERCIH[no])
             if not g:
                 print(no, "görev yok", flush=True)
                 continue

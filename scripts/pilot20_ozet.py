@@ -75,6 +75,20 @@ def main():
     sat += [f"| {k} | {v} |" for k, v in konu.most_common()]
     sat += ["", "En sık nedenler:", "", "| Konu | Neden | Sayı |", "|---|---|---|"]
     sat += [f"| {k} | {n} | {v} |" for (k, n), v in neden.most_common(15)]
+    kesif = sorted(OUT.glob("[0-9][0-9]-*/acik-kesif.json"))
+    if kesif:
+        sat += ["", "## Açık kaynak keşfi: hazinede bulunamayanı araştırma (`scripts/pilot20_kesif.py`)", "",
+                "Her pilotun görev kuyruğundaki konusuna uygun en öncelikli eksiği, `app.cozum_kesfi` ile 6 dilde açık "
+                "kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic Scholar; robots kapısı) arandı. Adaylar "
+                "doğrulanacak bilgi adayıdır; hazineye yazılmadı.", "",
+                "| # | Aranan eksik | Konu / ürün | İlgili yayın | Aday cümleli | Ölçülmüş etki | Türkiye adresli | Süre (sn) |",
+                "|---|---|---|---|---|---|---|---|"]
+        for j in kesif:
+            k = json.loads(j.read_text(encoding="utf-8"))
+            g, o = k["gorev"], k["ozet"]
+            sat.append(f"| {int(j.parent.name[:2])} | {g['eksik'][:70]} | {g['konu']} / {g.get('urun') or '—'} | "
+                       f"{o.get('ilgili_yayin')} | {o.get('cozum_cumlesi_olan')} | {o.get('olculmus_etki_olan')} | "
+                       f"{o.get('turkiye_adresli')} | {k['sure_sn']} |")
     sat += ["", "## Kapatmak için gerekenler (uydurma yok; editör kararı)", "",
             "- **Maliyet:** AgroEngine maliyet kataloğunda ürün × il kullanım miktarı (gübre, mazot, ilaç, tohum, işçilik, sulama) "
             "kaynakla girilmedikçe güncel TL/da hesabı yapılmaz. Bu raporlardaki yayın değerleri aday kaynaktır; "

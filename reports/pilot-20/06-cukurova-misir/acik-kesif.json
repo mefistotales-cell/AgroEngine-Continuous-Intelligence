@@ -1,0 +1,287 @@
+{
+ "gorev": {
+  "gorev_id": "arg-4e5694fa3673c475",
+  "konu": "ekonomi",
+  "urun": "maize",
+  "kapsam": "Adana",
+  "eksik": "Mazot: kullanım miktarı kaynağı bulunamadı",
+  "oncelik": "P0",
+  "puan": 80
+ },
+ "sure_sn": 123.3,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 96,
+  "ilgili_yayin": 38,
+  "cozum_cumlesi_olan": 29,
+  "olculmus_etki_olan": 20,
+  "acik_erisim": 33,
+  "turkiye_adresli": 3,
+  "dil_basina": {
+   "en": 19,
+   "pt": 6,
+   "es": 5,
+   "fr": 4,
+   "tr": 3,
+   "bilinmiyor": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=maize%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=ma%C3%ADz%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=milho%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=ma%C3%AFs%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Mais%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=maize%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=ma%C3%ADz%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=milho%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=ma%C3%AFs%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Mais%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=maize%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=ma%C3%ADz%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=milho%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=ma%C3%AFs%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Mais%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=maize%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=ma%C3%ADz%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=milho%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=ma%C3%AFs%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Mais%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Analitik Hiyerarşi Yöntemi ile Bitki Koruma Makinesi Seçimi: Mısır Bitkisi Örneği",
+   "yil": 2024,
+   "doi": "10.24925/turjaf.v12i3.453-461.6722",
+   "url": "http://dx.doi.org/10.24925/turjaf.v12i3.453-461.6722",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Literatürden yararlanılarak belirlenen kriterler arasından bitki koruma makinesi seçimi probleminde yöntemin etkililiği (%30) en önemli kriter olmuştur.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Erken dönemde bitki koruma makinaları tercih ağırlığı birbirine yakın olup zirai insansız hava aracı için 0,35, traktör tahrikli pülverizatör için 0,34, sırt pülverizatörü için 0,31 olduğu görülmüştür.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Belirlenen yedi kriter, üç farklı bitki koruma makinası için Analitik Hiyerarşi Süreci (AHP) değerlendirme formu ile uzmanların görüşlerine sunulmuş ve elde edilen kriter ağırlıklar dikkate alınarak sonuçlar hesaplanmıştır.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Kahramanmaraş İli Pazarcık İlçesinde Mısır Üretim Faaliyetinin Ekonomik Analizi",
+   "yil": 2018,
+   "doi": "10.18016/ksutarimdoga.vi.472962",
+   "url": "https://doi.org/10.18016/ksutarimdoga.vi.472962",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu sebeple prim desteklerinin ve diğer girdi desteklerinin arttırılması önerilmektedir.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Exploring Winter Legume Cover Crop Management Strategies in Irrigated Maize Monoculture Systems",
+   "yil": 2026,
+   "doi": "10.3390/agronomy16060630",
+   "url": "https://www.mdpi.com/2073-4395/16/6/630",
+   "dergi": "Agronomy",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "During a four-year field trial, under irrigated conditions in the Ebro valley (NE Spain), three leguminous cover crop species (pea, common vetch and hairy vetch), two cover crop seeding methods (conventional tillage and no-tillage) and two seeding rates (normal and 25% reduced) were tested and compa",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Pea and common vetch produced more biomass (+76%) and had a higher N uptake (+50 to 60%) compared to hairy vetch.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The sowing of the cover crops after no-tillage combined with a reduced sowing rate reduced biomass production by 14%.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Préface",
+   "yil": 2011,
+   "doi": "10.20870/productions-animales.2010.23.2.3292",
+   "url": "https://productions-animales.org/article/view/3292",
+   "dergi": "INRAE Productions Animales",
+   "dil": "fr",
+   "ulkeler": [
+    "FR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "La sélection génétique a renforcé les gains de productivité (+ 40 oeufs pour une année de production et réduction de l’indice de consommation de 15% en 20 ans !).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La consommation de protéines de l’oeuf a augmenté de plus de 25% en 20 ans (2,53 g/personne/j vs 4,3 g pour le lait en 2005) et poursuivra sa croissance rapide notamment dans les pays en développement",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "L’objet de ce numéro spécial d’INRA Productions Animales est de rassembler les principales informations qui ont contribué au développement économique récent de ce produit, de rappeler les efforts en génétique, élevage et nutrition qui ont assuré des progrès quantitatifs et qualitatifs remarquables d",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "<b>Impactos financeiros da adoção de manejo integrado de pragas na cultura do tomateiro</b> - DOI: 10.4025/actasciagron.v26i2.1889",
+   "yil": 2008,
+   "doi": "10.4025/actasciagron.v26i2.1889",
+   "url": "https://periodicos.uem.br/ojs/index.php/ActaSciAgron/article/view/1889",
+   "dergi": "Acta Scientiarum. Agronomy",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "O uso de NC reduziu de 25 a 87% as aplicações de inseticidas e em 20% o custo de produção.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A adoção de NC + faixas de cultivo reduziu em 37% o custo de produção e possibilitou a ocorrência de maiores populações de Hymenoptera predadores, principalmente no cultivo de inverno-primavera.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "O tratamento que apresentou as maiores produtividades e rentabilidade econômica, além de proporcionar a maior redução nas aplicações de inseticidas, foi o uso de faixa de cultivo com sorgo + NC",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Avaliação econômica da terminação em confinamento de novilhos jovens e superjovens de diferentes grupos genéticos",
+   "yil": 2006,
+   "doi": null,
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1516-35982006000100039",
+   "dergi": "Revista Brasileira de Zootecnia",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Objetivou-se avaliar economicamente a terminação em confinamento de novilhos jovens e superjovens dos grupos genéticos 5/8Charolês (CH) 3/8Nelore (NE) e 5/8NE 3/8CH.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "As lucratividades total e mensal foram, respectivamente, de 25,79 e 4,19% para os novilhos jovens, de 26,19 e 2,68% para os superjovens PF e de 28,11 e 3,60% para os superjovens ECF, demonstrando que a redução no período de alimentação em confinamento de novilhos de corte promoveu aumento na lucrati",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Propuesta de agrupación de pequeños productores de maíz para alcanzar la eficiencia económica en el Estado de México",
+   "yil": 2023,
+   "doi": "10.29312/remexca.v14i3.3036",
+   "url": "http://dx.doi.org/10.29312/remexca.v14i3.3036",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "dil": "es",
+   "ulkeler": [
+    "MX"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Los resultados indican que la agrupación para movilización de semilla mejorada (UPISM) sea 33-40 ha o de 6-27 UP reduciendo el costo en 55%, para el caso de fertilizante (UPIF) de 15-25 ha o de 3 a 14 UP que permite reducir el costo en 27%, la adquisición de maquinaria (UPITR) es rentable a partir d",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Por último, la UPI Integral sugiere la agrupación de 40 ha lo que permitiría reducir los costos en 55, 38, 10 y 48%, respectivamente.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Determinación del potencial promotor del crecimiento vegetal de Azotobacter spp. aislados de la rizósfera de malezas en cultivos de maíz (Zea mays L.)",
+   "yil": 2015,
+   "doi": null,
+   "url": "http://www.redalyc.org/articulo.oa?id=357643270002",
+   "dergi": "Scientia Agropecuaria",
+   "dil": "en",
+   "ulkeler": [
+    "PE"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Los fertilizantes químicos representan entre 20% y 30% de los costos de producción de un cultivo, utilizados correctamente incrementan la productividad y rentabilidad; sin embargo, cada año aumenta la cantidad de fertilizantes por aplicar, debido a la deficiencia de adsorción en el suelo y absorción",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Las bacterias se aislaron de la rizósfera de malezas, obteniendo 305 cultivos puros de bacterias, de los cuales 133 cultivos puros (43,7%) se identificaron como Azotobacter spp., investigándose su reacción bioquímica en reducción de nitratos, utilización de sacarosa, glucosa, maltosa, manitol, ramno",
+     "tur": "olculmus_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

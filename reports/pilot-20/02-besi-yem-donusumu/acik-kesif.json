@@ -1,0 +1,270 @@
+{
+ "gorev": {
+  "gorev_id": "arg-07dbdf3225352f2d",
+  "konu": "ekonomi",
+  "urun": "cattle",
+  "kapsam": "Bursa",
+  "eksik": "Kira: kaynaklı fiyat bulunamadı",
+  "oncelik": "P0",
+  "puan": 65
+ },
+ "sure_sn": 71.6,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 79,
+  "ilgili_yayin": 24,
+  "cozum_cumlesi_olan": 9,
+  "olculmus_etki_olan": 4,
+  "acik_erisim": 22,
+  "turkiye_adresli": 1,
+  "dil_basina": {
+   "en": 9,
+   "pt": 5,
+   "fr": 4,
+   "es": 3,
+   "bilinmiyor": 1,
+   "zh": 1,
+   "tr": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=beef%20cattle%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=ganado%20de%20carne%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=gado%20de%20corte%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=bovins%20viande%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Mastrinder%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=beef%20cattle%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=ganado%20de%20carne%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=gado%20de%20corte%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=bovins%20viande%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Mastrinder%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=beef%20cattle%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=ganado%20de%20carne%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=gado%20de%20corte%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=bovins%20viande%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Mastrinder%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=beef%20cattle%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=ganado%20de%20carne%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=gado%20de%20corte%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=bovins%20viande%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Mastrinder%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Yellow Passion Fruit Seed Meal (<i>Passiflora edulis</i> f. <i>flavicarpa</i>) as a Feed Ingredient for Fattening Steers: Effects on Intake, Weight Gain, <i>In Vitro</i> Fermentation and Feed Cost",
+   "yil": 2026,
+   "doi": "10.3390/ani16162513",
+   "url": "https://www.mdpi.com/2076-2615/16/16/2513",
+   "dergi": "Animals",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Steers fed with 5% and 10% PSM showed numerically higher group-level fresh matter intake (1.10% and 9.34%, respectively), and significantly greater ADG over the entire trial (<i>p</i> = 0.00015) compared to CON.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Feed cost was reduced by 57% and 46% when using diets containing 5% and 10% PSM, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In conclusion, this study reveals that dietary inclusion of up to 10% PSM improves feed intake and growth performance in steers while reducing feed costs, supporting its value as a sustainable feed ingredient for beef cattle.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers.",
+   "yil": 2026,
+   "doi": "10.1093/tas/txag183",
+   "url": "https://doi.org/10.1093/tas/txag183",
+   "dergi": "Translational animal science",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Starter starch did not affect average pre-weaning grain intake, body weight (BW), or average daily gain (ADG;  P  ≥ 0.25), but grain intake increased more rapidly with age in HS calves (starter × age,  P   P   P  ≥ 0.30).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Feeding TMR reduced total cost of production by $124 per head ( P   P  = 0.69) and tended to increase net return by $105 per head ( P  = 0.10).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Overall, receiving diet had the greatest influence on production economics, whereas pre-weaning starter influenced liver abscess incidence in combination with receiving diet, indicating that early-life nutrition decisions have lasting consequences for BXD cattle.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+   "yil": 2024,
+   "doi": "10.29278/azd.1433917",
+   "url": "https://doi.org/10.29278/azd.1433917",
+   "dergi": "Akademik Ziraat Dergisi",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Yem maliyetinin azaltılması ya da süt veriminin artırılması ile 1 L sütten elde edilen gelir artırılabilir.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Economic and circular economy analysis of including potato waste in beef feedlot diets: a Canadian case study",
+   "yil": 2025,
+   "doi": "10.3389/frsus.2025.1628164",
+   "url": "https://www.frontiersin.org/articles/10.3389/frsus.2025.1628164/full",
+   "dergi": "Frontiers in Sustainability",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Diversion of cull potatoes from landfill to feed further offset beef finishing GHG emissions by more than 65% and up to 89% for scenarios with higher inclusion rates of cull potatoes.DiscussionIncreasing the use of palatable waste by-products like cull potatoes in feedlot diets can potentially reduc",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "IntroductionThe present study investigates the combined impact of adding a common agricultural waste by-product alternative feed (cull potatoes) to the diet of feedlot cattle on both economic profitability and greenhouse gas (GHG) emissions.MethodsA standard enterprise budget model for beef feedlots",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "We compared economic outcomes with the estimated GHG emissions associated with these production systems, along with the offset potential from diverting cull potatoes from landfill to feed for finishing beef cattle.ResultsInclusion of cull potatoes in beef feedlot diets generated a ‘win-win’ scenario",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Production Cost Comparisons Among Beef, Pork, and Chicken",
+   "yil": 2019,
+   "doi": "10.1201/9780429045189-101",
+   "url": "https://doi.org/10.1201/9780429045189-101",
+   "dergi": "Beef Cattle Science Handbook",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "crossref:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "are always difficult to obtain and define and thus should be viewed with caution.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Economic theory suggests that, if feeder animal production activities are competitive, then profits/losses in producing feeder animals should be driven to zero in the long run.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Avant-propos : Un dossier sur l’élevage caprin : pourquoi ?",
+   "yil": 2012,
+   "doi": "10.20870/productions-animales.2012.25.3.3210",
+   "url": "https://productions-animales.org/article/view/3210",
+   "dergi": "INRAE Productions Animales",
+   "dil": "fr",
+   "ulkeler": [
+    "FR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Des avancées dans les techniques d’élevage, notamment dans les domaines de l’alimentation et de la génétique, ont permis des améliorations assez rapides des performances des femelles laitières.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Zootechnical Fattening Protocol for Mixed Breed Young Bulls with Zoo-sanitary Management System",
+   "yil": 2021,
+   "doi": "10.15835/buasvmcn-vm:2020.0041",
+   "url": "http://journals.usamvcluj.ro/index.php/veterinary/article/view/14144",
+   "dergi": "Bulletin of University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca: Veterinary Medicine",
+   "dil": "en",
+   "ulkeler": [
+    "RO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The addition of Sodium Bicarbonate in the F2 ration helps to alleviate certain digestive disorders, particularly acidosis and diarrhoea; therefore, reducing the production costs per kg of meat obtained from bulls fed with tomato which was available annually.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Improved production efficiency in cattle to reduce their carbon footprint for beef production",
+   "yil": 2012,
+   "doi": "10.4314/sajas.v42i5.1",
+   "url": "https://doi.org/10.4314/sajas.v42i5.1",
+   "dergi": "South African Journal of Animal Science",
+   "dil": "en",
+   "ulkeler": [
+    "ZA"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The livestock industry should be aware of the effect of livestock on climate change and therefore it is important that mechanisms are put in place to mitigate this effect.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

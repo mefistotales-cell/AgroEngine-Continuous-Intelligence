@@ -441,3 +441,42 @@ En yeni 10 yayın:
 | 2025 | COMPARATIVE EVALUATION OF BIOLOGICAL EFFECT OF FOUR SUNFLOWER (HELIANTHUS ANNUUS L.) GENOTYPES: AGRO-FOOD BYPRODUCTS AS PROMISING NATURAL NE | Ankara Universitesi Eczacilik Fakultesi Dergisi | belirtilmemiş | https://doi.org/10.33483/jfpau.1577656 |
 | 2025 | A Research on Satisfaction and Expectations of Sunflower Producers in Edirne Province Regarding Agricultural Extension and Advisory Services | Tarım Ekonomisi Araştırmaları Dergisi | belirtilmemiş | https://doi.org/10.61513/tead.1649706 |
 | 2025 | Metabolite and bioactivity profiling of natural and elicitor-enhanced Crocus sativus L. extracts as a biotechnological source of antioxidant | Plant Cell Tissue and Organ Culture (PCTOC) | belirtilmemiş | https://doi.org/10.1007/s11240-025-03171-7 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-0cc2051173060a4d`, P0, puan 65): **İşçilik: kullanım miktarı kaynağı bulunamadı** — konu `ekonomi`, ürün `sunflower`, kapsam Konya.
+
+Arama: 25 kaynak × dil, 0 erişilemedi; 84 ham sonuç, 24 ilgili yayın, 22 yayında aday cümle, 18 yayında ölçülmüş etki; Türkiye adresli 3. Süre 102.7 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Akıllı Tarım Uygulamaları için Yapay Zekâ Destekli Dijital İzleme ve Karar Destek Modeli (2026; Turkish Journal of Agriculture - Food Science and Technology; TR; dil tr) — https://doi.org/10.24925/turjaf.v14i3.829-838.8769
+   - *olculmus_etki:* Saha uygulamaları, geliştirilen modelin farklı ürünler ve senaryolar altında %85-96 arasında doğruluk elde ettiğini, düşük yanlış negatif oranlarını koruduğunu ve manuel yöntemlerle saatler veya günler süren incelemeleri dakikalar içinde tamamladığını göstermektedir.
+   - *olculmus_etki:* Ek olarak, operasyonel süreçlerde yaklaşık %40 oranında maliyet tasarrufu sağlanmıştır.
+2. Economic Analysis of Oilseed Sunflower Production in Türkiye (2026; Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi; TR; dil tr) — https://doi.org/10.18016/ksutarimdoga.vi.1833689
+   - *olculmus_etki:* Agricultural subsidies were determined to increase gross profit by 25.74%, net profit by 54.08%, and relative profit by 12.88% on farms engaged in oilseed sunflower production.
+   - *oneri:* Targeted subsidy mechanisms should be developed to reduce major cost burdens on farmers, especially fuel expenses and land rents.
+3. Gübre Miktarının Azaltılması Ve Arttırılmasının Ayçiçeği Verimi, Besin Madde İçerikleri Ve Gübre Maliyetleri Üzerine Etkisi (2023; Journal of Agriculture; TR; dil tr) — https://doi.org/10.46876/ja.1400564
+   - *olculmus_etki:* Gübre uygulamaları; 1- Topraktan 400 kg da-1 ayçiçeği verimine göre gübre uygulaması, 2- Gübre uygulamasının (1) %20 azaltılması, 3- Gübre uygulamasının (1) %40 azaltılması, 4- Gübre uygulamasının (1) %20 arttırılması, 5- Gübre uygulamasının (1) %40 arttırılması ve 6- Üretici uygulaması olmak üzere 
+4. The influence of sunflower meal in feed on slaughter and meat quality of pigs (2024; Науковий вісник Львівського національного університету ветеринарної медицини та біотехнологій імені С.З. Ґжицького. Серія: Харчові технології; UA; dil en) — https://doi.org/10.32718/nvlvet-f10108
+   - *olculmus_etki:* In the control group, which received barley-corn-wheat compound feed, the average daily gains during the scientific and economic experiment amounted to 683 g.
+   - *olculmus_etki:* At the same time, a slight increase in feed consumption per 1 kg of growth was observed in the experimental group, which was fed combined feed based on barley and sunflower meal.
+   - *olculmus_etki:* A tendency to increase the slaughter yield of piglets of the research groups and a probable increase in the meat yield from the carcass in animals whose combined feed was injected with 15 % by mass of sunflower meal of increased fodder value was noted.
+5. Enzyme-assisted valorization of agro-industrial byproducts for sustainable and efficient broiler production (2026; Veterinary World; ülke bilgisi yok; dil —) — https://doi.org/10.14202/vetworld.2026.782-804
+   - *olculmus_etki:* These improvements enable substantially higher inclusion levels of byproducts, up to 50% substitution of conventional ingredients in some cases, without negative effects on body weight gain, feed conversion ratio, or overall performance.
+   - *olculmus_etki:* Reported performance gains include 1%–16% increases in weight gain, 2%–11% in feed intake, and 1%–26% reductions in feed conversion ratio, depending on byproduct type, enzyme combination, and inclusion level.
+   - *olculmus_etki:* Economically, enzyme supplementation often offsets its initial cost through better feed efficiency, resulting in lower production cost per kilogram of broiler meat (reductions of 7%–12% in several studies).
+6. The efficiency of short-term crop rotations with different sunflower saturation (2024; Scientific Horizons; ülke bilgisi yok; dil —) — https://doi.org/10.48077/scihor12.2024.47
+   - *olculmus_etki:* Increasing the sunflower share to 60% led to a decline in the production cost, not only for other crops but also for the sunflower itself.
+   - *olculmus_etki:* A 20% sunflower share in the crop rotation exhibited the highest energy intensity at 63,348 MJ/ha, while a 60% saturation slightly reduced this figure to 63,279 MJ/ha.
+   - *olculmus_etki:* However, the 60% sunflower saturation resulted in lower energy consumption compared to other crop rotation options, at 30,293 MJ.
+7. Design and Integration for Biodiesel Production from Vegetable Oil via Transesterification Reaction (2018; Journal of Agricultural Machinery; IR; dil en) — https://doi.org/10.22067/jam.v8i1.34257
+   - *olculmus_etki:* Applying the new system in the process, cold and hot energy reduced to 17018 kW and 16670 kW respectively.
+   - *olculmus_etki:* Finally cold energy and hot energy reduced by 19.6% and 38% reaching 15160 kW and 10990 kW respectively.
+   - *olculmus_etki:* Conclusions Using stream recycle and mass integration methanol, unreacted oil and feed oil consumption reduced up to 60.6%, 70% and 9% respectively.
+8. Implementación de una línea de evaluación para subproductos agroindustriales como sustrato para la producción de bioetanol. Presacarificación-sacarificación/fermentación simultánea (2011; Innotec; UY; dil es) — http://ojs.latu.org.uy/index.php/INNOTEC/article/view/21
+   - *olculmus_etki:* Los estudios comparativos realizados con diferentes sustratos demuestran que cuando el soporte es orujo de uva o torta de girasol, se utiliza un mayor porcentaje de los azúcares fermentables disponibles, aproximadamente un 50%. <br />Los productos de degradación, resultado de la presacarificación, p
+   - *olculmus_etki:* In this study, we contemplate three assays; a Presaccharification assay to reduce the saccharification time by predigesting the substrates; an enzymatic saccharification assay using the cellulases produced by the semi solid fermentation of the presaccharification process, and a fermentation assay wh
+   - *olculmus_etki:* Comparative studies using different substrates demonstrate that there is a great use of reducing sugars when the matrix is grape pomace or sunflower cake, roughly a 50%.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma)

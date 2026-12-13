@@ -496,3 +496,40 @@ En yeni 10 yayın:
 | 2026 | Comparative Evaluation of Functional Biscuits Prepared With Oleogels Enriched With Orange and Cinnamon Essential Oils: Technological Propert | European Journal of Lipid Science and Technology | belirtilmemiş | https://doi.org/10.1002/ejlt.70154 |
 | 2026 | FRUIT QUALITY PARAMETERS OF MUTANT KINNOW MANDARIN GENOTYPES | CURRENT TRENDS IN NATURAL SCIENCES | belirtilmemiş | https://doi.org/10.47068/ctns.2026.v15i29.004 |
 | 2026 | Farklı Tozlama Uygulamalarının Turunçgil Anaçlarında Tohum ve Embriyo Oluşumuna Etkisi | Özgür Yayınları eBooks | cc-by | https://doi.org/10.58830/ozgur.pub1662.c7266 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-37b3374a940231da`, P0, puan 80): **Kira: kaynaklı fiyat bulunamadı** — konu `ekonomi`, ürün `citrus`, kapsam Adana.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 66 ham sonuç, 20 ilgili yayın, 14 yayında aday cümle, 8 yayında ölçülmüş etki; Türkiye adresli 0. Süre 96.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. PMDS-YOLO: A Lightweight Deep Learning Model for Non-Destructive Citrus Fruit Diameter Estimation and Quality Grading. (2026; Foods (Basel, Switzerland); ülke bilgisi yok; dil en) — https://doi.org/10.3390/foods15183211
+   - *olculmus_etki:* The model incorporates four key improvements: width factor compression to 0.125 to eliminate channel redundancy; adoption of a MobileOne backbone embedded with the proposed multi-scale channel-spatial residual attention module (MCSR), which reduces parameter count while enhancing multi-scale feature
+   - *olculmus_etki:* Experimental results on a self-built citrus dataset show that PMDS-YOLO achieves only 0.58 M parameters and 86.41% mAP@0.5:0.95, representing a 76.4% reduction in parameter count and a 0.99 percentage point improvement in mAP over the baseline YOLOv13n.
+   - *olculmus_etki:* In the diameter estimation stage, a quadratic polynomial regression calibration model reduces the MAE to 2.15 mm (R 2  = 0.85, RMSE = 3.16 mm) and achieves an overall grading accuracy of 57.0% in the grading evaluation, indicating that while the method demonstrates potential in diameter estimation a
+2. Extending vase life and reducing ethylene production in rose cut flowers using Calamondin (Citrus macrocarpa) extract (2025; Journal of Horticulture and Postharvest Research; IR; dil en) — https://doi.org/10.22077/jhpr.2025.9319.1511
+   - *olculmus_etki:* Findings: Cut roses subjected to calamondin extract (20 ml/L) had a statistically longer vase life of 11.67 days (37.29% higher than the control), followed by bamboo wood vinegar (9.67 days or 13.76%), while untreated samples had 8.50 days (p value = 0.000).
+   - *olculmus_etki:* During the peak of ripening at day 7, calamondin treatments reduced the ethylene concentration by 10.60% and resulted in the highest carbon dioxide (0.87% vol), which was statistically different from the other treatments.
+   - *nitel_etki:* This study was conducted to explore the potential of hydrating solutions in extending the vase life of roses and reducing the production of ethylene.
+3. Cost Analysis of Using Cover Crops in Citrus Production (2023; HortTechnology; ülke bilgisi yok; dil —) — https://doi.org/10.21273/horttech05126-22
+   - *olculmus_etki:* Considering the short-term savings from adopting cover crops, the per-acre cost of production increased by $107.3/acre or by 5.73% and constituted 5.42% of the total production cost during the first year of adoption.
+   - *olculmus_etki:* After the 2018–19 peak, the yield and quality for both ‘Valencia’ and non-‘Valencia’ oranges have decreased steadily.
+   - *nitel_etki:* The objective of our study was to analyze whether cover crops represent an economically feasible option for Florida citrus growers.
+4. Efecto del fósforo y potasio en la producción de ácido cítrico utilizando una cepa de Aspergillus niger (2014; Acta Agronómica; CO; dil es) — https://doi.org/10.15446/acag.v63n3.35809
+   - *olculmus_etki:* Se evaluaron cinco tratamientos en un diseño completamente al azar con tres repeticiones en una estructura multifactorial completo aumentado 22 + punto central.
+   - *olculmus_etki:* Los mejores resultados de rendimiento y productividad se obtuvieron con 329 mg/lt de P y 271 mg/L de K (tratamiento 2), equivalentes a 63.2% de rendimiento y 1.20 g/L por hora de productividad.
+   - *nitel_etki:* Se encontró que sólo el potasio es altamente significativo y que no existe interacción significativa entre K y P, adicionalmente los resultados obtenidos podrían generar una reducción en los costos de producción de ácido cítrico.
+5. <i>Citrus limon</i> Wastes from Part of the Eastern Cape Province in South Africa: Medicinal, Sustainable Agricultural, and Bio-Resource Potential (2024; Molecules; CH; dil en) — https://doi.org/10.3390/molecules29071675
+   - *olculmus_etki:* The oils were evaluated for their in vitro antioxidant activity using 2,2-diphenyl-1-picrylhydrazyl (DPPH) and ferric-reducing antioxidant power methods.
+   - *olculmus_etki:* The simulation study showed the cost of using dry lemon peel as an alternative to maize in livestock feed formulation to be ZAR 2.8 billion, compared against the higher cost of feed formulation with maize, which currently stands at ZAR 24.9 billion.
+6. Redução sustentável (2009; AgroANALYSIS; ülke bilgisi yok; dil pt) — https://periodicos.fgv.br/agroanalysis/article/view/26895
+   - *olculmus_etki:* AgroanalysisA ECONOMIA mundial passa por uma crise fi nanceira sem precedentes nos últimos 80 anos.
+   - *oneri:* No entanto, em tempos de desaceleração da economia e de volatilidade, a gestão da redução de custos passa a ter um foco primordial nos negócios e deve ser estrategicamente estruturada e gerenciada.
+7. High-throughput DNA extraction from citrus young leaves in deep-well plates for multiplex PCR. (2026; Molecular biology reports; ülke bilgisi yok; dil en) — https://doi.org/10.1007/s11033-026-13038-5
+   - *olculmus_etki:* Methods The present work shows a streamlined adaptation of the Edwards DNA extraction method to a 96-deep-well plate format, designed to improve throughput while maintaining DNA quality suitable for PCR-based analyses.
+8. Les agrumes : dossier du mois (2009; Fruitrop (Ed. Française); ülke bilgisi yok; dil fr) — https://agritrop.cirad.fr/552781/
+   - *olculmus_etki:* La campagne d'agrumes d'hiver 2009-10 devrait permettre d'apporter une bouffée d'oxygène aux producteurs méditerranéens fragilisés par une succession de mauvais résultats économiques lors des campagnes antérieures.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=narenciye%20%C3%BCretim%20maliyeti%20azaltma)

@@ -644,3 +644,38 @@ En yeni 10 yayın:
 | 2024 | Optimal Beef Cow Culling Strategies in the U.S.: A Dynamic Linear Programing Framework | Journal of Agricultural and Applied Economics | cc-by | https://doi.org/10.1017/aae.2024.20 |
 | 2023 | Determination of Resistance to Tomato Yellow Leaf Curl Virus by Molecular Methods in Pink Beef Tomatoes | Ekin Journal of Crop Breeding and Genetics | belirtilmemiş | https://openalex.org/W4391424038 |
 | 2022 | The Effects of Breeder Age and Hatching Period on Fattening Performance and Carcass Characteristics in Geese | Emirates Journal of Food and Agriculture | cc-by-nc | https://doi.org/10.9755/ejfa.2021.v33.i12.2795 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-07dbdf3225352f2d`, P0, puan 65): **Kira: kaynaklı fiyat bulunamadı** — konu `ekonomi`, ürün `cattle`, kapsam Bursa.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 79 ham sonuç, 24 ilgili yayın, 9 yayında aday cümle, 4 yayında ölçülmüş etki; Türkiye adresli 1. Süre 71.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Yellow Passion Fruit Seed Meal (<i>Passiflora edulis</i> f. <i>flavicarpa</i>) as a Feed Ingredient for Fattening Steers: Effects on Intake, Weight Gain, <i>In Vitro</i> Fermentation and Feed Cost (2026; Animals; CH; dil en) — https://doi.org/10.3390/ani16162513
+   - *olculmus_etki:* Steers fed with 5% and 10% PSM showed numerically higher group-level fresh matter intake (1.10% and 9.34%, respectively), and significantly greater ADG over the entire trial (<i>p</i> = 0.00015) compared to CON.
+   - *olculmus_etki:* Feed cost was reduced by 57% and 46% when using diets containing 5% and 10% PSM, respectively.
+   - *olculmus_etki:* In conclusion, this study reveals that dietary inclusion of up to 10% PSM improves feed intake and growth performance in steers while reducing feed costs, supporting its value as a sustainable feed ingredient for beef cattle.
+2. Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers. (2026; Translational animal science; ülke bilgisi yok; dil en) — https://doi.org/10.1093/tas/txag183
+   - *olculmus_etki:* Starter starch did not affect average pre-weaning grain intake, body weight (BW), or average daily gain (ADG;  P  ≥ 0.25), but grain intake increased more rapidly with age in HS calves (starter × age,  P   P   P  ≥ 0.30).
+   - *olculmus_etki:* Feeding TMR reduced total cost of production by $124 per head ( P   P  = 0.69) and tended to increase net return by $105 per head ( P  = 0.10).
+   - *nitel_etki:* Overall, receiving diet had the greatest influence on production economics, whereas pre-weaning starter influenced liver abscess incidence in combination with receiving diet, indicating that early-life nutrition decisions have lasting consequences for BXD cattle.
+3. Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz (2024; Akademik Ziraat Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.29278/azd.1433917
+   - *olculmus_etki:* Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.
+   - *olculmus_etki:* Yem maliyetinin azaltılması ya da süt veriminin artırılması ile 1 L sütten elde edilen gelir artırılabilir.
+4. Economic and circular economy analysis of including potato waste in beef feedlot diets: a Canadian case study (2025; Frontiers in Sustainability; CH; dil en) — https://doi.org/10.3389/frsus.2025.1628164
+   - *olculmus_etki:* Diversion of cull potatoes from landfill to feed further offset beef finishing GHG emissions by more than 65% and up to 89% for scenarios with higher inclusion rates of cull potatoes.DiscussionIncreasing the use of palatable waste by-products like cull potatoes in feedlot diets can potentially reduc
+   - *nitel_etki:* IntroductionThe present study investigates the combined impact of adding a common agricultural waste by-product alternative feed (cull potatoes) to the diet of feedlot cattle on both economic profitability and greenhouse gas (GHG) emissions.MethodsA standard enterprise budget model for beef feedlots
+   - *nitel_etki:* We compared economic outcomes with the estimated GHG emissions associated with these production systems, along with the offset potential from diverting cull potatoes from landfill to feed for finishing beef cattle.ResultsInclusion of cull potatoes in beef feedlot diets generated a ‘win-win’ scenario
+5. Production Cost Comparisons Among Beef, Pork, and Chicken (2019; Beef Cattle Science Handbook; ülke bilgisi yok; dil en) — https://doi.org/10.1201/9780429045189-101
+   - *oneri:* are always difficult to obtain and define and thus should be viewed with caution.
+   - *oneri:* Economic theory suggests that, if feeder animal production activities are competitive, then profits/losses in producing feeder animals should be driven to zero in the long run.
+6. Avant-propos : Un dossier sur l’élevage caprin : pourquoi ? (2012; INRAE Productions Animales; FR; dil fr) — https://doi.org/10.20870/productions-animales.2012.25.3.3210
+   - *nitel_etki:* Des avancées dans les techniques d’élevage, notamment dans les domaines de l’alimentation et de la génétique, ont permis des améliorations assez rapides des performances des femelles laitières.
+7. Zootechnical Fattening Protocol for Mixed Breed Young Bulls with Zoo-sanitary Management System (2021; Bulletin of University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca: Veterinary Medicine; RO; dil en) — https://doi.org/10.15835/buasvmcn-vm:2020.0041
+   - *nitel_etki:* The addition of Sodium Bicarbonate in the F2 ration helps to alleviate certain digestive disorders, particularly acidosis and diarrhoea; therefore, reducing the production costs per kg of meat obtained from bulls fed with tomato which was available annually.
+8. Improved production efficiency in cattle to reduce their carbon footprint for beef production (2012; South African Journal of Animal Science; ZA; dil en) — https://doi.org/10.4314/sajas.v42i5.1
+   - *oneri:* The livestock industry should be aware of the effect of livestock on climate change and therefore it is important that mechanisms are put in place to mitigate this effect.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=besi%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma)

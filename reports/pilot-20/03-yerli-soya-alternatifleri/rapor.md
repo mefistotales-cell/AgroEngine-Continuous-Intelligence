@@ -912,3 +912,39 @@ En yeni 10 yayın:
 | 2025 | Assessment of Seed Viability Before and After Storage in Forage Pea (Pisum sativum L. var. arvense) Using Field and Laboratory Methods | Plants | cc-by | https://doi.org/10.3390/plants14182872 |
 | 2024 | Nitrogen Application and Seed Inoculation with Bradyrhizobium japonicum Bacteria Improved Yield and Quality Traits of Soybean [Glycine max ( | Polish Journal of Environmental Studies | cc-by-nc | https://doi.org/10.15244/pjoes/192372 |
 | 2023 | Yavru gökkuşağı alabalıkların beslenmesinde fındık küspesi ve zeolit kullanımının büyüme performansı, sindirim oranı ve besin kalitesi üzeri | Balıkesir Üniversitesi Fen Bilimleri Enstitüsü Der | belirtilmemiş | https://doi.org/10.25092/baunfbed.1192048 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-0eb2013b6b8c5c56`, P0, puan 75): **Sulama: kullanım miktarı kaynağı bulunamadı** — konu `ekonomi`, ürün `dairy`, kapsam Adana.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 75 ham sonuç, 27 ilgili yayın, 20 yayında aday cümle, 15 yayında ölçülmüş etki; Türkiye adresli 1. Süre 109.8 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. FOTOVOLTAİK VE BİYOGAZ ENERJİ SİSTEMLERİNİN ENERJİ VE ÇEVRESEL POTANSİYELLERİNİN İNCELENMESİ: SÜT SIĞIRI ÇİFTLİĞİ ÖRNEĞİ (2024; Uludağ University Journal of The Faculty of Engineering; TR; dil tr) — https://doi.org/10.17482/uumfd.1434976
+   - *olculmus_etki:* Güneş enerji sistemi için RETScreen programı kullanılarak süt sığırı çiftliğinin toplamda 1.026.597 kWh/yıl’lık elektrik üreteceği ve sistemin toplamda 345 tCO2/yıl sera gazı emisyonu azaltılabileceği tespit edilmiştir.
+2. Covering and Flaring Manure Storage Units as a Methane Mitigation Strategy for Small- to Midsize Dairy Operations in the United States. (2026; Environmental science & technology; ülke bilgisi yok; dil en) — https://doi.org/10.1021/acs.est.6c08139
+   - *olculmus_etki:* While AD systems are more economically feasible for large operations, the dairy segment with fewer than 1,000 cows still produces approximately 34% of U.S.
+   - *olculmus_etki:* We estimated technical CH4 mitigation potential under full cap-and-flare adoption using the IPCC Tier 2 model for 8,675 dairy farms across 38 US states.
+   - *olculmus_etki:* Under 100% adoption, liquid storage CH4 mitigation potential (GWP100 = 27) ranged from 5.53 MMT CO2e yr-1 (central 90% interval: 3.70-6.63) to 10.36 (central 90% interval: 6.93-12.42) depending on the Arrhenius activation energy and reference temperature constants applied, representing 16-30% of the
+3. Feeding lower-protein diets based on red clover and grass or alfalfa and corn silage does not affect milk production but improves nitrogen use efficiency in dairy cows (2023; Journal of Dairy Science; US; dil en) — https://doi.org/10.3168/jds.2022-22607
+   - *olculmus_etki:* The NUE was 5.7 percentage units higher in cows fed L than H.
+   - *olculmus_etki:* Feeding L also decreased milk and plasma urea concentrations by 4.4 mg/dL and 0.78 mmol/L, respectively.
+   - *olculmus_etki:* In study 2, DM intake was 2 kg/d lower in cows receiving L50 than H50.
+4. Perdas econômicas ocasionadas pelas enfermidades podais em vacas leiteiras confinadas em sistema free stall Economic losses caused by sequels of lameness in free-stall-housed dairy cows (2006; Arquivo Brasileiro de Medicina Veterinária e Zootecnia; BR; dil en) — https://doi.org/10.1590/s0102-09352006000600002
+   - *olculmus_etki:* O custo com tratamento e redução na produção de leite foi de US$95.80/vaca, o que representou US$52.69 por vaca alojada/ano.
+   - *olculmus_etki:* The total individual cost including treatment and reduction of milk production was US$95.80/cow or US$52.69 per housed cow/year.
+5. EFEITO DO MANEJO SANITÁRIO SOBRE A PRODUTIVIDADE DE VACAS LEITEIRAS (2026; Aurum Editora eBooks; ülke bilgisi yok; dil pt) — https://doi.org/10.63330/livroautoral1032026-029
+   - *olculmus_etki:* A higiene das instalações, o monitoramento sanitário e a desinfecção dos tetos reduziram a contaminação bacteriana, a mastite clínica e subclínica e a contagem de células somáticas, o que pode elevar a produção leiteira em 7% a 10%.
+   - *olculmus_etki:* Na reprodução, as doenças infecciosas foram responsáveis por 37% a 50% das perdas gestacionais, e a vacinação contra BVD, BoHV-1 e leptospirose favoreceu o aumento das taxas de prenhez.
+6. Evaluación del Residuo del Cultivo de Agaricus bisporus como Alimento de Vacas Lecheras en Lactancia Media (2014; Revista Facultad Nacional de Agronomía Medellín; CO; dil es) — https://doi.org/10.15446/rfnam.v67n2.44175
+   - *olculmus_etki:* El tratamiento experimental redujo los nutrientes digeribles totales de la dieta total en 2%.
+   - *olculmus_etki:* bisporus (Champiñosa) se obtenía una reducción en los costos de alimentación de $403 pesos colombianos/vaca/día.
+7. Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz (2024; Akademik Ziraat Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.29278/azd.1433917
+   - *olculmus_etki:* Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.
+   - *olculmus_etki:* Yem maliyetinin azaltılması ya da süt veriminin artırılması ile 1 L sütten elde edilen gelir artırılabilir.
+8. Impacto da pandemia SARS-CoV-2 sobre o custo dos principais insumos de alimentação de vacas leiteiras (2023; Anais do Encontro Nacional de Engenharia de Produção; BR; dil pt) — https://doi.org/10.14488/enegep2023_tn_wg_405_1994_45421
+   - *olculmus_etki:* A pandemia SARS-CoV-2, popularmente conhecida como COVID-19, causou um colapso no sistema de sade dos pases, mudando toda a estrutura de aquisio de produtos, alimentao e matria-prima, acarretando no aumento excessivo da inflao e dificultando a importao e exportao destes produtos.
+   - *olculmus_etki:* Foi possvel identificar um aumento considervel na cadeia de todos os gros analisados, com a soja apresentando um aumento de 33,97%, o milho 42,24% e o sorgo granfero 52,38%, valores adequados composio da rao bovina.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma)

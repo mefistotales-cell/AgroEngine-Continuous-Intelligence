@@ -437,3 +437,41 @@ En yeni 10 yayın:
 | 2026 | Comparison of Machine Learning and Empirical Methods for Data-Efficient Estimation of Reference Evapotranspiration in a Semiarid Region | Journal of Irrigation and Drainage Engineering | belirtilmemiş | https://doi.org/10.1061/jidedh.ireng-10693 |
 | 2026 | Performance Evaluation of Irrigation Efficiency, Managerial Effectiveness, and Water Economic Productivity in Consolidated Agricultural Land | Turkish Journal of Agriculture - Food Science and  | cc-by-nc | https://doi.org/10.24925/turjaf.v14i5.1366-1376.8805 |
 | 2026 | Reduced irrigation demand in maize cultivation through soil amendment with sheep wool: a natural water retention strategy | Plant and Soil | cc-by | https://doi.org/10.1007/s11104-026-08625-1 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-4e5694fa3673c475`, P0, puan 80): **Mazot: kullanım miktarı kaynağı bulunamadı** — konu `ekonomi`, ürün `maize`, kapsam Adana.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 96 ham sonuç, 38 ilgili yayın, 29 yayında aday cümle, 20 yayında ölçülmüş etki; Türkiye adresli 3. Süre 136.7 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Analitik Hiyerarşi Yöntemi ile Bitki Koruma Makinesi Seçimi: Mısır Bitkisi Örneği (2024; Turkish Journal of Agriculture - Food Science and Technology; TR; dil tr) — https://doi.org/10.24925/turjaf.v12i3.453-461.6722
+   - *olculmus_etki:* Literatürden yararlanılarak belirlenen kriterler arasından bitki koruma makinesi seçimi probleminde yöntemin etkililiği (%30) en önemli kriter olmuştur.
+   - *olculmus_etki:* Erken dönemde bitki koruma makinaları tercih ağırlığı birbirine yakın olup zirai insansız hava aracı için 0,35, traktör tahrikli pülverizatör için 0,34, sırt pülverizatörü için 0,31 olduğu görülmüştür.
+   - *nitel_etki:* Belirlenen yedi kriter, üç farklı bitki koruma makinası için Analitik Hiyerarşi Süreci (AHP) değerlendirme formu ile uzmanların görüşlerine sunulmuş ve elde edilen kriter ağırlıklar dikkate alınarak sonuçlar hesaplanmıştır.
+2. Kahramanmaraş İli Pazarcık İlçesinde Mısır Üretim Faaliyetinin Ekonomik Analizi (2018; Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi; TR; dil tr) — https://doi.org/10.18016/ksutarimdoga.vi.472962
+   - *oneri:* Bu sebeple prim desteklerinin ve diğer girdi desteklerinin arttırılması önerilmektedir.
+3. Exploring Winter Legume Cover Crop Management Strategies in Irrigated Maize Monoculture Systems (2026; Agronomy; CH; dil en) — https://doi.org/10.3390/agronomy16060630
+   - *olculmus_etki:* During a four-year field trial, under irrigated conditions in the Ebro valley (NE Spain), three leguminous cover crop species (pea, common vetch and hairy vetch), two cover crop seeding methods (conventional tillage and no-tillage) and two seeding rates (normal and 25% reduced) were tested and compa
+   - *olculmus_etki:* Pea and common vetch produced more biomass (+76%) and had a higher N uptake (+50 to 60%) compared to hairy vetch.
+   - *olculmus_etki:* The sowing of the cover crops after no-tillage combined with a reduced sowing rate reduced biomass production by 14%.
+4. Préface (2011; INRAE Productions Animales; FR; dil fr) — https://doi.org/10.20870/productions-animales.2010.23.2.3292
+   - *olculmus_etki:* La sélection génétique a renforcé les gains de productivité (+ 40 oeufs pour une année de production et réduction de l’indice de consommation de 15% en 20 ans !).
+   - *olculmus_etki:* La consommation de protéines de l’oeuf a augmenté de plus de 25% en 20 ans (2,53 g/personne/j vs 4,3 g pour le lait en 2005) et poursuivra sa croissance rapide notamment dans les pays en développement
+   - *nitel_etki:* L’objet de ce numéro spécial d’INRA Productions Animales est de rassembler les principales informations qui ont contribué au développement économique récent de ce produit, de rappeler les efforts en génétique, élevage et nutrition qui ont assuré des progrès quantitatifs et qualitatifs remarquables d
+5. <b>Impactos financeiros da adoção de manejo integrado de pragas na cultura do tomateiro</b> - DOI: 10.4025/actasciagron.v26i2.1889 (2008; Acta Scientiarum. Agronomy; BR; dil en) — https://doi.org/10.4025/actasciagron.v26i2.1889
+   - *olculmus_etki:* O uso de NC reduziu de 25 a 87% as aplicações de inseticidas e em 20% o custo de produção.
+   - *olculmus_etki:* A adoção de NC + faixas de cultivo reduziu em 37% o custo de produção e possibilitou a ocorrência de maiores populações de Hymenoptera predadores, principalmente no cultivo de inverno-primavera.
+   - *nitel_etki:* O tratamento que apresentou as maiores produtividades e rentabilidade econômica, além de proporcionar a maior redução nas aplicações de inseticidas, foi o uso de faixa de cultivo com sorgo + NC
+6. Avaliação econômica da terminação em confinamento de novilhos jovens e superjovens de diferentes grupos genéticos (2006; Revista Brasileira de Zootecnia; BR; dil en) — http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1516-35982006000100039
+   - *olculmus_etki:* Objetivou-se avaliar economicamente a terminação em confinamento de novilhos jovens e superjovens dos grupos genéticos 5/8Charolês (CH) 3/8Nelore (NE) e 5/8NE 3/8CH.
+   - *olculmus_etki:* As lucratividades total e mensal foram, respectivamente, de 25,79 e 4,19% para os novilhos jovens, de 26,19 e 2,68% para os superjovens PF e de 28,11 e 3,60% para os superjovens ECF, demonstrando que a redução no período de alimentação em confinamento de novilhos de corte promoveu aumento na lucrati
+7. Propuesta de agrupación de pequeños productores de maíz para alcanzar la eficiencia económica en el Estado de México (2023; Revista Mexicana de Ciencias Agrícolas; MX; dil es) — https://doi.org/10.29312/remexca.v14i3.3036
+   - *olculmus_etki:* Los resultados indican que la agrupación para movilización de semilla mejorada (UPISM) sea 33-40 ha o de 6-27 UP reduciendo el costo en 55%, para el caso de fertilizante (UPIF) de 15-25 ha o de 3 a 14 UP que permite reducir el costo en 27%, la adquisición de maquinaria (UPITR) es rentable a partir d
+   - *olculmus_etki:* Por último, la UPI Integral sugiere la agrupación de 40 ha lo que permitiría reducir los costos en 55, 38, 10 y 48%, respectivamente.
+8. Determinación del potencial promotor del crecimiento vegetal de Azotobacter spp. aislados de la rizósfera de malezas en cultivos de maíz (Zea mays L.) (2015; Scientia Agropecuaria; PE; dil en) — http://www.redalyc.org/articulo.oa?id=357643270002
+   - *olculmus_etki:* Los fertilizantes químicos representan entre 20% y 30% de los costos de producción de un cultivo, utilizados correctamente incrementan la productividad y rentabilidad; sin embargo, cada año aumenta la cantidad de fertilizantes por aplicar, debido a la deficiencia de adsorción en el suelo y absorción
+   - *olculmus_etki:* Las bacterias se aislaron de la rizósfera de malezas, obteniendo 305 cultivos puros de bacterias, de los cuales 133 cultivos puros (43,7%) se identificaron como Azotobacter spp., investigándose su reacción bioquímica en reducción de nitratos, utilización de sacarosa, glucosa, maltosa, manitol, ramno
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=m%C4%B1s%C4%B1r%20%C3%BCretim%20maliyeti%20azaltma)
