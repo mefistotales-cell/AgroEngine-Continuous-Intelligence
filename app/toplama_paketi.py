@@ -248,13 +248,23 @@ def oranlar(db, gun_sayisi=7):
     return out
 
 
-def yonlendirme(db, simdi=None, en_az_oran=0.5, tazelik_saat=24):
-    """Kaynak → okuyacak ortam. Sunucu son 3 günde en az yarı yarıya başarılı ve son başarısı taze ise `sunucu`
-    (GitHub o kaynağı sorgulamaz); değilse `github` (sunucu kesilirse bilgi akışı GitHub'da sürer)."""
+# Toplama ilkesi (editör kararı, 13 Aralık 2026): kaynaklar sunucudan okunur, GitHub yalnız yayın (data dalı, arşiv,
+# inceleme) için kullanılır. `sunucu`: sunucunun denediği her kaynak GitHub'da sorgulanmaz; `karma`: eski düzen
+# (sunucu son 3 günde en az yarı yarıya başarılı ve taze değilse GitHub okur).
+TOPLAMA_ILKESI = "sunucu"
+
+
+def yonlendirme(db, simdi=None, en_az_oran=0.5, tazelik_saat=24, ilke=None):
+    """Kaynak → okuyacak ortam. `sunucu` ilkesinde sunucunun son 3 günde denediği her kaynak `sunucu`dur (başarısız
+    kaynak da; onarımı sunucuda yapılır). `karma` ilkesinde sunucu yeterince başarılı ve taze değilse `github`."""
+    ilke = ilke or TOPLAMA_ILKESI
     simdi = simdi or datetime.now(timezone.utc)
     out = {}
     for name, o in oranlar(db, 3).items():
         s = o.get("sunucu") or {}
+        if ilke == "sunucu":
+            out[name] = "sunucu" if s.get("deneme") else "github"
+            continue
         taze = False
         if s.get("son_basari"):
             try:

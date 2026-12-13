@@ -115,7 +115,7 @@ def test_export_records_git_error_without_secrets(tmp_path, monkeypatch):
     ss.ingest(b, tmp_path / "research.duckdb", status)
     st = json.loads(status.read_text())
     assert st["code_version"] is None and st["code_version_error"] == b["code_version_error"]
-    assert set(st["kaynak_yonlendirme"]) == {"uretildi", "kaynaklar", "sunucuda"}
+    assert set(st["kaynak_yonlendirme"]) == {"uretildi", "kaynaklar", "sunucuda", "ilke"}
     assert st["sunucu_adaylari"]["adaylar"] == []
     assert st["server_package_summary"]["errors"] == []
     assert "ghp_" not in status.read_text()
