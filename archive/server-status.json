@@ -25,25 +25,23 @@
     ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-13T02:22:17Z",
+        "last": "2026-12-13T04:24:09Z",
         "age_h": 0.3,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-12T23:44:00Z",
-        "age_h": 3.0,
+        "last": "2026-12-13T02:44:58Z",
+        "age_h": 2.0,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-13T02:23:22Z",
+        "last": "2026-12-13T04:25:23Z",
         "age_h": 0.3,
         "limit_h": 2
       }
     },
-    "checked_at": "20261213T024305Z",
-    "kicked": [
-      "Server sync"
-    ]
+    "checked_at": "20261213T044205Z",
+    "kicked": []
   },
   "search_engines": {
     "duckduckgo": {
@@ -61,5 +59,5 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261213T024339Z"
+  "synced_at": "20261213T045709Z"
 }
