@@ -6,7 +6,7 @@ Akış (yeni motor ya da veritabanı yok):
   2. Aday: `lastmod` > son koşu tarihi (ilk koşuda bugün − ilk_pencere_gun). Daha önce okunmuş ve `lastmod`'u
      değişmemiş kayıt yeniden okunmaz (hazinedeki AGRIS künyeleri + durum dosyasındaki ilgisiz kayıtlar).
   3. Koşu başına en çok `kosu_siniri` kayıt sayfası okunur (sağlayıcılar arasında sırayla, en yeni önce).
-  4. Konu süzgeci (başlık + AGROVOC + özet; config sözlüğü): ilgili kayıt `research` künyesi olur. İlgisiz kayıt
+  4. Konu süzgeci (başlık + AGROVOC; config sözlüğü): ilgili kayıt `research` künyesi olur. İlgisiz kayıt
      yalnız sayılır ve kimliği durum dosyasına yazılır (yeniden okunmaz).
   5. Mükerrer: anahtar DOI varsa `doi:<doi>|agris`, yoksa `agris:<kayıt kimliği>`. Hazinede aynı DOI'yi taşıyan
      başka bir bilim kaydı varsa AGRIS künyesi yazılmaz (sayılır). Güncellenen kayıt aynı anahtarın yeni sürümüdür.
@@ -49,8 +49,11 @@ def _norm(s):
 
 
 def konular(kayit, sozluk):
-    """Kayıt metninde geçen konu anahtarları (kelime sınırıyla). Boşsa ilgisiz."""
-    metin = _norm(" ".join([kayit.get("baslik") or "", " ".join(kayit.get("agrovoc") or []), kayit.get("ozet") or ""]))
+    """Başlık ve AGROVOC anahtar kelimelerinde geçen konular (kelime sınırıyla). Boşsa ilgisiz.
+
+    Özet bilerek dışarıda: ilk koşuda (13 Ara 2026) özetteki genel sözcükler ("remote sensing", "concentrate",
+    "fertilizer") 16 eşleşmenin 7'sini konu dışından getirdi."""
+    metin = _norm(" ".join([kayit.get("baslik") or "", " ".join(kayit.get("agrovoc") or [])]))
     return sorted(k for k, terimler in sozluk.items() if any(_norm(t) in metin for t in terimler))
 
 
