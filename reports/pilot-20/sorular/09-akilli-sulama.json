@@ -1,0 +1,46 @@
+{
+ "id": "pilot20-akilli-sulama",
+ "soru": "Adana ve Şanlıurfa'da mısır ve pamukta akıllı sulama (sensörlü planlama, damla, kısıntılı sulama) su tüketimini ve maliyeti verim kaybı olmadan ne kadar azaltabilir?",
+ "urunler": [
+  "maize",
+  "cotton"
+ ],
+ "iller": [
+  "Adana",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "iklim",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "irrigation scheduling",
+  "smart irrigation"
+ ],
+ "alternatifler": [
+  {
+   "ad": "damla sulama",
+   "anahtar_kelimeler": [
+    "drip"
+   ]
+  },
+  {
+   "ad": "sensörlü sulama planlaması",
+   "anahtar_kelimeler": [
+    "soil moisture sensor",
+    "irrigation scheduling"
+   ]
+  },
+  {
+   "ad": "kısıntılı sulama",
+   "anahtar_kelimeler": [
+    "deficit irrigation"
+   ]
+  }
+ ]
+}

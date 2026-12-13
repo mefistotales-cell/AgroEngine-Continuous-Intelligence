@@ -35,8 +35,13 @@ ARAMALAR = {
     7: ["citrus orange mandarin lemon production cost profitability", "turunçgil narenciye üretim maliyeti"],
     8: ["sunflower production cost profitability", "ayçiçeği üretim maliyeti karlılık"],
     9: ["drip irrigation economic analysis cost", "damla sulama ekonomik analiz maliyet"],
+    14: ["agricultural robot economic analysis cost", "tarım robotu otomasyon ekonomik analiz maliyet",
+         "farm mechanization cost profitability"],
+    15: ["precision agriculture economic analysis cost", "hassas tarım ekonomik analiz maliyet",
+         "drone UAV spraying cost agriculture", "variable rate application economic"],
     18: ["agricultural support payments farm income", "tarımsal destekleme ödemeleri çiftçi gelir"],
-    19: ["postharvest loss economic", "hasat sonrası kayıp ekonomik"],
+    19: ["postharvest loss economic", "hasat sonrası kayıp ekonomik", "postharvest losses tomato citrus percentage",
+         "hasat sonrası kayıp oranı meyve sebze", "food loss fruit vegetable supply chain Turkey", "soğuk hava deposu ekonomik analiz"],
 }
 
 BIRIM = re.compile(
@@ -66,12 +71,18 @@ def cumleler(metin):
     return [c.strip() for c in re.split(r"(?<=[.;!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])", metin) if c.strip()]
 
 
+KAYIP = re.compile(r"\bloss|kayıp|kayb|waste|israf|\bfire\b", re.I)
+YUZDE = re.compile(r"(?:%\s*\d[\d.,]*|\d[\d.,]*\s*(?:%|percent|yüzde))", re.I)
+
+
 def degerler(metin):
     out = []
     for c in cumleler(metin):
         if not ANAHTAR.search(c):
             continue
         m = [x for x in BIRIM.finditer(c) if re.search(r"\d", x.group(1))]
+        if not m and KAYIP.search(c):  # kayıp oranı (yüzde) da ekonomik değerdir
+            m = list(YUZDE.finditer(c))
         if m:
             out.append({"alinti": c[:300], "birimli_deger": [x.group(0).strip()[:60] for x in m][:4]})
     return out[:4]

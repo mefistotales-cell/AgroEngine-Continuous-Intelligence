@@ -1,0 +1,2656 @@
+{
+ "gorev_id": "pilot20-destekler-20261213T180835Z-23727114",
+ "baslangic": "2026-12-13T18:08:35Z",
+ "soru": {
+  "id": "pilot20-destekler",
+  "soru": "Konya ve Adana'da buğday, mısır, pamuk ve ayçiçeğinde Türkiye tarımsal destekleri üretici gelirinin ne kadarını oluşturuyor; AB proje fonlarından (CORDIS) Türkiye ortaklı tarım projeleri hangi alanlarda?",
+  "urunler": [
+   "wheat",
+   "maize",
+   "cotton",
+   "sunflower"
+  ],
+  "iller": [
+   "Konya",
+   "Adana"
+  ],
+  "motorlar": [
+   "uretim",
+   "ekonomi",
+   "pazar",
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "subsidy",
+   "support",
+   "destek",
+   "CAP",
+   "IPARD"
+  ],
+  "alternatifler": []
+ },
+ "sure_ms": 5934,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 4327,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 1602,
+   "motorlar": [
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://biruni.tuik.gov.tr/medas/",
+    "https://doi.org/10.30910/turkjans.708919",
+    "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "ekonomi"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://biruni.tuik.gov.tr/medas/",
+    "https://doi.org/10.30910/turkjans.708919",
+    "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "uretim": {
+   "durum": "tamam",
+   "sure_ms": 1266,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 1
+  },
+  "ekonomi": {
+   "durum": "tamam",
+   "sure_ms": 303,
+   "hata": null,
+   "kaynak_sayisi": 12,
+   "eksik_sayisi": 51
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 12,
+   "hata": null,
+   "kaynak_sayisi": 14,
+   "eksik_sayisi": 6
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 7,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 13,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Konya ve Adana'da buğday, mısır, pamuk ve ayçiçeğinde Türkiye tarımsal destekleri üretici gelirinin ne kadarını oluşturuyor; AB proje fonlarından (CORDIS) Türkiye ortaklı tarım projeleri hangi alanlarda?",
+   "urunler": [
+    "wheat",
+    "maize",
+    "cotton",
+    "sunflower"
+   ],
+   "iller": [
+    "Konya",
+    "Adana"
+   ],
+   "motorlar": [
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [],
+   "motoru_olmayan_konular": []
+  },
+  "eslestir": {
+   "iller": [
+    "Konya",
+    "Adana"
+   ],
+   "plaka": {
+    "Konya": "42",
+    "Adana": "1"
+   },
+   "urunler": [
+    "wheat",
+    "maize",
+    "cotton",
+    "sunflower"
+   ],
+   "urun_anahtarlari": {
+    "wheat": {
+     "medas_pazar": [
+      "wheat"
+     ],
+     "turkce": "buğday",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "buğday"
+     ],
+     "rehber": [
+      "buğday"
+     ]
+    },
+    "maize": {
+     "medas_pazar": [
+      "maize"
+     ],
+     "turkce": "mısır",
+     "don": "mısır (dane)",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "mısır"
+     ],
+     "rehber": [
+      "mısır (dane)",
+      "mısır (silajlık)"
+     ]
+    },
+    "cotton": {
+     "medas_pazar": [
+      "cotton"
+     ],
+     "turkce": "pamuk",
+     "don": "pamuk",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "pamuk"
+     ],
+     "rehber": [
+      "pamuk"
+     ]
+    },
+    "sunflower": {
+     "medas_pazar": [
+      "sunflower"
+     ],
+     "turkce": "ayçiçeği",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "ayçiçeği"
+     ],
+     "rehber": [
+      "ayçiçeği"
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "subsidy",
+    "support",
+    "destek",
+    "CAP",
+    "IPARD"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "ayçiçeği",
+    "buğday",
+    "cotton",
+    "maize",
+    "mısır",
+    "pamuk",
+    "sunflower",
+    "wheat"
+   ],
+   "iller": [
+    "Adana",
+    "Konya"
+   ],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 29,
+     "urun_ve_il": 4
+    },
+    "research.comparisons": {
+     "urun": 59,
+     "urun_ve_il": 1
+    },
+    "research.cost_doc_progress": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 1261,
+     "urun_ve_il": 2
+    },
+    "research.cross_verifications": {
+     "urun": 273,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 1088,
+     "urun_ve_il": 0
+    },
+    "research.indicator_verifications": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 116,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 101,
+     "urun_ve_il": 1
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 3,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 1086,
+     "urun_ve_il": 28
+    },
+    "research.livestock_identity": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 2412,
+     "urun_ve_il": 102
+    },
+    "research.review_queue_listings": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 4,
+     "urun_ve_il": 0
+    },
+    "research.server_source_status": {
+     "urun": 14,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 6
+    },
+    "research.turkey_candidates": {
+     "urun": 236,
+     "urun_ve_il": 4
+    },
+    "research.world_candidates": {
+     "urun": 38,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "uretim": {
+    "bulgu": {
+     "Konya": {
+      "wheat": {
+       "son_yil": 2025,
+       "uretim_ton": 1071929,
+       "verim": [
+        [
+         "Buğday, Durum Buğdayı Hariç",
+         "263",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        1071929,
+        1556550
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "maize": {
+       "son_yil": 2025,
+       "uretim_ton": 1900999,
+       "verim": [
+        [
+         "Mısır",
+         "1185",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        621884,
+        2044202
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "sunflower": {
+       "son_yil": 2025,
+       "uretim_ton": 217045,
+       "verim": [
+        [
+         "Ayçiçeği Tohumu (Yağlık)",
+         "347",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        165285,
+        324790
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     },
+     "Adana": {
+      "wheat": {
+       "son_yil": 2025,
+       "uretim_ton": 299468,
+       "verim": [
+        [
+         "Buğday, Durum Buğdayı Hariç",
+         "248",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        299468,
+        707343
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "maize": {
+       "son_yil": 2025,
+       "uretim_ton": 1031473,
+       "verim": [
+        [
+         "Mısır",
+         "1155",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        717802,
+        1086606
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "cotton": {
+       "son_yil": 2025,
+       "uretim_ton": 46550,
+       "verim": [
+        [
+         "Pamuk, Çırçırlanmamış (Kütlü)",
+         "466",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        46550,
+        206143
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "sunflower": {
+       "son_yil": 2025,
+       "uretim_ton": 160541,
+       "verim": [
+        [
+         "Ayçiçeği Tohumu (Yağlık)",
+         "224",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        160541,
+        264852
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     }
+    },
+    "eksik": [
+     [
+      "uretim",
+      "cotton",
+      "Konya",
+      "MEDAS'ta kayıt yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "url": "https://biruni.tuik.gov.tr/medas/",
+      "dosya": "datasets/official/medas_il.csv.gz",
+      "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0"
+     }
+    ],
+    "uyari": [
+     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1266
+   },
+   "ekonomi": {
+    "bulgu": {
+     "Konya": {
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "cotton": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Pamuk (kütlü)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 549.0,
+          "kosullu": {
+           "planli_uretim": 549.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 825.75,
+          "kosullu": {
+           "planli_uretim": 825.75
+          }
+         },
+         "2027": {
+          "temel_tl_da": 994.5,
+          "kosullu": {
+           "planli_uretim": 994.5
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "sunflower": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": [
+        213.7,
+        213.7
+       ],
+       "bilesenler": {
+        "kira": {
+         "aralik": null,
+         "birim": null
+        }
+       },
+       "baslik": "Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik",
+       "fiyat_yillari": [
+        2019
+       ],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Ayçiçeği (yağlık)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 366.0,
+          "kosullu": {
+           "planli_uretim": 366.0,
+           "yeralti_su_kisiti": 292.8,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 550.5,
+          "kosullu": {
+           "planli_uretim": 550.5,
+           "yeralti_su_kisiti": 440.4,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 663.0,
+          "kosullu": {
+           "planli_uretim": 663.0,
+           "yeralti_su_kisiti": 530.4,
+           "yerli_sertifikali_tohum": 265.2
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     },
+     "Adana": {
+      "wheat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Buğday",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 317.2,
+          "kosullu": {
+           "planli_uretim": 317.2,
+           "yeralti_su_kisiti": 341.6,
+           "sertifikali_tohum": 122.0
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yeralti_su_kisiti": 513.8,
+           "sertifikali_tohum": 205.52
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yeralti_su_kisiti": 618.8,
+           "sertifikali_tohum": 247.52
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "maize": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Mısır (dane)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 244.0,
+          "kosullu": {
+           "planli_uretim": 244.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 477.1,
+          "kosullu": {
+           "planli_uretim": 477.1,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 574.6,
+          "kosullu": {
+           "planli_uretim": 574.6,
+           "yerli_sertifikali_tohum": 442.0
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "cotton": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": [
+        1621.5926275992438,
+        2002.0
+       ],
+       "bilesenler": {
+        "gübre": {
+         "aralik": null,
+         "birim": null
+        },
+        "ilaç": {
+         "aralik": null,
+         "birim": null
+        },
+        "tohum": {
+         "aralik": null,
+         "birim": null
+        },
+        "kira": {
+         "aralik": null,
+         "birim": null
+        }
+       },
+       "baslik": "Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik",
+       "fiyat_yillari": [
+        2020,
+        2021
+       ],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Pamuk (kütlü)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 549.0,
+          "kosullu": {
+           "planli_uretim": 549.0,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 825.75,
+          "kosullu": {
+           "planli_uretim": 825.75
+          }
+         },
+         "2027": {
+          "temel_tl_da": 994.5,
+          "kosullu": {
+           "planli_uretim": 994.5
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      },
+      "sunflower": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": true,
+        "urun": "Ayçiçeği (yağlık)",
+        "diger_urunler": false,
+        "yillar": {
+         "2025": {
+          "temel_tl_da": 366.0,
+          "kosullu": {
+           "planli_uretim": 366.0,
+           "yeralti_su_kisiti": 292.8,
+           "yerli_sertifikali_tohum": 146.4
+          }
+         },
+         "2026": {
+          "temel_tl_da": 550.5,
+          "kosullu": {
+           "planli_uretim": 550.5,
+           "yeralti_su_kisiti": 440.4,
+           "yerli_sertifikali_tohum": 220.2
+          }
+         },
+         "2027": {
+          "temel_tl_da": 663.0,
+          "kosullu": {
+           "planli_uretim": 663.0,
+           "yeralti_su_kisiti": 530.4,
+           "yerli_sertifikali_tohum": 265.2
+          }
+         }
+        },
+        "not": "gelir kalemi; maliyetten düşülmez. Temel destek dışındakiler koşulludur (planlı üretim, yeraltı suyu kısıtlı alan, sertifikalı tohum kullanımı); havza ve ÇKS koşulları denetlenmez. Kaynak: config/tarimsal_destekler.json"
+       }
+      }
+     }
+    },
+    "eksik": [
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Konya",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Konya",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "wheat",
+      "Adana",
+      "Kira: fiyat başka bir ile ait"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "maize",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Adana",
+      "İşçilik: miktarın dönemi belgede yok"
+     ],
+     [
+      "ekonomi",
+      "cotton",
+      "Adana",
+      "Sulama: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sunflower",
+      "Adana",
+      "Kira: fiyat başka bir ile ait"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "dugmeci-2020-konya-aycicegi:01",
+      "url": "https://doi.org/10.30910/turkjans.708919",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tzob-2021-11:01",
+      "url": "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "bolat-2023-adana-pamuk:02",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "tzob-2021-11:02",
+      "url": "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "bolat-2023-adana-pamuk:03",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:24",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:25",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:22",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:23",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:19",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "kadirli-2023-pamuk:20",
+      "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+      "tur": "maliyet_kaynagi"
+     },
+     {
+      "ad": "AgroEngine girdi fiyatları",
+      "tur": "kaynakli_fiyat",
+      "donem": "",
+      "lisans": "",
+      "dosya": "config/agroengine_girdi_fiyatlari.json",
+      "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d"
+     }
+    ],
+    "uyari": [
+     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz."
+    ],
+    "spb": {},
+    "durum": "tamam",
+    "sure_ms": 303
+   },
+   "pazar": {
+    "bulgu": {
+     "Adana": {
+      "cotton": {
+       "borsa_fiyat_kaydi": 3,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Kütlü Pamuk (40 Rand. Makine Toplama)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 38.0,
+         "en_cok": 39.5,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Roll. Çuk. Std. 1B (51-52R)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 93.0,
+         "en_cok": 94.0,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Roll. Çuk. Std. Eks.(41R)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 94.0,
+         "en_cok": 95.0,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      },
+      "maize": {
+       "borsa_fiyat_kaydi": 2,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Mısır (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Mısır (1.Sınıf TÜRİB Ort. Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 14.8,
+         "en_cok": 15.1,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      },
+      "sunflower": {
+       "borsa_fiyat_kaydi": 1,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Ayçiçeği (40 Rand. Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 32.5,
+         "en_cok": 33.5,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 6,
+       "hal_bulteninde": false,
+       "fiyatlar": [
+        {
+         "urun": "Buğday (1.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Buğday (2.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Buğday (3.Sınıf Serbest Piyasa Fiyatı)",
+         "tarih": "2026-12-09",
+         "islem": "islem_yok",
+         "en_az": null,
+         "en_cok": null,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (1.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 16.75,
+         "en_cok": 16.75,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (2.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 16.5,
+         "en_cok": 16.5,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        },
+        {
+         "urun": "Ekmeklik Buğday (3.Sınıf)",
+         "tarih": "2026-12-09",
+         "islem": "islem_var",
+         "en_az": 15.75,
+         "en_cok": 15.75,
+         "para": "TL",
+         "birim": "kanit_gerekli",
+         "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf"
+        }
+       ]
+      }
+     },
+     "Konya": {
+      "maize": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "sunflower": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      },
+      "wheat": {
+       "borsa_fiyat_kaydi": 0,
+       "hal_bulteninde": false,
+       "fiyatlar": []
+      }
+     }
+    },
+    "eksik": [
+     [
+      "pazar",
+      "wheat",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "maize",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "cotton",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sunflower",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "wheat",
+      null,
+      "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+     ],
+     [
+      "pazar",
+      "sunflower",
+      null,
+      "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "Adana Ticaret Borsası",
+      "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+      "tur": "borsa_bulteni",
+      "donem": "2026-12-09",
+      "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "maize": {
+      "maize": {
+       "madde": "Maize",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 14.45,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 11.06,
+       "son12_max": 14.45,
+       "kayit": 34,
+       "bir_yil_once": 11.04
+      }
+     },
+     "cotton": {
+      "cotton": {
+       "madde": "Cotton (not ginned)",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 36.92,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 27.17,
+       "son12_max": 36.92,
+       "kayit": 34,
+       "bir_yil_once": 28.28
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 12
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Sulfur and nitrogen nutrition status in flag leaf and shoot samples collected from wheat growing areas in Çukurova, Central Anatolia and GAP regions of Turkey.",
+       "doi": "10.1016/j.sjbs.2021.05.010",
+       "yil": 2021,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Optimizing agricultural production for economic sustainability of sunflower across climatic zones.",
+       "doi": "10.1038/s41598-026-37479-x",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Analyzing sustainable cotton production in Türkiye through the water energy carbon nexus framework.",
+       "doi": "10.1038/s41598-026-41947-9",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Enhancing water use efficiency and nutritional quality of maize fodder under deficit irrigation with microbial and potassium amendments.",
+       "doi": "10.1186/s12870-026-08335-x",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+       "doi": "10.1186/s12870-026-09635-y",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Soil Salinization and Ancient Hulled Wheat: A Study on Antioxidant Defense Mechanisms.",
+       "doi": "10.3390/plants14050678",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity.",
+       "doi": "10.3390/plants15172734",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Accelerating silage maize breeding: forage yield and nutritive quality of doubled haploid-derived hybrids.",
+       "doi": "10.7717/peerj.20197",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 7
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [
+      {
+       "ad": "Yerel kalibrasyonlu nem istasyonu",
+       "bolge": "Tarsus, açık tarla",
+       "basari_olcutu": "Aynı referansa göre hatayı azaltmalı ve saha ziyareti süresini kısaltmalı."
+      },
+      {
+       "ad": "Traktöre takılan yabancı ot haritalama kamerası",
+       "bolge": "Adana, sıra bitkileri",
+       "basari_olcutu": "Ürün sırasını yanlış işaretleme kontrol değerini aşmamalı; değerlendirme süresi kısalmalı."
+      },
+      {
+       "ad": "Kasaya bağlı parti ve fire takibi",
+       "bolge": "Mersin, domates",
+       "basari_olcutu": "Nakliye ve dönüş bedeli düşüldükten sonra satılabilir ürün marjı artmalı."
+      },
+      {
+       "ad": "Budama artığı toplama ve ortak sevk",
+       "bolge": "Balıkesir, zeytin",
+       "basari_olcutu": "Alıcı teklifinden teslim maliyetleri çıkarılınca katkı pozitif olmalı."
+      },
+      {
+       "ad": "Yem karma tartısında sapma takibi",
+       "bolge": "Konya, süt sığırı",
+       "basari_olcutu": "Hayvan refahı ve süt kalitesi korunurken yem gideri/kg süt düşmeli."
+      },
+      {
+       "ad": "Ahır içi sıcaklık ve nem uyarısı",
+       "bolge": "Adana, süt sığırı",
+       "basari_olcutu": "Riskli saatlerde müdahale gecikmesi azalmalı, su ve elektrik maliyeti raporlanmalı."
+      },
+      {
+       "ad": "Kooperatif makine rezervasyonu",
+       "bolge": "Çukurova, tarla kooperatifi",
+       "basari_olcutu": "Gecikme kaynaklı ürün kaybı dâhil toplam TL/da azalmalı."
+      },
+      {
+       "ad": "Tek vanalı açık kaynak sulama kutusu",
+       "bolge": "Tarsus, bahçe",
+       "basari_olcutu": "İşçilik ve su tasarrufu bakım giderini aşmalı; bağlantı kaybında güvenli işletim doğrulanmalı."
+      },
+      {
+       "ad": "Soğuk depo için bağımsız sıcaklık kaydedici",
+       "bolge": "Mersin, yaş meyve deposu",
+       "basari_olcutu": "Sıcaklık sapması süresi kısalmalı ve doğrulanmış kayıp azalmalı."
+      },
+      {
+       "ad": "Parsel maliyet defteri ve stok mutabakatı",
+       "bolge": "Tarsus, karma işletme",
+       "basari_olcutu": "Kapanış süresi ve belgesiz gider oranı düşmeli; kayıt kaybı görülmemeli."
+      }
+     ],
+     "cordis": {
+      "baslikta_eslesen": 76,
+      "turkiye_ortakli": 4,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "101000559",
+        "kisaltma": "New Cotton",
+        "baslik": "Demonstration and launch of high performance, biodegradable, regenerated New Cotton textiles to consumer markets through an innovative, circular supply chain using Infinited Fiber technology",
+        "program": "H2020",
+        "baslangic": "2020-10-01",
+        "bitis": "2024-03-31"
+       },
+       {
+        "id": "689271",
+        "kisaltma": "WaterWorks2015",
+        "baslik": "Water Works 2016-2020 in Support of the Water JPI (WaterWorks2015) - Sustainable water use in agriculture, to increase water use efficiency and reduce soil and water pollution",
+        "program": "H2020",
+        "baslangic": "2016-01-01",
+        "bitis": "2021-12-31"
+       },
+       {
+        "id": "816078",
+        "kisaltma": "AGRICORE",
+        "baslik": "Agent-based support tool for the development of agriculture policies",
+        "program": "H2020",
+        "baslangic": "2019-09-01",
+        "bitis": "2024-06-30"
+       },
+       {
+        "id": "101086305",
+        "kisaltma": "RETEX",
+        "baslik": "Regenerated Cotton for Electronic Textiles",
+        "program": "HORIZON",
+        "baslangic": "2023-01-01",
+        "bitis": "2026-12-31"
+       }
+      ]
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 13
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "uretim",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "MEDAS'ta kayıt yok"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "wheat",
+     "il": "Adana",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "maize",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Adana",
+     "neden": "İşçilik: miktarın dönemi belgede yok"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "cotton",
+     "il": "Adana",
+     "neden": "Sulama: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sunflower",
+     "il": "Adana",
+     "neden": "Kira: fiyat başka bir ile ait"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "maize",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "cotton",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sunflower",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "wheat",
+     "il": null,
+     "neden": "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sunflower",
+     "il": null,
+     "neden": "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+    }
+   ],
+   "konu_basina": {
+    "uretim": 1,
+    "ekonomi": 51,
+    "pazar": 6,
+    "bilim": 0,
+    "teknoloji": 0
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "url": "https://biruni.tuik.gov.tr/medas/",
+     "dosya": "datasets/official/medas_il.csv.gz",
+     "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0",
+     "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "dugmeci-2020-konya-aycicegi:01",
+     "url": "https://doi.org/10.30910/turkjans.708919",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tzob-2021-11:01",
+     "url": "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "bolat-2023-adana-pamuk:02",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "tzob-2021-11:02",
+     "url": "https://www.tzob.org.tr/kasim-ayi-uretici-market-fiyatlari-artan-girdi-maliyetleri-ve-ihracatta-yasanan-sorunlar/",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "bolat-2023-adana-pamuk:03",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:24",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:25",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:22",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:23",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:19",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "kadirli-2023-pamuk:20",
+     "url": "https://kadirliubfd.com/index.php/kubfd/article/view/69",
+     "tur": "maliyet_kaynagi",
+     "motor": "ekonomi",
+     "durum": "adres_var_ozet_yok"
+    },
+    {
+     "ad": "AgroEngine girdi fiyatları",
+     "tur": "kaynakli_fiyat",
+     "donem": "",
+     "lisans": "",
+     "dosya": "config/agroengine_girdi_fiyatlari.json",
+     "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d",
+     "motor": "ekonomi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Adana Ticaret Borsası",
+     "url": "https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf",
+     "tur": "borsa_bulteni",
+     "donem": "2026-12-09",
+     "sha256": "d820a61c4bb869e0989e661e33fa4be4b833062d4ad7f9aa309df158cc498ca4",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 8,
+    "adres_var_ozet_yok": 11,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 9,
+   "duzey": {
+    "B2": 4,
+    "B3": 5
+   },
+   "bulgu_metni_okunmamis": 9,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "unknown",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "supported",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "climate",
+    "soil",
+    "water",
+    "farm_scale",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {
+    "Konya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       13106.1,
+       17123.25
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
+    },
+    "Konya/cotton": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/sunflower": {
+     "hesaplandi": false,
+     "neden": [
+      "Tam maliyet hesaplanamadı: 7 kalemden 6'sı eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": [
+      213.7,
+      213.7
+     ]
+    },
+    "Adana/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null,
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12774.3,
+       16689.75
+      ],
+      "fiyat": "Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
+    },
+    "Adana/cotton": {
+     "hesaplandi": false,
+     "neden": [
+      "Tam maliyet hesaplanamadı: 7 kalemden 3'ü eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": [
+      1621.5926275992438,
+      2002.0
+     ],
+     "brut_gelir": {
+      "brut_gelir_tl_da": [
+       12661.22,
+       17204.72
+      ],
+      "fiyat": "Cotton (not ginned) 27.17–36.92 TL/kg (2025-11–2026-10, son 12 kayıt)",
+      "fiyat_turu": "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)"
+     }
+    },
+    "Adana/sunflower": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    }
+   },
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": []
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
+    "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+   ],
+   "saha_ihtiyaci": [
+    "Konya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/cotton: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/sunflower: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/cotton: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/sunflower: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 58
+  },
+  "hafiza": {
+   "adaylar": [
+    {
+     "tur": "resmi_istatistik",
+     "il": "Konya",
+     "urun": "wheat",
+     "yil": 2025,
+     "uretim_ton": 1071929,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Konya",
+     "urun": "maize",
+     "yil": 2025,
+     "uretim_ton": 1900999,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Konya",
+     "urun": "sunflower",
+     "yil": 2025,
+     "uretim_ton": 217045,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "wheat",
+     "yil": 2025,
+     "uretim_ton": 299468,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "maize",
+     "yil": 2025,
+     "uretim_ton": 1031473,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "cotton",
+     "yil": 2025,
+     "uretim_ton": 46550,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "sunflower",
+     "yil": 2025,
+     "uretim_ton": 160541,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    }
+   ],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

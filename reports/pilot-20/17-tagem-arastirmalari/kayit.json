@@ -1,0 +1,744 @@
+{
+ "gorev_id": "pilot20-tagem-20261213T181142Z-0b7edf3c",
+ "baslangic": "2026-12-13T18:11:42Z",
+ "soru": {
+  "id": "pilot20-tagem",
+  "soru": "TAGEM ve bağlı araştırma enstitülerinin bilimsel yayınları hangi ürün ve konularda yoğunlaşıyor; açık erişim, lisans ve Türkiye için öncelikli araştırma açıkları neler?",
+  "urunler": [
+   "wheat",
+   "maize",
+   "cotton",
+   "citrus",
+   "dairy"
+  ],
+  "iller": [],
+  "motorlar": [
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "TAGEM",
+   "Agricultural Research"
+  ],
+  "alternatifler": []
+ },
+ "sure_ms": 7256,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 7233,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 19,
+   "motorlar": [
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 11,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "TAGEM ve bağlı araştırma enstitülerinin bilimsel yayınları hangi ürün ve konularda yoğunlaşıyor; açık erişim, lisans ve Türkiye için öncelikli araştırma açıkları neler?",
+   "urunler": [
+    "wheat",
+    "maize",
+    "cotton",
+    "citrus",
+    "dairy"
+   ],
+   "iller": [
+    "Türkiye düzeyi"
+   ],
+   "motorlar": [
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [],
+   "motoru_olmayan_konular": []
+  },
+  "eslestir": {
+   "iller": [],
+   "plaka": {},
+   "urunler": [
+    "wheat",
+    "maize",
+    "cotton",
+    "citrus",
+    "dairy"
+   ],
+   "urun_anahtarlari": {
+    "wheat": {
+     "medas_pazar": [
+      "wheat"
+     ],
+     "turkce": "buğday",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "buğday"
+     ],
+     "rehber": [
+      "buğday"
+     ]
+    },
+    "maize": {
+     "medas_pazar": [
+      "maize"
+     ],
+     "turkce": "mısır",
+     "don": "mısır (dane)",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "mısır"
+     ],
+     "rehber": [
+      "mısır (dane)",
+      "mısır (silajlık)"
+     ]
+    },
+    "cotton": {
+     "medas_pazar": [
+      "cotton"
+     ],
+     "turkce": "pamuk",
+     "don": "pamuk",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "pamuk"
+     ],
+     "rehber": [
+      "pamuk"
+     ]
+    },
+    "citrus": {
+     "medas_pazar": [
+      "grapefruit",
+      "lemon",
+      "mandarin",
+      "orange"
+     ],
+     "turkce": "narenciye",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "narenciye",
+      "turunçgil",
+      "portakal",
+      "mandalina",
+      "mandarin",
+      "limon",
+      "greyfurt"
+     ],
+     "rehber": [
+      "narenciye"
+     ]
+    },
+    "dairy": {
+     "medas_pazar": [
+      "dairy"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "süt"
+     ],
+     "rehber": [
+      null
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "TAGEM",
+    "Agricultural Research"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "buğday",
+    "citrus",
+    "cotton",
+    "dairy",
+    "grapefruit",
+    "greyfurt",
+    "lemon",
+    "limon",
+    "maize",
+    "mandalina",
+    "mandarin",
+    "mısır",
+    "narenciye",
+    "orange",
+    "pamuk",
+    "portakal",
+    "süt",
+    "turunçgil",
+    "wheat"
+   ],
+   "iller": [],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 34,
+     "urun_ve_il": 0
+    },
+    "research.comparisons": {
+     "urun": 72,
+     "urun_ve_il": 0
+    },
+    "research.cost_doc_progress": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 1651,
+     "urun_ve_il": 0
+    },
+    "research.cross_verifications": {
+     "urun": 223,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 1207,
+     "urun_ve_il": 0
+    },
+    "research.indicator_verifications": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 257,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 261,
+     "urun_ve_il": 0
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 16,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 1483,
+     "urun_ve_il": 0
+    },
+    "research.livestock_identity": {
+     "urun": 2036,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 2164,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 2164,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 1985,
+     "urun_ve_il": 0
+    },
+    "research.review_queue_listings": {
+     "urun": 6,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 81,
+     "urun_ve_il": 0
+    },
+    "research.server_packages": {
+     "urun": 18,
+     "urun_ve_il": 0
+    },
+    "research.server_source_status": {
+     "urun": 122,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 0
+    },
+    "research.turkey_candidates": {
+     "urun": 275,
+     "urun_ve_il": 0
+    },
+    "research.world_candidates": {
+     "urun": 38,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Sulfur and nitrogen nutrition status in flag leaf and shoot samples collected from wheat growing areas in Çukurova, Central Anatolia and GAP regions of Turkey.",
+       "doi": "10.1016/j.sjbs.2021.05.010",
+       "yil": 2021,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Analyzing sustainable cotton production in Türkiye through the water energy carbon nexus framework.",
+       "doi": "10.1038/s41598-026-41947-9",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Enhancing water use efficiency and nutritional quality of maize fodder under deficit irrigation with microbial and potassium amendments.",
+       "doi": "10.1186/s12870-026-08335-x",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+       "doi": "10.1186/s12870-026-09635-y",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effects of Myrtus (&lt;i&gt;Myrtus communis&lt;/i&gt; L.) Extract Supplementation in the Diet on Metabolic, Immune, and Performance Parameters of Dairy Cows During the Transition Period.",
+       "doi": "10.3390/ani16040632",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Occurrence and Geographic Distribution of Plant-Parasitic Nematodes Associated with Citrus in Morocco and Their Interaction with Soil Patterns.",
+       "doi": "10.3390/life12050637",
+       "yil": 2022,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Soil Salinization and Ancient Hulled Wheat: A Study on Antioxidant Defense Mechanisms.",
+       "doi": "10.3390/plants14050678",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity.",
+       "doi": "10.3390/plants15172734",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Assessment of reproductive performance in dairy cows using explainable machine learning.",
+       "doi": "10.5194/aab-69-469-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Accelerating silage maize breeding: forage yield and nutritive quality of doubled haploid-derived hybrids.",
+       "doi": "10.7717/peerj.20197",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [],
+     "cordis": {
+      "baslikta_eslesen": 102,
+      "turkiye_ortakli": 4,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "101000559",
+        "kisaltma": "New Cotton",
+        "baslik": "Demonstration and launch of high performance, biodegradable, regenerated New Cotton textiles to consumer markets through an innovative, circular supply chain using Infinited Fiber technology",
+        "program": "H2020",
+        "baslangic": "2020-10-01",
+        "bitis": "2024-03-31"
+       },
+       {
+        "id": "734921",
+        "kisaltma": "IPM-4-Citrus",
+        "baslik": "IPM-4-Citrus, Citrus desease Integrated Pest Management: from Research to Market",
+        "program": "H2020",
+        "baslangic": "2017-04-01",
+        "bitis": "2023-01-31"
+       },
+       {
+        "id": "101086305",
+        "kisaltma": "RETEX",
+        "baslik": "Regenerated Cotton for Electronic Textiles",
+        "program": "HORIZON",
+        "baslangic": "2023-01-01",
+        "bitis": "2026-12-31"
+       },
+       {
+        "id": "101131564",
+        "kisaltma": "NMR-IMPROV",
+        "baslik": "NMR relaxation tools  for improving and protecting  quality of dairy products",
+        "program": "HORIZON",
+        "baslangic": "2024-01-01",
+        "bitis": "2027-12-31"
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "teknoloji",
+      null,
+      "Türkiye",
+      "eşleşen pilot/proje tasarımı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 11
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "teknoloji",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "eşleşen pilot/proje tasarımı yok"
+    }
+   ],
+   "konu_basina": {
+    "bilim": 0,
+    "teknoloji": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 3,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 13,
+   "duzey": {
+    "B2": 7,
+    "B3": 6
+   },
+   "bulgu_metni_okunmamis": 13,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "unknown",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "climate",
+    "soil",
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {},
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": []
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+   ],
+   "saha_ihtiyaci": [
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 1
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

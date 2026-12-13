@@ -1,0 +1,2687 @@
+{
+ "gorev_id": "v7-yerli-yem-20261213T180553Z-a8cb744e",
+ "baslangic": "2026-12-13T18:05:53Z",
+ "soru": {
+  "id": "v7-yerli-yem",
+  "soru": "Türkiye'de süt ve besi sığırcılığında ithal soya küspesinin yerine hangi yerli yem kaynakları (ayçiçeği, kanola, pamuk tohumu küspesi, bakla, bezelye, fiğ, yonca, yan ürünler) besin değeri, güvenlik ve maliyet bakımından kullanılabilir?",
+  "urunler": [
+   "dairy",
+   "cattle"
+  ],
+  "iller": [],
+  "motorlar": [
+   "yem",
+   "hayvancilik",
+   "pazar",
+   "bilim"
+  ],
+  "anahtar_kelimeler": [
+   "soybean meal replacement",
+   "sunflower meal",
+   "rapeseed meal",
+   "cottonseed meal",
+   "faba bean",
+   "field pea"
+  ],
+  "alternatifler": [
+   {
+    "ad": "ayçiçeği küspesi",
+    "anahtar_kelimeler": [
+     "sunflower meal"
+    ]
+   },
+   {
+    "ad": "baklagil daneleri",
+    "anahtar_kelimeler": [
+     "faba bean",
+     "pea",
+     "lupin"
+    ]
+   },
+   {
+    "ad": "gıda sanayi yan ürünleri",
+    "anahtar_kelimeler": [
+     "by-product",
+     "brewers grain",
+     "citrus pulp",
+     "beet pulp"
+    ]
+   }
+  ],
+  "motoru_olmayan_konular": [
+   "hayvan sağlığı ve besleme sonucu uzman doğrulaması (veteriner/zootekni)",
+   "yerli küspe tedarik sürekliliği ve mevsimsel bulunabilirlik",
+   "yem mevzuatı uygunluğu"
+  ]
+ },
+ "sure_ms": 2692,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 2356,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 332,
+   "motorlar": [
+    "yem",
+    "hayvancilik",
+    "pazar",
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 7
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 317,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 6,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Türkiye'de süt ve besi sığırcılığında ithal soya küspesinin yerine hangi yerli yem kaynakları (ayçiçeği, kanola, pamuk tohumu küspesi, bakla, bezelye, fiğ, yonca, yan ürünler) besin değeri, güvenlik ve maliyet bakımından kullanılabilir?",
+   "urunler": [
+    "dairy",
+    "cattle"
+   ],
+   "iller": [
+    "Türkiye düzeyi"
+   ],
+   "motorlar": [
+    "yem",
+    "hayvancilik",
+    "pazar",
+    "bilim"
+   ],
+   "alternatifler": [
+    {
+     "ad": "ayçiçeği küspesi",
+     "anahtar_kelimeler": [
+      "sunflower meal"
+     ]
+    },
+    {
+     "ad": "baklagil daneleri",
+     "anahtar_kelimeler": [
+      "faba bean",
+      "pea",
+      "lupin"
+     ]
+    },
+    {
+     "ad": "gıda sanayi yan ürünleri",
+     "anahtar_kelimeler": [
+      "by-product",
+      "brewers grain",
+      "citrus pulp",
+      "beet pulp"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": [
+    "hayvan sağlığı ve besleme sonucu uzman doğrulaması (veteriner/zootekni)",
+    "yerli küspe tedarik sürekliliği ve mevsimsel bulunabilirlik",
+    "yem mevzuatı uygunluğu"
+   ]
+  },
+  "eslestir": {
+   "iller": [],
+   "plaka": {},
+   "urunler": [
+    "dairy",
+    "cattle"
+   ],
+   "urun_anahtarlari": {
+    "dairy": {
+     "medas_pazar": [
+      "dairy"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "süt"
+     ],
+     "rehber": [
+      null
+     ]
+    },
+    "cattle": {
+     "medas_pazar": [
+      "cattle"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "sığır",
+      "besi"
+     ],
+     "rehber": [
+      null
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "soybean meal replacement",
+    "sunflower meal",
+    "rapeseed meal",
+    "cottonseed meal",
+    "faba bean",
+    "field pea"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "besi",
+    "cattle",
+    "dairy",
+    "süt",
+    "sığır"
+   ],
+   "iller": [],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 20,
+     "urun_ve_il": 0
+    },
+    "research.comparisons": {
+     "urun": 33,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 391,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 169,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 208,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 267,
+     "urun_ve_il": 0
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 15,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 719,
+     "urun_ve_il": 0
+    },
+    "research.livestock_identity": {
+     "urun": 6168,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 6296,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 6296,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.review_queue_listings": {
+     "urun": 6,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 81,
+     "urun_ve_il": 0
+    },
+    "research.server_packages": {
+     "urun": 18,
+     "urun_ve_il": 0
+    },
+    "research.server_source_status": {
+     "urun": 120,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 0
+    },
+    "research.turkey_candidates": {
+     "urun": 105,
+     "urun_ve_il": 0
+    },
+    "research.world_candidates": {
+     "urun": 5,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "yem": {
+    "bulgu": {
+     "senaryolar": [
+      {
+       "senaryo": "Mısır silajı, KM ortalaması",
+       "tl_kg_km": "16.16",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en düşük örnek",
+       "tl_kg_km": "21.18",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en yüksek örnek",
+       "tl_kg_km": "11.78",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 1 KM",
+       "tl_kg_km": "14.37",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 2 (KM, HP %KM, ME TSE 1991)",
+       "tl_kg_km": "14.18",
+       "tl_mj_me": "1.51",
+       "tl_kg_hp": "75.62",
+       "neden_bos": ""
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM",
+       "tl_kg_km": "22.91",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM",
+       "tl_kg_km": "22.84",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Buğday samanı, Özkan ve ark. 2020 KM",
+       "tl_kg_km": "4.71",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      }
+     ]
+    },
+    "eksik": [
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Yem besin başına maliyet",
+      "tur": "turetilmis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+      "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392"
+     }
+    ],
+    "uyari": [
+     "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1
+   },
+   "hayvancilik": {
+    "bulgu": {
+     "sigir": {
+      "fao_stok": {
+       "donem": "2024",
+       "deger": "16824208.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_verim": {
+       "donem": "2024",
+       "deger": "3380.000000",
+       "birim": "kg/An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretim": {
+       "donem": "2024",
+       "deger": "21040442.210000",
+       "birim": "t",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_sagilan": {
+       "donem": "2024",
+       "deger": "6225000.000000",
+       "birim": "An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretici_fiyat_lcu": {
+       "donem": "2024",
+       "deger": "14707.400000",
+       "birim": "LCU",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_usd": {
+       "donem": "2024",
+       "deger": "448.300000",
+       "birim": "USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_endeksi": {
+       "donem": "2025",
+       "deger": "1626.620000",
+       "birim": "Producer Price Index (2014-2016 = 100)",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_emisyon_yogunluk": {
+       "donem": "2024",
+       "deger": "0.590100",
+       "birim": "kg CO2eq/kg",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_emisyon_co2eq": {
+       "donem": "2024",
+       "deger": "12415.812000",
+       "birim": "kt",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_ithalat_miktar": {
+       "donem": "2024",
+       "deger": "2.000000",
+       "birim": "t",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ithalat_deger": {
+       "donem": "2024",
+       "deger": "2.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_miktar": {
+       "donem": "2024",
+       "deger": "7149.480000",
+       "birim": "t",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_deger": {
+       "donem": "2024",
+       "deger": "5824.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "cig_sut_tavsiye_fiyati": {
+       "donem": "2026: 22 Ocak - 30 Nisan",
+       "deger": "22.22",
+       "birim": "TL/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yillara-gore-cig-sut-fiyatlari-2194/"
+      },
+      "sut_yem_paritesi": {
+       "donem": "Şubat-Mart 2014",
+       "deger": "1.18",
+       "birim": "kg/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/cig-sut-yem-paritesi-627/"
+      },
+      "yem_fiyati": {
+       "donem": "2026-09",
+       "deger": "4.38",
+       "birim": "TL/kg",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yemlerin-ortalama-fiyatlari/"
+      },
+      "sut_yemi_fiyati": {
+       "donem": "2026-09",
+       "deger": "20.07",
+       "birim": "TL/kg",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/yemlerin-ortalama-fiyatlari/"
+      },
+      "litre_maliyeti": {
+       "donem": "kasim2020-maliyet",
+       "deger": "2.53",
+       "birim": "TL/L",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "yem_gideri_tl_gun": {
+       "donem": "ekimaralik2017maliyet",
+       "deger": "17.866",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/ekimaralik2017maliyet.pdf"
+      },
+      "diger_gider_tl_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "18.86",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "gelir_tl_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "4.80",
+       "birim": "TL/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      },
+      "sut_verimi_lt_gun": {
+       "donem": "kasim2020-maliyet",
+       "deger": "20",
+       "birim": "L/gün",
+       "kanit": "K2",
+       "kaynak": "https://ulusalsutkonseyi.org.tr/wp-content/uploads/kasim2020-maliyet.pdf"
+      }
+     }
+    },
+    "eksik": [],
+    "spb": {
+     "Türkiye/cattle": [
+      {
+       "sayfa": "Hayvan performans",
+       "alanlar": {
+        "Tür": "Sığır (sağılan)",
+        "Birim": "kg/baş",
+        "Dönem": "yıllık"
+       },
+       "yil": 2019,
+       "deger_alani": "Süt_miktarı",
+       "deger": 3158.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Kültür [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 8296.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Kültür melezi [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 7325.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Yerli [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 1231.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam Sığır [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 16852.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır, koyun, keçi, manda toplamı [TOB Süt SPB Ek T1]",
+        "Birim": "milyon baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 73.0,
+       "kaynak": "sut SPB, Docling tablo 70, PDF s.91",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam Sığır [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 16851956.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 6581.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Saf Kültür) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 3249002.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Kültür Melezi) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 2745243.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Yerli) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 586508.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Toplam Sığır [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 6580753.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ocak",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 4.36,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Şubat",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 4.48,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Mart",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 5.66,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Nisan",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 5.88,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Mayıs",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 6.46,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Haziran",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.41,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Temmuz",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.21,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ağustos",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.1,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Eylül",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.16,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ekim",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.35,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Kasım",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 8.09,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Aralık",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 8.74,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Sığır sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 19912.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 12544507.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 7473837.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 764031.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 20782374.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      }
+     ],
+     "Türkiye/dairy": [
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Süt ineği [TOB Süt SPB T2; FAO]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 7136.0,
+       "kaynak": "sut SPB, Tablo 2, PDF s.14",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Kültür [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 8296.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Kültür melezi [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 7325.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Yerli [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 1231.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam Sığır [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 16852.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Manda [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 172.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Yerli [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 40729.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Merinos [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 3959.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam koyun [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 44688.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Kıl [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11320.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Tiftik [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 258.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam keçi [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11578.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır, koyun, keçi, manda toplamı [TOB Süt SPB Ek T1]",
+        "Birim": "milyon baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 73.0,
+       "kaynak": "sut SPB, Docling tablo 70, PDF s.91",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam Sığır [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 16851956.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Manda [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 171835.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 44687888.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11577862.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam hayvan sayısı [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 73289541.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 19837.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 5471.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 6581.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Manda / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 79.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Saf Kültür) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 3249002.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Kültür Melezi) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 2745243.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Süt Sığırları (Yerli) [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 586508.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Tür": "Sağılan inek: Toplam Sığır [TOB Süt SPB Ek T13]",
+        "Birim": "baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 6580753.0,
+       "kaynak": "sut SPB, Docling tablo 83, PDF s.98",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ocak",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 4.36,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Şubat",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 4.48,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Mart",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 5.66,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Nisan",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 5.88,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Mayıs",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 6.46,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Haziran",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.41,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Temmuz",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.21,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ağustos",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.1,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Eylül",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.16,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Ekim",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 7.35,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Kasım",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 8.09,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvancılık maliyet",
+       "alanlar": {
+        "Tür": "Sığır (süt)",
+        "Üretim_sistemi": "1 litre çiğ süt maliyeti (USK hesaplaması), ay: Aralık",
+        "Para_birimi": "TL (1 litre çiğ süt başına)"
+       },
+       "yil": 2022,
+       "deger_alani": "Toplam_maliyet",
+       "deger": 8.74,
+       "kaynak": "sut SPB, Tablo 24, PDF s.34",
+       "dogrulama": "Docling ve pdftotext sayıları tablo düzeyinde uyuştu; satır hizası ayrıca kontrol edildi (görsel/düzen notuna bakınız)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Süt (toplam) [TOB Süt SPB T6; FAO]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 21563.0,
+       "kaynak": "sut SPB, Tablo 6, PDF s.16",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "İnek sütü [TOB Süt SPB T7; FAO]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 19912.0,
+       "kaynak": "sut SPB, Tablo 7, PDF s.17",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "İnek Sütü [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 9751.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "İçme Sütü [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 1497.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Konsantre Süt [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 0.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Yağsız Süt Tozu [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 89.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Tereyağı [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 96.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "İnek Peyniri [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 703.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Diğer Peynir [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 20.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Yoğurt [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 1169.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.49",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Ayran [TOB Süt SPB T37]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 766.0,
+       "kaynak": "sut SPB, Tablo 37, PDF s.50",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Süt (toplam) [TOB Süt SPB Ek T2]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 21563.0,
+       "kaynak": "sut SPB, Docling tablo 71, PDF s.91",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Koyun sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 1067.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Keçi sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 540.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Sığır sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 19912.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Manda sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 44.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Kültür) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 12544507.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Kültür Melezi) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 7473837.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Sığır Sütü (Yerli) [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 764031.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "İlçe_veya_alt_bölge": "İl geneli",
+        "Ürün": "Toplam Sığır Sütü [TOB Süt SPB Ek T14]",
+        "Üretim_birimi": null
+       },
+       "yil": 2019,
+       "deger_alani": "Üretim",
+       "deger": 20782374.0,
+       "kaynak": "sut SPB, Docling tablo 85, PDF s.98",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2023 / 1 Ocak - 31 Temmuz",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 8.5,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2023 / 1 Ağustos -",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2023,
+       "deger_alani": "Fiyat",
+       "deger": 11.5,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2022 / 1 Ocak - 31 Mart",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 4.7,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2022 / 1 Nisan - 14 Mayıs",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 5.7,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2022 / 15 Mayıs - 14 Ekim",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 7.5,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2022 / 15 Ekim - 31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2022,
+       "deger_alani": "Fiyat",
+       "deger": 8.5,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2021* / 1 Ocak - 30 Nisan",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2021,
+       "deger_alani": "Fiyat",
+       "deger": 2.8,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2021* / 1 Temmuz – 30 Eylül",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2021,
+       "deger_alani": "Fiyat",
+       "deger": 3.2,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2021* / 1 Ekim – 7 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2021,
+       "deger_alani": "Fiyat",
+       "deger": 3.2,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2021* / 8 Aralık - 31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2021,
+       "deger_alani": "Fiyat",
+       "deger": 4.7,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2020* / 1 Ocak - 31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2020,
+       "deger_alani": "Fiyat",
+       "deger": 2.3,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2019 / 1 Ocak-30 Nisan",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2019,
+       "deger_alani": "Fiyat",
+       "deger": 1.7,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2019 / 1 Mayıs-14 Kasım",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2019,
+       "deger_alani": "Fiyat",
+       "deger": 2.0,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2019 / 15 Kasım-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2019,
+       "deger_alani": "Fiyat",
+       "deger": 2.3,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2018 / 1-31 Ocak",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2018,
+       "deger_alani": "Fiyat",
+       "deger": 1.4,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2018 / 1 Şubat-31 Temmuz",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2018,
+       "deger_alani": "Fiyat",
+       "deger": 1.53,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2018 / 1 Ağustos-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2018,
+       "deger_alani": "Fiyat",
+       "deger": 1.7,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2017 / 1 Ocak-31 Temmuz",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2017,
+       "deger_alani": "Fiyat",
+       "deger": 1.21,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2017 / 1 Ağustos-30 Eylül",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2017,
+       "deger_alani": "Fiyat",
+       "deger": 1.3,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2017 / 1 Ekim-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2017,
+       "deger_alani": "Fiyat",
+       "deger": 1.4,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2016 / 1 Ocak-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2016,
+       "deger_alani": "Fiyat",
+       "deger": 1.15,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2015 / 1 Ocak -31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2015,
+       "deger_alani": "Fiyat",
+       "deger": 1.15,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2014 / 1-31 Ocak",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2014,
+       "deger_alani": "Fiyat",
+       "deger": 1.0,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2014 / 1 Şubat-30 Haziran",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2014,
+       "deger_alani": "Fiyat",
+       "deger": 1.05,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2014 / 1 Temmuz-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2014,
+       "deger_alani": "Fiyat",
+       "deger": 1.15,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2013 / 1 Ocak-30 Haziran",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2013,
+       "deger_alani": "Fiyat",
+       "deger": 0.9,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2013 / 1 Temmuz-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2013,
+       "deger_alani": "Fiyat",
+       "deger": 1.0,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2012 / 1 Ocak-31 Mart",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2012,
+       "deger_alani": "Fiyat",
+       "deger": 0.8,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2012 / 1 Nisan-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2012,
+       "deger_alani": "Fiyat",
+       "deger": 0.9,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2011 / 1 Ocak – 31 Mart",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2011,
+       "deger_alani": "Fiyat",
+       "deger": 0.735,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2011 / 1 Nisan-31 Ağustos",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2011,
+       "deger_alani": "Fiyat",
+       "deger": 0.64,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2011 / 1 Eylül-14 Ekim",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2011,
+       "deger_alani": "Fiyat",
+       "deger": 0.74,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      },
+      {
+       "sayfa": "Ürün fiyat",
+       "alanlar": {
+        "Ürün": "Çiğ süt",
+        "Kalite": "%3,6 yağ, %3,2 protein (tablo dipnotu; yıldızlı değerlerde sınıf/hizmet bedeli farkı)",
+        "Pazar": "Tavsiye fiyatı (USK), dönem: 2011 / 15 Ekim-31 Aralık",
+        "Para_birimi": "TL",
+        "Birim": "TL/litre"
+       },
+       "yil": 2011,
+       "deger_alani": "Fiyat",
+       "deger": 0.9,
+       "kaynak": "sut SPB, Tablo 27, PDF s.37",
+       "dogrulama": "Sayfa görüntüsüyle kontrol edildi (elle okuma ya da üçüncü okuma ile Docling farkı görüntüden çözüldü)"
+      }
+     ]
+    },
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir.",
+     "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 317
+   },
+   "pazar": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "pazar",
+      "cattle",
+      null,
+      "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "dairy": {
+      "raw_cow_milk": {
+       "madde": "Raw milk from dairy cattle (exclude buffalo)",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 25.83,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 18.58,
+       "son12_max": 25.83,
+       "kayit": 34,
+       "bir_yil_once": 17.77
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effects of Myrtus (&lt;i&gt;Myrtus communis&lt;/i&gt; L.) Extract Supplementation in the Diet on Metabolic, Immune, and Performance Parameters of Dairy Cows During the Transition Period.",
+       "doi": "10.3390/ani16040632",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Genetic analysis of &lt;i&gt;DDR1&lt;/i&gt; polymorphisms as robust markers for milk yield in Simmental cattle.",
+       "doi": "10.5194/aab-68-663-2025",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Assessment of reproductive performance in dairy cows using explainable machine learning.",
+       "doi": "10.5194/aab-69-469-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 6
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "cattle",
+     "il": null,
+     "neden": "TÜİK ulusal üretici fiyatında bire bir eşleşen madde yok"
+    },
+    {
+     "konu": "hayvan sağlığı ve besleme sonucu uzman doğrulaması (veteriner/zootekni)",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "yerli küspe tedarik sürekliliği ve mevsimsel bulunabilirlik",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "yem mevzuatı uygunluğu",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    }
+   ],
+   "konu_basina": {
+    "yem": 7,
+    "hayvancilik": 0,
+    "pazar": 1,
+    "bilim": 0
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Yem besin başına maliyet",
+     "tur": "turetilmis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+     "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392",
+     "motor": "yem",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+     "tur": "resmi_yayin",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+     "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 6,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 6,
+   "duzey": {
+    "B3": 2,
+    "B2": 4
+   },
+   "bulgu_metni_okunmamis": 6,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "unknown",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "climate",
+    "soil",
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {},
+   "ulusal_fiyat": {
+    "dairy": {
+     "raw_cow_milk": {
+      "madde": "Raw milk from dairy cattle (exclude buffalo)",
+      "birim": "TL/kg",
+      "son_donem": "2026-10",
+      "son_deger": 25.83,
+      "son12_kayit_donem": [
+       "2025-11",
+       "2026-10"
+      ],
+      "son12_min": 18.58,
+      "son12_max": 25.83,
+      "kayit": 34,
+      "bir_yil_once": 17.77
+     }
+    }
+   },
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "ayçiçeği küspesi",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "baklagil daneleri",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "gıda sanayi yan ürünleri",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+   ],
+   "saha_ihtiyaci": [
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 11
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

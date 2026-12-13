@@ -47,10 +47,14 @@ def main():
            "**Başarı ölçütü:** 13 adımın hepsi çalıştı; sorusu maliyet/kârlılık olan pilotta ekonomik hesap ya da 2020 sonrası "
            "kaynaklı yayın değeri var; en az bir yayından okunmuş sayısal bilimsel bulgu var. Biri eksikse “kısmi”, gerekçesi "
            "pilot kartında yazılıdır.", "",
-           "| # | Pilot | Durum | Süre sn | RAM MB | Kaynak | DOI | Özetten bulgulu yayın | Maliyet yayını (2020+) | Eksik | Rapor |",
+           "| # | Pilot | Durum | Süre sn | RAM MB | Motor kaynağı | DOI (rapor) | Özetten bulgulu yayın | Maliyet yayını (2020+) | Eksik | Rapor |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
+    import re
     for x in p:
         klasor = next((d.name for d in OUT.glob(f"{x['no']:02d}-*") if d.is_dir()), "")
+        rp = OUT / klasor / "rapor.md"
+        if rp.exists():  # raporun tamamındaki benzersiz DOI (motor kaynakları + bulgu ve maliyet yayınları)
+            x["doi"] = len(set(re.findall(r"https://doi\.org/(10\.[^\s)|>\]]+)", rp.read_text(encoding="utf-8"))))
         sat.append(f"| {x['no']} | {x['baslik']} | {x['durum']} | {x.get('sure_sn')} | {x.get('bellek_mb')} | {x.get('kaynak', '—')} | "
                    f"{x.get('doi', '—')} | {x.get('ozet_bulgulu_yayin', '—')} | {x.get('maliyet_yayini', 0)} ({x.get('maliyet_yayini_2020', 0)}) | "
                    f"{x.get('eksik', '—')} | [rapor]({klasor}/rapor.md) |")

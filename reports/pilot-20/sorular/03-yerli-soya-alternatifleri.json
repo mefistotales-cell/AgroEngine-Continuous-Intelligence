@@ -1,0 +1,53 @@
+{
+ "id": "v7-yerli-yem",
+ "soru": "Türkiye'de süt ve besi sığırcılığında ithal soya küspesinin yerine hangi yerli yem kaynakları (ayçiçeği, kanola, pamuk tohumu küspesi, bakla, bezelye, fiğ, yonca, yan ürünler) besin değeri, güvenlik ve maliyet bakımından kullanılabilir?",
+ "urunler": [
+  "dairy",
+  "cattle"
+ ],
+ "iller": [],
+ "motorlar": [
+  "yem",
+  "hayvancilik",
+  "pazar",
+  "bilim"
+ ],
+ "anahtar_kelimeler": [
+  "soybean meal replacement",
+  "sunflower meal",
+  "rapeseed meal",
+  "cottonseed meal",
+  "faba bean",
+  "field pea"
+ ],
+ "alternatifler": [
+  {
+   "ad": "ayçiçeği küspesi",
+   "anahtar_kelimeler": [
+    "sunflower meal"
+   ]
+  },
+  {
+   "ad": "baklagil daneleri",
+   "anahtar_kelimeler": [
+    "faba bean",
+    "pea",
+    "lupin"
+   ]
+  },
+  {
+   "ad": "gıda sanayi yan ürünleri",
+   "anahtar_kelimeler": [
+    "by-product",
+    "brewers grain",
+    "citrus pulp",
+    "beet pulp"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "hayvan sağlığı ve besleme sonucu uzman doğrulaması (veteriner/zootekni)",
+  "yerli küspe tedarik sürekliliği ve mevsimsel bulunabilirlik",
+  "yem mevzuatı uygunluğu"
+ ]
+}

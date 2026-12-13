@@ -1,0 +1,50 @@
+{
+ "id": "prototip-c-cukurova-narenciye",
+ "soru": "Çukurova'da narenciye üreticisinin maliyet, verim, depolama ve pazarlama sorunları nasıl azaltılabilir?",
+ "urunler": [
+  "citrus"
+ ],
+ "iller": [
+  "Adana",
+  "Mersin"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "orange",
+  "mandarin",
+  "lemon",
+  "grapefruit",
+  "citrus"
+ ],
+ "alternatifler": [
+  {
+   "ad": "soğuk zincir / depolama",
+   "anahtar_kelimeler": [
+    "storage",
+    "postharvest",
+    "cold"
+   ]
+  },
+  {
+   "ad": "damla sulama",
+   "anahtar_kelimeler": [
+    "drip"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "depolama kapasitesi ve maliyeti",
+  "ihracat ve pazarlama kanalı",
+  "çok yıllık kuruluş maliyeti"
+ ]
+}

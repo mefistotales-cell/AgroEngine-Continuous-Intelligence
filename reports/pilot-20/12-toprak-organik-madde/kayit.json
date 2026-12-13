@@ -1,0 +1,6578 @@
+{
+ "gorev_id": "pilot20-toprak-organik-madde-20261213T180724Z-0fcae42d",
+ "baslangic": "2026-12-13T18:07:24Z",
+ "soru": {
+  "id": "pilot20-toprak-organik-madde",
+  "soru": "Türkiye'nin 81 ilinde toprak organik karbonu (SoilGrids) ne düzeyde; örtü bitkisi, azaltılmış toprak işleme ve kompost organik maddeyi artırır mı?",
+  "urunler": [
+   "wheat",
+   "maize"
+  ],
+  "iller": [
+   "Adana",
+   "Adıyaman",
+   "Afyonkarahisar",
+   "Ağrı",
+   "Amasya",
+   "Ankara",
+   "Antalya",
+   "Artvin",
+   "Aydın",
+   "Balıkesir",
+   "Bilecik",
+   "Bingöl",
+   "Bitlis",
+   "Bolu",
+   "Burdur",
+   "Bursa",
+   "Çanakkale",
+   "Çankırı",
+   "Çorum",
+   "Denizli",
+   "Diyarbakır",
+   "Edirne",
+   "Elazığ",
+   "Erzincan",
+   "Erzurum",
+   "Eskişehir",
+   "Gaziantep",
+   "Giresun",
+   "Gümüşhane",
+   "Hakkari",
+   "Hatay",
+   "Isparta",
+   "Mersin",
+   "İstanbul",
+   "İzmir",
+   "Kars",
+   "Kastamonu",
+   "Kayseri",
+   "Kırklareli",
+   "Kırşehir",
+   "Kocaeli",
+   "Konya",
+   "Kütahya",
+   "Malatya",
+   "Manisa",
+   "Kahramanmaraş",
+   "Mardin",
+   "Muğla",
+   "Muş",
+   "Nevşehir",
+   "Niğde",
+   "Ordu",
+   "Rize",
+   "Sakarya",
+   "Samsun",
+   "Siirt",
+   "Sinop",
+   "Sivas",
+   "Tekirdağ",
+   "Tokat",
+   "Trabzon",
+   "Tunceli",
+   "Şanlıurfa",
+   "Uşak",
+   "Van",
+   "Yozgat",
+   "Zonguldak",
+   "Aksaray",
+   "Bayburt",
+   "Karaman",
+   "Kırıkkale",
+   "Batman",
+   "Şırnak",
+   "Bartın",
+   "Ardahan",
+   "Iğdır",
+   "Yalova",
+   "Karabük",
+   "Kilis",
+   "Osmaniye",
+   "Düzce"
+  ],
+  "motorlar": [
+   "toprak",
+   "iklim",
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "soil organic carbon",
+   "soil organic matter"
+  ],
+  "alternatifler": [
+   {
+    "ad": "örtü bitkisi",
+    "anahtar_kelimeler": [
+     "cover crop"
+    ]
+   },
+   {
+    "ad": "azaltılmış toprak işleme",
+    "anahtar_kelimeler": [
+     "tillage",
+     "no-till"
+    ]
+   },
+   {
+    "ad": "kompost",
+    "anahtar_kelimeler": [
+     "compost"
+    ]
+   }
+  ]
+ },
+ "sure_ms": 34305,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 28674,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 5624,
+   "motorlar": [
+    "toprak",
+    "iklim",
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "toprak": {
+   "durum": "tamam",
+   "sure_ms": 17,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "iklim": {
+   "durum": "tamam",
+   "sure_ms": 5586,
+   "hata": null,
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 0
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 14,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Türkiye'nin 81 ilinde toprak organik karbonu (SoilGrids) ne düzeyde; örtü bitkisi, azaltılmış toprak işleme ve kompost organik maddeyi artırır mı?",
+   "urunler": [
+    "wheat",
+    "maize"
+   ],
+   "iller": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Ağrı",
+    "Amasya",
+    "Ankara",
+    "Antalya",
+    "Artvin",
+    "Aydın",
+    "Balıkesir",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "Denizli",
+    "Diyarbakır",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkari",
+    "Hatay",
+    "Isparta",
+    "Mersin",
+    "İstanbul",
+    "İzmir",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kırklareli",
+    "Kırşehir",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Malatya",
+    "Manisa",
+    "Kahramanmaraş",
+    "Mardin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Şanlıurfa",
+    "Uşak",
+    "Van",
+    "Yozgat",
+    "Zonguldak",
+    "Aksaray",
+    "Bayburt",
+    "Karaman",
+    "Kırıkkale",
+    "Batman",
+    "Şırnak",
+    "Bartın",
+    "Ardahan",
+    "Iğdır",
+    "Yalova",
+    "Karabük",
+    "Kilis",
+    "Osmaniye",
+    "Düzce"
+   ],
+   "motorlar": [
+    "toprak",
+    "iklim",
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [
+    {
+     "ad": "örtü bitkisi",
+     "anahtar_kelimeler": [
+      "cover crop"
+     ]
+    },
+    {
+     "ad": "azaltılmış toprak işleme",
+     "anahtar_kelimeler": [
+      "tillage",
+      "no-till"
+     ]
+    },
+    {
+     "ad": "kompost",
+     "anahtar_kelimeler": [
+      "compost"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": []
+  },
+  "eslestir": {
+   "iller": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Ağrı",
+    "Amasya",
+    "Ankara",
+    "Antalya",
+    "Artvin",
+    "Aydın",
+    "Balıkesir",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "Denizli",
+    "Diyarbakır",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkari",
+    "Hatay",
+    "Isparta",
+    "Mersin",
+    "İstanbul",
+    "İzmir",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kırklareli",
+    "Kırşehir",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Malatya",
+    "Manisa",
+    "Kahramanmaraş",
+    "Mardin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Şanlıurfa",
+    "Uşak",
+    "Van",
+    "Yozgat",
+    "Zonguldak",
+    "Aksaray",
+    "Bayburt",
+    "Karaman",
+    "Kırıkkale",
+    "Batman",
+    "Şırnak",
+    "Bartın",
+    "Ardahan",
+    "Iğdır",
+    "Yalova",
+    "Karabük",
+    "Kilis",
+    "Osmaniye",
+    "Düzce"
+   ],
+   "plaka": {
+    "Adana": "1",
+    "Adıyaman": "2",
+    "Afyonkarahisar": "3",
+    "Ağrı": "4",
+    "Amasya": "5",
+    "Ankara": "6",
+    "Antalya": "7",
+    "Artvin": "8",
+    "Aydın": "9",
+    "Balıkesir": "10",
+    "Bilecik": "11",
+    "Bingöl": "12",
+    "Bitlis": "13",
+    "Bolu": "14",
+    "Burdur": "15",
+    "Bursa": "16",
+    "Çanakkale": "17",
+    "Çankırı": "18",
+    "Çorum": "19",
+    "Denizli": "20",
+    "Diyarbakır": "21",
+    "Edirne": "22",
+    "Elazığ": "23",
+    "Erzincan": "24",
+    "Erzurum": "25",
+    "Eskişehir": "26",
+    "Gaziantep": "27",
+    "Giresun": "28",
+    "Gümüşhane": "29",
+    "Hakkari": "30",
+    "Hatay": "31",
+    "Isparta": "32",
+    "Mersin": "33",
+    "İstanbul": "34",
+    "İzmir": "35",
+    "Kars": "36",
+    "Kastamonu": "37",
+    "Kayseri": "38",
+    "Kırklareli": "39",
+    "Kırşehir": "40",
+    "Kocaeli": "41",
+    "Konya": "42",
+    "Kütahya": "43",
+    "Malatya": "44",
+    "Manisa": "45",
+    "Kahramanmaraş": "46",
+    "Mardin": "47",
+    "Muğla": "48",
+    "Muş": "49",
+    "Nevşehir": "50",
+    "Niğde": "51",
+    "Ordu": "52",
+    "Rize": "53",
+    "Sakarya": "54",
+    "Samsun": "55",
+    "Siirt": "56",
+    "Sinop": "57",
+    "Sivas": "58",
+    "Tekirdağ": "59",
+    "Tokat": "60",
+    "Trabzon": "61",
+    "Tunceli": "62",
+    "Şanlıurfa": "63",
+    "Uşak": "64",
+    "Van": "65",
+    "Yozgat": "66",
+    "Zonguldak": "67",
+    "Aksaray": "68",
+    "Bayburt": "69",
+    "Karaman": "70",
+    "Kırıkkale": "71",
+    "Batman": "72",
+    "Şırnak": "73",
+    "Bartın": "74",
+    "Ardahan": "75",
+    "Iğdır": "76",
+    "Yalova": "77",
+    "Karabük": "78",
+    "Kilis": "79",
+    "Osmaniye": "80",
+    "Düzce": "81"
+   },
+   "urunler": [
+    "wheat",
+    "maize"
+   ],
+   "urun_anahtarlari": {
+    "wheat": {
+     "medas_pazar": [
+      "wheat"
+     ],
+     "turkce": "buğday",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "buğday"
+     ],
+     "rehber": [
+      "buğday"
+     ]
+    },
+    "maize": {
+     "medas_pazar": [
+      "maize"
+     ],
+     "turkce": "mısır",
+     "don": "mısır (dane)",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "mısır"
+     ],
+     "rehber": [
+      "mısır (dane)",
+      "mısır (silajlık)"
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "soil organic carbon",
+    "soil organic matter"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "buğday",
+    "maize",
+    "mısır",
+    "wheat"
+   ],
+   "iller": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Aksaray",
+    "Amasya",
+    "Ankara",
+    "Antalya",
+    "Ardahan",
+    "Artvin",
+    "Aydın",
+    "Ağrı",
+    "Balıkesir",
+    "Bartın",
+    "Batman",
+    "Bayburt",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Denizli",
+    "Diyarbakır",
+    "Düzce",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkari",
+    "Hatay",
+    "Isparta",
+    "Iğdır",
+    "Kahramanmaraş",
+    "Karabük",
+    "Karaman",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kilis",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Kırklareli",
+    "Kırıkkale",
+    "Kırşehir",
+    "Malatya",
+    "Manisa",
+    "Mardin",
+    "Mersin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Osmaniye",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Uşak",
+    "Van",
+    "Yalova",
+    "Yozgat",
+    "Zonguldak",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "İstanbul",
+    "İzmir",
+    "Şanlıurfa",
+    "Şırnak"
+   ],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 27,
+     "urun_ve_il": 4
+    },
+    "research.comparisons": {
+     "urun": 56,
+     "urun_ve_il": 3
+    },
+    "research.cost_doc_progress": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 778,
+     "urun_ve_il": 2
+    },
+    "research.cross_verifications": {
+     "urun": 150,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 703,
+     "urun_ve_il": 0
+    },
+    "research.indicator_verifications": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 99,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 89,
+     "urun_ve_il": 2
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 958,
+     "urun_ve_il": 238
+    },
+    "research.livestock_identity": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 1659,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 1445,
+     "urun_ve_il": 232
+    },
+    "research.run_ledger": {
+     "urun": 4,
+     "urun_ve_il": 4
+    },
+    "research.server_source_status": {
+     "urun": 8,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 6
+    },
+    "research.turkey_candidates": {
+     "urun": 222,
+     "urun_ve_il": 14
+    },
+    "research.world_candidates": {
+     "urun": 33,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "toprak": {
+    "bulgu": {
+     "Adana": {
+      "clay_0-5cm_mean": "31.0687 %",
+      "phh2o_0-5cm_mean": "6.8930 pH",
+      "sand_0-5cm_mean": "31.2191 %",
+      "soc_0-5cm_mean": "45.1802 g/kg",
+      "ocd_0-5cm_250m": "39.6479 kg/m3",
+      "ocs_0-30cm_250m": "47.6709 t/ha",
+      "cfvo_0-5cm_250m": "16.6275 vol%",
+      "wv0033_0-5cm_250m": "30.7326 vol%",
+      "wv1500_0-5cm_250m": "20.547 vol%"
+     },
+     "Adıyaman": {
+      "clay_0-5cm_mean": "40.0366 %",
+      "phh2o_0-5cm_mean": "7.2107 pH",
+      "sand_0-5cm_mean": "20.6314 %",
+      "soc_0-5cm_mean": "38.0475 g/kg",
+      "ocd_0-5cm_250m": "36.6646 kg/m3",
+      "ocs_0-30cm_250m": "47.5535 t/ha",
+      "cfvo_0-5cm_250m": "18.9515 vol%",
+      "wv0033_0-5cm_250m": "30.0013 vol%",
+      "wv1500_0-5cm_250m": "23.7207 vol%"
+     },
+     "Afyonkarahisar": {
+      "clay_0-5cm_mean": "28.4444 %",
+      "phh2o_0-5cm_mean": "7.1209 pH",
+      "sand_0-5cm_mean": "34.4334 %",
+      "soc_0-5cm_mean": "38.5508 g/kg",
+      "ocd_0-5cm_250m": "37.7493 kg/m3",
+      "ocs_0-30cm_250m": "45.3292 t/ha",
+      "cfvo_0-5cm_250m": "14.6558 vol%",
+      "wv0033_0-5cm_250m": "30.7615 vol%",
+      "wv1500_0-5cm_250m": "17.7938 vol%"
+     },
+     "Aksaray": {
+      "clay_0-5cm_mean": "33.4064 %",
+      "phh2o_0-5cm_mean": "7.6002 pH",
+      "sand_0-5cm_mean": "24.5246 %",
+      "soc_0-5cm_mean": "28.0525 g/kg",
+      "ocd_0-5cm_250m": "28.5286 kg/m3",
+      "ocs_0-30cm_250m": "38.3295 t/ha",
+      "cfvo_0-5cm_250m": "11.5099 vol%",
+      "wv0033_0-5cm_250m": "30.1786 vol%",
+      "wv1500_0-5cm_250m": "19.2001 vol%"
+     },
+     "Amasya": {
+      "clay_0-5cm_mean": "29.9494 %",
+      "phh2o_0-5cm_mean": "7.0060 pH",
+      "sand_0-5cm_mean": "28.5169 %",
+      "soc_0-5cm_mean": "50.6948 g/kg",
+      "ocd_0-5cm_250m": "40.7424 kg/m3",
+      "ocs_0-30cm_250m": "49.4385 t/ha",
+      "cfvo_0-5cm_250m": "14.6741 vol%",
+      "wv0033_0-5cm_250m": "31.8703 vol%",
+      "wv1500_0-5cm_250m": "16.6635 vol%"
+     },
+     "Ankara": {
+      "clay_0-5cm_mean": "30.2678 %",
+      "phh2o_0-5cm_mean": "7.2685 pH",
+      "sand_0-5cm_mean": "32.0251 %",
+      "soc_0-5cm_mean": "36.2230 g/kg",
+      "ocd_0-5cm_250m": "34.2125 kg/m3",
+      "ocs_0-30cm_250m": "44.5173 t/ha",
+      "cfvo_0-5cm_250m": "14.6278 vol%",
+      "wv0033_0-5cm_250m": "30.6099 vol%",
+      "wv1500_0-5cm_250m": "18.1568 vol%"
+     },
+     "Antalya": {
+      "clay_0-5cm_mean": "23.1445 %",
+      "phh2o_0-5cm_mean": "6.9140 pH",
+      "sand_0-5cm_mean": "38.8401 %",
+      "soc_0-5cm_mean": "47.4318 g/kg",
+      "ocd_0-5cm_250m": "40.5699 kg/m3",
+      "ocs_0-30cm_250m": "49.7693 t/ha",
+      "cfvo_0-5cm_250m": "20.981 vol%",
+      "wv0033_0-5cm_250m": "30.6359 vol%",
+      "wv1500_0-5cm_250m": "19.2303 vol%"
+     },
+     "Ardahan": {
+      "clay_0-5cm_mean": "27.6100 %",
+      "phh2o_0-5cm_mean": "6.5660 pH",
+      "sand_0-5cm_mean": "32.9417 %",
+      "soc_0-5cm_mean": "68.1647 g/kg",
+      "ocd_0-5cm_250m": "48.2667 kg/m3",
+      "ocs_0-30cm_250m": "63.3429 t/ha",
+      "cfvo_0-5cm_250m": "14.2154 vol%",
+      "wv0033_0-5cm_250m": "31.6682 vol%",
+      "wv1500_0-5cm_250m": "16.9548 vol%"
+     },
+     "Artvin": {
+      "clay_0-5cm_mean": "24.8837 %",
+      "phh2o_0-5cm_mean": "6.2044 pH",
+      "sand_0-5cm_mean": "35.0718 %",
+      "soc_0-5cm_mean": "83.6191 g/kg",
+      "ocd_0-5cm_250m": "51.4999 kg/m3",
+      "ocs_0-30cm_250m": "65.4656 t/ha",
+      "cfvo_0-5cm_250m": "16.2236 vol%",
+      "wv0033_0-5cm_250m": "32.2125 vol%",
+      "wv1500_0-5cm_250m": "17.118 vol%"
+     },
+     "Aydın": {
+      "clay_0-5cm_mean": "27.8473 %",
+      "phh2o_0-5cm_mean": "6.6846 pH",
+      "sand_0-5cm_mean": "31.8770 %",
+      "soc_0-5cm_mean": "41.7301 g/kg",
+      "ocd_0-5cm_250m": "41.8327 kg/m3",
+      "ocs_0-30cm_250m": "47.2918 t/ha",
+      "cfvo_0-5cm_250m": "17.992 vol%",
+      "wv0033_0-5cm_250m": "30.4291 vol%",
+      "wv1500_0-5cm_250m": "19.4606 vol%"
+     },
+     "Ağrı": {
+      "clay_0-5cm_mean": "26.7705 %",
+      "phh2o_0-5cm_mean": "7.0177 pH",
+      "sand_0-5cm_mean": "33.9559 %",
+      "soc_0-5cm_mean": "49.5243 g/kg",
+      "ocd_0-5cm_250m": "39.6905 kg/m3",
+      "ocs_0-30cm_250m": "58.727 t/ha",
+      "cfvo_0-5cm_250m": "17.0321 vol%",
+      "wv0033_0-5cm_250m": "30.3572 vol%",
+      "wv1500_0-5cm_250m": "17.1035 vol%"
+     },
+     "Balıkesir": {
+      "clay_0-5cm_mean": "26.5898 %",
+      "phh2o_0-5cm_mean": "6.5093 pH",
+      "sand_0-5cm_mean": "38.5810 %",
+      "soc_0-5cm_mean": "52.1706 g/kg",
+      "ocd_0-5cm_250m": "43.996 kg/m3",
+      "ocs_0-30cm_250m": "52.5668 t/ha",
+      "cfvo_0-5cm_250m": "16.1892 vol%",
+      "wv0033_0-5cm_250m": "30.6138 vol%",
+      "wv1500_0-5cm_250m": "19.4331 vol%"
+     },
+     "Bartın": {
+      "clay_0-5cm_mean": "30.0222 %",
+      "phh2o_0-5cm_mean": "6.5858 pH",
+      "sand_0-5cm_mean": "30.6291 %",
+      "soc_0-5cm_mean": "75.1397 g/kg",
+      "ocd_0-5cm_250m": "48.0065 kg/m3",
+      "ocs_0-30cm_250m": "64.4249 t/ha",
+      "cfvo_0-5cm_250m": "12.3479 vol%",
+      "wv0033_0-5cm_250m": "34.4412 vol%",
+      "wv1500_0-5cm_250m": "18.4685 vol%"
+     },
+     "Batman": {
+      "clay_0-5cm_mean": "34.7807 %",
+      "phh2o_0-5cm_mean": "7.1387 pH",
+      "sand_0-5cm_mean": "23.6390 %",
+      "soc_0-5cm_mean": "38.1920 g/kg",
+      "ocd_0-5cm_250m": "37.3931 kg/m3",
+      "ocs_0-30cm_250m": "50.038 t/ha",
+      "cfvo_0-5cm_250m": "19.214 vol%",
+      "wv0033_0-5cm_250m": "30.0634 vol%",
+      "wv1500_0-5cm_250m": "22.0813 vol%"
+     },
+     "Bayburt": {
+      "clay_0-5cm_mean": "29.2077 %",
+      "phh2o_0-5cm_mean": "6.9840 pH",
+      "sand_0-5cm_mean": "32.0741 %",
+      "soc_0-5cm_mean": "51.8302 g/kg",
+      "ocd_0-5cm_250m": "40.8134 kg/m3",
+      "ocs_0-30cm_250m": "56.239 t/ha",
+      "cfvo_0-5cm_250m": "17.1321 vol%",
+      "wv0033_0-5cm_250m": "30.6031 vol%",
+      "wv1500_0-5cm_250m": "17.3129 vol%"
+     },
+     "Bilecik": {
+      "clay_0-5cm_mean": "28.3337 %",
+      "phh2o_0-5cm_mean": "6.7983 pH",
+      "sand_0-5cm_mean": "35.3114 %",
+      "soc_0-5cm_mean": "52.7776 g/kg",
+      "ocd_0-5cm_250m": "41.3291 kg/m3",
+      "ocs_0-30cm_250m": "46.2534 t/ha",
+      "cfvo_0-5cm_250m": "15.6434 vol%",
+      "wv0033_0-5cm_250m": "30.9474 vol%",
+      "wv1500_0-5cm_250m": "15.7454 vol%"
+     },
+     "Bingöl": {
+      "clay_0-5cm_mean": "26.6334 %",
+      "phh2o_0-5cm_mean": "6.7589 pH",
+      "sand_0-5cm_mean": "34.5465 %",
+      "soc_0-5cm_mean": "62.0422 g/kg",
+      "ocd_0-5cm_250m": "44.2331 kg/m3",
+      "ocs_0-30cm_250m": "71.1671 t/ha",
+      "cfvo_0-5cm_250m": "22.0369 vol%",
+      "wv0033_0-5cm_250m": "28.3411 vol%",
+      "wv1500_0-5cm_250m": "18.4338 vol%"
+     },
+     "Bitlis": {
+      "clay_0-5cm_mean": "24.0747 %",
+      "phh2o_0-5cm_mean": "6.8122 pH",
+      "sand_0-5cm_mean": "36.0097 %",
+      "soc_0-5cm_mean": "64.9920 g/kg",
+      "ocd_0-5cm_250m": "44.4482 kg/m3",
+      "ocs_0-30cm_250m": "70.206 t/ha",
+      "cfvo_0-5cm_250m": "22.5707 vol%",
+      "wv0033_0-5cm_250m": "28.8165 vol%",
+      "wv1500_0-5cm_250m": "18.4332 vol%"
+     },
+     "Bolu": {
+      "clay_0-5cm_mean": "24.8773 %",
+      "phh2o_0-5cm_mean": "6.4960 pH",
+      "sand_0-5cm_mean": "35.1746 %",
+      "soc_0-5cm_mean": "69.0549 g/kg",
+      "ocd_0-5cm_250m": "44.7224 kg/m3",
+      "ocs_0-30cm_250m": "53.0521 t/ha",
+      "cfvo_0-5cm_250m": "14.9966 vol%",
+      "wv0033_0-5cm_250m": "30.9907 vol%",
+      "wv1500_0-5cm_250m": "15.6033 vol%"
+     },
+     "Burdur": {
+      "clay_0-5cm_mean": "24.0423 %",
+      "phh2o_0-5cm_mean": "6.9515 pH",
+      "sand_0-5cm_mean": "38.9905 %",
+      "soc_0-5cm_mean": "37.5409 g/kg",
+      "ocd_0-5cm_250m": "39.5215 kg/m3",
+      "ocs_0-30cm_250m": "45.8844 t/ha",
+      "cfvo_0-5cm_250m": "17.6829 vol%",
+      "wv0033_0-5cm_250m": "30.0765 vol%",
+      "wv1500_0-5cm_250m": "20.6836 vol%"
+     },
+     "Bursa": {
+      "clay_0-5cm_mean": "26.4728 %",
+      "phh2o_0-5cm_mean": "6.6052 pH",
+      "sand_0-5cm_mean": "37.0629 %",
+      "soc_0-5cm_mean": "58.7476 g/kg",
+      "ocd_0-5cm_250m": "43.18 kg/m3",
+      "ocs_0-30cm_250m": "50.2467 t/ha",
+      "cfvo_0-5cm_250m": "15.9228 vol%",
+      "wv0033_0-5cm_250m": "30.3721 vol%",
+      "wv1500_0-5cm_250m": "17.3162 vol%"
+     },
+     "Denizli": {
+      "clay_0-5cm_mean": "25.4773 %",
+      "phh2o_0-5cm_mean": "6.8071 pH",
+      "sand_0-5cm_mean": "37.1602 %",
+      "soc_0-5cm_mean": "38.6535 g/kg",
+      "ocd_0-5cm_250m": "40.4322 kg/m3",
+      "ocs_0-30cm_250m": "45.3219 t/ha",
+      "cfvo_0-5cm_250m": "17.5599 vol%",
+      "wv0033_0-5cm_250m": "30.3549 vol%",
+      "wv1500_0-5cm_250m": "20.9176 vol%"
+     },
+     "Diyarbakır": {
+      "clay_0-5cm_mean": "37.2011 %",
+      "phh2o_0-5cm_mean": "7.2300 pH",
+      "sand_0-5cm_mean": "20.5770 %",
+      "soc_0-5cm_mean": "35.3939 g/kg",
+      "ocd_0-5cm_250m": "36.291 kg/m3",
+      "ocs_0-30cm_250m": "47.8597 t/ha",
+      "cfvo_0-5cm_250m": "15.9535 vol%",
+      "wv0033_0-5cm_250m": "30.0822 vol%",
+      "wv1500_0-5cm_250m": "22.7504 vol%"
+     },
+     "Düzce": {
+      "clay_0-5cm_mean": "28.2871 %",
+      "phh2o_0-5cm_mean": "6.3494 pH",
+      "sand_0-5cm_mean": "30.8719 %",
+      "soc_0-5cm_mean": "77.0708 g/kg",
+      "ocd_0-5cm_250m": "45.7398 kg/m3",
+      "ocs_0-30cm_250m": "58.0171 t/ha",
+      "cfvo_0-5cm_250m": "14.4872 vol%",
+      "wv0033_0-5cm_250m": "32.1813 vol%",
+      "wv1500_0-5cm_250m": "16.2821 vol%"
+     },
+     "Edirne": {
+      "clay_0-5cm_mean": "31.1497 %",
+      "phh2o_0-5cm_mean": "6.8932 pH",
+      "sand_0-5cm_mean": "31.2923 %",
+      "soc_0-5cm_mean": "42.6228 g/kg",
+      "ocd_0-5cm_250m": "39.9057 kg/m3",
+      "ocs_0-30cm_250m": "41.128 t/ha",
+      "cfvo_0-5cm_250m": "11.7868 vol%",
+      "wv0033_0-5cm_250m": "33.0271 vol%",
+      "wv1500_0-5cm_250m": "16.5162 vol%"
+     },
+     "Elazığ": {
+      "clay_0-5cm_mean": "31.6846 %",
+      "phh2o_0-5cm_mean": "7.1378 pH",
+      "sand_0-5cm_mean": "27.5464 %",
+      "soc_0-5cm_mean": "40.3997 g/kg",
+      "ocd_0-5cm_250m": "38.4477 kg/m3",
+      "ocs_0-30cm_250m": "55.817 t/ha",
+      "cfvo_0-5cm_250m": "18.7934 vol%",
+      "wv0033_0-5cm_250m": "29.4495 vol%",
+      "wv1500_0-5cm_250m": "20.0495 vol%"
+     },
+     "Erzincan": {
+      "clay_0-5cm_mean": "30.1695 %",
+      "phh2o_0-5cm_mean": "7.0359 pH",
+      "sand_0-5cm_mean": "32.6105 %",
+      "soc_0-5cm_mean": "52.8989 g/kg",
+      "ocd_0-5cm_250m": "40.4198 kg/m3",
+      "ocs_0-30cm_250m": "57.5265 t/ha",
+      "cfvo_0-5cm_250m": "22.1428 vol%",
+      "wv0033_0-5cm_250m": "29.2937 vol%",
+      "wv1500_0-5cm_250m": "18.7179 vol%"
+     },
+     "Erzurum": {
+      "clay_0-5cm_mean": "27.9807 %",
+      "phh2o_0-5cm_mean": "6.8834 pH",
+      "sand_0-5cm_mean": "34.0050 %",
+      "soc_0-5cm_mean": "57.8647 g/kg",
+      "ocd_0-5cm_250m": "42.9051 kg/m3",
+      "ocs_0-30cm_250m": "61.0659 t/ha",
+      "cfvo_0-5cm_250m": "18.5129 vol%",
+      "wv0033_0-5cm_250m": "29.964 vol%",
+      "wv1500_0-5cm_250m": "17.1419 vol%"
+     },
+     "Eskişehir": {
+      "clay_0-5cm_mean": "31.3758 %",
+      "phh2o_0-5cm_mean": "7.2673 pH",
+      "sand_0-5cm_mean": "32.2302 %",
+      "soc_0-5cm_mean": "37.3088 g/kg",
+      "ocd_0-5cm_250m": "34.4554 kg/m3",
+      "ocs_0-30cm_250m": "43.8688 t/ha",
+      "cfvo_0-5cm_250m": "13.4877 vol%",
+      "wv0033_0-5cm_250m": "30.4373 vol%",
+      "wv1500_0-5cm_250m": "18.01 vol%"
+     },
+     "Gaziantep": {
+      "clay_0-5cm_mean": "43.3382 %",
+      "phh2o_0-5cm_mean": "7.1362 pH",
+      "sand_0-5cm_mean": "19.0036 %",
+      "soc_0-5cm_mean": "29.2953 g/kg",
+      "ocd_0-5cm_250m": "32.6302 kg/m3",
+      "ocs_0-30cm_250m": "41.262 t/ha",
+      "cfvo_0-5cm_250m": "16.2214 vol%",
+      "wv0033_0-5cm_250m": "29.7424 vol%",
+      "wv1500_0-5cm_250m": "23.1741 vol%"
+     },
+     "Giresun": {
+      "clay_0-5cm_mean": "29.5718 %",
+      "phh2o_0-5cm_mean": "6.4459 pH",
+      "sand_0-5cm_mean": "32.2338 %",
+      "soc_0-5cm_mean": "70.6860 g/kg",
+      "ocd_0-5cm_250m": "48.0946 kg/m3",
+      "ocs_0-30cm_250m": "62.2045 t/ha",
+      "cfvo_0-5cm_250m": "16.7816 vol%",
+      "wv0033_0-5cm_250m": "31.5515 vol%",
+      "wv1500_0-5cm_250m": "17.4609 vol%"
+     },
+     "Gümüşhane": {
+      "clay_0-5cm_mean": "30.0990 %",
+      "phh2o_0-5cm_mean": "6.8303 pH",
+      "sand_0-5cm_mean": "32.1849 %",
+      "soc_0-5cm_mean": "60.3451 g/kg",
+      "ocd_0-5cm_250m": "44.0917 kg/m3",
+      "ocs_0-30cm_250m": "57.1049 t/ha",
+      "cfvo_0-5cm_250m": "17.2118 vol%",
+      "wv0033_0-5cm_250m": "30.6725 vol%",
+      "wv1500_0-5cm_250m": "17.2413 vol%"
+     },
+     "Hakkari": {
+      "clay_0-5cm_mean": "27.1569 %",
+      "phh2o_0-5cm_mean": "7.0969 pH",
+      "sand_0-5cm_mean": "31.2126 %",
+      "soc_0-5cm_mean": "62.4757 g/kg"
+     },
+     "Hatay": {
+      "clay_0-5cm_mean": "28.3547 %",
+      "phh2o_0-5cm_mean": "6.5127 pH",
+      "sand_0-5cm_mean": "34.0367 %",
+      "soc_0-5cm_mean": "51.3986 g/kg",
+      "ocd_0-5cm_250m": "39.6746 kg/m3",
+      "ocs_0-30cm_250m": "49.8199 t/ha",
+      "cfvo_0-5cm_250m": "17.2602 vol%",
+      "wv0033_0-5cm_250m": "31.8485 vol%",
+      "wv1500_0-5cm_250m": "18.6194 vol%"
+     },
+     "Isparta": {
+      "clay_0-5cm_mean": "23.1216 %",
+      "phh2o_0-5cm_mean": "6.9360 pH",
+      "sand_0-5cm_mean": "38.5847 %",
+      "soc_0-5cm_mean": "42.3883 g/kg",
+      "ocd_0-5cm_250m": "41.0523 kg/m3",
+      "ocs_0-30cm_250m": "48.3429 t/ha",
+      "cfvo_0-5cm_250m": "18.7628 vol%",
+      "wv0033_0-5cm_250m": "29.9752 vol%",
+      "wv1500_0-5cm_250m": "19.7562 vol%"
+     },
+     "Iğdır": {
+      "clay_0-5cm_mean": "26.5226 %",
+      "phh2o_0-5cm_mean": "7.3076 pH",
+      "sand_0-5cm_mean": "32.9082 %",
+      "soc_0-5cm_mean": "33.9427 g/kg",
+      "ocd_0-5cm_250m": "32.1142 kg/m3",
+      "ocs_0-30cm_250m": "44.939 t/ha",
+      "cfvo_0-5cm_250m": "14.4578 vol%",
+      "wv0033_0-5cm_250m": "30.2857 vol%",
+      "wv1500_0-5cm_250m": "15.9908 vol%"
+     },
+     "Kahramanmaraş": {
+      "clay_0-5cm_mean": "31.8168 %",
+      "phh2o_0-5cm_mean": "7.1602 pH",
+      "sand_0-5cm_mean": "29.8493 %",
+      "soc_0-5cm_mean": "41.5337 g/kg",
+      "ocd_0-5cm_250m": "36.8093 kg/m3",
+      "ocs_0-30cm_250m": "49.1677 t/ha",
+      "cfvo_0-5cm_250m": "19.2338 vol%",
+      "wv0033_0-5cm_250m": "30.1788 vol%",
+      "wv1500_0-5cm_250m": "20.5411 vol%"
+     },
+     "Karabük": {
+      "clay_0-5cm_mean": "25.2452 %",
+      "phh2o_0-5cm_mean": "6.4054 pH",
+      "sand_0-5cm_mean": "33.4714 %",
+      "soc_0-5cm_mean": "72.5340 g/kg",
+      "ocd_0-5cm_250m": "46.1274 kg/m3",
+      "ocs_0-30cm_250m": "57.5068 t/ha",
+      "cfvo_0-5cm_250m": "14.4695 vol%",
+      "wv0033_0-5cm_250m": "31.484 vol%",
+      "wv1500_0-5cm_250m": "16.0814 vol%"
+     },
+     "Karaman": {
+      "clay_0-5cm_mean": "29.1934 %",
+      "phh2o_0-5cm_mean": "7.2758 pH",
+      "sand_0-5cm_mean": "31.5384 %",
+      "soc_0-5cm_mean": "32.4121 g/kg",
+      "ocd_0-5cm_250m": "33.5184 kg/m3",
+      "ocs_0-30cm_250m": "41.5297 t/ha",
+      "cfvo_0-5cm_250m": "17.8046 vol%",
+      "wv0033_0-5cm_250m": "29.7631 vol%",
+      "wv1500_0-5cm_250m": "19.1229 vol%"
+     },
+     "Kars": {
+      "clay_0-5cm_mean": "28.5477 %",
+      "phh2o_0-5cm_mean": "6.8479 pH",
+      "sand_0-5cm_mean": "33.1632 %",
+      "soc_0-5cm_mean": "51.0919 g/kg",
+      "ocd_0-5cm_250m": "41.3521 kg/m3",
+      "ocs_0-30cm_250m": "58.7853 t/ha",
+      "cfvo_0-5cm_250m": "13.4601 vol%",
+      "wv0033_0-5cm_250m": "30.8928 vol%",
+      "wv1500_0-5cm_250m": "17.339 vol%"
+     },
+     "Kastamonu": {
+      "clay_0-5cm_mean": "26.7987 %",
+      "phh2o_0-5cm_mean": "6.4720 pH",
+      "sand_0-5cm_mean": "32.3607 %",
+      "soc_0-5cm_mean": "69.7161 g/kg",
+      "ocd_0-5cm_250m": "46.2407 kg/m3",
+      "ocs_0-30cm_250m": "59.1999 t/ha",
+      "cfvo_0-5cm_250m": "12.9329 vol%",
+      "wv0033_0-5cm_250m": "31.8632 vol%",
+      "wv1500_0-5cm_250m": "16.3884 vol%"
+     },
+     "Kayseri": {
+      "clay_0-5cm_mean": "32.8942 %",
+      "phh2o_0-5cm_mean": "7.4809 pH",
+      "sand_0-5cm_mean": "30.9021 %",
+      "soc_0-5cm_mean": "35.6340 g/kg",
+      "ocd_0-5cm_250m": "33.5427 kg/m3",
+      "ocs_0-30cm_250m": "47.4367 t/ha",
+      "cfvo_0-5cm_250m": "18.425 vol%",
+      "wv0033_0-5cm_250m": "30.5949 vol%",
+      "wv1500_0-5cm_250m": "20.1127 vol%"
+     },
+     "Kilis": {
+      "clay_0-5cm_mean": "44.3759 %",
+      "phh2o_0-5cm_mean": "7.2003 pH",
+      "sand_0-5cm_mean": "18.5199 %",
+      "soc_0-5cm_mean": "29.0704 g/kg",
+      "ocd_0-5cm_250m": "32.0542 kg/m3",
+      "ocs_0-30cm_250m": "40.234 t/ha",
+      "cfvo_0-5cm_250m": "17.026 vol%",
+      "wv0033_0-5cm_250m": "29.585 vol%",
+      "wv1500_0-5cm_250m": "22.844 vol%"
+     },
+     "Kocaeli": {
+      "clay_0-5cm_mean": "31.1063 %",
+      "phh2o_0-5cm_mean": "6.8007 pH",
+      "sand_0-5cm_mean": "29.5130 %",
+      "soc_0-5cm_mean": "61.9083 g/kg",
+      "ocd_0-5cm_250m": "45.771 kg/m3",
+      "ocs_0-30cm_250m": "55.0266 t/ha",
+      "cfvo_0-5cm_250m": "11.0083 vol%",
+      "wv0033_0-5cm_250m": "33.9716 vol%",
+      "wv1500_0-5cm_250m": "17.8586 vol%"
+     },
+     "Konya": {
+      "clay_0-5cm_mean": "30.3750 %",
+      "phh2o_0-5cm_mean": "7.3679 pH",
+      "sand_0-5cm_mean": "28.9746 %",
+      "soc_0-5cm_mean": "31.5282 g/kg",
+      "ocd_0-5cm_250m": "33.0637 kg/m3",
+      "ocs_0-30cm_250m": "42.7469 t/ha",
+      "cfvo_0-5cm_250m": "13.5161 vol%",
+      "wv0033_0-5cm_250m": "30.4316 vol%",
+      "wv1500_0-5cm_250m": "19.3488 vol%"
+     },
+     "Kütahya": {
+      "clay_0-5cm_mean": "25.0763 %",
+      "phh2o_0-5cm_mean": "6.6138 pH",
+      "sand_0-5cm_mean": "38.8336 %",
+      "soc_0-5cm_mean": "48.6162 g/kg",
+      "ocd_0-5cm_250m": "42.1182 kg/m3",
+      "ocs_0-30cm_250m": "50.0946 t/ha",
+      "cfvo_0-5cm_250m": "16.3518 vol%",
+      "wv0033_0-5cm_250m": "30.3193 vol%",
+      "wv1500_0-5cm_250m": "16.941 vol%"
+     },
+     "Kırklareli": {
+      "clay_0-5cm_mean": "29.0286 %",
+      "phh2o_0-5cm_mean": "6.6244 pH",
+      "sand_0-5cm_mean": "33.5850 %",
+      "soc_0-5cm_mean": "49.8421 g/kg",
+      "ocd_0-5cm_250m": "42.671 kg/m3",
+      "ocs_0-30cm_250m": "46.9989 t/ha",
+      "cfvo_0-5cm_250m": "11.6202 vol%",
+      "wv0033_0-5cm_250m": "32.8019 vol%",
+      "wv1500_0-5cm_250m": "16.0159 vol%"
+     },
+     "Kırıkkale": {
+      "clay_0-5cm_mean": "32.6981 %",
+      "phh2o_0-5cm_mean": "7.5025 pH",
+      "sand_0-5cm_mean": "30.1497 %",
+      "soc_0-5cm_mean": "31.1468 g/kg",
+      "ocd_0-5cm_250m": "32.2421 kg/m3",
+      "ocs_0-30cm_250m": "42.3604 t/ha",
+      "cfvo_0-5cm_250m": "14.8084 vol%",
+      "wv0033_0-5cm_250m": "30.6196 vol%",
+      "wv1500_0-5cm_250m": "19.2656 vol%"
+     },
+     "Kırşehir": {
+      "clay_0-5cm_mean": "32.3497 %",
+      "phh2o_0-5cm_mean": "7.5780 pH",
+      "sand_0-5cm_mean": "30.2391 %",
+      "soc_0-5cm_mean": "31.1159 g/kg",
+      "ocd_0-5cm_250m": "32.2919 kg/m3",
+      "ocs_0-30cm_250m": "43.7312 t/ha",
+      "cfvo_0-5cm_250m": "13.5155 vol%",
+      "wv0033_0-5cm_250m": "30.9001 vol%",
+      "wv1500_0-5cm_250m": "19.161 vol%"
+     },
+     "Malatya": {
+      "clay_0-5cm_mean": "32.9848 %",
+      "phh2o_0-5cm_mean": "7.3640 pH",
+      "sand_0-5cm_mean": "28.0741 %",
+      "soc_0-5cm_mean": "38.6427 g/kg",
+      "ocd_0-5cm_250m": "35.5964 kg/m3",
+      "ocs_0-30cm_250m": "48.9525 t/ha",
+      "cfvo_0-5cm_250m": "20.1712 vol%",
+      "wv0033_0-5cm_250m": "30.4767 vol%",
+      "wv1500_0-5cm_250m": "20.7539 vol%"
+     },
+     "Manisa": {
+      "clay_0-5cm_mean": "28.8681 %",
+      "phh2o_0-5cm_mean": "6.6404 pH",
+      "sand_0-5cm_mean": "32.8868 %",
+      "soc_0-5cm_mean": "39.2107 g/kg",
+      "ocd_0-5cm_250m": "41.3311 kg/m3",
+      "ocs_0-30cm_250m": "46.3634 t/ha",
+      "cfvo_0-5cm_250m": "16.3348 vol%",
+      "wv0033_0-5cm_250m": "31.0036 vol%",
+      "wv1500_0-5cm_250m": "20.309 vol%"
+     },
+     "Mardin": {
+      "clay_0-5cm_mean": "37.5677 %",
+      "phh2o_0-5cm_mean": "7.2652 pH",
+      "sand_0-5cm_mean": "19.7683 %",
+      "soc_0-5cm_mean": "28.4796 g/kg",
+      "ocd_0-5cm_250m": "33.1107 kg/m3",
+      "ocs_0-30cm_250m": "43.9169 t/ha",
+      "cfvo_0-5cm_250m": "16.0744 vol%",
+      "wv0033_0-5cm_250m": "29.3775 vol%",
+      "wv1500_0-5cm_250m": "22.2885 vol%"
+     },
+     "Mersin": {
+      "clay_0-5cm_mean": "25.9723 %",
+      "phh2o_0-5cm_mean": "7.0898 pH",
+      "sand_0-5cm_mean": "36.2646 %",
+      "soc_0-5cm_mean": "44.9070 g/kg",
+      "ocd_0-5cm_250m": "38.9118 kg/m3",
+      "ocs_0-30cm_250m": "45.9255 t/ha",
+      "cfvo_0-5cm_250m": "20.0835 vol%",
+      "wv0033_0-5cm_250m": "29.7991 vol%",
+      "wv1500_0-5cm_250m": "19.4424 vol%"
+     },
+     "Muğla": {
+      "clay_0-5cm_mean": "23.5725 %",
+      "phh2o_0-5cm_mean": "6.6546 pH",
+      "sand_0-5cm_mean": "38.0465 %",
+      "soc_0-5cm_mean": "50.1950 g/kg",
+      "ocd_0-5cm_250m": "40.9671 kg/m3",
+      "ocs_0-30cm_250m": "51.7706 t/ha",
+      "cfvo_0-5cm_250m": "20.9917 vol%",
+      "wv0033_0-5cm_250m": "31.4982 vol%",
+      "wv1500_0-5cm_250m": "18.5932 vol%"
+     },
+     "Muş": {
+      "clay_0-5cm_mean": "29.5603 %",
+      "phh2o_0-5cm_mean": "6.9945 pH",
+      "sand_0-5cm_mean": "32.0791 %",
+      "soc_0-5cm_mean": "55.0415 g/kg",
+      "ocd_0-5cm_250m": "42.1096 kg/m3",
+      "ocs_0-30cm_250m": "68.7358 t/ha",
+      "cfvo_0-5cm_250m": "19.3151 vol%",
+      "wv0033_0-5cm_250m": "29.5128 vol%",
+      "wv1500_0-5cm_250m": "19.4371 vol%"
+     },
+     "Nevşehir": {
+      "clay_0-5cm_mean": "31.4058 %",
+      "phh2o_0-5cm_mean": "7.6648 pH",
+      "sand_0-5cm_mean": "29.4517 %",
+      "soc_0-5cm_mean": "25.3654 g/kg",
+      "ocd_0-5cm_250m": "28.9263 kg/m3",
+      "ocs_0-30cm_250m": "40.0662 t/ha",
+      "cfvo_0-5cm_250m": "13.637 vol%",
+      "wv0033_0-5cm_250m": "30.6648 vol%",
+      "wv1500_0-5cm_250m": "19.0904 vol%"
+     },
+     "Niğde": {
+      "clay_0-5cm_mean": "29.6504 %",
+      "phh2o_0-5cm_mean": "7.4879 pH",
+      "sand_0-5cm_mean": "32.6327 %",
+      "soc_0-5cm_mean": "31.7889 g/kg",
+      "ocd_0-5cm_250m": "31.4731 kg/m3",
+      "ocs_0-30cm_250m": "43.2055 t/ha",
+      "cfvo_0-5cm_250m": "19.2422 vol%",
+      "wv0033_0-5cm_250m": "30.0456 vol%",
+      "wv1500_0-5cm_250m": "18.6087 vol%"
+     },
+     "Ordu": {
+      "clay_0-5cm_mean": "31.4273 %",
+      "phh2o_0-5cm_mean": "6.4590 pH",
+      "sand_0-5cm_mean": "29.7545 %",
+      "soc_0-5cm_mean": "71.8820 g/kg",
+      "ocd_0-5cm_250m": "50.5952 kg/m3",
+      "ocs_0-30cm_250m": "65.6823 t/ha",
+      "cfvo_0-5cm_250m": "15.3094 vol%",
+      "wv0033_0-5cm_250m": "31.6418 vol%",
+      "wv1500_0-5cm_250m": "18.4677 vol%"
+     },
+     "Osmaniye": {
+      "clay_0-5cm_mean": "28.8719 %",
+      "phh2o_0-5cm_mean": "6.6125 pH",
+      "sand_0-5cm_mean": "33.0480 %",
+      "soc_0-5cm_mean": "47.5418 g/kg",
+      "ocd_0-5cm_250m": "39.6386 kg/m3",
+      "ocs_0-30cm_250m": "49.4004 t/ha",
+      "cfvo_0-5cm_250m": "16.0095 vol%",
+      "wv0033_0-5cm_250m": "31.199 vol%",
+      "wv1500_0-5cm_250m": "19.0065 vol%"
+     },
+     "Rize": {
+      "clay_0-5cm_mean": "26.3762 %",
+      "phh2o_0-5cm_mean": "5.8277 pH",
+      "sand_0-5cm_mean": "34.5687 %",
+      "soc_0-5cm_mean": "101.0475 g/kg",
+      "ocd_0-5cm_250m": "55.1308 kg/m3",
+      "ocs_0-30cm_250m": "73.0088 t/ha",
+      "cfvo_0-5cm_250m": "15.8534 vol%",
+      "wv0033_0-5cm_250m": "32.9433 vol%",
+      "wv1500_0-5cm_250m": "17.2816 vol%"
+     },
+     "Sakarya": {
+      "clay_0-5cm_mean": "28.5860 %",
+      "phh2o_0-5cm_mean": "6.6459 pH",
+      "sand_0-5cm_mean": "30.7595 %",
+      "soc_0-5cm_mean": "66.4029 g/kg",
+      "ocd_0-5cm_250m": "45.2046 kg/m3",
+      "ocs_0-30cm_250m": "54.0458 t/ha",
+      "cfvo_0-5cm_250m": "13.3513 vol%",
+      "wv0033_0-5cm_250m": "32.8116 vol%",
+      "wv1500_0-5cm_250m": "17.0199 vol%"
+     },
+     "Samsun": {
+      "clay_0-5cm_mean": "32.5975 %",
+      "phh2o_0-5cm_mean": "6.7896 pH",
+      "sand_0-5cm_mean": "27.9404 %",
+      "soc_0-5cm_mean": "60.3251 g/kg",
+      "ocd_0-5cm_250m": "47.2748 kg/m3",
+      "ocs_0-30cm_250m": "56.3171 t/ha",
+      "cfvo_0-5cm_250m": "12.3541 vol%",
+      "wv0033_0-5cm_250m": "33.1571 vol%",
+      "wv1500_0-5cm_250m": "17.8946 vol%"
+     },
+     "Siirt": {
+      "clay_0-5cm_mean": "33.3049 %",
+      "phh2o_0-5cm_mean": "7.0311 pH",
+      "sand_0-5cm_mean": "25.0320 %",
+      "soc_0-5cm_mean": "44.9590 g/kg",
+      "ocd_0-5cm_250m": "39.6973 kg/m3",
+      "ocs_0-30cm_250m": "55.1899 t/ha",
+      "cfvo_0-5cm_250m": "21.9007 vol%",
+      "wv0033_0-5cm_250m": "29.6856 vol%",
+      "wv1500_0-5cm_250m": "21.3292 vol%"
+     },
+     "Sinop": {
+      "clay_0-5cm_mean": "29.1373 %",
+      "phh2o_0-5cm_mean": "6.7005 pH",
+      "sand_0-5cm_mean": "31.4182 %",
+      "soc_0-5cm_mean": "65.9372 g/kg",
+      "ocd_0-5cm_250m": "47.8221 kg/m3",
+      "ocs_0-30cm_250m": "57.6441 t/ha",
+      "cfvo_0-5cm_250m": "12.2804 vol%",
+      "wv0033_0-5cm_250m": "33.1958 vol%",
+      "wv1500_0-5cm_250m": "17.6169 vol%"
+     },
+     "Sivas": {
+      "clay_0-5cm_mean": "34.5953 %",
+      "phh2o_0-5cm_mean": "7.3498 pH",
+      "sand_0-5cm_mean": "28.6202 %",
+      "soc_0-5cm_mean": "42.0229 g/kg",
+      "ocd_0-5cm_250m": "37.1533 kg/m3",
+      "ocs_0-30cm_250m": "52.9501 t/ha",
+      "cfvo_0-5cm_250m": "19.6272 vol%",
+      "wv0033_0-5cm_250m": "30.5504 vol%",
+      "wv1500_0-5cm_250m": "20.2785 vol%"
+     },
+     "Tekirdağ": {
+      "clay_0-5cm_mean": "30.4048 %",
+      "phh2o_0-5cm_mean": "6.8157 pH",
+      "sand_0-5cm_mean": "30.9585 %",
+      "soc_0-5cm_mean": "45.2177 g/kg",
+      "ocd_0-5cm_250m": "40.2457 kg/m3",
+      "ocs_0-30cm_250m": "46.6673 t/ha",
+      "cfvo_0-5cm_250m": "13.2449 vol%",
+      "wv0033_0-5cm_250m": "32.0366 vol%",
+      "wv1500_0-5cm_250m": "16.565 vol%"
+     },
+     "Tokat": {
+      "clay_0-5cm_mean": "29.7394 %",
+      "phh2o_0-5cm_mean": "6.9610 pH",
+      "sand_0-5cm_mean": "30.5207 %",
+      "soc_0-5cm_mean": "53.9325 g/kg",
+      "ocd_0-5cm_250m": "41.1525 kg/m3",
+      "ocs_0-30cm_250m": "51.8652 t/ha",
+      "cfvo_0-5cm_250m": "15.7442 vol%",
+      "wv0033_0-5cm_250m": "31.3503 vol%",
+      "wv1500_0-5cm_250m": "16.6788 vol%"
+     },
+     "Trabzon": {
+      "clay_0-5cm_mean": "26.5734 %",
+      "phh2o_0-5cm_mean": "6.1342 pH",
+      "sand_0-5cm_mean": "34.8263 %",
+      "soc_0-5cm_mean": "83.1598 g/kg",
+      "ocd_0-5cm_250m": "52.3448 kg/m3",
+      "ocs_0-30cm_250m": "66.4974 t/ha",
+      "cfvo_0-5cm_250m": "15.8522 vol%",
+      "wv0033_0-5cm_250m": "32.8698 vol%",
+      "wv1500_0-5cm_250m": "16.9588 vol%"
+     },
+     "Tunceli": {
+      "clay_0-5cm_mean": "28.3645 %",
+      "phh2o_0-5cm_mean": "6.7977 pH",
+      "sand_0-5cm_mean": "34.4030 %",
+      "soc_0-5cm_mean": "66.8537 g/kg",
+      "ocd_0-5cm_250m": "44.0051 kg/m3",
+      "ocs_0-30cm_250m": "66.6371 t/ha",
+      "cfvo_0-5cm_250m": "21.8626 vol%",
+      "wv0033_0-5cm_250m": "28.4544 vol%",
+      "wv1500_0-5cm_250m": "18.9134 vol%"
+     },
+     "Uşak": {
+      "clay_0-5cm_mean": "26.3980 %",
+      "phh2o_0-5cm_mean": "6.8239 pH",
+      "sand_0-5cm_mean": "37.2934 %",
+      "soc_0-5cm_mean": "38.2404 g/kg",
+      "ocd_0-5cm_250m": "40.4191 kg/m3",
+      "ocs_0-30cm_250m": "44.3336 t/ha",
+      "cfvo_0-5cm_250m": "16.42 vol%",
+      "wv0033_0-5cm_250m": "30.6201 vol%",
+      "wv1500_0-5cm_250m": "19.5875 vol%"
+     },
+     "Van": {
+      "clay_0-5cm_mean": "26.2401 %",
+      "phh2o_0-5cm_mean": "7.0720 pH",
+      "sand_0-5cm_mean": "35.8320 %",
+      "soc_0-5cm_mean": "51.2017 g/kg",
+      "ocd_0-5cm_250m": "37.8646 kg/m3",
+      "ocs_0-30cm_250m": "57.0726 t/ha",
+      "cfvo_0-5cm_250m": "21.9304 vol%",
+      "wv0033_0-5cm_250m": "30.0215 vol%",
+      "wv1500_0-5cm_250m": "17.6073 vol%"
+     },
+     "Yalova": {
+      "clay_0-5cm_mean": "28.5164 %",
+      "phh2o_0-5cm_mean": "6.6046 pH",
+      "sand_0-5cm_mean": "32.1978 %",
+      "soc_0-5cm_mean": "64.8517 g/kg",
+      "ocd_0-5cm_250m": "43.6558 kg/m3",
+      "ocs_0-30cm_250m": "51.6814 t/ha",
+      "cfvo_0-5cm_250m": "15.0363 vol%",
+      "wv0033_0-5cm_250m": "31.9888 vol%",
+      "wv1500_0-5cm_250m": "16.4307 vol%"
+     },
+     "Yozgat": {
+      "clay_0-5cm_mean": "32.8478 %",
+      "phh2o_0-5cm_mean": "7.4428 pH",
+      "sand_0-5cm_mean": "30.7596 %",
+      "soc_0-5cm_mean": "36.6590 g/kg",
+      "ocd_0-5cm_250m": "33.9976 kg/m3",
+      "ocs_0-30cm_250m": "47.4471 t/ha",
+      "cfvo_0-5cm_250m": "14.7629 vol%",
+      "wv0033_0-5cm_250m": "31.1578 vol%",
+      "wv1500_0-5cm_250m": "18.9585 vol%"
+     },
+     "Zonguldak": {
+      "clay_0-5cm_mean": "32.1965 %",
+      "phh2o_0-5cm_mean": "6.6297 pH",
+      "sand_0-5cm_mean": "28.2457 %",
+      "soc_0-5cm_mean": "73.2282 g/kg",
+      "ocd_0-5cm_250m": "46.5826 kg/m3",
+      "ocs_0-30cm_250m": "63.6276 t/ha",
+      "cfvo_0-5cm_250m": "13.7584 vol%",
+      "wv0033_0-5cm_250m": "34.3693 vol%",
+      "wv1500_0-5cm_250m": "18.4835 vol%"
+     },
+     "Çanakkale": {
+      "clay_0-5cm_mean": "26.2412 %",
+      "phh2o_0-5cm_mean": "6.4714 pH",
+      "sand_0-5cm_mean": "39.4479 %",
+      "soc_0-5cm_mean": "56.4893 g/kg",
+      "ocd_0-5cm_250m": "42.5678 kg/m3",
+      "ocs_0-30cm_250m": "51.2285 t/ha",
+      "cfvo_0-5cm_250m": "14.2334 vol%",
+      "wv0033_0-5cm_250m": "30.5704 vol%",
+      "wv1500_0-5cm_250m": "17.2961 vol%"
+     },
+     "Çankırı": {
+      "clay_0-5cm_mean": "28.7229 %",
+      "phh2o_0-5cm_mean": "6.9017 pH",
+      "sand_0-5cm_mean": "32.1876 %",
+      "soc_0-5cm_mean": "49.9814 g/kg",
+      "ocd_0-5cm_250m": "40.4669 kg/m3",
+      "ocs_0-30cm_250m": "49.685 t/ha",
+      "cfvo_0-5cm_250m": "15.5158 vol%",
+      "wv0033_0-5cm_250m": "30.8588 vol%",
+      "wv1500_0-5cm_250m": "16.9818 vol%"
+     },
+     "Çorum": {
+      "clay_0-5cm_mean": "29.6068 %",
+      "phh2o_0-5cm_mean": "7.0795 pH",
+      "sand_0-5cm_mean": "30.4952 %",
+      "soc_0-5cm_mean": "47.4786 g/kg",
+      "ocd_0-5cm_250m": "39.4082 kg/m3",
+      "ocs_0-30cm_250m": "48.6248 t/ha",
+      "cfvo_0-5cm_250m": "15.4954 vol%",
+      "wv0033_0-5cm_250m": "31.2946 vol%",
+      "wv1500_0-5cm_250m": "17.1474 vol%"
+     },
+     "İstanbul": {
+      "clay_0-5cm_mean": "31.5620 %",
+      "phh2o_0-5cm_mean": "6.7418 pH",
+      "sand_0-5cm_mean": "28.3720 %",
+      "soc_0-5cm_mean": "60.0022 g/kg",
+      "ocd_0-5cm_250m": "44.2735 kg/m3",
+      "ocs_0-30cm_250m": "52.8587 t/ha",
+      "cfvo_0-5cm_250m": "11.7775 vol%",
+      "wv0033_0-5cm_250m": "33.1563 vol%",
+      "wv1500_0-5cm_250m": "17.4249 vol%"
+     },
+     "İzmir": {
+      "clay_0-5cm_mean": "27.9408 %",
+      "phh2o_0-5cm_mean": "6.6411 pH",
+      "sand_0-5cm_mean": "33.8723 %",
+      "soc_0-5cm_mean": "45.0181 g/kg",
+      "ocd_0-5cm_250m": "41.542 kg/m3",
+      "ocs_0-30cm_250m": "48.599 t/ha",
+      "cfvo_0-5cm_250m": "15.9069 vol%",
+      "wv0033_0-5cm_250m": "30.7705 vol%",
+      "wv1500_0-5cm_250m": "18.8838 vol%"
+     },
+     "Şanlıurfa": {
+      "clay_0-5cm_mean": "44.4922 %",
+      "phh2o_0-5cm_mean": "7.2960 pH",
+      "sand_0-5cm_mean": "15.6886 %",
+      "soc_0-5cm_mean": "24.5869 g/kg",
+      "ocd_0-5cm_250m": "29.2254 kg/m3",
+      "ocs_0-30cm_250m": "38.4611 t/ha",
+      "cfvo_0-5cm_250m": "13.7412 vol%",
+      "wv0033_0-5cm_250m": "29.4867 vol%",
+      "wv1500_0-5cm_250m": "23.7835 vol%"
+     },
+     "Şırnak": {
+      "clay_0-5cm_mean": "34.5854 %",
+      "phh2o_0-5cm_mean": "7.1356 pH",
+      "sand_0-5cm_mean": "23.0142 %",
+      "soc_0-5cm_mean": "47.3458 g/kg",
+      "ocd_0-5cm_250m": "38.4882 kg/m3",
+      "ocs_0-30cm_250m": "52.6554 t/ha",
+      "cfvo_0-5cm_250m": "21.6182 vol%",
+      "wv0033_0-5cm_250m": "29.4045 vol%",
+      "wv1500_0-5cm_250m": "21.8682 vol%"
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+      "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     },
+     {
+      "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+      "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d"
+     }
+    ],
+    "uyari": [
+     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 17
+   },
+   "iklim": {
+    "bulgu": {
+     "Adana": {
+      "plaka": 1,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.4,
+       35.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.2,
+      "yillik_yagis_mm": 1119.9,
+      "don_gunu": 5.0,
+      "tmax_35_ustu_gun": 67.6,
+      "gdd_taban10": 3632.2,
+      "en_uzun_kurak_dizi_gun": 23.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.2,
+       "yillik_yagis_mm": 885.8,
+       "don_gunu": 8.5,
+       "tmax_35_ustu_gun": 19.7,
+       "kapsama": 0.9525,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.23,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 751.2,
+      "temsil_uyarisi": "tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Adıyaman": {
+      "plaka": 2,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.8,
+       38.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 16.4,
+      "yillik_yagis_mm": 555.7,
+      "don_gunu": 33.6,
+      "tmax_35_ustu_gun": 58.2,
+      "gdd_taban10": 2947.5,
+      "en_uzun_kurak_dizi_gun": 116.7,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.6,
+       "yillik_yagis_mm": 588.2,
+       "don_gunu": 46.7,
+       "tmax_35_ustu_gun": 68.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.04,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 604.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Afyonkarahisar": {
+      "plaka": 3,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.6,
+       30.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.1,
+      "yillik_yagis_mm": 509.7,
+      "don_gunu": 94.5,
+      "tmax_35_ustu_gun": 0.1,
+      "gdd_taban10": 1521.1,
+      "en_uzun_kurak_dizi_gun": 37.7,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.1,
+       "yillik_yagis_mm": 468.9,
+       "don_gunu": 87.5,
+       "tmax_35_ustu_gun": 2.1,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.94,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 510.5,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Ağrı": {
+      "plaka": 4,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.6,
+       43.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 6.6,
+      "yillik_yagis_mm": 711.1,
+      "don_gunu": 168.1,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1009.2,
+      "en_uzun_kurak_dizi_gun": 22.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.8,
+       "yillik_yagis_mm": 679.9,
+       "don_gunu": 163.1,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.32,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 500.2,
+      "temsil_uyarisi": "tek hücre yağışı 711.1 mm, tarım alanı normali 500.2 mm (%+42); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Amasya": {
+      "plaka": 5,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.7,
+       35.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.5,
+      "yillik_yagis_mm": 523.7,
+      "don_gunu": 56.8,
+      "tmax_35_ustu_gun": 9.1,
+      "gdd_taban10": 2111.6,
+      "en_uzun_kurak_dizi_gun": 40.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.0,
+       "yillik_yagis_mm": 611.5,
+       "don_gunu": 76.8,
+       "tmax_35_ustu_gun": 2.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.2,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 543.6,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Ankara": {
+      "plaka": 6,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.8,
+       32.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.9,
+      "yillik_yagis_mm": 452.0,
+      "don_gunu": 86.4,
+      "tmax_35_ustu_gun": 1.7,
+      "gdd_taban10": 1703.1,
+      "en_uzun_kurak_dizi_gun": 38.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.5,
+       "yillik_yagis_mm": 428.0,
+       "don_gunu": 88.9,
+       "tmax_35_ustu_gun": 4.8,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 475.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Antalya": {
+      "plaka": 7,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       36.9,
+       30.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.8,
+      "yillik_yagis_mm": 905.6,
+      "don_gunu": 0.7,
+      "tmax_35_ustu_gun": 36.9,
+      "gdd_taban10": 3811.2,
+      "en_uzun_kurak_dizi_gun": 74.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.4,
+       "yillik_yagis_mm": 768.9,
+       "don_gunu": 39.3,
+       "tmax_35_ustu_gun": 3.5,
+       "kapsama": 0.9733,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.15,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 751.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Artvin": {
+      "plaka": 8,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.1,
+       41.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 8.9,
+      "yillik_yagis_mm": 1657.6,
+      "don_gunu": 121.7,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1131.0,
+      "en_uzun_kurak_dizi_gun": 12.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.7,
+       "yillik_yagis_mm": 1144.7,
+       "don_gunu": 140.4,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 0.9968,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.29,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 885.7,
+      "temsil_uyarisi": "tek hücre yağışı 1657.6 mm, tarım alanı normali 885.7 mm (%+87); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Aydın": {
+      "plaka": 9,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.7,
+       28.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 18.2,
+      "yillik_yagis_mm": 639.1,
+      "don_gunu": 11.9,
+      "tmax_35_ustu_gun": 64.6,
+      "gdd_taban10": 3248.9,
+      "en_uzun_kurak_dizi_gun": 41.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.1,
+       "yillik_yagis_mm": 675.3,
+       "don_gunu": 12.9,
+       "tmax_35_ustu_gun": 52.1,
+       "kapsama": 0.9886,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.07,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 694.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Balıkesir": {
+      "plaka": 10,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.7,
+       27.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.9,
+      "yillik_yagis_mm": 603.1,
+      "don_gunu": 27.4,
+      "tmax_35_ustu_gun": 4.9,
+      "gdd_taban10": 2386.9,
+      "en_uzun_kurak_dizi_gun": 45.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.8,
+       "yillik_yagis_mm": 659.0,
+       "don_gunu": 26.5,
+       "tmax_35_ustu_gun": 4.0,
+       "kapsama": 0.9669,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.05,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 664.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Bilecik": {
+      "plaka": 11,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.1,
+       30.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.6,
+      "yillik_yagis_mm": 589.6,
+      "don_gunu": 48.9,
+      "tmax_35_ustu_gun": 6.0,
+      "gdd_taban10": 2047.7,
+      "en_uzun_kurak_dizi_gun": 26.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.2,
+       "yillik_yagis_mm": 638.3,
+       "don_gunu": 77.5,
+       "tmax_35_ustu_gun": 2.6,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.13,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 569.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Bingöl": {
+      "plaka": 12,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.0,
+       40.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.6,
+      "yillik_yagis_mm": 922.4,
+      "don_gunu": 132.4,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1496.6,
+      "en_uzun_kurak_dizi_gun": 66.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.2,
+       "yillik_yagis_mm": 932.0,
+       "don_gunu": 144.9,
+       "tmax_35_ustu_gun": 0.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.14,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 825.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Bitlis": {
+      "plaka": 13,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.5,
+       42.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 8.9,
+      "yillik_yagis_mm": 704.5,
+      "don_gunu": 124.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1321.9,
+      "en_uzun_kurak_dizi_gun": 47.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.8,
+       "yillik_yagis_mm": 700.3,
+       "don_gunu": 116.7,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.02,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 696.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Bolu": {
+      "plaka": 14,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.6,
+       31.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 8.1,
+      "yillik_yagis_mm": 791.1,
+      "don_gunu": 120.0,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 835.4,
+      "en_uzun_kurak_dizi_gun": 22.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.8,
+       "yillik_yagis_mm": 857.8,
+       "don_gunu": 106.7,
+       "tmax_35_ustu_gun": 0.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.09,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 765.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Burdur": {
+      "plaka": 15,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.4,
+       30.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.3,
+      "yillik_yagis_mm": 492.8,
+      "don_gunu": 68.1,
+      "tmax_35_ustu_gun": 0.6,
+      "gdd_taban10": 1757.7,
+      "en_uzun_kurak_dizi_gun": 38.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 13.1,
+       "yillik_yagis_mm": 548.1,
+       "don_gunu": 64.6,
+       "tmax_35_ustu_gun": 1.8,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 566.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Bursa": {
+      "plaka": 16,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.1,
+       29.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.3,
+      "yillik_yagis_mm": 872.0,
+      "don_gunu": 44.3,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1500.6,
+      "en_uzun_kurak_dizi_gun": 31.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.4,
+       "yillik_yagis_mm": 728.1,
+       "don_gunu": 28.5,
+       "tmax_35_ustu_gun": 2.5,
+       "kapsama": 0.998,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 692.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Çanakkale": {
+      "plaka": 17,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.0,
+       26.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.6,
+      "yillik_yagis_mm": 934.2,
+      "don_gunu": 29.7,
+      "tmax_35_ustu_gun": 4.5,
+      "gdd_taban10": 2262.6,
+      "en_uzun_kurak_dizi_gun": 38.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 15.5,
+       "yillik_yagis_mm": 692.4,
+       "don_gunu": 16.1,
+       "tmax_35_ustu_gun": 2.4,
+       "kapsama": 0.9115,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.03,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 715.7,
+      "temsil_uyarisi": "tek hücre yağışı 934.2 mm, tarım alanı normali 715.7 mm (%+31); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Çankırı": {
+      "plaka": 18,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.7,
+       33.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.2,
+      "yillik_yagis_mm": 625.6,
+      "don_gunu": 114.6,
+      "tmax_35_ustu_gun": 1.2,
+      "gdd_taban10": 1447.4,
+      "en_uzun_kurak_dizi_gun": 29.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 11.5,
+       "yillik_yagis_mm": 536.8,
+       "don_gunu": 95.9,
+       "tmax_35_ustu_gun": 2.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.02,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 519.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Çorum": {
+      "plaka": 19,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.6,
+       34.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.8,
+      "yillik_yagis_mm": 524.5,
+      "don_gunu": 87.0,
+      "tmax_35_ustu_gun": 3.3,
+      "gdd_taban10": 1734.0,
+      "en_uzun_kurak_dizi_gun": 43.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 11.9,
+       "yillik_yagis_mm": 542.2,
+       "don_gunu": 91.1,
+       "tmax_35_ustu_gun": 3.9,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.0,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 555.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Denizli": {
+      "plaka": 20,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.7,
+       29.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.3,
+      "yillik_yagis_mm": 434.9,
+      "don_gunu": 59.0,
+      "tmax_35_ustu_gun": 2.9,
+      "gdd_taban10": 2006.6,
+      "en_uzun_kurak_dizi_gun": 39.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.9,
+       "yillik_yagis_mm": 460.4,
+       "don_gunu": 49.6,
+       "tmax_35_ustu_gun": 18.1,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.78,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 640.1,
+      "temsil_uyarisi": "tek hücre yağışı 434.9 mm, tarım alanı normali 640.1 mm (%-32); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Diyarbakır": {
+      "plaka": 21,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.1,
+       40.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 16.9,
+      "yillik_yagis_mm": 672.7,
+      "don_gunu": 45.6,
+      "tmax_35_ustu_gun": 81.9,
+      "gdd_taban10": 3113.5,
+      "en_uzun_kurak_dizi_gun": 95.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.6,
+       "yillik_yagis_mm": 663.7,
+       "don_gunu": 52.4,
+       "tmax_35_ustu_gun": 76.2,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.18,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 612.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Edirne": {
+      "plaka": 22,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.3,
+       26.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.3,
+      "yillik_yagis_mm": 569.3,
+      "don_gunu": 41.0,
+      "tmax_35_ustu_gun": 13.7,
+      "gdd_taban10": 2501.8,
+      "en_uzun_kurak_dizi_gun": 33.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 15.2,
+       "yillik_yagis_mm": 595.5,
+       "don_gunu": 34.3,
+       "tmax_35_ustu_gun": 10.0,
+       "kapsama": 0.9769,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.87,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 725.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Elazığ": {
+      "plaka": 23,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.7,
+       39.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.5,
+      "yillik_yagis_mm": 597.8,
+      "don_gunu": 43.3,
+      "tmax_35_ustu_gun": 33.9,
+      "gdd_taban10": 2691.1,
+      "en_uzun_kurak_dizi_gun": 83.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 13.9,
+       "yillik_yagis_mm": 704.1,
+       "don_gunu": 76.8,
+       "tmax_35_ustu_gun": 25.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.34,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 543.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Erzincan": {
+      "plaka": 24,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.7,
+       39.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.3,
+      "yillik_yagis_mm": 909.4,
+      "don_gunu": 124.6,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1436.0,
+      "en_uzun_kurak_dizi_gun": 25.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 8.5,
+       "yillik_yagis_mm": 735.6,
+       "don_gunu": 141.5,
+       "tmax_35_ustu_gun": 0.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.3,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 555.9,
+      "temsil_uyarisi": "tek hücre yağışı 909.4 mm, tarım alanı normali 555.9 mm (%+64); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Erzurum": {
+      "plaka": 25,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.1,
+       41.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 4.6,
+      "yillik_yagis_mm": 752.1,
+      "don_gunu": 181.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 559.9,
+      "en_uzun_kurak_dizi_gun": 20.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.2,
+       "yillik_yagis_mm": 642.1,
+       "don_gunu": 162.1,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.21,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 524.4,
+      "temsil_uyarisi": "tek hücre yağışı 752.1 mm, tarım alanı normali 524.4 mm (%+43); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Eskişehir": {
+      "plaka": 26,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.6,
+       31.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.1,
+      "yillik_yagis_mm": 451.0,
+      "don_gunu": 75.7,
+      "tmax_35_ustu_gun": 2.0,
+      "gdd_taban10": 1762.1,
+      "en_uzun_kurak_dizi_gun": 38.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.3,
+       "yillik_yagis_mm": 451.3,
+       "don_gunu": 91.2,
+       "tmax_35_ustu_gun": 5.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.92,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 491.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Gaziantep": {
+      "plaka": 27,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.1,
+       37.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 16.0,
+      "yillik_yagis_mm": 533.0,
+      "don_gunu": 27.4,
+      "tmax_35_ustu_gun": 40.9,
+      "gdd_taban10": 2841.2,
+      "en_uzun_kurak_dizi_gun": 85.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 17.4,
+       "yillik_yagis_mm": 500.0,
+       "don_gunu": 27.5,
+       "tmax_35_ustu_gun": 73.1,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.06,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 537.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 8
+      }
+     },
+     "Giresun": {
+      "plaka": 28,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.6,
+       38.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 5.2,
+      "yillik_yagis_mm": 1337.2,
+      "don_gunu": 156.0,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 394.9,
+      "en_uzun_kurak_dizi_gun": 14.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 8.1,
+       "yillik_yagis_mm": 670.9,
+       "don_gunu": 138.8,
+       "tmax_35_ustu_gun": 0.8,
+       "kapsama": 0.9992,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.14,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 610.8,
+      "temsil_uyarisi": "tek hücre yağışı 1337.2 mm, tarım alanı normali 610.8 mm (%+119); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Gümüşhane": {
+      "plaka": 29,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.3,
+       39.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 5.4,
+      "yillik_yagis_mm": 670.9,
+      "don_gunu": 171.9,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 732.9,
+      "en_uzun_kurak_dizi_gun": 24.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.2,
+       "yillik_yagis_mm": 612.8,
+       "don_gunu": 156.4,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.14,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 546.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Hakkari": {
+      "plaka": 30,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.5,
+       44.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 6.0,
+      "yillik_yagis_mm": 961.3,
+      "don_gunu": 167.6,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 874.2,
+      "en_uzun_kurak_dizi_gun": 72.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.9,
+       "yillik_yagis_mm": 844.7,
+       "don_gunu": 159.4,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.17,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 708.2,
+      "temsil_uyarisi": "tek hücre yağışı 961.3 mm, tarım alanı normali 708.2 mm (%+36); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Hatay": {
+      "plaka": 31,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       36.4,
+       36.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.5,
+      "yillik_yagis_mm": 632.5,
+      "don_gunu": 2.2,
+      "tmax_35_ustu_gun": 66.5,
+      "gdd_taban10": 3744.6,
+      "en_uzun_kurak_dizi_gun": 75.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.8,
+       "yillik_yagis_mm": 582.8,
+       "don_gunu": 4.5,
+       "tmax_35_ustu_gun": 39.4,
+       "kapsama": 0.9734,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.75,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 801.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Isparta": {
+      "plaka": 32,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.9,
+       30.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.9,
+      "yillik_yagis_mm": 568.8,
+      "don_gunu": 37.6,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1880.8,
+      "en_uzun_kurak_dizi_gun": 40.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.1,
+       "yillik_yagis_mm": 574.2,
+       "don_gunu": 70.1,
+       "tmax_35_ustu_gun": 0.7,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.03,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 597.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Mersin": {
+      "plaka": 33,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       36.7,
+       33.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.4,
+      "yillik_yagis_mm": 520.3,
+      "don_gunu": 113.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1450.3,
+      "en_uzun_kurak_dizi_gun": 34.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.2,
+       "yillik_yagis_mm": 621.3,
+       "don_gunu": 15.7,
+       "tmax_35_ustu_gun": 1.6,
+       "kapsama": 0.9699,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 731.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "İstanbul": {
+      "plaka": 34,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.2,
+       28.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.8,
+      "yillik_yagis_mm": 596.7,
+      "don_gunu": 13.9,
+      "tmax_35_ustu_gun": 0.2,
+      "gdd_taban10": 2208.7,
+      "en_uzun_kurak_dizi_gun": 35.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 15.2,
+       "yillik_yagis_mm": 632.2,
+       "don_gunu": 11.4,
+       "tmax_35_ustu_gun": 0.5,
+       "kapsama": 0.991,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.95,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 709.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "İzmir": {
+      "plaka": 35,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.5,
+       27.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.5,
+      "yillik_yagis_mm": 736.6,
+      "don_gunu": 17.6,
+      "tmax_35_ustu_gun": 8.3,
+      "gdd_taban10": 2512.0,
+      "en_uzun_kurak_dizi_gun": 53.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 17.2,
+       "yillik_yagis_mm": 713.5,
+       "don_gunu": 16.1,
+       "tmax_35_ustu_gun": 31.0,
+       "kapsama": 0.9836,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.09,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 706.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Kars": {
+      "plaka": 36,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.5,
+       43.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 6.1,
+      "yillik_yagis_mm": 775.4,
+      "don_gunu": 170.3,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 807.8,
+      "en_uzun_kurak_dizi_gun": 21.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 6.7,
+       "yillik_yagis_mm": 717.3,
+       "don_gunu": 169.6,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.29,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 554.7,
+      "temsil_uyarisi": "tek hücre yağışı 775.4 mm, tarım alanı normali 554.7 mm (%+40); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Kastamonu": {
+      "plaka": 37,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.5,
+       33.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.9,
+      "yillik_yagis_mm": 938.2,
+      "don_gunu": 108.9,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1247.7,
+      "en_uzun_kurak_dizi_gun": 20.0,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 10.1,
+       "yillik_yagis_mm": 755.5,
+       "don_gunu": 101.0,
+       "tmax_35_ustu_gun": 0.5,
+       "kapsama": 0.9998,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 666.4,
+      "temsil_uyarisi": "tek hücre yağışı 938.2 mm, tarım alanı normali 666.4 mm (%+41); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Kayseri": {
+      "plaka": 38,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.6,
+       35.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 8.8,
+      "yillik_yagis_mm": 567.2,
+      "don_gunu": 128.1,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1204.9,
+      "en_uzun_kurak_dizi_gun": 48.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.7,
+       "yillik_yagis_mm": 499.2,
+       "don_gunu": 129.1,
+       "tmax_35_ustu_gun": 0.6,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.2,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 446.6,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Kırklareli": {
+      "plaka": 39,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.7,
+       27.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.7,
+      "yillik_yagis_mm": 625.1,
+      "don_gunu": 42.9,
+      "tmax_35_ustu_gun": 0.5,
+      "gdd_taban10": 2035.5,
+      "en_uzun_kurak_dizi_gun": 31.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.4,
+       "yillik_yagis_mm": 614.2,
+       "don_gunu": 40.4,
+       "tmax_35_ustu_gun": 2.7,
+       "kapsama": 0.9998,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.94,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 710.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Kırşehir": {
+      "plaka": 40,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.3,
+       34.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.6,
+      "yillik_yagis_mm": 498.3,
+      "don_gunu": 103.2,
+      "tmax_35_ustu_gun": 0.4,
+      "gdd_taban10": 1465.1,
+      "en_uzun_kurak_dizi_gun": 40.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.3,
+       "yillik_yagis_mm": 430.7,
+       "don_gunu": 94.0,
+       "tmax_35_ustu_gun": 4.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.95,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 473.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Kocaeli": {
+      "plaka": 41,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.9,
+       29.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.0,
+      "yillik_yagis_mm": 953.5,
+      "don_gunu": 21.3,
+      "tmax_35_ustu_gun": 0.4,
+      "gdd_taban10": 2013.5,
+      "en_uzun_kurak_dizi_gun": 20.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.0,
+       "yillik_yagis_mm": 898.8,
+       "don_gunu": 24.6,
+       "tmax_35_ustu_gun": 0.6,
+       "kapsama": 0.9908,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.05,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 855.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Konya": {
+      "plaka": 42,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.0,
+       32.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.8,
+      "yillik_yagis_mm": 345.2,
+      "don_gunu": 84.1,
+      "tmax_35_ustu_gun": 4.7,
+      "gdd_taban10": 2046.5,
+      "en_uzun_kurak_dizi_gun": 54.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.9,
+       "yillik_yagis_mm": 371.5,
+       "don_gunu": 82.0,
+       "tmax_35_ustu_gun": 4.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 427.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Kütahya": {
+      "plaka": 43,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.3,
+       29.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.9,
+      "yillik_yagis_mm": 576.8,
+      "don_gunu": 102.4,
+      "tmax_35_ustu_gun": 1.3,
+      "gdd_taban10": 1483.6,
+      "en_uzun_kurak_dizi_gun": 29.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 11.5,
+       "yillik_yagis_mm": 557.2,
+       "don_gunu": 95.7,
+       "tmax_35_ustu_gun": 2.8,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.95,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 605.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Malatya": {
+      "plaka": 44,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.5,
+       38.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.1,
+      "yillik_yagis_mm": 433.2,
+      "don_gunu": 57.3,
+      "tmax_35_ustu_gun": 51.3,
+      "gdd_taban10": 2694.0,
+      "en_uzun_kurak_dizi_gun": 85.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.5,
+       "yillik_yagis_mm": 478.0,
+       "don_gunu": 99.5,
+       "tmax_35_ustu_gun": 10.2,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.06,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 476.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Manisa": {
+      "plaka": 45,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.8,
+       28.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.0,
+      "yillik_yagis_mm": 488.9,
+      "don_gunu": 44.4,
+      "tmax_35_ustu_gun": 14.0,
+      "gdd_taban10": 2420.5,
+      "en_uzun_kurak_dizi_gun": 43.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.1,
+       "yillik_yagis_mm": 560.9,
+       "don_gunu": 30.5,
+       "tmax_35_ustu_gun": 30.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.92,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 660.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Kahramanmaraş": {
+      "plaka": 46,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.9,
+       37.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.7,
+      "yillik_yagis_mm": 613.4,
+      "don_gunu": 108.7,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1407.3,
+      "en_uzun_kurak_dizi_gun": 69.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.8,
+       "yillik_yagis_mm": 569.7,
+       "don_gunu": 81.9,
+       "tmax_35_ustu_gun": 6.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.07,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 571.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Mardin": {
+      "plaka": 47,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.3,
+       40.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 17.4,
+      "yillik_yagis_mm": 543.5,
+      "don_gunu": 19.7,
+      "tmax_35_ustu_gun": 68.1,
+      "gdd_taban10": 3160.4,
+      "en_uzun_kurak_dizi_gun": 103.0,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.6,
+       "yillik_yagis_mm": 461.6,
+       "don_gunu": 27.4,
+       "tmax_35_ustu_gun": 89.7,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.96,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 535.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Muğla": {
+      "plaka": 48,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.0,
+       28.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 18.5,
+      "yillik_yagis_mm": 913.0,
+      "don_gunu": 7.3,
+      "tmax_35_ustu_gun": 64.8,
+      "gdd_taban10": 3354.8,
+      "en_uzun_kurak_dizi_gun": 40.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.7,
+       "yillik_yagis_mm": 779.5,
+       "don_gunu": 13.9,
+       "tmax_35_ustu_gun": 11.9,
+       "kapsama": 0.9516,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.95,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 904.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Muş": {
+      "plaka": 49,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.0,
+       41.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.3,
+      "yillik_yagis_mm": 701.3,
+      "don_gunu": 134.8,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1463.5,
+      "en_uzun_kurak_dizi_gun": 47.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 10.3,
+       "yillik_yagis_mm": 703.3,
+       "don_gunu": 130.5,
+       "tmax_35_ustu_gun": 1.7,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.13,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 622.5,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Nevşehir": {
+      "plaka": 50,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.8,
+       34.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.4,
+      "yillik_yagis_mm": 376.1,
+      "don_gunu": 92.0,
+      "tmax_35_ustu_gun": 5.2,
+      "gdd_taban10": 1886.2,
+      "en_uzun_kurak_dizi_gun": 61.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 11.5,
+       "yillik_yagis_mm": 419.2,
+       "don_gunu": 114.5,
+       "tmax_35_ustu_gun": 3.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.07,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 422.6,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Niğde": {
+      "plaka": 51,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.9,
+       34.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.9,
+      "yillik_yagis_mm": 524.5,
+      "don_gunu": 109.3,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1338.0,
+      "en_uzun_kurak_dizi_gun": 48.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 10.7,
+       "yillik_yagis_mm": 502.0,
+       "don_gunu": 116.5,
+       "tmax_35_ustu_gun": 0.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.19,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 464.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Ordu": {
+      "plaka": 52,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.8,
+       37.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.8,
+      "yillik_yagis_mm": 1492.5,
+      "don_gunu": 66.3,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1206.3,
+      "en_uzun_kurak_dizi_gun": 13.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.0,
+       "yillik_yagis_mm": 1208.2,
+       "don_gunu": 107.2,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 0.9683,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.42,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 1.42 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 864.1,
+      "temsil_uyarisi": "tek hücre yağışı 1492.5 mm, tarım alanı normali 864.1 mm (%+73); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Rize": {
+      "plaka": 53,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.9,
+       40.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 5.5,
+      "yillik_yagis_mm": 1947.7,
+      "don_gunu": 150.4,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 417.7,
+      "en_uzun_kurak_dizi_gun": 12.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 10.8,
+       "yillik_yagis_mm": 2245.8,
+       "don_gunu": 65.2,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 0.6356,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.04,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 2091.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 1
+      }
+     },
+     "Sakarya": {
+      "plaka": 54,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.7,
+       30.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.7,
+      "yillik_yagis_mm": 986.3,
+      "don_gunu": 22.6,
+      "tmax_35_ustu_gun": 0.7,
+      "gdd_taban10": 2188.1,
+      "en_uzun_kurak_dizi_gun": 19.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 13.7,
+       "yillik_yagis_mm": 896.5,
+       "don_gunu": 34.0,
+       "tmax_35_ustu_gun": 0.6,
+       "kapsama": 0.9974,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.02,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 865.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Samsun": {
+      "plaka": 55,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.2,
+       36.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.1,
+      "yillik_yagis_mm": 871.4,
+      "don_gunu": 62.2,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1369.7,
+      "en_uzun_kurak_dizi_gun": 18.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.5,
+       "yillik_yagis_mm": 725.4,
+       "don_gunu": 46.0,
+       "tmax_35_ustu_gun": 0.1,
+       "kapsama": 0.9767,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.97,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 744.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Siirt": {
+      "plaka": 56,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.9,
+       42.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.3,
+      "yillik_yagis_mm": 845.7,
+      "don_gunu": 66.1,
+      "tmax_35_ustu_gun": 49.6,
+      "gdd_taban10": 2616.2,
+      "en_uzun_kurak_dizi_gun": 94.7,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.9,
+       "yillik_yagis_mm": 852.1,
+       "don_gunu": 80.9,
+       "tmax_35_ustu_gun": 49.3,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.22,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 740.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Sinop": {
+      "plaka": 57,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.6,
+       34.9
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.5,
+      "yillik_yagis_mm": 788.0,
+      "don_gunu": 72.2,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1324.7,
+      "en_uzun_kurak_dizi_gun": 20.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.5,
+       "yillik_yagis_mm": 665.6,
+       "don_gunu": 58.0,
+       "tmax_35_ustu_gun": 0.8,
+       "kapsama": 0.9345,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.85,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 757.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Sivas": {
+      "plaka": 58,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.6,
+       37.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 8.5,
+      "yillik_yagis_mm": 513.9,
+      "don_gunu": 129.3,
+      "tmax_35_ustu_gun": 0.1,
+      "gdd_taban10": 1193.1,
+      "en_uzun_kurak_dizi_gun": 43.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 8.5,
+       "yillik_yagis_mm": 528.8,
+       "don_gunu": 139.7,
+       "tmax_35_ustu_gun": 0.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 497.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Tekirdağ": {
+      "plaka": 59,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.1,
+       27.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.5,
+      "yillik_yagis_mm": 604.8,
+      "don_gunu": 31.4,
+      "tmax_35_ustu_gun": 1.5,
+      "gdd_taban10": 2248.0,
+      "en_uzun_kurak_dizi_gun": 36.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 15.0,
+       "yillik_yagis_mm": 610.1,
+       "don_gunu": 28.9,
+       "tmax_35_ustu_gun": 2.5,
+       "kapsama": 0.9925,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.94,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 709.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Tokat": {
+      "plaka": 60,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.4,
+       36.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.3,
+      "yillik_yagis_mm": 674.1,
+      "don_gunu": 90.3,
+      "tmax_35_ustu_gun": 0.4,
+      "gdd_taban10": 1303.2,
+      "en_uzun_kurak_dizi_gun": 23.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 10.8,
+       "yillik_yagis_mm": 670.0,
+       "don_gunu": 109.0,
+       "tmax_35_ustu_gun": 1.6,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.22,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 573.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Trabzon": {
+      "plaka": 61,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.8,
+       39.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 9.6,
+      "yillik_yagis_mm": 2392.7,
+      "don_gunu": 87.8,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 970.1,
+      "en_uzun_kurak_dizi_gun": 9.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.1,
+       "yillik_yagis_mm": 1749.9,
+       "don_gunu": 101.4,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 0.9449,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.94,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 1.94 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 895.7,
+      "temsil_uyarisi": "tek hücre yağışı 2392.7 mm, tarım alanı normali 895.7 mm (%+167); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 1
+      }
+     },
+     "Tunceli": {
+      "plaka": 62,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.2,
+       39.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 10.0,
+      "yillik_yagis_mm": 806.3,
+      "don_gunu": 132.3,
+      "tmax_35_ustu_gun": 0.7,
+      "gdd_taban10": 1542.9,
+      "en_uzun_kurak_dizi_gun": 83.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.1,
+       "yillik_yagis_mm": 683.7,
+       "don_gunu": 108.1,
+       "tmax_35_ustu_gun": 8.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.96,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 715.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Şanlıurfa": {
+      "plaka": 63,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.2,
+       39.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.0,
+      "yillik_yagis_mm": 364.9,
+      "don_gunu": 12.9,
+      "tmax_35_ustu_gun": 95.6,
+      "gdd_taban10": 3581.5,
+      "en_uzun_kurak_dizi_gun": 117.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.7,
+       "yillik_yagis_mm": 444.2,
+       "don_gunu": 23.5,
+       "tmax_35_ustu_gun": 89.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.07,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 461.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Uşak": {
+      "plaka": 64,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.6,
+       29.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.5,
+      "yillik_yagis_mm": 467.5,
+      "don_gunu": 66.7,
+      "tmax_35_ustu_gun": 6.6,
+      "gdd_taban10": 2060.7,
+      "en_uzun_kurak_dizi_gun": 40.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.0,
+       "yillik_yagis_mm": 477.3,
+       "don_gunu": 72.9,
+       "tmax_35_ustu_gun": 15.2,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.88,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 588.6,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Van": {
+      "plaka": 65,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.5,
+       43.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 6.6,
+      "yillik_yagis_mm": 474.3,
+      "don_gunu": 163.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 900.2,
+      "en_uzun_kurak_dizi_gun": 46.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.8,
+       "yillik_yagis_mm": 524.3,
+       "don_gunu": 157.5,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 470.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Yozgat": {
+      "plaka": 66,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.7,
+       35.2
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.4,
+      "yillik_yagis_mm": 464.8,
+      "don_gunu": 105.6,
+      "tmax_35_ustu_gun": 3.6,
+      "gdd_taban10": 1677.4,
+      "en_uzun_kurak_dizi_gun": 52.0,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 11.2,
+       "yillik_yagis_mm": 470.6,
+       "don_gunu": 112.5,
+       "tmax_35_ustu_gun": 3.2,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.96,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 518.7,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Zonguldak": {
+      "plaka": 67,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.3,
+       31.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.2,
+      "yillik_yagis_mm": 1016.0,
+      "don_gunu": 51.6,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1579.6,
+      "en_uzun_kurak_dizi_gun": 20.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 13.4,
+       "yillik_yagis_mm": 930.7,
+       "don_gunu": 34.2,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 0.9955,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.7,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 0.7 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 1290.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Aksaray": {
+      "plaka": 68,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.4,
+       33.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.0,
+      "yillik_yagis_mm": 362.0,
+      "don_gunu": 86.8,
+      "tmax_35_ustu_gun": 6.8,
+      "gdd_taban10": 2053.1,
+      "en_uzun_kurak_dizi_gun": 60.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.7,
+       "yillik_yagis_mm": 377.8,
+       "don_gunu": 88.6,
+       "tmax_35_ustu_gun": 3.7,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.01,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 402.5,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Bayburt": {
+      "plaka": 69,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.3,
+       40.2
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 7.2,
+      "yillik_yagis_mm": 598.0,
+      "don_gunu": 162.8,
+      "tmax_35_ustu_gun": 0.2,
+      "gdd_taban10": 1084.5,
+      "en_uzun_kurak_dizi_gun": 28.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 6.8,
+       "yillik_yagis_mm": 654.0,
+       "don_gunu": 160.2,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.22,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 542.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Karaman": {
+      "plaka": 70,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.1,
+       33.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.8,
+      "yillik_yagis_mm": 360.3,
+      "don_gunu": 69.7,
+      "tmax_35_ustu_gun": 0.1,
+      "gdd_taban10": 1746.7,
+      "en_uzun_kurak_dizi_gun": 56.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.8,
+       "yillik_yagis_mm": 348.9,
+       "don_gunu": 76.6,
+       "tmax_35_ustu_gun": 3.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.77,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 500.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 6
+      }
+     },
+     "Kırıkkale": {
+      "plaka": 71,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.9,
+       33.7
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.0,
+      "yillik_yagis_mm": 472.0,
+      "don_gunu": 82.3,
+      "tmax_35_ustu_gun": 2.4,
+      "gdd_taban10": 1752.7,
+      "en_uzun_kurak_dizi_gun": 39.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.8,
+       "yillik_yagis_mm": 434.1,
+       "don_gunu": 87.1,
+       "tmax_35_ustu_gun": 6.8,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.86,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 506.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Batman": {
+      "plaka": 72,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.9,
+       41.4
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 16.9,
+      "yillik_yagis_mm": 725.3,
+      "don_gunu": 46.8,
+      "tmax_35_ustu_gun": 77.6,
+      "gdd_taban10": 3060.4,
+      "en_uzun_kurak_dizi_gun": 105.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 16.7,
+       "yillik_yagis_mm": 745.1,
+       "don_gunu": 48.5,
+       "tmax_35_ustu_gun": 75.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.38,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 1.38 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 578.5,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Şırnak": {
+      "plaka": 73,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.5,
+       42.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.1,
+      "yillik_yagis_mm": 720.5,
+      "don_gunu": 77.7,
+      "tmax_35_ustu_gun": 24.1,
+      "gdd_taban10": 2293.2,
+      "en_uzun_kurak_dizi_gun": 122.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 17.6,
+       "yillik_yagis_mm": 682.1,
+       "don_gunu": 51.6,
+       "tmax_35_ustu_gun": 84.1,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.0,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 722.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Bartın": {
+      "plaka": 74,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.6,
+       32.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.6,
+      "yillik_yagis_mm": 1027.1,
+      "don_gunu": 36.2,
+      "tmax_35_ustu_gun": 0.5,
+      "gdd_taban10": 1922.6,
+      "en_uzun_kurak_dizi_gun": 22.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 13.6,
+       "yillik_yagis_mm": 942.4,
+       "don_gunu": 29.1,
+       "tmax_35_ustu_gun": 0.1,
+       "kapsama": 0.9986,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.76,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 1226.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Ardahan": {
+      "plaka": 75,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.1,
+       42.8
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 4.6,
+      "yillik_yagis_mm": 961.5,
+      "don_gunu": 194.7,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 554.4,
+      "en_uzun_kurak_dizi_gun": 16.0,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 4.4,
+       "yillik_yagis_mm": 959.4,
+       "don_gunu": 187.7,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.43,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 1.43 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 664.0,
+      "temsil_uyarisi": "tek hücre yağışı 961.5 mm, tarım alanı normali 664 mm (%+45); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Iğdır": {
+      "plaka": 76,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       39.9,
+       44.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.1,
+      "yillik_yagis_mm": 640.7,
+      "don_gunu": 77.9,
+      "tmax_35_ustu_gun": 12.5,
+      "gdd_taban10": 2251.0,
+      "en_uzun_kurak_dizi_gun": 24.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.4,
+       "yillik_yagis_mm": 717.3,
+       "don_gunu": 116.3,
+       "tmax_35_ustu_gun": 11.8,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 2.25,
+        "yil_sayisi": 11
+       },
+       "yagis_uyarisi": "ERA5-Land tarım ağırlıklı yağışı aynı yıllarda CHIRPS'in 2.25 katı; bu ilde ERA5-Land yağışı tek başına kullanılmamalı"
+      },
+      "chirps_tarim_yagis_normali_mm": 291.1,
+      "temsil_uyarisi": "tek hücre yağışı 640.7 mm, tarım alanı normali 291.1 mm (%+120); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Yalova": {
+      "plaka": 77,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.6,
+       29.2
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 14.0,
+      "yillik_yagis_mm": 819.3,
+      "don_gunu": 19.5,
+      "tmax_35_ustu_gun": 0.2,
+      "gdd_taban10": 1972.8,
+      "en_uzun_kurak_dizi_gun": 29.5,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.8,
+       "yillik_yagis_mm": 722.5,
+       "don_gunu": 16.0,
+       "tmax_35_ustu_gun": 1.8,
+       "kapsama": 0.8825,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.9,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 835.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Karabük": {
+      "plaka": 78,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.2,
+       32.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.1,
+      "yillik_yagis_mm": 929.2,
+      "don_gunu": 89.9,
+      "tmax_35_ustu_gun": 0.5,
+      "gdd_taban10": 1484.1,
+      "en_uzun_kurak_dizi_gun": 20.7,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 9.7,
+       "yillik_yagis_mm": 896.4,
+       "don_gunu": 116.4,
+       "tmax_35_ustu_gun": 0.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.08,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 820.3,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Kilis": {
+      "plaka": 79,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       36.8,
+       37.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 17.4,
+      "yillik_yagis_mm": 420.0,
+      "don_gunu": 19.2,
+      "tmax_35_ustu_gun": 66.5,
+      "gdd_taban10": 3137.7,
+      "en_uzun_kurak_dizi_gun": 100.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 17.6,
+       "yillik_yagis_mm": 409.7,
+       "don_gunu": 26.1,
+       "tmax_35_ustu_gun": 72.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 513.8,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 8
+      }
+     },
+     "Osmaniye": {
+      "plaka": 80,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.3,
+       36.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 18.8,
+      "yillik_yagis_mm": 789.3,
+      "don_gunu": 5.1,
+      "tmax_35_ustu_gun": 27.2,
+      "gdd_taban10": 3486.8,
+      "en_uzun_kurak_dizi_gun": 25.9,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.0,
+       "yillik_yagis_mm": 773.6,
+       "don_gunu": 15.7,
+       "tmax_35_ustu_gun": 40.5,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.94,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 884.2,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Düzce": {
+      "plaka": 81,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.9,
+       31.2
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 13.4,
+      "yillik_yagis_mm": 1173.9,
+      "don_gunu": 39.2,
+      "tmax_35_ustu_gun": 0.3,
+      "gdd_taban10": 1875.2,
+      "en_uzun_kurak_dizi_gun": 19.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.3,
+       "yillik_yagis_mm": 1200.2,
+       "don_gunu": 53.4,
+       "tmax_35_ustu_gun": 0.1,
+       "kapsama": 0.9981,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.19,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 979.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC-BY",
+      "url": "https://doi.org/10.24381/cds.6c68c9bb",
+      "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+      "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816"
+     },
+     {
+      "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC BY 4.0",
+      "url": "https://doi.org/10.24381/cds.e2161bac",
+      "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+      "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c"
+     },
+     {
+      "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+      "tur": "uydu_istasyon_birlesik",
+      "donem": "1991-2020",
+      "lisans": "",
+      "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+      "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e"
+     },
+     {
+      "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+      "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8"
+     }
+    ],
+    "uyari": [
+     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
+    ],
+    "durum": "tamam",
+    "sure_ms": 5586
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Sulfur and nitrogen nutrition status in flag leaf and shoot samples collected from wheat growing areas in Çukurova, Central Anatolia and GAP regions of Turkey.",
+       "doi": "10.1016/j.sjbs.2021.05.010",
+       "yil": 2021,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Enhancing water use efficiency and nutritional quality of maize fodder under deficit irrigation with microbial and potassium amendments.",
+       "doi": "10.1186/s12870-026-08335-x",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+       "doi": "10.1186/s12870-026-09635-y",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Soil Salinization and Ancient Hulled Wheat: A Study on Antioxidant Defense Mechanisms.",
+       "doi": "10.3390/plants14050678",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Agronomic Response of Silage Maize to Varying Irrigation Water and Nitrogen Levels Under Subsurface Drip Irrigation: Implications for Yield and Water Use Productivity.",
+       "doi": "10.3390/plants15172734",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Accelerating silage maize breeding: forage yield and nutritive quality of doubled haploid-derived hybrids.",
+       "doi": "10.7717/peerj.20197",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [],
+     "cordis": {
+      "baslikta_eslesen": 42,
+      "turkiye_ortakli": 0,
+      "turkiye_ortakli_projeler": []
+     }
+    },
+    "eksik": [
+     [
+      "teknoloji",
+      null,
+      "Türkiye",
+      "eşleşen pilot/proje tasarımı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 14
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "teknoloji",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "eşleşen pilot/proje tasarımı yok"
+    }
+   ],
+   "konu_basina": {
+    "toprak": 0,
+    "iklim": 0,
+    "bilim": 0,
+    "teknoloji": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+     "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+     "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC-BY",
+     "url": "https://doi.org/10.24381/cds.6c68c9bb",
+     "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+     "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC BY 4.0",
+     "url": "https://doi.org/10.24381/cds.e2161bac",
+     "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+     "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+     "tur": "uydu_istasyon_birlesik",
+     "donem": "1991-2020",
+     "lisans": "",
+     "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+     "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+     "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 9,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 7,
+   "duzey": {
+    "B2": 3,
+    "B3": 4
+   },
+   "bulgu_metni_okunmamis": 7,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "supported",
+    "soil": "supported",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {
+    "Adana/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adıyaman/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adıyaman/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Afyonkarahisar/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Afyonkarahisar/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ağrı/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ağrı/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Amasya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Amasya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ankara/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ankara/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Antalya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Antalya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Artvin/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Artvin/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Aydın/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Aydın/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Balıkesir/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Balıkesir/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bilecik/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bilecik/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bingöl/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bingöl/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bitlis/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bitlis/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bolu/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bolu/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Burdur/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Burdur/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bursa/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bursa/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çanakkale/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çanakkale/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çankırı/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çankırı/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çorum/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Çorum/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Denizli/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Denizli/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Diyarbakır/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Diyarbakır/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Edirne/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Edirne/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Elazığ/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Elazığ/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzincan/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzincan/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzurum/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzurum/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Eskişehir/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Eskişehir/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Gaziantep/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Gaziantep/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Giresun/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Giresun/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Gümüşhane/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Gümüşhane/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Hakkari/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Hakkari/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Hatay/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Hatay/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Isparta/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Isparta/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Mersin/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Mersin/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İstanbul/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İstanbul/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İzmir/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İzmir/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kars/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kars/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kastamonu/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kastamonu/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kayseri/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kayseri/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırklareli/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırklareli/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırşehir/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırşehir/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kocaeli/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kocaeli/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kütahya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kütahya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Malatya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Malatya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Manisa/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Manisa/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kahramanmaraş/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kahramanmaraş/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Mardin/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Mardin/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Muğla/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Muğla/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Muş/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Muş/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Nevşehir/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Nevşehir/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Niğde/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Niğde/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ordu/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ordu/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Rize/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Rize/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sakarya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sakarya/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Samsun/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Samsun/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Siirt/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Siirt/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sinop/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sinop/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sivas/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Sivas/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tekirdağ/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tekirdağ/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tokat/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tokat/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Trabzon/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Trabzon/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tunceli/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Tunceli/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şanlıurfa/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şanlıurfa/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Uşak/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Uşak/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Van/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Van/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Yozgat/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Yozgat/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Zonguldak/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Zonguldak/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Aksaray/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Aksaray/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bayburt/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bayburt/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Karaman/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Karaman/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırıkkale/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kırıkkale/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Batman/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Batman/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şırnak/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şırnak/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bartın/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bartın/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ardahan/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Ardahan/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Iğdır/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Iğdır/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Yalova/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Yalova/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Karabük/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Karabük/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kilis/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Kilis/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Osmaniye/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Osmaniye/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Düzce/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Düzce/maize": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    }
+   },
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "örtü bitkisi",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "azaltılmış toprak işleme",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "kompost",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir."
+   ],
+   "saha_ihtiyaci": [
+    "Adana/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adıyaman/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adıyaman/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Afyonkarahisar/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Afyonkarahisar/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ağrı/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ağrı/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Amasya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Amasya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ankara/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ankara/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Antalya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Antalya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Artvin/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Artvin/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Aydın/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Aydın/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Balıkesir/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Balıkesir/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilecik/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilecik/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bingöl/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bingöl/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bitlis/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bitlis/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bolu/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bolu/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Burdur/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Burdur/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bursa/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bursa/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çanakkale/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çanakkale/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çankırı/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çankırı/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çorum/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Çorum/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Denizli/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Denizli/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Diyarbakır/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Diyarbakır/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Edirne/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Edirne/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Elazığ/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Elazığ/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzincan/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzincan/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzurum/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzurum/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Eskişehir/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Eskişehir/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Gaziantep/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Gaziantep/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Giresun/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Giresun/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Gümüşhane/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Gümüşhane/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Hakkari/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Hakkari/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Hatay/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Hatay/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Isparta/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Isparta/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Mersin/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Mersin/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İstanbul/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İstanbul/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İzmir/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İzmir/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kars/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kars/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kastamonu/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kastamonu/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kayseri/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kayseri/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırklareli/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırklareli/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırşehir/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırşehir/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kocaeli/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kocaeli/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kütahya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kütahya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Malatya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Malatya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Manisa/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Manisa/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kahramanmaraş/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kahramanmaraş/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Mardin/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Mardin/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Muğla/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Muğla/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Muş/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Muş/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Nevşehir/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Nevşehir/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Niğde/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Niğde/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ordu/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ordu/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Rize/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Rize/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sakarya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sakarya/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Samsun/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Samsun/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Siirt/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Siirt/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sinop/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sinop/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sivas/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Sivas/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tekirdağ/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tekirdağ/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tokat/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tokat/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Trabzon/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Trabzon/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tunceli/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Tunceli/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şanlıurfa/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şanlıurfa/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Uşak/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Uşak/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Van/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Van/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Yozgat/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Yozgat/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Zonguldak/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Zonguldak/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Aksaray/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Aksaray/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bayburt/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bayburt/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Karaman/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Karaman/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırıkkale/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kırıkkale/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Batman/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Batman/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şırnak/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şırnak/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bartın/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bartın/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ardahan/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Ardahan/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Iğdır/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Iğdır/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Yalova/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Yalova/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Karabük/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Karabük/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kilis/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Kilis/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Osmaniye/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Osmaniye/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Düzce/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Düzce/maize: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 1
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

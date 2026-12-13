@@ -167,7 +167,9 @@ def _desen(a):
 
 def kunye_esle(kayitlar, anahtarlar):
     desen = re.compile("|".join(_desen(a) for a in anahtarlar), re.I)
-    return [k for k in kayitlar if desen.search(" ".join([k.get("baslik") or ""] + (k.get("konular") or [])))]
+    # Tarım dışı anlamdaki eşleşmeler (yazılım robotu, RPA) metinden çıkarılır.
+    haric = re.compile(r"robotic process automation", re.I)
+    return [k for k in kayitlar if desen.search(haric.sub("", " ".join([k.get("baslik") or ""] + (k.get("konular") or []))))]
 
 
 def _kunye_satiri(k):
@@ -216,6 +218,32 @@ def tagem_bolumu(kayitlar):
     return "\n".join(sat) + "\n"
 
 
+# Bakanlık künyesinde eşleşmesi az (<15) olan konularda Türkiye adresli OpenAlex aramasıyla aday tamamlanır.
+EK_ARAMA = {
+    13: "plant disease detection deep learning", 14: "agricultural robot", 15: "remote sensing UAV precision agriculture",
+    16: "agricultural innovation patent", 18: "agricultural support policy farmers", 20: "agricultural technology adoption Turkey",
+    3: "soybean meal replacement ruminant feed", 4: "sheep goat pasture grazing", 11: "frost damage fruit",
+    12: "soil organic carbon tillage", 19: "postharvest quality storage fruit",
+}
+
+
+def ek_arama(ifade, sayi=30):
+    import urllib.parse
+    from app import tob_belge as tb
+    import urllib.request
+    q = urllib.parse.urlencode({"search": ifade, "per_page": sayi,
+                                "filter": "authorships.countries:tr,has_abstract:true,publication_year:2015-2026,type:article",
+                                "select": "id,doi,title,publication_year,primary_location,open_access,best_oa_location"}, safe=":,")
+    req = urllib.request.Request("https://api.openalex.org/works?" + q, headers={"User-Agent": tb.AJAN, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        isler = json.loads(r.read()).get("results", [])
+    return [{"openalex": str(w["id"]).rsplit("/", 1)[-1], "doi": (w.get("doi") or "").replace("https://doi.org/", "") or None,
+             "baslik": w.get("title") or "", "yil": w.get("publication_year"),
+             "dergi": ((w.get("primary_location") or {}).get("source") or {}).get("display_name"),
+             "lisans": (w.get("best_oa_location") or {}).get("license"), "acik_erisim": bool((w.get("open_access") or {}).get("is_oa")),
+             "kurumlar": [], "kaynak": "openalex_tr_arama"} for w in isler]
+
+
 BULGU_ALANLARI = ("verim", "ekonomik", "girdiler", "anlamlilik", "uygulanabilirlik")
 SAYI = re.compile(r"\d")
 
@@ -252,14 +280,16 @@ def ozet_bulgulari(secilen, getir=None):
 def bulgu_bolumu(sonuc, secilen_n, hata):
     sayili = [r for r in sonuc if r["bulgular"]]
     sat = ["## Okunan bilimsel bulgular (OpenAlex özetleri; kısa alıntı, özet metni saklanmadı)", "",
-           f"Künye eşleşmelerinden en yeni {secilen_n} yayın seçildi; özeti olan {len(sonuc)}, sayısal bulgu çıkan **{len(sayili)}**. "
+           f"Künye eşleşmelerinden en yeni yayınlar (eşleşme azsa Türkiye adresli OpenAlex aramasıyla tamamlanır; "
+           f"`kaynak: openalex_tr_arama`) — toplam {secilen_n} yayın seçildi; özeti olan {len(sonuc)}, sayısal bulgu çıkan **{len(sayili)}**. "
            "Alıntılar yayın özetindendir (tam metin değil); sayfa bilgisi özet için yoktur. Bulgular doğrulama adayıdır, "
            "editör doğrulaması yapılmadı; Türkiye koşuluna aktarımı saha kanıtı ister."]
     if hata:
         sat += ["", f"**Uyarı:** {hata}"]
     for r in sayili:
         k = r["kunye"]
-        sat += ["", f"- **{(k.get('baslik') or '')[:160]}** ({k.get('yil')}, {k.get('dergi') or '—'}; lisans: {k.get('lisans') or 'belirtilmemiş'}) — {r['baglanti']}"]
+        ek = " · Türkiye adresli arama" if k.get("kaynak") == "openalex_tr_arama" else ""
+        sat += ["", f"- **{(k.get('baslik') or '')[:160]}** ({k.get('yil')}, {k.get('dergi') or '—'}; lisans: {k.get('lisans') or 'belirtilmemiş'}{ek}) — {r['baglanti']}"]
         sat += [f"  - {a}: “{m}”" for a, m in r["bulgular"]]
     return "\n".join(sat) + "\n", len(sayili)
 
@@ -270,7 +300,8 @@ MALIYET_KONU = {
     1: r"\bsüt|\bmilk|dairy", 2: r"\bbesi|fattening|\bbeef|canlı ağırlık|live ?weight|feedlot", 3: r"soya|soybean|\byem|\bfeed|küspe|\bmeal",
     4: r"koyun|keçi|küçükbaş|\bsheep|\bgoat", 5: r"buğday|\bwheat", 6: r"mısır|\bmaize|\bcorn\b",
     7: r"turunçgil|narenciye|portakal|mandalina|limon|greyfurt|citrus|orange|mandarin|lemon|grapefruit",
-    8: r"ayçiçeği|sunflower", 9: r"sulama|irrigation", 18: r"destek|support|subsid", 19: r"hasat sonrası|postharvest|post-harvest|kayıp|loss",
+    8: r"ayçiçeği|sunflower", 14: r"robot|otomasyon|automation|mekanizasyon|mechaniz|traktör|tractor|harvester|biçerdöver|\bmachine|makine",
+    15: r"precision|hassas|drone|\bUAV|insansız|remote sensing|uzaktan algılama|variable rate|değişken oranlı", 9: r"sulama|irrigation", 18: r"destek|support|subsid", 19: r"hasat sonrası|postharvest|post-harvest|kayıp|loss",
 }
 
 
@@ -395,6 +426,13 @@ def main(argv=None):
             aday = [x for x in tum if set(x.get("kurumlar") or []) & tg]
         secilen = sorted([x for x in aday if not x.get("geri_cekildi")],
                          key=lambda x: (-(x.get("yil") or 0), x.get("openalex") or ""))[:a.ozet]
+        if a.ozet and no in EK_ARAMA and len(secilen) < 15:
+            time.sleep(1)
+            try:
+                gor = {x["openalex"] for x in secilen}
+                secilen += [x for x in ek_arama(EK_ARAMA[no]) if x["openalex"] not in gor][:a.ozet - len(secilen)]
+            except Exception as e:  # noqa: BLE001
+                print(f"{no:02d} ek arama hatası: {str(e)[:120]}", flush=True)
         if no > 1 and a.ozet:
             time.sleep(1)
         sonuc, hata = ozet_bulgulari(secilen) if a.ozet else ([], None)
@@ -408,7 +446,12 @@ def main(argv=None):
         ozet.append({"no": no, "baslik": baslik, "durum": durum, **olcum, **say, "gorev_id": k["gorev_id"],
                      "tob_kunye": len(esler) if esler is not None else len(tum)})
         print(f"{no:02d} {baslik}: {durum} ({olcum['sure_sn']} sn, {olcum['bellek_mb']} MB)", flush=True)
-    (OUT / "ozet.json").write_text(json.dumps({"baslangic": baslangic, "pilotlar": ozet}, ensure_ascii=False, indent=1) + "\n",
+    oz = OUT / "ozet.json"
+    if yalniz and oz.exists():  # kısmi yeniden çalıştırma: öteki pilotların kaydı korunur
+        eski = json.loads(oz.read_text(encoding="utf-8"))
+        ozet = sorted([x for x in eski["pilotlar"] if x["no"] not in yalniz] + ozet, key=lambda x: x["no"])
+        baslangic = eski["baslangic"]
+    oz.write_text(json.dumps({"baslangic": baslangic, "pilotlar": ozet}, ensure_ascii=False, indent=1) + "\n",
                                    encoding="utf-8")
     return 0
 

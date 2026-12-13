@@ -1,0 +1,39 @@
+{
+ "id": "v7-patent-arge-konulari",
+ "soru": "Dünya tarım patentleri ve Ar-Ge projelerinden Türkiye için hangi yeni araştırma konuları çıkarılabilir (patent hakkı ihlali önerisi olmadan)?",
+ "urunler": [
+  "wheat",
+  "dairy"
+ ],
+ "iller": [],
+ "motorlar": [
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "agricultural patent",
+  "patent landscape",
+  "A01B",
+  "A01K",
+  "A23K"
+ ],
+ "alternatifler": [
+  {
+   "ad": "patent ailesi analizi",
+   "anahtar_kelimeler": [
+    "patent family"
+   ]
+  },
+  {
+   "ad": "AB proje sonuçları",
+   "anahtar_kelimeler": [
+    "CORDIS",
+    "Horizon Europe"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor)",
+  "TÜRKPATENT tarım sınıfı sayıları"
+ ]
+}

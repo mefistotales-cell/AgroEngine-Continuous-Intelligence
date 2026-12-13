@@ -1,0 +1,40 @@
+{
+ "id": "prototip-a-cukurova-misir",
+ "soru": "Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?",
+ "urunler": [
+  "maize"
+ ],
+ "iller": [
+  "Adana",
+  "Mersin"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "corn"
+ ],
+ "alternatifler": [
+  {
+   "ad": "damla sulama",
+   "anahtar_kelimeler": [
+    "drip"
+   ]
+  },
+  {
+   "ad": "azaltılmış toprak işleme",
+   "anahtar_kelimeler": [
+    "tillage",
+    "no-till"
+   ]
+  }
+ ]
+}

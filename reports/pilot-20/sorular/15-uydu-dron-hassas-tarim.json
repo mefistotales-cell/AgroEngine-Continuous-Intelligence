@@ -1,0 +1,42 @@
+{
+ "id": "v7-pamuk-hassas-tarim",
+ "soru": "Çukurova ve Güneydoğu'da pamukta hassas tarım teknolojileri (değişken oranlı uygulama, akıllı sulama, uzaktan algılama) su, gübre ve işçilik maliyetini ne kadar azaltabilir?",
+ "urunler": [
+  "cotton"
+ ],
+ "iller": [
+  "Adana",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "su",
+  "uretim",
+  "ekonomi",
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "cotton",
+  "precision agriculture",
+  "variable rate",
+  "remote sensing"
+ ],
+ "alternatifler": [
+  {
+   "ad": "damla sulama",
+   "anahtar_kelimeler": [
+    "drip"
+   ]
+  },
+  {
+   "ad": "değişken oranlı gübreleme",
+   "anahtar_kelimeler": [
+    "variable rate"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "teknoloji yatırımı için Türkiye teklif fiyatları",
+  "kooperatif ortak kullanım örnekleri"
+ ]
+}

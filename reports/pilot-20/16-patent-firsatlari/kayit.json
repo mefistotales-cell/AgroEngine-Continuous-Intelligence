@@ -1,0 +1,665 @@
+{
+ "gorev_id": "v7-patent-arge-konulari-20261213T181139Z-afa6e510",
+ "baslangic": "2026-12-13T18:11:39Z",
+ "soru": {
+  "id": "v7-patent-arge-konulari",
+  "soru": "Dünya tarım patentleri ve Ar-Ge projelerinden Türkiye için hangi yeni araştırma konuları çıkarılabilir (patent hakkı ihlali önerisi olmadan)?",
+  "urunler": [
+   "wheat",
+   "dairy"
+  ],
+  "iller": [],
+  "motorlar": [
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "agricultural patent",
+   "patent landscape",
+   "A01B",
+   "A01K",
+   "A23K"
+  ],
+  "alternatifler": [
+   {
+    "ad": "patent ailesi analizi",
+    "anahtar_kelimeler": [
+     "patent family"
+    ]
+   },
+   {
+    "ad": "AB proje sonuçları",
+    "anahtar_kelimeler": [
+     "CORDIS",
+     "Horizon Europe"
+    ]
+   }
+  ],
+  "motoru_olmayan_konular": [
+   "patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor)",
+   "TÜRKPATENT tarım sınıfı sayıları"
+  ]
+ },
+ "sure_ms": 1810,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 1791,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 16,
+   "motorlar": [
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 6,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 10,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Dünya tarım patentleri ve Ar-Ge projelerinden Türkiye için hangi yeni araştırma konuları çıkarılabilir (patent hakkı ihlali önerisi olmadan)?",
+   "urunler": [
+    "wheat",
+    "dairy"
+   ],
+   "iller": [
+    "Türkiye düzeyi"
+   ],
+   "motorlar": [
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [
+    {
+     "ad": "patent ailesi analizi",
+     "anahtar_kelimeler": [
+      "patent family"
+     ]
+    },
+    {
+     "ad": "AB proje sonuçları",
+     "anahtar_kelimeler": [
+      "CORDIS",
+      "Horizon Europe"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": [
+    "patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor)",
+    "TÜRKPATENT tarım sınıfı sayıları"
+   ]
+  },
+  "eslestir": {
+   "iller": [],
+   "plaka": {},
+   "urunler": [
+    "wheat",
+    "dairy"
+   ],
+   "urun_anahtarlari": {
+    "wheat": {
+     "medas_pazar": [
+      "wheat"
+     ],
+     "turkce": "buğday",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "buğday"
+     ],
+     "rehber": [
+      "buğday"
+     ]
+    },
+    "dairy": {
+     "medas_pazar": [
+      "dairy"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "süt"
+     ],
+     "rehber": [
+      null
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "agricultural patent",
+    "patent landscape",
+    "A01B",
+    "A01K",
+    "A23K"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "buğday",
+    "dairy",
+    "süt",
+    "wheat"
+   ],
+   "iller": [],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 19,
+     "urun_ve_il": 0
+    },
+    "research.comparisons": {
+     "urun": 33,
+     "urun_ve_il": 0
+    },
+    "research.cost_doc_progress": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 758,
+     "urun_ve_il": 0
+    },
+    "research.cross_verifications": {
+     "urun": 75,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 413,
+     "urun_ve_il": 0
+    },
+    "research.indicator_verifications": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 168,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 216,
+     "urun_ve_il": 0
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 15,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 830,
+     "urun_ve_il": 0
+    },
+    "research.livestock_identity": {
+     "urun": 377,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 505,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 505,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 797,
+     "urun_ve_il": 0
+    },
+    "research.review_queue_listings": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 81,
+     "urun_ve_il": 0
+    },
+    "research.server_packages": {
+     "urun": 18,
+     "urun_ve_il": 0
+    },
+    "research.server_source_status": {
+     "urun": 116,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 0
+    },
+    "research.turkey_candidates": {
+     "urun": 42,
+     "urun_ve_il": 0
+    },
+    "research.world_candidates": {
+     "urun": 6,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Sulfur and nitrogen nutrition status in flag leaf and shoot samples collected from wheat growing areas in Çukurova, Central Anatolia and GAP regions of Turkey.",
+       "doi": "10.1016/j.sjbs.2021.05.010",
+       "yil": 2021,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "The effects of heat stress on milk yield and composition in dairy cattle: meta-analysis study.",
+       "doi": "10.1016/j.vas.2026.100729",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+       "doi": "10.1186/s12870-026-09635-y",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Effects of Myrtus (&lt;i&gt;Myrtus communis&lt;/i&gt; L.) Extract Supplementation in the Diet on Metabolic, Immune, and Performance Parameters of Dairy Cows During the Transition Period.",
+       "doi": "10.3390/ani16040632",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Soil Salinization and Ancient Hulled Wheat: A Study on Antioxidant Defense Mechanisms.",
+       "doi": "10.3390/plants14050678",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Mycotoxin Detection in Maize, Commercial Feed, and Raw Dairy Milk Samples from Assiut City, Egypt.",
+       "doi": "10.3390/vetsci6020057",
+       "yil": 2019,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Assessment of reproductive performance in dairy cows using explainable machine learning.",
+       "doi": "10.5194/aab-69-469-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 6
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [],
+     "cordis": {
+      "baslikta_eslesen": 76,
+      "turkiye_ortakli": 1,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "101131564",
+        "kisaltma": "NMR-IMPROV",
+        "baslik": "NMR relaxation tools  for improving and protecting  quality of dairy products",
+        "program": "HORIZON",
+        "baslangic": "2024-01-01",
+        "bitis": "2027-12-31"
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "teknoloji",
+      null,
+      "Türkiye",
+      "eşleşen pilot/proje tasarımı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 10
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "teknoloji",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "eşleşen pilot/proje tasarımı yok"
+    },
+    {
+     "konu": "patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor)",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "TÜRKPATENT tarım sınıfı sayıları",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    }
+   ],
+   "konu_basina": {
+    "bilim": 0,
+    "teknoloji": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 3,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 8,
+   "duzey": {
+    "B2": 5,
+    "B3": 3
+   },
+   "bulgu_metni_okunmamis": 8,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "unknown",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "climate",
+    "soil",
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {},
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "patent ailesi analizi",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "AB proje sonuçları",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+   ],
+   "saha_ihtiyaci": [
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 3
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

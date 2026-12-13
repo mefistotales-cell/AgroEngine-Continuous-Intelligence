@@ -1,0 +1,2514 @@
+{
+ "gorev_id": "v7-yz-bitki-hastaligi-20261213T181123Z-62be3742",
+ "baslangic": "2026-12-13T18:11:23Z",
+ "soru": {
+  "id": "v7-yz-bitki-hastaligi",
+  "soru": "Yapay zekâ ve akıllı telefonla bitki hastalığı teşhisi Türkiye ürünlerinde (domates, narenciye, buğday) saha koşullarında ne kadar doğru, ilaç kullanımını azaltır mı?",
+  "urunler": [
+   "tomato",
+   "citrus",
+   "wheat"
+  ],
+  "iller": [
+   "Antalya",
+   "Adana",
+   "Konya"
+  ],
+  "motorlar": [
+   "uretim",
+   "bilim",
+   "teknoloji"
+  ],
+  "anahtar_kelimeler": [
+   "plant disease detection",
+   "deep learning",
+   "smartphone diagnosis",
+   "image classification"
+  ],
+  "alternatifler": [
+   {
+    "ad": "akıllı telefon uygulaması",
+    "anahtar_kelimeler": [
+     "smartphone app"
+    ]
+   },
+   {
+    "ad": "drone görüntüsü",
+    "anahtar_kelimeler": [
+     "UAV imagery"
+    ]
+   }
+  ],
+  "motoru_olmayan_konular": [
+   "Türkiye saha görüntü veri seti",
+   "ilaç kullanımına etki ölçümü"
+  ]
+ },
+ "sure_ms": 8378,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 7158,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 1215,
+   "motorlar": [
+    "uretim",
+    "bilim",
+    "teknoloji"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://biruni.tuik.gov.tr/medas/",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://biruni.tuik.gov.tr/medas/",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "uretim": {
+   "durum": "tamam",
+   "sure_ms": 1198,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 6,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 12,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Yapay zekâ ve akıllı telefonla bitki hastalığı teşhisi Türkiye ürünlerinde (domates, narenciye, buğday) saha koşullarında ne kadar doğru, ilaç kullanımını azaltır mı?",
+   "urunler": [
+    "tomato",
+    "citrus",
+    "wheat"
+   ],
+   "iller": [
+    "Antalya",
+    "Adana",
+    "Konya"
+   ],
+   "motorlar": [
+    "uretim",
+    "bilim",
+    "teknoloji"
+   ],
+   "alternatifler": [
+    {
+     "ad": "akıllı telefon uygulaması",
+     "anahtar_kelimeler": [
+      "smartphone app"
+     ]
+    },
+    {
+     "ad": "drone görüntüsü",
+     "anahtar_kelimeler": [
+      "UAV imagery"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": [
+    "Türkiye saha görüntü veri seti",
+    "ilaç kullanımına etki ölçümü"
+   ]
+  },
+  "eslestir": {
+   "iller": [
+    "Antalya",
+    "Adana",
+    "Konya"
+   ],
+   "plaka": {
+    "Antalya": "7",
+    "Adana": "1",
+    "Konya": "42"
+   },
+   "urunler": [
+    "tomato",
+    "citrus",
+    "wheat"
+   ],
+   "urun_anahtarlari": {
+    "tomato": {
+     "medas_pazar": [
+      "tomato"
+     ],
+     "turkce": "domates",
+     "don": "domates (yer)",
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "domates"
+     ],
+     "rehber": [
+      "domates (sofralık)",
+      "domates (salçalık)"
+     ]
+    },
+    "citrus": {
+     "medas_pazar": [
+      "grapefruit",
+      "lemon",
+      "mandarin",
+      "orange"
+     ],
+     "turkce": "narenciye",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "narenciye",
+      "turunçgil",
+      "portakal",
+      "mandalina",
+      "mandarin",
+      "limon",
+      "greyfurt"
+     ],
+     "rehber": [
+      "narenciye"
+     ]
+    },
+    "wheat": {
+     "medas_pazar": [
+      "wheat"
+     ],
+     "turkce": "buğday",
+     "don": null,
+     "hayvansal": false,
+     "hazine_terimleri": [
+      "buğday"
+     ],
+     "rehber": [
+      "buğday"
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "plant disease detection",
+    "deep learning",
+    "smartphone diagnosis",
+    "image classification"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "buğday",
+    "citrus",
+    "domates",
+    "grapefruit",
+    "greyfurt",
+    "lemon",
+    "limon",
+    "mandalina",
+    "mandarin",
+    "narenciye",
+    "orange",
+    "portakal",
+    "tomato",
+    "turunçgil",
+    "wheat"
+   ],
+   "iller": [
+    "Adana",
+    "Antalya",
+    "Konya"
+   ],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 22,
+     "urun_ve_il": 2
+    },
+    "research.comparisons": {
+     "urun": 35,
+     "urun_ve_il": 0
+    },
+    "research.cost_doc_progress": {
+     "urun": 1,
+     "urun_ve_il": 0
+    },
+    "research.cost_observations": {
+     "urun": 367,
+     "urun_ve_il": 2
+    },
+    "research.cross_verifications": {
+     "urun": 123,
+     "urun_ve_il": 0
+    },
+    "research.indicator_observations": {
+     "urun": 677,
+     "urun_ve_il": 0
+    },
+    "research.indicator_verifications": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 110,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 107,
+     "urun_ve_il": 0
+    },
+    "research.kaynak_ortam_basari": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 489,
+     "urun_ve_il": 22
+    },
+    "research.open_data_records": {
+     "urun": 812,
+     "urun_ve_il": 32
+    },
+    "research.review_queue_listings": {
+     "urun": 4,
+     "urun_ve_il": 0
+    },
+    "research.run_ledger": {
+     "urun": 4,
+     "urun_ve_il": 0
+    },
+    "research.server_source_status": {
+     "urun": 8,
+     "urun_ve_il": 0
+    },
+    "research.target_progress": {
+     "urun": 6,
+     "urun_ve_il": 6
+    },
+    "research.turkey_candidates": {
+     "urun": 44,
+     "urun_ve_il": 0
+    },
+    "research.world_candidates": {
+     "urun": 11,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "uretim": {
+    "bulgu": {
+     "Antalya": {
+      "tomato": {
+       "son_yil": 2025,
+       "uretim_ton": 2684609,
+       "verim": [],
+       "uretim_son10_min_max_ton": [
+        2409762,
+        2800392
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "citrus": {
+       "son_yil": 2025,
+       "uretim_ton": 579511,
+       "verim": [
+        [
+         "Diğer Portakallar",
+         "121",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Greyfurt (Altıntop)",
+         "134",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Limon Ve Misket Limonu",
+         "106",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Diğer)",
+         "72",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Klemantin)",
+         "95",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Satsuma)",
+         "105",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Portakal (Washington)",
+         "162",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Portakal (Yafa)",
+         "124",
+         "Kg/Meyve Veren Ağaç"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        512596,
+        652853
+       ],
+       "son_yil_gecici_olabilir": true,
+       "spb": [
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+          "Gösterge": "Meyve Veren Yaşta (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 3432364.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+          "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 191758.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+          "Gösterge": "Meyve Veren Yaşta",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 2633005.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+          "Gösterge": "Meyve Vermeyen Yaşta",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 123545.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+          "Gösterge": "Meyve Veren Yaşta (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 799359.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+          "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 68213.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+          "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 281327.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+          "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 33895.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+          "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 365499.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+          "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 44095.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 130062.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 168.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 578105.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 100091.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 182.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 479762.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 29971.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 123.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 98343.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 8846.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 278.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 27128.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 14167.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 115.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 41897.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        }
+       ]
+      },
+      "wheat": {
+       "son_yil": 2025,
+       "uretim_ton": 206089,
+       "verim": [
+        [
+         "Buğday, Durum Buğdayı Hariç",
+         "319",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        151745,
+        222278
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     },
+     "Adana": {
+      "tomato": {
+       "son_yil": 2025,
+       "uretim_ton": 119036,
+       "verim": [],
+       "uretim_son10_min_max_ton": [
+        110629,
+        194073
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "citrus": {
+       "son_yil": 2025,
+       "uretim_ton": 1931403,
+       "verim": [
+        [
+         "Diğer Portakallar",
+         "109",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Greyfurt (Altıntop)",
+         "168",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Limon Ve Misket Limonu",
+         "64",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Diğer)",
+         "103",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Klemantin)",
+         "103",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Mandalina (Satsuma)",
+         "121",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Portakal (Washington)",
+         "130",
+         "Kg/Meyve Veren Ağaç"
+        ],
+        [
+         "Portakal (Yafa)",
+         "130",
+         "Kg/Meyve Veren Ağaç"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        1141368,
+        3113293
+       ],
+       "son_yil_gecici_olabilir": true,
+       "spb": [
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+          "Gösterge": "Meyve Veren Yaşta (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 2686596.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+          "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 731831.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+          "Gösterge": "Meyve Veren Yaşta",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 1016927.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+          "Gösterge": "Meyve Vermeyen Yaşta",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 130086.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+          "Gösterge": "Meyve Veren Yaşta (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 1669669.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+          "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 601745.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+          "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 9213933.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+          "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 3227499.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+          "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 6082705.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "SPB sektör göstergesi (ek)",
+         "alanlar": {
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+          "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+          "Birim": "adet"
+         },
+         "yil": 2023,
+         "deger_alani": "Değer",
+         "deger": 3711894.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 124729.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 235.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 631276.0,
+         "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 44158.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 232.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 235426.0,
+         "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 80571.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 237.1,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 395850.0,
+         "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 333358.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 437.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 1323166.0,
+         "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Alan_birimi": "da"
+         },
+         "yil": 2023,
+         "deger_alani": "Alan",
+         "deger": 247156.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Verim_birimi": "kg/meyve veren ağaç"
+         },
+         "yil": 2023,
+         "deger_alani": "Verim",
+         "deger": 152.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        },
+        {
+         "sayfa": "Üretim verim",
+         "alanlar": {
+          "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+          "İlçe_veya_alt_bölge": "İl geneli",
+          "Üretim_birimi": "ton"
+         },
+         "yil": 2023,
+         "deger_alani": "Üretim",
+         "deger": 921667.0,
+         "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+         "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+        }
+       ]
+      },
+      "wheat": {
+       "son_yil": 2025,
+       "uretim_ton": 299468,
+       "verim": [
+        [
+         "Buğday, Durum Buğdayı Hariç",
+         "248",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        299468,
+        707343
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     },
+     "Konya": {
+      "tomato": {
+       "son_yil": 2025,
+       "uretim_ton": 765150,
+       "verim": [],
+       "uretim_son10_min_max_ton": [
+        233930,
+        963305
+       ],
+       "son_yil_gecici_olabilir": true
+      },
+      "wheat": {
+       "son_yil": 2025,
+       "uretim_ton": 1071929,
+       "verim": [
+        [
+         "Buğday, Durum Buğdayı Hariç",
+         "263",
+         "Kg/Dekar"
+        ]
+       ],
+       "uretim_son10_min_max_ton": [
+        1071929,
+        1556550
+       ],
+       "son_yil_gecici_olabilir": true
+      }
+     }
+    },
+    "eksik": [
+     [
+      "uretim",
+      "citrus",
+      "Konya",
+      "MEDAS'ta kayıt yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "url": "https://biruni.tuik.gov.tr/medas/",
+      "dosya": "datasets/official/medas_il.csv.gz",
+      "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1198
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Sulfur and nitrogen nutrition status in flag leaf and shoot samples collected from wheat growing areas in Çukurova, Central Anatolia and GAP regions of Turkey.",
+       "doi": "10.1016/j.sjbs.2021.05.010",
+       "yil": 2021,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Enhancing tomato drought resilience with organic amendments and local landraces.",
+       "doi": "10.1038/s41598-025-12098-0",
+       "yil": 2025,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Influence of rootstock-scion combinations on morpho-physiological responses, yield, and fruit quality of tomato under hydroponic salinity stress.",
+       "doi": "10.1186/s12870-026-08882-3",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+       "doi": "10.1186/s12870-026-09635-y",
+       "yil": 2026,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Revealing the effects of amino acid, organic acid, and phytohormones on the germination of tomato seeds under salinity stress.",
+       "doi": "10.1515/biol-2022-0892",
+       "yil": 2024,
+       "duzey": "B3",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Occurrence and Geographic Distribution of Plant-Parasitic Nematodes Associated with Citrus in Morocco and Their Interaction with Soil Patterns.",
+       "doi": "10.3390/life12050637",
+       "yil": 2022,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Tomato Processing By-Products as a Sustainable Source of Lycopene and Other Bioactive Compounds for Animal Nutrition: A Circular-Economy Perspective.",
+       "doi": "10.3390/molecules31152589",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Soil Salinization and Ancient Hulled Wheat: A Study on Antioxidant Defense Mechanisms.",
+       "doi": "10.3390/plants14050678",
+       "yil": 2025,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 6
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [
+      {
+       "ad": "Kasaya bağlı parti ve fire takibi",
+       "bolge": "Mersin, domates",
+       "basari_olcutu": "Nakliye ve dönüş bedeli düşüldükten sonra satılabilir ürün marjı artmalı."
+      }
+     ],
+     "cordis": {
+      "baslikta_eslesen": 43,
+      "turkiye_ortakli": 1,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "734921",
+        "kisaltma": "IPM-4-Citrus",
+        "baslik": "IPM-4-Citrus, Citrus desease Integrated Pest Management: from Research to Market",
+        "program": "H2020",
+        "baslangic": "2017-04-01",
+        "bitis": "2023-01-31"
+       }
+      ]
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 12
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "uretim",
+     "urun": "citrus",
+     "il": "Konya",
+     "neden": "MEDAS'ta kayıt yok"
+    },
+    {
+     "konu": "Türkiye saha görüntü veri seti",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    },
+    {
+     "konu": "ilaç kullanımına etki ölçümü",
+     "urun": null,
+     "il": null,
+     "neden": "bu konu için uzman motor ya da veri yok"
+    }
+   ],
+   "konu_basina": {
+    "uretim": 1,
+    "bilim": 0,
+    "teknoloji": 0
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "url": "https://biruni.tuik.gov.tr/medas/",
+     "dosya": "datasets/official/medas_il.csv.gz",
+     "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0",
+     "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+     "tur": "resmi_yayin",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+     "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
+     "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 5,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 8,
+   "duzey": {
+    "B2": 4,
+    "B3": 4
+   },
+   "bulgu_metni_okunmamis": 8,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "unknown",
+    "soil": "unknown",
+    "water": "unknown",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "climate",
+    "soil",
+    "water",
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {
+    "Antalya/tomato": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Antalya/citrus": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Antalya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/tomato": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/citrus": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/tomato": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/citrus": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/wheat": {
+     "hesaplandi": false,
+     "neden": [
+      "maliyet hesabı yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    }
+   },
+   "ulusal_fiyat": {},
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "akıllı telefon uygulaması",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "drone görüntüsü",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+   ],
+   "saha_ihtiyaci": [
+    "Antalya/tomato: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Antalya/citrus: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Antalya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/tomato: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/citrus: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/tomato: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/citrus: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/wheat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 3
+  },
+  "hafiza": {
+   "adaylar": [
+    {
+     "tur": "resmi_istatistik",
+     "il": "Antalya",
+     "urun": "tomato",
+     "yil": 2025,
+     "uretim_ton": 2684609,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2025,
+     "uretim_ton": 579511,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+      "Gösterge": "Meyve Veren Yaşta (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 3432364.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+      "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+      "Birim": "adet"
+     },
+     "Değer": 191758.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+      "Gösterge": "Meyve Veren Yaşta",
+      "Birim": "adet"
+     },
+     "Değer": 2633005.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+      "Gösterge": "Meyve Vermeyen Yaşta",
+      "Birim": "adet"
+     },
+     "Değer": 123545.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+      "Gösterge": "Meyve Veren Yaşta (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 799359.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+      "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+      "Birim": "adet"
+     },
+     "Değer": 68213.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+      "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 281327.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+      "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 33895.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+      "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 365499.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+      "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 44095.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 130062.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 168.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 578105.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 100091.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 182.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 479762.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 29971.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 123.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 98343.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 8846.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 278.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 27128.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 14167.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 115.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Antalya",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 41897.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Antalya",
+     "urun": "wheat",
+     "yil": 2025,
+     "uretim_ton": 206089,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "tomato",
+     "yil": 2025,
+     "uretim_ton": 119036,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2025,
+     "uretim_ton": 1931403,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+      "Gösterge": "Meyve Veren Yaşta (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 2686596.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal ağaç varlığı [TAGEM Turunçgil SPB EK 2.12]",
+      "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+      "Birim": "adet"
+     },
+     "Değer": 731831.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+      "Gösterge": "Meyve Veren Yaşta",
+      "Birim": "adet"
+     },
+     "Değer": 1016927.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (Washington novel) ağaç varlığı [TAGEM Turunçgil SPB EK 2.14]",
+      "Gösterge": "Meyve Vermeyen Yaşta",
+      "Birim": "adet"
+     },
+     "Değer": 130086.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+      "Gösterge": "Meyve Veren Yaşta (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 1669669.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Portakal (diğer) ağaç varlığı [TAGEM Turunçgil SPB EK 2.18]",
+      "Gösterge": "Meyve Vermeyen Yaşta (Adet)",
+      "Birim": "adet"
+     },
+     "Değer": 601745.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+      "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 9213933.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Mandarin ağaç varlığı [TAGEM Turunçgil SPB EK 3.11]",
+      "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 3227499.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+      "Gösterge": "Meyve Veren Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 6082705.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Konu": "Limon ağaç varlığı [TAGEM Turunçgil SPB EK 4.15]",
+      "Gösterge": "Meyve Vermeyen Yaşta Ağaç Sayısı (adet)",
+      "Birim": "adet"
+     },
+     "Değer": 3711894.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 124729.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 235.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal [TAGEM Turunçgil SPB EK 2.12]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 631276.0,
+     "kaynak": "turuncgil SPB, EK 2.12, PDF s.218",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 44158.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 232.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (Washington novel) [TAGEM Turunçgil SPB EK 2.14]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 235426.0,
+     "kaynak": "turuncgil SPB, EK 2.14, PDF s.220",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 80571.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 237.1,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Portakal (diğer) [TAGEM Turunçgil SPB EK 2.18]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 395850.0,
+     "kaynak": "turuncgil SPB, EK 2.18, PDF s.224",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 333358.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 437.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Mandarin [TAGEM Turunçgil SPB EK 3.11]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 1323166.0,
+     "kaynak": "turuncgil SPB, EK 3.11, PDF s.252",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Alan_birimi": "da"
+     },
+     "Alan": 247156.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Verim_birimi": "kg/meyve veren ağaç"
+     },
+     "Verim": 152.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_yayin",
+     "il": "Adana",
+     "urun": "citrus",
+     "yil": 2023,
+     "alanlar": {
+      "Ürün": "Limon [TAGEM Turunçgil SPB EK 4.15]",
+      "İlçe_veya_alt_bölge": "İl geneli",
+      "Üretim_birimi": "ton"
+     },
+     "Üretim": 921667.0,
+     "kaynak": "turuncgil SPB, EK 4.15, PDF s.284",
+     "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Adana",
+     "urun": "wheat",
+     "yil": 2025,
+     "uretim_ton": 299468,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Konya",
+     "urun": "tomato",
+     "yil": 2025,
+     "uretim_ton": 765150,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    },
+    {
+     "tur": "resmi_istatistik",
+     "il": "Konya",
+     "urun": "wheat",
+     "yil": 2025,
+     "uretim_ton": 1071929,
+     "kaynak": "TÜİK MEDAS",
+     "uyari": "son yıl geçici olabilir"
+    }
+   ],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

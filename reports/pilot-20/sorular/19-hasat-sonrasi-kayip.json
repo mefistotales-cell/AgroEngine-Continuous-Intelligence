@@ -1,0 +1,40 @@
+{
+ "id": "pilot20-hasat-sonrasi",
+ "soru": "Çukurova ve Antalya'da narenciye, domates ve buğdayda hasat sonrası kayıp ne düzeyde; soğuk zincir ve modifiye atmosfer ambalaj kaybı ve maliyeti azaltır mı?",
+ "urunler": [
+  "citrus",
+  "tomato",
+  "wheat"
+ ],
+ "iller": [
+  "Adana",
+  "Mersin",
+  "Antalya"
+ ],
+ "motorlar": [
+  "uretim",
+  "pazar",
+  "bilim",
+  "teknoloji"
+ ],
+ "anahtar_kelimeler": [
+  "postharvest",
+  "post-harvest",
+  "storage"
+ ],
+ "alternatifler": [
+  {
+   "ad": "soğuk zincir / soğuk depo",
+   "anahtar_kelimeler": [
+    "cold storage",
+    "cold chain"
+   ]
+  },
+  {
+   "ad": "modifiye atmosfer ambalaj",
+   "anahtar_kelimeler": [
+    "modified atmosphere"
+   ]
+  }
+ ]
+}
