@@ -3428,6 +3428,92 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "b01d42ffc07cce05",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil? — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.foodpol.2026.103158",
+        "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/usda-divulga-novas-projecoes-como-ficam-a-producao-e-a-comercializacao-da-soja-no-brasil/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/usda-divulga-novas-projecoes-como-ficam-a-producao-e-a-comercializacao-da-soja-no-brasil/",
+      "development_title": "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil?",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-12",
+      "world_titles": [
+        "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.foodpol.2026.103158",
+          "url": "https://doi.org/10.1016/j.foodpol.2026.103158",
+          "title": "The new grain giants: the reliability of USDA’s corn and soybean production forecasts for Brazil and Argentina",
+          "year": 2026,
+          "venue": "Food Policy",
+          "authors": [
+            "Massa, Olga Isengildina",
+            "Karali, Berna",
+            "Irwin, Scott H."
+          ],
+          "cited_by": 1,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7172501248"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abp.com.tr/soya-uretimi/",
+          "domain": "abp.com.tr",
+          "title": "Soya Üretimi - ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
+          "turkish_domain": true,
+          "last_seen": "20261213T012045Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261213T012045Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261213T012045Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "b2d1e9ae0bf991f3",
       "type": "practice_absent",
       "title": "Help Improve Corn Earworm Management — Türkiye karşılığı bulunamadı",
@@ -6792,68 +6878,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
-    },
-    {
-      "id": "b01d42ffc07cce05",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil? — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.foodpol.2026.103158",
-        "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/usda-divulga-novas-projecoes-como-ficam-a-producao-e-a-comercializacao-da-soja-no-brasil/"
-      ],
-      "evidence_publishers": [
-        "canalrural.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/usda-divulga-novas-projecoes-como-ficam-a-producao-e-a-comercializacao-da-soja-no-brasil/",
-      "development_title": "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil?",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-12",
-      "world_titles": [
-        "USDA divulga novas projeções! Como ficam a produção e a comercialização da soja no Brasil?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.foodpol.2026.103158",
-          "url": "https://doi.org/10.1016/j.foodpol.2026.103158",
-          "title": "The new grain giants: the reliability of USDA’s corn and soybean production forecasts for Brazil and Argentina",
-          "year": 2026,
-          "venue": "Food Policy",
-          "authors": [
-            "Massa, Olga Isengildina",
-            "Karali, Berna",
-            "Irwin, Scott H."
-          ],
-          "cited_by": 1,
-          "term_overlap": 4,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7172501248"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b79c39f020e0ff61",
