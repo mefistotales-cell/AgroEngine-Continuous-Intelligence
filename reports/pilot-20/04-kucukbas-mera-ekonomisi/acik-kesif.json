@@ -1,33 +1,33 @@
 {
  "gorev": {
-  "gorev_id": "arg-1dc2293edf1989fd",
-  "konu": "yem",
+  "gorev_id": "pilot20-04-konu",
+  "konu": "hayvancilik",
   "urun": null,
   "kapsam": "Türkiye",
-  "eksik": "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok",
-  "oncelik": "P1",
-  "puan": 60
+  "eksik": "Küçükbaş mera ekonomisi",
+  "oncelik": "—",
+  "puan": null
  },
- "sure_sn": 121.8,
+ "sure_sn": 150.3,
  "ozet": {
   "deneme": 25,
-  "erisilemedi": 1,
-  "ham_sonuc": 92,
-  "ilgili_yayin": 46,
-  "cozum_cumlesi_olan": 24,
-  "olculmus_etki_olan": 10,
-  "acik_erisim": 38,
-  "turkiye_adresli": 4,
+  "erisilemedi": 2,
+  "ham_sonuc": 104,
+  "ilgili_yayin": 75,
+  "cozum_cumlesi_olan": 35,
+  "olculmus_etki_olan": 13,
+  "acik_erisim": 40,
+  "turkiye_adresli": 5,
   "dil_basina": {
-   "en": 20,
+   "en": 27,
+   "bilinmiyor": 11,
+   "fr": 8,
+   "pt": 7,
+   "tr": 7,
+   "de": 7,
    "es": 6,
-   "tr": 6,
-   "pt": 5,
-   "de": 3,
-   "fr": 3,
-   "sp": 1,
    "fa": 1,
-   "bilinmiyor": 1
+   "po": 1
   }
  },
  "robots_reddi": {
@@ -39,45 +39,70 @@
  },
  "editor_bakabilir": {
   "SciELO": {
-   "en": "https://search.scielo.org/?q=alternative%20feed%20cost%20reduction",
-   "tr": "https://search.scielo.org/?q=alternatif%20yem%20maliyet%20azaltma",
-   "es": "https://search.scielo.org/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
-   "pt": "https://search.scielo.org/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
-   "fr": "https://search.scielo.org/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
-   "de": "https://search.scielo.org/?q=alternative%20Futtermittel%20Kostensenkung"
+   "en": "https://search.scielo.org/?q=improving%20productivity",
+   "tr": "https://search.scielo.org/?q=verim%20art%C4%B1rma",
+   "es": "https://search.scielo.org/?q=mejora%20de%20la%20productividad",
+   "pt": "https://search.scielo.org/?q=melhoria%20da%20produtividade",
+   "fr": "https://search.scielo.org/?q=am%C3%A9lioration%20de%20la%20productivit%C3%A9",
+   "de": "https://search.scielo.org/?q=Leistungssteigerung"
   },
   "DergiPark": {
-   "en": "https://dergipark.org.tr/tr/search?q=alternative%20feed%20cost%20reduction",
-   "tr": "https://dergipark.org.tr/tr/search?q=alternatif%20yem%20maliyet%20azaltma",
-   "es": "https://dergipark.org.tr/tr/search?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
-   "pt": "https://dergipark.org.tr/tr/search?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
-   "fr": "https://dergipark.org.tr/tr/search?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
-   "de": "https://dergipark.org.tr/tr/search?q=alternative%20Futtermittel%20Kostensenkung"
+   "en": "https://dergipark.org.tr/tr/search?q=improving%20productivity",
+   "tr": "https://dergipark.org.tr/tr/search?q=verim%20art%C4%B1rma",
+   "es": "https://dergipark.org.tr/tr/search?q=mejora%20de%20la%20productividad",
+   "pt": "https://dergipark.org.tr/tr/search?q=melhoria%20da%20produtividade",
+   "fr": "https://dergipark.org.tr/tr/search?q=am%C3%A9lioration%20de%20la%20productivit%C3%A9",
+   "de": "https://dergipark.org.tr/tr/search?q=Leistungssteigerung"
   },
   "HAL": {
-   "en": "https://hal.science/search/index/?q=alternative%20feed%20cost%20reduction",
-   "tr": "https://hal.science/search/index/?q=alternatif%20yem%20maliyet%20azaltma",
-   "es": "https://hal.science/search/index/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
-   "pt": "https://hal.science/search/index/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
-   "fr": "https://hal.science/search/index/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
-   "de": "https://hal.science/search/index/?q=alternative%20Futtermittel%20Kostensenkung"
+   "en": "https://hal.science/search/index/?q=improving%20productivity",
+   "tr": "https://hal.science/search/index/?q=verim%20art%C4%B1rma",
+   "es": "https://hal.science/search/index/?q=mejora%20de%20la%20productividad",
+   "pt": "https://hal.science/search/index/?q=melhoria%20da%20produtividade",
+   "fr": "https://hal.science/search/index/?q=am%C3%A9lioration%20de%20la%20productivit%C3%A9",
+   "de": "https://hal.science/search/index/?q=Leistungssteigerung"
   },
   "AGRIS": {
-   "en": "https://agris.fao.org/search/en?query=alternative%20feed%20cost%20reduction",
-   "tr": "https://agris.fao.org/search/en?query=alternatif%20yem%20maliyet%20azaltma",
-   "es": "https://agris.fao.org/search/en?query=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
-   "pt": "https://agris.fao.org/search/en?query=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
-   "fr": "https://agris.fao.org/search/en?query=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
-   "de": "https://agris.fao.org/search/en?query=alternative%20Futtermittel%20Kostensenkung"
+   "en": "https://agris.fao.org/search/en?query=improving%20productivity",
+   "tr": "https://agris.fao.org/search/en?query=verim%20art%C4%B1rma",
+   "es": "https://agris.fao.org/search/en?query=mejora%20de%20la%20productividad",
+   "pt": "https://agris.fao.org/search/en?query=melhoria%20da%20produtividade",
+   "fr": "https://agris.fao.org/search/en?query=am%C3%A9lioration%20de%20la%20productivit%C3%A9",
+   "de": "https://agris.fao.org/search/en?query=Leistungssteigerung"
   }
  },
  "adaylar": [
   {
-   "baslik": "Kaba Yem Kaynağı Olarak Şerbetçi Otu (Humulus lupulus L.)",
-   "yil": 2021,
+   "baslik": "Tarla Bitkilerinde Kullanılan Akıllı Tarım Teknolojileri",
+   "yil": 2025,
+   "doi": "10.19159/tutad.1730333",
+   "url": "https://dergipark.org.tr/tr/download/article-file/5004541",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "dil": "en",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Mevcut bulgular, akıllı tarım teknolojilerinin verimliliği artırdığını, üretim maliyetlerini optimize ettiğini, çevresel etkileri ve iş gücüne olan bağımlılığı azalttığını göstermektedir.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Elde edilen sonuçlar, tarla bitkileri yetiştiriciliğinde dijital dönüşümün gerekliliğini ortaya koymakta ve bu teknolojilerin yaygınlaşmasının tarımsal rekabet gücünü artırma potansiyeline sahip olduğunu göstermektedir.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Fotovoltaik - Termal (PV / T) Sistemin Sayısal (CFD) ve Deneysel Analizi",
+   "yil": 2018,
    "doi": null,
-   "url": "https://dergipark.org.tr/tr/pub/bseufbd/issue/70447/1027051",
-   "dergi": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+   "url": "https://dergipark.org.tr/en/pub/fumbd/article/400424",
+   "dergi": "Fırat Üniversitesi Mühendislik Bilimleri Dergisi",
    "dil": "tr",
    "ulkeler": [
     "TR"
@@ -88,51 +113,76 @@
    ],
    "alintilar": [
     {
-     "cumle": "For this reason, alternative roughage sources should be included in the rations.",
-     "tur": "oneri"
+     "cumle": "Sonuç olarak fotovoltaik panelin elektriksel ve termal veriminin aktif soğutma yapılarak nasıl iyileştirildiği ortaya konulmuştur.",
+     "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "Optimal dairy feed input selection under alternative feeds availability and relative prices",
-   "yil": 2019,
-   "doi": "10.1016/j.inpa.2019.03.004",
-   "url": "https://doi.org/10.1016/j.inpa.2019.03.004",
-   "dergi": "Information Processing in Agriculture",
-   "dil": "en",
-   "ulkeler": [
-    "NL",
-    "OM",
-    "US"
-   ],
-   "acik_erisim": true,
+   "baslik": "Impacto de la capacitación en la mejora de la productividad en una planta de lubricantes",
+   "yil": 2017,
+   "doi": "10.21895/incres.2017.v8n1.09",
+   "url": "https://doi.org/10.21895/incres.2017.v8n1.09",
+   "dergi": "In Crescendo",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
    "bulan": [
-    "openalex:en"
+    "crossref:es"
    ],
    "alintilar": [
     {
-     "cumle": "Furthermore, and on average, multiple meal feed scenarios provided 10% higher dietary crude protein contents compared to grain based feed scenarios (i.e.",
+     "cumle": "Existe relación directa entre la aplicación de la capacitación y la mejora de la productividad, reflejada en el incremento de percepción de productividad, según la escala de Likert de 2.74 en pre-test a 3.43 en post-test, lo que representa un impacto favorable de 25% en la productividad.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Meanwhile, multiple meal feeding cost was 11% lower than that in the grain based feeding scenarios.",
+     "cumle": "Las competencias obtenidas a través de la capacitación mejoran la eficiencia del capital humano en su puesto de trabajo, ello reflejado en el incremento de percepción de eficiencia, según la escala de Likert de 2.69 en pre-test a 3.32 en post-test (24% más).",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Additionally, the use of multiple meals reduces alfalfa dietary inclusion by 7% on dry matter basis.",
+     "cumle": "Las competencias obtenidas a través de la capacitación mejoran la eficacia del capital humano en los procesos, ello reflejado en el incremento de percepción de eficacia, según la escala de Likert de 2.79 en pre-test a 3.55 en post-test (27% más).",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Welding productivity improvement by novel high deposition dual wire gas metal arc welding technology",
-   "yil": 2026,
-   "doi": "10.1016/j.jmrt.2026.11.223",
-   "url": "http://www.sciencedirect.com/science/article/pii/S223878542603142X",
-   "dergi": "Journal of Materials Research and Technology",
+   "baslik": "Évolution des populations locales aux variétés améliorées de blé dur au Maroc en termes d’accroissement de productivité au détriment de la qualité du grain",
+   "yil": 2016,
+   "doi": null,
+   "url": "https://agrimaroc.org/index.php/Actes_IAVH2/article/view/484",
+   "dergi": "Revue Marocaine des Sciences Agronomiques et Vétérinaires",
    "dil": "en",
    "ulkeler": [
-    "NL"
+    "MA"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Au cours des dernières décennies du 20ème et du début du 21ème siècle, l’amélioration génétique a conduit à la création de nouveaux cultivars de blé dur hautement homogènes et plus productifs.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Le gain génétique a été clairement associé à une réduction du cycle végétatif et de la hauteur de la plante, permettant une réduction du rendement en paille et par conséquent, une augmentation du rendement en grains estimé à 15,4 Kg/ha/an.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Cependant, les résultats ont révélé une réduction des valeurs de presque tous les caractères de qualité; -0,12 % par an pour la teneur en protéines, -0,30 % par an pour la teneur en gluten, -0,31 % par an pour la teneur en pigments jaunes et -0,19 % par an pour le taux de vitrosité.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Evaluation of the Residues of Rice (Oryza sativa L.), Black-Eyed Pea (Vigna unguiculata L.), Dill (Anethum graveolens L.), and Aubergine (Solanum melongena L.) on Characteristics of Soil, in Cultivation without Chemical Inputs Corn (Zea mays L.)",
+   "yil": 2025,
+   "doi": "10.22067/agry.2023.84230.1165",
+   "url": "https://agry.um.ac.ir/article_44588_b911a4f90c2546b567dc7efba340fd93.pdf",
+   "dergi": "بوم شناسی کشاورزی",
+   "dil": "fa",
+   "ulkeler": [
+    "IR"
    ],
    "acik_erisim": true,
    "bulan": [
@@ -140,149 +190,99 @@
    ],
    "alintilar": [
     {
-     "cumle": "Results demonstrate that a preheated secondary wire feeding ratio of 67% (2/3 of the primary wire speed during filling passes) ensures smooth wire entry and prevents solid-to-solid contact.",
+     "cumle": "Soil stability increased in both farms in the second year, with the difference that the soil stability increased by 64% in WET Planting and 50% in dry Planting.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "This optimized configuration yielded a 30% reduction in total welding time and a 30% decrease in total cumulative linear energy, preserving the low-heat-input regime characteristic of GMAW.",
+     "cumle": "In the first and second years, respectively, there was a 35 and 29% increase in soil moisture compared to the control.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "However, current strategies to improve productivity, such as increasing wire feed speed or wire diameter, are limited by process stability and inherently result in higher heat input negatively affecting joint properties.",
-     "tur": "nitel_etki"
+     "cumle": "The rice residues increased the soil organic matter by 51 and 47% in wet Planting and dry Planting.",
+     "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Sunflower Protein Concentrate as an Alternative to Soybean Meal in Broiler Diets: Effects on Growth Performance, Ileal Amino Acid Digestibility, and Intestinal Fermentation.",
-   "yil": 2026,
-   "doi": "10.3390/ani16223646",
-   "url": "https://doi.org/10.3390/ani16223646",
-   "dergi": "Animals : an open access journal from MDPI",
+   "baslik": "Hermetic effect of Moringa oleifera leaf extract mitigates salinity stress in maize by modulating photosynthetic efficiency, and antioxidant activities",
+   "yil": 2024,
+   "doi": "10.15835/nbha52313862",
+   "url": "https://www.notulaebotanicae.ro/index.php/nbha/article/view/13862",
+   "dergi": "Notulae Botanicae Horti Agrobotanici Cluj-Napoca",
    "dil": "en",
-   "ulkeler": [],
-   "acik_erisim": true,
-   "bulan": [
-    "europepmc:en"
-   ],
-   "alintilar": [
-    {
-     "cumle": "Increasing SBM replacement with SFC improved growth performance, with significant linear responses for body weight (BW), BW gain (BWG), and feed conversion ratio (FCR) over the 35-day experimental period ( p   p   p  < 0.05), indicating reduced proteolytic fermentation.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Despite higher feed costs with increasing SFC inclusion, SFC 2/3 provided the most favorable balance between performance and economic return.",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "The combined biological and economic responses indicate that partial replacement, particularly around two-thirds of SBM protein, may provide a more favorable balance than complete replacement under the price conditions evaluated.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "Uso de residuos citrícolas en la alimentación de bovinos y caprinos lecheros: revisión sistemática",
-   "yil": 2026,
-   "doi": "10.29059/cvpa.v4i1.49",
-   "url": "https://doi.org/10.29059/cvpa.v4i1.49",
-   "dergi": "Ciencias Veterinarias y Producción Animal",
-   "dil": "es",
    "ulkeler": [
-    "MX"
+    "RO"
    ],
    "acik_erisim": true,
    "bulan": [
-    "openalex:es"
+    "doaj:en"
    ],
    "alintilar": [
     {
-     "cumle": "En ganado bovino, la inclusión del 12.3% en MS en la dieta mejora la producción láctea diaria (38.0 kg/d.",
+     "cumle": "Additionally, salinity reduced the synthesis of photosynthetic pigments (20-50%), photosynthesis, transpiration, internal carbon, and stomatal conductance.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "En cabras la inclusión del 59.4% en MS mejora la producción de leche diaria (reportando hasta 2.01 kg/d).",
+     "cumle": "Further, MLE also improved the antioxidant activities (catalase: CAT and peroxidase: POD) by 22-56% which reduced the hydrogen peroxide production.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The application of moringa leaf extract (3%) resulted in a more notable hermetic effect in elevating salinity stress thereby enhancing germination, growth, photosynthesis and antioxidant activities.",
      "tur": "olculmus_etki"
     }
    ]
   },
   {
-   "baslik": "Alimentos funcionales, una nueva alternativa de alimentación",
-   "yil": 2006,
-   "doi": "10.22579/20112629.194",
-   "url": "http://dx.doi.org/10.22579/20112629.194",
-   "dergi": "Orinoquia",
-   "dil": "es",
-   "ulkeler": [
-    "ES"
-   ],
-   "acik_erisim": true,
-   "bulan": [
-    "openalex:es"
-   ],
-   "alintilar": [
-    {
-     "cumle": "El consecuente crecimiento en la producción, mercado y consumo de los alimentos funcionales crea nuevas alternativas económicas y empresariales, que para muchos países pueden constituir además de la generación de divisas, una excelente alternativa en la lucha por mejorar la nutrición y salud de sus ",
-     "tur": "olculmus_etki"
-    },
-    {
-     "cumle": "Resulta casi familiar encontrar actualmente en los supermercados de muchos países del mundo, alimentos que reducen el colesterol, ayudan a disminuir el peso corporal, evitan la osteoporosis, regulan la tensión arterial, o inclusive caramelos que evitan la caries dental.",
-     "tur": "nitel_etki"
-    },
-    {
-     "cumle": "Foods that reduce cholesterol intake, help weight loss, avoid osteoporosis, regulate blood pressure and even candy that prevents dental cavities can habitually be found in many supermarkets around the world.",
-     "tur": "nitel_etki"
-    }
-   ]
-  },
-  {
-   "baslik": "[ICT in the evaluation of the quality of medical care].",
+   "baslik": "Optimización de la eficiencia operativa mediante herramientas de Lean Manufacturing en una empresa manufacturera",
    "yil": 2025,
-   "doi": "10.5281/zenodo.14901762",
-   "url": "https://doi.org/10.5281/zenodo.14901762",
-   "dergi": "Revista medica del Instituto Mexicano del Seguro Social",
-   "dil": "sp",
+   "doi": "10.1590/scielopreprints.13691",
+   "url": "https://doi.org/10.1590/scielopreprints.13691",
+   "dergi": null,
+   "dil": null,
    "ulkeler": [],
-   "acik_erisim": true,
+   "acik_erisim": false,
    "bulan": [
     "europepmc:es"
    ],
    "alintilar": [
     {
-     "cumle": "The cost of the IP was 9.3 times higher than that of the VV.",
+     "cumle": "Inicialmente, la eficiencia era del 67.46%; luego de aplicar las mejoras enfocadas en la organización, la prevención de errores y la sincronización de la producción, se eliminaron el 84.6% de materiales innecesarios y los desperdicios se redujeron en un 62.7%.",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "Background The Virtual Verification Application (VVA) was developed as an information and communication technology with the potential to support the formative aspect of evaluation, reduce costs, improve productivity, and provide results and feedback immediately.",
-     "tur": "nitel_etki"
+     "cumle": "Como resultado, la eficiencia aumentó a 79.37%, reflejando una mejora del 17.65%, mientras que la rentabilidad se incrementó en 13.42%, pasando de 39.5% a 44.8%.",
+     "tur": "olculmus_etki"
     },
     {
-     "cumle": "Conclusions The VVA and the IP evaluations have similar performance, with a significant reduction in costs.",
+     "cumle": "En síntesis, la aplicación de las herramientas Lean fortaleció la organización, la productividad y el aprovechamiento de los recursos, demostrando su efectividad para fomentar la mejora continua y la eficiencia operativa en pequeñas empresas panificadoras.",
      "tur": "nitel_etki"
     }
    ]
   },
   {
-   "baslik": "<b>Fish by-product meal in diets for commercial laying hens",
-   "yil": 2017,
-   "doi": "10.4025/actascianimsci.v39i3.34102",
-   "url": "https://periodicos.uem.br/ojs/index.php/ActaSciAnimSci/article/view/34102",
-   "dergi": "Acta Scientiarum: Animal Sciences",
-   "dil": "en",
-   "ulkeler": [
-    "BR"
-   ],
-   "acik_erisim": true,
+   "baslik": "Impacto de la implementación de las 5s en la mejora de la productividad y competitividad de las microempresas del cantón Alausí provincia de Chimborazo",
+   "yil": 2024,
+   "doi": "10.60100/rcmg.v5i2.295",
+   "url": "https://doi.org/10.60100/rcmg.v5i2.295",
+   "dergi": "Revista Científica Multidisciplinar G-nerando",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
    "bulan": [
-    "doaj:en"
+    "crossref:es"
    ],
    "alintilar": [
     {
-     "cumle": "This study aimed to evaluate the increasing levels (0, 1, 2, 3 e 4%) of fish by-product meal in diets for laying hens on performance, egg quality and economic analysis.",
+     "cumle": "La metodología 5S ha sido bien recibida en términos de seguridad y organización, con una media alta en la percepción de mejora en seguridad (3.62).",
      "tur": "olculmus_etki"
     },
     {
-     "cumle": "It can be concluded that fish by-product meal can be used in diets for hens as alternative feed, with better results in egg production, feed conversion, egg weight, yolk-albumen ratio and a reduction in feed cost and production cost.",
-     "tur": "nitel_etki"
+     "cumle": "Sin embargo, la percepción sobre el aumento de productividad es más baja (3.27), sugiriendo que los beneficios en productividad no son plenamente evidentes.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Se recomienda proporcionar apoyo integral a las microempresas, incluyendo capacitación específica y asesoramiento técnico, para maximizar los beneficios de la implementación de 5S y asegurar su efectividad a largo plazo.",
+     "tur": "oneri"
     }
    ]
   }
