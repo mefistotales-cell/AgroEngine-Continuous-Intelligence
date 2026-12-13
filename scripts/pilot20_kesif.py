@@ -72,7 +72,16 @@ def gorev_sec(db, sid, haric=(), tercih=()):
     def anahtar(r):
         grup = 0 if r["konu"] in tercih else (1 if r["konu"] not in STANDART else 2)
         return (grup, r["urun"] is None, -(r["puan"] or 0), r["gorev_id"])
-    return min(rows, key=anahtar) if rows else None
+    if not rows:
+        return None
+    en = min(rows, key=anahtar)
+    return en if anahtar(en)[0] < 2 or not tercih else None  # konu dışı göreve düşülmez
+
+
+def konu_gorevi(no, baslik):
+    """Kuyrukta pilot konusuna uygun görev yoksa pilotun kendi konusu aranır (kuyruk dışı arama)."""
+    return {"gorev_id": f"pilot20-{no:02d}-konu", "konu": TERCIH[no][0], "urun": None, "kapsam": "Türkiye",
+            "eksik": baslik, "oncelik": "—", "puan": None}
 
 
 def sadelestir(gorev, sonuc, sure_sn):
@@ -167,17 +176,14 @@ def main(argv=None):
                 alinan |= {eg["gorev_id"], imza(eg)}
             else:
                 alinan.add(eg["gorev_id"])
-        for no, slug, _baslik, soru, *_ in p20.PILOTLAR:
+        for no, slug, baslik, soru, *_ in p20.PILOTLAR:
             if sec and no not in sec:
                 continue
             d = OUT / f"{no:02d}-{slug}"
             eski = d / "acik-kesif.json"
             if not sec and eski.exists() and json.loads(eski.read_text(encoding="utf-8"))["gorev"]["konu"] in TERCIH[no]:
                 continue  # konusu uygun sonuç var
-            g = gorev_sec(a.kuyruk, soru_kimligi(soru), alinan, TERCIH[no])
-            if not g:
-                print(no, "görev yok", flush=True)
-                continue
+            g = gorev_sec(a.kuyruk, soru_kimligi(soru), alinan, TERCIH[no]) or konu_gorevi(no, baslik)
             bas = time.time()
             s = ck.kesfet(arama_sorunu(g), g["konu"], g["urun"], t=t, il=g["kapsam"], n=5, metin_ust=2)
             sure = round(time.time() - bas, 1)

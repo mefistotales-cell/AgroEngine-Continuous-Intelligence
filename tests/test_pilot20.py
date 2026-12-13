@@ -92,6 +92,9 @@ def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
     # aynı arama imzası (konu, ürün, kapsam) başka pilotta kullanıldıysa farklı görevle de tekrarlanmaz
     a = k.gorev_sec(str(db), "s1")
     assert k.gorev_sec(str(db), "s3", {a["gorev_id"], k.imza(a)})["gorev_id"] == "d"
+    # pilot konusunda görev yoksa konu dışı göreve düşülmez; pilot başlığı aranır
+    assert k.gorev_sec(str(db), "s1", (), ("bilim",)) is None
+    assert k.konu_gorevi(17, "TAGEM araştırmaları")["eksik"] == "TAGEM araştırmaları"
 
 
 def test_acik_kesif_genel_eksik_metninde_konu_aranir():
