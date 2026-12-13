@@ -144,6 +144,16 @@
       "liste_deseni": {
         "type": "string",
         "minLength": 2
+      },
+      "kesif_adresleri": {
+        "description": "Sunucu kaynak keşfinin (app.kaynak_kesfi) ana sayfaya ek olarak denediği aday liste sayfaları; her biri robots ile denetlenir.",
+        "type": "array",
+        "maxItems": 8,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+        }
       }
     },
     "allOf": [

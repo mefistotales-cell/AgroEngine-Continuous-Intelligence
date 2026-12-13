@@ -59,6 +59,22 @@ def sirala(gr):
     return sorted(gr.items(), key=lambda kv: (not HABER.search(kv[0]), -len(kv[1])))
 
 
+KURAL_SINIRI = 40
+
+
+def robots_ozeti(rp, agent):
+    """Ajanımıza uygulanan robots kuralları ve site haritaları (yalnız kayıt). Ana sayfa yasak olsa da hangi yolların
+    serbest olduğu görülür (Tarım ve Orman Bakanlığı; 13 Ara 2026 buluttan robots okunamıyor). Kural uygulanmaz,
+    yalnız raporlanır: izin denetimi yine rp.can_fetch ile yapılır."""
+    out = {"tur": getattr(rp, "kind", None), "neden": str(getattr(rp, "reason", ""))[:160]}
+    ayr = getattr(rp, "parser", None)
+    if ayr is not None and hasattr(ayr, "_rules_for"):
+        out["kurallar"] = [("Allow: " if izin else "Disallow: ") + yol for izin, yol in ayr._rules_for(agent)][:KURAL_SINIRI]
+    if hasattr(rp, "site_maps"):
+        out["site_haritalari"] = [u for u in rp.site_maps()][:10]
+    return out
+
+
 def kesfet(source, fetch, robots_for, accept, agent):
     home = source["homepage"]
     host = urllib.parse.urlsplit(home).hostname
@@ -69,6 +85,7 @@ def kesfet(source, fetch, robots_for, accept, agent):
     except Exception as e:  # noqa: BLE001
         out["hata"] = f"robots: {type(e).__name__}: {str(e)[:120]}"
         return out
+    out["robots"] = robots_ozeti(rp, agent)
     toplam = {}
     for adres in [home, *source.get("kesif_adresleri", [])]:
         izin = rp.can_fetch(agent, adres)

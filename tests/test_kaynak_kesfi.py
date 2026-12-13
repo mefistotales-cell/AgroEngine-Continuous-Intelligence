@@ -87,3 +87,19 @@ def test_atlanan_dongude_onceki_kesif_pakete_girer(tmp_path):
     (eski / "pilot-output" / "kaynak-kesfi.json").write_text(json.dumps({"kaynaklar": [{"name": "TMO"}]}))
     beats = [{"ts": "20261213T060000Z", "run": str(eski)}, {"ts": "20261213T070000Z", "run": str(yeni)}]
     assert ss.son_kesif(state, beats)["ts"] == "20261213T060000Z"
+
+
+def test_ana_sayfa_yasakken_robots_kurallari_raporlanir():
+    from app import robots_gate as rg
+    kurallar = rg.Rules(rg.PARSED,
+                        rg.Rfc9309(["User-agent: *", "Disallow: /$", "Allow: /Haberler/", "Sitemap: https://www.ornek.gov.tr/sitemap.xml"]),
+                        "robots.txt okundu")
+    istek = []
+
+    def fetch2(url, hosts, accept=None, truncate=False):
+        istek.append(url)
+        return SAYFALAR[url].encode(), url
+    r = kk.kesfet({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, fetch2, lambda u: kurallar, "text/html", "Ajan")
+    assert r["sayfalar"][0]["robots"] is False and istek == []          # yasak ana sayfa yine açılmaz
+    assert r["robots"]["kurallar"] == ["Disallow: /$", "Allow: /Haberler/"]
+    assert r["robots"]["site_haritalari"] == ["https://www.ornek.gov.tr/sitemap.xml"]

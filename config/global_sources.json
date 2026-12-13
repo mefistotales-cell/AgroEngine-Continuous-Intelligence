@@ -863,7 +863,11 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: disallowed homepage"
+    "last_error": "robots: disallowed homepage",
+    "kesif_adresleri": [
+      "https://www.tarimorman.gov.tr/Haberler",
+      "https://www.tarimorman.gov.tr/Duyurular"
+    ]
   },
   {
     "name": "TMO",
@@ -912,7 +916,11 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "GitHub/buluttan bağlantı sıfırlanıyor (13 Ara 2026); sunucu keşfi bekleniyor",
-    "access_note": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; enstitü duyuru ve yayınları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek."
+    "access_note": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; enstitü duyuru ve yayınları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek.",
+    "kesif_adresleri": [
+      "https://arastirma.tarimorman.gov.tr/tagem/Haberler",
+      "https://arastirma.tarimorman.gov.tr/tagem/Duyurular"
+    ]
   },
   {
     "name": "DSİ",
