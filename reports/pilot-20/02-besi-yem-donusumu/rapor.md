@@ -644,3 +644,43 @@ En yeni 10 yayın:
 | 2024 | Optimal Beef Cow Culling Strategies in the U.S.: A Dynamic Linear Programing Framework | Journal of Agricultural and Applied Economics | cc-by | https://doi.org/10.1017/aae.2024.20 |
 | 2023 | Determination of Resistance to Tomato Yellow Leaf Curl Virus by Molecular Methods in Pink Beef Tomatoes | Ekin Journal of Crop Breeding and Genetics | belirtilmemiş | https://openalex.org/W4391424038 |
 | 2022 | The Effects of Breeder Age and Hatching Period on Fattening Performance and Carcass Characteristics in Geese | Emirates Journal of Food and Agriculture | cc-by-nc | https://doi.org/10.9755/ejfa.2021.v33.i12.2795 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-0a0af2c265902d80`, P1, puan 60): **il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)** — konu `hayvancilik`, ürün `—`, kapsam Konya.
+
+Arama: 25 kaynak × dil, 5 erişilemedi; 94 ham sonuç, 74 ilgili yayın, 34 yayında aday cümle, 12 yayında ölçülmüş etki; Türkiye adresli 5. Süre 169.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Tarla Bitkilerinde Kullanılan Akıllı Tarım Teknolojileri (2025; Türkiye Tarımsal Araştırmalar Dergisi; TR; dil en) — https://doi.org/10.19159/tutad.1730333
+   - *nitel_etki:* Mevcut bulgular, akıllı tarım teknolojilerinin verimliliği artırdığını, üretim maliyetlerini optimize ettiğini, çevresel etkileri ve iş gücüne olan bağımlılığı azalttığını göstermektedir.
+   - *nitel_etki:* Elde edilen sonuçlar, tarla bitkileri yetiştiriciliğinde dijital dönüşümün gerekliliğini ortaya koymakta ve bu teknolojilerin yaygınlaşmasının tarımsal rekabet gücünü artırma potansiyeline sahip olduğunu göstermektedir.
+2. Fotovoltaik - Termal (PV / T) Sistemin Sayısal (CFD) ve Deneysel Analizi (2018; Fırat Üniversitesi Mühendislik Bilimleri Dergisi; TR; dil tr) — https://dergipark.org.tr/en/pub/fumbd/article/400424
+   - *nitel_etki:* Sonuç olarak fotovoltaik panelin elektriksel ve termal veriminin aktif soğutma yapılarak nasıl iyileştirildiği ortaya konulmuştur.
+3. Impacto de la capacitación en la mejora de la productividad en una planta de lubricantes (2017; In Crescendo; ülke bilgisi yok; dil —) — https://doi.org/10.21895/incres.2017.v8n1.09
+   - *olculmus_etki:* Existe relación directa entre la aplicación de la capacitación y la mejora de la productividad, reflejada en el incremento de percepción de productividad, según la escala de Likert de 2.74 en pre-test a 3.43 en post-test, lo que representa un impacto favorable de 25% en la productividad.
+   - *olculmus_etki:* Las competencias obtenidas a través de la capacitación mejoran la eficiencia del capital humano en su puesto de trabajo, ello reflejado en el incremento de percepción de eficiencia, según la escala de Likert de 2.69 en pre-test a 3.32 en post-test (24% más).
+   - *olculmus_etki:* Las competencias obtenidas a través de la capacitación mejoran la eficacia del capital humano en los procesos, ello reflejado en el incremento de percepción de eficacia, según la escala de Likert de 2.79 en pre-test a 3.55 en post-test (27% más).
+4. Évolution des populations locales aux variétés améliorées de blé dur au Maroc en termes d’accroissement de productivité au détriment de la qualité du grain (2016; Revue Marocaine des Sciences Agronomiques et Vétérinaires; MA; dil en) — https://agrimaroc.org/index.php/Actes_IAVH2/article/view/484
+   - *olculmus_etki:* Au cours des dernières décennies du 20ème et du début du 21ème siècle, l’amélioration génétique a conduit à la création de nouveaux cultivars de blé dur hautement homogènes et plus productifs.
+   - *olculmus_etki:* Le gain génétique a été clairement associé à une réduction du cycle végétatif et de la hauteur de la plante, permettant une réduction du rendement en paille et par conséquent, une augmentation du rendement en grains estimé à 15,4 Kg/ha/an.
+   - *olculmus_etki:* Cependant, les résultats ont révélé une réduction des valeurs de presque tous les caractères de qualité; -0,12 % par an pour la teneur en protéines, -0,30 % par an pour la teneur en gluten, -0,31 % par an pour la teneur en pigments jaunes et -0,19 % par an pour le taux de vitrosité.
+5. Evaluation of the Residues of Rice (Oryza sativa L.), Black-Eyed Pea (Vigna unguiculata L.), Dill (Anethum graveolens L.), and Aubergine (Solanum melongena L.) on Characteristics of Soil, in Cultivation without Chemical Inputs Corn (Zea mays L.) (2025; بوم شناسی کشاورزی; IR; dil fa) — https://doi.org/10.22067/agry.2023.84230.1165
+   - *olculmus_etki:* Soil stability increased in both farms in the second year, with the difference that the soil stability increased by 64% in WET Planting and 50% in dry Planting.
+   - *olculmus_etki:* In the first and second years, respectively, there was a 35 and 29% increase in soil moisture compared to the control.
+   - *olculmus_etki:* The rice residues increased the soil organic matter by 51 and 47% in wet Planting and dry Planting.
+6. Hermetic effect of Moringa oleifera leaf extract mitigates salinity stress in maize by modulating photosynthetic efficiency, and antioxidant activities (2024; Notulae Botanicae Horti Agrobotanici Cluj-Napoca; RO; dil en) — https://doi.org/10.15835/nbha52313862
+   - *olculmus_etki:* Additionally, salinity reduced the synthesis of photosynthetic pigments (20-50%), photosynthesis, transpiration, internal carbon, and stomatal conductance.
+   - *olculmus_etki:* Further, MLE also improved the antioxidant activities (catalase: CAT and peroxidase: POD) by 22-56% which reduced the hydrogen peroxide production.
+   - *olculmus_etki:* The application of moringa leaf extract (3%) resulted in a more notable hermetic effect in elevating salinity stress thereby enhancing germination, growth, photosynthesis and antioxidant activities.
+7. Optimización de la eficiencia operativa mediante herramientas de Lean Manufacturing en una empresa manufacturera (2025; —; ülke bilgisi yok; dil —) — https://doi.org/10.1590/scielopreprints.13691
+   - *olculmus_etki:* Inicialmente, la eficiencia era del 67.46%; luego de aplicar las mejoras enfocadas en la organización, la prevención de errores y la sincronización de la producción, se eliminaron el 84.6% de materiales innecesarios y los desperdicios se redujeron en un 62.7%.
+   - *olculmus_etki:* Como resultado, la eficiencia aumentó a 79.37%, reflejando una mejora del 17.65%, mientras que la rentabilidad se incrementó en 13.42%, pasando de 39.5% a 44.8%.
+   - *nitel_etki:* En síntesis, la aplicación de las herramientas Lean fortaleció la organización, la productividad y el aprovechamiento de los recursos, demostrando su efectividad para fomentar la mejora continua y la eficiencia operativa en pequeñas empresas panificadoras.
+8. Impacto de la implementación de las 5s en la mejora de la productividad y competitividad de las microempresas del cantón Alausí provincia de Chimborazo (2024; Revista Científica Multidisciplinar G-nerando; ülke bilgisi yok; dil —) — https://doi.org/10.60100/rcmg.v5i2.295
+   - *olculmus_etki:* La metodología 5S ha sido bien recibida en términos de seguridad y organización, con una media alta en la percepción de mejora en seguridad (3.62).
+   - *olculmus_etki:* Sin embargo, la percepción sobre el aumento de productividad es más baja (3.27), sugiriendo que los beneficios en productividad no son plenamente evidentes.
+   - *oneri:* Se recomienda proporcionar apoyo integral a las microempresas, incluyendo capacitación específica y asesoramiento técnico, para maximizar los beneficios de la implementación de 5S y asegurar su efectividad a largo plazo.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=verim%20art%C4%B1rma), [DergiPark](https://dergipark.org.tr/tr/search?q=verim%20art%C4%B1rma), [HAL](https://hal.science/search/index/?q=verim%20art%C4%B1rma), [AGRIS](https://agris.fao.org/search/en?query=verim%20art%C4%B1rma)

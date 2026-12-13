@@ -766,3 +766,29 @@ Ortak eksik konuları:
 | kooperatif ortak kullanım örnekleri | 1 |
 | patent veri tabanı erişimi (API ve lisans doğrulaması bekliyor) | 1 |
 | TÜRKPATENT tarım sınıfı sayıları | 1 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-35f8c75a15ff0f7f`, P2, puan 30): **bu konu için uzman motor ya da veri yok** — konu `yerli sanayi kapasitesi envanteri`, ürün `—`, kapsam Türkiye.
+
+Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 9 ilgili yayın, 6 yayında aday cümle, 2 yayında ölçülmüş etki; Türkiye adresli 2. Süre 12.9 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Türkiye’de Kâğıt Sanayi (2024; Coğrafi Bilimler Dergisi; TR; dil tr) — https://doi.org/10.33688/aucbd.1503847
+   - *oneri:* Bu bağlamda coğrafi bakış açısıyla değerlendirilen bazı öneriler sunulmuştur.
+2. TARSUS’TA DOKUMA SANAYİNİN TARİHİ GELİŞİMİ VE ÇUKUROVA SANAYİ İŞLETMELERİ (2021; Türkiye Bilimler Akademisi Kültür Envanteri Dergisi; TR; dil tr) — https://doi.org/10.22520/tubaked.2021.23.009
+   - *oneri:* Today, most of the buildings belonging to the weaving industry in Tarsus and should be evaluated within the concept of industrial heritage, are not taken under protection and some of them have been demolished and new structures have been built instead.
+3. Bir Organize Sanayi Bölgesinde Sera Gazı Envanteri Hazırlanması ve Emisyon Azaltım Projelerinin Belirlenmesi (2024; Doğal Afetler ve Çevre Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.21324/dacd.1410541
+   - *olculmus_etki:* Bu çalışmada Kütahya 30 Ağustos Organize Sanayi Bölgesinin sınırları içinde tüketilen doğalgaz, elektrik ve motorin nedeniyle oluşan sera gazı emisyonu hesaplanmış ve azaltım faaliyetlerine yönelik çalışmalar yapılmıştır.
+   - *olculmus_etki:* Doğalgaz kaynaklı doğrudan emisyon 2019 yılında 105394,84 tCO2e olarak hesaplanmışken 2020’de bu emisyon azalmış, 2021’de tekrar 2019’u yakalamıştır.
+   - *olculmus_etki:* İthal elektrik kaynaklı dolaylı emisyon ise 2019 yılında 64269,12 tCO2e olurken, 2020 ve 2021’de elektrik kaynaklı emisyon miktarı artmıştır.
+4. İŞLETME YÖNETİMİNDE SANAYİ 4.0 KAVRAMI İLE FARKINDALIK OLUŞTURARAK ETKİN BİR ŞEKİLDE DEĞİŞİMİ SAĞLAMAK (2017; the Journal of Academic Social Sciences; ülke bilgisi yok; dil tr) — https://doi.org/10.16992/asos.12648
+   - *olculmus_etki:* İşletme yönetiminde geleceğin vizyonu olan Sanayi 4.0; ürün geliştirimi, üretim süreci, üretim sonrası hizmet süreçlerinin iyileştirilmesi ve birbirleriyle iletişimi, makineler ile ürünler arasında bilgi alışverişi, otonom kontrol ve optimizasyon, modüler yapılı fabrikalardaki fiziksel işlemleri içe
+5. İşletmelerde Özümseme Kapasitesi - İşletme Performansı İlişkisi (2022; —; ülke bilgisi yok; dil —) — https://doi.org/10.37609/akya.1417
+   - *oneri:* Araştırma sonuçlarına dayanarak, işletmelerin özümseme kapasitelerini artırmak için öneriler sunulmaktadır.
+   - *oneri:* Based on the research findings, recommendations are provided for increasing businesses' absorptive capacities.
+6. TEKNOLOJİK ÇÖZÜMLERİN YERLİ VE MİLLİ SÖYLEMİ ÜZERİNDEN DEĞERLENDİRİLMESİ (2024; ESAM Ekonomik ve Sosyal Araştırmalar Dergisi; CH; dil tr) — https://doi.org/10.53662/esamdergisi.1296384
+   - *oneri:* Bu çalışmada, “yerli ve millî” yaklaşımın riskleri ve avantajları detaylı olarak analiz edilmiş, bu analizler ışığında Türkiye'de uygulanabilecek etkili stratejiler ve politika önerileri sunulmuştur.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=yerli%20sanayi%20kapasitesi%20envanteri), [DergiPark](https://dergipark.org.tr/tr/search?q=yerli%20sanayi%20kapasitesi%20envanteri), [HAL](https://hal.science/search/index/?q=yerli%20sanayi%20kapasitesi%20envanteri), [AGRIS](https://agris.fao.org/search/en?query=yerli%20sanayi%20kapasitesi%20envanteri)

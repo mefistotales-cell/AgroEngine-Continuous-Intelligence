@@ -1170,3 +1170,41 @@ En yeni 10 yayın:
 | 2026 | Unveiling the antimicrobial potential of essential oils from medicinal and aromatic plants against foodborne pathogens | Pamukkale University Journal of Engineering Scienc | cc-by-nc | https://doi.org/10.65206/pajes.84738 |
 | 2026 | Analyzing Mediterranean fruit fly Ceratitis capitata (Wiedemann) (Diptera: Tephrididae) dispersal from South to Northward in Türkiye | Phytoparasitica | cc-by | https://doi.org/10.1007/s12600-025-01350-y |
 | 2026 | Morpho-pomological, chemical, and nutritional characterizations of fig (Ficus carica L.) genotypes under semi-arid conditions in Western Ind | Cogent Food & Agriculture | cc-by | https://doi.org/10.1080/23311932.2025.2610022 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `pilot20-17-konu`, —, puan None): **TAGEM araştırmaları** — konu `bilim`, ürün `—`, kapsam Türkiye.
+
+Arama: 25 kaynak × dil, 3 erişilemedi; 88 ham sonuç, 51 ilgili yayın, 31 yayında aday cümle, 11 yayında ölçülmüş etki; Türkiye adresli 1. Süre 180.7 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. İlk Atama Branşı Sınıf Öğretmenliği Olan Alan Dışı Eğitim Fakültesi Mezunlarının Öğretmenliğe Yönelik Motivasyonları, Karşılaştıkları Sorunlar ve Mesleki Deneyimleri (2025; Upues Journal; TR; dil tr) — https://doi.org/10.64087/upues.2025.14
+   - *oneri:* Önerilen stratejiler arasında, öğretmen adaylarına yönelik özel olarak tasarlanmış yoğun pedagojik formasyon programlarının uygulanması, yeni atanmış öğretmenler için mentorluk sistemlerinin kurulması ve öğretmenlerin mesleki gelişimlerini sürekli destekleyecek eğitimlerin düzenlenmesi bulunmaktadır
+2. Conservation agriculture for closing maize yield gap and enhancing climate resilience in semi-arid Eastern Rwanda (2025; Farming System; NL; dil en) — https://doi.org/10.1016/j.farsys.2025.100151
+   - *olculmus_etki:* However, national maize yields (1.52 ​t ​ha−1) remain significantly lower than the global (5.88 ​t ​ha−1) and African (2.27 ​t ​ha−1) averages, posing a challenge to food security and economic growth.
+   - *olculmus_etki:* This study evaluates the agronomic and economic performance of CA compared to conventional tillage (CT) using survey data from 222 farms in the Kirehe district.
+   - *olculmus_etki:* Results show that CA farmers incurred higher total production costs (p ​< ​0.001), particularly for fertilizers, seeds, weeding, and irrigation, while CT farmers had significantly higher land preparation costs (p ​< ​0.001).
+3. Closing yield gaps in oil palm production systems in Ghana through Best Management Practices (2020; European Journal of Agronomy; GB, GH, NL, US; dil en) — https://doi.org/10.1016/j.eja.2020.126011
+   - *olculmus_etki:* We evaluated short-term (≤1 year) yield increases with 'yield taking' (improved crop recovery), and long-term increases (>1 year) with 'yield making' (better agronomy) practices and identified the factors that contributed most to yield improvements.
+   - *olculmus_etki:* Average fruit bunch yield increases with BMP were 2.1 t ha−1 (+19%) and 4.7 t ha−1 (+89%) with yield taking and 4.7 t ha−1 (+36%) and 7.6 t ha−1 (+76%) with yield making at plantations and smallholder farms respectively.
+   - *olculmus_etki:* Increasing yields to 21.0 t ha−1 on land already planted to oil palm, can increase national fruit bunch production from 2.5 Mt to 6.9 Mt, sparing 600,000 ha of land.
+4. Incremento del potencial de rendimiento (2012; Revista de la Facultad de Agronomía; CO; dil es) — https://saber.ucv.ve/ojs/index.php/rev_agro/article/view/15061
+   - *olculmus_etki:* La inversión de recursos en el mejoramiento del rendimiento potencial debe ser analizada en relación con la inversión en el mejoramiento del manejo agronómico del cultivo, pues la mayoría de los productores alcanzan menos del 60% del potencial genético de la variedad y del clima en un determinado si
+   - *olculmus_etki:* Según los mismos autores, esto significa que existe una brecha en el rendimiento de aproximadamente 35 a 40% que podría cerrarse con mejores prácticas de manejo agronómico.
+   - *olculmus_etki:* Entretanto, suponiendo que con el mejoramiento se pueden alcanzar unas 12 toneladas de rendimiento potencial, esto significaría un 20% de oportunidad para aumentar la producción.
+5. Beyond soil quality mapping: integrating fertility indices and TOPSIS for sustainable land management in arid areas (2026; Frontiers in Sustainable Food Systems; CH; dil en) — https://doi.org/10.3389/fsufs.2026.1930186
+   - *olculmus_etki:* The recently cultivated soils exhibit a somewhat coarser texture compared to the older cultivated soils, with a correspondingly lower fine-fraction content: mean sand, silt and clay percentages of 67.7, 12.5 and 19.7%.
+   - *olculmus_etki:* Old cultivated soils, by contrast, benefit from higher organic carbon (up to 1.46%), lower salinity (below 4 dS/m), and a more balanced ESP, which together produce their higher aggregate stability and SQI values.
+   - *olculmus_etki:* Upstream dam construction and increasingly erratic precipitation are projected to reduce Nile discharge and to raise irrigation demand for major crops such as wheat by roughly 15%, even as groundwater in hyper-arid regions continues to be depleted; Upper Egypt is especially exposed to intensifying d
+6. Exploiting Co-Benefits of Increased Rice Production and Reduced Greenhouse Gas Emission through Optimized Crop and Soil Management. (2015; PLoS ONE; US; dil en) — https://doi.org/10.1371/journal.pone.0140023
+   - *olculmus_etki:* Extrapolating from our farm data, this strategy could increase rice production in China by 18%, which would meet the demand for direct human consumption of rice by 2030.
+   - *olculmus_etki:* It would also reduce fertilizer nitrogen consumption by 22% and decrease CO2-equivalent emissions during the rice growing period by 7% compared with current farming practice continues.
+   - *nitel_etki:* Advances in nitrogen, water and crop management (Best Management Practices-BMPs) helped closing existing yield gaps and resulted in a substantial reduction in CO2-equivalent emission of rice farming despite a tradeoff of increase N2O emission.
+7. Farklı Sulama Uygulamaları ile Farklı Ekim Yöntemlerinin Çeltikte Verim, Büyüme Parametrelerine Etkisi (2024; Turkish Journal of Agriculture - Food Science and Technology; ülke bilgisi yok; dil —) — https://doi.org/10.24925/turjaf.v12is3.2734-2741.7180
+   - *olculmus_etki:* Tane verimi açısından su uygulamasında geleneksel sulama ile alternatif ıslatma kurutma sulama yöntemi arasında %25 oranında tane verimin azaldığı tespit edilmiştir.
+   - *nitel_etki:* Küresel ölçekte su kaynakları hızla azalmaktadır ve çeltik üretiminde ihtiyaç duyulan toplam sulama suyu miktarı; kullanılan çeltik çeşidi, toprağın özellikleri ve ekim yöntemleri gibi çeşitli faktörlere göre farklılık göstermektedir.
+8. Nivelación de Brechas de Rendimiento Académico a través de Tecnología en Tiempo de Pandemia (2022; Políticas públicas; ülke bilgisi yok; dil es) — https://doi.org/10.35588/pp.v15i1.5578
+   - *olculmus_etki:* Además, en la nivelación de la asignatura de lenguaje, el quintil con más bajos resultado en el diagnóstico, logró disminuir la brecha con respecto al quintil con más alto, en un 10.39%.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1), [DergiPark](https://dergipark.org.tr/tr/search?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1), [HAL](https://hal.science/search/index/?q=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1), [AGRIS](https://agris.fao.org/search/en?query=verim%20a%C3%A7%C4%B1%C4%9F%C4%B1%20kapatma%20uygulamalar%C4%B1)

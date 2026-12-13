@@ -613,3 +613,21 @@ En yeni 10 yayın:
 | 2026 | Genetic diversity and phylogenetic position of Manavli goat based on mitochondrial DNA (D-loop) region | Acta Veterinaria Brno | cc-by | https://doi.org/10.2754/avb202695010031 |
 | 2026 | Machine learning–driven discovery of host genetic factors for paratuberculosis in goats within the one health framework | BMC Veterinary Research | cc-by-nc-nd | https://doi.org/10.1186/s12917-026-05430-x |
 | 2026 | Growth performance, survival rates, and reproductive traits of Awassi sheep raised under normal farm conditions in Türkiye | South African Journal of Animal Science | cc-by | https://doi.org/10.17159/sajas.v56i04.03 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `pilot20-04-konu`, —, puan None): **Küçükbaş mera ekonomisi** — konu `Küçükbaş mera ekonomisi`, ürün `—`, kapsam Türkiye.
+
+Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 9 ilgili yayın, 3 yayında aday cümle, 1 yayında ölçülmüş etki; Türkiye adresli 4. Süre 30.9 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Yayla ve Mera Yasaklarının Küçükbaş Hayvancılık Faaliyetleri Üzerindeki Etkisi: Van Örneği (2020; Doğu Coğrafya Dergisi; TR; dil tr) — https://doi.org/10.17295/ataunidcd.693283
+   - *olculmus_etki:* Socıo-Economıc And Anımal Health Impact Of Transhumance, Ecole Inter-Etats des Sciences et Médecine Vétérinaires BP 5 077 Dakar, Senegal.
+2. GÖÇER HAYVANCILIKTA KÜÇÜKBAŞ HAYVANLARDA KARŞILAŞILAN BAZI PROBLEMLER (2019; Journal of Agriculture; TR; dil tr) — https://dergipark.org.tr/tr/pub/ja/issue/45840/567521
+   - *oneri:* Bu çalışma, Iğdır ilinde göçer hayvancılıkla geçimini sağlayan yetiştiricilerin hayvancılıkla ilgili karşılaştıkları problemleri ve çözüm önerilerini değerlendirmek ve alternatif bilgi sunmak üzere yürütülmüştür.
+   - *oneri:* problemleri ve çözüm önerilerini değerlendirmek ve alternatif bilgi sunmak
+3. Hakkâri İli Küçükbaş Hayvancılık İşletmelerinin Yapısal Özellikleri (2023; Hayvansal Üretim; TR; dil tr) — https://doi.org/10.29185/hayuretim.1277515
+   - *nitel_etki:* Sonuç: Küçükbaş hayvan yetiştiriciliğinin sürdürülebilirliği bakımından; sektördeki genç nüfus istihdamının daha cazip hale getirilmesi, yetiştiricilerin eğitim seviyesinin yükseltilmesi ve hayvancılık işletmelerine yapılan devlet desteklerinin artırılması önemlidir.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi), [DergiPark](https://dergipark.org.tr/tr/search?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi), [HAL](https://hal.science/search/index/?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi), [AGRIS](https://agris.fao.org/search/en?query=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi)

@@ -597,3 +597,22 @@ En yeni 10 yayın:
 | 2026 | Artificial Intelligence for Sustainable Agriculture: Early Disease Detection in Vineyards | — | cc-by-nc | https://doi.org/10.2991/978-94-6239-666-1_12 |
 | 2026 | Acute, synergistic and antagonistic effects of some aromatic compounds and essential oils on Planococcus citri by machine learning and featu | Journal of Pest Science | cc-by | https://doi.org/10.1007/s10340-026-02049-7 |
 | 2026 | Artificial intelligence in soil salinity monitoring and management: Current practices and future directions | Agronomy Journal | belirtilmemiş | https://doi.org/10.1002/agj2.70441 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-2fa69b32a04d3052`, P2, puan 30): **bu konu için uzman motor ya da veri yok** — konu `Türkiye saha görüntü veri seti`, ürün `—`, kapsam Türkiye.
+
+Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 10 ilgili yayın, 3 yayında aday cümle, 1 yayında ölçülmüş etki; Türkiye adresli 4. Süre 34.8 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Korunga (Onobrychis viciifolia) Gelişim Evrelerinin Makine Öğrenmesiyle Sınıflandırılması için Referans Tabanlı Sentetik Veri Seti (2026; Journal of Agriculture; TR; dil tr) — https://doi.org/10.46876/ja.2072266
+   - *olculmus_etki:* Standartlaştırılmış veride K-means kümeleme üç evreyi hatasız ayırmış (düzeltilmiş Rand indeksi = 1.000; k = 3 için ortalama silhouette genişliği = 0.772); Destek Vektör Makineleri (SVM), Rassal Ormanlar (RF) ve Aşırı Gradyan Artırma (XGBoost) algoritmaları test setinde 1.000 doğruluk sağlamıştır.
+   - *olculmus_etki:* Duyarlılık analizinde, evre içi varyans n = 182 varsayımıyla artırıldığında doğruluk 0.817–0.850 düzeyine gerilemiş ve fiziksel olarak olanaksız gözlemler ortaya çıkmıştır.
+2. Reçeteden Kotaya: Türkiye İlaç ve OTC Sektörünün Görünmeyen Saha Ekonomisi (2026; Zenodo (CERN European Organization for Nuclear Research); TR; dil tr) — https://doi.org/10.5281/zenodo.22739233
+   - *oneri:* Bu çalışma, Türkiye’de ilaç ve OTC ürünlerinin üreticiden hastaya uzanan tanıtım, tavsiye, reçeteleme, satış ve dağıtım zincirinde ortaya çıkan ticari, etik, hukuki ve örgütsel gerilimleri eleştirel bir uygulayıcı perspektifiyle incelemektedir.
+   - *oneri:* Tıbbi tanıtım temsilcilerinin çalışma koşulları ve performans baskısı; kota ve ziyaret hedefleri; CRM, GPS ve dijital çalışan gözetimi; hekim reçeteleme kararlarının çevresindeki tanıtım dinamikleri; eczanelerde OTC ve takviye edici gıda tavsiyeleri; iskonto, mal fazlası ve stok yükleme uygulamaları
+3. İnsansız Hava Aracı ve Görüntü İşleme Destekli Yasaklı Bitki Tespiti (2026; Savunma Bilimleri Dergisi; TR; dil tr) — https://doi.org/10.17134/khosbd.1886801
+   - *oneri:* Önerilen çalışma ile tarım arazilerinde ekilmesi yasak olan bitkilerin tespiti yapılarak erken müdahale edilmesinin avantajı sağlanacaktır.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [DergiPark](https://dergipark.org.tr/tr/search?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [HAL](https://hal.science/search/index/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [AGRIS](https://agris.fao.org/search/en?query=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti)

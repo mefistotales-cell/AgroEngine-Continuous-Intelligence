@@ -323,3 +323,25 @@ En yeni 10 yayın:
 | Yıl | Başlık | Dergi | Lisans | Bağlantı |
 |---|---|---|---|---|
 | 2022 | Elhik’s Metamathematics and the robot Philia: Internet Communication Protocol Modelling of Observeds according to Observers | European Journal of Artificial Intelligence and Ma | cc-by-nc | https://doi.org/10.24018/ejai.2022.1.2.3 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-734b3d0856b261d1`, P2, puan 40): **bu konu için uzman motor ya da veri yok** — konu `robotların Türkiye fiyatı ve servis ağı`, ürün `—`, kapsam Türkiye.
+
+Arama: 4 kaynak × dil, 1 erişilemedi; 10 ham sonuç, 8 ilgili yayın, 4 yayında aday cümle, 2 yayında ölçülmüş etki; Türkiye adresli 6. Süre 40.7 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Petrol Fiyatı ve Döviz Kurunun Gıda Fiyatları Üzerine Asimetrik Etkisi: Türkiye Örneği (2021; Business and Economics Research Journal; TR; dil tr) — https://doi.org/10.20409/berj.2021.340
+   - *olculmus_etki:* If oil prices increase by 1 U.S.
+   - *olculmus_etki:* Dollar, the food price index increases by 0.30 units, and when the U.S.
+   - *olculmus_etki:* Dollar rate increases by 1 TL (Turkish Lira), the food price index increases by 16.6 units.
+2. Akıllı Turizm (Turizm 4.0) Teknolojileri Üzerine İktisadi Bir Yaklaşım: Türkiye Örneği (2023; Journal of Tourism Intelligence and Smartness; TR; dil tr) — https://doi.org/10.58636/jtis.1244836
+   - *olculmus_etki:* Dolayısıyla Endüstri 4.0 ile yaşanan süreçte teknoloji ve inovasyona ilişkin gelişmeler, dijital dönüşüm noktasında turizm işletmelerinin rekabetlerini artırmaktadır.
+3. Aracı Kurum Tavsiyelerinin Hisse Senedi Fiyatı Üzerindeki Etkisi: Türkiye Örneği (2017; Muhasebe ve Finansman Dergisi; TR; dil tr) — https://doi.org/10.25095/mufad.396861
+   - *oneri:* The purpose of this study is to examine the impact of analysts` recommendations on the stock prices of the listed companies in Borsa Istanbul.
+   - *oneri:* Using the event study analysis, it is revealed that there is a significant relationship between analysts’ recommendations and stock prices in the short term and it is possible to earn abnormal returns in the post- event period.
+4. Hasta Akışı ve Bekleme Süreleri: Acil Servis ve Poliklinikte Yalın Çözümler (2026; Yalın Sağlıkta Türkiye: Örnekler ve Gelecek Vizyonu; ülke bilgisi yok; dil —) — https://doi.org/10.55094/holistence.599.c38
+   - *nitel_etki:* Sonuç olarak, yalın ve nicel araçların entegrasyonu, beklemeyi azaltan, öğrenmeye dayalı, sürdürülebilir bir akış yönetim sisteminin kurulmasını sağlar.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1), [DergiPark](https://dergipark.org.tr/tr/search?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1), [HAL](https://hal.science/search/index/?q=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1), [AGRIS](https://agris.fao.org/search/en?query=robotlar%C4%B1n%20T%C3%BCrkiye%20fiyat%C4%B1%20ve%20servis%20a%C4%9F%C4%B1)

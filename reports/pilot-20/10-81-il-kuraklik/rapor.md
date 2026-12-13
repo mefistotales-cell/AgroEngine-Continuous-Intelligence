@@ -2073,3 +2073,42 @@ En yeni 10 yayın:
 | 2026 | Comparison of Machine Learning and Empirical Methods for Data-Efficient Estimation of Reference Evapotranspiration in a Semiarid Region | Journal of Irrigation and Drainage Engineering | belirtilmemiş | https://doi.org/10.1061/jidedh.ireng-10693 |
 | 2026 | Identification of micro RNAs related to drought stress in wild beet (Beta corolliflora) roots | Euphytica | cc-by | https://doi.org/10.1007/s10681-026-03741-6 |
 | 2026 | Marmara Bölgesi’nde Klimatolojik Yağış Açığı İndisinin Zamansal Değişimi | Adnan Menderes Üniversitesi Ziraat Fakültesi Dergi | belirtilmemiş | https://doi.org/10.25308/aduziraat.1778126 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-8157616c48e029a6`, P2, puan 50): **TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok** — konu `su`, ürün `wheat`, kapsam Bursa.
+
+Arama: 25 kaynak × dil, 1 erişilemedi; 68 ham sonuç, 19 ilgili yayın, 13 yayında aday cümle, 11 yayında ölçülmüş etki; Türkiye adresli 0. Süre 104.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Effects of On-Farm Pond Storage on Irrigation Timing, Kernel Number and Water Use of Drip-Irrigated Spring Wheat Under Canal Rotation. (2026; Plants (Basel, Switzerland); ülke bilgisi yok; dil en) — https://doi.org/10.3390/plants15223547
+   - *olculmus_etki:* Relative to CD, PD increased kernels per spike by 9-15%, grain yield by 12-14% (0.15-0.19 g more grain per spike) and evapotranspiration (ET) by 28 mm, without changing spike number or kernel weight.
+   - *olculmus_etki:* Drip irrigation on canal dates did not affect yield and reduced irrigation by 106 mm, mainly through less estimated drainage.
+   - *olculmus_etki:* PDR diverted 79 mm (19%) less water than CB, but its ET was not lower (+9 mm; 95% CI: -3 to 20 mm).
+2. AI optimized fertilization and irrigation improve wheat yield and quality in semi-arid calcareous soils. (2026; iScience; ülke bilgisi yok; dil en) — https://doi.org/10.1016/j.isci.2026.118194
+   - *olculmus_etki:* The AI system reduced water use by 12.5% and nitrogen fertilizer by 28% while increasing grain yield by 8.5%.
+   - *olculmus_etki:* Water productivity improved by 24%, nitrogen use efficiency rose from 43% to 72%, grain protein increased by 13%, zinc by 43%, and iron by 33%.
+   - *olculmus_etki:* Soil organic carbon increased from 0.42% to 0.48%, microbial biomass carbon increased by 68%, and net greenhouse gas emissions fell by 43%.
+3. Irrigation Schedules for Wheat Crop and Water Saving (2023; —; ülke bilgisi yok; dil —) — https://doi.org/10.5194/egusphere-egu23-15530
+   - *olculmus_etki:* There was a decrease of 6.9% and 2.3% in grain yield of 50% SMD irrigation treatment when compared to the fully irrigated treatment.
+   - *olculmus_etki:* 50% SMD treatment has the highest water productivity of all the irrigation treatments with values of 17.34 kg/ha-mm and 14.1 kg/ha-mm for two crop seasons while values of water productivity for the fully irrigated treatment are 13.29 kg/ha-mm and 11.14 kg/ha-mm.&amp;#160; 50% SMD treatment resulted 
+   - *oneri:* A substantial decline in grain yield of 60% SMD irrigation treatment points out that irrigation should be applied in the wheat crop at a maximum soil moisture deficit of 50%.
+4. Advancing irrigation strategies for wheat production in Morocco: Combining AquaCrop model and optimization techniques (2026; Agricultural Water Management; NL; dil en) — https://doi.org/10.1016/j.agwat.2026.110418
+   - *olculmus_etki:* In Field 1, optimized SMT reduced irrigation by 26–31% relative to farmers’ practices and 23–31% relative to the pre-optimized SMT baseline, while sustaining yields of 6.43 t/ha in S1 and 6.24 t/ha in S2 and increasing WPIrrigation to 2.08–2.33 kg/m³ .
+   - *olculmus_etki:* In Field 2, optimized SMT reduced irrigation by 42–45% compared to farmers (23–31% relative to pre-optimization), while maintaining yields of 6.43 t/ha in S1 and 6.24 t/ha in S2, with similarly high water productivity.
+5. Evaluating the Effectiveness of Water-Saving Irrigation on Wheat (<i>Triticum aestivum</i> L.) Production in China: A Meta-Analytical Approach (2025; Plants; CH; dil en) — https://doi.org/10.3390/plants14182837
+   - *olculmus_etki:* The results showed that optimized irrigation, particularly drip and micro-sprinkler systems, significantly reduced irrigation water and nitrogen inputs by 35.1% and 7.2%, respectively, without yield penalties.
+   - *olculmus_etki:* Drip and micro-sprinkler irrigation, which together accounted for over 97% of observations, improved WUE by 18.7% and 10.1%, respectively, and increased PFPN by 6.8% and 5.5%, highlighting their dominant role in current WSI practices.
+6. Developing a tactical irrigation and nitrogen fertilizer management strategy for winter wheat through drip irrigation (2023; Frontiers in Plant Science; CH; dil en) — https://doi.org/10.3389/fpls.2023.1231294
+   - *olculmus_etki:* To counteract the negative impacts, a deeper understanding of the different resource management strategies is an essential prerequisite to assess the resource saving potential of crops.MethodsWe explored plausible adaptation strategies including drip irrigation lateral spacings of 40 and 80 cm (here
+   - *olculmus_etki:* While NS0:100 increased the plant height, leaf area index (LAI), and aboveground biomass as compared to the other application strategies, but high nitrogen was observed in deeper soil layers.
+7. Study on the Irrigation Schedule for High-yield and Water-saving Production of Spring Wheat in Hetao Irrigation District of Inner Mongolia (2013; Mailei zuowu xuebao; CN; dil zh) — https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=MLZW201301020
+   - *olculmus_etki:* When the irrigation water amount of 750~1 050 m3·hm-2 was applied at each time,the economic yield and WUE were increased up to 6 750 kg·hm-2 and 1.75 kg·m-3,respectively.
+   - *nitel_etki:* The results demonstrated that the water consumption during the whole growth season significantly increased with the increasing irrigation rates,while water use efficiency(WUE) and groundwater recharge decreased with the increasing irrigation rates on spring wheat.
+   - *nitel_etki:* The irrigation rates for the highest yield were higher than the irrigation rates when the highest WUE was observed.
+8. Farklı sulama miktarlarında yetiştirilen buğday bitkisinin su kullanma randımanı ile verimlilik parametreleri arasındaki ilişkiler (2020; Toprak Bilimi ve Bitki Besleme Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.33409/tbbbd.757010
+   - *olculmus_etki:* Bitkiye uygulanan toplam sulama suyu miktarı 378 mm’den (%100 BYS) 286 mm (%50 BYS) ve 249 mm’ye (%25) düştükçe bitki boyu %14,5 ve %23.0, toplam biyokütle %37,3 ve %56,1, dane verimi %31,5 ve %53,3 oranlarında azalmıştır.
+   - *nitel_etki:* Sonuç olarak toprak nem düzeyinin bitki gelişimi için önemli bir faktör olduğu ve aynı zamanda toprak nem miktarının azalmasıyla fotosentez oranın düşmesine bağlı olarak SKR, bitki gelişimi ve verim değerlerinin azaldığı belirlenmiştir.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%C4%9Fday%20sulama%20su%20tasarrufu%20programlama), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20sulama%20su%20tasarrufu%20programlama), [HAL](https://hal.science/search/index/?q=bu%C4%9Fday%20sulama%20su%20tasarrufu%20programlama), [AGRIS](https://agris.fao.org/search/en?query=bu%C4%9Fday%20sulama%20su%20tasarrufu%20programlama)

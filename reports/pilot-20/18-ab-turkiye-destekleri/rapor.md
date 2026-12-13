@@ -424,3 +424,36 @@ En yeni 10 yayın:
 | 2025 | Dijital Dönüşüm ve Yapay Zekanın Tarım Politikası ve Uygulamalarındaki Yeri | Sayıştay Dergisi | cc-by-nc-nd | https://doi.org/10.52836/sayistay.1792920 |
 | 2024 | KAMU KAYNAĞI BAĞLAMINDA DESTEKLEME ÖDEMELERİNİN HACZİNE İLİŞKİN HUKUKİ ANALİZ | Kırıkkale Hukuk Mecmuası | cc-by-nc | https://doi.org/10.59909/khm.1326046 |
 | 2024 | Impact of Young Farmers Supports on the Young Farmers’ Willingness to Continue Farm Activities: A Case of TR52 Region in Türkiye | New Medit | cc-by | https://doi.org/10.30682/nm2401g |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-1566a381ded23b30`, P0, puan 75): **İşçilik: miktarın dönemi belgede yok** — konu `ekonomi`, ürün `cotton`, kapsam Adana.
+
+Arama: 25 kaynak × dil, 3 erişilemedi; 82 ham sonuç, 27 ilgili yayın, 16 yayında aday cümle, 6 yayında ölçülmüş etki; Türkiye adresli 0. Süre 140.6 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Reducing Phosphorus Fertilizer Consumption and Increasing Sesame (Sesamum indicum) Yield by Using an Appropriate Variety in Calcareous Soils of Southern Fars (2026; مجله آب و خاک; IR; dil fa) — https://doi.org/10.22067/jsw.2026.97072.1514
+   - *olculmus_etki:* Based on the two-year average results, the grain and oil yield of the Darab 14 cultivar were 20.4% and 30.6% higher than those of the Darab 1 cultivar, respectively.
+   - *olculmus_etki:* The number of capsules per plant, the number of seeds per capsule, grain yield, and oil yield increased significantly up to the application level of 10 kg of phosphorus per hectare (by 23.5%, 20.4%, 42.7%, and 52.9%, respectively), although they showed no significant difference compared with the 5 k
+   - *olculmus_etki:* Over the two-year average, the uptake of phosphorus, nitrogen, iron, manganese, and zinc was higher in Darab 14 than in Darab 1.
+2. Reutilización de Residuos de Algodón en la Elaboración de Productos Pet-Friendly, en Términos de su Contribución a la Sostenibilidad Ambiental y a la Generación de Ingresos Empresariales (2026; Ciencia Latina Revista Científica Multidisciplinar; PE; dil es) — https://doi.org/10.37811/cl_rcm.v10i2.23174
+   - *olculmus_etki:* Los resultados evidencian que más del 70 % de la merma textil puede ser reutilizada mediante reprocesamiento, reduciendo el residuo final al 2,6 % del material total y posibilitando la obtención de productos pet-friendly comercializables sin costos de materia prima.
+   - *olculmus_etki:* Estos hallazgos contribuyen directamente al ODS 12 (Producción y consumo responsables) al promover el uso eficiente de los recursos y la reducción de residuos; al ODS 9 (Industria, innovación e infraestructura) mediante la optimización de procesos productivos; y al ODS 8 (Trabajo decente y crecimien
+3. Produção do algodoeiro em função da adubação fosfatada utilizando fertilizante Basiduo® (2015; Journal of Bioenergy and Food Science; BR; dil en) — http://dx.doi.org/10.18067/jbfs.v1i3.20
+   - *olculmus_etki:* A adubação fosfatada utilizando fertilizantes BASIDUO® influenciou de forma significativa na maioria das características avaliadas, tendo maior destaque para o aumento da produtividade em 16 @ ha-1 a mais em relação às plantas testemunha.
+4. Determinación de atributos en genotipos de algodón (Gossypium hirsutum L.) en la rotación maíz-soya asociados a suelos ácidos mejorados de la altillanura colombiana (2016; Ciencia y Tecnología Agropecuaria; CO; dil es) — https://doi.org/10.21930/rcta.vol16_num2_art:371
+   - *olculmus_etki:* La ventaja comparativa de esta región para una producción sostenible de algodón está dado por el rendimiento de algodón fibra superior al promedio nacional, reducción del 33,2 % en los costos de producción, calidad de fibra media larga con destino para la exportación y la ausencia del insecto plaga 
+5. Statistical Modeling of yarn quality in hemp-recycled Fiber blends: A textile waste valorization approach for circular economy (2026; Waste Management Bulletin; NL; dil en) — https://doi.org/10.1016/j.wmb.2026.100387
+   - *olculmus_etki:* The optimized blend achieved approximately 42% combined utilization of hemp and r-cotton while maintaining desirable yarn quality and reducing manufacturing cost by around 7.7% compared with the hemp/virgin-cotton reference yarn.
+6. Microbial Synthesis of Lactic Acid from Cotton Stalk for Polylactic Acid Production (2023; Microorganisms; CH; dil en) — https://doi.org/10.3390/microorganisms11081931
+   - *olculmus_etki:* The upstream process parameters included 10% inoculum size, hydrolysate containing reducing sugars 74.23 g/L, temperature 37 °C, agitation 220 rpm, production age 24 h.
+7. Economic Impacts of Bt (Bacillus thuringiensis) Cotton (2022; Journal of Natural Fibers; GB; dil en) — https://doi.org/10.1080/15440478.2020.1870613
+   - *nitel_etki:* Thus, the cost of farmers was reduced and their health was preserved.
+   - *nitel_etki:* Moreover, this technology has been shown to increase the yield in cotton production.
+   - *nitel_etki:* Fifteen years since the commercialization of Bt-cotton technology was first approved and planted, farmers made profit of million dollars from reduced pesticide use.
+8. Effet des coûts de transaction sur la performance économique et l’adoption du coton biologique au Centre et Nord du Bénin (2020; International Journal of Biological and Chemical Sciences; BJ; dil fr) — https://doi.org/10.4314/ijbcs.v14i4.20
+   - *nitel_etki:* Les résultats montrent que les CT, plus élevés dans le système du coton biologique réduisent considérablement la performance économique de ce système et affectent négativement la probabilité de son adoption.
+   - *nitel_etki:* The results show that the high transaction costs in the organic cotton system significantly reduce the economic performance of this system and negatively affect the probability of adoption of organic cotton.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=pamuk%20%C3%BCretim%20maliyeti%20azaltma)

@@ -1,0 +1,268 @@
+{
+ "gorev": {
+  "gorev_id": "arg-1566a381ded23b30",
+  "konu": "ekonomi",
+  "urun": "cotton",
+  "kapsam": "Adana",
+  "eksik": "İşçilik: miktarın dönemi belgede yok",
+  "oncelik": "P0",
+  "puan": 75
+ },
+ "sure_sn": 140.6,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 3,
+  "ham_sonuc": 82,
+  "ilgili_yayin": 27,
+  "cozum_cumlesi_olan": 16,
+  "olculmus_etki_olan": 6,
+  "acik_erisim": 22,
+  "turkiye_adresli": 0,
+  "dil_basina": {
+   "en": 13,
+   "es": 4,
+   "fr": 3,
+   "pt": 3,
+   "bilinmiyor": 3,
+   "fa": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=cotton%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=algod%C3%B3n%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=algod%C3%A3o%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=coton%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Baumwolle%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=cotton%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=algod%C3%B3n%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=algod%C3%A3o%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=coton%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Baumwolle%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=cotton%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=algod%C3%B3n%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=algod%C3%A3o%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=coton%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Baumwolle%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=cotton%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=pamuk%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=algod%C3%B3n%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=algod%C3%A3o%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=coton%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Baumwolle%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Reducing Phosphorus Fertilizer Consumption and Increasing Sesame (Sesamum indicum) Yield by Using an Appropriate Variety in Calcareous Soils of Southern Fars",
+   "yil": 2026,
+   "doi": "10.22067/jsw.2026.97072.1514",
+   "url": "https://jsw.um.ac.ir/article_47987_5559e615e9ea5b54784524d145068c28.pdf",
+   "dergi": "مجله آب و خاک",
+   "dil": "fa",
+   "ulkeler": [
+    "IR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Based on the two-year average results, the grain and oil yield of the Darab 14 cultivar were 20.4% and 30.6% higher than those of the Darab 1 cultivar, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The number of capsules per plant, the number of seeds per capsule, grain yield, and oil yield increased significantly up to the application level of 10 kg of phosphorus per hectare (by 23.5%, 20.4%, 42.7%, and 52.9%, respectively), although they showed no significant difference compared with the 5 k",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Over the two-year average, the uptake of phosphorus, nitrogen, iron, manganese, and zinc was higher in Darab 14 than in Darab 1.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Reutilización de Residuos de Algodón en la Elaboración de Productos Pet-Friendly, en Términos de su Contribución a la Sostenibilidad Ambiental y a la Generación de Ingresos Empresariales",
+   "yil": 2026,
+   "doi": "10.37811/cl_rcm.v10i2.23174",
+   "url": "https://doi.org/10.37811/cl_rcm.v10i2.23174",
+   "dergi": "Ciencia Latina Revista Científica Multidisciplinar",
+   "dil": "es",
+   "ulkeler": [
+    "PE"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Los resultados evidencian que más del 70 % de la merma textil puede ser reutilizada mediante reprocesamiento, reduciendo el residuo final al 2,6 % del material total y posibilitando la obtención de productos pet-friendly comercializables sin costos de materia prima.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Estos hallazgos contribuyen directamente al ODS 12 (Producción y consumo responsables) al promover el uso eficiente de los recursos y la reducción de residuos; al ODS 9 (Industria, innovación e infraestructura) mediante la optimización de procesos productivos; y al ODS 8 (Trabajo decente y crecimien",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Produção do algodoeiro em função da adubação fosfatada utilizando fertilizante Basiduo®",
+   "yil": 2015,
+   "doi": null,
+   "url": "http://dx.doi.org/10.18067/jbfs.v1i3.20",
+   "dergi": "Journal of Bioenergy and Food Science",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "A adubação fosfatada utilizando fertilizantes BASIDUO® influenciou de forma significativa na maioria das características avaliadas, tendo maior destaque para o aumento da produtividade em 16 @ ha-1 a mais em relação às plantas testemunha.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Determinación de atributos en genotipos de algodón (Gossypium hirsutum L.) en la rotación maíz-soya asociados a suelos ácidos mejorados de la altillanura colombiana",
+   "yil": 2016,
+   "doi": "10.21930/rcta.vol16_num2_art:371",
+   "url": "https://doi.org/10.21930/rcta.vol16_num2_art:371",
+   "dergi": "Ciencia y Tecnología Agropecuaria",
+   "dil": "es",
+   "ulkeler": [
+    "CO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es",
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "La ventaja comparativa de esta región para una producción sostenible de algodón está dado por el rendimiento de algodón fibra superior al promedio nacional, reducción del 33,2 % en los costos de producción, calidad de fibra media larga con destino para la exportación y la ausencia del insecto plaga ",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Statistical Modeling of yarn quality in hemp-recycled Fiber blends: A textile waste valorization approach for circular economy",
+   "yil": 2026,
+   "doi": "10.1016/j.wmb.2026.100387",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2949750726001082",
+   "dergi": "Waste Management Bulletin",
+   "dil": "en",
+   "ulkeler": [
+    "NL"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The optimized blend achieved approximately 42% combined utilization of hemp and r-cotton while maintaining desirable yarn quality and reducing manufacturing cost by around 7.7% compared with the hemp/virgin-cotton reference yarn.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Microbial Synthesis of Lactic Acid from Cotton Stalk for Polylactic Acid Production",
+   "yil": 2023,
+   "doi": "10.3390/microorganisms11081931",
+   "url": "https://www.mdpi.com/2076-2607/11/8/1931",
+   "dergi": "Microorganisms",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The upstream process parameters included 10% inoculum size, hydrolysate containing reducing sugars 74.23 g/L, temperature 37 °C, agitation 220 rpm, production age 24 h.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Economic Impacts of Bt (Bacillus thuringiensis) Cotton",
+   "yil": 2022,
+   "doi": "10.1080/15440478.2020.1870613",
+   "url": "http://dx.doi.org/10.1080/15440478.2020.1870613",
+   "dergi": "Journal of Natural Fibers",
+   "dil": "en",
+   "ulkeler": [
+    "GB"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Thus, the cost of farmers was reduced and their health was preserved.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Moreover, this technology has been shown to increase the yield in cotton production.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Fifteen years since the commercialization of Bt-cotton technology was first approved and planted, farmers made profit of million dollars from reduced pesticide use.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Effet des coûts de transaction sur la performance économique et l’adoption du coton biologique au Centre et Nord du Bénin",
+   "yil": 2020,
+   "doi": "10.4314/ijbcs.v14i4.20",
+   "url": "https://doi.org/10.4314/ijbcs.v14i4.20",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "dil": "fr",
+   "ulkeler": [
+    "BJ"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Les résultats montrent que les CT, plus élevés dans le système du coton biologique réduisent considérablement la performance économique de ce système et affectent négativement la probabilité de son adoption.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The results show that the high transaction costs in the organic cotton system significantly reduce the economic performance of this system and negatively affect the probability of adoption of organic cotton.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

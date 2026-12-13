@@ -334,3 +334,25 @@ En yeni 10 yayın:
 | 2026 | SWOT Uydu Verilerinin Dar Nehir Kesitlerinde Kullanım Potansiyeli | Turkish Journal of Civil Engineering | belirtilmemiş | https://doi.org/10.18400/tjce.1858946 |
 | 2026 | Longitudinal multispectral image dataset for ToBRFV disease detection in tomato and pepper plants | Data in Brief | cc-by | https://doi.org/10.1016/j.dib.2026.112927 |
 | 2026 | AlphaEarth embeddings versus engineered predictors for soil organic carbon prediction and vegetation greenness-anomaly classification | Zenodo (CERN European Organization for Nuclear Res | belirtilmemiş | https://doi.org/10.5281/zenodo.20683594 |
+
+## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
+
+Hazinede kapanmayan eksik (kuyruk görevi `arg-d0de24cac11e8706`, P2, puan 40): **bu konu için uzman motor ya da veri yok** — konu `teknoloji yatırımı için Türkiye teklif fiyatları`, ürün `—`, kapsam Türkiye.
+
+Arama: 4 kaynak × dil, 1 erişilemedi; 10 ham sonuç, 10 ilgili yayın, 5 yayında aday cümle, 0 yayında ölçülmüş etki; Türkiye adresli 2. Süre 38.5 sn.
+
+> Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
+
+1. Türkiye nin İhracata Dayalı Büyümesinin Ekonometrik Analizi (2016; Ege Akademik Bakis (Ege Academic Review); TR; dil tr) — https://doi.org/10.21121/eab.2017124251
+   - *nitel_etki:* Export led Hypothesis (ELH) which indicates that export positively affects economic growth is usually tested by linear causality tests.
+   - *nitel_etki:* Evidence of nonlinear causality is found from export to economic growth when Diks and Panchenko’s (2006) model is applied.
+2. Varlık Fiyatları Enflasyonu: Türkiye Örneği (2026; —; ülke bilgisi yok; dil —) — https://doi.org/10.59617/efepub2026504
+   - *oneri:* Sonuç kısmında ise elde edilen bulgular, test edilen hipoçalışmaler ışığında yorumlanmakta ve politika yapıcılar için çeşitli öneriler geliştirilmektedir.
+3. Yakın Yüzey Bertaraf Tesislerinin Maliyetlendirilmesi, Türkiye için Senaryo   Analizi (2023; Gazi Üniversitesi Fen Bilimleri Dergisi Part C: Tasarım ve Teknoloji; ülke bilgisi yok; dil —) — https://doi.org/10.29109/gujsc.1395633
+   - *oneri:* Ülkemiz içinde 8 veya 12 büyük ölçekli nükleer reaktörün kurulması yani yaklaşık kurulu gücün 10 GWe ve 15 GWe olması durumları için senaryo analizleri yapılarak önerilerde bulunulmuş ve genel değerlendirme yapılmıştır.
+4. Yabancı Yaptırımlar Yoluyla Teknoloji Transferi: İrlanda Örneğinden Türkiye için Dersler (2006; Ankara Üniversitesi SBF Dergisi; ülke bilgisi yok; dil tr) — https://doi.org/10.1501/sbfder_0000001348
+   - *nitel_etki:* Yaklaşık yarım asır önce yabancı sermayeyi ülkeye çekme karan veren Türkiye, aynı kararlılığı uygulamada gösterememiş ve böylece teknoloji düzeyini yükseltme fırsatlarından birini değerlendirememiştir.
+5. GİRİŞİMCİLİĞİN FİNANSMANINDA MELEK SERMAYE VE TÜRKİYE UYGULAMASI (2016; Öneri Dergisi; ülke bilgisi yok; dil tr) — https://doi.org/10.14783/od.v12i45.1000020017
+   - *oneri:* İhtiyaç duyulduğunda tavsiye ve geri bildirimlerle girişimcilik faaliyetlerine önemli ölçüde katkı sağlayan bu başarılı kişiler melekler şeklinde de adlandırılmaktadır.
+
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1), [DergiPark](https://dergipark.org.tr/tr/search?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1), [HAL](https://hal.science/search/index/?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1), [AGRIS](https://agris.fao.org/search/en?query=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1)
