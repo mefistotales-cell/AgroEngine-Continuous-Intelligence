@@ -99,6 +99,9 @@ step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "
 # ayrıştırılmaz): uyarı metinleri ve aylık yağış/sıcaklık
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.
 step uyari "$PY" -m app.open_data uyari --archive "$OUT/research.duckdb" --out "$OUT/open-data"
+# Haftalık hedef tazeleme (salt okur, en çok 7 günde bir): TZOB ziraat odaları listesi ve TOBB borsa web adresleri
+# depodaki hedef listeleriyle karşılaştırılır; liste dosyalarına yazılmaz, rapor sunucu paketiyle gelir.
+step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazeleme-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

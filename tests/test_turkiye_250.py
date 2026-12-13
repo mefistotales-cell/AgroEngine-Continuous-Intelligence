@@ -48,3 +48,35 @@ def test_il_mudurlukleri_sunucu_kesfi_adaylarinda():
     beklenen = [s["ad"] for s in hedef["kaynaklar"] if s["kategori"] == "il_mudurlugu" and not s["kayit"] and not s["kanal"]]
     assert beklenen and all(ad in il for ad in beklenen)
     assert all(a["homepage"].endswith(".tarimorman.gov.tr/") and a["homepage"].isascii() for a in il.values())
+
+
+def test_ziraat_odalari_ek_hedef_tekil_ve_iletisim_bilgisi_yok():
+    import json
+    odalar = sayim.odalari_yukle()
+    assert len(odalar["odalar"]) >= 700 and len({o["il"] for o in odalar["odalar"]}) == 81
+    assert len({o["ad"] for o in odalar["odalar"]}) == len(odalar["odalar"])                  # mükerrer oda yok
+    metin = json.dumps(odalar, ensure_ascii=False)
+    assert "@" not in metin and "Telefon" not in metin and not any(c.isdigit() for o in odalar["odalar"] for c in o["ad"])
+    _, kayitlar = sayim.yukle()
+    r = sayim.say_odalar(odalar, kayitlar)
+    assert r["toplam"]["hedef"] == len(odalar["odalar"]) == r["toplam"]["kanalda"] + r["toplam"]["eksik"]
+    hedef, _ = sayim.yukle()
+    assert sum(k["hedef"] for k in hedef["kategoriler"]) == 250                              # 250 değişmez
+    bozuk = {"odalar": [{**odalar["odalar"][0], "kayit": ["Böyle bir kayıt yok"]}]}
+    with pytest.raises(ValueError):
+        sayim.say_odalar(bozuk, kayitlar)
+
+
+def test_ziraat_odalari_listesi_sayfadan_ayristirilir():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("zol", KOK / "scripts/ziraat_odalari_listesi.py")
+    zol = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(zol)
+    sayfa = ('<tr><td width="110"><h4>İl</h4></td><td><h4>İlçe</h4></td></tr>'
+             '<tr>\n<td rowspan="5" height="105">Adana</td>\n<td rowspan="5">Aladağ</td>\n<td>Telefon</td>\n'
+             '<td>(322) 591-2828</td></tr><tr><td height="21">E-Posta</td><td>aladag@ornek</td></tr>'
+             '<tr><td rowspan="5">Adana</td><td rowspan="5">Ceyhan</td><td>Telefon</td><td>1</td></tr>'
+             '<tr><td rowspan="5">Adana</td><td rowspan="5">Ceyhan</td><td>Telefon</td><td>1</td></tr>')   # tekrar tekil
+    assert zol.ayristir(sayfa) == [("Adana", "Aladağ"), ("Adana", "Ceyhan")]
+    yeni = zol.liste([("Adana", "Aladağ")], None, {"odalar": [{"il": "Adana", "ilce": "Aladağ", "kayit": ["x"], "kanal": []}]})
+    assert yeni["odalar"][0] == {"ad": "Adana Aladağ Ziraat Odası", "il": "Adana", "ilce": "Aladağ", "kayit": ["x"], "kanal": []}

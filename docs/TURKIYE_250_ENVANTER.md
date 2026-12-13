@@ -329,3 +329,93 @@ Kayıtta Türkiye bölgesinde olup hedef listesinde karşılığı olmayanlar (s
 - MTA
 - OpenAlex Türkiye tarım makaleleri
 - SGK
+
+## Ek hedef: il ve ilçe ziraat odaları
+
+250'ye girmez. Liste `config/ziraat_odalari.json` (TZOB 'Ziraat Odaları İletişim Bilgileri'; yalnız il ve ilçe).
+
+Hedef **754** oda, kanalı olan **0**, kanalı olmayan **754**.
+
+| İl | Oda | Kanalda | Eksik |
+|---|---|---|---|
+| Adana | 14 | 0 | 14 |
+| Adıyaman | 9 | 0 | 9 |
+| Afyonkarahisar | 16 | 0 | 16 |
+| Aksaray | 5 | 0 | 5 |
+| Amasya | 6 | 0 | 6 |
+| Ankara | 16 | 0 | 16 |
+| Antalya | 11 | 0 | 11 |
+| Ardahan | 2 | 0 | 2 |
+| Artvin | 6 | 0 | 6 |
+| Aydın | 16 | 0 | 16 |
+| Ağrı | 8 | 0 | 8 |
+| Balıkesir | 17 | 0 | 17 |
+| Bartın | 3 | 0 | 3 |
+| Batman | 4 | 0 | 4 |
+| Bayburt | 1 | 0 | 1 |
+| Bilecik | 6 | 0 | 6 |
+| Bingöl | 1 | 0 | 1 |
+| Bitlis | 6 | 0 | 6 |
+| Bolu | 8 | 0 | 8 |
+| Burdur | 8 | 0 | 8 |
+| Bursa | 14 | 0 | 14 |
+| Çanakkale | 10 | 0 | 10 |
+| Çankırı | 9 | 0 | 9 |
+| Çorum | 13 | 0 | 13 |
+| Denizli | 16 | 0 | 16 |
+| Diyarbakır | 10 | 0 | 10 |
+| Düzce | 8 | 0 | 8 |
+| Edirne | 8 | 0 | 8 |
+| Elazığ | 6 | 0 | 6 |
+| Erzincan | 6 | 0 | 6 |
+| Erzurum | 16 | 0 | 16 |
+| Eskişehir | 13 | 0 | 13 |
+| Gaziantep | 9 | 0 | 9 |
+| Giresun | 15 | 0 | 15 |
+| Gümüşhane | 4 | 0 | 4 |
+| Hakkari | 3 | 0 | 3 |
+| Hatay | 13 | 0 | 13 |
+| Isparta | 8 | 0 | 8 |
+| İstanbul | 9 | 0 | 9 |
+| İzmir | 20 | 0 | 20 |
+| Iğdır | 4 | 0 | 4 |
+| Kahramanmaraş | 10 | 0 | 10 |
+| Karabük | 6 | 0 | 6 |
+| Karaman | 5 | 0 | 5 |
+| Kars | 8 | 0 | 8 |
+| Kastamonu | 13 | 0 | 13 |
+| Kayseri | 13 | 0 | 13 |
+| Kilis | 4 | 0 | 4 |
+| Kocaeli | 7 | 0 | 7 |
+| Konya | 25 | 0 | 25 |
+| Kütahya | 13 | 0 | 13 |
+| Kırklareli | 7 | 0 | 7 |
+| Kırıkkale | 5 | 0 | 5 |
+| Kırşehir | 7 | 0 | 7 |
+| Malatya | 11 | 0 | 11 |
+| Manisa | 16 | 0 | 16 |
+| Mardin | 8 | 0 | 8 |
+| Mersin | 8 | 0 | 8 |
+| Muğla | 11 | 0 | 11 |
+| Muş | 5 | 0 | 5 |
+| Nevşehir | 8 | 0 | 8 |
+| Niğde | 6 | 0 | 6 |
+| Ordu | 18 | 0 | 18 |
+| Osmaniye | 5 | 0 | 5 |
+| Rize | 11 | 0 | 11 |
+| Sakarya | 14 | 0 | 14 |
+| Samsun | 15 | 0 | 15 |
+| Siirt | 5 | 0 | 5 |
+| Sinop | 6 | 0 | 6 |
+| Sivas | 16 | 0 | 16 |
+| Şanlıurfa | 11 | 0 | 11 |
+| Şırnak | 4 | 0 | 4 |
+| Tekirdağ | 8 | 0 | 8 |
+| Tokat | 11 | 0 | 11 |
+| Trabzon | 17 | 0 | 17 |
+| Tunceli | 3 | 0 | 3 |
+| Uşak | 6 | 0 | 6 |
+| Van | 10 | 0 | 10 |
+| Yalova | 1 | 0 | 1 |
+| Yozgat | 14 | 0 | 14 |
+| Zonguldak | 6 | 0 | 6 |

@@ -132,13 +132,14 @@ def paketle_tablolar(state, beats, surum):
 KESIF_SINIRI = 400_000
 
 
-def son_kesif(state, beats):
-    """Son çalışmanın kaynak keşfi (app.kaynak_kesfi); yoksa ya da çok büyükse None."""
+def son_kesif(state, beats, dosya="kaynak-kesfi.json"):
+    """Son çalışmanın kaynak keşfi (app.kaynak_kesfi) ya da aynı biçimdeki başka çıktı (app.hedef_tazeleme);
+    yoksa ya da çok büyükse None."""
     for b in reversed(beats):
         ts = str(b.get("ts", ""))
         if not TS.fullmatch(ts):
             continue
-        p = Path(b.get("run") or Path(state) / "runs" / ts) / "pilot-output" / "kaynak-kesfi.json"
+        p = Path(b.get("run") or Path(state) / "runs" / ts) / "pilot-output" / dosya
         if p.exists() and p.stat().st_size <= KESIF_SINIRI:
             try:
                 return {"ts": ts, **json.loads(p.read_text())}
@@ -230,6 +231,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     paketler, kutu = tp.kutudakiler(state)
     bundle["paketler"], bundle["kutu"] = paketler, kutu
     bundle["kaynak_kesfi"] = son_kesif(state, beats)
+    bundle["hedef_tazeleme"] = son_kesif(state, beats, "hedef-tazeleme.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -385,6 +387,7 @@ def ingest(bundle, archive, status_path=None):
     status["server_outbox"] = bundle.get("kutu")
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
+    status["hedef_tazeleme"] = bundle.get("hedef_tazeleme") or (onceki_durum(status_path).get("hedef_tazeleme"))
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")
