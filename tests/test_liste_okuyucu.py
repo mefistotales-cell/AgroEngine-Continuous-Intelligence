@@ -122,3 +122,9 @@ def test_site_adi_baslik_sayilmaz():
 def test_suzgecte_elenen_tarihli_haber_kaynagi_bozuk_saymaz():
     r = lo.oku(SRC, "2026-12-13", Robots(), HOSTS, kur([]), "text/html", "Ajan", lambda *a: None)
     assert r["status"] == "ok" and r["items"] == [] and r["tarihli"] == 2
+
+
+def test_json_ld_basligi_kacislari_cozulur():
+    g = '<script type="application/ld+json">{"headline":"T\\u00dcB\\u0130TAK MAM \\"HES\\u0130AD\\" \\u00e7al\\u0131\\u015ftay\\u0131"}</script>'
+    assert lo.baslik(g) == 'TÜBİTAK MAM "HESİAD" çalıştayı'
+    assert lo.baslik('<script>{"headline":"Bozuk \\x kaçışlı ama uzun başlık"}</script>') == "Bozuk \\x kaçışlı ama uzun başlık"

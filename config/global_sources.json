@@ -4444,7 +4444,8 @@
     "enabled": true,
     "api": "wp_json",
     "discovery_method": "api",
-    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON; buluttan canlı okuma 18 haber (13 Kasım–10 Aralık). Ara sertifika certs/intermediates.pem ile doğrulanır (doğrulama kapatılmaz)."
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON; buluttan canlı okuma 18 haber (13 Kasım–10 Aralık). Ara sertifika certs/intermediates.pem ile doğrulanır (doğrulama kapatılmaz). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "Türk Veteriner Hekimleri Birliği",
@@ -4461,7 +4462,8 @@
     "enabled": true,
     "api": "wp_json",
     "discovery_method": "api",
-    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON, en yeni yazı 10 Aralık 2026 (buluttan canlı okuma)."
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON, en yeni yazı 10 Aralık 2026 (buluttan canlı okuma). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "İpekyolu Kalkınma Ajansı",
@@ -4480,7 +4482,8 @@
     "liste_url": "https://www.ika.org.tr/haberler",
     "liste_deseni": "^/haber/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber okundu. Gaziantep, Adıyaman, Kilis. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber okundu. Gaziantep, Adıyaman, Kilis. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only). Haftalık okunur (carsamba; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Batı Akdeniz Kalkınma Ajansı",
@@ -4499,7 +4502,8 @@
     "liste_url": "https://www.baka.gov.tr/haberler",
     "liste_deseni": "^/haber/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 2 tarihli haber okundu. Antalya, Isparta, Burdur. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 2 tarihli haber okundu. Antalya, Isparta, Burdur. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only). Haftalık okunur (carsamba; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Doğu Akdeniz Kalkınma Ajansı",
@@ -4518,7 +4522,8 @@
     "liste_url": "https://www.dogaka.gov.tr/haberler",
     "liste_deseni": "^/haber/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 3 tarihli haber okundu. Hatay, Kahramanmaraş, Osmaniye. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 3 tarihli haber okundu. Hatay, Kahramanmaraş, Osmaniye. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only). Haftalık okunur (carsamba; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Ahiler Kalkınma Ajansı",
@@ -4537,7 +4542,8 @@
     "liste_url": "https://www.ahika.gov.tr/",
     "liste_deseni": "^/(?:haberler|duyurular)/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 7 tarihli haber okundu. Kırşehir, Aksaray, Niğde, Nevşehir, Kırıkkale. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 7 tarihli haber okundu. Kırşehir, Aksaray, Niğde, Nevşehir, Kırıkkale. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only). Haftalık okunur (carsamba; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Diyarbakır Ticaret Borsası",
@@ -4556,7 +4562,8 @@
     "liste_url": "https://www.diyarbakirtb.org.tr/Haber",
     "liste_deseni": "^/Haber/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only). Haftalık okunur (persembe; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "Sivas Ticaret Borsası",
@@ -4575,7 +4582,8 @@
     "liste_url": "https://www.sivastb.org.tr/haberler",
     "liste_deseni": "^/(?:haber|duyuru)/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only). Haftalık okunur (persembe; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "Kayseri Ticaret Borsası",
@@ -4594,7 +4602,8 @@
     "liste_url": "https://www.kayseritb.org.tr/duyurular",
     "liste_deseni": "^/(?:duyurular|haberler)/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 4 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
+    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 4 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only). Haftalık okunur (persembe; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "IRRI",
@@ -8478,6 +8487,180 @@
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
     "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "YUM-BİR",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://yum-bir.org/",
+    "topics": [
+      "livestock",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://yum-bir.org/haberler/",
+    "liste_deseni": "^/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 üretici birliği (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 9 tarihli haber, tarihler haber başına farklı. RSS ve wp-json yalnız sabit sayfaları veriyor; haberler /haberler/ altında. Yalnız tarım başlıkları (agri_only). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.dsymb.org.tr/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.dsymb.org.tr/",
+    "liste_deseni": "^/haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 üretici birliği (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 9 tarihli haber, tarihler haber başına farklı. Yalnız tarım başlıkları (agri_only). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "TÜBİTAK MAM",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://mam.tubitak.gov.tr/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://mam.tubitak.gov.tr/gundem/haberler/",
+    "liste_deseni": "^/[a-z0-9-]{30,}/$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 teknoloji (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber, 8 farklı tarih. RSS zaman aşımına uğruyor, wp-json 403; haberler kök dizinde uzun başlık adresiyle. Yalnız tarım başlıkları (agri_only). Haftalık okunur (pazartesi; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "İTÜ ARI Teknokent",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.ariteknokent.com.tr/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.ariteknokent.com.tr/tr/haberler",
+    "liste_deseni": "^/tr/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 teknoloji (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber, 7 farklı tarih. Yalnız tarım başlıkları (agri_only). Haftalık okunur (pazartesi; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "TSÜAB",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.tsuab.org.tr/",
+    "topics": [
+      "inputs",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.tsuab.org.tr/",
+    "liste_deseni": "^/haberler/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 6 tarihli haber, 6 farklı tarih. Yalnız tarım başlıkları (agri_only). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Akdeniz İhracatçı Birlikleri",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.akib.org.tr/",
+    "topics": [
+      "trade",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.akib.org.tr/tr/haberler.html",
+    "liste_deseni": "^/tr/haberler-[^?]+\\.html$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber, 8 farklı tarih. Yalnız tarım başlıkları (agri_only). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "EPİAŞ",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.epias.com.tr/",
+    "topics": [
+      "inputs",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.epias.com.tr/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "access_note": "Türkiye 250 merkezi kamu (13 Aralık 2026): robots.txt izinli; WordPress RSS akışı buluttan okundu, duyurular tarihli ve güncel (elektrik piyasası; tarım girdi maliyeti için). Yalnız tarım başlıkları (agri_only). Haftalık okunur (pazartesi; editör talimatı 13 Aralık 2026).",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Toprak Su Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210220740",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2146-7072",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): Toprak Su Dergisi (TAGEM) adını Soil Studies olarak değiştirdi; DergiPark /tr/pub/topraksu → /tr/pub/soilst. OpenAlex kaynak kaydı S4210220740 (Soil Studies), ISSN-L 2146-7072 (eski Toprak Su Dergisi ISSN'i; diğerleri 2148-5534, 2791-9234), 2026'da 6 makale. DergiPark robots.txt toplu taramayı istemediği için künyeler OpenAlex'ten. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Resmî Gazete",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.resmigazete.gov.tr/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "enabled": true,
+    "filter": "agri_only",
+    "access_note": "Türkiye 250 merkezi kamu (13 Aralık 2026): günlük içindekiler sayfası (/eskiler/YYYY/MM/YYYYMMDD.htm) robots izniyle okunur; her madde kendi PDF/htm bağlantısıyla künye olur. Yalnız tarımla ilgili mevzuat (agri_only). Sayfa yalnız o günü verdiği için günlük okunur (okuma_gunu: gunluk, günde tek döngüde 1 istek); haftalık okumada 6 gün kaçardı. Mükerrer sayılar ve ilânlar okunmaz.",
+    "feed_url": null,
+    "api": "resmi_gazete",
+    "discovery_method": "api",
+    "okuma_gunu": "gunluk"
   },
   {
     "name": "Food Chemistry",
