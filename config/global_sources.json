@@ -4709,5 +4709,21 @@
     "liste_deseni": "^/tr/haberler-[^?]+\\.html$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 10 tarihli haber, 8 farklı tarih. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "EPİAŞ",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.epias.com.tr/",
+    "topics": [
+      "inputs",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.epias.com.tr/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "access_note": "Türkiye 250 merkezi kamu (13 Aralık 2026): robots.txt izinli; WordPress RSS akışı buluttan okundu, duyurular tarihli ve güncel (elektrik piyasası; tarım girdi maliyeti için). Yalnız tarım başlıkları (agri_only)."
   }
 ]

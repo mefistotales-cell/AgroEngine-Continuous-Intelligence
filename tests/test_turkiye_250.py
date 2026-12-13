@@ -135,3 +135,8 @@ def test_meslek_kuruluslari_ve_gida_muhendisleri_adresi():
         assert kayit[ad]["liste_deseni"].startswith("^/")
     adaylar = {a["name"]: a for a in json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]}
     assert adaylar["Gıda Mühendisleri Odası"]["homepage"] == "https://www.gida.org.tr/"  # gmo.org.tr: Gemi Mühendisleri Odası
+
+
+def test_epias_rss_ile_kayitta():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    assert kayit["EPİAŞ"]["feed_url"] == "https://www.epias.com.tr/feed/" and kayit["EPİAŞ"]["filter"] == "agri_only"

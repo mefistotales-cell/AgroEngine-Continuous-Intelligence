@@ -3,11 +3,11 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **116**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **126**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **121**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **121**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
-| Merkezi kamu kurumları | 25 | 25 | 11 | 4 | 10 |
+| Merkezi kamu kurumları | 25 | 25 | 12 | 4 | 9 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 35 | 0 | 0 |
 | Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
@@ -15,10 +15,10 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **116**, kayıt
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
 | Kalkınma ajansları | 15 | 15 | 10 | 0 | 5 |
 | Üretici birlikleri ve kooperatifler | 15 | 15 | 6 | 0 | 9 |
-| Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
-| Meslek kuruluşları | 10 | 10 | 3 | 0 | 7 |
+| Tarım teknolojisi kuruluşları | 10 | 10 | 3 | 0 | 7 |
+| Meslek kuruluşları | 10 | 10 | 5 | 0 | 5 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 116 | 4 | 126 |
+| **Toplam** | 250 | 246 | 121 | 4 | 121 |
 
 ## Merkezi kamu kurumları
 
@@ -43,7 +43,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **116**, kayıt
 | Sanayi ve Teknoloji Bakanlığı | eksik | - |
 | Enerji ve Tabii Kaynaklar Bakanlığı | eksik | - |
 | EPDK | eksik | - |
-| EPİAŞ | eksik | - |
+| EPİAŞ | kanalda | EPİAŞ |
 | Strateji ve Bütçe Başkanlığı | kanalda | SBB |
 | Resmî Gazete | eksik | - |
 | TÜRKPATENT | kanalda | TÜRKPATENT |
@@ -271,13 +271,13 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **116**, kayıt
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
 | TARMAKBİR | kanalda | TARMAKBİR |
-| TÜBİTAK MAM | eksik | - |
+| TÜBİTAK MAM | kanalda | TÜBİTAK MAM |
 | TÜBİTAK BİLGEM | eksik | - |
 | TÜBİTAK TEYDEB | eksik | - |
 | Çukurova Teknokent | eksik | - |
 | Mersin Teknopark | eksik | - |
 | ODTÜ Teknokent | eksik | - |
-| İTÜ ARI Teknokent | eksik | - |
+| İTÜ ARI Teknokent | kanalda | İTÜ ARI Teknokent |
 | Konya Teknokent | eksik | - |
 | Ege Teknopark | eksik | - |
 
@@ -292,9 +292,9 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **116**, kayıt
 | Türkiye Odalar ve Borsalar Birliği | eksik | - |
 | Türkiye İhracatçılar Meclisi | eksik | - |
 | TÜRKTOB | eksik | - |
-| TSÜAB | eksik | - |
+| TSÜAB | kanalda | TSÜAB |
 | BİSAB | eksik | - |
-| Akdeniz İhracatçı Birlikleri | eksik | - |
+| Akdeniz İhracatçı Birlikleri | kanalda | Akdeniz İhracatçı Birlikleri |
 
 ## Tarımsal haber ve ekonomi kaynakları
 
