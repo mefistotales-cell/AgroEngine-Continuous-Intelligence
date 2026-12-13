@@ -4595,5 +4595,3888 @@
     "liste_deseni": "^/(?:duyurular|haberler)/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 4 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "IRRI",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I162210093",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I162210093",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I162210093 (International Rice Research Institute); kurumun ana sayfası http://irri.org/ hedef listesindeki alan adıyla (irri.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 7 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "ICRISAT",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210163774",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210163774",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210163774 (International Crops Research Institute for the Semi-Arid Tropics); kurumun ana sayfası http://www.icrisat.org/ hedef listesindeki alan adıyla (icrisat.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 20 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "IITA",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I64180646",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I64180646",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I64180646 (International Institute of Tropical Agriculture); kurumun ana sayfası http://www.iita.org/ hedef listesindeki alan adıyla (iita.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 25 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "AfricaRice",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I90060838",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I90060838",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I90060838 (Africa Rice Center); kurumun ana sayfası https://www.africarice.org hedef listesindeki alan adıyla (africarice.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 2 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CABI",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1302404375",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1302404375",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I1302404375 (CAB International); kurumun ana sayfası https://www.cabi.org/ hedef listesindeki alan adıyla (cabi.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 5 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "icipe",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I168685008",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I168685008",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I168685008 (International Centre of Insect Physiology and Ecology); kurumun ana sayfası https://www.icipe.org hedef listesindeki alan adıyla (icipe.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 11 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CIRAD",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I131077856",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I131077856",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I131077856 (Centre de Coopération Internationale en Recherche Agronomique pour le Développement); kurumun ana sayfası https://www.cirad.fr hedef listesindeki alan adıyla (cirad.fr) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 88 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "ICIMOD",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I110210549",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I110210549",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I110210549 (International Centre for Integrated Mountain Development); kurumun ana sayfası https://www.icimod.org hedef listesindeki alan adıyla (icimod.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 2 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "IIASA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1317774081",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1317774081",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I1317774081 (International Institute for Applied Systems Analysis); kurumun ana sayfası https://iiasa.ac.at hedef listesindeki alan adıyla (iiasa.ac.at) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 10 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Cornell University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I205783295",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I205783295",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I205783295 (Cornell University); kurumun ana sayfası https://www.cornell.edu hedef listesindeki alan adıyla (cornell.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 99 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of California, Davis",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I84218800",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I84218800",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I84218800 (University of California, Davis); kurumun ana sayfası https://www.ucdavis.edu hedef listesindeki alan adıyla (ucdavis.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 118 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Purdue University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I219193219",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I219193219",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I219193219 (Purdue University West Lafayette); kurumun ana sayfası http://www.purdue.edu/ hedef listesindeki alan adıyla (purdue.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 55 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Texas A&M University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I91045830",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I91045830",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I91045830 (Texas A&M University); kurumun ana sayfası https://www.tamu.edu/ hedef listesindeki alan adıyla (tamu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 90 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Kansas State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I189590672",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I189590672",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I189590672 (Kansas State University); kurumun ana sayfası https://www.k-state.edu/ hedef listesindeki alan adıyla (k-state.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 86 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Michigan State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I87216513",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I87216513",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I87216513 (Michigan State University); kurumun ana sayfası https://msu.edu/ hedef listesindeki alan adıyla (msu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 74 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Ohio State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I52357470",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I52357470",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I52357470 (The Ohio State University); kurumun ana sayfası https://www.osu.edu/ hedef listesindeki alan adıyla (osu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 52 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Minnesota",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I130238516",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I130238516",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I130238516 (University of Minnesota); kurumun ana sayfası https://twin-cities.umn.edu hedef listesindeki alan adıyla (umn.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 78 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "North Dakota State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I57328836",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I57328836",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I57328836 (North Dakota State University); kurumun ana sayfası https://www.ndsu.edu/ hedef listesindeki alan adıyla (ndsu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 37 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "South Dakota State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I177156846",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I177156846",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I177156846 (South Dakota State University); kurumun ana sayfası https://www.sdstate.edu hedef listesindeki alan adıyla (sdstate.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 32 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Oklahoma State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I115475287",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I115475287",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I115475287 (Oklahoma State University); kurumun ana sayfası http://go.okstate.edu/ hedef listesindeki alan adıyla (okstate.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 35 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Colorado State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I92446798",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I92446798",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I92446798 (Colorado State University); kurumun ana sayfası http://www.colostate.edu/ hedef listesindeki alan adıyla (colostate.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 45 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Pennsylvania State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I130769515",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I130769515",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I130769515 (Pennsylvania State University); kurumun ana sayfası https://www.psu.edu hedef listesindeki alan adıyla (psu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 48 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Georgia",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I165733156",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I165733156",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I165733156 (University of Georgia); kurumun ana sayfası https://www.uga.edu hedef listesindeki alan adıyla (uga.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 93 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Arkansas",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I78715868",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I78715868",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I78715868 (University of Arkansas at Fayetteville); kurumun ana sayfası https://www.uark.edu/ hedef listesindeki alan adıyla (uark.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 42 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Mississippi State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I99041443",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I99041443",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I99041443 (Mississippi State University); kurumun ana sayfası https://www.msstate.edu hedef listesindeki alan adıyla (msstate.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 43 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Auburn University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I82497590",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I82497590",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I82497590 (Auburn University); kurumun ana sayfası https://auburn.edu hedef listesindeki alan adıyla (auburn.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 50 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Clemson University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I8078737",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I8078737",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I8078737 (Clemson University); kurumun ana sayfası https://www.clemson.edu hedef listesindeki alan adıyla (clemson.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 28 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Louisiana State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I121820613",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I121820613",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I121820613 (Louisiana State University); kurumun ana sayfası http://www.lsu.edu/ hedef listesindeki alan adıyla (lsu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 33 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Washington State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I72951846",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I72951846",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I72951846 (Washington State University); kurumun ana sayfası https://wsu.edu/ hedef listesindeki alan adıyla (wsu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 60 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Oregon State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I131249849",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I131249849",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I131249849 (Oregon State University); kurumun ana sayfası https://oregonstate.edu hedef listesindeki alan adıyla (oregonstate.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 60 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Idaho",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I155093810",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I155093810",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I155093810 (University of Idaho); kurumun ana sayfası https://uidaho.edu hedef listesindeki alan adıyla (uidaho.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 20 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Utah State University",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I121980950",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I121980950",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I121980950 (Utah State University); kurumun ana sayfası http://www.usu.edu/ hedef listesindeki alan adıyla (usu.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 34 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Missouri",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I76835614",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I76835614",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I76835614 (University of Missouri); kurumun ana sayfası https://missouri.edu/ hedef listesindeki alan adıyla (missouri.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 53 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Kentucky",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I143302722",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I143302722",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I143302722 (University of Kentucky); kurumun ana sayfası https://www.uky.edu hedef listesindeki alan adıyla (uky.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 32 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Hohenheim",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I110079840",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I110079840",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I110079840 (University of Hohenheim); kurumun ana sayfası https://www.uni-hohenheim.de hedef listesindeki alan adıyla (uni-hohenheim.de) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 53 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Bonn",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I135140700",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I135140700",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I135140700 (University of Bonn); kurumun ana sayfası https://www.uni-bonn.de hedef listesindeki alan adıyla (uni-bonn.de) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 37 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Göttingen",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I74656192",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I74656192",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I74656192 (University of Göttingen); kurumun ana sayfası http://www.uni-goettingen.de/en/1.html hedef listesindeki alan adıyla (uni-goettingen.de) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 56 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Technical University of Munich",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I62916508",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I62916508",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I62916508 (Technical University of Munich); kurumun ana sayfası https://www.tum.de hedef listesindeki alan adıyla (tum.de) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 55 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Swedish University of Agricultural Sciences",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I298625061",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I298625061",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I298625061 (Swedish University of Agricultural Sciences); kurumun ana sayfası http://www.slu.se/en/ hedef listesindeki alan adıyla (slu.se) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 102 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Copenhagen",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I124055696",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I124055696",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I124055696 (University of Copenhagen); kurumun ana sayfası https://www.ku.dk hedef listesindeki alan adıyla (ku.dk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 80 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Aarhus University",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I204337017",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I204337017",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I204337017 (Aarhus University); kurumun ana sayfası https://www.au.dk hedef listesindeki alan adıyla (au.dk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 64 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Helsinki",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I133731052",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I133731052",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I133731052 (University of Helsinki); kurumun ana sayfası https://www.helsinki.fi/ hedef listesindeki alan adıyla (helsinki.fi) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 81 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Reading",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I71052956",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I71052956",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I71052956 (University of Reading); kurumun ana sayfası https://www.reading.ac.uk hedef listesindeki alan adıyla (reading.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 20 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Harper Adams University",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I918000572",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I918000572",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I918000572 (Harper Adams University); kurumun ana sayfası http://www.harper-adams.ac.uk/ hedef listesindeki alan adıyla (harper-adams.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 9 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Nottingham",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I142263535",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I142263535",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I142263535 (University of Nottingham); kurumun ana sayfası https://www.nottingham.ac.uk/ hedef listesindeki alan adıyla (nottingham.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 72 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Edinburgh",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I98677209",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I98677209",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I98677209 (University of Edinburgh); kurumun ana sayfası https://www.ed.ac.uk hedef listesindeki alan adıyla (ed.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 43 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Bologna",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I9360294",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I9360294",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I9360294 (University of Bologna); kurumun ana sayfası https://www.unibo.it hedef listesindeki alan adıyla (unibo.it) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 61 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Padua",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I138689650",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I138689650",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I138689650 (University of Padua); kurumun ana sayfası https://www.unipd.it hedef listesindeki alan adıyla (unipd.it) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 63 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Milan",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I189158943",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I189158943",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I189158943 (University of Milan); kurumun ana sayfası https://www.unimi.it hedef listesindeki alan adıyla (unimi.it) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 72 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Turin",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I55143463",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I55143463",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I55143463 (University of Turin); kurumun ana sayfası https://www.unito.it hedef listesindeki alan adıyla (unito.it) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 59 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Córdoba",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I53110688",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I53110688",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I53110688 (University of Córdoba); kurumun ana sayfası https://www.uco.es hedef listesindeki alan adıyla (uco.es) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 29 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universitat Politècnica de València",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I60053951",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I60053951",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I60053951 (Universitat Politècnica de València); kurumun ana sayfası https://www.upv.es hedef listesindeki alan adıyla (upv.es) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 45 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Lleida",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I15766328",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I15766328",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I15766328 (Universitat de Lleida); kurumun ana sayfası https://udl.cat hedef listesindeki alan adıyla (udl.cat) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 15 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "AgroParisTech",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I22248866",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I22248866",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I22248866 (AgroParisTech); kurumun ana sayfası https://www.agroparistech.fr hedef listesindeki alan adıyla (agroparistech.fr) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 41 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Czech University of Life Sciences Prague",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I205984670",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I205984670",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I205984670 (Czech University of Life Sciences Prague); kurumun ana sayfası https://www.czu.cz hedef listesindeki alan adıyla (czu.cz) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 49 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Warsaw University of Life Sciences",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I170230895",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I170230895",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I170230895 (Warsaw University of Life Sciences); kurumun ana sayfası https://www.sggw.edu.pl/ hedef listesindeki alan adıyla (sggw.edu.pl) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 59 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Hungarian University of Agriculture and Life Sciences",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1290523313",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1290523313",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I1290523313 (Magyar Agrár- és Élettudományi Egyetem); kurumun ana sayfası https://www.uni-mate.hu hedef listesindeki alan adıyla (uni-mate.hu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 49 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "BOKU University Vienna",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I92869138",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I92869138",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I92869138 (BOKU University); kurumun ana sayfası https://boku.ac.at hedef listesindeki alan adıyla (boku.ac.at) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 52 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "ETH Zürich",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I35440088",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I35440088",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I35440088 (ETH Zurich); kurumun ana sayfası https://ethz.ch hedef listesindeki alan adıyla (ethz.ch) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 42 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Agroscope",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210139035",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210139035",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210139035 (Agroscope); kurumun ana sayfası https://www.agroscope.admin.ch/agroscope/en/home.html hedef listesindeki alan adıyla (agroscope.admin.ch) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 28 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "FiBL",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210142250",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210142250",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210142250 (Forschungsinstitut für Biologischen Landbau); kurumun ana sayfası http://www.fibl.org/en/homepage.html hedef listesindeki alan adıyla (fibl.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 19 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Thünen Institute",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210093792",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210093792",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210093792 (Johann Heinrich von Thünen-Institut); kurumun ana sayfası https://www.thuenen.de/en/ hedef listesindeki alan adıyla (thuenen.de) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 9 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "SRUC",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I260719752",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I260719752",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I260719752 (Scotland's Rural College); kurumun ana sayfası https://www.sruc.ac.uk hedef listesindeki alan adıyla (sruc.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 15 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "James Hutton Institute",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I15477984",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I15477984",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I15477984 (James Hutton Institute); kurumun ana sayfası https://www.hutton.ac.uk hedef listesindeki alan adıyla (hutton.ac.uk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 18 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "CREA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210125105",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210125105",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210125105 (Consiglio per la ricerca in agricoltura e l’analisi dell’economia agraria); kurumun ana sayfası https://www.crea.gov.it hedef listesindeki alan adıyla (crea.gov.it) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 51 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "IRTA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210100913",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210100913",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210100913 (Institute of Agrifood Research and Technology); kurumun ana sayfası https://www.irta.cat hedef listesindeki alan adıyla (irta.cat) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 32 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Terres Inovia",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405252842",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405252842",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4405252842 (Terres Inovia); kurumun ana sayfası https://www.terresinovia.fr hedef listesindeki alan adıyla (terresinovia.fr) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 3 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Chinese Academy of Agricultural Sciences",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210138501",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210138501",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210138501 (Chinese Academy of Agricultural Sciences); kurumun ana sayfası http://www.caas.cn/en/ hedef listesindeki alan adıyla (caas.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 555 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Chinese Academy of Sciences",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I19820366",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I19820366",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I19820366 (Chinese Academy of Sciences); kurumun ana sayfası https://www.cas.cn hedef listesindeki alan adıyla (cas.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 927 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "China Agricultural University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I52158045",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I52158045",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I52158045 (China Agricultural University); kurumun ana sayfası https://en.cau.edu.cn/ hedef listesindeki alan adıyla (cau.edu.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 322 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Nanjing Agricultural University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I119454577",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I119454577",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I119454577 (Nanjing Agricultural University); kurumun ana sayfası https://www.njau.edu.cn hedef listesindeki alan adıyla (njau.edu.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 263 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Zhejiang University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I76130692",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I76130692",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I76130692 (Zhejiang University); kurumun ana sayfası https://www.zju.edu.cn hedef listesindeki alan adıyla (zju.edu.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 222 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Huazhong Agricultural University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I204823248",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I204823248",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I204823248 (Huazhong Agricultural University); kurumun ana sayfası https://www.hzau.edu.cn hedef listesindeki alan adıyla (hzau.edu.cn) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 207 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "NARO",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1323638106",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1323638106",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I1323638106 (National Agriculture and Food Research Organization); kurumun ana sayfası https://www.naro.go.jp/ hedef listesindeki alan adıyla (naro.go.jp) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 35 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Tokyo",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I74801974",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I74801974",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I74801974 (The University of Tokyo); kurumun ana sayfası https://www.u-tokyo.ac.jp hedef listesindeki alan adıyla (u-tokyo.ac.jp) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 71 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Kyoto University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I22299242",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I22299242",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I22299242 (Kyoto University); kurumun ana sayfası http://www.kyoto-u.ac.jp/en hedef listesindeki alan adıyla (kyoto-u.ac.jp) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 45 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Hokkaido University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I205349734",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I205349734",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I205349734 (Hokkaido University); kurumun ana sayfası https://www.global.hokudai.ac.jp/ hedef listesindeki alan adıyla (hokudai.ac.jp) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 55 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Seoul National University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I139264467",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I139264467",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I139264467 (Seoul National University); kurumun ana sayfası https://www.snu.ac.kr hedef listesindeki alan adıyla (snu.ac.kr) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 59 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Indian Agricultural Research Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I45509622",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I45509622",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I45509622 (Indian Agricultural Research Institute); kurumun ana sayfası https://www.iari.res.in/ hedef listesindeki alan adıyla (iari.res.in) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 116 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "National Dairy Research Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I187279525",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I187279525",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I187279525 (National Dairy Research Institute); kurumun ana sayfası http://www.ndri.res.in/ndri/Design/Index.html hedef listesindeki alan adıyla (ndri.res.in) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 31 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Punjab Agricultural University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I899646",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I899646",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I899646 (Punjab Agricultural University); kurumun ana sayfası https://pau.edu/ hedef listesindeki alan adıyla (pau.edu) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 76 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Tamil Nadu Agricultural University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I134900695",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I134900695",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I134900695 (Tamil Nadu Agricultural University); kurumun ana sayfası https://tnau.ac.in hedef listesindeki alan adıyla (tnau.ac.in) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 64 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Bangladesh Agricultural Research Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I80738882",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I80738882",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I80738882 (Bangladesh Agricultural Research Institute); kurumun ana sayfası https://bari.gov.bd/ hedef listesindeki alan adıyla (bari.gov.bd) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 10 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Bangladesh Rice Research Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I7299805",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I7299805",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I7299805 (Bangladesh Rice Research Institute); kurumun ana sayfası http://www.brri.gov.bd/ hedef listesindeki alan adıyla (brri.gov.bd) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 8 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Pakistan Agricultural Research Council",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I2799809383",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I2799809383",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I2799809383 (Pakistan Agricultural Research Council); kurumun ana sayfası https://www.parc.gov.pk hedef listesindeki alan adıyla (parc.gov.pk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 16 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Agriculture Faisalabad",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I61623833",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I61623833",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I61623833 (University of Agriculture Faisalabad); kurumun ana sayfası https://web.uaf.edu.pk/ hedef listesindeki alan adıyla (uaf.edu.pk) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 73 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Kasetsart University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I198105771",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I198105771",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I198105771 (Kasetsart University); kurumun ana sayfası https://www.ku.ac.th/ hedef listesindeki alan adıyla (ku.ac.th) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 68 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universiti Putra Malaysia",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I130343225",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I130343225",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I130343225 (Universiti Putra Malaysia); kurumun ana sayfası https://upm.edu.my hedef listesindeki alan adıyla (upm.edu.my) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 59 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "MARDI",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I72600253",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I72600253",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I72600253 (Malaysian Agricultural Research and Development Institute); kurumun ana sayfası https://www.mardi.gov.my/ hedef listesindeki alan adıyla (mardi.gov.my) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 11 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Philippine Rice Research Institute",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I166305524",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I166305524",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I166305524 (Philippine Rice Research Institute); kurumun ana sayfası http://www.philrice.gov.ph/ hedef listesindeki alan adıyla (philrice.gov.ph) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 3 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "BRIN",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4387154144",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4387154144",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4387154144 (National Research and Innovation Agency); kurumun ana sayfası https://www.brin.go.id hedef listesindeki alan adıyla (brin.go.id) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 147 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Queensland",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I165143802",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I165143802",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I165143802 (The University of Queensland); kurumun ana sayfası https://www.uq.edu.au hedef listesindeki alan adıyla (uq.edu.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 113 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Adelaide",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I5681781",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I5681781",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I5681781 (The University of Adelaide); kurumun ana sayfası https://www.adelaide.edu.au hedef listesindeki alan adıyla (adelaide.edu.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 35 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Melbourne",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I165779595",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I165779595",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I165779595 (The University of Melbourne); kurumun ana sayfası https://www.unimelb.edu.au hedef listesindeki alan adıyla (unimelb.edu.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 52 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Western Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I177877127",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I177877127",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I177877127 (The University of Western Australia); kurumun ana sayfası https://www.uwa.edu.au hedef listesindeki alan adıyla (uwa.edu.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 246 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Sydney",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I129604602",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I129604602",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I129604602 (The University of Sydney); kurumun ana sayfası https://www.sydney.edu.au hedef listesindeki alan adıyla (sydney.edu.au) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 46 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Lincoln University",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I184746854",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I184746854",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I184746854 (Lincoln University); kurumun ana sayfası https://www.lincoln.ac.nz hedef listesindeki alan adıyla (lincoln.ac.nz) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 23 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Massey University",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I51158804",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I51158804",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I51158804 (Massey University); kurumun ana sayfası https://www.massey.ac.nz hedef listesindeki alan adıyla (massey.ac.nz) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 23 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "KALRO",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210098278",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210098278",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210098278 (Kenya Agricultural and Livestock Research Organization); kurumun ana sayfası http://www.kalro.org/ hedef listesindeki alan adıyla (kalro.org) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 5 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Agricultural Research Council South Africa",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210151505",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210151505",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210151505 (Agricultural Research Council of South Africa); kurumun ana sayfası http://www.arc.agric.za/Pages/Home.aspx hedef listesindeki alan adıyla (arc.agric.za) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 27 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Sultan Qaboos University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I47818738",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I47818738",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I47818738 (Sultan Qaboos University); kurumun ana sayfası https://www.squ.edu.om hedef listesindeki alan adıyla (squ.edu.om) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 27 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "King Abdullah University of Science and Technology",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I71920554",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I71920554",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I71920554 (King Abdullah University of Science and Technology); kurumun ana sayfası https://www.kaust.edu.sa hedef listesindeki alan adıyla (kaust.edu.sa) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 18 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "King Saud University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I28022161",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I28022161",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I28022161 (King Saud University); kurumun ana sayfası https://ksu.edu.sa hedef listesindeki alan adıyla (ksu.edu.sa) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 117 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "United Arab Emirates University",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I201726411",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I201726411",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I201726411 (United Arab Emirates University); kurumun ana sayfası https://www.uaeu.ac.ae hedef listesindeki alan adıyla (uaeu.ac.ae) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 30 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Pretoria",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I69552723",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I69552723",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I69552723 (University of Pretoria); kurumun ana sayfası https://www.up.ac.za hedef listesindeki alan adıyla (up.ac.za) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 57 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Stellenbosch University",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I26092322",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I26092322",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I26092322 (Stellenbosch University); kurumun ana sayfası https://www.sun.ac.za hedef listesindeki alan adıyla (sun.ac.za) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 46 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Nairobi",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I12859529",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I12859529",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I12859529 (University of Nairobi); kurumun ana sayfası http://www.uonbi.ac.ke/ hedef listesindeki alan adıyla (uonbi.ac.ke) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 18 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Federal University of Viçosa",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I146165071",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I146165071",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I146165071 (Universidade Federal de Viçosa); kurumun ana sayfası https://www.ufv.br hedef listesindeki alan adıyla (ufv.br) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 109 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "University of Campinas",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I181391015",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I181391015",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I181391015 (Universidade Estadual de Campinas (UNICAMP)); kurumun ana sayfası https://www.unicamp.br hedef listesindeki alan adıyla (unicamp.br) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 109 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Federal University of Lavras",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I1315085146",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1315085146",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I1315085146 (Universidade Federal de Lavras); kurumun ana sayfası https://ufla.br hedef listesindeki alan adıyla (ufla.br) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 81 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad de Buenos Aires",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I24354313",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I24354313",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I24354313 (Universidad de Buenos Aires); kurumun ana sayfası https://www.uba.ar hedef listesindeki alan adıyla (uba.ar) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 62 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad Nacional de Córdoba",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I166401450",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I166401450",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I166401450 (Universidad Nacional de Córdoba); kurumun ana sayfası https://www.unc.edu.ar hedef listesindeki alan adıyla (unc.edu.ar) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 29 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad de Chile",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I69737025",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I69737025",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I69737025 (Universidad de Chile); kurumun ana sayfası https://uchile.cl/ hedef listesindeki alan adıyla (uchile.cl) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 33 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad Nacional Agraria La Molina",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I79080234",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I79080234",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I79080234 (Universidad Nacional Agraria La Molina); kurumun ana sayfası https://www.lamolina.edu.pe hedef listesindeki alan adıyla (lamolina.edu.pe) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 9 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad Nacional de Colombia",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I36243813",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I36243813",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I36243813 (Universidad Nacional de Colombia); kurumun ana sayfası https://unal.edu.co hedef listesindeki alan adıyla (unal.edu.co) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 60 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Universidad Autónoma Chapingo",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I31466659",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I31466659",
+    "discovery_method": "api",
+    "okuma_gunu": "sali",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I31466659 (Chapingo Autonomous University); kurumun ana sayfası https://chapingo.mx hedef listesindeki alan adıyla (chapingo.mx) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 36 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "INIFAP",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210086193",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210086193",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210086193 (Instituto Nacional de Investigaciones Forestales Agrícolas y Pecuarias); kurumun ana sayfası https://www.gob.mx/inifap hedef listesindeki alan adıyla (gob.mx/inifap) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 71 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "AGROSAVIA",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4210131753",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210131753",
+    "discovery_method": "api",
+    "okuma_gunu": "carsamba",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kurum kaydı I4210131753 (Corporación Colombiana de Investigación Agropecuaria – AGROSAVIA); kurumun ana sayfası https://www.agrosavia.co hedef listesindeki alan adıyla (agrosavia.co) eşleşti. 13 Kasım–13 Aralık 2026 arasında tarım alanında (field 11) 15 makale (canlı sayım). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Field Crops Research",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S148071443",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0378-4290",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S148071443 (Field Crops Research, Elsevier BV), ISSN-L 0378-4290; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "European Journal of Agronomy",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S129843401",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1161-0301",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S129843401 (European Journal of Agronomy, Elsevier BV), ISSN-L 1161-0301; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agronomy Journal",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S139950591",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0002-1962",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S139950591 (Agronomy Journal, Wiley), ISSN-L 0002-1962; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Crop Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S48277251",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0011-183X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S48277251 (Crop Science, Wiley), ISSN-L 0011-183X; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agricultural Systems",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S157560195",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0308-521X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S157560195 (Agricultural Systems, Elsevier BV), ISSN-L 0308-521X; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agricultural and Forest Meteorology",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S17729819",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0168-1923",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S17729819 (Agricultural and Forest Meteorology, Elsevier BV), ISSN-L 0168-1923; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agricultural Water Management",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S104641133",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0378-3774",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S104641133 (Agricultural Water Management, Elsevier BV), ISSN-L 0378-3774; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Plant and Soil",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S11781297",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0032-079X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S11781297 (Plant and Soil, Springer Science+Business Media), ISSN-L 0032-079X; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Scientia Horticulturae",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S193620188",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0304-4238",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S193620188 (Scientia Horticulturae, Elsevier BV), ISSN-L 0304-4238; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Precision Agriculture",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S42419699",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1385-2256",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S42419699 (Precision Agriculture, Springer Science+Business Media), ISSN-L 1385-2256; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Computers and Electronics in Agriculture",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S116775814",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0168-1699",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S116775814 (Computers and Electronics in Agriculture, Elsevier BV), ISSN-L 0168-1699; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Biosystems Engineering",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S65230043",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1537-5110",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S65230043 (Biosystems Engineering, Elsevier BV), ISSN-L 1537-5110; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Plant Physiology",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S42294715",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0032-0889",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S42294715 (PLANT PHYSIOLOGY, Oxford University Press), ISSN-L 0032-0889; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "The Plant Journal",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S67862205",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0960-7412",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S67862205 (The Plant Journal, Wiley), ISSN-L 0960-7412; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Frontiers in Plant Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2493613807",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1664-462X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S2493613807 (Frontiers in Plant Science, Frontiers Media), ISSN-L 1664-462X; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Plant Disease",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S135458494",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0191-2917",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S135458494 (Plant Disease, American Phytopathological Society), ISSN-L 0191-2917; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Crop Protection",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S98430239",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0261-2194",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S98430239 (Crop Protection, Elsevier BV), ISSN-L 0261-2194; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Pest Management Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S31777576",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1526-498X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S31777576 (Pest Management Science, Wiley), ISSN-L 1526-498X; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Dairy Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S28349394",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0022-0302",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S28349394 (Journal of Dairy Science, Elsevier BV), ISSN-L 0022-0302; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Animal",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S66388299",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1751-7311",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S66388299 (animal, Elsevier BV), ISSN-L 1751-7311; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Animal Feed Science and Technology",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S171407314",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0377-8401",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S171407314 (Animal Feed Science and Technology, Elsevier BV), ISSN-L 0377-8401; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Livestock Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S14620535",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1871-1413",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S14620535 (Livestock Science, Elsevier BV), ISSN-L 1871-1413; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Animal Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S72684844",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0021-8812",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S72684844 (Journal of Animal Science, Oxford University Press), ISSN-L 0021-8812; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Poultry Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S133896805",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0032-5791",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S133896805 (Poultry Science, Elsevier BV), ISSN-L 0032-5791; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "British Poultry Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S111213849",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0007-1668",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S111213849 (British Poultry Science, Taylor & Francis), ISSN-L 0007-1668; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Small Ruminant Research",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S127169255",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0921-4488",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S127169255 (Small Ruminant Research, Elsevier BV), ISSN-L 0921-4488; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Veterinary Research",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S134003780",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0928-4249",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S134003780 (Veterinary Research, BioMed Central), ISSN-L 0928-4249; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Preventive Veterinary Medicine",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S178566096",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0167-5877",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S178566096 (Preventive Veterinary Medicine, Elsevier BV), ISSN-L 0167-5877; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Animal Nutrition",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764806997",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2405-6383",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S2764806997 (Animal nutrition, KeAi), ISSN-L 2405-6383; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Animal Physiology and Animal Nutrition",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S77728970",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0931-2439",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S77728970 (Journal of Animal Physiology and Animal Nutrition, Wiley), ISSN-L 0931-2439; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agricultural Economics",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S154775064",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0169-5150",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S154775064 (Agricultural Economics, Wiley), ISSN-L 0169-5150; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "American Journal of Agricultural Economics",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S91754907",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0002-9092",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S91754907 (American Journal of Agricultural Economics, Wiley), ISSN-L 0002-9092; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "European Review of Agricultural Economics",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S32361082",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0165-1587",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S32361082 (European Review of Agricultural Economics, Oxford University Press), ISSN-L 0165-1587; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Food Policy",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S63571384",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0306-9192",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S63571384 (Food Policy, Elsevier BV), ISSN-L 0306-9192; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Global Food Security",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764561087",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2211-9124",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S2764561087 (Global Food Security, Elsevier BV), ISSN-L 2211-9124; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Food Security",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S73449225",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1876-4517",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S73449225 (Food Security, Springer Science+Business Media), ISSN-L 1876-4517; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Rural Studies",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S28036099",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0743-0167",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S28036099 (Journal of Rural Studies, Elsevier BV), ISSN-L 0743-0167; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Agricultural Finance Review",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S19383905",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0002-1466",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S19383905 (Agricultural Finance Review, Emerald Publishing Limited), ISSN-L 0002-1466; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Resources, Conservation and Recycling",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S18051569",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0921-3449",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S18051569 (Resources Conservation and Recycling, Elsevier BV), ISSN-L 0921-3449; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Journal of Cleaner Production",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S58516903",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0959-6526",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S58516903 (Journal of Cleaner Production, Elsevier BV), ISSN-L 0959-6526; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Sustainable Production and Consumption",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S2764749963",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2352-5509",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): OpenAlex kaynak kaydı S2764749963 (Sustainable Production and Consumption, Elsevier BV), ISSN-L 2352-5509; ad tam eşleşmesiyle bulundu. Haftalık okunur; son 30 günün makale künyeleri (en çok 30); künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "The Dairy Site",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.thedairysite.com/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.thedairysite.com/all.rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (21 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "The Poultry Site",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.thepoultrysite.com/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.thepoultrysite.com/all.rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (18 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "The Pig Site",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.thepigsite.com/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.thepigsite.com/all.rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (20 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "The Cattle Site",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.thecattlesite.com/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.thecattlesite.com/all.rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 30 öğe (24 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Potato News Today",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.potatonewstoday.com/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.potatonewstoday.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 25 öğe (11 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Food Tank",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://foodtank.com/",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "ok",
+    "feed_url": "https://foodtank.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (15 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Milling and Grain",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://millingandgrain.com/",
+    "topics": [
+      "crops",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://millingandgrain.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 20 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Feed & Additive Magazine",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.feedandadditive.com/",
+    "topics": [
+      "feed",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.feedandadditive.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "CATIE",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.catie.ac.cr/",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.catie.ac.cr/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (1 tarım terimli başlık).",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "IITA haberleri",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://iita.org/",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://iita.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Crop Trust",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.croptrust.org/",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.croptrust.org/news-events/news/rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 6 öğe (4 tarım terimli başlık).",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Apimondia",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://apimondia.org/",
+    "topics": [
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://apimondia.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Farmers' Federation Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://nff.org.au/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://nff.org.au/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (5 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ASAJA",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "industry",
+    "homepage": "https://www.asaja.com/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.asaja.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 10 öğe (2 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "European Environment Agency",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.eea.europa.eu/",
+    "topics": [
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.eea.europa.eu/en/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 9 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "International Olive Council",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.internationaloliveoil.org/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.internationaloliveoil.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 7 öğe (3 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "The Fertilizer Institute",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.tfi.org/",
+    "topics": [
+      "inputs",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.tfi.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 6 öğe (2 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "EAAP",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://eaap.org/",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://eaap.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 6 öğe (2 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IGRAC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://un-igrac.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://un-igrac.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 5 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "EurAgEng",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://eurageng.eu/",
+    "topics": [
+      "machinery",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://eurageng.eu/?feed=rss2",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 5 öğe (5 tarım terimli başlık).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "British Geological Survey",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.bgs.ac.uk/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.bgs.ac.uk/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 4 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "CILSS",
+    "region": "Afrika",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://www.cilss.int/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.cilss.int/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "agri benchmark",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://agribenchmark.org/",
+    "topics": [
+      "economics",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://agribenchmark.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Global Seafood Alliance",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.globalseafood.org/",
+    "topics": [
+      "livestock",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.globalseafood.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ICAR",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.icar.org/",
+    "topics": [
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.icar.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 2 öğe (2 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Global Cold Chain Alliance",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.gcca.org/",
+    "topics": [
+      "trade"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.gcca.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 2 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "IFCN Dairy Research Network",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://ifcndairy.org/",
+    "topics": [
+      "livestock",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": "https://ifcndairy.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 1 öğe (1 tarım terimli başlık).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "FoodDrinkEurope",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.fooddrinkeurope.eu/",
+    "topics": [
+      "consumption",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.fooddrinkeurope.eu/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 1 öğe (1 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Canadian Federation of Agriculture",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://cfa-fca.ca/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://cfa-fca.ca/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 1 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "US Wheat Associates",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://uswheat.org/",
+    "topics": [
+      "crops",
+      "trade"
+    ],
+    "status": "ok",
+    "feed_url": "https://uswheat.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 1 öğe (1 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Copernicus Data Space Ecosystem",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://dataspace.copernicus.eu/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://dataspace.copernicus.eu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 26 öğe (1 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "International Coffee Organization",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ico.org/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://ico.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "International Cotton Advisory Committee",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://icac.org/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://icac.org/home/feed",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Fertilizers Europe",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.fertilizerseurope.com/",
+    "topics": [
+      "inputs"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.fertilizerseurope.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IPPC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ippc.int/",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ippc.int/en/blog/feeds/rss/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IRAC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://irac-online.org/",
+    "topics": [
+      "inputs"
+    ],
+    "status": "ok",
+    "feed_url": "https://irac-online.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Dairy Cattle Reproduction Council",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.dcrcouncil.org/",
+    "topics": [
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.dcrcouncil.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Mastitis Council",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.nmconline.org/",
+    "topics": [
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.nmconline.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "FEFAC",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://fefac.eu/",
+    "topics": [
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://fefac.eu/home/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IPIFF",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://ipiff.org/",
+    "topics": [
+      "feed"
+    ],
+    "status": "ok",
+    "feed_url": "https://ipiff.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "CEMA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://cema-agri.org/",
+    "topics": [
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://cema-agri.org/?format=feed&type=rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "AgStack",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://agstack.org/",
+    "topics": [
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://agstack.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "European Biogas Association",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.europeanbiogas.eu/",
+    "topics": [
+      "inputs",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.europeanbiogas.eu/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IEA Bioenergy",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ieabioenergy.com/",
+    "topics": [
+      "inputs",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ieabioenergy.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "IAOM",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.iaom.org/",
+    "topics": [
+      "crops",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.iaom.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "GEAPS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.geaps.com/",
+    "topics": [
+      "crops",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.geaps.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Irish Farmers' Association",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.ifa.ie/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ifa.ie/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
   }
 ]

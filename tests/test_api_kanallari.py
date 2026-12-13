@@ -137,3 +137,12 @@ def test_haftalik_kaynak_yalniz_okuma_gununde_istek_gonderir(monkeypatch):
     assert r["status"] == "ok" and r["items"] == [] and "pazartesi" in r["atlandi"] and istek == []
     assert si.read_once(s, "2026-12-14")["status"] == "ok" and istek == ["2026-12-14"]   # pazartesi okunur
     assert si.haftalik_atla({"name": "x"}, "2026-12-13") is None                   # alan yoksa her gün
+
+
+def test_gunluk_kaynak_gunde_tek_dongude_okunur():
+    from app import source_intake as si
+    s = {"name": "x", "okuma_gunu": "gunluk"}
+    assert si.haftalik_atla(s, "2026-12-13", saat=4) is None and si.haftalik_atla(s, "2026-12-14", saat=7) is None
+    for saat in (0, 3, 8, 12, 16, 20):
+        r = si.haftalik_atla(s, "2026-12-13", saat=saat)
+        assert r["status"] == "ok" and r["items"] == [] and r["method"] == "gunluk"
