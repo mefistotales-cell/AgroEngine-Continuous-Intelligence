@@ -110,3 +110,61 @@ def test_borsalar_liste_okuyucuda_ve_hedefe_esli():
     adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
     assert not {a["name"] for a in adaylar} & set(kayit)
     assert "Kırklareli Ticaret Borsası" not in kayit  # her haberde aynı tarih (sitenin ortak damgası): yanlış tarih üretilmez
+
+
+def test_uretici_birlikleri_liste_okuyucuda():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    hedef = {k["ad"]: k for k in json.loads((KOK / "config/turkiye_250.json").read_text(encoding="utf-8"))["kaynaklar"]}
+    for ad in ("YUM-BİR", "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği"):
+        s = kayit[ad]
+        assert s["liste_deseni"].startswith("^/") and "livestock" in s["topics"] and hedef[ad]["kayit"] == [ad]
+    # her haberde aynı tarih (sitenin ortak damgası) ya da tarih yok: yanlış tarih üretilmez
+    assert not {"Türkiye Tarım Kredi Kooperatifleri", "MARMARABİRLİK", "ÇUKOBİRLİK"} & set(kayit)
+
+
+def test_teknoloji_liste_okuyucuda():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    for ad in ("TÜBİTAK MAM", "İTÜ ARI Teknokent"):
+        assert kayit[ad]["liste_deseni"].startswith("^/") and "technology" in kayit[ad]["topics"]
+    assert not {"Mersin Teknopark", "TÜBİTAK BİLGEM"} & set(kayit)  # robots yasağı / güncel haber yok
+
+
+def test_meslek_kuruluslari_ve_gida_muhendisleri_adresi():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    for ad in ("TSÜAB", "Akdeniz İhracatçı Birlikleri"):
+        assert kayit[ad]["liste_deseni"].startswith("^/")
+    adaylar = {a["name"]: a for a in json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]}
+    assert adaylar["Gıda Mühendisleri Odası"]["homepage"] == "https://www.gida.org.tr/"  # gmo.org.tr: Gemi Mühendisleri Odası
+
+
+def test_epias_rss_ile_kayitta():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    assert kayit["EPİAŞ"]["feed_url"] == "https://www.epias.com.tr/feed/" and kayit["EPİAŞ"]["filter"] == "agri_only"
+
+
+HAFTALIK = {"carsamba": ["İpekyolu Kalkınma Ajansı", "Batı Akdeniz Kalkınma Ajansı", "Doğu Akdeniz Kalkınma Ajansı", "Ahiler Kalkınma Ajansı"],
+            "persembe": ["Diyarbakır Ticaret Borsası", "Sivas Ticaret Borsası", "Kayseri Ticaret Borsası"],
+            "cuma": ["YUM-BİR", "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği", "TSÜAB", "Akdeniz İhracatçı Birlikleri",
+                     "Türkiye Ziraat Odaları Birliği", "Türk Veteriner Hekimleri Birliği"],
+            "pazartesi": ["TÜBİTAK MAM", "İTÜ ARI Teknokent", "EPİAŞ"]}
+
+
+def test_turkiye_250_ile_eklenenler_haftalik_okunur():
+    # Editör talimatı (13 Aralık 2026): Türkiye 250 ile eklenen kaynaklar haftada bir okunur; yük günlere dağıtılır.
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    for gun, adlar in HAFTALIK.items():
+        for ad in adlar:
+            assert kayit[ad]["okuma_gunu"] == gun, ad
+    assert all(s["okuma_gunu"] == "sali" for s in kayit.values() if s.get("api") == "openalex_kurum" and s["region"] == "Türkiye")
+
+
+def test_toprak_su_dergisi_soil_studies_issn_ile():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    s = kayit["Toprak Su Dergisi"]
+    assert s["api"] == "openalex_dergi" and s["issn"] == "2146-7072" and s["okuma_gunu"] == "pazartesi"
+
+
+def test_resmi_gazete_gunluk_ve_tarim_suzgecli():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    s = kayit["Resmî Gazete"]
+    assert s["api"] == "resmi_gazete" and s["filter"] == "agri_only" and s["okuma_gunu"] == "gunluk"  # sayfa yalnız o günü verir
