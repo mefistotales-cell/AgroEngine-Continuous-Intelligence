@@ -91,7 +91,7 @@ def _days_since(day, today):
 # --- 1. Aday seçimi (künye ve lisans science.py'de doğrulanmıştır) -------------------------------------------------
 
 def candidates(archive, cfg, limit=None, today=None):
-    """Hazinede en son sürümü işlenebilir (CC lisanslı) tam metinli, geri çekilmemiş, DOI'li ve henüz incelenmemiş bilim
+    """Hazinede en son sürümü işlenebilir (CC lisanslı ya da lisansı belirtilmemiş açık erişim: yalnız bilgi) tam metinli, geri çekilmemiş, DOI'li ve henüz incelenmemiş bilim
     kayıtları → ([(anahtar, yük, kaynaklar)], PDF'i izinli alan adı dışında olanların sayısı). Kanal (Europe PMC ya da PDF)
     çalışma sırasında seçilir."""
     if not archive or not Path(archive).exists():
@@ -117,6 +117,8 @@ def candidates(archive, cfg, limit=None, today=None):
         if not pdf_allowed(ft.get("pdf_url"), cfg):
             other_host += 1
         out.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
+    # Lisans kuralı (bilim_tam_metin.json → lisans_kurali): CC lisanslılar önce, lisansı belirtilmemiş ("yalnız bilgi") sonra.
+    out.sort(key=lambda r: ((r[1].get("fulltext") or {}).get("usage") == "yalniz_bilgi"))
     return (out[:limit] if limit else out), other_host
 
 

@@ -122,3 +122,4 @@ Ayrıntı `docs/SUNUCU_ILKESI.md`.
 | 20 pilot araştırma | 20/20 pilot soruya bağlı; her V7 sorusu yürütücüde baştan sona çalışır |
 | Derin araştırma haftalık programı | `app.derin_arastirma` sunucu döngüsünde (iş akışı dosyası değil); sunucuya dağıtım editör onayı ve süren döngü bitince |
 | Patent ve Ar-Ge okuyucuları | okuyucu `app.patent_kanallari` hazır ve kapalı; lisans doğrulaması ve anahtar bekliyor |
+| TOB/TAGEM derin erişim | envanter (81 il + kurumlar), sunucu erişim ölçümü, erişim hafızası ve PDF kuyruğu hazır (`app.tob_envanter`); ilk sunucu ölçümü dağıtım sonrası; aşama 2 belge işleme (`app.tob_belge`, Docling + Türkçe alan çıkarımı) hazır, sunucuda Docling kurulumu editör onayı bekliyor |

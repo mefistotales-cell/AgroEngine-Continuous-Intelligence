@@ -1,0 +1,341 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "aciklama",
+  "kurumlar",
+  "il_mudurlugu",
+  "belge_uzantilari",
+  "hedefler_30_gun",
+  "pilotlar",
+  "urun_sozlugu",
+  "belge_isleme",
+  "konu_sozlugu",
+  "yerel_bilgi_sozlugu",
+  "alan_adi_karsiliklari"
+ ],
+ "properties": {
+  "aciklama": {
+   "type": "string",
+   "minLength": 40
+  },
+  "kurumlar": {
+   "type": "array",
+   "minItems": 10,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "ad",
+     "tur",
+     "ust",
+     "adresler",
+     "belge_kokleri",
+     "bilinen_erisim",
+     "kanit",
+     "not"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "ad": {
+      "type": "string",
+      "minLength": 3
+     },
+     "tur": {
+      "enum": [
+       "bakanlik",
+       "genel_mudurluk",
+       "enstitu",
+       "arastirma_portali",
+       "istatistik",
+       "belge_sunucusu",
+       "bagli_kurulus",
+       "ilgili_kurulus",
+       "ilce_mudurlugu",
+       "alt_alan_adi"
+      ]
+     },
+     "ust": {
+      "type": "string"
+     },
+     "adresler": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^https://[a-z0-9.-]+\\.gov\\.tr/"
+      }
+     },
+     "belge_kokleri": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^https://[a-z0-9.-]+\\.gov\\.tr/"
+      }
+     },
+     "bilinen_erisim": {
+      "enum": [
+       "olculmedi",
+       "liste_okunabilir",
+       "robots_yasagi",
+       "robots_yasagi_olasi",
+       "http_404",
+       "ayri_site_yok"
+      ]
+     },
+     "kanit": {
+      "type": "string"
+     },
+     "not": {
+      "type": "string"
+     }
+    },
+    "if": {
+     "properties": {
+      "bilinen_erisim": {
+       "enum": [
+        "liste_okunabilir",
+        "robots_yasagi",
+        "http_404"
+       ]
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "kanit": {
+       "minLength": 10
+      }
+     }
+    }
+   }
+  },
+  "il_mudurlugu": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "adres_kurali",
+    "kesif_yollari",
+    "sunucu_olcumu_ok",
+    "slug_istisnalari"
+   ],
+   "properties": {
+    "adres_kurali": {
+     "const": "https://{slug}.tarimorman.gov.tr/"
+    },
+    "kesif_yollari": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+$"
+     }
+    },
+    "sunucu_olcumu_ok": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "slug_istisnalari": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[a-z]+$"
+     }
+    }
+   }
+  },
+  "belge_uzantilari": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]{2,5}$"
+   }
+  },
+  "hedefler_30_gun": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "alan",
+     "hedef",
+     "birim"
+    ],
+    "properties": {
+     "alan": {
+      "type": "string"
+     },
+     "hedef": {
+      "type": "number",
+      "minimum": 0
+     },
+     "birim": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "pilotlar": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "ad",
+     "arastirma_sorusu",
+     "anahtar_sozcukler"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "ad": {
+      "type": "string"
+     },
+     "arastirma_sorusu": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "anahtar_sozcukler": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 3
+      }
+     }
+    }
+   }
+  },
+  "urun_sozlugu": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 3
+    }
+   }
+  },
+  "belge_isleme": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "parti",
+    "butce_sn",
+    "en_buyuk_bayt",
+    "en_cok_sayfa",
+    "alinti_karakter",
+    "kategori_basina",
+    "izinli_alan_soneki",
+    "sayisal_kayit_siniri",
+    "alan_araligi_sn",
+    "ozet_parti"
+   ],
+   "properties": {
+    "parti": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "butce_sn": {
+     "type": "integer",
+     "minimum": 60,
+     "maximum": 3600
+    },
+    "en_buyuk_bayt": {
+     "type": "integer",
+     "minimum": 1000000,
+     "maximum": 40000000
+    },
+    "en_cok_sayfa": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "alinti_karakter": {
+     "type": "integer",
+     "minimum": 80,
+     "maximum": 600
+    },
+    "kategori_basina": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "izinli_alan_soneki": {
+     "const": ".gov.tr"
+    },
+    "sayisal_kayit_siniri": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 20000
+    },
+    "alan_araligi_sn": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120
+    },
+    "ozet_parti": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 500
+    }
+   }
+  },
+  "konu_sozlugu": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "pattern": "^[a-z_]+$"
+   },
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 3
+    }
+   }
+  },
+  "yerel_bilgi_sozlugu": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "pattern": "^[a-z_]+$"
+   },
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 3
+    }
+   }
+  },
+  "alan_adi_karsiliklari": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z0-9.-]+\\.gov\\.tr$"
+   },
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[a-z0-9.-]+\\.gov\\.tr$"
+   }
+  }
+ }
+}

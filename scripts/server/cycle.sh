@@ -132,7 +132,7 @@ step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazel
 # V7 derin araştırma programı (salt okur, TSİ gününe göre günde en çok bir kez): config/v7_gelistirme.json
 # derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
 # Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
-step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3"
+step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --tob-durum "$STATE/tob-erisim.sqlite3"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
@@ -147,6 +147,16 @@ step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-so
 # Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
 # yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
 step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
+# TOB/TAGEM kurumsal kaynak ağı (6 saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
+# erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
+# Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
+step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
+# TOB/TAGEM belge işleme (aşama 2, 6 saatte bir): kuyruktaki PDF'ler sıralı, en çok 4 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
+# tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
+# (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 2 GB.
+# Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
+[ -d "$STATE/docling-modeller" ] && export DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1
+step tob_belge timeout 900 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

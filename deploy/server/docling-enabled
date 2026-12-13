@@ -1,0 +1,3 @@
+Editör kararı, 13 Aralık 2026 (PR #419, "Docling'i de kur"): Docling sunucuda kurulur (scripts/server/bootstrap.sh).
+Kullanım: TOB/TAGEM ve OpenAlex açık erişimli yayınlarından yalnız bilgi çıkarımı (app.tob_belge). Ücretli servis yok.
+Kaldırmak için bu dosya silinir ve sunucudaki /etc/agroengine/docling-enabled kaldırılır.

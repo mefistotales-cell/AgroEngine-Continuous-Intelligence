@@ -282,3 +282,31 @@ Açıklama, modülün kendi belge dizesinin Türkçesidir. Belge dizesi yoksa ko
 | visual_intelligence | Raporlama ve görselleştirme | betik | Editoryal görsel planları ve belirlenimci hesaplar; indirme ve yayın yok. |
 | web_pilot | Veri toplama | GitHub | Açıkça onaylanmış kamu kurum sayfalarının sınırlı, salt okunur incelemesi. |
 | workflow | Ortak orchestrator | yalnız `api` içe aktarır | Belge dizesi yok. SQLite (`WORKFLOW_DB`, varsayılan `data/workflow.sqlite3`) kayıt ve denetim günlüğü: `ingest`, `transition`, `audit`, `export_archive`; ortak hazineden ayrı ilk iskelet deposu. |
+- **TOB ve TAGEM derin erişim (13 Aralık 2026):** `config/tob_kurumlari.json` (şemalı; merkez, TAGEM, TEPGE, genel müdürlükler, OGM, DSİ, TİGEM, TMO, ESK; pilotlar, 30 günlük hedefler) + `app/tob_envanter.py`: 81 il müdürlüğü envanteri (`il_merkezleri.json` + adres kuralı), sunucuda robots izinli erişim ölçümü (küçük parti, sıralı, süre ve bellek sınırı, yarıda kalan iş sürer), kök neden sınıfları, belge bağlantısı ve ilçe keşfi, erişim hafızası (`DURUM/tob-erisim.sqlite3`), PDF kuyruğu (`tob-belge-kuyrugu.json`, Docling hattı için), §13 raporu (`tob-erisim.json` → `server-status.json` `tob_erisim`). Döngü adımı `tob_erisim` (6 saatte bir). Belge indirmez; engel aşılmaz. Ayrıntı `docs/TOB_TAGEM_ERISIM.md`; test `tests/test_tob_envanter.py`.
+- **TOB/TAGEM belge işleme, aşama 2 (13 Aralık 2026):** `app/tob_belge.py`: erişim hafızasındaki PDF bağlantıları sıralı, küçük partide (`source_files.fetch` ETag/SHA-256; değişmeyen işlenmez) Docling ile okunur (`science_fulltext.convert` / `blocks_from_docling`); Türkçe kural tabanlı §5 alanları (alıntı + sayfa), tablolardan etiketli sayısal kayıtlar (birim yoksa doğrulama kuyruğu), içerik özetiyle tekillik ve köken, pilot kanıtları. Döngü adımı `tob_belge` (Docling yalnız `/etc/agroengine/docling-enabled` ile kurulur; yoksa atlanır); rapor `tob-belge.json` → `server-status.json` `tob_belge`. Test `tests/test_tob_belge.py`.
+- **TOB/TAGEM tamamlayıcılar (13 Aralık 2026):** site haritası okuma, 19 bilgi türü (`konu_sozlugu`) ve 13 il düzeyi kategori (`yerel_bilgi_sozlugu`), 81 il envanter tablosu (`il_envanteri`), araştırmacı ve deneme süresi alanları, 2010-2026 öncelikli kuyruk, bilim motoru entegrasyonu (`tob_belge.kanitlar`, `arastirma_yurutucu.TOB_DURUM`, `derin_arastirma --tob-durum`). Ayrıntı `docs/TOB_TAGEM_ERISIM.md`.
+- **TOB/TAGEM bilimsel yayınlar ve açık kanallar (#419 devam, 13 Aralık 2026):**
+  - `scripts/tob_openalex.py` künye listesini kodla üretir:
+    - Kurumlar: OpenAlex Türkiye kurumlarından alan adı, soy ağacı ya da kök kurum ilişkisiyle Bakanlık ve bağlı kuruluşlar seçilir (19 kurum; TAGEM ve 9 enstitü, DSİ, OGM, veteriner kontrol enstitüleri, eski bakanlık adları).
+    - Adres aramaları: kurum kaydı olmayan TMO, TİGEM ve ESK için yazar adres metni aranır.
+    - Çıktı `config/tob_openalex.json` (şemalı; kaynak ve tarih) ve `datasets/bilim/tob_kunyeler.jsonl.gz` (7585 künye, tekilleştirme oranı %10.36).
+    - İmleçle sayfalama API anahtarı (e-posta) istediği için sorgular yıl aralıklarına bölünür; saniyede 1 istek, Retry-After.
+  - Lisans kuralı (`config/bilim_tam_metin.json` → `lisans_kurali`, editör kararı): CC lisanslı açık erişim önce işlenir. Lisansı belirtilmemiş ya da CC dışı açık erişim yalnız bilgi çıkarımı için işlenir (`science.fulltext_status` → `usage`). Kapalı erişim işlenmez.
+  - `app/tob_belge.py`:
+    - Künye kuyruğu (`kunye_yukle`; yayıncı alan adı da kapsamda, robots her adreste denetlenir).
+    - Yayıncı başına hız sınırı (`Hiz`) ve Retry-After.
+    - Docling model dosyası sorunu `ortam_hatasi`, belge hatası sayılmaz.
+    - Docling yoksa metin tabanlı PDF için pdfplumber yedeği (`requirements-server.txt`).
+    - Docling editör kararıyla kurulur (`deploy/server/docling-enabled`, bootstrap). Modeller kurulumda bir kez indirilir (`modelleri_indir` → `docling-modeller.json`); döngü `DOCLING_ARTIFACTS_PATH` ile çevrimdışı çalışır.
+    - İngilizce bölüm adları.
+    - Kapalı erişim dahil her künyeden OpenAlex özetiyle kısa alıntılı bilgi (`ozet_bilgi`; özet metni saklanmaz).
+    - Tablo yalnız yer olarak (no, sayfa, boyut) yazılır.
+    - Rapor `kunye`.
+  - `app/tob_envanter.py`:
+    - Vekil sunucu reddi ve bağlantı sıfırlaması `ortam_ag_kisitlamasi` (başarı paydası dışında).
+    - Eski alan adı karşılıkları (`alan_adi_karsiliklari`) ve http/:80 adresler https'e çevrilir.
+    - 9 enstitü, 3 veteriner kontrol enstitüsü ve kutuphane/bulten/akademi alt alan adları `olculmedi` olarak envanterde.
+    - Rapor `kabul` (okunan enstitü ve alt alan adı) ve `ana_site` ("robots_yasagi; açık kanallardan N yayın; izin taslağı hazır"; başarı sayılmaz).
+  - İzin başvurusu taslağı `docs/izin-basvurusu/tarim-orman-bakanligi.md` (gönderilmedi; yalnız editör gönderir).
+  - Ayrıntı `docs/TOB_TAGEM_ERISIM.md`.
+  - Testler: `tests/test_tob_openalex.py`, `tests/test_tob_belge.py`, `tests/test_tob_envanter.py`, `tests/test_izin_basvurusu.py`, `tests/test_science.py`.
