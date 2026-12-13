@@ -19,6 +19,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+V2_KATMAN = "Veri temizleme ve doğrulama"
 YOL = Path(__file__).resolve().parents[1] / "config" / "arastirma_dersleri.json"
 
 KARSILASTIRMA = re.compile(r"compared|than\b|control|versus|\bvs\.?|relative to|untreated|baseline|kontrol|göre|karşı|"
