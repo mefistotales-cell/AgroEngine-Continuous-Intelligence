@@ -113,3 +113,64 @@ def test_persist_report_and_silent_source(tmp_path):
     api = Api()
     assert od.sync_issue(r, api) == 9 and any(c[0] == "POST" and c[1] == "/issues" for c in api.calls)
     assert "Sessiz kaynak" in od.render(r)
+
+
+ATB_METIN = """                               11 ARALIK 2026 – GÜNLÜK İŞLEM FİYATLARI
+             Ürün Adı                        En Düşük (TL)                  En Yüksek (TL)
+Buğday (1.Sınıf Serbest Piyasa Fiyatı)    İşlem gerçekleşmemiştir        İşlem gerçekleşmemiştir
+Mısır (1.Sınıf Serbest Piyasa Fiyatı)             14,700                         15,500
+ Ayçiçeği (40 Rand. Serbest Piyasa
+                                                  32,500                         33,500
+               Fiyatı)
+          Soya Fasulyesi                     27,000 – 28,000                28,000 – 29,000
+             Kütlü Pamuk
+                                                  38,000                         39,500
+     (40 Rand. Makine Toplama)
+      Roll. Çuk. Std. Eks.(41R)                   95,000                         96,000
+                             2026 TMO BUĞDAY ALIM FİYATLARI
+     Ekmeklik Buğday (1.Sınıf)              16,750                               16,750
+"""
+
+
+def test_parse_adanatb_belgedeki_gibi():
+    rows = od.parse_adanatb(ATB_METIN, "https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf", "2026-12-13")
+    got = {(r["series"], r["value"]) for r in rows}
+    assert ("Serbest piyasa|Mısır (1.Sınıf Serbest Piyasa Fiyatı)|en_dusuk", "14,700") in got
+    assert ("Serbest piyasa|Ayçiçeği (40 Rand. Serbest Piyasa Fiyatı)|en_yuksek", "33,500") in got   # bölünmüş ad birleşir
+    assert ("Serbest piyasa|Soya Fasulyesi|en_dusuk", "27,000 – 28,000") in got                        # aralık olduğu gibi
+    assert ("Serbest piyasa|Kütlü Pamuk (40 Rand. Makine Toplama)|en_dusuk", "38,000") in got
+    assert ("2026 TMO BUĞDAY ALIM FİYATLARI|Ekmeklik Buğday (1.Sınıf)|en_yuksek", "16,750") in got
+    assert not any("Buğday (1.Sınıf Serbest" in s for s, _ in got)                                    # işlem yok: kayıt değil
+    assert len(rows) == 12 and {r["period"] for r in rows} == {"2026-12-11"} and {r["region"] for r in rows} == {"Adana"}
+    assert {r["subject"] for r in rows} == {"maize", "sunflower", "soy", "cotton", "wheat"}
+    assert all(r["unit"].startswith("TL (belgede ölçü birimi yazmıyor") for r in rows)                   # birim tahmin edilmez
+    assert od.parse_adanatb(ATB_METIN.replace("11 ARALIK 2026", "tarihsiz"), "u", "d") == []           # tarih yoksa kayıt yok
+
+
+def test_collect_adanatb_akis_sayfa_pdf(monkeypatch):
+    robots_gate.clear()
+    feed = b"""<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>11.12.2026</title><link>https://adanatb.org.tr/bultenler/gunluk-islem/11-12-2026/?utm_source=rss</link></item>
+<item><title>yabanci</title><link>https://baska.org/bultenler/gunluk-islem/x/</link></item></channel></rss>"""
+    sayfa = b'<a href="https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf">PDF</a>'
+    istek = []
+
+    def opener(url, headers):
+        istek.append(url)
+        if url.endswith("robots.txt"):
+            return 200, {}, b"User-agent: *\nDisallow:\n"
+        if headers.get("If-None-Match") == '"p"':
+            return 304, {}, b""
+        if url == od.ADANATB_FEED:
+            return 200, {}, feed
+        if url.endswith("/11-12-2026/"):
+            return 200, {}, sayfa
+        return 200, {"ETag": '"p"'}, b"%PDF-1.6"
+    monkeypatch.setattr(od, "pdf_metni", lambda raw: ATB_METIN)
+    rep = od.collect("adanatb", opener=opener)
+    assert rep["status"] == "ok" and len(rep["records"]) == 12 and rep["file_status"] == "1 PDF"
+    assert not any("baska.org" in u or "utm_source" in u for u in istek)
+    pdf = "https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf"
+    monkeypatch.setattr("app.source_files.load_meta", lambda a: {pdf: rep["files"][0]})
+    again = od.collect("adanatb", archive="x", opener=opener)
+    assert again["records"] == []                                                                  # değişmeyen PDF ayrıştırılmaz
