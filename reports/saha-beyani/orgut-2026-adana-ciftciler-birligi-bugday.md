@@ -1,6 +1,6 @@
 # Üretici örgütü hesabı: buğday, Adana, 2026 (belirtilmemiş)
 
-> Kanıt sınıfı **üretici örgütü hesabı**. Adana Çiftçiler Birliği, "2026 Buğday Maliyeti" tablosu (tablodaki kaynak satırı: 'Kaynak: Adana Çiftçiler Birliği'); bir haber sitesinde yayımlanan tablonun ekran görüntüsü, editör tarafından 13 Aralık 2026'da iletildi; haber adresi kayıtta yok. Doğrulama: tablo aritmetiği denetlendi (ara toplam, %5 genel gider ve %9 finansman ara toplam üzerinden, brüt, net, kg maliyeti, %35 kâr ve beklenen fiyat tutarlı); değerler bağımsız kaynakla doğrulanmadı. Resmî istatistik ya da AgroEngine maliyet motoru hesabı değildir; yayın değerleriyle karıştırılmaz.
+> Kanıt sınıfı **üretici örgütü hesabı**. Adana Çiftçiler Birliği, "2026 Buğday Maliyeti" tablosu (tablodaki kaynak satırı: 'Kaynak: Adana Çiftçiler Birliği'); Bloomberg HT haberinde yayımlanan tablonun ekran görüntüsü, editör tarafından 13 Aralık 2026'da iletildi; haber adresi kayıtta yok. Doğrulama: tablo aritmetiği denetlendi (ara toplam, %5 genel gider ve %9 finansman ara toplam üzerinden, brüt, net, kg maliyeti, %35 kâr ve beklenen fiyat tutarlı); değerler bağımsız kaynakla doğrulanmadı. Resmî istatistik ya da AgroEngine maliyet motoru hesabı değildir; yayın değerleriyle karıştırılmaz.
 
 Birim TL/dekar.
 
