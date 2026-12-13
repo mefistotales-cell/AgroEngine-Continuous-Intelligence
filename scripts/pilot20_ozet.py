@@ -80,7 +80,10 @@ def main():
         sat += ["", "## Açık kaynak keşfi: hazinede bulunamayanı araştırma (`scripts/pilot20_kesif.py`)", "",
                 "Her pilotun görev kuyruğundaki konusuna uygun en öncelikli eksiği, `app.cozum_kesfi` ile 6 dilde açık "
                 "kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic Scholar; robots kapısı) arandı. Adaylar "
-                "doğrulanacak bilgi adayıdır; hazineye yazılmadı.", "",
+                "doğrulanacak bilgi adayıdır; hazineye yazılmadı. Konu ilgisi otomatik ölçüldü, bazı adaylar konu dışı olabilir. "
+                "Eksik metni \"uzman motor ya da veri yok\" olan görevlerde konu metni aranır; sözlükte karşılığı olmayan "
+                "konular yalnız Türkçe aranır (çeviri eklenmez), bu yüzden sonuç azdır. Konusunda kuyruk görevi olmayan "
+                "pilotta (4, 12, 17) pilot başlığı arandı.", "",
                 "| # | Aranan eksik | Konu / ürün | İlgili yayın | Aday cümleli | Ölçülmüş etki | Türkiye adresli | Süre (sn) |",
                 "|---|---|---|---|---|---|---|---|"]
         for j in kesif:
@@ -104,14 +107,16 @@ def main():
     if r20:
         metin = r20.read_text(encoding="utf-8")
         isaret = "## Yol haritası için kanıt envanteri (öteki 19 pilot)"
-        metin = metin.split(isaret)[0].rstrip() + "\n\n"
+        kesif_isaret = "## Açık kaynak keşfi (hazinede bulunamayanı araştırma)"  # pilot20_kesif bölümü korunur
+        kesif = metin[metin.index(kesif_isaret):].split(isaret)[0].rstrip() + "\n" if kesif_isaret in metin else ""
+        metin = metin.split(kesif_isaret)[0].split(isaret)[0].rstrip() + "\n\n"
         ek = [isaret, "", "Bu bölüm yol haritası önerisi değildir; 19 pilotun kanıt ve eksik durumunu sayar. Hedef, takvim ya da "
               "yatırım tutarı kaynaksız yazılmaz.", "",
               "| # | Pilot | Durum | Özetten bulgulu yayın | Maliyet yayını (2020+) | Eksik |", "|---|---|---|---|---|---|"]
         ek += [f"| {x['no']} | {x['baslik']} | {x['durum']} | {x.get('ozet_bulgulu_yayin', '—')} | {x.get('maliyet_yayini', 0)} "
                f"({x.get('maliyet_yayini_2020', 0)}) | {x.get('eksik', '—')} |" for x in p if x["no"] != 20]
         ek += ["", "Ortak eksik konuları:", "", "| Konu | Eksik |", "|---|---|"] + [f"| {k} | {v} |" for k, v in konu.most_common()]
-        r20.write_text(metin + "\n".join(ek) + "\n", encoding="utf-8")
+        r20.write_text(metin + "\n".join(ek) + "\n" + ("\n" + kesif if kesif else ""), encoding="utf-8")
     return 0
 
 

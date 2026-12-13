@@ -80,7 +80,8 @@ def gorev_sec(db, sid, haric=(), tercih=()):
 
 def konu_gorevi(no, baslik):
     """Kuyrukta pilot konusuna uygun görev yoksa pilotun kendi konusu aranır (kuyruk dışı arama)."""
-    return {"gorev_id": f"pilot20-{no:02d}-konu", "konu": TERCIH[no][0], "urun": None, "kapsam": "Türkiye",
+    # konu serbest metin (pilot başlığı): motor konusunun genel terimiyle başka pilotun aramasını yinelemez
+    return {"gorev_id": f"pilot20-{no:02d}-konu", "konu": baslik, "urun": None, "kapsam": "Türkiye",
             "eksik": baslik, "oncelik": "—", "puan": None}
 
 

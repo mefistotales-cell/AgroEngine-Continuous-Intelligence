@@ -602,17 +602,17 @@ En yeni 10 yayın:
 
 Hazinede kapanmayan eksik (kuyruk görevi `arg-2fa69b32a04d3052`, P2, puan 30): **bu konu için uzman motor ya da veri yok** — konu `Türkiye saha görüntü veri seti`, ürün `—`, kapsam Türkiye.
 
-Arama: 4 kaynak × dil, 1 erişilemedi; 10 ham sonuç, 10 ilgili yayın, 4 yayında aday cümle, 0 yayında ölçülmüş etki; Türkiye adresli 3. Süre 34.8 sn.
+Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 10 ilgili yayın, 3 yayında aday cümle, 1 yayında ölçülmüş etki; Türkiye adresli 4. Süre 34.8 sn.
 
 > Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
 
-1. YÜKSEKÖĞRETİMDE ÖĞRENCİ MERKEZLİ ÖĞRETME-ÖĞRENME SÜREÇLERİNİN İNCELENMESİ (UZMAN TEMELLİ ODAK GRUP GÖRÜŞMESİ) (2019; Journal of Advanced Education Studies; TR; dil tr) — https://dergipark.org.tr/tr/pub/ejaes/issue/45527/556581
-   - *oneri:* Öğretim elemanlarının öğretme-öğrenme süreçleri yeterliklerinin geliştirilmesi için ise güncel konu ve içeriklerle hazırlanmış bir eğitici eğitimi programının geliştirilip uygulanması önerilmiştir.
-2. Türkiye’de Görsel Sanatlarda Üstün Yetenekli Çocukları Belirlemek İçin Uygulanan Yöntemler Hakkındaki Uzman Görüşleri (2018; Idil Journal of Art and Language; TR; dil tr) — https://doi.org/10.7816/idil-07-47-10
-   - *oneri:* Buna bağlı olarak, Türkiye’de görsel sanatlarda üstün yetenekliliğin belirlenmesinde, çok yönlü tanılama yöntemlerinin kullanılabileceği yönünde çeşitli önerilerde bulunulmuştur.
-3. Kas Yapmak İçin Saatlerce Spor Yapmanıza Gerek Yok (2026; üha; ülke bilgisi yok; dil —) — https://doi.org/10.32739/uha.id.90992
-   - *oneri:* Kas geliştirme, kemik sağlığı, metabolizma, doğru ağırlık seçimi, nefes teknikleri ve sakatlanmaları önleyen uzman önerileriyle kapsamlı rehber.
-4. Kalp Naklinin Psikolojik Etkileri: Zihinsel Sağlığınızı Korumak İçin Uzman Tavsiyeleri (2025; üha; ülke bilgisi yok; dil —) — https://doi.org/10.32739/uha.id.63990
-   - *oneri:* Kalp nakli sonrası psikolojik etkiler, depresyon ve kaygı yönetimi, hasta ve aile desteği, uzman tavsiyeleri ve en çok sorulan sorularla kapsamlı bir rehber.
+1. Korunga (Onobrychis viciifolia) Gelişim Evrelerinin Makine Öğrenmesiyle Sınıflandırılması için Referans Tabanlı Sentetik Veri Seti (2026; Journal of Agriculture; TR; dil tr) — https://doi.org/10.46876/ja.2072266
+   - *olculmus_etki:* Standartlaştırılmış veride K-means kümeleme üç evreyi hatasız ayırmış (düzeltilmiş Rand indeksi = 1.000; k = 3 için ortalama silhouette genişliği = 0.772); Destek Vektör Makineleri (SVM), Rassal Ormanlar (RF) ve Aşırı Gradyan Artırma (XGBoost) algoritmaları test setinde 1.000 doğruluk sağlamıştır.
+   - *olculmus_etki:* Duyarlılık analizinde, evre içi varyans n = 182 varsayımıyla artırıldığında doğruluk 0.817–0.850 düzeyine gerilemiş ve fiziksel olarak olanaksız gözlemler ortaya çıkmıştır.
+2. Reçeteden Kotaya: Türkiye İlaç ve OTC Sektörünün Görünmeyen Saha Ekonomisi (2026; Zenodo (CERN European Organization for Nuclear Research); TR; dil tr) — https://doi.org/10.5281/zenodo.22739233
+   - *oneri:* Bu çalışma, Türkiye’de ilaç ve OTC ürünlerinin üreticiden hastaya uzanan tanıtım, tavsiye, reçeteleme, satış ve dağıtım zincirinde ortaya çıkan ticari, etik, hukuki ve örgütsel gerilimleri eleştirel bir uygulayıcı perspektifiyle incelemektedir.
+   - *oneri:* Tıbbi tanıtım temsilcilerinin çalışma koşulları ve performans baskısı; kota ve ziyaret hedefleri; CRM, GPS ve dijital çalışan gözetimi; hekim reçeteleme kararlarının çevresindeki tanıtım dinamikleri; eczanelerde OTC ve takviye edici gıda tavsiyeleri; iskonto, mal fazlası ve stok yükleme uygulamaları
+3. İnsansız Hava Aracı ve Görüntü İşleme Destekli Yasaklı Bitki Tespiti (2026; Savunma Bilimleri Dergisi; TR; dil tr) — https://doi.org/10.17134/khosbd.1886801
+   - *oneri:* Önerilen çalışma ile tarım arazilerinde ekilmesi yasak olan bitkilerin tespiti yapılarak erken müdahale edilmesinin avantajı sağlanacaktır.
 
-Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [HAL](https://hal.science/search/index/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [AGRIS](https://agris.fao.org/search/en?query=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok)
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [DergiPark](https://dergipark.org.tr/tr/search?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [HAL](https://hal.science/search/index/?q=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti), [AGRIS](https://agris.fao.org/search/en?query=T%C3%BCrkiye%20saha%20g%C3%B6r%C3%BCnt%C3%BC%20veri%20seti)

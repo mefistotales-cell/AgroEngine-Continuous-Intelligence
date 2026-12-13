@@ -771,17 +771,24 @@ Ortak eksik konuları:
 
 Hazinede kapanmayan eksik (kuyruk görevi `arg-35f8c75a15ff0f7f`, P2, puan 30): **bu konu için uzman motor ya da veri yok** — konu `yerli sanayi kapasitesi envanteri`, ürün `—`, kapsam Türkiye.
 
-Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 10 ilgili yayın, 4 yayında aday cümle, 0 yayında ölçülmüş etki; Türkiye adresli 3. Süre 8.1 sn.
+Arama: 4 kaynak × dil, 0 erişilemedi; 10 ham sonuç, 9 ilgili yayın, 6 yayında aday cümle, 2 yayında ölçülmüş etki; Türkiye adresli 2. Süre 12.9 sn.
 
 > Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
 
-1. YÜKSEKÖĞRETİMDE ÖĞRENCİ MERKEZLİ ÖĞRETME-ÖĞRENME SÜREÇLERİNİN İNCELENMESİ (UZMAN TEMELLİ ODAK GRUP GÖRÜŞMESİ) (2019; Journal of Advanced Education Studies; TR; dil tr) — https://dergipark.org.tr/tr/pub/ejaes/issue/45527/556581
-   - *oneri:* Öğretim elemanlarının öğretme-öğrenme süreçleri yeterliklerinin geliştirilmesi için ise güncel konu ve içeriklerle hazırlanmış bir eğitici eğitimi programının geliştirilip uygulanması önerilmiştir.
-2. Türkiye’de Görsel Sanatlarda Üstün Yetenekli Çocukları Belirlemek İçin Uygulanan Yöntemler Hakkındaki Uzman Görüşleri (2018; Idil Journal of Art and Language; TR; dil tr) — https://doi.org/10.7816/idil-07-47-10
-   - *oneri:* Buna bağlı olarak, Türkiye’de görsel sanatlarda üstün yetenekliliğin belirlenmesinde, çok yönlü tanılama yöntemlerinin kullanılabileceği yönünde çeşitli önerilerde bulunulmuştur.
-3. Kas Yapmak İçin Saatlerce Spor Yapmanıza Gerek Yok (2026; üha; ülke bilgisi yok; dil —) — https://doi.org/10.32739/uha.id.90992
-   - *oneri:* Kas geliştirme, kemik sağlığı, metabolizma, doğru ağırlık seçimi, nefes teknikleri ve sakatlanmaları önleyen uzman önerileriyle kapsamlı rehber.
-4. Kalp Naklinin Psikolojik Etkileri: Zihinsel Sağlığınızı Korumak İçin Uzman Tavsiyeleri (2025; üha; ülke bilgisi yok; dil —) — https://doi.org/10.32739/uha.id.63990
-   - *oneri:* Kalp nakli sonrası psikolojik etkiler, depresyon ve kaygı yönetimi, hasta ve aile desteği, uzman tavsiyeleri ve en çok sorulan sorularla kapsamlı bir rehber.
+1. Türkiye’de Kâğıt Sanayi (2024; Coğrafi Bilimler Dergisi; TR; dil tr) — https://doi.org/10.33688/aucbd.1503847
+   - *oneri:* Bu bağlamda coğrafi bakış açısıyla değerlendirilen bazı öneriler sunulmuştur.
+2. TARSUS’TA DOKUMA SANAYİNİN TARİHİ GELİŞİMİ VE ÇUKUROVA SANAYİ İŞLETMELERİ (2021; Türkiye Bilimler Akademisi Kültür Envanteri Dergisi; TR; dil tr) — https://doi.org/10.22520/tubaked.2021.23.009
+   - *oneri:* Today, most of the buildings belonging to the weaving industry in Tarsus and should be evaluated within the concept of industrial heritage, are not taken under protection and some of them have been demolished and new structures have been built instead.
+3. Bir Organize Sanayi Bölgesinde Sera Gazı Envanteri Hazırlanması ve Emisyon Azaltım Projelerinin Belirlenmesi (2024; Doğal Afetler ve Çevre Dergisi; ülke bilgisi yok; dil —) — https://doi.org/10.21324/dacd.1410541
+   - *olculmus_etki:* Bu çalışmada Kütahya 30 Ağustos Organize Sanayi Bölgesinin sınırları içinde tüketilen doğalgaz, elektrik ve motorin nedeniyle oluşan sera gazı emisyonu hesaplanmış ve azaltım faaliyetlerine yönelik çalışmalar yapılmıştır.
+   - *olculmus_etki:* Doğalgaz kaynaklı doğrudan emisyon 2019 yılında 105394,84 tCO2e olarak hesaplanmışken 2020’de bu emisyon azalmış, 2021’de tekrar 2019’u yakalamıştır.
+   - *olculmus_etki:* İthal elektrik kaynaklı dolaylı emisyon ise 2019 yılında 64269,12 tCO2e olurken, 2020 ve 2021’de elektrik kaynaklı emisyon miktarı artmıştır.
+4. İŞLETME YÖNETİMİNDE SANAYİ 4.0 KAVRAMI İLE FARKINDALIK OLUŞTURARAK ETKİN BİR ŞEKİLDE DEĞİŞİMİ SAĞLAMAK (2017; the Journal of Academic Social Sciences; ülke bilgisi yok; dil tr) — https://doi.org/10.16992/asos.12648
+   - *olculmus_etki:* İşletme yönetiminde geleceğin vizyonu olan Sanayi 4.0; ürün geliştirimi, üretim süreci, üretim sonrası hizmet süreçlerinin iyileştirilmesi ve birbirleriyle iletişimi, makineler ile ürünler arasında bilgi alışverişi, otonom kontrol ve optimizasyon, modüler yapılı fabrikalardaki fiziksel işlemleri içe
+5. İşletmelerde Özümseme Kapasitesi - İşletme Performansı İlişkisi (2022; —; ülke bilgisi yok; dil —) — https://doi.org/10.37609/akya.1417
+   - *oneri:* Araştırma sonuçlarına dayanarak, işletmelerin özümseme kapasitelerini artırmak için öneriler sunulmaktadır.
+   - *oneri:* Based on the research findings, recommendations are provided for increasing businesses' absorptive capacities.
+6. TEKNOLOJİK ÇÖZÜMLERİN YERLİ VE MİLLİ SÖYLEMİ ÜZERİNDEN DEĞERLENDİRİLMESİ (2024; ESAM Ekonomik ve Sosyal Araştırmalar Dergisi; CH; dil tr) — https://doi.org/10.53662/esamdergisi.1296384
+   - *oneri:* Bu çalışmada, “yerli ve millî” yaklaşımın riskleri ve avantajları detaylı olarak analiz edilmiş, bu analizler ışığında Türkiye'de uygulanabilecek etkili stratejiler ve politika önerileri sunulmuştur.
 
-Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [HAL](https://hal.science/search/index/?q=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok), [AGRIS](https://agris.fao.org/search/en?query=bu%20konu%20i%C3%A7in%20uzman%20motor%20ya%20da%20veri%20yok)
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=yerli%20sanayi%20kapasitesi%20envanteri), [DergiPark](https://dergipark.org.tr/tr/search?q=yerli%20sanayi%20kapasitesi%20envanteri), [HAL](https://hal.science/search/index/?q=yerli%20sanayi%20kapasitesi%20envanteri), [AGRIS](https://agris.fao.org/search/en?query=yerli%20sanayi%20kapasitesi%20envanteri)

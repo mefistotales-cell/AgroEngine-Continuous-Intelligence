@@ -427,39 +427,33 @@ En yeni 10 yayın:
 
 ## Açık kaynak keşfi (hazinede bulunamayanı araştırma)
 
-Hazinede kapanmayan eksik (kuyruk görevi `arg-21bdd8a1d99ef168`, P0, puan 80): **İlaç: kullanım miktarı kaynağı bulunamadı** — konu `ekonomi`, ürün `wheat`, kapsam Adana.
+Hazinede kapanmayan eksik (kuyruk görevi `arg-1566a381ded23b30`, P0, puan 75): **İşçilik: miktarın dönemi belgede yok** — konu `ekonomi`, ürün `cotton`, kapsam Adana.
 
-Arama: 25 kaynak × dil, 1 erişilemedi; 90 ham sonuç, 24 ilgili yayın, 13 yayında aday cümle, 7 yayında ölçülmüş etki; Türkiye adresli 0. Süre 76.7 sn.
+Arama: 25 kaynak × dil, 3 erişilemedi; 82 ham sonuç, 27 ilgili yayın, 16 yayında aday cümle, 6 yayında ölçülmüş etki; Türkiye adresli 0. Süre 140.6 sn.
 
 > Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.
 
-1. The Effect of Plant Growth-Promoting Rhizobacteria on Soil Properties and the Physiological and Anatomical Characteristics of Wheat under Water-Deficit Stress Conditions (2023; Agriculture; CH; dil en) — https://doi.org/10.3390/agriculture13112042
-   - *olculmus_etki:* Results showed that water stress significantly decreased physiological characters such as chlorophyll content (6.7 and 9.8%) and relative water content (13.7 and 11.2%) in both seasons, respectively.
-   - *olculmus_etki:* Nevertheless, proline and malondialdehyde (MDA) were increased significantly (26.9, 12.3% and 90.2, 96.4%) in both seasons, respectively, as signals for water stress.
-   - *olculmus_etki:* Moreover, the combination of integrated PGPR and 140 kg N ha<sup>−1</sup> significantly improved grain yield and its components as well as grain N uptake in comparison to control treatments.
-2. Bridging industrial pretreatment and downstream bioconversion through low-enzyme high-solids ethanol production from unwashed wheat straw (2026; Industrial Crops and Products; NL; dil en) — https://doi.org/10.1016/j.indcrop.2026.124311
-   - *olculmus_etki:* Combining sodium hydroxide neutralization, PVA-assisted enzyme protection, and fed-batch feeding improved hydrolysis yield by 18.4%.
-   - *olculmus_etki:* The optimized unwashed fed-batch process produced 35.4 g/L ethanol at 25% solids and 2.7 FPU/g dry substrate, with improved ethanol productivity per unit enzyme and a hydrolysis-stage consumables cost of 2988.8 CNY per metric tonne of ethanol under the tested conditions, excluding costs outside the 
-   - *nitel_etki:* Baseline hydrolysis showed that enzyme dosage was the main limitation under low-enzyme conditions, while increasing solids loading intensified mass-transfer resistance.
-3. USO DE SENSORES ÓPTICOS PARA LA FERTILIZACIÓN DE TRIGO (Triticum aestivum L.) (2013; Terra Latinoamericana; MX, US; dil es) — https://www.redalyc.org/pdf/573/57328308002.pdf
-   - *olculmus_etki:* No se detectó reducción en los rendimientos al comparar la práctica convencional de los productores y el uso de sensores (P = 0.2713), la fertilización media aplicada, de acuerdo con la tecnología del uso de sensores, fue inferior en 68 kg de N ha-1 en comparación con la aplicada por los productores
-   - *olculmus_etki:* Estos ahorros representaron $1339 ha-1.
-   - *oneri:* Se obtuvo una ecuación de predicción del rendimiento, que demostró ser útil en la recomendación de dosis óptimas de fertilizante nitrogenado.
-4. Wheat yield sensitivity to compound hot-dry-windy events is increasing in China. (2026; Nature food; ülke bilgisi yok; dil en) — https://doi.org/10.1038/s43016-026-01452-8
-   - *olculmus_etki:* High-temperature, low-humidity events increased by 0.7 hours per decade and were associated with the largest yield losses, reducing county-level yield by up to 7.6% at approximately 10 hours of exposure.
-   - *olculmus_etki:* County-level yield sensitivity also became increasingly negative during 1981-2018, with estimated changes of -31.5 kg ha -  1  h -1  to -15.6 kg ha -1  h -1 , particularly during the middle and late reproductive stages.
-5. Análisis econométrico de la rentabilidad de los inversionistas en la industria panificadora y de pastas colombiana, 2000-2013 (2016; Cuadernos de Administración; CO; dil en) — https://doi.org/10.25100/cdea.v32i55.4255
-   - *olculmus_etki:* La rentabilidad del patrimonio (ROE) evidencia una reducción progresiva al pasar de 14,1% en 2000 a 4,4% en 2013; asimismo, el modelo de regresión lineal confirma este comportamiento, explicado en gran medida por los cambios en el margen bruto y la rentabilidad de sus activos.
-   - *olculmus_etki:* De otro lado, un aumento en los precios de venta ajustados a la inflación y una reducción sustancial en el consumo per cápita de pan en los 13 últimos años, al pasar de 32 a 24 kilos-habitante-año, indican un pobre desempeño de los ingresos y el uso de sus activos fijos.
-6. Dinâmica da produção de grãos no estado de Santa Catarina no período de 2014 a 2024 (2025; Agropecuária Catarinense; BR; dil en) — https://publicacoes.epagri.sc.gov.br/rac/article/view/2054
-   - *olculmus_etki:* Como resultado, a área total cultivada com grãos em Santa Catarina aumentou 289 mil hectares no período avaliado, refletindo mudanças no uso do solo e na estratégia produtiva dos agricultores.
-   - *nitel_etki:* O milho resultando no aumento da dependência de grãos de outros estados e países.
-7. Agricultura en el Cono Sur ¿Qué se conoce, qué falta por conocer? (2018; Siembra; EC; dil en) — https://doi.org/10.29166/siembra.v2i1.1443
-   - *olculmus_etki:* El aumento de la producción de granos de los últimos 20 años se ha basado principalmente en una fuerte expansión del área sembrada, en especial la de soya, a partir de la incorporación de nuevas áreas y del cambio de uso de la tierra con una drástica reducción de las áreas bajo pasturas y, en menor 
-   - *oneri:* En este artículo se discuten aspectos relacionados al manejo de suelos y cultivos y de los sistemas de producción en cuatro países del Cono Sur en lo que se refiere a: 1) su compleja actualidad (que se conoce), y 2) conceptos y líneas de trabajo que podrían contribuir a una agricultura sostenible (¿
-8. Abschätzung der Chancen aus der Förderung von Biokraftstoffen für die ländlichen Regionen in Nordrhein-Westfalen (2006; bonndoc (University of Bonn); ülke bilgisi yok; dil de) — http://hdl.handle.net/20.500.11811/1231
-   - *oneri:* Damit eine Steigerung der Wertschöpfung im Ländlichen Raum in NRW durch die Biokraftstoffe/ Bioenergie realisiert werden kann, sollten die Landwirte zu Energiewirten werden.
-   - *oneri:* Hier wäre der Aufbau eines Kompetenzzentrums mit regionalen Agenturen in den verschiedenen Agrarlandschaften (Regionalmanagement Nachwachsende Rohstoffe) als optimaler Förderansatz zu empfehlen.
-   - *oneri:* Es zeigt sich, dass die nachhaltige Nutzung der Nachwachsenden Rohstoffe ein Querschnittsthema darstellt, und entsprechend sollte die weitere Forschung integrativ und entlang der Produktionskette ausgerichtet sein.
+1. Reducing Phosphorus Fertilizer Consumption and Increasing Sesame (Sesamum indicum) Yield by Using an Appropriate Variety in Calcareous Soils of Southern Fars (2026; مجله آب و خاک; IR; dil fa) — https://doi.org/10.22067/jsw.2026.97072.1514
+   - *olculmus_etki:* Based on the two-year average results, the grain and oil yield of the Darab 14 cultivar were 20.4% and 30.6% higher than those of the Darab 1 cultivar, respectively.
+   - *olculmus_etki:* The number of capsules per plant, the number of seeds per capsule, grain yield, and oil yield increased significantly up to the application level of 10 kg of phosphorus per hectare (by 23.5%, 20.4%, 42.7%, and 52.9%, respectively), although they showed no significant difference compared with the 5 k
+   - *olculmus_etki:* Over the two-year average, the uptake of phosphorus, nitrogen, iron, manganese, and zinc was higher in Darab 14 than in Darab 1.
+2. Reutilización de Residuos de Algodón en la Elaboración de Productos Pet-Friendly, en Términos de su Contribución a la Sostenibilidad Ambiental y a la Generación de Ingresos Empresariales (2026; Ciencia Latina Revista Científica Multidisciplinar; PE; dil es) — https://doi.org/10.37811/cl_rcm.v10i2.23174
+   - *olculmus_etki:* Los resultados evidencian que más del 70 % de la merma textil puede ser reutilizada mediante reprocesamiento, reduciendo el residuo final al 2,6 % del material total y posibilitando la obtención de productos pet-friendly comercializables sin costos de materia prima.
+   - *olculmus_etki:* Estos hallazgos contribuyen directamente al ODS 12 (Producción y consumo responsables) al promover el uso eficiente de los recursos y la reducción de residuos; al ODS 9 (Industria, innovación e infraestructura) mediante la optimización de procesos productivos; y al ODS 8 (Trabajo decente y crecimien
+3. Produção do algodoeiro em função da adubação fosfatada utilizando fertilizante Basiduo® (2015; Journal of Bioenergy and Food Science; BR; dil en) — http://dx.doi.org/10.18067/jbfs.v1i3.20
+   - *olculmus_etki:* A adubação fosfatada utilizando fertilizantes BASIDUO® influenciou de forma significativa na maioria das características avaliadas, tendo maior destaque para o aumento da produtividade em 16 @ ha-1 a mais em relação às plantas testemunha.
+4. Determinación de atributos en genotipos de algodón (Gossypium hirsutum L.) en la rotación maíz-soya asociados a suelos ácidos mejorados de la altillanura colombiana (2016; Ciencia y Tecnología Agropecuaria; CO; dil es) — https://doi.org/10.21930/rcta.vol16_num2_art:371
+   - *olculmus_etki:* La ventaja comparativa de esta región para una producción sostenible de algodón está dado por el rendimiento de algodón fibra superior al promedio nacional, reducción del 33,2 % en los costos de producción, calidad de fibra media larga con destino para la exportación y la ausencia del insecto plaga 
+5. Statistical Modeling of yarn quality in hemp-recycled Fiber blends: A textile waste valorization approach for circular economy (2026; Waste Management Bulletin; NL; dil en) — https://doi.org/10.1016/j.wmb.2026.100387
+   - *olculmus_etki:* The optimized blend achieved approximately 42% combined utilization of hemp and r-cotton while maintaining desirable yarn quality and reducing manufacturing cost by around 7.7% compared with the hemp/virgin-cotton reference yarn.
+6. Microbial Synthesis of Lactic Acid from Cotton Stalk for Polylactic Acid Production (2023; Microorganisms; CH; dil en) — https://doi.org/10.3390/microorganisms11081931
+   - *olculmus_etki:* The upstream process parameters included 10% inoculum size, hydrolysate containing reducing sugars 74.23 g/L, temperature 37 °C, agitation 220 rpm, production age 24 h.
+7. Economic Impacts of Bt (Bacillus thuringiensis) Cotton (2022; Journal of Natural Fibers; GB; dil en) — https://doi.org/10.1080/15440478.2020.1870613
+   - *nitel_etki:* Thus, the cost of farmers was reduced and their health was preserved.
+   - *nitel_etki:* Moreover, this technology has been shown to increase the yield in cotton production.
+   - *nitel_etki:* Fifteen years since the commercialization of Bt-cotton technology was first approved and planted, farmers made profit of million dollars from reduced pesticide use.
+8. Effet des coûts de transaction sur la performance économique et l’adoption du coton biologique au Centre et Nord du Bénin (2020; International Journal of Biological and Chemical Sciences; BJ; dil fr) — https://doi.org/10.4314/ijbcs.v14i4.20
+   - *nitel_etki:* Les résultats montrent que les CT, plus élevés dans le système du coton biologique réduisent considérablement la performance économique de ce système et affectent négativement la probabilité de son adoption.
+   - *nitel_etki:* The results show that the high transaction costs in the organic cotton system significantly reduce the economic performance of this system and negatively affect the probability of adoption of organic cotton.
 
-Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=bu%C4%9Fday%20%C3%BCretim%20maliyeti%20azaltma)
+Otomatik aranamayan kaynaklar (editör tarayıcıyla bakabilir): [SciELO](https://search.scielo.org/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [DergiPark](https://dergipark.org.tr/tr/search?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [HAL](https://hal.science/search/index/?q=pamuk%20%C3%BCretim%20maliyeti%20azaltma), [AGRIS](https://agris.fao.org/search/en?query=pamuk%20%C3%BCretim%20maliyeti%20azaltma)
