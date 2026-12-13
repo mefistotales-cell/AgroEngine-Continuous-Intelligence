@@ -153,11 +153,11 @@ step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-so
 # Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
 # yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
 step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
-# TOB/TAGEM kurumsal kaynak ağı (6 saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
+# TOB/TAGEM kurumsal kaynak ağı (saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
 # erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
 # Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
 step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
-# TOB/TAGEM belge işleme (aşama 2, 6 saatte bir): kuyruktaki PDF'ler sıralı, en çok 4 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
+# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 4 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
 # tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
 # (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 2 GB.
 # Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
