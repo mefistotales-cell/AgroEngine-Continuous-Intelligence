@@ -25,6 +25,12 @@ sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman
   windows-1254). Her madde (`–– başlık`, kendi PDF/htm bağlantısıyla) bir satırdır; tarih dosya adındaki gündür,
   özet bölüm başlığıdır (YÖNETMELİKLER, TEBLİĞLER...). Tarım süzgeci (agri_only) yalnız tarımla ilgili mevzuatı bırakır.
   Günlük okunur (sayfa yalnız o günü verir); mükerrer sayılar ve ilân bölümü okunmaz. Mevzuat metni değil, künyedir.
+- `nsf_odul`: ABD Ulusal Bilim Vakfı (NSF) Award Search API (`api.nsf.gov/services/v1/awards.json`; anahtar
+  gerekmez, robots.txt yok → serbest), son 30 günde verilen ve özetinde "agriculture" geçen ödüller (Küresel 1000,
+  patent ve Ar-Ge). Bağlantı ödülün kamuya açık sayfasıdır. Ödül, fonlanan bir araştırma projesidir; sonuç ya da
+  çalışan teknoloji kanıtı değildir. Tarım süzgeci (agri_only) başlıkta tarım geçmeyenleri bırakmaz.
+  UKRI Gateway to Research (`gtr.ukri.org/gtr/api`) 13 Ara 2026'da denendi: erişilebilir, ancak proje kayıtlarının
+  tek tarihi toplu yükleme günü (3 Eyl 2026), başlangıç tarihi boş; tarihli liste kurulamadığı için kanal yoktur.
 """
 import html
 import json
@@ -98,6 +104,23 @@ def wp_json(gun, kaynak):
     return f"https://{u.hostname}/wp-json/wp/v2/posts?" + urllib.parse.urlencode(q)
 
 
+def nsf_odul(gun):
+    d = date.fromisoformat(gun)
+    q = {"keyword": "agriculture", "dateStart": f"{d - timedelta(days=30):%m/%d/%Y}", "dateEnd": f"{d:%m/%d/%Y}",
+         "printFields": "id,title,date,agency", "rpp": 25}
+    return "https://api.nsf.gov/services/v1/awards.json?" + urllib.parse.urlencode(q, safe="/")
+
+
+def nsf_odul_satirlar(veri):
+    for a in ((veri or {}).get("response") or {}).get("award") or []:
+        kimlik, tarih = str(a.get("id") or ""), str(a.get("date") or "")
+        m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", tarih)
+        if not re.fullmatch(r"\d{5,9}", kimlik) or not m:
+            continue
+        yield {"link": f"https://www.nsf.gov/awardsearch/showAward?AWD_ID={kimlik}",
+               "title": str(a.get("title") or "").strip(), "stamp": f"{m[3]}-{m[1]}-{m[2]}", "summary": ""}
+
+
 def _duz(v):
     v = v.get("rendered", "") if isinstance(v, dict) else str(v or "")
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v))).strip()
@@ -151,7 +174,7 @@ KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex"
             "openalex_tr": (lambda gun: openalex(gun, "authorships.countries:TR,"), openalex_satirlar),
             "openalex_turkce": (lambda gun: openalex(gun, "language:tr,"), openalex_satirlar),
             "openalex_dergi": (openalex_dergi, openalex_satirlar), "openalex_kurum": (openalex_kurum, openalex_satirlar),
-            "wp_json": (wp_json, wp_json_satirlar), "resmi_gazete": (resmi_gazete, resmi_gazete_satirlar)}
+            "wp_json": (wp_json, wp_json_satirlar), "nsf_odul": (nsf_odul, nsf_odul_satirlar), "resmi_gazete": (resmi_gazete, resmi_gazete_satirlar)}
 HTML_KANAL = {"resmi_gazete"}  # yanıt JSON değil: satır işlevi çözülmüş metni alır
 KAYNAKLI = {"openalex_dergi", "openalex_kurum", "wp_json"}  # istek kaydın kendi alanını (issn, openalex_kurum, homepage) kullanır
 
