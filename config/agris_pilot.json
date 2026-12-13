@@ -1,0 +1,193 @@
+{
+  "aciklama": "AGRIS haftalık pilotu (13 Aralık 2026 editör kararı): ilk ay süt/yem maliyeti, sulama, gübreleme ve tarım teknolojisi. Sağlayıcı listesi dört haftalık ölçüme göre genişletilir (app.agris_pilot olcum).",
+  "haftalik_acik": false,
+  "aralik_gun": 7,
+  "kosu_siniri": 100,
+  "ilk_pencere_gun": 90,
+  "saglayicilar": [
+    {
+      "kimlik": "123818",
+      "ad": "International Livestock Research Institute",
+      "neden": "hayvancılık, yem, süt"
+    },
+    {
+      "kimlik": "122440",
+      "ad": "International Water Management Institute",
+      "neden": "sulama, su yönetimi"
+    },
+    {
+      "kimlik": "122511",
+      "ad": "International Center for Agricultural Research in the Dry Areas",
+      "neden": "kurak alan sulaması, gübreleme"
+    },
+    {
+      "kimlik": "122621",
+      "ad": "Food and Agriculture Organization of the United Nations",
+      "neden": "yem, sulama, gübre, maliyet"
+    },
+    {
+      "kimlik": "122419",
+      "ad": "Brazilian Agricultural Research Corporation",
+      "neden": "süt, yem, gübreleme, teknoloji"
+    },
+    {
+      "kimlik": "122648",
+      "ad": "Indian Council of Agricultural Research",
+      "neden": "süt, sulama, gübreleme"
+    },
+    {
+      "kimlik": "122495",
+      "ad": "Swedish University of Agricultural Sciences",
+      "neden": "süt sığırcılığı, yem"
+    },
+    {
+      "kimlik": "122624",
+      "ad": "Ministry of Agriculture and Forestry",
+      "neden": "Türkiye; TAGEM yayınları"
+    },
+    {
+      "kimlik": "124700",
+      "ad": "Ege University",
+      "neden": "Türkiye; ziraat fakültesi"
+    },
+    {
+      "kimlik": "125813",
+      "ad": "Atatürk University",
+      "neden": "Türkiye; hayvancılık, yem"
+    },
+    {
+      "kimlik": "125633",
+      "ad": "Ankara University",
+      "neden": "Türkiye; ziraat ve veteriner"
+    },
+    {
+      "kimlik": "125486",
+      "ad": "Harran University",
+      "neden": "Türkiye; sulama (GAP)"
+    },
+    {
+      "kimlik": "125809",
+      "ad": "Selçuk University",
+      "neden": "Türkiye; hayvancılık, yem"
+    },
+    {
+      "kimlik": "126252",
+      "ad": "Ondokuz Mayıs University",
+      "neden": "Türkiye; ziraat"
+    },
+    {
+      "kimlik": "125851",
+      "ad": "Kahramanmaraş Sütçü İmam University",
+      "neden": "Türkiye; ziraat"
+    },
+    {
+      "kimlik": "122200",
+      "ad": "Mersin University",
+      "neden": "Türkiye; Akdeniz tarımı"
+    },
+    {
+      "kimlik": "123973",
+      "ad": "Isparta University of Applied Sciences",
+      "neden": "Türkiye; tarım teknolojisi"
+    },
+    {
+      "kimlik": "122204",
+      "ad": "Scientific Web Journals",
+      "neden": "Türkiye; dergi yayıncısı"
+    }
+  ],
+  "konular": {
+    "sut_yem_maliyeti": [
+      "dairy",
+      "milk",
+      "lactation",
+      "dairy cow",
+      "dairy cattle",
+      "feed cost",
+      "feeding cost",
+      "ration",
+      "forage",
+      "silage",
+      "feed efficiency",
+      "dry matter intake",
+      "süt",
+      "süt sığırı",
+      "yem",
+      "rasyon",
+      "silaj",
+      "kaba yem",
+      "leite",
+      "vaca leiteira",
+      "ração",
+      "forragem",
+      "silagem",
+      "leche",
+      "lechería",
+      "forraje",
+      "ensilaje",
+      "lait",
+      "vache laitière"
+    ],
+    "sulama": [
+      "irrigation",
+      "irrigated",
+      "drip",
+      "sprinkler",
+      "water use efficiency",
+      "evapotranspiration",
+      "deficit irrigation",
+      "water productivity",
+      "sulama",
+      "damla sulama",
+      "yağmurlama",
+      "su kullanım",
+      "irrigação",
+      "gotejamento",
+      "riego",
+      "goteo",
+      "irrigation goutte"
+    ],
+    "gubreleme": [
+      "fertilizer",
+      "fertiliser",
+      "fertilization",
+      "fertilisation",
+      "manure",
+      "nutrient management",
+      "urea",
+      "gübre",
+      "gübreleme",
+      "ahır gübresi",
+      "adubação",
+      "adubo",
+      "fertilizante",
+      "abonado",
+      "fertilización",
+      "engrais",
+      "nitrogen fertilizer",
+      "nitrogen fertilization",
+      "azotlu gübre"
+    ],
+    "tarim_teknolojisi": [
+      "precision agriculture",
+      "precision farming",
+      "remote sensing",
+      "drone",
+      "uav",
+      "machine learning",
+      "decision support",
+      "variable rate",
+      "digital agriculture",
+      "smart farming",
+      "milking robot",
+      "hassas tarım",
+      "uzaktan algılama",
+      "insansız hava",
+      "akıllı tarım",
+      "agricultura de precisão",
+      "agricultura de precisión",
+      "sensoriamento remoto",
+      "teledetección"
+    ]
+  }
+}

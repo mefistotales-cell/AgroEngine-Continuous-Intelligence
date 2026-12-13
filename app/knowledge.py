@@ -697,6 +697,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
+        + from_citations(load("agris-seed.json")) \
         + from_agtech() + from_feed() + from_field_trials() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
