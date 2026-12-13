@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 14314, künye 186, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 14317, künye 186, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,19 +21,19 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 576950, tekil kayıt 576342, mükerrer 608 (oran %0.11; eski ölçü %0.31); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 34 / 6488 (%0.52), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 576953, tekil kayıt 576345, mükerrer 608 (oran %0.11; eski ölçü %0.31); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 34 / 6491 (%0.52), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 567 / 12733 (%4.45), çelişkili anahtar 321
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | production → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | domestic consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | wheat | 2026/27 | imports → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-10 | en_yuksek → değerler (tabloda)
-- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | antep fis.boz.kavlak | 2026-12-11 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | domestic consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | feed dom. consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | yield → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | imports → değerler (tabloda)
+- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | un tatlilik | 2026-12-10 | miktar → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 31, teknoloji 0; nedenler {'research': {'atıf': 31}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19350
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
