@@ -1,0 +1,1824 @@
+{
+ "no": 4,
+ "ad": "misir-sicaklik-stresi",
+ "baslik": "Mısırda çiçeklenme dönemi sıcaklık stresi",
+ "soru": "Çiçeklenmede sıcaklık stresi mısır verimini nasıl etkiler, hangi koruyucu yetiştirme yöntemleri denendi?",
+ "sorgular": [
+  [
+   "en",
+   "maize heat stress flowering pollen yield mitigation"
+  ],
+  [
+   "tr",
+   "mısır sıcaklık stresi çiçeklenme polen"
+  ],
+  [
+   "de",
+   "Mais Hitzestress Blüte Pollen Ertrag"
+  ],
+  [
+   "fr",
+   "maïs stress thermique floraison pollen rendement"
+  ],
+  [
+   "es",
+   "maíz estrés por calor floración polen rendimiento"
+  ],
+  [
+   "pt",
+   "milho estresse térmico florescimento pólen produtividade"
+  ],
+  [
+   "ja",
+   "トウモロコシ 高温ストレス 開花"
+  ],
+  [
+   "zh",
+   "玉米 高温胁迫 开花 花粉"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "maize heat stress flowering pollen yield mitigation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "maize heat stress flowering pollen yield mitigation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "maize heat stress flowering pollen yield mitigation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "maize heat stress flowering pollen yield mitigation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "mısır sıcaklık stresi çiçeklenme polen",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "mısır sıcaklık stresi çiçeklenme polen",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "mısır sıcaklık stresi çiçeklenme polen",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Mais Hitzestress Blüte Pollen Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Mais Hitzestress Blüte Pollen Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Mais Hitzestress Blüte Pollen Ertrag",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "maïs stress thermique floraison pollen rendement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "maïs stress thermique floraison pollen rendement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "maïs stress thermique floraison pollen rendement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "maíz estrés por calor floración polen rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "maíz estrés por calor floración polen rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "maíz estrés por calor floración polen rendimiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "milho estresse térmico florescimento pólen produtividade",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "milho estresse térmico florescimento pólen produtividade",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "milho estresse térmico florescimento pólen produtividade",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "トウモロコシ 高温ストレス 開花",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "トウモロコシ 高温ストレス 開花",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "トウモロコシ 高温ストレス 開花",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "玉米 高温胁迫 开花 花粉",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "玉米 高温胁迫 开花 花粉",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "玉米 高温胁迫 开花 花粉",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 199,
+ "tekil_aday": 92,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.5281/zenodo.24994545",
+   "doi": "10.5281/zenodo.24994545",
+   "baslik": "Diagnosing Reproductive Failure in Heat-Stressed Maize: From Flowering Synchronization to Kernel Set and Yield Stability",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.24994545",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47832/minarcongress8-12",
+   "doi": "10.47832/minarcongress8-12",
+   "baslik": "REDUCING HEAT STRESS ON MAIZE DURING SPRING SEASON BY USING SELENIUM AND ITS REFLECTION ON POLLEN VITALITY AND GRAIN YIELD",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Full Text Book of Minar Congress8",
+   "url": "https://doi.org/10.47832/minarcongress8-12",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This study was aimed to investigate the effect of seed soaking and spraying with selenium treatments on reducing the effect of heat stress at the pollination and fertilization stage of maize planted in the spring season in Iraq.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants11243515",
+   "doi": "10.3390/plants11243515",
+   "baslik": "Impacts of Heat Stress around Flowering on Growth and Development Dynamic of Maize (Zea mays L.) Ear and Yield Formation",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants11243515",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Floret pollination failure and kernel abortion were the main reasons for the decrease in KNP, mainly depending on the daily maximum temperature during V15-R1 + 7 d.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "7 d"
+     ]
+    },
+    {
+     "cumle": "The strong linear relationships between ear and yield traits suggested that ear traits could be used as important indicators for breeding heat-resistant varieties in the future.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The results showed that heating had negative effects on all surveyed ear and yield traits except for increased ear length under TBS.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agrformet.2022.108934",
+   "doi": "10.1016/j.agrformet.2022.108934",
+   "baslik": "Heat stress on maize with contrasting genetic background: Differences in flowering and yield formation",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Agricultural and Forest Meteorology",
+   "url": "https://doi.org/10.1016/j.agrformet.2022.108934",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "combined together only alleviated ~80% of negative",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "80%"
+     ]
+    },
+    {
+     "cumle": "Yield reduction was mainly a function",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Adjusting sowing date was a more effective strategy to reduce heat",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": [
+     "four years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms22020948",
+   "doi": "10.3390/ijms22020948",
+   "baslik": "Heat Stress Responses and Thermotolerance in Maize",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Molecular Sciences",
+   "url": "https://doi.org/10.3390/ijms22020948",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Heat stress is often studied by subjecting plants to step increases in temperatures; however, more recent studies have demonstrated that heat shock responses occur under simulated field conditions in which temperatures are slowly ramped up to more moderate temperatures.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15050712",
+   "doi": "10.3390/plants15050712",
+   "baslik": "Iodine as a Heat Stress Mitigator During the Flowering Phase in Maize Plants",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants15050712",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Under HS, foliar application of iodine, compared with no iodine application mitigated stress, increasing Fv:Fm by 58% (values of 0.73 for foliar iodine application versus 0.02 for no iodine application), RWC by 83% (values of 99% for foliar iodine application), and grain yield by 35%, along with hi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "28%",
+      "31%",
+      "35%",
+      "58%",
+      "73%",
+      "83%"
+     ]
+    },
+    {
+     "cumle": "This increase in chlorophyll levels suggests greater photosynthetic capacity, while the higher SOD activity indicates a strengthened antioxidant system under HS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Iodine is a non-essential element for plants, yet recent studies have shown that it plays a role in mitigating abiotic stress.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:efectos del estrés termico sobre genotipos de maíz palomero zea mays l everta análisis de su etapa inicial de desarrollo en altas temperaturas",
+   "doi": null,
+   "baslik": "Efectos del estrés termico sobre genotipos de maíz palomero (Zea mays l. Everta). Análisis de su etapa inicial de desarrollo en altas temperaturas.",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "UNILA Institutional Repository (Federal University for Latin American Integration)",
+   "url": "https://dspace.unila.edu.br/handle/123456789/8678",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los índices de SPAD presentaron una reducción del 61,28%, mientras que las concentraciones de Flv e Anth aumentaron en un 84,74% y 164,56%, respecto a Fv/Fm, hubo una reducción del 39,13% mientras que para sus características morfológicas AF y AR presentaron una drástica disminución del 81,47% y 79…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "164,56%",
+      "39,13%",
+      "47,95%",
+      "61,28%",
+      "65,97%",
+      "66,67%"
+     ]
+    },
+    {
+     "cumle": "Frente a esto, este trabajo tuvo como objetivo evaluar los efectos morfológicos y fisiológicos bajo condiciones de temperatura supra-óptima de diez linajes de maíz palomero obtenidos del banco de germoplasma de la UENF durante las etapas iniciales de desarrollo, con el objetivo de indicar genotipos…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Estos resultados sugieren que los genotipos con mayor tolerancia poseen un potencial para ser usados en programas de mejoramiento vegetal visando garantizar la sustentabilidad de la productividad en cultivos de maíz palomero, por medio del desarrollo de híbridos.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1002/tpg2.20378",
+   "doi": "10.1002/tpg2.20378",
+   "baslik": "Maize and heat stress: Physiological, genetic, and molecular insights",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "The Plant Genome",
+   "url": "https://doi.org/10.1002/tpg2.20378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Global mean temperature is increasing at a rapid pace due to the rapid emission of greenhouse gases majorly from anthropogenic practices and predicted to rise up to 1.5°C above the pre-industrial level by the year 2050.",
+     "sinif": "arka plan",
+     "birimler": [
+      "1.5°C"
+     ]
+    },
+    {
+     "cumle": "The warming climate is affecting global crop production by altering biochemical, physiological, and metabolic processes resulting in poor growth, development, and reduced yield.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN",
+     "IN",
+     "IT",
+     "RS",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18512/1980-6477/rbms.v8n2p199-206",
+   "doi": "10.18512/1980-6477/rbms.v8n2p199-206",
+   "baslik": "Viabilidade de Pólen de Milho em Diferentes Períodos de Armazenamento em Baixa Temperatura",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Milho e Sorgo",
+   "url": "https://doi.org/10.18512/1980-6477/rbms.v8n2p199-206",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.eja.2026.128141",
+   "doi": "10.1016/j.eja.2026.128141",
+   "baslik": "Modelling maize grain number and yield under heat stress around flowering",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "European Journal of Agronomy",
+   "url": "https://doi.org/10.1016/j.eja.2026.128141",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms27198663",
+   "doi": "10.3390/ijms27198663",
+   "baslik": "Application Prospects of Alginate Oligosaccharides in Regulating Maize Stress Tolerance: A Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms27198663",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Alginate oligosaccharides (AOSs)-linear oligosaccharides with degrees of polymerization of 2-20-can systematically activate plant immunity, reshape root architecture, enhance antioxidant defense, and regulate ion homeostasis to simultaneously achieve yield enhancement and stress tolerance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/tpg2.70291",
+   "doi": "10.1002/tpg2.70291",
+   "baslik": "Focus on DnaJ protein research from Arabidopsis to crop improvement.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The plant genome",
+   "url": "https://doi.org/10.1002/tpg2.70291",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jia.2022.07.013",
+   "doi": "10.1016/j.jia.2022.07.013",
+   "baslik": "Yield penalty of maize (Zea mays L.) under heat stress in different growth stages: A review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Integrative Agriculture",
+   "url": "https://doi.org/10.1016/j.jia.2022.07.013",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Finally, a framework was proposed to describe the main influence on yield components in different stages, which would also provide a useful guide for identifying management interventions to mitigate heat stress related declines in yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.23902/trkjnat.289527",
+   "doi": "10.23902/trkjnat.289527",
+   "baslik": "Mısır (Zea mays L.) Fidelerinde Yüksek Sıcaklık Stresi Koşullarında Fotosentetik Pigmentler, Antosiyanin İçeriği ve Antioksidan Enzim Aktivitelerindeki Değişiklikler",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Trakya University Journal of Natural Sciences",
+   "url": "https://doi.org/10.23902/trkjnat.289527",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "MDA ve H2O2seviyelerinin yüksek sıcaklıkta (35, 40, 45°C) önemli ölçüde arttığıbulunmuştur.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "45°C"
+     ]
+    },
+    {
+     "cumle": "Klorofil içeriğinin 35°C'de en yüksek olduğu gözlenmiştir ancak35°C sıcaklık ile karşılaştırıldığında 40 ve 45°C uygulanan sıcaklıklardaklorofil içeriğinde azalma belirlenmiştir.",
+     "sinif": "bulgu",
+     "birimler": [
+      "35°C",
+      "45°C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.302911",
+   "doi": "10.19159/tutad.302911",
+   "baslik": "Güneydoğu Anadolu Bölgesi’nde Bazı Mısır Genotiplerinin Farklı Su Kısıntıları ve Yüksek Sıcaklılarda Çiçeklenme Özelliklerinin Değerlendirilmesi*",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.302911",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Kontrol (% 100) sulamaya göre, su ve sıcaklık stresi altında çiçeklenme süreleri gecikirken, çiçeklenme gün farkları artmıştır.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2026.110613",
+   "doi": "10.1016/j.fcr.2026.110613",
+   "baslik": "Sub-daily timing of heat stress determines maize seed set and yield",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2026.110613",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv9n3-061",
+   "doi": "10.34188/bjaerv9n3-061",
+   "baslik": "Influência de eventos chuvosos e de secas na produtividade de milho e da soja em Chapecó e Campos Novos, Santa Catarina",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv9n3-061",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.63728/riisds.v12i1.448",
+   "doi": "10.63728/riisds.v12i1.448",
+   "baslik": "Condiciones agroclimáticas y rendimiento de maíz en Guasave, Sinaloa, ciclo agrícola otoño-invierno 2025-2026",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Interdisciplinaria de Ingeniería Sustentable y Desarrollo Social",
+   "url": "https://doi.org/10.63728/riisds.v12i1.448",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-08732-2",
+   "doi": "10.1186/s12870-026-08732-2",
+   "baslik": "Transcriptional reprogramming of heat-sensitive maize anther development under heat stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-08732-2",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Morphological analyses showed that elevated temperatures markedly reduced tassel branch number and pollen viability and delayed tapetal degradation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/tpj.71161",
+   "doi": "10.1111/tpj.71161",
+   "baslik": "Temporal phenotypic responses of early vegetative maize to heat, drought, and combined stresses.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The Plant journal : for cell and molecular biology",
+   "url": "https://doi.org/10.1111/tpj.71161",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Heat primarily reduced height and impacted growth but not development, whereas drought reduced leaf number and greenness and impacted both growth and development, indicating distinct physiological effects.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Collectively, these results emphasize that combined-stress tolerance cannot be inferred from a single-stress, and that there is potential for improving early environmental stress tolerance that will impact later plant phenotypes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.18n.5-118",
+   "doi": "10.55905/revconv.18n.5-118",
+   "baslik": "Influência das variáveis climáticas e do florescimento na polinização do milho em condições de semiárido",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Contribuciones a las Ciencias Sociales",
+   "url": "https://doi.org/10.55905/revconv.18n.5-118",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os horários de polinização crescente resultaram em um aumento linear no número de sementes por espiga, influenciados pelo aumento da temperatura (T) e da pressão de saturação de vapor (es), juntamente com a redução da umidade relativa do ar (UR).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56469/rae.v3i2.1558",
+   "doi": "10.56469/rae.v3i2.1558",
+   "baslik": "Evaluación de variedades de maíz (Zea mays) en Monteagudo: Rendimiento, adaptabilidad y resistencia a estrés",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "AGRO - ECOLÓGICA",
+   "url": "https://doi.org/10.56469/rae.v3i2.1558",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.4583796",
+   "doi": "10.2139/ssrn.4583796",
+   "baslik": "Impact of Day and Night Heat Stress on Flowering Events and Seed Set In Maize",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "SSRN Electronic Journal",
+   "url": "https://doi.org/10.2139/ssrn.4583796",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2022.100106",
+   "doi": "10.1016/j.stress.2022.100106",
+   "baslik": "Effects of post-flowering heat and drought stresses on physiology, yield, and quality in maize (Zea mays L.)",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "https://doi.org/10.1016/j.stress.2022.100106",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Averaged over genotypes, decreased stomatal conductance (67.4%) and increased leaf temperature (5.6 °C) under combined stress treatments resulted in a significant yield reduction (78.9%) compared to control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "5.6 °C",
+      "67.4%",
+      "78.9%"
+     ]
+    },
+    {
+     "cumle": "Reduction in kernel size of genotype ‘B73’ was associated with a 5.5% decline in starch under heat stress.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5.5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4000/cybergeo.39679",
+   "doi": "10.4000/cybergeo.39679",
+   "baslik": "Changement climatique et culture du blé tendre d’hiver en France aux horizons 2070 et 2100 : étude phénoclimatique et géographique à partir des données issues du modèle ALADIN-Climat",
+   "yil": 2022,
+   "dil": "fr",
+   "dergi": "Cybergeo",
+   "url": "https://doi.org/10.4000/cybergeo.39679",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2021v1n1p30-41",
+   "doi": "10.15809/irriga.2021v1n1p30-41",
+   "baslik": "PARÂMETROS PRODUTIVOS DO MILHO SOB DÉFICIT HÍDRICO EM DIFERENTES FASES FENOLÓGICAS NO SEMIÁRIDO BRASILEIRO",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Irriga",
+   "url": "https://doi.org/10.15809/irriga.2021v1n1p30-41",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envexpbot.2018.11.007",
+   "doi": "10.1016/j.envexpbot.2018.11.007",
+   "baslik": "Flowering dynamics, pollen, and pistil contribution to grain yield in response to high temperature during maize flowering",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Environmental and Experimental Botany",
+   "url": "https://doi.org/10.1016/j.envexpbot.2018.11.007",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:influencia de fatores abióticos na produtividade do algodão",
+   "doi": null,
+   "baslik": "INFLUENCIA DE FATORES ABIÓTICOS NA PRODUTIVIDADE DO ALGODÃO",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Revista Interação Interdisciplinar",
+   "url": "http://publicacoes.unifimes.edu.br:80/index.php/interacao/article/view/475",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O estudo possibilitou identificar que o plantio deve ser feito após análises significativas dos fatores abióticos, para que se possa intervir de maneira positiva no cultivo do algodão, realizando o plantio no período mais propício para cada região.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Ciente disso, o produtor deve investir para que não surja imprevistos durante o cultivo e não tenha uma perda significativa do produto.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2135/cropsci2012.09.0545",
+   "doi": "10.2135/cropsci2012.09.0545",
+   "baslik": "Identification of Drought, Heat, and Combined Drought and Heat Tolerant Donors in Maize",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.2135/cropsci2012.09.0545",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Climate projections suggest higher temperatures within drought‐prone areas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Research in model species suggests that tolerance to combined drought and heat stress is genetically distinct from tolerance to either stress alone, but this has not been confirmed in maize.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "KE",
+     "MX",
+     "NG",
+     "TH",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.crte.2008.01.006",
+   "doi": "10.1016/j.crte.2008.01.006",
+   "baslik": "Le rendement énergétique de la production d’éthanol à partir de maïs",
+   "yil": 2008,
+   "dil": null,
+   "dergi": "Comptes Rendus. Géoscience",
+   "url": "https://doi.org/10.1016/j.crte.2008.01.006",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Pour la récolte de 2001 sur une région assurant plus de 90 % de la production d’éthanol et pour le parc d’usines opérationnelles en 2005, 100 J d’éthanol et de valorisation des sous-produits (énergie économisée par remplacement d’aliments d’élevage d’environ 12 % du pouvoir de l’éthanol) ont nécess…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "12 %",
+      "90 %"
+     ]
+    },
+    {
+     "cumle": "L’économie la plus importante peut être réalisée à l’usine par fermentation des résidus en gaz (de 62 J à env.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 62,
+  "ornek": [
+   {
+    "baslik": "İklim Değişikliğinin Domates Üretimine Etkisine İlişkin Çiftçilerin Bakış Açıları: Tokat İli Kazova Bölgesi Örneği",
+    "neden": "dışlama terimi: pazarlama"
+   },
+   {
+    "baslik": "Criblage des variétés de maïs à haut rendement pour la résistance au grand capucin des grains, &lt;i&gt;Prostephanus truncatus&lt;/i&gt; (H…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Mecanismos y estrategias de reproducción en plantas: de la floración a la dispersión de semillas de Chile (Capsicum spp.) y Maíz (Zea mays)",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Milho: tecnologia e produtividade",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Papel de la regulación por micro-RNA en embriogénesis somática y respuesta a estrés del maíz tuxpeño",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Multi-Level Insights into Soybean Heat Tolerance: Physiological Mechanisms, Molecular Regulation, Combined Stress Responses, and Breeding S…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Maize phytochemicals in stressful environments: impacts and adaptation.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Exogenous melatonin alleviates post-flowering natural high-temperature stress in maize (&lt;i&gt;Zea mays&lt;/i&gt; L.) by promoting photos…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Molecular insights and translational opportunities to enhance heat tolerance in rice.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Foliar Supplementation with NPK Stimulates Carbon Metabolism and Improves Water Use Efficiency and Off-Season Maize Crop Yield.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Identification of genetic factors regulating pollen viability in wheat under heat stress environment.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Speed breeding in upland cotton (&lt;i&gt;Gossypium hirsutum&lt;/i&gt; L): scientific foundations and integrated implementation of a next-g…",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.5281/zenodo.24994545",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://zenodo.org/records/24994546/files/Askari-Khorasgani_2026_Maize-Reproductive-Heat-Stress_Zenodo_Final_v2.1.pdf",
+   "durum": "okundu",
+   "sozcuk": 4326,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "set, kernel number per ear and grain yield were more than 80% lower in the latest sowing treatment than in the",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "80%"
+     ]
+    },
+    {
+     "cumle": "period bracketing flowering, reported 35% lower grain yield and 42% fewer kernels under water deficit.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "35%",
+      "42%"
+     ]
+    },
+    {
+     "cumle": "8.2 Incremental economic benefit",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Both dates should be defined consistently at plot level, using the same population-based criteria across",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The diagnosis should be revised if the final yield pattern is inconsistent with the proposed",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "No single indicator should be used to assign a definitive cause.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Diagnosis should be based on converging",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Claims should be limited to the crop, conditions and endpoints actually tested.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This is an emerging research direction, not a general recommendation to alter commercial pollination",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "demonstrate agronomic and economic value.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/plants11243515",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2223-7747/11/24/3515/pdf?version=1671014964",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/ijms22020948",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/1422-0067/22/2/948/pdf?version=1611143243",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/plants15050712",
+   "lisans": "cc-by",
+   "yol": "Europe PMC tam metin PMC12987347",
+   "durum": "okundu",
+   "sozcuk": 8014,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "Under HS, foliar application of iodine, compared with no iodine application mitigated stress, increasing Fv:Fm by 58% (values of 0.73 for foliar iodine application versus 0.02 for no iodine application), RWC by 83% (values of 99% for foliar iodine application), and grain yield by 35%, along with hi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "28%",
+      "31%",
+      "35%",
+      "58%",
+      "73%",
+      "83%"
+     ]
+    },
+    {
+     "cumle": "For example, global drought stress reduces maize productivity by 40% [10].",
+     "sinif": "arka plan",
+     "birimler": [
+      "40%"
+     ]
+    },
+    {
+     "cumle": "This asynchrony results in decreased grain set, with losses of 34% and 66% reported in maize subjected to −40 and −80 kPa during flowering and grain filling, respectively [12].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "34%",
+      "66%"
+     ]
+    },
+    {
+     "cumle": "Between 1880 and 2012, the global average temperature of land and ocean surfaces increased by 0.85 °C.",
+     "sinif": "arka plan",
+     "birimler": [
+      "0.85 °C"
+     ]
+    },
+    {
+     "cumle": "A further increase of around 0.2 °C is projected, indicating that stress levels are expected to rise even more in the coming years [10].",
+     "sinif": "arka plan",
+     "birimler": [
+      "0.2 °C"
+     ]
+    },
+    {
+     "cumle": "A study conducted on 162 inbred maize lines with different growing degree days (GDD) showed a reduction in grain yield under HS, particularly in the number of grains per ear, which decreased by 11% to 100% across the lines, regardless of GDD [16].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%",
+      "11%"
+     ]
+    },
+    {
+     "cumle": "Compared with no iodine application (Fv:Fm: 0.02), Fv:Fm increased with iodine applied via soil (Fv:Fm: 0.46) and via foliar (Fv:Fm: 0.73).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Foliar application increased Fv:Fm by 58% compared with soil application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "58%"
+     ]
+    },
+    {
+     "cumle": "Under HS alone, compared with no iodine application (values of 0.005), soil iodine application increased the effective quantum yield of PSII to 0.13, and foliar iodine application increased it to 0.24, with foliar iodine application increasing the values by 90% compared with soil iodine application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "In contrast, lowercase letters indicate differences in stress across iodine application modes, as determined by the Duncan test (p < 0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "For catalase (CAT) and ascorbate peroxidase (APX) activities, iodine did not affect them under combined stress conditions (Figure 5b,c)."
+   ],
+   "orneklem": [
+    "2 plants",
+    "60,000 plants"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 264
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 249
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 222
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 184
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 182
+   },
+   {
+    "ad": "University of Agriculture Faisalabad",
+    "sayi": 144
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 124
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 103
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 92
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 86
+   },
+   {
+    "ad": "The University of Western Australia",
+    "sayi": 80
+   },
+   {
+    "ad": "King Saud University",
+    "sayi": 75
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1205
+   },
+   {
+    "ad": "India",
+    "sayi": 882
+   },
+   {
+    "ad": "United States",
+    "sayi": 747
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 369
+   },
+   {
+    "ad": "Australia",
+    "sayi": 333
+   },
+   {
+    "ad": "Germany",
+    "sayi": 232
+   },
+   {
+    "ad": "France",
+    "sayi": 229
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 228
+   },
+   {
+    "ad": "Italy",
+    "sayi": 210
+   },
+   {
+    "ad": "Saudi Arabia",
+    "sayi": 185
+   },
+   {
+    "ad": "Spain",
+    "sayi": 168
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 165
+   }
+  ],
+  "turkiye": 117
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 128.0,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:13:03Z",
+ "publish_enabled": false
+}

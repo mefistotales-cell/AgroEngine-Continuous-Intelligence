@@ -1,0 +1,1762 @@
+{
+ "no": 18,
+ "ad": "arastirma-sistemleri",
+ "baslik": "Başarılı tarımsal araştırma sistemleri",
+ "soru": "Üniversite, kamu, üretici ve özel sektör işbirliğine dayalı tarımsal araştırma ve yayım modelleri nerede ve nasıl başarılı oldu?",
+ "sorgular": [
+  [
+   "en",
+   "agricultural innovation system research extension partnership farmer participatory"
+  ],
+  [
+   "tr",
+   "tarımsal yenilik sistemi araştırma yayım işbirliği"
+  ],
+  [
+   "de",
+   "landwirtschaftliches Innovationssystem Forschung Beratung Partnerschaft"
+  ],
+  [
+   "fr",
+   "système d'innovation agricole recherche vulgarisation partenariat"
+  ],
+  [
+   "es",
+   "sistema de innovación agrícola investigación extensión"
+  ],
+  [
+   "pt",
+   "sistema de inovação agrícola pesquisa extensão rural"
+  ],
+  [
+   "ja",
+   "農業 研究 普及 産学連携"
+  ],
+  [
+   "zh",
+   "农业 创新体系 科研 推广"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agricultural innovation system research extension partnership farmer participatory",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agricultural innovation system research extension partnership farmer participatory",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agricultural innovation system research extension partnership farmer participatory",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agricultural innovation system research extension partnership farmer participatory",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "tarımsal yenilik sistemi araştırma yayım işbirliği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "tarımsal yenilik sistemi araştırma yayım işbirliği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "tarımsal yenilik sistemi araştırma yayım işbirliği",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "landwirtschaftliches Innovationssystem Forschung Beratung Partnerschaft",
+   "durum": "sonuc_var",
+   "sayi": 8,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "landwirtschaftliches Innovationssystem Forschung Beratung Partnerschaft",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "landwirtschaftliches Innovationssystem Forschung Beratung Partnerschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "système d'innovation agricole recherche vulgarisation partenariat",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "système d'innovation agricole recherche vulgarisation partenariat",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "système d'innovation agricole recherche vulgarisation partenariat",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "sistema de innovación agrícola investigación extensión",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "sistema de innovación agrícola investigación extensión",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "sistema de innovación agrícola investigación extensión",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "sistema de inovação agrícola pesquisa extensão rural",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "sistema de inovação agrícola pesquisa extensão rural",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "sistema de inovação agrícola pesquisa extensão rural",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "農業 研究 普及 産学連携",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "農業 研究 普及 産学連携",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "農業 研究 普及 産学連携",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "农业 创新体系 科研 推广",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "农业 创新体系 科研 推广",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "农业 创新体系 科研 推广",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 205,
+ "tekil_aday": 91,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1007/s11250-024-04210-9",
+   "doi": "10.1007/s11250-024-04210-9",
+   "baslik": "Strengthening research-extension-farmer-input linkage system for sustainable smallholder livestock farming in Africa: progress and prospects",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Tropical Animal Health and Production",
+   "url": "https://doi.org/10.1007/s11250-024-04210-9",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/1389224x.2021.1953551",
+   "doi": "10.1080/1389224x.2021.1953551",
+   "baslik": "Knowledge production and communication in on-farm demonstrations: putting farmer participatory research and extension into practice",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "The Journal of Agricultural Education and Extension",
+   "url": "https://doi.org/10.1080/1389224x.2021.1953551",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LV"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/1389224x.2018.1466717",
+   "doi": "10.1080/1389224x.2018.1466717",
+   "baslik": "Evaluation of farmer participatory extension programmes",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "The Journal of Agricultural Education and Extension",
+   "url": "https://doi.org/10.1080/1389224x.2018.1466717",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Practical implication: Limitations with current evaluation practice are identified, and recommendations are provided for improving practice, including better treatment of endogeneity, and the complementary use of qualitative data.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1017/s1742170516000247",
+   "doi": "10.1017/s1742170516000247",
+   "baslik": "Participatory organic research in the USA and Italy: Across a continuum of farmer–researcher partnerships",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Renewable Agriculture and Food Systems",
+   "url": "https://doi.org/10.1017/s1742170516000247",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results indicated that, despite the higher level of organic research support in the EU, the percentage of researchers involved in on-farm/participatory organic research was equivalent in Italy and the USA, presumably due to the more recent emphasis in Italian/EU agricultural research agendas on the…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Lessons shared between EU and US organic researchers as a result of this project included methods to institute policies aimed at increasing support for organic research and co-innovations with organic farming communities, and connecting experienced on-farm researchers in the US with Italian colleag…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33545/26180723.2026.v9.i5e.3603",
+   "doi": "10.33545/26180723.2026.v9.i5e.3603",
+   "baslik": "Bridging the research-farmer gap: Innovations in agricultural extension systems",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Agriculture Extension and Social Development",
+   "url": "https://doi.org/10.33545/26180723.2026.v9.i5e.3603",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings indicate that mobile advisory services, artificial intelligence, social media platforms, and climate-smart digital tools have significantly improved information dissemination, farmer engagement, and decision-making efficiency.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Participatory models such as Farmer Field Schools and community-based learning approaches were found to enhance trust, local relevance, and long-term adoption of technologies.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33545/26180723.2026.v9.i5i.3651",
+   "doi": "10.33545/26180723.2026.v9.i5i.3651",
+   "baslik": "Participatory extension approaches for sustainable agricultural development: A review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Agriculture Extension and Social Development",
+   "url": "https://doi.org/10.33545/26180723.2026.v9.i5i.3651",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Key findings indicate that participatory approaches significantly improve technology adoption rates, enhance food security, build social capital, empower women and marginalised groups and strengthen community resilience.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fnut.2026.1820766",
+   "doi": "10.3389/fnut.2026.1820766",
+   "baslik": "Exploring the possibilities and limitations of climate-smart agriculture for SDG 2 in West Africa.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in nutrition",
+   "url": "https://doi.org/10.3389/fnut.2026.1820766",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We concluded that achieving SDG 2 requires a holistic ecosystem approach that integrates digital literacy and climate-smart outputs into regional initiatives such as the WAICSA framework, strengthens regional cooperation, and encourages culturally sensitive technologies to mitigate the sub-region's…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13280-026-02404-z",
+   "doi": "10.1007/s13280-026-02404-z",
+   "baslik": "Cultivating change: Addressing shifts in knowledge and skills required for landscape-scale nature recovery.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Ambio",
+   "url": "https://doi.org/10.1007/s13280-026-02404-z",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20289/zfdergi.620318",
+   "doi": "10.20289/zfdergi.620318",
+   "baslik": "EGE BÖLGESİNDE TARIMSAL YAYIM ve İNOVATİF KÜLTÜR",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20289/zfdergi.620318",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sonuç: Örgüt içi iletişim ve ekip çalışması, inisiyatif kullanma, farklı aktörlerle işbirliği, çiftçiden düzenli bilgi akışı, hizmet içi eğitim, bilgi kaynakları çeşitliliği, düşük bürokratik iş yükü yayımda inovasyon becerilerini artırmaktadır.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "11 yıl"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54660/.ijmrge.2020.1.2.220-231",
+   "doi": "10.54660/.ijmrge.2020.1.2.220-231",
+   "baslik": "Role of Agricultural Extension Services in Driving Innovation Adoption Among Rural Farmers in Emerging Markets",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Multidisciplinary Research and Growth Evaluation",
+   "url": "https://doi.org/10.54660/.ijmrge.2020.1.2.220-231",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20289/zfdergi.471047",
+   "doi": "10.20289/zfdergi.471047",
+   "baslik": "Kamu Tarımsal Araştırma Kuruluşlarında İnovasyon Süreci ve Kültürü: Ege Bölgesi Örneği",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20289/zfdergi.471047",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Amaç: Türkiye’de Ege Bölgesindeki kamu tarımsal araştırma kuruluşlarındaki inovasyon sürecinin, kurumsal ve bireysel inovatif özelliklerin ortaya konulması ve sürecin iyileştirilmesine yönelik önerilerin geliştirilmesi hedeflenmiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5539/sar.v6n1p103",
+   "doi": "10.5539/sar.v6n1p103",
+   "baslik": "Farmers’ Own Research: Organic Farmers’ Experiments in Austria and Implications for Agricultural Innovation Systems",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Sustainable Agriculture Research",
+   "url": "https://doi.org/10.5539/sar.v6n1p103",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Farmers who reported a high frequency of experimentation showed a significantly higher propensity to plan, document and repeat their experiments, and had a more positive attitude towards experimenting than farmers that rarely experimented.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20289/zfdergi.179874",
+   "doi": "10.20289/zfdergi.179874",
+   "baslik": "Türkiye’de KÖYMER Tarımsal Yayım Projesinden Çıkarılan Dersler",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20289/zfdergi.179874",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1386/ijtm.5.1.3/1",
+   "doi": "10.1386/ijtm.5.1.3/1",
+   "baslik": "Public-private sector partnerships in an agricultural system of innovation: Concepts and challenges",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "International Journal of Technology Management and Sustainable Development",
+   "url": "https://doi.org/10.1386/ijtm.5.1.3/1",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The article concludes by suggesting that efforts should be focused on building social capital in agricultural innovation systems and cautioning that this should be done in contextually relevant ways.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33545/26180723.2025.v8.i4e.1790",
+   "doi": "10.33545/26180723.2025.v8.i4e.1790",
+   "baslik": "Participatory agricultural extension: A catalyst for sustainability and farmer empowerment",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal of Agriculture Extension and Social Development",
+   "url": "https://doi.org/10.33545/26180723.2025.v8.i4e.1790",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Policy reforms, digital incorporation, and multi-stakeholder cooperation are policy recommendations made by the study in order to enhance participatory extension.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Results indicate that participatory extension increases farmer participation and sustainability but still faces institutional barriers, financial challenges, and socio-cultural obstacles.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9734/jeai/2025/v47i63520",
+   "doi": "10.9734/jeai/2025/v47i63520",
+   "baslik": "Public-Private Partnerships in Agricultural Extension: Opportunities and Challenges",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Experimental Agriculture International",
+   "url": "https://doi.org/10.9734/jeai/2025/v47i63520",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The analysis identifies key indicators for impact assessment, such as yield improvement, cost efficiency, equity in access, and user satisfaction, and methodological tools including randomized controlled trials, participatory evaluations, and ICT-based monitoring systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19902/j.cnki.zgyz.1003-7969.240231",
+   "doi": "10.19902/j.cnki.zgyz.1003-7969.240231",
+   "baslik": "伊犁河谷红花产业集群化发展策略研究Research on the development strategy of Carthamus tinctorius industrial cluster in the Yili Valley",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Zhongguo youzhi",
+   "url": "http://tg.chinaoils.cn/zgyz/ch/reader/create_pdf.aspx?file_no=20250515&flag=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Industrial cluster is an important indicator to measure the level of regional economic development, Carthamus tinctorius is an important economic crop in the Yili Valley, and the cluster development of Carthamus tinctorius industry in the Yili Valley is an effective way to enhance regional competit…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9734/jeai/2025/v47i23281",
+   "doi": "10.9734/jeai/2025/v47i23281",
+   "baslik": "The Role of Participatory Approaches in Modern Agricultural Extension: Bridging Knowledge Gaps for Sustainable Farming Practices",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Experimental Agriculture International",
+   "url": "https://doi.org/10.9734/jeai/2025/v47i23281",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61513/tead.1388584",
+   "doi": "10.61513/tead.1388584",
+   "baslik": "Amerika’da Tarımsal Yayım Sistemi ve Türkiye Açısından Bazı Değerlendirmeler",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+   "url": "https://doi.org/10.61513/tead.1388584",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29048/makufebed.788909",
+   "doi": "10.29048/makufebed.788909",
+   "baslik": "Bağcılıkta Araştırma-Yayım- Çiftçi İlişkilerinin Değerlendirilmesi: Isparta, Burdur ve Antalya Örneği",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Mehmet Akif Ersoy Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.29048/makufebed.788909",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "2017-2018 yılları arasında yürütülen bu çalışmada, Türkiye bağcılığında önemli yere sahip Isparta, Burdur, Antalya illerinde bağ yetiştiriciliğiyle uğraşan çiftçi, yayım teşkilatı ve araştırma kuruluşlarının bağcılık eksenli ilişkilerinin belirlenmesi ve sektör paydaşları arasındaki işbirliğinin gü…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Çalışmada, araştırma-yayım-çiftçi arasındaki ilişkiler, bağcılık özelinde ele alınmış olsa da, elde edilen sonuçlar ve yapılan öneriler, tüm tarımsal faaliyetlerde sektör paydaşları arasındaki işbirliğinin güçlendirilmesi gerektiğini ve yayımın önemini bir kez daha göstermiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21597/jist.531701",
+   "doi": "10.21597/jist.531701",
+   "baslik": "Türkiye’de Tohumculuk Sektörünün Mevcut Durumu, Sorunlar ve Öneriler",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.21597/jist.531701",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu çalışmada ülkemizde ve dünyada tohumculuğun durumu, sertifikalı tohum üretiminde görülen bazı sorunlar ve çözüm önerileri ele alınmaya çalışılmıştır.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30910/turkjans.421369",
+   "doi": "10.30910/turkjans.421369",
+   "baslik": "Kamu Tarımsal Yayım Programlarının Değerlendirilmesi: Hatay İli Örneği (Türkiye)",
+   "yil": 2018,
+   "dil": "tr",
+   "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "url": "https://doi.org/10.30910/turkjans.421369",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For the delivery of more efficient extension services to farmers, cooperation with the university and the increase of the use of information communication technologies are suggested.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Although extension studies in the region have increased in terms of number of participants and activities over time, it has been found that there are some problems about extension staff and organization.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3362/9781780449005.001",
+   "doi": "10.3362/9781780449005.001",
+   "baslik": "CHAPTER 1: Introduction: Institutionalizing participatory approaches in Ethiopia’s agricultural research system",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Farmer Research Groups",
+   "url": "https://doi.org/10.3362/9781780449005.001",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET",
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3362/9781780449005.010",
+   "doi": "10.3362/9781780449005.010",
+   "baslik": "CHAPTER 10: The participatory approach and FRG: the institutionalization process within the Ethiopian agricultural research system",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Farmer Research Groups",
+   "url": "https://doi.org/10.3362/9781780449005.010",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET",
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3362/9781780449005.012",
+   "doi": "10.3362/9781780449005.012",
+   "baslik": "CHAPTER 12: Applying the FRG approach in agricultural extension: lessons from the Farmer Research and Extension Group approach",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Farmer Research Groups",
+   "url": "https://doi.org/10.3362/9781780449005.012",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40066-015-0046-0",
+   "doi": "10.1186/s40066-015-0046-0",
+   "baslik": "Synergies at the interface of farmer–scientist partnerships: agricultural innovation through participatory research and plant breeding in Honduras",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Agriculture & Food Security",
+   "url": "https://doi.org/10.1186/s40066-015-0046-0",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "HN"
+    ],
+    "sure": [
+     "22 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4324/9781315071886-15",
+   "doi": "10.4324/9781315071886-15",
+   "baslik": "Forging partnership between farmers, extension and research in Tanzania",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Farmer Innovation in Africa",
+   "url": "https://doi.org/10.4324/9781315071886-15",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4324/9781315071886-32",
+   "doi": "10.4324/9781315071886-32",
+   "baslik": "Three models of extension by farmer innovators in Burkina Faso",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Farmer Innovation in Africa",
+   "url": "https://doi.org/10.4324/9781315071886-32",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:la innovación y la transferencia de tecnologías en la estación experimental indio hatuey 50 años propiciando el desarrollo del sector rural cubano parte i innovation and technology transference at the experimental station indio hatuey 50 years propitiating development in the cuban rural sector part i",
+   "doi": null,
+   "baslik": "La Innovación y la transferencia de tecnologías en la Estación Experimental \"Indio Hatuey\": 50 años propiciando el desarrollo del sector rural cubano (Parte I) Innovation and technology transference at the Experimental…",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Pastos y Forrajes",
+   "url": "http://scielo.sld.cu/scielo.php?script=sci_arttext&pid=S0864-03942011000400002",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "With the economic crisis of the 90's, a reconversion process began in the dairy cattle exploitation technologies.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.4000/vertigo.7442",
+   "doi": "10.4000/vertigo.7442",
+   "baslik": "Changements techniques et dynamique d’innovation agricole en Afrique Sahelienne: le cas du Zaï mécanisé au Burkina Faso et de l’introduction d’une cactée en Ethiopie",
+   "yil": 2009,
+   "dil": "fr",
+   "dergi": "VertigO",
+   "url": "https://doi.org/10.4000/vertigo.7442",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Dans un délai très court, des modes de culture, d’utilisation et de transformation des différents produits de Opuntia ont fait l’objet d’améliorations techniques permettant d’améliorer l’alimentation humaine et animale et les revenus en période de soudure (juillet-septembre).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BF",
+     "ET",
+     "FR"
+    ],
+    "sure": [
+     "20 ans",
+     "40 ans"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5565/rev/redes.118",
+   "doi": "10.5565/rev/redes.118",
+   "baslik": "Análisis de Redes Sociales aplicado al estudio de los procesos de innovación agrícola",
+   "yil": 2008,
+   "dil": "es",
+   "dergi": "Redes Revista hispana para el análisis de redes sociales",
+   "url": "https://doi.org/10.5565/rev/redes.118",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/978-90-8686-601-4",
+   "doi": "10.3920/978-90-8686-601-4",
+   "baslik": "Stepping-stones to improve upon functioning of participatory agricultural extension programs",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Wageningen Academic Publishers eBooks",
+   "url": "https://doi.org/10.3920/978-90-8686-601-4",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 59,
+  "ornek": [
+   {
+    "baslik": "Ege Tarımsal Araştırma Enstitüsü (ETAE) “IZ” Herbaryumu’nun Revizyonu ve Dijitalleştirilmesinin Türkiye Florası’na Katkısı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Farmers' trait preferences and its implications for demand-driven yam breeding in Uganda.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bridging agronomic science and context specific farm-level advisory through generative AI for rice systems in India.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Scaling field pea technology in dryland areas through a cluster approach: The case of Waghimra zone, Ethiopia.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Adoption of circular agricultural practices among small-scale farmers.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A theoretical approach to the remediation of saline streamflow conditions downstream of the Nwanedi catchment reservoir.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Co-creation in food environments: a scoping review of participatory approaches to enhancing diets and nutrition.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Participatory Design Process of a Supportive Digital Platform to Enhance Local Urban Food Systems.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Steps to transform African opportunity crops into reality crops.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Institutional dynamics, stakeholder interactions, and sustainability pathways in North Toraja's Arabica coffee sector: a systems approach t…",
+    "neden": "dışlama terimi: marketing"
+   },
+   {
+    "baslik": "A review of European-funded projects implementing living labs for the sustainability of agri-food systems.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "From Reactive Remediation to Predictive Prevention: A Systems Synthesis of Global Soil Salinization and Sodicity.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1007/s11250-024-04210-9",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://link.springer.com/content/pdf/10.1007/s11250-024-04210-9.pdf",
+   "durum": "okundu",
+   "sozcuk": 10555,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Lake Oswego, Cerebyte Inc, pp 1–10 agement to increase production and productivity of smallholder",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "productivity of smallholder livestock farming systems in decides what research should be done?",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "to constrain progress, and these should be identified and Insufficient institutional and organisational structures in the",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "suggest that Africa continues to be trapped in traditional ing smallholder livestock farmers are systemic and can be",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "recommended integrating culture and religion into agricul- of policy changes and strategies to ensure that research-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The organisation has been running a 5-year EU-funded proj- On the other hand, regulatory reforms should be stream-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Studies suggest that reshap-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "tainable manner should be recognised.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "cially oriented smallholder beef cattle producers in Limpopo territory, Recent developments and recommended directions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "ing inequality and enhancing access to new knowledge by were not participatory and did not acknowledge traditional",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.1080/1389224x.2021.1953551",
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "yol": "açık PDF https://www.tandfonline.com/doi/pdf/10.1080/1389224X.2021.1953551",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3389/fnut.2026.1820766",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13501963",
+   "durum": "okundu",
+   "sozcuk": 5894,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "We concluded that achieving SDG 2 requires a holistic ecosystem approach that integrates digital literacy and climate-smart outputs into regional initiatives such as the WAICSA framework, strengthens regional cooperation, and encourages culturally sensitive technologies to mitigate the sub-region’s…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Preliminary studies have shown that climate variability, economic challenges, and a myriad of other factors continually stifle West Africa’s prospects for achieving SDG 2 (4).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Although it has been acknowledged that the Economic Community of West Africa, which is the sub-regional coordinating body of the West African continent, has played a very significant role in promoting the expedited attainment of the global goals (14), SDG 2 attainment seems to be far-fetched, given…",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "This study has, therefore, become particularly relevant because of the gap it seeks to fill, given that preliminary research indicates that adopting enhanced agricultural practices is key to promoting food security (19).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Scholars such as (98, 100, 105, 108, 113) have reached a consensus in defining climate-smart agriculture (CSA) as a unified governance framework designed to innovate and disseminate technology- and data-driven agricultural methods that enhance crop productivity by building resilience to climate cha…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Evidence from West Africa shows that the current farming methods remain in some form of low-level absorption, where adverse weather events—such as extreme weather, severe drought, or fluctuating precipitation—are directly responsible for increasing food insecurity, rather than causing systematic ch…",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "In terms of cost, studies by (89, 101) assert that the adoption cost for a smallholder farmer ranges between US$200–450 per hectare, covering initial investments in improved seeds, basic tools such as hoes or jab planters, and initial labor.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "This shows that climate-smart agriculture remains one of the most potent mitigative/adaptive and climate-resilient strategies employed to enhance SDG 2 prospects globally.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Although the factors that promote food insecurity have been captured in this study, the sporadic rise in armed conflicts, which increases the number of refugees, has largely disrupted global food supply chains (48).",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "This is coupled with a population explosion in the African continent, which, aside from leading to constraints on public amenities, indicates the need for massive investments in food security enhancement measures (49), as it remains a bedrock of national, economic, and social development (12).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "N = 85"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "CGIAR",
+    "sayi": 1294
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 774
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 599
+   },
+   {
+    "ad": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+    "sayi": 417
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 348
+   },
+   {
+    "ad": "L'Institut Agro",
+    "sayi": 344
+   },
+   {
+    "ad": "Institut Agro Montpellier",
+    "sayi": 301
+   },
+   {
+    "ad": "University of London",
+    "sayi": 287
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 281
+   },
+   {
+    "ad": "Université de Montpellier",
+    "sayi": 256
+   },
+   {
+    "ad": "International Center for Tropical Agriculture",
+    "sayi": 249
+   },
+   {
+    "ad": "United Nations",
+    "sayi": 244
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 2994
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 2045
+   },
+   {
+    "ad": "France",
+    "sayi": 1306
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 1296
+   },
+   {
+    "ad": "Indonesia",
+    "sayi": 1273
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 1222
+   },
+   {
+    "ad": "Kenya",
+    "sayi": 1210
+   },
+   {
+    "ad": "India",
+    "sayi": 1086
+   },
+   {
+    "ad": "Italy",
+    "sayi": 975
+   },
+   {
+    "ad": "Germany",
+    "sayi": 968
+   },
+   {
+    "ad": "Canada",
+    "sayi": 898
+   },
+   {
+    "ad": "Australia",
+    "sayi": 829
+   }
+  ],
+  "turkiye": 145
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 72.1,
+ "ram_mb_tepe": 223.8,
+ "ts": "2026-12-13T21:22:28Z",
+ "publish_enabled": false
+}

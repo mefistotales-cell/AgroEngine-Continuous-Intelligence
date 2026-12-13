@@ -1,0 +1,94 @@
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _yukle(ad):
+    spec = importlib.util.spec_from_file_location(ad, ROOT / "scripts" / f"{ad}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+gc = _yukle("global_cozumler20")
+gr = _yukle("global_cozumler20_rapor")
+CFG = gc.ayar()
+SICAK = next(g for g in CFG["gorevler"] if g["ad"] == "sut-sigiri-sicak-stres")
+
+
+def test_20_gorev_8_dil_ve_ilgi_terimleri():
+    assert [g["no"] for g in CFG["gorevler"]] == list(range(1, 21))
+    for g in CFG["gorevler"]:
+        assert set(gc.DILLER) <= set(g["terim"]) and g["konu"] and g["cozum"]
+
+
+def test_konu_disi_yayin_dislanir():
+    d = gc.denetle({"baslik": "Thermal imaging for breast cancer", "ozet": "heat stress dairy cow"}, SICAK, CFG)
+    assert d["karar"] == "dışlandı" and "cancer" in d["neden"]
+    d = gc.denetle({"baslik": "Smart tourism destinations", "ozet": "sensors"}, SICAK, CFG)
+    assert d["karar"] == "dışlandı"
+
+
+def test_cumle_siniflari_arka_plan_bulgu_degildir():
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "doi": "10.1/x",
+         "ozet": "A field trial on 3 commercial farms. Milk yield did not differ between groups.",
+         "cozumler": [{"cumle": "Cooling reduced respiration rate of cows by 20% compared with control.", "tur": "olculmus_etki"},
+                      {"cumle": "Dairy accounts for 10% of global emissions worldwide.", "tur": "olculmus_etki"},
+                      {"cumle": "Soil nitrate decreased by 15% compared with control.", "tur": "olculmus_etki"}]}
+    d = gc.denetle(a, SICAK, CFG)
+    siniflar = [c["sinif"] for c in d["cumleler"]]
+    assert siniflar == ["bulgu", "arka plan", "soruyla ilişkisiz"]
+    assert d["cumleler"][0]["birimler"] == ["20%"]
+    assert d["calisma_turu"] == "saha denemesi" and d["kanit_duzeyi"] == 2
+    assert d["basarisiz"] == ["Milk yield did not differ between groups."]
+
+
+def test_doi_tek_basina_kanit_degil_ve_uretici_iddiasi():
+    d = gc.denetle({"baslik": "Cooling fans for dairy cow heat stress", "ozet": "Our patented product® by Acme Ltd lowers heat load.",
+                    "cozumler": []}, SICAK, CFG)
+    assert d["kaynak_turu"] == "üretici iddiası olabilir" and d["cumleler"] == []
+    r = {"adaylar": [{"karar": "ilgili", **d, "doi": "10.1/y"}], "tam_metin": []}
+    assert gr.bulgular(r) == []
+
+
+def test_cc_lisans_ve_hiz_siniri():
+    assert gc.cc_mi("cc-by") and gc.cc_mi("https://creativecommons.org/licenses/by/4.0/") and not gc.cc_mi("other-oa")
+    eski = dict(gc.mp.ARALIK)
+    try:
+        gc.hiz_siniri(3)
+        assert all(v >= 3.0 for v in gc.mp.ARALIK.values())
+    finally:
+        gc.mp.ARALIK.clear()
+        gc.mp.ARALIK.update(eski)
+
+
+def test_durum_kanit_yoksa_kismi():
+    r = {"adaylar": [{"karar": "ilgili", "cumleler": [], "kanit_duzeyi": 4}] * 12, "tam_metin": []}
+    dur, neden = gr.durum(r)
+    assert dur == "kısmi" and "tam metin" in neden
+
+
+def test_ders_defteri_yalniz_etkin_dersleri_uygular(tmp_path):
+    p = tmp_path / "d.json"
+    p.write_text('{"dersler": [{"id": "X1", "durum": "etkin", "kural": {"tur": "dislama", "terimler": ["golf"]}},'
+                 '{"id": "X2", "durum": "aday", "kural": {"tur": "dislama", "terimler": ["tenis"]}},'
+                 '{"id": "X3", "durum": "emekli", "kural": {"tur": "dislama", "terimler": ["kriket"]}}]}', encoding="utf-8")
+    ds = gc.dersler(p)
+    assert [d["id"] for d in ds] == ["X1"]
+    cfg = gc.dersleri_uygula({"ortak_dislama": ["cancer"]}, ds)
+    assert "golf" in cfg["ortak_dislama"] and "tenis" not in cfg["ortak_dislama"] and cfg["uygulanan_dersler"] == ["X1"]
+
+
+def test_birimsiz_sayi_bulgu_degil_D08():
+    d = gc.desen(SICAK["konu"] + SICAK["cozum"])
+    assert gc.cumle_sinifi("Cooling at 0.6 level increased cow comfort compared with control.", d) == "zayıf bulgu"
+    assert gc.cumle_sinifi("Cooling increased milk yield of cows by 2.1 kg/d compared with control.", d) == "bulgu"
+
+
+def test_ders_adaylari_hatadan_uretilir():
+    ham = {1: {"no": 1, "hata": "TimeoutError"},
+           2: {"no": 2, "adaylar": [], "tam_metin": [{"durum": "erişilemedi: HTTP 403: x"}],
+               "denemeler": [{"saglayici": "europepmc", "durum": "erisilemedi", "neden": "zaman aşımı"}]}}
+    turler = {x["tur"] for x in gr.ders_adaylari(ham, CFG)}
+    assert {"çökme", "kaynak erişim hatası", "zayıf kapsam", "tam metin okunamadı"} <= turler

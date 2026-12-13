@@ -1,0 +1,278 @@
+{
+ "gorevler": [
+  {
+   "no": 1,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 202,
+   "tekil": 141,
+   "ilgili": 60,
+   "dislanan": 26,
+   "bulgu_ozet": 14,
+   "bulgu_tam_metin": 2,
+   "saha_meta_bulgu": 9,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 133.7,
+   "ram_mb_tepe": 188.1
+  },
+  {
+   "no": 2,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 179,
+   "tekil": 76,
+   "ilgili": 59,
+   "dislanan": 12,
+   "bulgu_ozet": 3,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 300.0,
+   "ram_mb_tepe": 28.7
+  },
+  {
+   "no": 3,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 208,
+   "tekil": 90,
+   "ilgili": 50,
+   "dislanan": 39,
+   "bulgu_ozet": 5,
+   "bulgu_tam_metin": 6,
+   "saha_meta_bulgu": 9,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 189.9,
+   "ram_mb_tepe": 29.7
+  },
+  {
+   "no": 4,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 199,
+   "tekil": 92,
+   "ilgili": 30,
+   "dislanan": 62,
+   "bulgu_ozet": 1,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 4,
+   "tam_metin_okunan": 2,
+   "sure_sn": 128.0,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 5,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 203,
+   "tekil": 76,
+   "ilgili": 45,
+   "dislanan": 30,
+   "bulgu_ozet": 0,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 165.0,
+   "ram_mb_tepe": 29.5
+  },
+  {
+   "no": 6,
+   "durum": "kısmi",
+   "neden": "saha/meta-analiz düzeyinde bulgu 0 (<3)",
+   "ham": 149,
+   "tekil": 46,
+   "ilgili": 12,
+   "dislanan": 34,
+   "bulgu_ozet": 0,
+   "bulgu_tam_metin": 0,
+   "saha_meta_bulgu": 0,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 90.2,
+   "ram_mb_tepe": 223.8
+  },
+  {
+   "no": 7,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 198,
+   "tekil": 110,
+   "ilgili": 60,
+   "dislanan": 26,
+   "bulgu_ozet": 1,
+   "bulgu_tam_metin": 2,
+   "saha_meta_bulgu": 2,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "sure_sn": 208.3,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 9,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 167,
+   "tekil": 80,
+   "ilgili": 41,
+   "dislanan": 31,
+   "bulgu_ozet": 2,
+   "bulgu_tam_metin": 1,
+   "saha_meta_bulgu": 3,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 101.1,
+   "ram_mb_tepe": 223.8
+  },
+  {
+   "no": 10,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 166,
+   "tekil": 91,
+   "ilgili": 41,
+   "dislanan": 44,
+   "bulgu_ozet": 4,
+   "bulgu_tam_metin": 1,
+   "saha_meta_bulgu": 3,
+   "tam_metin_denenen": 5,
+   "tam_metin_okunan": 1,
+   "sure_sn": 99.2,
+   "ram_mb_tepe": 218.0
+  },
+  {
+   "no": 12,
+   "durum": "tamamlandı",
+   "neden": null,
+   "ham": 211,
+   "tekil": 127,
+   "ilgili": 60,
+   "dislanan": 51,
+   "bulgu_ozet": 1,
+   "bulgu_tam_metin": 6,
+   "saha_meta_bulgu": 6,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "sure_sn": 195.1,
+   "ram_mb_tepe": 223.8
+  }
+ ],
+ "toplam": {
+  "rapor": 10,
+  "ham": 1882,
+  "ilgili": 458,
+  "tam_metin": 19,
+  "bulgu": 49,
+  "saha_meta_bulgu": 32
+ },
+ "kalite_kapilari": [
+  {
+   "kapi": "Konu dışı yayın (ilgili listede dışlama terimi)",
+   "gecti": true,
+   "ayrinti": "0 başlık"
+  },
+  {
+   "kapi": "DOI kanıt sayılmadı (kanıt = bulgu sınıfı cümle)",
+   "gecti": true,
+   "ayrinti": "49 bulgu"
+  },
+  {
+   "kapi": "Özet ve tam metin ayrı sayıldı",
+   "gecti": true,
+   "ayrinti": "özet 31, tam metin 18"
+  },
+  {
+   "kapi": "Soruyla ilişkisiz ve arka plan cümleleri bulgu sayılmadı",
+   "gecti": true,
+   "ayrinti": "elenen cümle: zayıf bulgu 114, soruyla ilişkisiz 195, nitel 140, etkisiz/başarısız 7, arka plan 10"
+  },
+  {
+   "kapi": "Bulgularda birim kaydı",
+   "gecti": true,
+   "ayrinti": "49/49 bulguda birim"
+  },
+  {
+   "kapi": "Başarısız/etkisiz sonuçlar raporlandı",
+   "gecti": true,
+   "ayrinti": "30 cümle"
+  },
+  {
+   "kapi": "Aynı yayın görev içinde tekrar sayılmadı",
+   "gecti": true,
+   "ayrinti": "0 yinelenen DOI"
+  },
+  {
+   "kapi": "Üretici iddiası işaretlendi",
+   "gecti": true,
+   "ayrinti": "0 kayıt"
+  },
+  {
+   "kapi": "Türkiye uyarlaması öneri olarak etiketlendi",
+   "gecti": true,
+   "ayrinti": "rapor 9. bölüm başlığı"
+  }
+ ],
+ "tekrar_denetimi": {
+  "onceki_40_doi": 889,
+  "ilgili_doi": 430,
+  "onceki_ile_ortak": 3,
+  "gorevler_arasi_ortak_doi": 1
+ },
+ "ram_mb_tepe": 223.8,
+ "hedefler": [
+  {
+   "hedef": "Araştırma raporu",
+   "deger": 20,
+   "gerceklesen": 10
+  },
+  {
+   "hedef": "Taranan yayın adayı (ham)",
+   "deger": 3000,
+   "gerceklesen": 1882
+  },
+  {
+   "hedef": "Konuya uygun yayın (ilgi denetiminden geçen)",
+   "deger": 500,
+   "gerceklesen": 458
+  },
+  {
+   "hedef": "İzinli tam metin",
+   "deger": 30,
+   "gerceklesen": 19
+  },
+  {
+   "hedef": "Doğrulanabilir bulgu (bulgu sınıfı, DOI/bağlantılı)",
+   "deger": 100,
+   "gerceklesen": 49
+  },
+  {
+   "hedef": "Gerçek saha uygulaması (saha/meta-analiz düzeyi bulgu)",
+   "deger": 40,
+   "gerceklesen": 32
+  },
+  {
+   "hedef": "Yeni teknoloji keşfi",
+   "deger": 30,
+   "gerceklesen": 0
+  },
+  {
+   "hedef": "Yeni güvenilir kaynak adayı",
+   "deger": 20,
+   "gerceklesen": 40
+  },
+  {
+   "hedef": "Ar-Ge proje önerisi",
+   "deger": 15,
+   "gerceklesen": 0
+  },
+  {
+   "hedef": "Bilimsel araştırma boşluğu",
+   "deger": 20,
+   "gerceklesen": 0
+  }
+ ]
+}

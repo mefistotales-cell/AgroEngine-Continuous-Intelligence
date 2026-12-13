@@ -1,0 +1,3389 @@
+{
+ "no": 1,
+ "ad": "su-kitligi-cozumleri",
+ "baslik": "Su kıtlığına karşı dünyadaki çözümler",
+ "soru": "İsrail, İspanya, Avustralya ve diğer ülkelerin tarımsal su yönetimi uygulamaları sahada hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "deficit irrigation water productivity drip irrigation field trial"
+  ],
+  [
+   "tr",
+   "kısıntılı sulama su verimliliği damla sulama"
+  ],
+  [
+   "de",
+   "Defizitbewässerung Wasserproduktivität Tropfbewässerung"
+  ],
+  [
+   "fr",
+   "irrigation déficitaire productivité de l'eau goutte-à-goutte"
+  ],
+  [
+   "es",
+   "riego deficitario productividad del agua riego por goteo"
+  ],
+  [
+   "pt",
+   "irrigação deficitária produtividade da água gotejamento"
+  ],
+  [
+   "ja",
+   "節水灌漑 水生産性 点滴灌漑"
+  ],
+  [
+   "zh",
+   "亏缺灌溉 水分生产力 滴灌"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "deficit irrigation water productivity drip irrigation field trial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "deficit irrigation water productivity drip irrigation field trial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "deficit irrigation water productivity drip irrigation field trial",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "deficit irrigation water productivity drip irrigation field trial",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "kısıntılı sulama su verimliliği damla sulama",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "kısıntılı sulama su verimliliği damla sulama",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "kısıntılı sulama su verimliliği damla sulama",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Defizitbewässerung Wasserproduktivität Tropfbewässerung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Defizitbewässerung Wasserproduktivität Tropfbewässerung",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Defizitbewässerung Wasserproduktivität Tropfbewässerung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "irrigation déficitaire productivité de l'eau goutte-à-goutte",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "irrigation déficitaire productivité de l'eau goutte-à-goutte",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "irrigation déficitaire productivité de l'eau goutte-à-goutte",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "riego deficitario productividad del agua riego por goteo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "riego deficitario productividad del agua riego por goteo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "riego deficitario productividad del agua riego por goteo",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "irrigação deficitária produtividade da água gotejamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "irrigação deficitária produtividade da água gotejamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "irrigação deficitária produtividade da água gotejamento",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "節水灌漑 水生産性 点滴灌漑",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "節水灌漑 水生産性 点滴灌漑",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "節水灌漑 水生産性 点滴灌漑",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "亏缺灌溉 水分生产力 滴灌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "亏缺灌溉 水分生产力 滴灌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "亏缺灌溉 水分生产力 滴灌",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 202,
+ "tekil_aday": 141,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1007/s40710-023-00624-z",
+   "doi": "10.1007/s40710-023-00624-z",
+   "baslik": "Growth, Yield and Water Productivity of Tomato as Influenced by Deficit Irrigation Water Management",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Environmental Processes",
+   "url": "https://doi.org/10.1007/s40710-023-00624-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The drip irrigation system with -10 kPa soil moisture regime reduced total water input by 22.6% and 19.8% and gave 28% and 22% higher fruit yields in 2020 and 2021, respectively, compared with furrow irrigation system.",
+     "sinif": "bulgu",
+     "birimler": [
+      "19.8%",
+      "22%",
+      "22.6%",
+      "28%"
+     ]
+    },
+    {
+     "cumle": "Plant growth was higher and flowering occurred earlier (3 days) with drip irrigation system than with furrow irrigation.",
+     "sinif": "bulgu",
+     "birimler": [
+      "3 days"
+     ]
+    },
+    {
+     "cumle": "When the soil water content was -10 kPa, drip irrigation performed significantly better than for other soil moisture regimes by improving physiological and phenological attributes, and thereby, advancing tomato growth and fruit yield.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD",
+     "QA"
+    ],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-63171-1",
+   "doi": "10.1038/s41598-026-63171-1",
+   "baslik": "Interactive effects of ETc-based drip irrigation scheduling and phytohormones on root architecture, physiological traits and yield of wheat.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-63171-1",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that deficit irrigation at 0.6 ETc significantly increased root length and specific root length compared with 1.0 ETc, indicating adaptive root responses under water-deficit conditions.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, full irrigation at 1.0 ETc maintained superior plant water status, as evidenced by higher relative water content, membrane stability index, chlorophyll index, and lower canopy temperature and electrolyte leakage compared with deficit irrigation treatments.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Among the phytohormone treatments, foliar application of SA significantly enhanced root dry weight (18.5-26.2%), antioxidant enzyme activities (catalase and peroxidase), and physiological attributes compared with the water spray control and other phytohormones.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26.2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1878835",
+   "doi": "10.3389/fpls.2026.1878835",
+   "baslik": "Water and nitrogen application enhance eggplant productivity and nitrogen use efficiency in an arid environment.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1878835",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with the CK, the W1N2 treatment significantly increased ( P < 0.05) yield, crop water productivity, and irrigation water productivity by 32.62%, 37.84%, and 38.33% in 2021, and by 35.06%, 42.48%, and 45.53% in 2022, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "32.62%",
+      "35.06%",
+      "37.84%",
+      "38.33%",
+      "42.48%",
+      "45.53%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2023.1211122",
+   "doi": "10.3389/fpls.2023.1211122",
+   "baslik": "Optimizing water and nitrogen management strategies to improve their use efficiency, eggplant yield and fruit quality",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2023.1211122/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The yield of the W1N2 treatment was significantly increased by 32.62% and 35.06% in 2021 and 2022, respectively, compared with that of the CK.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "32.62%",
+      "35.06%"
+     ]
+    },
+    {
+     "cumle": "The W1N2 treatment showed the highest water productivity, with a significant increase of 11.27%–37.84% (2021) and 14.71%–42.48% (2022) compared with that under the other treatments.",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.27%",
+      "14.71%",
+      "37.84%",
+      "42.48%"
+     ]
+    },
+    {
+     "cumle": "Fruit soluble protein, soluble solids, and vitamin C contents were significantly higher under W1 than W2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": [
+     "2-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.46382/mjbas.2023.7302",
+   "doi": "10.46382/mjbas.2023.7302",
+   "baslik": "Evaluating Water Productivity of Onion under Deficit Irrigation using Drip Irrigation System for Small Holder Farmers",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Mediterranean Journal of Basic and Applied Sciences",
+   "url": "https://doi.org/10.46382/mjbas.2023.7302",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "At an operating pressure head of 1.5 m, the average emitter flow rate was 0.43 liter/hr.Drip irrigation with 100% ETc gave the highest yield 34.31 t/ha as compared to 75% ETc and 50% ETc.Water productivity 10.13 kg/m3 were found highest at 75% ETc.The amount of water saved at 75% ETc and 50% ETc we…",
+     "sinif": "bulgu",
+     "birimler": [
+      "10.13 kg",
+      "100%",
+      "34.31 t/ha",
+      "50 %",
+      "50%",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "The amount of water saved from 75% ETc could compensate the decrease in crop yield on additional 0.33 ha by using the 25% of saved water.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.33 ha",
+      "25%",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Therefore, the study suggests farmers having limited amount of water for irrigation can adopt 75% ETc of drip irrigation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "75%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31285/agro.26.1508",
+   "doi": "10.31285/agro.26.1508",
+   "baslik": "Maize and soybean deficit irrigation",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Agrociencia Uruguay",
+   "url": "https://doi.org/10.31285/agro.26.1508",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In order to determine environmentally and economically more sustainable irrigation strategies, three maximum irrigation depths were evaluated in field experiment, (T2) 3 mm d-1, (T3) 6 mm d-1, (T4) 9 mm d-1 and (T1) control without irrigation, on corn and soybean production.",
+     "sinif": "bulgu",
+     "birimler": [
+      "3 mm",
+      "6 mm",
+      "9 mm"
+     ]
+    },
+    {
+     "cumle": "Regarding management, depleting 100 % of the RAW has higher water productivity, but it is risky in dry years; however, it is feasible to vary the strategy depending on the climatic perspectives of each year.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100 %"
+     ]
+    },
+    {
+     "cumle": "When precipitation (PP) was higher than average, its poor temporary distribution generated water deficit at specific times, affecting yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/irrig.20152143372",
+   "doi": "10.13031/irrig.20152143372",
+   "baslik": "Does Deficit Irrigation of Field Crops Increase Water Productivity?",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "2015 ASABE / IA Irrigation Symposium: Emerging Technologies for Sustainable Irrigation - A Tribute to the Career of Terry Howell, Sr. Conference Proceedings",
+   "url": "https://doi.org/10.13031/irrig.20152143372",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, in terms of water consumed (ET) water productivity decreases with deficit irrigation greater than about 20%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "This results from an initial consumption of about 250 mm to produce initial yield, and the ability of crops to efficiently increase yield with incremental ET increases up to near the potential yield.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "250 mm"
+     ]
+    },
+    {
+     "cumle": "A field study of field crops in the high plains shows that water productivity, in terms of irrigation water applied, generally increases with deficit irrigation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5402/2012/562315",
+   "doi": "10.5402/2012/562315",
+   "baslik": "Yield Response of Drip-Irrigated Onion under Full and Deficit Irrigation with Saline Water in Arid Regions of Tunisia",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "ISRN Agronomy",
+   "url": "https://doi.org/10.5402/2012/562315",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Higher soil salinity was maintained in the root zone with DI-60 and farmer treatments than full irrigation (SWB-100).",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "DI-60 irrigation treatment caused significant reductions in the four parameters considered in comparison with SWB-100.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The farmer method caused significant reductions in yield components and resulted in increase of water usage 45 and 33% in 2008 and 2009, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "33%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "No significant differences were observed in bulbs fresh and dry yields, bulbs number·ha−1and weight from the comparison between full irrigation (SWB-100) and deficit treatments (DI-80, SWB100-MDI60)."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TN"
+    ],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/land15112223",
+   "doi": "10.3390/land15112223",
+   "baslik": "Foliar Abscisic Acid Improves Maize Yield and Water Productivity Under Regulated Deficit Irrigation in an Arid Oasis of Northwest China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Land",
+   "url": "https://www.mdpi.com/2073-445X/15/11/2223",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "ABA reduced stomatal conductance by 13–24% within five days, whereas net photosynthesis decreased by 2–4%, and soil water storage increased by 6–19 mm.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19 mm",
+      "24%",
+      "4%"
+     ]
+    },
+    {
+     "cumle": "Under full irrigation, most of the retained water remained in the soil until harvest; seasonal evapotranspiration decreased by 19 mm and yield did not change significantly.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "19 mm"
+     ]
+    },
+    {
+     "cumle": "Under deficit irrigation, the retained water was depleted later in the season and seasonal evapotranspiration was unaffected, whereas pre-silking dry matter remobilisation increased by 17–26% and yield increased by 4.5% (75%) and 3.3% (55%) through higher kernel weight.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "26%",
+      "3.3%",
+      "4.5%",
+      "55%",
+      "75%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Under full irrigation, most of the retained water remained in the soil until harvest; seasonal evapotranspiration decreased by 19 mm and yield did not change significantly.",
+    "Under deficit irrigation, the retained water was depleted later in the season and seasonal evapotranspiration was unaffected, whereas pre-silking dry matter remobilisation increased by 17–26% and yield increased by 4.5% (75%) and 3.3% (55%) through higher kernel weight."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": [
+     "two seasons",
+     "two-season"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1991013",
+   "doi": "10.3389/fpls.2026.1991013",
+   "baslik": "Water-nitrogen coupling reshapes surface rhizosphere microecology to drive water productivity and grain yield of winter wheat under drip fertigation in the North China Plain.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1991013",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This regime establishes a favorable root zone microenvironment, increasing microbial alpha diversity (bacteria and fungi) and key enzyme activities (urease and S-NAG) by 0.3-30.2% and 10.7-100.1%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100.1%",
+      "30.2%"
+     ]
+    },
+    {
+     "cumle": "Meanwhile, this resulted in a 1.3%-31.7% increase in total nitrogen content in the 0-40-centimeter soil layer.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.3%",
+      "31.7%"
+     ]
+    },
+    {
+     "cumle": "These hormonal changes were accompanied by improved root architecture, with root weight density increasing by 38.9-47.1%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "47.1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09939-z",
+   "doi": "10.1186/s12870-026-09939-z",
+   "baslik": "Evaluation of fenugreek under water stress: agronomic traits, seed oil quality and antioxidant capacity.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09939-z",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results As the average of two years, the highest seed yield occurred under FI100 (1474 kg ha⁻¹) and the lowest under FI0 (533 kg ha⁻¹), a reduction of about 64%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1474 kg",
+      "533 kg",
+      "64%"
+     ]
+    },
+    {
+     "cumle": "At the same time, the treatment-specific Ky increased as the deficit became milder (from ≈ 0.97 under FI0 to ≈ 2.8 under FI75), indicating a non-linear response with greatest sensitivity near full irrigation.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Where water is the primary limiting resource, FI75 offers a compromise, saving 25% of irrigation water at the cost of about a 41% yield reduction.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "25%",
+      "41%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two years",
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1946477",
+   "doi": "10.3389/fpls.2026.1946477",
+   "baslik": "Potassium-driven coordination of carbon and nitrogen metabolism to enhance cotton fiber development under limited drip irrigation conditions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1946477",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Under limited drip irrigation conditions, the activities of sucrose synthase (SS), sucrose phosphate synthase (SPS), and β-1,3-glucanase increased by 11.1-21.2%, 9.9-21.4%, and 5.8-27.2%, respectively, in the medium-potassium treatment (I 425 K 2 ).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "21.2%",
+      "21.4%",
+      "27.2%"
+     ]
+    },
+    {
+     "cumle": "Concurrently, the activities of nitrate reductase (NR) and glutamine synthetase (GS) increased by 9.7-33.2% and 7.3-30.1%, respectively, increasing the free amino acid and soluble protein contents and optimizing nitrogen metabolism.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30.1%",
+      "33.2%"
+     ]
+    },
+    {
+     "cumle": "This treatment significantly reduced the fiber sucrose-to-soluble-protein (S/P) ratio during the secondary wall thickening period (40-50 days), indicating a more coordinated allocation between carbon substrates and nitrogenous metabolites in developing fibers.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15131978",
+   "doi": "10.3390/plants15131978",
+   "baslik": "From Water Delivery to Root-Zone Engineering: Drip Irrigation Drives Adaptive Root Architectural Plasticity and Enhances Spatiotemporal Root-Water Coupling in Maize.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15131978",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared to FI, DI increased fine and medium root length by 35.0-38.6% in the emitter-proximal zone (0-10 cm) and concentrated 78.2% of absorptive roots within the upper 0-20 cm.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "38.6%",
+      "78.2%"
+     ]
+    },
+    {
+     "cumle": "Vertical root distribution followed an exponential decay pattern, with significantly steeper gradients under DI-root length at 10 cm depth was 303.4% (2019) and 50.4% (2020) higher than under FI ( p p 2 = 0.87, p < 0.001), identifying spatial root-water coupling as the dominant mechanism.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "303.4%",
+      "50.4%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09455-0",
+   "doi": "10.1186/s12870-026-09455-0",
+   "baslik": "Adjusting sowing date to enhance roselle performance and water productivity under water deficiency stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09455-0",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results indicated that sowing on June 19 (T2) under full irrigation (100% ETc) significantly increased plant height (253.17 cm), branch number (25.74 plant - 1 ), fruit number (100.30 plant - 1 ), and sepal dry weight (18.32 g plant - 1 ).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%"
+     ]
+    },
+    {
+     "cumle": "Deficit irrigation (75% and 50% ETc) enhanced anthocyanin accumulation, with the highest value (52.69 mg g - 1 DW) recorded under 75% ETc.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Notably, the combination of late sowing (July 19) and severe water deficit (50% ETc) achieved the uppermost water productivity, reaching 1.917 and 1.922 kg m - 3 in the first and second seasons, respectively, despite a reduction in yield.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.922 kg",
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2022 seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "pmid:IND609441490",
+   "doi": null,
+   "baslik": "Enhancing Potato (Solanum tuberosum L.) Production in a Semi-arid Environment in Morocco Using Subsurface Drip Irrigation and Other Water-Saving Strategies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Potato research",
+   "url": null,
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Establishing potato crops solely with SDI proved challenging, leading to non-uniform germination and a 25% yield reduction at the plot level compared to DI.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%"
+     ]
+    },
+    {
+     "cumle": "However, plant measurements during the growing season and at harvest suggest that once established, potato plants benefited from the underground water and nutrient source, particularly later in the season, as indicated by (i) higher chlorophyll content; (ii) increased biomass at harvest; and (iii)…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "Thus, strategically reducing irrigation amounts saved 12% water without compromising productivity.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "While Regulated Deficit Irrigation increased plant water stress under hot and dry conditions, as shown by reduced stomatal conductance, it did not significantly impact yield."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15142128",
+   "doi": "10.3390/plants15142128",
+   "baslik": "Effects of Regulated Deficit Irrigation at Key Growth Stages on Yield and Water Use Efficiency of Foxtail Millet in the Loess Plateau.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15142128",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Additionally, moderate and severe RDI significantly improved irrigation water use efficiency by 19.94-28.50% and 34.35-47.72%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "28.50%",
+      "47.72%"
+     ]
+    },
+    {
+     "cumle": "Specifically, severe RDI at the jointing-booting stage and throughout the entire growth period significantly reduced yield by 19.35-54.98% and 31.47-100%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "54.98%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-025-06956-2",
+   "doi": "10.1186/s12870-025-06956-2",
+   "baslik": "Physiological defensive modes to biologically induce drought tolerance in broccoli via inoculation with mycorrhiza and Trichoderma",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "BMC Plant Biology",
+   "url": "https://doi.org/10.1186/s12870-025-06956-2",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Findings clarified that application of AMF and TRI inoculations under different levels of drought improved significantly (p < 0.05) SPAD, MSI and RWC compared to the corresponding control treatments, except AMF with IR60 for SPAD and TRI with IR60 for SPAD and MSI and with IR40 for SPAD.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Under IR60 regime, AMF achieved the maximum improvements (p < 0.05) in peroxidase, polyphenol oxidase and superoxide dismutase, significantly equaling (p > 0.05) TRI for peroxidase.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared to the counterpart control (CK) treatments the increases in proline content due to AMF or TRI applications amounted to 26.4 and 30.0% with IR80, 25.0 and 15.6% with IR60 and 36.6 and 32.5% with IR40, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15.6%",
+      "30.0%",
+      "32.5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": [
+     "two seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00271-025-01033-w",
+   "doi": "10.1007/s00271-025-01033-w",
+   "baslik": "The effects of different water deficit levels on yield and water use productivity of sesame irrigated by subsurface drip irrigation",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Irrigation Science",
+   "url": "https://doi.org/10.1007/s00271-025-01033-w",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results indicate that optimizing lateral depth, particularly at 40 cm with mild water stress conditions, can enhance water productivity and overall crop performance under Mediterranean climate conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Over both years, the WUP for S2 at D3 was significantly higher.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44447-025-00039-2",
+   "doi": "10.1007/s44447-025-00039-2",
+   "baslik": "Optimizing water management in greenhouse farming through an IoT-enabled monitoring system",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of the Saudi Society of Agricultural Sciences",
+   "url": "https://doi.org/10.1007/s44447-025-00039-2",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Canopy temperatures were lower under SSDI (T2) compared to SDI (T5).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.17n.6-117",
+   "doi": "10.55905/revconv.17n.6-117",
+   "baslik": "Desempenho agronômico de algodoeiro sob níveis de irrigação por gotejamento",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Contribuciones a las Ciencias Sociales",
+   "url": "http://dx.doi.org/10.55905/revconv.17n.6-117",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os níveis de irrigação abaixo de 85% da ETc reduzem o crescimento do algodoeiro.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "85%"
+     ]
+    },
+    {
+     "cumle": "Já niveis de irrigação abaixo de 98,5% da ETc reduzem a produtividade de algodão em caroço das cultivares.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "98,5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.11648/j.hyd.20241201.12",
+   "doi": "10.11648/j.hyd.20241201.12",
+   "baslik": "Effect of Deficit Irrigation and Mulch on Field and Water Productivity of Tomato Under Drip Irrigation at Ambo Agricultural Research Center, West Shewa, Ethiopia",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Hydrology",
+   "url": "https://doi.org/10.11648/j.hyd.20241201.12",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the results of the partial budget analysis results showed that, with net incomes for onion production in the research region of 1,350,930 ETB/ha and 1,367,071 ETB/ha, respectively, 85% ETc and wheat straw mulch are the economically optimal methods.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "85%"
+     ]
+    },
+    {
+     "cumle": "In order to assess the impacts of irrigation level and mulch types on the yield, yield components, water productivity, and economic return of drip irrigated tomato production, a field experiment was carried out at the Ambo Agricultural Research Center Farm Site in 2021–2023.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-5275169/v1",
+   "doi": "10.21203/rs.3.rs-5275169/v1",
+   "baslik": "Determination of yield and water use productivity of sesame irrigated with subsurface drip irrigation under different water deficit conditions",
+   "yil": 2024,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-5275169/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results indicate that optimizing lateral depth, particularly at 40 cm with mild water stress conditions, can enhance water productivity and overall crop performance under Mediterranean climate conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Over both years, the WUP for S2 at D3 was significantly higher.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture14081269",
+   "doi": "10.3390/agriculture14081269",
+   "baslik": "Modeling Comprehensive Deficit Irrigation Strategies for Drip-Irrigated Cotton Using AquaCrop",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture14081269",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": [
+     "64 years",
+     "three years",
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2298/jas2304413o",
+   "doi": "10.2298/jas2304413o",
+   "baslik": "Yield, water productivity and economic return of deficit-drip-irrigated tomatoes in Kaduna (Nigeria)",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Agricultural Sciences Belgrade",
+   "url": "https://doi.org/10.2298/jas2304413o",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Field experiments were conducted in Afaka (Kaduna, Nigeria), during two dry seasons of 2018 and 2019 to determine the effect of regulated deficit irrigation on the yield, crop water productivity, and projected economic returns of UC 82B tomatoes under pressurized drip irrigation.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Gravity drip irrigation was recommended to reduce the pumping cost of irrigation and thereby increase the profit margin.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The economic returns were evaluated using the benefit-cost ratio, net present values, and payback period analyses.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NG"
+    ],
+    "sure": [
+     "2 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33687/ijae.009.02.3528",
+   "doi": "10.33687/ijae.009.02.3528",
+   "baslik": "Effect of deficit drip irrigation on yield and water productivity of potato crop",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Extension",
+   "url": "https://doi.org/10.33687/ijae.009.02.3528",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For proper adaptation of new technique and practice, common farmer of Pakistan should be educated in term of visits to govt.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ird.2539",
+   "doi": "10.1002/ird.2539",
+   "baslik": "Improving water saving, yield, and water productivity of bean under deficit drip irrigation: Field and modelling study using the SALTMED model<sup>*</sup>",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Irrigation and Drainage",
+   "url": "https://doi.org/10.1002/ird.2539",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This means a water saving of 20% can be achieved without significantly compromising the yield.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "Yield and water productivity under subsurface irrigation was slightly higher than under surface drip irrigation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Despite the highest yield values being achieved with the 100% of ETc treatment, there were no significant differences between the 100% and 80%."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/horttech04211-18",
+   "doi": "10.21273/horttech04211-18",
+   "baslik": "Drip Irrigation Elevated Olive Productivity in Southwest China",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "HortTechnology",
+   "url": "https://doi.org/10.21273/horttech04211-18",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is suggested that DI in winter and spring is the best irrigation strategy for olive productivity in southwest China.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": [
+     "2-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:development of deficit irrigation for maize crop under drip irrigation in samaru nigeria",
+   "doi": null,
+   "baslik": "Development of deficit irrigation for maize crop under drip irrigation in samaru-nigeria",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Agricultural Engineering International: CIGR Journal",
+   "url": "https://cigrjournal.org/index.php/Ejounral/article/view/3752",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The general trend of the results suggests that skipping regular irrigations may be advantageous if such is done at grain-filling stage, though most of the time this stage is intercepted by rain in the study area.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.25308/aduziraat.295343",
+   "doi": "10.25308/aduziraat.295343",
+   "baslik": "Damla Sulama ile Sulanan Bağda Farklı Sulama Uygulamalarının Verim ve Bazı Kalite Özelliklerine Etkisi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.25308/aduziraat.295343",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Irrigation water was applied 11 times during the growing season in the suggested treatments (T 100 ).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5539/jas.v8n3p112",
+   "doi": "10.5539/jas.v8n3p112",
+   "baslik": "Effects of Deficit Irrigation on Yield and Quality of Onion Crop",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Agricultural Science",
+   "url": "https://doi.org/10.5539/jas.v8n3p112",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Irrigation water use efficiency values decreased with increasing water application level with the highest of 16.2 kg/ha/mm at T50, and the lowest being13.1 kg/ha/mm at T100.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13.1 kg/ha",
+      "16.2 kg/ha"
+     ]
+    },
+    {
+     "cumle": "It was concluded that DI at vegetative and late growth stages influence yields in a positive linear trend with increasing quantity of irrigation water and decreasing water stress reaching optimum yield of 32.0 ton/ha at 20% water stress (T80) thereby saving 10.7% irrigation water.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10.7%",
+      "20%"
+     ]
+    },
+    {
+     "cumle": "The broad objective of this study was to test Deficit Irrigation (DI) as an appropriate irrigation management strategy to improve crop water productivity and give optimum onion crop yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4172/2168-9768.1000172",
+   "doi": "10.4172/2168-9768.1000172",
+   "baslik": "Effect of Deficit Irrigation on Water Productivity of Onion (Allium cepal.)under Drip Irrigation",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Irrigation &amp; Drainage Systems Engineering",
+   "url": "https://doi.org/10.4172/2168-9768.1000172",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Thus, the practice of DI application up to 20% saved 45 to 108 mm depth of water from the gross onion irrigation water requirement.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "108 mm",
+      "20%"
+     ]
+    },
+    {
+     "cumle": "Thus, DI practices should be avoided for Ky values that are less than unity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Deficit irrigation (DI) improves water productivity and irrigation management practices resulting in water saving by maintaining soil moisture content below optimum level throughout growth season.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The highest total bulb yield of 15,690 kg/ha was observed from a control treatment which was not significantly different with treatment receiving 90% ETc."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24514/00001565",
+   "doi": "10.24514/00001565",
+   "baslik": "北陸地域の重粘土転換畑でのダイズ収量に及ぼす点滴灌漑の効果",
+   "yil": 2014,
+   "dil": "ja",
+   "dergi": "中央農業総合研究センター研究報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1609&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "On the other hand, in 2010 with higher temperature and less precipitation in summer, irrigation was often applied and 191 mm of water was irrigated in total.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "191 mm"
+     ]
+    },
+    {
+     "cumle": "2) Soybean yield did not increase with irrigation in the three years including 2010.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    },
+    {
+     "cumle": "These results suggest that severe drought stress would not occur in soybean cultivation in heavy clayey upland field in this region and the increase of soybean yield by irrigation may be limited.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "2) Soybean yield did not increase with irrigation in the three years including 2010."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56093/ijas.v84i3.38560",
+   "doi": "10.56093/ijas.v84i3.38560",
+   "baslik": "Water requirements in growth stages and effects of deficit irrigation on fruit productivity of drip irrigated Nagpur mandarin (Citrus reticulata)",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "The Indian Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.56093/ijas.v84i3.38560",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "There is a significant in increase in canopy volume (68.97 m3) in irrigation scheduled at 80% ER in stages I to VI.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "68.97 m3",
+      "80%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": [
+     "10 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3117/rootres.23.5",
+   "doi": "10.3117/rootres.23.5",
+   "baslik": "Growth of above- and below-ground parts of lettuce and spinach using water supplied by a subsurface irrigation system with a liner sheet gutter",
+   "yil": 2014,
+   "dil": "ja",
+   "dergi": "Root Research",
+   "url": "https://doi.org/10.3117/rootres.23.5",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3917/set.011.0026",
+   "doi": "10.3917/set.011.0026",
+   "baslik": "Le goutte à goutte enterré : une solution innovante pour irriguer sous conditions restrictives en eau",
+   "yil": 2013,
+   "dil": "fr",
+   "dergi": "Sciences Eaux & Territoires",
+   "url": "https://doi.org/10.3917/set.011.0026",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": [
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/ajfand.v10i2.53356",
+   "doi": "10.4314/ajfand.v10i2.53356",
+   "baslik": "Fruit yield and quality of drip-irrigated tomato under deficit irrigation",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "African Journal of Food Agriculture Nutrition and Development",
+   "url": "https://doi.org/10.4314/ajfand.v10i2.53356",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The incidence of sun-scald and blossom end rot was higher in themore stressed plants (75%ETc) deficit.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "75%"
+     ]
+    },
+    {
+     "cumle": "As a result, the economic return from a unit of water is the lowest for agricultural sector.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "As a result, the harvest index (fruit dry matter weight/plant dry matter weight) was increased with stress level.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29327/9786527212911.836433",
+   "doi": "10.29327/9786527212911.836433",
+   "baslik": "EFICIÊNCIA NO USO DA ÁGUA EM CULTIVO DE COENTRO SOB IRRIGAÇÃO POR GOTEJAMENTO",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Livro de Memórias do Sustentare &amp; WIPIS",
+   "url": "https://doi.org/10.29327/9786527212911.836433",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36846/cjafs.2021.65",
+   "doi": "10.36846/cjafs.2021.65",
+   "baslik": "Kısıntılı Sulama Altında Hibrit Mısır Çeşitlerinin Bazı Büyüme Parametreleri Üzerine Bir Sera Çalışması",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi",
+   "url": "https://doi.org/10.36846/cjafs.2021.65",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Çalışmada bulgular, I100’e göre %25 su tasarrufu sağlayan I75 uygulamasının daha uzun yetiştiricilik periyodunda denenmesini destekler niteliktedir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.18n.7-101",
+   "doi": "10.55905/revconv.18n.7-101",
+   "baslik": "Sistemas de irrigação na agricultura: tipos, funcionamento e impactos na produtividade da mangueira",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Contribuciones a las Ciencias Sociales",
+   "url": "https://doi.org/10.55905/revconv.18n.7-101",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Estratégias de irrigação deficitária controlada, especialmente entre 50% e 75% da evapotranspiração da cultura (ETc), mostraram-se eficazes para indução floral e aumento da eficiência do uso da água, sem perdas significativas de rendimento.",
+     "sinif": "bulgu",
+     "birimler": [
+      "50%",
+      "75%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15213288",
+   "doi": "10.3390/plants15213288",
+   "baslik": "Synchronizing Water and Nutrient Supply for Crop Production: Physiological Mechanisms, Technological Pathways, and the Case for Context-Specific Management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15213288",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:valoración del agua de riego el caso del olivar en riego deficitario",
+   "doi": null,
+   "baslik": "Valoración del agua de riego: el caso del olivar en riego deficitario",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Deposito de Investigacion Universidad de Sevilla (University of Seville)",
+   "url": "https://hdl.handle.net/11441/100009",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2016v1n1p150-165",
+   "doi": "10.15809/irriga.2016v1n1p150-165",
+   "baslik": "VIABILIDADE ECONÔMICA DA IRRIGAÇÃO DEFICITÁRIA EM MILHO IRRIGADO POR GOTEJAMENTO",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Irriga",
+   "url": "https://doi.org/10.15809/irriga.2016v1n1p150-165",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "1 RESUMO A irrigação por gotejamento é uma tecnologia que permite maior controle sobre a quantidade de água aplicada, melhorando a eficiência de seu uso na agricultura irrigada.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "R.ECONOMIC VIABILITY OF DEFICTARY DRIP IRRIGATION INIRRIGATED CORN 2 ABSTRACT Drip irrigation is a technology that allows greater control over the applied water improving the water use efficiency in the irrigated agriculture.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The objective of this paper was to evaluate the economic feasibility of deficit irrigation using a drip system for maize plants.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "PT"
+    ],
+    "sure": [
+     "12 growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:respuesta del cerezo var prime giant al riego deficitario primeros resultados",
+   "doi": null,
+   "baslik": "Respuesta del cerezo var “Prime Giant” al riego deficitario: primeros resultados",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Digital Repository (Polytechnic University of Cartagena)",
+   "url": "http://hdl.handle.net/10317/5836",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Durante el primer año de ensayo, los tratamientos de riego deficitario controlado (RDC100-55) y sostenido (RDS85) supusieron un ahorro de agua respecto al tratamiento control (CTL), regado al 110% de la ETcg, del 41% (2812 m3·ha-1) y 23% (1612 m3·ha-1) respectivamente.",
+     "sinif": "bulgu",
+     "birimler": [
+      "110%",
+      "1612 m3",
+      "23%",
+      "2812 m3",
+      "41%"
+     ]
+    },
+    {
+     "cumle": "Este ahorro de agua no dio lugar a potenciales hídricos de tallo a mediodía inferiores a -0,7 y -1,5MPa en pre y poscosecha, respectivamente y no causó diferencias entre tratamientos ni en producción ni en el peso unitario de las cerezas. [ENG] Monitoring soil and tree water status continuously and…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Two deficit treatments were imposed, regulated deficit irrigation RDC100-55 and sustained deficit irrigation RDS85, they saved 41% (2812 m3·ha-1) and 23% (1612 m3·ha-1) of the water amount applied during the first year of work compared to control treatment, CTL, watered to 110% of the ETcg.",
+     "sinif": "bulgu",
+     "birimler": [
+      "110%",
+      "1612 m3",
+      "23%",
+      "2812 m3",
+      "41%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1909849",
+   "doi": "10.3389/fpls.2026.1909849",
+   "baslik": "Alternate partial root zone subsurface drip irrigation increases alfalfa water production function by increasing hay yield, rather than actual crop evapotranspiration.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1909849",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "AI significantly reduced the alfalfa ETa by 10 and 17% under 20 and 30 mm irrigation volumes, respectively, in 2017 compared with CI.",
+     "sinif": "bulgu",
+     "birimler": [
+      "17%",
+      "30 mm"
+     ]
+    },
+    {
+     "cumle": "However, AI increased the ETa by 42 mm under 10 mm irrigation volume in 2017 and by 43 mm under a 30 mm irrigation volume in 2018.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10 mm",
+      "30 mm",
+      "42 mm",
+      "43 mm"
+     ]
+    },
+    {
+     "cumle": "Over more, hay yield was linearly correlated with the alfalfa ETa, and the increase in the slope of the alfalfa-water production function of AI compared to the equivalent slope of CI was 180%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "180%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "There was no significant effect on the alfalfa ETa between CI and AI under 10 and 20 mm IVs in 2018."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/hjas.2024.141004",
+   "doi": "10.12677/hjas.2024.141004",
+   "baslik": "Analysis of Irrigation Productivity in Arid Sandy Soil Irrigation Areas",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Hans Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.12677/hjas.2024.141004",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "2) Transforming from conventional irrigation methods to drip irrigation for water-saving, the water quota has the potential to save more than 22%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "22%"
+     ]
+    },
+    {
+     "cumle": "3) The impact of drip irrigation input factors on yield increase is as follows: irrigation water utilization coefficient > proportion of micro irrigation total irrigation area > sowing area agricultural machinery power.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy13122862",
+   "doi": "10.3390/agronomy13122862",
+   "baslik": "Effect of Regulated Deficit Irrigation on the Growth, Yield, and Irrigation Water Productivity of Processing Tomatoes under Drip Irrigation and Mulching",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy13122862",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with RI, W1 exhibited an increase in yield and irrigation water productivity of 12.13% and 22.39%, respectively; however, other treatments exhibited a decrease.",
+     "sinif": "bulgu",
+     "birimler": [
+      "12.13%",
+      "22.39%"
+     ]
+    },
+    {
+     "cumle": "In conclusion, considering plant growth status, dry matter accumulation, yield, and WPI, we suggested that the W1 treatment is the optimal RDI mode most suitable for drip irrigation under mulching for processing tomatoes in Xinjiang.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The main reasons for the increase in yield under the W1 treatment were: the W1 treatment, improved photosynthetic performance, increased dry matter accumulation, and improved soil moisture conditions, thus promoting plant growth and development.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31285/agro.25.390",
+   "doi": "10.31285/agro.25.390",
+   "baslik": "Productividad del agua en maíz, con diferentes niveles de riego deficitario en clima húmedo",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Agrociencia Uruguay",
+   "url": "https://doi.org/10.31285/agro.25.390",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El T3 no siempre cubrió la etc, pero la reserva del suelo y las precipitaciones contribuyeron para cubrirlo, ahorrando casi 20 % de agua de riego respecto a T4.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20 %"
+     ]
+    },
+    {
+     "cumle": "Sin embargo, los indicadores de productividad del agua (eua, euar) muestran que T4 es mejor estrategia de riego, aunque realice menor aprovechamiento de las precipitaciones y del agua del suelo.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/cagri/2017033",
+   "doi": "10.1051/cagri/2017033",
+   "baslik": "Effet de l'irrigation déficitaire contrôlée sur la croissance et le développement foliaire du palmier dattier (Phoenix dactylifera L.)",
+   "yil": 2017,
+   "dil": "fr",
+   "dergi": "Cahiers Agricultures",
+   "url": "https://doi.org/10.1051/cagri/2017033",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results at the end of the second year of this trial show that: water regime and periodization significantly affected the phenology of the date palm in the second year; water irrigation needs are, on average, 51 m3/tree/year, varying between 30 and 76 m3/tree/year; the T6 water regime (regulated…",
+     "sinif": "bulgu",
+     "birimler": [
+      "14%",
+      "51 m3",
+      "76 m3"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR",
+     "MA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2026.110575",
+   "doi": "10.1016/j.fcr.2026.110575",
+   "baslik": "Mild deficit drip irrigation under plastic mulch improved spring wheat yield and water productivity in arid Northwest China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2026.110575",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1832758",
+   "doi": "10.3389/fpls.2026.1832758",
+   "baslik": "Interactive effects of nitrogen rates and deficit irrigation on yield, forage quality, and water productivity of silage sorghum under subsurface drip irrigation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1832758",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Overall, full irrigation (I100) combined with 240 kg N ha⁻¹ provided the best overall balance between forage yield, forage quality, and irrigation water use efficiency and is therefore recommended as the optimum management strategy for silage sorghum production.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "240 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-45468-3",
+   "doi": "10.1038/s41598-026-45468-3",
+   "baslik": "Physicochemical responses of soil and caraway crop to drip irrigation with magnetized saline irrigation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-45468-3",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In contrast, the use of magnetized water consistently reduced irrigation requirements in both surface (SDI) and subsurface (SSDI) drip systems, with reductions of 619 and 681 m³/ha, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "681 m³"
+     ]
+    },
+    {
+     "cumle": "Furthermore, magnetized water increased IWP by approximately 16% and 14% under SDI in the 1st and 2nd seasons, respectively, compared to non-magnetized treatments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14%",
+      "16%"
+     ]
+    },
+    {
+     "cumle": "SSDI with magnetized water also had a pronounced positive effect on overall caraway productivity per feddan, with average friut yield increasing by approximately 10.38% and essential oil yield rising by more than 24.56%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10.38%",
+      "24.56%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/oelv23n6-036",
+   "doi": "10.55905/oelv23n6-036",
+   "baslik": "Pulsos e intervalos de irrigação por gotejamento subsuperficial no crescimento da cana-de-açúcar",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+   "url": "https://doi.org/10.55905/oelv23n6-036",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "De modo geral, os melhores resultados para todas as variáveis de crescimento avaliadas foram obtidos com a aplicação de 4 pulsos de irrigação e 40 minutos de intervalo.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53471/bahce.1787128",
+   "doi": "10.53471/bahce.1787128",
+   "baslik": "Patlıcanda Fenolojik Dönemlere Göre Sulama Yönetiminin Verim Tepkisi ve Su Üretkenliği Üzerindeki Etkisi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Bahçe",
+   "url": "https://doi.org/10.53471/bahce.1787128",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sulama üretkenliği (IWP) ve su verimliliği (WP) değerleri, sulama seviyelerine bağlı olarak değişmiş; sulama miktarı azaldıkça her iki göstergede de düşüş gözlenmiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53471/bahce.1539319",
+   "doi": "10.53471/bahce.1539319",
+   "baslik": "Köyceğiz Kulak Mesire Alanı Örneğinde Su Etkin Uygulamaların İrdelenmesi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Bahçe",
+   "url": "https://doi.org/10.53471/bahce.1539319",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu doğrultuda, suyun etkin kullanımının varlığının araştırıldığı bu çalışmada Muğla İli Köyceğiz İlçesi Kulak Mesire Alanında kurakçıl peyzaj ve kısıntılı sulama uygulamaları ile yağmur suyu toplama ve yönetimi ile ilgili sistemlerin olup olmadığı ortaya konularak suyun etkin kullanımı kapsamında ö…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24850/j-tyca-2025-06-07",
+   "doi": "10.24850/j-tyca-2025-06-07",
+   "baslik": "Rendimiento y productividad del agua en cultivos de invierno bajo riego deficitario",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Tecnología y Ciencias del Agua",
+   "url": "https://doi.org/10.24850/j-tyca-2025-06-07",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "doaj:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26848/rbgf.v18.1.p018-037",
+   "doi": "10.26848/rbgf.v18.1.p018-037",
+   "baslik": "Evapotranspiração, coeficiente do cultivo e eficiência e uso da água da berinjela sob diferentes lâminas de irrigação deficitária em região semiárida",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Geografia Física",
+   "url": "https://doi.org/10.26848/rbgf.v18.1.p018-037",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.3410.c8354",
+   "doi": "10.37609/akya.3410.c8354",
+   "baslik": "Kesintili Damla Sulama",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Biyosistem Mühendisliği VI",
+   "url": "https://doi.org/10.37609/akya.3410.c8354",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7161/omuanajas.1431627",
+   "doi": "10.7161/omuanajas.1431627",
+   "baslik": "Van koşullarında damla sulama yöntemi ile sulanan elma ağaçları için teorik bitki su tüketimine dayalı sulama programının oluşturulması",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+   "url": "https://doi.org/10.7161/omuanajas.1431627",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu bölgedeki kullanılabilir suyun %40’ı elma ağaçları tarafından tüketildiğinde sulama yapılacağı ve mevcut toprak nemini tarla kapasitesine yükseltecek miktardaki sulama suyunun elma ağaçlarına verileceği öngörülmüştür.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Son sulamaya kadar ortalama 679.28 mm düzeyine yükselen mevsimlik toplam su tüketiminin sulamada damla sulama yöntemi kullanılması durumunda %14.70 oranında azalarak 579.43 mm düzeyine gerilediği görülmüştür.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "579.43 mm",
+      "679.28 mm"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-4597991/v1",
+   "doi": "10.21203/rs.3.rs-4597991/v1",
+   "baslik": "The Effect of Deficit Irrigation on Yield And Water Productivity Of Onion (Red Bombay) Under Drip Irrigation And Mulching At Wolaita Sodo, Ethiopia.",
+   "yil": 2024,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-4597991/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on the research's findings, it may be possible to use 100% crop evapotranspiration to produce onion yields that were comparable to those of full irrigation, and it may be useful to utilize wheat straw mulch to conserve water and increase yield.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%"
+     ]
+    },
+    {
+     "cumle": "Water-saving agricultural counter measures were required to deal with the current water scarcity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36632/mejas/2024.14.3.34",
+   "doi": "10.36632/mejas/2024.14.3.34",
+   "baslik": "Design of Closed-Circuit Drip Irrigation and Deficit Irrigation Scheduling Under Rotation Irrigation Systems to Improve Yield and Water Productivity of Potato Under Arid Climate Conditions",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Middle East Journal of Applied Sciences",
+   "url": "https://doi.org/10.36632/mejas/2024.14.3.34",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This results in the loss of large amounts of irrigation water below the root zone, carrying with it and washing away the nutrients that are beneficial to the growth of the planted crops, which results in a decrease in crop productivity and water productivity and pollution of groundwater by increasi…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 26,
+  "ornek": [
+   {
+    "baslik": "Les politiques de l’eau en Algérie : entre volontarisme et limites de la gestion de l’offre",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "TARIMSAL SU YÖNETİMİ VE KURAKLIKLA MÜCADELE STRATEJİLERİ",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Partial organic nitrogen substitution improves nitrogen use efficiency, grain quality, and yield of waxy maize across conventional and redu…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Combining Reduced Irrigation with Organic Fertilizer Substitution Enhances Water-Nitrogen Productivity and Soil Carbon-Nitrogen Pools of Ma…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sulamalı Buğday Üretiminde Sulama Yönetimi Yoluyla Enerji Verimliliğinin İyileştirilmesi ve Çevresel Etkinin Azaltılması",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Programación del riego.",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Riego por Goteo",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Riego",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "ELMA BAHÇELERİNDE SULAMA VE BİTKİ BESLEME YÖNETİMİ",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "ASSESSMENT OF GROUNDWATER CHARACTERISTICS AND ITS SUITABILITY FOR IRRIGATION USE IN RECLAIMED LAND OF HIKAWA TOWN",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Orta Anadolu Şartlarında Farklı Silaj Sorgum Genotiplerinde Su Stresinin Biyokütle Verimi ve Bazı Tarımsal Özellikler Üzerine Etkilerinin B…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Interaction Effect of Water Magnetization and Water Salinity on Yield, Water Productivity and Morpho-Physiological of Balkız Bean (Phaseolu…",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1007/s40710-023-00624-z",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://link.springer.com/content/pdf/10.1007/s40710-023-00624-z.pdf",
+   "durum": "okundu",
+   "sozcuk": 11085,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "reduced total water input by 22.6% and 19.8% and gave 28% and 22% higher fruit yields in 2020 and",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19.8%",
+      "22%",
+      "22.6%",
+      "28%"
+     ]
+    },
+    {
+     "cumle": "Thus, a drip irrigation system with soil moisture regime -10 kPa could reduce total water",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "• Average total water input was reduced by about 21.2% using drip irrigation system.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "21.2%"
+     ]
+    },
+    {
+     "cumle": "12% total water input and improved water productivity when compared to full irrigation",
+     "sinif": "bulgu",
+     "birimler": [
+      "12%"
+     ]
+    },
+    {
+     "cumle": "yield of tomatoes decreased by 53–83% and water use efficiency by 17% under 50% of full",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17%",
+      "50%",
+      "83%"
+     ]
+    },
+    {
+     "cumle": "consumption of irrigation water reduced from 100 to 50%, stomatal conductance decreased",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Similarly, tomato fruit yield was reduced by 86 − 94% and water",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "94%"
+     ]
+    },
+    {
+     "cumle": "The soil water regime of − 30 kPa designates approximately 30% reduction of the",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%"
+     ]
+    },
+    {
+     "cumle": "higher LA than the furrow irrigation system with a 0 kPa soil moisture regime.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "furrow irrigation system and caused 14% higher LAI than furrow irrigation (Table 3).",
+     "sinif": "bulgu",
+     "birimler": [
+      "14%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "ns: non-significant; *** p < 0.001; **p < 0.01; *p < 0.05",
+    "action effects of seasons, irrigation types and soil moisture regimes were non-significant",
+    "conditions have no effect on the water productivity of tomatoes (Yang et al."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.1038/s41598-026-63171-1",
+   "lisans": "cc by-nc-nd",
+   "yol": "Europe PMC tam metin PMC13550417",
+   "durum": "okundu",
+   "sozcuk": 9492,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that deficit irrigation at 0.6 ETc significantly increased root length and specific root length compared with 1.0 ETc, indicating adaptive root responses under water-deficit conditions.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, full irrigation at 1.0 ETc maintained superior plant water status, as evidenced by higher relative water content, membrane stability index, chlorophyll index, and lower canopy temperature and electrolyte leakage compared with deficit irrigation treatments.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Among the phytohormone treatments, foliar application of SA significantly enhanced root dry weight (18.5–26.2%), antioxidant enzyme activities (catalase and peroxidase), and physiological attributes compared with the water spray control and other phytohormones.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26.2%"
+     ]
+    },
+    {
+     "cumle": "The highest grain yield was recorded under 1.0 ETc, showing a 7.9–8.8% increase over 0.6 ETc irrigation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "8.8%"
+     ]
+    },
+    {
+     "cumle": "At the same time, the total allowable increase in world water extraction is estimated to be only around 10% with ample scope for efficient irrigation and crop production1.",
+     "sinif": "arka plan",
+     "birimler": [
+      "10%"
+     ]
+    },
+    {
+     "cumle": "These signaling molecules modulate a wide range of physiological and biochemical processes, including nutrient partitioning, activation of antioxidant defense mechanisms, and regulation of stomatal conductance, thereby enhancing plant resilience and maintaining productivity under sub-optimal water…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Peroxidase (POD) activity was evaluated by guaiacol oxidation and expressed as the rate of increase in absorbance at 470 nm defined as0.01 absorbance change min− 1 mg− 1 protein.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The decrease in absorbance of the reaction mixture was recorded at 240 nm every 20 s for 3 min.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Across both seasons, deficit irrigation at 0.6 ETc resulted ina slight but statistically significant root length by 4.1% and 1.6% increase over 0.8 ETc and 1.0 ETc, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.6%",
+      "4.1%"
+     ]
+    },
+    {
+     "cumle": "Foliar application of SA tended to produce slightly higher root lengthby 27.1% and 24.2% increase over other treatments, although the difference among the treatments were modest in magnitude.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "24.2%",
+      "27.1%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Effect of SA and mild water deficit on spring barley growth and yield Irrigation at 0.8 ETc with SA application resulted in a yield that did not differ significantly from that under full irrigation and was clearly higher than under SA application alone."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 211
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 179
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 175
+   },
+   {
+    "ad": "Agricultural Research Center",
+    "sayi": 157
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 142
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 138
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 136
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 123
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 116
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 114
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 110
+   },
+   {
+    "ad": "Consiglio per la ricerca in agricoltura e l’analisi dell’economia agraria",
+    "sayi": 98
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1110
+   },
+   {
+    "ad": "United States",
+    "sayi": 937
+   },
+   {
+    "ad": "India",
+    "sayi": 634
+   },
+   {
+    "ad": "Italy",
+    "sayi": 540
+   },
+   {
+    "ad": "Spain",
+    "sayi": 505
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 444
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 362
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 286
+   },
+   {
+    "ad": "Australia",
+    "sayi": 260
+   },
+   {
+    "ad": "Germany",
+    "sayi": 252
+   },
+   {
+    "ad": "France",
+    "sayi": 228
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 221
+   }
+  ],
+  "turkiye": 362
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 133.7,
+ "ram_mb_tepe": 188.1,
+ "ts": "2026-12-13T21:10:55Z",
+ "publish_enabled": false
+}

@@ -1,0 +1,180 @@
+{
+ "not": "Bu çalıştırmanın hatalarından otomatik çıkarılan ders adayları. Editör onaylayınca config/arastirma_dersleri.json'a 'etkin' olarak girer ve sonraki çalıştırmalarda uygulanır.",
+ "uygulanan_dersler": [
+  "D01",
+  "D02"
+ ],
+ "adaylar": [
+  {
+   "gorev": 1,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 2,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 2,
+   "tur": "zayıf kapsam",
+   "kanit": "ilgili 59, saha/meta bulgu 0",
+   "oneri": "terim ve ikinci tur sorgularını genişlet; konu/çözüm terimlerini gözden geçir"
+  },
+  {
+   "gorev": 3,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 3,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "ayrıştırılamadı:ValueError": 1
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  },
+  {
+   "gorev": 4,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 4,
+   "tur": "zayıf kapsam",
+   "kanit": "ilgili 30, saha/meta bulgu 0",
+   "oneri": "terim ve ikinci tur sorgularını genişlet; konu/çözüm terimlerini gözden geçir"
+  },
+  {
+   "gorev": 4,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "erişilemedi:HTTP 403": 2
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  },
+  {
+   "gorev": 5,
+   "tur": "zayıf kapsam",
+   "kanit": "ilgili 45, saha/meta bulgu 0",
+   "oneri": "terim ve ikinci tur sorgularını genişlet; konu/çözüm terimlerini gözden geçir"
+  },
+  {
+   "gorev": 6,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 6,
+   "tur": "zayıf kapsam",
+   "kanit": "ilgili 12, saha/meta bulgu 0",
+   "oneri": "terim ve ikinci tur sorgularını genişlet; konu/çözüm terimlerini gözden geçir"
+  },
+  {
+   "gorev": 6,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "erişilemedi:HTTP 403": 1
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  },
+  {
+   "gorev": 7,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 9,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 9,
+   "tur": "başlıkta tarım bağlamı yok",
+   "kanit": "18/41",
+   "ornek": [
+    "Inline SCC monitoring improves clinical mastitis detection in an automatic milking system",
+    "Developments in sensor-based milk monitoring: assessing mastitis",
+    "Ion-Gated 3D-Printed Sensor for In Situ, Teat-Level Detection of Subclinical Mastitis"
+   ],
+   "oneri": "editör örnekleri denetlesin; konu dışıysa dışlama terimi ekle"
+  },
+  {
+   "gorev": 9,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "erişilemedi:HTTP 403": 1
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  },
+  {
+   "gorev": 10,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 10,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "erişilemedi:HTTP 403": 3,
+    "ayrıştırılamadı:ValueError": 1
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  },
+  {
+   "gorev": 12,
+   "tur": "kaynak erişim hatası",
+   "kanit": "semanticscholar: 1 deneme",
+   "nedenler": [
+    "HTTP 429: 2 yeniden denemeden sonra sürdü"
+   ],
+   "oneri": "zaman aşımı/başlık/robots: kaynak bazında istemci kuralı"
+  },
+  {
+   "gorev": 12,
+   "tur": "tam metin okunamadı",
+   "kanit": {
+    "erişilemedi:HTTP 403": 1
+   },
+   "oneri": "403/robots aşılmaz; alternatif açık kopya (PMC, kurum arşivi) aranmalı"
+  }
+ ],
+ "ozet": {
+  "kaynak erişim hatası": 9,
+  "zayıf kapsam": 4,
+  "tam metin okunamadı": 6,
+  "başlıkta tarım bağlamı yok": 1
+ }
+}

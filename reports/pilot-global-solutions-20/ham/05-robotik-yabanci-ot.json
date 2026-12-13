@@ -1,0 +1,2294 @@
+{
+ "no": 5,
+ "ad": "robotik-yabanci-ot",
+ "baslik": "Yabancı otların robotik kontrolü",
+ "soru": "Görüntü işleme, mekanik temizleme ve otonom yabancı ot kontrol sistemleri sahada ne başarı gösterdi?",
+ "sorgular": [
+  [
+   "en",
+   "robotic weed control machine vision field evaluation"
+  ],
+  [
+   "tr",
+   "yabancı ot robotu görüntü işleme mekanik çapalama"
+  ],
+  [
+   "de",
+   "Unkrautbekämpfung Roboter Bildverarbeitung Hacke"
+  ],
+  [
+   "fr",
+   "désherbage robotique vision artificielle"
+  ],
+  [
+   "es",
+   "control robótico de malezas visión artificial"
+  ],
+  [
+   "pt",
+   "controle robótico de plantas daninhas visão computacional"
+  ],
+  [
+   "ja",
+   "除草ロボット 画像認識"
+  ],
+  [
+   "zh",
+   "除草机器人 机器视觉"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "robotic weed control machine vision field evaluation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "robotic weed control machine vision field evaluation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "robotic weed control machine vision field evaluation",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "robotic weed control machine vision field evaluation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "yabancı ot robotu görüntü işleme mekanik çapalama",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "yabancı ot robotu görüntü işleme mekanik çapalama",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "yabancı ot robotu görüntü işleme mekanik çapalama",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Unkrautbekämpfung Roboter Bildverarbeitung Hacke",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Unkrautbekämpfung Roboter Bildverarbeitung Hacke",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Unkrautbekämpfung Roboter Bildverarbeitung Hacke",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "désherbage robotique vision artificielle",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "désherbage robotique vision artificielle",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "désherbage robotique vision artificielle",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "control robótico de malezas visión artificial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "control robótico de malezas visión artificial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "control robótico de malezas visión artificial",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "controle robótico de plantas daninhas visão computacional",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "controle robótico de plantas daninhas visão computacional",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "controle robótico de plantas daninhas visão computacional",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "除草ロボット 画像認識",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "除草ロボット 画像認識",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "除草ロボット 画像認識",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "除草机器人 机器视觉",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "除草机器人 机器视觉",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "除草机器人 机器视觉",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 203,
+ "tekil_aday": 76,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.7726/ajast.2014.1003",
+   "doi": "10.7726/ajast.2014.1003",
+   "baslik": "Design, Development and Evaluation of Targeted Discrete-Flame Weeding for Inter-row Weed Control Using Machine Vision",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "American Journal of Agricultural Science and Technology",
+   "url": "https://doi.org/10.7726/ajast.2014.1003",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Also, based on the field experiments, weed control calculated three days after flaming (3DAF) was significantly higher than that of one day after flaming (1DAF) and the first flaming was significantly more effective than the second and third flaming.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In the field trials, uniform (continuous) and targeted (discrete) flaming showed similar results in weed eradication, while fuel consumption of the targeted method was significantly lower than the uniform application.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The results of this investigation indicates that targeted-discrete flame weeding by using machine vision technology is a potential alternative to uniform flaming with extra advantages of lower fossil fuel consumption and air pollution.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-026-10425-7",
+   "doi": "10.1007/s11119-026-10425-7",
+   "baslik": "Dye-based field evaluation of an integrated high-precision smart sprayer for weed control in vegetables",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Precision Agriculture",
+   "url": "https://www.semanticscholar.org/paper/67600de48440c969c02f86dff73fd91a6caca704",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Field spraying tests achieved a weed hit rate of 84.5% and a crop hit rate of 17.6%, representing a substantial improvement over previous system configurations.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17.6%",
+      "84.5%"
+     ]
+    },
+    {
+     "cumle": "Results demonstrate improved precision weed control under field conditions, enabling reduced herbicide use and enhanced sustainability in vegetable production systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "five-season"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.48550/arxiv.2610.24893",
+   "doi": "10.48550/arxiv.2610.24893",
+   "baslik": "Multi-Speed Field Evaluation of a Semi-Autonomous Precision Sprayer for Weed Control in Vegetable Crops",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "arXiv.org",
+   "url": "https://www.semanticscholar.org/paper/c948b860acee00aab6dbdbd2d80c9f7ca3f8dcab",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, increasing platform speed substantially reduced system performance, with weed hit rate declining from 78.3% to 35.0% and crop contact rates increasing from 20.1% to 28.7%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20.1%",
+      "28.7%",
+      "35.0%",
+      "78.3%"
+     ]
+    },
+    {
+     "cumle": "These results demonstrate that practical deployment requires improvements beyond weed detection alone, particularly coordinated improvements in motion-robust plant perception, spray-timing compensation, and crop-adjacent actuation precision.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "five-season"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy16202000",
+   "doi": "10.3390/agronomy16202000",
+   "baslik": "From Precision Mechanization to Smart Automation in Onion and Welsh Onion Production",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/16/20/2000",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16070810",
+   "doi": "10.3390/agriculture16070810",
+   "baslik": "Vision-Based Robotic System for Selective Weed Detection and Control in Precision Agriculture",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://www.semanticscholar.org/paper/d9adc01e536e76e9b43789fc6cb858cd4c8fc9d1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/frai.2026.1769703",
+   "doi": "10.3389/frai.2026.1769703",
+   "baslik": "Research on base detection method for an intra-row weeding robot in goji berry plantations.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in artificial intelligence",
+   "url": "https://doi.org/10.3389/frai.2026.1769703",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.2005451",
+   "doi": "10.3389/fpls.2026.2005451",
+   "baslik": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.2005451",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26227101",
+   "doi": "10.3390/s26227101",
+   "baslik": "A Comprehensive Review of Plant Root-Stem Detection Methods.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26227101",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/rob.70132",
+   "doi": "10.1002/rob.70132",
+   "baslik": "Development and Preliminary Evaluation of a Machine Vision‐Guided Smart Sprayer Prototype Toward Precision Vegetable Weeding",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Journal of Field Robotics",
+   "url": "https://www.semanticscholar.org/paper/52cdb4212655275e578b5f9c4a08862a6fbd675d",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1734507",
+   "doi": "10.3389/fpls.2025.1734507",
+   "baslik": "Technology-driven approaches to intelligent mechanical weed control: a systematic review for sustainable weed management",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.semanticscholar.org/paper/bbc0796c9b2e56a1cec6be89715b6416b27b46b3",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jafr.2024.101331",
+   "doi": "10.1016/j.jafr.2024.101331",
+   "baslik": "Development and evaluation of a machine vision and deep learning-based smart sprayer system for site-specific weed management in row crops: An edge computing approach",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Agriculture and Food Research",
+   "url": "https://doi.org/10.1016/j.jafr.2024.101331",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conversely, the field experiment resulted in a slightly lower average effective spraying rate of 90.6 %, while maintaining a precision of 95.5 % and a recall of 89.47 %.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "89.47 %",
+      "90.6 %",
+      "95.5 %"
+     ]
+    },
+    {
+     "cumle": "The reduced accuracy of the spraying system in field experiment was due to varying outdoor conditions such as lighting, shadows, and wind velocity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, the result of this study demonstrates the spraying system's potential for targeted herbicide application onto the grid cells containing weeds, effectively reducing herbicide usage and overall weed management costs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100678",
+   "doi": "10.1016/j.atech.2024.100678",
+   "baslik": "Development of software interface for AI-driven weed control in robotic vehicles, with time-based evaluation in indoor and field settings",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2024.100678",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The reduction of herbicide application based on grid map was obtained 79 to 80 %, which does not include YOLOv4 algorithm failure and system synchronization failure.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "80 %"
+     ]
+    },
+    {
+     "cumle": "The study suggests the importance of field testing for real-time applications of the robotic platform by using deep learning computer vision methods for weed control.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Integrating all these components together enabled real-time weed management approaches, enhancing the precision and efficiency of herbicide application Independent paired t -tests reveal that there is no significant difference in computational time between lab and field testing."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33462/jotaf.1102589",
+   "doi": "10.33462/jotaf.1102589",
+   "baslik": "Agronomic Comparisons of Herbicides with Different Active Ingredients and Mechanical Hoeing for Weed Control in Oleic and Linoleic Type Sunflower (Helianthus annuus L.) Hybrids",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33462/jotaf.1102589",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Stomp®Extra decreased the number of days from planting to 50% flowering.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "There was no significant difference between herbicide applications and mechanical hoeing for seed yields except for increasing seed yield of P64H34 by Bonaflan WG in 2015.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "There was no significant difference between herbicide applications and mechanical hoeing for seed yields except for increasing seed yield of P64H34 by Bonaflan WG in 2015."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy10121925",
+   "doi": "10.3390/agronomy10121925",
+   "baslik": "Smart Harrowing—Adjusting the Treatment Intensity Based on Machine Vision to Achieve a Uniform Weed Control Selectivity under Heterogeneous Field Conditions",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy10121925",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, 70% CSC caused up to 50% crop biomass loss and up to 2 t·ha−1 of grain yield reduction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%",
+      "70%"
+     ]
+    },
+    {
+     "cumle": "With this harrowing intensity, grain yields were higher than in the herbicide plots and a WCE of 68–98% was achieved.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "98%"
+     ]
+    },
+    {
+     "cumle": "The results showed an increase in the weed control efficacy (WCE) with an increasing CSC threshold.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2019.03.023",
+   "doi": "10.1016/j.compag.2019.03.023",
+   "baslik": "Development and field evaluation of a machine vision based in-season weed detection system for wild blueberry",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2019.03.023",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The linear and quadratic classifiers were developed using different reduced sub-sets of textural features.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Field performance of the developed system equipped with the quadratic DM-HSI SD classifier indicated no significant difference between variable rate (VR) and uniform application (UA) in terms of mean percentage area coverage (PAC) for the targeted goldenrod spots in both fields."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su10072209",
+   "doi": "10.3390/su10072209",
+   "baslik": "Machine Vision Retrofit System for Mechanical Weed Control in Precision Agriculture Applications",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "http://dx.doi.org/10.3390/su10072209",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The correct detection rate was higher for lettuce (from 69% to 96%) than for broccoli (from 65% to 79%), also considering the negative effect of shadows.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "65%",
+      "69%",
+      "79%",
+      "96%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/rob.21727",
+   "doi": "10.1002/rob.21727",
+   "baslik": "Robot for weed species plant‐specific management",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Journal of Field Robotics",
+   "url": "https://doi.org/10.1002/rob.21727",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4018/978-1-4666-9435-4.ch012",
+   "doi": "10.4018/978-1-4666-9435-4.ch012",
+   "baslik": "Plant Classification for Field Robots: A Machine Vision Approach",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Advances in environmental engineering and green technologies book series",
+   "url": "https://doi.org/10.4018/978-1-4666-9435-4.ch012",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26102925",
+   "doi": "10.3390/s26102925",
+   "baslik": "A Review of Robotic Weeding Modalities for Site-Specific Weed Management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26102925",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20906/cba2024/4267",
+   "doi": "10.20906/cba2024/4267",
+   "baslik": "Evaluation of a Robotic System for Automatic Weed Identification Using Computer Vision",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Proceedings do Congresso Brasileiro de Automática",
+   "url": "https://www.semanticscholar.org/paper/749d78e5205fdc2f57348e2199930eed35ae8c8a",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In order to evaluate the performance of the weed detection system, the robot was tested experimentally in two different scenarios, one more conservative and the other with a higher degree of difficulty because artifacts that make weed detection more difficult were added to the scenario.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59287/mgy.1000",
+   "doi": "10.59287/mgy.1000",
+   "baslik": "Yabancı Ot Tespitinde Görüntü İşleme Tabanlı Yaklaşımlar",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "MÜHENDİSLİKTE GÜNCEL YAKLAŞIMLAR",
+   "url": "https://doi.org/10.59287/mgy.1000",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:current approach in weed control robotics",
+   "doi": null,
+   "baslik": "Current Approach in Weed Control: Robotics",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Weed Science",
+   "url": "https://dergipark.org.tr/tr/pub/tjws/issue/67412/905348",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.15832/tbd.33629",
+   "doi": "10.15832/tbd.33629",
+   "baslik": "Görüntü İşleme Tabanlı Hassas İlaçlama Robotu",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Journal of Agricultural Sciences",
+   "url": "https://dergipark.org.tr/tr/download/article-file/21111",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Hassas ilaçlama robotunun meme yüksekliği 30 cm ve hızı 8.928 cm s-1 iken 1.6 m2’lik bir alanda yapılan ilaçlama uygulamasında, geleneksel ilaçlamauygulamasına göre % 55.22 değerinde bir ilaçlama tasarrufu elde edilmiştir.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.63330/sasciencesv6n2-112",
+   "doi": "10.63330/sasciencesv6n2-112",
+   "baslik": "ANÁLISE DA COBERTURA DE PLANTAS DANINHAS UTILIZANDO VISÃO COMPUTACIONAL",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "South American Sciences",
+   "url": "https://doi.org/10.63330/sasciencesv6n2-112",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41467-026-78044-4",
+   "doi": "10.1038/s41467-026-78044-4",
+   "baslik": "WeedNet: a foundation model-based global-to-local AI approach for weed species identification and classification.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Nature communications",
+   "url": "https://doi.org/10.1038/s41467-026-78044-4",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Testing across intra-species dissimilarity and inter-species similarity suggests that diversity in the images collected, spanning all the growth stages and distinguishable plant characteristics, is crucial in driving model performance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15081954",
+   "doi": "10.3390/agronomy15081954",
+   "baslik": "Applications, Trends, and Challenges of Precision Weed Control Technologies Based on Deep Learning and Machine Vision",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://www.semanticscholar.org/paper/e4d49f6225c41df98d73f9c55a518b585f24ce84",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1735096",
+   "doi": "10.3389/fpls.2025.1735096",
+   "baslik": "Vision-language models for zero-shot weed detection and visual reasoning in UAV-based precision agriculture.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2025.1735096",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Across models, Gemini Flash 2.5 delivers the most consistent zero-shot performance and highest interpretability, ChatGPT-4.1 provides the strongest reasoning but lower raw detection, ChatGPT-4o offers a balanced profile, and LLaMA-4 variants lag in localization and specificity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:impacts environnementaux du désherbage robotisé de l intra rang des vignes sans intervention d un opérateur humain cas du robot ted équipé d intercep en languedoc",
+   "doi": null,
+   "baslik": "Impacts environnementaux du désherbage robotisé de l'intra rang des vignes sans intervention d'un opérateur humain - Cas du robot TED équipé d'intercep en Languedoc",
+   "yil": 2023,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-04281552",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "En France, le programme Ecophyto II+ vise à réduire de 50 % l'utilisation des pesticides dans l'agriculture d'ici à 2025.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1016/j.biosystemseng.2023.02.006",
+   "doi": "10.1016/j.biosystemseng.2023.02.006",
+   "baslik": "Real-time control of high-resolution micro-jet sprayer integrated with machine vision for precision weed control",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Biosystems Engineering",
+   "url": "https://doi.org/10.1016/j.biosystemseng.2023.02.006",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2023.108317",
+   "doi": "10.1016/j.compag.2023.108317",
+   "baslik": "Deep learning based weed detection and target spraying robot system at seedling stage of cotton field",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2023.108317",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13180/rane.2022.23.04.38",
+   "doi": "10.13180/rane.2022.23.04.38",
+   "baslik": "Weed identification using KNN algorithm for paddy field based on machine vision",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Robotics, Automation and Non-Destructive Evaluation",
+   "url": "https://doi.org/10.13180/rane.2022.23.04.38",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "More than 30 to 40 percent of the population in the world choose agriculture as a primary occupation, due to labor shortages and an increased need to feed the global population.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture12101541",
+   "doi": "10.3390/agriculture12101541",
+   "baslik": "Weed Detection in Peanut Fields Based on Machine Vision",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture12101541",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Meanwhile, the mAP on the test dataset reached 94.54%, which is 6.83%, 4.78%, 6.76%, 4.84%, and 9.64% higher compared with YOLOv4-Tiny, YOLOv4, YOLOv5s, Swin-Transformer, and Faster-RCNN, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4.78%",
+      "4.84%",
+      "6.76%",
+      "6.83%",
+      "9.64%",
+      "94.54%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/rob.21938",
+   "doi": "10.1002/rob.21938",
+   "baslik": "Robotic weed control using automated weed and crop classification",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Field Robotics",
+   "url": "https://doi.org/10.1002/rob.21938",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Autonomous robotic weeding systems in precision farming have demonstrated their full potential to alleviate the current dependency on agrochemicals such as herbicides and pesticides, thus reducing environmental pollution and improving sustainability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "FR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19053/01228420.v17.n3.2020.10830",
+   "doi": "10.19053/01228420.v17.n3.2020.10830",
+   "baslik": "Sistema Inteligente para el manejo de Malezas en el cultivo de Piña con Conceptos de Agricultura de Precisión",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Ciencia y agricultura",
+   "url": "https://doi.org/10.19053/01228420.v17.n3.2020.10830",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3906/tar-1803-8",
+   "doi": "10.3906/tar-1803-8",
+   "baslik": "Design, development, and evaluation of a target oriented weed control system using machine vision",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "TURKISH JOURNAL OF AGRICULTURE AND FORESTRY",
+   "url": "https://doi.org/10.3906/tar-1803-8",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to the results, site-specific spraying application saved on average 89.48%, 79.98%, and 73.93% application volumes for 500 ms, 1000 ms, and 1500 ms spraying durations, respectively, at all spraying speeds is compared to broadcast spraying application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "73.93%",
+      "79.98%",
+      "89.48%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/aim.201900029",
+   "doi": "10.13031/aim.201900029",
+   "baslik": "A novel weed and crop recognition technique for robotic weed control in a lettuce field with high weed densities",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "2019 Boston, Massachusetts July 7- July 10, 2019",
+   "url": "https://doi.org/10.13031/aim.201900029",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14393/bj-v34n2a2018-38261",
+   "doi": "10.14393/bj-v34n2a2018-38261",
+   "baslik": "Weeds control with herbicides applied in pre-emergence in potato cultivation= Controle de plantas daninhas com herbicidas aplicados em pré-emergência na cultura da batata",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Bioscience Journal",
+   "url": "https://doi.org/10.14393/bj-v34n2a2018-38261",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The strongest symptoms of phytotoxicity were observed with metribuzin, diclosulan and imazethapyr, which were also associated with lower levels of soluble solids, total yield, and yield of \"special\" tubers.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Linuron and clomazone did not produce phytotoxicity, did not affect levels of soluble solids, and did not reduce total or \"special\" tuber yield, and were thus considered more selective for this potato cultivar.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The evaluated herbicides did not affect the number of stems per meter and length of the largest stem.",
+    "Linuron and clomazone did not produce phytotoxicity, did not affect levels of soluble solids, and did not reduce total or \"special\" tuber yield, and were thus considered more selective for this potato cultivar."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:machine vision systems for robotic weed sensing in field environments",
+   "doi": null,
+   "baslik": "Machine vision systems for robotic weed sensing in field environments",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "",
+   "url": "https://www.semanticscholar.org/paper/ec38aaefdee7c992e52361ad5d0b3778e4352f2f",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.31908/19098367.3814",
+   "doi": "10.31908/19098367.3814",
+   "baslik": "Planificación de trayectorias por técnica de A* y suavizado por curvas de Bezier para la herramienta del sistema de remoción de maleza de un robot dedicado a labores de agricultura de precisión",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Entre ciencia e ingeniería",
+   "url": "https://doi.org/10.31908/19098367.3814",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2018.08.043",
+   "doi": "10.1016/j.compag.2018.08.043",
+   "baslik": "Robotic in-row weed control in vegetables",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2018.08.043",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51202/9783186145147",
+   "doi": "10.51202/9783186145147",
+   "baslik": "Kameragesteuerte mechanische Unkrautbekämpfung in Reihenkulturen",
+   "yil": 2017,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.51202/9783186145147",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/aim.20162460814",
+   "doi": "10.13031/aim.20162460814",
+   "baslik": "Plant Localization and Discrimination using 2D+3D Computer Vision for Robotic Intra-row Weed Control",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 ASABE International Meeting",
+   "url": "https://doi.org/10.13031/aim.20162460814",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:inverse kinematics solving and motion control for a weeding robotic arm",
+   "doi": null,
+   "baslik": "Inverse kinematics solving and motion control for a weeding robotic arm.",
+   "yil": 2009,
+   "dil": "zh",
+   "dergi": "Nongye gongcheng xuebao",
+   "url": "https://www.cabidigitallibrary.org/doi/10.5555/20093225051",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1614/wt-07-104.1",
+   "doi": "10.1614/wt-07-104.1",
+   "baslik": "Multispectral Machine Vision Identification of Lettuce and Weed Seedlings for Automated Weed Control",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Weed Technology",
+   "url": "https://doi.org/10.1614/wt-07-104.1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7824/rbh.v6i2.56",
+   "doi": "10.7824/rbh.v6i2.56",
+   "baslik": "Controle de plantas daninhas e seletividade do herbicida tembotrione na cultura do milho",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Herbicidas",
+   "url": "https://doi.org/10.7824/rbh.v6i2.56",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51202/1869-9707-2025-44-007",
+   "doi": "10.51202/1869-9707-2025-44-007",
+   "baslik": "Unkrautbekämpfung per Laser",
+   "yil": 2025,
+   "dil": "de",
+   "dergi": "agrarzeitung",
+   "url": "https://doi.org/10.51202/1869-9707-2025-44-007",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 30,
+  "ornek": [
+   {
+    "baslik": "Inteligencia artificial y visión por computador en el agro",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Artificial intelligence, robotics, and internet of things in Indian agriculture: current advances, challenges, and future perspectives.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "YOLO-Based Vision Perception and Automation for Agricultural Robots: A Comprehensive Survey of Algorithms, Applications, and Deployment.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A Review of Key Technologies for Mountainous Characteristic Agricultural Robots Based on Embodied Intelligence.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Harnessing Multisensory Perception for the Tomato Agrifood Chain.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Design and performance evaluation of a solar powered remote controlled robot for precision seed planting.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Multi-Source Perception, Intelligent Decision-Making, and Precision Control for Autonomous Agricultural Systems: A Comprehensive Review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Applications of sensor-based technologies in vegetable crops: a narrative review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Root Localization and Cutting Technologies for Mechanized Cabbage Harvesting.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "TARIMDA GÖRÜNTÜ İŞLEME TEKNİKLERİNİN KULLANILMASI VE DİJİTALLEŞMEYE KATKISI",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Herboloji (Yabancı Ot Bilimi) “Yabancı Ot Mücadelesi”",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "ALELOPATIA: DEFINIÇÕES, ASPECTOS QUIÍMICOS E APLICAÇÕES NO CONTROLE DE PLANTAS DANINHAS",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/frai.2026.1769703",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13817842",
+   "durum": "okundu",
+   "sozcuk": 5479,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "After data augmentation, the number of images increased to 3,500.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "For MobileNetV2, the loss decreased rapidly during the early training stage and gradually stabilized after approximately 100 epochs, fluctuating around 0.0095–0.0100.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The mIoU gradually increased and stabilized at approximately 78% during the later training stage.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "78%"
+     ]
+    },
+    {
+     "cumle": "After approximately 200 epochs, the loss remained around 0.0100, while the mIoU gradually increased and stabilized at approximately 70% during the later training stage.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "70%"
+     ]
+    },
+    {
+     "cumle": "With MobileNetV2, the model achieved a PA of 0.79, an mPA of 0.85, and an mIoU of 0.78, while the inference time was reduced to 4.8 ms per frame and the inference speed increased to 208.99 FPS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Under sparse-weed conditions, the missed detection rate increased to 8.8%, and the false detection rate was 3.5%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "3.5%",
+      "8.8%"
+     ]
+    },
+    {
+     "cumle": "Under dense-weed conditions, the missed detection rate further increased to 21.0%, whereas the false detection rate remained relatively low at 1.9%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.9%",
+      "21.0%"
+     ]
+    },
+    {
+     "cumle": "Under dense-weed conditions, the missed detection rate increased to 3.1%, whereas the false detection rate was 1.0%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.0%",
+      "3.1%"
+     ]
+    },
+    {
+     "cumle": "Accurate recognition of goji berry basal regions is essential for robotic intra-row weeding because the basal region represents a crop structure that should be protected during mechanical weed removal.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "For practical intra-row weeding, the primary function of basal-region perception is to provide reliable information about the crop structure that should be avoided by the weeding mechanism.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The Kruskal–Wallis test showed that weed condition had a significant effect on the missed detection rate (p = 0.024), whereas its effect on the false detection rate was not significant (p = 0.236).",
+    "The Kruskal–Wallis test showed that weed condition had no significant effect on the missed detection rate in the row-level real-time test (p = 0.538)."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3389/fpls.2026.2005451",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13848230",
+   "durum": "okundu",
+   "sozcuk": 6535,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "In the missing-seedling representative image, the lateral and angular deviations increased to 117 pixels and 32.02°for ExG+RowLine and 170.4 pixels and 22.57°for HSV+Morphology.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This image gave the smallest SegFormer-B2 lateral deviation among the four representative cases, whereas its angular deviation was slightly higher than the 0.60° recorded for the normal-growth example.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Across these 250 frames, the navigation–string MAE and RMSE were lower than the navigation–center values of 2.032 cm and 2.514 cm.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The 20 cm sequence therefore had lower values for all three measures.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The RMSE difference was 0.0022 m, equivalent to an increase of approximately 7.6% at 25 cm spacing, whereas the maximum absolute value increased by 0.0210 m.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "7.6%"
+     ]
+    },
+    {
+     "cumle": "Thus, the absolute mean and RMSE increased by 0.561° and 0.373°, respectively, under the wider spacing, while the maximum absolute value decreased slightly by 0.253°.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The RMSE increase was approximately 11.4% based on the rounded values in Table 3.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11.4%"
+     ]
+    },
+    {
+     "cumle": "The 20 cm sequence had lower lateral and angular absolute means and RMSE values, whereas the angular maximum values were similar between configurations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The two metrics thus describe different aspects of the extracted line and should be considered together.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This field of view was found to fully encompass a single ridge of maize seedling rows within the effective operational viewing range, while simultaneously mitigating the adverse effects of direct sky illumination on camera exposure.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 196
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 172
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 167
+   },
+   {
+    "ad": "Jiangsu University",
+    "sayi": 158
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 120
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 117
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 113
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 98
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 96
+   },
+   {
+    "ad": "University of Florida",
+    "sayi": 91
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 86
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 80
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1878
+   },
+   {
+    "ad": "United States",
+    "sayi": 1429
+   },
+   {
+    "ad": "India",
+    "sayi": 1356
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 502
+   },
+   {
+    "ad": "Germany",
+    "sayi": 454
+   },
+   {
+    "ad": "Italy",
+    "sayi": 402
+   },
+   {
+    "ad": "Australia",
+    "sayi": 386
+   },
+   {
+    "ad": "Spain",
+    "sayi": 342
+   },
+   {
+    "ad": "France",
+    "sayi": 337
+   },
+   {
+    "ad": "Canada",
+    "sayi": 314
+   },
+   {
+    "ad": "Malaysia",
+    "sayi": 229
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 227
+   }
+  ],
+  "turkiye": 227
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 165.0,
+ "ram_mb_tepe": 29.5,
+ "ts": "2026-12-13T21:16:27Z",
+ "publish_enabled": false
+}

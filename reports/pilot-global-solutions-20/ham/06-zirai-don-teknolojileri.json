@@ -1,0 +1,1091 @@
+{
+ "no": 6,
+ "ad": "zirai-don-teknolojileri",
+ "baslik": "Meyve bahçelerinde zirai don teknolojileri",
+ "soru": "Erken uyarı, mikroiklim izleme ve don koruma sistemleri meyve bahçelerinde sahada ne kadar etkili?",
+ "sorgular": [
+  [
+   "en",
+   "orchard frost protection wind machine sprinkler early warning"
+  ],
+  [
+   "tr",
+   "meyve bahçesi don koruma rüzgar makinesi erken uyarı"
+  ],
+  [
+   "de",
+   "Obstbau Frostschutz Frostberegnung Windmaschine"
+  ],
+  [
+   "fr",
+   "verger protection antigel tour antigel aspersion"
+  ],
+  [
+   "es",
+   "frutales protección contra heladas ventiladores aspersión"
+  ],
+  [
+   "pt",
+   "pomar proteção contra geada aspersão"
+  ],
+  [
+   "ja",
+   "果樹 霜害 防霜ファン"
+  ],
+  [
+   "zh",
+   "果园 霜冻 防霜"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "orchard frost protection wind machine sprinkler early warning",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "orchard frost protection wind machine sprinkler early warning",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "orchard frost protection wind machine sprinkler early warning",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "orchard frost protection wind machine sprinkler early warning",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "meyve bahçesi don koruma rüzgar makinesi erken uyarı",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "meyve bahçesi don koruma rüzgar makinesi erken uyarı",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "meyve bahçesi don koruma rüzgar makinesi erken uyarı",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Obstbau Frostschutz Frostberegnung Windmaschine",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Obstbau Frostschutz Frostberegnung Windmaschine",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Obstbau Frostschutz Frostberegnung Windmaschine",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "verger protection antigel tour antigel aspersion",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "verger protection antigel tour antigel aspersion",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "verger protection antigel tour antigel aspersion",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "frutales protección contra heladas ventiladores aspersión",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "frutales protección contra heladas ventiladores aspersión",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "frutales protección contra heladas ventiladores aspersión",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "pomar proteção contra geada aspersão",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "pomar proteção contra geada aspersão",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "pomar proteção contra geada aspersão",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "果樹 霜害 防霜ファン",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "果樹 霜害 防霜ファン",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "果樹 霜害 防霜ファン",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "果园 霜冻 防霜",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "果园 霜冻 防霜",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "果园 霜冻 防霜",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "yeni": 1,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 149,
+ "tekil_aday": 46,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/agriculture16101113",
+   "doi": "10.3390/agriculture16101113",
+   "baslik": "Design and Experimental Investigation of an Anti-Frost Smoke Machine Using a Fuzzy PID Control Strategy Optimized by the Hippopotamus Optimization Algorithm",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture16101113",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with conventional PID, the overshoot, rise time, and settling time were reduced by 60.12%, 33.21%, and 61.94%, respectively; compared with fuzzy PID, they were reduced by 22.85%, 50.45%, and 60.11%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "22.85%",
+      "33.21%",
+      "50.45%",
+      "60.11%",
+      "60.12%",
+      "61.94%"
+     ]
+    },
+    {
+     "cumle": "Field experiments showed that the prototype increased the orchard canopy temperature by 0.9–3.0 K, and the PM2.5 distribution in the operational area indicated improved smoke coverage.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The adaptive regulation strategy also avoided continuous fixed-output operation, suggesting its potential to improve energy-use efficiency.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35633/inmateh-72-14",
+   "doi": "10.35633/inmateh-72-14",
+   "baslik": "SIMULATION AND EXPERIMENT OF MONORAIL ANTI-FROST MACHINE IN HILLY ORCHARD",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "INMATEH Agricultural Engineering",
+   "url": "https://doi.org/10.35633/inmateh-72-14",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja",
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results show that the smoke continues to erupt at a speed of 6 m / s, and the plume volume gradually increases.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The field test results show that the frost-proof machine can continuously operate for 0.5 h at a running speed of 0.6 m / s, and the temperature in the height range of 1.5 m to 4 m in the working area can be increased by about 1.7 ° C.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.5 h"
+     ]
+    },
+    {
+     "cumle": "Based on the established smoke diffusion simulation model, the orthogonal test analysis of the working parameters at the smoke outlet of the frost-proof machine was carried out with the temperature increase near the canopy of the fruit tree as the index.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s13750-022-00281-z",
+   "doi": "10.1186/s13750-022-00281-z",
+   "baslik": "Strategies for managing spring frost risks in orchards: effectiveness and conditionality—a systematic review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Environmental Evidence",
+   "url": "https://doi.org/10.1186/s13750-022-00281-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Implications for policy making are limited while for research recommendations to reduce bias and increase comparability are put forward.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "All major temperate fruit tree crops and grapevines were included, provided that the performance of frost damage reduction was compared against a control in terms of bud and flower survival, yield and delays in flowering time, or ambient temperature change.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Groups of frost protection methods were compared in terms of effectiveness whereby environmental factors were examined to explain the variation of the effectiveness by means of mixed linear models.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci.43.6.1652",
+   "doi": "10.21273/hortsci.43.6.1652",
+   "baslik": "Spring Cold Injury to Winegrapes and Protection Strategies and Methods",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "HortScience",
+   "url": "https://doi.org/10.21273/hortsci.43.6.1652",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A wind machine can be a very cost-effective investment on sites that are prone to a damaging frost event in 1 of 5 years or with a higher frequency of occurrence.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "For black frost events, a well-designed overvine sprinkling system can provide nearly 6 °C protection; sprinkling is also an appropriate management option for frost/freeze events.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "6 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "5 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.65500/agriculture-2026-001",
+   "doi": "10.65500/agriculture-2026-001",
+   "baslik": "Frost Protection Strategies in Agriculture: Insights from the 2025 Niğde Frost Event in Türkiye",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Impact in Agriculture",
+   "url": "https://doi.org/10.65500/agriculture-2026-001",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A qualitative case study approach was employed, integrating meteorological observations, official damage assessments, field observations, and a comparative analysis of frost protection methods reported in the literature.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Observations show that active protection measures, including sprinkler irrigation and combustion-based heating practices, were widely implemented by producers; however, their effectiveness was limited under prolonged and severe frost conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Passive measures such as site selection, cultivar choice, and soil management contributed to long-term risk mitigation but were insufficient as standalone solutions during extreme events.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ird.2995",
+   "doi": "10.1002/ird.2995",
+   "baslik": "Reasons of sprinkler freezing and rotational irrigation for frost protection in tea plantations",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Irrigation and Drainage",
+   "url": "https://doi.org/10.1002/ird.2995",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/atmos12070846",
+   "doi": "10.3390/atmos12070846",
+   "baslik": "Machine Learning-Based Hourly Frost-Prediction System Optimized for Orchards Using Automatic Weather Station and Digital Camera Image Data",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Atmosphere",
+   "url": "https://doi.org/10.3390/atmos12070846",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": [
+     "10 years",
+     "20 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.46578/humder.837756",
+   "doi": "10.46578/humder.837756",
+   "baslik": "Hidrolik Presli Bir Meyve Sıkma Makinesi Tasarım ve İmalatı",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Harran Üniversitesi Mühendislik Dergisi",
+   "url": "https://doi.org/10.46578/humder.837756",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2015.00259",
+   "doi": "10.3389/fpls.2015.00259",
+   "baslik": "Effects of environmental factors and management practices on microclimate, winter physiology, and frost resistance in trees",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2015.00259",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2503/hrj.12.403",
+   "doi": "10.2503/hrj.12.403",
+   "baslik": "Risk Prediction Models of Frost Damage During Flower Bud Development for Four Deciduous Fruit Species",
+   "yil": 2013,
+   "dil": "ja",
+   "dergi": "Horticultural Research (Japan)",
+   "url": "https://doi.org/10.2503/hrj.12.403",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:design and cost analysis of a citrus orchard",
+   "doi": null,
+   "baslik": "Design and Cost Analysis of a Citrus Orchard",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "DigitalCommons - CalPoly (California State Polytechnic University)",
+   "url": "https://digitalcommons.calpoly.edu/braesp/68",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agrformet.2006.08.019",
+   "doi": "10.1016/j.agrformet.2006.08.019",
+   "baslik": "Apple orchard frost protection with wind machine operation",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Agricultural and Forest Meteorology",
+   "url": "https://doi.org/10.1016/j.agrformet.2006.08.019",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PT",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 34,
+  "ornek": [
+   {
+    "baslik": "Influences of Sprinkler Control Methods on Tea Canopy Ice Interception in Frost Protection Sprinkler Irrigation",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Automatic Rotational Sprinkler Irrigation for Frost Protection in Chinese Tea Plantations",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Experimental Investigation of Ice Formation on Tea Leaves for Sprinkler Frost Protection",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Nükleer Tehditlere Karşı Erken Uyarı ve Korunma Sistemleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Kimyasal Tehditlere Karşı Erken Uyarı Sistemleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Forecasting spring frost events in agriculture using machine learning: A case study from southeastern Massachusetts, United States",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Influences of Sprinkler Frost Protection on Air and Soil Temperature and Chlorophyll Fluorescence of Tea Plants in Tea Gardens",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Review and research prospects on sprinkler irrigation frost protection for horticultural crops",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Akademisyenler Deprem Erken Uyarı Sistemi için Üsküdar’da bir araya geldi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Agricultural Engineering Technologies in the Control of Frost Damage in Permanent Plantations",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Protección contra heladas mediante anticongelante, aminoácidos y lombricomposta en etapas fenológicas de frijol",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Plant-Atmosphere Heat Exchange During Wind Machine Operation for Frost Protection",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/agriculture16101113",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2077-0472/16/10/1113/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1186/s13750-022-00281-z",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://environmentalevidencejournal.biomedcentral.com/counter/pdf/10.1186/s13750-022-00281-z",
+   "durum": "okundu",
+   "sozcuk": 12598,
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "The machines reduces over inclined land by 0.28 °C per meter",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.28 °C"
+     ]
+    },
+    {
+     "cumle": "Since 2005 buds was commonly 1–2 °C lower than the air tempera-",
+     "sinif": "arka plan",
+     "birimler": [
+      "2 °C"
+     ]
+    },
+    {
+     "cumle": "effectiveness of these and other damage prevention and warmer higher levels (10–15 m).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "mitigation methods is yet to be compared in a systematic the gradient can be up to 6.7 °C and around 3.3 to 4.4 °C",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4.4 °C",
+      "6.7 °C"
+     ]
+    },
+    {
+     "cumle": "The “Performance bias” may arise in the absence of age improvement of flower/bud survival was 15.75%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15.75%"
+     ]
+    },
+    {
+     "cumle": "record higher or lower scores in function of the desired on average, but several experiments reported above 30%",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%"
+     ]
+    },
+    {
+     "cumle": "machines seems to have the lowest effectiveness or may to exceed a 2.5 °C increase, which may suffice only in case",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2.5 °C"
+     ]
+    },
+    {
+     "cumle": "The average increase was 2.1 °C only.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2.1 °C"
+     ]
+    },
+    {
+     "cumle": "combined approaches led to increased delays (3–4 days lighted in the paired Wilcoxon test results per outcome",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4 days"
+     ]
+    },
+    {
+     "cumle": "temperature increases was large, between 0 and 9 °C.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "9 °C"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "One guish between effective and ineffective parameters due to"
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.65500/agriculture-2026-001",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.impaxon.com/journal/agriculture/assets/pdfs/agriculture-2026-001.pdf",
+   "durum": "okundu",
+   "sozcuk": 7913,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "between 11 and 12 April 2025, during which air frost protection research and enables systematic",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "2.4 Classification of Frost Protection Methods severe frost conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "3.2 Passive Frost Protection Methods",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "3.3 Active Frost Protection Methods",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "reported substantial reductions in frost damage to apple freezing to maintain plant tissue temperatures near 0 °C.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0 °C"
+     ]
+    },
+    {
+     "cumle": "(approximately −4 °C), it does not actively increase increasingly integrated into decision-support systems for",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "3.4 Chemical Frost Protection Methods 4.1.1 Temporal Evolution of the Frost Event",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Frost onset ~21:00 (11 April Early onset increased plant",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "4.3 Frost Protection Methods Implemented in Niğde",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "4.3.1 Sprinkler-Based Frost Protection Practices",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Site selection Long-term risk Ineffective Preventive"
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 5
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 4
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 4
+   },
+   {
+    "ad": "US Forest Service",
+    "sayi": 3
+   },
+   {
+    "ad": "Kunming University of Science and Technology",
+    "sayi": 2
+   },
+   {
+    "ad": "Jiangsu University",
+    "sayi": 2
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 2
+   },
+   {
+    "ad": "California Polytechnic State University",
+    "sayi": 2
+   },
+   {
+    "ad": "Assam Agricultural University",
+    "sayi": 2
+   },
+   {
+    "ad": "ICAR Research Complex for NEH Region",
+    "sayi": 2
+   },
+   {
+    "ad": "Agricultural Research & Education Organization",
+    "sayi": 2
+   },
+   {
+    "ad": "Central Agricultural University",
+    "sayi": 2
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 14
+   },
+   {
+    "ad": "India",
+    "sayi": 10
+   },
+   {
+    "ad": "China",
+    "sayi": 6
+   },
+   {
+    "ad": "Italy",
+    "sayi": 6
+   },
+   {
+    "ad": "France",
+    "sayi": 5
+   },
+   {
+    "ad": "Austria",
+    "sayi": 4
+   },
+   {
+    "ad": "Iran",
+    "sayi": 4
+   },
+   {
+    "ad": "Canada",
+    "sayi": 3
+   },
+   {
+    "ad": "Spain",
+    "sayi": 3
+   },
+   {
+    "ad": "Hungary",
+    "sayi": 3
+   },
+   {
+    "ad": "South Korea",
+    "sayi": 3
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 3
+   }
+  ],
+  "turkiye": 3
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 90.2,
+ "ram_mb_tepe": 223.8,
+ "ts": "2026-12-13T21:13:22Z",
+ "publish_enabled": false
+}

@@ -1,0 +1,2757 @@
+{
+ "no": 17,
+ "ad": "mikroplastik",
+ "baslik": "Tarımda mikroplastik kirliliği",
+ "soru": "Mikroplastikler toprak, bitki ve su üzerinde hangi ölçülmüş etkilere yol açıyor; malç ve alternatif malzemeler ne gösteriyor?",
+ "sorgular": [
+  [
+   "en",
+   "microplastics agricultural soil plastic mulch biodegradable effects"
+  ],
+  [
+   "tr",
+   "mikroplastik tarım toprağı plastik malç"
+  ],
+  [
+   "de",
+   "Mikroplastik Agrarboden Mulchfolie biologisch abbaubar"
+  ],
+  [
+   "fr",
+   "microplastiques sols agricoles paillage plastique biodégradable"
+  ],
+  [
+   "es",
+   "microplásticos suelo agrícola acolchado plástico biodegradable"
+  ],
+  [
+   "pt",
+   "microplásticos solo agrícola mulching plástico biodegradável"
+  ],
+  [
+   "ja",
+   "マイクロプラスチック 農地 マルチ"
+  ],
+  [
+   "zh",
+   "微塑料 农田土壤 地膜"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "microplastics agricultural soil plastic mulch biodegradable effects",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "microplastics agricultural soil plastic mulch biodegradable effects",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "microplastics agricultural soil plastic mulch biodegradable effects",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "microplastics agricultural soil plastic mulch biodegradable effects",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "mikroplastik tarım toprağı plastik malç",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "mikroplastik tarım toprağı plastik malç",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "mikroplastik tarım toprağı plastik malç",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Mikroplastik Agrarboden Mulchfolie biologisch abbaubar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Mikroplastik Agrarboden Mulchfolie biologisch abbaubar",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Mikroplastik Agrarboden Mulchfolie biologisch abbaubar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "microplastiques sols agricoles paillage plastique biodégradable",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "microplastiques sols agricoles paillage plastique biodégradable",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "microplastiques sols agricoles paillage plastique biodégradable",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "microplásticos suelo agrícola acolchado plástico biodegradable",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "microplásticos suelo agrícola acolchado plástico biodegradable",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "microplásticos suelo agrícola acolchado plástico biodegradable",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "microplásticos solo agrícola mulching plástico biodegradável",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "microplásticos solo agrícola mulching plástico biodegradável",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "microplásticos solo agrícola mulching plástico biodegradável",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "マイクロプラスチック 農地 マルチ",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "マイクロプラスチック 農地 マルチ",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "マイクロプラスチック 農地 マルチ",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "微塑料 农田土壤 地膜",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "微塑料 农田土壤 地膜",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "微塑料 农田土壤 地膜",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 185,
+ "tekil_aday": 81,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.watres.2026.126840",
+   "doi": "10.1016/j.watres.2026.126840",
+   "baslik": "Microplastics alter soil phosphatase activity and phosphorus mobilization: A global meta-analysis integrated with machine learning.",
+   "yil": 2027,
+   "dil": "en",
+   "dergi": "Water research",
+   "url": "https://doi.org/10.1016/j.watres.2026.126840",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "MPs significantly increased ACP activity by 9.89%, whereas the overall ALP effect was non-significant (+1.40%) but strongly context-dependent, ranging from significant stimulation (e.g., biodegradable MPs: +15.15%; aged MPs: +25.60%) to significant decrease under certain conditions (e.g., with nitr…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "1.40%",
+      "15.15%",
+      "25.60%",
+      "9.45%",
+      "9.89%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "MPs significantly increased ACP activity by 9.89%, whereas the overall ALP effect was non-significant (+1.40%) but strongly context-dependent, ranging from significant stimulation (e.g., biodegradable MPs: +15.15%; aged MPs: +25.60%) to significant decrease under certain conditions (e.g., with nitr…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ese.2026.100678",
+   "doi": "10.1016/j.ese.2026.100678",
+   "baslik": "Rhizosphere accelerates breakdown of large biodegradable microplastics in soil",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Environmental Science and Ecotechnology",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2666498426000232",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Large particles (998.7 ± 74.6 μm) degrade significantly faster than in bulk soil, whereas small particles (145.6 ± 3.1 μm) remain largely protected within soil aggregates over a 70-day growth cycle.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The expanding deployment of biodegradable mulch films in global agriculture aims to mitigate persistent plastic pollution, yet the fate of resulting biodegradable microplastics (BMPs) in soil ecosystems remains poorly characterized.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32351/rca.v11.425",
+   "doi": "10.32351/rca.v11.425",
+   "baslik": "Plasticultura en México: Impactos Ambientales y Desafíos para la Sostenibilidad",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Científica Arbitrada de la Fundación MenteClara",
+   "url": "https://doi.org/10.32351/rca.v11.425",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Plasticulture has transformed Mexican horticulture, with over 45,000 hectares under protected agriculture in northern and central states.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "International evidence shows that microplastics alter soil properties, reduce photosynthesis in crops by up to 12%, and are transferred through food chains.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59758/rcci.2026.4.e64",
+   "doi": "10.59758/rcci.2026.4.e64",
+   "baslik": "Efectos de los microplásticos en la disponibilidad de fósforo de suelos y sostenibilidad agrícola: una revisión sistemática",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "REVISTA CIENTÍFICA CUADERNOS DE INVESTIGACIÓN",
+   "url": "https://doi.org/10.59758/rcci.2026.4.e64",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70693/cjst.v2i6.2234",
+   "doi": "10.70693/cjst.v2i6.2234",
+   "baslik": "微塑料—镉复合污染下叶菜对镉吸收积累的研究进展",
+   "yil": 2026,
+   "dil": "zh",
+   "dergi": "中国科学与技术学报",
+   "url": "https://doi.org/10.70693/cjst.v2i6.2234",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1918463",
+   "doi": "10.3389/fmicb.2026.1918463",
+   "baslik": "Biodegradable mulch films promote sugarcane growth by regulating rhizosphere microbial communities and predicted nutrient cycling-related functional potentials.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1918463",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results BMFs degradation released organic carbon that significantly altered the rhizosphere microenvironment, increasing soil pH, organic matter, and available potassium relative to PM.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared with PM, BMFs increased the relative abundances of Chloroflexi, Acidobacteria , and Basidiomycota , while decreasing Actinobacteria and Ascomycota ( p Discussion Collectively, our results demonstrate that BMFs, through degradation-driven microhabitat alteration, strengthen deterministic as…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envpol.2020.115097",
+   "doi": "10.1016/j.envpol.2020.115097",
+   "baslik": "Impact of plastic mulch film debris on soil physicochemical and hydrological properties",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Environmental Pollution",
+   "url": "https://doi.org/10.1016/j.envpol.2020.115097",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "ES",
+     "MX",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rineng.2025.104455",
+   "doi": "10.1016/j.rineng.2025.104455",
+   "baslik": "Impact of conventional and biobased microplastics from mulch films on soil bulk density, hydraulic conductivity and water retention in two different soil types under wetting−drying cycles",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Results in Engineering",
+   "url": "http://www.sciencedirect.com/science/article/pii/S259012302500533X",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Although the results showed no significant effect on soil bulk density and hydraulic conductivity in either soil type, the addition of 1 % starch-based MP or PBAT (poly(butylene adipate co−terephthalate) significantly increased soil water retention in sandy−loam soils, enhancing water availability…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "1 %",
+      "5 %"
+     ]
+    },
+    {
+     "cumle": "However, 1 % LDPE (low−density polyethylene) MP led to a slight reduction in the available water content in silty−clay−loam soil samples.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 %"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Although the results showed no significant effect on soil bulk density and hydraulic conductivity in either soil type, the addition of 1 % starch-based MP or PBAT (poly(butylene adipate co−terephthalate) significantly increased soil water retention in sandy−loam soils, enhancing water availability…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26434/chemrxiv-2025-189mx",
+   "doi": "10.26434/chemrxiv-2025-189mx",
+   "baslik": "Soil-Biodegradable Mulch Film: Distinguishing Between Persistent Microplastics and Fragments Released from Certified Soil-Biodegradable Products",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.26434/chemrxiv-2025-189mx",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When biodegradation experiments were stopped, more than 90 % of the polymeric carbon was converted into CO2 and residual fragments showed comparable chemical composition to the original material but showed significantly reduced molar masses, indicating that the biodegradation was still progressing.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "90 %"
+     ]
+    },
+    {
+     "cumle": "This is supported by the model, predicting that particle concentrations will decrease to below one particle per gram of soil within 600-700 days for both scenarios.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "700 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.geoderma.2024.117124",
+   "doi": "10.1016/j.geoderma.2024.117124",
+   "baslik": "Soil water repellency of two disturbed soils contaminated with different agricultural microplastics tested under controlled laboratory conditions",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Geoderma",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0016706124003537",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/acs.est.6b06042",
+   "doi": "10.1021/acs.est.6b06042",
+   "baslik": "Is Biodegradable Plastic Mulch the Solution to Agriculture’s Plastic Problem?",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Environmental Science & Technology",
+   "url": "https://doi.org/10.1021/acs.est.6b06042",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15592324.2026.2678701",
+   "doi": "10.1080/15592324.2026.2678701",
+   "baslik": "Microplastics in the rhizosphere: unraveling plant-microbe-soil interactions and consequences for crop resilience.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant signaling & behavior",
+   "url": "https://doi.org/10.1080/15592324.2026.2678701",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Microplastics (MPs), plastic particles smaller than 5 mm, are increasingly recognized as pervasive pollutants in terrestrial ecosystems, especially agricultural soils, which serve as long-term sinks.",
+     "sinif": "bulgu",
+     "birimler": [
+      "5 mm"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33724/zm.1817088",
+   "doi": "10.33724/zm.1817088",
+   "baslik": "Çilek Yetiştiriciliğinde Plastik Kullanımı ve Mikroplastik Kirliliği: Üretici Algı ve Tutumları",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Ziraat Mühendisliği",
+   "url": "https://doi.org/10.33724/zm.1817088",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Buna rağmen, çevresel zararların azaltılmasının gerekliliği konusunda ortak görüşe sahip oldukları, eğitim (%83.8) ve teşviklerin (%70.3) bu konuda etkili araçlar olduğu tespit edilmiştir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.16768/j.issn.1004-874x.2026.07.012",
+   "doi": "10.16768/j.issn.1004-874x.2026.07.012",
+   "baslik": "Research Progress on Effects of Mulch Film Residues on Soil Ecology and Crop Growth and Mitigation-regulation Technologies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Guangdong nongye kexue",
+   "url": "http://gdnykx.cnjournals.org/gdnykx/ch/reader/view_abstract.aspx?file_no=gdnykx-53-7-147",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Film mulching technology was introduced into China in the 1970s and has been widely applied in the cultivation process of crops, playing a significant role in increasing crop yields and farmers' income.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/microplastics5020126",
+   "doi": "10.3390/microplastics5020126",
+   "baslik": "Plastic and Biodegradable Mulch Reshapes the Nitrogen Cycling Process in Soil",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Microplastics",
+   "url": "https://doi.org/10.3390/microplastics5020126",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The observed metabolite-level perturbations are suggestive of potential consequences for nitrogen retention.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70773/revistatopicos/775583412",
+   "doi": "10.70773/revistatopicos/775583412",
+   "baslik": "USO DE RESÍDUOS PLÁSTICOS NA AGRICULTURA E RISCO PARA A CONTAMINAÇÃO DO SOLO: UMA REVISÃO DE LITERATURA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Tópicos",
+   "url": "https://doi.org/10.70773/revistatopicos/775583412",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclui-se que, embora existam avanços em materiais biodegradáveis e políticas como a PNRS, a gestão de resíduos plásticos agrícolas no Brasil ainda enfrenta gargalos logísticos e econômicos severos, demandando estratégias de economia circular e o fortalecimento da logística reversa para garantir a…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44274-026-01166-5",
+   "doi": "10.1007/s44274-026-01166-5",
+   "baslik": "Environmental impacts and challenges of biodegradable plastic mulches in agricultural soils",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Discover Environment",
+   "url": "https://doi.org/10.1007/s44274-026-01166-5",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1906511",
+   "doi": "10.3389/fpls.2026.1906511",
+   "baslik": "Fate, transport, and biological impacts of microplastics in agricultural soil-wheat systems: from soil movement to food safety.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1906511",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/polym18192343",
+   "doi": "10.3390/polym18192343",
+   "baslik": "Valorization of Agro-Industrial By-Products in the Development of Bio-Polymer Films, Biodegradable Plasticulture, and Intelligent Food-Packaging Materials.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Polymers",
+   "url": "https://doi.org/10.3390/polym18192343",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/advs.78717",
+   "doi": "10.1002/advs.78717",
+   "baslik": "Micro/Nanoplastics: Structural Transformations, Reactivity Migration, and Emerging Separation Strategies.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+   "url": "https://doi.org/10.1002/advs.78717",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/microplastics4030039",
+   "doi": "10.3390/microplastics4030039",
+   "baslik": "Research Progress on Source Analysis, Ecological Effects, and Separation Technology of Soil Microplastics",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Microplastics",
+   "url": "https://www.mdpi.com/2673-8929/4/3/39",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While emerging separation techniques like magnetic separation and solvent extraction demonstrate enhanced efficiency, their implementation faces challenges stemming from soil matrix complexity and high operational costs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.18487589",
+   "doi": "10.5281/zenodo.18487589",
+   "baslik": "Contaminación ambiental por residuos plásticos derivados del uso de sistemas de riego agrícola: una revisión bibliométrica de tendencias científicas globales (2015–2025)",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.18487589",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los resultados evidencian un incremento sostenido en la producción científica, con una concentración relevante en países como China e Italia, así como una creciente colaboración internacional.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.scitotenv.2024.173265",
+   "doi": "10.1016/j.scitotenv.2024.173265",
+   "baslik": "Comparing the impact of microplastics derived from a biodegradable and a conventional plastic mulch on plant performance",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "The Science of The Total Environment",
+   "url": "https://doi.org/10.1016/j.scitotenv.2024.173265",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, root length was reduced for lettuce and wheat seedlings.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Chronic exposure resulted in a significant decrease in shoot biomass of barley and lettuce.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Additionally, a positive increase in the number of leaves of lettuce was observed for both plastics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FI",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envpol.2024.125249",
+   "doi": "10.1016/j.envpol.2024.125249",
+   "baslik": "Environmental fate of microplastics and common polymer additives in non-biodegradable plastic mulch applied agricultural soils",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Environmental Pollution",
+   "url": "https://doi.org/10.1016/j.envpol.2024.125249",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18805/ag.r-1913",
+   "doi": "10.18805/ag.r-1913",
+   "baslik": "Plastic Mulch Pollution and Introduction of Biodegradable Plastic Mulches – A Review",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Agricultural Reviews",
+   "url": "https://doi.org/10.18805/ag.r-1913",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The use of plastic mulch in agriculture has increased dramatically in the last 10 years throughout the world.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Studies in Xinjiang showed that residual plastic film mulch levels of 200 kg m-2 in the topsoil (0–20 cm) affected the emergence rate of cotton seeds and reduced cotton production by 15%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15%",
+      "200 kg"
+     ]
+    },
+    {
+     "cumle": "Soil mulching for 5–20 consecutive years led to a 122–146% increase in the salt content of the topsoil.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "146%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "10 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/jeq2.70289",
+   "doi": "10.1002/jeq2.70289",
+   "baslik": "Agricultural plastic mulch increases pesticide persistence in soils.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of environmental quality",
+   "url": "https://doi.org/10.1002/jeq2.70289",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Adsorption to BDM significantly slowed pesticide degradation for all compounds, increasing degradation half-lifes (DT50) by factors of 2-26 compared with direct soil application.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "BDM itself showed limited mass loss (12%) over the experimental period, suggesting that pesticide-plastic interactions can persist over environmentally relevant timescales.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "12%"
+     ]
+    },
+    {
+     "cumle": "Overall, this study identifies plastic mulch residues as overlooked modifiers of pesticide persistence and metabolite accumulation in soil, suggesting that plastic-pesticide interactions warrant further consideration in environmental exposure and risk assessment frameworks.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jenvman.2026.128594",
+   "doi": "10.1016/j.jenvman.2026.128594",
+   "baslik": "Long-term biodegradable mulch films application in agricultural fields: effects on soil functionality and microplastic generation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Environmental Management",
+   "url": "https://doi.org/10.1016/j.jenvman.2026.128594",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.24750761",
+   "doi": "10.5281/zenodo.24750761",
+   "baslik": "Tarımsal Topraklarda Mikroplastikler: Toprak Yapısı, Su Hareketi ve Yönetim Yaklaşımları",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.24750761",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-443-41630-9.00003-3",
+   "doi": "10.1016/b978-0-443-41630-9.00003-3",
+   "baslik": "Biodegradable microplastics in soil ecosystem: effects on soil properties, plant, and animal health",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plastic Waste Valorization",
+   "url": "https://doi.org/10.1016/b978-0-443-41630-9.00003-3",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15302/j-fase-2025660",
+   "doi": "10.15302/j-fase-2025660",
+   "baslik": "Accumulation of soil microplastics and phthalate esters in nine typical Chinese croplands using plastic mulch film",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers of Agricultural Science and Engineering",
+   "url": "https://doi.org/10.15302/j-fase-2025660",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/hjss.2026.141002",
+   "doi": "10.12677/hjss.2026.141002",
+   "baslik": "Composite Pollution of Microplastics and Heavy Metals in Agricultural Soils across a Plateau Lake Basin: Environmental Behavior and Risk Control",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Hans Journal of Soil Science",
+   "url": "https://doi.org/10.12677/hjss.2026.141002",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.mex.2026.104110",
+   "doi": "10.1016/j.mex.2026.104110",
+   "baslik": "High-yield large scale production of size-customized microplastics from biodegradable plastic mulches via variable-speed mechanical milling.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "MethodsX",
+   "url": "https://doi.org/10.1016/j.mex.2026.104110",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15233661",
+   "doi": "10.3390/plants15233661",
+   "baslik": "Contrasting Growth Responses of Invasive and Native Alternanthera to Micro- and Macroplastics Across Aquatic and Terrestrial Conditions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15233661",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "sessilis showed a significant reduction in aboveground biomass under nylon exposure.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fnut.2026.1935750",
+   "doi": "10.3389/fnut.2026.1935750",
+   "baslik": "From sludge to supper: biosolids as a potential source of microplastics in the food chain.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in nutrition",
+   "url": "https://doi.org/10.3389/fnut.2026.1935750",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "pmid:PMC13300075",
+   "doi": null,
+   "baslik": "Effect of Biodegradable PLA-Based and Conventional LDPE Mulch Films on Pathogenic and Functional Soil Microbial Communities",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": null,
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/polym18192364",
+   "doi": "10.3390/polym18192364",
+   "baslik": "Exposure States, Environmental Fate, and Functional Effects of Microplastics in Soil: Bibliometric Mapping and Critical Mechanistic Synthesis.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Polymers",
+   "url": "https://doi.org/10.3390/polym18192364",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envint.2025.109416",
+   "doi": "10.1016/j.envint.2025.109416",
+   "baslik": "The agricultural plastic paradox: Feeding more, harming more?",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Environment International",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0160412025001679",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "50 million hectares of the Earth’s surface and has revolutionized agriculture, particularly in arid and semi-arid regions, by improving crop yields, water use efficiency, farmer incomes and feeding an extra 85 million people in China alone.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Furthermore, while biodegradable alternatives show promise, their significantly higher costs (2–3 times that of conventional LDPE PFM) and variable performance across different agricultural environments present economic and practical challenges that must be addressed through targeted policy incenti…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our findings suggest that while further research is conducted, managing PFM to reduce environmental impact, rather than imposing ill-informed bans on plastic use, is crucial to balance food security and sustainable development goals.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub1141.c4706",
+   "doi": "10.58830/ozgur.pub1141.c4706",
+   "baslik": "The Athlete's Invisible Opponent: Synthetic Turf Risks in Sustainable Stadiums and Green Chemistry Solutions",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub1141.c4706",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The modern sports industry is witnessing the global proliferation of third-generation (3G) synthetic pitches, positioned as an economic remedy to the maintenance challenges inherent in natural grass.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15040990",
+   "doi": "10.3390/agronomy15040990",
+   "baslik": "Dosages of Biodegradable Poly(butylene adipate-<i>co</i>-terephthalate) Microplastics Affect Soil Microbial Community, Function, and Metabolome in Plant–Soil System",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/15/4/990",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Regarding plant biochemical indicators, the highest concentration of PBAT could increase the proline and soluble protein contents compared to low- and medium-dosage PBAT treatments with high malonaldehyde (MDA) or soluble sugar contents.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Soil physicochemical properties like the available phosphorus and potassium, ammonium N and nitrate N contents were decreased in a dose-dependent manner.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The results showed that PBAT MPs did not significantly affect the morphological traits (shoot length and leaf dry weight) of the plant."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub1141.c4701",
+   "doi": "10.58830/ozgur.pub1141.c4701",
+   "baslik": "Mikroplastik Toprak Kirletici Kaynaklarının İnsan ve Toprak Sağlığı Üzerine Etkisi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub1141.c4701",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu çalışmada; günümüzde oldukça yaygın olarak kullanılan plastiklerin parçalanarak mikroplastiğe dönüşmesi sürecinde; mikroplastik kirlilik kaynakları, bunların ekosisteme, tarım toprağı ve besin zinciri üzerinden insan sağlığı üzerine etkisi incelenerek mikroplastik kirliliği önlemeye yönelik etki…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Çevrede mikroplastik oluşumunu ve varlığını azaltmak için uygun düzenlemelerin önerilmesi ve uygulanması hayati önem taşımaktadır.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.68771/ctec.v5i5.356",
+   "doi": "10.68771/ctec.v5i5.356",
+   "baslik": "3. Microplásticos en suelos agrícolas",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "C+Tec",
+   "url": "https://doi.org/10.68771/ctec.v5i5.356",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:degradación del microplástico y su presencia en frutas y verduras estudio de caso en ecuador",
+   "doi": null,
+   "baslik": "Degradación del microplástico y su presencia en frutas y verduras: Estudio de caso en Ecuador",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Polo del Conocimiento",
+   "url": "https://polodelconocimiento.com/ojs/index.php/es/article/view/9044",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "EC"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:muestreo de suelos de agricultura intensiva para plastificantes emergentes y microplásticos",
+   "doi": null,
+   "baslik": "Muestreo de suelos de agricultura intensiva para plastificantes emergentes y microplásticos",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Repositorio Institucional de la Universidad de Almería",
+   "url": "http://hdl.handle.net/10835/19523",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.29267/biognosis.2025.2.3.16-24",
+   "doi": "10.29267/biognosis.2025.2.3.16-24",
+   "baslik": "Microplásticos: Una amenaza creciente para el ambiente y la salud humana",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Biognosis",
+   "url": "https://doi.org/10.29267/biognosis.2025.2.3.16-24",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.64628/aao.q7745356d",
+   "doi": "10.64628/aao.q7745356d",
+   "baslik": "Los microplásticos que no llegan al océano se acumulan en el suelo",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "The Conversation",
+   "url": "https://doi.org/10.64628/aao.q7745356d",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.soilbio.2023.109257",
+   "doi": "10.1016/j.soilbio.2023.109257",
+   "baslik": "Mineralisation and priming effects of a biodegradable plastic mulch film in soils: Influence of soil type, temperature and plastic particle size",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Soil Biology and Biochemistry",
+   "url": "https://doi.org/10.1016/j.soilbio.2023.109257",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The mineralisation of MPs increased with the increasing temperatures from 20 to 40 °C in the three soils over time with few exceptions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40 °C"
+     ]
+    },
+    {
+     "cumle": "However, at 40 °C, both MP mineralisation and PEs exhibited similar trends in the three soils suggesting that a ‘co-metabolism’ may be dominant at high temperatures.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5049977",
+   "doi": "10.2139/ssrn.5049977",
+   "baslik": "Soil Constituents Mediate the Effects of Microplastics from Biodegradable Mulch on Soil Biogeochemical Properties",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Applied Soil Ecology",
+   "url": "https://doi.org/10.2139/ssrn.5049977",
+   "acik_erisim": null,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.28948/ngumuh.1540381",
+   "doi": "10.28948/ngumuh.1540381",
+   "baslik": "Konya ili tarım topraklarında mikroplastik kirlilik yükünün araştırılması",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi",
+   "url": "https://doi.org/10.28948/ngumuh.1540381",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/aep.2024.141023",
+   "doi": "10.12677/aep.2024.141023",
+   "baslik": "Research Progress on Microplastics in Soil Environment",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Advances in Environmental Protection",
+   "url": "https://doi.org/10.12677/aep.2024.141023",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.3173302314098",
+   "doi": "10.22533/at.ed.3173302314098",
+   "baslik": "Daños Causados al Ambiente, Plantas y Humanos, por Micro y Nano Plásticos",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Journal of Engineering Research",
+   "url": "http://dx.doi.org/10.22533/at.ed.3173302314098",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Las películas de PE para acolchado de suelos son ampliamente utilizadas en campos agrícolas debido a sus múltiples beneficios como control de malezas, ahorro de agua, reducción del ciclo del cultivo, etc.; sin embargo, como resultado de la fotodegradación, la degradación química y los procesos micr…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Los MP no solo influyen en las propiedades físicas, químicas o biológicas de los suelos, sino que también reducen la productividad agrícola, lo que resulta ser una amenaza para nuestra seguridad alimentaria (Figura 1) y los ecosistemas.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/9781119879534.ch15",
+   "doi": "10.1002/9781119879534.ch15",
+   "baslik": "Plastic Mulch‐Derived Microplastics in Agricultural Soil Systems",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Wiley eBooks",
+   "url": "https://doi.org/10.1002/9781119879534.ch15",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-981-99-0695-6_3",
+   "doi": "10.1007/978-981-99-0695-6_3",
+   "baslik": "Agricultural Plastic Mulching as a Source of Microplastics in the Terrestrial Conditions",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Springer eBooks",
+   "url": "https://doi.org/10.1007/978-981-99-0695-6_3",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/aep.2023.133076",
+   "doi": "10.12677/aep.2023.133076",
+   "baslik": "Pollution Status and Environmental Effects of Microplastics in Agricultural Soil",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Advances in Environmental Protection",
+   "url": "https://doi.org/10.12677/aep.2023.133076",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58954/epj.v3i2.133",
+   "doi": "10.58954/epj.v3i2.133",
+   "baslik": "Identifikasi Mikroplastik Sampel Sedimen di Outlet Limbah Pabrik Daur Ulang Plastik Sidoarjo dan Mojokerto",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Environmental Pollution Journal",
+   "url": "https://doi.org/10.58954/epj.v3i2.133",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58954/epj.v3i2.138",
+   "doi": "10.58954/epj.v3i2.138",
+   "baslik": "Identifikasi Mikroplastik pada Sedimen di Outlet Pabrik Daur Ulang Plastik Kabupaten Gresik dan Sidoarjo",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Environmental Pollution Journal",
+   "url": "https://doi.org/10.58954/epj.v3i2.138",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:impacts sanitaires et environnementaux de matières plastiques biosourcées biodégradables etcompostables",
+   "doi": null,
+   "baslik": "Impacts sanitaires et environnementaux de matières plastiques biosourcées, biodégradables etcompostables",
+   "yil": 2022,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-03880831",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La loi relative à la lutte contre le gaspillage et à l’économie circulaire, dite loi AGEC, promulguée le 11 février 2020, comprend plusieurs dispositions visant à prévenir l’impact de l’utilisation des matières plastiques sur la santé et l’environnement dont l’article 84.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.33409/tbbbd.1185820",
+   "doi": "10.33409/tbbbd.1185820",
+   "baslik": "Çilek üretiminde plastik malç uygulamasından kaynaklı toprakta plastik birikiminin belirlenmesi",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Toprak Bilimi ve Bitki Besleme Dergisi",
+   "url": "https://doi.org/10.33409/tbbbd.1185820",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "5 yıl"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envpol.2022.118945",
+   "doi": "10.1016/j.envpol.2022.118945",
+   "baslik": "Macro- and microplastic accumulation in soil after 32 years of plastic film mulching",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Environmental Pollution",
+   "url": "https://doi.org/10.1016/j.envpol.2022.118945",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN",
+     "GB",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/hjss.2022.104024",
+   "doi": "10.12677/hjss.2022.104024",
+   "baslik": "Research Progress of Microplastics in Soil Environment",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Hans Journal of Soil Science",
+   "url": "https://doi.org/10.12677/hjss.2022.104024",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33409/tbbbd.997807",
+   "doi": "10.33409/tbbbd.997807",
+   "baslik": "Toprak Ekosistemi Üzerine Mikroplastiklerin Etkileri",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Toprak Bilimi ve Bitki Besleme Dergisi",
+   "url": "https://doi.org/10.33409/tbbbd.997807",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 18,
+  "ornek": [
+   {
+    "baslik": "Areia, mar e plástico : diagnóstico de contaminação por microplásticos em águas superficiais e sedimentos de praia no litoral norte de Sant…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microplastic contamination in agricultural systems: impacts on plant productivity, economic losses, and supply chain resilience.",
+    "neden": "dışlama terimi: marine"
+   },
+   {
+    "baslik": "Monitoring the Environmental Degradation of Biodegradable Mulch Films Using Py-GC-MS and a Multitechnique Analytical Approach.",
+    "neden": "dışlama terimi: seawater"
+   },
+   {
+    "baslik": "Varied Mulching Practices Modulate Soil Hydrothermal-Nutrient Regimes and Root Yield of Indigowoad Root in an Oasis.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Los plásticos: Un material que deja huellas",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Microplásticos en el campo: un enemigo invisible en nuestra comida.",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "ANALISIS MIKROPLASTIK PADA BOTOL SUSU PLASTIK BAYI DENGAN METODA FTIR",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Identifikasi Mikroplastik pada Air Sungai Akibat Limbah Pabrik Daur Ulang Plastik di Sidoarjo dan Mojokerto",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Identifikasi Mikroplastik pada Air Sungai Akibat Limbah Pabrik Daur Ulang Plastik di Gresik dan Sidoarjo",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microplásticos: uma abordagem prática para produção de plástico biodegradável como estratégia de educação ambiental no ensino básico",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Impact of microplastics from polyethylene and biodegradable mulch films on rice (Oryza sativa L.)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Krustasea kecil dapat memecah mikroplastik menjadi serpihan plastik yang jauh lebih kecil",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1016/j.watres.2026.126840",
+   "lisans": "cc by",
+   "yol": "açık PDF https://www.sciencedirect.com/science/article/pii/S0043135426015149/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.32351/rca.v11.425",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://fundacionmenteclara.org.ar/revista/index.php/RCA/article/download/425/831",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.59758/rcci.2026.4.e64",
+   "lisans": "cc-by-nc-sa",
+   "yol": "açık PDF https://publicaciones.unach.cl/index.php/rcci/article/download/e64/213",
+   "durum": "okundu",
+   "sozcuk": 9262,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "No obstante, la evidencia disponible debe interpretarse con cautela, ya que la",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "los resultados obtenidos en condiciones controladas deben ser considerados como una base mecanística, más",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "relación entre MPs, microbioma y P debe entenderse como una respuesta dinámica, donde coexisten efectos",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "necesariamente aumentan la fertilidad fosfatada del suelo, y su comportamiento debe evaluarse considerando",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "La evaluación de estos materiales debe considerar no solo su degradabilidad,",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "sintetizar la evidencia disponible y facilita la identificación de procesos clave que deberían ser priorizados en",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Pese a los avances identificados, esta revisión presenta limitaciones que deben ser consideradas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "por lo que la extrapolación de los resultados a condiciones de campo debe realizarse con prudencia (Zhang et",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Futuras investigaciones deberían avanzar hacia diseños experimentales",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Futuras investigaciones deben avanzar hacia estudios de campo, evaluaciones de largo plazo y diseños",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.70693/cjst.v2i6.2234",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://ac.wisvora.com/index.php/cjst/article/download/2234/2075",
+   "durum": "okundu",
+   "sozcuk": 1741,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "Process Safety and Environmental Protection, 2024, 189: 714-727.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Collectively, the available evidence suggests that MPs",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 173
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 154
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 139
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 110
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 92
+   },
+   {
+    "ad": "Northwest A&F University",
+    "sayi": 78
+   },
+   {
+    "ad": "University of Chinese Academy of Sciences",
+    "sayi": 71
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 70
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 66
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 64
+   },
+   {
+    "ad": "National Research Council",
+    "sayi": 52
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 51
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1124
+   },
+   {
+    "ad": "India",
+    "sayi": 438
+   },
+   {
+    "ad": "United States",
+    "sayi": 364
+   },
+   {
+    "ad": "Italy",
+    "sayi": 307
+   },
+   {
+    "ad": "Germany",
+    "sayi": 288
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 269
+   },
+   {
+    "ad": "Spain",
+    "sayi": 248
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 185
+   },
+   {
+    "ad": "Australia",
+    "sayi": 159
+   },
+   {
+    "ad": "France",
+    "sayi": 156
+   },
+   {
+    "ad": "Canada",
+    "sayi": 121
+   },
+   {
+    "ad": "Poland",
+    "sayi": 120
+   }
+  ],
+  "turkiye": 88
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 178.8,
+ "ram_mb_tepe": 215.2,
+ "ts": "2026-12-13T21:21:38Z",
+ "publish_enabled": false
+}
