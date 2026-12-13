@@ -58,6 +58,7 @@ def gruplar(govde, son, hosts):
             continue
         # /kurum-haber/1351/baslik: kimlik numarası grup değil (TMO); yıl klasörü (/Haberler/2026/) grup kalır
         iki = len(parca) > 2 and not (parca[1].isdigit() and not re.fullmatch(r"(19|20)\d\d", parca[1]))
+        iki = iki and not (len(parca) == 3 and parca[2].isdigit())  # /haber/<başlık>/793: başlık grup değil (İKA, BAKA)
         onek = "/" + "/".join(parca[:2 if iki else 1]) + "/"
         out.setdefault(onek, [])
         if u not in out[onek]:

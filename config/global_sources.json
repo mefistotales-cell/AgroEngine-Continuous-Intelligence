@@ -4462,5 +4462,81 @@
     "api": "wp_json",
     "discovery_method": "api",
     "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON, en yeni yazı 10 Aralık 2026 (buluttan canlı okuma)."
+  },
+  {
+    "name": "İpekyolu Kalkınma Ajansı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.ika.org.tr/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.ika.org.tr/haberler",
+    "liste_deseni": "^/haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 8 tarihli haber okundu. Gaziantep, Adıyaman, Kilis. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "Batı Akdeniz Kalkınma Ajansı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.baka.gov.tr/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.baka.gov.tr/haberler",
+    "liste_deseni": "^/haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 2 tarihli haber okundu. Antalya, Isparta, Burdur. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "Doğu Akdeniz Kalkınma Ajansı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.dogaka.gov.tr/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.dogaka.gov.tr/haberler",
+    "liste_deseni": "^/haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 3 tarihli haber okundu. Hatay, Kahramanmaraş, Osmaniye. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "Ahiler Kalkınma Ajansı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.ahika.gov.tr/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.ahika.gov.tr/",
+    "liste_deseni": "^/(?:haberler|duyurular)/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 (13 Aralık 2026): robots.txt izinli; liste okuyucu buluttan denendi, 7 tarihli haber okundu. Kırşehir, Aksaray, Niğde, Nevşehir, Kırıkkale. Sayfalar hızlı istekte bot doğrulaması ('One moment, please...') gösterebilir: aşılmaz, o sayfa atlanır. Yalnız tarım başlıkları (agri_only)."
   }
 ]
