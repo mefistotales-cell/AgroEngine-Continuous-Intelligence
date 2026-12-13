@@ -79,10 +79,10 @@ def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
     k = _yukle("pilot20_kesif")
     db = tmp_path / "k.sqlite"
     c = sqlite3.connect(db)
-    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan, konu, kapsam)")
-    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?,?,?)",
-                  [("a", '["s1","s2"]', "milk", 90, "ekonomi", "TR"), ("b", '["s1"]', "milk", 50, "su", "TR"),
-                   ("c", '["s3"]', "milk", 70, "ekonomi", "TR"), ("d", '["s3"]', None, 10, "yem", "TR")])
+    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan, konu, kapsam, eksik)")
+    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?,?,?,?)",
+                  [("a", '["s1","s2"]', "milk", 90, "ekonomi", "TR", "x"), ("b", '["s1"]', "milk", 50, "su", "TR", "x"),
+                   ("c", '["s3"]', "milk", 70, "ekonomi", "TR", "x"), ("d", '["s3"]', None, 10, "yem", "TR", "x")])
     c.commit()
     c.close()
     assert k.gorev_sec(str(db), "s1")["gorev_id"] == "a"

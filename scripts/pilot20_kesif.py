@@ -64,7 +64,7 @@ def gorev_sec(db, sid, haric=(), tercih=()):
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
     try:
-        rows = [dict(r) for r in c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ?", (f'%"{sid}"%',))
+        rows = [r for r in map(dict, c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ?", (f'%"{sid}"%',)))
                 if r["gorev_id"] not in haric and imza(r) not in haric]
     finally:
         c.close()
