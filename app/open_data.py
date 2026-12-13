@@ -10,6 +10,12 @@
   akışından son bültenler, her bültenin PDF'i (pdftotext -layout). Ürün başına en düşük ve en yüksek fiyat, belgede
   YAZILDIĞI GİBİ ("14,700", "27,000 – 28,000"); belge ölçü birimini yazmadığı için birim "TL" (tahmin yok).
   "İşlem gerçekleşmemiştir" satırları kayıt değildir. Çukurova pilotu (V7 Aşama 4).
+- Gaziantep Ticaret Borsası (gtb.org.tr; robots her şeye izin verir): günlük bülten HTML tablosu (son 5 gün, ?tarih=).
+  Tarih sayfa başlığından (işlem olmayan gün için site son bülteni gösterir). Sayfa aynı virgüllü biçimi kimi satırda
+  ondalık ("17,887" TL/kg), kimi satırda binlik ("79,233" TL/baş) ayracı olarak yazar: her satır belgenin kendi
+  satış tutarı ÷ miktar hesabıyla doğrulanır (`fiyat_okumasi`); hiçbir okuma tutmazsa değer yazıldığı gibi kalır.
+- Polatlı Ticaret Borsası (bulten.polatliborsa.org.tr; robots.txt yok = serbest): günlük bülten JSON ucu
+  (BultenGunluk.ashx?tarih=GG.AA.YYYY, son 5 gün). Grup toplamı satırları (fiyat 0) fiyat kaydı değildir.
 
 Her kaynak: robots.txt kapısı (app/robots_gate.py), TLS (app/tls.py), değişiklik kontrolü (app/source_files.py:
 ETag/Last-Modified/SHA-256). Değişmeyen dosya yeniden ayrıştırılmaz. Kayıtlar `open_data_records` tablosuna
@@ -20,6 +26,7 @@ olmadıysa) `veri-kaynagi-sessiz` issue'su açılır/güncellenir, kaynak dönü
 Kullanım (open-data.yml):
   python -m app.open_data collect psd|eurostat|fao --archive A --out DIR
   python -m app.open_data report --archive A --out DIR [--apply]
+  python -m app.open_data borsa --archive A --out DIR [--son DURUM/borsa-son.json]   (sunucu döngüsü, günde bir)
 """
 import argparse
 import csv
@@ -45,7 +52,12 @@ ADANATB_FEED = "https://adanatb.org.tr/category/bultenler/gunluk-islem/feed/"
 ADANATB_BULTEN = 5  # akıştan en çok bu kadar bülten (değişmeyen PDF yeniden ayrıştırılmaz)
 HOSTS = {"psd": ["apps.fas.usda.gov"], "eurostat": ["ec.europa.eu"], "fao": ["bulks-faostat.fao.org"],
          "adanatb": ["adanatb.org.tr", "www.adanatb.org.tr"]}
-SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası"}
+GTB_URL = "https://www.gtb.org.tr/gunluk-bulten"
+PTB_URL = "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx"
+BORSA_GUN = 5
+HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatliborsa.org.tr"]})
+SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası",
+                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası"}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
 
@@ -222,6 +234,130 @@ def _collect_adanatb(archive, opener, accessed):
 
 
 # ---------------------------------------------------------------- toplama
+# ---------------------------------------------------------------- borsa bültenleri: tutarla doğrulanan fiyat
+def _tr_sayi(v):
+    """Türkçe biçim: nokta binlik, virgül ondalık ("4.078.500" → 4078500, "72.954.168,000" → 72954168)."""
+    from decimal import Decimal
+    return Decimal(str(v).strip().replace(".", "").replace(",", "."))
+
+
+def _binlik_sayi(v):
+    """Virgülü binlik ayracı sayan okuma ("79,233" → 79233); biçim uymazsa None."""
+    from decimal import Decimal
+    v = str(v).strip()
+    return Decimal(v.replace(",", "")) if re.fullmatch(r"\d{1,3}(,\d{3})+", v) else None
+
+
+def fiyat_okumasi(ortalama, miktar, tutar):
+    """Ortalama fiyatın hangi okumasının belgenin satış tutarını verdiği: "ondalık", "binlik" ya da None.
+    Ölçüt: |ortalama × miktar − tutar| ≤ tutarın %1'i (en az 1 TL)."""
+    try:
+        m, t = _tr_sayi(miktar), _tr_sayi(tutar)
+    except Exception:  # noqa: BLE001
+        return None
+    if m <= 0 or t <= 0:
+        return None
+    for ad, oku in (("ondalık", _tr_sayi), ("binlik", _binlik_sayi)):
+        try:
+            o = oku(ortalama)
+        except Exception:  # noqa: BLE001
+            o = None
+        if o is not None and abs(o * m - t) <= max(1, t / 100):
+            return ad
+    return None
+
+
+def borsa_kayitlari(kaynak, bolge, period, urun, sekil, fiyatlar, miktar, birim, tutar, url, accessed):
+    """Bir bülten satırı → kayıtlar. Fiyatlar tutarla doğrulanırsa sayıya çevrilir (birim TL/<birim>), doğrulanamazsa
+    yazıldığı gibi kalır. Miktar ve satış tutarı her durumda kaydedilir (sonradan doğrulanabilsin)."""
+    from app.cost_discovery import product_of
+    okuma = fiyat_okumasi(fiyatlar["ortalama"], miktar, tutar)
+    cevir = {"ondalık": _tr_sayi, "binlik": _binlik_sayi}.get(okuma)
+    birim = (birim or "").strip().upper()
+    out = []
+
+    def ekle(olcu, deger, b):
+        out.append({"source": SOURCE_NAMES[kaynak], "dataset": "gunluk_bulten", "subject": (product_of(urun) or [urun])[0],
+                    "region": bolge, "period": period, "measure": olcu, "value": deger, "unit": b,
+                    "series": f"{urun}|{sekil}|{olcu}", "source_url": url,
+                    "citation": f"{SOURCE_NAMES[kaynak]}, {period} günlük bülten; erişim {accessed}"})
+    for olcu, v in fiyatlar.items():
+        if cevir:
+            ekle(olcu, str(cevir(v)), f"TL/{birim} (satış tutarıyla doğrulandı)")
+        else:
+            ekle(olcu, str(v).strip(), "TL (ayraç belirsiz; satış tutarıyla doğrulanamadı, yazıldığı gibi)")
+    ekle("miktar", str(_tr_sayi(miktar)), birim)
+    ekle("satis_tutari", str(_tr_sayi(tutar)), "TL")
+    return out
+
+
+def parse_gtb(govde, url, accessed):
+    """GTB günlük bülten sayfası → kayıtlar. Tarih başlıktan ("11.12.2026 - Günlük Bülten"); yoksa kayıt yok."""
+    m = re.search(r"(\d{2})\.(\d{2})\.(20\d\d)\s*-\s*Günlük Bülten", govde)
+    if not m:
+        return []
+    period = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    out = []
+    for tr in re.findall(r"<tr.*?</tr>", govde, re.S):
+        h = [re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+             for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(h) < 8 or not h[0] or not _DEGER.match(h[3]):
+            continue
+        out += borsa_kayitlari("gtb", "Gaziantep", period, h[0], h[7], {"en_dusuk": h[1], "en_yuksek": h[2], "ortalama": h[3]},
+                               h[4], h[5], h[6], url, accessed)
+    return out
+
+
+def parse_ptb(veri, period, url, accessed):
+    """Polatlı BultenGunluk.ashx JSON → kayıtlar. Fiyatı 0 olan grup toplamları atlanır."""
+    out = []
+    for r in (veri or {}).get("Bulten") or []:
+        if str(r.get("OrtFiyat", "0")).strip() in ("", "0") or not r.get("UrunAdi"):
+            continue
+        out += borsa_kayitlari("ptb", "Ankara (Polatlı)", period, r["UrunAdi"].strip(), str(r.get("Satis", "")).strip(),
+                               {"en_dusuk": r["MinFiyat"], "en_yuksek": r["MaxFiyat"], "ortalama": r["OrtFiyat"]},
+                               r["Miktar"], r.get("Birimi"), r["IslTut"], url, accessed)
+    return out
+
+
+def html_unescape(v):
+    import html
+    return html.unescape(v)
+
+
+def _gunler(now):
+    return [(now - timedelta(days=i)).date() for i in range(BORSA_GUN)]
+
+
+def _tekil(kayitlar):
+    gor, out = set(), []
+    for r in kayitlar:
+        k = (r["series"], r["period"], r["value"])
+        if k not in gor:
+            gor.add(k)
+            out.append(r)
+    return out
+
+
+def _collect_gtb(archive, opener, accessed, now):
+    kayit = []
+    for g in _gunler(now):
+        url = f"{GTB_URL}?tarih={g:%d.%m.%Y}"
+        kayit += parse_gtb(_fetch(url, HOSTS["gtb"], None, opener=opener)["data"].decode("utf-8", "replace"), url, accessed)
+    return _tekil(kayit), [], ""
+
+
+def _collect_ptb(archive, opener, accessed, now):
+    kayit, bos = [], []
+    for g in _gunler(now):
+        url = f"{PTB_URL}?tarih={g:%d.%m.%Y}"
+        satir = parse_ptb(json.loads(_fetch(url, HOSTS["ptb"], None, opener=opener)["data"]), g.isoformat(), url, accessed)
+        kayit += satir
+        if not satir:
+            bos.append(g.isoformat())
+    return _tekil(kayit), [], ("işlem yok: " + ", ".join(bos)) if bos else ""
+
+
 def _fetch(url, hosts, meta, head_only=False, opener=None):
     from app import robots_gate, source_files
     from app.cost_discovery import _get_once
@@ -240,13 +376,19 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     from app import source_files
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
-    url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED}[source]
+    url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED, "gtb": GTB_URL,
+           "ptb": PTB_URL}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
         if source == "adanatb":
             rep["records"], rep["files"], rep["note"] = _collect_adanatb(archive, opener, accessed)
             rep["file_status"] = f"{len(rep['files'])} PDF"
+            raise _Bitti
+        if source in ("gtb", "ptb"):
+            rep["records"], rep["files"], rep["note"] = (_collect_gtb if source == "gtb" else _collect_ptb)(archive, opener,
+                                                                                                         accessed, now)
+            rep["file_status"] = f"{BORSA_GUN} gün"
             raise _Bitti
         got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
         rep["file"] = got["meta"]
@@ -292,6 +434,31 @@ def persist(rep, archive):
                            [SOURCE_NAMES.get(rep["source"], rep["source"])]).fetchone()[0]
     print("OPEN_DATA_PERSIST " + json.dumps({"source": rep["source"], "new": new, "total": total}, ensure_ascii=False))
     return {"new": new, "total": total}
+
+
+BORSALAR = ("adanatb", "gtb", "ptb")
+BORSA_ARALIK_SAAT = 24
+
+
+def borsa(archive, out=None, son=None, now=None, opener=None):
+    """Ticaret borsası bültenleri (sunucu döngüsü): en çok BORSA_ARALIK_SAAT'te bir, her borsa son BORSA_GUN gün.
+    Kayıtlar arşive (open_data_records) yazılır; sunucu paketi yeni satırları GitHub'a taşır (toplama_paketi).
+    Damga yalnız en az bir borsa okunduysa yazılır: hepsi erişilemezse sonraki döngü yeniden dener."""
+    from app.kaynak_kesfi import damgala, zamani_geldi
+    now = now or datetime.now(timezone.utc)
+    if son and not zamani_geldi(son, now):
+        print("BORSA " + json.dumps({"atlandi": f"son okuma {BORSA_ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
+        return None
+    sonuc = {}
+    for k in BORSALAR:
+        rep = collect(k, archive, out, opener=opener, now=now)
+        sonuc[k] = {"durum": rep["status"], "kayit": len(rep["records"]), "not": rep.get("note", "")[:200]}
+        if rep["status"] == "ok":
+            sonuc[k].update(persist(rep, archive))
+    if son and any(v["durum"] == "ok" for v in sonuc.values()):
+        damgala(son, now)
+    print("BORSA " + json.dumps(sonuc, ensure_ascii=False))
+    return sonuc
 
 
 # ---------------------------------------------------------------- rapor ve sessiz kaynak
@@ -350,7 +517,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
@@ -360,8 +527,14 @@ def main(argv=None):
     r.add_argument("--archive", required=True)
     r.add_argument("--out", default="open-data")
     r.add_argument("--apply", action="store_true")
+    b = sub.add_parser("borsa")
+    b.add_argument("--archive", required=True)
+    b.add_argument("--out", default="open-data")
+    b.add_argument("--son", help="son okuma damgası; verilirse en çok 24 saatte bir okunur")
     a = ap.parse_args(argv)
-    if a.cmd == "collect":
+    if a.cmd == "borsa":
+        borsa(a.archive, a.out, a.son)
+    elif a.cmd == "collect":
         collect(a.source, a.archive, a.out)
     elif a.cmd == "persist":
         persist(json.loads(Path(a.report).read_text()), a.archive)

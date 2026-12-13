@@ -174,3 +174,80 @@ def test_collect_adanatb_akis_sayfa_pdf(monkeypatch):
     monkeypatch.setattr("app.source_files.load_meta", lambda a: {pdf: rep["files"][0]})
     again = od.collect("adanatb", archive="x", opener=opener)
     assert again["records"] == []                                                                  # değişmeyen PDF ayrıştırılmaz
+
+
+GTB_SAYFA = """<h3> 11.12.2026 -  Günlük Bülten Endeksi</h3><table><tr><th>Ürün Adı</th><th>En Az</th></tr>
+<tr><td>BUĞDAY</td><td>17,635</td><td>17,906</td><td>17,887</td><td>4.078.500</td><td>KG</td><td>72.954.168,000</td>
+<td>HTS HAZIR TACİR SATIŞI</td><td>2</td><td>Günlük İstatistik</td></tr>
+<tr><td>ANTEP FIS.(SIRA İÇ)</td><td>1,175</td><td>1,175</td><td>1,175</td><td>1.000</td><td>KG</td><td>1.175.000,000</td>
+<td>HTS HAZIR TACİR SATIŞI</td><td>1</td><td>Günlük İstatistik</td></tr>
+<tr><td>BUZAĞI (DİŞİ)</td><td>40,750</td><td>87,800</td><td>79,233</td><td>21</td><td>ADET</td><td>1.663.900,000</td>
+<td>HMS HAZIR MÜSTAHSİL SATIŞI</td><td>3</td><td>Günlük İstatistik</td></tr>
+<tr><td>UYUŞMAYAN</td><td>5,000</td><td>5,000</td><td>5,000</td><td>10</td><td>KG</td><td>999.000,000</td>
+<td>HMS</td><td>1</td><td>x</td></tr></table>"""
+PTB_JSON = {"Bulten": [
+    {"UrunAdi": "HUBUBAT", "MinFiyat": "0", "MaxFiyat": "0", "OrtFiyat": "0", "Miktar": "1107000", "IslTut": "19970059",
+     "Satis": "HMS", "Birimi": "Kg"},
+    {"UrunAdi": "KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)", "MinFiyat": "19,96", "MaxFiyat": "19,96", "OrtFiyat": "19,96",
+     "Miktar": "31000", "IslTut": "618760", "Satis": "HMS", "Birimi": "Kg"}]}
+
+
+def _deger(rows, seri):
+    return next((r["value"], r["unit"]) for r in rows if r["series"] == seri)
+
+
+def test_borsa_fiyati_satis_tutariyla_dogrulanir():
+    assert od.fiyat_okumasi("17,887", "4.078.500", "72.954.168,000") == "ondalık"
+    assert od.fiyat_okumasi("79,233", "21", "1.663.900,000") == "binlik"       # aynı biçim, başka anlam
+    assert od.fiyat_okumasi("5,000", "10", "999.000,000") is None
+    rows = od.parse_gtb(GTB_SAYFA, "u", "2026-12-13")
+    assert {r["period"] for r in rows} == {"2026-12-11"} and {r["region"] for r in rows} == {"Gaziantep"}
+    assert _deger(rows, "BUĞDAY|HTS HAZIR TACİR SATIŞI|ortalama") == ("17.887", "TL/KG (satış tutarıyla doğrulandı)")
+    assert _deger(rows, "ANTEP FIS.(SIRA İÇ)|HTS HAZIR TACİR SATIŞI|ortalama")[0] == "1175"
+    assert _deger(rows, "BUZAĞI (DİŞİ)|HMS HAZIR MÜSTAHSİL SATIŞI|ortalama") == ("79233", "TL/ADET (satış tutarıyla doğrulandı)")
+    v, b = _deger(rows, "UYUŞMAYAN|HMS|ortalama")
+    assert v == "5,000" and "doğrulanamadı" in b                                  # tahmin yok: yazıldığı gibi
+    assert _deger(rows, "BUZAĞI (DİŞİ)|HMS HAZIR MÜSTAHSİL SATIŞI|miktar") == ("21", "ADET")
+    assert od.parse_gtb(GTB_SAYFA.replace("11.12.2026", "x"), "u", "d") == []
+
+
+def test_polatli_json_grup_toplamlari_atlanir():
+    rows = od.parse_ptb(PTB_JSON, "2026-12-11", "u", "2026-12-13")
+    assert {r["series"].split("|")[0] for r in rows} == {"KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)"}
+    assert _deger(rows, "KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)|HMS|ortalama") == ("19.96", "TL/KG (satış tutarıyla doğrulandı)")
+    assert {r["region"] for r in rows} == {"Ankara (Polatlı)"} and {r["subject"] for r in rows} == {"wheat"}
+
+
+def test_borsa_gunde_bir_okunur_ve_arsive_yazilir(tmp_path, monkeypatch):
+    pytest.importorskip("duckdb")
+    robots_gate.clear()
+    istek = []
+
+    def opener(url, headers):
+        istek.append(url)
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "gtb.org.tr" in url:
+            return 200, {}, GTB_SAYFA.encode()
+        if "polatliborsa" in url:
+            return 200, {}, json.dumps(PTB_JSON if "11.12.2026" in url else {"Bulten": []}).encode()
+        raise OSError("adanatb kapalı")                                            # bir borsa erişilemez
+    a, son = tmp_path / "a.duckdb", tmp_path / "borsa-son.json"
+    t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
+    r = od.borsa(a, tmp_path / "o", son, now=t0, opener=opener)
+    assert r["adanatb"]["durum"] == "erişilemedi" and r["gtb"]["new"] == 20 and r["ptb"]["new"] == 5
+    assert son.exists()
+    n = len(istek)
+    assert od.borsa(a, tmp_path / "o", son, now=t0 + timedelta(hours=5), opener=opener) is None and len(istek) == n
+    again = od.borsa(a, tmp_path / "o", son, now=t0 + timedelta(hours=25), opener=opener)
+    assert again["gtb"]["new"] == 0 and again["ptb"]["new"] == 0                 # tekrar kayıt yok
+
+
+def test_borsalar_hic_okunamazsa_damga_yazilmaz(tmp_path):
+    robots_gate.clear()
+
+    def opener(url, headers):
+        raise OSError("ağ yok")
+    son = tmp_path / "s.json"
+    od.borsa(tmp_path / "a.duckdb", None, son, now=datetime(2026, 12, 13, tzinfo=timezone.utc), opener=opener)
+    assert not son.exists()                                                        # sonraki döngü yeniden dener

@@ -125,7 +125,8 @@ ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Cont
 deploy() {
   REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
   say "Paketler"
-  apt-get -y -q install git python3-venv curl
+  # poppler-utils: pdftotext (Adana Ticaret Borsası günlük işlem PDF'leri; app.open_data)
+  apt-get -y -q install git python3-venv curl poppler-utils
   say "Servis kullanıcısı ve klasörler (yönetici yetkisi yok)"
   id agroengine >/dev/null 2>&1 || useradd --system --home-dir /var/lib/agroengine --shell /usr/sbin/nologin agroengine
   install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine /var/lib/agroengine/runs
