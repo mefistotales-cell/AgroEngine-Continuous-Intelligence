@@ -9684,6 +9684,45 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "56a770b2c5a7369e",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Association of maternal climatic exposure during late gestation with growth, reproduction, and productivity in Brahman cattle raised under extensive conditions using historical production records. [Original Research Article]. — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://inia.uy/association-maternal-climatic-exposure-during-late-gestation-growth-reproduction-and-productivity"
+      ],
+      "evidence_publishers": [
+        "inia.uy"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://inia.uy/association-maternal-climatic-exposure-during-late-gestation-growth-reproduction-and-productivity",
+      "development_title": "Association of maternal climatic exposure during late gestation with growth, reproduction, and productivity in Brahman cattle raised under extensive conditions using historical production records. [Original Research Article].",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Association of maternal climatic exposure during late gestation with growth, reproduction, and productivity in Brahman cattle raised under extensive conditions using historical production records. [Original Research Article]."
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": "5e915711d98a0598",
       "type": "indicator_behind",
       "title": "İnek başına süt verimi (süt, 2023): Türkiye 3285 kg/An; İtalya 7223 kg/An; Türkiye ayrıca ABD, Fransa, Yunanistan, İspanya ülkelerinin gerisinde",
@@ -12093,7 +12132,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 106,
+    "practice_absent": 107,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
