@@ -29,6 +29,8 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+V2_KATMAN = "Ortak orchestrator"  # motor envanteri (V2 §12) katmanı
+
 # V7 §16 görev durumları
 DURUMLAR = ("pending", "researching", "processing", "verifying", "conflict", "blocked", "validated", "completed",
             "retry", "archived")
