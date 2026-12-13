@@ -1,0 +1,182 @@
+"""Sunucuda kaynak keşfi (hedef 150/168): akışı bulunamayan kaynakların haber listesi adaylarını ölçer.
+
+Türkiye kamu kaynakları (TÜİK, TMO, TCMB, Tarım ve Orman Bakanlığı; 13 Ara 2026'da eklenen TAGEM ve DSİ) GitHub ve bulut IP'lerinden açılmaz; sunucudan
+açılır ama akış/haber site haritası vermez (13 Aralık 2026 sunucu ölçümü). Bu modül liste okuyucusunun
+(`app.liste_okuyucu`) kayıt alanlarını (`liste_url`, `liste_deseni`) belirlemek için veri toplar; kaynağı okumaz,
+hazineye yazmaz.
+
+Her kaynak için (robots izniyle, kaynak başına en çok 1 + SAYFA_SINIRI istek):
+  1. Ana sayfa (ve kayıtlıysa `kesif_adresleri`) okunur; aynı kuruma ait bağlantılar yol önekine göre gruplanır.
+     Haber/duyuru/bülten sözcüğü geçen gruplar öne alınır.
+  2. Öndeki grupların ilk bağlantıları açılır: açık yayın tarihi (JSON-LD `datePublished`, `article:published_time`,
+     `<time datetime>`, adresteki /YYYY/MM/DD/) ve başlık var mı, kaydedilir.
+Sonuç `kaynak-kesfi.json`; sunucu paketiyle GitHub'a gelir (`server-status.json` → `kaynak_kesfi`). Engel aşılmaz:
+robots yasağı, 403 ve zaman aşımı olduğu gibi yazılır.
+
+    python -m app.kaynak_kesfi CIKTI_KLASORU [--kaynak TÜİK --kaynak TMO ...] [--son DURUM/kaynak-kesfi-son.json]
+
+`--son` verilirse keşif en çok ARALIK_SAAT (24 saat) bir çalışır: dosyadaki son çalışma zamanı daha yeniyse adım
+hiç istek göndermeden "atlandı" der ve çıktı yazmaz (`server_sync.son_kesif` önceki çalışmanın sonucunu bulur).
+Damga yalnız keşif tamamlanınca yazılır; yarıda kalan çalışma bir sonraki döngüde yinelenir.
+"""
+import argparse
+import json
+import re
+import urllib.parse
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from app import liste_okuyucu as lo
+
+V2_KATMAN = "Kaynak keşfi"
+VARSAYILAN = ("TÜİK", "TMO", "TCMB", "Tarım ve Orman Bakanlığı", "TAGEM", "DSİ")
+SAYFA_SINIRI = 8
+GRUP_SINIRI = 6
+ARALIK_SAAT = 24
+HABER = re.compile(r"haber|duyuru|bulten|bülten|basin|basın|news|press|aktuel|duyurular|etkinlik", re.I)
+
+
+def gruplar(govde, son, hosts):
+    """{yol öneki: [bağlantı, ...]}; önek ilk bir ya da iki yol parçası."""
+    out = {}
+    for h in re.findall(r'href="([^"#]+)"', govde):
+        u = urllib.parse.urljoin(son, h.replace("&amp;", "&"))
+        p = urllib.parse.urlsplit(u)
+        if p.scheme != "https" or p.hostname not in hosts:
+            continue
+        parca = [x for x in p.path.split("/") if x]
+        if not parca or re.search(r"\.(css|js|png|jpe?g|gif|svg|ico|woff2?)$", p.path, re.I):
+            continue
+        onek = "/" + "/".join(parca[:2 if len(parca) > 2 else 1]) + "/"
+        out.setdefault(onek, [])
+        if u not in out[onek]:
+            out[onek].append(u)
+    return out
+
+
+def sirala(gr):
+    return sorted(gr.items(), key=lambda kv: (not HABER.search(kv[0]), -len(kv[1])))
+
+
+KURAL_SINIRI = 40
+
+
+def robots_ozeti(rp, agent):
+    """Ajanımıza uygulanan robots kuralları ve site haritaları (yalnız kayıt). Ana sayfa yasak olsa da hangi yolların
+    serbest olduğu görülür (Tarım ve Orman Bakanlığı; 13 Ara 2026 buluttan robots okunamıyor). Kural uygulanmaz,
+    yalnız raporlanır: izin denetimi yine rp.can_fetch ile yapılır."""
+    out = {"tur": getattr(rp, "kind", None), "neden": str(getattr(rp, "reason", ""))[:160]}
+    ayr = getattr(rp, "parser", None)
+    if ayr is not None and hasattr(ayr, "_rules_for"):
+        out["kurallar"] = [("Allow: " if izin else "Disallow: ") + yol for izin, yol in ayr._rules_for(agent)][:KURAL_SINIRI]
+    if hasattr(rp, "site_maps"):
+        out["site_haritalari"] = [u for u in rp.site_maps()][:10]
+    return out
+
+
+def kesfet(source, fetch, robots_for, accept, agent):
+    home = source["homepage"]
+    host = urllib.parse.urlsplit(home).hostname
+    hosts = {host, host.removeprefix("www."), "www." + host.removeprefix("www.")}
+    out = {"name": source["name"], "homepage": home, "sayfalar": [], "gruplar": [], "ornekler": []}
+    try:
+        rp = robots_for("https://" + host + "/robots.txt")
+    except Exception as e:  # noqa: BLE001
+        out["hata"] = f"robots: {type(e).__name__}: {str(e)[:120]}"
+        return out
+    out["robots"] = robots_ozeti(rp, agent)
+    toplam = {}
+    for adres in [home, *source.get("kesif_adresleri", [])]:
+        izin = rp.can_fetch(agent, adres)
+        kayit = {"adres": adres, "robots": izin}
+        out["sayfalar"].append(kayit)
+        if not izin:
+            continue
+        try:
+            raw, son = fetch(adres, hosts, accept=accept, truncate=True)
+        except Exception as e:  # noqa: BLE001
+            kayit["hata"] = f"{type(e).__name__}: {str(e)[:120]}"
+            continue
+        kayit["bayt"] = len(raw)
+        for k, v in gruplar(raw.decode("utf-8", "replace"), son, hosts).items():
+            toplam.setdefault(k, [])
+            toplam[k] += [u for u in v if u not in toplam[k]]
+    secili = sirala(toplam)[:GRUP_SINIRI]
+    out["gruplar"] = [{"onek": k, "baglanti": len(v), "ilk": v[:3]} for k, v in secili]
+    okunan = 0
+    for k, v in secili:
+        for u in v[:2]:
+            if okunan >= SAYFA_SINIRI:
+                break
+            ornek = {"adres": u, "onek": k, "robots": rp.can_fetch(agent, u)}
+            out["ornekler"].append(ornek)
+            if not ornek["robots"]:
+                continue
+            okunan += 1
+            try:
+                g = fetch(u, hosts, accept=accept, truncate=True)[0].decode("utf-8", "replace")
+            except Exception as e:  # noqa: BLE001
+                ornek["hata"] = f"{type(e).__name__}: {str(e)[:120]}"
+                continue
+            ornek.update(tarih=lo.adres_tarihi(u) or lo.sayfa_tarihi(g), baslik=lo.baslik(g)[:120],
+                         ic_baglanti=sum(len(x) for x in gruplar(g, u, hosts).values()))
+    out["tarihli_ornek"] = sum(1 for o in out["ornekler"] if o.get("tarih"))
+    return out
+
+
+def run(cikti, adlar=VARSAYILAN):
+    from app import robots_gate
+    from app import source_intake as si
+    from app.research_network import registry
+    kayit = {s["name"]: s for s in registry()}
+    sonuc = []
+    for ad in adlar:
+        if ad not in kayit:
+            sonuc.append({"name": ad, "hata": "kayıtta yok"})
+            continue
+        sonuc.append(kesfet(kayit[ad], si.fetch, lambda u: robots_gate.rules_for(u, si.fetch_robots), si.ACCEPT_HTML, si.AGENT))
+    rapor = {"kaynaklar": sonuc, "ozet": dict(Counter("tarihli" if r.get("tarihli_ornek") else "tarihsiz" for r in sonuc)),
+             "publish_enabled": False}
+    Path(cikti).mkdir(parents=True, exist_ok=True)
+    (Path(cikti) / "kaynak-kesfi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1))
+    print(json.dumps(rapor["ozet"], ensure_ascii=False))
+    return rapor
+
+
+def zamani_geldi(son_dosya, simdi=None):
+    """Son keşiften bu yana ARALIK_SAAT geçtiyse (ya da kayıt yoksa/bozuksa) True."""
+    simdi = simdi or datetime.now(timezone.utc)
+    try:
+        son = datetime.fromisoformat(json.loads(Path(son_dosya).read_text())["ts"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return simdi - son >= timedelta(hours=ARALIK_SAAT)
+
+
+def damgala(son_dosya, simdi=None):
+    simdi = simdi or datetime.now(timezone.utc)
+    p = Path(son_dosya)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    gecici = p.with_suffix(".tmp")
+    gecici.write_text(json.dumps({"ts": simdi.isoformat(timespec="seconds")}))
+    gecici.replace(p)
+
+
+def main(argv=None, simdi=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("cikti")
+    ap.add_argument("--kaynak", action="append")
+    ap.add_argument("--son", help="son çalışma damgası; verilirse keşif en çok 24 saatte bir çalışır")
+    x = ap.parse_args(argv)
+    if x.son and not zamani_geldi(x.son, simdi):
+        print(json.dumps({"atlandi": f"son keşif {ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
+        return None
+    rapor = run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN)
+    if x.son:
+        damgala(x.son, simdi)
+    return rapor
+
+
+if __name__ == "__main__":
+    main()
