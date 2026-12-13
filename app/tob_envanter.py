@@ -48,7 +48,7 @@ PARTI = 15
 BUTCE_SN = 900
 V2_KATMAN = "Kaynak keşfi"
 BELLEK_SINIRI = 1_500_000_000  # bayt; 4 GB sunucuda döngünün geri kalanına yer bırakır
-ARALIK_SAAT = 6
+ARALIK_SAAT = 1  # sürekli döngü (#425): saatte bir küçük parti; kurum başına bekleme süreleri ayrıca geçerli
 BELGE_ORNEK = 20  # raporda kaynak başına en çok örnek belge
 KUYRUK_SINIRI = 5000  # raporda değil; kuyruk dosyasında
 

@@ -42,7 +42,7 @@ from pathlib import Path
 from app import tob_envanter as te
 
 V2_KATMAN = "Kaynak keşfi"
-ARALIK_SAAT = 6
+ARALIK_SAAT = 1  # sürekli döngü (#425): saatte bir küçük parti; kurum başına bekleme süreleri ayrıca geçerli
 ODALAR = te.ROOT / "config" / "ziraat_odalari.json"
 YONTEM = "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)"
 
