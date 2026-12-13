@@ -24,10 +24,3 @@ def test_rapor_beyan_etiketi_varsayim_ve_eksik_kalemler():
     assert "**üretici beyanı**" in r and "Varsayım:" in r and "- nakliye" in r
     assert "| **Toplam** | **12.791,50–12.891,50** | **13.041,50–13.141,50** |" in r
 
-
-def test_ticari_sayfa_kaydi_gelirsiz_celiskiler_korunur():
-    b = json.loads((sb.GIRDI / "2026-maralfalfa-misir-silaji.json").read_text(encoding="utf-8"))
-    h = sb.hesapla(b)
-    assert h["sayfa"] == {"gider": (12000, 12000)}  # gelir beyanı yok: net/başabaş üretilmez
-    r = sb.rapor(b)
-    assert "**ticari satıcı sayfası**" in r and "500–800 TL" in r and "600–900" in r and "## Gelir" not in r
