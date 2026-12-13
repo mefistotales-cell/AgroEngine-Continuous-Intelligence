@@ -174,9 +174,10 @@
           "persembe",
           "cuma",
           "cumartesi",
-          "pazar"
+          "pazar",
+          "gunluk"
         ],
-        "description": "Haftalık kaynak: yalnız bu gün okunur (source_intake.haftalik_atla)"
+        "description": "Haftalık kaynak: yalnız bu gün okunur; gunluk: her gün tek döngüde (source_intake.haftalik_atla)"
       },
       "openalex_kurum": {
         "type": "string",

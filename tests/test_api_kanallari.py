@@ -157,3 +157,12 @@ def test_resmi_gazete_icindekiler_satirlari():
     assert s[0] == {"link": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-3.htm", "title": s[0]["title"],
                     "stamp": "2026-12-11", "summary": "YÖNETMELİKLER"}
     assert s[1]["summary"] == "TEBLİĞLER"
+
+
+def test_gunluk_kaynak_gunde_tek_dongude_okunur():
+    from app import source_intake as si
+    s = {"name": "x", "okuma_gunu": "gunluk"}
+    assert si.haftalik_atla(s, "2026-12-13", saat=4) is None and si.haftalik_atla(s, "2026-12-14", saat=7) is None
+    for saat in (0, 3, 8, 12, 16, 20):
+        r = si.haftalik_atla(s, "2026-12-13", saat=saat)
+        assert r["status"] == "ok" and r["items"] == [] and r["method"] == "gunluk"
