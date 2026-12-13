@@ -92,12 +92,14 @@ def summarize(output):
     science, queue = load("science-report.json"), load("analysis-queue.json")
     content = load("content-report.json")
     sources = intake.get("sources", [])
-    failed = sorted(s["name"] for s in sources if s.get("status") != "ok")
+    # "sunucuda": dağıtık toplamada kaynak sunucudan okunur (GitHub denemedi); başarısız sayılmaz.
+    failed = sorted(s["name"] for s in sources if s.get("status") not in ("ok", "sunucuda"))
     open_gaps = [g for g in gaps.get("gaps", []) if g.get("status") == "open"]
     items = drafts.get("items", [])
     summary = {
         "sources_registered": intake.get("registered_sources", len(sources)),
         "sources_ok": sum(s.get("status") == "ok" for s in sources),
+        "sources_routed_server": sum(s.get("status") == "sunucuda" for s in sources),
         "sources_failed": len(failed),
         # Kayıtta devre dışı (enabled: false, elle inceleme) kaynaklar da her çalışmada denenir; ayrı sayılır (K-001).
         **_enabled_split(sources, failed),
@@ -124,7 +126,8 @@ def summarize(output):
 
 def sources_for_memory(output):
     p = Path(output) / "source-intake.json"
-    return json.loads(p.read_text()).get("sources", []) if p.exists() else []
+    # "sunucuda": GitHub bu kaynağı denemedi (sunucudan okunuyor); erişim hafızasına başarısızlık olarak girmez.
+    return [s for s in json.loads(p.read_text()).get("sources", []) if s.get("status") != "sunucuda"] if p.exists() else []
 
 
 def degraded(history, current_failed, limit=DEGRADED_AFTER):
@@ -163,6 +166,15 @@ def record(output, db_path, run_id=None):
             erisim_onarim.hafiza_yaz(db, sources_for_memory(output), datetime.now(timezone.utc).replace(tzinfo=None))
         except Exception as e:  # hafıza yazılamazsa özet düşmez; hata özete yazılır
             summary["erisim_hafizasi_hata"] = f"{type(e).__name__}: {str(e)[:200]}"
+        # Dağıtık toplama: GitHub'daki okumanın kaynak sonuçları ortam başarı hafızasına (sunucununki paketle gelir).
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            try:
+                from app import toplama_paketi
+                intake = json.loads((Path(output) / "source-intake.json").read_text())
+                toplama_paketi.ortam_kaydet(db, "github", intake.get("sources", []), intake.get("date"),
+                                            datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+            except Exception as e:  # hafıza yazımı çalışma özetini düşürmez; hata özete yazılır
+                summary["ortam_hafizasi_hata"] = f"{type(e).__name__}: {str(e)[:160]}"
         db.execute("INSERT OR REPLACE INTO run_ledger VALUES (?, ?, ?, ?)",
                    [run_id, datetime.now(timezone.utc).replace(tzinfo=None), json.dumps(summary, ensure_ascii=False), json.dumps(failed)])
     (Path(output) / "run-ledger.json").write_text(json.dumps({"run_id": run_id, **summary}, ensure_ascii=False, indent=2))

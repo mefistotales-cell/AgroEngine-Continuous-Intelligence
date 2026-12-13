@@ -226,11 +226,29 @@ def read_once(source,day):
         raw,_=fetch(feed,hosts);items=parse_feed(raw,source,day)
         return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
+YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"
+def yonlendirme(url=YONLENDIRME_URL,simdi=None,getir=None):
+    """Kaynak → okuyacak ortam (server-sync'in data dalına yazdığı server-status.json). Yalnız GitHub'da; dosya
+    alınamaz, bozuk ya da 24 saatten eskiyse boş döner ve GitHub her kaynağı okur (bilgi akışı kopmaz)."""
+    import os
+    if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("AGROENGINE_YONLENDIRME")=="0":return {}
+    try:
+        raw=(getir or (lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":AGENT}),timeout=15).read(1_000_000)))(url)
+        y=json.loads(raw).get("kaynak_yonlendirme") or {}
+        t=datetime.strptime(y["uretildi"],"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        if ((simdi or datetime.now(timezone.utc))-t).total_seconds()>24*3600:return {}
+        return {k:v for k,v in (y.get("kaynaklar") or {}).items() if v in ("sunucu","github")}
+    except Exception:return {}
 def run(output):
     p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
     inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
     sources=registry()
-    with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(lambda s:read_source(s,day),sources))
+    yon=yonlendirme()
+    def oku(s):
+        # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz (haberleri paketle gelir).
+        if yon.get(s["name"])=="sunucu":return {"name":s["name"],"status":"sunucuda","items":[],"homepage":s["homepage"]}
+        return read_source(s,day)
+    with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(oku,sources))
     seen=set();items=[]
     for r in results:
         for item in r.pop("items"):

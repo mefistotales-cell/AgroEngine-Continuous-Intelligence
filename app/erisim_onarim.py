@@ -222,7 +222,7 @@ def rapor(sonuclar, gun):
                  "oneri": r["onarim"]["oneri"]} for r in sonuclar if r.get("onarim")]
     cozumsuz = [{"ad": r["name"], "durum": r.get("status"), "hata": str(r.get("error") or "")[:160],
                  "cozum": r.get("cozum"), "denenen": [d["yol"] for d in r.get("onarim_denemeleri") or []]}
-                for r in sonuclar if r.get("status") != "ok"]
+                for r in sonuclar if r.get("status") not in ("ok", "sunucuda")]
     return {"tarih": gun, "kaynak": len(sonuclar), "calisan": sum(r.get("status") == "ok" for r in sonuclar),
             "onarilan": onarilan, "cozumsuz": cozumsuz,
             "kayit_onerileri": [o["oneri"] for o in onarilan if o["oneri"]], "kayit_degistirildi": False,
