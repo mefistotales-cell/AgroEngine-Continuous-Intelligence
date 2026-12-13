@@ -1,7 +1,8 @@
 {
   "counts": {
     "science": {
-      "done": 107
+      "done": 107,
+      "pending": 1
     },
     "draft": {
       "pending": 2,
@@ -12,10 +13,10 @@
       "done": 11
     }
   },
-  "pending": 2,
+  "pending": 3,
   "needs_editor": 3,
   "stale_pending": 2,
-  "oldest_pending_hours": 118.1,
+  "oldest_pending_hours": 118.4,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
@@ -23,7 +24,7 @@
       "attempts": 33,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu Anadolu) h",
-      "hours": 137.4
+      "hours": 137.8
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -31,7 +32,7 @@
       "attempts": 31,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (345 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 1 500, 3,5; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kayn",
-      "hours": 136.9
+      "hours": 137.2
     },
     {
       "task": "draft|67b967853778f7f6",
@@ -39,7 +40,7 @@
       "attempts": 32,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Kaynaklar, Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu",
-      "hours": 136.9
+      "hours": 137.2
     },
     {
       "task": "draft|6500564cb7308b64",
@@ -47,7 +48,7 @@
       "attempts": 15,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — openai/gpt-oss-120b: Model çağrısı başarısız: HTTP 413 Request too large for model `openai/gpt-oss-120b` in organization `org_01m96g2hbke76rfzxntz67z76p` service | openai/gpt-oss-20b: Model çağrısı başarısız: HTTP 413 Request to",
-      "hours": 118.1
+      "hours": 118.4
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -55,7 +56,15 @@
       "attempts": 9,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — openai/gpt-oss-120b: Model çağrısı başarısız: HTTP 413 Request too large for model `openai/gpt-oss-120b` in organization `org_01m96g2hbke76rfzxntz67z76p` service | openai/gpt-oss-20b: Model çağrısı başarısız: HTTP 413 Request to",
-      "hours": 117.6
+      "hours": 118.0
+    },
+    {
+      "task": "science|4364806ce3510d02",
+      "status": "pending",
+      "attempts": 1,
+      "error_kind": "network",
+      "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "hours": 0.0
     }
   ],
   "this_run": {
