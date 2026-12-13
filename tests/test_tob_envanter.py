@@ -180,3 +180,40 @@ def test_yerel_bilgi_site_haritasi_ve_81_il_envanteri(tmp_path):
     # ilk partideki kurum da aynı bağlantıları kendi alan adında verdi: her kaynak ayrı sayılır
     assert rap["yerel_bilgi"]["ekim_hasat_takvimi"] == 2 and out["publish_enabled"] is False
     assert len(te.rapor(db, te.envanter(c), c, {}, [], durum)["il_envanteri"]) == 81
+
+
+# ---------- #419 §5: ağ teşhisi, eski alan adı, enstitüler, kabul ve ana site raporu ----------
+
+def test_vekil_403_ve_baglanti_sifirlamasi_ortam_ag_kisitlamasi_kurum_hatasi_sayilmaz():
+    assert te.neden(urllib.error.URLError(OSError("Tunnel connection failed: 403 Forbidden"))) == "ortam_ag_kisitlamasi"
+    assert te.neden(ConnectionResetError(104, "Connection reset by peer")) == "ortam_ag_kisitlamasi"
+    assert te.neden(urllib.error.HTTPError("https://x.gov.tr/", 403, "Forbidden", {}, None)) == "http_403"  # kurumun 403'ü
+
+
+def test_eski_alan_adi_ve_http_80_site_haritasi_httpse_cevrilir():
+    assert te.adres_duzelt("http://arastirma.tarim.gov.tr/tagem/Belgeler/a.pdf") == "https://arastirma.tarimorman.gov.tr/tagem/Belgeler/a.pdf"
+    assert te.adres_duzelt("http://adana.tarimorman.gov.tr:80/sitemap.xml") == "https://adana.tarimorman.gov.tr/sitemap.xml"
+    assert te.adres_duzelt("https://vetkontrol.tarim.gov.tr/pendik") == "https://vetkontrol.tarimorman.gov.tr/pendik"
+    assert te.adres_duzelt("http://baska.example.org/x") == "http://baska.example.org/x"  # resmî olmayan http dokunulmaz
+    b = te.baglantilar('<a href="http://arastirma.tarim.gov.tr/etae/Belgeler/r.pdf">Rapor</a>', "https://adana.tarimorman.gov.tr/")
+    assert b == [("https://arastirma.tarimorman.gov.tr/etae/Belgeler/r.pdf", "Rapor")]
+
+
+def test_enstitu_ve_alt_alan_adlari_olculmedi_olarak_envanterde():
+    env = {k["id"]: k for k in te.envanter()}
+    for kid in ("zmmae", "sumae", "ktae", "yalovabahce", "etae", "alata", "dagtem", "koyunculuk", "bursagida"):
+        k = env[f"tagem-{kid}"]
+        assert k["adresler"] == [f"https://arastirma.tarimorman.gov.tr/{kid}"] and k["bilinen_erisim"] == "olculmedi"
+    for kid in ("kutuphane", "bulten", "akademi"):
+        assert env[f"tob-{kid}"]["adresler"] == [f"https://{kid}.tarimorman.gov.tr/"] and env[f"tob-{kid}"]["tur"] == "alt_alan_adi"
+    assert {"vetkontrol-pendik", "vetkontrol-bornova", "vetkontrol-konya"} <= set(env)
+
+
+def test_kabul_ve_ana_site_raporu_basari_sayilmaz():
+    env = te.envanter()
+    okunan = [k for k in env if k["id"] in ("tagem-zmmae", "il-01", "tob-kutuphane", "tob")]
+    k = te.kabul(env, okunan)
+    assert k["enstitu_okunan"] == ["tagem-zmmae"] and k["alt_alan_adi_okunan"] == 3  # www sayılmaz
+    a = te.ana_site({"tob": ("tob", "bakanlik", None, 1, 0, "robots_yasagi")})
+    n = json.loads(te.OPENALEX.read_text(encoding="utf-8"))["ozet"]["benzersiz_kunye"]
+    assert a["basari_sayilmaz"] and a["ozet"] == f"robots_yasagi; açık kanallardan {n} yayın; izin taslağı hazır"

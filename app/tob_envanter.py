@@ -135,10 +135,33 @@ ETIKET = re.compile(r"<[^>]+>")
 ILCE = re.compile(r"il[çc]e", re.I)
 
 
+def _karsiliklar():
+    try:
+        return yapilandirma().get("alan_adi_karsiliklari", {})
+    except (OSError, ValueError):
+        return {}
+
+
+KARSILIK = _karsiliklar()
+
+
+def adres_duzelt(u, esler=None):
+    """Eski alan adı → yeni (arastirma.tarim.gov.tr → arastirma.tarimorman.gov.tr); resmî .gov.tr adresinde http ve
+    http://…:80 → https (port silinir). Başka adres olduğu gibi döner (http kalır, sonra elenir)."""
+    esler = KARSILIK if esler is None else esler
+    p = urllib.parse.urlsplit(u)
+    host = (p.hostname or "").lower()
+    yeni = esler.get(host, host)
+    if p.scheme in ("http", "https") and (yeni != host or (p.scheme == "http" and yeni.endswith(".gov.tr"))
+                                         or p.port in (80, 443)):
+        return urllib.parse.urlunsplit(("https", yeni, p.path, p.query, ""))
+    return u
+
+
 def baglantilar(govde, taban):
     out = []
     for h, metin in HREF.findall(govde):
-        u = urllib.parse.urljoin(taban, h.strip())
+        u = adres_duzelt(urllib.parse.urljoin(taban, h.strip()))
         if urllib.parse.urlsplit(u).scheme == "https":
             out.append((u, re.sub(r"\s+", " ", ETIKET.sub(" ", metin)).strip()[:200]))
     return out
@@ -158,13 +181,18 @@ def neden(e):
     """Hata kök nedeni (§3). İstisna metninden; tahmin yok, eşleşmezse 'diger'."""
     m = f"{type(e).__name__}: {e}"
     kod = getattr(e, "code", None)
+    k0 = m.lower()
+    # Ajan vekil sunucusunun reddi (CONNECT 403, "Tunnel connection failed") ve bağlantı sıfırlaması ortamın ağ
+    # kısıtlamasıdır, kurum hatası sayılmaz (#419 §5). Gerçek ölçüm sunucuda yapılır.
+    if "tunnel connection failed" in k0 or "proxyerror" in k0 or ("proxy" in k0 and "403" in k0) or "reset" in k0:
+        return "ortam_ag_kisitlamasi"
     if isinstance(kod, int):
         return f"http_{kod}" if kod in (403, 404, 429) else ("http_5xx" if kod >= 500 else f"http_{kod}")
     k = m.lower()
     for anahtar, sinif in (("certificate", "ssl"), ("ssl", "ssl"), ("name or service", "dns"), ("getaddrinfo", "dns"),
                            ("nodename", "dns"), ("timed out", "zaman_asimi"), ("timeout", "zaman_asimi"),
                            ("outside approved", "adres_degisti"), ("unapproved", "adres_degisti"),
-                           ("codec", "kodlama"), ("refused", "baglanti_reddi"), ("reset", "baglanti_kesildi")):
+                           ("codec", "kodlama"), ("refused", "baglanti_reddi")):
         if anahtar in k:
             return sinif
     return "diger"
@@ -193,7 +221,7 @@ def yerel_kategori(metin, sozluk):
 def site_haritasi(haritalar, fetch, rp, agent, hosts, uzantilar):
     """robots.txt'de ilan edilen site haritalarından belge adresleri (§3). Yalnız aynı kurumun alan adı ve robots izni;
     en çok HARITA_SINIRI dosya. Döner: (belgeler, özet)."""
-    kuyruk, okunan, belgeler, adres = list(haritalar), 0, [], 0
+    kuyruk, okunan, belgeler, adres = [adres_duzelt(h) for h in haritalar], 0, [], 0
     ozet = {"ilan": len(haritalar), "okunan": 0, "adres": 0, "hata": None}
     while kuyruk and okunan < HARITA_SINIRI:
         h = kuyruk.pop(0)
@@ -206,7 +234,7 @@ def site_haritasi(haritalar, fetch, rp, agent, hosts, uzantilar):
             continue
         okunan += 1
         govde = raw.decode("utf-8", "replace")
-        locs = LOC.findall(govde)
+        locs = [adres_duzelt(u) for u in LOC.findall(govde)]
         if "<sitemapindex" in govde[:2000].lower():
             kuyruk += [u for u in locs if u not in kuyruk]
             continue
@@ -348,6 +376,34 @@ def pilot_eslesme(db, pilotlar, sinir=10):
     return out
 
 
+OPENALEX = ROOT / "config" / "tob_openalex.json"
+IZIN_TASLAGI = ROOT / "docs" / "izin-basvurusu" / "tarim-orman-bakanligi.md"
+
+
+def kabul(env, okunabilir):
+    """#419 kabul ölçütleri için sunucu ölçümü: en az bir kez gerçek içerik okunan enstitü ve Bakanlık alt alan adı
+    (www dışındaki *.tarimorman.gov.tr; il müdürlükleri dahil). HTTP 200 tek başına sayılmaz: `basarili` sayfa
+    gövdesinin okunduğu ve içerik sınıfının (SharePoint/JavaScript boş sayfa) engel olmadığı durumdur."""
+    hosts = {urllib.parse.urlsplit(k["adresler"][0]).hostname for k in okunabilir}
+    alt = sorted(h for h in hosts if h and h.endswith(".tarimorman.gov.tr") and h != "www.tarimorman.gov.tr")
+    return {"enstitu_okunan": sorted(k["id"] for k in okunabilir if k["tur"] == "enstitu"),
+            "alt_alan_adi_okunan": len(alt), "alt_alan_adlari": alt[:30],
+            "olcut": "en az 10 enstitü ve en az 3 alt alan adı; PDF ve sayısal veri ölçütleri tob-belge.json → kunye"}
+
+
+def ana_site(pro):
+    """Bakanlık ana sitesi (www.tarimorman.gov.tr): robots yasağı başarı sayılmaz; açık kanallardan gelen yayın sayısı ve
+    izin taslağının durumu yazılır."""
+    try:
+        n = json.loads(OPENALEX.read_text(encoding="utf-8"))["ozet"]["benzersiz_kunye"]
+    except (OSError, ValueError, KeyError):
+        n = "olculmedi"
+    durum = (pro.get("tob") or [None] * 6)[5] or "olculmedi"
+    taslak = "izin taslağı hazır" if IZIN_TASLAGI.exists() else "izin taslağı yok"
+    return {"durum": durum, "acik_kanal_yayin": n, "izin_taslagi": taslak, "basari_sayilmaz": True,
+            "ozet": f"{durum}; açık kanallardan {n} yayın; {taslak}"}
+
+
 def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
     import resource
     pro = {r[0]: r for r in db.execute(
@@ -356,7 +412,8 @@ def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
     denenen = [k for k in env if k["id"] in pro]
     okunabilir = [k for k in denenen if pro[k["id"]][6]]
     son_okuma_basarili = [k for k in denenen if pro[k["id"]][5] is None and pro[k["id"]][6]]
-    izinli = [k for k in denenen if pro[k["id"]][5] != "robots_yasagi"]
+    # Ortamın ağ kısıtlaması (vekil sunucu reddi, bağlantı sıfırlaması) kurum hatası sayılmaz: payda dışında.
+    izinli = [k for k in denenen if pro[k["id"]][5] not in ("robots_yasagi", "ortam_ag_kisitlamasi")]
     belge_say = db.execute("SELECT count(*) FROM belge").fetchone()[0]
     # benzersiz kayıt: aşama 2 (app.tob_belge) tablosu varsa kaynak başına sayısal kayıt
     tekil = {}
@@ -382,7 +439,10 @@ def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
     return {
         "calisma": calisma,
         "kurum": {"envanter": len(env), "denenen": len(denenen), "en_az_bir_kez_okunan": len(okunabilir),
-                  "son_denemede_okunan": len(son_okuma_basarili), "robots_yasagi": hatalar.get("robots_yasagi", 0)},
+                  "son_denemede_okunan": len(son_okuma_basarili), "robots_yasagi": hatalar.get("robots_yasagi", 0),
+                  "ortam_ag_kisitlamasi": hatalar.get("ortam_ag_kisitlamasi", 0)},
+        "kabul": kabul(env, okunabilir),
+        "ana_site": ana_site(pro),
         "il_kapsami": {"envanter": len(il_env), "denenen": sum(1 for k in il_env if k["id"] in pro),
                        "okunan": sum(1 for k in il_env if k in son_okuma_basarili), "belgesi_bulunan_il": il_belge},
         "belge": {"kesfedilen_benzersiz": belge_say, "uzanti": uz, "indirilen": 0, "islenen": 0,

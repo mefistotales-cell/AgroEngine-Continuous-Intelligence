@@ -12,7 +12,8 @@
   "urun_sozlugu",
   "belge_isleme",
   "konu_sozlugu",
-  "yerel_bilgi_sozlugu"
+  "yerel_bilgi_sozlugu",
+  "alan_adi_karsiliklari"
  ],
  "properties": {
   "aciklama": {
@@ -55,7 +56,8 @@
        "belge_sunucusu",
        "bagli_kurulus",
        "ilgili_kurulus",
-       "ilce_mudurlugu"
+       "ilce_mudurlugu",
+       "alt_alan_adi"
       ]
      },
      "ust": {
@@ -323,6 +325,16 @@
      "type": "string",
      "minLength": 3
     }
+   }
+  },
+  "alan_adi_karsiliklari": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z0-9.-]+\\.gov\\.tr$"
+   },
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[a-z0-9.-]+\\.gov\\.tr$"
    }
   }
  }

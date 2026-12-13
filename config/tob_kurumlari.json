@@ -84,6 +84,201 @@
    "not": ""
   },
   {
+   "id": "tagem-zmmae",
+   "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/zmmae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-sumae",
+   "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/sumae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-ktae",
+   "ad": "Karadeniz Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/ktae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-yalovabahce",
+   "ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/yalovabahce"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-etae",
+   "ad": "Ege Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/etae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-alata",
+   "ad": "Alata Bahçe Kültürleri Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/alata"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-dagtem",
+   "ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/dagtem"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-koyunculuk",
+   "ad": "Koyunculuk Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/koyunculuk"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-bursagida",
+   "ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/bursagida"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "vetkontrol-pendik",
+   "ad": "Pendik Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/pendik"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "vetkontrol-bornova",
+   "ad": "Bornova Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/bornova"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "vetkontrol-konya",
+   "ad": "Konya Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/konya"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "tob-kutuphane",
+   "ad": "Bakanlık Kütüphanesi (kutuphane.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://kutuphane.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
+   "id": "tob-bulten",
+   "ad": "Tarım ve Orman Bülteni (bulten.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://bulten.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
+   "id": "tob-akademi",
+   "ad": "Tarım ve Orman Akademisi (akademi.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://akademi.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
    "id": "bugem",
    "ad": "Bitkisel Üretim Genel Müdürlüğü",
    "tur": "genel_mudurluk",
@@ -251,6 +446,11 @@
    "not": ""
   }
  ],
+ "alan_adi_karsiliklari": {
+  "arastirma.tarim.gov.tr": "arastirma.tarimorman.gov.tr",
+  "vetkontrol.tarim.gov.tr": "vetkontrol.tarimorman.gov.tr",
+  "www.tarim.gov.tr": "www.tarimorman.gov.tr"
+ },
  "il_mudurlugu": {
   "adres_kurali": "https://{slug}.tarimorman.gov.tr/",
   "kesif_yollari": [

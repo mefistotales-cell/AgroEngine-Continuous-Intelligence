@@ -50,7 +50,8 @@ Bu bulut oturumundan yapılan ölçümde (13 Ara 2026) bütün `gov.tr` adresler
 | `sharepoint` | SharePoint sayfası |
 | `javascript_icerik` | İçerik JavaScript ile yükleniyor. Playwright değerlendirmesi aşağıda |
 | `kodlama` | Karakter kodlaması sorunu. windows-1254 yedeği uygulanır ve kaydedilir |
-| `baglanti_reddi`, `baglanti_kesildi`, `diger` | Diğer bağlantı hataları |
+| `ortam_ag_kisitlamasi` | Ajan vekil sunucusunun reddi (CONNECT 403) ya da bağlantı sıfırlaması. Ortamın ağ kısıtlamasıdır, kurum hatası sayılmaz ve okuma başarısı paydasına girmez |
+| `baglanti_reddi`, `diger` | Diğer bağlantı hataları |
 
 Site haritaları robots.txt dosyasından okunur ve rapora yazılır.
 
@@ -181,3 +182,116 @@ Her öğe özgün metinden kısa alıntı ve sayfa numarasıdır; sayısal sonu�
 | §13 rapor | Bilimsel araştırma kaydı (yöntem bölümü ya da deneme deseni bulunan belge), il ve ilçe kapsamı, durum dosyası boyutu. "etiket_ve_birimli" kayıt yapısal denetimdir, editör doğrulaması değildir |
 
 Sözcük eşleşmesi yaklaşıktır: bir konu ya da kategori etiketi belgenin o konuda bulgu içerdiğini kanıtlamaz, yalnız aramayı daraltır.
+
+## Bilimsel yayınlar ve Bakanlığın açık kanalları (#419 devam, 13 Aralık 2026)
+
+### Kullanım amacı
+
+Editör kararı, 13 Aralık 2026:
+
+- Yayınlar yalnız bilgi çıkarımı için kullanılır: bulgu, sayı, yöntem ve künye.
+- Yayın, yeniden dağıtım ve ticari kullanım yoktur. Yayında kaynak bağlantısı verilir.
+- Ham PDF ve özet metni depoya, data dalına ve siteye girmez.
+- Hazineye yalnız şunlar yazılır: kısa alıntı (en çok 300 karakter), sayfa numarası, tablo yeri (no, sayfa, boyut) ve künye. Tablo ve şekil kopyalanmaz.
+- Siteye giden taslakta yalnız bulgu, sayı ve kaynak bağlantısı yer alır; editör onayı şarttır.
+
+### Künye listesi (kodla üretilir)
+
+`scripts/tob_openalex.py`, kurumları OpenAlex'in Türkiye kurumlarından seçer. Kurum listesi elle yazılmadı. Bir kurum şu durumlardan birinde seçilir:
+
+- Ana sayfasının alan adı Bakanlık ya da bağlı kuruluş alan adıdır.
+- Soy ağacında Bakanlık vardır.
+- Bakanlık kaydında öncül ya da ardıl olarak geçer.
+
+Yayınlar `authorships.institutions.id` filtresiyle alınır; yazarlardan birinin kurumu listede olmalıdır. OpenAlex'te kurum kaydı olmayan TMO, TİGEM ve ESK için yazar adres metni aranır; yalnız Türkiye yazarlı yayınlar alınır. Adres eşleşmesi kurum kimliği kadar kesin değildir.
+
+Tekillik OpenAlex kimliği ve DOI ile sağlanır. Bir yayın birden çok kurumdan gelirse tek kayıt olur ve kurumları listelenir.
+
+Eski adlar:
+
+| Ad | Sonuç |
+|---|---|
+| Gıda, Tarım ve Hayvancılık Bakanlığı | OpenAlex'te var |
+| Orman ve Su İşleri Bakanlığı | Bakanlığın öncülü olarak var |
+| Tarım ve Köyişleri Bakanlığı | "kayıt yok" (tahminle eşleştirilmedi) |
+
+İlk üretimin sayıları (`config/tob_openalex.json` → `ozet`, 2026-12-13):
+
+| Ölçü | Değer |
+|---|---|
+| Kurum | 19 |
+| Kurum başına yayın toplamı | 8462 |
+| Benzersiz künye | 7585 (tekilleştirme oranı %10.36) |
+| 2010–2026 | 7123 |
+| Açık erişim | 5782 |
+| Açık PDF adresi | 4649 (CC lisanslı 2511, lisansı belirtilmemiş 2090) |
+| Kapalı erişim | 1803 |
+| Yalnız adres eşleşmesiyle gelen | 213 |
+
+OpenAlex, imleçle sayfalama için API anahtarı istiyor ve anahtar kullanıcının e-postasıyla alınıyor. Anahtar alınmadı. Bunun yerine sorgu yıl aralıklarına bölünür ve sayfa numarasıyla okunur. Erişim kuralları:
+
+- saniyede en çok 1 istek
+- 429 ve 5xx yanıtında Retry-After ya da artan bekleme
+- User-Agent `AgroEngineResearch`; e-posta ya da kişisel bilgi gönderilmez
+
+### Lisans kuralı
+
+Kural `config/bilim_tam_metin.json` → `lisans_kurali` içindedir.
+
+| Erişim | İşlem |
+|---|---|
+| CC lisanslı açık erişim | Önce işlenir |
+| Lisansı belirtilmemiş ya da CC dışı lisanslı açık erişim | Yalnız bilgi çıkarımı için işlenir. Kayıtta "lisans: belirtilmemiş; kullanım: yalnız bilgi" ya da "lisans: <ad>; kullanım: yalnız bilgi" yazar |
+| Kapalı erişim (ücretli ya da giriş gerektiren) | Tam metni işlenmez; yalnız künye ve OpenAlex özetinden bilgi çıkarılır |
+
+Şunlar hiçbir durumda işlenmez:
+
+- robots yasağı olan adres
+- PDF yerine giriş ya da engel sayfası dönen adres (`pdf_degil`)
+
+### Belge hattı (yalnız sunucuda)
+
+`tob_belge` adımı her çalışmada şunları yapar:
+
+1. Künye listesindeki açık PDF'leri kuyruğa ekler (`kunye_yukle`). Sıra: CC lisanslılar, kurum sitelerinin belgeleri, sonra "yalnız bilgi" belgeleri. Her grupta 2010–2026 önce gelir.
+2. PDF'leri işler:
+   - Her adreste robots.txt denetlenir.
+   - İndirme `source_files.fetch` ile yapılır (ETag ve SHA-256).
+   - Yayıncı başına en az 10 sn beklenir. 429 ya da 503 alan alan adı o çalışmada bir daha denenmez; Retry-After süresi kadar ertelenir.
+   - Çözümleyici Docling'dir. Docling kurulu değilse metin tabanlı PDF için pdfplumber kullanılır; mimari aynı kalır. İngilizce bölüm adları da tanınır.
+   - Model dosyası indirilemezse kayıt `ortam_hatasi` olur, belge hatası sayılmaz ve kalan belgeler o çalışmada denenmez.
+3. Kapalı erişim dahil künyelerden OpenAlex özetiyle bilgi çıkarır (`ozet_bilgi`, çalışma başına 200 yayın, 50'lik toplu istek). Kapalı erişimli yayınlar önce gelir. Özet metni saklanmaz.
+
+Rapor `tob-belge.json` → `kunye` bölümüdür: kuyruktaki belgeler, kullanım türü, işlenen PDF, sayısal veri çıkan belge ve özet bilgisi.
+
+### Bakanlık alt alan adları ve ağ teşhisi
+
+Envantere `olculmedi` durumuyla eklenenler (adresler OpenAlex/ROR kaydından ve sunucu keşfinin dış bağlantılarından):
+
+- 9 TAGEM enstitüsü: `arastirma.tarimorman.gov.tr/<yol>`
+- 3 veteriner kontrol enstitüsü
+- kutuphane., bulten. ve akademi. alt alan adları
+
+Adres düzeltmeleri:
+
+- Eski alan adları yenileriyle eşlenir: `arastirma.tarim.gov.tr`, `vetkontrol.tarim.gov.tr`, `www.tarim.gov.tr` (`alan_adi_karsiliklari`).
+- Resmî adreslerde http ve `http://…:80` site haritası adresleri https'e çevrilir.
+
+Ajan vekil sunucusunun reddi ve bağlantı sıfırlaması `ortam_ag_kisitlamasi` olarak sınıflanır. Geliştirme ortamı kurum erişiminin ölçütü değildir.
+
+### Ana site ve izin
+
+`tob-erisim.json` → `ana_site` şunu yazar: "robots_yasagi; açık kanallardan N yayın; izin taslağı hazır". Bu durum başarı sayılmaz. İzin başvurusu taslağı `docs/izin-basvurusu/tarim-orman-bakanligi.md` dosyasındadır: kişisel bilgiler yer tutucudur ve başvuruyu yalnız editör gönderir.
+
+### Kabul ölçütleri (sunucu raporuyla gösterilir)
+
+Aşağıdaki ölçütler `tob-erisim.json` → `kabul` ve `tob-belge.json` → `kunye` bölümlerinden okunur. HTTP 200 tek başına başarı sayılmaz.
+
+| Ölçüt | Hedef |
+|---|---|
+| Sunucudan okunan enstitü | En az 10 |
+| Okunan Bakanlık alt alan adı | En az 3 |
+| İşlenen PDF | En az 5 |
+| Kaynaklı sayısal veri çıkarılan belge | En az 3 |
+
+Bu belge yazılırken sunucu ölçümü yoktu. Ölçütler sunucuya kurulumdan sonraki döngülerde ölçülecek.
