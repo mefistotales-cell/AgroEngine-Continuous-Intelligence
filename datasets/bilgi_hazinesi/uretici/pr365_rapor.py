@@ -18,6 +18,7 @@ import os
 import sys
 
 U, OUT = sys.argv[1:3]
+os.makedirs(OUT, exist_ok=True)
 KABUL = {"satır_doğrulandı", "küme_doğrulandı", "pdftotext_yapı_doğrulandı", "görsel_doğrulandı", "iki_okuma_uyumlu", "pdftotext_belirteci_uyumlu"}
 BELGE_ADI = {"sut": "Süt ve Süt Ürünleri SPB", "kanatli": "Kanatlı SPB", "makine": "Tarım Makineleri (Mekanizasyon) SPB",
              "antep": "Antep Fıstığı SPB", "turuncgil": "Turunçgil SPB 2025-2029", "incir": "İncir SPB", "suurun2": "Su Ürünleri SPB"}
