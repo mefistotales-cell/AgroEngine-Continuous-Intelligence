@@ -117,3 +117,8 @@ def test_site_adi_baslik_sayilmaz():
     r = lo.oku(SRC, "2026-12-13", Robots(), HOSTS, fetch, "text/html", "Ajan", build_item)
     assert [x["title"] for x in r["items"]] == ["Buğday hasadı başladı", "Pamuk fiyatları açıklandı"]
     assert lo.baslik("<h1></h1><h1>Çukurova işletmesinde güzlük ekiliş</h1>") == "Çukurova işletmesinde güzlük ekiliş"
+
+
+def test_suzgecte_elenen_tarihli_haber_kaynagi_bozuk_saymaz():
+    r = lo.oku(SRC, "2026-12-13", Robots(), HOSTS, kur([]), "text/html", "Ajan", lambda *a: None)
+    assert r["status"] == "ok" and r["items"] == [] and r["tarihli"] == 2

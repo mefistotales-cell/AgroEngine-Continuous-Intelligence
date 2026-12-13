@@ -2748,5 +2748,137 @@
     "enabled": true,
     "discovery_method": "rss",
     "filter": "agri_only"
+  },
+  {
+    "name": "TİGEM",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.tigem.gov.tr/",
+    "topics": [
+      "crops",
+      "livestock",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.tigem.gov.tr/",
+    "liste_deseni": "^/Haber/Detay/[0-9a-fA-F-]+$",
+    "discovery_method": "liste",
+    "access_note": "Tarım İşletmeleri Genel Müdürlüğü. Akış yok; ana sayfa haber bağlantıları, tarih sayfada düz metin (gorunur_tarih). 13 Ara 2026: 2 tarihli haber."
+  },
+  {
+    "name": "Ticaret Bakanlığı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://ticaret.gov.tr/",
+    "topics": [
+      "trade",
+      "market",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://ticaret.gov.tr/blog/sektor-haberleri",
+    "liste_deseni": "^/blog/sektor-haberleri/[a-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Sektör haberleri listesi; tarih sayfada düz metin. Genel ticaret haberi: yalnız tarım başlıkları (agri_only). /haberler buluttan zaman zaman bağlantıyı kesiyor."
+  },
+  {
+    "name": "SBB",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.sbb.gov.tr/",
+    "topics": [
+      "economics",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.sbb.gov.tr/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "access_note": "Strateji ve Bütçe Başkanlığı RSS. Genel ekonomi: yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "TÜRKPATENT",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.turkpatent.gov.tr/",
+    "topics": [
+      "policy",
+      "technology",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.turkpatent.gov.tr/haberler",
+    "liste_deseni": "^/haberler/[a-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Haber listesi; tarih sayfada düz metin. Coğrafi işaret haberleri için; yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "YÖK",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.yok.gov.tr/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.yok.gov.tr/tr/news",
+    "liste_deseni": "^/tr/news/[A-Za-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Yükseköğretim Kurulu haberleri; tarih sayfada düz metin. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "MTA",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.mta.gov.tr/",
+    "topics": [
+      "science",
+      "inputs"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.mta.gov.tr/news",
+    "liste_deseni": "^/news/[a-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Maden Tetkik ve Arama haberleri (toprak, jeotermal, gübre hammaddesi). Yalnız tarım başlıkları (agri_only)."
+  },
+  {
+    "name": "SGK",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.sgk.gov.tr/",
+    "topics": [
+      "policy",
+      "finance"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.sgk.gov.tr/",
+    "liste_deseni": "^/(haber|duyuru)/detay/[A-Za-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Sosyal Güvenlik Kurumu (çiftçi sigortası, tarım işçisi). Yalnız tarım başlıkları (agri_only). Duyuru sayfalarında çok tarih var: belirsizse alınmaz."
   }
 ]
