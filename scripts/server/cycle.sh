@@ -99,6 +99,9 @@ step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "
 # ayrıştırılmaz): uyarı metinleri ve aylık yağış/sıcaklık
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.
 step uyari "$PY" -m app.open_data uyari --archive "$OUT/research.duckdb" --out "$OUT/open-data"
+# AB Tarım-Gıda Veri Portalı fiziksel piyasa fiyatları (salt okur; Küresel 1000 haftalık programı: yalnız cuma, haftada
+# bir): fiyat, birim, ürün, pazar ve teslim aşaması yazıldığı gibi open_data_records'a; sunucu paketiyle GitHub'a gelir.
+step piyasa "$PY" -m app.open_data piyasa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/piyasa-son.json"
 # Haftalık hedef tazeleme (salt okur, en çok 7 günde bir): TZOB ziraat odaları listesi ve TOBB borsa web adresleri
 # depodaki hedef listeleriyle karşılaştırılır; liste dosyalarına yazılmaz, rapor sunucu paketiyle gelir.
 step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazeleme-son.json"

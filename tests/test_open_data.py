@@ -374,3 +374,60 @@ def test_mersin_post_robots_ve_alan_denetimi():
         return (200, {}, b"User-agent: *\nDisallow: /") if url.endswith("robots.txt") else (200, {}, b"x")
     with pytest.raises(PermissionError):
         od._post("https://mersintb.org.tr/SecilenTarih/11-12-2026", od.HOSTS["mtb"], yasak)
+
+
+AB_TAHIL = [{"memberStateCode": "IT", "memberStateName": "Italy", "beginDate": "30/11/2026", "endDate": "06/12/2026",
+             "price": "€235,00", "unit": "TONNES", "weekNumber": 23, "productName": "Milling wheat", "marketName": "Firenze",
+             "stageName": "Price at farm gate", "referencePeriod": "10/12/2026"},
+            {"memberStateCode": "IT", "memberStateName": "Italy", "beginDate": "30/11/2026", "endDate": "06/12/2026",
+             "price": "", "unit": "TONNES", "productName": "Durum wheat"}]                       # fiyatsız satır kayıt değil
+AB_GUBRE = [{"year": 2026, "quarter": "Q4", "month": "Nov", "memberStateName": "European Commission",
+             "product": "K (Potash)", "price": 365.0, "unit": "€/tonne"},
+            {"year": 2026, "product": "Urea", "price": 400.0, "unit": "€/tonne"}]               # dönemi okunamaz
+
+
+def test_ab_piyasa_yazildigi_gibi_kaydedilir():
+    r = od.parse_ab_piyasa("cereal", AB_TAHIL, "u", "2026-12-13")
+    assert len(r) == 1
+    k = r[0]
+    assert k["value"] == "€235,00" and k["period"] == "2026-11-30/2026-12-06" and k["region"] == "Italy (Firenze)"
+    assert k["subject"] == "Milling wheat" and "Price at farm gate" in k["measure"] and "fiziksel" in k["measure"]
+    assert k["unit"].startswith("TONNES") and k["series"] == "cereal|IT|Milling wheat|Price at farm gate|Firenze"
+    g = od.parse_ab_piyasa("fertiliser", AB_GUBRE, "u", "2026-12-13")
+    assert [(x["period"], x["value"], x["subject"]) for x in g] == [("2026-11", "365.0", "K (Potash)")]
+    assert od.parse_ab_piyasa("sugar", {"hata": 1}, "u", "d") == []
+
+
+def test_piyasa_yalniz_cuma_haftada_bir(tmp_path):
+    pytest.importorskip("duckdb")
+    robots_gate.clear()
+    istek = []
+
+    def opener(url, headers):
+        istek.append(url)
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        if "/cereal/" in url:
+            return 200, {}, json.dumps(AB_TAHIL).encode()
+        raise OSError("uç nokta kapalı")                                            # bir ürün düşerse diğerleri okunur
+    a, son = tmp_path / "a.duckdb", tmp_path / "piyasa-son.json"
+    cumartesi = datetime(2026, 12, 12, 8, tzinfo=timezone.utc)
+    assert od.piyasa(a, tmp_path / "o", son, now=cumartesi, opener=opener) is None and not istek
+    cuma = datetime(2026, 12, 11, 8, tzinfo=timezone.utc)
+    r = od.piyasa(a, tmp_path / "o", son, now=cuma, opener=opener)
+    assert r["ab_piyasa"]["durum"] == "ok" and r["ab_piyasa"]["new"] == 1 and "okunamayan" in r["ab_piyasa"]["not"]
+    assert son.exists() and "beginDate=" in next(u for u in istek if "/cereal/" in u)
+    n = len(istek)
+    assert od.piyasa(a, tmp_path / "o", son, now=cuma + timedelta(hours=4), opener=opener) is None and len(istek) == n
+
+
+def test_piyasa_hic_okunamazsa_damga_yazilmaz(tmp_path):
+    robots_gate.clear()
+
+    def opener(url, headers):
+        if url.endswith("robots.txt"):
+            return 404, {}, b""
+        raise OSError("kapalı")
+    son = tmp_path / "piyasa-son.json"
+    r = od.piyasa(None, tmp_path / "o", son, now=datetime(2026, 12, 11, 8, tzinfo=timezone.utc), opener=opener)
+    assert r["ab_piyasa"]["durum"] == "erişilemedi" and not son.exists()
