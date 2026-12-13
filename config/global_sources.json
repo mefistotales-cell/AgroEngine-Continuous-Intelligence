@@ -3177,6 +3177,25 @@
     "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Afyon, Kütahya, Manisa, Uşak. Yalnız tarım başlıkları (agri_only)."
   },
   {
+    "name": "Güney Marmara Kalkınma Ajansı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.gmka.gov.tr/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "liste_url": "https://www.gmka.gov.tr/",
+    "liste_deseni": "^/(?:duyuru|haber)/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Türkiye 250 (13 Aralık 2026): sunucu keşfinde robots izinli, liste denemesi /duyuru/ 3, /haber/ 2 tarihli öğe verdi. Bulut ağından TLS hatası alınıyor; okuma sunucuda yapılır. Balıkesir, Çanakkale. Yalnız tarım başlıkları (agri_only)."
+  },
+  {
     "name": "İzmir Ticaret Borsası",
     "region": "Türkiye",
     "language": "tr",
