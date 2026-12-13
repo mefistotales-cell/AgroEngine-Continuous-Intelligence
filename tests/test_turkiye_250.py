@@ -40,6 +40,16 @@ def test_bilinmeyen_kayit_adi_reddedilir():
         sayim.say(hedef, kayitlar)
 
 
+def test_il_mudurlukleri_sunucu_kesfi_adaylarinda():
+    import json
+    hedef, _ = sayim.yukle()
+    adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
+    il = {a["name"]: a for a in adaylar if a["kategori"] == "il_mudurlugu"}
+    beklenen = [s["ad"] for s in hedef["kaynaklar"] if s["kategori"] == "il_mudurlugu" and not s["kayit"] and not s["kanal"]]
+    assert beklenen and all(ad in il for ad in beklenen)
+    assert all(a["homepage"].endswith(".tarimorman.gov.tr/") and a["homepage"].isascii() for a in il.values())
+
+
 def test_ziraat_odalari_ek_hedef_tekil_ve_iletisim_bilgisi_yok():
     import json
     odalar = sayim.odalari_yukle()

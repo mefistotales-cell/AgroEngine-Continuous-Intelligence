@@ -136,7 +136,8 @@
           "openalex",
           "openalex_tr",
           "openalex_turkce",
-          "openalex_dergi"
+          "openalex_dergi",
+          "openalex_kurum"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
       },
@@ -174,6 +175,11 @@
           "pazar"
         ],
         "description": "Haftalık kaynak: yalnız bu gün okunur (source_intake.haftalik_atla)"
+      },
+      "openalex_kurum": {
+        "type": "string",
+        "pattern": "^I\\d{1,12}$",
+        "description": "OpenAlex kurum kimliği (openalex_kurum kanalı için zorunlu)"
       }
     },
     "allOf": [
@@ -241,6 +247,23 @@
         "then": {
           "required": [
             "issn"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "api": {
+              "const": "openalex_kurum"
+            }
+          },
+          "required": [
+            "api"
+          ]
+        },
+        "then": {
+          "required": [
+            "openalex_kurum"
           ]
         }
       }
