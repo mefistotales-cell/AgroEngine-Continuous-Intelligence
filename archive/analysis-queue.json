@@ -1,52 +1,52 @@
 {
   "counts": {
     "science": {
-      "done": 100
+      "done": 101
     },
     "draft": {
       "pending": 5,
       "done": 4
     },
     "event_pair": {
-      "done": 6
+      "done": 7
     }
   },
   "pending": 5,
   "needs_editor": 0,
   "stale_pending": 5,
-  "oldest_pending_hours": 125.3,
+  "oldest_pending_hours": 130.7,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
       "status": "pending",
-      "attempts": 26,
-      "error_kind": "time",
-      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
-      "hours": 125.3
+      "attempts": 27,
+      "error_kind": "quality",
+      "last_error": "Kaynaksız sayı: 5.000, 5411, 5682; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): İklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu Anadolu) bazında uygunluk, üretici yapısı, işletme bü | Bu durum bölge bazında farklılık g",
+      "hours": 130.7
     },
     {
       "task": "draft|1903d7a87452e7e6",
       "status": "pending",
-      "attempts": 25,
-      "error_kind": "quality",
-      "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Kaynaklarda Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğ",
-      "hours": 124.8
+      "attempts": 26,
+      "error_kind": "time",
+      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
+      "hours": 130.2
     },
     {
       "task": "draft|67b967853778f7f6",
       "status": "pending",
-      "attempts": 25,
-      "error_kind": "time",
-      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
-      "hours": 124.8
+      "attempts": 26,
+      "error_kind": "quality",
+      "last_error": "Taslak yeterince ayrıntılı değil (5911 karakter; en az 6000); Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (215 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Türkiye uyarlaması: bölg",
+      "hours": 130.2
     },
     {
       "task": "draft|6500564cb7308b64",
       "status": "pending",
-      "attempts": 11,
-      "error_kind": "quality",
-      "last_error": "Sonuç bölümü yetersiz (462 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 2620, 2780, 2960, 298, 30.000, 322, 3220, 6133; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Türkiye'nin iklim bölgeleri (Akdeniz,",
-      "hours": 106.0
+      "attempts": 12,
+      "error_kind": "time",
+      "last_error": "Süre bütçesi doldu (300 sn); taslak sonraki çalışmada denenecek",
+      "hours": 111.4
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -54,7 +54,7 @@
       "attempts": 9,
       "error_kind": "ai",
       "last_error": "Tüm sağlayıcılar başarısız — groq: groq: kullanılabilir model kalmadı — openai/gpt-oss-120b: Model çağrısı başarısız: HTTP 413 Request too large for model `openai/gpt-oss-120b` in organization `org_01m96g2hbke76rfzxntz67z76p` service | openai/gpt-oss-20b: Model çağrısı başarısız: HTTP 413 Request to",
-      "hours": 105.5
+      "hours": 111.0
     }
   ],
   "this_run": {
