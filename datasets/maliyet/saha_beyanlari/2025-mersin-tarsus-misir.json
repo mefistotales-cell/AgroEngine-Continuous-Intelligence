@@ -1,0 +1,32 @@
+{
+ "id": "saha-2025-mersin-tarsus-misir",
+ "kanit_sinifi": "uretici_beyani",
+ "kaynak": "Üretici beyanı (AgroEngine editörüyle görüşme, 13 Aralık 2026); kişisel bilgi saklanmaz",
+ "dogrulama": "beyan; bağımsız kaynakla doğrulanmadı",
+ "il": "Mersin",
+ "ilce": "Tarsus",
+ "urun": "mısır (dane)",
+ "sezon": 2025,
+ "ekim": "ana ürün",
+ "birim": "TL/dönüm",
+ "parsel_donum": 5,
+ "sulama_yontemleri": ["damla", "salma"],
+ "giderler": [
+  {"kalem": "Tohum", "bilesen": "tohum", "damla": [2100, 2100], "salma": [2100, 2100]},
+  {"kalem": "Arazi kirası", "bilesen": "kira", "damla": [5000, 5000], "salma": [5000, 5000]},
+  {"kalem": "Gübre (taban 50 kg 20-20-0 + üst 50 kg üre)", "bilesen": "gübre", "damla": [3500, 3500], "salma": [3500, 3500],
+   "miktar": {"20-20-0 kg": 50, "üre kg": 50}},
+  {"kalem": "Ot ilacı", "bilesen": "ilaç", "damla": [100, 150], "salma": [100, 150]},
+  {"kalem": "Diğer zirai ilaç", "bilesen": "ilaç", "damla": [250, 300], "salma": [250, 300]},
+  {"kalem": "Sulama işçiliği (6 sulama)", "bilesen": "işçilik", "damla": [900, 900], "salma": [900, 900]},
+  {"kalem": "Su parası", "bilesen": "sulama", "damla": [250, 250], "salma": [500, 500]},
+  {"kalem": "Biçerdöver", "bilesen": "hasat", "damla": [300, 300], "salma": [300, 300]},
+  {"kalem": "Sürüm ve ekim", "bilesen": "toprak işleme", "damla": [300, 300], "salma": [300, 300]},
+  {"kalem": "TARSİM dolu primi (üretici payı)", "bilesen": "sigorta", "damla": [91.5, 91.5], "salma": [91.5, 91.5],
+   "varsayim": "M dolu risk sınıfı, 15.000 TL/dönüm sigorta bedeli, tarife dolu oranı %1,22, devlet desteği %50; kesin değer poliçedeki 'sigortalının ödeyeceği prim' ÷ parsel dönümü"}
+ ],
+ "verim_kg_donum": [1250, 2000],
+ "verim_notu": "damla ve salma için ayrı verim beyan edilmedi; ikisine aynı aralık uygulanır",
+ "satis_fiyati_tl_kg": [14, 14.5],
+ "eksik_kalemler": ["mazot (sürüm-ekim ücreti dışında)", "nakliye", "kurutma", "damla boru/lateral yıllık payı", "pompa/elektrik (su parası dışında ise)"]
+}
