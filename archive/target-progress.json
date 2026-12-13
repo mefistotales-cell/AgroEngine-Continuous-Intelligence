@@ -1,14 +1,14 @@
 {
   "day": "2026-12-13",
   "status_counts": {
-    "aday": 13550,
+    "aday": 14147,
     "künye": 186,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 7692,
+      "aday": 8273,
       "künye": 186,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 591
+      "aday": 607
     }
   },
   "metrics": {
@@ -57,7 +57,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 119,
+    "comparisons": 120,
     "tuik_series": {
       "auto": 169648,
       "dairy": 86,
@@ -153,18 +153,18 @@
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 153,
-    "cycle_success_rate": 98.2,
-    "_cycles": 55,
+    "active_sources": 154,
+    "cycle_success_rate": 98.3,
+    "_cycles": 59,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.11,
-    "duplicate_rate_eski_yontem": 0.34,
+    "duplicate_rate_eski_yontem": 0.32,
     "duplicate_detail": {
-      "satır": 569252,
-      "tekil": 568644,
+      "satır": 569288,
+      "tekil": 568680,
       "mükerrer": 608,
       "çelişkili_anahtar": 321,
       "çelişkiler": [
@@ -411,8 +411,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 6385,
-          "tekil": 6351,
+          "satır": 6421,
+          "tekil": 6387,
           "mükerrer": 34,
           "çelişkili anahtar": 0,
           "oran": 0.53
@@ -684,11 +684,11 @@
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 153,
+      "value": 154,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 29,
-      "percent_of_target": 102.0,
+      "percent_of_target": 102.7,
       "status": "yolunda"
     },
     {
@@ -724,11 +724,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 119,
+      "value": 120,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 7,
-      "percent_of_target": 119.0,
+      "percent_of_target": 120.0,
       "status": "yolunda"
     },
     {
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 98.2,
+      "value": 98.3,
       "target": 98,
       "due": "2027-01-07",
       "status": "yolunda"
