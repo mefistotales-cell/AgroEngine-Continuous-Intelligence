@@ -106,3 +106,16 @@ python -m app.cozum_kesfi --kuyruk data/arastirma_kuyrugu.sqlite --en-cok 3 --ou
 - Tablo içeriği (tedavi–doz–etki) okunmuyor. Tablo çıkarımı ayrı ve denetimli bir adım olmalı.
 - PDF açık kopyaları bu katmanda okunmuyor.
 - Semantic Scholar anahtarsız kullanımda sık 429 veriyor. Anahtar ancak editör sağlarsa ortam sırrı olarak eklenir.
+
+## Sunucu döngüsünde (13 Aralık 2026)
+
+`scripts/server/cycle.sh`, derin araştırmadan hemen sonra iki adım çalıştırır:
+
+1. `kuyruk_uret`: o günün derin araştırma kayıtlarındaki eksikler ve bilgi hazinesinin eksik envanteri
+   `$STATE/arastirma-kuyrugu.sqlite3` görev kuyruğuna eklenir. Var olan görev yeniden açılmaz, yalnız talebi artar.
+2. `kuyruk_kesfi`: en yüksek puanlı görevler (en çok 6, süre bütçesi 600 sn, `timeout 900`) bu modülle 6 dilde açık
+   kaynaklarda aranır. Sonuçlar `$OUT/kuyruk-kesfi/<gorev_id>/` altına yazılır ve sunucu paketiyle gelir.
+
+Denenen kaynak × dil deneyim belleğine yazılır. Boş dönen görev `retry` olur ve sonraki döngüde başka kaynakla
+yeniden denenir. Aday çözümler doğrulanacak bilgi adayıdır: hazineye ve siteye yazılmaz, editör onayı gerekir.
+`--butce-sn` dolunca yeni görev alınmaz; alınmış görev yarıda kesilmez.

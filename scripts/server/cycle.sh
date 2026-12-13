@@ -133,6 +133,12 @@ step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazel
 # derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
 # Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
 step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --tob-durum "$STATE/tob-erisim.sqlite3"
+# Bulamadığını araştırma (V7 CLC Aşama 4): derin araştırmanın eksikleri ve bilgi hazinesi eksik envanteri görev
+# kuyruğuna alınır; en yüksek puanlı görevler 6 dilde açık kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic
+# Scholar; robots kapısı, hız sınırı) aranır. Sonuç doğrulanacak aday çözümdür: hazineye ve siteye yazılmaz; denenen
+# kaynak × dil deneyim belleğine yazılır, boş dönen kaynak sonraki denemelerde geri sıraya düşer. Süre bütçesi 600 sn.
+step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
+step kuyruk_kesfi timeout 900 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 6 --butce-sn 600 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
