@@ -3,13 +3,13 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **171**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **104**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **138**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
 | Merkezi kamu kurumları | 25 | 25 | 11 | 4 | 10 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
-| Üniversiteler | 35 | 35 | 2 | 0 | 33 |
+| Üniversiteler | 35 | 35 | 35 | 0 | 0 |
 | Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
 | Ticaret borsaları | 35 | 35 | 5 | 0 | 30 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
@@ -18,7 +18,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Meslek kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 71 | 4 | 171 |
+| **Toplam** | 250 | 246 | 104 | 4 | 138 |
 
 ## Merkezi kamu kurumları
 
@@ -85,41 +85,41 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Çukurova Üniversitesi | eksik | - |
-| Ankara Üniversitesi | eksik | - |
-| Ege Üniversitesi | eksik | - |
-| Akdeniz Üniversitesi | eksik | - |
+| Çukurova Üniversitesi | kanalda | Çukurova Üniversitesi |
+| Ankara Üniversitesi | kanalda | Ankara Üniversitesi |
+| Ege Üniversitesi | kanalda | Ege Üniversitesi |
+| Akdeniz Üniversitesi | kanalda | Akdeniz Üniversitesi |
 | Atatürk Üniversitesi | kanalda | Atatürk Üniversitesi |
-| Selçuk Üniversitesi | eksik | - |
-| Bursa Uludağ Üniversitesi | eksik | - |
+| Selçuk Üniversitesi | kanalda | Selçuk Üniversitesi |
+| Bursa Uludağ Üniversitesi | kanalda | Bursa Uludağ Üniversitesi |
 | Ondokuz Mayıs Üniversitesi | kanalda | Ondokuz Mayıs Üniversitesi |
-| Harran Üniversitesi | eksik | - |
-| Tekirdağ Namık Kemal Üniversitesi | eksik | - |
-| Aydın Adnan Menderes Üniversitesi | eksik | - |
-| Tokat Gaziosmanpaşa Üniversitesi | eksik | - |
-| Erciyes Üniversitesi | eksik | - |
-| Dicle Üniversitesi | eksik | - |
-| Isparta Uygulamalı Bilimler Üniversitesi | eksik | - |
-| Kahramanmaraş Sütçü İmam Üniversitesi | eksik | - |
-| Hatay Mustafa Kemal Üniversitesi | eksik | - |
-| Niğde Ömer Halisdemir Üniversitesi | eksik | - |
-| Mersin Üniversitesi | eksik | - |
-| Eskişehir Osmangazi Üniversitesi | eksik | - |
-| Van Yüzüncü Yıl Üniversitesi | eksik | - |
-| Bingöl Üniversitesi | eksik | - |
-| Siirt Üniversitesi | eksik | - |
-| Kırşehir Ahi Evran Üniversitesi | eksik | - |
-| Bolu Abant İzzet Baysal Üniversitesi | eksik | - |
-| Çanakkale Onsekiz Mart Üniversitesi | eksik | - |
-| Uşak Üniversitesi | eksik | - |
-| Yozgat Bozok Üniversitesi | eksik | - |
-| Kafkas Üniversitesi | eksik | - |
-| Burdur Mehmet Akif Ersoy Üniversitesi | eksik | - |
-| Aksaray Üniversitesi | eksik | - |
-| Kastamonu Üniversitesi | eksik | - |
-| Recep Tayyip Erdoğan Üniversitesi | eksik | - |
-| Ordu Üniversitesi | eksik | - |
-| Giresun Üniversitesi | eksik | - |
+| Harran Üniversitesi | kanalda | Harran Üniversitesi |
+| Tekirdağ Namık Kemal Üniversitesi | kanalda | Tekirdağ Namık Kemal Üniversitesi |
+| Aydın Adnan Menderes Üniversitesi | kanalda | Aydın Adnan Menderes Üniversitesi |
+| Tokat Gaziosmanpaşa Üniversitesi | kanalda | Tokat Gaziosmanpaşa Üniversitesi |
+| Erciyes Üniversitesi | kanalda | Erciyes Üniversitesi |
+| Dicle Üniversitesi | kanalda | Dicle Üniversitesi |
+| Isparta Uygulamalı Bilimler Üniversitesi | kanalda | Isparta Uygulamalı Bilimler Üniversitesi |
+| Kahramanmaraş Sütçü İmam Üniversitesi | kanalda | Kahramanmaraş Sütçü İmam Üniversitesi |
+| Hatay Mustafa Kemal Üniversitesi | kanalda | Hatay Mustafa Kemal Üniversitesi |
+| Niğde Ömer Halisdemir Üniversitesi | kanalda | Niğde Ömer Halisdemir Üniversitesi |
+| Mersin Üniversitesi | kanalda | Mersin Üniversitesi |
+| Eskişehir Osmangazi Üniversitesi | kanalda | Eskişehir Osmangazi Üniversitesi |
+| Van Yüzüncü Yıl Üniversitesi | kanalda | Van Yüzüncü Yıl Üniversitesi |
+| Bingöl Üniversitesi | kanalda | Bingöl Üniversitesi |
+| Siirt Üniversitesi | kanalda | Siirt Üniversitesi |
+| Kırşehir Ahi Evran Üniversitesi | kanalda | Kırşehir Ahi Evran Üniversitesi |
+| Bolu Abant İzzet Baysal Üniversitesi | kanalda | Bolu Abant İzzet Baysal Üniversitesi |
+| Çanakkale Onsekiz Mart Üniversitesi | kanalda | Çanakkale Onsekiz Mart Üniversitesi |
+| Uşak Üniversitesi | kanalda | Uşak Üniversitesi |
+| Yozgat Bozok Üniversitesi | kanalda | Yozgat Bozok Üniversitesi |
+| Kafkas Üniversitesi | kanalda | Kafkas Üniversitesi |
+| Burdur Mehmet Akif Ersoy Üniversitesi | kanalda | Burdur Mehmet Akif Ersoy Üniversitesi |
+| Aksaray Üniversitesi | kanalda | Aksaray Üniversitesi |
+| Kastamonu Üniversitesi | kanalda | Kastamonu Üniversitesi |
+| Recep Tayyip Erdoğan Üniversitesi | kanalda | Recep Tayyip Erdoğan Üniversitesi |
+| Ordu Üniversitesi | kanalda | Ordu Üniversitesi |
+| Giresun Üniversitesi | kanalda | Giresun Üniversitesi |
 
 ## Bilimsel dergiler
 
