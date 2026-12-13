@@ -1,14 +1,14 @@
 {
   "day": "2026-12-13",
   "status_counts": {
-    "aday": 12972,
+    "aday": 13004,
     "künye": 179,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 7162,
+      "aday": 7194,
       "künye": 179,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -163,35 +163,11 @@
     "duplicate_rate": 0.01,
     "duplicate_rate_eski_yontem": 0.37,
     "duplicate_detail": {
-      "satır": 567453,
-      "tekil": 567397,
+      "satır": 567485,
+      "tekil": 567429,
       "mükerrer": 56,
       "çelişkili_anahtar": 15,
       "çelişkiler": [
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "barley",
-            "2026/27",
-            "yield"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "maize",
-            "2026/27",
-            "production"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
         {
           "tablo": "open_data_records",
           "anahtar": [
@@ -269,9 +245,9 @@
           "anahtar": [
             "usda psd",
             "türkiye",
-            "maize",
+            "barley",
             "2026/27",
-            "domestic consumption"
+            "yield"
           ],
           "değerler": [],
           "satır": 2
@@ -283,19 +259,7 @@
             "türkiye",
             "maize",
             "2026/27",
-            "feed dom. consumption"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "sunflower",
-            "2026/27",
-            "imports"
+            "production"
           ],
           "değerler": [],
           "satır": 2
@@ -347,12 +311,48 @@
           ],
           "değerler": [],
           "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "domestic consumption"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "maize",
+            "2026/27",
+            "feed dom. consumption"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "usda psd",
+            "türkiye",
+            "sunflower",
+            "2026/27",
+            "imports"
+          ],
+          "değerler": [],
+          "satır": 2
         }
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 5951,
-          "tekil": 5917,
+          "satır": 5983,
+          "tekil": 5949,
           "mükerrer": 34,
           "çelişkili anahtar": 0,
           "oran": 0.57
