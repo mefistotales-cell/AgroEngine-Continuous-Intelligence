@@ -101,9 +101,26 @@ def _kucuk(s):
     return (s or "").replace("İ", "i").replace("I", "ı").lower()
 
 
+def _bolumler():
+    """Türkçe bölüm adları + bilimsel tam metin yapılandırmasındaki (İngilizce, Portekizce, İspanyolca) adlar: OpenAlex'ten
+    gelen yabancı dildeki yayınlar da bölümlenir."""
+    try:
+        ek = json.loads((te.ROOT / "config" / "bilim_tam_metin.json").read_text(encoding="utf-8"))["sections"]
+    except (OSError, ValueError, KeyError):
+        ek = {}
+    out = {k: list(v) for k, v in TR_BOLUMLER.items()}
+    for k, v in ek.items():
+        out.setdefault(k, [])
+        out[k] += [x for x in v if x not in out[k]]
+    return out
+
+
+BOLUMLER = _bolumler()
+
+
 def _cfg(c):
     b = c["belge_isleme"]
-    return {"sections": TR_BOLUMLER, "quote_chars": b["alinti_karakter"], "per_category": b["kategori_basina"],
+    return {"sections": BOLUMLER, "quote_chars": b["alinti_karakter"], "per_category": b["kategori_basina"],
             "max_pages": b["en_cok_sayfa"]}
 
 
@@ -188,7 +205,8 @@ def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi, konular=
         "deneme_suresi": _isabetler(yontem_b, SURE, cfg),
         "konular": sorted(k for k, ad in konular.items() if any(_kucuk(a) in metin for a in ad)),
         "kontrol_grubu": _isabetler(yontem_b, KONTROL, cfg),
-        "tablolar": [{"no": t["index"], "sayfa": t["page"], "satir": len(t["rows"]), "baslik": [str(x)[:40] for x in t["rows"][0][:8]]}
+        # Tablo yeri (no, sayfa, satır/sütun sayısı); tablo ve şekil kopyalanmaz.
+        "tablolar": [{"no": t["index"], "sayfa": t["page"], "satir": len(t["rows"]), "sutun": max((len(r) for r in t["rows"]), default=0)}
                      for t in tablolar][:30],
         "verim": [r for r in sayili(VERIM, sonuc_b) if VERIM_BIRIM.search(r["metin"])],
         "ekonomik": sayili(EKONOMI, sonuc_b),
@@ -246,6 +264,10 @@ CREATE TABLE IF NOT EXISTS sayisal(anahtar TEXT PRIMARY KEY, koken TEXT, kaynak_
   tablo INTEGER, sayfa INTEGER, satir INTEGER, sutun INTEGER, etiket TEXT, sutun_basligi TEXT, ham TEXT, deger TEXT, birim TEXT,
   url TEXT);
 CREATE TABLE IF NOT EXISTS dogrulama(koken TEXT, url TEXT, neden TEXT, tablo INTEGER, sayfa INTEGER, anahtar TEXT, ts TEXT);
+CREATE TABLE IF NOT EXISTS kunye(url TEXT PRIMARY KEY, openalex TEXT, doi TEXT, baslik TEXT, yil INTEGER, dergi TEXT, lisans TEXT,
+  kullanim TEXT, kurumlar TEXT, gruplar TEXT);
+CREATE TABLE IF NOT EXISTS ozet_bilgi(openalex TEXT PRIMARY KEY, doi TEXT, url TEXT, yil INTEGER, kullanim TEXT, kurumlar TEXT,
+  ts TEXT, alanlar TEXT);
 """
 
 
@@ -258,10 +280,43 @@ def baglan(yol):
 def bekleyenler(db, simdi, parti):
     """Henüz işlenmemiş ya da yeniden deneme zamanı gelmiş PDF bağlantıları (ilk görülme sırasıyla)."""
     return db.execute(
-        "SELECT b.url, b.kaynak_id, b.il, b.metin FROM belge b LEFT JOIN dosya d ON d.url = b.url "
+        "SELECT b.url, b.kaynak_id, b.il, b.metin FROM belge b LEFT JOIN dosya d ON d.url = b.url LEFT JOIN kunye k ON k.url = b.url "
         "WHERE b.uzanti = 'pdf' AND (d.url IS NULL OR (d.durum <> 'islendi' AND d.durum <> 'degismedi' AND d.sonraki_deneme <= ?)) "
-        # §4: 2010-2026 dönemi önce (adreste ya da bağlantı metninde yıl), sonra ilk görülme sırası; eski arşiv de işlenir
-        "ORDER BY CASE WHEN (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END, b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti)).fetchall()
+        # Lisans kuralı (bilim_tam_metin.json): CC lisanslı yayın önce, kurum sitelerinin belgeleri, sonra "yalnız bilgi".
+        # §4: 2010-2026 dönemi önce (künye yılı, adreste ya da bağlantı metninde yıl); eski arşiv de işlenir.
+        "ORDER BY CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
+        "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END, "
+        "b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti)).fetchall()
+
+
+KUNYE = te.ROOT / "datasets" / "bilim" / "tob_kunyeler.jsonl.gz"
+
+
+def kunye_yukle(db, simdi, yol=KUNYE, kural=None):
+    """OpenAlex künye listesindeki (scripts/tob_openalex.py) açık erişimli PDF'leri belge kuyruğuna ekler. Kapalı erişim
+    eklenmez (giriş ya da ücret aşılmaz); onlardan yalnız künye ve OpenAlex özeti kullanılır (`ozet_bilgileri`).
+    Kullanım: CC lisansı → 'cc'; lisansı belirtilmemiş ya da CC dışı → 'yalniz_bilgi' (lisans_kurali). Döner: eklenen sayısı."""
+    import gzip
+    from app.comparison import science as sc
+    if not Path(yol).exists():
+        return 0
+    kural = kural if kural is not None else sc.lisans_kurali()
+    ts, eklenen = simdi.isoformat(timespec="seconds"), 0
+    with gzip.open(yol, "rt", encoding="utf-8") as f:
+        for satir in f:
+            k = json.loads(satir)
+            ft = sc.fulltext_status({"open_access": {"is_oa": k["acik_erisim"]}, "best_oa_location": {"license": k["lisans"]}}, kural=kural)
+            if not (k.get("pdf") and str(k["pdf"]).startswith("https://") and ft["processable"]) or k.get("geri_cekildi"):
+                continue
+            kaynak = "openalex:" + (k["kurumlar"][0] if k["kurumlar"] else (k.get("adres_eslesmesi") or ["adres"])[0])
+            n = db.execute("INSERT OR IGNORE INTO belge VALUES (?,?,?,?,?,?,?)",
+                           (k["pdf"], kaynak, None, "pdf", (k["baslik"] or "")[:200], ts, None)).rowcount
+            db.execute("INSERT OR REPLACE INTO kunye VALUES (?,?,?,?,?,?,?,?,?,?)",
+                       (k["pdf"], k["openalex"], k.get("doi"), k["baslik"], k.get("yil"), k.get("dergi"), k.get("lisans"),
+                        ft["usage"], json.dumps(k["kurumlar"]), json.dumps(k.get("adres_eslesmesi", []))))
+            eklenen += n
+    db.commit()
+    return eklenen
 
 
 def _dosya_yaz(db, url, meta, durum, hata, simdi, gun=None):
@@ -272,17 +327,109 @@ def _dosya_yaz(db, url, meta, durum, hata, simdi, gun=None):
                 m.get("last_seen"), m.get("last_changed"), m.get("status"), durum, (hata or "")[:200] or None, sonraki))
 
 
-def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_listesi, kurum_adi):
-    """Tek belge. Döner: {"durum", ...}. İstisna fırlatmaz."""
+class Hiz:
+    """Yayıncı (alan adı) başına en az `aralik` sn; 429/503 Retry-After gelen alan adı bu çalışmada bir daha denenmez."""
+
+    def __init__(self, aralik, uyku=time.sleep, saat=time.monotonic):
+        self.aralik, self.uyku, self.saat, self.son, self.kapali = aralik, uyku, saat, {}, {}
+
+    def bekle(self, host):
+        gecen = self.saat() - self.son.get(host, -1e9)
+        if gecen < self.aralik:
+            self.uyku(self.aralik - gecen)
+        self.son[host] = self.saat()
+
+
+def retry_after(e):
+    """HTTPError'dan Retry-After saniyesi (sayı ya da HTTP tarihi); yoksa None."""
+    from email.utils import parsedate_to_datetime
+    deger = ((getattr(e, "headers", None) or {}).get("Retry-After") or "").strip()
+    if deger.isdigit():
+        return int(deger)
+    try:
+        return max(0, int((parsedate_to_datetime(deger) - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError):
+        return None
+
+
+ORTAM = re.compile(r"huggingface|hf_hub|snapshot_download|LocalEntryNotFound|model(s)? (dosya|file|download)|"
+                   r"download(ing)? model|artifacts_path|No such file or directory: .*(model|\.safetensors|\.onnx)|"
+                   r"(Connection|Name resolution|Max retries).*(huggingface|hf\.co)", re.I)
+
+
+def ortam_hatasi_mi(e):
+    """Docling model dosyası indirilemedi/bulunamadı gibi ortam sorunları belge hatası sayılmaz."""
+    return bool(ORTAM.search(f"{type(e).__name__}: {e}"))
+
+
+def pdfplumber_var():
+    try:
+        import pdfplumber  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def pdfplumber_cozumle(data, cfg):
+    """Docling yokken metin tabanlı PDF için yedek: sayfa metni (paragraf bloğu; bölüm başlığı satırı ayrı blok) ve
+    `extract_tables` tabloları. Taranmış (metinsiz) PDF boş döner ve doğrulama kuyruğuna gider."""
+    import io
+    import pdfplumber
+    bloklar, tablolar = [], []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for no, sayfa in enumerate(pdf.pages[:cfg["max_pages"]], start=1):
+            for t in sayfa.extract_tables() or []:
+                rows = [[str(h or "").strip() for h in r] for r in t if r]
+                if rows:
+                    tablolar.append({"index": len(tablolar) + 1, "page": no, "rows": rows})
+            paragraf = []
+            for satir in (sayfa.extract_text() or "").splitlines():
+                s_ = " ".join(satir.split())
+                if not s_:
+                    continue
+                if len(s_) < 60 and _baslik_mi(s_, cfg):
+                    if paragraf:
+                        bloklar.append({"kind": "text", "text": " ".join(paragraf), "page": no})
+                        paragraf = []
+                    bloklar.append({"kind": "heading", "text": s_, "page": no})
+                else:
+                    paragraf.append(s_)
+            if paragraf:
+                bloklar.append({"kind": "text", "text": " ".join(paragraf), "page": no})
+    return bloklar, tablolar
+
+
+def _baslik_mi(satir, cfg):
     from app.comparison import science_fulltext as sf
+    return sf.heading_section(satir.replace("İ", "i"), cfg) is not None
+
+
+def cozumle(data, cfg, donustur=None):
+    """PDF → (bloklar, tablolar, yöntem). Docling önce; Docling kurulu değilse pdfplumber (metin tabanlı PDF)."""
+    from app.comparison import science_fulltext as sf
+    if donustur is not None or docling_var():
+        bloklar, tablolar = sf.blocks_from_docling((donustur or sf.convert)(data, cfg))
+        return bloklar, tablolar, "docling"
+    bloklar, tablolar = pdfplumber_cozumle(data, cfg)
+    return bloklar, tablolar, "pdfplumber"
+
+
+def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_listesi, kurum_adi, hiz=None):
+    """Tek belge. Döner: {"durum", ...}. İstisna fırlatmaz."""
+    import urllib.error
     url, kaynak_id, il, metin = satir
     b = c["belge_isleme"]
     cfg = _cfg(c)
     t0 = time.monotonic()
     host = urllib.parse.urlsplit(url).hostname or ""
-    if not url.startswith("https://") or not host.endswith(b["izinli_alan_soneki"]):
-        _dosya_yaz(db, url, None, "kapsam_disi", "yalnız https ve resmî .gov.tr alan adı", simdi, 365)
+    kn = db.execute("SELECT openalex, doi, baslik, yil, dergi, lisans, kullanim, kurumlar, gruplar FROM kunye WHERE url=?", (url,)).fetchone()
+    # Kapsam: resmî .gov.tr alan adı ya da OpenAlex künye listesindeki açık erişimli yayın (yayıncı alan adı); yalnız https.
+    if not url.startswith("https://") or not (host.endswith(b["izinli_alan_soneki"]) or kn):
+        _dosya_yaz(db, url, None, "kapsam_disi", "yalnız https; resmî .gov.tr alan adı ya da künye listesindeki açık erişim", simdi, 365)
         return {"url": url, "durum": "kapsam_disi"}
+    hiz = hiz or Hiz(0)
+    if host in hiz.kapali:
+        return {"url": url, "durum": "ertelendi", "neden": "alan adı bu çalışmada Retry-After istedi"}
     try:
         rp = robots_for(f"https://{host}/robots.txt")
         if not rp.can_fetch(AJAN, url):
@@ -294,8 +441,18 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
     eski = db.execute("SELECT etag, last_modified, sha256, size, first_seen, last_seen, last_changed, status FROM dosya WHERE url=?",
                       (url,)).fetchone()
     meta = dict(zip(("etag", "last_modified", "sha256", "size", "first_seen", "last_seen", "last_changed", "status"), eski)) if eski else None
+    hiz.bekle(host)
     try:
         got = indir(url, meta)
+    except urllib.error.HTTPError as e:
+        if e.code in (429, 503):
+            ra = retry_after(e)
+            hiz.kapali[host] = ra
+            gun = max(1, -(-(ra or 86400) // 86400))
+            _dosya_yaz(db, url, meta, "hata", f"HTTP {e.code}; Retry-After {ra}", simdi, gun)
+            return {"url": url, "durum": "hata", "neden": te.neden(e), "retry_after": ra}
+        _dosya_yaz(db, url, meta, "hata", f"{type(e).__name__}: {e}", simdi, 7)
+        return {"url": url, "durum": "hata", "neden": te.neden(e)}
     except Exception as e:  # noqa: BLE001
         _dosya_yaz(db, url, meta, "hata", f"{type(e).__name__}: {e}", simdi, 7)
         return {"url": url, "durum": "hata", "neden": te.neden(e)}
@@ -314,14 +471,20 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
         _dosya_yaz(db, url, got["meta"], "islendi", None, simdi)
         return {"url": url, "durum": "mukerrer", "koken": ozet}
     try:
-        bloklar, tablolar = sf.blocks_from_docling(donustur(data, cfg))
-    except Exception as e:  # noqa: BLE001 — Docling hatası doğrulama kuyruğuna
+        bloklar, tablolar, cozumleyici = cozumle(data, cfg, donustur)
+    except Exception as e:  # noqa: BLE001 — Docling hatası doğrulama kuyruğuna; ortam hatası belge hatası sayılmaz
+        if ortam_hatasi_mi(e):
+            _dosya_yaz(db, url, got["meta"], "ortam_hatasi", f"ortam: {type(e).__name__}: {e}", simdi, 1)
+            return {"url": url, "durum": "ortam_hatasi", "hata": str(e)[:160]}
         _dosya_yaz(db, url, got["meta"], "hata", f"docling: {type(e).__name__}: {e}", simdi, 14)
         db.execute("INSERT INTO dogrulama VALUES (?,?,?,?,?,?,?)", (ozet, url, f"Docling okuyamadı: {type(e).__name__}", None, None, None,
                                                                     simdi.isoformat(timespec="seconds")))
         return {"url": url, "durum": "docling_hatasi", "hata": str(e)[:160]}
     kayit = {"url": url, "il": il, "kurum": kurum_adi.get(kaynak_id, kaynak_id), "baglanti_metni": metin}
     al = alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi, c.get("konu_sozlugu"))
+    al["cozumleyici"] = cozumleyici
+    if kn:
+        al.update(kunye_alanlari(kn))
     sayi, dog = sayisal_kayitlar(tablolar, ozet, b["sayisal_kayit_siniri"])
     yil = (al["tarih"] or {}).get("yil")
     for k in sayi:
@@ -338,6 +501,17 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
                 json.dumps(al, ensure_ascii=False)))
     _dosya_yaz(db, url, got["meta"], "islendi", None, simdi)
     return {"url": url, "durum": "islendi", "koken": ozet, "tablo": len(tablolar), "sayisal": len(sayi), "dogrulama": len(dog), "sn": sn}
+
+
+def kunye_alanlari(kn):
+    """Künye ve kullanım notu. Lisans künyeden (OpenAlex); CC dışı/belirtilmemiş → 'yalnız bilgi'."""
+    from app.comparison import science as sc
+    openalex, doi, baslik, yil, dergi, lisans, kullanim, kurumlar, gruplar = kn
+    return {"kunye": {"openalex": openalex, "doi": doi, "baslik": baslik, "yil": yil, "dergi": dergi,
+                      "kurumlar": json.loads(kurumlar or "[]"), "adres_eslesmesi": json.loads(gruplar or "[]"),
+                      "baglanti": f"https://doi.org/{doi}" if doi else f"https://openalex.org/{openalex}"},
+            "lisans": lisans or "belirtilmemiş",
+            "kullanim": "cc" if kullanim == "cc" else (sc.BELIRTILMEMIS if not lisans else f"lisans: {lisans}; kullanım: yalnız bilgi")}
 
 
 def pilot_kanit(db, pilotlar, sinir=5):
@@ -357,6 +531,25 @@ def pilot_kanit(db, pilotlar, sinir=5):
         out.append({"id": p["id"], "ad": p["ad"], "arastirma_sorusu": p["arastirma_sorusu"], "islenen_belge": len(es),
                     "bagimsiz_koken": len({u for u, *_ in es}), "kanitlar": ornek or "kanıt gerekli (işlenmiş belge yok)"})
     return out
+
+
+def kunye_raporu(db):
+    """OpenAlex künye listesinden gelen belgeler ve özet bilgileri: kullanım türü, işlenen, kaynaklı sayısal kayıt."""
+    say = lambda q: db.execute(q).fetchone()[0]  # noqa: E731
+    islenen = [json.loads(a) for (a,) in db.execute("SELECT i.alanlar FROM islenen i JOIN kunye k ON k.url = i.url")]
+    ozet = [json.loads(a) for (a,) in db.execute("SELECT alanlar FROM ozet_bilgi")]
+    return {
+        "kuyrukta": say("SELECT count(*) FROM kunye"),
+        "kullanim": dict(db.execute("SELECT kullanim, count(*) FROM kunye GROUP BY 1").fetchall()),
+        "islenen_pdf": len(islenen),
+        "sayisal_veri_cikan_belge": say("SELECT count(DISTINCT s.koken) FROM sayisal s JOIN islenen i ON i.sha256 = s.koken "
+                                        "JOIN kunye k ON k.url = i.url"),
+        "ozet_bilgisi": {"yayin": len(ozet), "ozetli": sum(1 for a in ozet if a["ozet_var"]),
+                         "sayili_bulgu": sum(1 for a in ozet if a["bilgi"] and (a["bilgi"]["verim"] or a["bilgi"]["ekonomik"])),
+                         "kullanim": dict(db.execute("SELECT kullanim, count(*) FROM ozet_bilgi GROUP BY 1").fetchall())},
+        "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet "
+               "metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır.",
+    }
 
 
 def rapor(db, c, calisma, durum_kb=None):
@@ -388,6 +581,7 @@ def rapor(db, c, calisma, durum_kb=None):
         "kapsam": {"il": len(il), "ilce": len(ilce), "konular": dict(konu.most_common())},
         "dogrulama_nedenleri": dict(db.execute("SELECT neden, count(*) FROM dogrulama GROUP BY 1 ORDER BY 2 DESC").fetchall()),
         "pilotlar": pilot_kanit(db, c["pilotlar"]),
+        "kunye": kunye_raporu(db),
         "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
                             "durum_dosyasi_kb": durum_kb},
         "publish_enabled": False,
@@ -433,28 +627,104 @@ def docling_var():
         return False
 
 
-def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots_for=None, iller=None):
+def ters_dizin_metni(ters):
+    """OpenAlex abstract_inverted_index → düz metin."""
+    yer = sorted((i, k) for k, sira in (ters or {}).items() for i in sira)
+    return " ".join(k for _, k in yer)
+
+
+def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep):
+    """OpenAlex'ten özetler (50'lik toplu sorgu, saniyede en çok 1 istek, kişisel bilgi yok). Döner: {W…: metin}."""
+    import urllib.request
+    if getir is None:
+        def getir(url):
+            req = urllib.request.Request(url, headers={"User-Agent": AJAN, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+    out = {}
+    for i in range(0, len(kimlikler), 50):
+        if i:
+            uyku(1)
+        q = urllib.parse.urlencode({"filter": "openalex_id:" + "|".join(kimlikler[i:i + 50]), "per_page": 50,
+                                    "select": "id,abstract_inverted_index"}, safe=":|,")
+        for w in getir("https://api.openalex.org/works?" + q).get("results", []):
+            metin = ters_dizin_metni(w.get("abstract_inverted_index"))
+            if metin:
+                out[str(w["id"]).rsplit("/", 1)[-1]] = metin
+    return out
+
+
+def ozet_bilgileri(db, c, simdi, sinir, getir=None, yol=KUNYE, uyku=time.sleep):
+    """Künye listesindeki her yayından OpenAlex özetiyle bilgi kaydı (kapalı erişim dahil; tam metin olmadan).
+    Özet metni saklanmaz; yalnız §5 alanlarının kısa alıntıları (en çok `alinti_karakter`), künye ve kaynak bağlantısı.
+    Önce kapalı erişim (tam metni işlenemeyen), sonra yeni yıllar. Döner: {"secilen", "ozetli", "hata"}."""
+    import gzip
+    from app.comparison import science as sc
+    if not Path(yol).exists() or sinir <= 0:
+        return {"secilen": 0, "ozetli": 0, "hata": None}
+    gor = {r[0] for r in db.execute("SELECT openalex FROM ozet_bilgi")}
+    with gzip.open(yol, "rt", encoding="utf-8") as f:
+        aday = [k for k in map(json.loads, f) if k["openalex"] not in gor and not k.get("geri_cekildi")]
+    aday.sort(key=lambda k: (k["acik_erisim"], -(k.get("yil") or 0), k["openalex"]))
+    aday = aday[:sinir]
+    try:
+        ozetler = openalex_ozetleri([k["openalex"] for k in aday], getir, uyku)
+    except Exception as e:  # noqa: BLE001 — erişim hatası: sonraki çalışmada yeniden
+        return {"secilen": len(aday), "ozetli": 0, "hata": f"{te.neden(e)}: {str(e)[:120]}"}
+    cfg, ts, n = _cfg(c), simdi.isoformat(timespec="seconds"), 0
+    for k in aday:
+        metin = ozetler.get(k["openalex"])
+        baglanti = f"https://doi.org/{k['doi']}" if k.get("doi") else f"https://openalex.org/{k['openalex']}"
+        ft = sc.fulltext_status({"open_access": {"is_oa": k["acik_erisim"]}, "best_oa_location": {"license": k["lisans"]}})
+        kullanim = "kapalı erişim: yalnız künye ve özet bilgisi" if not k["acik_erisim"] else ft["reuse"]
+        al = None
+        if metin:
+            bloklar = [{"kind": "heading", "text": k["baslik"] or "", "page": None}, {"kind": "heading", "text": "Özet", "page": None},
+                       {"kind": "text", "text": metin, "page": None}]
+            kayit = {"url": baglanti, "il": None, "kurum": None}
+            al = alanlar(bloklar, [], cfg, kayit, c["urun_sozlugu"], [], {}, c.get("konu_sozlugu"))
+            al = {x: al[x] for x in ("urunler", "konular", "amac", "yontem", "girdiler", "verim", "ekonomik", "anlamlilik",
+                                     "uygulanabilirlik", "kaynak")}
+            n += 1
+        db.execute("INSERT OR REPLACE INTO ozet_bilgi VALUES (?,?,?,?,?,?,?,?)",
+                   (k["openalex"], k.get("doi"), baglanti, k.get("yil"), kullanim, json.dumps(k["kurumlar"] + k.get("adres_eslesmesi", [])),
+                    ts, json.dumps({"baslik": k["baslik"], "dergi": k.get("dergi"), "ozet_var": bool(metin), "bilgi": al}, ensure_ascii=False)))
+    db.commit()
+    return {"secilen": len(aday), "ozetli": n, "hata": None}
+
+
+def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots_for=None, iller=None, ozet_getir=None,
+             uyku=time.sleep, kunye_yolu=None):
     from app import robots_gate, source_files
     from app import source_intake as si
-    from app.comparison import science_fulltext as sf
     simdi = simdi or datetime.now(timezone.utc)
     c = c or te.yapilandirma()
     b = c["belge_isleme"]
     indir = indir or (lambda url, meta: source_files.fetch(url, meta, agent=si.AGENT, max_bytes=b["en_buyuk_bayt"]))
-    donustur = donustur or sf.convert
     robots_for = robots_for or (lambda u: robots_gate.rules_for(u, si.fetch_robots))
     iller = iller if iller is not None else [x["ad"] for x in json.loads(te.ILLER.read_text(encoding="utf-8"))["iller"]]
     kurum_adi = {k["id"]: k["ad"] for k in te.envanter(c)}
     db = baglan(durum)
-    secilen = bekleyenler(db, simdi, b["parti"])
+    # Künye listesi (OpenAlex) yalnız verilirse: main() sunucuda KUNYE ile çağırır.
+    eklenen = kunye_yukle(db, simdi, kunye_yolu) if kunye_yolu else 0
+    ozet = (ozet_bilgileri(db, c, simdi, b.get("ozet_parti", 0), ozet_getir, kunye_yolu, uyku) if kunye_yolu
+            else {"secilen": 0, "ozetli": 0, "hata": None})
+    cozumleyici_var = donustur is not None or docling_var() or pdfplumber_var()
+    secilen = bekleyenler(db, simdi, b["parti"]) if cozumleyici_var else []
     t0, sonuclar = time.monotonic(), []
     il_ilce = ilceler()
+    hiz = Hiz(b.get("alan_araligi_sn", 0), uyku)
     for satir in secilen:  # sıralı: Docling bellekte bir belge
         if time.monotonic() - t0 > b["butce_sn"]:
             break
-        sonuclar.append(isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi))
+        r = isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi, hiz)
+        sonuclar.append(r)
         db.commit()
-    calisma = {"ts": simdi.isoformat(timespec="seconds"), "secilen": len(secilen), "islenen": len(sonuclar),
+        if r["durum"] == "ortam_hatasi":  # model dosyası yok: kalan belgeler de aynı hatayı verir
+            break
+    calisma = {"ts": simdi.isoformat(timespec="seconds"), "kunye_kuyruga_eklenen": eklenen, "ozet_bilgisi": ozet,
+               "cozumleyici": ("docling" if (donustur is not None or docling_var()) else ("pdfplumber" if pdfplumber_var() else "yok")),
+               "secilen": len(secilen), "islenen": len(sonuclar),
                "yarida_kalan": len(secilen) - len(sonuclar), "sure_sn": round(time.monotonic() - t0, 1),
                "sonuclar": sonuclar}
     out = rapor(db, c, calisma, round(Path(durum).stat().st_size / 1024, 1))
@@ -473,8 +743,8 @@ def main(argv=None, simdi=None):
     ap.add_argument("--durum", required=True, help="erişim hafızası (app.tob_envanter ile aynı sqlite)")
     ap.add_argument("--son", help="damga; verilirse en çok ARALIK_SAAT saatte bir çalışır")
     x = ap.parse_args(argv)
-    if not docling_var():
-        print(json.dumps({"atlandi": "docling kurulu değil (requirements-pdf.txt; sunucuda isteğe bağlı kurulum)"}, ensure_ascii=False))
+    if not (docling_var() or pdfplumber_var() or KUNYE.exists()):
+        print(json.dumps({"atlandi": "çözümleyici yok (docling/pdfplumber kurulu değil) ve künye listesi yok"}, ensure_ascii=False))
         return None
     if x.son:
         try:
@@ -484,7 +754,7 @@ def main(argv=None, simdi=None):
                 return None
         except (OSError, ValueError, KeyError, TypeError):
             pass
-    out = calistir(x.cikti, x.durum, simdi)
+    out = calistir(x.cikti, x.durum, simdi, kunye_yolu=KUNYE)
     if x.son:
         kk.damgala(x.son, simdi)
     return out

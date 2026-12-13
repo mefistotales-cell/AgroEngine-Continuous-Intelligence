@@ -240,7 +240,9 @@
     "alinti_karakter",
     "kategori_basina",
     "izinli_alan_soneki",
-    "sayisal_kayit_siniri"
+    "sayisal_kayit_siniri",
+    "alan_araligi_sn",
+    "ozet_parti"
    ],
    "properties": {
     "parti": {
@@ -280,6 +282,16 @@
      "type": "integer",
      "minimum": 100,
      "maximum": 20000
+    },
+    "alan_araligi_sn": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120
+    },
+    "ozet_parti": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 500
     }
    }
   },

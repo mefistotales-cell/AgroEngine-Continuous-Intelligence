@@ -159,14 +159,17 @@ def test_degismeyen_belge_yeniden_islenmez_docling_hatasi_dogrulamada(tmp_path):
     assert out3["calisma"]["secilen"] == 1 and out3["calisma"]["sonuclar"][0]["durum"] == "degismedi" and len(cagri) == 2
 
 
-def test_pdf_yerine_sayfa_aşılmaz_ve_docling_yoksa_atlanir(tmp_path, monkeypatch):
+def test_pdf_yerine_sayfa_aşılmaz_ve_cozumleyici_ve_kunye_yoksa_atlanir(tmp_path, monkeypatch):
     c = te.yapilandirma()
     durum = hazir(tmp_path, [("https://adana.tarimorman.gov.tr/Belgeler/a.pdf", "il-01", "Adana")])
     out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI, c=c, robots_for=lambda u: Kural(), iller=["Adana"],
                       indir=lambda u, m: {"status": "yeni", "data": b"<html>giris</html>", "meta": {}},
                       donustur=lambda d, cfg: (_ for _ in ()).throw(AssertionError("çağrılmamalı")))
     assert out["belge"]["durum"] == {"pdf_degil": 1}
+    # #419 §4: Docling yoksa pdfplumber yedeği ve künye özetleri çalışır; hiçbiri yoksa adım istek göndermeden atlanır.
     monkeypatch.setattr(tb, "docling_var", lambda: False)
+    monkeypatch.setattr(tb, "pdfplumber_var", lambda: False)
+    monkeypatch.setattr(tb, "KUNYE", tmp_path / "yok.jsonl.gz")
     monkeypatch.setattr(tb, "calistir", lambda *a, **k: (_ for _ in ()).throw(AssertionError("çalışmamalı")))
     assert tb.main([str(tmp_path / "o"), "--durum", str(durum)]) is None
 
@@ -215,3 +218,158 @@ def test_konu_arastirmaci_sure_ve_motor_entegrasyonu(tmp_path):
         ay.TOB_DURUM = eski
     assert m["bulgu"]["tob_tagem"]["bagimsiz_koken"] == 1 and not m["eksik"]
     assert any(x["tur"] == "kurumsal_rapor" for x in m["kaynaklar"])
+
+
+# ---------- #419: OpenAlex künye kuyruğu, lisans kuralı, hız sınırı, ortam hatası, pdfplumber, özet bilgisi ----------
+
+def kunye_dosyasi(tmp_path, kayitlar):
+    import gzip
+    yol = tmp_path / "k.jsonl.gz"
+    with gzip.open(yol, "wt", encoding="utf-8") as f:
+        for k in kayitlar:
+            f.write(json.dumps(k, ensure_ascii=False) + "\n")
+    return yol
+
+
+def kn(i, lisans="cc-by", acik=True, pdf=True, yil=2020, kurumlar=("I1",), **ek):
+    return {"openalex": f"W{i}", "doi": f"10.1/{i}", "baslik": f"Buğday çalışması {i}", "yil": yil, "dergi": "Dergi",
+            "lisans": lisans, "acik_erisim": acik, "pdf": f"https://dergi{i}.org/{i}.pdf" if pdf else None,
+            "kurumlar": list(kurumlar), "adres_eslesmesi": [], "geri_cekildi": False, **ek}
+
+
+def test_kunye_kuyrugu_cc_once_kapali_eklenmez_yayinci_alani_kapsamda_kunye_ve_kullanim_yazilir(tmp_path):
+    c = te.yapilandirma()
+    durum = hazir(tmp_path, [("https://adana.tarimorman.gov.tr/Belgeler/2021-site.pdf", "il-01", "Adana")])
+    yol = kunye_dosyasi(tmp_path, [kn(1, lisans=None), kn(2, lisans="cc-by"), kn(3, acik=False, pdf=False, lisans=None),
+                                   kn(4, lisans="publisher-specific-oa"), kn(5, geri_cekildi=True)])
+    db = tb.baglan(durum)
+    assert tb.kunye_yukle(db, SIMDI, yol) == 3  # kapalı ve geri çekilmiş eklenmez
+    assert tb.kunye_yukle(db, SIMDI, yol) == 0  # ikinci kez eklenmez
+    sira = [r[0] for r in tb.bekleyenler(db, SIMDI, 10)]
+    assert sira[0] == "https://dergi2.org/2.pdf" and sira[1].endswith("2021-site.pdf")  # CC önce, kurum belgesi, sonra yalnız bilgi
+    assert set(sira[2:]) == {"https://dergi1.org/1.pdf", "https://dergi4.org/4.pdf"}
+    db.close()
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI, c={**c, "belge_isleme": {**c["belge_isleme"], "parti": 2}},
+                      indir=lambda u, m: {"status": "yeni", "data": PDF + u.encode(), "meta": {}}, donustur=lambda d, cfg: ornek_belge(),
+                      robots_for=lambda u: Kural(), iller=["Adana"], kunye_yolu=yol, ozet_getir=lambda u: {"results": []},
+                      uyku=lambda s: None)
+    assert [r["durum"] for r in out["calisma"]["sonuclar"]] == ["islendi", "islendi"]
+    db = tb.baglan(durum)
+    al = {u: json.loads(a) for u, a in db.execute("SELECT url, alanlar FROM islenen")}
+    a = al["https://dergi2.org/2.pdf"]
+    assert a["kunye"]["doi"] == "10.1/2" and a["kunye"]["baglanti"] == "https://doi.org/10.1/2" and a["kullanim"] == "cc"
+    assert a["lisans"] == "cc-by" and a["cozumleyici"] == "docling"
+    assert all(len(x["metin"]) <= 300 for k in ("amac", "verim", "ekonomik") for x in a[k])  # kısa alıntı
+    assert a["tablolar"][0] == {"no": 1, "sayfa": 3, "satir": 3, "sutun": 3}  # tablo yeri; hücre kopyalanmaz
+    k = out["kunye"]
+    assert k["kuyrukta"] == 3 and k["kullanim"] == {"cc": 1, "yalniz_bilgi": 2} and k["islenen_pdf"] == 1
+    assert k["sayisal_veri_cikan_belge"] == 1
+
+
+def test_kullanim_notu_lisanssiz_ve_cc_disi_yalniz_bilgi():
+    assert tb.kunye_alanlari(("W1", None, "B", 2020, "D", None, "yalniz_bilgi", "[]", "[]"))["kullanim"] == \
+        "lisans: belirtilmemiş; kullanım: yalnız bilgi"
+    a = tb.kunye_alanlari(("W1", None, "B", 2020, "D", "publisher-specific-oa", "yalniz_bilgi", '["I1"]', '["tmo"]'))
+    assert a["kullanim"] == "lisans: publisher-specific-oa; kullanım: yalnız bilgi"
+    assert a["kunye"]["baglanti"] == "https://openalex.org/W1" and a["kunye"]["adres_eslesmesi"] == ["tmo"]
+
+
+def test_retry_after_alan_adini_bu_calismada_kapatir_hiz_siniri_ve_ortam_hatasi(tmp_path):
+    import urllib.error
+    c = te.yapilandirma()
+    durum = hazir(tmp_path, [("https://a.tarimorman.gov.tr/Belgeler/1.pdf", "il-01", None),
+                             ("https://a.tarimorman.gov.tr/Belgeler/2.pdf", "il-01", None),
+                             ("https://b.tarimorman.gov.tr/Belgeler/3.pdf", "il-01", None),
+                             ("https://b.tarimorman.gov.tr/Belgeler/4.pdf", "il-01", None)])
+    istek, uyku = [], []
+
+    def indir(url, meta):
+        istek.append(url)
+        if "a.tarim" in url:
+            raise urllib.error.HTTPError(url, 429, "x", {"Retry-After": "172800"}, None)
+        return {"status": "yeni", "data": PDF + url.encode(), "meta": {}}
+
+    def donustur(d, cfg):
+        raise OSError("LocalEntryNotFoundError: cannot find the requested files in the huggingface cache (ds4sd/docling-models)")
+
+    cc = {**c, "belge_isleme": {**c["belge_isleme"], "parti": 4, "alan_araligi_sn": 5}}
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI, c=cc, indir=indir, donustur=donustur, robots_for=lambda u: Kural(),
+                      iller=[], uyku=uyku.append)
+    s = [r["durum"] for r in out["calisma"]["sonuclar"]]
+    assert s == ["hata", "ertelendi", "ortam_hatasi"]  # ortam hatasında kalan belge denenmez
+    assert istek == ["https://a.tarimorman.gov.tr/Belgeler/1.pdf", "https://b.tarimorman.gov.tr/Belgeler/3.pdf"]
+    assert out["calisma"]["sonuclar"][0]["retry_after"] == 172800
+    assert out["dogrulama_nedenleri"] == {}  # ortam hatası belge hatası değil
+    db = tb.baglan(durum)
+    d = dict(db.execute("SELECT url, sonraki_deneme FROM dosya").fetchall())
+    assert d["https://a.tarimorman.gov.tr/Belgeler/1.pdf"].startswith("2026-12-15")  # Retry-After 2 gün
+    assert d["https://b.tarimorman.gov.tr/Belgeler/3.pdf"].startswith("2026-12-14")  # ortam: 1 gün
+    assert tb.ortam_hatasi_mi(OSError("huggingface hub unreachable")) and not tb.ortam_hatasi_mi(ValueError("bozuk PDF"))
+
+
+def test_hiz_siniri_ayni_alan_adinda_bekler():
+    zaman = [0.0]
+    uyku = []
+    h = tb.Hiz(10, uyku=lambda s: (uyku.append(s), zaman.__setitem__(0, zaman[0] + s)), saat=lambda: zaman[0])
+    h.bekle("x.org")
+    zaman[0] += 3
+    h.bekle("x.org")
+    h.bekle("y.org")
+    assert uyku == [7.0]
+
+
+def _pdf(satirlar):
+    """Tek sayfalı, metin tabanlı en küçük PDF (Helvetica, ASCII)."""
+    akis = "BT /F1 11 Tf 50 780 Td " + " ".join(f"({s}) Tj 0 -16 Td" for s in satirlar) + " ET"
+    nesneler = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+                f"<< /Length {len(akis)} >>\nstream\n{akis}\nendstream", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, yer = b"%PDF-1.4\n", []
+    for i, n in enumerate(nesneler, start=1):
+        yer.append(len(out))
+        out += f"{i} 0 obj\n{n}\nendobj\n".encode()
+    x = len(out)
+    out += f"xref\n0 {len(nesneler) + 1}\n0000000000 65535 f \n".encode() + b"".join(f"{y:010d} 00000 n \n".encode() for y in yer)
+    out += f"trailer\n<< /Size {len(nesneler) + 1} /Root 1 0 R >>\nstartxref\n{x}\n%%EOF\n".encode()
+    return out
+
+
+def test_docling_yoksa_pdfplumber_metin_tabanli_pdf(monkeypatch):
+    import pytest
+    pytest.importorskip("pdfplumber")
+    monkeypatch.setattr(tb, "docling_var", lambda: False)
+    c = te.yapilandirma()
+    bloklar, tablolar, y = tb.cozumle(_pdf(["Wheat tillage trial", "Results", "Grain yield was 612.5 kg/da in reduced tillage plots."]),
+                                      tb._cfg(c))
+    assert y == "pdfplumber" and tablolar == []
+    assert {"kind": "heading", "text": "Results", "page": 1} in bloklar
+    assert any("612.5 kg/da" in b["text"] and b["page"] == 1 for b in bloklar if b["kind"] == "text")
+
+
+def test_ozet_bilgisi_kapali_erisim_once_ozet_metni_saklanmaz(tmp_path):
+    c = te.yapilandirma()
+    durum = hazir(tmp_path, [])
+    yol = kunye_dosyasi(tmp_path, [kn(1, yil=2024), kn(2, acik=False, pdf=False, lisans=None, yil=2019), kn(3, yil=2025)])
+    istek = []
+    ozet = "Bu çalışmanın amacı buğday üretiminde azotlu gübrenin etkisini belirlemektir. Dane verimi 612,5 kg/da olarak bulunmuştur."
+    ters = {}
+    for i, k in enumerate(ozet.split()):
+        ters.setdefault(k, []).append(i)
+
+    def getir(url):
+        istek.append(url)
+        return {"results": [{"id": "https://openalex.org/W2", "abstract_inverted_index": ters}, {"id": "https://openalex.org/W3"}]}
+
+    db = tb.baglan(durum)
+    r = tb.ozet_bilgileri(db, {**c, "belge_isleme": {**c["belge_isleme"]}}, SIMDI, 2, getir, yol, uyku=lambda s: None)
+    assert r == {"secilen": 2, "ozetli": 1, "hata": None}
+    assert "W2%7CW3" in istek[0] or "W2|W3" in istek[0]  # kapalı önce, sonra en yeni yıl
+    assert "mailto" not in istek[0]
+    rows = {o: (k, json.loads(a)) for o, k, a in db.execute("SELECT openalex, kullanim, alanlar FROM ozet_bilgi")}
+    k, a = rows["W2"]
+    assert k == "kapalı erişim: yalnız künye ve özet bilgisi" and a["ozet_var"]
+    assert "612,5 kg/da" in a["bilgi"]["verim"][0]["metin"] and a["bilgi"]["urunler"] == ["wheat"]
+    assert a["bilgi"]["kaynak"] == "https://doi.org/10.1/2"
+    assert ozet not in json.dumps(a, ensure_ascii=False) or len(ozet) <= 300  # özet metni bütün olarak saklanmaz
+    assert not rows["W3"][1]["ozet_var"] and rows["W3"][1]["bilgi"] is None
+    assert tb.ozet_bilgileri(db, c, SIMDI, 5, getir, yol, uyku=lambda s: None)["secilen"] == 1  # yalnız kalan W1

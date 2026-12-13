@@ -536,14 +536,16 @@
   ]
  },
  "belge_isleme": {
-  "parti": 2,
+  "parti": 4,
   "butce_sn": 600,
   "en_buyuk_bayt": 30000000,
   "en_cok_sayfa": 60,
   "alinti_karakter": 300,
   "kategori_basina": 5,
   "izinli_alan_soneki": ".gov.tr",
-  "sayisal_kayit_siniri": 2000
+  "sayisal_kayit_siniri": 2000,
+  "alan_araligi_sn": 10,
+  "ozet_parti": 200
  },
  "konu_sozlugu": {
   "arastirma_projesi": [
