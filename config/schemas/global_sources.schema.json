@@ -102,7 +102,8 @@
       "discovery_method": {
         "enum": [
           "rss",
-          "news_sitemap"
+          "news_sitemap",
+          "api"
         ]
       },
       "sitemap_url": {
@@ -118,14 +119,22 @@
       },
       "filter": {
         "enum": [
-          "agri_only"
+          "agri_only",
+          "eurostat_tarim"
         ],
-        "description": "Genel haber akışı: yalnızca başlığında tarım terimi geçen haberler alınır"
+        "description": "agri_only: genel haber akışında yalnız başlığında tarım terimi geçenler; eurostat_tarim: Eurostat veri seti güncelleme akışında yalnız tarım veri setleri (kod öneki: APRO, AACT, AEI, AGR, EF, ORG, TAG, FOOD, SDG_02)"
       },
       "access_note": {
         "type": "string",
         "minLength": 10,
         "description": "Erişim denetiminin (app.erisim_denetimi) kayıt değişikliği gerekçesi: tarih ve ölçülen kanıt."
+      },
+      "api": {
+        "enum": [
+          "worldbank_wds",
+          "openalex"
+        ],
+        "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
       }
     },
     "allOf": [
@@ -163,6 +172,11 @@
             {
               "required": [
                 "sitemap_urls"
+              ]
+            },
+            {
+              "required": [
+                "api"
               ]
             }
           ]

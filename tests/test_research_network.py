@@ -21,7 +21,7 @@ def test_no_implicit_publish():
     assert json.loads((ROOT/"config/research.json").read_text())["publish_enabled"] is False
     for s in registry():
         if s["enabled"]:
-            assert s["status"]=="ok" and (s.get("feed_url") or s.get("sitemap_url"))
+            assert s["status"]=="ok" and (s.get("feed_url") or s.get("sitemap_url") or s.get("sitemap_urls") or s.get("api"))
         else:
             assert s["status"]=="manual_review"
     assert not intake(dict(url="https://example.org/a",publisher="Example",title="Test",published="2026-12-01",region="ABD",topic="feed"),"2026-12-06")["publishable"]

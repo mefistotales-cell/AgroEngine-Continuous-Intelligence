@@ -1,0 +1,73 @@
+"""Resmî JSON API kanalları: RSS'i olmayan kurumların tarihli yayın listesi (Hedef 150/168, 13 Aralık 2026).
+
+Kayıtta `api` alanı olan kaynak `source_intake.read_once`'ta RSS yerine buradan okunur. Her bağdaştırıcı yalnız
+istek adresini kurar ve yanıtı (bağlantı, başlık, tarih, özet) satırlarına çevirir; ağ, robots, tarih penceresi ve
+sınıflandırma ortak hattadır. Anahtar gerektiren API yoktur; ücretli katman kullanılmaz.
+
+- `worldbank_wds`: Dünya Bankası Documents & Reports API (v3), son 30 gün, "Publications & Research" türü, tarım
+  araması. Haber API'si (v2/news) Eylül 2026'dan beri güncellenmiyor; kullanılmaz.
+- `openalex`: OpenAlex works, "Agricultural and Biological Sciences" alanı (field 11), son 7 gün, makale. Künyedir,
+  bulgu değildir (bilimsel motor ayrıca okur).
+"""
+import json
+import urllib.parse
+from datetime import date, timedelta
+
+V2_KATMAN = "Veri toplama"
+ACCEPT_JSON = "application/json"
+SINIR = 30
+
+
+def _https(u):
+    u = str(u or "").strip()
+    return "https://" + u[len("http://"):] if u.startswith("http://") else u
+
+
+def _cdata(v):
+    return v.get("cdata!", "") if isinstance(v, dict) else str(v or "")
+
+
+def worldbank_wds(gun):
+    bas = (date.fromisoformat(gun) - timedelta(days=30)).isoformat()
+    q = {"format": "json", "rows": SINIR, "qterm": "agriculture", "strdate": bas, "srt": "docdt", "order": "desc",
+         "majdocty_exact": "Publications & Research", "fl": "docdt,display_title,url,docty,abstracts"}
+    return "https://search.worldbank.org/api/v3/wds?" + urllib.parse.urlencode(q)
+
+
+def worldbank_wds_satirlar(veri):
+    docs = (veri or {}).get("documents") or {}
+    for k, d in docs.items():
+        if k == "facets" or not isinstance(d, dict):
+            continue
+        yield {"link": _https(d.get("url")), "title": _cdata(d.get("display_title")).strip(),
+               "stamp": str(d.get("docdt") or ""), "summary": _cdata(d.get("abstracts"))[:600]}
+
+
+def openalex(gun):
+    bas = (date.fromisoformat(gun) - timedelta(days=7)).isoformat()
+    q = {"filter": f"topics.field.id:11,from_publication_date:{bas},to_publication_date:{gun},type:article",
+         "sort": "publication_date:desc", "per-page": SINIR, "select": "id,doi,display_name,publication_date"}
+    return "https://api.openalex.org/works?" + urllib.parse.urlencode(q, safe=":,")
+
+
+def openalex_satirlar(veri):
+    for w in (veri or {}).get("results") or []:
+        yield {"link": _https(w.get("doi") or w.get("id")), "title": str(w.get("display_name") or "").strip(),
+               "stamp": str(w.get("publication_date") or ""), "summary": ""}
+
+
+KANALLAR = {"worldbank_wds": (worldbank_wds, worldbank_wds_satirlar), "openalex": (openalex, openalex_satirlar)}
+
+
+def istek(ad, gun):
+    if ad not in KANALLAR:
+        raise ValueError(f"Bilinmeyen API kanalı: {ad}")
+    return KANALLAR[ad][0](gun)
+
+
+def satirlar(ad, govde):
+    try:
+        veri = json.loads(govde)
+    except ValueError as e:
+        raise ValueError(f"API yanıtı JSON değil: {e}") from e
+    return [s for s in KANALLAR[ad][1](veri) if s["link"].startswith("https://") and s["title"] and s["stamp"]]
