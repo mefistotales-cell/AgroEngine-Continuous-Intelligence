@@ -1,0 +1,5287 @@
+{
+ "aciklama": "Ziraat odaları ek hedef listesi (editör isteği, 13 Aralık 2026): Türkiye 250'ye ek, her il ve ilçe ziraat odası. Kaynak TZOB 'Ziraat Odaları İletişim Bilgileri' sayfası; yalnız il ve ilçe alınır (iletişim bilgisi yazılmaz). scripts/ziraat_odalari_listesi.py ile yenilenir, elle düzenlenmez. Durum scripts/turkiye_250_sayim.py ile kayıttan hesaplanır.",
+ "kaynak": {
+  "url": "https://www.tzob.org.tr/ziraat-odalari-iletisim-bilgileri/",
+  "sayfa_guncelleme": "2026-03-02T09:57:34"
+ },
+ "odalar": [
+  {
+   "ad": "Adana Aladağ Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Aladağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Ceyhan Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Ceyhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Feke Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Feke",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana İmamoğlu Ziraat Odası",
+   "il": "Adana",
+   "ilce": "İmamoğlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Karaisalı Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Karaisalı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Karataş Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Karataş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Kozan Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Kozan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Pozantı Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Pozantı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Saimbeyli Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Saimbeyli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Sarıçam Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Sarıçam",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Seyhan Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Seyhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Tufanbeyli Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Tufanbeyli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Yumurtalık Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Yumurtalık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Yüreğir Ziraat Odası",
+   "il": "Adana",
+   "ilce": "Yüreğir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Adıyaman Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Adıyaman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Besni Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Besni",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Çelikhan Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Çelikhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Gerger Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Gerger",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Gölbaşı Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Gölbaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Kahta Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Kahta",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Samsat Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Samsat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Sincik Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Sincik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adıyaman Tut Ziraat Odası",
+   "il": "Adıyaman",
+   "ilce": "Tut",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Afyonkarahisar Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Afyonkarahisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Başmakçı Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Başmakçı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Bayat Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Bayat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Bolvadin Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Bolvadin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Çay Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Çay",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Çobanlar Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Çobanlar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Dazkırı Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Dazkırı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Dinar Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Dinar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Emirdağ Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Emirdağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Hocalar Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Hocalar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar İhsaniye Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "İhsaniye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar İscehisar Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "İscehisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Sandıklı Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Sandıklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Sinanpaşa Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Sinanpaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Sultandağı Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Sultandağı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Şuhut Ziraat Odası",
+   "il": "Afyonkarahisar",
+   "ilce": "Şuhut",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Ağrı Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Ağrı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Diyadin Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Diyadin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Doğubayazıt Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Doğubayazıt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Eleşkirt Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Eleşkirt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Hamur Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Hamur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Patnos Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Patnos",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Taşlıçay Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Taşlıçay",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ağrı Tutak Ziraat Odası",
+   "il": "Ağrı",
+   "ilce": "Tutak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Amasya Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Amasya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Göynücek Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Göynücek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Gümüşhacıköy Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Gümüşhacıköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Merzifon Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Merzifon",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Suluova Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Suluova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya Taşova Ziraat Odası",
+   "il": "Amasya",
+   "ilce": "Taşova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Akyurt Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Akyurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Ayaş Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Ayaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Bala Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Bala",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Beypazarı Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Beypazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Çubuk Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Çubuk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Elmadağ Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Elmadağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Gölbaşı Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Gölbaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Güdül Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Güdül",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Haymana Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Haymana",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Kalecik Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Kalecik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Kahramankazan Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Kahramankazan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Kızılcahamam Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Kızılcahamam",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Nallıhan Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Nallıhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Polatlı Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Polatlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Sincan Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Sincan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Şereflikoçhisar Ziraat Odası",
+   "il": "Ankara",
+   "ilce": "Şereflikoçhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Alanya Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Alanya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Demre Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Demre",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Elmalı Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Elmalı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Finike Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Finike",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Gazipaşa Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Gazipaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Kaş Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Kaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Korkuteli Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Korkuteli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Kumluca Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Kumluca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Manavgat Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Manavgat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Muratpaşa Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Muratpaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Serik Ziraat Odası",
+   "il": "Antalya",
+   "ilce": "Serik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Artvin Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Artvin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Ardanuç Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Ardanuç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Arhavi Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Arhavi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Borçka Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Borçka",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Hopa Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Hopa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Artvin Şavşat Ziraat Odası",
+   "il": "Artvin",
+   "ilce": "Şavşat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Bozdoğan Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Bozdoğan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Buharkent Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Buharkent",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Çine Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Çine",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Didim Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Didim",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Germencik Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Germencik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın İncirliova Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "İncirliova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Karacasu Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Karacasu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Karpuzlu Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Karpuzlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Koçarlı Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Koçarlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Köşk Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Köşk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Kuyucak Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Kuyucak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Nazilli Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Nazilli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Söke Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Söke",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Sultanhisar Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Sultanhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Yenipazar Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Yenipazar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Efeler Ziraat Odası",
+   "il": "Aydın",
+   "ilce": "Efeler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Ayvalık Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Ayvalık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Balya Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Balya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Bandırma Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Bandırma",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Bigadiç Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Bigadiç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Burhaniye Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Burhaniye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Dursunbey Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Dursunbey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Edremit Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Edremit",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Erdek Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Erdek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Gönen Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Gönen",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Havran Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Havran",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir İvrindi Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "İvrindi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Kepsut Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Kepsut",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Manyas Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Manyas",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Savaştepe Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Savaştepe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Sındırgı Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Sındırgı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Susurluk Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Susurluk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Karesi Ziraat Odası",
+   "il": "Balıkesir",
+   "ilce": "Karesi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Bilecik Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Bilecik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Bozüyük Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Bozüyük",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Gölpazarı Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Gölpazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Osmaneli Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Osmaneli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Pazaryeri Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Pazaryeri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bilecik Yenipazar Ziraat Odası",
+   "il": "Bilecik",
+   "ilce": "Yenipazar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bingöl Bingöl Ziraat Odası",
+   "il": "Bingöl",
+   "ilce": "Bingöl",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Adilcevaz Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Adilcevaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Ahlat Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Ahlat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Güroymak Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Güroymak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Hizan Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Hizan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Mutki Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Mutki",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bitlis Tatvan Ziraat Odası",
+   "il": "Bitlis",
+   "ilce": "Tatvan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Bolu Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Bolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Dörtdivan Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Dörtdivan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Gerede Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Gerede",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Göynük Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Göynük",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Kıbrıscık Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Kıbrıscık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Mudurnu Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Mudurnu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Seben Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Seben",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Yeniçağa Ziraat Odası",
+   "il": "Bolu",
+   "ilce": "Yeniçağa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Burdur Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Burdur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Ağlasun Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Ağlasun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Bucak Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Bucak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Çavdır Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Çavdır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Gölhisar Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Gölhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Karamanlı Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Karamanlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Tefenni Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Tefenni",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Yeşilova Ziraat Odası",
+   "il": "Burdur",
+   "ilce": "Yeşilova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Gemlik Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Gemlik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Gürsu Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Gürsu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa İnegöl Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "İnegöl",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa İznik Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "İznik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Karacabey Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Karacabey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Keles Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Keles",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Kestel Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Kestel",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Mudanya Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Mudanya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Mustafakemalpaşa Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Mustafakemalpaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Nilüfer Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Nilüfer",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Orhaneli Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Orhaneli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Orhangazi Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Orhangazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Osmangazi Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Osmangazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Yenişehir Ziraat Odası",
+   "il": "Bursa",
+   "ilce": "Yenişehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Çanakkale Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Çanakkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Ayvacık Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Ayvacık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Bayramiç Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Bayramiç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Biga Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Biga",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Çan Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Çan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Eceabat Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Eceabat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Ezine Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Ezine",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Gelibolu Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Gelibolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Lapseki Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Lapseki",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Yenice Ziraat Odası",
+   "il": "Çanakkale",
+   "ilce": "Yenice",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Çankırı Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Çankırı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Çerkeş Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Çerkeş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Eldivan Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Eldivan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Ilgaz Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Ilgaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Kızılırmak Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Kızılırmak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Korgun Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Korgun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Kurşunlu Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Kurşunlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Şabanözü Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Şabanözü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çankırı Yapraklı Ziraat Odası",
+   "il": "Çankırı",
+   "ilce": "Yapraklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Çorum Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Çorum",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Alaca Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Alaca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Bayat Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Bayat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Boğazkale Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Boğazkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Dodurga Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Dodurga",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum İskilip Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "İskilip",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Kargı Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Kargı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Laçin Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Laçin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Mecitözü Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Mecitözü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Ortaköy Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Ortaköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Osmancık Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Osmancık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Sungurlu Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Sungurlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Uğurludağ Ziraat Odası",
+   "il": "Çorum",
+   "ilce": "Uğurludağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Acıpayam Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Acıpayam",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Baklan Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Baklan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Bekilli Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Bekilli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Beyağaç Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Beyağaç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Bozkurt Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Bozkurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Buldan Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Buldan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Çal Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Çal",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Çameli Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Çameli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Çardak Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Çardak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Çivril Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Çivril",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Güney Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Güney",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Honaz Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Honaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Kale Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Kale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Sarayköy Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Sarayköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Tavas Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Tavas",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Denizli Merkezefendi Ziraat Odası",
+   "il": "Denizli",
+   "ilce": "Merkezefendi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Bismil Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Bismil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Çermik Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Çermik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Çınar Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Çınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Dicle Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Dicle",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Ergani Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Ergani",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Hani Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Hani",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Kulp Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Kulp",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Silvan Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Silvan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Sur Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Sur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Yenişehir Ziraat Odası",
+   "il": "Diyarbakır",
+   "ilce": "Yenişehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Edirne Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Edirne",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Enez Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Enez",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Havsa Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Havsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne İpsala Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "İpsala",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Keşan Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Keşan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Lalapaşa Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Lalapaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Meriç Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Meriç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Uzunköprü Ziraat Odası",
+   "il": "Edirne",
+   "ilce": "Uzunköprü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Elazığ Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Elazığ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Baskil Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Baskil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Karakoçan Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Karakoçan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Keban Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Keban",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Kovancılar Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Kovancılar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Elazığ Sivrice Ziraat Odası",
+   "il": "Elazığ",
+   "ilce": "Sivrice",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan Erzincan Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "Erzincan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan Çayırlı Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "Çayırlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan İliç Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "İliç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan Refahiye Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "Refahiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan Tercan Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "Tercan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzincan Üzümlü Ziraat Odası",
+   "il": "Erzincan",
+   "ilce": "Üzümlü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Aşkale Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Aşkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Aziziye Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Aziziye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Çat Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Çat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Hınıs Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Hınıs",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Horasan Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Horasan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum İspir Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "İspir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Karaçoban Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Karaçoban",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Karayazı Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Karayazı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Köprüköy Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Köprüköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Narman Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Narman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Oltu Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Oltu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Pasinler Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Pasinler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Şenkaya Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Şenkaya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Tekman Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Tekman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Tortum Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Tortum",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Yakutiye Ziraat Odası",
+   "il": "Erzurum",
+   "ilce": "Yakutiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Alpu Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Alpu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Beylikova Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Beylikova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Çifteler Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Çifteler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Günyüzü Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Günyüzü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Han Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Han",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir İnönü Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "İnönü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Mahmudiye Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Mahmudiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Mihalıççık Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Mihalıççık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Odunpazarı Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Odunpazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Sarıcakaya Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Sarıcakaya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Seyitgazi Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Seyitgazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Sivrihisar Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Sivrihisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Tepebaşı Ziraat Odası",
+   "il": "Eskişehir",
+   "ilce": "Tepebaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Araban Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Araban",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep İslahiye Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "İslahiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Karkamış Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Karkamış",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Nizip Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Nizip",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Nurdağı Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Nurdağı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Oğuzeli Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Oğuzeli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Şahinbey Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Şahinbey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Şehitkamil Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Şehitkamil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep Yavuzeli Ziraat Odası",
+   "il": "Gaziantep",
+   "ilce": "Yavuzeli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Giresun Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Giresun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Alucra Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Alucra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Bulancak Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Bulancak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Çamoluk Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Çamoluk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Çanakçı Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Çanakçı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Dereli Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Dereli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Espiye Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Espiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Eynesil Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Eynesil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Görele Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Görele",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Güce Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Güce",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Keşap Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Keşap",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Piraziz Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Piraziz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Şebinkarahisar Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Şebinkarahisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Tirebolu Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Tirebolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Yağlıdere Ziraat Odası",
+   "il": "Giresun",
+   "ilce": "Yağlıdere",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gümüşhane Gümüşhane Ziraat Odası",
+   "il": "Gümüşhane",
+   "ilce": "Gümüşhane",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gümüşhane Kelkit Ziraat Odası",
+   "il": "Gümüşhane",
+   "ilce": "Kelkit",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gümüşhane Kürtün Ziraat Odası",
+   "il": "Gümüşhane",
+   "ilce": "Kürtün",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gümüşhane Şiran Ziraat Odası",
+   "il": "Gümüşhane",
+   "ilce": "Şiran",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hakkari Hakkari Ziraat Odası",
+   "il": "Hakkari",
+   "ilce": "Hakkari",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hakkari Şemdinli Ziraat Odası",
+   "il": "Hakkari",
+   "ilce": "Şemdinli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hakkari Yüksekova Ziraat Odası",
+   "il": "Hakkari",
+   "ilce": "Yüksekova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Altınözü Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Altınözü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Belen Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Belen",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Dörtyol Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Dörtyol",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Erzin Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Erzin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Hassa Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Hassa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Kırıkhan Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Kırıkhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Kumlu Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Kumlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Reyhanlı Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Reyhanlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Samandağ Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Samandağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Yayladağı Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Yayladağı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Antakya Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Antakya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Arsuz Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Arsuz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Defne Ziraat Odası",
+   "il": "Hatay",
+   "ilce": "Defne",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Isparta Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Isparta",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Eğirdir Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Eğirdir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Gelendost Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Gelendost",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Gönen Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Gönen",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Keçiborlu Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Keçiborlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Senirkent Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Senirkent",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Şarkikaraağaç Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Şarkikaraağaç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Yalvaç Ziraat Odası",
+   "il": "Isparta",
+   "ilce": "Yalvaç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Akdeniz Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Akdeniz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Anamur Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Anamur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Aydıncık Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Aydıncık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Erdemli Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Erdemli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Gülnar Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Gülnar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Mut Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Mut",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Silifke Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Silifke",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Tarsus Ziraat Odası",
+   "il": "Mersin",
+   "ilce": "Tarsus",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Arnavutköy Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Arnavutköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Başakşehir Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Başakşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Beykoz Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Beykoz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Büyükçekmece Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Büyükçekmece",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Çatalca Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Çatalca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Eyüpsultan Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Eyüpsultan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Kartal Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Kartal",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Sarıyer Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Sarıyer",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İstanbul Silivri Ziraat Odası",
+   "il": "İstanbul",
+   "ilce": "Silivri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Aliağa Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Aliağa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Bayındır Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Bayındır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Bergama Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Bergama",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Beydağ Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Beydağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Bornova Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Bornova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Çeşme Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Çeşme",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Dikili Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Dikili",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Foça Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Foça",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Karaburun Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Karaburun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Kemalpaşa Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Kemalpaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Kınık Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Kınık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Kiraz Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Kiraz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Menderes Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Menderes",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Menemen Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Menemen",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Ödemiş Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Ödemiş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Seferihisar Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Seferihisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Selçuk Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Selçuk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Tire Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Tire",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Torbalı Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Torbalı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Urla Ziraat Odası",
+   "il": "İzmir",
+   "ilce": "Urla",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Kars Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Kars",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Akyaka Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Akyaka",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Arpaçay Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Arpaçay",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Digor Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Digor",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Kağızman Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Kağızman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Sarıkamış Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Sarıkamış",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Selim Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Selim",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kars Susuz Ziraat Odası",
+   "il": "Kars",
+   "ilce": "Susuz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Kastamonu Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Kastamonu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Ağlı Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Ağlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Araç Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Araç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Bozkurt Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Bozkurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Cide Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Cide",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Daday Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Daday",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Devrekani Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Devrekani",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Doğanyurt Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Doğanyurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu İhsangazi Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "İhsangazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu İnebolu Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "İnebolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Seydiler Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Seydiler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Taşköprü Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Taşköprü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Tosya Ziraat Odası",
+   "il": "Kastamonu",
+   "ilce": "Tosya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Akkışla Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Akkışla",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Bünyan Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Bünyan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Develi Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Develi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Felahiye Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Felahiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri İncesu Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "İncesu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Kocasinan Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Kocasinan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Melikgazi Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Melikgazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Pınarbaşı Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Pınarbaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Sarıoğlan Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Sarıoğlan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Sarız Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Sarız",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Tomarza Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Tomarza",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Yahyalı Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Yahyalı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Yeşilhisar Ziraat Odası",
+   "il": "Kayseri",
+   "ilce": "Yeşilhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Kırklareli Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Kırklareli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Babaeski Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Babaeski",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Demirköy Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Demirköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Kofçaz Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Kofçaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Lüleburgaz Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Lüleburgaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Pınarhisar Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Pınarhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Vize Ziraat Odası",
+   "il": "Kırklareli",
+   "ilce": "Vize",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Kırşehir Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Kırşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Akçakent Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Akçakent",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Akpınar Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Akpınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Boztepe Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Boztepe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Çiçekdağı Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Çiçekdağı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Kaman Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Kaman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Mucur Ziraat Odası",
+   "il": "Kırşehir",
+   "ilce": "Mucur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Derince Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Derince",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Gebze Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Gebze",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Gölcük Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Gölcük",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli İzmit Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "İzmit",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Kandıra Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Kandıra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Karamürsel Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Karamürsel",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kocaeli Kartepe Ziraat Odası",
+   "il": "Kocaeli",
+   "ilce": "Kartepe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Akören Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Akören",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Akşehir Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Akşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Altınekin Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Altınekin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Beyşehir Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Beyşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Bozkır Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Bozkır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Cihanbeyli Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Cihanbeyli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Çeltik Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Çeltik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Çumra Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Çumra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Doğanhisar Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Doğanhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Emirgazi Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Emirgazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Ereğli Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Ereğli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Güneysınır Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Güneysınır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Hadim Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Hadim",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Hüyük Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Hüyük",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Ilgın Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Ilgın",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Kadınhanı Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Kadınhanı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Karapınar Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Karapınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Karatay Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Karatay",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Kulu Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Kulu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Meram Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Meram",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Sarayönü Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Sarayönü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Selçuklu Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Selçuklu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Seydişehir Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Seydişehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Tuzlukçu Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Tuzlukçu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Yunak Ziraat Odası",
+   "il": "Konya",
+   "ilce": "Yunak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Kütahya Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Kütahya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Altıntaş Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Altıntaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Aslanapa Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Aslanapa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Çavdarhisar Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Çavdarhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Domaniç Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Domaniç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Dumlupınar Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Dumlupınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Emet Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Emet",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Gediz Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Gediz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Hisarcık Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Hisarcık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Pazarlar Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Pazarlar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Simav Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Simav",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Şaphane Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Şaphane",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kütahya Tavşanlı Ziraat Odası",
+   "il": "Kütahya",
+   "ilce": "Tavşanlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Akçadağ Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Akçadağ",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Arapgir Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Arapgir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Arguvan Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Arguvan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Battalgazi Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Battalgazi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Darende Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Darende",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Doğanşehir Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Doğanşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Hekimhan Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Hekimhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Kuluncak Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Kuluncak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Pütürge Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Pütürge",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Yazıhan Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Yazıhan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Malatya Yeşilyurt Ziraat Odası",
+   "il": "Malatya",
+   "ilce": "Yeşilyurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Ahmetli Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Ahmetli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Akhisar Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Akhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Alaşehir Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Alaşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Demirci Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Demirci",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Gölmarmara Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Gölmarmara",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Gördes Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Gördes",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Kırkağaç Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Kırkağaç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Köprübaşı Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Köprübaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Kula Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Kula",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Salihli Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Salihli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Sarıgöl Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Sarıgöl",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Saruhanlı Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Saruhanlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Selendi Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Selendi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Soma Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Soma",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Turgutlu Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Turgutlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Şehzadeler Ziraat Odası",
+   "il": "Manisa",
+   "ilce": "Şehzadeler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Afşin Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Afşin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Andırın Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Andırın",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Çağlayancerit Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Çağlayancerit",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Ekinözü Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Ekinözü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Elbistan Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Elbistan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Göksun Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Göksun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Nurhak Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Nurhak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Pazarcık Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Pazarcık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Türkoğlu Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Türkoğlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Dulkadiroğlu Ziraat Odası",
+   "il": "Kahramanmaraş",
+   "ilce": "Dulkadiroğlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Derik Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Derik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Kızıltepe Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Kızıltepe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Mazıdağı Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Mazıdağı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Midyat Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Midyat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Nusaybin Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Nusaybin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Ömerli Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Ömerli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Savur Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Savur",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin Artuklu Ziraat Odası",
+   "il": "Mardin",
+   "ilce": "Artuklu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Bodrum Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Bodrum",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Dalaman Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Dalaman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Fethiye Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Fethiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Kavaklıdere Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Kavaklıdere",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Köyceğiz Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Köyceğiz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Milas Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Milas",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Ortaca Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Ortaca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Ula Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Ula",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Yatağan Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Yatağan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Menteşe Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Menteşe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muğla Seydikemer Ziraat Odası",
+   "il": "Muğla",
+   "ilce": "Seydikemer",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muş Muş Ziraat Odası",
+   "il": "Muş",
+   "ilce": "Muş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muş Bulanık Ziraat Odası",
+   "il": "Muş",
+   "ilce": "Bulanık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muş Korkut Ziraat Odası",
+   "il": "Muş",
+   "ilce": "Korkut",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muş Malazgirt Ziraat Odası",
+   "il": "Muş",
+   "ilce": "Malazgirt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Muş Varto Ziraat Odası",
+   "il": "Muş",
+   "ilce": "Varto",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Nevşehir Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Nevşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Acıgöl Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Acıgöl",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Avanos Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Avanos",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Derinkuyu Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Derinkuyu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Gülşehir Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Gülşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Hacıbektaş Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Hacıbektaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Kozaklı Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Kozaklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Nevşehir Ürgüp Ziraat Odası",
+   "il": "Nevşehir",
+   "ilce": "Ürgüp",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Niğde Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Niğde",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Altunhisar Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Altunhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Bor Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Bor",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Çamardı Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Çamardı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Çiftlik Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Çiftlik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Ulukışla Ziraat Odası",
+   "il": "Niğde",
+   "ilce": "Ulukışla",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Akkuş Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Akkuş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Aybastı Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Aybastı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Çamaş Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Çamaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Çatalpınar Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Çatalpınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Çaybaşı Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Çaybaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Fatsa Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Fatsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Gölköy Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Gölköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Gürgentepe Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Gürgentepe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu İkizce Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "İkizce",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Kabadüz Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Kabadüz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Kabataş Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Kabataş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Korgan Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Korgan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Kumru Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Kumru",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Mesudiye Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Mesudiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Perşembe Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Perşembe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Ulubey Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Ulubey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Ünye Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Ünye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Altınordu Ziraat Odası",
+   "il": "Ordu",
+   "ilce": "Altınordu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Rize Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Rize",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Ardeşen Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Ardeşen",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Çamlıhemşin Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Çamlıhemşin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Çayeli Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Çayeli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Derepazarı Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Derepazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Fındıklı Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Fındıklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Güneysu Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Güneysu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize İkizdere Ziraat Odası",
+   "il": "Rize",
+   "ilce": "İkizdere",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize İyidere Ziraat Odası",
+   "il": "Rize",
+   "ilce": "İyidere",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Kalkandere Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Kalkandere",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Rize Pazar Ziraat Odası",
+   "il": "Rize",
+   "ilce": "Pazar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Adapazarı Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Adapazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Akyazı Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Akyazı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Erenler Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Erenler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Ferizli Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Ferizli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Geyve Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Geyve",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Hendek Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Hendek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Karapürçek Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Karapürçek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Karasu Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Karasu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Kaynarca Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Kaynarca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Kocaali Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Kocaali",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Pamukova Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Pamukova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Sapanca Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Sapanca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Söğütlü Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Söğütlü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sakarya Taraklı Ziraat Odası",
+   "il": "Sakarya",
+   "ilce": "Taraklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Ondokuzmayıs Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Ondokuzmayıs",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Alaçam Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Alaçam",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Asarcık Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Asarcık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Ayvacık Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Ayvacık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Bafra Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Bafra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Çarşamba Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Çarşamba",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Havza Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Havza",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun İlkadım Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "İlkadım",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Kavak Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Kavak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Ladik Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Ladik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Salıpazarı Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Salıpazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Tekkeköy Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Tekkeköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Terme Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Terme",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Vezirköprü Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Vezirköprü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Yakakent Ziraat Odası",
+   "il": "Samsun",
+   "ilce": "Yakakent",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Siirt Ziraat Odası",
+   "il": "Siirt",
+   "ilce": "Siirt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Baykan Ziraat Odası",
+   "il": "Siirt",
+   "ilce": "Baykan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Eruh Ziraat Odası",
+   "il": "Siirt",
+   "ilce": "Eruh",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Kurtalan Ziraat Odası",
+   "il": "Siirt",
+   "ilce": "Kurtalan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Pervari Ziraat Odası",
+   "il": "Siirt",
+   "ilce": "Pervari",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Sinop Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Sinop",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Boyabat Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Boyabat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Durağan Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Durağan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Erfelek Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Erfelek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Gerze Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Gerze",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sinop Türkeli Ziraat Odası",
+   "il": "Sinop",
+   "ilce": "Türkeli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Sivas Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Sivas",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Akıncılar Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Akıncılar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Altınyayla Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Altınyayla",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Divriği Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Divriği",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Gemerek Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Gemerek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Gölova Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Gölova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Gürün Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Gürün",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Hafik Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Hafik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas İmranlı Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "İmranlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Kangal Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Kangal",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Koyulhisar Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Koyulhisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Suşehri Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Suşehri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Şarkışla Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Şarkışla",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Ulaş Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Ulaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Yıldızeli Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Yıldızeli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Zara Ziraat Odası",
+   "il": "Sivas",
+   "ilce": "Zara",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Çerkezköy Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Çerkezköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Çorlu Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Çorlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Hayrabolu Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Hayrabolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Malkara Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Malkara",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Muratlı Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Muratlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Saray Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Saray",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Şarköy Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Şarköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Süleymanpaşa Ziraat Odası",
+   "il": "Tekirdağ",
+   "ilce": "Süleymanpaşa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Tokat Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Tokat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Almus Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Almus",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Artova Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Artova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Erbaa Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Erbaa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Niksar Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Niksar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Pazar Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Pazar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Reşadiye Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Reşadiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Sulusaray Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Sulusaray",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Turhal Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Turhal",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Yeşilyurt Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Yeşilyurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Zile Ziraat Odası",
+   "il": "Tokat",
+   "ilce": "Zile",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Akçaabat Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Akçaabat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Araklı Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Araklı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Arsin Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Arsin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Beşikdüzü Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Beşikdüzü",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Çarşıbaşı Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Çarşıbaşı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Çaykara Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Çaykara",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Dernekpazarı Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Dernekpazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Düzköy Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Düzköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Hayrat Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Hayrat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Maçka Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Maçka",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Of Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Of",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Sürmene Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Sürmene",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Şalpazarı Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Şalpazarı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Tonya Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Tonya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Vakfıkebir Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Vakfıkebir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Yomra Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Yomra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trabzon Ortahisar Ziraat Odası",
+   "il": "Trabzon",
+   "ilce": "Ortahisar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tunceli Tunceli Ziraat Odası",
+   "il": "Tunceli",
+   "ilce": "Tunceli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tunceli Çemişgezek Ziraat Odası",
+   "il": "Tunceli",
+   "ilce": "Çemişgezek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tunceli Pertek Ziraat Odası",
+   "il": "Tunceli",
+   "ilce": "Pertek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Akçakale Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Akçakale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Birecik Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Birecik",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Bozova Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Bozova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Ceylanpınar Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Ceylanpınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Halfeti Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Halfeti",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Harran Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Harran",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Hilvan Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Hilvan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Siverek Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Siverek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Suruç Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Suruç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Viranşehir Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Viranşehir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Haliliye Ziraat Odası",
+   "il": "Şanlıurfa",
+   "ilce": "Haliliye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Uşak Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Uşak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Banaz Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Banaz",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Eşme Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Eşme",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Karahallı Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Karahallı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Sivaslı Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Sivaslı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Ulubey Ziraat Odası",
+   "il": "Uşak",
+   "ilce": "Ulubey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Başkale Ziraat Odası",
+   "il": "Van",
+   "ilce": "Başkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Çaldıran Ziraat Odası",
+   "il": "Van",
+   "ilce": "Çaldıran",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Çatak Ziraat Odası",
+   "il": "Van",
+   "ilce": "Çatak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Erciş Ziraat Odası",
+   "il": "Van",
+   "ilce": "Erciş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Gevaş Ziraat Odası",
+   "il": "Van",
+   "ilce": "Gevaş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Gürpınar Ziraat Odası",
+   "il": "Van",
+   "ilce": "Gürpınar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Muradiye Ziraat Odası",
+   "il": "Van",
+   "ilce": "Muradiye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Özalp Ziraat Odası",
+   "il": "Van",
+   "ilce": "Özalp",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Saray Ziraat Odası",
+   "il": "Van",
+   "ilce": "Saray",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Van Tuşba Ziraat Odası",
+   "il": "Van",
+   "ilce": "Tuşba",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Yozgat Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Yozgat",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Akdağmadeni Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Akdağmadeni",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Aydıncık Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Aydıncık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Boğazlıyan Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Boğazlıyan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Çandır Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Çandır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Çayıralan Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Çayıralan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Çekerek Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Çekerek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Kadışehri Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Kadışehri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Saraykent Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Saraykent",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Sarıkaya Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Sarıkaya",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Sorgun Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Sorgun",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Şefaatli Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Şefaatli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Yenifakılı Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Yenifakılı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Yerköy Ziraat Odası",
+   "il": "Yozgat",
+   "ilce": "Yerköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Zonguldak Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Zonguldak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Alaplı Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Çaycuma Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Çaycuma",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Devrek Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Devrek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Kdz. Ereğli Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Kdz. Ereğli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zonguldak Gökçebey Ziraat Odası",
+   "il": "Zonguldak",
+   "ilce": "Gökçebey",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Aksaray Ziraat Odası",
+   "il": "Aksaray",
+   "ilce": "Aksaray",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Ağaçören Ziraat Odası",
+   "il": "Aksaray",
+   "ilce": "Ağaçören",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Eskil Ziraat Odası",
+   "il": "Aksaray",
+   "ilce": "Eskil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Gülağaç Ziraat Odası",
+   "il": "Aksaray",
+   "ilce": "Gülağaç",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Ortaköy Ziraat Odası",
+   "il": "Aksaray",
+   "ilce": "Ortaköy",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bayburt Bayburt Ziraat Odası",
+   "il": "Bayburt",
+   "ilce": "Bayburt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Karaman Ziraat Odası",
+   "il": "Karaman",
+   "ilce": "Karaman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Ayrancı Ziraat Odası",
+   "il": "Karaman",
+   "ilce": "Ayrancı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Ermenek Ziraat Odası",
+   "il": "Karaman",
+   "ilce": "Ermenek",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Kazımkarabekir Ziraat Odası",
+   "il": "Karaman",
+   "ilce": "Kazımkarabekir",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Sarıveliler Ziraat Odası",
+   "il": "Karaman",
+   "ilce": "Sarıveliler",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırıkkale Kırıkkale Ziraat Odası",
+   "il": "Kırıkkale",
+   "ilce": "Kırıkkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırıkkale Çelebi Ziraat Odası",
+   "il": "Kırıkkale",
+   "ilce": "Çelebi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırıkkale Delice Ziraat Odası",
+   "il": "Kırıkkale",
+   "ilce": "Delice",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırıkkale Keskin Ziraat Odası",
+   "il": "Kırıkkale",
+   "ilce": "Keskin",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırıkkale Sulakyurt Ziraat Odası",
+   "il": "Kırıkkale",
+   "ilce": "Sulakyurt",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batman Batman Ziraat Odası",
+   "il": "Batman",
+   "ilce": "Batman",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batman Beşiri Ziraat Odası",
+   "il": "Batman",
+   "ilce": "Beşiri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batman Gercüş Ziraat Odası",
+   "il": "Batman",
+   "ilce": "Gercüş",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batman Kozluk Ziraat Odası",
+   "il": "Batman",
+   "ilce": "Kozluk",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şırnak Şırnak Ziraat Odası",
+   "il": "Şırnak",
+   "ilce": "Şırnak",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şırnak Cizre Ziraat Odası",
+   "il": "Şırnak",
+   "ilce": "Cizre",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şırnak İdil Ziraat Odası",
+   "il": "Şırnak",
+   "ilce": "İdil",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şırnak Silopi Ziraat Odası",
+   "il": "Şırnak",
+   "ilce": "Silopi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bartın Bartın Ziraat Odası",
+   "il": "Bartın",
+   "ilce": "Bartın",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bartın Amasra Ziraat Odası",
+   "il": "Bartın",
+   "ilce": "Amasra",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bartın Kurucaşile Ziraat Odası",
+   "il": "Bartın",
+   "ilce": "Kurucaşile",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ardahan Ardahan Ziraat Odası",
+   "il": "Ardahan",
+   "ilce": "Ardahan",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ardahan Göle Ziraat Odası",
+   "il": "Ardahan",
+   "ilce": "Göle",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Iğdır Iğdır Ziraat Odası",
+   "il": "Iğdır",
+   "ilce": "Iğdır",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Iğdır Aralık Ziraat Odası",
+   "il": "Iğdır",
+   "ilce": "Aralık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Iğdır Karakoyunlu Ziraat Odası",
+   "il": "Iğdır",
+   "ilce": "Karakoyunlu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Iğdır Tuzluca Ziraat Odası",
+   "il": "Iğdır",
+   "ilce": "Tuzluca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Yalova Yalova Ziraat Odası",
+   "il": "Yalova",
+   "ilce": "Yalova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Karabük Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Karabük",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Eflani Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Eflani",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Eskipazar Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Eskipazar",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Ovacık Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Ovacık",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Safranbolu Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Safranbolu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karabük Yenice Ziraat Odası",
+   "il": "Karabük",
+   "ilce": "Yenice",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kilis Kilis Ziraat Odası",
+   "il": "Kilis",
+   "ilce": "Kilis",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kilis Elbeyli Ziraat Odası",
+   "il": "Kilis",
+   "ilce": "Elbeyli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kilis Musabeyli Ziraat Odası",
+   "il": "Kilis",
+   "ilce": "Musabeyli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kilis Polateli Ziraat Odası",
+   "il": "Kilis",
+   "ilce": "Polateli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Osmaniye Ziraat Odası",
+   "il": "Osmaniye",
+   "ilce": "Osmaniye",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Bahçe Ziraat Odası",
+   "il": "Osmaniye",
+   "ilce": "Bahçe",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Düziçi Ziraat Odası",
+   "il": "Osmaniye",
+   "ilce": "Düziçi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Kadirli Ziraat Odası",
+   "il": "Osmaniye",
+   "ilce": "Kadirli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Toprakkale Ziraat Odası",
+   "il": "Osmaniye",
+   "ilce": "Toprakkale",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Düzce Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Düzce",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Akçakoca Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Akçakoca",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Cumayeri Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Cumayeri",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Çilimli Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Çilimli",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Gölyaka Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Gölyaka",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Gümüşova Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Gümüşova",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Kaynaşlı Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Kaynaşlı",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Düzce Yığılca Ziraat Odası",
+   "il": "Düzce",
+   "ilce": "Yığılca",
+   "kayit": [],
+   "kanal": []
+  }
+ ]
+}

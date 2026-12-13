@@ -9,6 +9,9 @@ Sınıflar: "kanalda" (en az bir kaydı ya da kanalı var), "sunucuda okunamadı
 "eksik" (hiç kaydı yok). Bir kurum, kaç kaydı olursa olsun bir benzersiz kaynaktır (ör. TarımTürk'ün 4 akışı).
 Bu sayım erişim sayımıdır; kaynağın bilgi ürettiği ayrıca (source_yield, intake) ölçülür.
 
+Ek hedef (250'ye girmez): config/ziraat_odalari.json, TZOB listesindeki her il ve ilçe ziraat odası (editör isteği,
+13 Aralık 2026). Aynı kurallarla sayılır; envanterde il bazında özet olarak ayrı bölümdür.
+
 Kullanım: python scripts/turkiye_250_sayim.py [--sunucu server-status.json] [--md docs/TURKIYE_250_ENVANTER.md]
 """
 import argparse
@@ -17,6 +20,26 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 KANALLAR = {"adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai", "tuik_sdmx"}
+
+
+def odalari_yukle(yol=None):
+    p = Path(yol or KOK / "config/ziraat_odalari.json")
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def say_odalar(odalar, kayitlar):
+    """Ek hedef: ziraat odaları. → {"toplam": {...}, "iller": {il: {...}}}; bilinmeyen kayıt adı ValueError."""
+    iller, toplam = {}, {"hedef": 0, "kanalda": 0, "eksik": 0}
+    for o in (odalar or {}).get("odalar", []):
+        bilinmeyen = [a for a in o["kayit"] if a not in kayitlar] + [c for c in o["kanal"] if c not in KANALLAR]
+        if bilinmeyen:
+            raise ValueError(f"{o['ad']}: kayıtta ya da kanallarda yok: {bilinmeyen}")
+        durum = "kanalda" if o["kayit"] or o["kanal"] else "eksik"
+        r = iller.setdefault(o["il"], {"hedef": 0, "kanalda": 0, "eksik": 0})
+        for d in (r, toplam):
+            d["hedef"] += 1
+            d[durum] += 1
+    return {"toplam": toplam, "iller": iller}
 
 
 def yukle(hedef=None, kayit=None):
@@ -73,6 +96,16 @@ def md(rap, sunucu_zamani=None):
     out += ["", "## Hedef listesi dışındaki Türkiye kayıtları", "",
             "Kayıtta Türkiye bölgesinde olup hedef listesinde karşılığı olmayanlar (sayıma girmez, silinmez):", ""]
     out += [f"- {n}" for n in rap["hedef_disi_kayitlar"]] or ["- yok"]
+    oda = rap.get("ziraat_odalari")
+    if oda:
+        t = oda["toplam"]
+        out += ["", "## Ek hedef: il ve ilçe ziraat odaları", "",
+                "250'ye girmez. Liste `config/ziraat_odalari.json` (TZOB 'Ziraat Odaları İletişim Bilgileri'; yalnız il ve ilçe).",
+                "", f"Hedef **{t['hedef']}** oda, kanalı olan **{t['kanalda']}**, kanalı olmayan **{t['eksik']}**.", "",
+                "| İl | Oda | Kanalda | Eksik |", "|---|---|---|---|"]
+        for il in sorted(oda["iller"], key=lambda x: x.replace("Ç", "C~").replace("İ", "I~").replace("Ş", "S~")):
+            r = oda["iller"][il]
+            out.append(f"| {il} | {r['hedef']} | {r['kanalda']} | {r['eksik']} |")
     return "\n".join(out) + "\n"
 
 
@@ -84,10 +117,14 @@ def main(argv=None):
     hedef, kayitlar = yukle()
     durum = json.loads(Path(a.sunucu).read_text(encoding="utf-8")) if a.sunucu else {}
     rap = say(hedef, kayitlar, (durum.get("server_sources") or {}).get("failed"))
+    odalar = odalari_yukle()
+    if odalar:
+        rap["ziraat_odalari"] = say_odalar(odalar, kayitlar)
     if a.md:
         Path(a.md).write_text(md(rap, durum.get("exported_at")), encoding="utf-8")
     print(json.dumps({"toplam": rap["toplam"], "kategoriler": {k: {x: v[x] for x in ("hedef", "kanalda", "eksik")}
-                                                               for k, v in rap["kategoriler"].items()}}, ensure_ascii=False))
+                                                               for k, v in rap["kategoriler"].items()},
+                      "ziraat_odalari": (rap.get("ziraat_odalari") or {}).get("toplam")}, ensure_ascii=False))
     return rap
 
 
