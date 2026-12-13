@@ -121,6 +121,11 @@
           "agri_only"
         ],
         "description": "Genel haber akışı: yalnızca başlığında tarım terimi geçen haberler alınır"
+      },
+      "access_note": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Erişim denetiminin (app.erisim_denetimi) kayıt değişikliği gerekçesi: tarih ve ölçülen kanıt."
       }
     },
     "allOf": [
