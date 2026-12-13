@@ -90,7 +90,8 @@ step agris "$PY" -m app.agris_pilot kos --state "$STATE" --cikti "$OUT" --arsiv 
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
 # Kaynak keşfi (salt okur, en çok 24 saatte bir): akışı bulunamayan Türkiye kaynaklarının liste adayları; sonuç sunucu paketiyle gelir.
-step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-son.json"
+# Damga adı 13 Ara 2026: aday listesi eklenince (config/kaynak_adaylari.json) keşif bir kez beklemeden çalışsın diye yenilendi.
+step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-son-2.json"
 # Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
 step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"

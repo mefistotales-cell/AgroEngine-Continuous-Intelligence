@@ -883,7 +883,11 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: timeout"
+    "last_error": "robots: timeout",
+    "kesif_adresleri": [
+      "https://tmo.gov.tr/haber-arsivi",
+      "https://tmo.gov.tr/tmo-ebulten-arsivi"
+    ]
   },
   {
     "name": "TCMB",
@@ -918,6 +922,7 @@
     "last_error": "GitHub/buluttan bağlantı sıfırlanıyor (13 Ara 2026); sunucu keşfi bekleniyor",
     "access_note": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; enstitü duyuru ve yayınları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek.",
     "kesif_adresleri": [
+      "https://arastirma.tarimorman.gov.tr/",
       "https://arastirma.tarimorman.gov.tr/tagem/Haberler",
       "https://arastirma.tarimorman.gov.tr/tagem/Duyurular"
     ]

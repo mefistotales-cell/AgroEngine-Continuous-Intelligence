@@ -103,3 +103,33 @@ def test_ana_sayfa_yasakken_robots_kurallari_raporlanir():
     assert r["sayfalar"][0]["robots"] is False and istek == []          # yasak ana sayfa yine açılmaz
     assert r["robots"]["kurallar"] == ["Disallow: /$", "Allow: /Haberler/"]
     assert r["robots"]["site_haritalari"] == ["https://www.ornek.gov.tr/sitemap.xml"]
+
+
+def test_tarihli_grup_icin_liste_denemesi_bulundugu_sayfadan():
+    r = kk.kesfet({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, fetch, lambda u: Robots(), "text/html", "Ajan")
+    assert r["gruplar"][0]["sayfa"] == "https://www.ornek.gov.tr/"
+    cagri = []
+
+    def okur(s):
+        cagri.append(s)
+        return {"status": "ok", "tarihli": 1, "items": [{"title": "TMO hububat alım fiyatlarını açıkladı"}]}
+    d = kk.liste_denemesi({"name": "Örnek", "homepage": "https://www.ornek.gov.tr/"}, r, okur)
+    assert len(d) == 1 and d[0]["liste_deseni"] == r"^/Haberler/2026/[^?]+$" and d[0]["oge"] == 1
+    assert cagri[0]["liste_url"] == "https://www.ornek.gov.tr/" and d[0]["basliklar"] == ["TMO hububat alım fiyatlarını açıkladı"]
+    assert kk.liste_denemesi({"homepage": "https://x/"}, {"gruplar": [], "ornekler": [{"onek": "/a/", "tarih": None}]}, okur) == []
+
+
+def test_adaylar_kayit_disi_ve_isaretli(tmp_path, monkeypatch):
+    from app import source_intake as si
+    gorulen = []
+    monkeypatch.setattr(kk, "kesfet", lambda s, *a: gorulen.append(s["name"]) or {"name": s["name"], "gruplar": [], "ornekler": []})
+    monkeypatch.setattr(si, "read_once", lambda s, d: {"status": "ok", "items": []})
+    r = kk.run(tmp_path, adlar=("TMO",), aday_listesi=[{"name": "Bursa Ticaret Borsası", "kategori": "borsa", "homepage": "https://www.bursatb.org.tr/"},
+                                                    {"name": "TMO", "kategori": "merkezi_kamu", "homepage": "https://tmo.gov.tr/"}])
+    assert sorted(gorulen) == ["Bursa Ticaret Borsası", "TMO"]                    # kayıttaki ad aday olarak tekrar taranmaz
+    aday = [k for k in r["kaynaklar"] if k.get("aday")]
+    assert [k["name"] for k in aday] == ["Bursa Ticaret Borsası"] and aday[0]["kategori"] == "borsa"
+
+
+def test_aday_listesi_gecerli():
+    assert 0 < len(kk.adaylar()) <= 60 and all(a["homepage"].startswith("https://") for a in kk.adaylar())

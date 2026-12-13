@@ -1,0 +1,175 @@
+{
+ "aciklama": "Sunucu keşfi adayları (kayıtta değil): bulut ağından açılmayan ya da TLS hatası veren Türkiye kurumları (13 Aralık 2026 taraması). Alan adları doğrulanmamıştır; keşif sonucu (yönlendirme, robots, haber grupları, liste denemesi) incelenmeden kayda eklenmez.",
+ "adaylar": [
+  {
+   "name": "Orta Karadeniz Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "homepage": "https://www.oka.org.tr/"
+  },
+  {
+   "name": "Güney Marmara Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "homepage": "https://www.gmka.gov.tr/"
+  },
+  {
+   "name": "BESD-BİR",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.besd-bir.org/"
+  },
+  {
+   "name": "FİSKOBİRLİK",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.fiskobirlik.org.tr/"
+  },
+  {
+   "name": "TARİŞ",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.taris.com.tr/"
+  },
+  {
+   "name": "TRAKYABİRLİK",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.trakyabirlik.org.tr/"
+  },
+  {
+   "name": "Türkiye Damızlık Koyun Keçi Yetiştiricileri Merkez Birliği",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.tudkiyeb.org.tr/"
+  },
+  {
+   "name": "TÜRKİYEM-BİR",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.turkiyembir.org/"
+  },
+  {
+   "name": "YUM-BİR",
+   "kategori": "uretici_birligi",
+   "homepage": "https://www.yumbir.org/"
+  },
+  {
+   "name": "TEPGE",
+   "kategori": "merkezi_kamu",
+   "homepage": "https://arastirma.tarimorman.gov.tr/tepge"
+  },
+  {
+   "name": "ODTÜ Teknokent",
+   "kategori": "teknoloji",
+   "homepage": "https://odtuteknokent.com.tr/"
+  },
+  {
+   "name": "Çukurova Teknokent",
+   "kategori": "teknoloji",
+   "homepage": "https://www.cukurovateknokent.com/"
+  },
+  {
+   "name": "Mersin Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.mersintb.org.tr/"
+  },
+  {
+   "name": "Afyonkarahisar Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.afyontb.org.tr/"
+  },
+  {
+   "name": "Amasya Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.amasyatb.org.tr/"
+  },
+  {
+   "name": "Antalya Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.antalyatb.org.tr/"
+  },
+  {
+   "name": "Aydın Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.aydintb.org.tr/"
+  },
+  {
+   "name": "Balıkesir Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.balikesirtb.org.tr/"
+  },
+  {
+   "name": "Bandırma Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.bandirmatb.org.tr/"
+  },
+  {
+   "name": "Bursa Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.bursatb.org.tr/"
+  },
+  {
+   "name": "Edirne Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.edirnetb.org.tr/"
+  },
+  {
+   "name": "Mardin Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.mardintb.org.tr/"
+  },
+  {
+   "name": "Tekirdağ Ticaret Borsası",
+   "kategori": "borsa",
+   "homepage": "https://www.tekirdagtb.org.tr/"
+  },
+  {
+   "name": "Akdeniz Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.akdeniz.edu.tr/"
+  },
+  {
+   "name": "Aksaray Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.aksaray.edu.tr/"
+  },
+  {
+   "name": "Bingöl Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.bingol.edu.tr/"
+  },
+  {
+   "name": "Bolu Abant İzzet Baysal Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.ibu.edu.tr/"
+  },
+  {
+   "name": "Dicle Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.dicle.edu.tr/"
+  },
+  {
+   "name": "Isparta Uygulamalı Bilimler Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.isparta.edu.tr/"
+  },
+  {
+   "name": "Kırşehir Ahi Evran Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.ahievran.edu.tr/"
+  },
+  {
+   "name": "Recep Tayyip Erdoğan Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.erdogan.edu.tr/"
+  },
+  {
+   "name": "Selçuk Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.selcuk.edu.tr/"
+  },
+  {
+   "name": "Siirt Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.siirt.edu.tr/"
+  },
+  {
+   "name": "Van Yüzüncü Yıl Üniversitesi",
+   "kategori": "universite",
+   "homepage": "https://www.yyu.edu.tr/"
+  }
+ ]
+}
