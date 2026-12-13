@@ -35,14 +35,17 @@ def soru_kimligi(soru):
     return soru if isinstance(soru, str) else soru["id"]
 
 
-def gorev_sec(db, sid):
-    """Pilot sorusunun talep ettiği görevlerden ürünü belli, en yüksek puanlı olan; yoksa en yüksek puanlı."""
+def gorev_sec(db, sid, haric=()):
+    """Pilot sorusunun talep ettiği görevlerden ürünü belli, en yüksek puanlı olan; yoksa en yüksek puanlı. Başka
+    pilotun aldığı görev (`haric`) atlanır; aynı eksik iki kez aranmaz."""
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
     try:
-        r = c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ? ORDER BY (urun IS NULL), puan DESC, gorev_id",
-                      (f'%"{sid}"%',)).fetchone()
-        return dict(r) if r else None
+        for r in c.execute("SELECT * FROM gorevler WHERE talep_edenler LIKE ? ORDER BY (urun IS NULL), puan DESC, gorev_id",
+                           (f'%"{sid}"%',)):
+            if r["gorev_id"] not in haric:
+                return dict(r)
+        return None
     finally:
         c.close()
 
@@ -132,17 +135,19 @@ def main(argv=None):
         from app import cozum_kesfi as ck
         t = ck.terimler()
         sec = {int(x) for x in a.yalniz.split(",")} if a.yalniz else None
+        alinan = {json.loads(j.read_text(encoding="utf-8"))["gorev"]["gorev_id"] for j in OUT.glob("*/acik-kesif.json")}
         for no, slug, _baslik, soru, *_ in p20.PILOTLAR:
             if sec and no not in sec:
                 continue
             d = OUT / f"{no:02d}-{slug}"
-            g = gorev_sec(a.kuyruk, soru_kimligi(soru))
+            g = gorev_sec(a.kuyruk, soru_kimligi(soru), alinan)
             if not g:
                 print(no, "görev yok", flush=True)
                 continue
             bas = time.time()
             s = ck.kesfet(g["eksik"], g["konu"], g["urun"], t=t, il=g["kapsam"], n=5, metin_ust=2)
             sure = round(time.time() - bas, 1)
+            alinan.add(g["gorev_id"])
             if a.ham:
                 h = Path(a.ham) / d.name
                 h.mkdir(parents=True, exist_ok=True)

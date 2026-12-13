@@ -72,3 +72,17 @@ def test_acik_kesif_sadelestirir_ozet_metnini_atar_turkiye_ve_olculmus_once():
     b = k.bolum(s)
     assert b.startswith(k.ISARET) and "https://doi.org/10.1/b" in b and "dergipark.org.tr/tr/search?q=x" in b
     assert "ÖZET" not in b and "doğrulanacak bilgi adayı" in b.lower()
+
+
+def test_acik_kesif_ayni_gorevi_iki_pilota_vermez(tmp_path):
+    import sqlite3
+    k = _yukle("pilot20_kesif")
+    db = tmp_path / "k.sqlite"
+    c = sqlite3.connect(db)
+    c.execute("CREATE TABLE gorevler (gorev_id, talep_edenler, urun, puan)")
+    c.executemany("INSERT INTO gorevler VALUES (?,?,?,?)", [("a", '["s1","s2"]', "milk", 90), ("b", '["s1"]', "milk", 50)])
+    c.commit()
+    c.close()
+    assert k.gorev_sec(str(db), "s1")["gorev_id"] == "a"
+    assert k.gorev_sec(str(db), "s1", {"a"})["gorev_id"] == "b"
+    assert k.gorev_sec(str(db), "s2", {"a"}) is None
