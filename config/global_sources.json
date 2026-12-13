@@ -4595,24 +4595,5 @@
     "liste_deseni": "^/(?:duyurular|haberler)/[^?]+$",
     "discovery_method": "liste",
     "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 4 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
-  },
-  {
-    "name": "Kırklareli Ticaret Borsası",
-    "region": "Türkiye",
-    "language": "tr",
-    "kind": "official",
-    "homepage": "https://www.kirklarelitb.org.tr/",
-    "topics": [
-      "market",
-      "policy"
-    ],
-    "status": "ok",
-    "feed_url": null,
-    "enabled": true,
-    "filter": "agri_only",
-    "liste_url": "https://www.kirklarelitb.org.tr/haberler",
-    "liste_deseni": "^/[^/?]+-\\d+/?$",
-    "discovery_method": "liste",
-    "access_note": "Türkiye 250 borsa (13 Aralık 2026): web adresi TOBB il bazında oda/borsa aramasından; robots.txt izinli; liste okuyucu buluttan denendi, 3 tarihli haber okundu. Fiyat bülteni ayrı kanal değil; yalnız tarım başlıkları (agri_only)."
   }
 ]
