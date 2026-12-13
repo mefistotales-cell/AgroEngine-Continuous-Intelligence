@@ -124,5 +124,8 @@ def classify_topic(title,summary,source_topics=()):
 
 # Agricultural vocabulary for general-news feeds (filter: "agri_only"). Title-only, normalized.
 AGRI_TERMS=r"\b(?:tarim\w*|ciftci\w*|hayvancilik\w*|zirai\w*|ziraat\w*|hasat\w*|rekolte\w*|gubre\w*|yem(?:i|in|e|de|den|ler|leri|lerin)?|yem fiyat\w*|tohum\w*|sulama\w*|sera(?:lar|da|larda|lari|ci\w*)?|besici\w*|buyukbas\w*|kucukbas\w*|sut(?:u|un|e|te|ten|ler)?|cig sut|bugday\w*|misir (?:hasad|fiyat|uretim|ekim|tarla|ithal|silaj)\w*|pamuk\w*|arpa(?:nin|ya|da)?|findik\w*|narenciye\w*|zeytin\w*|meyve\w*|sebze\w*|tavuk\w*|yumurta\w*|kirmizi et|tmo|tigem|tkdk|cks|kooperatif\w*|kirsal\w*|agricultur\w*|farm\w*|crop\w*|livestock|harvest\w*|fertili\w*)\b"
+# Kişi adı olarak "Çiftçi" (ör. "İçişleri Bakanı Çiftçi", "Bakan Çiftçi'ye"): bu kalıp eşleşmeden önce çıkarılır;
+# başlıkta ayrıca tarım terimi varsa (ör. "çiftçilere destek") yine tarımdır.
+KISI_CIFTCI=r"\bbakan(?:i)? (?:mustafa )?ciftci(?:ye|nin|den|yi)?\b"
 def is_agricultural(title):
-    return bool(re.search(AGRI_TERMS,normalize(title or "")))
+    return bool(re.search(AGRI_TERMS,re.sub(KISI_CIFTCI," ",normalize(title or ""))))

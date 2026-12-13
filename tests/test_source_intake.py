@@ -132,3 +132,11 @@ def test_tcmb_atom_akisi_http_baglantisi_kendi_alaninda_yukseltilir():
     src = {"name": "TCMB", "region": "Türkiye", "language": "tr", "homepage": "https://tcmb.gov.tr/", "topics": ["finance", "economics"]}
     items = parse_feed(raw, src, "2026-12-13")
     assert [(i["url"], i["published"]) for i in items] == [("https://www.tcmb.gov.tr/wps/wcm/connect/tr/anket", "2026-12-11")]
+
+
+def test_agri_only_kisi_adi_ciftci_tarim_sayilmaz():
+    from app.category_map import is_agricultural
+    assert not is_agricultural("İçişleri Bakanı Çiftçi: Yeni göreve iadeler")
+    assert not is_agricultural("Bakan Çiftçi'den açıklama")
+    assert is_agricultural("Bakan Yumaklı: çiftçiye destek") and is_agricultural("Bakan Çiftçi çiftçilere müjde verdi")
+    assert is_agricultural("Çiftçi Kayıt Sistemi başvuruları")
