@@ -3,7 +3,7 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **171**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **73**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **169**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
@@ -16,9 +16,9 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 | Kalkınma ajansları | 15 | 15 | 6 | 0 | 9 |
 | Üretici birlikleri ve kooperatifler | 15 | 15 | 4 | 0 | 11 |
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
-| Meslek kuruluşları | 10 | 10 | 1 | 0 | 9 |
+| Meslek kuruluşları | 10 | 10 | 3 | 0 | 7 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 71 | 4 | 171 |
+| **Toplam** | 250 | 246 | 73 | 4 | 169 |
 
 ## Merkezi kamu kurumları
 
@@ -285,9 +285,9 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Türkiye Ziraat Odaları Birliği | eksik | - |
+| Türkiye Ziraat Odaları Birliği | kanalda | Türkiye Ziraat Odaları Birliği |
 | Ziraat Mühendisleri Odası | kanalda | Ziraat Mühendisleri Odası |
-| Türk Veteriner Hekimleri Birliği | eksik | - |
+| Türk Veteriner Hekimleri Birliği | kanalda | Türk Veteriner Hekimleri Birliği |
 | Gıda Mühendisleri Odası | eksik | - |
 | Türkiye Odalar ve Borsalar Birliği | eksik | - |
 | Türkiye İhracatçılar Meclisi | eksik | - |
