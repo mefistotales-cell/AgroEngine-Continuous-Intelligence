@@ -14943,5 +14943,728 @@
     "discovery_method": "api",
     "okuma_gunu": "carsamba",
     "access_note": "Küresel 1000 Aşama 3 (13 Aralık 2026): OpenAlex kurum kaydı I4405258670 (National Institute of Crop Science, KR, ana sayfa https://www.nics.go.kr). Seçim: ülkesinde 2025 tarım alanı (field 11) makale sayısında ilk sıralarda (234). Haftalık okunur; okumada en çok 30 künye; künyedir, bulgu değildir."
+  },
+  {
+    "name": "Kansas State AgManager",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://agmanager.info/",
+    "topics": [
+      "economics",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://agmanager.info/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "AGRHYMET",
+    "region": "Afrika",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://agrhymet.cilss.int/",
+    "topics": [
+      "science",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://agrhymet.cilss.int/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 9 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Berkeley Earth",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://berkeleyearth.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://berkeleyearth.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 2 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Center for Farm Financial Management",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cffm.umn.edu/",
+    "topics": [
+      "economics",
+      "finance"
+    ],
+    "status": "ok",
+    "feed_url": "https://cffm.umn.edu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cuma"
+  },
+  {
+    "name": "Climate Hazards Center (CHIRPS)",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://chc.ucsb.edu/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://chc.ucsb.edu/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Civil Eats",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://civileats.com/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://civileats.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 20 öğe (12 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Copernicus İklim Değişikliği Servisi (C3S)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://climate.copernicus.eu/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://climate.copernicus.eu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "CORDEX",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cordex.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://cordex.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 1 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Dairy News",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://dairynews.today/",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://dairynews.today/rss/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 30 öğe (24 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "DataCite",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://datacite.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://datacite.org/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only). Künye/üst veri kaynağıdır; künye bilimsel bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Digital Earth Africa",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://digitalearthafrica.org/",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://digitalearthafrica.org/en_za/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "DOAJ",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://doaj.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://doaj.org/feed",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only). Künye/üst veri kaynağıdır; künye bilimsel bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "ECMWF",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ecmwf.int/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ecmwf.int/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "EFSA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.efsa.europa.eu/",
+    "topics": [
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.efsa.europa.eu:443/en/press/rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 6 öğe (1 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Avrupa Patent Ofisi (EPO)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.epo.org/",
+    "topics": [
+      "technology",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.epo.org/en/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only). Kurum haberleri; patent verisi (OPS) anahtar ister, okunmaz. Patent başvurusu çalışan teknoloji kanıtı değildir.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "ESDAC",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://esdac.jrc.ec.europa.eu/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://esdac.jrc.ec.europa.eu/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 3 öğe (2 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Feed Strategy",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.feedstrategy.com/",
+    "topics": [
+      "feed",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.feedstrategy.com/rss",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 8 öğe (3 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "FoodNavigator",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://foodnavigator.com/",
+    "topics": [
+      "consumption",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "discovery_method": "news_sitemap",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli haber site haritası bulundu, read_once ile doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "gunluk",
+    "sitemap_urls": [
+      "https://www.foodnavigator.com/arc/outboundfeeds/news-sitemap/"
+    ]
+  },
+  {
+    "name": "Fruit Growers News",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://fruitgrowersnews.com/",
+    "topics": [
+      "crops",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "NASA GPM (IMERG)",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://gpm.nasa.gov/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://gpm.nasa.gov/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 2 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Grain Central",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.graincentral.com/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.graincentral.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (3 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "US Grains Council",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://grains.org/",
+    "topics": [
+      "crops",
+      "trade"
+    ],
+    "status": "ok",
+    "feed_url": "https://grains.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (2 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Growing Produce",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.growingproduce.com/",
+    "topics": [
+      "crops",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.growingproduce.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (4 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "IEEE RAS",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ieee-ras.org/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ieee-ras.org/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "International Institute of Refrigeration",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://iifiir.org/",
+    "topics": [
+      "technology",
+      "trade"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "discovery_method": "news_sitemap",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli haber site haritası bulundu, read_once ile doğrulandı, son 30 günde 30 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cuma",
+    "sitemap_urls": [
+      "https://iifiir.org/sitemaps/news.xml"
+    ]
+  },
+  {
+    "name": "International Trade Centre",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.intracen.org/",
+    "topics": [
+      "trade",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.intracen.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Senegal ISRA",
+    "region": "Afrika",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://isra.sn/",
+    "topics": [
+      "crops",
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://isra.sn/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 7 öğe (4 tarım terimli başlık).",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Global Food Safety Initiative",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://mygfsi.com/",
+    "topics": [
+      "consumption",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://mygfsi.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "NOAA NCEI",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ncei.noaa.gov/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ncei.noaa.gov/news.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 3 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "OGC",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ogc.org/",
+    "topics": [
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ogc.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "PotatoPro",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.potatopro.com/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.potatopro.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (4 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "Research Square",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.researchsquare.com/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.researchsquare.com/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 30 öğe (30 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only). Ön baskı sunucusu: hakemli yayın değildir, hakemli kaynaklardan ayrı tutulur.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "USDA Risk Management Agency",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.rma.usda.gov/",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.rma.usda.gov/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "SAG Chile",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.sag.gob.cl/",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.sag.gob.cl/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "SARE",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://sare.org/",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 2 öğe (1 tarım terimli başlık).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "American Soybean Association",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://soygrowers.com/",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://soygrowers.com/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Global Environment Facility",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.thegef.org/",
+    "topics": [
+      "policy",
+      "finance"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.thegef.org/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık). Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Vegetable Growers News",
+    "region": "ABD",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://vegetablegrowersnews.com/",
+    "topics": [
+      "crops",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık).",
+    "okuma_gunu": "gunluk"
+  },
+  {
+    "name": "World Farmers' Organisation",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://wfo-oma.org/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 14 öğe (13 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "International Seed Federation",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://worldseed.org/",
+    "topics": [
+      "inputs",
+      "crops"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 1 öğe (0 tarım terimli başlık). Savunuculuk/sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "World Vegetable Center",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://worldveg.org/",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 6 öğe (3 tarım terimli başlık).",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "NSF Award Search",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.nsf.gov/awardsearch/",
+    "topics": [
+      "science",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "nsf_odul",
+    "filter": "agri_only",
+    "discovery_method": "api",
+    "okuma_gunu": "persembe",
+    "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): NSF Award Search API (api.nsf.gov, anahtarsız, robots.txt yok); son 30 günde özetinde 'agriculture' geçen ödüllerden başlığı tarım terimli olanlar. 13 Ara 2026 denemesinde süzgeçsiz 8 ödül, süzgeçten geçen 0. Ödül fonlanan projedir; sonuç ya da çalışan teknoloji kanıtı değildir."
   }
 ]

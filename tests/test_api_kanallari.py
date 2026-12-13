@@ -166,3 +166,17 @@ def test_gunluk_kaynak_gunde_tek_dongude_okunur():
     for saat in (0, 3, 8, 12, 16, 20):
         r = si.haftalik_atla(s, "2026-12-13", saat=saat)
         assert r["status"] == "ok" and r["items"] == [] and r["method"] == "gunluk"
+
+
+def test_nsf_odul_tarihi_ve_baglantisi():
+    u = ak.istek("nsf_odul", GUN)
+    assert u.startswith("https://api.nsf.gov/services/v1/awards.json?") and "dateStart=11/13/2026" in u
+    assert "dateEnd=12/13/2026" in u and "api_key" not in u.lower()
+    govde = json.dumps({"response": {"award": [
+        {"id": "2612345", "title": "Soil microbiome and crop yield", "date": "12/09/2026"},
+        {"id": "x1", "title": "Geçersiz kimlik", "date": "12/09/2026"},
+        {"id": "2612346", "title": "Tarihsiz", "date": ""}]}}).encode()
+    assert ak.satirlar("nsf_odul", govde) == [
+        {"link": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2612345", "title": "Soil microbiome and crop yield",
+         "stamp": "2026-12-09", "summary": ""}]
+    assert ak.satirlar("nsf_odul", b'{"response": {}}') == []
