@@ -15,16 +15,22 @@ GIRDI = ROOT / "datasets" / "maliyet" / "saha_beyanlari"
 CIKTI = ROOT / "reports" / "saha-beyani"
 
 
+SINIF = {"uretici_beyani": "üretici beyanı", "ticari_satici_sayfasi": "ticari satıcı sayfası"}
+
+
 def hesapla(b):
+    """Gider toplamı her kayıtta; gelir, net ve başabaş yalnız verim ve satış fiyatı beyan edildiyse."""
     out = {}
-    v_lo, v_hi = b["verim_kg_donum"]
-    f_lo, f_hi = b["satis_fiyati_tl_kg"]
-    gelir = (v_lo * f_lo, v_hi * f_hi)
+    gelirli = b.get("verim_kg_donum") and b.get("satis_fiyati_tl_kg")
     for y in b["sulama_yontemleri"]:
         g_lo = round(sum(k[y][0] for k in b["giderler"]), 2)
         g_hi = round(sum(k[y][1] for k in b["giderler"]), 2)
-        out[y] = {"gider": (g_lo, g_hi), "gelir": gelir, "net": (round(gelir[0] - g_hi, 2), round(gelir[1] - g_lo, 2)),
-                  "basabas_kg": (round(g_lo / f_hi), round(g_hi / f_lo))}
+        out[y] = {"gider": (g_lo, g_hi)}
+        if gelirli:
+            (v_lo, v_hi), (f_lo, f_hi) = b["verim_kg_donum"], b["satis_fiyati_tl_kg"]
+            gelir = (v_lo * f_lo, v_hi * f_hi)
+            out[y].update(gelir=gelir, net=(round(gelir[0] - g_hi, 2), round(gelir[1] - g_lo, 2)),
+                          basabas_kg=(round(g_lo / f_hi), round(g_hi / f_lo)))
     return out
 
 
@@ -40,18 +46,29 @@ def aralik(a, b):
 def rapor(b):
     h = hesapla(b)
     yy = b["sulama_yontemleri"]
-    sat = [f"# Saha beyanı: {b['urun']}, {b['il']} {b['ilce']}, {b['sezon']} ({b['ekim']})", "",
-           f"> Kanıt sınıfı **üretici beyanı**. {b['kaynak']}. Doğrulama: {b['dogrulama']}. Resmî istatistik ya da "
+    sinif = SINIF.get(b["kanit_sinifi"], b["kanit_sinifi"])
+    yer = f"{b['il']} {b['ilce']}".strip()
+    sat = [f"# {sinif.capitalize()}: {b['urun']}, {yer}, {b['sezon']} ({b['ekim']})", "",
+           f"> Kanıt sınıfı **{sinif}**. {b['kaynak']}. Doğrulama: {b['dogrulama']}. Resmî istatistik ya da "
            "AgroEngine maliyet motoru hesabı değildir; yayın değerleriyle karıştırılmaz.", "",
-           f"Birim {b['birim']}; parsel {b['parsel_donum']} dönüm.", "",
+           f"Birim {b['birim']}" + (f"; parsel {b['parsel_donum']} dönüm." if b.get("parsel_donum") else "."), "",
            "## Giderler", "", "| Kalem | " + " | ".join(y.capitalize() for y in yy) + " |", "|---|" + "---|" * len(yy)]
     for k in b["giderler"]:
-        not_ = " ¹" if k.get("varsayim") else ""
+        not_ = (" ¹" if k.get("varsayim") else "") + (" (~)" if k.get("yaklasik") else "")
         sat.append(f"| {k['kalem']}{not_} | " + " | ".join(aralik(*k[y]) for y in yy) + " |")
     sat.append("| **Toplam** | " + " | ".join(f"**{aralik(*h[y]['gider'])}**" for y in yy) + " |")
     for k in b["giderler"]:
         if k.get("varsayim"):
             sat += ["", f"¹ Varsayım: {k['varsayim']}."]
+    if b.get("sayfanin_kendi_toplami"):
+        sat += ["", f"Kaynağın kendi toplamı: {b['sayfanin_kendi_toplami']}."]
+    if b.get("sayfanin_ton_maliyeti"):
+        sat += ["", "Kaynağın ton başına maliyet tablosu: " + "; ".join(b["sayfanin_ton_maliyeti"]) + "."]
+    if b.get("celiskiler"):
+        sat += ["", "## Kaynaktaki çelişkiler (silinmedi)", ""] + [f"- {c}" for c in b["celiskiler"]]
+    if not ("gelir" in h[yy[0]]):
+        sat += ["", "## Kayıtta olmayan kalemler", ""] + [f"- {e}" for e in b["eksik_kalemler"]]
+        return "\n".join(sat) + "\n"
     sat += ["", "## Gelir ve net", "",
             f"Verim {aralik(*b['verim_kg_donum'])} kg/dönüm ({b['verim_notu']}); satış {aralik(*b['satis_fiyati_tl_kg'])} TL/kg.", "",
             "| | " + " | ".join(y.capitalize() for y in yy) + " |", "|---|" + "---|" * len(yy),

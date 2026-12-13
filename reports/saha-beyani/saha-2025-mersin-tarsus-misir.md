@@ -1,4 +1,4 @@
-# Saha beyanı: mısır (dane), Mersin Tarsus, 2025 (ana ürün)
+# Üretici beyanı: mısır (dane), Mersin Tarsus, 2025 (ana ürün)
 
 > Kanıt sınıfı **üretici beyanı**. Üretici beyanı (AgroEngine editörüyle görüşme, 13 Aralık 2026); kişisel bilgi saklanmaz. Doğrulama: beyan; bağımsız kaynakla doğrulanmadı. Resmî istatistik ya da AgroEngine maliyet motoru hesabı değildir; yayın değerleriyle karıştırılmaz.
 

@@ -1,0 +1,30 @@
+{
+ "id": "ticari-2026-maralfalfa-misir-silaji",
+ "kanit_sinifi": "ticari_satici_sayfasi",
+ "kaynak": "Maralfalfa, \"Mısır Silajı Maliyeti 2026: Tonu ve Dönümü Kaça\", https://www.maralfalfa.com.tr/misir-silaji-maliyeti/ (erişim 13 Aralık 2026; yazar ve tarih yok, '2026' etiketi). Satıcı kendi yem bitkisini (Maralfalfa) satıyor; karşılaştırma onun lehine kurulmuş",
+ "dogrulama": "ticari sayfa; bağımsız kaynakla doğrulanmadı; değerler '~' yaklaşık",
+ "il": "belirtilmemiş",
+ "ilce": "",
+ "urun": "mısır (silajlık)",
+ "sezon": 2026,
+ "ekim": "belirtilmemiş",
+ "birim": "TL/dönüm",
+ "parsel_donum": null,
+ "sulama_yontemleri": ["sayfa"],
+ "giderler": [
+  {"kalem": "Tohum (silajlık hibrit, 4–5 kg/dönüm)", "bilesen": "tohum", "sayfa": [2000, 2000], "yaklasik": true},
+  {"kalem": "Toprak işleme ve ekim (sürüm, diskaro, ekim makinesi)", "bilesen": "toprak işleme", "sayfa": [800, 800], "yaklasik": true},
+  {"kalem": "Gübre (temel + üst, N-P-K)", "bilesen": "gübre", "sayfa": [2000, 2000], "yaklasik": true},
+  {"kalem": "Sulama (yağmurlama/damla, sezon)", "bilesen": "sulama", "sayfa": [3000, 3000], "yaklasik": true},
+  {"kalem": "İşçilik (ekim, çapa, bakım)", "bilesen": "işçilik", "sayfa": [800, 800], "yaklasik": true},
+  {"kalem": "Hasat ve silolama", "bilesen": "hasat", "sayfa": [400, 400], "yaklasik": true},
+  {"kalem": "Tarla bedeli (kiralıksa)", "bilesen": "kira", "sayfa": [3000, 3000], "yaklasik": true}
+ ],
+ "sayfanin_kendi_toplami": "~9.000 ₺/dönüm (tarla bedeli hariç), ~12.000 ₺/dönüm (dahil)",
+ "sayfanin_ton_maliyeti": ["4 ton/dönüm → 2.250 ₺/ton", "6 ton/dönüm → 1.500 ₺/ton", "9 ton/dönüm → 1.000 ₺/ton (dönüm maliyeti 9.000 ₺)"],
+ "celiskiler": [
+  "Sulama: maliyet tablosunda ~3.000 ₺/dönüm; SSS bölümünde 'Sezon boyunca dönüm başına 500–800 TL sulama maliyeti'",
+  "Tohum: maliyet tablosunda ~2.000 ₺; karşılaştırma tablosunda 'Düşük (600–900 ₺ tohum)'"
+ ],
+ "eksik_kalemler": ["ilaç", "mazot (ayrı)", "naylon/paketleme", "nakliye", "satış fiyatı ve gelir (sayfada yok)"]
+}
