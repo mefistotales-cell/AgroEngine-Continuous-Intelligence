@@ -156,3 +156,9 @@ def test_turkiye_250_ile_eklenenler_haftalik_okunur():
         for ad in adlar:
             assert kayit[ad]["okuma_gunu"] == gun, ad
     assert all(s["okuma_gunu"] == "sali" for s in kayit.values() if s.get("api") == "openalex_kurum")
+
+
+def test_toprak_su_dergisi_soil_studies_issn_ile():
+    kayit = {s["name"]: s for s in json.loads((KOK / "config/global_sources.json").read_text(encoding="utf-8"))}
+    s = kayit["Toprak Su Dergisi"]
+    assert s["api"] == "openalex_dergi" and s["issn"] == "2146-7072" and s["okuma_gunu"] == "pazartesi"

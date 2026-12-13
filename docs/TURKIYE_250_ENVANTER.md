@@ -3,14 +3,14 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **121**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **121**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **122**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **120**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
 | Merkezi kamu kurumları | 25 | 25 | 12 | 4 | 9 |
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 35 | 0 | 0 |
-| Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
+| Bilimsel dergiler | 30 | 30 | 30 | 0 | 0 |
 | Ticaret borsaları | 35 | 35 | 9 | 0 | 26 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
 | Kalkınma ajansları | 15 | 15 | 10 | 0 | 5 |
@@ -18,7 +18,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **121**, kayıt
 | Tarım teknolojisi kuruluşları | 10 | 10 | 3 | 0 | 7 |
 | Meslek kuruluşları | 10 | 10 | 5 | 0 | 5 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 121 | 4 | 121 |
+| **Toplam** | 250 | 246 | 122 | 4 | 120 |
 
 ## Merkezi kamu kurumları
 
@@ -136,7 +136,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **121**, kayıt
 | Türkiye Tarımsal Araştırmalar Dergisi | kanalda | Türkiye Tarımsal Araştırmalar Dergisi |
 | Bahçe | kanalda | Bahçe |
 | Bitki Koruma Bülteni | kanalda | Bitki Koruma Bülteni |
-| Toprak Su Dergisi | eksik | - |
+| Toprak Su Dergisi | kanalda | Toprak Su Dergisi |
 | Tarım Ekonomisi Dergisi | kanalda | Tarım Ekonomisi Dergisi |
 | Hayvansal Üretim | kanalda | Hayvansal Üretim |
 | Kafkas Üniversitesi Veteriner Fakültesi Dergisi | kanalda | Kafkas Üniversitesi Veteriner Fakültesi Dergisi |

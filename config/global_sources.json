@@ -4741,5 +4741,24 @@
     "filter": "agri_only",
     "access_note": "Türkiye 250 merkezi kamu (13 Aralık 2026): robots.txt izinli; WordPress RSS akışı buluttan okundu, duyurular tarihli ve güncel (elektrik piyasası; tarım girdi maliyeti için). Yalnız tarım başlıkları (agri_only). Haftalık okunur (pazartesi; editör talimatı 13 Aralık 2026).",
     "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Toprak Su Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210220740",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2146-7072",
+    "discovery_method": "api",
+    "access_note": "Türkiye 250 bilimsel dergi (13 Aralık 2026): Toprak Su Dergisi (TAGEM) adını Soil Studies olarak değiştirdi; DergiPark /tr/pub/topraksu → /tr/pub/soilst. OpenAlex kaynak kaydı S4210220740 (Soil Studies), ISSN-L 2146-7072 (eski Toprak Su Dergisi ISSN'i; diğerleri 2148-5534, 2791-9234), 2026'da 6 makale. DergiPark robots.txt toplu taramayı istemediği için künyeler OpenAlex'ten. Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
   }
 ]
