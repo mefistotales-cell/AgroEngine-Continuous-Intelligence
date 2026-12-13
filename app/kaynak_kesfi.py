@@ -56,11 +56,32 @@ def gruplar(govde, son, hosts):
         parca = [x for x in p.path.split("/") if x]
         if not parca or re.search(r"\.(css|js|png|jpe?g|gif|svg|ico|woff2?)$", p.path, re.I):
             continue
-        onek = "/" + "/".join(parca[:2 if len(parca) > 2 else 1]) + "/"
+        # /kurum-haber/1351/baslik: kimlik numarası grup değil (TMO); yıl klasörü (/Haberler/2026/) grup kalır
+        iki = len(parca) > 2 and not (parca[1].isdigit() and not re.fullmatch(r"(19|20)\d\d", parca[1]))
+        onek = "/" + "/".join(parca[:2 if iki else 1]) + "/"
         out.setdefault(onek, [])
         if u not in out[onek]:
             out[onek].append(u)
     return out
+
+
+def dis_alanlar(govde, son, hosts):
+    """Sayfanın kayıt dışı alan adlarına (ya da http'ye) giden bağlantıları: {alan adı: [ilk yollar]}. Yalnız kayıt;
+    okunmaz. TAGEM ana sayfası 106 KB okunuyor ama haber bağlantıları başka alan adında (13 Ara 2026): gerçek adres
+    buradan görülür."""
+    out = {}
+    for h in re.findall(r'href="([^"#]+)"', govde):
+        p = urllib.parse.urlsplit(urllib.parse.urljoin(son, h.replace("&amp;", "&")))
+        if p.scheme not in ("http", "https") or not p.hostname or (p.scheme == "https" and p.hostname in hosts):
+            continue
+        anahtar = p.hostname if p.scheme == "https" else "http://" + p.hostname
+        yollar = out.setdefault(anahtar, [])
+        if p.path not in yollar and len(yollar) < 5:
+            yollar.append(p.path)
+    return dict(sorted(out.items(), key=lambda kv: -len(kv[1]))[:DIS_SINIRI])
+
+
+DIS_SINIRI = 8
 
 
 def sirala(gr):
@@ -107,7 +128,9 @@ def kesfet(source, fetch, robots_for, accept, agent):
             kayit["hata"] = f"{type(e).__name__}: {str(e)[:120]}"
             continue
         kayit["bayt"] = len(raw)
-        for k, v in gruplar(raw.decode("utf-8", "replace"), son, hosts).items():
+        govde = raw.decode("utf-8", "replace")
+        kayit["dis_alanlar"] = dis_alanlar(govde, son, hosts)
+        for k, v in gruplar(govde, son, hosts).items():
             sayfasi.setdefault(k, adres)
             toplam.setdefault(k, [])
             toplam[k] += [u for u in v if u not in toplam[k]]
@@ -128,7 +151,7 @@ def kesfet(source, fetch, robots_for, accept, agent):
             except Exception as e:  # noqa: BLE001
                 ornek["hata"] = f"{type(e).__name__}: {str(e)[:120]}"
                 continue
-            ornek.update(tarih=lo.adres_tarihi(u) or lo.sayfa_tarihi(g), baslik=lo.baslik(g)[:120],
+            ornek.update(tarih=lo.adres_tarihi(u) or lo.sayfa_tarihi(g) or lo.gorunur_tarih(g), baslik=lo.baslik(g)[:120],
                          ic_baglanti=sum(len(x) for x in gruplar(g, u, hosts).values()))
     out["tarihli_ornek"] = sum(1 for o in out["ornekler"] if o.get("tarih"))
     return out
