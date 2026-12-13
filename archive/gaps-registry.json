@@ -6524,7 +6524,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arpa.com.tr/",
+          "domain": "arpa.com.tr",
+          "title": "Arpa Gıda | Doğal ve Verimli Arpa Posası Üreticisi",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://arpacisut.com.tr/",
+          "domain": "arpacisut.com.tr",
+          "title": "Arpacı Süt Ürünleri - Türkiye'nin Peynir Markası -",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://ika.org.tr/assets/upload/dosyalar/adiyaman-kalkinma-stratejisi-ve-eylem-plani.pdf",
+          "domain": "ika.org.tr",
+          "title": "adiyaman-kalkinma-stratejisi-ve-eylem-plani.pdf",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "857e67798358c5bd",
@@ -6628,7 +6652,31 @@
           "openalex": "https://openalex.org/W4402515615"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/568053",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Tarımsal Desteklerin Mısır Tarımına Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://lgseeds.com.tr/",
+          "domain": "lgseeds.com.tr",
+          "title": "LG Seeds - Limagrain Türkiye",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "86c1ca2e016ad8a0",
@@ -9202,7 +9250,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arpacisut.com.tr/",
+          "domain": "arpacisut.com.tr",
+          "title": "Arpacı Süt Ürünleri - Türkiye'nin Peynir Markası -",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://cicisut.com.tr/",
+          "domain": "cicisut.com.tr",
+          "title": "Cici Sut",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://urfarm.com.tr/",
+          "domain": "urfarm.com.tr",
+          "title": "Urfarm Süt Ürünleri | Tarihin Sıfır Noktasından Sofranıza",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "23eb2619d7893eab",
@@ -9420,7 +9492,31 @@
           "openalex": "https://openalex.org/W4214889899"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://uhk.org.tr/dosyalar/UHK_celtikraporu.pdf",
+          "domain": "uhk.org.tr",
+          "title": "ULUSAL HUBUBAT KONSEYİ",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=44",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Çeltik Üretimi, Pirince İşleme, Pazarlama ve Tüketimde Kalite ve ...",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
+          "domain": "dergipark.org.tr",
+          "title": "TÜRKİYE'DE ÇELTİK (Oryza sativa L.) YETİŞTİRİCİLİĞİ VE ...",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "3708fdbf67f1c0ca",
@@ -10247,7 +10343,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/etae/Sayfalar/Detay.aspx?SayfaId=62",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Arpa Şubesi​",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://granartarim.com.tr/blog/arpa-tohumu-cesitleri-hangi-tarlaya",
+          "domain": "granartarim.com.tr",
+          "title": "Arpa Tohumu Çeşitleri: Ramata, Manava ve Sinanbey Hangi Tarlaya?",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        },
+        {
+          "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/kuraklik-geride-kaldi-arpa-uretiminde-yuzde-50-artis-beklentisi-7644200",
+          "domain": "uzmanpara.milliyet.com.tr",
+          "title": "Kuraklık geride kaldı, arpa üretiminde yüzde 50 artış beklentisi",
+          "turkish_domain": true,
+          "last_seen": "20261213T045652Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "bbb29b6a03f3c072",
