@@ -167,6 +167,12 @@
         "pattern": "^\\d{4}-\\d{3}[\\dX]$",
         "description": "ISSN-L (openalex_dergi kanalı için zorunlu)"
       },
+      "tarih_sirasi": {
+        "enum": [
+          "ay_gun"
+        ],
+        "description": "Kaynağın kendi tarih biçimi ay/gün/yıl ise (ör. USPTO 'Sat, 12/12/2026 - 09:47'); yalnız beyan edilen kaynakta uygulanır"
+      },
       "okuma_gunu": {
         "enum": [
           "pazartesi",

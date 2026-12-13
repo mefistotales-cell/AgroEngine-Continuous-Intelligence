@@ -385,3 +385,119 @@ Bu belge Aşama 4 çalışmasının kaydıdır. `docs/KURESEL_1000_ENVANTER.md`'
 3. **robots nedenleri ayrıştırıldı:** ilk turda "robots.txt yasak ya da okunamıyor" görünen 47 adresin yalnız 5'ünde gerçek yasak ya da robots yerine engel sayfası var (base-search.net, bom.gov.au, dwd.de, dwd.de/EN/ourservices/gpcc, segesinnovation.dk). Kalan 42 adreste robots.txt'ye bu bulut makinesinden ulaşılamadı (vekil sunucu 502, SSL sertifika doğrulama, bağlantı sıfırlama, zaman aşımı). RFC 9309 gereği erişilemeyen robots "tümü yasak" sayılır; bu bir yasak değil, bu makinenin ağ sorunudur. Bu kaynaklar ve 403 verenlerin bir kısmı sunucudan açılabilir: sunucudaki kaynak keşfi (`app.kaynak_kesfi`) ile ayrı PR'da denenecek.
 
 Bulut makinesinden ulaşılamayanlar: ag.purdue.edu/commercialag, agopengps.discourse.group, ams.usda.gov/services/transportation-analysis/gtr, aphis.usda.gov, aphis.usda.gov/labs/nahln, aphis.usda.gov/livestock-poultry-disease/nahms, arvalis.fr, asris.csiro.au, au-ibar.org, coloss.org, cvbdiervoeding.nl, czce.com.cn, dce.com.cn, earthexplorer.usgs.gov, ecad.eu, esalq.usp.br, frac.info, fsis.usda.gov, genesys-pgr.org, globalcarbonproject.org, globalsoilmap.net, gob.pe/inia, gob.pe/senasa, ifdc.org, inia.es, inia.gob.ve, iniap.gob.ec, internationalpoultrycouncil.org, ipni.net, ipta.gov.py, jma.go.jp, julius-kuehn.de, modis.gsfc.nasa.gov, nifa.usda.gov, nrel.gov, oiv.int, repec.org, simaonline.com, solgenomics.net, usgs.gov/centers/national-minerals-information-center, usgs.gov/landsat-missions, wheat.pw.usda.gov.
+
+## Üçüncü tur: zayıf kategorilere yeni adaylar (13 Aralık 2026)
+
+Editör notu: Ar-Ge, tarım teknolojisi, üretici kuruluşları, iklim-toprak-su ve uluslararası kurumlar zayıf kaldı. Talimat listesindeki bu kategorilerin adaylarının çoğu veri setidir (haber yayımlamaz); bu yüzden her kategoriye gerçek yayın yapan 166 yeni aday kurum eklenip aynı yöntemle (üretim okuyucusu, robots izinli 21 akış yolu, wp-json) yoklandı.
+
+- Kayda eklenen: 39 kaynak (akış ya da wp-json; en yeni öğesi bir yıldan yeni). Genel kaynaklarda `agri_only`; savunuculuk/sektör kuruluşları ve vakıflar `access_note`'ta işaretli.
+- Hedef listesine bağlanan: 42 kaynak (39 yeni kayıt ve kayıtta zaten okunan 3 kaynak: Hortidaily, NOAA Climate.gov, IWMI). Kayıtta zaten okunan ama kendi okuma programı olan (ör. 4 saatte bir okunan haber siteleri) 9 kaynak listeye bağlanmadı, programları değişmesin diye: Future Farming, The Robot Report, Greenhouse Grower, Farm Progress, Agriland, EIT Food, IPCC, FARA, ICARDA.
+- Eklenmeyen (akış bulundu ama): Euroseeds (en yeni 2022), IUCN (2022), Drought.gov (2021), CABI (Ekim 2025), National Farmers Union ABD (Haziran 2025), European Dairy Association ve GFAR (tarihsiz), LTO Nederland ve Ulster Farmers' Union (HTTP 415), USPTO (tarih biçimi "Sat, 12/12/2026 - 09:47" okunamıyor), U.S. Cattlemen's Association (HTTP 429). AHDB, Dairy Australia ve MLA kayıtta kapalı (manual_review); AHDB'nin /rss akışı (20 öğe) bulundu, kaydı açmak ayrı inceleme ister.
+
+### Okuma yolu bulunamayan yeni adaylar
+
+| Aday | Kategori | Adres | Not |
+|---|---|---|---|
+| AARDO | uluslararasi_kurum | aardo.org | no_feed_discovered |
+| ACIAR | patent_arge | aciar.gov.au | HTTP Error 403: Forbidden |
+| AEM | tarim_teknolojisi | aem.org | no_feed_discovered |
+| AGCO haberleri | tarim_teknolojisi | agcocorp.com | sitemap_no_dated_news |
+| ARPA-E | patent_arge | arpa-e.energy.gov | robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificati |
+| AVEC (Avrupa kanatlı) | uretici_kurulusu | avec-poultry.eu | no_feed_discovered |
+| Agri SA | uretici_kurulusu | agrisa.co.za | Redirect outside approved publisher: https://www.agrisa.org.za/ |
+| Agri-EPI Centre | patent_arge | agri-epicentre.com | robots disallows homepage: erişilemez (bağlantı yok: SSLError: [SSL: T |
+| Agri-TechE | tarim_teknolojisi | agri-tech-e.co.uk | HTTP Error 403: Forbidden |
+| AgriFutures Australia | patent_arge | agrifutures.com.au | sitemap_no_dated_news |
+| AgriTech Tomorrow | tarim_teknolojisi | agritechtomorrow.com | no_feed_discovered |
+| Agrimachinery Nordic | tarim_teknolojisi | agrimachinery.nu | robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel c |
+| Agritech Insider | tarim_teknolojisi | agritechinsider.com | no_feed_discovered |
+| Bioversity International | uluslararasi_kurum | alliancebioversityciat.org | HTTP Error 403: Forbidden |
+| CBD | uluslararasi_kurum | cbd.int | no_feed_discovered |
+| CGIAR Climate | iklim_toprak_su | ccafs.cgiar.org | robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetEr |
+| CLAAS haberleri | tarim_teknolojisi | claas.com | no_feed_discovered |
+| CNA Brasil | uretici_kurulusu | cnabrasil.org.br | sitemap_no_dated_news |
+| CNH haberleri | tarim_teknolojisi | cnh.com | no_feed_discovered |
+| COAG | uretici_kurulusu | coag.org | robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificati |
+| Coldiretti | uretici_kurulusu | coldiretti.it | no_feed_discovered |
+| Confagricoltura | uretici_kurulusu | confagricoltura.it | sitemap_no_dated_news |
+| Copa-Cogeca | uretici_kurulusu | copa-cogeca.eu | no_feed_discovered |
+| Copernicus Atmosphere Monitoring Service | iklim_toprak_su | atmosphere.copernicus.eu | no_feed_discovered |
+| Copernicus Emergency Management Service | iklim_toprak_su | emergency.copernicus.eu | no_feed_discovered |
+| Copernicus Land Monitoring Service | iklim_toprak_su | land.copernicus.eu | robots disallows homepage: erişilemez (HTTP Error 503) |
+| Cotton Australia | uretici_kurulusu | cottonaustralia.com.au | no_feed_discovered |
+| Dairy Australia R&D | patent_arge | dairyaustralia.com.au | sitemap_no_dated_news |
+| Dairy Farmers of Canada | uretici_kurulusu | dairyfarmers.ca | Redirect outside approved publisher: https://dairyfarmersofcanada.ca/e |
+| DeLaval haberleri | tarim_teknolojisi | delaval.com | sitemap_no_dated_news |
+| EC Research and Innovation | patent_arge | research-and-innovation.ec.europa.eu | sitemap_no_dated_news |
+| ESA Observing the Earth | iklim_toprak_su | esa.int | robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetEr |
+| EUIPO | patent_arge | euipo.europa.eu | HTTP Error 403: Forbidden |
+| European Drought Observatory | iklim_toprak_su | drought.emergency.copernicus.eu | no_feed_discovered |
+| European Milk Board | uretici_kurulusu | europeanmilkboard.org | no_feed_discovered |
+| European Society for Soil Conservation | iklim_toprak_su | soilconservation.eu | no_feed_discovered |
+| FAO | uluslararasi_kurum | fao.org | no_feed_discovered |
+| FFAR benzeri: Agriculture and Food Research Initiative | patent_arge | nifa.usda.gov/grants/programs/agriculture-food-research-initiative-afri | robots disallows homepage: erişilemez (bağlantı yok: TimeoutError: The |
+| FNSEA | uretici_kurulusu | fnsea.fr | HTTP Error 403: Forbidden |
+| Fairtrade International | uretici_kurulusu | fairtrade.net | no_feed_discovered |
+| Farm Equipment | tarim_teknolojisi | farm-equipment.com | sitemap_no_dated_news |
+| Farmers' Union of Wales | uretici_kurulusu | fuw.org.uk | no_feed_discovered |
+| Federated Farmers | uretici_kurulusu | fedfarm.org.nz | no_feed_discovered |
+| Foundation for Food & Agriculture Research | patent_arge | foundationfar.org | sitemap_no_dated_news |
+| Freshfel Europe | uretici_kurulusu | freshfel.org | robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetEr |
+| GRDC | patent_arge | grdc.com.au | HTTP Error 403: Forbidden |
+| Global Ag Tech Initiative | tarim_teknolojisi | globalagtechinitiative.com | no_feed_discovered |
+| Global Network Against Food Crises | uluslararasi_kurum | fightfoodcrises.net | HTTP Error 403: Forbidden |
+| Global Soil Biodiversity Initiative | iklim_toprak_su | globalsoilbiodiversity.org | sitemap_no_dated_news |
+| GrainGrowers | uretici_kurulusu | graingrowers.com.au | no_feed_discovered |
+| Horizon Results Platform | patent_arge | ec.europa.eu/info/funding-tenders/opportunities/portal | no_feed_discovered |
+| Hort Innovation | patent_arge | horticulture.com.au | sitemap_no_dated_news |
+| IAEA gıda ve tarım | uluslararasi_kurum | iaea.org | HTTP Error 403: Forbidden |
+| ICIMOD | iklim_toprak_su | icimod.org | HTTP Error 403: Forbidden |
+| IFOAM Organics Europe | uretici_kurulusu | organicseurope.bio | HTTP Error 403: Forbidden |
+| IFOAM Organics International | uretici_kurulusu | ifoam.bio | no_feed_discovered |
+| IP Australia | patent_arge | ipaustralia.gov.au | robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificati |
+| IPC (Integrated Food Security Phase Classification) | uluslararasi_kurum | ipcinfo.org | robots disallows homepage: erişilemez (bağlantı yok: SSLError: [SSL: S |
+| IPCC | iklim_toprak_su | ipcc.ch | HTTP Error 403: Forbidden |
+| International Water Association | iklim_toprak_su | iwa-network.org | no_feed_discovered |
+| International Water Resources Association | iklim_toprak_su | iwra.org | sitemap_no_dated_news |
+| Islamic Development Bank | uluslararasi_kurum | isdb.org | robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel c |
+| John Deere haberleri | tarim_teknolojisi | deere.com | sitemap_no_dated_news |
+| Kenya National Farmers Federation | uretici_kurulusu | kenaff.org | no_feed_discovered |
+| Kubota haberleri | tarim_teknolojisi | kubota.com | no_feed_discovered |
+| Lely haberleri | tarim_teknolojisi | lely.com | sitemap_no_dated_news |
+| Meat & Livestock Australia R&D | patent_arge | mla.com.au | HTTP Error 403: Forbidden |
+| Met Office haberleri | iklim_toprak_su | metoffice.gov.uk | sitemap_no_dated_news |
+| NASA Earth Observatory | iklim_toprak_su | earthobservatory.nasa.gov | Redirect outside approved publisher: https://science.nasa.gov/earth/ea |
+| NASA Earthdata haberleri | iklim_toprak_su | earthdata.nasa.gov | HTTP Error 403: Forbidden |
+| NASA GISS | iklim_toprak_su | giss.nasa.gov | robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel c |
+| NFU (İngiltere) | uretici_kurulusu | nfuonline.com | no_feed_discovered |
+| NFU Scotland | uretici_kurulusu | nfus.org.uk | no_feed_discovered |
+| National Cattlemen's Beef Association | uretici_kurulusu | ncba.org | no_feed_discovered |
+| National Corn Growers Association | uretici_kurulusu | ncga.com | sitemap_no_dated_news |
+| National Drought Mitigation Center | iklim_toprak_su | drought.unl.edu | no_feed_discovered |
+| Netafim | tarim_teknolojisi | netafim.com | sitemap_no_dated_news |
+| OECD Agriculture | uluslararasi_kurum | oecd.org/agriculture | HTTP Error 403: Forbidden |
+| OIRSA | uluslararasi_kurum | oirsa.org | robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel c |
+| Pan-African Farmers Organization | uretici_kurulusu | pafo-africa.org | sitemap_no_dated_news |
+| Precision Farming Dealer | tarim_teknolojisi | precisionfarmingdealer.com | sitemap_no_dated_news |
+| PrecisionAg | tarim_teknolojisi | precisionag.com | Redirect outside approved publisher: https://www.globalagtechinitiativ |
+| SADC | uluslararasi_kurum | sadc.int | no_feed_discovered |
+| Sociedad Rural Argentina | uretici_kurulusu | sra.org.ar | Redirect outside approved publisher: https://www.sra.ar:443/ |
+| Soil Health Institute | iklim_toprak_su | soilhealthinstitute.org | HTTP Error 403: Forbidden |
+| Soil Science Society of America | iklim_toprak_su | soils.org | no_feed_discovered |
+| Sugar Research Australia | patent_arge | sugarresearch.com.au | HTTP Error 403: Forbidden |
+| The Nature Conservancy | iklim_toprak_su | nature.org | sitemap_no_dated_news |
+| Trimble Agriculture | tarim_teknolojisi | ag.trimble.com | robots disallows homepage: erişilemez (bağlantı yok: SSLError: [SSL: S |
+| UN Environment Management Group | uluslararasi_kurum | unemg.org | sitemap_no_dated_news |
+| UN News (iklim ve çevre) | uluslararasi_kurum | news.un.org | sitemap_no_dated_news |
+| UN-Water | uluslararasi_kurum | unwater.org | HTTP Error 403: Forbidden |
+| UNFCCC | iklim_toprak_su | unfccc.int | no_feed_discovered |
+| United Fresh Produce Association | uretici_kurulusu | unitedfresh.org | Redirect outside approved publisher: https://www.freshproduce.com:443/ |
+| VDMA Landtechnik | tarim_teknolojisi | vdma.org | Redirect outside approved publisher: https://www.vdma.eu/ |
+| Vertical Farming World | tarim_teknolojisi | verticalfarmingworld.com | robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel c |
+| WHO gıda güvenliği | uluslararasi_kurum | who.int | no_feed_discovered |
+| WIPO | patent_arge | wipo.int | no_feed_discovered |
+| WIPO GREEN | patent_arge | wipo.int/green | Redirect outside approved publisher: https://www3.wipo.int/wipogreen/e |
+| World Organisation for Animal Health haberleri | uluslararasi_kurum | woah.org | sitemap_no_dated_news |
+| World Overview of Conservation Approaches (WOCAT) | iklim_toprak_su | wocat.net | no_feed_discovered |
+| World Resources Institute | iklim_toprak_su | wri.org | sitemap_no_dated_news |
+| iGrow News | tarim_teknolojisi | igrownews.com | HTTP Error 403: Forbidden |

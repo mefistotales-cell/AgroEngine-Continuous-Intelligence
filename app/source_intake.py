@@ -87,6 +87,17 @@ def turkce_tarih(s):
     if not ay:return None
     try:return datetime(int(m.group(3)),ay,int(m.group(1))).date().isoformat()
     except ValueError:return None
+HAFTA_GUNLERI=("mon","tue","wed","thu","fri","sat","sun")
+def ay_gun_tarihi(s):
+    """Kaynağın kendisi ay/gün sırası beyan ettiğinde (kayıtta tarih_sirasi: "ay_gun"): 'Sat, 12/12/2026 - 09:47' → '2026-12-12'.
+    Tahmin yok: biçim tutmazsa, gün geçersizse ya da yazılı haftanın günü tarihle uyuşmazsa ValueError. Saat dilimi yazılmadığı
+    için güven date_info'da 'orta' kalır. Biçim uymayan (RFC 822/ISO) tarih olduğu gibi döner."""
+    m=re.fullmatch(r"(?:([A-Za-z]{3})[a-z]*,?\s+)?(\d{1,2})/(\d{1,2})/(\d{4})(?:\s*-?\s*\d{1,2}:\d\d(?::\d\d)?)?",(s or "").strip())
+    if not m:return s
+    try:d=datetime(int(m.group(4)),int(m.group(2)),int(m.group(3))).date()
+    except ValueError:raise ValueError("Ay/gün tarihi geçersiz") from None
+    if m.group(1) and m.group(1).lower()!=HAFTA_GUNLERI[d.weekday()]:raise ValueError("Haftanın günü tarihle uyuşmuyor")
+    return d.isoformat()
 def date_info(s):
     """Yayın tarihi ve güveni. Saat dilimli tarih UTC gününe çevrilir (Türkiye'de gece 00-03 arası yayınlar
     UTC'de önceki gündür; yerel tarih 'gelecek' sayılıp atılmamalı). Saat dilimsiz ya da yalnızca gün → 'orta'."""
@@ -190,6 +201,7 @@ def build_item(source,day,link,title,stamp,summary):
         if not m:return None
         title=f"Eurostat veri güncellemesi: {m.group(0)} — {summary}".strip(" —")
     classification=classify_topic(title,summary,source.get("topics",[]))
+    if source.get("tarih_sirasi")=="ay_gun":stamp=ay_gun_tarihi(stamp)
     published,confidence=date_info(stamp)
     item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=classification["topic"],language=source["language"],topic_review_required=True),day)
     item["date_confidence"]=confidence

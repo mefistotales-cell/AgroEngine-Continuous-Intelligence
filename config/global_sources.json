@@ -588,10 +588,11 @@
       "production",
       "economics"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": "https://ahdb.org.uk/rss",
-    "enabled": false,
-    "last_error": "11 Aralık 2026 doğrulama: ana sayfada akış bağlantısı yok; https://ahdb.org.uk/rss 20 tarihli öğe veriyor (robots: Allow /). Gövde sonunda NUL dolgusu var, #325 gerekli"
+    "enabled": true,
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): kapalı tutulma nedeni (akış gövdesi sonundaki NUL dolgusu) #325 ile giderildi; https://ahdb.org.uk/rss read_once ile okundu (robots: Allow /), son 30 günde 3 öğe, en yeni 2026-12-08. Zorunlu katkı payıyla finanse edilen sektör kurulu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
   },
   {
     "name": "Farmers Weekly",
@@ -15940,5 +15941,756 @@
     "filter": "agri_only",
     "access_note": "Küresel 1000 Aşama 5 (13 Aralık 2026): akış ve haber site haritası yok; robots izinli liste sayfası (https://www.greenclimate.fund/about/news-and-updates) ve makale deseni bulundu, liste okuyucusu (açık yayın tarihi zorunlu) ile doğrulandı: son 30 günde 4 tarihli öğe; genel kurum olduğundan yalnız tarım terimli başlıklar alınır (agri_only), bu dönemde süzgeçten geçen 0.",
     "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "European Research Council",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://erc.europa.eu/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://erc.europa.eu/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-07-31. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "UKRI haberleri",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ukri.org/",
+    "topics": [
+      "science",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ukri.org/news/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Innovate UK Business Connect",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://iuk-business-connect.org.uk/",
+    "topics": [
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://iuk-business-connect.org.uk/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-07. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Gates Foundation",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.gatesfoundation.org/",
+    "topics": [
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.gatesfoundation.org/feed",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-01. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only). Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "IDRC",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://idrc-crdi.ca/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://idrc-crdi.ca/en/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-07. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Wine Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.wineaustralia.com/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.wineaustralia.com/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 11 öğe (2 tarım terimli başlık), en yeni öğe 2026-12-10.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Robohub",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://robohub.org/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://robohub.org/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "IEEE Spectrum",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://spectrum.ieee.org/",
+    "topics": [
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://spectrum.ieee.org/feeds/feed.rss",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 1 öğe (1 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "GPS World",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://gpsworld.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-10. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Geospatial World",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://geospatialworld.net/",
+    "topics": [
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://geospatialworld.net/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-08. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "DroneLife",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://dronelife.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://dronelife.com/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Commercial UAV News",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.commercialuavnews.com/",
+    "topics": [
+      "technology",
+      "machinery"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.commercialuavnews.com/feed.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "CropLife International",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://croplife.org/",
+    "topics": [
+      "inputs",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://croplife.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-10-02. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "CropLife Europe",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://croplifeeurope.eu/",
+    "topics": [
+      "inputs",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://croplifeeurope.eu/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (1 tarım terimli başlık), en yeni öğe 2026-12-03. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Pork Producers Council",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://nppc.org/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://nppc.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (1 tarım terimli başlık), en yeni öğe 2026-12-07. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Milk Producers Federation",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.nmpf.org/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.nmpf.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (7 tarım terimli başlık), en yeni öğe 2026-12-11. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Grain Farmers of Ontario",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://gfo.ca/",
+    "topics": [
+      "crops",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://gfo.ca/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (1 tarım terimli başlık), en yeni öğe 2026-11-25. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Rainforest Alliance",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://rainforest-alliance.org/",
+    "topics": [
+      "production",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 1 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-03. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Irish Creamery Milk Suppliers Association",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://icmsa.ie/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://icmsa.ie/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (8 tarım terimli başlık), en yeni öğe 2026-12-11. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Association of Wheat Growers",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://wheatworld.org/",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://wheatworld.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-11-11. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "La Via Campesina",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://viacampesina.org/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://viacampesina.org/en/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 12 öğe (4 tarım terimli başlık), en yeni öğe 2026-12-11. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Coninagro",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "industry",
+    "homepage": "https://www.coninagro.org.ar/",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.coninagro.org.ar/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-03. Savunuculuk/sektör kuruluşu ya da vakıf: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Carbon Brief",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.carbonbrief.org/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.carbonbrief.org/feed",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Climate Home News",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.climatechangenews.com/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.climatechangenews.com/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-11. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "SIWI",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://siwi.org/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://siwi.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 14 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-09.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "USDA Climate Hubs",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.climatehubs.usda.gov/",
+    "topics": [
+      "science",
+      "production"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.climatehubs.usda.gov/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-08-25.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Climate Policy Initiative",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.climatepolicyinitiative.org/",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.climatepolicyinitiative.org/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-09. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "EUMETSAT",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.eumetsat.int/",
+    "topics": [
+      "science",
+      "technology"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.eumetsat.int/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-10. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Water Footprint Network",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.waterfootprint.org/",
+    "topics": [
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.waterfootprint.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-11-13.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "4 per 1000 Initiative",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://4p1000.org/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://4p1000.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-09-16.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "CIHEAM",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ciheam.org/",
+    "topics": [
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ciheam.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-03-06.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "UNCCD",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.unccd.int/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.unccd.int/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-03-16.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "APAARI",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.apaari.org/",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.apaari.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 4 öğe (2 tarım terimli başlık), en yeni öğe 2026-12-10.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Union for the Mediterranean",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ufmsecretariat.org/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "filter": "agri_only",
+    "api": "wp_json",
+    "discovery_method": "api",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli WordPress yazı API'si (wp-json) bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-04. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "GAFSP",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gafspfund.org/",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.gafspfund.org/rss.xml",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-11-09.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ReliefWeb",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://reliefweb.int/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://reliefweb.int/updates/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 1 öğe (1 tarım terimli başlık), en yeni öğe 2026-12-13. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ECOWAS",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ecowas.int/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.ecowas.int/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-12. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ASEAN",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://asean.org/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://asean.org/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-12-12. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Commonwealth Secretariat",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://thecommonwealth.org/",
+    "topics": [
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://thecommonwealth.org/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): zayıf kategoriler için yeni aday; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 0 öğe (0 tarım terimli başlık), en yeni öğe 2026-11-03. Genel kaynak: yalnız tarım terimli başlıklar alınır (agri_only).",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Drought.gov",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.drought.gov/",
+    "topics": [
+      "science",
+      "production",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://www.drought.gov/news",
+    "liste_deseni": "^/news/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): akışı bayat ya da tarihsiz olduğu için liste sayfası yolu denendi; robots.txt izinli https://www.drought.gov/news haber listesinden makaleler okunuyor (tarih makale sayfasında açıkça yazılı), read_once ile doğrulandı, son 30 günde 4 öğe (2 tarım terimli başlık), en yeni 2026-12-10.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "National Farmers Union (ABD)",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://nfu.org/",
+    "topics": [
+      "policy",
+      "economics"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://nfu.org/nfu-news/",
+    "liste_deseni": "^/news/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): akışı bayat ya da tarihsiz olduğu için liste sayfası yolu denendi; robots.txt izinli https://nfu.org/nfu-news/ haber listesinden makaleler okunuyor (tarih makale sayfasında açıkça yazılı), read_once ile doğrulandı, son 30 günde 8 öğe (7 tarım terimli başlık), en yeni 2026-12-11. Savunuculuk kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "European Dairy Association",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://eda.euromilk.org/",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "liste_url": "https://eda.euromilk.org/news-events/news/",
+    "liste_deseni": "^/news/[^/?#]+/?$",
+    "discovery_method": "liste",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): akışı bayat ya da tarihsiz olduğu için liste sayfası yolu denendi; robots.txt izinli https://eda.euromilk.org/news-events/news/ haber listesinden makaleler okunuyor (tarih makale sayfasında açıkça yazılı), read_once ile doğrulandı, son 30 günde 1 öğe (0 tarım terimli başlık), en yeni 2026-11-23. Sektör kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "USPTO",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.uspto.gov/",
+    "topics": [
+      "technology",
+      "policy"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.uspto.gov/rss.xml",
+    "enabled": true,
+    "filter": "agri_only",
+    "tarih_sirasi": "ay_gun",
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): site içerik akışı tarihleri ABD ay/gün sırasıyla yazıyor ('Sat, 12/12/2026 - 09:47'); tarih_sirasi: ay_gun beyanıyla çözülüyor (haftanın günü tarihle denetlenir, uyuşmazsa öğe atılır). read_once ile doğrulandı: son 30 günde 30 öğe, 0 tarım terimli başlık. Genel kurum akışı: yalnız tarım terimli başlıklar alınır (agri_only); şu an tarım öğesi yok. Kurum haberleri; patent başvurusu çalışan teknoloji kanıtı değildir.",
+    "okuma_gunu": "persembe"
   }
 ]
