@@ -16692,5 +16692,23 @@
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): site içerik akışı tarihleri ABD ay/gün sırasıyla yazıyor ('Sat, 12/12/2026 - 09:47'); tarih_sirasi: ay_gun beyanıyla çözülüyor (haftanın günü tarihle denetlenir, uyuşmazsa öğe atılır). read_once ile doğrulandı: son 30 günde 30 öğe, 0 tarım terimli başlık. Genel kurum akışı: yalnız tarım terimli başlıklar alınır (agri_only); şu an tarım öğesi yok. Kurum haberleri; patent başvurusu çalışan teknoloji kanıtı değildir.",
     "okuma_gunu": "persembe"
+  },
+  {
+    "name": "U.S. Cattlemen's Association",
+    "region": "ABD",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.uscattlemen.org/",
+    "topics": [
+      "livestock",
+      "policy",
+      "market"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.uscattlemen.org/feed/",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): üçüncü turdaki HTTP 429 (istek sınırı) geçiciydi; yavaş yeniden denemede robots.txt izinli akış okundu, read_once ile doğrulandı, son 30 günde 3 öğe (1 tarım terimli başlık), en yeni 2026-12-08. Savunuculuk kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
+    "okuma_gunu": "cumartesi"
   }
 ]

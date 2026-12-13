@@ -392,7 +392,26 @@ Editör notu: Ar-Ge, tarım teknolojisi, üretici kuruluşları, iklim-toprak-su
 
 - Kayda eklenen: 39 kaynak (akış ya da wp-json; en yeni öğesi bir yıldan yeni). Genel kaynaklarda `agri_only`; savunuculuk/sektör kuruluşları ve vakıflar `access_note`'ta işaretli.
 - Hedef listesine bağlanan: 42 kaynak (39 yeni kayıt ve kayıtta zaten okunan 3 kaynak: Hortidaily, NOAA Climate.gov, IWMI). Kayıtta zaten okunan ama kendi okuma programı olan (ör. 4 saatte bir okunan haber siteleri) 9 kaynak listeye bağlanmadı, programları değişmesin diye: Future Farming, The Robot Report, Greenhouse Grower, Farm Progress, Agriland, EIT Food, IPCC, FARA, ICARDA.
-- Eklenmeyen (akış bulundu ama): Euroseeds (en yeni 2022), IUCN (2022), Drought.gov (2021), CABI (Ekim 2025), National Farmers Union ABD (Haziran 2025), European Dairy Association ve GFAR (tarihsiz), LTO Nederland ve Ulster Farmers' Union (HTTP 415), USPTO (tarih biçimi "Sat, 12/12/2026 - 09:47" okunamıyor), U.S. Cattlemen's Association (HTTP 429). AHDB, Dairy Australia ve MLA kayıtta kapalı (manual_review); AHDB'nin /rss akışı (20 öğe) bulundu, kaydı açmak ayrı inceleme ister.
+- İlk elemede eklenmeyenler (akış bulundu ama): Euroseeds (en yeni 2022), IUCN (2022), Drought.gov (2021), CABI (Ekim 2025), National Farmers Union ABD (Haziran 2025), European Dairy Association ve GFAR (tarihsiz), LTO Nederland ve Ulster Farmers' Union (HTTP 415), USPTO (tarih biçimi "Sat, 12/12/2026 - 09:47"), U.S. Cattlemen's Association (HTTP 429). Bunlar aşağıdaki düzeltme turunda yeniden ele alındı.
+
+### Düzeltme turu (13 Aralık 2026)
+
+| Kaynak | Sorun | Yapılan | Sonuç |
+|---|---|---|---|
+| USPTO | Tarih ABD ay/gün sırasıyla ("Sat, 12/12/2026 - 09:47") | Kayda isteğe bağlı `tarih_sirasi: "ay_gun"` alanı eklendi; yalnız beyan eden kaynakta uygulanır, haftanın günü tarihle denetlenir, uyuşmazsa öğe atılır (tahmin yok) | Eklendi (agri_only): 30 öğe okunuyor, şu an tarım terimli başlık yok |
+| Euronext | Tarih biçimi sanılmıştı | Liste okuyucu tarihleri doğru çözüyor; öğeler genel finans haberi | Eklenmedi (tarım öğesi yok) |
+| U.S. Cattlemen's Association | HTTP 429 | 20 sn aralıklı tek yeniden deneme | Eklendi: akış okunuyor (en yeni 2026-12-08) |
+| Drought.gov | Akış 2021'de kalmış | Liste sayfası (/news) | Eklendi: 4 öğe, 2 tarım terimli |
+| National Farmers Union (ABD) | Akış Haziran 2025'te kalmış | Liste sayfası (/nfu-news/) | Eklendi: 8 öğe, 7 tarım terimli |
+| European Dairy Association | Akış tarihsiz | Liste sayfası (/news-events/news/) | Eklendi: 1 öğe |
+| AHDB | Kayıtta kapalıydı (akış sonunda NUL dolgusu) | #325 sonrası yeniden doğrulandı | Açıldı: 3 öğe, en yeni 2026-12-08 |
+| IUCN | Akış 2022'de kalmış | Liste sayfası (/blog) | Eklenmedi: makalelerde yalnız güncellenme zamanı (og:updated_time) var, açık yayın tarihi yok |
+| Euroseeds | Akış 2022 | Liste sayfası (/news) | Eklenmedi: liste sayfasında tarihli haber yok |
+| GFAR | Akış tarihsiz | Liste sayfası arandı | Eklenmedi: haber listesi bulunamadı |
+| Dairy Australia | sitemap'te tarihli haber yok | Liste sayfası; adreste tarih var (/news-repository/2026/10/15/...) | Eklenmedi: en yeni haber 30 günlük pencerenin dışında |
+| CABI, MLA | Akış bayat / akış yok | Liste sayfası | Eklenmedi: ana sayfa HTTP 403 (engel aşılmaz) |
+| ACTA, ASC, CRDC, Ulster Farmers' Union, VAAS | HTTP 415 | 20 sn aralıklı yeniden deneme + WordPress API | Eklenmedi: akış yine 415, API 401/403/404 (engel aşılmaz) |
+| LTO Nederland | HTTP 415 | WordPress API | API açık (en yeni 2026-12-11) ama dil Felemenkçe; terim sözlüğünde `nl` yok, eklenmedi |
 
 ### Okuma yolu bulunamayan yeni adaylar
 
