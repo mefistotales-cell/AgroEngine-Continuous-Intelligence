@@ -80,3 +80,17 @@ def test_gercek_yapilandirmalarla_calisir(hedef, tmp_path):
     assert r["toplam"]["listede"] >= len(hedef["kaynaklar"])
     metin = k.md(r, ogeler, k.motorlar(), "test")
     assert "## Toplam" in metin and "## Motorlar" in metin
+
+
+def test_haftalik_program_kayitla_uyumlu(hedef):
+    """Kayda eklenen her küresel hedef kaynak, kategorisinin haftalık gününde okunur (talimat §42)."""
+    gunler = hedef["haftalik_program"]["gunler"]
+    assert set(gunler) == {c["id"] for c in hedef["kategoriler"]}
+    assert set(v for v in gunler.values() if v) <= set(k_gun for k_gun in
+                                                        ("pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"))
+    kategori = {x["ad"]: x["kategori"] for x in hedef["kaynaklar"]}
+    kayit = json.loads((KOK / "config" / "global_sources.json").read_text(encoding="utf-8"))
+    for s in kayit:
+        if s.get("region") == "Türkiye" or s["name"] not in kategori:
+            continue
+        assert s.get("okuma_gunu") == gunler[kategori[s["name"]]], s["name"]

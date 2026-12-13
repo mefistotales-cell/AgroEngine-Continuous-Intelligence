@@ -1,5 +1,22 @@
 {
  "aciklama": "AgroEngine V7 küresel 1.000 kaynak hedefi (Türkiye 250 ve 754 ziraat odası hedeflerinden bağımsız). Liste editör talimatındaki adlardan kuruldu. adres: talimatta verilen ya da kurumun bilinen resmî alan adı; null ise alan adı henüz doğrulanmadı. Adres kayda eklenmeden önce erişim denetiminden geçer. tur: kurum, veri_seti, kanal, platform, dergi, haber, firma, savunuculuk (kurum, veri seti ve erişim kanalı ayrı sayılır; firma ve savunuculuk kaynakları bağımsız bilimsel kanıt sayılmaz).",
+ "haftalik_program": {
+  "aciklama": "Talimat §42: kayda eklenen her küresel kaynak kategorisinin gününde haftada bir okunur (kayıtta okuma_gunu; source_intake.haftalik_atla o gün dışında hiç istek göndermez). null: haftalık değil, sunucu döngüsünde 4 saatte bir (güncel haberler). Pazar: bilgi kalitesi ve eksik denetimi (scripts/kuresel_1000_envanter.py). Değişmeyen belgeler source_files ETag/SHA denetimiyle yeniden indirilmez.",
+  "gunler": {
+   "dergi": "pazartesi",
+   "universite": "sali",
+   "arastirma_enstitusu": "carsamba",
+   "tarim_teknolojisi": "persembe",
+   "patent_arge": "persembe",
+   "ekonomi_piyasa": "cuma",
+   "uluslararasi_kurum": "cumartesi",
+   "ulusal_tarim_kurumu": "cumartesi",
+   "uretici_kurulusu": "cumartesi",
+   "iklim_toprak_su": "cumartesi",
+   "hayvancilik_yem": "cumartesi",
+   "haber_sektorel": null
+  }
+ },
  "kategoriler": [
   {
    "id": "uluslararasi_kurum",
