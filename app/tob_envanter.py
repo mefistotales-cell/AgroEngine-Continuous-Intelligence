@@ -99,6 +99,8 @@ CREATE TABLE IF NOT EXISTS profil(
   toplam_sn REAL DEFAULT 0, belge INTEGER DEFAULT 0, sonraki_deneme TEXT, son_ozet TEXT);
 CREATE TABLE IF NOT EXISTS belge(
   url TEXT PRIMARY KEY, kaynak_id TEXT, il TEXT, uzanti TEXT, metin TEXT, ilk_gorulme TEXT, sayfa_sha256 TEXT);
+CREATE TABLE IF NOT EXISTS yerel(
+  url TEXT PRIMARY KEY, kaynak_id TEXT, il TEXT, kategori TEXT, metin TEXT, ilk_gorulme TEXT);
 CREATE TABLE IF NOT EXISTS sayfa(
   url TEXT PRIMARY KEY, kaynak_id TEXT, etag TEXT, sha256 TEXT, son_okuma TEXT, degisti INTEGER);
 """
@@ -178,7 +180,47 @@ def icerik_sinifi(govde, baglanti_sayisi):
     return None
 
 
-def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi):
+LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
+HARITA_SINIRI = 3  # kaynak başına okunan site haritası (dizin dahil)
+
+
+def yerel_kategori(metin, sozluk):
+    """Bağlantı metninin il düzeyi bilgi kategorisi (§6); eşleşmezse None. İlk eşleşen kategori."""
+    k = metin.replace("İ", "i").replace("I", "ı").lower()
+    return next((kat for kat, sozcukler in sozluk.items() if any(x.lower() in k for x in sozcukler)), None)
+
+
+def site_haritasi(haritalar, fetch, rp, agent, hosts, uzantilar):
+    """robots.txt'de ilan edilen site haritalarından belge adresleri (§3). Yalnız aynı kurumun alan adı ve robots izni;
+    en çok HARITA_SINIRI dosya. Döner: (belgeler, özet)."""
+    kuyruk, okunan, belgeler, adres = list(haritalar), 0, [], 0
+    ozet = {"ilan": len(haritalar), "okunan": 0, "adres": 0, "hata": None}
+    while kuyruk and okunan < HARITA_SINIRI:
+        h = kuyruk.pop(0)
+        if urllib.parse.urlsplit(h).hostname not in hosts or not rp.can_fetch(agent, h):
+            continue
+        try:
+            raw, _ = fetch(h, hosts, accept="application/xml,text/xml;q=0.9,*/*;q=0.5", truncate=True)
+        except Exception as e:  # noqa: BLE001
+            ozet["hata"] = f"{neden(e)}: {str(e)[:100]}"
+            continue
+        okunan += 1
+        govde = raw.decode("utf-8", "replace")
+        locs = LOC.findall(govde)
+        if "<sitemapindex" in govde[:2000].lower():
+            kuyruk += [u for u in locs if u not in kuyruk]
+            continue
+        adres += len(locs)
+        for u in locs:
+            uz = belge_mi(u, uzantilar)
+            if uz and urllib.parse.urlsplit(u).hostname in hosts:
+                belgeler.append({"url": u, "uzanti": uz, "metin": urllib.parse.unquote(urllib.parse.urlsplit(u).path.rsplit("/", 1)[-1])[:200],
+                                 "sayfa_sha256": None})
+    ozet.update(okunan=okunan, adres=adres)
+    return belgeler, ozet
+
+
+def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk=None):
     """Bir kaynağın erişim ölçümü. Döner: sonuç sözlüğü (istisna fırlatmaz)."""
     from app import kaynak_kesfi as kk
     t0 = time.monotonic()
@@ -186,7 +228,7 @@ def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi):
     host = urllib.parse.urlsplit(ana).hostname
     hosts = {host, host.removeprefix("www."), "www." + host.removeprefix("www.")}
     r = {"id": kaynak["id"], "ad": kaynak["ad"], "tur": kaynak["tur"], "il": kaynak["il"], "ana": ana,
-         "sayfalar": [], "belgeler": [], "ilce": [], "alt_birimler": [], "site_haritalari": [], "gruplar": []}
+         "sayfalar": [], "belgeler": [], "ilce": [], "yerel": [], "alt_birimler": [], "site_haritalari": [], "gruplar": []}
     try:
         rp = robots_for(f"https://{host}/robots.txt")
     except Exception as e:  # noqa: BLE001
@@ -226,19 +268,27 @@ def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi):
             uz = belge_mi(u, uzantilar)
             if uz:
                 r["belgeler"].append({"url": u, "uzanti": uz, "metin": metin, "sayfa_sha256": s["sha256"]})
-            elif ILCE.search(metin) and urllib.parse.urlsplit(u).hostname in hosts:
-                r["ilce"].append({"url": u, "metin": metin})
+            elif urllib.parse.urlsplit(u).hostname in hosts:
+                if ILCE.search(metin):
+                    r["ilce"].append({"url": u, "metin": metin})
+                kat = yerel_kategori(metin, yerel_sozluk) if yerel_sozluk and metin else None
+                if kat:
+                    r["yerel"].append({"url": u, "kategori": kat, "metin": metin})
         for k, v in kk.gruplar(govde, son, hosts).items():
             gruplar[k] += len(v)
         if kaynak["tur"] == "arastirma_portali":
             bolumler = {urllib.parse.urlsplit(u).path.strip("/").split("/")[0] for u, _ in bag
                         if urllib.parse.urlsplit(u).hostname in hosts}
             r["alt_birimler"] = sorted(b for b in bolumler if b and "." not in b)
+    if okunan and r["site_haritalari"]:
+        hb, r["site_haritasi"] = site_haritasi(r["site_haritalari"], fetch, rp, agent, hosts, uzantilar)
+        r["belgeler"] += hb
     tekil = {}
     for b in r["belgeler"]:
         tekil.setdefault(b["url"], b)
     r["belgeler"] = list(tekil.values())
     r["ilce"] = list({i["url"]: i for i in r["ilce"]}.values())[:100]
+    r["yerel"] = list({i["url"]: i for i in r["yerel"]}.values())[:300]
     r["gruplar"] = [{"onek": k, "baglanti": n} for k, n in gruplar.most_common(8)]
     nedenler = [s["neden"] for s in r["sayfalar"] if s.get("neden")]
     r["basarili"] = okunan > 0
@@ -257,6 +307,8 @@ def kaydet(db, k, r, simdi):
     for b in r["belgeler"]:
         yeni += db.execute("INSERT OR IGNORE INTO belge VALUES (?,?,?,?,?,?,?)",
                            (b["url"], k["id"], k["il"], b["uzanti"], b["metin"], ts, b["sayfa_sha256"])).rowcount
+    for y in r["yerel"]:
+        db.execute("INSERT OR IGNORE INTO yerel VALUES (?,?,?,?,?,?)", (y["url"], k["id"], k["il"], y["kategori"], y["metin"], ts))
     for s in r["sayfalar"]:
         if s.get("sha256"):
             o = db.execute("SELECT sha256 FROM sayfa WHERE url=?", (s["adres"],)).fetchone()
@@ -264,6 +316,7 @@ def kaydet(db, k, r, simdi):
             db.execute("INSERT OR REPLACE INTO sayfa VALUES (?,?,?,?,?,?)",
                        (s["adres"], k["id"], None, s["sha256"], ts, int(s["degisti"])))
     ozet = {x: r[x] for x in ("alt_birimler", "site_haritalari", "gruplar")}
+    ozet["site_haritasi"] = r.get("site_haritasi")
     ozet["ilce"] = len(r["ilce"])
     db.execute("""INSERT INTO profil(id, ad, tur, il, deneme) VALUES (?,?,?,?,0) ON CONFLICT(id) DO NOTHING""",
                (k["id"], k["ad"], k["tur"], k["il"]))
@@ -305,6 +358,10 @@ def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
     son_okuma_basarili = [k for k in denenen if pro[k["id"]][5] is None and pro[k["id"]][6]]
     izinli = [k for k in denenen if pro[k["id"]][5] != "robots_yasagi"]
     belge_say = db.execute("SELECT count(*) FROM belge").fetchone()[0]
+    # benzersiz kayıt: aşama 2 (app.tob_belge) tablosu varsa kaynak başına sayısal kayıt
+    tekil = {}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='sayisal'").fetchone():
+        tekil = dict(db.execute("SELECT kaynak_id, count(*) FROM sayisal GROUP BY 1").fetchall())
     uz = dict(db.execute("SELECT uzanti, count(*) FROM belge GROUP BY 1 ORDER BY 2 DESC").fetchall())
     il_belge = db.execute("SELECT count(DISTINCT il) FROM belge WHERE il IS NOT NULL").fetchone()[0]
     ru = resource.getrusage(resource.RUSAGE_SELF)
@@ -341,12 +398,32 @@ def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
                        "gruplar": r["gruplar"]} for r in kaynak_sonuclari],
         "profil": [{"id": i, "tur": p[1], "il": p[2], "deneme": p[3], "basari": p[4],
                     "basari_orani": round(p[4] / p[3], 2) if p[3] else None, "yontem": p[10], "son_basari": p[6],
-                    "son_hata": p[11], "hata_nedeni": p[5], "belge": p[7],
+                    "son_hata": p[11], "hata_nedeni": p[5], "belge": p[7], "benzersiz_kayit": tekil.get(i, 0),
                     "ort_sn": round(p[8] / p[3], 2) if p[3] else None, "sonraki_deneme": p[9]} for i, p in sorted(pro.items())],
         "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
                             "durum_dosyasi_kb": round(Path(durum_yolu).stat().st_size / 1024, 1) if Path(durum_yolu).exists() else 0},
+        "il_envanteri": il_envanteri(db, il_env, pro),
+        "yerel_bilgi": dict(db.execute("SELECT kategori, count(*) FROM yerel GROUP BY 1 ORDER BY 2 DESC").fetchall()),
         "publish_enabled": False,
     }
+
+
+def il_envanteri(db, il_env, pro):
+    """81 il için ayrı satır (§6): adres, doğrulama, erişim durumu, belge, ilçe bağlantısı ve yerel bilgi kategorileri.
+    Ölçülmemiş il 'olculmedi' kalır."""
+    belge = dict(db.execute("SELECT kaynak_id, count(*) FROM belge GROUP BY 1").fetchall())
+    yerel = {}
+    for kid, kat, n in db.execute("SELECT kaynak_id, kategori, count(*) FROM yerel GROUP BY 1, 2"):
+        yerel.setdefault(kid, {})[kat] = n
+    ozet = {i: json.loads(o or "{}") for i, o in db.execute("SELECT id, son_ozet FROM profil")}
+    out = []
+    for k in il_env:
+        p = pro.get(k["id"])
+        durum = "olculmedi" if not p else ("okundu" if p[5] is None and p[6] else (p[5] or "diger"))
+        out.append({"plaka": k["il_plaka"], "il": k["il"], "adres": k["adresler"][0], "adres_dogrulandi": k["adres_dogrulandi"],
+                    "durum": durum, "son_basari": p[6] if p else None, "belge": belge.get(k["id"], 0),
+                    "ilce_baglantisi": (ozet.get(k["id"]) or {}).get("ilce", 0), "yerel_bilgi": yerel.get(k["id"], {})})
+    return out
 
 
 def kuyruk_yaz(db, yol):
@@ -382,7 +459,7 @@ def calistir(cikti, durum, parti=PARTI, butce_sn=BUTCE_SN, simdi=None, fetch=Non
     for k in secilen:  # sıralı: kamu sunucularına aynı anda tek istek
         if time.monotonic() - t0 > butce_sn:
             break
-        r = olc(k, fetch, robots_for, si.ACCEPT_HTML, si.AGENT, set(c["belge_uzantilari"]), simdi)
+        r = olc(k, fetch, robots_for, si.ACCEPT_HTML, si.AGENT, set(c["belge_uzantilari"]), simdi, c.get("yerel_bilgi_sozlugu"))
         yeni += kaydet(db, k, r, simdi)
         sonuclar.append(r)
     calisma = {"ts": simdi.isoformat(timespec="seconds"), "secilen": len(secilen), "olculen": len(sonuclar),

@@ -614,6 +614,10 @@ def _anahtar_kelimeler(es):
     return {x for x in k if x}
 
 
+# TOB/TAGEM işlenmiş belgeleri (app.tob_belge; sunucuda DURUM/tob-erisim.sqlite3). Verilmezse okunmaz.
+TOB_DURUM = None
+
+
 def motor_bilim(es, data=DATA):
     yol = data / "bilim" / "eksik_arastirma.json"
     kel = _anahtar_kelimeler(es)
@@ -625,10 +629,20 @@ def motor_bilim(es, data=DATA):
             kayit.append({"baslik": p.get("title"), "doi": p.get("doi"), "yil": p.get("year"),
                           "duzey": p.get("science_level"), "dogrulama": p.get("verification"),
                           "bulgu": p.get("finding"), "konum": p.get("location")})
-    eksik = [] if kayit else [("bilim", None, "Türkiye", "eşleşen bilimsel kayıt yok")]
-    return {"bulgu": {"kayitlar": kayit}, "eksik": eksik,
-            "kaynaklar": [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")],
-            "uyari": ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]}
+    bulgu = {"kayitlar": kayit}
+    kaynaklar = [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")]
+    uyari = ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]
+    if TOB_DURUM:
+        from app import tob_belge
+        tob = tob_belge.kanitlar(TOB_DURUM, es["urunler"])
+        if tob["belgeler"]:
+            bulgu["tob_tagem"] = tob
+            kaynaklar.append(_kaynak("TOB/TAGEM kurumsal belgeleri (Docling, kural tabanlı alıntı)", TOB_DURUM,
+                                     tur="kurumsal_rapor", lisans="belgede belirtilmemiş; yeniden yayın editör kararı"))
+            uyari.append("TOB/TAGEM alıntıları otomatik çıkarımdır, editör doğrulaması değildir; aynı başlıklı yayınlar tek "
+                         "köken sayılır (bagimsiz_koken).")
+    eksik = [] if kayit or bulgu.get("tob_tagem") else [("bilim", None, "Türkiye", "eşleşen bilimsel kayıt yok")]
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar, "uyari": uyari}
 
 
 def motor_teknoloji(es, data=DATA):

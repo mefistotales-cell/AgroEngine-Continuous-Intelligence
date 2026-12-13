@@ -165,3 +165,19 @@ Her öğe özgün metinden kısa alıntı ve sayfa numarasıdır; sayısal sonu�
 **Sınanma durumu:** Testler sahte Docling belgesiyle çalışır (`tests/test_tob_belge.py`). Bu bulut oturumunda Docling kurulamadı (torch CPU deposu ağ politikasıyla kapalı) ve `gov.tr` adreslerine erişilemedi. Gerçek TAGEM PDF'iyle ilk deneme sunucuda Docling kurulduktan sonra yapılacak; bellek tüketimi (2 GB servis sınırı) o denemede ölçülmelidir.
 
 **Pilotlar:** `pilotlar` raporu artık işlenmiş belgelerden kaynak, kurum, yıl, yöntem, bulgu (verim alıntısı), ekonomik etki ve uygulanabilirlik verir; belgede yoksa "kanıt gerekli" yazar.
+
+## Tamamlayıcı parçalar (13 Aralık 2026)
+
+| Talimat | Nasıl karşılandı |
+|---|---|
+| §3 site haritaları | robots.txt'de ilan edilen site haritaları (dizin dahil, kaynak başına en çok 3 dosya) okunur; kurumun alan adındaki belge adresleri `belge` tablosuna girer, metin adresteki dosya adıdır |
+| §4 bilgi türleri | `konu_sozlugu` (19 tür: araştırma projesi, ıslah, tescilli çeşit, bölge verim denemesi, gübreleme, sulama, hastalık-zararlı, biyolojik mücadele, hayvan besleme, yem bitkileri, hayvan ıslahı, mekanizasyon, teknoloji, maliyet, iklim-kuraklık, toprak verimliliği, hasat-depolama, tarım ekonomisi, teknik yayın); işlenen her belge sözcük eşleşmesiyle sınıflanır, raporda `kapsam.konular` |
+| §4 dönem önceliği | Kuyrukta adresinde ya da bağlantı metninde 2010-2029 yılı geçen belge önce işlenir; eski arşiv kapsam dışı bırakılmaz |
+| §5 araştırmacılar, deneme süresi | Ön kısımdaki "Proje Yürütücüsü / Hazırlayan / Yazarlar:" satırları; "2021-2023 yılları", "iki yıl süreyle" gibi süre cümleleri |
+| §6 il düzeyi bilgi | `yerel_bilgi_sozlugu` (13 kategori: ekim-hasat takvimi, ürün deseni, üretim miktarı, hastalık-zararlı uyarısı, zirai don-kuraklık, destek, demonstrasyon, çeşit denemesi, eğitim, sulama, yerel proje, hayvancılık istatistiği, yatırım); il sitelerinin bağlantı metinleri sınıflanır (`yerel` tablosu) |
+| §6 81 il envanteri | Raporda `il_envanteri`: her il için adres, doğrulama, erişim durumu (ölçülmediyse "olculmedi"), belge, ilçe bağlantısı ve yerel bilgi kategorileri |
+| §7 motor entegrasyonu | `tob_belge.kanitlar()` okuma noktası; bilim motoru (`arastirma_yurutucu.motor_bilim`) ürün anahtarıyla eşleşen TOB/TAGEM belgelerini kaynağıyla verir. Derin araştırma sunucuda `--tob-durum` ile bağlanır. Aynı başlıklı yayınlar tek köken grubudur (`bagimsiz_koken`) |
+| §8 benzersiz kayıt | Profilde kaynak başına `benzersiz_kayit` (aşama 2 sayısal kayıtları) |
+| §13 rapor | Bilimsel araştırma kaydı (yöntem bölümü ya da deneme deseni bulunan belge), il ve ilçe kapsamı, durum dosyası boyutu. "etiket_ve_birimli" kayıt yapısal denetimdir, editör doğrulaması değildir |
+
+Sözcük eşleşmesi yaklaşıktır: bir konu ya da kategori etiketi belgenin o konuda bulgu içerdiğini kanıtlamaz, yalnız aramayı daraltır.

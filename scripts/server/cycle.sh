@@ -132,7 +132,7 @@ step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazel
 # V7 derin araştırma programı (salt okur, TSİ gününe göre günde en çok bir kez): config/v7_gelistirme.json
 # derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
 # Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
-step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3"
+step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --tob-durum "$STATE/tob-erisim.sqlite3"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"

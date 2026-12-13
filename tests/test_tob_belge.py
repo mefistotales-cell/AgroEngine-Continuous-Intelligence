@@ -175,3 +175,43 @@ def test_birimsiz_ya_da_etiketsiz_hucre_dogrulamaya_gider():
     kay, dog = tb.sayisal_kayitlar([{"index": 1, "page": 2, "rows": [["İl", "2023", "2024"], ["Adana", "1.234", "1.300"], ["", "5", "6"]]}], "k", 100)
     assert len(kay) == 4 and all(k["birim"] is None for k in kay)
     assert {d["neden"] for d in dog} == {"birim yok", "satır etiketi yok"}
+
+
+def test_konu_arastirmaci_sure_ve_motor_entegrasyonu(tmp_path):
+    from app import arastirma_yurutucu as ay
+    c = te.yapilandirma()
+    belge = ornek_belge()
+    belge.ogeler.insert(2, Oge("text", "Proje Yürütücüsü: Dr. Ayşe Yılmaz, Dr. Mehmet Kaya", 1))
+    belge.ogeler.insert(6, Oge("text", "Deneme 2021-2023 yılları arasında iki yıl süreyle yürütülmüştür.", 2))
+    durum = hazir(tmp_path, [("https://arastirma.tarimorman.gov.tr/tagem/Belgeler/eski.pdf", "tagem", None),
+                             ("https://arastirma.tarimorman.gov.tr/tagem/Belgeler/2022-rapor.pdf", "tagem", "Adana")])
+    sira = []
+
+    def indir(url, meta):
+        sira.append(url)
+        return {"status": "yeni", "data": PDF + url.encode(), "meta": {"sha256": url}}
+
+    k = dict(c={**c, "belge_isleme": {**c["belge_isleme"], "parti": 1}}, indir=indir, donustur=lambda d, cfg: belge,
+             robots_for=lambda u: Kural(), iller=["Adana"])
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI, **k)
+    assert sira == ["https://arastirma.tarimorman.gov.tr/tagem/Belgeler/2022-rapor.pdf"]  # 2010-2026 önce
+    db = tb.baglan(durum)
+    al = json.loads(db.execute("SELECT alanlar FROM islenen").fetchone()[0])
+    assert al["arastirmacilar"][0]["metin"].startswith("Dr. Ayşe Yılmaz")
+    assert "2021-2023 yılları" in al["deneme_suresi"][0]["metin"]
+    assert {"gubreleme", "uretim_maliyeti", "toprak_verimliligi"} <= set(al["konular"])
+    assert out["kayit"]["bilimsel_arastirma"] == 1 and out["kapsam"]["ilce"] == 1 and out["kapsam"]["konular"]["gubreleme"] == 1
+    # aynı başlıklı ikinci belge (farklı içerik) aynı köken grubunda: bağımsız sayılmaz
+    tb.calistir(tmp_path / "o", durum, simdi=SIMDI, **k)
+    kan = tb.kanitlar(durum, ["wheat"])
+    assert len(kan["belgeler"]) == 2 and kan["bagimsiz_koken"] == 1
+    assert tb.kanitlar(durum, ["cotton"])["belgeler"] == [] and tb.kanitlar(tmp_path / "yok.sqlite3")["bagimsiz_koken"] == 0
+    # bilim motoru TOB belgelerini okur ve kaynağını yazar
+    eski = ay.TOB_DURUM
+    try:
+        ay.TOB_DURUM = str(durum)
+        m = ay.motor_bilim({"urunler": ["wheat"], "anahtar_kelimeler": []})
+    finally:
+        ay.TOB_DURUM = eski
+    assert m["bulgu"]["tob_tagem"]["bagimsiz_koken"] == 1 and not m["eksik"]
+    assert any(x["tur"] == "kurumsal_rapor" for x in m["kaynaklar"])

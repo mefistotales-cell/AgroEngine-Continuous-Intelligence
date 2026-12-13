@@ -110,7 +110,11 @@ def main(argv=None) -> int:
     ap.add_argument("--arsiv", help="research.duckdb (salt okunur; pazar denetimi için)")
     ap.add_argument("--gun", choices=GUNLER, help="günü elle seç (varsayılan: bugün, TSİ)")
     ap.add_argument("--kuyruk", help="kalıcı deneyim belleği (arastirma_kuyrugu SQLite)")
+    ap.add_argument("--tob-durum", help="TOB/TAGEM işlenmiş belgeleri (app.tob_belge sqlite); bilim motoru okur")
     a = ap.parse_args(argv)
+    if a.tob_durum:
+        from app import arastirma_yurutucu as ay
+        ay.TOB_DURUM = a.tob_durum
     simdi = datetime.now(timezone.utc)
     gun = a.gun or gun_adi(simdi)
     bugun = datetime.fromtimestamp(simdi.timestamp() + 3 * 3600, timezone.utc).strftime("%Y-%m-%d")

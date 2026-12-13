@@ -82,6 +82,9 @@ SINIR = re.compile(r"\b(sınırlı(dır|lık)?|dikkatle (değerlendirilmeli|yoru
 ONERI = re.compile(r"\b(önerilmektedir|önerilir|tavsiye edil(ir|mektedir)|uygulanabilir|kullanılabilir|yaygınlaştırıl)\w*", re.I)
 LISANS = re.compile(r"(CC[- ]BY(?:[- ](?:NC|SA|ND))*(?:[- ]\d\.\d)?|Creative Commons[^.\n]{0,60}|"
                     r"(her hakkı|tüm hakları) saklıdır|izin alınmadan .{0,40}(çoğaltılamaz|kullanılamaz)|kaynak gösterilerek)", re.I)
+YAZAR = re.compile(r"^\s*(proje yürütücüsü|yürütücü|hazırlayan(lar)?|yazar(lar)?|araştırmacı(lar)?|proje ekibi|editör(ler)?)\s*[:：]\s*(.{3,200})", re.I | re.M)
+SURE = re.compile(r"((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})\s+yıl(lar)?ı|(\d+|iki|üç|dört|beş)\s+yıl\s+(süreyle|boyunca)|"
+                  r"((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})\s+(üretim|yetiştirme)\s+sezon", re.I)
 YIL = re.compile(r"(?<!\d)(19[5-9]\d|20[0-2]\d)(?!\d)")
 BIRIM_BASLIK = re.compile(r"\(([^()]{1,20})\)|\b(kg\s*/\s*da|ton\s*/\s*ha|kg\s*/\s*ha|TL\s*/\s*\w+|TL|ton|kg|da|ha|%|adet|baş|litre|lt)\b", re.I)
 
@@ -135,8 +138,9 @@ def _isabetler(birimler, desen, cfg, etiket=None):
     return out
 
 
-def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi):
+def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi, konular=None):
     """Bloklar ve tablolardan §5 alanları. Döner sözlük; bulunmayan alan None ya da boş liste."""
+    konular = konular or {}
     from app.comparison import science_fulltext as sf
     # Türkçe büyük İ: str.lower() birleşik nokta üretir ("GİRİŞ" → "gi̇ri̇ş"); bölüm başlığı eşleşmesi için düzeltilir.
     sb = sf.sectioned([{**b, "text": b["text"].replace("İ", "i")} if b["kind"] == "heading" else b for b in bloklar], cfg)
@@ -169,6 +173,8 @@ def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi):
                 break
         return out
     lis = LISANS.search(" ".join(b["text"] for b in sb))
+    on = "\n".join(asil[id(b)] for b in sb[:40] if b["section"] in ("front", "abstract"))
+    yazarlar = [{"rol": m.group(1), "metin": m.group(6).strip()[:200]} for m in YAZAR.finditer(on)][:cfg["per_category"]]
     return {
         "baslik": sf.quote(baslik, 200) if baslik else None,
         "kurum": kayit.get("kurum"),
@@ -178,6 +184,9 @@ def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi):
         "amac": _isabetler(birim({"aim", "abstract", "introduction"}) or tum, AMAC, cfg),
         "yontem": {"bolum_bulundu": bool(birim({"methods"})), "desen": desen[:cfg["per_category"]]},
         "girdiler": _isabetler(yontem_b, GIRDI, cfg),
+        "arastirmacilar": yazarlar,
+        "deneme_suresi": _isabetler(yontem_b, SURE, cfg),
+        "konular": sorted(k for k, ad in konular.items() if any(_kucuk(a) in metin for a in ad)),
         "kontrol_grubu": _isabetler(yontem_b, KONTROL, cfg),
         "tablolar": [{"no": t["index"], "sayfa": t["page"], "satir": len(t["rows"]), "baslik": [str(x)[:40] for x in t["rows"][0][:8]]}
                      for t in tablolar][:30],
@@ -251,7 +260,8 @@ def bekleyenler(db, simdi, parti):
     return db.execute(
         "SELECT b.url, b.kaynak_id, b.il, b.metin FROM belge b LEFT JOIN dosya d ON d.url = b.url "
         "WHERE b.uzanti = 'pdf' AND (d.url IS NULL OR (d.durum <> 'islendi' AND d.durum <> 'degismedi' AND d.sonraki_deneme <= ?)) "
-        "ORDER BY b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti)).fetchall()
+        # §4: 2010-2026 dönemi önce (adreste ya da bağlantı metninde yıl), sonra ilk görülme sırası; eski arşiv de işlenir
+        "ORDER BY CASE WHEN (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END, b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti)).fetchall()
 
 
 def _dosya_yaz(db, url, meta, durum, hata, simdi, gun=None):
@@ -311,7 +321,7 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
                                                                     simdi.isoformat(timespec="seconds")))
         return {"url": url, "durum": "docling_hatasi", "hata": str(e)[:160]}
     kayit = {"url": url, "il": il, "kurum": kurum_adi.get(kaynak_id, kaynak_id), "baglanti_metni": metin}
-    al = alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi)
+    al = alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi, c.get("konu_sozlugu"))
     sayi, dog = sayisal_kayitlar(tablolar, ozet, b["sayisal_kayit_siniri"])
     yil = (al["tarih"] or {}).get("yil")
     for k in sayi:
@@ -349,7 +359,7 @@ def pilot_kanit(db, pilotlar, sinir=5):
     return out
 
 
-def rapor(db, c, calisma):
+def rapor(db, c, calisma, durum_kb=None):
     import resource
     say = lambda q: db.execute(q).fetchone()[0]  # noqa: E731
     sayisal = say("SELECT count(*) FROM sayisal")
@@ -357,6 +367,11 @@ def rapor(db, c, calisma):
     adres = say("SELECT count(*) FROM dosya WHERE durum='islendi'")
     belge = say("SELECT count(*) FROM islenen")
     ru = resource.getrusage(resource.RUSAGE_SELF)
+    al = [json.loads(a) for (a,) in db.execute("SELECT alanlar FROM islenen")]
+    konu = Counter(k for a in al for k in a.get("konular", []))
+    bilimsel = sum(1 for a in al if a["yontem"]["bolum_bulundu"] or a["yontem"]["desen"])
+    ilce = {x for a in al for x in a["bolge"]["metindeki_ilceler"]}
+    il = {x for a in al for x in a["bolge"]["metindeki_iller"]} | {a["bolge"]["kesif_ili"] for a in al if a["bolge"]["kesif_ili"]}
     return {
         "calisma": calisma,
         "yontem": YONTEM,
@@ -367,12 +382,47 @@ def rapor(db, c, calisma):
         "kayit": {"sayisal": sayisal, "etiket_ve_birimli": birimli, "dogrulama_kuyrugu": say("SELECT count(*) FROM dogrulama"),
                   "kaynak_baglantili_yuzde": 100.0 if sayisal else None,
                   "il_kapsami": say("SELECT count(DISTINCT il) FROM sayisal WHERE il IS NOT NULL"),
-                  "urunlu": say("SELECT count(*) FROM sayisal WHERE urunler <> '[]'")},
+                  "urunlu": say("SELECT count(*) FROM sayisal WHERE urunler <> '[]'"),
+                  "bilimsel_arastirma": bilimsel,
+                  "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"},
+        "kapsam": {"il": len(il), "ilce": len(ilce), "konular": dict(konu.most_common())},
         "dogrulama_nedenleri": dict(db.execute("SELECT neden, count(*) FROM dogrulama GROUP BY 1 ORDER BY 2 DESC").fetchall()),
         "pilotlar": pilot_kanit(db, c["pilotlar"]),
-        "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1)},
+        "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
+                            "durum_dosyasi_kb": durum_kb},
         "publish_enabled": False,
     }
+
+
+def kanitlar(durum, urunler=(), sinir=20):
+    """Motorların okuma noktası (§7): ürün anahtarıyla eşleşen işlenmiş TOB/TAGEM belgeleri. Salt okur; dosya yoksa boş.
+    Aynı köken: aynı içerik özeti zaten tekildir; ayrıca aynı başlık (küçük harf, yalnız harf/rakam) bir köken grubu
+    sayılır ve `bagimsiz_koken` yalnız farklı grupları sayar (aynı çalışmanın farklı kurumlarca yayını bağımsız değildir)."""
+    import sqlite3
+    if not durum or not Path(durum).exists():
+        return {"belgeler": [], "bagimsiz_koken": 0}
+    db = sqlite3.connect(f"file:{durum}?mode=ro", uri=True)
+    try:
+        rows = db.execute("SELECT sha256, url, kaynak_id, il, alanlar FROM islenen ORDER BY ts DESC").fetchall()
+    except sqlite3.OperationalError:
+        return {"belgeler": [], "bagimsiz_koken": 0}
+    finally:
+        db.close()
+    out, gruplar = [], set()
+    for ozet, url, kid, il, a in rows:
+        a = json.loads(a)
+        if urunler and not set(urunler) & set(a.get("urunler", [])):
+            continue
+        grup = re.sub(r"[^0-9a-zçğıöşü]", "", _kucuk(a.get("baslik") or "")) or ozet
+        gruplar.add(grup)
+        out.append({"koken": ozet, "koken_grubu": hashlib.sha256(grup.encode()).hexdigest()[:16], "kaynak": url, "kurum": a.get("kurum"),
+                    "il": il, "baslik": a.get("baslik"), "yil": (a.get("tarih") or {}).get("yil"), "urunler": a.get("urunler"),
+                    "konular": a.get("konular", []), "yontem": [d["etiket"] for d in a["yontem"]["desen"]],
+                    "verim": a["verim"][:2], "ekonomik": a["ekonomik"][:2], "anlamlilik": bool(a["anlamlilik"]),
+                    "lisans": a.get("lisans")})
+        if len(out) >= sinir:
+            break
+    return {"belgeler": out, "bagimsiz_koken": len(gruplar)}
 
 
 def docling_var():
@@ -407,7 +457,7 @@ def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots
     calisma = {"ts": simdi.isoformat(timespec="seconds"), "secilen": len(secilen), "islenen": len(sonuclar),
                "yarida_kalan": len(secilen) - len(sonuclar), "sure_sn": round(time.monotonic() - t0, 1),
                "sonuclar": sonuclar}
-    out = rapor(db, c, calisma)
+    out = rapor(db, c, calisma, round(Path(durum).stat().st_size / 1024, 1))
     db.close()
     Path(cikti).mkdir(parents=True, exist_ok=True)
     (Path(cikti) / "tob-belge.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

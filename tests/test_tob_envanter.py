@@ -139,3 +139,44 @@ def test_damga_varsa_aralik_dolmadan_istek_gondermez(tmp_path, monkeypatch):
     son.write_text(json.dumps({"ts": SIMDI.isoformat()}))
     monkeypatch.setattr(te, "calistir", lambda *a, **k: (_ for _ in ()).throw(AssertionError("istek")))
     assert te.main([str(tmp_path / "o"), "--durum", str(tmp_path / "d"), "--son", str(son)], simdi=SIMDI + timedelta(hours=1)) is None
+
+
+def test_yerel_bilgi_site_haritasi_ve_81_il_envanteri(tmp_path):
+    c, _ = kucuk_yapilandirma()
+    sayfa = """<a href="/Haber/1/x">Buğday ekim zamanı ve tohumluk önerileri</a>
+<a href="/Duyuru/2/y">Turunçgillerde ilaçlama zamanı (Tahmin ve Erken Uyarı)</a>
+<a href="/Duyuru/3/z">Zirai don uyarısı</a><a href="/a">Anasayfa</a>"""
+    harita_dizin = b"<sitemapindex><sitemap><loc>https://adana.tarimorman.gov.tr/sm1.xml</loc></sitemap></sitemapindex>"
+    harita = (b"<urlset><url><loc>https://adana.tarimorman.gov.tr/Belgeler/2021%20Pamuk%20Raporu.pdf</loc></url>"
+              b"<url><loc>https://baska.gov.tr/d.pdf</loc></url></urlset>")
+
+    def fetch(url, hosts, accept=None, truncate=False):
+        if url.endswith("sitemap.xml"):
+            return harita_dizin, url
+        if url.endswith("sm1.xml"):
+            return harita, url
+        return sayfa.encode(), url
+
+    durum = tmp_path / "d.sqlite3"
+    iller = [{"plaka": 1, "ad": "Adana"}, {"plaka": 33, "ad": "Mersin"}]
+    out = te.calistir(tmp_path / "o", durum, parti=1, simdi=SIMDI, fetch=fetch, robots_for=lambda u: Kural(), c=c,
+                      iller=iller)  # parti 1: yalnız ilk sıradaki kaynak
+    db = te.baglan(durum)
+    ilk = db.execute("SELECT id FROM profil").fetchone()[0]
+    # il müdürlüğünü doğrudan ölç
+    k = next(x for x in te.envanter(c, iller) if x["id"] == "il-01")
+    r = te.olc(k, fetch, lambda u: Kural(), "text/html", "AgroEngineResearch", {"pdf"}, SIMDI, c["yerel_bilgi_sozlugu"])
+    te.kaydet(db, k, r, SIMDI)
+    db.commit()
+    kat = {y["kategori"] for y in r["yerel"]}
+    assert kat == {"ekim_hasat_takvimi", "hastalik_zararli_uyarisi", "zirai_don_kuraklik"}
+    # site haritası dizini izlenir; yalnız kurumun alan adındaki belge alınır, metin adresten çözülür
+    assert [b["metin"] for b in r["belgeler"]] == ["2021 Pamuk Raporu.pdf"] and r["site_haritasi"]["okunan"] == 2
+    rap = te.rapor(db, te.envanter(c, iller), c, {}, [r], durum)
+    il = {x["il"]: x for x in rap["il_envanteri"]}
+    assert len(il) == 2 and il["Adana"]["durum"] == "okundu" and il["Adana"]["belge"] == 1
+    assert il["Adana"]["yerel_bilgi"]["zirai_don_kuraklik"] == 1
+    assert ilk != "il-33" and il["Mersin"]["durum"] == "olculmedi"  # ölçülmeyen il ölçülmedi kalır
+    # ilk partideki kurum da aynı bağlantıları kendi alan adında verdi: her kaynak ayrı sayılır
+    assert rap["yerel_bilgi"]["ekim_hasat_takvimi"] == 2 and out["publish_enabled"] is False
+    assert len(te.rapor(db, te.envanter(c), c, {}, [], durum)["il_envanteri"]) == 81

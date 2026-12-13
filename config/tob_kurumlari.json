@@ -544,5 +544,232 @@
   "kategori_basina": 5,
   "izinli_alan_soneki": ".gov.tr",
   "sayisal_kayit_siniri": 2000
+ },
+ "konu_sozlugu": {
+  "arastirma_projesi": [
+   "proje sonuç raporu",
+   "sonuç raporu",
+   "proje raporu",
+   "araştırma projesi",
+   "tagem projesi"
+  ],
+  "bitki_islahi": [
+   "ıslah",
+   "melezleme",
+   "hat geliştirme",
+   "genotip"
+  ],
+  "tescilli_cesit": [
+   "tescil",
+   "tescilli çeşit",
+   "çeşit tescil",
+   "yeni çeşit"
+  ],
+  "bolgesel_verim_denemesi": [
+   "bölge verim denemesi",
+   "verim denemesi",
+   "adaptasyon denemesi",
+   "çeşit denemesi"
+  ],
+  "gubreleme": [
+   "gübreleme",
+   "gübre",
+   "azotlu",
+   "fosforlu",
+   "potasyumlu",
+   "yaprak gübresi"
+  ],
+  "sulama_su_tuketimi": [
+   "sulama",
+   "su tüketimi",
+   "evapotranspirasyon",
+   "damla sulama",
+   "kısıntılı sulama",
+   "su kullanım randımanı"
+  ],
+  "hastalik_zararli": [
+   "hastalık",
+   "zararlı",
+   "patojen",
+   "virüs",
+   "fungal",
+   "böcek",
+   "nematod",
+   "yabancı ot"
+  ],
+  "biyolojik_mucadele": [
+   "biyolojik mücadele",
+   "doğal düşman",
+   "parazitoit",
+   "predatör",
+   "biyopestisit",
+   "entegre mücadele"
+  ],
+  "hayvan_besleme": [
+   "hayvan besleme",
+   "rasyon",
+   "yem katkı",
+   "besleme denemesi",
+   "yemden yararlanma"
+  ],
+  "yem_bitkileri": [
+   "yem bitki",
+   "yonca",
+   "fiğ",
+   "korunga",
+   "silaj",
+   "mera"
+  ],
+  "hayvan_islahi": [
+   "hayvan ıslahı",
+   "suni tohumlama",
+   "soy kütüğü",
+   "genetik ıslah",
+   "damızlık"
+  ],
+  "mekanizasyon": [
+   "mekanizasyon",
+   "makine",
+   "traktör",
+   "hasat makinesi",
+   "ekim makinesi",
+   "pülverizatör"
+  ],
+  "tarim_teknolojisi": [
+   "dijital tarım",
+   "hassas tarım",
+   "sensör",
+   "insansız hava",
+   "drone",
+   "uzaktan algılama",
+   "yapay zeka",
+   "otomasyon"
+  ],
+  "uretim_maliyeti": [
+   "üretim maliyeti",
+   "maliyet",
+   "girdi fiyat",
+   "TL/da"
+  ],
+  "iklim_kuraklik": [
+   "iklim değişikliği",
+   "kuraklık",
+   "sıcaklık stresi",
+   "kurağa dayanıklı",
+   "zirai don"
+  ],
+  "toprak_verimliligi": [
+   "toprak verimliliği",
+   "organik madde",
+   "toprak analizi",
+   "toprak işleme",
+   "erozyon"
+  ],
+  "hasat_depolama": [
+   "hasat sonrası",
+   "depolama",
+   "muhafaza",
+   "soğuk hava",
+   "raf ömrü"
+  ],
+  "tarim_ekonomisi": [
+   "tarım ekonomisi",
+   "pazarlama",
+   "kârlılık",
+   "karlılık",
+   "gelir",
+   "politika",
+   "destekleme"
+  ],
+  "teknik_yayin": [
+   "çiftçi broşürü",
+   "üretici broşürü",
+   "yetiştiriciliği",
+   "el kitabı",
+   "teknik bülten",
+   "kitapçık",
+   "rehber"
+  ]
+ },
+ "yerel_bilgi_sozlugu": {
+  "ekim_hasat_takvimi": [
+   "ekim zamanı",
+   "ekim takvimi",
+   "hasat zamanı",
+   "hasat takvimi",
+   "dikim zamanı"
+  ],
+  "urun_deseni": [
+   "ürün deseni",
+   "ekiliş",
+   "ekim alanı"
+  ],
+  "uretim_miktari": [
+   "üretim miktarı",
+   "rekolte",
+   "üretim istatistik",
+   "tarımsal yapı"
+  ],
+  "hastalik_zararli_uyarisi": [
+   "tahmin ve erken uyarı",
+   "erken uyarı",
+   "zararlı uyarı",
+   "ilaçlama zamanı",
+   "mücadele zamanı",
+   "ilaçlama uyarı"
+  ],
+  "zirai_don_kuraklik": [
+   "zirai don",
+   "don uyarısı",
+   "kuraklık",
+   "meteorolojik uyarı"
+  ],
+  "tarimsal_destek": [
+   "destek",
+   "hibe",
+   "kırsal kalkınma",
+   "ödeme",
+   "başvuru"
+  ],
+  "demonstrasyon": [
+   "demonstrasyon",
+   "tarla günü",
+   "örnek uygulama"
+  ],
+  "cesit_denemesi": [
+   "çeşit denemesi",
+   "adaptasyon",
+   "verim denemesi"
+  ],
+  "uretici_egitimi": [
+   "eğitim",
+   "kurs",
+   "seminer",
+   "bilgilendirme toplantısı",
+   "çiftçi eğitimi"
+  ],
+  "sulama": [
+   "sulama",
+   "basınçlı sulama",
+   "damla sulama",
+   "yağmurlama"
+  ],
+  "yerel_proje": [
+   "proje",
+   "projesi"
+  ],
+  "hayvancilik_istatistik": [
+   "hayvan varlığı",
+   "hayvancılık istatistik",
+   "büyükbaş",
+   "küçükbaş",
+   "süt üretimi"
+  ],
+  "yatirim_firsati": [
+   "yatırım",
+   "yatırım fırsat",
+   "yatırım rehberi",
+   "yatırımcı"
+  ]
  }
 }
