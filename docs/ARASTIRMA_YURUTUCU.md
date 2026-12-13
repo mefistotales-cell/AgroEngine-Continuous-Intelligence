@@ -62,3 +62,23 @@ Hazine: `data` dalı `ad448a7` kopyasındaki `research` ve `tuik` arşivleri. Bu
   - Tarım alanı ağırlıklı sıcaklık ve don serisinin yokluğu her il için eksik olarak raporlanıyor. Bu, §9 iklim işinin girdisidir.
 - *Bilim eşleşmesi.* İlk sürüm arama sorgusu metnine de bakıyordu ve 28 kayıt sayıyordu. Sorgu metninde "maize" geçen ilgisiz makaleler de sayılıyordu. Artık yalnız yayın başlığına bakılıyor: 10 kayıt.
 - *Çizelgeye işleme.* İlk sürüm okunmamış künyelerle "evidence" adımını "done" yapıyordu. Artık "blocked".
+
+## Bilgi hazinesi entegrasyonu ve pilot (13 Aralık 2026)
+
+Üç prototip soru, PR #365'in SPB ve AQUASTAT hazineleriyle (`--hazine spb.duckdb aquastat.duckdb`) çalıştırıldı. Pilot dört kusur gösterdi; dördü de düzeltildi:
+
+| Kusur | Etki | Düzeltme |
+|---|---|---|
+| Su motoru rehberde `mısır` arıyordu; rehber anahtarı `mısır (dane)` / `mısır (silajlık)` | Adana (628 mm) ve Mersin (850 mm) için yanlış "ETc yok" eksiği | `REHBER_AD`: çeşitler ayrı raporlanır, ilki birincil |
+| Hayvansal ürünlerde Türkçe arama terimi yoktu (`dairy`) | Süt SPB'nin kayıtları hazinede bulunmadı (0) | `HAZINE_TERIM` (süt, sığır, koyun, keçi, tavuk…) |
+| Hazine taraması satırı yapı olarak metne çeviriyordu (sütun adları dahil) ve alt dizgi arıyordu | 'süt' her SPB kaydındaki 'sütun' notunu eşleştirdi (20.132/20.132) | Yalnız değerler; tam sözcük (`\pL` sınırı) |
+| Motorlar SPB ve AQUASTAT'ı okumuyordu | Hazine yalnız sayılıyordu | Aşağıdaki salt okunur bağlar |
+
+Salt okunur bağlar (hazineye yazılmaz, mimari ve 13 adım değişmedi):
+- **Üretim:** SPB "Üretim verim" ve ağaç varlığı il kayıtları. Her kayıt belge, tablo ve PDF sayfasıyla gelir; aynı anahtar için yalnız en son yıl verilir.
+- **Ekonomi:** SPB bitkisel maliyet, ürün ve girdi fiyatı, destek (Türkiye ve il). AgroEngine maliyet hesabına konmaz.
+- **Hayvancılık:** SPB hayvan performansı, hayvancılık maliyeti, varlık, fiyat ve destek kayıtları.
+- **Su:** FAO AQUASTAT Türkiye seçili göstergeleri. En son resmî (A) kayıt ve en son kayıt ayrı verilir. Resmî olmayan son değer resmîden %25'ten fazla saparsa "seri kırılması" uyarısı yazılır. Örnek: sulamaya hazır alan 2022 resmî 3.564 bin ha, 2023 tahmin 1.958 bin ha.
+- **Çok yıllık ürünlerde verim:** Narenciyede verim ağaç başına. SPB il alanı ve ağaç sayısını veriyor, ama alan meyve vermeyen ağaçları da kapsıyor. Bu yüzden kg/da'ya çevirme yapılmaz; eksik "kaynak yok" yerine "editör kararı bekliyor" olarak yazılır.
+
+Pilot sonrası eksik sayıları: mısır 20 → 18, süt 12, narenciye 21. Narenciyede 50 il düzeyi SPB kaydı ve 13 Türkiye maliyet/fiyat kaydı rapora girdi.
