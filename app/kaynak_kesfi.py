@@ -231,11 +231,13 @@ def run(cikti, adlar=VARSAYILAN, aday_listesi=None, dosya="kaynak-kesfi.json", o
             r["liste_denemesi"] = liste_denemesi({**varsayilan, **source}, r, okur)
         if okuma:
             try:
-                r["okuma"] = okuma_ozeti(okur({k: v for k, v in source.items() if k not in ("kategori", "bulut_hatasi")}))
+                r["okuma"] = okuma_ozeti(okur({k: v for k, v in source.items() if k not in ("kategori", "bulut_hatasi", "onarim_icin")}))
             except Exception as e:  # noqa: BLE001
                 r["okuma"] = {"durum": "istisna", "hata": f"{type(e).__name__}: {str(e)[:120]}"}
             if source.get("bulut_hatasi"):
                 r["bulut_hatasi"] = source["bulut_hatasi"]
+        if source.get("onarim_icin"):  # resmî alternatif kanal: hangi kayıt kaynağını onarır
+            r["onarim_icin"] = source["onarim_icin"]
         return {**r, "aday": True, "kategori": source.get("kategori")} if aday else r
     from concurrent.futures import ThreadPoolExecutor
     isler = [(kayit[ad], False) if ad in kayit else ad for ad in adlar]
