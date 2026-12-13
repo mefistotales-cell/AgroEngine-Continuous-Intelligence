@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
-KANALLAR = {"adanatb", "gtb", "ptb", "mgm", "mgm_zirai", "tuik_sdmx"}
+KANALLAR = {"adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai", "tuik_sdmx"}
 
 
 def yukle(hedef=None, kayit=None):
