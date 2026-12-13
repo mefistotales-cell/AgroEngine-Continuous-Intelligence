@@ -7,7 +7,7 @@ sunucudan çalıştır."
 
 | Ortam | Ne yapar | Ne yapmaz |
 |---|---|---|
-| Sunucu (`scripts/server/cycle.sh`, 4 saatte bir) | Kaynak okuma, açık veri toplama, borsa/MGM/piyasa, teknoloji taraması, kaynak keşfi, derin araştırma, hafıza, karşılaştırma, bilim, bilgi birikimi | Siteye ya da GitHub'a yazmaz; yalnız paket üretir |
+| Sunucu (`scripts/server/cycle.sh`, sürekli: bitince 15 dk sonra yeniden, en geç 4 saatte bir) | Kaynak okuma, açık veri toplama, borsa/MGM/piyasa, teknoloji taraması, kaynak keşfi, derin araştırma, hafıza, karşılaştırma, bilim, bilgi birikimi | Siteye ya da GitHub'a yazmaz; yalnız paket üretir |
 | GitHub | Sunucu paketini hazineye (`data` dalı) işler (`server-sync.yml`), inceleme kuyruğu, taslak, sağlık kontrolü, yedek, testler | Sunucu ilkesi açıkken kaynak sorgulamaz |
 
 Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik editör onayından geçer.

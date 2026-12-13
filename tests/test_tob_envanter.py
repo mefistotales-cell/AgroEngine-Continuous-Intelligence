@@ -138,7 +138,14 @@ def test_damga_varsa_aralik_dolmadan_istek_gondermez(tmp_path, monkeypatch):
     son = tmp_path / "son.json"
     son.write_text(json.dumps({"ts": SIMDI.isoformat()}))
     monkeypatch.setattr(te, "calistir", lambda *a, **k: (_ for _ in ()).throw(AssertionError("istek")))
-    assert te.main([str(tmp_path / "o"), "--durum", str(tmp_path / "d"), "--son", str(son)], simdi=SIMDI + timedelta(hours=1)) is None
+    yarim = timedelta(hours=te.ARALIK_SAAT) / 2
+    assert te.main([str(tmp_path / "o"), "--durum", str(tmp_path / "d"), "--son", str(son)], simdi=SIMDI + yarim) is None
+    # aralık dolunca çalışır (sürekli döngüde saatte bir)
+    monkeypatch.setattr(te, "calistir", lambda *a, **k: "calisti")
+    monkeypatch.setattr(te, "bellek_siniri", lambda: None)
+    assert te.main([str(tmp_path / "o"), "--durum", str(tmp_path / "d"), "--son", str(son)],
+                   simdi=SIMDI + timedelta(hours=te.ARALIK_SAAT, minutes=1)) == "calisti"
+    assert te.ARALIK_SAAT <= 1
 
 
 def test_yerel_bilgi_site_haritasi_ve_81_il_envanteri(tmp_path):
