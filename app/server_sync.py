@@ -232,6 +232,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["paketler"], bundle["kutu"] = paketler, kutu
     bundle["kaynak_kesfi"] = son_kesif(state, beats)
     bundle["hedef_tazeleme"] = son_kesif(state, beats, "hedef-tazeleme.json")
+    bundle["kuresel_kesif"] = son_kesif(state, beats, "kuresel-kesif.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -388,6 +389,7 @@ def ingest(bundle, archive, status_path=None):
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
     status["hedef_tazeleme"] = bundle.get("hedef_tazeleme") or (onceki_durum(status_path).get("hedef_tazeleme"))
+    status["kuresel_kesif"] = bundle.get("kuresel_kesif") or (onceki_durum(status_path).get("kuresel_kesif"))
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")

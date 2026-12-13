@@ -92,6 +92,9 @@ step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.
 # Kaynak keşfi (salt okur, en çok 24 saatte bir): akışı bulunamayan Türkiye kaynaklarının liste adayları; sonuç sunucu paketiyle gelir.
 # Damga adı 13 Ara 2026: aday listesi eklenince (config/kaynak_adaylari.json) keşif bir kez beklemeden çalışsın diye yenilendi.
 step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-son-4.json"
+# Küresel 1000 sunucu keşfi (salt okur, en çok 24 saatte bir): bulut makinesinden açılmayan küresel hedef kaynaklar
+# (config/kuresel_kesif.json) sunucudan okunabiliyor mu; okuma özeti ve liste adayları sunucu paketiyle gelir.
+step kuresel_kesif "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kuresel_kesif.json --dosya kuresel-kesif.json --okuma --son "$STATE/kuresel-kesif-son.json"
 # Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
 step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"

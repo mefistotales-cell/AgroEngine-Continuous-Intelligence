@@ -170,3 +170,41 @@ def test_tarihsiz_ornekte_tarih_adaylari_cevresiyle_kaydedilir():
     assert o["a"]["tarih"] is None and [t["ifade"] for t in o["a"]["tarih_adaylari"]] == ["12.12.2026", "03.12.2026"]
     assert 'class="tarih"' in o["a"]["tarih_adaylari"][0]["cevre"] and len(o["a"]["tarih_adaylari"][0]["cevre"]) <= 160
     assert o["b"]["tarih"] == "2026-12-10" and "tarih_adaylari" not in o["b"]  # tarih bulunduysa teşhis yazılmaz
+
+
+def test_kuresel_kesif_aday_dosyasi_okuma_ozeti_ve_ayri_cikti(tmp_path, monkeypatch):
+    from app import source_intake as si
+    import app.research_network as rn
+    monkeypatch.setattr(rn, "registry", lambda: [])
+    monkeypatch.setattr(si, "fetch", fetch)
+    monkeypatch.setattr(si, "read_once", lambda s, gun: {"status": "ok", "method": None, "feed_url": "https://www.ornek.gov.tr/rss",
+                                                        "items": [{"title": "Wheat harvest"}]})
+    import app.robots_gate as rg
+    monkeypatch.setattr(rg, "rules_for", lambda u, f: Robots())
+    aday = tmp_path / "aday.json"
+    aday.write_text(json.dumps({"adaylar": [{"name": "Örnek", "kategori": "ulusal_tarim_kurumu", "homepage": "https://www.ornek.gov.tr/",
+                                             "region": "Dünya", "language": "en", "bulut_hatasi": "HTTP Error 403: Forbidden"}]}))
+    r = kk.main([str(tmp_path / "o"), "--adaylar", str(aday), "--dosya", "kuresel-kesif.json", "--okuma"])
+    assert [k["name"] for k in r["kaynaklar"]] == ["Örnek"]                 # varsayılan Türkiye kaynakları bırakılır
+    k = r["kaynaklar"][0]
+    assert k["okuma"]["durum"] == "ok" and k["okuma"]["oge"] == 1 and k["okuma"]["ilk_basliklar"] == ["Wheat harvest"]
+    assert k["bulut_hatasi"].startswith("HTTP Error 403") and k["aday"] is True
+    assert (tmp_path / "o" / "kuresel-kesif.json").exists() and not (tmp_path / "o" / "kaynak-kesfi.json").exists()
+
+
+def test_kuresel_kesif_pakete_ayri_anahtarla(tmp_path):
+    state = tmp_path / "state"
+    run = state / "runs" / "20261213T060000Z"
+    (run / "pilot-output").mkdir(parents=True)
+    (run / "pilot-output" / "kuresel-kesif.json").write_text(json.dumps({"kaynaklar": [{"name": "IMF", "okuma": {"durum": "ok"}}]}))
+    (run / "steps.txt").write_text("ok kuresel_kesif\n")
+    hb = {"ts": "20261213T060000Z", "status": "ok", "run": str(run)}
+    (state / "uptime.log").write_text(json.dumps(hb) + "\n")
+    (state / "heartbeat.json").write_text(json.dumps(hb))
+    b = ss.export(state, tmp_path / "b.json", code_version="abc1234")
+    assert b["kuresel_kesif"]["kaynaklar"][0]["name"] == "IMF" and b["kaynak_kesfi"] is None
+    st = tmp_path / "server-status.json"
+    ss.ingest(b, tmp_path / "h.duckdb", st)
+    assert json.loads(st.read_text())["kuresel_kesif"]["kaynaklar"][0]["okuma"]["durum"] == "ok"
+    ss.ingest({**b, "kuresel_kesif": None}, tmp_path / "h.duckdb", st)       # yeni keşif yoksa önceki korunur
+    assert json.loads(st.read_text())["kuresel_kesif"]["ts"] == "20261213T060000Z"
