@@ -3,7 +3,7 @@
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
 Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **171**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **72**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **170**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
@@ -11,14 +11,14 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 2 | 0 | 33 |
 | Bilimsel dergiler | 30 | 30 | 29 | 0 | 1 |
-| Ticaret borsaları | 35 | 35 | 5 | 0 | 30 |
+| Ticaret borsaları | 35 | 35 | 6 | 0 | 29 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
 | Kalkınma ajansları | 15 | 15 | 6 | 0 | 9 |
 | Üretici birlikleri ve kooperatifler | 15 | 15 | 4 | 0 | 11 |
 | Tarım teknolojisi kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Meslek kuruluşları | 10 | 10 | 1 | 0 | 9 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 71 | 4 | 171 |
+| **Toplam** | 250 | 246 | 72 | 4 | 170 |
 
 ## Merkezi kamu kurumları
 
@@ -164,7 +164,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **71**, kayıtl
 | Gaziantep Ticaret Borsası | kanalda | gtb |
 | Polatlı Ticaret Borsası | kanalda | ptb |
 | Konya Ticaret Borsası | eksik | - |
-| Mersin Ticaret Borsası | eksik | - |
+| Mersin Ticaret Borsası | kanalda | mtb |
 | Tarsus Ticaret Borsası | eksik | - |
 | Şanlıurfa Ticaret Borsası | eksik | - |
 | Diyarbakır Ticaret Borsası | eksik | - |

@@ -16,6 +16,10 @@
   satış tutarı ÷ miktar hesabıyla doğrulanır (`fiyat_okumasi`); hiçbir okuma tutmazsa değer yazıldığı gibi kalır.
 - Polatlı Ticaret Borsası (bulten.polatliborsa.org.tr; robots.txt yok = serbest): günlük bülten JSON ucu
   (BultenGunluk.ashx?tarih=GG.AA.YYYY, son 5 gün). Grup toplamı satırları (fiyat 0) fiyat kaydı değildir.
+- Mersin Ticaret Borsası (mersintb.org.tr; robots.txt yok = serbest): günlük bülten sayfasının kendi isteği
+  (POST /SecilenTarih/GG-AA-YYYY, gövdesiz; son 5 gün). Tarih belgedeki PDF düğmesinden (`Export('GG-AA-YYYY')`) okunur
+  ve istenen günle eşleşmezse kayıt yok. Yalnız birimi yazılı yaprak satırlar alınır; kategori ve ürün grubu toplam
+  satırları (birimsiz) çift sayım olmasın diye atlanır. İşlem olmayan gün boş tablo döner.
 - Meteoroloji Genel Müdürlüğü (mgm.gov.tr; robots her şeye izin verir, yalnız /index.aspx/ yasak): ulusal günlük
   tahmin ve uyarı bülteni FTPDATA/analiz/sonSOA.xml (24 saatlik dönem, yayın numaralı). Genel durum, sıcaklık, rüzgâr,
   deniz ve Uyari1..8 alanları MGM'nin yazdığı metin olarak kaydedilir (yorum, il/parsel eşlemesi yok); dönem saatleri
@@ -66,12 +70,13 @@ HOSTS = {"psd": ["apps.fas.usda.gov"], "eurostat": ["ec.europa.eu"], "fao": ["bu
 GTB_URL = "https://www.gtb.org.tr/gunluk-bulten"
 PTB_URL = "https://bulten.polatliborsa.org.tr/BultenGunluk.ashx"
 BORSA_GUN = 5
-HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatliborsa.org.tr"]})
+MTB_URL = "https://mersintb.org.tr/SecilenTarih/"
+HOSTS.update({"gtb": ["www.gtb.org.tr", "gtb.org.tr"], "ptb": ["bulten.polatliborsa.org.tr"], "mtb": ["mersintb.org.tr"]})
 MGM_SOA = "https://www.mgm.gov.tr/FTPDATA/analiz/sonSOA.xml"
 MGM_ZIRAI = "https://www.mgm.gov.tr/FTPDATA/zirai/urunler/aylikbulten.pdf"
 HOSTS["mgm"] = HOSTS["mgm_zirai"] = ["www.mgm.gov.tr"]
 SOURCE_NAMES = {"psd": "USDA PSD", "eurostat": "Eurostat", "adanatb": "Adana Ticaret Borsası",
-                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü",
+                "gtb": "Gaziantep Ticaret Borsası", "ptb": "Polatlı Ticaret Borsası", "mtb": "Mersin Ticaret Borsası", "mgm": "Meteoroloji Genel Müdürlüğü",
                 "mgm_zirai": "Meteoroloji Genel Müdürlüğü"}
 SILENT_DAYS = 2
 LABEL, TITLE = "veri-kaynagi-sessiz", "Veri kaynağı sessiz: son 2 günde kayıt yok"
@@ -335,6 +340,25 @@ def parse_ptb(veri, period, url, accessed):
     return out
 
 
+def parse_mtb(govde, gun, url, accessed):
+    """Mersin günlük bülten tablosu (HTML parçası) → kayıtlar. gun: istenen tarih (date). Belgedeki tarih uymazsa boş."""
+    m = re.search(r"Export\('(\d{2})-(\d{2})-(20\d\d)'\)", govde)
+    if not m or f"{m.group(3)}-{m.group(2)}-{m.group(1)}" != gun.isoformat():
+        return []
+    out = []
+    for tr in re.findall(r"<tr.*?</tr>", govde, re.S):
+        h = [re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+             for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(h) < 9 or not h[0] or not h[5] or not h[7]:                     # birimsiz = grup toplamı
+            continue
+        tl = [re.sub(r"\s*TL$", "", v) for v in h[1:4] + [h[6]]]
+        if not all(_DEGER.match(v) for v in tl):
+            continue
+        out += borsa_kayitlari("mtb", "Mersin", gun.isoformat(), h[0], h[7], {"en_dusuk": tl[0], "en_yuksek": tl[1], "ortalama": tl[2]},
+                               h[4], h[5], tl[3], url, accessed)
+    return out
+
+
 MGM_ALANLAR = ("GenelDurum", "HavaSicakligi", "RuzgarDurum", "DenizDurum", *(f"Uyari{i}" for i in range(1, 9)))
 _MGM_ZAMAN = re.compile(r"^(\d{2})\.(\d{2})\.(20\d\d)-(\d{2}):(\d{2})$")
 
@@ -484,6 +508,40 @@ def _collect_ptb(archive, opener, accessed, now):
     return _tekil(kayit), [], ("işlem yok: " + ", ".join(bos)) if bos else ""
 
 
+def _collect_mtb(archive, opener, accessed, now):
+    kayit, bos = [], []
+    for g in _gunler(now):
+        url = f"{MTB_URL}{g:%d-%m-%Y}"
+        satir = parse_mtb(_post(url, HOSTS["mtb"], opener).decode("utf-8", "replace"), g, url, accessed)
+        kayit += satir
+        if not satir:
+            bos.append(g.isoformat())
+    return _tekil(kayit), [], ("işlem yok: " + ", ".join(bos)) if bos else ""
+
+
+def _post(url, hosts, opener=None, max_bytes=5_000_000):
+    """Gövdesiz POST (sayfanın kendi bülten isteği). robots kapısı ve izinli alan denetimi GET ile aynı."""
+    import urllib.parse
+    import urllib.request
+    from app import robots_gate, tls
+    from app.cost_discovery import _get_once
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or u.hostname not in hosts:
+        raise ValueError("İzinli olmayan adres")
+    if not robots_gate.allowed(url, AGENT, lambda x: _get_once(x, hosts, None if opener is None else (lambda y: opener(y, {})[2]))):
+        raise PermissionError("robots.txt izin vermiyor")
+    if opener:
+        return opener(url, {"User-Agent": AGENT, "X-Yontem": "POST"})[2]
+    req = urllib.request.Request(url, data=b"", method="POST", headers={"User-Agent": AGENT, "Content-Length": "0"})
+    with tls.urlopen(req, timeout=60) as r:
+        if urllib.parse.urlsplit(r.url).hostname not in hosts:
+            raise ValueError("İzinli alan dışına yönlendirme")
+        data = r.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ValueError("yanıt çok büyük")
+    return data
+
+
 def _fetch(url, hosts, meta, head_only=False, opener=None):
     from app import robots_gate, source_files
     from app.cost_discovery import _get_once
@@ -503,7 +561,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     now = now or datetime.now(timezone.utc)
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "adanatb": ADANATB_FEED, "gtb": GTB_URL,
-           "ptb": PTB_URL, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI}[source]
+           "ptb": PTB_URL, "mtb": MTB_URL, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI}[source]
     meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
@@ -511,9 +569,9 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["records"], rep["files"], rep["note"] = _collect_adanatb(archive, opener, accessed)
             rep["file_status"] = f"{len(rep['files'])} PDF"
             raise _Bitti
-        if source in ("gtb", "ptb"):
-            rep["records"], rep["files"], rep["note"] = (_collect_gtb if source == "gtb" else _collect_ptb)(archive, opener,
-                                                                                                         accessed, now)
+        if source in ("gtb", "ptb", "mtb"):
+            rep["records"], rep["files"], rep["note"] = {"gtb": _collect_gtb, "ptb": _collect_ptb,
+                                                         "mtb": _collect_mtb}[source](archive, opener, accessed, now)
             rep["file_status"] = f"{BORSA_GUN} gün"
             raise _Bitti
         got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
@@ -563,7 +621,7 @@ def persist(rep, archive):
     return {"new": new, "total": total}
 
 
-BORSALAR = ("adanatb", "gtb", "ptb")
+BORSALAR = ("adanatb", "gtb", "ptb", "mtb")
 BORSA_ARALIK_SAAT = 24
 
 
@@ -644,7 +702,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mgm", "mgm_zirai"])
+    c.add_argument("source", choices=["psd", "eurostat", "fao", "adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai"])
     c.add_argument("--archive")
     c.add_argument("--out", default="open-data")
     p = sub.add_parser("persist")
