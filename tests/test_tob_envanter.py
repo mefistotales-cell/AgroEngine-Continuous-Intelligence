@@ -217,3 +217,13 @@ def test_kabul_ve_ana_site_raporu_basari_sayilmaz():
     a = te.ana_site({"tob": ("tob", "bakanlik", None, 1, 0, "robots_yasagi")})
     n = json.loads(te.OPENALEX.read_text(encoding="utf-8"))["ozet"]["benzersiz_kunye"]
     assert a["basari_sayilmaz"] and a["ozet"] == f"robots_yasagi; açık kanallardan {n} yayın; izin taslağı hazır"
+
+
+def test_sira_enstitu_alt_alan_ve_ana_site_once_zamani_gelmeyen_beklenir(tmp_path):
+    db = te.baglan(tmp_path / "e.sqlite3")
+    simdi = datetime(2026, 12, 13, 18, tzinfo=timezone.utc)
+    env = [{"id": "gm-1", "tur": "genel_mudurluk"}, {"id": "il-01", "tur": "il_mudurlugu"},
+           {"id": "tob", "tur": "bakanlik"}, {"id": "tob-bulten", "tur": "alt_alan_adi"},
+           {"id": "tagem-sumae", "tur": "enstitu"}, {"id": "tagem-ktae", "tur": "enstitu"}]
+    db.execute("INSERT INTO profil (id, sonraki_deneme) VALUES ('tagem-ktae', '2026-12-20T00:00:00+00:00')")
+    assert [k["id"] for k in te.sira(db, env, simdi, 4)] == ["tagem-sumae", "tob-bulten", "tob", "gm-1"]
