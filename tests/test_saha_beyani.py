@@ -37,3 +37,13 @@ def test_adana_ciftciler_birligi_bugday_tablosu_kendi_degerleriyle_tutarli():
     assert h["net"] == (2052.92, 2052.92) and h["basabas_kg"] == (356, 356)
     r = sb.rapor(b)
     assert "**üretici örgütü hesabı**" in r and "piyasa fiyatı değildir" in r
+
+
+def test_tarsus_karpuz_beyani_toplam_net_ve_basabas():
+    b = json.loads((sb.GIRDI / "2026-mersin-tarsus-karpuz.json").read_text(encoding="utf-8"))
+    assert b["kanit_sinifi"] == "uretici_beyani" and "@" not in json.dumps(b)
+    h = sb.hesapla(b)["damla"]
+    assert h["gider"] == (35925, 37010) and h["gelir"] == (40000, 100000)
+    assert h["net"] == (2990, 64075) and h["basabas_kg"] == (3592, 7402)
+    r = sb.rapor(b)
+    assert r.count("Varsayım:") == 2 and "tüccar" in r and "- TARSİM primi" in r
