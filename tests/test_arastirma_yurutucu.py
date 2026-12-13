@@ -280,3 +280,23 @@ def test_v7_pilot_sorulari_calisir():
         k = ay.arastir(tum[i], simdi=SIMDI)
         assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
         assert k["sonuc"]["eksikler"]["eksikler"], i  # eksik bilgi açıkça listelenir
+
+
+def test_kalici_ogrenme_onceki_deneyimi_okur_sonra_yazar(tmp_path):
+    """Kalıcı öğrenme: ilk koşu deneyimi yazar; ikinci koşu (yeni gorev_id) önceki deneyimi okur. Aynı veriyle
+    tekrarlanan koşu yeni olay saymaz; kaçınılacak kaynak için en az iki ayrı olay gerekir."""
+    from datetime import datetime, timedelta, timezone
+
+    from app import arastirma_kuyrugu as kq
+    soru = next(s for s in json.loads((ay.ROOT / "config/arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]
+                if s["id"] == "v7-yerli-yem")
+    db = str(tmp_path / "kuyruk.sqlite3")
+    t0 = datetime(2026, 12, 13, 9, tzinfo=timezone.utc)
+    k1 = ay.arastir(soru, simdi=t0, kuyruk=db)
+    assert k1["deneyim"] == {} and k1["deneyim_kaydi"]["yeni_kosu"] is True and "deneyim_hatasi" not in k1
+    k2 = ay.arastir(soru, simdi=t0 + timedelta(days=1), kuyruk=db)
+    eks = (k2["sonuc"]["eksikler"]["eksikler"])
+    assert k2["deneyim"] and set(k2["deneyim"]) <= {kq._arg_kimligi(e) for e in eks}
+    assert all("kacinilacak" in v and v["deneyim"] for v in k2["deneyim"].values())
+    assert k2["deneyim_kaydi"]["yeni_kosu"] is True
+    assert ay.arastir(soru, simdi=t0, kuyruk=db)["deneyim_kaydi"]["yeni_kosu"] is False  # aynı koşu ikinci kez yazılmaz

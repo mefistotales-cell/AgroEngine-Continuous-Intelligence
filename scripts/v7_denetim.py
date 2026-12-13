@@ -190,8 +190,10 @@ def kalan_eksikler(s: dict) -> list[str]:
     out += [f"Teknoloji standardı alanı yok: {x['alan']}" for x in s["standartlar"]["teknoloji"] if not x["var"]]
     out += [f"Patent standardı alanı yok: {x['alan']}" for x in s["standartlar"]["patent"] if not x["var"]]
     if s["urunler"]["eksik"]:
-        out.append("Maliyet motorunda olmayan talimat ürünleri (AGROVOC kimliği ve kaynaklı kullanım miktarı gerekli): "
-                   + ", ".join(s["urunler"]["eksik"]))
+        out.append("Maliyet motorunda olmayan talimat ürünleri: " + ", ".join(s["urunler"]["eksik"])
+                   + ". Altyapı hazır: anahtar ve AGROVOC terimi tanımlı (scripts/agrovoc_build.py), sunucu app.v7_dogrulama ile "
+                   "kavramı haftalık ölçer; kavram dosyası yeniden üretilince motor ürünü tanır. Hesap için il bazında kaynaklı "
+                   "kullanım miktarı (gübre, tohum, mazot, ilaç, işçilik, sulama) gerekli; kaynaksız miktar girilmez.")
     kalem = [x["alan"] for x in s["maliyet_standardi"] if not x["karsilik"]]
     if kalem:
         out.append("Maliyet motorunda ayrı bileşeni olmayan kalemler: " + ", ".join(kalem))
@@ -202,7 +204,9 @@ def kalan_eksikler(s: dict) -> list[str]:
     if bekleyen:
         out.append("Araştırma sorusu tanımlanmamış pilotlar: " + ", ".join(bekleyen))
     out.append("Derin araştırma programı sunucu döngüsüne (scripts/server/cycle.sh, app.derin_arastirma) bağlandı; sunucuya dağıtım editör onayı ve süren döngünün bitişini bekler.")
-    out.append("Patent kanalları (PATENTSCOPE, Espacenet/OPS, USPTO, Lens) için API ve lisans koşulları doğrulanmadan otomatik erişim kurulmadı.")
+    out.append("Patent kanalları (EPO OPS, Lens, USPTO ODP, PATENTSCOPE): okuyucu app.patent_kanallari hazır ve sunucu döngüsünde; "
+               "kullanım koşulları editörce doğrulanıp anahtar sunucuya konana kadar kanallar kapalı (config/patent_kanallari.json). "
+               "USPTO ve PATENTSCOPE için API adresi ve ayrıştırıcı koşul doğrulamasından sonra eklenir.")
     return out
 
 

@@ -110,6 +110,9 @@ step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-so
 # Küresel 1000 sunucu keşfi (salt okur, en çok 24 saatte bir): bulut makinesinden açılmayan küresel hedef kaynaklar
 # (config/kuresel_kesif.json) sunucudan okunabiliyor mu; okuma özeti ve liste adayları sunucu paketiyle gelir.
 step kuresel_kesif "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kuresel_kesif.json --dosya kuresel-kesif.json --okuma --son "$STATE/kuresel-kesif-son.json"
+# Onarım keşfi (günde bir, salt okur): sunucuda son 3 gün hiç okunamamış kayıt kaynakları (gerçek robots yasağı hariç,
+# en çok 40) için liste adayları ve üretim okuyucusu yeniden ölçülür; düzeltme kayda insan incelemesiyle PR'da girer.
+step onarim_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --basarisiz "$OUT/research.duckdb" --dosya onarim-kesfi.json --okuma --son "$STATE/onarim-kesfi-son.json"
 # Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
 step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
@@ -125,7 +128,8 @@ step piyasa "$PY" -m app.open_data piyasa --archive "$OUT/research.duckdb" --out
 step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazeleme-son.json"
 # V7 derin araştırma programı (salt okur, TSİ gününe göre günde en çok bir kez): config/v7_gelistirme.json
 # derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
-step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb"
+# Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
+step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
@@ -134,6 +138,12 @@ step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" -
 periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
 # Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
 periyot kaynak_arama 168 "$PY" -m app.source_discovery "$OUT/kaynak-arama"
+# V7 sunucu doğrulaması (haftada bir, salt okur): eksik ürünlerin AGROVOC kavramı ve talimat dergilerinin OpenAlex kaydı;
+# rapor sunucu paketiyle gelir, yapılandırmaya ekleme editör PR'ıyla.
+step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-son.json"
+# Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
+# yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
+step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

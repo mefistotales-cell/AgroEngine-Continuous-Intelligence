@@ -57,7 +57,8 @@ def _denetim(arsiv: str | None) -> dict:
             "kalan_eksikler": s["kalan_eksikler"]}
 
 
-def calistir(out, gun: str, arsiv: str | None = None, simdi: datetime | None = None, yurutucu=None) -> dict:
+def calistir(out, gun: str, arsiv: str | None = None, simdi: datetime | None = None, yurutucu=None,
+             kuyruk: str | None = None) -> dict:
     from app import arastirma_yurutucu as ay
 
     yurutucu = yurutucu or ay
@@ -80,12 +81,16 @@ def calistir(out, gun: str, arsiv: str | None = None, simdi: datetime | None = N
             elif g not in sorular:
                 satir.update(durum="basarisiz", hata="soru tanımlı değil")
             else:
-                k = yurutucu.arastir(sorular[g], simdi=simdi)
+                k = yurutucu.arastir(sorular[g], simdi=simdi, **({"kuyruk": kuyruk} if kuyruk else {}))
                 yurutucu.yaz(k, out / "derin-arastirma" / g)
                 adim = {a["adim"]: a["durum"] for a in k["adimlar"]}
                 eksik = ((k.get("sonuc") or {}).get("eksikler") or {}).get("eksikler") or []
                 satir.update(durum="tamam" if all(v in ("tamam", "kismi") for a, v in adim.items() if a != "hazine")
                              else "kismi", adimlar=adim, eksik=len(eksik))
+                if kuyruk:  # kalıcı öğrenme: önceki deneyimden gelen kaçınılacak kaynak sayısı ve bu koşunun kaydı
+                    satir.update(deneyimli_eksik=len(k.get("deneyim") or {}),
+                                 kacinilacak=sum(len(v["kacinilacak"]) for v in (k.get("deneyim") or {}).values()),
+                                 deneyim_kaydi=k.get("deneyim_kaydi"), deneyim_hatasi=k.get("deneyim_hatasi"))
         except Exception as e:  # noqa: BLE001 - bir görev diğerlerini durdurmaz
             satir.update(durum="basarisiz", hata=f"{type(e).__name__}: {e}"[:300])
         satir.update(sure_s=round(time.monotonic() - t0, 2), bellek_mb=_bellek_mb())
@@ -104,6 +109,7 @@ def main(argv=None) -> int:
     ap.add_argument("--son", help="son çalışma damgası; verilirse günde en çok bir kez")
     ap.add_argument("--arsiv", help="research.duckdb (salt okunur; pazar denetimi için)")
     ap.add_argument("--gun", choices=GUNLER, help="günü elle seç (varsayılan: bugün, TSİ)")
+    ap.add_argument("--kuyruk", help="kalıcı deneyim belleği (arastirma_kuyrugu SQLite)")
     a = ap.parse_args(argv)
     simdi = datetime.now(timezone.utc)
     gun = a.gun or gun_adi(simdi)
@@ -117,7 +123,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             pass
     arsiv = a.arsiv if a.arsiv and Path(a.arsiv).exists() else None
-    ozet = calistir(a.out, gun, arsiv, simdi)
+    ozet = calistir(a.out, gun, arsiv, simdi, kuyruk=a.kuyruk)
     if a.son:
         Path(a.son).write_text(json.dumps({"tarih": bugun, "gun": gun, "ts": ozet["ts"]}) + "\n", encoding="utf-8")
     print("DERIN_ARASTIRMA", json.dumps({k: ozet[k] for k in ("gun", "basarili", "basarisiz", "sure_s", "en_yuksek_bellek_mb")},

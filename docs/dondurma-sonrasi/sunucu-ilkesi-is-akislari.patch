@@ -1,0 +1,42 @@
+diff -ru a/.github/workflows/agtech-research.yml b/.github/workflows/agtech-research.yml
+--- a/.github/workflows/agtech-research.yml	2026-12-13 15:43:29.499016073 +0000
++++ b/.github/workflows/agtech-research.yml	2026-12-13 15:43:29.532080918 +0000
+@@ -1,8 +1,7 @@
+ name: Tarımsal teknoloji araştırması
++# Sunucu ilkesi (docs/SUNUCU_ILKESI.md): zamanlı çalışma sunucuda (cycle.sh `periyot`); burada yalnız elle yedek.
+ on:
+   workflow_dispatch:
+-  schedule:
+-    - cron: '24 3 * * *'
+ permissions:
+   contents: read
+ concurrency:
+diff -ru a/.github/workflows/open-data.yml b/.github/workflows/open-data.yml
+--- a/.github/workflows/open-data.yml	2026-12-13 15:43:29.494648636 +0000
++++ b/.github/workflows/open-data.yml	2026-12-13 15:43:29.531717227 +0000
+@@ -3,11 +3,8 @@
+ # FAOSTAT toplu dosyası haftalık yalnız başlıkla (HEAD) denetlenir; USDA PSD günlük; Eurostat apro_cpsh1 aylık.
+ # Değişmeyen dosya yeniden ayrıştırılmaz (ETag/Last-Modified/SHA-256). Kayıtlar ve çalışma verimi hazineye yazılır;
+ # son 7 günün kaynak başına yeni kayıt raporu iş özetine; 2 gündür başarılı okuma olmayan kaynak için issue.
++# Sunucu ilkesi (docs/SUNUCU_ILKESI.md): zamanlı toplama sunucuda (cycle.sh `acik_veri`); burada yalnız elle yedek.
+ on:
+-  schedule:
+-    - cron: '17 3 * * 1'   # FAOSTAT HEAD (haftalık, Pazartesi)
+-    - cron: '47 4 * * *'   # USDA PSD (günlük)
+-    - cron: '29 5 3 * *'   # Eurostat apro_cpsh1 (aylık)
+   workflow_dispatch:
+     inputs:
+       source:
+diff -ru a/.github/workflows/source-discovery.yml b/.github/workflows/source-discovery.yml
+--- a/.github/workflows/source-discovery.yml	2026-12-13 15:43:29.503127184 +0000
++++ b/.github/workflows/source-discovery.yml	2026-12-13 15:43:29.532196284 +0000
+@@ -1,8 +1,7 @@
+ name: Source discovery and verification
++# Sunucu ilkesi (docs/SUNUCU_ILKESI.md): zamanlı çalışma sunucuda (cycle.sh `periyot`); burada yalnız elle yedek.
+ on:
+   workflow_dispatch:
+-  schedule:
+-    - cron: '23 3 * * 1'
+   pull_request:
+     paths:
+       - 'app/source_discovery.py'

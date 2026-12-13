@@ -269,6 +269,25 @@ def damgala(son_dosya, simdi=None):
     gecici.replace(p)
 
 
+GERCEK_YASAK = "robots.txt okundu"  # robots yasağı: yeniden keşif istek göndermez, engel aşılmaz
+ONARIM_SINIRI = 40
+
+
+def basarisizlar(arsiv, gun_sayisi=3, sinir=ONARIM_SINIRI):
+    """Sunucuda son `gun_sayisi` günde hiç başarılı okunmamış kayıt kaynakları (onarım keşfi için). Gerçek robots
+    yasağı olanlar dışarıda kalır; sonuç ada göre sıralı ve sınırlıdır."""
+    import duckdb
+    try:
+        with duckdb.connect(str(arsiv), read_only=True) as db:
+            rows = db.execute(
+                "SELECT name, arg_max(son_hata, gun) FROM kaynak_ortam_basari WHERE ortam = 'sunucu' "
+                "AND gun >= current_date - ?::INTEGER GROUP BY 1 HAVING sum(basari) = 0 AND sum(deneme) > 0 ORDER BY 1",
+                [gun_sayisi]).fetchall()
+    except Exception:  # noqa: BLE001 — tablo yoksa onarım listesi boştur
+        return []
+    return [n for n, hata in rows if GERCEK_YASAK not in str(hata or "")][:sinir]
+
+
 def main(argv=None, simdi=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cikti")
@@ -277,12 +296,18 @@ def main(argv=None, simdi=None):
     ap.add_argument("--adaylar", help="başka aday dosyası ({\"adaylar\": [...]}); verilirse varsayılan kaynaklar bırakılır")
     ap.add_argument("--dosya", default="kaynak-kesfi.json", help="çıktı dosyasının adı")
     ap.add_argument("--okuma", action="store_true", help="her aday için üretim okuyucusunun sonucunu da yaz")
+    ap.add_argument("--basarisiz", metavar="ARSIV", help="sunucuda son 3 gün hiç okunamamış kayıt kaynaklarını keşfet (onarım)")
     x = ap.parse_args(argv)
     if x.son and not zamani_geldi(x.son, simdi):
         print(json.dumps({"atlandi": f"son keşif {ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
         return None
     ek = {k: v for k, v in (("dosya", x.dosya), ("okuma", x.okuma)) if v != {"dosya": "kaynak-kesfi.json", "okuma": False}[k]}
-    if x.adaylar:
+    if x.basarisiz:
+        adlar = tuple(basarisizlar(x.basarisiz))
+        rapor = run(x.cikti, adlar, [], **ek) if adlar else None
+        if rapor is None:
+            print(json.dumps({"atlandi": "onarım bekleyen kaynak yok"}, ensure_ascii=False))
+    elif x.adaylar:
         rapor = run(x.cikti, tuple(x.kaynak or ()), adaylar(x.adaylar), **ek)
     else:
         rapor = run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN, **ek)

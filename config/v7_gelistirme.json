@@ -589,8 +589,8 @@
   },
   {
    "urun": "Silajlık mısır",
-   "anahtar": null,
-   "not": "maize anahtarı dane mısırdır; silaj ayrı ürün değil"
+   "anahtar": "silage_maize",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Ayçiçeği",
@@ -606,7 +606,8 @@
   },
   {
    "urun": "Şeker pancarı",
-   "anahtar": null
+   "anahtar": "sugar_beet",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Patates",
@@ -614,7 +615,8 @@
   },
   {
    "urun": "Kuru soğan",
-   "anahtar": null
+   "anahtar": "onion",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Domates",
@@ -626,7 +628,8 @@
   },
   {
    "urun": "Salatalık",
-   "anahtar": null
+   "anahtar": "cucumber",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Portakal",
@@ -649,27 +652,33 @@
   },
   {
    "urun": "Elma",
-   "anahtar": null
+   "anahtar": "apple",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Kiraz",
-   "anahtar": null
+   "anahtar": "cherry",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Fındık",
-   "anahtar": null
+   "anahtar": "hazelnut",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Yonca",
-   "anahtar": null
+   "anahtar": "alfalfa",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Nohut",
-   "anahtar": null
+   "anahtar": "chickpea",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   },
   {
    "urun": "Mercimek",
-   "anahtar": null
+   "anahtar": "lentil",
+   "not": "AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli."
   }
  ],
  "maliyet_standardi": [

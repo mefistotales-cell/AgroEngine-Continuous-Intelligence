@@ -881,10 +881,13 @@
       "production",
       "trade"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: timeout",
+    "enabled": true,
+    "liste_url": "https://tmo.gov.tr/",
+    "liste_deseni": "^/kurum\\-haber/[^?]+$",
+    "discovery_method": "liste",
+    "access_note": "Sunucu keşfi (13 Aralık 2026 11.23 UTC, app.kaynak_kesfi): ana sayfadaki /kurum-haber/ bağlantıları tarihli; liste denemesi 3 tarihli örnek, 2 öğe. Bulut ve GitHub IP'lerinden açılmaz; sunucu ilkesiyle yalnız sunucuda okunur.",
     "kesif_adresleri": [
       "https://tmo.gov.tr/haber-arsivi",
       "https://tmo.gov.tr/tmo-ebulten-arsivi"

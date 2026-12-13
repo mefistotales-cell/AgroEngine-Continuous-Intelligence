@@ -297,26 +297,26 @@ Maliyet motorunda 23 ürün anahtarı var. Mevcut kayıtlar silinmedi.
 | Buğday | wheat | motorda |  |
 | Arpa | barley | motorda |  |
 | Dane mısır | maize | motorda |  |
-| Silajlık mısır | — | EKSİK | maize anahtarı dane mısırdır; silaj ayrı ürün değil |
+| Silajlık mısır | silage_maize | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
 | Ayçiçeği | sunflower | motorda |  |
 | Soya | soy | motorda |  |
 | Pamuk | cotton | motorda |  |
-| Şeker pancarı | — | EKSİK |  |
+| Şeker pancarı | sugar_beet | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
 | Patates | potato | motorda |  |
-| Kuru soğan | — | EKSİK |  |
+| Kuru soğan | onion | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
 | Domates | tomato | motorda |  |
 | Biber | pepper | motorda |  |
-| Salatalık | — | EKSİK |  |
+| Salatalık | cucumber | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
 | Portakal | citrus | motorda | narenciye grup anahtarı |
 | Mandalina | citrus | motorda | narenciye grup anahtarı |
 | Limon | citrus | motorda | narenciye grup anahtarı |
 | Zeytin | olive | motorda |  |
-| Elma | — | EKSİK |  |
-| Kiraz | — | EKSİK |  |
-| Fındık | — | EKSİK |  |
-| Yonca | — | EKSİK |  |
-| Nohut | — | EKSİK |  |
-| Mercimek | — | EKSİK |  |
+| Elma | apple | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
+| Kiraz | cherry | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
+| Fındık | hazelnut | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
+| Yonca | alfalfa | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
+| Nohut | chickpea | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
+| Mercimek | lentil | EKSİK | AGROVOC kavramı scripts/agrovoc_build.py ile üretilince motora girer (sunucuda app.v7_dogrulama ölçer); kaynaklı kullanım miktarı ayrıca gerekli. |
 
 Motorda olup talimat listesinde olmayan ürünler (korunur): avocado, banana, cattle, dairy, goat, grape, honey, peanut, poultry, rice, sheep, watermelon.
 
@@ -418,9 +418,9 @@ Mevcut haftalık kaynak okuma programı (config/kuresel_1000.json haftalik_progr
 - Patent ve Ar-Ge: talimattaki 16 kaynağın okuyucusu yok: WIPO PATENTSCOPE, Espacenet, EPO Open Patent Services, USPTO Open Data Portal, Google Patents, The Lens, CORDIS, Horizon Europe proje sonuçları, EU CAP Network, EIP-AGRI, USDA NIFA proje arşivleri, UKRI Gateway to Research, Eureka Network, CGIAR proje veri tabanları, Joint Research Centre, Enterprise Europe Network
 - Ekonomi ve piyasa: talimattaki 18 kaynağın okuyucusu yok: USDA Commodity Costs and Returns, USDA ARMS, USDA Agricultural Baseline, EU FADN/FSDN, UC Davis Cost Studies, FINBIN, Purdue Center for Commercial Agriculture, Iowa State Ag Decision Maker, University of Nebraska Crop Budgets, North Dakota State Crop Budgets, University of Illinois Farmdoc, Teagasc National Farm Survey, DairyNZ Economic Survey, Farm Credit Canada, OECD-FAO Agricultural Outlook, World Bank Commodity Markets, IMF Primary Commodity Prices, CONAB üretim maliyetleri
 - Talimat dergileri dergi ağında yok: Journal of Dairy Research, Translational Animal Science
-- Maliyet motorunda olmayan talimat ürünleri (AGROVOC kimliği ve kaynaklı kullanım miktarı gerekli): Silajlık mısır, Şeker pancarı, Kuru soğan, Salatalık, Elma, Kiraz, Fındık, Yonca, Nohut, Mercimek
+- Maliyet motorunda olmayan talimat ürünleri: Silajlık mısır, Şeker pancarı, Kuru soğan, Salatalık, Elma, Kiraz, Fındık, Yonca, Nohut, Mercimek. Altyapı hazır: anahtar ve AGROVOC terimi tanımlı (scripts/agrovoc_build.py), sunucu app.v7_dogrulama ile kavramı haftalık ölçer; kavram dosyası yeniden üretilince motor ürünü tanır. Hesap için il bazında kaynaklı kullanım miktarı (gübre, tohum, mazot, ilaç, işçilik, sulama) gerekli; kaynaksız miktar girilmez.
 - Derin araştırma programı sunucu döngüsüne (scripts/server/cycle.sh, app.derin_arastirma) bağlandı; sunucuya dağıtım editör onayı ve süren döngünün bitişini bekler.
-- Patent kanalları (PATENTSCOPE, Espacenet/OPS, USPTO, Lens) için API ve lisans koşulları doğrulanmadan otomatik erişim kurulmadı.
+- Patent kanalları (EPO OPS, Lens, USPTO ODP, PATENTSCOPE): okuyucu app.patent_kanallari hazır ve sunucu döngüsünde; kullanım koşulları editörce doğrulanıp anahtar sunucuya konana kadar kanallar kapalı (config/patent_kanallari.json). USPTO ve PATENTSCOPE için API adresi ve ayrıştırıcı koşul doğrulamasından sonra eklenir.
 
 ## 12. Haftalık başarı göstergeleri
 
