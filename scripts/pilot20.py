@@ -125,6 +125,21 @@ PILOTLAR = [
 ]
 
 
+# Türkiye düzeyindeki sorularda il düzeyi motorları çalıştırmak için yedi coğrafi bölgeden birer örnek il.
+# Yöntem seçimidir; temsil iddiası yoktur ve raporda böyle yazılır.
+BOLGE_ILLERI = ["Konya", "Adana", "İzmir", "Bursa", "Samsun", "Erzurum", "Şanlıurfa"]
+
+
+def tum_motorlu(soru):
+    """Sorunun kopyası: 12 motorun hepsi; il yoksa bölge örneği iller."""
+    from app.arastirma_yurutucu import MOTORLAR
+    s = {**soru, "motorlar": list(MOTORLAR)}
+    if not s.get("iller"):
+        s["iller"] = list(BOLGE_ILLERI)
+        s["iller_notu"] = "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+    return s
+
+
 def soru_al(tanim):
     if isinstance(tanim, dict):
         return tanim
@@ -370,6 +385,8 @@ def kart(no, baslik, soru, k, olcum, tob_n, ek_pdf=0, okunan=0, maliyet=()):
            "| Alan | Değer |", "|---|---|",
            f"| Başarı durumu | **{durum}**" + (f" — {'; '.join(eksik_kalem)}" if eksik_kalem else "") + " |",
            f"| Görev | `{k['gorev_id']}` |",
+           f"| İller | {', '.join(soru.get('iller') or []) if len(soru.get('iller') or []) <= 10 else str(len(soru['iller'])) + ' il'}"
+           f"{' — ' + soru['iller_notu'] if soru.get('iller_notu') else ''} |",
            "| Yöntem | `app.arastirma_yurutucu` 13 adım (çerçeve → hafıza adayları); ortak hazine (`research.duckdb`, data dalı) salt okunur tarandı |",
            "| Motorlar | " + ", ".join(f"{m} ({mot_durum.get(m) or '—'})" for m in soru["motorlar"]) + " |",
            f"| Kaynak | {len(kaynak)} izlenebilir kaynak (adres + SHA-256), {len(doi)} DOI; Bakanlık/TAGEM künye eşleşmesi {tob_n if tob_n is not None else '—'} |",
@@ -391,6 +408,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--hazine", nargs="*", default=[])
     ap.add_argument("--yalniz", default="")
+    ap.add_argument("--tum-motor", dest="tum_motor", action=argparse.BooleanOptionalAction, default=True,
+                    help="12 motorun hepsini çalıştır (varsayılan)")
     ap.add_argument("--ozet", type=int, default=40, help="pilot başına OpenAlex özeti okunacak en yeni künye sayısı (0: ağ yok)")
     a = ap.parse_args(argv)
     yalniz = {int(x) for x in a.yalniz.split(",") if x}
@@ -402,6 +421,8 @@ def main(argv=None):
         if yalniz and no not in yalniz:
             continue
         soru = soru_al(tanim)
+        if a.tum_motor:
+            soru = tum_motorlu(soru)
         if isinstance(tanim, dict):
             soru_yolu = OUT / "sorular" / f"{no:02d}-{kisa}.json"
             soru_yolu.write_text(json.dumps(soru, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
