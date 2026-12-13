@@ -385,10 +385,11 @@ def test_legacy_table_moves_out_and_research_file_shrinks(tmp_path):
         db.execute(c.DDL)
         db.execute("CREATE TABLE keep_me (id INTEGER PRIMARY KEY, note VARCHAR)")
         db.execute("INSERT INTO keep_me VALUES (1, 'durur')")
-        blob = "x" * 120
-        db.executemany("INSERT INTO consistency_checks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       [[f"k{i}", "s", "Adana", "c", "n", "wheat", "2020", "sown_area", "Dekar", "1", c.UNTESTED,
-                         "[]", blob, "sha", None] for i in range(4000)])
+        # 4000 satır tek DuckDB ifadesiyle üretilir (#261 ile aynı). Satır satır executemany CI'da 50–94 sn sürüp
+        # faulthandler_timeout=90'ı aşıyordu; zaman aşımı dökümü sırasında süreç çöküyordu (çıkış 139).
+        db.execute("INSERT INTO consistency_checks SELECT 'k' || i::VARCHAR, 's', 'Adana', 'c', 'n', 'wheat', '2020', "
+                   "'sown_area', 'Dekar', '1', ?, '[]', repeat('x', 120), 'sha', NULL FROM range(4000) AS rows(i)",
+                   [c.UNTESTED])
         db.execute("CHECKPOINT")
     before = path.stat().st_size
     assert c.migrate_legacy(path) is True
