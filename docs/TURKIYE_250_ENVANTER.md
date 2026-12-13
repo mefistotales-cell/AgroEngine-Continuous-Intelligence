@@ -168,7 +168,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **105**, kayıt
 | Tarsus Ticaret Borsası | eksik | - |
 | Şanlıurfa Ticaret Borsası | eksik | - |
 | Diyarbakır Ticaret Borsası | eksik | - |
-| Mardin Ticaret Borsası | eksik | - |
+| Kızıltepe Ticaret Borsası | eksik | - |
 | Hatay Ticaret Borsası | eksik | - |
 | Osmaniye Ticaret Borsası | eksik | - |
 | Kahramanmaraş Ticaret Borsası | eksik | - |
@@ -189,7 +189,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **105**, kayıt
 | Çorum Ticaret Borsası | eksik | - |
 | Tokat Ticaret Borsası | eksik | - |
 | Samsun Ticaret Borsası | kanalda | Samsun Ticaret Borsası |
-| Amasya Ticaret Borsası | eksik | - |
+| Nusaybin Ticaret Borsası | eksik | - |
 | Karaman Ticaret Borsası | eksik | - |
 | Aksaray Ticaret Borsası | eksik | - |
 | Niğde Ticaret Borsası | eksik | - |
