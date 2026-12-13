@@ -92,3 +92,9 @@ def test_kalkinma_ajanslari_liste_okuyucuda_ve_hedefe_esli():
         assert hedef[ad]["kayit"] == [ad]
     adaylar = json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]
     assert not {a["name"] for a in adaylar} & set(kayit)  # kayıttaki ad keşifte atlanır: adaylarda tutulmaz
+
+
+def test_iha_sunucu_kesfinde_rss_adresiyle():
+    adaylar = {a["name"]: a for a in json.loads((KOK / "config/kaynak_adaylari.json").read_text(encoding="utf-8"))["adaylar"]}
+    iha = adaylar["İhlas Haber Ajansı"]
+    assert iha["kategori"] == "haber_ekonomi" and "https://www.iha.com.tr/rss" in iha["kesif_adresleri"]
