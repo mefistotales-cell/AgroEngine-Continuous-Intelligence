@@ -139,6 +139,7 @@
           "openalex_dergi",
           "openalex_kurum",
           "wp_json",
+          "nsf_odul",
           "resmi_gazete"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"

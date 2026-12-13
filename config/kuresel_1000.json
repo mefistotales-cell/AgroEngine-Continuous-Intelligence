@@ -726,7 +726,7 @@
    "ad": "AgriFood Lithuania",
    "kategori": "arastirma_enstitusu",
    "tur": "kurum",
-   "adres": null
+   "adres": "agrifood.lt"
   },
   {
    "ad": "CREA",
@@ -912,7 +912,7 @@
    "ad": "Vietnam Academy of Agricultural Sciences",
    "kategori": "arastirma_enstitusu",
    "tur": "kurum",
-   "adres": null
+   "adres": "vaas.vn"
   },
   {
    "ad": "BRIN",
@@ -954,7 +954,7 @@
    "ad": "Queensland Department of Primary Industries",
    "kategori": "ulusal_tarim_kurumu",
    "tur": "kurum",
-   "adres": null
+   "adres": "dpi.qld.gov.au"
   },
   {
    "ad": "NSW Department of Primary Industries and Regional Development",
@@ -1044,7 +1044,7 @@
    "ad": "Senegal ISRA",
    "kategori": "arastirma_enstitusu",
    "tur": "kurum",
-   "adres": null
+   "adres": "isra.sn"
   },
   {
    "ad": "INRA Maroc",
@@ -1062,7 +1062,7 @@
    "ad": "Tunisia IRESA",
    "kategori": "arastirma_enstitusu",
    "tur": "kurum",
-   "adres": null
+   "adres": "iresa.agrinet.tn"
   },
   {
    "ad": "AU-IBAR",
@@ -1086,7 +1086,7 @@
    "ad": "AGRHYMET",
    "kategori": "uluslararasi_kurum",
    "tur": "kurum",
-   "adres": null
+   "adres": "agrhymet.cilss.int"
   },
   {
    "ad": "ICPAC",
@@ -1248,7 +1248,7 @@
    "ad": "SENASA Argentina",
    "kategori": "ulusal_tarim_kurumu",
    "tur": "kurum",
-   "adres": null
+   "adres": "argentina.gob.ar/senasa"
   },
   {
    "ad": "SENASA Peru",
@@ -1386,13 +1386,13 @@
    "ad": "NCBI BioProject",
    "kategori": "dergi",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ncbi.nlm.nih.gov/bioproject"
   },
   {
    "ad": "NCBI Sequence Read Archive",
    "kategori": "dergi",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ncbi.nlm.nih.gov/sra"
   },
   {
    "ad": "Field Crops Research",
@@ -1656,19 +1656,19 @@
    "ad": "EU FADN/FSDN",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/farm-structures-and-economics/fsdn_en"
   },
   {
    "ad": "USDA Commodity Costs and Returns",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ers.usda.gov/data-products/commodity-costs-and-returns"
   },
   {
    "ad": "USDA ARMS",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ers.usda.gov/data-products/arms-farm-financial-and-crop-production-practices"
   },
   {
    "ad": "USDA Agricultural Baseline",
@@ -1716,7 +1716,7 @@
    "ad": "OECD-FAO Agricultural Outlook",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agri-outlook.org"
   },
   {
    "ad": "GTAP",
@@ -1734,25 +1734,25 @@
    "ad": "World Bank Commodity Markets",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "worldbank.org/en/research/commodity-markets"
   },
   {
    "ad": "IMF Primary Commodity Prices",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "imf.org/en/research/commodity-prices"
   },
   {
    "ad": "USDA PSD",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "apps.fas.usda.gov/psdonline"
   },
   {
    "ad": "USDA GATS",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "apps.fas.usda.gov/gats"
   },
   {
    "ad": "Eurostat COMEXT",
@@ -1764,13 +1764,13 @@
    "ad": "ITC Trade Map",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "trademap.org"
   },
   {
    "ad": "WTO Stats",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "stats.wto.org"
   },
   {
    "ad": "CME Group",
@@ -1812,7 +1812,7 @@
    "ad": "JSE Commodity Derivatives",
    "kategori": "ekonomi_piyasa",
    "tur": "kurum",
-   "adres": null
+   "adres": "jse.co.za"
   },
   {
    "ad": "Global Dairy Trade",
@@ -1824,31 +1824,31 @@
    "ad": "EU Milk Market Observatory",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/milk_en"
   },
   {
    "ad": "EU Meat Market Observatory",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/meat_en"
   },
   {
    "ad": "EU Crops Market Observatory",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/crops_en"
   },
   {
    "ad": "EU Sugar Market Observatory",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/sugar_en"
   },
   {
    "ad": "EU Fertiliser Market Observatory",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/fertilisers_en"
   },
   {
    "ad": "FEWS NET",
@@ -1860,19 +1860,19 @@
    "ad": "WFP VAM",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "dataviz.vam.wfp.org"
   },
   {
    "ad": "FAO GIEWS",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/giews"
   },
   {
    "ad": "FAO FPMA",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/giews/food-prices"
   },
   {
    "ad": "IFDC",
@@ -1896,7 +1896,7 @@
    "ad": "IFA veri platformları",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ifastat.org"
   },
   {
    "ad": "USGS Mineral Commodity Summaries",
@@ -1920,25 +1920,25 @@
    "ad": "Yara agronomi yayınları",
    "kategori": "iklim_toprak_su",
    "tur": "firma",
-   "adres": null
+   "adres": "yara.com"
   },
   {
    "ad": "ICL Growing Solutions",
    "kategori": "iklim_toprak_su",
    "tur": "firma",
-   "adres": null
+   "adres": "icl-growingsolutions.com"
   },
   {
    "ad": "Nutrien agronomi",
    "kategori": "iklim_toprak_su",
    "tur": "firma",
-   "adres": null
+   "adres": "nutrien.com"
   },
   {
    "ad": "Mosaic agronomi",
    "kategori": "iklim_toprak_su",
    "tur": "firma",
-   "adres": null
+   "adres": "cropnutrition.com"
   },
   {
    "ad": "ISRIC",
@@ -1956,19 +1956,19 @@
    "ad": "WoSIS",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "isric.org/explore/wosis"
   },
   {
    "ad": "Global Soil Partnership",
    "kategori": "iklim_toprak_su",
    "tur": "kurum",
-   "adres": null
+   "adres": "fao.org/global-soil-partnership"
   },
   {
    "ad": "HWSD",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "gaez.fao.org"
   },
   {
    "ad": "ESDAC",
@@ -1980,7 +1980,7 @@
    "ad": "LUCAS Soil",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "esdac.jrc.ec.europa.eu/projects/lucas"
   },
   {
    "ad": "GlobalSoilMap",
@@ -1998,13 +1998,13 @@
    "ad": "USDA Web Soil Survey",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "websoilsurvey.nrcs.usda.gov"
   },
   {
    "ad": "National Cooperative Soil Survey",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "nrcs.usda.gov/resources/guides-and-instructions/national-cooperative-soil-survey-ncss"
   },
   {
    "ad": "ASRIS",
@@ -2028,25 +2028,25 @@
    "ad": "Copernicus Climate Data Store",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "cds.climate.copernicus.eu"
   },
   {
    "ad": "ERA5",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
   },
   {
    "ad": "ERA5-Land",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "cds.climate.copernicus.eu/datasets/reanalysis-era5-land"
   },
   {
    "ad": "AgERA5",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators"
   },
   {
    "ad": "NASA POWER",
@@ -2058,13 +2058,13 @@
    "ad": "NASA Earthdata",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "earthdata.nasa.gov"
   },
   {
    "ad": "NASA Giovanni",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "giovanni.gsfc.nasa.gov"
   },
   {
    "ad": "NOAA NCEI",
@@ -2076,7 +2076,7 @@
    "ad": "GHCN-Daily",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
   },
   {
    "ad": "CHIRPS",
@@ -2094,7 +2094,7 @@
    "ad": "GPM IMERG",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "gpm.nasa.gov"
   },
   {
    "ad": "GPCC",
@@ -2106,7 +2106,7 @@
    "ad": "Berkeley Earth",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "berkeleyearth.org"
   },
   {
    "ad": "CRU TS",
@@ -2118,31 +2118,31 @@
    "ad": "TerraClimate",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "climatologylab.org"
   },
   {
    "ad": "WorldClim",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "worldclim.org"
   },
   {
    "ad": "CHELSA",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "chelsa-climate.org"
   },
   {
    "ad": "CMIP6",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "wcrp-cmip.org"
   },
   {
    "ad": "CORDEX",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "cordex.org"
   },
   {
    "ad": "ECA&D",
@@ -2154,7 +2154,7 @@
    "ad": "E-OBS",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "surfobs.climate.copernicus.eu"
   },
   {
    "ad": "JMA",
@@ -2178,19 +2178,19 @@
    "ad": "UK Met Office",
    "kategori": "iklim_toprak_su",
    "tur": "kurum",
-   "adres": null
+   "adres": "metoffice.gov.uk"
   },
   {
    "ad": "FAO AQUASTAT",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/aquastat"
   },
   {
    "ad": "FAO WaPOR",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/in-action/remote-sensing-for-water-productivity"
   },
   {
    "ad": "FAO CROPWAT",
@@ -2202,7 +2202,7 @@
    "ad": "FAO AquaCrop",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/aquacrop"
   },
   {
    "ad": "WRI Aqueduct",
@@ -2250,7 +2250,7 @@
    "ad": "GRACE ve GRACE-FO",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "gracefo.jpl.nasa.gov"
   },
   {
    "ad": "IGRAC",
@@ -2304,25 +2304,25 @@
    "ad": "VIIRS",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ncc.nesdis.noaa.gov/VIIRS"
   },
   {
    "ad": "SMAP",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "smap.jpl.nasa.gov"
   },
   {
    "ad": "ESA WorldCover",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "esa-worldcover.org"
   },
   {
    "ad": "Dynamic World",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "dynamicworld.app"
   },
   {
    "ad": "GEOGLAM",
@@ -2340,25 +2340,25 @@
    "ad": "JRC MARS",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "joint-research-centre.ec.europa.eu/monitoring-agricultural-resources-mars_en"
   },
   {
    "ad": "Digital Earth Africa",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "digitalearthafrica.org"
   },
   {
    "ad": "Microsoft Planetary Computer",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "planetarycomputer.microsoft.com"
   },
   {
    "ad": "Source Cooperative",
    "kategori": "iklim_toprak_su",
    "tur": "kanal",
-   "adres": null
+   "adres": "source.coop"
   },
   {
    "ad": "Genesys PGR",
@@ -2370,13 +2370,13 @@
    "ad": "GRIN-Global",
    "kategori": "arastirma_enstitusu",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "grin-global.org"
   },
   {
    "ad": "USDA National Plant Germplasm System",
    "kategori": "arastirma_enstitusu",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "npgsweb.ars-grin.gov"
   },
   {
    "ad": "Crop Trust",
@@ -2394,7 +2394,7 @@
    "ad": "FAO WIEWS",
    "kategori": "arastirma_enstitusu",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/wiews"
   },
   {
    "ad": "UPOV",
@@ -2412,7 +2412,7 @@
    "ad": "OECD Seed Schemes",
    "kategori": "uluslararasi_kurum",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "oecd.org/en/topics/seeds.html"
   },
   {
    "ad": "International Seed Federation",
@@ -2454,7 +2454,7 @@
    "ad": "Rice SNP-Seek",
    "kategori": "arastirma_enstitusu",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "snp-seek.irri.org"
   },
   {
    "ad": "TAIR",
@@ -2484,7 +2484,7 @@
    "ad": "CABI PlantwisePlus Knowledge Bank",
    "kategori": "arastirma_enstitusu",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "plantwiseplusknowledgebank.org"
   },
   {
    "ad": "FAO Desert Locust Information Service",
@@ -2502,7 +2502,7 @@
    "ad": "EFSA Plant Health",
    "kategori": "uluslararasi_kurum",
    "tur": "kurum",
-   "adres": null
+   "adres": "efsa.europa.eu/en/topics/topic/plant-health"
   },
   {
    "ad": "GBIF",
@@ -2520,7 +2520,7 @@
    "ad": "PlantVillage",
    "kategori": "arastirma_enstitusu",
    "tur": "platform",
-   "adres": null
+   "adres": "plantvillage.psu.edu"
   },
   {
    "ad": "PlantDoc",
@@ -2562,19 +2562,19 @@
    "ad": "WAHIS",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "wahis.woah.org"
   },
   {
    "ad": "FAO EMPRES-i+",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "empres-i.apps.fao.org"
   },
   {
    "ad": "FAO DAD-IS",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/dad-is"
   },
   {
    "ad": "ICAR",
@@ -2628,7 +2628,7 @@
    "ad": "International Meat Secretariat",
    "kategori": "hayvancilik_yem",
    "tur": "savunuculuk",
-   "adres": null
+   "adres": "meat-ims.org"
   },
   {
    "ad": "NAHMS",
@@ -2646,7 +2646,7 @@
    "ad": "EFSA Animal Health and Welfare",
    "kategori": "hayvancilik_yem",
    "tur": "kurum",
-   "adres": null
+   "adres": "efsa.europa.eu/en/topics/topic/animal-health"
   },
   {
    "ad": "Dairy Cattle Reproduction Council",
@@ -2736,25 +2736,25 @@
    "ad": "USDA FoodData Central",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fdc.nal.usda.gov"
   },
   {
    "ad": "MycoKey",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "mycokey.eu"
   },
   {
    "ad": "FAO FishStat",
    "kategori": "hayvancilik_yem",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/fishery/en/fishstat"
   },
   {
    "ad": "FAO Fisheries and Aquaculture",
    "kategori": "hayvancilik_yem",
    "tur": "kurum",
-   "adres": null
+   "adres": "fao.org/fishery"
   },
   {
    "ad": "EUMOFA",
@@ -2784,7 +2784,7 @@
    "ad": "NOAA Fisheries",
    "kategori": "hayvancilik_yem",
    "tur": "kurum",
-   "adres": null
+   "adres": "fisheries.noaa.gov"
   },
   {
    "ad": "Apimondia",
@@ -2814,7 +2814,7 @@
    "ad": "International Society for Mushroom Science",
    "kategori": "hayvancilik_yem",
    "tur": "kurum",
-   "adres": null
+   "adres": "isms.biz"
   },
   {
    "ad": "IEEE RAS",
@@ -2826,7 +2826,7 @@
    "ad": "IEEE Xplore",
    "kategori": "tarim_teknolojisi",
    "tur": "platform",
-   "adres": null
+   "adres": "ieeexplore.ieee.org"
   },
   {
    "ad": "ASABE",
@@ -2856,7 +2856,7 @@
    "ad": "ISO tarım makineleri standartları",
    "kategori": "tarim_teknolojisi",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "iso.org/committee/46448.html"
   },
   {
    "ad": "OGC",
@@ -2892,7 +2892,7 @@
    "ad": "OpenAg Data Alliance",
    "kategori": "tarim_teknolojisi",
    "tur": "kurum",
-   "adres": null
+   "adres": "openag.io"
   },
   {
    "ad": "ROS",
@@ -2904,7 +2904,7 @@
    "ad": "ROS Agriculture",
    "kategori": "tarim_teknolojisi",
    "tur": "kurum",
-   "adres": null
+   "adres": "rosagriculture.org"
   },
   {
    "ad": "AgOpenGPS",
@@ -2922,13 +2922,13 @@
    "ad": "World Agri-Tech Innovation Summit",
    "kategori": "tarim_teknolojisi",
    "tur": "kurum",
-   "adres": null
+   "adres": "worldagritechusa.com"
   },
   {
    "ad": "Agritechnica",
    "kategori": "tarim_teknolojisi",
    "tur": "kurum",
-   "adres": null
+   "adres": "agritechnica.com"
   },
   {
    "ad": "SIMA",
@@ -2952,13 +2952,13 @@
    "ad": "EPO Open Patent Services",
    "kategori": "patent_arge",
    "tur": "kanal",
-   "adres": null
+   "adres": "epo.org/en/searching-for-patents/data/web-services/ops"
   },
   {
    "ad": "USPTO Open Data Portal",
    "kategori": "patent_arge",
    "tur": "kanal",
-   "adres": null
+   "adres": "data.uspto.gov"
   },
   {
    "ad": "Google Patents",
@@ -3000,13 +3000,13 @@
    "ad": "USDA NIFA proje arşivleri",
    "kategori": "patent_arge",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "portal.nifa.usda.gov"
   },
   {
    "ad": "NSF Award Search",
    "kategori": "patent_arge",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "nsf.gov/awardsearch"
   },
   {
    "ad": "UKRI Gateway to Research",
@@ -3066,7 +3066,7 @@
    "ad": "FAO INFOODS",
    "kategori": "uluslararasi_kurum",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/infoods"
   },
   {
    "ad": "EuroFIR",
@@ -3096,13 +3096,13 @@
    "ad": "RASFF",
    "kategori": "uluslararasi_kurum",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "webgate.ec.europa.eu/rasff-window"
   },
   {
    "ad": "FAO Food Loss and Waste Database",
    "kategori": "uluslararasi_kurum",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "fao.org/platform-food-loss-waste"
   },
   {
    "ad": "IEA",
@@ -3144,13 +3144,13 @@
    "ad": "IPCC Emission Factor Database",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "ipcc-nggip.iges.or.jp/EFDB"
   },
   {
    "ad": "EDGAR",
    "kategori": "iklim_toprak_su",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "edgar.jrc.ec.europa.eu"
   },
   {
    "ad": "Global Carbon Project",
@@ -3186,13 +3186,13 @@
    "ad": "UNCTADstat",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "unctadstat.unctad.org"
   },
   {
    "ad": "World Bank Logistics Performance Index",
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
-   "adres": null
+   "adres": "lpi.worldbank.org"
   },
   {
    "ad": "International Maritime Organization",
@@ -3336,7 +3336,7 @@
    "ad": "US Grains Council",
    "kategori": "uretici_kurulusu",
    "tur": "savunuculuk",
-   "adres": null
+   "adres": "grains.org"
   },
   {
    "ad": "National Cattlemen's Beef Association",
@@ -5383,6 +5383,18 @@
    "kategori": "ekonomi_piyasa",
    "tur": "veri_seti",
    "adres": "agridata.ec.europa.eu"
+  },
+  {
+   "ad": "Copernicus İklim Değişikliği Servisi (C3S)",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climate.copernicus.eu"
+  },
+  {
+   "ad": "Avrupa Patent Ofisi (EPO)",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "epo.org"
   }
  ]
 }
