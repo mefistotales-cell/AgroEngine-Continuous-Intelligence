@@ -147,6 +147,10 @@ step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-so
 # Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
 # yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
 step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
+# TOB/TAGEM kurumsal kaynak ağı (6 saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
+# erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
+# Belge indirmez; PDF kuyruğu Docling hattına (app.pdf_tables) bırakılır. Engel aşılmaz.
+step tob_erisim "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 15 --butce-sn 900 --son "$STATE/tob-erisim-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

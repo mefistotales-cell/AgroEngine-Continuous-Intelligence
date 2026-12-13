@@ -1,0 +1,432 @@
+"""Tarım ve Orman Bakanlığı ve TAGEM kurumsal kaynak ağı: envanter, sunucuda erişim ölçümü ve erişim hafızası.
+
+AgroEngine V7 TOB/TAGEM derin erişim talimatı (13 Aralık 2026). Yeni motor değildir: istekler kayıt hattının
+araçlarıyla yapılır (`source_intake.fetch`, `source_intake.fetch_robots`, `robots_gate`), bağlantı grupları
+`kaynak_kesfi.gruplar` ile çıkarılır. Belge (PDF) işleme var olan Docling hattına (`app.pdf_tables`) bırakılır; bu
+modül belge indirmez, yalnız belge bağlantılarını keşfeder ve kuyruğa yazar.
+
+Kaynaklar:
+  - `config/tob_kurumlari.json`: merkez, TAGEM, TEPGE, genel müdürlükler, bağlı ve ilgili kuruluşlar.
+  - 81 İl Tarım ve Orman Müdürlüğü: `config/il_merkezleri.json` + adres kuralı `https://{slug}.tarimorman.gov.tr/`.
+
+Her kaynak için (robots izniyle; kaynak başına en çok 1 + len(kesif_yollari) sayfa):
+  1. robots.txt (RFC 9309). Yasaksa istek gönderilmez, neden yazılır; 30 gün sonra yeniden bakılır.
+  2. Ana sayfa ve keşif yolları okunur. Hata kök nedene sınıflanır (§3): dns, ssl, http_403/404/429/5xx,
+     zaman_asimi, adres_degisti (onaylı alan adı dışına yönlenme), javascript_icerik, sharepoint, kodlama.
+  3. Bağlantılardan: belge bağlantıları (uzantı ya da /Belgeler/), ilçe sayfaları, alt birimler (araştırma
+     portalında ilk yol bölümü), site haritaları (robots), haber/duyuru grupları.
+  4. Erişim profili (§8) güncellenir: başarılı yöntem, son başarı, son hata, başarı oranı, belge sayısı, benzersiz
+     belge, hata nedeni, ortalama süre, sonraki deneme.
+
+Sunucu sınırları (4 GB / 4 CPU, §9): küçük parti (varsayılan 15 kaynak), toplam süre bütçesi, süreç bellek sınırı
+(RLIMIT_AS), sıralı istek. Profil her kaynaktan sonra yazılır: yarıda kesilen çalışma bir sonraki döngüde kalan
+kaynaklardan sürer (sonraki_deneme en eski olan önce). Belge bağlantısı tekildir (URL); aynı belge yeniden sayılmaz.
+
+Engel aşılmaz: robots yasağı, kimlik doğrulama, CAPTCHA, 403 olduğu gibi kaydedilir; SSL doğrulaması kapatılmaz;
+tarayıcı taklidi yoktur. Başarısız kaynak başarı sayılmaz. Hedefler (§10) geliştirme hedefidir; rapor ölçülen değeri
+yanına yazar, ölçülmeyen alan "olculmedi" kalır.
+
+    python -m app.tob_envanter CIKTI --durum DURUM/tob-erisim.sqlite3 [--parti 15] [--butce-sn 900] [--son DAMGA]
+    python -m app.tob_envanter --envanter      # yalnız envanteri yaz (istek yok)
+"""
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import time
+import unicodedata
+import urllib.parse
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+YAPILANDIRMA = ROOT / "config" / "tob_kurumlari.json"
+ILLER = ROOT / "config" / "il_merkezleri.json"
+PARTI = 15
+BUTCE_SN = 900
+V2_KATMAN = "Kaynak keşfi"
+BELLEK_SINIRI = 1_500_000_000  # bayt; 4 GB sunucuda döngünün geri kalanına yer bırakır
+ARALIK_SAAT = 6
+BELGE_ORNEK = 20  # raporda kaynak başına en çok örnek belge
+KUYRUK_SINIRI = 5000  # raporda değil; kuyruk dosyasında
+
+_TR = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u"})
+
+
+def slug(ad):
+    """'Kahramanmaraş' → 'kahramanmaras', 'İzmir' → 'izmir', 'Iğdır' → 'igdir'. Türkçe büyük harf kuralıyla küçültülür."""
+    s = ad.replace("İ", "i").replace("I", "ı").lower().translate(_TR)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z]", "", s)
+
+
+def yapilandirma(yol=YAPILANDIRMA):
+    return json.loads(Path(yol).read_text(encoding="utf-8"))
+
+
+def envanter(c=None, iller=None):
+    """Kurumlar + 81 il müdürlüğü. Her kayıt: id, ad, tur, ust, il_plaka, il, adresler, kesif_adresleri,
+    belge_kokleri, bilinen_erisim, adres_dogrulandi."""
+    c = c or yapilandirma()
+    iller = iller if iller is not None else json.loads(ILLER.read_text(encoding="utf-8"))["iller"]
+    out = []
+    for k in c["kurumlar"]:
+        if not k["adresler"]:
+            continue
+        out.append({"id": k["id"], "ad": k["ad"], "tur": k["tur"], "ust": k["ust"], "il_plaka": None, "il": None,
+                    "adresler": k["adresler"], "kesif_adresleri": [], "belge_kokleri": k["belge_kokleri"],
+                    "bilinen_erisim": k["bilinen_erisim"],
+                    "adres_dogrulandi": k["bilinen_erisim"] in ("liste_okunabilir", "robots_yasagi")})
+    im = c["il_mudurlugu"]
+    ok = set(im["sunucu_olcumu_ok"])
+    for il in sorted(iller, key=lambda x: x["plaka"]):
+        s = im["slug_istisnalari"].get(il["ad"], slug(il["ad"]))
+        ana = im["adres_kurali"].format(slug=s)
+        out.append({"id": f"il-{il['plaka']:02d}", "ad": f"{il['ad']} İl Tarım ve Orman Müdürlüğü", "tur": "il_mudurlugu",
+                    "ust": "tob", "il_plaka": il["plaka"], "il": il["ad"], "adresler": [ana],
+                    "kesif_adresleri": [ana + y for y in im["kesif_yollari"]], "belge_kokleri": [],
+                    "bilinen_erisim": "liste_okunabilir" if il["ad"] in ok else "olculmedi", "adres_dogrulandi": il["ad"] in ok})
+    return out
+
+
+# ---------- erişim hafızası (§8) ----------
+DDL = """
+CREATE TABLE IF NOT EXISTS profil(
+  id TEXT PRIMARY KEY, ad TEXT, tur TEXT, il TEXT, yontem TEXT, son_basari TEXT, son_hata TEXT, son_deneme TEXT,
+  deneme INTEGER DEFAULT 0, basari INTEGER DEFAULT 0, ardisik_hata INTEGER DEFAULT 0, hata_nedeni TEXT, hata_ayrinti TEXT,
+  toplam_sn REAL DEFAULT 0, belge INTEGER DEFAULT 0, sonraki_deneme TEXT, son_ozet TEXT);
+CREATE TABLE IF NOT EXISTS belge(
+  url TEXT PRIMARY KEY, kaynak_id TEXT, il TEXT, uzanti TEXT, metin TEXT, ilk_gorulme TEXT, sayfa_sha256 TEXT);
+CREATE TABLE IF NOT EXISTS sayfa(
+  url TEXT PRIMARY KEY, kaynak_id TEXT, etag TEXT, sha256 TEXT, son_okuma TEXT, degisti INTEGER);
+"""
+
+
+def baglan(yol):
+    Path(yol).parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(str(yol))
+    db.executescript(DDL)
+    return db
+
+
+def sonraki(simdi, basarili, neden, ardisik):
+    """Başarı: 7 gün. Robots yasağı: 30 gün (izin değişirse görülür). Diğer hata: 1, 2, 4, … en çok 30 gün."""
+    if basarili:
+        return simdi + timedelta(days=7)
+    if neden == "robots_yasagi":
+        return simdi + timedelta(days=30)
+    return simdi + timedelta(days=min(30, 2 ** max(0, ardisik - 1)))
+
+
+def sira(db, env, simdi, parti):
+    """Zamanı gelen kaynaklar, hiç denenmemiş ve en eski 'sonraki_deneme' önce (yarıda kalan çalışma buradan sürer)."""
+    p = {r[0]: r[1] for r in db.execute("SELECT id, sonraki_deneme FROM profil")}
+    gelen = [k for k in env if not p.get(k["id"]) or p[k["id"]] <= simdi.isoformat()]
+    return sorted(gelen, key=lambda k: (p.get(k["id"]) or "", k["id"]))[:parti]
+
+
+# ---------- tek kaynak ölçümü ----------
+HREF = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
+ETIKET = re.compile(r"<[^>]+>")
+ILCE = re.compile(r"il[çc]e", re.I)
+
+
+def baglantilar(govde, taban):
+    out = []
+    for h, metin in HREF.findall(govde):
+        u = urllib.parse.urljoin(taban, h.strip())
+        if urllib.parse.urlsplit(u).scheme == "https":
+            out.append((u, re.sub(r"\s+", " ", ETIKET.sub(" ", metin)).strip()[:200]))
+    return out
+
+
+def belge_mi(url, uzantilar):
+    yol = urllib.parse.urlsplit(url).path
+    son = yol.rsplit(".", 1)[-1].lower() if "." in yol.rsplit("/", 1)[-1] else ""
+    if son in uzantilar:
+        return son
+    if "/Belgeler/" in yol or "/api/File/" in yol:
+        return son or "belge"
+    return None
+
+
+def neden(e):
+    """Hata kök nedeni (§3). İstisna metninden; tahmin yok, eşleşmezse 'diger'."""
+    m = f"{type(e).__name__}: {e}"
+    kod = getattr(e, "code", None)
+    if isinstance(kod, int):
+        return f"http_{kod}" if kod in (403, 404, 429) else ("http_5xx" if kod >= 500 else f"http_{kod}")
+    k = m.lower()
+    for anahtar, sinif in (("certificate", "ssl"), ("ssl", "ssl"), ("name or service", "dns"), ("getaddrinfo", "dns"),
+                           ("nodename", "dns"), ("timed out", "zaman_asimi"), ("timeout", "zaman_asimi"),
+                           ("outside approved", "adres_degisti"), ("unapproved", "adres_degisti"),
+                           ("codec", "kodlama"), ("refused", "baglanti_reddi"), ("reset", "baglanti_kesildi")):
+        if anahtar in k:
+            return sinif
+    return "diger"
+
+
+def icerik_sinifi(govde, baglanti_sayisi):
+    """Sayfa okundu ama içerik yoksa nedeni: SharePoint ya da JavaScript ile yüklenen içerik."""
+    k = govde[:200_000].lower()
+    if "_layouts/" in k or "sharepoint" in k:
+        return "sharepoint"
+    if baglanti_sayisi < 5 and k.count("<script") >= 3:
+        return "javascript_icerik"
+    return None
+
+
+def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi):
+    """Bir kaynağın erişim ölçümü. Döner: sonuç sözlüğü (istisna fırlatmaz)."""
+    from app import kaynak_kesfi as kk
+    t0 = time.monotonic()
+    ana = kaynak["adresler"][0]
+    host = urllib.parse.urlsplit(ana).hostname
+    hosts = {host, host.removeprefix("www."), "www." + host.removeprefix("www.")}
+    r = {"id": kaynak["id"], "ad": kaynak["ad"], "tur": kaynak["tur"], "il": kaynak["il"], "ana": ana,
+         "sayfalar": [], "belgeler": [], "ilce": [], "alt_birimler": [], "site_haritalari": [], "gruplar": []}
+    try:
+        rp = robots_for(f"https://{host}/robots.txt")
+    except Exception as e:  # noqa: BLE001
+        r.update(basarili=False, neden=neden(e), ayrinti=f"robots: {str(e)[:160]}", sn=round(time.monotonic() - t0, 2))
+        return r
+    r["site_haritalari"] = list(rp.site_maps() or [])[:10] if hasattr(rp, "site_maps") else []
+    okunan, gruplar = 0, Counter()
+    for adres in [*kaynak["adresler"], *kaynak.get("kesif_adresleri", [])]:
+        s = {"adres": adres, "robots": rp.can_fetch(agent, adres)}
+        r["sayfalar"].append(s)
+        if not s["robots"]:
+            sebep = str(getattr(rp, "reason", ""))
+            # Gerçek yasak (robots.txt okundu) ile okunamayan robots.txt (RFC 9309: erişilemezse tümü yasak) ayrılır:
+            # ikincisi ağ sorunudur, 30 gün beklemez; ikisinde de istek gönderilmez.
+            s["neden"] = "robots_yasagi" if kk.GERCEK_YASAK in sebep else "robots_erisilemez"
+            s["ayrinti"] = sebep[:160]
+            continue
+        try:
+            raw, son = fetch(adres, hosts, accept=accept, truncate=True)
+        except Exception as e:  # noqa: BLE001
+            s["neden"], s["ayrinti"] = neden(e), str(e)[:160]
+            continue
+        try:
+            govde = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            govde = raw.decode("windows-1254", "replace")
+            s["kodlama"] = "windows-1254"
+        s.update(bayt=len(raw), sha256=hashlib.sha256(raw).hexdigest(), son=son)
+        bag = baglantilar(govde, son)
+        s["baglanti"] = len(bag)
+        ic = icerik_sinifi(govde, len(bag))
+        if ic:
+            s["neden"] = ic
+            continue
+        okunan += 1
+        for u, metin in bag:
+            uz = belge_mi(u, uzantilar)
+            if uz:
+                r["belgeler"].append({"url": u, "uzanti": uz, "metin": metin, "sayfa_sha256": s["sha256"]})
+            elif ILCE.search(metin) and urllib.parse.urlsplit(u).hostname in hosts:
+                r["ilce"].append({"url": u, "metin": metin})
+        for k, v in kk.gruplar(govde, son, hosts).items():
+            gruplar[k] += len(v)
+        if kaynak["tur"] == "arastirma_portali":
+            bolumler = {urllib.parse.urlsplit(u).path.strip("/").split("/")[0] for u, _ in bag
+                        if urllib.parse.urlsplit(u).hostname in hosts}
+            r["alt_birimler"] = sorted(b for b in bolumler if b and "." not in b)
+    tekil = {}
+    for b in r["belgeler"]:
+        tekil.setdefault(b["url"], b)
+    r["belgeler"] = list(tekil.values())
+    r["ilce"] = list({i["url"]: i for i in r["ilce"]}.values())[:100]
+    r["gruplar"] = [{"onek": k, "baglanti": n} for k, n in gruplar.most_common(8)]
+    nedenler = [s["neden"] for s in r["sayfalar"] if s.get("neden")]
+    r["basarili"] = okunan > 0
+    r["yontem"] = "html_sayfa" if okunan else None
+    r["neden"] = None if okunan else (Counter(nedenler).most_common(1)[0][0] if nedenler else "diger")
+    r["ayrinti"] = None if okunan else next((s.get("ayrinti") for s in r["sayfalar"] if s.get("ayrinti")), None)
+    r["sn"] = round(time.monotonic() - t0, 2)
+    return r
+
+
+def kaydet(db, k, r, simdi):
+    ts = simdi.isoformat(timespec="seconds")
+    eski = db.execute("SELECT ardisik_hata FROM profil WHERE id=?", (k["id"],)).fetchone()
+    ardisik = 0 if r["basarili"] else (eski[0] if eski else 0) + 1
+    yeni = 0
+    for b in r["belgeler"]:
+        yeni += db.execute("INSERT OR IGNORE INTO belge VALUES (?,?,?,?,?,?,?)",
+                           (b["url"], k["id"], k["il"], b["uzanti"], b["metin"], ts, b["sayfa_sha256"])).rowcount
+    for s in r["sayfalar"]:
+        if s.get("sha256"):
+            o = db.execute("SELECT sha256 FROM sayfa WHERE url=?", (s["adres"],)).fetchone()
+            s["degisti"] = (o is None) or o[0] != s["sha256"]
+            db.execute("INSERT OR REPLACE INTO sayfa VALUES (?,?,?,?,?,?)",
+                       (s["adres"], k["id"], None, s["sha256"], ts, int(s["degisti"])))
+    ozet = {x: r[x] for x in ("alt_birimler", "site_haritalari", "gruplar")}
+    ozet["ilce"] = len(r["ilce"])
+    db.execute("""INSERT INTO profil(id, ad, tur, il, deneme) VALUES (?,?,?,?,0) ON CONFLICT(id) DO NOTHING""",
+               (k["id"], k["ad"], k["tur"], k["il"]))
+    db.execute("""UPDATE profil SET deneme=deneme+1, basari=basari+?, ardisik_hata=?, son_deneme=?,
+                  son_basari=CASE WHEN ? THEN ? ELSE son_basari END, son_hata=CASE WHEN ? THEN son_hata ELSE ? END,
+                  yontem=COALESCE(?, yontem), hata_nedeni=?, hata_ayrinti=?, toplam_sn=toplam_sn+?,
+                  belge=(SELECT count(*) FROM belge WHERE kaynak_id=?), sonraki_deneme=?, son_ozet=? WHERE id=?""",
+               (int(r["basarili"]), ardisik, ts, r["basarili"], ts, r["basarili"], ts, r["yontem"], r["neden"],
+                (r["ayrinti"] or "")[:200] or None, r["sn"], k["id"],
+                sonraki(simdi, r["basarili"], r["neden"], ardisik).isoformat(timespec="seconds"),
+                json.dumps(ozet, ensure_ascii=False), k["id"]))
+    db.commit()
+    return yeni
+
+
+# ---------- rapor (§13) ----------
+def pilot_eslesme(db, pilotlar, sinir=10):
+    """Keşfedilen belge bağlantılarının bağlantı metnine göre pilotlara aday eşlemesi. Bulgu/ekonomik etki belge
+    işlenmeden yazılmaz: 'kanıt gerekli'."""
+    rows = db.execute("SELECT url, kaynak_id, il, metin FROM belge").fetchall()
+    out = []
+    for p in pilotlar:
+        kel = [k.lower() for k in p["anahtar_sozcukler"]]
+        es = [r for r in rows if any(k in (r[3] or "").replace("İ", "i").lower() for k in kel)]
+        out.append({"id": p["id"], "ad": p["ad"], "arastirma_sorusu": p["arastirma_sorusu"], "aday_belge": len(es),
+                    "ornekler": [{"url": u, "kaynak_id": s, "il": i, "metin": m} for u, s, i, m in es[:sinir]],
+                    "yontem": "kanıt gerekli (belge Docling ile işlenmedi)", "bulgu": "kanıt gerekli",
+                    "ekonomik_etki": "kanıt gerekli", "uygulanabilirlik": "kanıt gerekli"})
+    return out
+
+
+def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
+    import resource
+    pro = {r[0]: r for r in db.execute(
+        "SELECT id, tur, il, deneme, basari, hata_nedeni, son_basari, belge, toplam_sn, sonraki_deneme, yontem, son_hata, hata_ayrinti FROM profil")}
+    il_env = [k for k in env if k["tur"] == "il_mudurlugu"]
+    denenen = [k for k in env if k["id"] in pro]
+    okunabilir = [k for k in denenen if pro[k["id"]][6]]
+    son_okuma_basarili = [k for k in denenen if pro[k["id"]][5] is None and pro[k["id"]][6]]
+    izinli = [k for k in denenen if pro[k["id"]][5] != "robots_yasagi"]
+    belge_say = db.execute("SELECT count(*) FROM belge").fetchone()[0]
+    uz = dict(db.execute("SELECT uzanti, count(*) FROM belge GROUP BY 1 ORDER BY 2 DESC").fetchall())
+    il_belge = db.execute("SELECT count(DISTINCT il) FROM belge WHERE il IS NOT NULL").fetchone()[0]
+    ru = resource.getrusage(resource.RUSAGE_SELF)
+    olcum = {
+        "İl müdürlüğü envanteri": len(il_env),
+        "TAGEM bağlı birimlerinin keşfi": "olculmedi" if not any(pro.get(k["id"]) for k in env if k["tur"] == "arastirma_portali")
+        else "birim listesi doğrulanmadı (yüzde hesaplanamaz)",
+        "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı":
+            round(100 * len(son_okuma_basarili) / len(izinli), 1) if izinli else "olculmedi",
+        "Bilimsel belge keşfi": belge_say,
+        "Benzersiz bilimsel belge işleme": "olculmedi",
+        "Teknik ve sayısal veri çıkarımı": "olculmedi",
+        "Kaynak bağlantısı bulunan kayıtlar": 100.0 if belge_say else "olculmedi",
+        "Mükerrer kayıt oranı": 0.0 if belge_say else "olculmedi",
+    }
+    hedefler = [{**h, "olculen": olcum.get(h["alan"], "olculmedi"), "durum": "geliştirme hedefi"} for h in c["hedefler_30_gun"]]
+    hatalar = Counter(pro[k["id"]][5] for k in denenen if pro[k["id"]][5])
+    return {
+        "calisma": calisma,
+        "kurum": {"envanter": len(env), "denenen": len(denenen), "en_az_bir_kez_okunan": len(okunabilir),
+                  "son_denemede_okunan": len(son_okuma_basarili), "robots_yasagi": hatalar.get("robots_yasagi", 0)},
+        "il_kapsami": {"envanter": len(il_env), "denenen": sum(1 for k in il_env if k["id"] in pro),
+                       "okunan": sum(1 for k in il_env if k in son_okuma_basarili), "belgesi_bulunan_il": il_belge},
+        "belge": {"kesfedilen_benzersiz": belge_say, "uzanti": uz, "indirilen": 0, "islenen": 0,
+                  "not": "Belge indirme ve Docling işleme app.pdf_tables hattına bırakılır; bu adım yalnız keşfeder."},
+        "hatalar": [{"neden": n, "kaynak": s,
+                     "ornekler": [{"id": k["id"], "ad": k["ad"], "ayrinti": pro[k["id"]][12]} for k in denenen if pro[k["id"]][5] == n][:5]}
+                    for n, s in hatalar.most_common()],
+        "hedefler_30_gun": hedefler,
+        "pilotlar": pilot_eslesme(db, c["pilotlar"]),
+        "kaynaklar": [{"id": r["id"], "ad": r["ad"], "il": r["il"], "basarili": r["basarili"], "neden": r["neden"],
+                       "ayrinti": r["ayrinti"], "sn": r["sn"], "belge": len(r["belgeler"]), "ilce": len(r["ilce"]),
+                       "alt_birimler": r["alt_birimler"][:30], "site_haritalari": r["site_haritalari"],
+                       "gruplar": r["gruplar"]} for r in kaynak_sonuclari],
+        "profil": [{"id": i, "tur": p[1], "il": p[2], "deneme": p[3], "basari": p[4],
+                    "basari_orani": round(p[4] / p[3], 2) if p[3] else None, "yontem": p[10], "son_basari": p[6],
+                    "son_hata": p[11], "hata_nedeni": p[5], "belge": p[7],
+                    "ort_sn": round(p[8] / p[3], 2) if p[3] else None, "sonraki_deneme": p[9]} for i, p in sorted(pro.items())],
+        "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
+                            "durum_dosyasi_kb": round(Path(durum_yolu).stat().st_size / 1024, 1) if Path(durum_yolu).exists() else 0},
+        "publish_enabled": False,
+    }
+
+
+def kuyruk_yaz(db, yol):
+    """Docling hattı için belge kuyruğu (yalnız PDF; ilk görülme sırasıyla, en çok KUYRUK_SINIRI)."""
+    rows = db.execute("SELECT url, kaynak_id, il, metin, ilk_gorulme FROM belge WHERE uzanti='pdf' ORDER BY ilk_gorulme, url LIMIT ?",
+                      (KUYRUK_SINIRI,)).fetchall()
+    Path(yol).write_text(json.dumps([{"url": u, "kaynak_id": k, "il": i, "metin": m, "ilk_gorulme": t} for u, k, i, m, t in rows],
+                                    ensure_ascii=False, indent=0))
+    return len(rows)
+
+
+def bellek_siniri(bayt=BELLEK_SINIRI):
+    try:
+        import resource
+        yumusak, sert = resource.getrlimit(resource.RLIMIT_AS)
+        if yumusak == resource.RLIM_INFINITY or yumusak > bayt:
+            resource.setrlimit(resource.RLIMIT_AS, (bayt, sert))
+    except (ImportError, ValueError, OSError):
+        pass
+
+
+def calistir(cikti, durum, parti=PARTI, butce_sn=BUTCE_SN, simdi=None, fetch=None, robots_for=None, c=None, iller=None):
+    from app import robots_gate
+    from app import source_intake as si
+    simdi = simdi or datetime.now(timezone.utc)
+    c = c or yapilandirma()
+    env = envanter(c, iller)
+    fetch = fetch or si.fetch
+    robots_for = robots_for or (lambda u: robots_gate.rules_for(u, si.fetch_robots))
+    db = baglan(durum)
+    secilen = sira(db, env, simdi, parti)
+    t0, sonuclar, yeni = time.monotonic(), [], 0
+    for k in secilen:  # sıralı: kamu sunucularına aynı anda tek istek
+        if time.monotonic() - t0 > butce_sn:
+            break
+        r = olc(k, fetch, robots_for, si.ACCEPT_HTML, si.AGENT, set(c["belge_uzantilari"]), simdi)
+        yeni += kaydet(db, k, r, simdi)
+        sonuclar.append(r)
+    calisma = {"ts": simdi.isoformat(timespec="seconds"), "secilen": len(secilen), "olculen": len(sonuclar),
+               "yarida_kalan": len(secilen) - len(sonuclar), "yeni_belge": yeni, "sure_sn": round(time.monotonic() - t0, 1)}
+    out = rapor(db, env, c, calisma, sonuclar, durum)
+    Path(cikti).mkdir(parents=True, exist_ok=True)
+    out["calisma"]["kuyruk"] = kuyruk_yaz(db, Path(cikti) / "tob-belge-kuyrugu.json")
+    (Path(cikti) / "tob-erisim.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    db.close()
+    print(json.dumps({"calisma": out["calisma"], "kurum": out["kurum"], "il": out["il_kapsami"]}, ensure_ascii=False))
+    return out
+
+
+def main(argv=None, simdi=None):
+    from app import kaynak_kesfi as kk
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("cikti", nargs="?")
+    ap.add_argument("--durum", help="erişim hafızası (sqlite)")
+    ap.add_argument("--parti", type=int, default=PARTI)
+    ap.add_argument("--butce-sn", type=int, default=BUTCE_SN)
+    ap.add_argument("--son", help="damga; verilirse en çok ARALIK_SAAT saatte bir çalışır")
+    ap.add_argument("--envanter", action="store_true", help="yalnız envanteri yaz (istek göndermez)")
+    x = ap.parse_args(argv)
+    if x.envanter:
+        e = envanter()
+        print(json.dumps({"kayit": len(e), "il_mudurlugu": sum(k["tur"] == "il_mudurlugu" for k in e), "envanter": e},
+                         ensure_ascii=False, indent=1))
+        return e
+    if not (x.cikti and x.durum):
+        ap.error("CIKTI ve --durum gerekli")
+    if x.son:
+        try:
+            son = datetime.fromisoformat(json.loads(Path(x.son).read_text())["ts"])
+            if (simdi or datetime.now(timezone.utc)) - son < timedelta(hours=ARALIK_SAAT):
+                print(json.dumps({"atlandi": f"son çalışma {ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
+                return None
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    bellek_siniri()
+    out = calistir(x.cikti, x.durum, x.parti, x.butce_sn, simdi)
+    if x.son:
+        kk.damgala(x.son, simdi)
+    return out
+
+
+if __name__ == "__main__":
+    main()

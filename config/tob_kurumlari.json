@@ -1,0 +1,435 @@
+{
+ "aciklama": "Tarım ve Orman Bakanlığı, TAGEM ve bağlı kuruluşların kurumsal kaynak ağı (AgroEngine V7 TOB/TAGEM derin erişim talimatı, 13 Aralık 2026). Adres yalnız resmî kurum alan adıdır; doğrulanmamış adres 'olculmedi' olarak durur ve sunucuda app.tob_envanter ile ölçülür (robots, durum kodu, belge bağlantıları, alt birimler). Robots yasağı, kimlik doğrulama, CAPTCHA ve erişim engeli aşılmaz; SSL doğrulaması kapatılmaz. İl müdürlükleri il_merkezleri.json'daki 81 ilden <il>.tarimorman.gov.tr kuralıyla üretilir; kural sunucu ölçümüyle 25 ilde doğrulandı (sunucu_olcumu_ok).",
+ "kurumlar": [
+  {
+   "id": "tob",
+   "ad": "Tarım ve Orman Bakanlığı (merkez)",
+   "tur": "bakanlik",
+   "ust": "",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'robots disallows homepage: robots.txt okundu'",
+   "not": "Ana alan adı robots.txt ile kapalı; genel müdürlüklerin tarimorman.gov.tr/<kod> sayfaları da bu kapsamda ölçülür. Alt alan adları (arastirma., istatistik., il.) kendi robots.txt'sine tabidir."
+  },
+  {
+   "id": "tob-istatistik",
+   "ad": "Bakanlık istatistik portalı",
+   "tur": "istatistik",
+   "ust": "tob",
+   "adresler": [
+    "https://istatistik.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Hazinede kullanılan adres: config/cause_sources.json (Sayfa/Detay/2197)",
+   "not": ""
+  },
+  {
+   "id": "tob-belge-cdn",
+   "ad": "Bakanlık belge dağıtım sunucusu",
+   "tur": "belge_sunucusu",
+   "ust": "tob",
+   "adresler": [],
+   "belge_kokleri": [
+    "https://cdniys.tarimorman.gov.tr/api/File/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Hazinede kullanılan belge: config/cause_sources.json (cdniys.tarimorman.gov.tr/api/File/...)",
+   "not": "Tarama kökü değildir; birim sayfalarındaki belge bağlantılarının hedefidir."
+  },
+  {
+   "id": "arastirma-portali",
+   "ad": "Tarımsal araştırma portalı",
+   "tur": "arastirma_portali",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "TEPGE ve TAGEM bu portalın alt yollarıdır; enstitüler portaldaki ilk yol bölümlerinden keşfedilir.",
+   "not": ""
+  },
+  {
+   "id": "tagem",
+   "ad": "TAGEM (Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü)",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tagem"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/tagem/Belgeler/"
+   ],
+   "bilinen_erisim": "http_404",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'HTTP Error 404: NOT FOUND' (kayıtlı ana sayfa)",
+   "not": "Adres değişmiş olabilir; portal kökünden yeniden keşfedilir (onarım adayı: config/kaynak_onarim_adaylari.json)."
+  },
+  {
+   "id": "tepge",
+   "ad": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tepge"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/"
+   ],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Sunucu keşfi 13 Ara 2026: /tepge/Haber/ grubu 5 tarihli örnek; hazinede /tepge/Belgeler/ PDF raporları (config/cost_open_sources.json)",
+   "not": ""
+  },
+  {
+   "id": "bugem",
+   "ad": "Bitkisel Üretim Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/BUGEM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "haygem",
+   "ad": "Hayvancılık Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/HAYGEM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "gkgm",
+   "ad": "Gıda ve Kontrol Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/GKGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "trgm",
+   "ad": "Tarım Reformu Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/TRGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "sygm",
+   "ad": "Su Yönetimi Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/SYGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "bsgm",
+   "ad": "Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/BSGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "eydb",
+   "ad": "Eğitim ve Yayın Dairesi Başkanlığı",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/EYDB"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "ogm",
+   "ad": "Orman Genel Müdürlüğü",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.ogm.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "dsi",
+   "ad": "DSİ (Devlet Su İşleri Genel Müdürlüğü)",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.dsi.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'robots disallows homepage: robots.txt okundu'",
+   "not": "Yasak aşılmaz; izin değişirse profil 30 günde bir yeniden değerlendirir."
+  },
+  {
+   "id": "tigem",
+   "ad": "TİGEM (Tarım İşletmeleri Genel Müdürlüğü)",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tigem.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "tmo",
+   "ad": "TMO (Toprak Mahsulleri Ofisi)",
+   "tur": "ilgili_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://tmo.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Sunucu keşfi 13 Ara 2026: /kurum-haber/ liste okuyucu 2 öğe; kayıtta liste okuyucusuyla açık",
+   "not": ""
+  },
+  {
+   "id": "esk",
+   "ad": "Et ve Süt Kurumu",
+   "tur": "ilgili_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.esk.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "ilce-mudurlukleri",
+   "ad": "İlçe Tarım ve Orman Müdürlükleri",
+   "tur": "ilce_mudurlugu",
+   "ust": "il",
+   "adresler": [],
+   "belge_kokleri": [],
+   "bilinen_erisim": "ayri_site_yok",
+   "kanit": "İlçe müdürlükleri il müdürlüğü sitelerinin alt sayfalarıdır; il sitelerindeki ilçe bağlantılarından keşfedilir.",
+   "not": ""
+  }
+ ],
+ "il_mudurlugu": {
+  "adres_kurali": "https://{slug}.tarimorman.gov.tr/",
+  "kesif_yollari": [
+   "Haber",
+   "Duyuru"
+  ],
+  "sunucu_olcumu_ok": [
+   "Adana",
+   "Aksaray",
+   "Amasya",
+   "Antalya",
+   "Aydın",
+   "Balıkesir",
+   "Bursa",
+   "Diyarbakır",
+   "Edirne",
+   "Erzurum",
+   "Gaziantep",
+   "Hatay",
+   "Kahramanmaraş",
+   "Kayseri",
+   "Konya",
+   "Manisa",
+   "Mardin",
+   "Mersin",
+   "Niğde",
+   "Osmaniye",
+   "Samsun",
+   "Tekirdağ",
+   "Tokat",
+   "İzmir",
+   "Şanlıurfa"
+  ],
+  "slug_istisnalari": {}
+ },
+ "belge_uzantilari": [
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "zip"
+ ],
+ "hedefler_30_gun": [
+  {
+   "alan": "İl müdürlüğü envanteri",
+   "hedef": 81,
+   "birim": "il"
+  },
+  {
+   "alan": "TAGEM bağlı birimlerinin keşfi",
+   "hedef": 100,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
+   "hedef": 95,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "Bilimsel belge keşfi",
+   "hedef": 5000,
+   "birim": "belge"
+  },
+  {
+   "alan": "Benzersiz bilimsel belge işleme",
+   "hedef": 2000,
+   "birim": "belge"
+  },
+  {
+   "alan": "Teknik ve sayısal veri çıkarımı",
+   "hedef": 50000,
+   "birim": "kayıt"
+  },
+  {
+   "alan": "Kaynak bağlantısı bulunan kayıtlar",
+   "hedef": 100,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "Mükerrer kayıt oranı",
+   "hedef": 1,
+   "birim": "yüzde (üst sınır)"
+  }
+ ],
+ "pilotlar": [
+  {
+   "id": "bugday-maliyet",
+   "ad": "TAGEM buğday maliyet azaltma araştırmaları",
+   "arastirma_sorusu": "v7-bugday-dunya-maliyet",
+   "anahtar_sozcukler": [
+    "buğday",
+    "bugday",
+    "hububat"
+   ]
+  },
+  {
+   "id": "cukurova-misir",
+   "ad": "Çukurova mısır sulama ve gübreleme",
+   "arastirma_sorusu": "prototip-a-cukurova-misir",
+   "anahtar_sozcukler": [
+    "mısır",
+    "misir"
+   ]
+  },
+  {
+   "id": "sut-yem-maliyeti",
+   "ad": "Süt sığırcılığında yem maliyeti",
+   "arastirma_sorusu": "prototip-b-sut-ekonomisi",
+   "anahtar_sozcukler": [
+    "süt sığır",
+    "sut sigir",
+    "rasyon",
+    "yem maliyet",
+    "süt maliyet"
+   ]
+  },
+  {
+   "id": "narenciye-hastalik",
+   "ad": "Narenciyede hastalık ve zararlı yönetimi",
+   "arastirma_sorusu": "prototip-c-cukurova-narenciye",
+   "anahtar_sozcukler": [
+    "narenciye",
+    "turunçgil",
+    "turuncgil",
+    "limon",
+    "portakal",
+    "mandalina"
+   ]
+  },
+  {
+   "id": "kuraklik-cesit",
+   "ad": "Kuraklığa dayanıklı yerli çeşitlerin ekonomik etkisi",
+   "arastirma_sorusu": null,
+   "anahtar_sozcukler": [
+    "kuraklı",
+    "kurakli",
+    "tescil",
+    "çeşit",
+    "cesit"
+   ]
+  },
+  {
+   "id": "su-tasarrufu",
+   "ad": "Su tasarrufu sağlayan uygulamalar",
+   "arastirma_sorusu": null,
+   "anahtar_sozcukler": [
+    "sulama",
+    "damla",
+    "su tasarruf",
+    "su kullanım"
+   ]
+  },
+  {
+   "id": "yerli-yabanci-teknoloji",
+   "ad": "Yerli ve yabancı tarım teknolojilerinin karşılaştırılması",
+   "arastirma_sorusu": "v7-turkiye-teknoloji",
+   "anahtar_sozcukler": [
+    "teknoloji",
+    "dijital",
+    "hassas tarım",
+    "makine"
+   ]
+  },
+  {
+   "id": "alternatif-yem",
+   "ad": "Alternatif yem kaynakları",
+   "arastirma_sorusu": "v7-yerli-yem",
+   "anahtar_sozcukler": [
+    "yem bitki",
+    "silaj",
+    "yonca",
+    "fiğ",
+    "küspe",
+    "kuspe",
+    "alternatif yem"
+   ]
+  }
+ ]
+}

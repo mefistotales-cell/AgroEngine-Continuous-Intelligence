@@ -1,0 +1,141 @@
+import json
+import urllib.error
+from datetime import datetime, timedelta, timezone
+
+from app import tob_envanter as te
+
+SIMDI = datetime(2026, 12, 13, 12, tzinfo=timezone.utc)
+
+
+class Kural:
+    def __init__(self, yasak=()):
+        self.yasak, self.reason = yasak, "robots.txt okundu"
+
+    def can_fetch(self, agent, url):
+        return not any(y in url for y in self.yasak)
+
+    def site_maps(self):
+        return ["https://adana.tarimorman.gov.tr/sitemap.xml"]
+
+
+SAYFA = """<html><body>
+<a href="/Haber/1/bugday-hasadi">Buğday hasadı</a>
+<a href="/Belgeler/rapor.pdf">2025 Buğday maliyet raporu</a>
+<a href="https://adana.tarimorman.gov.tr/Belgeler/rapor.pdf">2025 Buğday maliyet raporu</a>
+<a href="/Ilce/Ceyhan">Ceyhan İlçe Müdürlüğü</a>
+<a href="https://baska.example.org/x.pdf">dış belge</a>
+<a href="/Duyuru/2/narenciye">Narenciye zararlıları</a>
+<a href="/files/sulama.docx">Damla sulama el kitabı</a>
+</body></html>"""
+
+
+def kucuk_yapilandirma():
+    c = te.yapilandirma()
+    return c, [{"plaka": 1, "ad": "Adana"}, {"plaka": 33, "ad": "Mersin"}, {"plaka": 76, "ad": "Iğdır"}]
+
+
+def test_envanter_81_il_ve_kurumlar_adres_kurali():
+    e = te.envanter()
+    il = [k for k in e if k["tur"] == "il_mudurlugu"]
+    assert len(il) == 81 and len({k["il_plaka"] for k in il}) == 81
+    assert {k["id"] for k in e} >= {"tagem", "tepge", "tmo", "dsi", "tigem", "ogm", "esk", "bugem", "haygem"}
+    assert te.slug("İzmir") == "izmir" and te.slug("Iğdır") == "igdir" and te.slug("Kahramanmaraş") == "kahramanmaras"
+    assert te.slug("Şanlıurfa") == "sanliurfa" and te.slug("Çanakkale") == "canakkale"
+    # adres yalnız sunucuda ölçülen illerde doğrulanmış sayılır
+    dogru = {k["il"] for k in il if k["adres_dogrulandi"]}
+    assert len(dogru) == 25 and "Adana" in dogru
+    assert all(k["adresler"][0].endswith(".tarimorman.gov.tr/") for k in il)
+
+
+def test_olcum_belge_ilce_tekil_robots_yasagi_asilmaz(tmp_path):
+    c, iller = kucuk_yapilandirma()
+    istekler = []
+
+    def fetch(url, hosts, accept=None, truncate=False):
+        istekler.append(url)
+        if "mersin" in url:
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        if "igdir" in url:
+            raise ValueError("Redirect outside approved publisher: https://baska.gov.tr/")
+        if "tarimorman.gov.tr/" in url and "adana" not in url and "arastirma" not in url and "istatistik" not in url:
+            raise urllib.error.URLError("[Errno -2] Name or service not known")
+        return SAYFA.encode(), url
+
+    def robots_for(u):
+        if "www.tarimorman.gov.tr" in u or "dsi.gov.tr" in u:
+            return Kural(yasak=("/",))
+        if "tigem" in u:
+            k = Kural(yasak=("/",))
+            k.reason = "erişilemez (bağlantı yok: OSError)"
+            return k
+        return Kural()
+
+    durum = tmp_path / "d.sqlite3"
+    out = te.calistir(tmp_path / "o", durum, parti=200, simdi=SIMDI, fetch=fetch, robots_for=robots_for, c=c, iller=iller)
+    # robots yasaklı alan adına sayfa isteği gönderilmez
+    assert not any("www.tarimorman.gov.tr" in u or "dsi.gov.tr" in u for u in istekler)
+    kay = {r["id"]: r for r in out["kaynaklar"]}
+    assert kay["dsi"]["neden"] == "robots_yasagi" and not kay["dsi"]["basarili"]
+    assert kay["tigem"]["neden"] == "robots_erisilemez"  # okunamayan robots.txt gerçek yasak sayılmaz
+    assert kay["il-33"]["neden"] == "http_403" and kay["il-76"]["neden"] == "adres_degisti"
+    assert kay["il-01"]["basarili"] and kay["il-01"]["ilce"] == 1
+    # aynı belge iki bağlantıdan gelse de bir kez; dış alan adı belgesi de keşif listesinde (kaynağına bağlı)
+    assert out["belge"]["uzanti"]["pdf"] >= 1 and out["belge"]["indirilen"] == 0
+    rapor = json.loads((tmp_path / "o" / "tob-erisim.json").read_text())
+    assert rapor["publish_enabled"] is False
+    h = {x["alan"]: x for x in rapor["hedefler_30_gun"]}
+    assert h["Benzersiz bilimsel belge işleme"]["olculen"] == "olculmedi"
+    assert all(x["durum"] == "geliştirme hedefi" for x in rapor["hedefler_30_gun"])
+    # başarısız kaynak başarı sayılmaz: okuma başarısı yalnız son denemede okunanlardan
+    assert rapor["kurum"]["son_denemede_okunan"] < rapor["kurum"]["denenen"]
+    pil = {p["id"]: p for p in rapor["pilotlar"]}
+    assert pil["bugday-maliyet"]["aday_belge"] >= 1 and pil["bugday-maliyet"]["bulgu"] == "kanıt gerekli"
+    kuyruk = json.loads((tmp_path / "o" / "tob-belge-kuyrugu.json").read_text())
+    assert all(k["url"].endswith(".pdf") for k in kuyruk) and len({k["url"] for k in kuyruk}) == len(kuyruk)
+
+
+def test_hafiza_devam_eder_ve_yeniden_deneme_araligi(tmp_path):
+    c, iller = kucuk_yapilandirma()
+    sayac = []
+
+    def fetch(url, hosts, accept=None, truncate=False):
+        sayac.append(url)
+        return SAYFA.encode(), url
+
+    durum = tmp_path / "d.sqlite3"
+    te.calistir(tmp_path / "o", durum, parti=3, simdi=SIMDI, fetch=fetch, robots_for=lambda u: Kural(), c=c, iller=iller)
+    db = te.baglan(durum)
+    ilk = {r[0] for r in db.execute("SELECT id FROM profil")}
+    assert len(ilk) == 3
+    # yarıda kalan iş: ikinci parti önceki üçü atlar, kalanlardan sürer
+    te.calistir(tmp_path / "o", durum, parti=3, simdi=SIMDI, fetch=fetch, robots_for=lambda u: Kural(), c=c, iller=iller)
+    ikinci = {r[0] for r in db.execute("SELECT id FROM profil")}
+    assert len(ikinci) == 6 and ilk < ikinci
+    # aynı belge yeniden eklenmez
+    n = db.execute("SELECT count(*) FROM belge").fetchone()[0]
+    assert n == db.execute("SELECT count(DISTINCT url) FROM belge").fetchone()[0]
+    p = db.execute("SELECT basari, deneme, yontem, sonraki_deneme FROM profil WHERE id=?", (sorted(ilk)[0],)).fetchone()
+    assert p[:3] == (1, 1, "html_sayfa") and p[3] == (SIMDI + timedelta(days=7)).isoformat(timespec="seconds")
+    assert te.sonraki(SIMDI, False, "robots_yasagi", 1) == SIMDI + timedelta(days=30)
+    assert te.sonraki(SIMDI, False, "http_5xx", 3) == SIMDI + timedelta(days=4)
+    assert te.sonraki(SIMDI, False, "dns", 9) == SIMDI + timedelta(days=30)
+
+
+def test_neden_ve_icerik_sinifi():
+    assert te.neden(urllib.error.HTTPError("u", 429, "x", {}, None)) == "http_429"
+    assert te.neden(urllib.error.HTTPError("u", 503, "x", {}, None)) == "http_5xx"
+    assert te.neden(urllib.error.URLError("[SSL: CERTIFICATE_VERIFY_FAILED]")) == "ssl"
+    assert te.neden(TimeoutError("timed out")) == "zaman_asimi"
+    assert te.icerik_sinifi("<script></script>" * 3, 0) == "javascript_icerik"
+    assert te.icerik_sinifi("/_layouts/15/start.aspx", 50) == "sharepoint"
+    assert te.icerik_sinifi(SAYFA, 7) is None
+    assert te.belge_mi("https://x.gov.tr/a/b.PDF", {"pdf"}) == "pdf"
+    assert te.belge_mi("https://x.gov.tr/tepge/Belgeler/PDF%20Yay%C4%B1nlar/2024", {"pdf"}) == "belge"
+    assert te.belge_mi("https://x.gov.tr/Haber/1/a", {"pdf"}) is None
+
+
+def test_damga_varsa_aralik_dolmadan_istek_gondermez(tmp_path, monkeypatch):
+    son = tmp_path / "son.json"
+    son.write_text(json.dumps({"ts": SIMDI.isoformat()}))
+    monkeypatch.setattr(te, "calistir", lambda *a, **k: (_ for _ in ()).throw(AssertionError("istek")))
+    assert te.main([str(tmp_path / "o"), "--durum", str(tmp_path / "d"), "--son", str(son)], simdi=SIMDI + timedelta(hours=1)) is None

@@ -238,6 +238,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["derin_arastirma"] = son_kesif(state, beats, "derin-arastirma.json")
     bundle["v7_dogrulama"] = son_kesif(state, beats, "v7-dogrulama.json")
     bundle["patent_kanallari"] = son_kesif(state, beats, "patent-kanallari.json")
+    bundle["tob_erisim"] = son_kesif(state, beats, "tob-erisim.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -400,6 +401,7 @@ def ingest(bundle, archive, status_path=None):
     status["derin_arastirma"] = bundle.get("derin_arastirma") or (onceki_durum(status_path).get("derin_arastirma"))
     status["v7_dogrulama"] = bundle.get("v7_dogrulama") or (onceki_durum(status_path).get("v7_dogrulama"))
     status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
+    status["tob_erisim"] = bundle.get("tob_erisim") or (onceki_durum(status_path).get("tob_erisim"))
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")
