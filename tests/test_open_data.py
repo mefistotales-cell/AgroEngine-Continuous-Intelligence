@@ -335,3 +335,42 @@ def test_parse_mgm_zirai_bolge_sayisi_tutmazsa_bolge_degeri_yok():
     assert not [r for r in rows if r["measure"] == "aylık yağış" and r["region"] != "Türkiye"]   # yanlış bölgeye yazmaz
     assert len([r for r in rows if r["measure"] == "aylık ortalama sıcaklık"]) == 8        # sıcaklık bölümü etkilenmez
     assert od.parse_mgm_zirai("künyesiz metin", "2026-12-13") == []
+
+MTB_PARCA = """<input type="submit" onclick="Export('11-12-2026')" value="PDF" />
+<table><tr><th>Ürün Cinsi</th><th>En Az</th></tr>
+<tr><td colspan="4"><b>BAKLİYAT VE MAMULLERİ</b></td><td><b>4,33 TL</b></td><td><b>135,53 TL</b></td><td><b>30,15 TL</b></td>
+<td><b>11.985.567,00</b></td><td><b></b></td><td><b>361.339.041,43 TL</b></td><td><b></b></td><td><b>216</b></td></tr>
+<tr class=" "><td colspan="4"><b>&nbsp;&nbsp;BEZELYE KEPEĞİ </b></td><td><b>9,75 TL</b></td><td><b>11,6 TL</b></td>
+<td><b>10,35 TL</b></td><td><b>64.080,00</b></td><td><b>Kg</b></td><td><b>662.927,00 TL</b></td><td><b>TAC&#x130;R</b></td>
+<td><b>3</b></td></tr>
+<tr class=" text-success"><td colspan="4"><b>GENEL TOPLAM</b></td><td><b></b></td><td><b></b></td><td><b></b></td>
+<td><b>31.362.809,00 Toplam</b></td><td><b></b></td><td><b>756.852.673,87 TL</b></td><td><b></b></td><td><b></b></td></tr></table>"""
+
+
+def test_mersin_yalniz_yaprak_satir_ve_belge_tarihi():
+    from datetime import date
+    rows = od.parse_mtb(MTB_PARCA, date(2026, 12, 11), "u", "2026-12-13")
+    assert {r["series"].split("|")[0] for r in rows} == {"BEZELYE KEPEĞİ"}          # grup ve genel toplam atlanır
+    assert _deger(rows, "BEZELYE KEPEĞİ|TACİR|ortalama") == ("10.35", "TL/KG (satış tutarıyla doğrulandı)")
+    assert _deger(rows, "BEZELYE KEPEĞİ|TACİR|miktar") == ("64080.00", "KG")
+    assert {r["region"] for r in rows} == {"Mersin"} and {r["period"] for r in rows} == {"2026-12-11"}
+    assert od.parse_mtb(MTB_PARCA, date(2026, 12, 12), "u", "d") == []                # belge tarihi istenen gün değil
+
+
+def test_mersin_post_robots_ve_alan_denetimi():
+    robots_gate.clear()
+    istek = []
+
+    def opener(url, headers):
+        istek.append((url, headers.get("X-Yontem")))
+        return (404, {}, b"") if url.endswith("robots.txt") else (200, {}, MTB_PARCA.encode())
+    assert od._post("https://mersintb.org.tr/SecilenTarih/11-12-2026", od.HOSTS["mtb"], opener) == MTB_PARCA.encode()
+    assert ("https://mersintb.org.tr/SecilenTarih/11-12-2026", "POST") in istek
+    with pytest.raises(ValueError):
+        od._post("https://baska.example/SecilenTarih/11-12-2026", od.HOSTS["mtb"], opener)
+    robots_gate.clear()
+
+    def yasak(url, headers):
+        return (200, {}, b"User-agent: *\nDisallow: /") if url.endswith("robots.txt") else (200, {}, b"x")
+    with pytest.raises(PermissionError):
+        od._post("https://mersintb.org.tr/SecilenTarih/11-12-2026", od.HOSTS["mtb"], yasak)
