@@ -212,6 +212,9 @@ def read_once(source,day):
                 rp=robots_gate.rules_for(robots_url,fetch_robots)
                 if not rp.can_fetch(AGENT,home):raise ValueError("robots disallows homepage: "+rp.reason)
             except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
+            if source.get("liste_url"):
+                from app import liste_okuyucu
+                return liste_okuyucu.oku(source,day,rp,hosts,fetch,ACCEPT_HTML,AGENT,build_item)
             if source.get("sitemap_url"):
                 return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
             raw,final=fetch(home,hosts,accept=ACCEPT_HTML,truncate=True);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
@@ -223,7 +226,7 @@ def read_once(source,day):
             from app import robots_gate
             rp=robots_gate.rules_for(feed,fetch_robots)
             if not rp.can_fetch(AGENT,feed):raise ValueError("robots disallows guessed feed: "+rp.reason)
-        raw,_=fetch(feed,hosts);items=parse_feed(raw,source,day)
+        raw,_=fetch(feed,hosts,truncate=True);items=parse_feed(raw,source,day)  # kesik akış: truncated_feed son tam öğeye kadar kurtarır (Crossref blog >2 MB)
         return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
 YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"

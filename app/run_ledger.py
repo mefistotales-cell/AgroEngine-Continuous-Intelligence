@@ -36,7 +36,7 @@ KINDS = (
     ("zaman_asimi", re.compile(r"timed? ?out|TimeoutError", re.I)),
     ("baglanti", re.compile(r"Connection (refused|reset|aborted)|Remote end closed|RemoteDisconnected|unreachable", re.I)),
     ("yonlendirme", re.compile(r"redirect", re.I)),
-    ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items", re.I)),
+    ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items|liste_tarihli", re.I)),
     ("akis_html", re.compile(r"akış yerine HTML", re.I)),
     ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error|mismatched tag|invalid token|unclosed token"
                               r"|junk after|akış yerine JSON|boş gövde|tanınmayan gövde", re.I)),

@@ -103,7 +103,8 @@
         "enum": [
           "rss",
           "news_sitemap",
-          "api"
+          "api",
+          "liste"
         ]
       },
       "sitemap_url": {
@@ -135,6 +136,14 @@
           "openalex"
         ],
         "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
+      },
+      "liste_url": {
+        "type": "string",
+        "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+      },
+      "liste_deseni": {
+        "type": "string",
+        "minLength": 2
       }
     },
     "allOf": [
@@ -178,10 +187,21 @@
               "required": [
                 "api"
               ]
+            },
+            {
+              "required": [
+                "liste_url",
+                "liste_deseni"
+              ]
             }
           ]
         }
       }
-    ]
+    ],
+    "dependentRequired": {
+      "liste_url": [
+        "liste_deseni"
+      ]
+    }
   }
 }

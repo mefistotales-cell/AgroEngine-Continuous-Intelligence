@@ -337,16 +337,17 @@
     "region": "Güney Amerika",
     "language": "pt",
     "kind": "research",
-    "homepage": "https://cepea.esalq.usp.br/",
+    "homepage": "https://www.cepea.org.br/",
     "topics": [
       "market",
       "economics",
       "livestock"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: redirect outside publisher"
+    "status": "ok",
+    "feed_url": "https://www.cepea.org.br/rss.php",
+    "enabled": true,
+    "discovery_method": "rss",
+    "access_note": "Eski alan adı cepea.esalq.usp.br → www.cepea.org.br yönlendiriyor; resmî RSS (13 Ara 2026 doğrulandı)."
   },
   {
     "name": "IBGE",
@@ -713,16 +714,19 @@
     "region": "Avrupa",
     "language": "de",
     "kind": "industry",
-    "homepage": "https://dlg.org/",
+    "homepage": "https://www.dlg.org/",
     "topics": [
       "machinery",
       "technology",
       "crops"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news"
+    "enabled": true,
+    "liste_url": "https://www.dlg.org/presse/pressemeldungen-agrar",
+    "liste_deseni": "^/detail/[a-z0-9-]+$",
+    "discovery_method": "liste",
+    "access_note": "Akış ve haber site haritası yok; basın listesi + makale JSON-LD datePublished (13 Ara 2026)."
   },
   {
     "name": "INRAE",
@@ -796,17 +800,20 @@
     "region": "Avrupa",
     "language": "es",
     "kind": "media",
-    "homepage": "https://agrodigital.com/",
+    "homepage": "https://www.agrodigital.com/",
     "topics": [
       "crops",
       "livestock",
       "market",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered"
+    "enabled": true,
+    "liste_url": "https://www.agrodigital.com/",
+    "liste_deseni": "^/20\\d\\d/\\d\\d/\\d\\d/[a-z0-9-]+/$",
+    "discovery_method": "liste",
+    "access_note": "Akış yok; ana sayfa listesi, tarih adresteki /YYYY/MM/DD/ kalıbından. Sunucu ara ara 503 veriyor."
   },
   {
     "name": "Agronotizie",

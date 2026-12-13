@@ -45,7 +45,7 @@ def test_saved_feed_skips_discovery(monkeypatch):
     calls=[]
     url="https://example.org/feed"
     raw=b'<rss><channel><item><title>Farm</title><link>https://example.org/a</link><pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
-    def fetch(u,hosts):
+    def fetch(u,hosts,truncate=False):
         calls.append(u)
         return raw,u
     monkeypatch.setattr(s,"fetch",fetch)
