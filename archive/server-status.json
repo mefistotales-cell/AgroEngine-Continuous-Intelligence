@@ -1,23 +1,23 @@
 {
-  "exported_at": "20261213T201507Z",
-  "code_version": "7dbb695e8e8d361233d104b698857838d0f3e79e",
+  "exported_at": "20261213T215721Z",
+  "code_version": "6d6619df700dff0a23c2f77bce77d98ddccda0bf",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 2912,
-    "disk_free_gb": 64.2,
-    "load1": 0.29
+    "mem_available_mb": 2927,
+    "disk_free_gb": 64.1,
+    "load1": 0.16
   },
   "latest_run": {
-    "ts": "20261213T193626Z",
+    "ts": "20261213T211425Z",
     "status": "degraded",
     "failed": [
       "kuyruk_kesfi"
     ],
-    "news_items": 1506
+    "news_items": 1431
   },
   "recent_statuses": [
-    "ok",
-    "ok",
+    "degraded",
+    "degraded",
     "degraded"
   ],
   "github_schedule": {
@@ -28,30 +28,72 @@
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-13T17:13:51Z",
-        "age_h": 2.5,
+        "age_h": 4.5,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-13T19:34:35Z",
-        "age_h": 0.1,
+        "last": "2026-12-13T20:23:33Z",
+        "age_h": 1.3,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-13T17:15:07Z",
-        "age_h": 2.4,
+        "last": "2026-12-13T19:42:12Z",
+        "age_h": 2.0,
         "limit_h": 2
       }
     },
-    "checked_at": "20261213T194135Z",
+    "checked_at": "20261213T214252Z",
     "kicked": [
       "Health check"
     ]
   },
   "search_engines": null,
-  "synced_at": "20261213T202210Z",
-  "server_sources": null,
+  "synced_at": "20261213T222214Z",
+  "server_sources": {
+    "total": 906,
+    "ok": 869,
+    "failed": [
+      "AMIS",
+      "AgFunderNews",
+      "AgWeb",
+      "Agbiz South Africa",
+      "Agronews Castilla y León",
+      "Agronotizie",
+      "CIP",
+      "CSIRO",
+      "DSİ",
+      "Dairy Australia",
+      "DairyNZ",
+      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
+      "EU Agri-food Data",
+      "Embrapa",
+      "Farmers Weekly",
+      "Fruitnet",
+      "IBGE",
+      "ICRAF",
+      "IFPRI",
+      "INIA Uruguay",
+      "INRAE",
+      "IWMI",
+      "Meat & Livestock Australia",
+      "Morning Ag Clips",
+      "Notícias Agrícolas",
+      "OpenAlex",
+      "OpenAlex Türkiye tarım makaleleri",
+      "RealAgriculture",
+      "Successful Farming",
+      "TAGEM",
+      "Tarım ve Orman Bakanlığı",
+      "TÜİK",
+      "USDA FAS",
+      "Valencia Fruits",
+      "Western Producer",
+      "Çin Tarım Bakanlığı",
+      "Çin İstatistik Bürosu"
+    ]
+  },
   "kaynak_yonlendirme": {
-    "uretildi": "20261213T202210Z",
+    "uretildi": "20261213T222214Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -278,219 +320,6 @@
       "ECOWAS": "sunucu",
       "Commonwealth Secretariat": "sunucu",
       "USPTO": "sunucu",
-      "Farmdoc": "sunucu",
-      "Successful Farming": "sunucu",
-      "Agri-Pulse": "sunucu",
-      "Feedstuffs": "sunucu",
-      "Agriculture and Agri-Food Canada": "sunucu",
-      "RealAgriculture": "sunucu",
-      "CONAB": "sunucu",
-      "Eurostat": "sunucu",
-      "AHDB": "sunucu",
-      "Farmers Weekly": "sunucu",
-      "Réussir": "sunucu",
-      "Agronotizie": "sunucu",
-      "TÜSEDAD": "sunucu",
-      "TÜRİB": "sunucu",
-      "Çin İstatistik Bürosu": "sunucu",
-      "MAFF Japan": "sunucu",
-      "Dairy Australia": "sunucu",
-      "Farmonline": "sunucu",
-      "AMIS": "sunucu",
-      "IFA": "sunucu",
-      "AgriBusiness Global": "sunucu",
-      "Crossref": "sunucu",
-      "Tarımdan Haber": "sunucu",
-      "Gıda Tarım": "sunucu",
-      "IFPRI": "sunucu",
-      "CIP": "sunucu",
-      "Greenhouse Grower": "sunucu",
-      "HortiDaily": "sunucu",
-      "Hortgro": "sunucu",
-      "Dairy Herd": "sunucu",
-      "NOAA Climate": "sunucu",
-      "High Plains Journal": "sunucu",
-      "La France Agricole": "sunucu",
-      "DEFRA Farming Blog": "sunucu",
-      "Valencia Fruits": "sunucu",
-      "Terra e Vita": "sunucu",
-      "Vida Rural": "sunucu",
-      "Agrolink": "sunucu",
-      "Clarín Rural": "sunucu",
-      "Volcani Institute": "sunucu",
-      "Agroinvestor": "sunucu",
-      "Agro TV": "sunucu",
-      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
-      "Samsun Ticaret Borsası": "sunucu",
-      "Ondokuz Mayıs Üniversitesi": "sunucu",
-      "Karacadağ Kalkınma Ajansı": "sunucu",
-      "Çukurova Kalkınma Ajansı": "sunucu",
-      "Güney Ege Kalkınma Ajansı": "sunucu",
-      "Zafer Kalkınma Ajansı": "sunucu",
-      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
-      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
-      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
-      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
-      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
-      "Uludağ Arıcılık Dergisi": "sunucu",
-      "Ankara Üniversitesi": "sunucu",
-      "Akdeniz Üniversitesi": "sunucu",
-      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
-      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
-      "Uşak Üniversitesi": "sunucu",
-      "Giresun Üniversitesi": "sunucu",
-      "Türk Veteriner Hekimleri Birliği": "sunucu",
-      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
-      "IRRI": "sunucu",
-      "IITA": "sunucu",
-      "AfricaRice": "sunucu",
-      "University of California, Davis": "sunucu",
-      "South Dakota State University": "sunucu",
-      "Colorado State University": "sunucu",
-      "Pennsylvania State University": "sunucu",
-      "University of Arkansas": "sunucu",
-      "Mississippi State University": "sunucu",
-      "University of Helsinki": "sunucu",
-      "University of Reading": "sunucu",
-      "Harper Adams University": "sunucu",
-      "University of Bologna": "sunucu",
-      "University of Padua": "sunucu",
-      "Hungarian University of Agriculture and Life Sciences": "sunucu",
-      "ETH Zürich": "sunucu",
-      "Agroscope": "sunucu",
-      "Chinese Academy of Sciences": "sunucu",
-      "Nanjing Agricultural University": "sunucu",
-      "Zhejiang University": "sunucu",
-      "NARO": "sunucu",
-      "Kyoto University": "sunucu",
-      "Tamil Nadu Agricultural University": "sunucu",
-      "Kasetsart University": "sunucu",
-      "INIFAP": "sunucu",
-      "AGROSAVIA": "sunucu",
-      "European Journal of Agronomy": "sunucu",
-      "Agricultural and Forest Meteorology": "sunucu",
-      "Agricultural Water Management": "sunucu",
-      "Precision Agriculture": "sunucu",
-      "Frontiers in Plant Science": "sunucu",
-      "Plant Disease": "sunucu",
-      "Animal Feed Science and Technology": "sunucu",
-      "Livestock Science": "sunucu",
-      "Animal Nutrition": "sunucu",
-      "Food Policy": "sunucu",
-      "Food Security": "sunucu",
-      "Journal of Rural Studies": "sunucu",
-      "Journal of Cleaner Production": "sunucu",
-      "Food Tank": "sunucu",
-      "Milling and Grain": "sunucu",
-      "CATIE": "sunucu",
-      "IITA haberleri": "sunucu",
-      "National Farmers' Federation Australia": "sunucu",
-      "International Olive Council": "sunucu",
-      "EAAP": "sunucu",
-      "IGRAC": "sunucu",
-      "ICAR": "sunucu",
-      "FoodDrinkEurope": "sunucu",
-      "International Coffee Organization": "sunucu",
-      "IPIFF": "sunucu",
-      "CEMA": "sunucu",
-      "İTÜ ARI Teknokent": "sunucu",
-      "EPİAŞ": "sunucu",
-      "Resmî Gazete": "sunucu",
-      "LWT": "sunucu",
-      "Industrial Crops and Products": "sunucu",
-      "Insects": "sunucu",
-      "Smart Agricultural Technology": "sunucu",
-      "Journal of Agriculture and Food Research": "sunucu",
-      "Food Science & Nutrition": "sunucu",
-      "Forest Ecology and Management": "sunucu",
-      "Diversity": "sunucu",
-      "Journal of Fungi": "sunucu",
-      "Aquaculture International": "sunucu",
-      "Tropical Animal Health and Production": "sunucu",
-      "South African Journal of Botany": "sunucu",
-      "Pesticide Biochemistry and Physiology": "sunucu",
-      "EFSA Journal": "sunucu",
-      "Vegetos": "sunucu",
-      "International Journal of Food Microbiology": "sunucu",
-      "Journal of Experimental Botany": "sunucu",
-      "Journal of Stored Products Research": "sunucu",
-      "Theriogenology": "sunucu",
-      "Journal of Food Engineering": "sunucu",
-      "Plant Cell Reports": "sunucu",
-      "Fisheries Research": "sunucu",
-      "The Plant Cell": "sunucu",
-      "Current Research in Food Science": "sunucu",
-      "Journal of Integrative Plant Biology": "sunucu",
-      "Journal of Cereal Science": "sunucu",
-      "Food and Agriculture Organization of the United Nations": "sunucu",
-      "Centre National de la Recherche Scientifique": "sunucu",
-      "Agricultural University of Athens": "sunucu",
-      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
-      "Egypt Agricultural Research Center": "sunucu",
-      "Cairo University": "sunucu",
-      "National Research Centre": "sunucu",
-      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
-      "University of Carthage": "sunucu",
-      "Centre of Biotechnology of Sfax": "sunucu",
-      "University Ferhat Abbas of Setif": "sunucu",
-      "CRSTRA": "sunucu",
-      "International Center for Agricultural Research in the Dry Areas": "sunucu",
-      "Beirut Arab University": "sunucu",
-      "University of Nicosia": "sunucu",
-      "University of Split": "sunucu",
-      "Harvard University": "sunucu",
-      "North Carolina State University": "sunucu",
-      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
-      "National Agricultural Technology Institute": "sunucu",
-      "Universidad Nacional del Litoral": "sunucu",
-      "UNSW Sydney": "sunucu",
-      "University of Auckland": "sunucu",
-      "AgResearch": "sunucu",
-      "Plant & Food Research": "sunucu",
-      "Justus-Liebig-Universität Gießen": "sunucu",
-      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
-      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
-      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
-      "Indian Council of Agricultural Research": "sunucu",
-      "University of Chinese Academy of Sciences": "sunucu",
-      "Chulalongkorn University": "sunucu",
-      "Islamic Azad University": "sunucu",
-      "Tarbiat Modares University": "sunucu",
-      "Applied Science Private University": "sunucu",
-      "Government College University, Faisalabad": "sunucu",
-      "University of Liège": "sunucu",
-      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
-      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
-      "University of Debrecen": "sunucu",
-      "HUN-REN Centre for Agricultural Research": "sunucu",
-      "University of Veterinary Medicine": "sunucu",
-      "University of Oxford": "sunucu",
-      "University of Exeter": "sunucu",
-      "Aalborg University": "sunucu",
-      "Lund University": "sunucu",
-      "University of Gothenburg": "sunucu",
-      "Swedish Veterinary Agency": "sunucu",
-      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
-      "Moorepark Food Research Centre": "sunucu",
-      "University of Nigeria": "sunucu",
-      "Kyushu University": "sunucu",
-      "Civil Eats": "sunucu",
-      "Digital Earth Africa": "sunucu",
-      "ESDAC": "sunucu",
-      "Growing Produce": "sunucu",
-      "International Institute of Refrigeration": "sunucu",
-      "Research Square": "sunucu",
-      "SARE": "sunucu",
-      "Vegetable Growers News": "sunucu",
-      "NOAA Fisheries": "sunucu",
-      "UNCTAD": "sunucu",
-      "Green Climate Fund": "sunucu",
-      "Geospatial World": "sunucu",
-      "Commercial UAV News": "sunucu",
-      "Grain Farmers of Ontario": "sunucu",
-      "National Association of Wheat Growers": "sunucu",
-      "ASEAN": "sunucu",
-      "European Dairy Association": "sunucu",
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
       "Iowa State Extension": "sunucu",
@@ -734,6 +563,219 @@
       "EUMETSAT": "sunucu",
       "GAFSP": "sunucu",
       "National Farmers Union (ABD)": "sunucu",
+      "Farmdoc": "sunucu",
+      "Successful Farming": "sunucu",
+      "Agri-Pulse": "sunucu",
+      "Feedstuffs": "sunucu",
+      "Agriculture and Agri-Food Canada": "sunucu",
+      "RealAgriculture": "sunucu",
+      "CONAB": "sunucu",
+      "Eurostat": "sunucu",
+      "AHDB": "sunucu",
+      "Farmers Weekly": "sunucu",
+      "Réussir": "sunucu",
+      "Agronotizie": "sunucu",
+      "TÜSEDAD": "sunucu",
+      "TÜRİB": "sunucu",
+      "Çin İstatistik Bürosu": "sunucu",
+      "MAFF Japan": "sunucu",
+      "Dairy Australia": "sunucu",
+      "Farmonline": "sunucu",
+      "AMIS": "sunucu",
+      "IFA": "sunucu",
+      "AgriBusiness Global": "sunucu",
+      "Crossref": "sunucu",
+      "Tarımdan Haber": "sunucu",
+      "Gıda Tarım": "sunucu",
+      "IFPRI": "sunucu",
+      "CIP": "sunucu",
+      "Greenhouse Grower": "sunucu",
+      "HortiDaily": "sunucu",
+      "Hortgro": "sunucu",
+      "Dairy Herd": "sunucu",
+      "NOAA Climate": "sunucu",
+      "High Plains Journal": "sunucu",
+      "La France Agricole": "sunucu",
+      "DEFRA Farming Blog": "sunucu",
+      "Valencia Fruits": "sunucu",
+      "Terra e Vita": "sunucu",
+      "Vida Rural": "sunucu",
+      "Agrolink": "sunucu",
+      "Clarín Rural": "sunucu",
+      "Volcani Institute": "sunucu",
+      "Agroinvestor": "sunucu",
+      "Agro TV": "sunucu",
+      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
+      "Samsun Ticaret Borsası": "sunucu",
+      "Ondokuz Mayıs Üniversitesi": "sunucu",
+      "Karacadağ Kalkınma Ajansı": "sunucu",
+      "Çukurova Kalkınma Ajansı": "sunucu",
+      "Güney Ege Kalkınma Ajansı": "sunucu",
+      "Zafer Kalkınma Ajansı": "sunucu",
+      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
+      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
+      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
+      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
+      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
+      "Uludağ Arıcılık Dergisi": "sunucu",
+      "Ankara Üniversitesi": "sunucu",
+      "Akdeniz Üniversitesi": "sunucu",
+      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
+      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
+      "Uşak Üniversitesi": "sunucu",
+      "Giresun Üniversitesi": "sunucu",
+      "Türk Veteriner Hekimleri Birliği": "sunucu",
+      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
+      "IRRI": "sunucu",
+      "IITA": "sunucu",
+      "AfricaRice": "sunucu",
+      "University of California, Davis": "sunucu",
+      "South Dakota State University": "sunucu",
+      "Colorado State University": "sunucu",
+      "Pennsylvania State University": "sunucu",
+      "University of Arkansas": "sunucu",
+      "Mississippi State University": "sunucu",
+      "University of Helsinki": "sunucu",
+      "University of Reading": "sunucu",
+      "Harper Adams University": "sunucu",
+      "University of Bologna": "sunucu",
+      "University of Padua": "sunucu",
+      "Hungarian University of Agriculture and Life Sciences": "sunucu",
+      "ETH Zürich": "sunucu",
+      "Agroscope": "sunucu",
+      "Chinese Academy of Sciences": "sunucu",
+      "Nanjing Agricultural University": "sunucu",
+      "Zhejiang University": "sunucu",
+      "NARO": "sunucu",
+      "Kyoto University": "sunucu",
+      "Tamil Nadu Agricultural University": "sunucu",
+      "Kasetsart University": "sunucu",
+      "INIFAP": "sunucu",
+      "AGROSAVIA": "sunucu",
+      "European Journal of Agronomy": "sunucu",
+      "Agricultural and Forest Meteorology": "sunucu",
+      "Agricultural Water Management": "sunucu",
+      "Precision Agriculture": "sunucu",
+      "Frontiers in Plant Science": "sunucu",
+      "Plant Disease": "sunucu",
+      "Animal Feed Science and Technology": "sunucu",
+      "Livestock Science": "sunucu",
+      "Animal Nutrition": "sunucu",
+      "Food Policy": "sunucu",
+      "Food Security": "sunucu",
+      "Journal of Rural Studies": "sunucu",
+      "Journal of Cleaner Production": "sunucu",
+      "Food Tank": "sunucu",
+      "Milling and Grain": "sunucu",
+      "CATIE": "sunucu",
+      "IITA haberleri": "sunucu",
+      "National Farmers' Federation Australia": "sunucu",
+      "International Olive Council": "sunucu",
+      "EAAP": "sunucu",
+      "IGRAC": "sunucu",
+      "ICAR": "sunucu",
+      "FoodDrinkEurope": "sunucu",
+      "International Coffee Organization": "sunucu",
+      "IPIFF": "sunucu",
+      "CEMA": "sunucu",
+      "İTÜ ARI Teknokent": "sunucu",
+      "EPİAŞ": "sunucu",
+      "Resmî Gazete": "sunucu",
+      "LWT": "sunucu",
+      "Industrial Crops and Products": "sunucu",
+      "Insects": "sunucu",
+      "Smart Agricultural Technology": "sunucu",
+      "Journal of Agriculture and Food Research": "sunucu",
+      "Food Science & Nutrition": "sunucu",
+      "Forest Ecology and Management": "sunucu",
+      "Diversity": "sunucu",
+      "Journal of Fungi": "sunucu",
+      "Aquaculture International": "sunucu",
+      "Tropical Animal Health and Production": "sunucu",
+      "South African Journal of Botany": "sunucu",
+      "Pesticide Biochemistry and Physiology": "sunucu",
+      "EFSA Journal": "sunucu",
+      "Vegetos": "sunucu",
+      "International Journal of Food Microbiology": "sunucu",
+      "Journal of Experimental Botany": "sunucu",
+      "Journal of Stored Products Research": "sunucu",
+      "Theriogenology": "sunucu",
+      "Journal of Food Engineering": "sunucu",
+      "Plant Cell Reports": "sunucu",
+      "Fisheries Research": "sunucu",
+      "The Plant Cell": "sunucu",
+      "Current Research in Food Science": "sunucu",
+      "Journal of Integrative Plant Biology": "sunucu",
+      "Journal of Cereal Science": "sunucu",
+      "Food and Agriculture Organization of the United Nations": "sunucu",
+      "Centre National de la Recherche Scientifique": "sunucu",
+      "Agricultural University of Athens": "sunucu",
+      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
+      "Egypt Agricultural Research Center": "sunucu",
+      "Cairo University": "sunucu",
+      "National Research Centre": "sunucu",
+      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
+      "University of Carthage": "sunucu",
+      "Centre of Biotechnology of Sfax": "sunucu",
+      "University Ferhat Abbas of Setif": "sunucu",
+      "CRSTRA": "sunucu",
+      "International Center for Agricultural Research in the Dry Areas": "sunucu",
+      "Beirut Arab University": "sunucu",
+      "University of Nicosia": "sunucu",
+      "University of Split": "sunucu",
+      "Harvard University": "sunucu",
+      "North Carolina State University": "sunucu",
+      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
+      "National Agricultural Technology Institute": "sunucu",
+      "Universidad Nacional del Litoral": "sunucu",
+      "UNSW Sydney": "sunucu",
+      "University of Auckland": "sunucu",
+      "AgResearch": "sunucu",
+      "Plant & Food Research": "sunucu",
+      "Justus-Liebig-Universität Gießen": "sunucu",
+      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
+      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
+      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
+      "Indian Council of Agricultural Research": "sunucu",
+      "University of Chinese Academy of Sciences": "sunucu",
+      "Chulalongkorn University": "sunucu",
+      "Islamic Azad University": "sunucu",
+      "Tarbiat Modares University": "sunucu",
+      "Applied Science Private University": "sunucu",
+      "Government College University, Faisalabad": "sunucu",
+      "University of Liège": "sunucu",
+      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
+      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
+      "University of Debrecen": "sunucu",
+      "HUN-REN Centre for Agricultural Research": "sunucu",
+      "University of Veterinary Medicine": "sunucu",
+      "University of Oxford": "sunucu",
+      "University of Exeter": "sunucu",
+      "Aalborg University": "sunucu",
+      "Lund University": "sunucu",
+      "University of Gothenburg": "sunucu",
+      "Swedish Veterinary Agency": "sunucu",
+      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
+      "Moorepark Food Research Centre": "sunucu",
+      "University of Nigeria": "sunucu",
+      "Kyushu University": "sunucu",
+      "Civil Eats": "sunucu",
+      "Digital Earth Africa": "sunucu",
+      "ESDAC": "sunucu",
+      "Growing Produce": "sunucu",
+      "International Institute of Refrigeration": "sunucu",
+      "Research Square": "sunucu",
+      "SARE": "sunucu",
+      "Vegetable Growers News": "sunucu",
+      "NOAA Fisheries": "sunucu",
+      "UNCTAD": "sunucu",
+      "Green Climate Fund": "sunucu",
+      "Geospatial World": "sunucu",
+      "Commercial UAV News": "sunucu",
+      "Grain Farmers of Ontario": "sunucu",
+      "National Association of Wheat Growers": "sunucu",
+      "ASEAN": "sunucu",
+      "European Dairy Association": "sunucu",
       "USDA NASS": "sunucu",
       "AgWeb": "sunucu",
       "The Packer": "sunucu",
@@ -964,7 +1006,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261213T202210Z",
+    "uretildi": "20261213T222214Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-updates-directive-concerning-fgis-fda-memorandum-understanding",
@@ -1812,6 +1854,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
+        "publisher": "Farm Progress",
+        "title": "Peace on Earth, one bag of Kansas wheat at a time",
+        "published": "2026-12-11",
+        "region": "ABD",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "wheat"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.farmprogress.com/farm-life/don-t-let-winter-struggles-cloud-your-end-goal",
         "publisher": "Farm Progress",
         "title": "Don’t let winter struggles cloud your end goal",
@@ -1833,9 +1896,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
+        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
         "publisher": "Farm Progress",
-        "title": "Peace on Earth, one bag of Kansas wheat at a time",
+        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1845,7 +1908,7 @@
         "publishable": false,
         "date_confidence": "yüksek",
         "topic_reason": [
-          "wheat"
+          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -1875,9 +1938,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
+        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
         "publisher": "Farm Progress",
-        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
+        "title": "Check out new software built for ranchers, by ranchers",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1909,27 +1972,6 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "price"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
-        "publisher": "Farm Progress",
-        "title": "Check out new software built for ranchers, by ranchers",
-        "published": "2026-12-11",
-        "region": "ABD",
-        "topic": "crops",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -10092,10 +10134,10 @@
         "discovery_method": "liste"
       },
       {
-        "url": "https://www.agrodigital.com/2026/12/11/protesta-agraria-bruselas-aplazada-enero/",
+        "url": "https://www.agrodigital.com/2026/11/24/programas-electorales-campo/",
         "publisher": "Agrodigital",
-        "title": "La negociación del presupuesto europeo se aplaza por la situación política española y deja en suspenso la protesta agraria",
-        "published": "2026-12-11",
+        "title": "Lo que cada partido propone para agricultores y ganaderos si gana el 29N",
+        "published": "2026-11-24",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -10162,28 +10204,6 @@
         "publisher": "Agrodigital",
         "title": "Jóvenes agricultores en Aragón, cuatro historias detrás de 3.783 incorporaciones",
         "published": "2026-12-09",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true,
-        "discovery_method": "liste"
-      },
-      {
-        "url": "https://www.agrodigital.com/2026/12/03/ayudas-regadios-aragon/",
-        "publisher": "Agrodigital",
-        "title": "Aragón impulsa 29 proyectos de regadío con 22,2 M€",
-        "published": "2026-12-03",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -15193,6 +15213,28 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.agribusinessglobal.com/markets/europe/agribusiness-global-report-is-eu-agriculture-falling-behind-bayers-frank-terhorst-on-regulation-innovation-and-more/",
+        "publisher": "AgriBusiness Global",
+        "title": "AgriBusiness Global Report: Is EU Agriculture Falling Behind? Bayer’s Frank Terhorst on Regulation, Innovation, and More",
+        "published": "2026-12-11",
+        "region": "Dünya",
+        "topic": "policy",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "regulation",
+          "policy"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.agribusinessglobal.com/markets/americas/u-s-ag-retailers-signal-where-the-crop-input-distribution-market-is-headed-in-2027/",
         "publisher": "AgriBusiness Global",
         "title": "U.S. Ag Retailers Signal Where the Crop Input Distribution Market Is Headed in 2027",
@@ -15374,657 +15416,6 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "market"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.agribusinessglobal.com/markets/asia/doing-business-in-2026-tips-to-expand-in-asias-agriculture-and-crop-protection-markets/",
-        "publisher": "AgriBusiness Global",
-        "title": "Doing Business in 2026: Tips to Expand in Asia’s Agriculture and Crop Protection Markets",
-        "published": "2026-12-07",
-        "region": "Dünya",
-        "topic": "market",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "market"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.63822/jejakdigital.v3i1.5861",
-        "publisher": "OpenAlex",
-        "title": "Penanaman Pohon dan Edukasi Lingkungan sebagai Strategi Pelestarian Daerah Aliran Sungai dan Ruang Terbuka Hijau: Studi Literatur",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.63822/jejakdigital.v3i1.6035",
-        "publisher": "OpenAlex",
-        "title": "Artikel Review: Dampak Invasi Ikan Sapu-Sapu (Pterygoplichthys spp.) Terhadap Struktur Komunitas Ikan Lokal di Perairan Tawar",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.48175/ijarsct-38584",
-        "publisher": "OpenAlex",
-        "title": "Investigation of Antifungal Potential of Limonia acidissima L. Stem Extracts",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138335",
-        "publisher": "OpenAlex",
-        "title": "Development and Acceptability of Wafer-Based Ice Cream Cone Formulated with Coconut Pulp Residue and Wheat Flour: Techno-Guide",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "crops",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "wheat"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138763",
-        "publisher": "OpenAlex",
-        "title": "ORGANOMINERAL ÖĞITLAR IŞLAB ÇIQARIŞ UÇUN MAHALLIY XOMAŞYONING KIMYOVIY TAVSIFI",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.1016/j.aqrep.2026.103983",
-        "publisher": "OpenAlex",
-        "title": "Double-level bottom design improves molting performance, production, and financial feasibility in individual-apartment culture of mud crab (Scylla serrata)",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "production",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "production"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138493",
-        "publisher": "OpenAlex",
-        "title": "SAFI: A proposed conceptual framework for integrating farm–energy systems and agricultural value chains. Framework architecture, proposed indicators and a testing protocol",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138668",
-        "publisher": "OpenAlex",
-        "title": "СОЛЕВОЙ ФАКТОР В ПИЩЕВОЙ БЕЗОПАСНОСТИ С/Х РАСТЕНИЙ КАРАКАЛПАКСТАНА",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138888",
-        "publisher": "OpenAlex",
-        "title": "Study 10 (Zonal Dimorphism): Ecomorphological Analysis of the Stone Marten (Martes foina) in Turkey, Syria, and San Marino (n = 10)",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "study"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.1016/j.aqrep.2026.103988",
-        "publisher": "OpenAlex",
-        "title": "A participatory approach to identify operational welfare indicators and risk factors for welfare in farmed rainbow trout (Oncorhynchus mykiss)",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138750",
-        "publisher": "OpenAlex",
-        "title": "CISTANCHE SALSA ЎСИМЛИГИ ТАРКИБИДАН АЖРАТИБ ОЛИНГАН ПОЛИСАХАРИДЛАРНИНГ ЧИҚИМИ ВА МОНОСАХАРИД ТАРКИБИНИ ТАҲЛИЛ ҚИЛИШ",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138727",
-        "publisher": "OpenAlex",
-        "title": "OROL DEÑIZI ARTEMIA SIFATSIZ SISTALARINI QAYTA IŞLAŞ ASOSIDA SUYUQ ORGANO-MINERAL BIOŎĞIT OLIŞ ISTIQBOLLARI",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.63822/7mqnxf29",
-        "publisher": "OpenAlex",
-        "title": "Pengaruh Sektor Pertanian, Industri Pengolahan dan Perdagangan Terhadap Produk Domestik Regional Bruto Kota Blitar Tahun 2020-2024",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138245",
-        "publisher": "OpenAlex",
-        "title": "ВОССТАНОВЛЕНИЕ ПОЙМЕННЫХ ЛЕСОВ - НЕОБХОДИМОЕ УСЛОВИЕ УСТОЙЧИВОСТИ ЭКОЛОГИЧЕСКИХ СИСТЕМ В ЦЕНТРАЛЬНОЙ АЗИИ",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.34044/tferj.2026.10.2.6875",
-        "publisher": "OpenAlex",
-        "title": "ลักษณะโครงสร้างสังคมพืช และการกักเก็บคาร์บอนของป่าชายหาด บริเวณมหาวิทยาลัยแม่โจ้-ชุมพร จังหวัดชุมพร",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.13140/rg.2.2.29426.54725",
-        "publisher": "OpenAlex",
-        "title": "Control de la fritura y calidad fisicoquímica de la garnacha istmeña",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138650",
-        "publisher": "OpenAlex",
-        "title": "JANUBIY OROLBOʻYI HUDUDI SUGʻORILADIGAN TUPROQLARINING HOZIRGI HOLATINI EKOLOGIK BAHOLASHDA ZAMONAVIY YONDASHUVLAR",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138479",
-        "publisher": "OpenAlex",
-        "title": "GLAUKONITTIŃ ARAL BOYÍ TOPÍRAQLARÍNDAǴÍ QURAMÍ HÁM ONÍŃ AGROXIMIYALÍQ ÁHMIYETI",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.1016/j.foreco.2026.124462",
-        "publisher": "OpenAlex",
-        "title": "Individualized space-use strategies and selection of deciduous forest by lactating western barbastelles Barbastella barbastellus: Implications for forest management",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138589",
-        "publisher": "OpenAlex",
-        "title": "IQLIM ÖZGARIŞI KELTIRIB ÇIQARAYOTGAN EKOLOGIK MUAMMOLAR VA ULARNI BARTARAF ETIŞ ÇORALARI",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138447",
-        "publisher": "OpenAlex",
-        "title": "БИОЛОГИЧЕСКОЕ ЗЕМЛЕДЕЛИЕ КАК ФАКТОР ПОВЫШЕНИЯ КАЧЕСТВА ЗАСОЛЕННЫХ ОРОШАЕМЫХ ЗЕМЕЛЬ КАРАКАЛПАКСТАНА",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138429",
-        "publisher": "OpenAlex",
-        "title": "OROLBÖYI SUĞORILADIGAN TUPROQLARINING ŞÖRLANIŞ XUSUSIYATLARI VA MELIORATIV HOLATINI BAXOLAŞ",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.63498/gloaffs6",
-        "publisher": "OpenAlex",
-        "title": "Intergenerational socio-economic mobility, livelihood transformation, and forest stewardship among community-based forest management beneficiaries: A 28-year longitudinal study of the Sicopong Sub-Watershed, Philippines (1998–2026)",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "study"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.29312/remexca.v17i8.4215",
-        "publisher": "OpenAlex",
-        "title": "Fenoles, flavonoides y β-caroteno en frutos de okra bajo producción orgánica y convencional en invernadero",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138402",
-        "publisher": "OpenAlex",
-        "title": "ИССЛЕДОВАНИЕ ЗООПЛАНКТОНА РЫБОВОДНЫХ ПРУДОВ КАРАКАЛПАКСТАНА",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25135102",
-        "publisher": "OpenAlex",
-        "title": "O'ZBEKISTON SHAROITIDA YETISHTIRILGAN ANOR (PUNICA GRANATUM L.) VA LIMON (CITRUS LIMON) QOBIG'IDAGI FENOL BIRIKMALAR VA FLAVONOIDLAR MIQDORINI ANIQLASH HAMDA ANTIRADIKAL XOSSALARINI O'RGANISH",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138235",
-        "publisher": "OpenAlex",
-        "title": "ГЕОЛОГИЧЕСКОЕ ВИДЕНИЕ ЗАСОЛЕНИЯ ПОЧВО-ГРУНТОВ ЮЖНОГО ПРИАРАЬЯ",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138394",
-        "publisher": "OpenAlex",
-        "title": "interdisziplinäre Forschungskonzept zu Körperhaarstrukturen, Zahlenverhältnissen und ökologischen Funktionen am Beispiel von Bienen, Eichhörnchen und vergleichenden Tiergruppen.",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138243",
-        "publisher": "OpenAlex",
-        "title": "Product Development and Acceptability of Pork Empanada with Varying Levels of Green Cabbage (Brassica oleracea) Flour: Basis for a Techno-Guide",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138332",
-        "publisher": "OpenAlex",
-        "title": "SUN'IY SUV HAVZALARIDA NYMPHAEACEAE OYLASIGA MANSUV YUKSAK SUV O'SIMLIKLARINI INTRODUKSIYA QILISH VA YETISHTIRISH ISTIQBOLLARI",
-        "published": "2026-12-13",
-        "region": "Dünya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -24246,6 +23637,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.agropopular.com/agua-gonzalez-13122026/",
+        "publisher": "Agropopular",
+        "title": "Mariano González, sobre la planificación hidrológica del Gobierno en funciones: “Nos parece no solo desleal, sino inaceptable”",
+        "published": "2026-12-13",
+        "region": "Avrupa",
+        "topic": "trade",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.agropopular.com/emision-agropopular-12122026/",
         "publisher": "Agropopular",
         "title": "Emisión de AGROPOPULAR del 12 de diciembre de 2026",
@@ -24330,48 +23742,6 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.agropopular.com/normas-concurso-12122026/",
-        "publisher": "Agropopular",
-        "title": "Participa en el concurso de AGROPOPULAR, estas son las normas",
-        "published": "2026-12-12",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.agropopular.com/emision-agropopular-11122026/",
-        "publisher": "Agropopular",
-        "title": "La nueva planificación de las cuencas hidrográficas y el aplazamientode la Cumbre Europea guiarán la próxima emisión de AGROPOPULAR",
-        "published": "2026-12-11",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
         "url": "https://www.agropopular.com/navidad-nutricionista-11122026/",
         "publisher": "Agropopular",
         "title": "Los alimentos clave para cuidar tu salud digestiva antes de Navidad",
@@ -24385,27 +23755,6 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "import"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.agropopular.com/sabado-tiempo-111226/",
-        "publisher": "Agropopular",
-        "title": "El sábado seguirá el tiempo anticiclónico",
-        "published": "2026-12-11",
-        "region": "Avrupa",
-        "topic": "crops",
-        "language": "es",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -24637,6 +23986,48 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agropopular.com/reserva-hidrica/",
+        "publisher": "Agropopular",
+        "title": "La reserva hídrica española sigue bajando y se sitúa al 57,1% de su capacidad",
+        "published": "2026-12-09",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agropopular.com/aceite-cesarlumbreras-91226/",
+        "publisher": "Agropopular",
+        "title": "César Lumbreras: El aceite, en situación crítica",
+        "published": "2026-12-09",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "precio"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -30904,865 +30295,6 @@
         "discovery_method": "liste"
       },
       {
-        "url": "https://doi.org/10.29228/turkbitigdergisi.96504",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Cultural Memory and Ecological Knowledge in the Local Products of Karaburun",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1813359",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Solvent-Dependent Phenolic Profiling and Biological Activities of Astragalus ponticus [Pall.] Leaf Extracts: A Comparative Study on Antioxidant Capacity and Antiproliferative Potential",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "study"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.32571/ijct.1965864",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Evaluation of Powder Waste from an Electric Arc Furnace as a Potential Source of Iron for Plant Growth",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1186/s12870-026-10574-x",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Effects of nanocalcium and biogas digestate-derived liquid fermented fertilizer on growth, yield, essential oil composition, photosynthetic pigments and protein content of greenhouse-grown basil",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "inputs",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "fertilizer"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1973693",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Lampyridae (Coleoptera: Elateroidea) of Türkiye",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1850252",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Bozdağlar Silsilesi Karayosunu Florası (İzmir – Manisa)",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1912930",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Evaluation of Grain Yield and Some Quality Traits of Advanced Barley Lines Under Rainfed Conditions in Kahramanmaraş",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "production",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "yield"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1955481",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Intensity of Avoidance of Four Coleopteran Stored-Product Pests from Beauveria bassiana-Treated Grains",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1884190",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Sequence and Analysis of p89, A Novel Native Plasmid From Lactobacillus delbrueckii subsp. bulgaricus",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.52973/rcfcv-e3711022",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Seasonal variation and environmental transfer of trace elements and heavy metals in a grazing sheep ecosystem",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1857336",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Physicochemical Properties and Floristic Associations of Highland Honeys in the Eastern Black Sea Ecosystem: The case study of Çahçor-Eğnaçor Plateau in Rize Doğu Karadeniz",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "study"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1869426",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Investigation of the Antineoplastic Effects of Maturaz K-Derived Peptides from Scolymus hispanicus on Cancer Cell Proliferation",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1080/01431161.2026.2778801",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Substitute or complement? Benchmarking AlphaEarth embeddings against engineered features for soil organic carbon prediction and vegetation greenness-anomaly classification in Germany under spatial cross-validation",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1958603",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "The Rugilus Leach, 1819 Fauna of Türkiye: Taxonomy, Distribution, and New Records (Coleoptera: Staphylinidae: Paederinae)",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1761610",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Investigation of In Vitro Micropropagation Performance of Promising Almond Genotypes Obtained Through Selection Breeding Under Iron Stress Conditions",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1942752",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Effects of Seeds Obtained from Tomato Genotypes Harvested at Different Fruit Maturity Stages on Germination Performance and Seedling Growth",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "production",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "harvest"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1038/s41598-026-84216-5",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Risk assessment of foodborne illness on cargo vessels using fuzzy bayesian networks",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1892102",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Comparative Floral and Pistil Morphology of Some Centaurea (Asteraceae) Taxa from the Eastern Black Sea Region",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1810222",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Anadolu Adaçayı (Salvia fruticosa Mill.)’nda Azotlu Gübrenin ve Hasat Zamanlarının Verim ve Kalite Özelliklerine Etkisi",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "production",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "verim",
-          "hasat"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1867923",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Tarimda İnsansiz Hava Araci Seçimi ve Yaygilanlaştirilmasi İçin Stratejilerin Belirlenmesi",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1697755",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "The Effect of Glyphosate on Substrate-Induced Respiration and Soil Respiration in Alkaline Soil",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1016/j.radphyschem.2026.114706",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Comparative characterization of silicone rubber for medical device applications: Effects of gamma and e-beam irradiation",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.12976/jib/2026.91.2.2",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Diagnostic morphology and field evidence of Anoplophora chinensis (Forster, 1771) in hazelnut orchards of Türkiye",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.52973/rcfcv-e3711055",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Relationship between somatic cell count and ultrasonographic mean gray value of mammary gland parenchyma and cistern in ewes",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1007/s44279-026-00839-2",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Combined effects of salinity stress and tomato brown rugose fruit virus infection on tomato plant growth and viral accumulation",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.3389/fnut.2026.1964129",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "The effect of marination with cold-pressed oils and vinegar on the quality characteristics of buffalo meat",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.54975/isubuzfd.2009098",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Effects of Black Rice Flour Substitution on Gluten-Free Cake Quality and Functional Properties",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.3390/life16122123",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Water-Column Trophic Contrasts Between Matched Aquaculture and Reference Locations in the Southern Black Sea",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.1094/pdis-10-26-1946-fe",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "The genus Phytopythium: Updated taxonomy, multilocus phylogeny, and ecology",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.3989/gya.0982261.2494",
-        "publisher": "OpenAlex Türkiye tarım makaleleri",
-        "title": "Effects of liquid and solid nitrogen application on seed yield, oil content, and fatty acid composition of safflower",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "production",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "yield"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25115778",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "MATBAH-I ŞERİF AND GASTRONOMIC ORDER, REVERENCE FOR BOUNTY AND FOOD WASTE PREVENTION IN THE MEVLEVI KITCHEN",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25138194",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "NAMANGAN ŞAHRI URBANOFLORASINING HUDUDLAR BÖYIÇA ÖSIMLIKLAR BIO-XILMAXILLIGINING ÖZGARIŞI",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25113147",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Gıda Zincirindeki Sermaye Birikiminin Finansmanı",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "finance",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "finansman"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.18016/ksutarimdoga.vi.1933583",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Exogenous Dietary miRNAs in Livestock and Poultry Nutrition: A Critical Review of Bioavailability, Bioactivity, and Translational Potential",
-        "published": "2026-12-12",
-        "region": "Türkiye",
-        "topic": "livestock",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "livestock"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.54975/isubuzfd.1977328",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Evaluation of Small Ruminant Meat Apparent Consumption Dynamics in Türkiye and Greece via Outlier and Hierarchical Cluster Analysis (2014-2024)",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "consumption",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "consumption"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.5281/zenodo.25082305",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "TOŞKENT VILOYATI ŞAROITIDA SULI, TRITIKALE VA ARPANING MAHALLIY HAMDA XORIJIY NAV VA NAMUNALARINI XÖJALIK-BIOLOGIK VA OZUQAVIY KÖRSATKIÇLARI BÖYIÇA BAHOLAŞ",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.54975/isubuzfd.1994719",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Comparative Acute Toxicity of Afidopyropen and Dimpropyridaz to Tetranychus urticae Koch (Acari: Prostigmata) and Three Phytoseiid Predatory Mites",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.54975/isubuzfd.1957309",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Gerberanın (Gerbera jamesonii Bolus ex Hooker f. Cv. Rosalin) Doku Kültürü Yöntemi ile Çoğaltımı",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
-        "url": "https://doi.org/10.7161/omuanajas.2007607",
-        "publisher": "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)",
-        "title": "Bilecik Koşullarında Yetiştirilen Yulaf Genotiplerinin Bazı Kalite Özellikleri",
-        "published": "2026-12-10",
-        "region": "Türkiye",
-        "topic": "science",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "orta",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": null,
-        "category_reason": [
-          "editor_choice"
-        ],
-        "category_review_required": true,
-        "category_editor_choice": true
-      },
-      {
         "url": "https://www.samsuntb.org.tr/haber/tobb-ile-samsun-ticaret-borsasindan-ihtiyac-sahibi-ogrencilere-destek-49092/",
         "publisher": "Samsun Ticaret Borsası",
         "title": "TOBB İLE SAMSUN TİCARET BORSASI’NDAN İHTİYAÇ SAHİBİ ÖĞRENCİLERE DESTEK…",
@@ -32885,24 +31417,103 @@
         "category_review_required": true,
         "category_editor_choice": true,
         "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.canalrural.com.br/pecuaria/escalas-de-abate-e-de-trabalho-5x2-contribuem-para-queda-da-arroba-do-boi/",
+        "publisher": "Canal Rural",
+        "title": "Escalas de abate e de trabalho 5×2 contribuem para queda da arroba do boi",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "production",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "produção"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/agricultura/santa-catarina-desenvolve-cultivar-de-mandioca-mais-produtiva-e-resistente-a-doencas/",
+        "publisher": "Canal Rural",
+        "title": "Santa Catarina desenvolve cultivar de mandioca mais produtiva e resistente a doenças",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.beefcentral.com/sponsored/quickflux-hits-the-crush-c-locks-australian-team-takes-efficiency-testing-on-the-road/",
+        "publisher": "Beef Central",
+        "title": "QuickFlux hits the crush: C-Lock’s Australian team takes efficiency testing on the road",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "dairy",
+          "cattle"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 4,
+    "bekleyen": 8,
     "bozuk": 0,
-    "gonderilen": 4,
+    "gonderilen": 8,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 4,
-    "processed": 0,
-    "duplicate": 4,
+    "received": 8,
+    "processed": 8,
+    "duplicate": 0,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 0,
-    "new_by_publisher": {}
+    "new_articles": 5,
+    "new_by_publisher": {
+      "AgriBusiness Global": 1,
+      "Agropopular": 1,
+      "Beef Central": 1,
+      "Canal Rural": 2
+    },
+    "tables": {
+      "knowledge_entries": {
+        "gelen": 917,
+        "yeni": 915
+      },
+      "source_files": {
+        "gelen": 4,
+        "yeni": 0
+      }
+    }
   },
   "kaynak_kesfi": {
     "ts": "20261213T112356Z",
@@ -50434,22 +49045,165 @@
     "publish_enabled": false
   },
   "derin_arastirma": {
-    "ts": "20261213T175846Z",
-    "gun": "pazar",
+    "ts": "20261213T212123Z",
+    "gun": "pazartesi",
     "gorevler": [
       {
-        "gorev": "v7_denetim",
+        "gorev": "prototip-a-cukurova-misir",
         "durum": "tamam",
-        "kalan_eksik": 12,
-        "sure_s": 10.52,
-        "bellek_mb": 73.6
+        "adimlar": {
+          "cerceve": "tamam",
+          "eslestir": "tamam",
+          "hazine": "tamam",
+          "eksikler": "tamam",
+          "motorlar": "tamam",
+          "kaynaklar": "tamam",
+          "bilim": "tamam",
+          "turkiye": "tamam",
+          "ekonomi": "tamam",
+          "alternatif": "tamam",
+          "rapor": "tamam",
+          "belirsizlik": "tamam",
+          "hafiza": "tamam"
+        },
+        "eksik": 18,
+        "deneyimli_eksik": 0,
+        "kacinilacak": 0,
+        "deneyim_kaydi": {
+          "yeni_kosu": true,
+          "veri_yok": 29,
+          "hata": 0
+        },
+        "deneyim_hatasi": null,
+        "sure_s": 8.68,
+        "bellek_mb": 29.1
+      },
+      {
+        "gorev": "v7-yz-bitki-hastaligi",
+        "durum": "tamam",
+        "adimlar": {
+          "cerceve": "tamam",
+          "eslestir": "tamam",
+          "hazine": "tamam",
+          "eksikler": "tamam",
+          "motorlar": "tamam",
+          "kaynaklar": "tamam",
+          "bilim": "tamam",
+          "turkiye": "tamam",
+          "ekonomi": "tamam",
+          "alternatif": "tamam",
+          "rapor": "tamam",
+          "belirsizlik": "tamam",
+          "hafiza": "tamam"
+        },
+        "eksik": 3,
+        "deneyimli_eksik": 0,
+        "kacinilacak": 0,
+        "deneyim_kaydi": {
+          "yeni_kosu": true,
+          "veri_yok": 4,
+          "hata": 0
+        },
+        "deneyim_hatasi": null,
+        "sure_s": 4.18,
+        "bellek_mb": 30.2
+      },
+      {
+        "gorev": "pilot20-akilli-sulama",
+        "durum": "tamam",
+        "adimlar": {
+          "cerceve": "tamam",
+          "eslestir": "tamam",
+          "hazine": "tamam",
+          "eksikler": "tamam",
+          "motorlar": "tamam",
+          "kaynaklar": "tamam",
+          "bilim": "tamam",
+          "turkiye": "tamam",
+          "ekonomi": "tamam",
+          "alternatif": "tamam",
+          "rapor": "tamam",
+          "belirsizlik": "tamam",
+          "hafiza": "tamam"
+        },
+        "eksik": 27,
+        "deneyimli_eksik": 9,
+        "kacinilacak": 0,
+        "deneyim_kaydi": {
+          "yeni_kosu": true,
+          "veri_yok": 262,
+          "hata": 0
+        },
+        "deneyim_hatasi": null,
+        "sure_s": 7.62,
+        "bellek_mb": 30.2
+      },
+      {
+        "gorev": "pilot20-zirai-don",
+        "durum": "tamam",
+        "adimlar": {
+          "cerceve": "tamam",
+          "eslestir": "tamam",
+          "hazine": "tamam",
+          "eksikler": "tamam",
+          "motorlar": "tamam",
+          "kaynaklar": "tamam",
+          "bilim": "tamam",
+          "turkiye": "tamam",
+          "ekonomi": "tamam",
+          "alternatif": "tamam",
+          "rapor": "tamam",
+          "belirsizlik": "tamam",
+          "hafiza": "tamam"
+        },
+        "eksik": 12,
+        "deneyimli_eksik": 1,
+        "kacinilacak": 0,
+        "deneyim_kaydi": {
+          "yeni_kosu": true,
+          "veri_yok": 12,
+          "hata": 0
+        },
+        "deneyim_hatasi": null,
+        "sure_s": 6.95,
+        "bellek_mb": 32.2
+      },
+      {
+        "gorev": "pilot20-aycicegi",
+        "durum": "tamam",
+        "adimlar": {
+          "cerceve": "tamam",
+          "eslestir": "tamam",
+          "hazine": "tamam",
+          "eksikler": "tamam",
+          "motorlar": "tamam",
+          "kaynaklar": "tamam",
+          "bilim": "tamam",
+          "turkiye": "tamam",
+          "ekonomi": "tamam",
+          "alternatif": "tamam",
+          "rapor": "tamam",
+          "belirsizlik": "tamam",
+          "hafiza": "tamam"
+        },
+        "eksik": 41,
+        "deneyimli_eksik": 1,
+        "kacinilacak": 0,
+        "deneyim_kaydi": {
+          "yeni_kosu": true,
+          "veri_yok": 88,
+          "hata": 0
+        },
+        "deneyim_hatasi": null,
+        "sure_s": 7.43,
+        "bellek_mb": 32.2
       }
     ],
     "yayin": false,
     "ic_analiz": true,
-    "sure_s": 10.52,
-    "en_yuksek_bellek_mb": 73.6,
-    "basarili": 1,
+    "sure_s": 34.87,
+    "en_yuksek_bellek_mb": 32.2,
+    "basarili": 5,
     "basarisiz": 0
   },
   "v7_dogrulama": {
@@ -50649,40 +49403,43 @@
     "kayitlar": []
   },
   "tob_erisim": {
-    "ts": "20261213T193626Z",
+    "ts": "20261213T211425Z",
     "calisma": {
-      "ts": "2026-12-13T19:59:06+00:00",
+      "ts": "2026-12-13T21:37:00+00:00",
       "secilen": 10,
       "olculen": 10,
       "yarida_kalan": 0,
       "yeni_belge": 0,
-      "sure_sn": 9.4,
+      "sure_sn": 34.6,
       "kuyruk": 4413
     },
     "kurum": {
       "envanter": 113,
-      "denenen": 20,
-      "en_az_bir_kez_okunan": 1,
-      "son_denemede_okunan": 1,
-      "robots_yasagi": 6,
+      "denenen": 30,
+      "en_az_bir_kez_okunan": 3,
+      "son_denemede_okunan": 3,
+      "robots_yasagi": 8,
       "ortam_ag_kisitlamasi": 0
     },
     "kabul": {
       "enstitu_okunan": [],
-      "alt_alan_adi_okunan": 0,
-      "alt_alan_adlari": [],
+      "alt_alan_adi_okunan": 2,
+      "alt_alan_adlari": [
+        "akademi.tarimorman.gov.tr",
+        "bulten.tarimorman.gov.tr"
+      ],
       "olcut": "en az 10 enstitü ve en az 3 alt alan adı; PDF ve sayısal veri ölçütleri tob-belge.json → kunye"
     },
     "ana_site": {
-      "durum": "olculmedi",
+      "durum": "robots_yasagi",
       "acik_kanal_yayin": 7585,
       "izin_taslagi": "izin taslağı hazır",
       "basari_sayilmaz": true,
-      "ozet": "olculmedi; açık kanallardan 7585 yayın; izin taslağı hazır"
+      "ozet": "robots_yasagi; açık kanallardan 7585 yayın; izin taslağı hazır"
     },
     "il_kapsami": {
       "envanter": 81,
-      "denenen": 2,
+      "denenen": 4,
       "okunan": 0,
       "belgesi_bulunan_il": 0
     },
@@ -50698,7 +49455,7 @@
     "hatalar": [
       {
         "neden": "sharepoint",
-        "kaynak": 13,
+        "kaynak": 18,
         "ornekler": [
           {
             "id": "arastirma-portali",
@@ -50729,8 +49486,18 @@
       },
       {
         "neden": "robots_yasagi",
-        "kaynak": 6,
+        "kaynak": 8,
         "ornekler": [
+          {
+            "id": "tob",
+            "ad": "Tarım ve Orman Bakanlığı (merkez)",
+            "ayrinti": "robots.txt okundu"
+          },
+          {
+            "id": "tob-istatistik",
+            "ad": "Bakanlık istatistik portalı",
+            "ayrinti": "robots.txt okundu"
+          },
           {
             "id": "bugem",
             "ad": "Bitkisel Üretim Genel Müdürlüğü",
@@ -50745,16 +49512,17 @@
             "id": "gkgm",
             "ad": "Gıda ve Kontrol Genel Müdürlüğü",
             "ayrinti": "robots.txt okundu"
-          },
+          }
+        ]
+      },
+      {
+        "neden": "robots_erisilemez",
+        "kaynak": 1,
+        "ornekler": [
           {
-            "id": "bsgm",
-            "ad": "Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
-            "ayrinti": "robots.txt okundu"
-          },
-          {
-            "id": "eydb",
-            "ad": "Eğitim ve Yayın Dairesi Başkanlığı",
-            "ayrinti": "robots.txt okundu"
+            "id": "tob-kutuphane",
+            "ad": "Bakanlık Kütüphanesi (kutuphane.tarimorman.gov.tr)",
+            "ayrinti": "erişilemez (bağlantı yok: TimeoutError: _ssl.c:984: The handshake operation timed out)"
           }
         ]
       }
@@ -50778,7 +49546,7 @@
         "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
         "hedef": 95,
         "birim": "yüzde",
-        "olculen": 7.1,
+        "olculen": 13.6,
         "durum": "geliştirme hedefi"
       },
       {
@@ -51391,24 +50159,24 @@
     ],
     "kaynaklar": [
       {
-        "id": "tagem-alata",
-        "ad": "Alata Bahçe Kültürleri Araştırma Enstitüsü",
+        "id": "vetkontrol-bornova",
+        "ad": "Bornova Veteriner Kontrol Enstitüsü",
         "il": null,
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 1.36,
+        "sn": 1.47,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "tagem-bursagida",
-        "ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü",
+        "id": "vetkontrol-konya",
+        "ad": "Konya Veteriner Kontrol Enstitüsü",
         "il": null,
         "basarili": false,
         "neden": "sharepoint",
@@ -51418,29 +50186,13 @@
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "tagem-dagtem",
-        "ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
-        "il": null,
-        "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.89,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "tagem-etae",
-        "ad": "Ege Tarımsal Araştırma Enstitüsü",
+        "id": "vetkontrol-pendik",
+        "ad": "Pendik Veteriner Kontrol Enstitüsü",
         "il": null,
         "basarili": false,
         "neden": "sharepoint",
@@ -51450,103 +50202,145 @@
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "tagem-koyunculuk",
-        "ad": "Koyunculuk Araştırma Enstitüsü",
+        "id": "tob-akademi",
+        "ad": "Tarım ve Orman Akademisi (akademi.tarimorman.gov.tr)",
+        "il": null,
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 0.72,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [],
+        "gruplar": [
+          {
+            "onek": "/course/",
+            "baglanti": 12
+          },
+          {
+            "onek": "/mod/page/",
+            "baglanti": 6
+          },
+          {
+            "onek": "/login/",
+            "baglanti": 2
+          },
+          {
+            "onek": "/theme/",
+            "baglanti": 1
+          },
+          {
+            "onek": "/theme/styles.php/",
+            "baglanti": 1
+          },
+          {
+            "onek": "/local/",
+            "baglanti": 1
+          },
+          {
+            "onek": "/admin/tool/",
+            "baglanti": 1
+          }
+        ]
+      },
+      {
+        "id": "tob-bulten",
+        "ad": "Tarım ve Orman Bülteni (bulten.tarimorman.gov.tr)",
+        "il": null,
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 0.78,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [],
+        "gruplar": [
+          {
+            "onek": "/eBulten/",
+            "baglanti": 233
+          }
+        ]
+      },
+      {
+        "id": "tob-istatistik",
+        "ad": "Bakanlık istatistik portalı",
         "il": null,
         "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.85,
+        "neden": "robots_yasagi",
+        "ayrinti": "robots.txt okundu",
+        "sn": 0.34,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [],
+        "gruplar": []
+      },
+      {
+        "id": "tob-kutuphane",
+        "ad": "Bakanlık Kütüphanesi (kutuphane.tarimorman.gov.tr)",
+        "il": null,
+        "basarili": false,
+        "neden": "robots_erisilemez",
+        "ayrinti": "erişilemez (bağlantı yok: TimeoutError: _ssl.c:984: The handshake operation timed out)",
+        "sn": 25.1,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [],
+        "gruplar": []
+      },
+      {
+        "id": "tob",
+        "ad": "Tarım ve Orman Bakanlığı (merkez)",
+        "il": null,
+        "basarili": false,
+        "neden": "robots_yasagi",
+        "ayrinti": "robots.txt okundu",
+        "sn": 0.29,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "https://tarimorman.gov.tr/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "tagem-ktae",
-        "ad": "Karadeniz Tarımsal Araştırma Enstitüsü",
-        "il": null,
+        "id": "il-03",
+        "ad": "Afyonkarahisar İl Tarım ve Orman Müdürlüğü",
+        "il": "Afyonkarahisar",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 0.93,
+        "sn": 1.98,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "http://afyonkarahisar.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "tagem-sumae",
-        "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
-        "il": null,
+        "id": "il-04",
+        "ad": "Ağrı İl Tarım ve Orman Müdürlüğü",
+        "il": "Ağrı",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 0.86,
+        "sn": 1.95,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "tagem-yalovabahce",
-        "ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
-        "il": null,
-        "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.86,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "tagem-zmmae",
-        "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü",
-        "il": null,
-        "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.87,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "tepge",
-        "ad": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
-        "il": null,
-        "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.86,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://arastirma.tarim.gov.tr:80/sitemap.xml"
+          "http://agri.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       }
@@ -51713,6 +50507,38 @@
         "sonraki_deneme": "2026-12-14T18:04:24+00:00"
       },
       {
+        "id": "il-03",
+        "tur": "il_mudurlugu",
+        "il": "Afyonkarahisar",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.98,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
+        "id": "il-04",
+        "tur": "il_mudurlugu",
+        "il": "Ağrı",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.95,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
         "id": "tagem-alata",
         "tur": "enstitu",
         "il": null,
@@ -51871,12 +50697,140 @@
         "benzersiz_kayit": 0,
         "ort_sn": 0.86,
         "sonraki_deneme": "2026-12-14T19:59:06+00:00"
+      },
+      {
+        "id": "tob",
+        "tur": "bakanlik",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "robots_yasagi",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.29,
+        "sonraki_deneme": "2027-01-12T21:37:00+00:00"
+      },
+      {
+        "id": "tob-akademi",
+        "tur": "alt_alan_adi",
+        "il": null,
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-13T21:37:00+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.72,
+        "sonraki_deneme": "2026-12-20T21:37:00+00:00"
+      },
+      {
+        "id": "tob-bulten",
+        "tur": "alt_alan_adi",
+        "il": null,
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-13T21:37:00+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.78,
+        "sonraki_deneme": "2026-12-20T21:37:00+00:00"
+      },
+      {
+        "id": "tob-istatistik",
+        "tur": "istatistik",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "robots_yasagi",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.34,
+        "sonraki_deneme": "2027-01-12T21:37:00+00:00"
+      },
+      {
+        "id": "tob-kutuphane",
+        "tur": "alt_alan_adi",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "robots_erisilemez",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 25.1,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
+        "id": "vetkontrol-bornova",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.47,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
+        "id": "vetkontrol-konya",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.94,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
+        "id": "vetkontrol-pendik",
+        "tur": "enstitu",
+        "il": null,
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T21:37:00+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 0.9,
+        "sonraki_deneme": "2026-12-14T21:37:00+00:00"
       }
     ],
     "kaynak_tuketimi": {
       "cpu_sn": 1.2,
-      "tepe_bellek_mb": 31.7,
-      "durum_dosyasi_kb": 3416.0
+      "tepe_bellek_mb": 31.6,
+      "durum_dosyasi_kb": 3564.0
     },
     "il_envanteri": [
       {
@@ -51906,7 +50860,7 @@
         "il": "Afyonkarahisar",
         "adres": "https://afyonkarahisar.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51917,7 +50871,7 @@
         "il": "Ağrı",
         "adres": "https://agri.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -52772,16 +51726,19 @@
       }
     ],
     "yerel_bilgi": {
+      "uretici_egitimi": 4,
       "yerel_proje": 2,
+      "uretim_miktari": 1,
       "tarimsal_destek": 1,
+      "sulama": 1,
       "hayvancilik_istatistik": 1
     },
     "publish_enabled": false
   },
   "tob_belge": {
-    "ts": "20261213T193626Z",
+    "ts": "20261213T211425Z",
     "calisma": {
-      "ts": "2026-12-13T19:59:17+00:00",
+      "ts": "2026-12-13T21:37:36+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 200,
@@ -52791,80 +51748,115 @@
       "docling_modelleri": {
         "durum": "tamam",
         "hata": null,
-        "ts": "2026-12-13T19:36:08+00:00",
+        "ts": "2026-12-13T20:24:29+00:00",
         "klasor": "/var/lib/agroengine/docling-modeller"
       },
       "cozumleyici": "docling",
-      "secilen": 4,
-      "islenen": 4,
+      "secilen": 8,
+      "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 273.1,
+      "sure_sn": 511.6,
       "sonuclar": [
         {
-          "url": "https://aab.copernicus.org/articles/59/107/2016/aab-59-107-2016.pdf",
+          "url": "https://aab.copernicus.org/articles/65/407/2022/aab-65-407-2022.pdf",
           "durum": "islendi",
-          "koken": "e4adfdf408493086b502de5c580147fd0fe09c9de21801615cbd5457cfd6ec03",
+          "koken": "05a8ceb69be607622df227606f1cc6408fd6bec247463ea991701723c287850d",
           "tablo": 4,
-          "sayisal": 99,
-          "dogrulama": 94,
-          "sn": 123.91
+          "sayisal": 108,
+          "dogrulama": 35,
+          "sn": 110.08
         },
         {
-          "url": "https://academic.oup.com/femsle/advance-article-pdf/doi/10.1093/femsle/fnaf109/64518899/fnaf109.pdf",
+          "url": "https://academic.oup.com/femsyr/article-pdf/21/8/foab059/42226291/foab059.pdf",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://academicjournals.org/journal/AJAR/article-full-text-pdf/F8A574756670.pdf",
+          "url": "https://academicjournals.org/journal/AJB/article-full-text-pdf/2EBC1D226221",
           "durum": "islendi",
-          "koken": "9a40647cf2dd59f99cc3bfccb2787d74f11cb8e2d951a8788341ab7f37390331",
-          "tablo": 6,
-          "sayisal": 72,
-          "dogrulama": 64,
-          "sn": 70.93
+          "koken": "464bebb4c0d82dae9ffc0dc1088d98b6ee75eea1c790f84fe0e2d424c63b9375",
+          "tablo": 3,
+          "sayisal": 0,
+          "dogrulama": 3,
+          "sn": 71.06
         },
         {
-          "url": "https://acikkaynak.bilecik.edu.tr/bitstreams/59c1cdc6-e451-4bac-bbbf-39a3af49abf9/download",
+          "url": "https://acikkaynak.bilecik.edu.tr/bitstreams/de3456e9-849c-4b82-9457-108bebf1964a/download",
           "durum": "islendi",
-          "koken": "8ff376af4a6b519ee0708663eab01157138141998d3c1c577ab71ce48ba172c6",
-          "tablo": 3,
-          "sayisal": 64,
-          "dogrulama": 62,
-          "sn": 78.02
+          "koken": "e7f13fe11941bf3e9035823b6e36138d6f8e07b044fbda47e9c6c7dc31b604f9",
+          "tablo": 5,
+          "sayisal": 228,
+          "dogrulama": 124,
+          "sn": 112.65
+        },
+        {
+          "url": "https://acta.urk.edu.pl/pdf-131004-69590?filename=Assessment of Water.pdf",
+          "durum": "hata",
+          "neden": "diger"
+        },
+        {
+          "url": "https://actavet.org/index.php/pub/article/download/647/644",
+          "durum": "islendi",
+          "koken": "2a3d077635de4dfa1e215cb69340617da75b3812b9385047212ef740f99323dd",
+          "tablo": 2,
+          "sayisal": 383,
+          "dogrulama": 115,
+          "sn": 115.98
+        },
+        {
+          "url": "https://actavet.vfu.cz/media/pdf/actavet_2015084020097.pdf",
+          "durum": "islendi",
+          "koken": "3be42ec76c4f1bfdaa832f720baedb7342ada93958ed1b48cec36de52096db3c",
+          "tablo": 2,
+          "sayisal": 40,
+          "dogrulama": 41,
+          "sn": 46.43
+        },
+        {
+          "url": "https://agriacad.eu/ojs/index.php/bjas/article/download/2149/1974",
+          "durum": "islendi",
+          "koken": "5268b426b0f52b0a1632a0c9f9fa49050ddacd29821e3d7883b8ea53fca49011",
+          "tablo": 2,
+          "sayisal": 65,
+          "dogrulama": 65,
+          "sn": 54.63
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 4413,
-      "islenen_benzersiz": 6,
-      "islenen_adres": 6,
+      "islenen_benzersiz": 12,
+      "islenen_adres": 12,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
-        "hata": 2,
-        "islendi": 6
+        "hata": 4,
+        "islendi": 12
       }
     },
     "kayit": {
-      "sayisal": 406,
-      "etiket_ve_birimli": 24,
-      "dogrulama_kuyrugu": 387,
+      "sayisal": 1230,
+      "etiket_ve_birimli": 469,
+      "dogrulama_kuyrugu": 770,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 406,
-      "bilimsel_arastirma": 6,
+      "urunlu": 1230,
+      "bilimsel_arastirma": 12,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
-      "il": 18,
+      "il": 21,
       "ilce": 11,
-      "konular": {}
+      "konular": {
+        "yem_bitkileri": 1,
+        "hastalik_zararli": 1
+      }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 230,
-      "satır etiketi yok": 152,
-      "tabloda sayısal hücre yok": 5
+      "birim yok": 582,
+      "satır etiketi yok": 179,
+      "tabloda sayısal hücre yok": 9
     },
     "pilotlar": [
       {
@@ -52938,8 +51930,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 6,
-      "sayisal_veri_cikan_belge": 5,
+      "islenen_pdf": 12,
+      "sayisal_veri_cikan_belge": 10,
       "ozet_bilgisi": {
         "yayin": 200,
         "ozetli": 66,
@@ -52951,9 +51943,9 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 697.3,
-      "tepe_bellek_mb": 2125.4,
-      "durum_dosyasi_kb": 3552.0
+      "cpu_sn": 1427.0,
+      "tepe_bellek_mb": 2167.0,
+      "durum_dosyasi_kb": 3928.0
     },
     "publish_enabled": false
   }
