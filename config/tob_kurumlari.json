@@ -431,5 +431,118 @@
     "alternatif yem"
    ]
   }
- ]
+ ],
+ "urun_sozlugu": {
+  "wheat": [
+   "buğday",
+   "durum buğdayı",
+   "ekmeklik buğday"
+  ],
+  "barley": [
+   "arpa"
+  ],
+  "maize": [
+   "mısır",
+   "dane mısır"
+  ],
+  "silage_maize": [
+   "silajlık mısır",
+   "silaj mısır"
+  ],
+  "cotton": [
+   "pamuk"
+  ],
+  "sunflower": [
+   "ayçiçeği"
+  ],
+  "citrus": [
+   "narenciye",
+   "turunçgil",
+   "limon",
+   "portakal",
+   "mandalina",
+   "greyfurt"
+  ],
+  "tomato": [
+   "domates"
+  ],
+  "pepper": [
+   "biber"
+  ],
+  "cucumber": [
+   "hıyar",
+   "salatalık"
+  ],
+  "potato": [
+   "patates"
+  ],
+  "onion": [
+   "soğan"
+  ],
+  "sugar_beet": [
+   "şeker pancarı"
+  ],
+  "chickpea": [
+   "nohut"
+  ],
+  "lentil": [
+   "mercimek"
+  ],
+  "hazelnut": [
+   "fındık"
+  ],
+  "olive": [
+   "zeytin"
+  ],
+  "grape": [
+   "üzüm",
+   "bağcılık"
+  ],
+  "apple": [
+   "elma"
+  ],
+  "cherry": [
+   "kiraz"
+  ],
+  "alfalfa": [
+   "yonca"
+  ],
+  "dairy": [
+   "süt sığırı",
+   "süt ineği",
+   "süt sığırcılığı"
+  ],
+  "cattle": [
+   "besi sığırı",
+   "besicilik",
+   "sığır"
+  ],
+  "sheep": [
+   "koyun"
+  ],
+  "goat": [
+   "keçi"
+  ],
+  "poultry": [
+   "tavuk",
+   "broyler",
+   "yumurta tavuğu"
+  ],
+  "aquaculture": [
+   "su ürünleri",
+   "alabalık",
+   "levrek",
+   "çipura"
+  ]
+ },
+ "belge_isleme": {
+  "parti": 2,
+  "butce_sn": 600,
+  "en_buyuk_bayt": 30000000,
+  "en_cok_sayfa": 60,
+  "alinti_karakter": 300,
+  "kategori_basina": 5,
+  "izinli_alan_soneki": ".gov.tr",
+  "sayisal_kayit_siniri": 2000
+ }
 }

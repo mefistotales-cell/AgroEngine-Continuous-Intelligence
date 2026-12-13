@@ -6,8 +6,9 @@ Bu belge, Tarım ve Orman Bakanlığı (TOB), TAGEM ve bağlı kuruluşların ka
 |---|---|
 | `config/tob_kurumlari.json` (şemalı) | Kurumların listesi |
 | `app/tob_envanter.py` | Envanter, sunucuda erişim ölçümü ve erişim hafızası |
-| `scripts/server/cycle.sh` → `tob_erisim` adımı | Ölçümün sunucuda çalıştırılması |
-| `server-status.json` → `tob_erisim` | Rapor |
+| `app/tob_belge.py` | Aşama 2: kuyruktaki PDF'lerin Docling ile işlenmesi, Türkçe alan çıkarımı, sayısal kayıtlar |
+| `scripts/server/cycle.sh` → `tob_erisim`, `tob_belge` adımları | Sunucuda çalıştırma |
+| `server-status.json` → `tob_erisim`, `tob_belge` | Raporlar |
 
 ## Kapsam
 
@@ -80,11 +81,11 @@ Sonraki deneme zamanı şöyle belirlenir:
 
 ## Sunucu sınırları (§9)
 
-- Her parti 15 kaynaktan oluşur ve istekler sıralı gider.
-- Süre bütçesi 900 sn, çalışma sıklığı 6 saatte birdir.
+- Erişim ölçümü: parti 10 kaynak, istekler sıralı, süre bütçesi 300 sn (`timeout 420`), 6 saatte bir.
+- Belge işleme: parti 2 PDF, sıralı, 600 sn bütçe (`timeout 900`), en çok 60 sayfa ve 30 MB, 6 saatte bir. Döngü servisi 2 GB bellek ve 45 dk ile sınırlıdır; bütçeler buna göre seçildi.
 - Süreç bellek sınırı (RLIMIT_AS) 1,5 GB'tır.
 - Profil her kaynaktan sonra yazılır. Yarıda kalan iş, sonraki döngüde en eski "sonraki deneme" zamanından devam eder.
-- Belge indirilmez. PDF kuyruğu `tob-belge-kuyrugu.json` dosyasına yazılır. İndirme, ETag/SHA-256 karşılaştırması ve Docling işleme var olan `app.pdf_tables` hattına aittir.
+- Erişim ölçümü belge indirmez; PDF bağlantılarını `belge` tablosuna yazar. Belge işleme bu tablodan okur.
 - Raporda CPU süresi, tepe bellek ve durum dosyası boyutu yer alır.
 
 ## 30 günlük hedefler (§10)
@@ -130,5 +131,37 @@ Belge işlenmeden yöntem, bulgu, ekonomik etki ve uygulanabilirlik yazılmaz; b
    - belge bağlantısı keşfi
    - PDF kuyruğu
    - §13 raporu
-2. **Sonraki adım:** PDF kuyruğu `app.pdf_tables` hattına bağlanır (küçük parti, sıralı, ETag/SHA-256 kontrolü). §5'teki alanlar var olan tablo ve metin çıkarımıyla doldurulur; okunamayan tablo doğrulama kuyruğuna gider. Kayıtlar il, ilçe, ürün ve dönem bilgisiyle bağlanır. Aynı kökenden gelen yayınlar bağımsız doğrulama sayılmaz (`corroboration`).
+2. **Aşama 2 (`app/tob_belge.py`):** aşağıdaki bölüme bakın.
 3. **Sunucu ölçümünden sonra:** `adres_degisti` ve 404 alan kurumlar için yeni resmî adresler insan incelemesiyle eklenir.
+
+## Aşama 2: belge işleme (`app/tob_belge.py`)
+
+Yeni motor yoktur. Var olan parçalar kullanılır:
+
+| Parça | Görev |
+|---|---|
+| `source_files.fetch` | Koşullu indirme (ETag / Last-Modified) ve SHA-256; değişmeyen belge yeniden indirilip işlenmez |
+| `science_fulltext.convert`, `blocks_from_docling`, `sectioned`, `numbers`, `table_matches` | Docling dönüştürme, blok/tablo yapısı, bölümleme, sayı–tablo eşleşmesi |
+| `pdf_tables.number` | Türkçe sayı biçimi; belirsiz sayı alınmaz |
+| `robots_gate` | Her belge adresinde robots.txt |
+
+Çıkarım Türkçe kurallarla yapılır (yapay zekâ yok). Bölümler: Özet, Giriş, Amaç, Materyal ve Yöntem, Bulgular, Tartışma, Sonuç ve Öneriler, Kaynaklar. §5 alanları:
+
+- başlık, kurum, tarih (belgede yazan yıl; kaynakça hariç), bölge (keşif ili, metindeki iller ve ilçeler; ilçe listesi `ziraat_odalari.json`), ürün (`urun_sozlugu`)
+- amaç, yöntem ve deneme deseni, kullanılan girdiler, kontrol grubu
+- tablolar (no, sayfa, başlık), verim sonuçları (birimli sayı), ekonomik sonuçlar, istatistiksel anlamlılık
+- sınırlılıklar, uygulanabilirlik/öneri, kaynak bağlantısı, sayfa numarası, lisans (yazmıyorsa "belgede belirtilmemiş")
+
+Her öğe özgün metinden kısa alıntı ve sayfa numarasıdır; sayısal sonuç tablolarla karşılaştırılır ("tabloyla eşleşti" / "yalnız metinde"). Bulunmayan alan boş kalır.
+
+**Sayısal kayıtlar:** tablolardaki etiketli sayısal hücreler: satır etiketi, sütun başlığı, ham hücre, sayı, birim, il, yıl, ürün, kaynak adresi, köken (belge SHA-256). Birim ya da satır etiketi yoksa kayıt doğrulama kuyruğuna da yazılır.
+
+**Doğrulama kuyruğu:** okunamayan tablo, sayısal hücresi olmayan tablo, birimsiz ya da etiketsiz hücre, Docling hatası.
+
+**Tekillik ve köken:** Belge içerik özetiyle tekildir; farklı adreslerden gelen aynı dosya tek belgedir (`kopyalar`), mükerrer oranı raporda. Aynı kökenli kayıtlar bağımsız doğrulama sayılmaz; her kayıt `koken` taşır.
+
+**Docling kurulumu:** Docling (torch CPU) ağırdır ve sunucuda isteğe bağlıdır. Editör `/etc/agroengine/docling-enabled` dosyasını oluşturup bootstrap'ı çalıştırırsa kurulur. Kurulu değilken `tob_belge` adımı istek göndermeden "docling kurulu değil" der ve damga yazmaz.
+
+**Sınanma durumu:** Testler sahte Docling belgesiyle çalışır (`tests/test_tob_belge.py`). Bu bulut oturumunda Docling kurulamadı (torch CPU deposu ağ politikasıyla kapalı) ve `gov.tr` adreslerine erişilemedi. Gerçek TAGEM PDF'iyle ilk deneme sunucuda Docling kurulduktan sonra yapılacak; bellek tüketimi (2 GB servis sınırı) o denemede ölçülmelidir.
+
+**Pilotlar:** `pilotlar` raporu artık işlenmiş belgelerden kaynak, kurum, yıl, yöntem, bulgu (verim alıntısı), ekonomik etki ve uygulanabilirlik verir; belgede yoksa "kanıt gerekli" yazar.

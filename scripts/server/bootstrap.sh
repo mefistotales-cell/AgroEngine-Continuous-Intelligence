@@ -146,6 +146,12 @@ deploy() {
   if [ -f /opt/agroengine/app/requirements-server.txt ]; then
     /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements-server.txt
   fi
+  # Docling (TOB/TAGEM belge işleme, app.tob_belge): ağır (torch CPU), yalnız editör /etc/agroengine/docling-enabled
+  # dosyasını oluşturduysa kurulur. Kurulu değilken döngü adımı kendiliğinden atlanır.
+  if [ -f /etc/agroengine/docling-enabled ]; then
+    /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check --extra-index-url https://download.pytorch.org/whl/cpu \
+      -r /opt/agroengine/app/requirements-pdf.txt || echo "docling kurulamadı; tob_belge adımı atlanır"
+  fi
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then

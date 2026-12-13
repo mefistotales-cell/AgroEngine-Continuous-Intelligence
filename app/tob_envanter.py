@@ -2,8 +2,8 @@
 
 AgroEngine V7 TOB/TAGEM derin erişim talimatı (13 Aralık 2026). Yeni motor değildir: istekler kayıt hattının
 araçlarıyla yapılır (`source_intake.fetch`, `source_intake.fetch_robots`, `robots_gate`), bağlantı grupları
-`kaynak_kesfi.gruplar` ile çıkarılır. Belge (PDF) işleme var olan Docling hattına (`app.pdf_tables`) bırakılır; bu
-modül belge indirmez, yalnız belge bağlantılarını keşfeder ve kuyruğa yazar.
+`kaynak_kesfi.gruplar` ile çıkarılır. Bu modül belge indirmez, yalnız belge bağlantılarını keşfeder; PDF'leri
+`app.tob_belge` (aşama 2: Docling, mevcut `science_fulltext` yapısıyla) işler.
 
 Kaynaklar:
   - `config/tob_kurumlari.json`: merkez, TAGEM, TEPGE, genel müdürlükler, bağlı ve ilgili kuruluşlar.

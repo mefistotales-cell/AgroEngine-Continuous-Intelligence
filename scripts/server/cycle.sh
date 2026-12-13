@@ -149,8 +149,12 @@ step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-so
 step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
 # TOB/TAGEM kurumsal kaynak ağı (6 saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
 # erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
-# Belge indirmez; PDF kuyruğu Docling hattına (app.pdf_tables) bırakılır. Engel aşılmaz.
-step tob_erisim "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 15 --butce-sn 900 --son "$STATE/tob-erisim-son.json"
+# Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
+step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
+# TOB/TAGEM belge işleme (aşama 2, 6 saatte bir): kuyruktaki PDF'ler sıralı, en çok 2 belge ve 600 sn; Docling + Türkçe kural
+# tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
+# (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 2 GB.
+step tob_belge timeout 900 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
