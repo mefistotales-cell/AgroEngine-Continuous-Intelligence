@@ -94,6 +94,74 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "f1638ea756c0c562",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Wasde-Report: USDA setzt Rotstift bei Mais an — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+        "https://www.agri-pulse.com/articles/25647-usda-cuts-corn-export-forecast-raises-soybean-export-outlook",
+        "https://www.farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports"
+      ],
+      "evidence_publishers": [
+        "agrarzeitung.de",
+        "agri-pulse.com",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 3,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+      "development_title": "Wasde-Report: USDA setzt Rotstift bei Mais an",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Wasde-Report: USDA setzt Rotstift bei Mais an",
+        "Corn sinks near 6-month low after USDA slashes exports"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        },
+        {
+          "url": "https://nisad.org.tr/misir-tarimi/",
+          "domain": "nisad.org.tr",
+          "title": "Mısır Tarımı - nisad.org.tr",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261211T011724Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "033f344de45cc8fb",
       "type": "practice_absent",
       "title": "Three New CIMMYT maize hybrids available from Southern Africa Breeding Program — Türkiye karşılığı bulunamadı",
@@ -4710,72 +4778,6 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
-      "id": "f1638ea756c0c562",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Wasde-Report: USDA setzt Rotstift bei Mais an — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
-        "https://www.farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports"
-      ],
-      "evidence_publishers": [
-        "agrarzeitung.de",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "orta",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agrarzeitung.de/markt/markt-news/wasde-report-wasde-report-160587?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
-      "development_title": "Wasde-Report: USDA setzt Rotstift bei Mais an",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-10",
-      "world_titles": [
-        "Wasde-Report: USDA setzt Rotstift bei Mais an",
-        "Corn sinks near 6-month low after USDA slashes exports"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-13",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=89",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Mısır Tarımı (Yazar: Dr. Metin Babaoğlu)",
-          "turkish_domain": true,
-          "last_seen": "20261211T011724Z"
-        },
-        {
-          "url": "https://nisad.org.tr/misir-tarimi/",
-          "domain": "nisad.org.tr",
-          "title": "Mısır Tarımı - nisad.org.tr",
-          "turkish_domain": true,
-          "last_seen": "20261211T011724Z"
-        },
-        {
-          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-tarimi",
-          "domain": "dekalb.com.tr",
-          "title": "Mısır Tarımı ve Mısır Tohumları Hakkında Bilgi Edinin | DEKALB ®",
-          "turkish_domain": true,
-          "last_seen": "20261211T011724Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
       "id": "fb998a44afad7f0e",
       "type": "practice_absent",
       "title": "Crédito rural deve ficar mais seletivo em 2027 — Türkiye karşılığı bulunamadı",
@@ -6465,6 +6467,168 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-13"
+    },
+    {
+      "id": "6ffff32995558448",
+      "agrovoc": [
+        "c_12332",
+        "c_3359",
+        "c_4826",
+        "c_823"
+      ],
+      "type": "practice_absent",
+      "title": "Eurostat veri güncellemesi: APRO_MK_COLM — Production of main cows' milk products - monthly data — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "barley",
+        "dairy",
+        "grape",
+        "maize",
+        "oats"
+      ],
+      "evidence": [
+        "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_COLM",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_FARM",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_FARM_R",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00041",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00051",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00053",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00093",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00101",
+        "https://ec.europa.eu/eurostat/databrowser/product/page/TAG00121"
+      ],
+      "evidence_publishers": [
+        "europa.eu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_COLM",
+      "development_title": "Eurostat veri güncellemesi: APRO_MK_COLM — Production of main cows' milk products - monthly data",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Eurostat veri güncellemesi: APRO_MK_COLM — Production of main cows' milk products - monthly data",
+        "Eurostat veri güncellemesi: APRO_MK_FARM — Production and utilization of milk on the farm",
+        "Eurostat veri güncellemesi: APRO_MK_FARM_R — Production of cow's milk on farms by NUTS 2 region",
+        "Eurostat veri güncellemesi: TAG00041 — Production of milk on farms",
+        "Eurostat veri güncellemesi: TAG00051 — Barley by area, production and humidity"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
+      "id": "857e67798358c5bd",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Assessing sustainable intensification options for maize production in smallholder farming systems in Malawi — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s44372-026-01094-x",
+        "https://doi.org/10.1016/j.fcr.2024.109565",
+        "https://doi.org/10.3390/su182111065"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s44372-026-01094-x",
+      "development_title": "Assessing sustainable intensification options for maize production in smallholder farming systems in Malawi",
+      "development_region": "Dünya",
+      "development_published": "2026-12-12",
+      "world_titles": [
+        "Assessing sustainable intensification options for maize production in smallholder farming systems in Malawi"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s44372-026-01094-x",
+          "url": "https://doi.org/10.1007/s44372-026-01094-x",
+          "title": "Assessing sustainable intensification options for maize production in smallholder farming systems in Malawi",
+          "year": 2026,
+          "venue": "Discover Plants",
+          "authors": [
+            "Florence, Kamwana-Ngwira",
+            "Mazvita, Chiduwa",
+            "Tafadzwanashe, Mabhaudhi",
+            "Jeroen, Groot",
+            "Lopez-Ridaura, Santiago"
+          ],
+          "cited_by": 1,
+          "term_overlap": 10,
+          "open_access": "https://doi.org/10.1007/s44372-026-01094-x",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7165003121"
+        },
+        {
+          "doi": "10.3390/su182111065",
+          "url": "https://doi.org/10.3390/su182111065",
+          "title": "Assessing Sustainable Intensification Options for Maize Across Diverse Farm Types in Central Malawi",
+          "year": 2026,
+          "venue": "Sustainability",
+          "authors": [
+            "Kamwana-Ngwira, Florence",
+            "Chiduwa, Mazvita Sheila",
+            "Mabhaudhi, Tafadzwanashe",
+            "Groot, Jeroen C. J.",
+            "Lopez-Ridaura, Santiago"
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": "https://www.mdpi.com/2071-1050/18/21/11065/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7171422975"
+        },
+        {
+          "doi": "10.1016/j.fcr.2024.109565",
+          "url": "https://doi.org/10.1016/j.fcr.2024.109565",
+          "title": "Grain and nutritional yield merits of sustainable intensification through maize-legume rotations in land constrained smallholder farms of Malawi",
+          "year": 2024,
+          "venue": "Field Crops Research",
+          "authors": [
+            "Nyamayevu, Donald",
+            "Nyagumbo, Isaiah",
+            "Liang, Wei-li",
+            "Li, Rui-qi",
+            "Silva, João Vasco"
+          ],
+          "cited_by": 12,
+          "term_overlap": 5,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4402515615"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "86c1ca2e016ad8a0",
@@ -9002,6 +9166,45 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "093f26c2b6902710",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Eurostat veri güncellemesi: APRO_MK_FARMORG — Production and use of certified organic milk in agricultural holdings — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_FARMORG"
+      ],
+      "evidence_publishers": [
+        "europa.eu"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://ec.europa.eu/eurostat/databrowser/product/page/APRO_MK_FARMORG",
+      "development_title": "Eurostat veri güncellemesi: APRO_MK_FARMORG — Production and use of certified organic milk in agricultural holdings",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Eurostat veri güncellemesi: APRO_MK_FARMORG — Production and use of certified organic milk in agricultural holdings"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": "23eb2619d7893eab",
       "type": "practice_absent",
       "title": "US feed cattle carcase weights reach historic 1000lb milestone; is Australia following suit? — Türkiye karşılığı bulunamadı",
@@ -9157,6 +9360,67 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "3599cdacdaf366de",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "The Sensitivity of Rice Yields to Weather Variation in Colombia — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/aae.2026.10058"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1017/aae.2026.10058",
+      "development_title": "The Sensitivity of Rice Yields to Weather Variation in Colombia",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "The Sensitivity of Rice Yields to Weather Variation in Colombia"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "scientific_evidence": [
+        {
+          "doi": "10.1017/aae.2026.10058",
+          "url": "https://doi.org/10.1017/aae.2026.10058",
+          "title": "The Sensitivity of Rice Yields to Weather Variation in Colombia",
+          "year": 2026,
+          "venue": "Journal of Agricultural and Applied Economics",
+          "authors": [
+            "Guzmán-Finol, Karelys",
+            "Lyons, Angela C.",
+            "Dall’erba, Sandy",
+            "Eiras-Barca, Jorge"
+          ],
+          "cited_by": 3,
+          "term_overlap": 6,
+          "open_access": "https://doi.org/10.1017/aae.2026.10058",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4214889899"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3708fdbf67f1c0ca",
@@ -9945,6 +10209,45 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-08"
+    },
+    {
+      "id": "b9f7efe68a7593f5",
+      "agrovoc": [
+        "c_823"
+      ],
+      "type": "practice_absent",
+      "title": "Anheuser-Busch invests in barley research at Montana State — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "barley"
+      ],
+      "evidence": [
+        "https://www.agri-pulse.com/articles/25624-anheuser-busch-invests-in-barley-research-at-montana-state"
+      ],
+      "evidence_publishers": [
+        "agri-pulse.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agri-pulse.com/articles/25624-anheuser-busch-invests-in-barley-research-at-montana-state",
+      "development_title": "Anheuser-Busch invests in barley research at Montana State",
+      "development_region": "ABD",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Anheuser-Busch invests in barley research at Montana State"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
     },
     {
       "id": "bbb29b6a03f3c072",
@@ -11670,7 +11973,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 101,
+    "practice_absent": 106,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
