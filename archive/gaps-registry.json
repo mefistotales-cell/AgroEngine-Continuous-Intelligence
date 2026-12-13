@@ -8229,6 +8229,93 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "4364806ce3510d02",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Knam Foods to focus on offering pesticide-free basmati rice in the global market — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
+        "https://www.thehindubusinessline.com/economy/agri-business/knam-foods-to-focus-on-offering-pesticide-free-basmati-rice-in-the-global-market/article71810193.ece"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "thehindubusinessline.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.thehindubusinessline.com/economy/agri-business/knam-foods-to-focus-on-offering-pesticide-free-basmati-rice-in-the-global-market/article71810193.ece",
+      "development_title": "Knam Foods to focus on offering pesticide-free basmati rice in the global market",
+      "development_region": "Asya",
+      "development_published": "2026-12-13",
+      "world_titles": [
+        "Knam Foods to focus on offering pesticide-free basmati rice in the global market"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://bku.tarimorman.gov.tr/Bitki/Details/298",
+          "domain": "bku.tarimorman.gov.tr",
+          "title": "Bitki Koruma Ürünleri Veri Tabanı - tarimorman.gov.tr",
+          "turkish_domain": true,
+          "last_seen": "20261213T084806Z"
+        },
+        {
+          "url": "https://www.find.com.tr/Company/turacziraiilactohumenerjisanayiveticaretlimitedsirketi",
+          "domain": "find.com.tr",
+          "title": "Turaç Zi̇rai̇ İlaç Tohum Enerji̇ Sanayi̇ Ve Ti̇caret Li̇mi̇ted Şi̇rketi̇",
+          "turkish_domain": true,
+          "last_seen": "20261213T084806Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Dokumanlar/celtik.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "celtik.pdf",
+          "turkish_domain": true,
+          "last_seen": "20261213T084806Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.51470/plantarchives.2026.v26.no.1.102",
+          "url": "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
+          "title": "EFFECT OF INDIGENOUS ORGANIC TREATMENTS ON EGG HATCHING AND LARVAL MORTALITY OF ROOT-KNOT NEMATODES IN BASMATI RICE CULTIVATION",
+          "year": 2026,
+          "venue": "Plant Archives",
+          "authors": [
+            "Yadav, Harshita",
+            "Khilari, Kamal",
+            "Yadav, Arvind",
+            "Lal, Shyam"
+          ],
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160822521"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "595cbb8d73d9afac",
       "type": "practice_absent",
       "title": "Education series to explore what drives cattle value — Türkiye karşılığı bulunamadı",
@@ -9614,93 +9701,6 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
-    },
-    {
-      "id": "4364806ce3510d02",
-      "agrovoc": [
-        "c_6599"
-      ],
-      "type": "practice_absent",
-      "title": "Knam Foods to focus on offering pesticide-free basmati rice in the global market — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "rice"
-      ],
-      "evidence": [
-        "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
-        "https://www.thehindubusinessline.com/economy/agri-business/knam-foods-to-focus-on-offering-pesticide-free-basmati-rice-in-the-global-market/article71810193.ece"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "thehindubusinessline.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.thehindubusinessline.com/economy/agri-business/knam-foods-to-focus-on-offering-pesticide-free-basmati-rice-in-the-global-market/article71810193.ece",
-      "development_title": "Knam Foods to focus on offering pesticide-free basmati rice in the global market",
-      "development_region": "Asya",
-      "development_published": "2026-12-13",
-      "world_titles": [
-        "Knam Foods to focus on offering pesticide-free basmati rice in the global market"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://bku.tarimorman.gov.tr/Bitki/Details/298",
-          "domain": "bku.tarimorman.gov.tr",
-          "title": "Bitki Koruma Ürünleri Veri Tabanı - tarimorman.gov.tr",
-          "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
-        },
-        {
-          "url": "https://www.find.com.tr/Company/turacziraiilactohumenerjisanayiveticaretlimitedsirketi",
-          "domain": "find.com.tr",
-          "title": "Turaç Zi̇rai̇ İlaç Tohum Enerji̇ Sanayi̇ Ve Ti̇caret Li̇mi̇ted Şi̇rketi̇",
-          "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
-        },
-        {
-          "url": "https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Dokumanlar/celtik.pdf",
-          "domain": "tarimorman.gov.tr",
-          "title": "celtik.pdf",
-          "turkish_domain": true,
-          "last_seen": "20261213T084806Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.51470/plantarchives.2026.v26.no.1.102",
-          "url": "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
-          "title": "EFFECT OF INDIGENOUS ORGANIC TREATMENTS ON EGG HATCHING AND LARVAL MORTALITY OF ROOT-KNOT NEMATODES IN BASMATI RICE CULTIVATION",
-          "year": 2026,
-          "venue": "Plant Archives",
-          "authors": [
-            "Yadav, Harshita",
-            "Khilari, Kamal",
-            "Yadav, Arvind",
-            "Lal, Shyam"
-          ],
-          "cited_by": 0,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.51470/plantarchives.2026.v26.no.1.102",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7160822521"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4fd2b350035ae65c",
