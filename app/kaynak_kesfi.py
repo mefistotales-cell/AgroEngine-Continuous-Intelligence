@@ -13,13 +13,18 @@ Her kaynak için (robots izniyle, kaynak başına en çok 1 + SAYFA_SINIRI istek
 Sonuç `kaynak-kesfi.json`; sunucu paketiyle GitHub'a gelir (`server-status.json` → `kaynak_kesfi`). Engel aşılmaz:
 robots yasağı, 403 ve zaman aşımı olduğu gibi yazılır.
 
-    python -m app.kaynak_kesfi CIKTI_KLASORU [--kaynak TÜİK --kaynak TMO ...]
+    python -m app.kaynak_kesfi CIKTI_KLASORU [--kaynak TÜİK --kaynak TMO ...] [--son DURUM/kaynak-kesfi-son.json]
+
+`--son` verilirse keşif en çok ARALIK_SAAT (24 saat) bir çalışır: dosyadaki son çalışma zamanı daha yeniyse adım
+hiç istek göndermeden "atlandı" der ve çıktı yazmaz (`server_sync.son_kesif` önceki çalışmanın sonucunu bulur).
+Damga yalnız keşif tamamlanınca yazılır; yarıda kalan çalışma bir sonraki döngüde yinelenir.
 """
 import argparse
 import json
 import re
 import urllib.parse
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from app import liste_okuyucu as lo
@@ -28,6 +33,7 @@ V2_KATMAN = "Kaynak keşfi"
 VARSAYILAN = ("TÜİK", "TMO", "TCMB", "Tarım ve Orman Bakanlığı", "TAGEM", "DSİ")
 SAYFA_SINIRI = 8
 GRUP_SINIRI = 6
+ARALIK_SAAT = 24
 HABER = re.compile(r"haber|duyuru|bulten|bülten|basin|basın|news|press|aktuel|duyurular|etkinlik", re.I)
 
 
@@ -121,12 +127,38 @@ def run(cikti, adlar=VARSAYILAN):
     return rapor
 
 
-def main(argv=None):
+def zamani_geldi(son_dosya, simdi=None):
+    """Son keşiften bu yana ARALIK_SAAT geçtiyse (ya da kayıt yoksa/bozuksa) True."""
+    simdi = simdi or datetime.now(timezone.utc)
+    try:
+        son = datetime.fromisoformat(json.loads(Path(son_dosya).read_text())["ts"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return simdi - son >= timedelta(hours=ARALIK_SAAT)
+
+
+def damgala(son_dosya, simdi=None):
+    simdi = simdi or datetime.now(timezone.utc)
+    p = Path(son_dosya)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    gecici = p.with_suffix(".tmp")
+    gecici.write_text(json.dumps({"ts": simdi.isoformat(timespec="seconds")}))
+    gecici.replace(p)
+
+
+def main(argv=None, simdi=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cikti")
     ap.add_argument("--kaynak", action="append")
+    ap.add_argument("--son", help="son çalışma damgası; verilirse keşif en çok 24 saatte bir çalışır")
     x = ap.parse_args(argv)
-    run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN)
+    if x.son and not zamani_geldi(x.son, simdi):
+        print(json.dumps({"atlandi": f"son keşif {ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
+        return None
+    rapor = run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN)
+    if x.son:
+        damgala(x.son, simdi)
+    return rapor
 
 
 if __name__ == "__main__":

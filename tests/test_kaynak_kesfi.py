@@ -63,3 +63,27 @@ def test_kesif_pakete_ve_durum_dosyasina(tmp_path):
     b2 = {**b, "kaynak_kesfi": None}
     ss.ingest(b2, tmp_path / "h.duckdb", st)  # yeni keşif yoksa önceki korunur
     assert json.loads(st.read_text())["kaynak_kesfi"]["ts"] == "20261213T060000Z"
+
+
+def test_kesif_24_saatte_bir_calisir(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    cagri = []
+    monkeypatch.setattr(kk, "run", lambda cikti, adlar: cagri.append(cikti) or {"kaynaklar": []})
+    son = tmp_path / "state" / "kaynak-kesfi-son.json"
+    t0 = datetime(2026, 12, 13, 8, 0, tzinfo=timezone.utc)
+    assert kk.main([str(tmp_path / "o1"), "--son", str(son)], simdi=t0) is not None  # ilk çalışma
+    assert kk.main([str(tmp_path / "o2"), "--son", str(son)], simdi=t0 + timedelta(hours=23, minutes=59)) is None
+    assert kk.main([str(tmp_path / "o3"), "--son", str(son)], simdi=t0 + timedelta(hours=24)) is not None
+    assert len(cagri) == 2 and json.loads(son.read_text())["ts"].startswith("2026-12-14T08:00")
+    son.write_text("bozuk")  # bozuk damga: güvenli tarafta çalışır
+    assert kk.main([str(tmp_path / "o4"), "--son", str(son)], simdi=t0) is not None
+
+
+def test_atlanan_dongude_onceki_kesif_pakete_girer(tmp_path):
+    state = tmp_path / "state"
+    eski, yeni = state / "runs" / "20261213T060000Z", state / "runs" / "20261213T070000Z"
+    (eski / "pilot-output").mkdir(parents=True)
+    (yeni / "pilot-output").mkdir(parents=True)  # bu döngüde keşif atlandı: dosya yok
+    (eski / "pilot-output" / "kaynak-kesfi.json").write_text(json.dumps({"kaynaklar": [{"name": "TMO"}]}))
+    beats = [{"ts": "20261213T060000Z", "run": str(eski)}, {"ts": "20261213T070000Z", "run": str(yeni)}]
+    assert ss.son_kesif(state, beats)["ts"] == "20261213T060000Z"
