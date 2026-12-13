@@ -108,7 +108,8 @@ def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
 
 def test_three_prototype_questions_run_all_steps_on_repo_data():
     """V2 §16: prototip soruları (üç özgün + dört SPB ürünü) yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
-    sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
+    sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]
+               if s["id"].startswith("prototip-")}
     assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye",
                             "prototip-d-ege-incir", "prototip-e-antep-fistigi", "prototip-f-kanatli", "prototip-g-su-urunleri"}
     sonuc = {i: ay.arastir(s, simdi=SIMDI) for i, s in sorular.items()}
@@ -267,3 +268,15 @@ def test_memory_and_report_handle_province_with_only_spb_records():
     assert h["adaylar"] == [{"tur": "resmi_yayin", "il": "Hatay", "urun": "citrus", "yil": 2023,
                              "alanlar": {"Ürün": "Portakal [x]"}, "Üretim": 10.0, "kaynak": spb[0]["kaynak"],
                              "dogrulama": "d"}] and h["yazildi"] is False
+
+
+def test_v7_pilot_sorulari_calisir():
+    """V7 §25: yapılandırmadaki V7 pilot soruları (config/v7_gelistirme.json soru_id) tanımlı ve bütün adımlar tamamlanır."""
+    tum = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
+    v7 = json.loads((ay.ROOT / "config" / "v7_gelistirme.json").read_text(encoding="utf-8"))
+    istenen = {p["soru_id"] for p in v7["pilot_arastirmalar"] if p["soru_id"]}
+    assert istenen <= set(tum)
+    for i in sorted(x for x in istenen if x.startswith("v7-")):
+        k = ay.arastir(tum[i], simdi=SIMDI)
+        assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
+        assert k["sonuc"]["eksikler"]["eksikler"], i  # eksik bilgi açıkça listelenir

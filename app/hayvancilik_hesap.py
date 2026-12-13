@@ -171,3 +171,102 @@ def kiyas(a, b):
     fark = (sag - sol) / abs(sol) * 100
     return {"durum": "hesap", "deger": _para(fark), "birim": "yuzde",
             "neden": "aynı gösterge, dönem, birim ve ölçüm türü"}
+
+
+# ---------------------------------------------------------------------------
+# V7 §11: hayvancılık ekonomik performans göstergeleri. Katsayı yok; yalnız verilen kaynaklı sayılar.
+# Kapsam metni (işletme büyüklüğü, ırk, üretim dönemi, iklim, verim) zorunludur: farklı kapsamlar kıyas() ile
+# karşılaştırılmaz.
+ZORUNLU_KALEMLER = ("yem", "iscilik", "veteriner", "enerji_su", "amortisman")
+SABIT_KALEMLER = frozenset({"amortisman", "finansman", "kira"})
+URETIM_BIRIMLERI = frozenset({"L süt", "kg süt", "kg canlı ağırlık artışı", "kg karkas", "kg canlı", "adet yumurta",
+                              "kg bal", "kg balık"})
+
+
+def _kapsam_eksik(kapsam):
+    return [] if str(kapsam or "").strip() else ["kapsam"]
+
+
+def et_yem_paritesi(et_fiyati, yem_fiyati, *, et_birim, yem_birim):
+    """Et fiyatı (TL/kg canlı ya da karkas) / yem fiyatı (TL/kg): bir kg etin aldığı yem kütlesi."""
+    if yem_birim != "TL/kg" or et_birim not in ("TL/kg canlı", "TL/kg karkas"):
+        return {"durum": "karsilastirilamaz", "deger": None, "neden": f"tanımlı çarpan yok: {et_birim} / {yem_birim}"}
+    et, yem = sayi(et_fiyati, "et fiyatı"), sayi(yem_fiyati, "yem fiyatı")
+    if et < 0 or yem <= 0:
+        return {"durum": "hesaplanamadi", "deger": None, "neden": "yem fiyatı sıfır ya da negatif fiyat"}
+    return {"durum": "hesap", "olcum_turu": "hesap", "deger": _para(et / yem),
+            "birim": "kg yem/kg " + ("canlı" if et_birim.endswith("canlı") else "karkas"),
+            "tanim": "Et fiyatı / yem fiyatı. Canlı ve karkas fiyatı birbirine çevrilmez.", "neden": ""}
+
+
+def yem_donusum_orani(yem_kg, urun_kg, *, urun, kapsam):
+    """Tüketilen yem (kg) / üretilen ürün (kg canlı ağırlık artışı, kg yumurta, kg süt). Düşük değer daha verimlidir."""
+    eksik = [a for a, v in (("yem_kg", yem_kg), ("urun_kg", urun_kg)) if v in (None, "")] + _kapsam_eksik(kapsam)
+    if eksik:
+        return {"durum": "kanit_gerekli", "deger": None, "eksik": eksik, "neden": "eksik girdiyle oran yazılmaz"}
+    yem, urun_miktar = sayi(yem_kg, "yem"), sayi(urun_kg, "ürün")
+    if urun_miktar <= 0 or yem < 0:
+        return {"durum": "hesaplanamadi", "deger": None, "neden": "ürün miktarı sıfır ya da negatif"}
+    return {"durum": "hesap", "olcum_turu": "hesap", "deger": format((yem / urun_miktar).quantize(Decimal("0.001"),
+            rounding=ROUND_HALF_UP), "f"), "birim": f"kg yem/kg {urun}", "kapsam": str(kapsam).strip(), "neden": ""}
+
+
+def gunluk_yem_maliyeti(rasyon, *, kapsam):
+    """Hayvan başına günlük yem maliyeti = Σ(kg/gün × TL/kg). Rasyondaki her kalem miktar ve fiyat taşır."""
+    eksik = _kapsam_eksik(kapsam)
+    if not rasyon:
+        eksik.append("rasyon")
+    satirlar = []
+    for i, kalem in enumerate(rasyon or []):
+        ad = kalem.get("ad") or f"kalem {i + 1}"
+        if kalem.get("kg_gun") in (None, "") or kalem.get("tl_kg") in (None, ""):
+            eksik.append(ad)
+            continue
+        kg, tl = sayi(kalem["kg_gun"], f"{ad} miktarı"), sayi(kalem["tl_kg"], f"{ad} fiyatı")
+        if kg < 0 or tl < 0:
+            raise ValueError(f"{ad}: negatif değer")
+        satirlar.append({"ad": ad, "tl_gun": _para(kg * tl)})
+    if eksik:
+        return {"durum": "kanit_gerekli", "deger": None, "birim": "TL/baş/gün", "eksik": eksik,
+                "neden": "eksik kalemle günlük yem maliyeti yazılmaz"}
+    toplam = sum(Decimal(s["tl_gun"]) for s in satirlar)
+    return {"durum": "hesap", "olcum_turu": "hesap", "deger": _para(toplam), "birim": "TL/baş/gün",
+            "satirlar": satirlar, "kapsam": str(kapsam).strip(), "neden": ""}
+
+
+def uretim_ekonomisi(*, kalemler, uretim, birim, kapsam, satis_fiyati=None, yan_gelir=None):
+    """Birim üretim maliyeti, brüt/net kâr ve başabaş satış fiyatı (litre süt, kg et, yumurta başına…).
+
+    kalemler: {"yem", "iscilik", "veteriner", "enerji_su", "amortisman"} zorunlu, ek kalemler serbest (TL, aynı dönem).
+    Sabit: amortisman, finansman, kira; diğerleri değişken. Eksik zorunlu kalemde toplam yazılmaz.
+    """
+    if birim not in URETIM_BIRIMLERI:
+        return {"durum": "karsilastirilamaz", "deger": None, "neden": f"üretim birimi tanımsız: {birim}"}
+    kalemler = kalemler or {}
+    eksik = [k for k in ZORUNLU_KALEMLER if kalemler.get(k) in (None, "")] + _kapsam_eksik(kapsam)
+    if uretim in (None, ""):
+        eksik.append("uretim")
+    if eksik:
+        return {"durum": "kanit_gerekli", "deger": None, "eksik": eksik, "neden": "eksik kalemle maliyet yazılmaz"}
+    tutar = {k: sayi(v, k) for k, v in kalemler.items() if v not in (None, "")}
+    if any(v < 0 for v in tutar.values()):
+        raise ValueError("gider kalemi negatif olamaz")
+    miktar = sayi(uretim, "üretim")
+    if miktar <= 0:
+        return {"durum": "hesaplanamadi", "deger": None, "neden": "üretim sıfır ya da negatif"}
+    yan = sayi(yan_gelir, "yan gelir") if yan_gelir not in (None, "") else Decimal(0)
+    sabit = sum((v for k, v in tutar.items() if k in SABIT_KALEMLER), Decimal(0))
+    toplam = sum(tutar.values(), Decimal(0))
+    degisken = toplam - sabit
+    out = {"durum": "hesap", "olcum_turu": "hesap", "kapsam": str(kapsam).strip(), "birim": f"TL/{birim}",
+           "toplam_maliyet": _para(toplam), "degisken_gider": _para(degisken), "sabit_gider": _para(sabit),
+           "birim_maliyet": _para(toplam / miktar), "basabas_fiyat": _para((toplam - yan) / miktar),
+           "kalem_paylari": {k: _para(v / toplam * 100) if toplam else None for k, v in sorted(tutar.items())},
+           "brut_kar": None, "net_kar": None, "neden": ""}
+    out["deger"] = out["birim_maliyet"]
+    if satis_fiyati not in (None, ""):
+        gelir = sayi(satis_fiyati, "satış fiyatı") * miktar + yan
+        out.update(gelir=_para(gelir), brut_kar=_para(gelir - degisken), net_kar=_para(gelir - toplam))
+    else:
+        out["neden"] = "satış fiyatı yok: kâr yazılmadı"
+    return out

@@ -93,3 +93,18 @@ Birinci dilim bu depoda: dört arşiv, soru-kanıt katmanı, iki pilot. Ayrınt�
 | 8 | Kalan 18 pilot. Sığır ithalatı, Brezilya eti, Yeni Zelanda merası, Hollanda verimi, İrlanda, buzağı kaybı, küçük işletme, alternatif yem, sıcak stres, küçükbaş, kooperatif, robot, gübre, kanatlı FCR, bal, hastalık, destek, ölçülmüş model | sonraki |
 
 Diller: TR, EN, DE, FR, ES, PT, ZH, JA. Birinci dilimde FAOSTAT İngilizce alan adı ve Türkçe kayıt yan yana durur. Diğer diller sonraki dilimdedir. Her dilde de kaynak zorunludur.
+
+# V7: teknoloji, hayvancılık, patent ve üretim ekonomisi (13 Aralık 2026)
+
+Ölçüm ve kalan iş `docs/V7_DENETIM.md` (`python scripts/v7_denetim.py --arsiv archive/research.duckdb --md docs/V7_DENETIM.md`). Hedef kaynak sayısı değil, okunan ve hazineyi besleyen kaynaktır.
+
+| Parça | Durum |
+|---|---|
+| Dört alan envanteri (kayıtlı / okunan / besleyen ayrı) | var; okunan teknoloji 5/80, hayvancılık 9/60, patent 0/40, ekonomi 6/60 |
+| Talimat kaynaklarının eşlenmesi, mükerrersiz ekleme | var; 145 kaynağın hepsi bir listede, 43 yeni hedef |
+| Kanıt eşlemesi B0–B5 | var; mevcut B0–B6 ve doğrulama durumuna bağlı |
+| Teknoloji, patent, maliyet ve hayvancılık kayıt standartları | var (kod + test); gerçek kayıt girişi sonraki iş |
+| 23 ürün maliyet listesi | 13 ürün motorda; 10 ürün AGROVOC ve kullanım miktarı bekliyor |
+| 20 pilot araştırma | 10 pilot soruya bağlı; 10 pilot soru tanımı bekliyor |
+| Derin araştırma haftalık programı | yapılandırmada; zamanlayıcıya bağlama 14 Aralık 2026 13.50 TSİ dondurması sonrası |
+| Patent ve Ar-Ge okuyucuları | API, açık veri ve lisans doğrulaması bekliyor; otomatik erişim kurulmadı |

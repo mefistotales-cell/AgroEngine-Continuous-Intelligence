@@ -141,6 +141,38 @@ def blend(rows):
     return {"npv": [row["npv"] for row in rows], "yatirim_tavsiyesi": "verilmez"}
 
 
+# V7 §22: teknoloji başına ekonomik senaryolar. "mevcut" yatırımsız karşılaştırma tabanıdır; diğerleri scenario() ile hesaplanır.
+V7_SCENARIOS = ("mevcut", "teknoloji", "dusuk_yatirim", "orta_yatirim", "kooperatif", "olumsuz_piyasa")
+
+
+def v7_scenarios(cases):
+    """Mevcut yöntem + beş yatırım senaryosu. Kanıtlanmış (bağımsız saha) ve varsayımsal tasarruf ayrı listelenir.
+
+    cases: {senaryo_adı: scenario() girdisi}; "mevcut" verilmez (yatırım yok, fark 0). Eksik senaryo hesaplanmaz,
+    "eksik" listesine yazılır. Farklı talep sınıfları toplanmaz; tavsiye üretilmez.
+    """
+    unknown = set(cases) - set(V7_SCENARIOS[1:])
+    if unknown:
+        raise ValueError(f"Tanımsız senaryo: {sorted(unknown)}")
+    rows = [{"senaryo": "mevcut", "yatirim": 0, "yillik_net_fark": 0, "kanit": "taban"}]
+    for name in V7_SCENARIOS[1:]:
+        if name not in cases:
+            continue
+        res = scenario(cases[name])
+        rows.append({"senaryo": name, "yatirim": res["capex_per_unit"] * cases[name]["size"],
+                     "yillik_net_fark": res["annual_benefit"], "geri_odeme_yil": res["payback_years"], "npv": res["npv"],
+                     "kanit": "kanıtlanmış" if res["claim_class"] == "bağımsız saha sonucu" else "varsayımsal",
+                     "claim_class": res["claim_class"]})
+    return {
+        "rows": rows,
+        "eksik": [n for n in V7_SCENARIOS[1:] if n not in cases],
+        "kanitlanmis": [r["senaryo"] for r in rows if r["kanit"] == "kanıtlanmış"],
+        "varsayimsal": [r["senaryo"] for r in rows if r["kanit"] == "varsayımsal"],
+        "yatirim_tavsiyesi": "verilmez",
+        "not": "Kanıtlanmış ve varsayımsal tasarruf birbirine eklenmez.",
+    }
+
+
 def financing(case):
     """Eşit yıllık taksit; ücret ve vergiler teklifte ayrıca gösterilmelidir."""
     loan = economics.param(case, "loan_amount", True)["value"]

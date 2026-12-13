@@ -5395,6 +5395,264 @@
    "kategori": "patent_arge",
    "tur": "kurum",
    "adres": "epo.org"
+  },
+  {
+   "ad": "Fraunhofer",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "fraunhofer.de"
+  },
+  {
+   "ad": "MIT Open Agriculture arşivi",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lincoln Agri-Robotics",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "UC Davis Smart Farm",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cornell Digital Agriculture",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "cida.cornell.edu"
+  },
+  {
+   "ad": "University of Sydney Australian Centre for Robotics",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Carnegie Mellon Robotics Institute",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ri.cmu.edu"
+  },
+  {
+   "ad": "University of Illinois Center for Digital Agriculture",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "digitalag.illinois.edu"
+  },
+  {
+   "ad": "University of Nebraska Agricultural Technology",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Purdue Agricultural and Biological Engineering",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "engineering.purdue.edu/abe"
+  },
+  {
+   "ad": "OpenDroneMap",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "opendronemap.org"
+  },
+  {
+   "ad": "OpenET",
+   "kategori": "tarim_teknolojisi",
+   "tur": "veri_seti",
+   "adres": "openetdata.org"
+  },
+  {
+   "ad": "QGIS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "qgis.org"
+  },
+  {
+   "ad": "FIWARE",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "fiware.org"
+  },
+  {
+   "ad": "FarmBot",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "farm.bot"
+  },
+  {
+   "ad": "Open Food Network",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "openfoodnetwork.org"
+  },
+  {
+   "ad": "GitHub açık kaynak tarım projeleri",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kanal",
+   "adres": null
+  },
+  {
+   "ad": "Precision Farming Dealer",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "precisionfarmingdealer.com"
+  },
+  {
+   "ad": "AgriFoodTech araştırma ağları",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Farm Progress teknoloji yayınları",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "farmprogress.com"
+  },
+  {
+   "ad": "DLG Innovation Awards",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "dlg.org"
+  },
+  {
+   "ad": "World Poultry Science Association",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "wpsa.com"
+  },
+  {
+   "ad": "University of Wisconsin Dairy Research",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cornell PRO-DAIRY",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Penn State Dairy Extension",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "extension.psu.edu/animals-and-livestock/dairy"
+  },
+  {
+   "ad": "University of Minnesota Dairy Extension",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Florida Animal Sciences",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animal.ifas.ufl.edu"
+  },
+  {
+   "ad": "UC Davis Animal Science",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animalscience.ucdavis.edu"
+  },
+  {
+   "ad": "Kansas State Animal Sciences",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "asi.k-state.edu"
+  },
+  {
+   "ad": "Texas A&M Animal Science",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animalscience.tamu.edu"
+  },
+  {
+   "ad": "Wageningen Livestock Research",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "INRAE Animal Nutrition",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Friedrich-Loeffler-Institut",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "fli.de"
+  },
+  {
+   "ad": "FAO yem araştırmaları",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Iowa State Ag Decision Maker",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "extension.iastate.edu/agdm"
+  },
+  {
+   "ad": "University of Nebraska Crop Budgets",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "North Dakota State Crop Budgets",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "University of Illinois Farmdoc",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "farmdoc.illinois.edu"
+  },
+  {
+   "ad": "Teagasc National Farm Survey",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "AHDB Farm Economics",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "ahdb.org.uk"
+  },
+  {
+   "ad": "DairyNZ Economic Survey",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "ABARES Farm Surveys",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.gov.au/abares"
+  },
+  {
+   "ad": "CONAB üretim maliyetleri",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "conab.gov.br"
   }
  ]
 }
