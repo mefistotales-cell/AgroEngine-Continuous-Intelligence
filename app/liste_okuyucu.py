@@ -15,6 +15,7 @@ Engel aşılmaz: 403/Cloudflare sayfası hata olarak kalır. İstek sayısı kay
 import re
 from collections import Counter
 import html
+import json
 from urllib.parse import urljoin, urlsplit
 
 V2_KATMAN = "Veri toplama"
@@ -93,13 +94,22 @@ def gorunur_tarih(govde):
     return next(iter(bulunan), None)
 
 
+_HEADLINE = r'"headline"\s*:\s*"((?:[^"\\]|\\.)+)"'
+
+
 def basliklar(govde):
     """Başlık adayları, öncelik sırasıyla: JSON-LD headline > her <h1> > og:title > <title> > her <h2>.
     (DLG'de og:title genel 'Detail' sözcüğü; TİGEM'de ilk <h1> boş; Ticaret'te <h1> site adı, başlık <h2>'de.)"""
-    for rx in (r'"headline"\s*:\s*"([^"]+)"', r"<h1[^>]*>(.*?)</h1>", r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"',
+    for rx in (_HEADLINE, r"<h1[^>]*>(.*?)</h1>", r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"',
                r"<title[^>]*>(.*?)</title>", r"<h2[^>]*>(.*?)</h2>"):
         for m in re.finditer(rx, govde, re.S):
-            ad = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(1)))).strip()
+            ham = m.group(1)
+            if rx is _HEADLINE:  # JSON dizgesi: \u00dc ve \" kaçışları çözülür (TÜBİTAK MAM, 13 Ara 2026)
+                try:
+                    ham = json.loads('"' + ham + '"')
+                except ValueError:
+                    pass
+            ad = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>|\s+", " ", ham))).strip()
             if len(ad) > 8:
                 yield ad
 
