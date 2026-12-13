@@ -19,6 +19,12 @@ Sonuç `kaynak-kesfi.json`; sunucu paketiyle GitHub'a gelir (`server-status.json
 robots yasağı, 403 ve zaman aşımı olduğu gibi yazılır.
 
     python -m app.kaynak_kesfi CIKTI_KLASORU [--kaynak TÜİK --kaynak TMO ...] [--son DURUM/kaynak-kesfi-son.json]
+    python -m app.kaynak_kesfi CIKTI_KLASORU --adaylar config/kuresel_kesif.json --dosya kuresel-kesif.json --okuma
+
+Küresel 1000 (13 Ara 2026): `--adaylar` başka bir aday dosyası verir ve varsayılan Türkiye kaynaklarını bırakır
+(yalnız o dosyadaki adaylar); `--dosya` çıktı adını değiştirir (sunucu paketinde ayrı anahtar). `--okuma` her aday için
+üretim okuyucusunun (`source_intake.read_once`: akış, haber site haritası) sonucunu da yazar: bulut makinesinden
+açılmayan kaynağın sunucudan okunup okunamadığı ölçülür. Okunan öğe hazineye yazılmaz; yalnız sayı ve ilk başlıklar.
 
 `--son` verilirse keşif en çok ARALIK_SAAT (24 saat) bir çalışır: dosyadaki son çalışma zamanı daha yeniyse adım
 hiç istek göndermeden "atlandı" der ve çıktı yazmaz (`server_sync.son_kesif` önceki çalışmanın sonucunu bulur).
@@ -200,7 +206,15 @@ def adaylar(yol=ADAYLAR):
         return []
 
 
-def run(cikti, adlar=VARSAYILAN, aday_listesi=None):
+def okuma_ozeti(r):
+    """read_once sonucunun ölçüm özeti (öğelerin kendisi yazılmaz)."""
+    its = r.get("items") or []
+    return {"durum": r.get("status"), "yontem": r.get("method"), "akis": r.get("feed_url"),
+            "site_haritalari": r.get("sitemaps_read"), "oge": len(its), "hata": (r.get("error") or "")[:160] or None,
+            "ilk_basliklar": [str(i.get("title") or "")[:120] for i in its[:3]]}
+
+
+def run(cikti, adlar=VARSAYILAN, aday_listesi=None, dosya="kaynak-kesfi.json", okuma=False):
     from app import robots_gate
     from app import source_intake as si
     from app.research_network import registry
@@ -215,6 +229,13 @@ def run(cikti, adlar=VARSAYILAN, aday_listesi=None):
         r = kesfet(source, si.fetch, lambda u: robots_gate.rules_for(u, si.fetch_robots), si.ACCEPT_HTML, si.AGENT)
         if r.get("tarihli_ornek"):
             r["liste_denemesi"] = liste_denemesi({**varsayilan, **source}, r, okur)
+        if okuma:
+            try:
+                r["okuma"] = okuma_ozeti(okur({k: v for k, v in source.items() if k not in ("kategori", "bulut_hatasi")}))
+            except Exception as e:  # noqa: BLE001
+                r["okuma"] = {"durum": "istisna", "hata": f"{type(e).__name__}: {str(e)[:120]}"}
+            if source.get("bulut_hatasi"):
+                r["bulut_hatasi"] = source["bulut_hatasi"]
         return {**r, "aday": True, "kategori": source.get("kategori")} if aday else r
     from concurrent.futures import ThreadPoolExecutor
     isler = [(kayit[ad], False) if ad in kayit else ad for ad in adlar]
@@ -224,7 +245,7 @@ def run(cikti, adlar=VARSAYILAN, aday_listesi=None):
     rapor = {"kaynaklar": sonuc, "ozet": dict(Counter("tarihli" if r.get("tarihli_ornek") else "tarihsiz" for r in sonuc)),
              "publish_enabled": False}
     Path(cikti).mkdir(parents=True, exist_ok=True)
-    (Path(cikti) / "kaynak-kesfi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1))
+    (Path(cikti) / dosya).write_text(json.dumps(rapor, ensure_ascii=False, indent=1))
     print(json.dumps(rapor["ozet"], ensure_ascii=False))
     return rapor
 
@@ -253,11 +274,18 @@ def main(argv=None, simdi=None):
     ap.add_argument("cikti")
     ap.add_argument("--kaynak", action="append")
     ap.add_argument("--son", help="son çalışma damgası; verilirse keşif en çok 24 saatte bir çalışır")
+    ap.add_argument("--adaylar", help="başka aday dosyası ({\"adaylar\": [...]}); verilirse varsayılan kaynaklar bırakılır")
+    ap.add_argument("--dosya", default="kaynak-kesfi.json", help="çıktı dosyasının adı")
+    ap.add_argument("--okuma", action="store_true", help="her aday için üretim okuyucusunun sonucunu da yaz")
     x = ap.parse_args(argv)
     if x.son and not zamani_geldi(x.son, simdi):
         print(json.dumps({"atlandi": f"son keşif {ARALIK_SAAT} saatten yeni"}, ensure_ascii=False))
         return None
-    rapor = run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN)
+    ek = {k: v for k, v in (("dosya", x.dosya), ("okuma", x.okuma)) if v != {"dosya": "kaynak-kesfi.json", "okuma": False}[k]}
+    if x.adaylar:
+        rapor = run(x.cikti, tuple(x.kaynak or ()), adaylar(x.adaylar), **ek)
+    else:
+        rapor = run(x.cikti, tuple(x.kaynak) if x.kaynak else VARSAYILAN, **ek)
     if x.son:
         damgala(x.son, simdi)
     return rapor
