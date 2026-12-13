@@ -1,0 +1,1403 @@
+{
+ "no": 20,
+ "ad": "gelecegin-tarim-teknolojileri",
+ "baslik": "Geleceğin tarım teknolojileri",
+ "soru": "Henüz yaygınlaşmamış, laboratuvar ya da prototip aşamasındaki tarım teknolojileri neler?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "emerging agricultural technology prototype nanotechnology biosensor robot"
+  ],
+  [
+   "tr",
+   "yeni tarım teknolojisi prototip nanoteknoloji biyosensör"
+  ],
+  [
+   "de",
+   "neue Agrartechnologie Prototyp Nanotechnologie Biosensor"
+  ],
+  [
+   "fr",
+   "technologie agricole émergente prototype nanotechnologie biocapteur"
+  ],
+  [
+   "es",
+   "tecnología agrícola emergente prototipo nanotecnología biosensor"
+  ],
+  [
+   "pt",
+   "tecnologia agrícola emergente protótipo nanotecnologia biossensor"
+  ],
+  [
+   "ja",
+   "農業 新技術 ナノテクノロジー バイオセンサー"
+  ],
+  [
+   "zh",
+   "农业 新兴技术 纳米技术 生物传感器"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "emerging agricultural technology prototype nanotechnology biosensor robot",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "emerging agricultural technology prototype nanotechnology biosensor robot",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "emerging agricultural technology prototype nanotechnology biosensor robot",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "emerging agricultural technology prototype nanotechnology biosensor robot",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "yeni tarım teknolojisi prototip nanoteknoloji biyosensör",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "yeni tarım teknolojisi prototip nanoteknoloji biyosensör",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "yeni tarım teknolojisi prototip nanoteknoloji biyosensör",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "neue Agrartechnologie Prototyp Nanotechnologie Biosensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "neue Agrartechnologie Prototyp Nanotechnologie Biosensor",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "neue Agrartechnologie Prototyp Nanotechnologie Biosensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "technologie agricole émergente prototype nanotechnologie biocapteur",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "technologie agricole émergente prototype nanotechnologie biocapteur",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "technologie agricole émergente prototype nanotechnologie biocapteur",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "tecnología agrícola emergente prototipo nanotecnología biosensor",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "tecnología agrícola emergente prototipo nanotecnología biosensor",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "tecnología agrícola emergente prototipo nanotecnología biosensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "tecnologia agrícola emergente protótipo nanotecnologia biossensor",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "tecnologia agrícola emergente protótipo nanotecnologia biossensor",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "tecnologia agrícola emergente protótipo nanotecnologia biossensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "農業 新技術 ナノテクノロジー バイオセンサー",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "農業 新技術 ナノテクノロジー バイオセンサー",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "農業 新技術 ナノテクノロジー バイオセンサー",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "农业 新兴技术 纳米技术 生物传感器",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "农业 新兴技术 纳米技术 生物传感器",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "农业 新兴技术 纳米技术 生物传感器",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 120,
+  "ilgili_yayin": 55,
+  "cozum_cumlesi_olan": 10,
+  "olculmus_etki_olan": 2,
+  "dil_basina": {
+   "en": 17,
+   "de": 11,
+   "bilinmiyor": 9,
+   "pt": 8,
+   "es": 6,
+   "ja": 2,
+   "tr": 1,
+   "ca": 1
+  },
+  "acik_erisim": 26,
+  "turkiye_adresli": 1,
+  "ozet_tamamlanan": 11,
+  "ozetsiz": 21,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.glohj.2021.11.008",
+   "doi": "10.1016/j.glohj.2021.11.008",
+   "baslik": "Sensors and healthcare 5.0: transformative shift in virtual care through emerging digital health technologies",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Global Health Journal",
+   "url": "https://doi.org/10.1016/j.glohj.2021.11.008",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BW",
+    "SZ",
+    "ZA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Healthcare 5.0 provides healthcare services including patient remote monitoring, tracking and virtual clinics, emotive telemedicine, ambient assisted living, smart self-management, wellness monitoring and control, smart treatment reminders, compliance and adherence, and personalized and connected h…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15446/mo.n66.102031",
+   "doi": "10.15446/mo.n66.102031",
+   "baslik": "Nanociencia y nanotecnología en la educación actual: una propuesta interdisciplinaria emergente poscovid-19",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "MOMENTO",
+   "url": "https://doi.org/10.15446/mo.n66.102031",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A manera de conclusión, se hace un llamado a las instituciones para implementar la enseñanza de la nanociencia y nanotecnología en la educación básica, fundamental y superior, como generadores de nuevas habilidades científicas en los estudiantes y la mejora en la formación del docente, debido a el…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53964/jmn.2026002",
+   "doi": "10.53964/jmn.2026002",
+   "baslik": "Emerging Nanotechnology and Advances in Biosensor Systems for Heavy Metal Detection in Water: A Review",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Journal of Modern Nanotechnology",
+   "url": "https://doi.org/10.53964/jmn.2026002",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Overall, the studies carried out suggest that integrating nanotechnology with sensing techniques can offer more useful and effective tools for monitoring heavy metal contamination in water.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.ijin.2022.09.004",
+   "doi": "10.1016/j.ijin.2022.09.004",
+   "baslik": "Enhancing smart farming through the applications of Agriculture 4.0 technologies",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Intelligent Networks",
+   "url": "https://doi.org/10.1016/j.ijin.2022.09.004",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Most of this information was previously untouched, but with the help of big data technologies, such information can be used to improve the performance and production of any crop.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21814/perspectivas.3618",
+   "doi": "10.21814/perspectivas.3618",
+   "baslik": "As nanotecnologias e as indústrias: aplicações e implicações",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Perspectivas - Journal of Political Science",
+   "url": "https://doi.org/10.21814/perspectivas.3618",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "PT"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Em paralelo, os países devem implementar políticas internas para adaptarem o enquadramento institucional e social dos territórios às tecnologias emergentes, incluindo no debate social sobre as suas aplicações.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1553/ita-ms-07-05s",
+   "doi": "10.1553/ita-ms-07-05s",
+   "baslik": "Sicherheitsansprüche an neue Technologien - das Beispiel Nanotechnologie",
+   "yil": 2007,
+   "dil": "de",
+   "dergi": "ITA-Manu:scripte (Arbeitspapiere)",
+   "url": "https://doi.org/10.1553/ita-ms-07-05s",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "AT",
+    "DE"
+   ],
+   "bulan": [
+    "crossref:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Thus, more attention should be paid to embedding strategic technologies in society.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.nxnano.2026.100479",
+   "doi": "10.1016/j.nxnano.2026.100479",
+   "baslik": "Advances in supercapacitor technology: Materials, design, and emerging applications",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Next Nanotechnology",
+   "url": "https://doi.org/10.1016/j.nxnano.2026.100479",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "MXene-MOF composites and core-shell nanostructures are two examples of hybrid materials that have shown promise in enhancing conductivity, stability, and capacitance.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1021/acsomega.5c06072",
+   "doi": "10.1021/acsomega.5c06072",
+   "baslik": "Improving Clinical Diagnostics and Patient Care through Artificial Intelligence and Biosensor Technologies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "ACS Omega",
+   "url": "https://doi.org/10.1021/acsomega.5c06072",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BE",
+    "PL"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "By exploring innovative approaches to overcome challenges, this study emphasizes the possibility of AI-enhanced biosensing systems to significantly improve healthcare results and support individualized medicine.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/hnicem64917.2024.11258853",
+   "doi": "10.1109/hnicem64917.2024.11258853",
+   "baslik": "Initial Development of an Automated Coconut Tapping Robot Prototype",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "2024 IEEE 16th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM)",
+   "url": "https://doi.org/10.1109/hnicem64917.2024.11258853",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "ulkeler": [
+    "PH"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The prototype shows potential for improving safety, productivity, and sustainability in the coconut industry specifically in the coconut tapping sector.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.48160/25913530di08.80",
+   "doi": "10.48160/25913530di08.80",
+   "baslik": "Política de nanotecnología y transplante de categorías: un estudio de caso en contexto semiperiférico",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Divulgatio Perfiles académicos de posgrado",
+   "url": "https://doi.org/10.48160/25913530di08.80",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "AR",
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Argentina, se propone concentrar una parte importante de sus recursos de financiamiento público y de gestión en el desarrollo de capacidades para que una tecnología de propósito general (TPG), que está en la etapa de irrupción, se oriente a mejorar la competitividad de su economía y, en consecuenci…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22201/ceiich.24485691e.2027.38.69931",
+   "doi": "10.22201/ceiich.24485691e.2027.38.69931",
+   "baslik": "Sensores electroquímicos basados en nanomateriales para la detección de herbicidas en agua: aplicaciones y perspectivas en México",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Mundo Nano Revista Interdisciplinaria en Nanociencia y Nanotecnología",
+   "url": "https://doi.org/10.22201/ceiich.24485691e.2027.38.69931",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.48175/ijarsct-38830",
+   "doi": "10.48175/ijarsct-38830",
+   "baslik": "An Agricultural Skid-Steering Robot for Tomato Leaf Disease Detection and Targeted Pesticide Spraying: An Updated Prototype and Current Technology",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "International Journal of Advanced Research in Science Communication and Technology",
+   "url": "https://doi.org/10.48175/ijarsct-38830",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.aac.2023.11.001",
+   "doi": "10.1016/j.aac.2023.11.001",
+   "baslik": "Smart agriculture and nanotechnology: Technology, challenges, and new perspective",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Advanced Agrochem",
+   "url": "https://doi.org/10.1016/j.aac.2023.11.001",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22201/ceiich.24485691e.2023.30.69683",
+   "doi": "10.22201/ceiich.24485691e.2023.30.69683",
+   "baslik": "Problematización de la investigación en nanotecnología agrícola y alimentaria en el marco de la nueva política de ciencia, tecnología e innovación en México",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Mundo Nano. Revista Interdisciplinaria en Nanociencias y Nanotecnología",
+   "url": "https://doi.org/10.22201/ceiich.24485691e.2023.30.69683",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.conem2022.con22-0280",
+   "doi": "10.26678/abcm.conem2022.con22-0280",
+   "baslik": "Desenvolvimento de um protótipo de estufa agrícola robotizada com tecnologia de controle numérico",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Proceedings of the XI Congresso Nacional de Engenharia Mecânica - CONEM 2022",
+   "url": "https://doi.org/10.26678/abcm.conem2022.con22-0280",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58532/nbennurndmcsw7n1",
+   "doi": "10.58532/nbennurndmcsw7n1",
+   "baslik": "BIOSENSORS AND NANOTECHNOLOGY IN MICROBIAL DETECTION",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Iterative International Publishers eBooks",
+   "url": "https://doi.org/10.58532/nbennurndmcsw7n1",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-818404-2.00011-4",
+   "doi": "10.1016/b978-0-12-818404-2.00011-4",
+   "baslik": "Emerging technology—nanotechnology",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Biobased Polymers",
+   "url": "https://doi.org/10.1016/b978-0-12-818404-2.00011-4",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fbioe.2019.00186",
+   "doi": "10.3389/fbioe.2019.00186",
+   "baslik": "Biosensors for On-Farm Diagnosis of Mastitis",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Frontiers in Bioengineering and Biotechnology",
+   "url": "https://doi.org/10.3389/fbioe.2019.00186",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29050/harranziraat.287483",
+   "doi": "10.29050/harranziraat.287483",
+   "baslik": "Fitopatolojide Nanoteknoloji",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "url": "https://doi.org/10.29050/harranziraat.287483",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26717/bjstr.2025.60.009451",
+   "doi": "10.26717/bjstr.2025.60.009451",
+   "baslik": "Role of Nanotechnology in Advancement of Electrochemical Biosensors for Glucose Detection",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Biomedical Journal of Scientific & Technical Research",
+   "url": "https://doi.org/10.26717/bjstr.2025.60.009451",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "PK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37609/akya.3724.c6032",
+   "doi": "10.37609/akya.3724.c6032",
+   "baslik": "Gıda Güvenliği ve Nanoteknoloji",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Küresel Sağlıkta Nanoteknoloji",
+   "url": "https://doi.org/10.37609/akya.3724.c6032",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46588/invurnus.v20i1.121",
+   "doi": "10.46588/invurnus.v20i1.121",
+   "baslik": "Microfluídica para la Síntesis de Nanopartículas y su Aplicación en la Remediación de Agua",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "INVURNUS",
+   "url": "https://doi.org/10.46588/invurnus.v20i1.121",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21741/9781644902554-9",
+   "doi": "10.21741/9781644902554-9",
+   "baslik": "Nanotechnology in Agricultural Practices: Prospects and Potential",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Materials Research Foundations",
+   "url": "https://doi.org/10.21741/9781644902554-9",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.48021/978-65-252-6525-4",
+   "doi": "10.48021/978-65-252-6525-4",
+   "baslik": "Nanotecnologia aplicada à produção agrícola: uma análise acerca dos aspectos sociais e sustentáveis no âmbito brasileiro",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Dialética eBooks",
+   "url": "https://doi.org/10.48021/978-65-252-6525-4",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-824547-7.00013-8",
+   "doi": "10.1016/b978-0-12-824547-7.00013-8",
+   "baslik": "Nanotechnology for biosensor applications",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Sustainable Nanotechnology for Environmental Remediation",
+   "url": "https://doi.org/10.1016/b978-0-12-824547-7.00013-8",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "KR"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37467/revtechno.v11.4406",
+   "doi": "10.37467/revtechno.v11.4406",
+   "baslik": "Prototipo de un monitor cardiaco implementando IOT",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "TECHNO REVIEW. International Technology, Science and Society Review /Revista Internacional De Tecnología, Ciencia Y Sociedad",
+   "url": "https://doi.org/10.37467/revtechno.v11.4406",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46898/rfb.9786558892328.3",
+   "doi": "10.46898/rfb.9786558892328.3",
+   "baslik": "NANOTECNOLOGIA VERDE E SUAS APLICAÇÕES NO ECOSSISTEMA AGRÍCOLA",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "BIOTECNOLOGIA AMBIENTAL",
+   "url": "https://doi.org/10.46898/rfb.9786558892328.3",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/nano51122.2021.9514277",
+   "doi": "10.1109/nano51122.2021.9514277",
+   "baslik": "Impedance Based Biosensor for Agricultural Pathogen Detection",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "2021 IEEE 21st International Conference on Nanotechnology (NANO)",
+   "url": "https://doi.org/10.1109/nano51122.2021.9514277",
+   "acik_erisim": false,
+   "lisans": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.0722021025",
+   "doi": "10.22533/at.ed.0722021025",
+   "baslik": "A ERA 4G: NOVA ATUALIZAÇÃO AGRÍCOLA COM NANOTECNOLOGIA EM CAMPO",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Agricultura em Bases Agroecológicas e Conservacionista",
+   "url": "https://doi.org/10.22533/at.ed.0722021025",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1080/25765299.2019.1691434",
+   "doi": "10.1080/25765299.2019.1691434",
+   "baslik": "Biosensors for on-line water quality monitoring – a review",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Arab Journal of Basic and Applied Sciences",
+   "url": "https://doi.org/10.1080/25765299.2019.1691434",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BH"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781315165264-2",
+   "doi": "10.1201/9781315165264-2",
+   "baslik": "Nanotechnology Applications in Agricultural and Biological Engineering",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Sustainable Biological Systems for Agriculture",
+   "url": "https://doi.org/10.1201/9781315165264-2",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/bios8010023",
+   "doi": "10.3390/bios8010023",
+   "baslik": "Biosensors for Sustainable Food Engineering: Challenges and Perspectives",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Biosensors",
+   "url": "https://doi.org/10.3390/bios8010023",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7476/9788523218652.0008",
+   "doi": "10.7476/9788523218652.0008",
+   "baslik": "Institutos nacionais de ciência e tecnologia de nanotecnologia",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "E-science e políticas públicas para ciência, tecnologia e inovação no Brasil",
+   "url": "https://doi.org/10.7476/9788523218652.0008",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.16984/saufenbilder.271304",
+   "doi": "10.16984/saufenbilder.271304",
+   "baslik": "Etanol Tayini İçin Boletus edulis Doku Homojenatı Temelli Yeni Bir Amperometrik Biyosensör",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "SAÜ Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.16984/saufenbilder.271304",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.6035/llico.2017.2018",
+   "doi": "10.6035/llico.2017.2018",
+   "baslik": "Nanotecnologia: ciència, art i tecnologia",
+   "yil": 2017,
+   "dil": "ca",
+   "dergi": "Repositori UJI (Universitat Jaume I)",
+   "url": "https://doi.org/10.6035/llico.2017.2018",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1515/9783748602156-004",
+   "doi": "10.1515/9783748602156-004",
+   "baslik": "3. Silan-Technologie als Schlüssel zur chemischen Nanotechnologie",
+   "yil": 2016,
+   "dil": "de",
+   "dergi": "Nanotechnologie",
+   "url": "https://doi.org/10.1515/9783748602156-004",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.14361/9783839432020-007",
+   "doi": "10.14361/9783839432020-007",
+   "baslik": "VII. Fazit: Eine neue Wissenschaftskultur der Nanotechnologie?",
+   "yil": 2015,
+   "dil": "de",
+   "dergi": "Science Studies",
+   "url": "https://doi.org/10.14361/9783839432020-007",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:de"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:aplicaciones ambientales de la nanotecnología desarrollo de un sensor para la detección de contaminantes químicos en aguas superficiales de acueductos rurales y de una metodología para el tratamiento de agua utilizando nanotubos de carbono",
+   "doi": null,
+   "baslik": "Aplicaciones Ambientales de la Nanotecnología: Desarrollo de un Sensor para la Detección de Contaminantes químicos en Aguas superficiales de Acueductos Rurales y de una Metodología para el Tratamiento de Agua, utilizand…",
+   "yil": 2012,
+   "dil": "es",
+   "dergi": "TEC repository (Technological Institute of Costa Rica)",
+   "url": "https://hdl.handle.net/2238/6292",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37307/j.2199-7349.2011.03.09",
+   "doi": "10.37307/j.2199-7349.2011.03.09",
+   "baslik": "BAuA-Mitteilung: Nano! Nutzen und Visionen einer neuen Technologie“ in der DASA / Sicher auf LED-Röhrenlampen umsteigen / Literatur zu Nanotechnologie am Arbeitsplatz",
+   "yil": 2011,
+   "dil": "de",
+   "dergi": "sicher ist sicher",
+   "url": "https://doi.org/10.37307/j.2199-7349.2011.03.09",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemag.113.1100_527",
+   "doi": "10.1299/jsmemag.113.1100_527",
+   "baslik": "Heavy Material Handling Agricultural Robots",
+   "yil": 2010,
+   "dil": "ja",
+   "dergi": "Journal of the Society of Mechanical Engineers",
+   "url": "https://doi.org/10.1299/jsmemag.113.1100_527",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "crossref:ja"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1016/j.glohj.2021.11.008",
+   "doi": "10.1016/j.glohj.2021.11.008",
+   "pmcid": null,
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S2414644721000932/pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.15446/mo.n66.102031",
+   "doi": "10.15446/mo.n66.102031",
+   "pmcid": null,
+   "pdf": "https://dialnet.unirioja.es/descarga/articulo/10835991.pdf",
+   "lisans": "http://creativecommons.org/licenses/by-nd/4.0",
+   "durum": "okundu",
+   "sozcuk": 5870,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "Esto se debe principalmente",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "debido a que la educacio´n actual y cient´ıfica debe considerarse",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "la N&N debe ser un tema discutido en las escuelas e instituciones",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "cient´ıfico debe fomentarse en los estudiantes, sirviendo como un",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "belirsiz"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ijin.2022.09.004",
+   "doi": "10.1016/j.ijin.2022.09.004",
+   "pmcid": null,
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S2666603022000173/pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.21814/perspectivas.3618",
+   "doi": "10.21814/perspectivas.3618",
+   "pmcid": null,
+   "pdf": "https://estudogeral.uc.pt/bitstream/10316/111622/1/As%20nanotecnologias%20e%20as%20indu%cc%81strias.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "erişilemedi: HTTP 302: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1021/acsomega.5c06072",
+   "doi": "10.1021/acsomega.5c06072",
+   "pmcid": null,
+   "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acsomega.5c06072?ref=article_openPDF",
+   "lisans": "cc-by-nc-nd",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=emerging%20agricultural%20technology%20prototype%20nanotechnology%20biosensor%20robot",
+   "tr": "https://search.scielo.org/?q=yeni%20tar%C4%B1m%20teknolojisi%20prototip%20nanoteknoloji%20biyosens%C3%B6r",
+   "de": "https://search.scielo.org/?q=neue%20Agrartechnologie%20Prototyp%20Nanotechnologie%20Biosensor",
+   "fr": "https://search.scielo.org/?q=technologie%20agricole%20%C3%A9mergente%20prototype%20nanotechnologie%20biocapteur",
+   "es": "https://search.scielo.org/?q=tecnolog%C3%ADa%20agr%C3%ADcola%20emergente%20prototipo%20nanotecnolog%C3%ADa%20biosensor",
+   "pt": "https://search.scielo.org/?q=tecnologia%20agr%C3%ADcola%20emergente%20prot%C3%B3tipo%20nanotecnologia%20biossensor",
+   "ja": "https://search.scielo.org/?q=%E8%BE%B2%E6%A5%AD%20%E6%96%B0%E6%8A%80%E8%A1%93%20%E3%83%8A%E3%83%8E%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://search.scielo.org/?q=%E5%86%9C%E4%B8%9A%20%E6%96%B0%E5%85%B4%E6%8A%80%E6%9C%AF%20%E7%BA%B3%E7%B1%B3%E6%8A%80%E6%9C%AF%20%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=emerging%20agricultural%20technology%20prototype%20nanotechnology%20biosensor%20robot",
+   "tr": "https://dergipark.org.tr/tr/search?q=yeni%20tar%C4%B1m%20teknolojisi%20prototip%20nanoteknoloji%20biyosens%C3%B6r",
+   "de": "https://dergipark.org.tr/tr/search?q=neue%20Agrartechnologie%20Prototyp%20Nanotechnologie%20Biosensor",
+   "fr": "https://dergipark.org.tr/tr/search?q=technologie%20agricole%20%C3%A9mergente%20prototype%20nanotechnologie%20biocapteur",
+   "es": "https://dergipark.org.tr/tr/search?q=tecnolog%C3%ADa%20agr%C3%ADcola%20emergente%20prototipo%20nanotecnolog%C3%ADa%20biosensor",
+   "pt": "https://dergipark.org.tr/tr/search?q=tecnologia%20agr%C3%ADcola%20emergente%20prot%C3%B3tipo%20nanotecnologia%20biossensor",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E8%BE%B2%E6%A5%AD%20%E6%96%B0%E6%8A%80%E8%A1%93%20%E3%83%8A%E3%83%8E%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%86%9C%E4%B8%9A%20%E6%96%B0%E5%85%B4%E6%8A%80%E6%9C%AF%20%E7%BA%B3%E7%B1%B3%E6%8A%80%E6%9C%AF%20%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=emerging%20agricultural%20technology%20prototype%20nanotechnology%20biosensor%20robot",
+   "tr": "https://hal.science/search/index/?q=yeni%20tar%C4%B1m%20teknolojisi%20prototip%20nanoteknoloji%20biyosens%C3%B6r",
+   "de": "https://hal.science/search/index/?q=neue%20Agrartechnologie%20Prototyp%20Nanotechnologie%20Biosensor",
+   "fr": "https://hal.science/search/index/?q=technologie%20agricole%20%C3%A9mergente%20prototype%20nanotechnologie%20biocapteur",
+   "es": "https://hal.science/search/index/?q=tecnolog%C3%ADa%20agr%C3%ADcola%20emergente%20prototipo%20nanotecnolog%C3%ADa%20biosensor",
+   "pt": "https://hal.science/search/index/?q=tecnologia%20agr%C3%ADcola%20emergente%20prot%C3%B3tipo%20nanotecnologia%20biossensor",
+   "ja": "https://hal.science/search/index/?q=%E8%BE%B2%E6%A5%AD%20%E6%96%B0%E6%8A%80%E8%A1%93%20%E3%83%8A%E3%83%8E%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://hal.science/search/index/?q=%E5%86%9C%E4%B8%9A%20%E6%96%B0%E5%85%B4%E6%8A%80%E6%9C%AF%20%E7%BA%B3%E7%B1%B3%E6%8A%80%E6%9C%AF%20%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=emerging%20agricultural%20technology%20prototype%20nanotechnology%20biosensor%20robot",
+   "tr": "https://agris.fao.org/search/en?query=yeni%20tar%C4%B1m%20teknolojisi%20prototip%20nanoteknoloji%20biyosens%C3%B6r",
+   "de": "https://agris.fao.org/search/en?query=neue%20Agrartechnologie%20Prototyp%20Nanotechnologie%20Biosensor",
+   "fr": "https://agris.fao.org/search/en?query=technologie%20agricole%20%C3%A9mergente%20prototype%20nanotechnologie%20biocapteur",
+   "es": "https://agris.fao.org/search/en?query=tecnolog%C3%ADa%20agr%C3%ADcola%20emergente%20prototipo%20nanotecnolog%C3%ADa%20biosensor",
+   "pt": "https://agris.fao.org/search/en?query=tecnologia%20agr%C3%ADcola%20emergente%20prot%C3%B3tipo%20nanotecnologia%20biossensor",
+   "ja": "https://agris.fao.org/search/en?query=%E8%BE%B2%E6%A5%AD%20%E6%96%B0%E6%8A%80%E8%A1%93%20%E3%83%8A%E3%83%8E%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://agris.fao.org/search/en?query=%E5%86%9C%E4%B8%9A%20%E6%96%B0%E5%85%B4%E6%8A%80%E6%9C%AF%20%E7%BA%B3%E7%B1%B3%E6%8A%80%E6%9C%AF%20%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F%E5%99%A8"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 53.2,
+ "ram_mb_tepe": 219.3,
+ "ts": "2026-12-13T20:41:52Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 24.3
+}

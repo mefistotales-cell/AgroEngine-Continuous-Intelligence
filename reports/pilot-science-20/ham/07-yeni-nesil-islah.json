@@ -1,0 +1,1489 @@
+{
+ "no": 7,
+ "ad": "yeni-nesil-islah",
+ "baslik": "Yeni nesil bitki ıslahı",
+ "soru": "Gen düzenleme ve genomik ıslah, hastalığa dayanıklı çeşitlerde hangi sonuçları verdi?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "CRISPR genome editing disease resistance crop"
+  ],
+  [
+   "tr",
+   "gen düzenleme CRISPR hastalığa dayanıklı çeşit"
+  ],
+  [
+   "de",
+   "Genomeditierung CRISPR Krankheitsresistenz Kulturpflanzen"
+  ],
+  [
+   "fr",
+   "édition du génome CRISPR résistance aux maladies cultures"
+  ],
+  [
+   "es",
+   "edición génica CRISPR resistencia a enfermedades cultivos"
+  ],
+  [
+   "pt",
+   "edição gênica CRISPR resistência a doenças culturas"
+  ],
+  [
+   "ja",
+   "ゲノム編集 CRISPR 病害抵抗性"
+  ],
+  [
+   "zh",
+   "基因编辑 CRISPR 抗病"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "CRISPR genome editing disease resistance crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "CRISPR genome editing disease resistance crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "CRISPR genome editing disease resistance crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "CRISPR genome editing disease resistance crop",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "gen düzenleme CRISPR hastalığa dayanıklı çeşit",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "gen düzenleme CRISPR hastalığa dayanıklı çeşit",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "gen düzenleme CRISPR hastalığa dayanıklı çeşit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Genomeditierung CRISPR Krankheitsresistenz Kulturpflanzen",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Genomeditierung CRISPR Krankheitsresistenz Kulturpflanzen",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Genomeditierung CRISPR Krankheitsresistenz Kulturpflanzen",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "édition du génome CRISPR résistance aux maladies cultures",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "édition du génome CRISPR résistance aux maladies cultures",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "édition du génome CRISPR résistance aux maladies cultures",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "edición génica CRISPR resistencia a enfermedades cultivos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "edición génica CRISPR resistencia a enfermedades cultivos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "edición génica CRISPR resistencia a enfermedades cultivos",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "edição gênica CRISPR resistência a doenças culturas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "edição gênica CRISPR resistência a doenças culturas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "edição gênica CRISPR resistência a doenças culturas",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ゲノム編集 CRISPR 病害抵抗性",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ゲノム編集 CRISPR 病害抵抗性",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ゲノム編集 CRISPR 病害抵抗性",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "基因编辑 CRISPR 抗病",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "基因编辑 CRISPR 抗病",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "基因编辑 CRISPR 抗病",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 161,
+  "ilgili_yayin": 108,
+  "cozum_cumlesi_olan": 15,
+  "olculmus_etki_olan": 4,
+  "dil_basina": {
+   "en": 29,
+   "pt": 17,
+   "es": 14,
+   "tr": 10,
+   "fr": 10,
+   "zh": 10,
+   "bilinmiyor": 7,
+   "de": 7,
+   "ja": 4
+  },
+  "acik_erisim": 67,
+  "turkiye_adresli": 7,
+  "ozet_tamamlanan": 18,
+  "ozetsiz": 29,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 1,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 1,
+   "pmc_api": 0,
+   "meta_ozet": 1
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.29327/5867943.1-24",
+   "doi": "10.29327/5867943.1-24",
+   "baslik": "O CRESCIMENTO DO MERCADO DE SEMENTES GENETICAMENTE MODIFICADAS NO AGRONEGÓCIO BRASILEIRO: 25 ANOS DE ADOÇÃO, IMPACTOS ECONÔMICOS, AMBIENTAIS E PERSPECTIVAS DA EDIÇÃO GÊNICA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://doi.org/10.29327/5867943.1-24",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A adoção da biotecnologia gerou incremento acumulado de R$ 143,5 bilhões em receita agrícola, além de um benefício total estimado em R$ 191,3 bilhões quando incluídas economias de R$ 47,8 bilhões em insumos e operações.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "O uso de plantas geneticamente modificadas reduziu a aplicação de 1,6 milhão de toneladas de agroquímicos e evitou a emissão de 27 bilhões de quilogramas de CO2 equivalente.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781003518204-13",
+   "doi": "10.1201/9781003518204-13",
+   "baslik": "CRISPR-Cas Based Genome Editing Strategies Towards Adaptation of Rice Crop to Disease Resistance",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "CRC Press eBooks",
+   "url": "https://doi.org/10.1201/9781003518204-13",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This chapter discusses the importance of CRISPR/Cas9 genome editing technology in enhancing rice resistance to bacterial, fungal, and viral pathogens, which can cause up to 40% productivity losses.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.crbiot.2026.100384",
+   "doi": "10.1016/j.crbiot.2026.100384",
+   "baslik": "Harnessing genome editing for post-harvest improvement of crops: a comprehensive bibliometric and literature review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Current Research in Biotechnology",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2590262826000201",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Keyword co-occurrence and thematic analysis identified three central research clusters: (1) genetic regulation of ripening and physiology, (2) applications of editing tools in breeding, and (3) enhancement of nutritional quality and biofortification.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.21869834",
+   "doi": "10.5281/zenodo.21869834",
+   "baslik": "CRISPR Cas Based Precision Genome Editing for Enhancing Disease Resistance and Yield in Major Crops",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Research Consortium Archive",
+   "url": "https://rcresearcharchive.com/index.php/Journal/article/view/1065",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Global food security faces unprecedented challenges from population growth, climate change, and persistent crop losses due to phytopathogens, which annually reduce yields of major staples by 20-40%.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.2041641",
+   "doi": "10.3389/fpls.2026.2041641",
+   "baslik": "Editorial: Revolutionizing crop regeneration: advanced genome editing for a sustainable future",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.2041641/full",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CH",
+    "EG",
+    "IN",
+    "US"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Importantly, the recovery of edited plants should be viewed as a starting point rather than an endpoint.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "A selected edited line showed reduced citrus canker symptoms.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "described the PtBGL-indican system as an economical alternative to the established GUS reporter platform.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Pant introduces survivomics as a framework for investigating plants that remain unaffected under substantial viral disease pressure."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v13is2.3529-3537.8110",
+   "doi": "10.24925/turjaf.v13is2.3529-3537.8110",
+   "baslik": "CRISPR Gen Düzenleme Teknolojisinin Besinlerde Kullanımına Yönelik Tüketici Tutumları: Bilgi Düzeyi, Beklentiler ve Endişeler",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v13is2.3529-3537.8110",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Regresyon modeli, yaş, besin neofobisi ve gıda teknolojisi neofobisi arttıkça CRISPR teknolojisine dair beklenti düzeyinin azaldığını, beslenme okuryazarlığı arttıkça ise beklenti düzeyinin arttığını göstermiştir.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Bu bulgular, CRISPR teknolojisinin toplumda hala yeterince tanınmadığını, ancak neofobinin bu teknolojiye yönelik beklentileri azalttığını ve endişeleri arttığını göstermektedir.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.2037106",
+   "doi": "10.3389/fmicb.2026.2037106",
+   "baslik": "CRISPR-Cas tools for microbial surveillance in plant-based food systems: connecting rapid detection with upstream crop protection",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2026.2037106/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The review identifies how CRISPR modules may support microbial monitoring and upstream prevention while distinguishing demonstrated applications from a proposed diagnostic-to-breeding integration; neither crop resistance nor a negative molecular test alone establishes the safety of a finished food.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s44279-024-00124-0",
+   "doi": "10.1007/s44279-024-00124-0",
+   "baslik": "Genome editing in future crop protection: utilizing CRISPR/Cas9 to improve crop resistance against diseases, pests, and weeds",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Discover Agriculture",
+   "url": "https://doi.org/10.1007/s44279-024-00124-0",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GB",
+    "ID"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In conclusion, CRISPR/Cas9 holds great promises in advancing crop protection and thus ensuring food security amidst environmental and population pressures.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.rsci.2021.01.003",
+   "doi": "10.1016/j.rsci.2021.01.003",
+   "baslik": "Genome Editing Strategies Towards Enhancement of Rice Disease Resistance",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Rice Science",
+   "url": "http://www.sciencedirect.com/science/article/pii/S1672630821000044",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Accumulated evidences indicate that genome editing has great potential in improving the disease resistance in crop plants.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781003518204-14",
+   "doi": "10.1201/9781003518204-14",
+   "baslik": "Advancement in CRISPR/Cas9 Genome Editing in Field of Crop Improvement",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "CRISPR-Cas9 as a Revolutionary Gene Editing Tool",
+   "url": "https://doi.org/10.1201/9781003518204-14",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "CRISPR/Cas9 has shown significant potential in improving staple crops such as maize, rice, wheat, and soybean, tackling issues including drought, heat, salinity, and disease.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37811/cl_rcm.v9i1.16581",
+   "doi": "10.37811/cl_rcm.v9i1.16581",
+   "baslik": "Edición Genética CRISPR-Cas9 en Parvovirus Canino",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Ciencia Latina Revista Científica Multidisciplinar",
+   "url": "https://doi.org/10.37811/cl_rcm.v9i1.16581",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En el tratamiento del CPV, un caso clínico reciente mostró que CRISPR-Cas9, al desactivar el gen NS1 del virus, redujo la carga viral y mejoró rápidamente la condición clínica de un perro infectado.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51249/easn18.2024.2173",
+   "doi": "10.51249/easn18.2024.2173",
+   "baslik": "IMPLICAÇÕES NEUROBIOLÓGICAS DA EDIÇÃO GÊNICA CRISPR/CAS 9 NO TRATAMENTO DE DOENÇAS NEURODEGENERATIVAS",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Estudos Interdisciplinares em Ciências da Saúde",
+   "url": "https://doi.org/10.51249/easn18.2024.2173",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These advances suggest that gene editing can not only slow down the progression of the disease, but potentially reverse neurological damage.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17141/letrasverdes.38.2025.6323",
+   "doi": "10.17141/letrasverdes.38.2025.6323",
+   "baslik": "Problemas de la agroindustria y cultivos CRISPR: ¿a dónde apunta el cambio tecnológico?",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Letras Verdes Revista Latinoamericana de Estudios Socioambientales",
+   "url": "https://doi.org/10.17141/letrasverdes.38.2025.6323",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "ulkeler": [
+    "AR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclusiones: nuestro análisis muestra que las tecnologías CRISPR replican el modelo que hoy funciona con transgénicos, sin cuestionarlo y aumentando las posibilidades de agravar problemas como la contaminación con agroquímicos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s1726-569x2019000200187",
+   "doi": "10.4067/s1726-569x2019000200187",
+   "baslik": "El Derecho ante la técnica de edición genética CRISPR",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Acta bioethica",
+   "url": "https://doi.org/10.4067/s1726-569x2019000200187",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En ese contexto, resulta fundamental analizar sus repercusiones en el ámbito de los derechos humanos, toda vez que, así como puede propiciar avances extraordinarios para su mejor desarrollo, puede también generar nuevas amenazas.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12677/acm.2019.94058",
+   "doi": "10.12677/acm.2019.94058",
+   "baslik": "Construction of MARCH2 KO Cell Line by CRISPR/Cas9 Technology",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Advances in Clinical Medicine",
+   "url": "https://doi.org/10.12677/acm.2019.94058",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results obtained demonstrate the successful application of the CRISPR/Cas9 system to the construction of the MARCH2 KO cell line, and strongly suggest that it is a promising tool for studying the functions and related mechanisms of MARCH2.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31976/0104-038321v270001",
+   "doi": "10.31976/0104-038321v270001",
+   "baslik": "CRISPR/CAS: do sistema imune de procariotos ao controle de doenças de plantas",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Revisão Anual de Patologia de Plantas",
+   "url": "https://doi.org/10.31976/0104-038321v270001",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR",
+    "CO"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fgeed.2025.1542487",
+   "doi": "10.3389/fgeed.2025.1542487",
+   "baslik": "CRISPR-mediated genome editing of wheat for enhancing disease resistance",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Genome Editing",
+   "url": "https://doi.org/10.3389/fgeed.2025.1542487",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56083/rcv5n5-042",
+   "doi": "10.56083/rcv5n5-042",
+   "baslik": "EDIÇÃO GÊNICA EM PISCICULTURA: O POTENCIAL DA CRISPR/CAS9 PARA A PRODUÇÃO NACIONAL",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Revista Contemporânea",
+   "url": "https://doi.org/10.56083/rcv5n5-042",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13059-020-02204-y",
+   "doi": "10.1186/s13059-020-02204-y",
+   "baslik": "Engineering crops of the future: CRISPR approaches to develop climate-resilient and disease-resistant plants",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Genome biology",
+   "url": "https://doi.org/10.1186/s13059-020-02204-y",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE",
+    "GB",
+    "SA"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:explorando genes para innovar la caficultura el potencial de crispr",
+   "doi": null,
+   "baslik": "Explorando genes para innovar la caficultura: el potencial de CRISPR",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Memorias Seminario Científico Cenicafé",
+   "url": "https://publicaciones.cenicafe.org/index.php/memorias/article/view/5312",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2026.101637",
+   "doi": "10.1016/j.stress.2026.101637",
+   "baslik": "Engineering plant resistance to biotic stress: molecular and genetic strategies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2667064X2600415X",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/plants15132088",
+   "doi": "10.3390/plants15132088",
+   "baslik": "Genetic Advances in <i>Cannabis sativa</i> L.: A Review of Recent Progress and Future Directions",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/15/13/2088",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.20956123",
+   "doi": "10.5281/zenodo.20956123",
+   "baslik": "CRISPR-Cas Mediated Genome Editing for Disease Resistance in Crops: Advances and Challenges",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pakistan Journal of Medical & Cardiological Review",
+   "url": "https://pakjmcr.com/index.php/1/article/view/842",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.xplc.2025.101484",
+   "doi": "10.1016/j.xplc.2025.101484",
+   "baslik": "The genomic design of fruit metabolomes",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plant Communications",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2590346225002469",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:crispr cas revolution in agriculture from precision genome editing to sustainable crop improvement",
+   "doi": null,
+   "baslik": "CRISPR-Cas revolution in Agriculture: From precision genome editing to sustainable crop improvement",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Current Innovation in Agriculture Science",
+   "url": "https://ciasjournal.com/articles/CRISPR-Cas-revolution-in-Agriculture-From-precision-genome-editing-to-sustainable-crop-improvement",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53471/bahce.1481956",
+   "doi": "10.53471/bahce.1481956",
+   "baslik": "CRISPR/Cas9 Teknolojisinin Sebze Islahında Kullanımı",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Bahçe",
+   "url": "https://doi.org/10.53471/bahce.1481956",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3390/biology12071037",
+   "doi": "10.3390/biology12071037",
+   "baslik": "Recent Developments in CRISPR/Cas9 Genome-Editing Technology Related to Plant Disease Resistance and Abiotic Stress Tolerance",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Biology",
+   "url": "https://doi.org/10.3390/biology12071037",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "GB",
+    "TR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3389/fgeed.2022.987817",
+   "doi": "10.3389/fgeed.2022.987817",
+   "baslik": "CRISPR/Cas genome editing improves abiotic and biotic stress tolerance of crops",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Genome Editing",
+   "url": "https://doi.org/10.3389/fgeed.2022.987817",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2018.01245",
+   "doi": "10.3389/fpls.2018.01245",
+   "baslik": "The Enhancement of Plant Disease Resistance Using CRISPR/Cas9 Technology",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/article/10.3389/fpls.2018.01245/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46919/archv6n4espec-15932",
+   "doi": "10.46919/archv6n4espec-15932",
+   "baslik": "Edição gênica com CRISPR-Cas9 em doenças dermatológicas hereditárias",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Journal Archives of Health",
+   "url": "https://doi.org/10.46919/archv6n4espec-15932",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781003735113-8",
+   "doi": "10.1201/9781003735113-8",
+   "baslik": "CRISPR-Cas Genome Editing and Artificial Intelligence for Resilient Crop Disease Control",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The Genome Editing Frontier",
+   "url": "https://doi.org/10.1201/9781003735113-8",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1270/jsbbr.25j16",
+   "doi": "10.1270/jsbbr.25j16",
+   "baslik": "CRISPR/Cas9-mediated genome editing confirms ST71 as a functional marker for rice stripe resistance",
+   "yil": 2026,
+   "dil": "ja",
+   "dergi": "Breeding Research",
+   "url": "https://doi.org/10.1270/jsbbr.25j16",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36489/nursing.2026v32i340p16612-16615",
+   "doi": "10.36489/nursing.2026v32i340p16612-16615",
+   "baslik": "Aspectos Éticos da Edição Genética de Embriões Humanos (crispr-cas9)",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Nursing Edição Brasileira",
+   "url": "https://doi.org/10.36489/nursing.2026v32i340p16612-16615",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36955/riulcb.2026v13n2.009",
+   "doi": "10.36955/riulcb.2026v13n2.009",
+   "baslik": "Edición génica contra el virus de la mancha anular de papaya (Carica papaya)",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista de Investigaciones de la Universidad Le Cordon Bleu",
+   "url": "https://doi.org/10.36955/riulcb.2026v13n2.009",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "EC",
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5376/bm.2026.17.0002",
+   "doi": "10.5376/bm.2026.17.0002",
+   "baslik": "Application of Genome Editing in Pineapple Disease Resistance Breeding: CRISPR/Cas9 Strategies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Bioscience Methods",
+   "url": "https://doi.org/10.5376/bm.2026.17.0002",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.17914643",
+   "doi": "10.5281/zenodo.17914643",
+   "baslik": "CRISPR, ZFN e TALEN: mapeamento de pedidos de patente relacionados a tecnologias de edição gênica com aplicação em saúde.",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.17914643",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:edición génica con el sistema crispr cas9 historia de su descubrimiento y alcances en agricultura",
+   "doi": null,
+   "baslik": "Edición génica con el sistema CRISPR/Cas9: historia de su descubrimiento y alcances en agricultura",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Avances en Química",
+   "url": "http://erevistas.saber.ula.ve/index.php/avancesenquimica/article/view/17050",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "AR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.pbi.2020.05.003",
+   "doi": "10.1016/j.pbi.2020.05.003",
+   "baslik": "CRISPR/Cas9-based genome editing of banana for disease resistance",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Current Opinion in Plant Biology",
+   "url": "https://doi.org/10.1016/j.pbi.2020.05.003",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "KE",
+    "NG"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.765369",
+   "doi": "10.31590/ejosat.765369",
+   "baslik": "Fitopatojenlere Karşı Dayanıklılıkta CRISPR/Cas Teknolojisi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.765369",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1146/annurev-phyto-080417-050158",
+   "doi": "10.1146/annurev-phyto-080417-050158",
+   "baslik": "CRISPR Crops: Plant Genome Editing Toward Disease Resistance",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Annual Review of Phytopathology",
+   "url": "https://doi.org/10.1146/annurev-phyto-080417-050158",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.3389/fpls.2026.2041641",
+   "doi": "10.3389/fpls.2026.2041641",
+   "pmcid": null,
+   "pdf": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2041641/pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 916,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "should be viewed as a starting point rather than an endpoint.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "line showed reduced citrus canker symptoms.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "plantsthatremain unaffected under substantial viral disease pres-"
+   ],
+   "asama": "belirsiz"
+  },
+  {
+   "anahtar": "doi:10.1007/s44279-024-00124-0",
+   "doi": "10.1007/s44279-024-00124-0",
+   "pmcid": null,
+   "pdf": "https://link.springer.com/content/pdf/10.1007/s44279-024-00124-0.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 12901,
+   "yontem": [
+    "the genome of the tomato yellow leaf curl virus (TYLCV), resulting in interference with viral replication.",
+    "replication, CRISPR/Cas9 technology offers a potent strategy to confer durable resistance against viral pathogens in",
+    "involved in increased viral replication [68]."
+   ],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "pathogens and pests can reduce yields of major crops like maize, potato, rice, soybean, and wheat by up to 40% [12].",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "3 C RISPR/Cas9 for crop protection to control pathogens",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "gal diseases represent a crucial yield-limiting factor, with potential yield reductions ranging from 15 to 20% in cereals",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "infection can lead to significant quality decreases and yield losses, as exemplified by the documented 20.27% losses",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "3.3 Enhancing plant resistance to bacterial infections using CRISPR/Cas9",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "3.4 CRISPR/Cas9 for crop protection against insect pests",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "belirsiz"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=CRISPR%20genome%20editing%20disease%20resistance%20crop",
+   "tr": "https://search.scielo.org/?q=gen%20d%C3%BCzenleme%20CRISPR%20hastal%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1%20%C3%A7e%C5%9Fit",
+   "de": "https://search.scielo.org/?q=Genomeditierung%20CRISPR%20Krankheitsresistenz%20Kulturpflanzen",
+   "fr": "https://search.scielo.org/?q=%C3%A9dition%20du%20g%C3%A9nome%20CRISPR%20r%C3%A9sistance%20aux%20maladies%20cultures",
+   "es": "https://search.scielo.org/?q=edici%C3%B3n%20g%C3%A9nica%20CRISPR%20resistencia%20a%20enfermedades%20cultivos",
+   "pt": "https://search.scielo.org/?q=edi%C3%A7%C3%A3o%20g%C3%AAnica%20CRISPR%20resist%C3%AAncia%20a%20doen%C3%A7as%20culturas",
+   "ja": "https://search.scielo.org/?q=%E3%82%B2%E3%83%8E%E3%83%A0%E7%B7%A8%E9%9B%86%20CRISPR%20%E7%97%85%E5%AE%B3%E6%8A%B5%E6%8A%97%E6%80%A7",
+   "zh": "https://search.scielo.org/?q=%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%20CRISPR%20%E6%8A%97%E7%97%85"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=CRISPR%20genome%20editing%20disease%20resistance%20crop",
+   "tr": "https://dergipark.org.tr/tr/search?q=gen%20d%C3%BCzenleme%20CRISPR%20hastal%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1%20%C3%A7e%C5%9Fit",
+   "de": "https://dergipark.org.tr/tr/search?q=Genomeditierung%20CRISPR%20Krankheitsresistenz%20Kulturpflanzen",
+   "fr": "https://dergipark.org.tr/tr/search?q=%C3%A9dition%20du%20g%C3%A9nome%20CRISPR%20r%C3%A9sistance%20aux%20maladies%20cultures",
+   "es": "https://dergipark.org.tr/tr/search?q=edici%C3%B3n%20g%C3%A9nica%20CRISPR%20resistencia%20a%20enfermedades%20cultivos",
+   "pt": "https://dergipark.org.tr/tr/search?q=edi%C3%A7%C3%A3o%20g%C3%AAnica%20CRISPR%20resist%C3%AAncia%20a%20doen%C3%A7as%20culturas",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%82%B2%E3%83%8E%E3%83%A0%E7%B7%A8%E9%9B%86%20CRISPR%20%E7%97%85%E5%AE%B3%E6%8A%B5%E6%8A%97%E6%80%A7",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%20CRISPR%20%E6%8A%97%E7%97%85"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=CRISPR%20genome%20editing%20disease%20resistance%20crop",
+   "tr": "https://hal.science/search/index/?q=gen%20d%C3%BCzenleme%20CRISPR%20hastal%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1%20%C3%A7e%C5%9Fit",
+   "de": "https://hal.science/search/index/?q=Genomeditierung%20CRISPR%20Krankheitsresistenz%20Kulturpflanzen",
+   "fr": "https://hal.science/search/index/?q=%C3%A9dition%20du%20g%C3%A9nome%20CRISPR%20r%C3%A9sistance%20aux%20maladies%20cultures",
+   "es": "https://hal.science/search/index/?q=edici%C3%B3n%20g%C3%A9nica%20CRISPR%20resistencia%20a%20enfermedades%20cultivos",
+   "pt": "https://hal.science/search/index/?q=edi%C3%A7%C3%A3o%20g%C3%AAnica%20CRISPR%20resist%C3%AAncia%20a%20doen%C3%A7as%20culturas",
+   "ja": "https://hal.science/search/index/?q=%E3%82%B2%E3%83%8E%E3%83%A0%E7%B7%A8%E9%9B%86%20CRISPR%20%E7%97%85%E5%AE%B3%E6%8A%B5%E6%8A%97%E6%80%A7",
+   "zh": "https://hal.science/search/index/?q=%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%20CRISPR%20%E6%8A%97%E7%97%85"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=CRISPR%20genome%20editing%20disease%20resistance%20crop",
+   "tr": "https://agris.fao.org/search/en?query=gen%20d%C3%BCzenleme%20CRISPR%20hastal%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1%20%C3%A7e%C5%9Fit",
+   "de": "https://agris.fao.org/search/en?query=Genomeditierung%20CRISPR%20Krankheitsresistenz%20Kulturpflanzen",
+   "fr": "https://agris.fao.org/search/en?query=%C3%A9dition%20du%20g%C3%A9nome%20CRISPR%20r%C3%A9sistance%20aux%20maladies%20cultures",
+   "es": "https://agris.fao.org/search/en?query=edici%C3%B3n%20g%C3%A9nica%20CRISPR%20resistencia%20a%20enfermedades%20cultivos",
+   "pt": "https://agris.fao.org/search/en?query=edi%C3%A7%C3%A3o%20g%C3%AAnica%20CRISPR%20resist%C3%AAncia%20a%20doen%C3%A7as%20culturas",
+   "ja": "https://agris.fao.org/search/en?query=%E3%82%B2%E3%83%8E%E3%83%A0%E7%B7%A8%E9%9B%86%20CRISPR%20%E7%97%85%E5%AE%B3%E6%8A%B5%E6%8A%97%E6%80%A7",
+   "zh": "https://agris.fao.org/search/en?query=%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%20CRISPR%20%E6%8A%97%E7%97%85"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 52.3,
+ "ram_mb_tepe": 223.4,
+ "ts": "2026-12-13T20:38:04Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 18.5
+}

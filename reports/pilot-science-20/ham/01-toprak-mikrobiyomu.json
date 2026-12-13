@@ -1,0 +1,1623 @@
+{
+ "no": 1,
+ "ad": "toprak-mikrobiyomu",
+ "baslik": "Toprak mikrobiyomu",
+ "soru": "Faydalı mikroorganizmalar bitki gelişimini, kök sağlığını, besin alımını ve hastalık direncini nasıl etkiler?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "plant growth promoting rhizobacteria root microbiome crop"
+  ],
+  [
+   "tr",
+   "bitki gelişimini teşvik eden rizobakteri kök mikrobiyom"
+  ],
+  [
+   "de",
+   "Rhizosphäre Mikrobiom Pflanzenwachstum Bakterien"
+  ],
+  [
+   "fr",
+   "rhizobactéries promotrices de croissance microbiome racinaire"
+  ],
+  [
+   "es",
+   "rizobacterias promotoras del crecimiento vegetal microbioma"
+  ],
+  [
+   "pt",
+   "rizobactérias promotoras de crescimento vegetal microbioma"
+  ],
+  [
+   "ja",
+   "根圏 微生物 植物生育促進"
+  ],
+  [
+   "zh",
+   "根际 促生菌 微生物组"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "plant growth promoting rhizobacteria root microbiome crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "plant growth promoting rhizobacteria root microbiome crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "plant growth promoting rhizobacteria root microbiome crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "plant growth promoting rhizobacteria root microbiome crop",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "bitki gelişimini teşvik eden rizobakteri kök mikrobiyom",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "bitki gelişimini teşvik eden rizobakteri kök mikrobiyom",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "bitki gelişimini teşvik eden rizobakteri kök mikrobiyom",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Rhizosphäre Mikrobiom Pflanzenwachstum Bakterien",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Rhizosphäre Mikrobiom Pflanzenwachstum Bakterien",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Rhizosphäre Mikrobiom Pflanzenwachstum Bakterien",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "rhizobactéries promotrices de croissance microbiome racinaire",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "rhizobactéries promotrices de croissance microbiome racinaire",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "rhizobactéries promotrices de croissance microbiome racinaire",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "rizobacterias promotoras del crecimiento vegetal microbioma",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "rizobacterias promotoras del crecimiento vegetal microbioma",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "rizobacterias promotoras del crecimiento vegetal microbioma",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "rizobactérias promotoras de crescimento vegetal microbioma",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "rizobactérias promotoras de crescimento vegetal microbioma",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "rizobactérias promotoras de crescimento vegetal microbioma",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "根圏 微生物 植物生育促進",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "根圏 微生物 植物生育促進",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "根圏 微生物 植物生育促進",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "根际 促生菌 微生物组",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "根际 促生菌 微生物组",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "根际 促生菌 微生物组",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 152,
+  "ilgili_yayin": 90,
+  "cozum_cumlesi_olan": 35,
+  "olculmus_etki_olan": 15,
+  "dil_basina": {
+   "en": 30,
+   "bilinmiyor": 21,
+   "es": 11,
+   "pt": 11,
+   "de": 11,
+   "ja": 3,
+   "tr": 3
+  },
+  "acik_erisim": 51,
+  "turkiye_adresli": 2,
+  "ozet_tamamlanan": 12,
+  "ozetsiz": 15,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.25308/aduziraat.1114264",
+   "doi": "10.25308/aduziraat.1114264",
+   "baslik": "Bitki Büyümesini Teşvik Eden Rizobakteri (PGPR) ve Artan Dozlarda Deniz Yosunu Uygulamalarının Marul (Lactuca Sativa L) Yetiştiriciliğinde Bitki Gelişimi, Verim ve Besin Elementi İçerikleri Üzerine Etkilerinin Belirlenm…",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.25308/aduziraat.1114264",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bu amaç ile kaybolan verim ve kalitenin artırılması için, çalışmada bitki gelişimini destekleyen rizobakteriler (Plant Growth Promoting Rhizobacteria-PGPR), artan dozlarda deniz yosunu ve % 25 oranında azaltılmış kimyasal gübre(önerilen doz-KG ) uygulamaları tarla koşullarında marul (Lactuca Sativa…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Sonuç olarak; % 25 azaltılmış kimyasal gübreleme(1/4KG) ile birlikte PGPR ve (DY) 300 ml, 400 m l ve 500 ml / da dozlarının marul yetiştiriciliğinde kullanımı, KG (önerilen doz) uygulamasına göre % 19 oranında verim artışı sağlamıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Bakteri, deniz yosunun ve 1/4 KG (önerilen doz)’nin birlikte uygulamaları sonucunda uygulamaların kontrol uygulamasına göre verimde artış sağladığı ve deniz yosunu dozu artışına bağlı olarak verimde artış olduğu saptanmıştır.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21829/abm132.2025.2475",
+   "doi": "10.21829/abm132.2025.2475",
+   "baslik": "Crecimiento, vitalidad y nutrición de plántulas de Fraxinus uhdei (Oleaceae) con rizobacterias promotoras del crecimiento vegetal",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Acta Botanica Mexicana",
+   "url": "https://doi.org/10.21829/abm132.2025.2475",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "brasilense fijadora de N2 y solubilizadora de fosfatos (FNSF) mejoró la tasa de crecimiento en altura total y diámetro del tallo en 9.3 y 9%, respectivamente.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "El área foliar aumentó 30% y el contenido de N, P y K fueron alrededor de 20, 50 y 60% mayores al control, respectivamente.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Conclusiones: La inoculación con FNSF es impulsora de un mejor crecimiento, vitalidad y nutrición de plántulas de fresno.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12677/hjas.2018.812213",
+   "doi": "10.12677/hjas.2018.812213",
+   "baslik": "Effects of Bio-Bacterial Manure on Pear Soil Microbes",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Hans Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.12677/hjas.2018.812213",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results show that: the quantity of bacteria, fiber-decomposing bacteria and actinomycetes in the soil fertilized with bacillus subtilis, bacterium resistance to continuous cropping and VT-100 bacteria increased and the quantity of bacteria had the biggest rise.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Among the four kinds of bacteria fertilizers, bacteria leaven had the greatest effect on the number of soil microorganisms and the most significant effect on improving the microbial community structure followed by VT-100 bacteria agents, and bacillus subtilis had the least effect on soil.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The amount of microorganism in the soil in which Wuyi bacteria were applied decreased to different degrees, compared with the control group, and Wuyi bacteria fertilizer could not effectively improve soil microbial community structure.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5747/ca.2019.v15.n1.a293",
+   "doi": "10.5747/ca.2019.v15.n1.a293",
+   "baslik": "Bactérias promotoras do crescimento radicular em plântulas de dois cultivares de arroz irrigado por inundação",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Colloquium Agrariae",
+   "url": "https://doi.org/10.5747/ca.2019.v15.n1.a293",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Destaque para as sementes da cultivar BRS Catiana, que quando tratadas com os isolados BRM32110 e BRM32112 apresentaram aumento médio de 25,7% no comprimento radicular, em comparação com o tratamento controle.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Para a cultivar BRS A702 CL, todos os microrganismos proporcionaram incrementos com um valor médio de 31% no comprimento radicular das plântulas de arroz.Com base nos resultados pode-se inferir que as RPCV proporcionam incrementos significativos no comprimento radicular de plântulas de cultivares d…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24514/00001620",
+   "doi": "10.24514/00001620",
+   "baslik": "ホウレンソウにおける植物生育促進根圏細菌利用法の開発",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "近畿中国四国農業研究センター研究報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1664&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "When the bacterized seeds were preserved at 4℃, the decrease of the bacterial population on the seeds were considerably gentle.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "And, the lowering of the bacterial population on the seeds were held by soaking the seed in the 10g L^-1 methyl cellulose (100 degrees of polymerization).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-019-0750-2",
+   "doi": "10.1186/s40168-019-0750-2",
+   "baslik": "Root-associated microbiomes of wheat under the combined effect of plant development and nitrogen fertilization",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-019-0750-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "NL"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Although it is known that increased synthetic fertilizer input in Chinese farmlands over the past 50 years has resulted in not only increased yields but also environmental problems, we lack a comprehensive understanding of how crops under elevated nutrient input shape root-associated microbial comm…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A number of bacterial genera that have been described as plant growth-promoting rhizobacteria (PGPR) responded positively to N fertilization, and their abundance correlated significantly with the organic acid level, suggesting that the secretion of organic acids may be a strategy developed by plant…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Variation in the microbial community structure across plant growth stages showed a decreasing trend with N fertilization level in the rhizosphere.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v10isp1.2737-2743.5710",
+   "doi": "10.24925/turjaf.v10isp1.2737-2743.5710",
+   "baslik": "Bitki Gelişimini Teşvik Eden Rizobakteri ve Mikoriza Uygulamalarının Zinnia elegans L. ve Dahlia variabilis L.’in Gelişimine Etkisi",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v10isp1.2737-2743.5710",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "elegans seedlings increased the flower stem thickness and the number of leaves, especially the ZE-13 application was the most effective application.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In conclusion, with this study, it was revealed that rhizobacteria and mycorrhiza applications, which are of natural origin and do not harm the environment, have the potential to be used in ornamental plants cultivation, and that these applications should be expanded.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "10 plants"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32854/agrop.v11i8.1096",
+   "doi": "10.32854/agrop.v11i8.1096",
+   "baslik": "RESPUESTA DE VIOLETA AFRICANA (Saintpaulia ionantha H. Wendl.) A LA INOCULACIÓN CON RIZOBACTERIAS PROMOTORAS DEL CRECIMIENTO VEGETAL EN VIVERO",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Agro Productividad",
+   "url": "https://doi.org/10.32854/agrop.v11i8.1096",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los datos procesados con el software comercial STATISTICA (StatSoft Inc., Tulsa, OK) revelaron un incremento significativo en el área foliar de las plantas tratadas con Bs1+75%F (?47.63%) y Bs2+50%F (?37.15%) en relación con plantas fertilizadas al 100%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Estos resultados demuestran la importancia de incorporar PGPR en estos sistemas de producción, por el ahorro y disminución en la aplicación de fertilizantes inorgánicos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s44372-026-00998-y",
+   "doi": "10.1007/s44372-026-00998-y",
+   "baslik": "Engineering synthetic plant microbiome symbioses for drought and salinity resilience",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Discover Plants",
+   "url": "https://doi.org/10.1007/s44372-026-00998-y",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "SG"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Results Engineered symbioses mitigate abiotic stress through three primary molecular pathways: (1) modifying root architecture via targeted microbial auxin overproduction; (2) inducing osmotic adjustment and delaying senescence through engineered microbial trehalose synthesis and ACC deaminase acti…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "While natural plant-microbe interactions enhance stress tolerance, their efficacy is often inconsistent under extreme conditions."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40538-025-00882-z",
+   "doi": "10.1186/s40538-025-00882-z",
+   "baslik": "Rooting for sustainability: Pantoea ananatis D1-28 volatiles boost tomato growth and rhizosphere microbial diversity",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Chemical and Biological Technologies in Agriculture",
+   "url": "https://doi.org/10.1186/s40538-025-00882-z",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "D4-24, Burkholderia territorii D4-36) were identified, with D1-28 notably enhancing lateral roots and shoot biomass.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22463/0122820x.382",
+   "doi": "10.22463/0122820x.382",
+   "baslik": "Producción de un inoculante a base de rizobacterias promotoras del crecimiento vegetal",
+   "yil": 2011,
+   "dil": null,
+   "dergi": "Respuestas",
+   "url": "https://doi.org/10.22463/0122820x.382",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se determinó que la inclusión de melaza en 1ºBrix para Bacillus megaterium y 2ºBrix para Sphingomonas paucimobilis favorece la producción de biomasa y disminuye los costos de materia prima, con respecto, a la obtenida en un medio de cultivo definido.Palabras clave: Bacillus megaterium, Sphingomonas…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53471/bahce.1557498",
+   "doi": "10.53471/bahce.1557498",
+   "baslik": "Bitki Gelişimini Teşvik Eden Bazı Bakterilerin White Dynasty Lale (Tulipa sp. L.) Çeşidinin Gelişimine Etkisi",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Bahçe",
+   "url": "https://doi.org/10.53471/bahce.1557498",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Ege Üniversitesi, Ziraat Fakültesi, Bitki Koruma Bölümü, Bakteriyoloji Laboratuvarı kültür koleksiyonuna ait endofitik karakterli olan 117 adet aday yararlı bakteri izolatı in vitro olarak siderofor aktivitesi, IAA üretimi, ACC deamilaz aktivitesi ve Fosfataz Aktivitesi testleri yapılmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v14i4.3118",
+   "doi": "10.29312/remexca.v14i4.3118",
+   "baslik": "Efecto de rizobacterias promotoras del crecimiento vegetal en parámetros agronómicos y de macronutrientes en pak choi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v14i4.3118",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados obtenidos mostraron que la cepa Pseudomonas tolaasii P61 fue la que tuvo el mayor efecto en el peso seco (23.04 ±0.057 g planta-1), así como en el contenido de P (0.1704 ±0.001 g planta-1) y S (0.1847 ±0.004 g planta-1) comparados con el control, con incrementos de 11.5%, 10.8% y 12.…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31019/tbmd.872061",
+   "doi": "10.31019/tbmd.872061",
+   "baslik": "Bitki gelişimini teşvik eden bakterilerin domateste bitki gelişim parametreleri, verim ve bitki sağlığı üzerine etkisi",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Türkiye Biyolojik Mücadele Dergisi",
+   "url": "https://doi.org/10.31019/tbmd.872061",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Ayrıca Bacillus megaterium KBA-10 uygulamasının meyvede çatlama oranında ve genel hastalık şiddetinde ciddi bir azalmaya sebep olduğu tespit edilmiştir.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52755/sas.v2iedesp1.126",
+   "doi": "10.52755/sas.v2iedesp1.126",
+   "baslik": "Rizobactérias promotoras do crescimento vegetal estimulam o crescimento das raízes e o rendimento da cultura do amendoim (Arachis hypogaea L.)",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "South American Sciences ISSN 2675-7222",
+   "url": "https://doi.org/10.52755/sas.v2iedesp1.126",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O PGPR aumentou o rendimento entre 26-44% em relação ao controle.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2018.01188",
+   "doi": "10.3389/fmicb.2018.01188",
+   "baslik": "Canola Root–Associated Microbiomes in the Canadian Prairies",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/article/10.3389/fmicb.2018.01188/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our results suggest that seeding density and plant nutrition management modified the abundance of other bacterial and fungal taxa forming the core microbiomes of canola that are expected to impact crop growth.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "We also assessed whether selected agronomic treatments can modify the canola microbiome, and whether this was associated to enhanced yield.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "However, the relative abundance of Olpidium brassicae, a known pathogen of members of the Brassicaceae, was significantly reduced in the roots of canola planted at higher seeding density.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Crop species had a significant influence on bacterial and fungal assemblages, especially within the roots, while higher nutrient input or seeding density did not significantly alter the global composition of bacterial, fungal, or archaeal assemblages associated with canola roots."
+   ],
+   "orneklem": [
+    "60 samples"
+   ],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1159/000547096",
+   "doi": "10.1159/000547096",
+   "baslik": "COPD und das Mikrobiom: Keystone-Bakterien als Wegweiser zur Prävention und Therapie",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Kompass Pneumologie",
+   "url": "https://doi.org/10.1159/000547096",
+   "acik_erisim": null,
+   "lisans": "https://karger.com/pages/terms-and-conditions",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Changes in keystone genera during different COPD stages indicate rewiring of bacterial interactions, with increased keystone bacteria and network connectivity observed during dysbiosis and more severe COPD.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Bifidobacterium showed probiotic potential, positively correlating with Lactobacillus during exacerbation, while Neisseria and Haemophilus increased in abundance, and negatively correlated with key probiotic bacteria.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "These findings indicate promising potential for the simultaneous use of Bifidobacterium along with Lactobacillus as a therapeutic candidate to prevent COPD exacerbations in lung health, underscoring the need for further research in future clinical studies.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2025.1606896",
+   "doi": "10.3389/fmicb.2025.1606896",
+   "baslik": "Bio-priming of tomato seedlings with bacterial consortium against Fusarium oxysporum: a study on morphological parameters and molecular profiling",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2025.1606896/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Soil-borne diseases significantly threaten global crop production, resulting in substantial economic losses.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Gene expression analysis confirmed the up-regulation of defense-related genes, while metagenomic profiling indicated improvements in the soil microbial community under consortium treatment with Fusarium oxysporum compared to individual treatments and untreated controls.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.8306172",
+   "doi": "10.5281/zenodo.8306172",
+   "baslik": "Efecto de rizobacterias promotoras del crecimiento vegetal en plantas sometidas a estrés hídrico: un enfoque desde la fisiología vegetal",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://eoi.citefactor.org/10.11235/BUAP.08.31.02",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "El cambio climático supone un reto mayor para la agricultura, ya que las proyecciones indican la disminución del agua disponible para los cultivos en varias regiones del mundo.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Climate change possess a major challenge to agriculture as projections indicate a decrease in water availability for crops in various world regions.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1793515",
+   "doi": "10.3389/fmicb.2026.1793515",
+   "baslik": "Effects of Sphingomonads on sugar beet growth and rhizosphere microbiota under continuous cropping",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2026.1793515/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "High-throughput sequencing was used to characterize changes in the rhizosphere soil microbial community structure.ResultsThe results indicated that Sphingomonads inoculation significantly improved the agronomic performance of sugar beet seedlings, as evidenced by increased plant height, stem diamet…",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Functional prediction demonstrated a significant enhancement of key metabolic processes, including ureolysis and xylanolysis.ConclusionOverall, Sphingomonad inoculation effectively regulated the structure and function of the rhizosphere microbial community, improved soil enzyme activity and nutrien…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15002/00021634",
+   "doi": "10.15002/00021634",
+   "baslik": "植物生育促進性根圏細菌Pseudomonas chlororaphisの抗菌活性に関わる遺伝子の探索",
+   "yil": 2018,
+   "dil": "ja",
+   "dergi": "Institutional Repositories DataBase (IRDB)",
+   "url": "https://hdl.handle.net/10114/00021634",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In this study, we screened Pseudomonas chlororaphis mutants whose antifungal activity was decreased.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "In addition, we got a mutant strain that showed an increased swarming activity, and found that lon1 gene was involved in this activity.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:resiliente ökologische beerenobstproduktion durch verbesserte artenvielfalt und innovative bewirtschaftungsstrategien verbundvorhaben",
+   "doi": null,
+   "baslik": "Resiliente ökologische Beerenobstproduktion durch verbesserte Artenvielfalt und innovative Bewirtschaftungsstrategien (Verbundvorhaben)",
+   "yil": 2025,
+   "dil": "de",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "https://orgprints.org/id/eprint/56064/",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "ResBerry liefert damit praxisorientierte Handlungsempfehlungen und wissenschaftliche Grundlagen, um die ökologische Beerenproduktion in Europa nachhaltig und resilient weiterzuentwickeln.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Die durchgeführten mikrobiologischen Analysen zeigten, dass die im Projekt ResBerry erprobten Maßnahmen die Zusammensetzung der Bodenmikrobiome beeinflussen und Anteile förderlicher Mikroorganismen steigern können.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fsufs.2020.602283",
+   "doi": "10.3389/fsufs.2020.602283",
+   "baslik": "Temporal Dynamics of Rhizobacteria Found in Pequin Pepper, Soybean, and Orange Trees Growing in a Semi-arid Ecosystem",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Sustainable Food Systems",
+   "url": "https://www.frontiersin.org/articles/10.3389/fsufs.2020.602283/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "When analyzing PGPR in correlation to climatological parameters, Bacillus was found to thrive under lower precipitation rates, higher temperatures and higher evaporation rates in pepper and orange.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/plants9111596",
+   "doi": "10.3390/plants9111596",
+   "baslik": "Significance of Plant Growth Promoting Rhizobacteria in Grain Legumes: Growth Promotion and Crop Production",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants9111596",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN",
+    "LB"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The co-inoculation of PGPRs along with rhizobia has shown to enhance nodulation and symbiotic interaction.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55257/ethabd.1999332",
+   "doi": "10.55257/ethabd.1999332",
+   "baslik": "Kesme Çiçek Yetiştiriciliğinde Bitki Gelişimini Teşvik Eden Rizobakterilerin Büyüme, Çiçeklenme ve Çiçek Kalitesine Etkileri",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Erciyes Tarım ve Hayvan Bilimleri Dergisi",
+   "url": "https://doi.org/10.55257/ethabd.1999332",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bulgular, uygun PGPR suşlarının bitki boyu, yaprak gelişimi, kök ve sürgün biyokütlesi, besin elementi alımı, tomurcuk ve çiçek sayısı, çiçek çapı ile çiçek sapı uzunluğu ve kalınlığı gibi özellikleri iyileştirebildiğini göstermektedir.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s11103-016-0442-2",
+   "doi": "10.1007/s11103-016-0442-2",
+   "baslik": "Natural genetic variation in Arabidopsis for responsiveness to plant growth-promoting rhizobacteria",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Plant Molecular Biology",
+   "url": "https://doi.org/10.1007/s11103-016-0442-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Although virtually all Arabidopsis accessions tested responded positively to WCS417r, there was a large variation between accessions in the increase in shoot fresh weight, the extra number of lateral roots formed, and the effect on primary root length.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21275/sr26514154615",
+   "doi": "10.21275/sr26514154615",
+   "baslik": "Impact of Pendimethalin Herbicide on Plant Growth-Promoting Rhizobacteria and Crop Growth",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Science and Research (IJSR)",
+   "url": "https://doi.org/10.21275/sr26514154615",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A pot culture experiment was designed with four treatments viz., control (0 mL/L), below recommended dose (5.0 mL/L), recommended dose (10 mL/L) and above recommended dose (20 mL/L) of pendimethalin.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34117/bjdv11n7-033",
+   "doi": "10.34117/bjdv11n7-033",
+   "baslik": "Biofertilizantes e biopesticidas: avanços na biotecnologia para uma produção sustentável de alimentos",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Development",
+   "url": "https://doi.org/10.34117/bjdv11n7-033",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O estudo permite concluir que a adoção dessas biotecnologias pode reduzir a dependência de insumos químicos, melhorar a fertilidade do solo e aumentar a produtividade de forma sustentável, destacando-se como uma tendência promissora para o futuro da agricultura.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0719-38902018005000403",
+   "doi": "10.4067/s0719-38902018005000403",
+   "baslik": "DIVERSIDAD DE BACTERIAS ENDÓFITAS CULTIVABLES ASOCIADAS A PLANTAS DE ARÁNDANO (Vaccinium corymbosum L.) cv. Biloxi CON ACTIVIDADES PROMOTORAS DEL CRECIMIENTO VEGETAL",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Chilean journal of agricultural & animal science",
+   "url": "https://doi.org/10.4067/s0719-38902018005000403",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Interesantemente, algunas cepas de Bacillus y Pantoea mostraron mejor producción de fitohormonas (AIA), biofilm y sideróforos comparado con la rizobacteria Pseudomonas fluorescens UM270, utilizada como control positivo.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47820/recima21.v7i7.8407",
+   "doi": "10.47820/recima21.v7i7.8407",
+   "baslik": "DESENVOLVIMENTO DE APLICATIVO COM APRENDIZADO DE MÁQUINA PARA PREDIÇÃO DO IMPACTO DE RIZOBACTÉRIAS NO CRESCIMENTO DE PLANTAÇÕES DE ARROZ",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "RECIMA21 - Revista Científica Multidisciplinar",
+   "url": "https://doi.org/10.47820/recima21.v7i7.8407",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados indicam que a ferramenta pode auxiliar a tomada de decisão ao reduzir a necessidade de coletas destrutivas em determinadas situações, contribuindo para práticas agrícolas mais sustentáveis.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:einfluss von bewirtschaftungsmaßnahmen auf die struktur und funktion der bodenmikroflora",
+   "doi": null,
+   "baslik": "Einfluss von Bewirtschaftungsmaßnahmen auf die Struktur und Funktion der Bodenmikroflora",
+   "yil": 2018,
+   "dil": "de",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "http://orgprints.org/34142/1/34142-11OE001-helmholtz-zentrum-gmbh-schloter-2018-bodenmikroflora.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Im Rahmen dieses Projektes wurde daher untersucht wie sich die reduzierte Bodenbearbeitung auf das Mikrobiom auswirkt.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-34292010000100004",
+   "doi": "10.4067/s0718-34292010000100004",
+   "baslik": "EL ANÁLISIS DE COMPONENTES PRINCIPALES EN LA INTERPRETACIÓN DE SISTEMAS AGROECOLÓGICOS PARA EL MANEJO DE RIZOBACTERIAS PROMOTORAS DEL CRECIMIENTO VEGETAL PARA EL CULTIVO DE LA CAÑA DE AZÚCAR",
+   "yil": 2010,
+   "dil": "es",
+   "dergi": "Idesia (Arica)",
+   "url": "https://doi.org/10.4067/s0718-34292010000100004",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "CU"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It was also concluded that the biological systems for the nutrition of sugar cane contribute higher variability to the productive indicators.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v10i8.17161",
+   "doi": "10.33448/rsd-v10i8.17161",
+   "baslik": "Microbiota do solo na tolerância de doenças em plantas: Uma revisão",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Research Society and Development",
+   "url": "https://doi.org/10.33448/rsd-v10i8.17161",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclui-se que ambas simbioses contribuem para práticas de cultivo mais sustentáveis, para o aumento da produção e redução da incidência de fitopatógenos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4322/pap.2012.010",
+   "doi": "10.4322/pap.2012.010",
+   "baslik": "Inoculação do feijão-caupi com rizobactérias promotoras de crescimento e desempenho na produção de biomassa",
+   "yil": 2012,
+   "dil": "pt",
+   "dergi": "Pesquisa Agropecuária Pernambucana",
+   "url": "https://doi.org/10.4322/pap.2012.010",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A inoculação do feijão-caupi com a estirpe de Bradyrhizobium , recomendada comercialmente, aumentou a nodulação na planta.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12677/amb.2022.112017",
+   "doi": "10.12677/amb.2022.112017",
+   "baslik": "Advances in Studies on the Interaction between PGPR and Rhizobium",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Advances in Microbiology",
+   "url": "https://doi.org/10.12677/amb.2022.112017",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In this paper, the effects of PGPR and rhizobium on plant growth, stress resistance and the corresponding mechanism were reviewed, and the future research on the interaction between PGPR and rhizobium was also prospected for the production of high-efficiency compound fungal fertilizer and the impro…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.cpb.2026.100694",
+   "doi": "10.1016/j.cpb.2026.100694",
+   "baslik": "Growth elicitors and beneficial microbial symbioses in wheat (",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Current Plant Biology",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2214662826001167",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1832403",
+   "doi": "10.3389/fpls.2026.1832403",
+   "baslik": "Rhizosphere microbiome dynamics and plant adaptation to abiotic stress in major oilseed crops: a review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1832403/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.70577/asce.v5i4.1120",
+   "doi": "10.70577/asce.v5i4.1120",
+   "baslik": "La transición desde las simbiosis naturales hacia microbiomas diseñados mediante biología sintética para una agricultura de precisión y climáticamente inteligente: una revisión sistemática basada en PRISMA (2020-2026)",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "ASCE MAGAZINE",
+   "url": "https://doi.org/10.70577/asce.v5i4.1120",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "EC",
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s44279-025-00164-0",
+   "doi": "10.1007/s44279-025-00164-0",
+   "baslik": "Microbial contributions to maize crop production: a comprehensive review of challenges and future perspectives",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Discover Agriculture",
+   "url": "https://doi.org/10.1007/s44279-025-00164-0",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2023.1132770",
+   "doi": "10.3389/fmicb.2023.1132770",
+   "baslik": "Bacterial ACC deaminase: Insights into enzymology, biochemistry, genetics, and potential role in amelioration of environmental stress in crop plants",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1132770/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.21829/abm132.2025.2475",
+   "doi": "10.21829/abm132.2025.2475",
+   "pmcid": null,
+   "pdf": "https://dialnet.unirioja.es/descarga/articulo/10460898.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "erişilemedi: robots.txt doğrulanamadı, temkinli ret: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Connection reset by peer)"
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-019-0750-2",
+   "doi": "10.1186/s40168-019-0750-2",
+   "pmcid": null,
+   "pdf": "https://microbiomejournal.biomedcentral.com/track/pdf/10.1186/s40168-019-0750-2",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 4917,
+   "yontem": [
+    "Three replicatesamplesofroot cores werecollected from 2.73) at a flow rate of 0.5mlmin"
+   ],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "(13–30%) in the rhizosphere samples and Capnodiales ples increased with plant growth.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The RDA lering stage, which increased to 128 at the jointing stage",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "acidlevel,suggestingthatthesecretionoforganicacidsmaybeastrategydevelopedbyplantstorecruitbeneficial",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Growing evidence suggests that rhizosphere priming Forthepresentstudy,wecollectedrootandrhizosphere",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "thatexplained byROC (Table 1),suggestingthat the fun- (Fig.5b).",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "1), suggesting that the differ- N changed the physiological status of the plants.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [
+    "At the tillering and jointing stages, no significant differ- and malic acid were dominant and accounted for 55–"
+   ],
+   "asama": "belirsiz"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v14i4.3118",
+   "doi": "10.29312/remexca.v14i4.3118",
+   "pmcid": null,
+   "pdf": "https://dialnet.unirioja.es/descarga/articulo/8990961.pdf",
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "durum": "erişilemedi: robots.txt doğrulanamadı, temkinli ret: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Connection reset by peer)"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=plant%20growth%20promoting%20rhizobacteria%20root%20microbiome%20crop",
+   "tr": "https://search.scielo.org/?q=bitki%20geli%C5%9Fimini%20te%C5%9Fvik%20eden%20rizobakteri%20k%C3%B6k%20mikrobiyom",
+   "de": "https://search.scielo.org/?q=Rhizosph%C3%A4re%20Mikrobiom%20Pflanzenwachstum%20Bakterien",
+   "fr": "https://search.scielo.org/?q=rhizobact%C3%A9ries%20promotrices%20de%20croissance%20microbiome%20racinaire",
+   "es": "https://search.scielo.org/?q=rizobacterias%20promotoras%20del%20crecimiento%20vegetal%20microbioma",
+   "pt": "https://search.scielo.org/?q=rizobact%C3%A9rias%20promotoras%20de%20crescimento%20vegetal%20microbioma",
+   "ja": "https://search.scielo.org/?q=%E6%A0%B9%E5%9C%8F%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E6%A4%8D%E7%89%A9%E7%94%9F%E8%82%B2%E4%BF%83%E9%80%B2",
+   "zh": "https://search.scielo.org/?q=%E6%A0%B9%E9%99%85%20%E4%BF%83%E7%94%9F%E8%8F%8C%20%E5%BE%AE%E7%94%9F%E7%89%A9%E7%BB%84"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=plant%20growth%20promoting%20rhizobacteria%20root%20microbiome%20crop",
+   "tr": "https://dergipark.org.tr/tr/search?q=bitki%20geli%C5%9Fimini%20te%C5%9Fvik%20eden%20rizobakteri%20k%C3%B6k%20mikrobiyom",
+   "de": "https://dergipark.org.tr/tr/search?q=Rhizosph%C3%A4re%20Mikrobiom%20Pflanzenwachstum%20Bakterien",
+   "fr": "https://dergipark.org.tr/tr/search?q=rhizobact%C3%A9ries%20promotrices%20de%20croissance%20microbiome%20racinaire",
+   "es": "https://dergipark.org.tr/tr/search?q=rizobacterias%20promotoras%20del%20crecimiento%20vegetal%20microbioma",
+   "pt": "https://dergipark.org.tr/tr/search?q=rizobact%C3%A9rias%20promotoras%20de%20crescimento%20vegetal%20microbioma",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E6%A0%B9%E5%9C%8F%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E6%A4%8D%E7%89%A9%E7%94%9F%E8%82%B2%E4%BF%83%E9%80%B2",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%A0%B9%E9%99%85%20%E4%BF%83%E7%94%9F%E8%8F%8C%20%E5%BE%AE%E7%94%9F%E7%89%A9%E7%BB%84"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=plant%20growth%20promoting%20rhizobacteria%20root%20microbiome%20crop",
+   "tr": "https://hal.science/search/index/?q=bitki%20geli%C5%9Fimini%20te%C5%9Fvik%20eden%20rizobakteri%20k%C3%B6k%20mikrobiyom",
+   "de": "https://hal.science/search/index/?q=Rhizosph%C3%A4re%20Mikrobiom%20Pflanzenwachstum%20Bakterien",
+   "fr": "https://hal.science/search/index/?q=rhizobact%C3%A9ries%20promotrices%20de%20croissance%20microbiome%20racinaire",
+   "es": "https://hal.science/search/index/?q=rizobacterias%20promotoras%20del%20crecimiento%20vegetal%20microbioma",
+   "pt": "https://hal.science/search/index/?q=rizobact%C3%A9rias%20promotoras%20de%20crescimento%20vegetal%20microbioma",
+   "ja": "https://hal.science/search/index/?q=%E6%A0%B9%E5%9C%8F%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E6%A4%8D%E7%89%A9%E7%94%9F%E8%82%B2%E4%BF%83%E9%80%B2",
+   "zh": "https://hal.science/search/index/?q=%E6%A0%B9%E9%99%85%20%E4%BF%83%E7%94%9F%E8%8F%8C%20%E5%BE%AE%E7%94%9F%E7%89%A9%E7%BB%84"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=plant%20growth%20promoting%20rhizobacteria%20root%20microbiome%20crop",
+   "tr": "https://agris.fao.org/search/en?query=bitki%20geli%C5%9Fimini%20te%C5%9Fvik%20eden%20rizobakteri%20k%C3%B6k%20mikrobiyom",
+   "de": "https://agris.fao.org/search/en?query=Rhizosph%C3%A4re%20Mikrobiom%20Pflanzenwachstum%20Bakterien",
+   "fr": "https://agris.fao.org/search/en?query=rhizobact%C3%A9ries%20promotrices%20de%20croissance%20microbiome%20racinaire",
+   "es": "https://agris.fao.org/search/en?query=rizobacterias%20promotoras%20del%20crecimiento%20vegetal%20microbioma",
+   "pt": "https://agris.fao.org/search/en?query=rizobact%C3%A9rias%20promotoras%20de%20crescimento%20vegetal%20microbioma",
+   "ja": "https://agris.fao.org/search/en?query=%E6%A0%B9%E5%9C%8F%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E6%A4%8D%E7%89%A9%E7%94%9F%E8%82%B2%E4%BF%83%E9%80%B2",
+   "zh": "https://agris.fao.org/search/en?query=%E6%A0%B9%E9%99%85%20%E4%BF%83%E7%94%9F%E8%8F%8C%20%E5%BE%AE%E7%94%9F%E7%89%A9%E7%BB%84"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 51.7,
+ "ram_mb_tepe": 163.3,
+ "ts": "2026-12-13T20:36:12Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 22.3
+}

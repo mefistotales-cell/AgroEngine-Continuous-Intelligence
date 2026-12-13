@@ -1,0 +1,1506 @@
+{
+ "no": 14,
+ "ad": "sera-teknolojileri",
+ "baslik": "Geleceğin sera teknolojileri",
+ "soru": "Akıllı cam, spektral ışık yönetimi ve otomatik iklim kontrolü serada neyi değiştiriyor?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "greenhouse spectral light LED smart glass climate control"
+  ],
+  [
+   "tr",
+   "sera spektral ışık LED iklim kontrolü"
+  ],
+  [
+   "de",
+   "Gewächshaus Lichtspektrum LED Klimaregelung"
+  ],
+  [
+   "fr",
+   "serre spectre lumineux LED contrôle climatique"
+  ],
+  [
+   "es",
+   "invernadero espectro de luz LED control climático"
+  ],
+  [
+   "pt",
+   "estufa espectro de luz LED controle climático"
+  ],
+  [
+   "ja",
+   "温室 LED 光質 環境制御"
+  ],
+  [
+   "zh",
+   "温室 光谱 LED 环境控制"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "greenhouse spectral light LED smart glass climate control",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "greenhouse spectral light LED smart glass climate control",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "greenhouse spectral light LED smart glass climate control",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "greenhouse spectral light LED smart glass climate control",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "sera spektral ışık LED iklim kontrolü",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "sera spektral ışık LED iklim kontrolü",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "sera spektral ışık LED iklim kontrolü",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Gewächshaus Lichtspektrum LED Klimaregelung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Gewächshaus Lichtspektrum LED Klimaregelung",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Gewächshaus Lichtspektrum LED Klimaregelung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "serre spectre lumineux LED contrôle climatique",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "serre spectre lumineux LED contrôle climatique",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "serre spectre lumineux LED contrôle climatique",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "invernadero espectro de luz LED control climático",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "invernadero espectro de luz LED control climático",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "invernadero espectro de luz LED control climático",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "estufa espectro de luz LED controle climático",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "estufa espectro de luz LED controle climático",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "estufa espectro de luz LED controle climático",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "温室 LED 光質 環境制御",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "温室 LED 光質 環境制御",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "温室 LED 光質 環境制御",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "温室 光谱 LED 环境控制",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "温室 光谱 LED 环境控制",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "温室 光谱 LED 环境控制",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 0,
+  "ham_sonuc": 151,
+  "ilgili_yayin": 65,
+  "cozum_cumlesi_olan": 21,
+  "olculmus_etki_olan": 12,
+  "dil_basina": {
+   "bilinmiyor": 21,
+   "en": 16,
+   "es": 10,
+   "fr": 6,
+   "pt": 5,
+   "de": 5,
+   "ja": 1,
+   "tr": 1
+  },
+  "acik_erisim": 32,
+  "turkiye_adresli": 0,
+  "ozet_tamamlanan": 9,
+  "ozetsiz": 18,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.mtsust.2025.101221",
+   "doi": "10.1016/j.mtsust.2025.101221",
+   "baslik": "Spectrally selective quantum dot laminated glass for photonic modulation and climate regulation in greenhouses",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Materials Today Sustainability",
+   "url": "https://doi.org/10.1016/j.mtsust.2025.101221",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This study evaluated laminated glass integrated with CuInS 2 /ZnS quantum dots (QDs) that passively convert ultraviolet and blue photons into orange-red light (590–620 nm), enhancing the spectral quality of transmitted sunlight without requiring active energy input.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Compared to a control glass, the QD-glazing increased relative red photon flux by 29% and increased the Red:Blue ratio by 57%, with negligible losses in total PAR (photosynthetically active radiation).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Experimental trials conducted from January to February demonstrated that the QD-glazed greenhouse maintained a higher internal air temperature, averaging 0.68 °C warmer than the control.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0266777",
+   "doi": "10.1371/journal.pone.0266777",
+   "baslik": "Effects of LED supplemental lighting on the growth and metabolomic profile of Taxus baccata cultivated in a smart greenhouse",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "PLoS ONE",
+   "url": "https://www.semanticscholar.org/paper/5d2f3b94d9d1e8bcb3d0f2159d8f5f0bb8b3b6a9",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Considering the mixed red–and-blue spectrum, plant height increased almost proportionally from control to 100 μM m-2 s-1 (+20% at 112 DAT), with no further increase at higher intensity.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The number of sprouts was strongly enhanced by LED treatments only in the early phase (48.9 vs.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "the control at 28 DAT), with no differences related to intensity in the very early stage, and more persisting effects (up to 56 DAT) for higher intensities.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "The different spectra tested at 100 μM m-2 s-1 showed no significant differences in growth parameters, except for a slight beneficial influence of blue (alone or with red) compared to only red for sprouting."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18259/acs.2013012",
+   "doi": "10.18259/acs.2013012",
+   "baslik": "Emisiones de gases de efecto invernadero y cambio climático",
+   "yil": 2013,
+   "dil": "es",
+   "dergi": "Apuntes de Ciencia &amp; Sociedad",
+   "url": "https://doi.org/10.18259/acs.2013012",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Despite a growing number of policies to mitigate climate change, the annual GHG emissions grew on average 0,4 giga tons of carbon dioxide equivalent (GtCO2eq) (1,3 %) per year from 1970-2000, and 1,0 GtCO2eq (2,2 %) per year from 2000 to 2010 (1).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "About half of the anthropogenic emissions of CO2 accumulated between 1750 and 2010 have occurred in the last 40 years; also these emissions from the burning of fossil fuels and industrial processes contributed about 78 % of the total increase in GHG emissions between 1970 and 2010, a percentage sim…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The increase in methane has been slower since the early 90s, in line with the total emissions (as a sum of anthropogenic and natural sources), which have been nearly constant during this period (3).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1002/aesr.202500217",
+   "doi": "10.1002/aesr.202500217",
+   "baslik": "Spectrally Engineered Greenhouse Cool Cover for Energy and Water Efficiency in Diverse Climates",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Advanced Energy and Sustainability Research",
+   "url": "https://doi.org/10.1002/aesr.202500217",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Comprehensive simulations reveal that, during summer grow‐cycle (May through September), the cool cover reduced fan energy demand by 0.9–1.1 kWh m −2, pad water use by 200–250 kg m −2, and evapotranspiration by 30–40 kg m −2, while maintaining yield with only a modest 0.2–0.4 kg m −2 reduction in d…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Notably, despite a 40% decline in total PAR transmission, the cool cover significantly enhanced light‐use efficiency (LUE), increasing from baseline values of 4.5–5.0 to over 8.5 g mol −1 in most climates.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35587/brj.ed.0002113",
+   "doi": "10.35587/brj.ed.0002113",
+   "baslik": "ANÁLISES DE DOS ESCENARIOS DE CAMBIO CLIMÁTICO PARA EL 2050 EN EL ESTADO DE TABASCO, MÉXICO",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Brazilian Journals Editora eBooks",
+   "url": "https://doi.org/10.35587/brj.ed.0002113",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "ES",
+    "MX",
+    "US"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The analysis of these maps shows that by the middle of the 21 st century, the mean annual daily temperature in the state of Tabasco may increase between 1.1 ºC and 1.6 ºC for the best and worst scenarios, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Regarding the total annual precipitation, both scenarios show that it will remain practically unchanged in most of the state, except in small areas in the Chontalpa subregion, where an average decrease of between 5% and 7.5% would be expected.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16151649",
+   "doi": "10.3390/agriculture16151649",
+   "baslik": "Effects of Supplemental LED Spectral Composition and Irrigation Electrical Conductivity on Vegetative Biomass, Fruit Yield and Quality, and Lighting Electrical Cost in Greenhouse Strawberry Production",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://www.semanticscholar.org/paper/e52c556f45e0c6287b7d274b3c22012b96f88d75",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, a threshold was observed when the green light fraction was above 24% (i.e., plants grown under the white-light treatment), resulting in reductions in photosynthesis and vegetative biomass.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This study suggests that the use of supplemental high-efficacy, narrow wavelength, red-rich supplemental lighting can maintain yield and improve economic feasibility for greenhouse-grown strawberries.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The results showed that plants exposed to a board spectrum generally had higher photosynthetic rates and vegetative biomass.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/plants10020378",
+   "doi": "10.3390/plants10020378",
+   "baslik": "Continuous Light Does Not Compromise Growth and Yield in Mini-Cucumber Greenhouse Production with Supplemental LED Light",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants10020378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Continuous lighting (CL, 24 h) can reduce the light intensity/light capital costs used to achieve the desired amount of light for year-round greenhouse vegetable production in comparison to short photoperiods of lighting.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "These results indicate that mini-cucumber cv. \"Bonwell\" is tolerant to CL, and CL is a viable and economical lighting strategy for mini-cucumber production.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.54502/msuceva.v2n2a11",
+   "doi": "10.54502/msuceva.v2n2a11",
+   "baslik": "Aplicación de internet de las cosas (IoT) para entornos de invernadero optimizados",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Magna Scientia UCEVA",
+   "url": "https://doi.org/10.54502/msuceva.v2n2a11",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "GR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los datos fueron analizados usando métodos descriptivos y estadísticos para inferir relaciones entre Internet de las cosas (IoT), tecnologías emergentes, agricultura de precisión, agricultura 4.0 y mejoras en la agricultura comercial.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Las barreras y los desafíos deberían ayudar a guiar futuros proyectos de investigación y desarrollo y aplicaciones comerciales.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1117/12.3093736",
+   "doi": "10.1117/12.3093736",
+   "baslik": "Integration of light sensors for spectrum-based daily light integral (DLI) control in agricultural systems",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Defense + Security",
+   "url": "https://www.semanticscholar.org/paper/8d6c3739938140176fae757d733dd22671c476d8",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "By supplying only the deficient wavebands in real time, the proposed system achieved a 42% reduction in daily energy consumption (3.3 to 1.9 kWh/day, measured via power meter) compared to conventional fixed-spectrum LED supplementation, while maintaining the target daily light integral (DLI).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/ies67184.2025.11161182",
+   "doi": "10.1109/ies67184.2025.11161182",
+   "baslik": "IoT-Based Smart Hydroponics for Automated Nutrient, Climate, Irrigation, and Health Monitoring",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Asia Pacific Symposium on Intelligent and Evolutionary Systems",
+   "url": "https://www.semanticscholar.org/paper/88e616b59ef6c99c8a70c27954ff8eeaaf098c85",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The experimental findings reveal water consumption decreased by 30% along with improved nutritional efficiency reaching 25% and enhanced crop yield reaching 15% with better health performance.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56238/revgeov17n1-053",
+   "doi": "10.56238/revgeov17n1-053",
+   "baslik": "SIMBIOSE SUSTENTÁVEL EM AMBIENTE CONTROLADO: DESENVOLVIMENTO DA MYCOBACTERIUM AGROFLORENSIS PARA A NUTRIÇÃO DE CULTIVOS EM ESTUFAS INTELIGENTES DE SUPORTE À VIDA NAS CIÊNCIAS PLANETÁRIA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista de Geopolítica",
+   "url": "https://doi.org/10.56238/revgeov17n1-053",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Em apenas 72 horas, foi observada uma elevação expressiva na densidade microbiana (1,2 × 10⁹ UFC/mL) e um aumento de 40% na assimilação de nitrogênio pelas plantas.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:efecto de luz led complementaria intermitente sobre el crecimiento de lechuga bajo invernadero",
+   "doi": null,
+   "baslik": "Efecto de luz LED complementaria intermitente sobre el crecimiento de lechuga bajo invernadero",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Dialnet (Universidad de la Rioja)",
+   "url": "https://dialnet.unirioja.es/servlet/oaiart?codigo=10429947",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The pulsed light (30/15 min) produces a statistically significant increase (Anova, p= 7.15x10-5) in terms of leaf area compared to the continuous LED light, allowing a 25% reduction in the operating time of the lighting system without negatively affecting this parameter.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "8 plants"
+   ],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.9734/ijecc/2026/v16i115761",
+   "doi": "10.9734/ijecc/2026/v16i115761",
+   "baslik": "LED Lighting in Greenhouse Floriculture: A Critical Review of Photobiology, Spectral Optimisation, Energy Dynamics and Climate-Smart Cultivation",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "International Journal of Environment and Climate Change",
+   "url": "https://doi.org/10.9734/ijecc/2026/v16i115761",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Yet improvements demonstrated under controlled spectra do not necessarily translate into commercially valuable gains under variable greenhouse sunlight, nor does higher electrical efficacy automatically reduce whole-greenhouse energy demand.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Greenhouse energy models show that replacement of high-pressure sodium lamps with LEDs can reduce lighting electricity while increasing heating requirements because less useful heat is emitted by the lamps.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:efecto de la luz en la producción de hermetia illucens revisión",
+   "doi": null,
+   "baslik": "Efecto de la luz en la producción de Hermetia illucens: revisión",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Perspectivas de la Ciencia y la Tecnología",
+   "url": "https://revistas.uaq.mx/index.php/perspectivas/article/view/1079",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, the variation in the length of the day throughout the year, or the low availability of natural light, causes low yields in egg production, resulting in a decrease in mating and fertility, making it necessary to use complementary artificial light sources.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The application of artificial light sources in indoor production systems in isolation and complementary with natural light could result in an increase in soldier fly larvae production, mainly derived from an increase in egg production.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.59298/inosras/2026/14.3.2749000",
+   "doi": "10.59298/inosras/2026/14.3.2749000",
+   "baslik": "Integrated Optimization of LED Spectral Engineering, Nutrient Delivery Systems, and Biomass Heating in Controlled Environment Agriculture",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "INOSR APPLIED SCIENCES",
+   "url": "https://www.semanticscholar.org/paper/c780e59132f587c6279f82a90301b581798d2979",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The review concludes that future progress in CEA will depend on interdisciplinary, systems-based optimization approaches that coordinate environmental control, renewable energy integration, and smart technologies to improve productivity, sustainability, and resilience in urban food production syste…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5206/entrehojas.v2i1.6129",
+   "doi": "10.5206/entrehojas.v2i1.6129",
+   "baslik": "Confección de una ficha terminológica del cambio climático y el efecto invernadero",
+   "yil": 2012,
+   "dil": null,
+   "dergi": "Entrehojas: Revista de Estudios Hispánicos",
+   "url": "https://doi.org/10.5206/entrehojas.v2i1.6129",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Igualmente, se mencionan las fases obligatorias en la elaboración de glosarios, diccionarios y listados especializados tanto como los componentes imprescindibles que se deben tomar en cuenta al momento de crear una ficha terminológica.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61722/jssr.v4i2.9667",
+   "doi": "10.61722/jssr.v4i2.9667",
+   "baslik": "Rancang Bangun Sistem Smart Greenhouse Berbasis IoT dengan Kendali Logika Fuzzy Menggunakan 4 Parameter Sensor",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "JOURNAL SAINS STUDENT RESEARCH",
+   "url": "https://www.semanticscholar.org/paper/89d6c45d1ebc216fe84663e9f9c0dc8860481c99",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Simulation results using proteus software demonstrate that the fuzzy logic algorithm successfully regulates actuator speeds via pulse width modulation (pwm) based on environmental transitions, effectively preventing component chattering.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/access.2023.3346436",
+   "doi": "10.1109/access.2023.3346436",
+   "baslik": "A Systematic Review of Optimal and Practical Methods in Design, Construction, Control, Energy Management and Operation of Smart Greenhouses",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "IEEE Access",
+   "url": "https://doi.org/10.1109/access.2023.3346436",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "By synthesizing and synthesizing existing research and practical experiences, this paper seeks to provide valuable insights and recommendations to facilitate the efficient and sustainable design, construction, and operation of smart GHs.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100424",
+   "doi": "10.1016/j.atech.2024.100424",
+   "baslik": "Optimizing winter climate control in high-altitude smart greenhouse through renewable energy integration",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2024.100424",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In conclusion, this paper acknowledges some of the current design's limitations and presents recommendations for future enhancements, with a focus on the specific context of improving crop production and food security in mountainous regions.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy12030626",
+   "doi": "10.3390/agronomy12030626",
+   "baslik": "Comprehensive Review on Climate Control and Cooling Systems in Greenhouses under Hot and Arid Conditions",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy12030626",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE",
+    "TN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Finally, the recommended energy-efficient approaches of the desiccant dehumidification systems for greenhouse farming are pointed out, and the future trends in cooling systems, which include water recovery using the method of combined evaporation–condensation, as well as the opportunities for furth…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:factores bióticos y abióticos que influyen en la aclimatación de las vitroplantas en invernadero",
+   "doi": null,
+   "baslik": "Factores bióticos y abióticos que influyen en la aclimatación de las vitroplantas en invernadero",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Dialnet (Universidad de la Rioja)",
+   "url": "https://dialnet.unirioja.es/servlet/oaiart?codigo=5761558",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La recopilación sintetizada de investigaciones realizadas sobre factores bióticos y abióticos que influyen en la aclimatación de las vitroplantas en invernadero, que se han plasmado en este trabajo nos ha permitido ampliar el conocimiento, llevar a la práctica y obtener mejores resultados en la pro…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1640530",
+   "doi": "10.3389/fpls.2025.1640530",
+   "baslik": "Advances in light manipulation in greenhouse horticulture: the innovative smart covers",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2025.1640530",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15112559",
+   "doi": "10.3390/agronomy15112559",
+   "baslik": "Nanostructured Ge-Based Glass Coatings for Sustainable Greenhouse Production: Balancing Light Transmission, Energy Harvesting, and Crop Performance",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://www.semanticscholar.org/paper/a45aaf385e56e0dbbf6427976e26f658ff3df8e3",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/jxb/erab028",
+   "doi": "10.1093/jxb/erab028",
+   "baslik": "Smart glass impacts stomatal sensitivity of greenhouse Capsicum through altered light",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Experimental Botany",
+   "url": "https://doi.org/10.1093/jxb/erab028",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "AU"
+   ],
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [
+    "SG had no significant effects on steady-state (gs) or maximal (gmax) stomatal conductance.",
+    "The fraction of blue light (0% or 10%) did not affect gs in either treatment."
+   ],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2025.101707",
+   "doi": "10.1016/j.atech.2025.101707",
+   "baslik": "Smart greenhouse climate control with real-time fault detection and energy-aware automation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2025.101707",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "AE",
+    "MY"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/swc62898.2024.00032",
+   "doi": "10.1109/swc62898.2024.00032",
+   "baslik": "AgriGlow: An IoT Multi-Spectral Light Sensing Device for Distributed In-Greenhouse Monitoring",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "2024 IEEE Smart World Congress (SWC)",
+   "url": "https://doi.org/10.1109/swc62898.2024.00032",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "ulkeler": [
+    "AU"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s00344-021-10337-y",
+   "doi": "10.1007/s00344-021-10337-y",
+   "baslik": "Light-Quality Manipulation to Control Plant Growth and Photomorphogenesis in Greenhouse Horticulture: The State of the Art and the Opportunities of Modern LED Systems",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Plant Growth Regulation",
+   "url": "https://doi.org/10.1007/s00344-021-10337-y",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3917/espri.0802.0150",
+   "doi": "10.3917/espri.0802.0150",
+   "baslik": "Effet de serre, changement climatique et capitalisme cleantech",
+   "yil": 2008,
+   "dil": null,
+   "dergi": "Esprit",
+   "url": "https://doi.org/10.3917/espri.0802.0150",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51189/vii-coninters/86327",
+   "doi": "10.51189/vii-coninters/86327",
+   "baslik": "O SOLO COMO REGULADOR CLIMÁTICO: UMA REVISÃO INTEGRATIVA SOBRE USO DA TERRA, BIODIVERSIDADE MICROBIANA, CARBONO E GASES DE EFEITO ESTUFA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Anais do VII Congresso Internacional de Sustentabilidade",
+   "url": "https://doi.org/10.51189/vii-coninters/86327",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:cultivo de hortalizas en agricultura urbana invernaderos integrados en edificios",
+   "doi": null,
+   "baslik": "Cultivo de hortalizas en agricultura urbana. Invernaderos integrados en edificios",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "UPCommons institutional repository (Universitat Politècnica de Catalunya)",
+   "url": "https://hdl.handle.net/2117/444972",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100751",
+   "doi": "10.1016/j.atech.2024.100751",
+   "baslik": "Reinforcement learning-based model predictive control for greenhouse climate control",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2024.100751",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56238/edimpacto2025.023-005",
+   "doi": "10.56238/edimpacto2025.023-005",
+   "baslik": "CONSTRUÇÃO DO PROTÓTIPO DE ESTUFA E USO DE TÉCNICAS DE PROCESSAMENTO DISCRETO PARA CONTROLE DE TEMPERATURA",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Engineering",
+   "url": "https://doi.org/10.56238/edimpacto2025.023-005",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24325/issn.2446-5763.v10i29p47-59",
+   "doi": "10.24325/issn.2446-5763.v10i29p47-59",
+   "baslik": "PROTÓTIPO DE GROWLAMP COM INTERFACE IOT PARA O CULTIVO DE PLANTAS EM AMBIENTES URBANOS",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "South American Development Society Journal",
+   "url": "https://doi.org/10.24325/issn.2446-5763.v10i29p47-59",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.biocontrol.2022.104936",
+   "doi": "10.1016/j.biocontrol.2022.104936",
+   "baslik": "Use of UV-LED light to enhance establishment of Nesidiocoris tenuis for control of Bemisia tabaci infesting greenhouse tomato",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Biological Control",
+   "url": "https://doi.org/10.1016/j.biocontrol.2022.104936",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "KR"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1002/adom.202000738",
+   "doi": "10.1002/adom.202000738",
+   "baslik": "Advanced Optical Materials for Sunlight Control in Greenhouses",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Advanced Optical Materials",
+   "url": "https://doi.org/10.1002/adom.202000738",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.23846/pb2009012_spanish",
+   "doi": "10.23846/pb2009012_spanish",
+   "baslik": "Cambio climático: maneras eficaces de reducir las emisiones de gases de efecto invernadero",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.23846/pb2009012_spanish",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20868/cn.2017.3596",
+   "doi": "10.20868/cn.2017.3596",
+   "baslik": "La forma del invernadero contemporáneo y la incidencia de la luz solar",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "Cuaderno de Notas",
+   "url": "https://doi.org/10.20868/cn.2017.3596",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4000/books.editionscnrs.10901",
+   "doi": "10.4000/books.editionscnrs.10901",
+   "baslik": "2. Énergie, effet de serre et changement climatique",
+   "yil": 2013,
+   "dil": "fr",
+   "dergi": "L'énergie à découvert",
+   "url": "https://doi.org/10.4000/books.editionscnrs.10901",
+   "acik_erisim": true,
+   "lisans": "https://www.openedition.org/12554",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/b10321-7",
+   "doi": "10.1201/b10321-7",
+   "baslik": "Introduction to Optimal Control of Greenhouse Climate",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Optimal Control of Greenhouse Cultivation",
+   "url": "https://doi.org/10.1201/b10321-7",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en",
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4000/books.irdeditions.1012",
+   "doi": "10.4000/books.irdeditions.1012",
+   "baslik": "La question climatique et les émissions de gaz à effet de serre",
+   "yil": 2010,
+   "dil": "fr",
+   "dergi": "L’énergie dans le développement de la Nouvelle-Calédonie",
+   "url": "https://doi.org/10.4000/books.irdeditions.1012",
+   "acik_erisim": true,
+   "lisans": "https://www.openedition.org/12554",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1016/j.mtsust.2025.101221",
+   "doi": "10.1016/j.mtsust.2025.101221",
+   "pmcid": null,
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S2589234725001502/pdf",
+   "lisans": "cc-by-nc-nd",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1002/aesr.202500217",
+   "doi": "10.1002/aesr.202500217",
+   "pmcid": null,
+   "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aesr.202500217",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3390/plants10020378",
+   "doi": "10.3390/plants10020378",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2223-7747/10/2/378/pdf?version=1614253104",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1109/access.2023.3346436",
+   "doi": "10.1109/access.2023.3346436",
+   "pmcid": null,
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10373041.pdf",
+   "lisans": "cc-by-nc-nd",
+   "durum": "erişilemedi: robots.txt izin vermiyor"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy12030626",
+   "doi": "10.3390/agronomy12030626",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2073-4395/12/3/626/pdf?version=1646332466",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=greenhouse%20spectral%20light%20LED%20smart%20glass%20climate%20control",
+   "tr": "https://search.scielo.org/?q=sera%20spektral%20%C4%B1%C5%9F%C4%B1k%20LED%20iklim%20kontrol%C3%BC",
+   "de": "https://search.scielo.org/?q=Gew%C3%A4chshaus%20Lichtspektrum%20LED%20Klimaregelung",
+   "fr": "https://search.scielo.org/?q=serre%20spectre%20lumineux%20LED%20contr%C3%B4le%20climatique",
+   "es": "https://search.scielo.org/?q=invernadero%20espectro%20de%20luz%20LED%20control%20clim%C3%A1tico",
+   "pt": "https://search.scielo.org/?q=estufa%20espectro%20de%20luz%20LED%20controle%20clim%C3%A1tico",
+   "ja": "https://search.scielo.org/?q=%E6%B8%A9%E5%AE%A4%20LED%20%E5%85%89%E8%B3%AA%20%E7%92%B0%E5%A2%83%E5%88%B6%E5%BE%A1",
+   "zh": "https://search.scielo.org/?q=%E6%B8%A9%E5%AE%A4%20%E5%85%89%E8%B0%B1%20LED%20%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=greenhouse%20spectral%20light%20LED%20smart%20glass%20climate%20control",
+   "tr": "https://dergipark.org.tr/tr/search?q=sera%20spektral%20%C4%B1%C5%9F%C4%B1k%20LED%20iklim%20kontrol%C3%BC",
+   "de": "https://dergipark.org.tr/tr/search?q=Gew%C3%A4chshaus%20Lichtspektrum%20LED%20Klimaregelung",
+   "fr": "https://dergipark.org.tr/tr/search?q=serre%20spectre%20lumineux%20LED%20contr%C3%B4le%20climatique",
+   "es": "https://dergipark.org.tr/tr/search?q=invernadero%20espectro%20de%20luz%20LED%20control%20clim%C3%A1tico",
+   "pt": "https://dergipark.org.tr/tr/search?q=estufa%20espectro%20de%20luz%20LED%20controle%20clim%C3%A1tico",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E6%B8%A9%E5%AE%A4%20LED%20%E5%85%89%E8%B3%AA%20%E7%92%B0%E5%A2%83%E5%88%B6%E5%BE%A1",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%B8%A9%E5%AE%A4%20%E5%85%89%E8%B0%B1%20LED%20%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=greenhouse%20spectral%20light%20LED%20smart%20glass%20climate%20control",
+   "tr": "https://hal.science/search/index/?q=sera%20spektral%20%C4%B1%C5%9F%C4%B1k%20LED%20iklim%20kontrol%C3%BC",
+   "de": "https://hal.science/search/index/?q=Gew%C3%A4chshaus%20Lichtspektrum%20LED%20Klimaregelung",
+   "fr": "https://hal.science/search/index/?q=serre%20spectre%20lumineux%20LED%20contr%C3%B4le%20climatique",
+   "es": "https://hal.science/search/index/?q=invernadero%20espectro%20de%20luz%20LED%20control%20clim%C3%A1tico",
+   "pt": "https://hal.science/search/index/?q=estufa%20espectro%20de%20luz%20LED%20controle%20clim%C3%A1tico",
+   "ja": "https://hal.science/search/index/?q=%E6%B8%A9%E5%AE%A4%20LED%20%E5%85%89%E8%B3%AA%20%E7%92%B0%E5%A2%83%E5%88%B6%E5%BE%A1",
+   "zh": "https://hal.science/search/index/?q=%E6%B8%A9%E5%AE%A4%20%E5%85%89%E8%B0%B1%20LED%20%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=greenhouse%20spectral%20light%20LED%20smart%20glass%20climate%20control",
+   "tr": "https://agris.fao.org/search/en?query=sera%20spektral%20%C4%B1%C5%9F%C4%B1k%20LED%20iklim%20kontrol%C3%BC",
+   "de": "https://agris.fao.org/search/en?query=Gew%C3%A4chshaus%20Lichtspektrum%20LED%20Klimaregelung",
+   "fr": "https://agris.fao.org/search/en?query=serre%20spectre%20lumineux%20LED%20contr%C3%B4le%20climatique",
+   "es": "https://agris.fao.org/search/en?query=invernadero%20espectro%20de%20luz%20LED%20control%20clim%C3%A1tico",
+   "pt": "https://agris.fao.org/search/en?query=estufa%20espectro%20de%20luz%20LED%20controle%20clim%C3%A1tico",
+   "ja": "https://agris.fao.org/search/en?query=%E6%B8%A9%E5%AE%A4%20LED%20%E5%85%89%E8%B3%AA%20%E7%92%B0%E5%A2%83%E5%88%B6%E5%BE%A1",
+   "zh": "https://agris.fao.org/search/en?query=%E6%B8%A9%E5%AE%A4%20%E5%85%89%E8%B0%B1%20LED%20%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 43.1,
+ "ram_mb_tepe": 219.3,
+ "ts": "2026-12-13T20:39:47Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 23.9
+}

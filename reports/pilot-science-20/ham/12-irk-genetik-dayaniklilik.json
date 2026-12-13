@@ -1,0 +1,1576 @@
+{
+ "no": 12,
+ "ad": "irk-genetik-dayaniklilik",
+ "baslik": "Hayvan ırklarının genetik dayanıklılığı",
+ "soru": "Yerli ve yabancı ırklar sıcaklık stresine ve hastalıklara karşı genetik olarak nasıl farklılaşır?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "heat tolerance indigenous breed genomic adaptation cattle"
+  ],
+  [
+   "tr",
+   "yerli ırk sıcaklık stresi genetik dayanıklılık"
+  ],
+  [
+   "de",
+   "Hitzetoleranz einheimische Rassen genomische Anpassung"
+  ],
+  [
+   "fr",
+   "tolérance à la chaleur races locales adaptation génomique"
+  ],
+  [
+   "es",
+   "tolerancia al calor razas criollas adaptación genómica"
+  ],
+  [
+   "pt",
+   "tolerância ao calor raças nativas adaptação genômica"
+  ],
+  [
+   "ja",
+   "在来種 暑熱耐性 ゲノム"
+  ],
+  [
+   "zh",
+   "地方品种 耐热 基因组"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "heat tolerance indigenous breed genomic adaptation cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "heat tolerance indigenous breed genomic adaptation cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "heat tolerance indigenous breed genomic adaptation cattle",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "heat tolerance indigenous breed genomic adaptation cattle",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "yerli ırk sıcaklık stresi genetik dayanıklılık",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "yerli ırk sıcaklık stresi genetik dayanıklılık",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "yerli ırk sıcaklık stresi genetik dayanıklılık",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Hitzetoleranz einheimische Rassen genomische Anpassung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Hitzetoleranz einheimische Rassen genomische Anpassung",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Hitzetoleranz einheimische Rassen genomische Anpassung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "tolérance à la chaleur races locales adaptation génomique",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "tolérance à la chaleur races locales adaptation génomique",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "tolérance à la chaleur races locales adaptation génomique",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "tolerancia al calor razas criollas adaptación genómica",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "tolerancia al calor razas criollas adaptación genómica",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "tolerancia al calor razas criollas adaptación genómica",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "tolerância ao calor raças nativas adaptação genômica",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "tolerância ao calor raças nativas adaptação genômica",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "tolerância ao calor raças nativas adaptação genômica",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "在来種 暑熱耐性 ゲノム",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "在来種 暑熱耐性 ゲノム",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "在来種 暑熱耐性 ゲノム",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "地方品种 耐热 基因组",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "地方品种 耐热 基因组",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "地方品种 耐热 基因组",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 153,
+  "ilgili_yayin": 48,
+  "cozum_cumlesi_olan": 22,
+  "olculmus_etki_olan": 10,
+  "dil_basina": {
+   "en": 17,
+   "bilinmiyor": 14,
+   "pt": 5,
+   "es": 5,
+   "fr": 4,
+   "ja": 2,
+   "tr": 1
+  },
+  "acik_erisim": 32,
+  "turkiye_adresli": 0,
+  "ozet_tamamlanan": 3,
+  "ozetsiz": 4,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.37885/210203065",
+   "doi": "10.37885/210203065",
+   "baslik": "DETERMINAÇÃO DOS PARÂMETROS FISIOLÓGICOS, GRADIENTE TÉRMICO E ÍNDICE DE TOLERÂNCIA AO CALOR EM DIFERENTES RAÇAS DE CAPRINOS",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Zootecnia: pesquisa e práticas contemporâneas - Volume 1",
+   "url": "https://doi.org/10.37885/210203065",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It was found the RT, ST, RF and CF of Saanen and Alpine goats were more higher (P<0.05) by morning (P<0.01) and by afternoon in comparison with Anglo-nubian and Boer goats.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "By the application of HTI, the Anglo-nubian and Boer breeds showed the HT higher (9.63 and 9.65) than the Saanen and Alpine breeds (8.89 and 8.91), respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The african breeds average showed more higher in both shifts in comparison as the european breeds.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24514/00001426",
+   "doi": "10.24514/00001426",
+   "baslik": "カーネーションにおける DNA マーカーの育種への利用と品種多様性に関する研究",
+   "yil": 2009,
+   "dil": "ja",
+   "dergi": "Institutional Repositories DataBase (IRDB)",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1465&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Construction of genetic linkage map, quantitative trait locus (QTL) analysis and application to breeding in carnation To improve the selection efficiency in carnation breeding for resistance to bacterial wilt caused by Burkholderia caryophylli, the first genetic linkage map for the carnation was co…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The frequency of low anthocyanin content (<0.5 mg/g FW.) was highest and the frequency decreased in inverse proportion to anthocyanin content.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "These results suggest that resistance to bacterial wilt in carnation is related to one major and at least two minor genes.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "27 cultivars",
+    "297 cultivars",
+    "32 cultivars"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31274/ans_air-180814-527",
+   "doi": "10.31274/ans_air-180814-527",
+   "baslik": "Improved Accuracy of Across-breed Genomic Prediction Using Haplotypes in Beef Cattle Populations",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.31274/ans_air-180814-527",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "That accuracy was not improved by increasing SNP density from 50K to a ten-fold higher density using imputation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In this study, a genomic prediction model that fitted genome-wide 100 kilo-bp (Kbp) haplotypes improved accuracy for breeds that were not in the reference population.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56093/ijans.v80i9.893",
+   "doi": "10.56093/ijans.v80i9.893",
+   "baslik": "Heat tolerance mechanisms in cattle—status in zebu cattle: A review",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "The Indian Journal of Animal Sciences",
+   "url": "https://doi.org/10.56093/ijans.v80i9.893",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Heat stress activates heat shock transcription factor-1 (HSF1) leading to increased expression of heat shock proteins (HSP) coupled with decreased expression and synthesis of other proteins, and HSP induced activation of immune system.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The central role that HSF1 has in coordinating thermal tolerance suggests that there is opportunity to improve thermal tolerance via gene manipulation.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The better adaptation to these environments by Bos indicus cattle is primarily related to the greater sweating rates due to higher density and larger perimeter of sweat glands, quick transfer of metabolic heat to the skin due to a less tissue resistance and less hair coat resistance to heat loss.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31797/vetbio.1004746",
+   "doi": "10.31797/vetbio.1004746",
+   "baslik": "Heat stress, intestinal barrier disruption and calves: multidisciplinary perspective field study",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Journal of Advances in VetBio Science and Techniques",
+   "url": "https://doi.org/10.31797/vetbio.1004746",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Serum zonulin (ng/ml) levels increased (60,07 ± 21,20) at mid night 00.00 am in contrast to mid-day values at 12.00 pm (34,60 ± 10,90) (p=0,018).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Therefore, preventive measures should be taken reflected to hs.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Regarding increased zonulin levels indicated that distrupted intestinal barrier with increasing intestinal permeability and it might be affected to reduced productivity of lactation cattle with hs during hotter summer months in Aegon Region in Turkey.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18805/ag.rf-281",
+   "doi": "10.18805/ag.rf-281",
+   "baslik": "Genetic Diversity and Selection Signatures in Economically Important Traits of Ethiopian Indigenous Cattle Breed as a Base for Dairy Cattle Genetic Improvement: A Review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agricultural Reviews",
+   "url": "https://doi.org/10.18805/ag.rf-281",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ET"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Even though the observed and expected heterozygosity values among Ethiopian cattle population was lower, research reports shown considerably higher values ranging from 0.638±0.015 in Boran and 0.714±0.022 in Raya-Azebo to 0.700± 0.014 in Ambo and 0.735±0.017 in Sheko.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The aim of this paper was to review the genetic diversities and selection signatures in economical important traits of Ethiopian indigenous cattle.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s11250-011-9989-8",
+   "doi": "10.1007/s11250-011-9989-8",
+   "baslik": "Polymorphisms in the bovine HSP90AB1 gene are associated with heat tolerance in Thai indigenous cattle",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Tropical Animal Health and Production",
+   "url": "https://doi.org/10.1007/s11250-011-9989-8",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "DE",
+    "TH"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The association analysis revealed that the T allele at SNP g.4338T>C within intron 3 improved the heat tolerance (p < 0.05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "During the period of extreme heat (in the afternoon) RR and RT were elevated in each of the three breeds, whereas the PCV decreased.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 47"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fgene.2022.894067",
+   "doi": "10.3389/fgene.2022.894067",
+   "baslik": "Improving Genomic Selection for Heat Tolerance in Dairy Cattle: Current Opportunities and Future Directions",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Genetics",
+   "url": "https://doi.org/10.3389/fgene.2022.894067",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Indeed, it was encouraging to see that adding prioritized functionally relevant variants into the 50k SNP panel (i.e., the industry panel used for genomic evaluation in Australia) increased the prediction accuracy of heat tolerance by up to 10% units.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "40,000 animals"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-10244401/v1",
+   "doi": "10.21203/rs.3.rs-10244401/v1",
+   "baslik": "Decoupling Cattle Genetics and Gut Function: Metagenomics Evidence that Breed-Specific Heat Stress Tolerance Shape Functional Faecal Microbiome",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-10244401/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Resistance mechanisms differed significantly: Holstein-Friesian showed greater reliance on antibiotic target alteration (p = 0.039) and lower reliance on efflux (p = 0.027) compared to Brangus and Kedah-Kelantan, CAZyme profiles revealed higher hemicellulose-degrading GH families in Brangus (p = 0.…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.30616/ajb.1254465",
+   "doi": "10.30616/ajb.1254465",
+   "baslik": "Pollen performance of pomegranate under high-temperature stress",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Anatolian Journal of Botany",
+   "url": "https://doi.org/10.30616/ajb.1254465",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Although dense callose accumulation and increase in apex-localized reactive oxygen species was noticed at the apex after 35 °C and 40 °C temperature treatment, the most harmful temperature was stated as 40 °C.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1071/an16449",
+   "doi": "10.1071/an16449",
+   "baslik": "A practical future-scenarios selection tool to breed for heat tolerance in Australian dairy cattle",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Animal Production Science",
+   "url": "https://doi.org/10.1071/an16449",
+   "acik_erisim": null,
+   "lisans": "https://doi.org/10.1071/journalslicense",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "An economic estimate of an individual cow’s heat-tolerance breeding value (BV_HT) was calculated by multiplying head-tolerance GEBVs for milk, fat and protein by their respective economic values that are already used in the BPI.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "BV_HT were incorporated into the BPI as: BPI_HT = BPI + BV_HT; where BPI_HT is the ‘augmented BPI’ breeding value including HT.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "A web-based application was developed enabling farmers to predict the future heat load of a herd and take steps to aim at genetic improvement in future generations by selecting bulls and cows that rank high for the ‘augmented BPI’.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "981 bulls"
+   ],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani13203269",
+   "doi": "10.3390/ani13203269",
+   "baslik": "Whole-Genome Resequencing Reveals Selection Signatures of Abigar Cattle for Local Adaptation",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani13203269",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "ET",
+    "GB",
+    "SE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The population structure analysis revealed that Abigar cattle exhibit high nucleotide diversity and heterozygosity, with low runs of homozygosity and linkage disequilibrium, suggesting a genetic landscape less constrained by inbreeding and enriched by diversity.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1080/10495398.2026.2763197",
+   "doi": "10.1080/10495398.2026.2763197",
+   "baslik": "A review of genomic regions and prioritized candidate genes associated with productivity and adaptability in African indigenous cattle",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal Biotechnology",
+   "url": "https://doi.org/10.1080/10495398.2026.2763197",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GB",
+    "KE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The resulting genomic catalog provides a foundation for climate-smart breeding, conservation, and sustainable livestock improvement.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.28983/asj.y2026i6pp91-97",
+   "doi": "10.28983/asj.y2026i6pp91-97",
+   "baslik": "Identification of genomic loci associated with heat tolerance in Holstein cattle using genome-wide association study",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agrarian Scientific Journal",
+   "url": "https://doi.org/10.28983/asj.y2026i6pp91-97",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results of this work have practical significance for developing Marker-Assisted Selection (MAS) strategies aimed at enhancing the adaptive potential and productivity of Holstein cattle in a changing climate.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.64898/2026.02.09.704906",
+   "doi": "10.64898/2026.02.09.704906",
+   "baslik": "The genomic basis of heat stress adaptation in indigenous Ethiopian cattle from arid and hot-humid climates",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.64898/2026.02.09.704906",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": ", were under selection in both groups, suggesting conserved mechanisms of thermotolerance and reproductive adaptation.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani14152215",
+   "doi": "10.3390/ani14152215",
+   "baslik": "Exploring Evolutionary Adaptations and Genomic Advancements to Improve Heat Tolerance in Chickens",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani14152215",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "TH"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Over the past few years, deliberate breeding for desirable traits (such as meat production and egg quality) in chickens has resulted in the emergence of various economically valuable breeds.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13059-017-1153-y",
+   "doi": "10.1186/s13059-017-1153-y",
+   "baslik": "The genome landscape of indigenous African cattle",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Genome biology",
+   "url": "https://doi.org/10.1186/s13059-017-1153-y",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ET",
+    "GB",
+    "GN",
+    "JP",
+    "KE",
+    "KR",
+    "SD",
+    "TZ",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "CONCLUSIONS: Our findings unravel at the genome-wide level, the unique adaptive diversity of African cattle while emphasizing the opportunities for sustainable improvement of livestock productivity on the continent.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53588/alpa.293401",
+   "doi": "10.53588/alpa.293401",
+   "baslik": "Situación actual y perspectivas de la ganadería de bovinos criollos en América Latina",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Archivos Latinoamericanos de Producción Animal",
+   "url": "https://doi.org/10.53588/alpa.293401",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It is concluded that it is a priority to generate formal technical-economic information of the herds, as well as to improve the nutritional status of livestock and emphasize efforts in the promotion of Creole races at the local, regional, national and continental levels with the integration of acad…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s12864-026-13386-3",
+   "doi": "10.1186/s12864-026-13386-3",
+   "baslik": "Genomic signatures of diversity, adaptation and selection in indigenous Central Plains cattle in China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC Genomics",
+   "url": "https://doi.org/10.1186/s12864-026-13386-3",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Taurine–indicine hybrids provide a valuable resource for enhancing key traits in cattle.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3785/j.issn.1008-9209.2024.12.091",
+   "doi": "10.3785/j.issn.1008-9209.2024.12.091",
+   "baslik": "Physiological measurement and screening of key genes of the rhizome cold tolerance in the herbaceous peony cultivated over winter in Harbin(哈尔滨越冬栽培的芍药根茎耐寒生理测定和关键基因筛选)",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "浙江大学学报. 农业与生命科学版",
+   "url": "https://doi.org/10.3785/j.issn.1008-9209.2024.12.091",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "doaj:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results showed that as winter temperature decreased, the levels of soluble sugars, abscisic acid, auxins, and cytokinins in ‘Hongling Chijin’ increased more markedly than those in ‘Hang Baishao’, while gibberellin levels decreased.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46377/dilemas.v28i1.1732",
+   "doi": "10.46377/dilemas.v28i1.1732",
+   "baslik": "Características de la adaptación social y psicológica y la tolerancia al estrés de los refugiados en Azerbaiyán.",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Dilemas contemporáneos: Educación, Política y Valores",
+   "url": "https://doi.org/10.46377/dilemas.v28i1.1732",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Aunque no se han encontrado indicadores considerados importantes sobre la exposición de los desplazados en ese contexton al estrés de los impactos locales; por el contrario, las violaciones de naturaleza postraumática son altas, lo que reduce las indicaciones de resistencia al estrés y adaptación.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21930/agrosavia.plegable.2019.4",
+   "doi": "10.21930/agrosavia.plegable.2019.4",
+   "baslik": "Las razas bovinas criollas y su aporte genético para mejorar la producción ganadera",
+   "yil": 2019,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21930/agrosavia.plegable.2019.4",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Su conservación debe ser considerada como un compromiso prioritario y necesario para contribuir a la producción agropecuaria.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-14744-z",
+   "doi": "10.1038/s41598-025-14744-z",
+   "baslik": "Genomic diversity and selection signatures in Asian Zebu Cattle: insights into adaptation and genetic erosion",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-025-14744-z",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani14050775",
+   "doi": "10.3390/ani14050775",
+   "baslik": "Selection Signal Analysis Reveals Hainan Yellow Cattle Are Being Selectively Bred for Heat Tolerance",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://www.mdpi.com/2076-2615/14/5/775",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.angen.2023.200151",
+   "doi": "10.1016/j.angen.2023.200151",
+   "baslik": "Genome-wide signature of positive selection in Ethiopian indigenous and European beef cattle breeds",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Animal Gene",
+   "url": "https://doi.org/10.1016/j.angen.2023.200151",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ET",
+    "KE",
+    "KR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/biology15201822",
+   "doi": "10.3390/biology15201822",
+   "baslik": "Whole-Genome Resequencing Reveals Genomic Signatures Underlying High-Altitude Adaptation in Ethiopian Indigenous Cattle",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Biology",
+   "url": "https://doi.org/10.3390/biology15201822",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fgene.2022.960234",
+   "doi": "10.3389/fgene.2022.960234",
+   "baslik": "Genomic adaptation of Ethiopian indigenous cattle to high altitude",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Genetics",
+   "url": "https://doi.org/10.3389/fgene.2022.960234",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "ET",
+    "GB",
+    "KE"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.67628/rpdd.v9i1.2412",
+   "doi": "10.67628/rpdd.v9i1.2412",
+   "baslik": "Diversidad genética, rusticidad y adaptabilidad en poblaciones bovinas en Olancho: un puente entre la genómica animal y el desarrollo humano sostenible",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Perspectivas del Desarrollo",
+   "url": "https://doi.org/10.67628/rpdd.v9i1.2412",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "HN"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s1519-99402014000400010",
+   "doi": "10.1590/s1519-99402014000400010",
+   "baslik": "Tolerância ao calor em bovinos das raças Nelore branco, Nelore vermelho e Pantaneira",
+   "yil": 2014,
+   "dil": null,
+   "dergi": "Revista Brasileira de Saúde e Produção Animal",
+   "url": "https://doi.org/10.1590/s1519-99402014000400010",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17983/301761",
+   "doi": "10.17983/301761",
+   "baslik": "Genomic Diversity and Local Adaptation Analysis of Himalayan Wheat Landraces",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "ICR SuperComputer System Annual Research Report",
+   "url": "https://doi.org/10.17983/301761",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "crossref:ja"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4314/rafea.v9i2.34",
+   "doi": "10.4314/rafea.v9i2.34",
+   "baslik": "Analyse des contraintes et perspectives d'amélioration de la poule locale (Gallus gallus domesticus L.) à Kikwit et ses environs",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "Revue Africaine d’Environnement et d’Agriculture",
+   "url": "https://doi.org/10.4314/rafea.v9i2.34",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CD"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.69570/mp.978-65-84548-50-3.c2",
+   "doi": "10.69570/mp.978-65-84548-50-3.c2",
+   "baslik": "Formação de raça sintética: modelo aplicado a raça purunã",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Mérida Publishers eBooks",
+   "url": "https://doi.org/10.69570/mp.978-65-84548-50-3.c2",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.19182/remvt.37615",
+   "doi": "10.19182/remvt.37615",
+   "baslik": "Les zébus africains (Bos indicus africanus) : origines, diversité et performances zootechniques",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "Revue d’élevage et de médecine vétérinaire des pays tropicaux",
+   "url": "https://doi.org/10.19182/remvt.37615",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE",
+    "BF"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.48209/978-65-5417-955-1",
+   "doi": "10.48209/978-65-5417-955-1",
+   "baslik": "DESCRIÇÃO DO PADRÃO RACIAL E QUALIDADE DE OVOS DA GALINHA DA RAÇA SURA",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://doi.org/10.48209/978-65-5417-955-1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29327/sapiensuemasul2022.463459",
+   "doi": "10.29327/sapiensuemasul2022.463459",
+   "baslik": "TOLERÂNCIA E ADAPTAÇÃO AO CALOR DE FÊMEAS DE BÚFALAS DA RAÇA MURRAH NO NORDESTE DO ESTADO DO PARÁ",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Anais da Semana Acadêmica de Pesquisa, Inovação e Extensão da Uemasul",
+   "url": "https://doi.org/10.29327/sapiensuemasul2022.463459",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.30917/att-vk-1814-9588-2022-4-12",
+   "doi": "10.30917/att-vk-1814-9588-2022-4-12",
+   "baslik": "Adaptation features of the yakut cattle breed",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Veterinaria i kormlenie",
+   "url": "https://doi.org/10.30917/att-vk-1814-9588-2022-4-12",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2017.30.1.2232",
+   "doi": "10.20870/productions-animales.2017.30.1.2232",
+   "baslik": "Quels programmes d’amélioration génétique des animaux pour des systèmes d’élevage agro-écologiques ?",
+   "yil": 2018,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2017.30.1.2232",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2011.24.1.3236",
+   "doi": "10.20870/productions-animales.2011.24.1.3236",
+   "baslik": "Adaptation des animaux d’élevage aux multiples contraintes des régions chaudes",
+   "yil": 2011,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2011.24.1.3236",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35676/inia/st.241",
+   "doi": "10.35676/inia/st.241",
+   "baslik": "Seminario Internacional \"1914-2014: Un siglo de mejoramiento de trigo en La Estanzuela.\" INIA La Estanzuela, 27-28-29 de agosto de 2014.",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "INIA Serie técnica",
+   "url": "https://doi.org/10.35676/inia/st.241",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15741/revbio.11.e1630",
+   "doi": "10.15741/revbio.11.e1630",
+   "baslik": "Caracterización faneróptica del bovino criollo Mixteco de Oaxaca, México: Faneróptica y recursos zoogenéticos",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Revista Bio Ciencias",
+   "url": "https://doi.org/10.15741/revbio.11.e1630",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.18805/ag.rf-281",
+   "doi": "10.18805/ag.rf-281",
+   "pmcid": null,
+   "pdf": "https://arccarticles.s3.amazonaws.com/OnlinePublish/Final-article-attachemnt-with-doi-RF-281-6089603e9087340b9bdcbbb1.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 6901,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "research reports shown considerably higher values ranging from 0.638±0.015 in Boran and 0.714±0.022 in Raya-Azebo to 0.700±",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However higher genetic distance (0.374), Arsi (0.376) and Ambo (0.385) was reported (Edea",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "improve the performance of herds through selection of with accuracy level range of 0.8 for production traits and",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Genomic characterization is a precise way of characterizing and have brought different results, it is recommended to",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The aim of this paper was to review the genetic diversities and selection signatures in economical important traits of Ethiopian",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Even though the observed and expected heterozygosity values among Ethiopian cattle population was lower,",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "laboratuvar"
+  },
+  {
+   "anahtar": "doi:10.1007/s11250-011-9989-8",
+   "doi": "10.1007/s11250-011-9989-8",
+   "pmcid": null,
+   "pdf": "https://link.springer.com/content/pdf/10.1007/s11250-011-9989-8.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "okundu",
+   "sozcuk": 4133,
+   "yontem": [
+    "Thai heifers and 12 samples (four German Holstein genotypes, a repeated gene substitution MIXED model and"
+   ],
+   "orneklem": [
+    "12 samples",
+    "24 animals",
+    "n=16",
+    "n=17",
+    "n=47"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "Polymorphisms of SNP g.4338T>C within intron 3 improved the heat",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "of proteins and prevention of aggregation of denatured indicus breeds White Lamphun (WL; n=17) and Mountain",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "heifers recorded significantly better physiologic parameters allele at SNP06 increased the AM-RR by 3.24 times/min",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "HTC than Holstein Friesian heifers (98.38 and 96.85 loweredthePM-RR(−2.68times/min)aswellastheARR",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "g.4338T>C (SNP03) improved the heat tolerance (p<0.05)",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "increase of 0.23°C (p=0.012) resp.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "For this trait no significant presenceofTalleleprovidedanadvantageof2.62to4.50%"
+   ],
+   "asama": "laboratuvar"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=heat%20tolerance%20indigenous%20breed%20genomic%20adaptation%20cattle",
+   "tr": "https://search.scielo.org/?q=yerli%20%C4%B1rk%20s%C4%B1cakl%C4%B1k%20stresi%20genetik%20dayan%C4%B1kl%C4%B1l%C4%B1k",
+   "de": "https://search.scielo.org/?q=Hitzetoleranz%20einheimische%20Rassen%20genomische%20Anpassung",
+   "fr": "https://search.scielo.org/?q=tol%C3%A9rance%20%C3%A0%20la%20chaleur%20races%20locales%20adaptation%20g%C3%A9nomique",
+   "es": "https://search.scielo.org/?q=tolerancia%20al%20calor%20razas%20criollas%20adaptaci%C3%B3n%20gen%C3%B3mica",
+   "pt": "https://search.scielo.org/?q=toler%C3%A2ncia%20ao%20calor%20ra%C3%A7as%20nativas%20adapta%C3%A7%C3%A3o%20gen%C3%B4mica",
+   "ja": "https://search.scielo.org/?q=%E5%9C%A8%E6%9D%A5%E7%A8%AE%20%E6%9A%91%E7%86%B1%E8%80%90%E6%80%A7%20%E3%82%B2%E3%83%8E%E3%83%A0",
+   "zh": "https://search.scielo.org/?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E8%80%90%E7%83%AD%20%E5%9F%BA%E5%9B%A0%E7%BB%84"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=heat%20tolerance%20indigenous%20breed%20genomic%20adaptation%20cattle",
+   "tr": "https://dergipark.org.tr/tr/search?q=yerli%20%C4%B1rk%20s%C4%B1cakl%C4%B1k%20stresi%20genetik%20dayan%C4%B1kl%C4%B1l%C4%B1k",
+   "de": "https://dergipark.org.tr/tr/search?q=Hitzetoleranz%20einheimische%20Rassen%20genomische%20Anpassung",
+   "fr": "https://dergipark.org.tr/tr/search?q=tol%C3%A9rance%20%C3%A0%20la%20chaleur%20races%20locales%20adaptation%20g%C3%A9nomique",
+   "es": "https://dergipark.org.tr/tr/search?q=tolerancia%20al%20calor%20razas%20criollas%20adaptaci%C3%B3n%20gen%C3%B3mica",
+   "pt": "https://dergipark.org.tr/tr/search?q=toler%C3%A2ncia%20ao%20calor%20ra%C3%A7as%20nativas%20adapta%C3%A7%C3%A3o%20gen%C3%B4mica",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E5%9C%A8%E6%9D%A5%E7%A8%AE%20%E6%9A%91%E7%86%B1%E8%80%90%E6%80%A7%20%E3%82%B2%E3%83%8E%E3%83%A0",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E8%80%90%E7%83%AD%20%E5%9F%BA%E5%9B%A0%E7%BB%84"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=heat%20tolerance%20indigenous%20breed%20genomic%20adaptation%20cattle",
+   "tr": "https://hal.science/search/index/?q=yerli%20%C4%B1rk%20s%C4%B1cakl%C4%B1k%20stresi%20genetik%20dayan%C4%B1kl%C4%B1l%C4%B1k",
+   "de": "https://hal.science/search/index/?q=Hitzetoleranz%20einheimische%20Rassen%20genomische%20Anpassung",
+   "fr": "https://hal.science/search/index/?q=tol%C3%A9rance%20%C3%A0%20la%20chaleur%20races%20locales%20adaptation%20g%C3%A9nomique",
+   "es": "https://hal.science/search/index/?q=tolerancia%20al%20calor%20razas%20criollas%20adaptaci%C3%B3n%20gen%C3%B3mica",
+   "pt": "https://hal.science/search/index/?q=toler%C3%A2ncia%20ao%20calor%20ra%C3%A7as%20nativas%20adapta%C3%A7%C3%A3o%20gen%C3%B4mica",
+   "ja": "https://hal.science/search/index/?q=%E5%9C%A8%E6%9D%A5%E7%A8%AE%20%E6%9A%91%E7%86%B1%E8%80%90%E6%80%A7%20%E3%82%B2%E3%83%8E%E3%83%A0",
+   "zh": "https://hal.science/search/index/?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E8%80%90%E7%83%AD%20%E5%9F%BA%E5%9B%A0%E7%BB%84"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=heat%20tolerance%20indigenous%20breed%20genomic%20adaptation%20cattle",
+   "tr": "https://agris.fao.org/search/en?query=yerli%20%C4%B1rk%20s%C4%B1cakl%C4%B1k%20stresi%20genetik%20dayan%C4%B1kl%C4%B1l%C4%B1k",
+   "de": "https://agris.fao.org/search/en?query=Hitzetoleranz%20einheimische%20Rassen%20genomische%20Anpassung",
+   "fr": "https://agris.fao.org/search/en?query=tol%C3%A9rance%20%C3%A0%20la%20chaleur%20races%20locales%20adaptation%20g%C3%A9nomique",
+   "es": "https://agris.fao.org/search/en?query=tolerancia%20al%20calor%20razas%20criollas%20adaptaci%C3%B3n%20gen%C3%B3mica",
+   "pt": "https://agris.fao.org/search/en?query=toler%C3%A2ncia%20ao%20calor%20ra%C3%A7as%20nativas%20adapta%C3%A7%C3%A3o%20gen%C3%B4mica",
+   "ja": "https://agris.fao.org/search/en?query=%E5%9C%A8%E6%9D%A5%E7%A8%AE%20%E6%9A%91%E7%86%B1%E8%80%90%E6%80%A7%20%E3%82%B2%E3%83%8E%E3%83%A0",
+   "zh": "https://agris.fao.org/search/en?query=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E8%80%90%E7%83%AD%20%E5%9F%BA%E5%9B%A0%E7%BB%84"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 55.1,
+ "ram_mb_tepe": 185.1,
+ "ts": "2026-12-13T20:39:07Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 17.6
+}

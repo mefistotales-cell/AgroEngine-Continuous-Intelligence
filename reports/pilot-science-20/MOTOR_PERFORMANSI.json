@@ -1,0 +1,512 @@
+{
+ "gorevler": [
+  {
+   "no": 1,
+   "sure_sn": 51.7,
+   "ram_mb_tepe": 163.3,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 152,
+   "ilgili": 90,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 14,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 16,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 90
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 2,
+   "sure_sn": 51.7,
+   "ram_mb_tepe": 44.3,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 126,
+   "ilgili": 62,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 15,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 7,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 82
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 3,
+   "sure_sn": 54.3,
+   "ram_mb_tepe": 132.6,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 161,
+   "ilgili": 78,
+   "tam_metin_denenen": 4,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 15,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 18,
+    "turkiye_uyarlanabilirlik": 5,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 83
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 4,
+   "sure_sn": 59.3,
+   "ram_mb_tepe": 167.1,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 146,
+   "ilgili": 70,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 16,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 91
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 5,
+   "sure_sn": 60.4,
+   "ram_mb_tepe": 183.9,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 143,
+   "ilgili": 70,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 19,
+    "bilimsel_kanit": 9,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 78
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 6,
+   "sure_sn": 55.0,
+   "ram_mb_tepe": 165.7,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 178,
+   "ilgili": 102,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 17,
+    "bilimsel_kanit": 22,
+    "arastirma_derinligi": 19,
+    "turkiye_uyarlanabilirlik": 11,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 89
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 7,
+   "sure_sn": 52.3,
+   "ram_mb_tepe": 223.4,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 161,
+   "ilgili": 108,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 19,
+    "bilimsel_kanit": 14,
+    "arastirma_derinligi": 16,
+    "turkiye_uyarlanabilirlik": 13,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 82
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 8,
+   "sure_sn": 51.2,
+   "ram_mb_tepe": 219.3,
+   "deneme": 25,
+   "erisilemedi": 0,
+   "ham_sonuc": 122,
+   "ilgili": 33,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 19,
+    "bilimsel_kanit": 16,
+    "arastirma_derinligi": 18,
+    "turkiye_uyarlanabilirlik": 0,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 73
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 9,
+   "sure_sn": 61.9,
+   "ram_mb_tepe": 185.1,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 163,
+   "ilgili": 58,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 20,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 18,
+    "turkiye_uyarlanabilirlik": 9,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 92
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 10,
+   "sure_sn": 57.6,
+   "ram_mb_tepe": 247.6,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 149,
+   "ilgili": 66,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 18,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 18,
+    "turkiye_uyarlanabilirlik": 9,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 90
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 11,
+   "sure_sn": 59.3,
+   "ram_mb_tepe": 219.3,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 134,
+   "ilgili": 64,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 15,
+    "bilimsel_kanit": 11,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 76
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 12,
+   "sure_sn": 55.1,
+   "ram_mb_tepe": 185.1,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 153,
+   "ilgili": 48,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 15,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 18,
+    "turkiye_uyarlanabilirlik": 5,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 83
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 13,
+   "sure_sn": 53.0,
+   "ram_mb_tepe": 247.6,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 152,
+   "ilgili": 45,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 16,
+    "bilimsel_kanit": 14,
+    "arastirma_derinligi": 16,
+    "turkiye_uyarlanabilirlik": 13,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 79
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 14,
+   "sure_sn": 43.1,
+   "ram_mb_tepe": 219.3,
+   "deneme": 25,
+   "erisilemedi": 0,
+   "ham_sonuc": 151,
+   "ilgili": 65,
+   "tam_metin_denenen": 5,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 16,
+    "bilimsel_kanit": 24,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 5,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 80
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 15,
+   "sure_sn": 59.4,
+   "ram_mb_tepe": 185.1,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 174,
+   "ilgili": 86,
+   "tam_metin_denenen": 1,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 18,
+    "bilimsel_kanit": 12,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 11,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 76
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 16,
+   "sure_sn": 54.1,
+   "ram_mb_tepe": 247.6,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 160,
+   "ilgili": 113,
+   "tam_metin_denenen": 0,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 19,
+    "bilimsel_kanit": 20,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 89
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 17,
+   "sure_sn": 71.8,
+   "ram_mb_tepe": 219.3,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 145,
+   "ilgili": 94,
+   "tam_metin_denenen": 2,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 16,
+    "bilimsel_kanit": 18,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 9,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 78
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 18,
+   "sure_sn": 56.4,
+   "ram_mb_tepe": 185.1,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 155,
+   "ilgili": 109,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 2,
+   "puan": {
+    "kaynak_kalitesi": 14,
+    "bilimsel_kanit": 25,
+    "arastirma_derinligi": 16,
+    "turkiye_uyarlanabilirlik": 13,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 88
+   },
+   "durum": "tamamlandı"
+  },
+  {
+   "no": 19,
+   "sure_sn": 52.4,
+   "ram_mb_tepe": 247.6,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 144,
+   "ilgili": 71,
+   "tam_metin_denenen": 3,
+   "tam_metin_okunan": 0,
+   "puan": {
+    "kaynak_kalitesi": 14,
+    "bilimsel_kanit": 14,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 15,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 78
+   },
+   "durum": "kısmi"
+  },
+  {
+   "no": 20,
+   "sure_sn": 53.2,
+   "ram_mb_tepe": 219.3,
+   "deneme": 25,
+   "erisilemedi": 1,
+   "ham_sonuc": 120,
+   "ilgili": 55,
+   "tam_metin_denenen": 5,
+   "tam_metin_okunan": 1,
+   "puan": {
+    "kaynak_kalitesi": 15,
+    "bilimsel_kanit": 7,
+    "arastirma_derinligi": 15,
+    "turkiye_uyarlanabilirlik": 9,
+    "ozgun_katki": 10,
+    "kaynak_izlenebilirligi": 10,
+    "toplam": 66
+   },
+   "durum": "kısmi"
+  }
+ ],
+ "toplam": {
+  "ham_sonuc": 2989,
+  "ilgili": 1487,
+  "tam_metin_okunan": 19,
+  "tam_metin_denenen": 54,
+  "sure_sn": 1113.2
+ },
+ "hazine_kontrolu": {
+  "knowledge_entries": 10502,
+  "turler": {
+   "editor_correction": 10,
+   "development": 5869,
+   "source_reliability": 2885,
+   "research": 490,
+   "technology": 40,
+   "market_price": 46,
+   "institutional_gap": 350,
+   "recommendation_outcome": 192,
+   "feed_nutrient": 603,
+   "gap_closure": 17
+  },
+  "gorev": {
+   "1": 87,
+   "2": 12,
+   "3": 60,
+   "4": 283,
+   "5": 3,
+   "6": 11,
+   "7": 16,
+   "8": 33,
+   "9": 7,
+   "10": 69,
+   "11": 31,
+   "12": 155,
+   "13": 6,
+   "14": 131,
+   "15": 2,
+   "16": 27,
+   "17": 63,
+   "18": 9,
+   "19": 6,
+   "20": 274
+  }
+ },
+ "hazine_notu": "data dalı archive/research.duckdb salt okunur; görev çekirdek terimlerinin knowledge_entries payload metninde kaba alt dize eşleşmesi (aşırı sayım olabilir)",
+ "ram_mb_tepe": 247.6,
+ "hedefler": [
+  {
+   "hedef": "Bilimsel araştırma raporu",
+   "deger": 20,
+   "gerceklesen": 20
+  },
+  {
+   "hedef": "Taranan yayın adayı (ham sonuç)",
+   "deger": 1000,
+   "gerceklesen": 2989
+  },
+  {
+   "hedef": "İlgili yayın (terim süzgeci; insan değerlendirmesi değil)",
+   "deger": 300,
+   "gerceklesen": 1487
+  },
+  {
+   "hedef": "İşlenen izinli tam metin",
+   "deger": 20,
+   "gerceklesen": 19
+  },
+  {
+   "hedef": "Kaynaklı bulgu adayı (sayı + etki fiili içeren alıntı; arka plan cümleleri dahil, elle ayıklanmadı)",
+   "deger": 100,
+   "gerceklesen": 352
+  },
+  {
+   "hedef": "Yeni bilgi adayı",
+   "deger": 50,
+   "gerceklesen": 352
+  },
+  {
+   "hedef": "Bilimsel araştırma boşluğu",
+   "deger": 20,
+   "gerceklesen": 39
+  },
+  {
+   "hedef": "Özgün Ar-Ge projesi",
+   "deger": 10,
+   "gerceklesen": 12
+  }
+ ]
+}

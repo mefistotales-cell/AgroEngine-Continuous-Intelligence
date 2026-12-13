@@ -1,0 +1,1453 @@
+{
+ "no": 17,
+ "ad": "atik-biyoteknoloji",
+ "baslik": "Tarımsal atıkların biyoteknolojik dönüşümü",
+ "soru": "Bitkisel ve hayvansal atıklar hangi biyolojik süreçlerle değerlendirilebilir, çevresel sonucu nedir?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "agricultural residues anaerobic digestion composting biochar valorization"
+  ],
+  [
+   "tr",
+   "tarımsal atık anaerobik çürütme kompost biyokömür"
+  ],
+  [
+   "de",
+   "landwirtschaftliche Reststoffe anaerobe Vergärung Kompostierung Pflanzenkohle"
+  ],
+  [
+   "fr",
+   "résidus agricoles digestion anaérobie compostage biochar"
+  ],
+  [
+   "es",
+   "residuos agrícolas digestión anaerobia compostaje biocarbón"
+  ],
+  [
+   "pt",
+   "resíduos agrícolas digestão anaeróbia compostagem biocarvão"
+  ],
+  [
+   "ja",
+   "農業廃棄物 メタン発酵 堆肥"
+  ],
+  [
+   "zh",
+   "农业废弃物 厌氧消化 堆肥 生物炭"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agricultural residues anaerobic digestion composting biochar valorization",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agricultural residues anaerobic digestion composting biochar valorization",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agricultural residues anaerobic digestion composting biochar valorization",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agricultural residues anaerobic digestion composting biochar valorization",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "tarımsal atık anaerobik çürütme kompost biyokömür",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "tarımsal atık anaerobik çürütme kompost biyokömür",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "tarımsal atık anaerobik çürütme kompost biyokömür",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "landwirtschaftliche Reststoffe anaerobe Vergärung Kompostierung Pflanzenkohle",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "landwirtschaftliche Reststoffe anaerobe Vergärung Kompostierung Pflanzenkohle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "landwirtschaftliche Reststoffe anaerobe Vergärung Kompostierung Pflanzenkohle",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "résidus agricoles digestion anaérobie compostage biochar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "résidus agricoles digestion anaérobie compostage biochar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "résidus agricoles digestion anaérobie compostage biochar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "residuos agrícolas digestión anaerobia compostaje biocarbón",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "residuos agrícolas digestión anaerobia compostaje biocarbón",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "residuos agrícolas digestión anaerobia compostaje biocarbón",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "resíduos agrícolas digestão anaeróbia compostagem biocarvão",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "resíduos agrícolas digestão anaeróbia compostagem biocarvão",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "resíduos agrícolas digestão anaeróbia compostagem biocarvão",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "農業廃棄物 メタン発酵 堆肥",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "農業廃棄物 メタン発酵 堆肥",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "農業廃棄物 メタン発酵 堆肥",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "农业废弃物 厌氧消化 堆肥 生物炭",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "农业废弃物 厌氧消化 堆肥 生物炭",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "农业废弃物 厌氧消化 堆肥 生物炭",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 145,
+  "ilgili_yayin": 94,
+  "cozum_cumlesi_olan": 20,
+  "olculmus_etki_olan": 9,
+  "dil_basina": {
+   "en": 21,
+   "bilinmiyor": 17,
+   "pt": 15,
+   "tr": 11,
+   "es": 9,
+   "fr": 7,
+   "de": 7,
+   "ja": 7
+  },
+  "acik_erisim": 52,
+  "turkiye_adresli": 5,
+  "ozet_tamamlanan": 13,
+  "ozetsiz": 33,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.15454/2jrt-ec49",
+   "doi": "10.15454/2jrt-ec49",
+   "baslik": "Valorisation des matières fertilisantes d'origine résiduaire sur les sols à usage agricole ou forestier.",
+   "yil": 2014,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-02797242",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "BE",
+    "CA",
+    "CH",
+    "DE",
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Dans un contexte où se combinent volontés de réduction des volumes de déchets générés et de recyclage de ceux-ci, le renchérissement des coûts de l'énergie nécessaire à la fabrication des engrais azotés de synthèse, la raréfaction des ressources minières notamment de phosphore et la dégradation des…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Ainsi le département de Seine-et-Marne envisage une diminution de 30% des boues de STEU envoyées en épandage agricole, arguant de difficultés rencontrées dans la gestion des plateformes de stockage.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-07642017000300004",
+   "doi": "10.4067/s0718-07642017000300004",
+   "baslik": "Evaluación del Estiércol de Vaca como Inóculo en la Digestión Anaerobia Termófila de Residuos Sólidos Urbanos",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "Información tecnológica",
+   "url": "https://doi.org/10.4067/s0718-07642017000300004",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In the stage 3, the pH reaches a value higher than 7.47 but it tends to decrease rapidly.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The evaluated parameters suggest that the substrate/inoculum mixture suffered an excessive VFA accumulation that shows that the waste required higher inoculation levels.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5151/9788580392371-05",
+   "doi": "10.5151/9788580392371-05",
+   "baslik": "Compostagem de resíduos agrícolas",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "Compostagem e vermicompostagem de resíduos sólidos: resultados de pesquisas acadêmicas",
+   "url": "https://doi.org/10.5151/9788580392371-05",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A relação C/N diminuiu em todos os tratamentos, alcançando valores de 7,5/1 a 8,9/1, indicando compostos maturados.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A expansão da produção agrícola brasileira tem resultado também no aumento da geração de resíduos sólidos, sendo necessários estudos para viabilizar a sua destinação final adequada.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22201/iingen.0718378xe.2021.14.3.75127",
+   "doi": "10.22201/iingen.0718378xe.2021.14.3.75127",
+   "baslik": "TRATAMIENTO BIOLÓGICO DE RESIDUOS AGRÍCOLAS POR DIGESTIÓN ANAEROBIA Y NITRIFICACIÓN – DESNITRIFICACIÓN",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Revista AIDIS de Ingeniería y Ciencias Ambientales. Investigación, desarrollo y práctica",
+   "url": "https://doi.org/10.22201/iingen.0718378xe.2021.14.3.75127",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En el proceso de nitrificación – desnitrificación la tasa de eliminación de nitrógeno amoniacal fue de 54.7% con TD de 46 días, esto a pesar que en la etapa de nitrificación se obtuvo un 81% de conversión de nitrógeno amoniacal a otras formas de nitrógeno; la eficiencia de eliminación se redujo deb…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15446/rev.colomb.biote.v18n2.53853",
+   "doi": "10.15446/rev.colomb.biote.v18n2.53853",
+   "baslik": "Co-digestión anaerobia de vinaza y gallinaza de jaula: alternativa para el manejo de residuos agrícolas colombianos",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Revista Colombiana de Biotecnología",
+   "url": "https://doi.org/10.15446/rev.colomb.biote.v18n2.53853",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La relación de 3:1 de vinaza y gallinaza permitió aumentar la producción específica de metano en un 55% respecto a la producción específica ponderada de 0.65 m3 CH4/kg VS.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46908/tayacaja.v4i1.151",
+   "doi": "10.46908/tayacaja.v4i1.151",
+   "baslik": "Uso de biocarbón de cáscaras de semilla de palma aceitera enriquecido en biol de estiércol de vaca para mejorar suelos sobrepastoreados",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "TAYACAJA",
+   "url": "https://doi.org/10.46908/tayacaja.v4i1.151",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados para pH, materia orgánica, densidad aparente, capacidad de intercambio catiónico y nitrógeno no resultaron significativos (p > 0,05), en cambio el fósforo con T3 y Potasio con T2, si mostraron diferencia significativa (p < 0,05), para mejorar las características fisicoquímicas de los…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47797/llamkasun.v2i2.39",
+   "doi": "10.47797/llamkasun.v2i2.39",
+   "baslik": "Biocarbón de cáscaras de semilla de palma aceitera enriquecido en biol de estiércol para mejorar suelos sobre pastoreados",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Llamkasun",
+   "url": "https://doi.org/10.47797/llamkasun.v2i2.39",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados para pH, Materia orgánica, Densidad aparente, Capacidad de Intercambio Catiónico y Nitrógeno no resultaron significativos (p > 0,05), en cambio el Fósforo con T3 y Potasio con T2, si mostraron diferencia significativa (p < 0,05) para mejorar las características fisicoquímicas de los…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-07642017000100020",
+   "doi": "10.4067/s0718-07642017000100020",
+   "baslik": "Adaptación de Inóculos Durante el Arranque de la Digestión Anaerobia con Residuos Sólidos Orgánicos",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "Información tecnológica",
+   "url": "https://doi.org/10.4067/s0718-07642017000100020",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The adaptation inoculum two (brewing industry) to the organic residue was faster and more stable in the degradation process, resulting in a higher yield of biogas and methane concentration (48.3%).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17180/cvm4-ak69",
+   "doi": "10.17180/cvm4-ak69",
+   "baslik": "Enjeux agronomiques, techniques et économiques d'une mobilisation accrue des différents gisements de biomasse et de leur transformation en bioénergies",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-04530404v1",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Dans un courrier en date du 19 juin 2023, le Directeur général de la Performance économique et environnementale des entreprises du Ministère de l'Agriculture et de la Souveraineté Alimentaire a sollicité l'appui d'INRAE pour préciser les enjeux agronomiques, techniques et économiques d'une mobilisa…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s13399-019-00482-6",
+   "doi": "10.1007/s13399-019-00482-6",
+   "baslik": "Production and characterization of co-composted biochar and digestate from biomass anaerobic digestion",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Biomass Conversion and Biorefinery",
+   "url": "https://doi.org/10.1007/s13399-019-00482-6",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "biochar rate in the initial blend (19.8% w/w d.b final concentration in the co-composted products) offered the best performances and is recommended for further investigation.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Additional benefits from co-composting were also assessed, as the reduced dust load that favors safety and health during logistics and use.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.dche.2022.100046",
+   "doi": "10.1016/j.dche.2022.100046",
+   "baslik": "Anaerobic co-digestion of food waste and agricultural residues: An overview of feedstock properties and the impact of biochar addition",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Digital Chemical Engineering",
+   "url": "https://doi.org/10.1016/j.dche.2022.100046",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CA",
+    "GB",
+    "IE",
+    "MX",
+    "NG",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In addition, studies related to the application of biochar to enhance AcD were critically reviewed as well as the future outlook.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20435/inter.v27i1.5385",
+   "doi": "10.20435/inter.v27i1.5385",
+   "baslik": "Usina de carbonização e cadeias produtivas de reciclagem para eliminação do aterro sanitário em Campo Grande-MS",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Interações (Campo Grande)",
+   "url": "https://doi.org/10.20435/inter.v27i1.5385",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclui-se que a substituição do aterro por este ecossistema industrial reduz drasticamente os impactos ambientais e transforma a gestão de resíduos em um vetor de eficiência energética e desenvolvimento econômico regional, alinhando o município às metas globais de sustentabilidade.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13068-023-02391-3",
+   "doi": "10.1186/s13068-023-02391-3",
+   "baslik": "Direct interspecies electron transfer mechanisms of a biochar-amended anaerobic digestion: a review",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Biotechnology for Biofuels and Bioproducts",
+   "url": "https://doi.org/10.1186/s13068-023-02391-3",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "PH",
+    "PL",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Properties such as specific surface area (SSA), cation exchange capacity (CEC), presence of functional groups (FG), and electrical conductivity (EC) were found favorable for increased methane production, reduction of lag phase, and adsorption of inhibitors.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.19053/1900771x.v23.n2.2023.16731",
+   "doi": "10.19053/1900771x.v23.n2.2023.16731",
+   "baslik": "Control de emisiones de olores ofensivos en el sector pecuario: una revisión sistemática",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Ingeniería Investigación y Desarrollo",
+   "url": "https://doi.org/10.19053/1900771x.v23.n2.2023.16731",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Cabe resaltar que las investigaciones aplicadas en este sector productivo indican que estas tecnologías son efectivas para la reducción de las emisiones de olores y de sustancias odorantes como NH3 y H2S.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15202/1981896.2022v29n56p193",
+   "doi": "10.15202/1981896.2022v29n56p193",
+   "baslik": "TRATAMENTO DE RESÍDUOS DA AVICULTURA DE POSTURA POR DIGESTÃO ANAERÓBIA",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Revista Augustus",
+   "url": "https://doi.org/10.15202/1981896.2022v29n56p193",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Neste sentido, o objetivo deste trabalho foi comparar a eficiência da digestão anaeróbia dos resíduos de galinhas poedeiras e da coturnicultura, baseada na redução dos sólidos voláteis durante o bioprocesso.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32604/jrm.2020.011887",
+   "doi": "10.32604/jrm.2020.011887",
+   "baslik": "The Role of Biochar to Enhance Anaerobic Digestion: A Review",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "JOURNAL OF RENEWABLE MATERIALS",
+   "url": "https://doi.org/10.32604/jrm.2020.011887",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "With the advantages of pH buffering, functional microbes enrichment, inhibitors alleviating, and direct interspecies electron transfer (DIET) accelerating, biochar suggests a promising application as additives for AD.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5380/biofix.v3i1.55837",
+   "doi": "10.5380/biofix.v3i1.55837",
+   "baslik": "PARÂMETROS OPERACIONAIS DO PROCESSO DE DIGESTÃO ANAERÓBIA DE RESÍDUOS ALIMENTARES: UMA REVISÃO",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "BIOFIX Scientific Journal",
+   "url": "https://doi.org/10.5380/biofix.v3i1.55837",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Isso evidencia que novas técnicas devem ser desenvolvidas para assegurar o manejo e o tratamento adequado desses resíduos.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4267/dechets-sciences-techniques.2419",
+   "doi": "10.4267/dechets-sciences-techniques.2419",
+   "baslik": "Gestion des résidus solides urbains à Cité Soleil (Haïti) : mise en place d'une plateforme de compostage décentralisée",
+   "yil": 2013,
+   "dil": null,
+   "dergi": "Environnement, Ingénierie &amp; Développement",
+   "url": "https://doi.org/10.4267/dechets-sciences-techniques.2419",
+   "acik_erisim": null,
+   "lisans": "https://spdx.org/licenses/CC-BY-4.0.html",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Due to the total lack of financial ressources of the municipality, the methods selected should be simple and the entire management chain must operate on an economic logic to ensure its financial independence in the long term.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4322/mp.978-65-84548-12-1.c7",
+   "doi": "10.4322/mp.978-65-84548-12-1.c7",
+   "baslik": "Resíduos agrícolas da pecuária leiteira",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Mérida Publishers eBooks",
+   "url": "https://doi.org/10.4322/mp.978-65-84548-12-1.c7",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Apesar dos avanços obtidos e contemplados pela legislação ambiental atual, no passado, era reduzida a preocupação com a destinação ambientalmente correta dos resíduos sólidos, o que favoreceu a ocorrência de inúmeros processos de degradação, resultado na criação de diversas áreas improdutivas ao lo…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21452/978-85-93823-01-5.2019.01_2",
+   "doi": "10.21452/978-85-93823-01-5.2019.01_2",
+   "baslik": "Parâmetros de importância ao processo de digestão anaeróbia - Capítulo II",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Fundamentos da digestão anaeróbia, purificação do biogás, uso e tratamento do digestato",
+   "url": "https://doi.org/10.21452/978-85-93823-01-5.2019.01_2",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "IntroduçãoO processo de digestão anaeróbia é mediado biologicamente e envolve diferentes tipos de microrganismos.Com isso, tem-se condições específicas que devem ser respeitadas e seguidas para o correto funcionamento dos biodigestores.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fsoil.2025.1624486",
+   "doi": "10.3389/fsoil.2025.1624486",
+   "baslik": "Vegetable residue valorization for soil health and climate resilience",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Soil Science",
+   "url": "https://doi.org/10.3389/fsoil.2025.1624486",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CH",
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52501/cc.365.18",
+   "doi": "10.52501/cc.365.18",
+   "baslik": "Flujo de residuos sólidos urbanos en México: ¿Un camino hacia la economía circular?",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Ediciones Comunicación Científica eBooks",
+   "url": "https://doi.org/10.52501/cc.365.18",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29327/sustentare-wipis-2024.1021849",
+   "doi": "10.29327/sustentare-wipis-2024.1021849",
+   "baslik": "PROSPECÇÃO TECNOLÓGICA PATENTÁRIA SOBRE BIOCARVÃO E RESÍDUOS AGRÍCOLAS",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Livro de Memórias do Sustentare &amp; WIPIS",
+   "url": "https://doi.org/10.29327/sustentare-wipis-2024.1021849",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24221/jeap.9.4.2024.6228.253-264",
+   "doi": "10.24221/jeap.9.4.2024.6228.253-264",
+   "baslik": "Otimização da digestão anaeróbia de resíduos agrícolas: prospecção científica de alcalinizantes alternativos",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Journal of Environmental Analysis and Progress",
+   "url": "https://doi.org/10.24221/jeap.9.4.2024.6228.253-264",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4267/dechets-sciences-techniques.183",
+   "doi": "10.4267/dechets-sciences-techniques.183",
+   "baslik": "Co-compostage de résidus solides de toilettes sèches mobiles en présence de déchets verts",
+   "yil": 2014,
+   "dil": null,
+   "dergi": "Environnement, Ingénierie &amp; Développement",
+   "url": "https://doi.org/10.4267/dechets-sciences-techniques.183",
+   "acik_erisim": null,
+   "lisans": "https://spdx.org/licenses/CC-BY-4.0.html",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.eti.2024.103814",
+   "doi": "10.1016/j.eti.2024.103814",
+   "baslik": "Integrating biochar in anaerobic digestion: Insights into diverse feedstocks and algal biochar",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Environmental Technology & Innovation",
+   "url": "https://doi.org/10.1016/j.eti.2024.103814",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "IN",
+    "KR",
+    "VN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.biortech.2022.127970",
+   "doi": "10.1016/j.biortech.2022.127970",
+   "baslik": "Production of biochar from crop residues and its application for anaerobic digestion",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Bioresource Technology",
+   "url": "https://doi.org/10.1016/j.biortech.2022.127970",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "AE",
+    "BD",
+    "CN",
+    "ES",
+    "FR",
+    "GB",
+    "IE",
+    "IN",
+    "PK",
+    "RU",
+    "US",
+    "VN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.scitotenv.2021.148461",
+   "doi": "10.1016/j.scitotenv.2021.148461",
+   "baslik": "Industrial symbiosis of anaerobic digestion and pyrolysis: Performances and agricultural interest of coupling biochar and liquid digestate",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "The Science of The Total Environment",
+   "url": "https://doi.org/10.1016/j.scitotenv.2021.148461",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR",
+    "MA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.25127/aps.20212.766",
+   "doi": "10.25127/aps.20212.766",
+   "baslik": "Valorización energética de residuos orgánicos mediante pirolisis",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Revista de Investigación de Agroproducción Sustentable",
+   "url": "https://doi.org/10.25127/aps.20212.766",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35429/jcpe.2019.19.6.1.12",
+   "doi": "10.35429/jcpe.2019.19.6.1.12",
+   "baslik": "Producción de Hidrógeno mediante digestión anaerobia de residuos de planta de jitomate",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Revista de Energía Química y Física",
+   "url": "https://doi.org/10.35429/jcpe.2019.19.6.1.12",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35985/biusc.v8n3a3",
+   "doi": "10.35985/biusc.v8n3a3",
+   "baslik": "Influencia de las Propiedades Reológicas de la Mezcla Inócuo Residuos de Alimentación Sobre el Proceso de Digestión Anaerobia",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Boletín investigativo USC",
+   "url": "https://doi.org/10.35985/biusc.v8n3a3",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29327/1386870.6-54",
+   "doi": "10.29327/1386870.6-54",
+   "baslik": "MELHORAMENTO DO POTENCIAL ENERGÉTICO DE BIOGÁS DA (CO)DIGESTÃO ANAERÓBIA DE RESÍDUOS SÓLIDOS ORGÂNICOS COMO INCENTIVO ÀS FONTES RENOVÁVEIS DE ENERGIAS: PRÉ-TRATAMENTO DO SUBSTRATO E (CO)DIGESTÃO VISANDO AO APROVEITAMENT…",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "VI Simpósio de Iniciação Científica: Ciência como ferramenta de transformação da Sociedade",
+   "url": "https://doi.org/10.29327/1386870.6-54",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18686/cncest.v1i2.90",
+   "doi": "10.18686/cncest.v1i2.90",
+   "baslik": "木质纤维素生物质的化学预处理、厌氧消化和生物甲烷化",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "清洁能源科学与技术",
+   "url": "https://doi.org/10.18686/cncest.v1i2.90",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37609/akya.2865.c9881",
+   "doi": "10.37609/akya.2865.c9881",
+   "baslik": "Tarımsal Atıkların Anaerobik Birlikte Çürütme Alternatifleri",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Tarımsal Sürdürülebilirlikte Yeni Yaklaşımlar",
+   "url": "https://doi.org/10.37609/akya.2865.c9881",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.21657/topraksu.692275",
+   "doi": "10.21657/topraksu.692275",
+   "baslik": "Türkiye’nin Tarımsal Atık Biyokütle Enerji Potansiyelindeki Değişim",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Toprak Su Dergisi",
+   "url": "https://doi.org/10.21657/topraksu.692275",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.36659/dae.2021.048",
+   "doi": "10.36659/dae.2021.048",
+   "baslik": "Panorama da digestão anaeróbia de resíduos orgânicos com alto teor de sólidos: tendências e potencialidades",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Revista DAE",
+   "url": "https://doi.org/10.36659/dae.2021.048",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.rser.2020.110037",
+   "doi": "10.1016/j.rser.2020.110037",
+   "baslik": "Review of biochar role as additive in anaerobic digestion processes",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Renewable and Sustainable Energy Reviews",
+   "url": "https://doi.org/10.1016/j.rser.2020.110037",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CA",
+    "GB",
+    "IT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15332/dt.inv.2020.01677",
+   "doi": "10.15332/dt.inv.2020.01677",
+   "baslik": "Desarrollo de un modelo empírico para el proceso de co-digestión anaerobia de estiércol de cerdo, lodos de depuradora, residuos sólidos orgánicos, residuos de la industria de bebidas embotelladas de fruta y residuos de…",
+   "yil": 2020,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.15332/dt.inv.2020.01677",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46296/yc.v1i1.0005",
+   "doi": "10.46296/yc.v1i1.0005",
+   "baslik": "APROVECHAMIENTO DE LOS RESIDUOS SÓLIDOS ORGÁNICOS DE LAS FRUTAS MEDIANTE DIGESTIÓN ANAEROBIA",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "REVISTA CIENTÍFICA MULTIDISCIPLINARIA ARBITRADA \"YACHASUN\"",
+   "url": "https://doi.org/10.46296/yc.v1i1.0005",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.wasman.2016.11.028",
+   "doi": "10.1016/j.wasman.2016.11.028",
+   "baslik": "The challenges of anaerobic digestion and the role of biochar in optimizing anaerobic digestion",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Waste Management",
+   "url": "https://doi.org/10.1016/j.wasman.2016.11.028",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "GB",
+    "NG"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.4067/s0718-07642017000300004",
+   "doi": "10.4067/s0718-07642017000300004",
+   "pmcid": null,
+   "pdf": "https://scielo.conicyt.cl/pdf/infotec/v28n3/art04.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "erişilemedi: robots.txt izin vermiyor"
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-07642017000100020",
+   "doi": "10.4067/s0718-07642017000100020",
+   "pmcid": null,
+   "pdf": "https://scielo.conicyt.cl/pdf/infotec/v28n1/art20.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "erişilemedi: robots.txt izin vermiyor"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=agricultural%20residues%20anaerobic%20digestion%20composting%20biochar%20valorization",
+   "tr": "https://search.scielo.org/?q=tar%C4%B1msal%20at%C4%B1k%20anaerobik%20%C3%A7%C3%BCr%C3%BCtme%20kompost%20biyok%C3%B6m%C3%BCr",
+   "de": "https://search.scielo.org/?q=landwirtschaftliche%20Reststoffe%20anaerobe%20Verg%C3%A4rung%20Kompostierung%20Pflanzenkohle",
+   "fr": "https://search.scielo.org/?q=r%C3%A9sidus%20agricoles%20digestion%20ana%C3%A9robie%20compostage%20biochar",
+   "es": "https://search.scielo.org/?q=residuos%20agr%C3%ADcolas%20digesti%C3%B3n%20anaerobia%20compostaje%20biocarb%C3%B3n",
+   "pt": "https://search.scielo.org/?q=res%C3%ADduos%20agr%C3%ADcolas%20digest%C3%A3o%20anaer%C3%B3bia%20compostagem%20biocarv%C3%A3o",
+   "ja": "https://search.scielo.org/?q=%E8%BE%B2%E6%A5%AD%E5%BB%83%E6%A3%84%E7%89%A9%20%E3%83%A1%E3%82%BF%E3%83%B3%E7%99%BA%E9%85%B5%20%E5%A0%86%E8%82%A5",
+   "zh": "https://search.scielo.org/?q=%E5%86%9C%E4%B8%9A%E5%BA%9F%E5%BC%83%E7%89%A9%20%E5%8E%8C%E6%B0%A7%E6%B6%88%E5%8C%96%20%E5%A0%86%E8%82%A5%20%E7%94%9F%E7%89%A9%E7%82%AD"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=agricultural%20residues%20anaerobic%20digestion%20composting%20biochar%20valorization",
+   "tr": "https://dergipark.org.tr/tr/search?q=tar%C4%B1msal%20at%C4%B1k%20anaerobik%20%C3%A7%C3%BCr%C3%BCtme%20kompost%20biyok%C3%B6m%C3%BCr",
+   "de": "https://dergipark.org.tr/tr/search?q=landwirtschaftliche%20Reststoffe%20anaerobe%20Verg%C3%A4rung%20Kompostierung%20Pflanzenkohle",
+   "fr": "https://dergipark.org.tr/tr/search?q=r%C3%A9sidus%20agricoles%20digestion%20ana%C3%A9robie%20compostage%20biochar",
+   "es": "https://dergipark.org.tr/tr/search?q=residuos%20agr%C3%ADcolas%20digesti%C3%B3n%20anaerobia%20compostaje%20biocarb%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=res%C3%ADduos%20agr%C3%ADcolas%20digest%C3%A3o%20anaer%C3%B3bia%20compostagem%20biocarv%C3%A3o",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E8%BE%B2%E6%A5%AD%E5%BB%83%E6%A3%84%E7%89%A9%20%E3%83%A1%E3%82%BF%E3%83%B3%E7%99%BA%E9%85%B5%20%E5%A0%86%E8%82%A5",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%86%9C%E4%B8%9A%E5%BA%9F%E5%BC%83%E7%89%A9%20%E5%8E%8C%E6%B0%A7%E6%B6%88%E5%8C%96%20%E5%A0%86%E8%82%A5%20%E7%94%9F%E7%89%A9%E7%82%AD"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=agricultural%20residues%20anaerobic%20digestion%20composting%20biochar%20valorization",
+   "tr": "https://hal.science/search/index/?q=tar%C4%B1msal%20at%C4%B1k%20anaerobik%20%C3%A7%C3%BCr%C3%BCtme%20kompost%20biyok%C3%B6m%C3%BCr",
+   "de": "https://hal.science/search/index/?q=landwirtschaftliche%20Reststoffe%20anaerobe%20Verg%C3%A4rung%20Kompostierung%20Pflanzenkohle",
+   "fr": "https://hal.science/search/index/?q=r%C3%A9sidus%20agricoles%20digestion%20ana%C3%A9robie%20compostage%20biochar",
+   "es": "https://hal.science/search/index/?q=residuos%20agr%C3%ADcolas%20digesti%C3%B3n%20anaerobia%20compostaje%20biocarb%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=res%C3%ADduos%20agr%C3%ADcolas%20digest%C3%A3o%20anaer%C3%B3bia%20compostagem%20biocarv%C3%A3o",
+   "ja": "https://hal.science/search/index/?q=%E8%BE%B2%E6%A5%AD%E5%BB%83%E6%A3%84%E7%89%A9%20%E3%83%A1%E3%82%BF%E3%83%B3%E7%99%BA%E9%85%B5%20%E5%A0%86%E8%82%A5",
+   "zh": "https://hal.science/search/index/?q=%E5%86%9C%E4%B8%9A%E5%BA%9F%E5%BC%83%E7%89%A9%20%E5%8E%8C%E6%B0%A7%E6%B6%88%E5%8C%96%20%E5%A0%86%E8%82%A5%20%E7%94%9F%E7%89%A9%E7%82%AD"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=agricultural%20residues%20anaerobic%20digestion%20composting%20biochar%20valorization",
+   "tr": "https://agris.fao.org/search/en?query=tar%C4%B1msal%20at%C4%B1k%20anaerobik%20%C3%A7%C3%BCr%C3%BCtme%20kompost%20biyok%C3%B6m%C3%BCr",
+   "de": "https://agris.fao.org/search/en?query=landwirtschaftliche%20Reststoffe%20anaerobe%20Verg%C3%A4rung%20Kompostierung%20Pflanzenkohle",
+   "fr": "https://agris.fao.org/search/en?query=r%C3%A9sidus%20agricoles%20digestion%20ana%C3%A9robie%20compostage%20biochar",
+   "es": "https://agris.fao.org/search/en?query=residuos%20agr%C3%ADcolas%20digesti%C3%B3n%20anaerobia%20compostaje%20biocarb%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=res%C3%ADduos%20agr%C3%ADcolas%20digest%C3%A3o%20anaer%C3%B3bia%20compostagem%20biocarv%C3%A3o",
+   "ja": "https://agris.fao.org/search/en?query=%E8%BE%B2%E6%A5%AD%E5%BB%83%E6%A3%84%E7%89%A9%20%E3%83%A1%E3%82%BF%E3%83%B3%E7%99%BA%E9%85%B5%20%E5%A0%86%E8%82%A5",
+   "zh": "https://agris.fao.org/search/en?query=%E5%86%9C%E4%B8%9A%E5%BA%9F%E5%BC%83%E7%89%A9%20%E5%8E%8C%E6%B0%A7%E6%B6%88%E5%8C%96%20%E5%A0%86%E8%82%A5%20%E7%94%9F%E7%89%A9%E7%82%AD"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 71.8,
+ "ram_mb_tepe": 219.3,
+ "ts": "2026-12-13T20:40:58Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 14.6
+}

@@ -1,0 +1,1467 @@
+{
+ "no": 13,
+ "ad": "hayvan-davranisi-yapay-zeka",
+ "baslik": "Yapay zekâ ile hayvan davranış analizi",
+ "soru": "Beslenme, hareket, dinlenme ve refah davranışları otomatik olarak ne doğrulukla izleniyor?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "automated behaviour monitoring livestock deep learning welfare"
+  ],
+  [
+   "tr",
+   "hayvan davranışı otomatik izleme yapay zeka refah"
+  ],
+  [
+   "de",
+   "automatische Verhaltensüberwachung Nutztiere Tierwohl"
+  ],
+  [
+   "fr",
+   "suivi automatique du comportement animaux d'élevage bien-être"
+  ],
+  [
+   "es",
+   "monitoreo automático del comportamiento ganado bienestar"
+  ],
+  [
+   "pt",
+   "monitoramento automático comportamento bovinos bem-estar"
+  ],
+  [
+   "ja",
+   "家畜 行動 自動 深層学習"
+  ],
+  [
+   "zh",
+   "家畜 行为识别 深度学习"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "automated behaviour monitoring livestock deep learning welfare",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "automated behaviour monitoring livestock deep learning welfare",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "automated behaviour monitoring livestock deep learning welfare",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "automated behaviour monitoring livestock deep learning welfare",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "hayvan davranışı otomatik izleme yapay zeka refah",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "hayvan davranışı otomatik izleme yapay zeka refah",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "hayvan davranışı otomatik izleme yapay zeka refah",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "automatische Verhaltensüberwachung Nutztiere Tierwohl",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "automatische Verhaltensüberwachung Nutztiere Tierwohl",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "automatische Verhaltensüberwachung Nutztiere Tierwohl",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "suivi automatique du comportement animaux d'élevage bien-être",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "suivi automatique du comportement animaux d'élevage bien-être",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "suivi automatique du comportement animaux d'élevage bien-être",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "monitoreo automático del comportamiento ganado bienestar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "monitoreo automático del comportamiento ganado bienestar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "monitoreo automático del comportamiento ganado bienestar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "monitoramento automático comportamento bovinos bem-estar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "monitoramento automático comportamento bovinos bem-estar",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "monitoramento automático comportamento bovinos bem-estar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "家畜 行動 自動 深層学習",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "家畜 行動 自動 深層学習",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "家畜 行動 自動 深層学習",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "家畜 行为识别 深度学习",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "家畜 行为识别 深度学习",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "家畜 行为识别 深度学习",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 152,
+  "ilgili_yayin": 45,
+  "cozum_cumlesi_olan": 11,
+  "olculmus_etki_olan": 4,
+  "dil_basina": {
+   "en": 13,
+   "pt": 9,
+   "fr": 6,
+   "bilinmiyor": 6,
+   "es": 5,
+   "tr": 5,
+   "zh": 1
+  },
+  "acik_erisim": 32,
+  "turkiye_adresli": 4,
+  "ozet_tamamlanan": 4,
+  "ozetsiz": 7,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1002/vms3.70827",
+   "doi": "10.1002/vms3.70827",
+   "baslik": "STELLAR‐CB: Synthetic Temporal LSTM for Livestock Activity Recognition—Cow Behaviour",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary Medicine and Science",
+   "url": "https://doi.org/10.1002/vms3.70827",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It achieves state‐of‐the‐art performance with 97.24% accuracy, 97.56% precision, 97.24% recall and a 97.29% F1‐score, significantly improving detection of rare behaviours without compromising majority class precision.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The results advance precision livestock farming by improving the reliability of automated behaviour monitoring, directly contributing to enhanced animal welfare and farm productivity through accessible, breed‐agnostic AI tools.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2025.101304",
+   "doi": "10.1016/j.atech.2025.101304",
+   "baslik": "Automated dairy cow identification and feeding behaviour analysis using a computer vision model based on YOLOv8",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2772375525005350",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The paper describes the work phases from data collection to analysis and validation of an improved YOLOv8n model that, after a fine-tuning on the collected video set, achieved a precision of 85 %, a recall of 62 % (F1 score 0.72) at IoU 0.5 and processes a 640 × 640 pixels frame in just 12 ms on an…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The promising results presented here contribute to the advancement and validation of computer vision applications in herd monitoring, supporting the commercial adoption of these technologies for analysing cow behaviour so increasing animal welfare and the sustainability of the animal production.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4321/s0004-05922010000300011",
+   "doi": "10.4321/s0004-05922010000300011",
+   "baslik": "Manejo aversivo em bovinos leiteiros e efeitos no bem-estar, comportamento e aspectos produtivos",
+   "yil": 2010,
+   "dil": "pt",
+   "dergi": "Archivos de Zootecnia",
+   "url": "https://doi.org/10.4321/s0004-05922010000300011",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The aversive management alters the behaviour of dairy cows in the milking parlour, affecting the animal well-being and reducing milk production of cows with an average age of 60 months.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "No significant differences were found for milk components and somatic cells."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21929/abavet2019.96",
+   "doi": "10.21929/abavet2019.96",
+   "baslik": "Análisis del comportamiento del ganado de lidia. Influencia del manejo y la selección",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Abanico Veterinario",
+   "url": "https://doi.org/10.21929/abavet2019.96",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These animals have been grappled since 1991 to 2016 in different Spanish bullrings of 1st and 2nd category, in order to study the evolution of the selection carried out in the breed during the last 25 years and the influence on the behavior of the improvements implemented in the management of this…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "2577 animals"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.17643860",
+   "doi": "10.5281/zenodo.17643860",
+   "baslik": "MELHORAMENTO GENÉTICO DE BOVINOS CONFINADOS: ESTRATÉGIAS PARA INTEGRAR BEM-ESTAR ANIMAL E EFICIÊNCIA NUTRICIONAL",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.17643860",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados indicam que a seleção genética de características como docilidade, resistência a doenças e termotolerância promove melhorias significativas no comportamento e na adaptação de bovinos ao confinamento.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclui-se que o melhoramento genético, quando integrado ao manejo nutricional, representa um caminho promissor para uma pecuária moderna, capaz de aliar produtividade e responsabilidade socioambiental.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-020-70688-6",
+   "doi": "10.1038/s41598-020-70688-6",
+   "baslik": "Automated recognition of postures and drinking behaviour for the detection of compromised health in pigs",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-020-70688-6",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These experiments demonstrate that the method is capable of robustly and accurately monitoring individual pig behaviours under commercial conditions, without the need for additional sensors or individual pig identification, hence providing a scalable technology to improve the health and well-being…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:inteligencia artificial para el diagnóstico temprano de enfermedades en medicina veterinaria aplicaciones clínicas validez diagnóstica y desafíos para su implementación",
+   "doi": null,
+   "baslik": "Inteligencia artificial para el diagnóstico temprano de enfermedades en medicina veterinaria: aplicaciones clínicas, validez diagnóstica y desafíos para su implementación",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Polo del Conocimiento",
+   "url": "https://polodelconocimiento.com/ojs/index.php/es/article/view/12327",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La IA debe entenderse como una tecnología de apoyo a la decisión cuyo valor depende de su capacidad para mejorar detección, priorización y oportunidad diagnóstica sin desplazar el juicio profesional ni comprometer el bienestar animal.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2019.32.2.2478",
+   "doi": "10.20870/productions-animales.2019.32.2.2478",
+   "baslik": "Élevage de précision et bien-être en élevage : la révolution numérique de l’agriculture permettra-t-elle de prendre en compte les besoins des animaux et des éleveurs ?",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2019.32.2.2478",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Les techniques d'élevage de précision ont été développées essentiellement pour augmenter la rentabilité et réduire la charge de travail en appliquant des processus automatiques de surveillance des animaux et de leur environnement.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv9n4-189",
+   "doi": "10.34188/bjaerv9n4-189",
+   "baslik": "Tecnologias de precisão e Inteligência Artificial para avaliação do bem estar de bezerros",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv9n4-189",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A aplicação prática dessas tecnologias deve ser orientada por objetivos de manejo, protocolos de intervenção e acompanhamento dos resultados obtidos para os animais.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56124/encriptar.v7i14.002",
+   "doi": "10.56124/encriptar.v7i14.002",
+   "baslik": "Monitoreo del comportamiento del consumidor digital, mediante datos extraídos con un Eye-Tracking",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Revista Científica de Informática ENCRIPTAR",
+   "url": "https://doi.org/10.56124/encriptar.v7i14.002",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En conclusión, el análisis de las Áreas de Interés (AOI),ofrecen datos precisos con los que se pueden tomar decisiones estratégicas informadas paramejorar el diseño de los sitios web de comercialización para incrementar las ventas.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12968/live.2016.21.4.242",
+   "doi": "10.12968/live.2016.21.4.242",
+   "baslik": "Dairy goat behaviour and welfare",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Livestock",
+   "url": "https://doi.org/10.12968/live.2016.21.4.242",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Practical refinements to husbandry that can improve goat welfare are recommended.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2174/9798898811921126010011",
+   "doi": "10.2174/9798898811921126010011",
+   "baslik": "The use of Big Data, Deep learning, IoT, and Blockchain in Livestock Management",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BENTHAM SCIENCE PUBLISHERS eBooks",
+   "url": "https://doi.org/10.2174/9798898811921126010011",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51483/ijaiml.6.6s.2026.1249-1257",
+   "doi": "10.51483/ijaiml.6.6s.2026.1249-1257",
+   "baslik": "Automated Animal Welfare Assessment Under Climate Change Using Deep Learning",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Artificial Intelligence and Machine Learning",
+   "url": "https://doi.org/10.51483/ijaiml.6.6s.2026.1249-1257",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55041/ijsrem46227",
+   "doi": "10.55041/ijsrem46227",
+   "baslik": "AI & ML for Livestock Welfare: Analysing Behaviour and Stress Patterns for Better Care",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+   "url": "https://doi.org/10.55041/ijsrem46227",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2024.109115",
+   "doi": "10.1016/j.compag.2024.109115",
+   "baslik": "Application of deep learning for livestock behaviour recognition: A systematic literature review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2024.109115",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GB",
+    "PK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55214/25768484.v8i6.3396",
+   "doi": "10.55214/25768484.v8i6.3396",
+   "baslik": "Role of computer vision and deep learning algorithms in livestock behavioural recognition: A state-of-the-art- review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Edelweiss Applied Science and Technology",
+   "url": "https://doi.org/10.55214/25768484.v8i6.3396",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "NG",
+    "ZA",
+    "ZM"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.biosystemseng.2022.10.002",
+   "doi": "10.1016/j.biosystemseng.2022.10.002",
+   "baslik": "Automated detection and quantification of contact behaviour in pigs using deep learning",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Biosystems Engineering",
+   "url": "https://doi.org/10.1016/j.biosystemseng.2022.10.002",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE",
+    "DK",
+    "GB",
+    "IE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22579/20112629.872",
+   "doi": "10.22579/20112629.872",
+   "baslik": "Efectos del Pastoreo Racional Voisin en el comportamiento y bienestar animal del ganado bovino en el Centro Agroindustrial del Meta",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Orinoquia",
+   "url": "https://doi.org/10.22579/20112629.872",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 2"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2014.27.2.3058",
+   "doi": "10.20870/productions-animales.2014.27.2.3058",
+   "baslik": "Elevage de précision en systèmes d’élevage peu intensifiés",
+   "yil": 2014,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2014.27.2.3058",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2025.38.1.8241",
+   "doi": "10.20870/productions-animales.2025.38.1.8241",
+   "baslik": "Comportement social du porc domestique et son importance pour le bien-être animal en élevage",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2025.38.1.8241",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/revue-novae.2025.9265",
+   "doi": "10.20870/revue-novae.2025.9265",
+   "baslik": "Une introduction sur l’utilisation du Deep Learning pour le suivi du comportement animal",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "NOV AE - Ingénierie et savoir-faire innovants",
+   "url": "https://doi.org/10.20870/revue-novae.2025.9265",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "FR",
+    "GP"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v13i12.4308-4314.8142",
+   "doi": "10.24925/turjaf.v13i12.4308-4314.8142",
+   "baslik": "Hayvancılıkta Yapay Zekâ Uygulamaları ile Hayvan Refahının Artırılmasına Yönelik Yenilikçi Yaklaşımlar",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v13i12.4308-4314.8142",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1016/j.biosystemseng.2024.08.003",
+   "doi": "10.1016/j.biosystemseng.2024.08.003",
+   "baslik": "Livestock feeding behaviour: A review on automated systems for ruminant monitoring",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Biosystems Engineering",
+   "url": "https://doi.org/10.1016/j.biosystemseng.2024.08.003",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AR",
+    "BE",
+    "SE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36561/ing.27.4",
+   "doi": "10.36561/ing.27.4",
+   "baslik": "Machine Learning en la detección y predicción de enfermedades del ganado: una visión general",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Memoria Investigaciones en Ingeniería",
+   "url": "https://doi.org/10.36561/ing.27.4",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PA"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1017/s1751731119002155",
+   "doi": "10.1017/s1751731119002155",
+   "baslik": "Review: Automated techniques for monitoring the behaviour and welfare of broilers and laying hens: towards the goal of precision livestock farming",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Animal",
+   "url": "https://doi.org/10.1017/s1751731119002155",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.6008/cbpc2179-6858.2019.001.0028",
+   "doi": "10.6008/cbpc2179-6858.2019.001.0028",
+   "baslik": "Técnicas de reconhecimento de padrões no comportamento de bovinos em função de dados de GPS",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Revista Ibero-Americana de Ciências Ambientais",
+   "url": "https://doi.org/10.6008/cbpc2179-6858.2019.001.0028",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.66473/rcmg.v7i2.1432",
+   "doi": "10.66473/rcmg.v7i2.1432",
+   "baslik": "Sistema Integral de Monitoreo Inteligente Multimodal en Porcinos desde el Nacimiento Hasta el Sacrificio",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Científica Multidisciplinar G-nerando",
+   "url": "https://doi.org/10.66473/rcmg.v7i2.1432",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub678.c2832",
+   "doi": "10.58830/ozgur.pub678.c2832",
+   "baslik": "Yapay Zeka, Büyük Veri ve Yönetimde Yeni Paradigmalar",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub678.c2832",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.59617/efepub20242351",
+   "doi": "10.59617/efepub20242351",
+   "baslik": "Mutfakta Yapay Zeka",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.59617/efepub20242351",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.63021/issn.2965-8861.v1n2a2023.153",
+   "doi": "10.63021/issn.2965-8861.v1n2a2023.153",
+   "baslik": "Bezerros leiteiros: Bem-estar e ambiência nas instalações de abrigo",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Revista Vida.",
+   "url": "http://dx.doi.org/10.63021/issn.2965-8861.v1n2a2023.153",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32854/agrop.v11i10.1246",
+   "doi": "10.32854/agrop.v11i10.1246",
+   "baslik": "RADIOTELEMETRÍA GPS: APLICACIÓN EN EL MONITOREO DEL GANADO CAPRINO EN LA RESERVA DE LA BIOSFERA DE TEHUACÁN-CUICATLÁN, OAXACA, MÉXICO",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Agro Productividad",
+   "url": "https://doi.org/10.32854/agrop.v11i10.1246",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7213/1981-4178.2018.161105",
+   "doi": "10.7213/1981-4178.2018.161105",
+   "baslik": "Uso de dispositivos eletrônicos para avaliar o comportamento de pastejo de bovinos",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Revista Acadêmica Ciência Animal",
+   "url": "https://doi.org/10.7213/1981-4178.2018.161105",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AR",
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.livsci.2013.10.014",
+   "doi": "10.1016/j.livsci.2013.10.014",
+   "baslik": "Automated measurement of lying behavior for monitoring the comfort and welfare of lactating dairy cows",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Livestock Science",
+   "url": "https://doi.org/10.1016/j.livsci.2013.10.014",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "IL",
+    "IT"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub533.c2176",
+   "doi": "10.58830/ozgur.pub533.c2176",
+   "baslik": "Dijital Dönüşüm ve Akıllı Turizm: Yapay Zekâ, Büyük Veri ve Akıllı Destinasyon Yönetiminin Sürdürülebilir Geleceği",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub533.c2176",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.29327/9786527201779",
+   "doi": "10.29327/9786527201779",
+   "baslik": "Congresso Internacional de Bem-Estar e Comportamento Animal",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://doi.org/10.29327/9786527201779",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub398.c1663",
+   "doi": "10.58830/ozgur.pub398.c1663",
+   "baslik": "Pazarlama Araştırmalarında Yapay Zeka (AI) ile Müşteri Deneyimi: Tüketici Davranışlarının Analizinde Yapay Zeka Çözümleri",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "http://dx.doi.org/10.58830/ozgur.pub398.c1663",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.3602222024",
+   "doi": "10.22533/at.ed.3602222024",
+   "baslik": "BEM-ESTAR DE BOVINOS DE LEITE NA MICRORREGIÃO DE ERECHIM – RS: PRINCÍPIOS DE BOA SAÚDE E COMPORTAMENTO APROPRIADO",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Zootecnia: Sistema de produção animal e forragicultura",
+   "url": "https://doi.org/10.22533/at.ed.3602222024",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2021.106255",
+   "doi": "10.1016/j.compag.2021.106255",
+   "baslik": "Behaviour recognition of pigs and cattle: Journey from computer vision to deep learning",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2021.106255",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "BE",
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3917/edagri.bedos.2021.01.0097",
+   "doi": "10.3917/edagri.bedos.2021.01.0097",
+   "baslik": "Comportement et bien être du chat",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "Références",
+   "url": "https://doi.org/10.3917/edagri.bedos.2021.01.0097",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3917/edagri.bedos.2020.01.0556",
+   "doi": "10.3917/edagri.bedos.2020.01.0556",
+   "baslik": "Comportement et bien-être du chien",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "Références",
+   "url": "https://doi.org/10.3917/edagri.bedos.2020.01.0556",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.4321/s0004-05922010000300011",
+   "doi": "10.4321/s0004-05922010000300011",
+   "pmcid": null,
+   "pdf": "https://scielo.isciii.es/pdf/azoo/v59n227/art11.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "okundu",
+   "sozcuk": 4229,
+   "yontem": [
+    "interação significativa (p<0,0001) entre os tipos following treatments, in complete randomized"
+   ],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "significant interaction (p= 0.0062) between a possibilidade de aumentar a produtividade",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "conhecer melhor as relações entre humanos Holandês, com idade entre 60 e 96 meses,",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "na sala foi considerada como resultante do o que aumentou o tempo até os animais se",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "No significant differences were"
+   ],
+   "asama": "belirsiz"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.17643860",
+   "doi": "10.5281/zenodo.17643860",
+   "pmcid": null,
+   "pdf": "https://zenodo.org/records/17643861/files/AR88A7~1.PDF",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 7366,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "densidade energética, alcançou até 91% de eficiência nutricional e melhor qualidade de",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Entretanto, a seleção genética deve ser conduzida com cautela.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "forma, o confinamento moderno deve ser compreendido como ferramenta produtiva, e não",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "seca e digestibilidade devem ser considerados na seleção genética, uma vez que animais",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "A seleção genética para bem-estar também deve considerar a diversidade genética.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "característica que deve ser incorporada aos programas de seleção genética voltados ao",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "laboratuvar"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=automated%20behaviour%20monitoring%20livestock%20deep%20learning%20welfare",
+   "tr": "https://search.scielo.org/?q=hayvan%20davran%C4%B1%C5%9F%C4%B1%20otomatik%20izleme%20yapay%20zeka%20refah",
+   "de": "https://search.scielo.org/?q=automatische%20Verhaltens%C3%BCberwachung%20Nutztiere%20Tierwohl",
+   "fr": "https://search.scielo.org/?q=suivi%20automatique%20du%20comportement%20animaux%20d%27%C3%A9levage%20bien-%C3%AAtre",
+   "es": "https://search.scielo.org/?q=monitoreo%20autom%C3%A1tico%20del%20comportamiento%20ganado%20bienestar",
+   "pt": "https://search.scielo.org/?q=monitoramento%20autom%C3%A1tico%20comportamento%20bovinos%20bem-estar",
+   "ja": "https://search.scielo.org/?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E5%8B%95%20%E8%87%AA%E5%8B%95%20%E6%B7%B1%E5%B1%A4%E5%AD%A6%E7%BF%92",
+   "zh": "https://search.scielo.org/?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=automated%20behaviour%20monitoring%20livestock%20deep%20learning%20welfare",
+   "tr": "https://dergipark.org.tr/tr/search?q=hayvan%20davran%C4%B1%C5%9F%C4%B1%20otomatik%20izleme%20yapay%20zeka%20refah",
+   "de": "https://dergipark.org.tr/tr/search?q=automatische%20Verhaltens%C3%BCberwachung%20Nutztiere%20Tierwohl",
+   "fr": "https://dergipark.org.tr/tr/search?q=suivi%20automatique%20du%20comportement%20animaux%20d%27%C3%A9levage%20bien-%C3%AAtre",
+   "es": "https://dergipark.org.tr/tr/search?q=monitoreo%20autom%C3%A1tico%20del%20comportamiento%20ganado%20bienestar",
+   "pt": "https://dergipark.org.tr/tr/search?q=monitoramento%20autom%C3%A1tico%20comportamento%20bovinos%20bem-estar",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E5%8B%95%20%E8%87%AA%E5%8B%95%20%E6%B7%B1%E5%B1%A4%E5%AD%A6%E7%BF%92",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=automated%20behaviour%20monitoring%20livestock%20deep%20learning%20welfare",
+   "tr": "https://hal.science/search/index/?q=hayvan%20davran%C4%B1%C5%9F%C4%B1%20otomatik%20izleme%20yapay%20zeka%20refah",
+   "de": "https://hal.science/search/index/?q=automatische%20Verhaltens%C3%BCberwachung%20Nutztiere%20Tierwohl",
+   "fr": "https://hal.science/search/index/?q=suivi%20automatique%20du%20comportement%20animaux%20d%27%C3%A9levage%20bien-%C3%AAtre",
+   "es": "https://hal.science/search/index/?q=monitoreo%20autom%C3%A1tico%20del%20comportamiento%20ganado%20bienestar",
+   "pt": "https://hal.science/search/index/?q=monitoramento%20autom%C3%A1tico%20comportamento%20bovinos%20bem-estar",
+   "ja": "https://hal.science/search/index/?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E5%8B%95%20%E8%87%AA%E5%8B%95%20%E6%B7%B1%E5%B1%A4%E5%AD%A6%E7%BF%92",
+   "zh": "https://hal.science/search/index/?q=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=automated%20behaviour%20monitoring%20livestock%20deep%20learning%20welfare",
+   "tr": "https://agris.fao.org/search/en?query=hayvan%20davran%C4%B1%C5%9F%C4%B1%20otomatik%20izleme%20yapay%20zeka%20refah",
+   "de": "https://agris.fao.org/search/en?query=automatische%20Verhaltens%C3%BCberwachung%20Nutztiere%20Tierwohl",
+   "fr": "https://agris.fao.org/search/en?query=suivi%20automatique%20du%20comportement%20animaux%20d%27%C3%A9levage%20bien-%C3%AAtre",
+   "es": "https://agris.fao.org/search/en?query=monitoreo%20autom%C3%A1tico%20del%20comportamiento%20ganado%20bienestar",
+   "pt": "https://agris.fao.org/search/en?query=monitoramento%20autom%C3%A1tico%20comportamento%20bovinos%20bem-estar",
+   "ja": "https://agris.fao.org/search/en?query=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E5%8B%95%20%E8%87%AA%E5%8B%95%20%E6%B7%B1%E5%B1%A4%E5%AD%A6%E7%BF%92",
+   "zh": "https://agris.fao.org/search/en?query=%E5%AE%B6%E7%95%9C%20%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 53.0,
+ "ram_mb_tepe": 247.6,
+ "ts": "2026-12-13T20:39:55Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 18.2
+}
