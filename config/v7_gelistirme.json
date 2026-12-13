@@ -964,11 +964,17 @@
  "derin_arastirma_gorevleri": {
   "pazartesi": [
    "prototip-a-cukurova-misir",
-   "v7-yz-bitki-hastaligi"
+   "v7-yz-bitki-hastaligi",
+   "pilot20-akilli-sulama",
+   "pilot20-zirai-don",
+   "pilot20-aycicegi"
   ],
   "sali": [
    "v7-acik-kaynak-otomasyon",
-   "v7-yerli-sensor"
+   "v7-yerli-sensor",
+   "pilot20-toprak-organik-madde",
+   "pilot20-81-il-kuraklik",
+   "pilot20-hasat-sonrasi"
   ],
   "carsamba": [
    "prototip-b-sut-ekonomisi",
@@ -982,12 +988,15 @@
    "v7-hayvan-saglik-takibi",
    "v7-hayvan-hastalik-erken-teshis",
    "v7-turkiye-teknoloji",
-   "v7-patent-arge-konulari"
+   "v7-patent-arge-konulari",
+   "pilot20-kucukbas-mera"
   ],
   "cuma": [
    "v7-bugday-dunya-maliyet",
    "prototip-c-cukurova-narenciye",
-   "v7-sera-enerji"
+   "v7-sera-enerji",
+   "pilot20-destekler",
+   "pilot20-tagem"
   ],
   "cumartesi": [
    "v7-pamuk-hassas-tarim",
