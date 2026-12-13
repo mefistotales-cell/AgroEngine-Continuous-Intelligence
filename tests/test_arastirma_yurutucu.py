@@ -241,3 +241,14 @@ def test_tree_crop_yield_gap_points_to_spb_area_and_tree_count_not_missing_sourc
                    simdi=SIMDI)
     m = k["sonuc"]["ekonomi"]["sonuclar"]["Adana/citrus"]
     assert not m["hesaplandi"] and "editör kararı" in m.get("brut_gelir_yok", "")
+
+
+def test_memory_and_report_handle_province_with_only_spb_records():
+    """Birleşik test (#365+#366): MEDAS kaydı olmayıp yalnız SPB kaydı olan il/ürün hafıza adımını düşürmemeli."""
+    spb = [{"sayfa": "Üretim verim", "alanlar": {"Ürün": "Portakal [x]"}, "yil": 2023, "deger_alani": "Üretim",
+            "deger": 10.0, "kaynak": "turuncgil SPB, EK 2.12, PDF s.1", "dogrulama": "d"}]
+    ctx = {"sonuc": {"motorlar": {"uretim": {"bulgu": {"Hatay": {"citrus": {"spb": spb}}}}}}}
+    h = ay.adim_hafiza(ctx)
+    assert h["adaylar"] == [{"tur": "resmi_yayin", "il": "Hatay", "urun": "citrus", "yil": 2023,
+                             "alanlar": {"Ürün": "Portakal [x]"}, "Üretim": 10.0, "kaynak": spb[0]["kaynak"],
+                             "dogrulama": "d"}] and h["yazildi"] is False

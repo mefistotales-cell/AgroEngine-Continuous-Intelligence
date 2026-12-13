@@ -1222,8 +1222,12 @@ def adim_hafiza(ctx):
     aday = []
     for il, us in ((mo.get("uretim") or {}).get("bulgu") or {}).items():
         for u, b in us.items():
-            aday.append({"tur": "resmi_istatistik", "il": il, "urun": u, "yil": b["son_yil"], "uretim_ton": b["uretim_ton"],
-                         "kaynak": "TÜİK MEDAS", "uyari": "son yıl geçici olabilir"})
+            if "son_yil" in b:  # MEDAS kaydı (yalnız SPB kaydı olan ürün/il de olabilir)
+                aday.append({"tur": "resmi_istatistik", "il": il, "urun": u, "yil": b["son_yil"],
+                             "uretim_ton": b["uretim_ton"], "kaynak": "TÜİK MEDAS", "uyari": "son yıl geçici olabilir"})
+            aday += [{"tur": "resmi_yayin", "il": il, "urun": u, "yil": x["yil"], "alanlar": x["alanlar"],
+                      x["deger_alani"]: x["deger"], "kaynak": x["kaynak"], "dogrulama": x["dogrulama"]}
+                     for x in b.get("spb") or []]
     return {"adaylar": aday, "yazildi": False,
             "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; "
                      "yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."}
