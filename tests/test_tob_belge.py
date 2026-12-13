@@ -277,8 +277,9 @@ def test_kullanim_notu_lisanssiz_ve_cc_disi_yalniz_bilgi():
 def test_retry_after_alan_adini_bu_calismada_kapatir_hiz_siniri_ve_ortam_hatasi(tmp_path):
     import urllib.error
     c = te.yapilandirma()
-    durum = hazir(tmp_path, [("https://a.tarimorman.gov.tr/Belgeler/1.pdf", "il-01", None),
-                             ("https://a.tarimorman.gov.tr/Belgeler/2.pdf", "il-01", None),
+    # a.* adresleri yıl taşır (2010-2026 önce), b.* taşımaz: sıra a, a, b, b kalır (alan karıştırma öncelik grubu içinde).
+    durum = hazir(tmp_path, [("https://a.tarimorman.gov.tr/Belgeler/2021-1.pdf", "il-01", None),
+                             ("https://a.tarimorman.gov.tr/Belgeler/2021-2.pdf", "il-01", None),
                              ("https://b.tarimorman.gov.tr/Belgeler/3.pdf", "il-01", None),
                              ("https://b.tarimorman.gov.tr/Belgeler/4.pdf", "il-01", None)])
     istek, uyku = [], []
@@ -297,12 +298,12 @@ def test_retry_after_alan_adini_bu_calismada_kapatir_hiz_siniri_ve_ortam_hatasi(
                       iller=[], uyku=uyku.append)
     s = [r["durum"] for r in out["calisma"]["sonuclar"]]
     assert s == ["hata", "ertelendi", "ortam_hatasi"]  # ortam hatasında kalan belge denenmez
-    assert istek == ["https://a.tarimorman.gov.tr/Belgeler/1.pdf", "https://b.tarimorman.gov.tr/Belgeler/3.pdf"]
+    assert istek == ["https://a.tarimorman.gov.tr/Belgeler/2021-1.pdf", "https://b.tarimorman.gov.tr/Belgeler/3.pdf"]
     assert out["calisma"]["sonuclar"][0]["retry_after"] == 172800
     assert out["dogrulama_nedenleri"] == {}  # ortam hatası belge hatası değil
     db = tb.baglan(durum)
     d = dict(db.execute("SELECT url, sonraki_deneme FROM dosya").fetchall())
-    assert d["https://a.tarimorman.gov.tr/Belgeler/1.pdf"].startswith("2026-12-15")  # Retry-After 2 gün
+    assert d["https://a.tarimorman.gov.tr/Belgeler/2021-1.pdf"].startswith("2026-12-15")  # Retry-After 2 gün
     assert d["https://b.tarimorman.gov.tr/Belgeler/3.pdf"].startswith("2026-12-14")  # ortam: 1 gün
     assert tb.ortam_hatasi_mi(OSError("huggingface hub unreachable")) and not tb.ortam_hatasi_mi(ValueError("bozuk PDF"))
 
@@ -406,3 +407,24 @@ def test_bootstrap_docling_editor_karariyla_kurulur_modeller_bir_kez_ve_dongu_ce
     assert "ortam hatası: docling modelleri indirilemedi" in b and "runuser -u agroengine" in b
     c = (kok / "scripts/server/cycle.sh").read_text(encoding="utf-8")
     assert c.index('DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1') < c.index("step tob_belge")
+
+
+def test_iki_sutunlu_sayfa_once_sol_sonra_sag_okunur():
+    import pytest
+    pytest.importorskip("pdfplumber")
+    import io
+    import pdfplumber
+    sol = ["Left column one", "Left column two", "Left column three"]
+    sag = ["Right column one", "Right column two", "Right column three"]
+    akis = " ".join(f"BT /F1 11 Tf {x} {780 - 16 * i} Td ({t}) Tj ET" for x, satir in ((50, sol), (320, sag)) for i, t in enumerate(satir))
+    veri = _pdf([]).replace(b"BT /F1 11 Tf 50 780 Td  ET", akis.encode()).replace(b"/Length 25", f"/Length {len(akis)}".encode())
+    with pdfplumber.open(io.BytesIO(veri)) as pdf:
+        metin = tb._sayfa_metni(pdf.pages[0]).splitlines()
+    assert metin == sol + sag
+
+
+def test_kuyruk_ayni_oncelikte_alan_adlarini_karistirir(tmp_path):
+    adresler = [(f"https://{a}/2020-{i}.pdf", "k", None) for i, a in enumerate(["a.org"] * 5 + ["b.org"] * 2)]
+    db = tb.baglan(hazir(tmp_path, adresler))
+    secilen = [r[0].split("/")[2] for r in tb.bekleyenler(db, SIMDI, 4)]
+    assert secilen == ["a.org", "b.org", "a.org", "b.org"]

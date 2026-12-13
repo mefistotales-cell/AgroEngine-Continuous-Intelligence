@@ -69,17 +69,33 @@ DESEN = {
     "anket / görüşme": r"anket|yüz yüze görüşme|işletme(ler)?den .{0,20}veri",
     "maliyet analizi": r"maliyet analizi|kısmi bütçe|fayda[- /]masraf|brüt kâr|brüt kar|net kâr|net kar|başabaş",
 }
-AMAC = re.compile(r"\b(amac(ı|ıyla|ıdır)|amaçlanm(ış|aktadır)|hedeflenm(iş|ektedir))\b", re.I)
-KONTROL = re.compile(r"\b(kontrol (grubu|parseli|uygulaması|konusu)|tanık( parsel| uygulama)?|kontrol olarak|uygulama yapılmayan)\b", re.I)
-GIRDI = re.compile(r"\b(gübre|azot|fosfor|potasyum|N\s*/\s*da|kg\s*/\s*da\s+(N|P2O5|K2O)|sulama suyu|ilaç|pestisit|tohum(luk)?|fide|yem|rasyon|mazot|işçilik)\b", re.I)
-VERIM = re.compile(r"\b(verim|dane verimi|meyve verimi|süt verimi|canlı ağırlık|günlük canlı ağırlık artışı|yem dönüşüm)\w*", re.I)
-VERIM_BIRIM = re.compile(r"(kg\s*/\s*da|ton\s*/\s*ha|kg\s*/\s*ha|kg\s*/\s*dekar|kg\s*/\s*gün|kg\s*/\s*baş|litre\s*/\s*gün|lt\s*/\s*gün|g\s*/\s*gün|%)", re.I)
-EKONOMI = re.compile(r"\b(maliyet|TL\s*/\s*(da|dekar|ha|kg|baş|ton)|gelir|kâr|kar\b|fayda|masraf|getiri|karlılık|kârlılık|başabaş|ekonomik)\w*", re.I)
+
+
+def _desenler():
+    """Türkçe deneme desenleri + bilimsel tam metin yapılandırmasındaki İngilizce desenler (aynı adla birleşir)."""
+    try:
+        en = json.loads((te.ROOT / "config" / "bilim_tam_metin.json").read_text(encoding="utf-8"))["designs"]
+    except (OSError, ValueError, KeyError):
+        en = {}
+    out = dict(DESEN)
+    for ad, d in en.items():
+        out[ad] = f"(?:{out[ad]})|(?:{d})" if ad in out else d
+    return out
+
+
+DESEN = _desenler()
+AMAC = re.compile(r"\b(amac(ı|ıyla|ıdır)|amaçlanm(ış|aktadır)|hedeflenm(iş|ektedir)|aim(ed|s)?\b|objectives?\b|purpose of (this|the) (study|research)|this study (was conducted|investigated|evaluated|aimed))", re.I)
+KONTROL = re.compile(r"\b(kontrol (grubu|parseli|uygulaması|konusu)|tanık( parsel| uygulama)?|kontrol olarak|uygulama yapılmayan|control (group|plots?|treatment)|untreated (control|plots?)|as (a|the) control)\b", re.I)
+GIRDI = re.compile(r"\b(gübre|azot|fosfor|potasyum|N\s*/\s*da|kg\s*/\s*da\s+(N|P2O5|K2O)|sulama suyu|ilaç|pestisit|tohum(luk)?|fide|yem|rasyon|mazot|işçilik|fertili[sz]er|nitrogen|phosphorus|potassium|irrigation water|pesticides?|seeds?|seedlings?|feed|diets?|ration|fuel|labou?r)\b", re.I)
+VERIM = re.compile(r"\b(verim|dane verimi|meyve verimi|süt verimi|canlı ağırlık|günlük canlı ağırlık artışı|yem dönüşüm|yield|grain yield|milk yield|body weight|live ?weight|weight gain|daily gain|feed conversion|production)\w*", re.I)
+VERIM_BIRIM = re.compile(r"(kg\s*/\s*da|ton\s*/\s*ha|kg\s*/\s*ha|kg\s*/\s*dekar|kg\s*/\s*gün|kg\s*/\s*baş|litre\s*/\s*gün|lt\s*/\s*gün|g\s*/\s*gün|%|t\s*ha\s*[-−–]?\s*1|kg\s*ha\s*[-−–]?\s*1|t\s*/\s*ha|g\s*/\s*day|g\s*day\s*[-−–]?\s*1|kg\s*/\s*day|kg\s*day\s*[-−–]?\s*1|L\s*/\s*day|kg\s*/\s*head)", re.I)
+EKONOMI = re.compile(r"\b(maliyet|TL\s*/\s*(da|dekar|ha|kg|baş|ton)|gelir|kâr|kar\b|fayda|masraf|getiri|karlılık|kârlılık|başabaş|ekonomik|costs?\b|profit|income|revenue|net return|gross margin|benefit[- ]cost|economic|USD|US\$|€)\w*", re.I)
 ANLAM = re.compile(r"(p\s*[<≤=]\s*0?[.,]\d+|istatistik(i|sel) (olarak )?(önemli|anlamlı)|önemli (bulunmuş|bulunmamış|farklılık)|"
                    r"varyans analizi|Duncan|LSD|Tukey|t[- ]testi|ki[- ]kare)", re.I)
 SINIR = re.compile(r"\b(sınırlı(dır|lık)?|dikkatle (değerlendirilmeli|yorumlanmalı)|daha fazla (araştırma|çalışma)|"
-                   r"tek (yıl|yer|lokasyon)|genellenemez|yeterli (veri|örnek) (yok|bulunmamaktadır))\b", re.I)
-ONERI = re.compile(r"\b(önerilmektedir|önerilir|tavsiye edil(ir|mektedir)|uygulanabilir|kullanılabilir|yaygınlaştırıl)\w*", re.I)
+                   r"tek (yıl|yer|lokasyon)|genellenemez|yeterli (veri|örnek) (yok|bulunmamaktadır)|limitations?|further (research|studies) (is|are)? ?needed|"
+                   r"single (year|site|location)|should be interpreted with caution)\b", re.I)
+ONERI = re.compile(r"\b(önerilmektedir|önerilir|tavsiye edil(ir|mektedir)|uygulanabilir|kullanılabilir|yaygınlaştırıl|recommended|can be used|could be used|suggest(ed|s)? that|is advised)\w*", re.I)
 LISANS = re.compile(r"(CC[- ]BY(?:[- ](?:NC|SA|ND))*(?:[- ]\d\.\d)?|Creative Commons[^.\n]{0,60}|"
                     r"(her hakkı|tüm hakları) saklıdır|izin alınmadan .{0,40}(çoğaltılamaz|kullanılamaz)|kaynak gösterilerek)", re.I)
 YAZAR = re.compile(r"^\s*(proje yürütücüsü|yürütücü|hazırlayan(lar)?|yazar(lar)?|araştırmacı(lar)?|proje ekibi|editör(ler)?)\s*[:：]\s*(.{3,200})", re.I | re.M)
@@ -278,15 +294,26 @@ def baglan(yol):
 
 
 def bekleyenler(db, simdi, parti):
-    """Henüz işlenmemiş ya da yeniden deneme zamanı gelmiş PDF bağlantıları (ilk görülme sırasıyla)."""
-    return db.execute(
-        "SELECT b.url, b.kaynak_id, b.il, b.metin FROM belge b LEFT JOIN dosya d ON d.url = b.url LEFT JOIN kunye k ON k.url = b.url "
+    """Henüz işlenmemiş ya da yeniden deneme zamanı gelmiş PDF bağlantıları (ilk görülme sırasıyla). Aynı öncelik
+    grubunda alan adları sırayla karıştırılır; parti tek yayıncıya yığılmaz (her alana ayrı hız sınırı uygulanır)."""
+    from urllib.parse import urlsplit
+    satirlar = db.execute(
+        "SELECT b.url, b.kaynak_id, b.il, b.metin, "
+        "CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
+        "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END "
+        "FROM belge b LEFT JOIN dosya d ON d.url = b.url LEFT JOIN kunye k ON k.url = b.url "
         "WHERE b.uzanti = 'pdf' AND (d.url IS NULL OR (d.durum <> 'islendi' AND d.durum <> 'degismedi' AND d.sonraki_deneme <= ?)) "
         # Lisans kuralı (bilim_tam_metin.json): CC lisanslı yayın önce, kurum sitelerinin belgeleri, sonra "yalnız bilgi".
         # §4: 2010-2026 dönemi önce (künye yılı, adreste ya da bağlantı metninde yıl); eski arşiv de işlenir.
         "ORDER BY CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
         "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END, "
-        "b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti)).fetchall()
+        "b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti * 50)).fetchall()
+    sayac, sirali = {}, []
+    for i, r in enumerate(satirlar):
+        anahtar = (r[4], r[5], urlsplit(r[0]).netloc)
+        sayac[anahtar] = sayac.get(anahtar, 0) + 1
+        sirali.append(((r[4], r[5], sayac[anahtar], i), r[:4]))
+    return [r for _, r in sorted(sirali)[:parti]]
 
 
 KUNYE = te.ROOT / "datasets" / "bilim" / "tob_kunyeler.jsonl.gz"
@@ -383,7 +410,7 @@ def pdfplumber_cozumle(data, cfg):
                 if rows:
                     tablolar.append({"index": len(tablolar) + 1, "page": no, "rows": rows})
             paragraf = []
-            for satir in (sayfa.extract_text() or "").splitlines():
+            for satir in _sayfa_metni(sayfa).splitlines():
                 s_ = " ".join(satir.split())
                 if not s_:
                     continue
@@ -397,6 +424,23 @@ def pdfplumber_cozumle(data, cfg):
             if paragraf:
                 bloklar.append({"kind": "text", "text": " ".join(paragraf), "page": no})
     return bloklar, tablolar
+
+
+def _sayfa_metni(sayfa, tolerans=1.5):
+    """Sayfa metni; iki sütunlu sayfada (orta çizgiyi kesen kelime %3'ten azsa) önce sol, sonra sağ sütun okunur.
+    Dar kelime aralığı (`x_tolerance`) bitişik yazılmış kelimeleri ayırır."""
+    try:
+        kelimeler = sayfa.extract_words(x_tolerance=tolerans) or []
+    except Exception:  # noqa: BLE001
+        kelimeler = []
+    orta = sayfa.width / 2
+    kesen = sum(1 for w in kelimeler if w["x0"] < orta - 2 and w["x1"] > orta + 2)
+    sol = sum(1 for w in kelimeler if w["x1"] <= orta)
+    sag = sum(1 for w in kelimeler if w["x0"] >= orta)
+    if kelimeler and kesen / len(kelimeler) < 0.03 and min(sol, sag) > 0.2 * len(kelimeler):
+        return "\n".join((sayfa.crop(k).extract_text(x_tolerance=tolerans) or "")
+                         for k in ((0, 0, orta, sayfa.height), (orta, 0, sayfa.width, sayfa.height)))
+    return sayfa.extract_text(x_tolerance=tolerans) or ""
 
 
 def _baslik_mi(satir, cfg):
